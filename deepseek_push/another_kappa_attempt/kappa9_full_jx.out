@@ -1,0 +1,77 @@
+====================================================================================================
+K9 -- exact nonlinear J_x one-point law and the fate of kappa = 1/2
+====================================================================================================
+
+--- J0 Taylor audit: V/a0^2 = 2[y - ln(1+y)] ---
+    V/a0^2 = -2*y**5/5 + y**4/2 - 2*y**3/3 + y**2
+      y^1: 0
+      y^2: 1
+      y^3: -2/3
+      y^4: 1/2
+      y^5: -2/5
+
+--- J1 exact Gibbs law p(y) = y^2(1+y)^3 exp(-3y)/Z ---
+    Z = 184/243 = 0.757201646090535
+    m1 = 145/92 = 1.576086956521739
+    m2 = 214/69 = 3.101449275362319
+    ratio = 4*sqrt(14766)/435 = 1.117383274656093
+    kappa_Jx = 8*sqrt(2461)/(435*sqrt(pi)) = 0.514732512147737
+    kappa_Jx - 1/2 = +1.473251214774e-02  (relative shift +29465.024295 ppm)
+
+--- J2 exact non-hit of 1/2 ---
+    kappa_Jx > 1/2: True; kappa_Jx = 0.514732512147737
+    equality kappa_Jx = 1/2 would force pi = 630016/189225 = 3.329454353283
+    pi_forced is rational: True; incompatible with pi irrational
+
+--- J3 temperature family p_c(y) ~ y^2 (1+y)^c exp(-c y) ---
+    grid: 161 log points c in [1e-4, 1e4]
+    kappa(c) range = [0.500291328, 0.531920824]; all > 0.5: True; decreasing: True
+    c=1e-4: 0.531920824; c=3: 0.514732512148; c=1e4: 0.500291328
+    direct-quadrature spot checks c=0.1/3/100: {'0.1000000000000000055511151231257827021181583404541': 0.5299522020546219, '3.0': 0.5147325121477365, '100.0': 0.5029044421633049} (match: True)
+    c->0+ P-ME limit 2*sqrt(2)/(3*sqrt(pi)) = 0.531923041; c->inf Gaussian limit 0.5
+
+--- J4 wrong-sign branch +J_x as energy ---
+    divergent exponent g(y)=3[y-ln(1+y)]; g'(y)=3*y/(y + 1) > 0 for y>0
+    g(1,5,10,20,50) = [0.9206, 9.6247, 22.8063, 50.8664, 138.2045]
+    truncated integrals on [0,5],[0,10],[0,15]: [130480.59858301863, 274438733785.81598, 6.516476247044398e+17] (growing)
+
+--- J5 large-c scaling of kappa(c)-1/2 ---
+    (c, kappa-0.5, (kappa-0.5)*sqrt(c)): [(100.0, 0.00290444, 0.029044), (300.0, 0.00168112, 0.029118), (1000.0, 0.00092133, 0.029135), (3000.0, 0.00053194, 0.029135), (10000.0, 0.00029133, 0.029133)]
+    log-log slope d ln(kappa-0.5)/d ln c = -0.4994 (expected -1/2 from cubic first-order)
+
+--- J6 record comparison (kappa_meas = 0.530146 +- 0.037425) ---
+    z(kappa=1/2) = +0.805504; z(kappa_Jx) = +0.411850; Delta chi2 (half vs Jx) = +0.479217
+
+--- J7 verdict ---
+    FULL-JX-NONGAUSSIAN-NE-HALF: exact kappa_Jx = 8 sqrt(2461)/(435 sqrt(pi)) = 0.5147325 != 1/2
+    TVP-1 free quadratic Hamiltonian is load-bearing; frozen v3s unchanged (kappa FITTED there)
+    no gate word moves; footings never pooled
+[PASS] J0 Taylor coefficients y^2..y^5 = 1, -2/3, +1/2, -2/5 (cubic/quad magnitude 2/3, quartic 1/2)
+      coeffs y1..y5 = [0, 1, -2/3, 1/2, -2/5]
+      reading: matches K5 V9 magnitudes; normalizable branch has negative cubic, positive quartic
+[PASS] J1 exact c=3 moments and kappa = 8 sqrt(2461)/(435 sqrt(pi)) = 0.5147325121477365
+      Z=184/243, m1=145/92, m2=214/69, ratio=4*sqrt(14766)/435, kappa=8*sqrt(2461)/(435*sqrt(pi)), numeric=0.514732512147737
+      reading: exact rational moments; non-Gaussianity shifts kappa above 1/2
+[PASS] J2 kappa_Jx != 1/2 exactly (equality forces pi = 630016/189225 rational); shift +29465 ppm
+      kappa=0.514732512148; forced pi=630016/189225
+      reading: full J_x normalizable branch does not land on 1/2; free quadratic TVP-1 is load-bearing
+[PASS] J3 161-point c grid: kappa(c)>0.5, decreasing, endpoints P-ME 0.531923 and Gaussian 0.5, no root
+      min=0.500291328; max=0.531920824; c=1e-4 0.531920824; c=1e4 0.500291328; monotone=True
+      reading: full J_x temperature family stays strictly above 1/2; numerical scan, analytic monotonicity not proven here
+[PASS] J4 wrong-sign branch (+J_x as energy) has g'(y)=3y/(1+y)>0 and diverging partition integral
+      g'(y)=3*y/(y + 1); g(1)=0.921 -> g(50)=138.205; truncated integrals growing [130480.599, 274438733785.816, 6.516476247044398e+17]
+      reading: no normalizable Gibbs state on the wrong-sign branch; the normalizable branch is V=-J_x+Lambda
+[PASS] J5 large-c approach: kappa(c)-1/2 > 0 and log-log slope ~ -1/2 over c=10^2..10^4
+      slope=-0.4994; scaled=[0.029044, 0.029118, 0.029135, 0.029135, 0.029133]
+      reading: cubic first-order tail shifts kappa upward; only c->inf Gaussian gives 1/2
+[PASS] J6 both 1/2 and 0.5147325 consistent with record kappa_meas (|z|<2); Jx fits central value mildly better
+      z(1/2)=+0.8055, z(Jx)=+0.4119, Delta chi2=+0.4792
+      reading: no data decision today; a ~1.5% a0 measurement separates Jx from 1/2 at 2 sigma, ~3% for P-ME
+[PASS] J7 verdict: exact nonlinear J_x branch gives 0.5147325 != 1/2; free quadratic TVP-1 load-bearing
+      kappa_Jx=0.514732512148; verdict=FULL-JX-NONGAUSSIAN-NE-HALF: exact kappa_Jx = 8 sqrt(2461)/(435 sqrt(pi)) = 0.5147325 != 1/2
+      reading: information only relative to frozen v3s; adds no parameter
+
+====================================================================================================
+K9 FULL J_X COMPLETE: 8/8 checks PASS
+====================================================================================================
+results written to kappa9_results.json

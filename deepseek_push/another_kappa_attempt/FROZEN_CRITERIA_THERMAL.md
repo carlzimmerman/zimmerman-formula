@@ -84,3 +84,10 @@ must flip its check and make the script exit 1.
 `kappa5_thermal_derivation.py` (+ `.out`, `_MUTATE.out`, `kappa5_results.json`),
 `ThermalKappa.lean` (finite Gibbs inequality + max-entropy theorem + landing),
 `K5_DERIVATION.md`, README update, `build.sh` update.
+
+## Amendment 2026-12-17 (audit correction; original criteria kept)
+
+The V5 wording "physical α=1" is corrected: Gibbons–Hawking fixes T_dS, not the acceleration
+normalisation; α=1 is the separate postulate TVP-T, while Unruh matching gives α=2π -> κ=π.
+The final numbering is TVP-1 field (postulate), TVP-T normalisation (postulate), TVP-2 Gaussian
+(derived), TVP-3 response-degree reading. Check counts stand; frozen v3s unchanged.

@@ -1,7 +1,9 @@
 # Owner decision, 2026-12-16: the Thermal-Vector Completion is adopted; kappa = 1/2 is DERIVED there
 
 Recorded at the owner's instruction. After the K6 closure report the owner was asked whether to
-adopt the Thermal-Vector Principle (TVP) dictionary as the completion axiom; Carl adopted it (Carl's decision, 2026-12-16) and asked that the result be stated as a derivation. This file records that decision. It adds a **new completion gate**; it does **not**
+adopt the Thermal-Vector Principle (TVP) dictionary as the completion axiom; the owner answered
+**"okay do it then"** and, when the result was to be stated as an adoption, **"i want it derived
+bro"**. This file records that decision. It adds a **new completion gate**; it does **not**
 rewrite the frozen v3s action or any of its gate words. Footings 9.3603e-11 / 1.1312e-10 m/s² are
 never pooled.
 
@@ -53,3 +55,26 @@ never pooled.
 - No v3s file, fit, or gate table is edited by this decision.
 - Further work, if any, is to derive TVP-1 itself from a deeper principle; until then it is the
   one stated postulate of the completion.
+
+## Addendum 2026-12-17 (TVP-T correction after audit)
+
+This decision record is amended, not rewritten. The original text above states that TVP-1 is
+the single structural postulate and that TVP-3 (the moment dictionary) is derived; the final
+statement is: **two postulates and one physical reading**:
+
+- TVP-1: free 3-component canonical acceleration field with quadratic energy at $T_{\rm dS}$
+  (postulate).
+- TVP-T: $a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$ (second postulate). Gibbons–Hawking fixes
+  $T_{\rm dS}$, not the acceleration normalisation; Unruh matching gives α=2π and κ=π, certified
+  in Lean `TVPTKappa.lean` (`tvpt_alpha_one_landing`, `unruh_matching_kappa_pi`,
+  `unruh_pi_ne_half`).
+- TVP-2: the one-point law is the maximum-entropy Gaussian at fixed mean energy (derived, K5).
+- TVP-3: the response-degree assignment $a_T=M_1$, $a_0=M_2$ (K7) is a physical reading, not a
+  theorem of the distribution.
+
+Hence the completion's gate word is **TVP COMPLETION: κ = 1/2 DERIVED given TVP-1, TVP-T and
+TVP-3**, with no fitted number on the algebra side; frozen v3s is **κ = 1/2 FITTED (unchanged)**;
+no v3s gate word moves; footings are never pooled. The K5 note's original TVP numbering
+(TVP-2=dictionary, TVP-3=standard GR) is historical; see its addendum for the mapping. The
+a₀-line statement is restricted to the deep-MOND limit $g^2=a_0g_N$ of law S (or the B-law in
+its own right), not asserted as law S's left side.

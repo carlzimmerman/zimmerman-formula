@@ -12,11 +12,13 @@ Checks R0-R9:
   R1  microphysical invariance: any isotropic quadratic Hamiltonian (stiffness, T, modes,
       classical/quantum coth) -> same 3D Gaussian ratio sqrt(3pi/8); kappa=1/2 exactly.
   R2  temperature convention a_T = alpha cH/(2pi) -> kappa=alpha/2; derivative 1/2; equality
-      iff alpha=1; empirical alpha=2*kappa_meas=1.060292+-0.074850, z_alpha +0.805;
-      Unruh-2pi rival alpha=2pi -> kappa=pi.
+      iff alpha=1. alpha=1 is TVP-T (postulate; Milgrom scale c k_B T_dS/hbar); GH fixes T_dS,
+      not the acceleration normalisation; Unruh matching is alpha=2pi -> kappa=pi.
+      empirical alpha=2*kappa_meas=1.060292+-0.074850, z_alpha +0.806.
   R3  dimension: kappa(d), d=1..6; only d=3 exact; dkappa/dd(3)=-0.0132403.
   R4  anisotropy: exact angular quadrature; symmetric parameterization even, c2 symmetric
-      0.3167, trace-fixed c2 0.2365; CMB epsilon 1e-5 shift <=3.2e-11.
+      1/15 = 0.066667, trace-fixed c2 1/20 = 0.05; CMB epsilon 1e-5 shift <=6.7e-12.
+      (Corrected 2026-12-17: the quadrature normalisation divides by det, not sqrt(det).)
   R5  coherent mean / EFE: noncentral chi3; total-rms kappa even in mu, derivative 0 at 0,
       shifts -4.36/-154.6/-1807 ppm at mu=0.2/0.5/1.0 sigma; central-rms reading separate.
   R6  non-Gaussianity: generalized Gaussian dkappa/dp(2)=-0.015186, p=2+-0.1 shifts
@@ -151,7 +153,7 @@ else:
         f"z_kappa {z_kappa:+.3f}",
         sp.simplify(kap_alpha - alpha / 2) == 0 and dalpha == sp.Rational(1, 2) and sol == [1]
         and abs(z_alpha - (-z_kappa)) < 1e-9,
-        "GH Euclidean period 2pi fixes alpha=1; the Unruh-2pi reading is alpha=2pi -> kappa=pi")
+        "alpha=1 is TVP-T (postulate); GH fixes T_dS; Unruh matching alpha=2pi -> kappa=pi")
 
 # ---------------------------------------------------------------------------------------------
 # R3 dimension
@@ -198,7 +200,7 @@ def E_r_aniso(sig):
 
     val, err = integrate.dblquad(integrand, -1, 1, lambda c: 0, lambda c: 2 * math.pi,
                                  epsabs=1e-12, epsrel=1e-12)
-    return float(val / ((2 * math.pi) ** 1.5 * math.sqrt(det)))
+    return float(val / ((2 * math.pi) ** 1.5 * det))
 
 
 def kap_aniso(sig):
@@ -225,11 +227,11 @@ eps_cmb = 1e-5
 shift_cmb_sym = c2_sym * eps_cmb ** 2
 shift_cmb_tf = c2_tf * eps_cmb ** 2
 print(f"    CMB epsilon {eps_cmb}: shift sym {shift_cmb_sym:.3e}, tf {shift_cmb_tf:.3e}")
-chk("R4 anisotropy: kappa(0)=1/2, symmetric first derivative 0, c2 sym 0.3167 / tf 0.2365, CMB shift < 3.2e-11",
+chk("R4 anisotropy: kappa(0)=1/2, symmetric first derivative 0, c2 sym 1/15 / tf 1/20, CMB shift < 6.7e-12",
     f"deriv_sym {deriv_sym:.2e}; c2_sym {c2_sym:.5f}; c2_tf {c2_tf:.5f}; shifts {shift_cmb_sym:.2e}/{shift_cmb_tf:.2e}",
     abs(k0_sym - 0.5) < 1e-10 and abs(deriv_sym) < 1e-3
-    and abs(c2_sym - 0.3167) < 0.01 and abs(c2_tf - 0.2365) < 0.01
-    and max(shift_cmb_sym, shift_cmb_tf) < 3.2e-11 + 0.5e-11,
+    and abs(c2_sym - 1/15) < 0.003 and abs(c2_tf - 1/20) < 0.003
+    and max(shift_cmb_sym, shift_cmb_tf) < 1e-11,
     "SO(3) fixes isotropy; small anisotropy enters quadratically in the symmetric parametrization")
 
 # ---------------------------------------------------------------------------------------------
@@ -422,7 +424,7 @@ if MUT:
 else:
     print("VERDICT (as pre-registered):")
     print("  ROBUST: exact in the free quadratic isotropic 3D sector (sigma, M, T, modes, classical/quantum).")
-    print("  ROBUST-PERTURBATIVELY: anisotropy O(eps^2) c2=0.3167; coherent mean/EFE total-rms kappa even in mu,")
+    print("  ROBUST-PERTURBATIVELY: anisotropy O(eps^2) c2=1/15; coherent mean/EFE total-rms kappa O(mu^4),")
     print("  shift -0.36% at mu=1 sigma; non-Gaussianity O(eps) with dkappa/dp=-0.015186, dkappa/deps=-1/2.")
     print("  SHARP HYPOTHESES: 3 spatial dimensions, quadratic free energy, isotropy, T_dS=hbar H/(2pi).")
     print("  TVP COMPLETION: kappa = 1/2 DERIVED (unchanged); v3s: kappa = 1/2 FITTED (unchanged).")

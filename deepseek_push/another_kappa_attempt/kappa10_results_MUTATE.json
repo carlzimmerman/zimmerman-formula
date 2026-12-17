@@ -1,0 +1,116 @@
+{
+  "T0": {
+    "coeffs": [
+      "0",
+      "3/2",
+      "-1",
+      "3/4",
+      "-3/5",
+      "1/2",
+      "-3/7"
+    ],
+    "diff4": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "-3/5",
+      "1/2",
+      "-3/7"
+    ]
+  },
+  "T2": {
+    "T4": 0.49058125786387313,
+    "T6": 0.4868765841390145,
+    "T8": 0.48501743140199843,
+    "T10": 0.48393596097350866,
+    "T12": 0.4832425717093251
+  },
+  "T3": {
+    "kappa0": 0.49058125786387313,
+    "kappa1": 0.49058125786387313,
+    "lambda_star": null,
+    "same_taylor": true,
+    "diff_coeffs": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "-3*lambda/5",
+      "lambda/2"
+    ]
+  },
+  "T4": {
+    "T4_10": 6650.0,
+    "Vex_10": 22.80631418160489,
+    "ratio": 291.5859155077218
+  },
+  "T5": {
+    "values": {
+      "0.0": 0.49058125786387313,
+      "0.5": 0.4924078287690904,
+      "0.9": 0.4980402622968031,
+      "0.95": 0.5009782993988409,
+      "1.0": 0.5147325121477365
+    },
+    "derivative_at_root": NaN
+  },
+  "T6": {
+    "verdict": "TAIL-DOMINATED: finite Taylor truncations all give kappa<1/2; exact J_x linear tail gives +2.95%; same-Taylor family hits 1/2 only at lambda*=nan",
+    "lambda_star": null
+  },
+  "checks": [
+    {
+      "id": "T0",
+      "name": "V_ex coefficients 3(-1)^n/n exact; V_ex - T4 = O(y^5); each T_2m has positive even leading term",
+      "detail": "coeffs y2..y6=[3/2, -1, 3/4, -3/5, 1/2]; diff y1..y7=[0, 0, 0, 0, -3/5, 1/2, -3/7]; leading_ok=True",
+      "ok": true,
+      "reading": "Taylor through y^4 identical for V_ex and every truncation from T4 up"
+    },
+    {
+      "id": "T1",
+      "name": "quadrature reproduces exact K9 kappa = 0.5147325121477365 to 1e-9",
+      "detail": "kappa=0.490581257863873, exact=0.514732512147737, diff=-2.42e-02 | MUTATE: V_ex replaced by T4",
+      "ok": false,
+      "reading": "independent scipy quadrature of same V_ex"
+    },
+    {
+      "id": "T2",
+      "name": "all even Taylor truncations T4..T12 give kappa < 0.491 (< 1/2), opposite to exact J_x",
+      "detail": "T4=0.490581258, T6=0.486876584, T8=0.485017431, T10=0.483935961, T12=0.483242572",
+      "ok": true,
+      "reading": "every finite even Taylor truncation suppresses the tail and lands below 1/2"
+    },
+    {
+      "id": "T3",
+      "name": "V_lambda shares T4 Taylor through y^4; kappa(0)<0.5<kappa(1); unique root in (0.9,0.96)",
+      "detail": "kappa(0)=0.490581258, kappa(1)=0.490581258, root lambda*=None, same_Taylor=True | MUTATE: V_ex replaced by T4",
+      "ok": false,
+      "reading": "a non-Gaussian potential with the same first four Taylor terms hits exactly 1/2 at lambda*"
+    },
+    {
+      "id": "T4",
+      "name": "tail dominance: T4 grows quartically, V_ex linearly; T4(10)/V_ex(10) > 100",
+      "detail": "T4(10)=6650.000, V_ex(10)=22.806, ratio=291.59",
+      "ok": true,
+      "reading": "the heavy linear tail of the exact J_x potential is what lifts kappa above 1/2"
+    },
+    {
+      "id": "T5",
+      "name": "kappa(lambda) increases across the sampled family; derivative at root reported",
+      "detail": "values={'0.0': 0.490581258, '0.5': 0.492407829, '0.9': 0.498040262, '0.95': 0.500978299, '1.0': 0.514732512}; dkappa/dlambda@root=nan | MUTATE: V_ex replaced by T4",
+      "ok": false,
+      "reading": "the interpolation stays below 1/2 until the exact J_x tail turns on, then crosses 1/2 near lambda*=0.937"
+    },
+    {
+      "id": "T6",
+      "name": "verdict: tail decides sign; tuned non-Gaussian 1/2 exists at lambda*; K9 stands; no gate word moves",
+      "detail": "verdict=TAIL-DOMINATED: finite Taylor truncations all give kappa<1/2; exact J_x linear tail gives +2.95%; same-Taylor family hits 1/2 only at lambda*=nan; lambda*=None | MUTATE: V_ex replaced by T4",
+      "ok": false,
+      "reading": "Taylor-only arguments cannot determine the sign of the non-Gaussian shift"
+    }
+  ],
+  "n_pass": 3,
+  "n_total": 7,
+  "mutate": true
+}

@@ -1,0 +1,59 @@
+====================================================================================================
+K10 -- tail dominance, Taylor truncations, and tuned non-Gaussian hits of 1/2
+====================================================================================================
+
+--- T0 algebra audit ---
+    V_ex coefficients y^1..y^6: [0, 3/2, -1, 3/4, -3/5, 1/2]
+    V_ex - T4 coefficients y^1..y^7: [0, 0, 0, 0, -3/5, 1/2, -3/7]
+    T4,T6,T8,T10,T12 leading coeffs: [3/4, 1/2, 3/8, 3/10, 1/4]
+
+--- T1 exact K9 quadrature ---
+    kappa(V_ex) = 0.514732512147737; K9 exact = 0.514732512147737; diff = -1.11e-16
+
+--- T2 even Taylor truncations T4..T12 ---
+    kappa(T4) = 0.490581257864
+    kappa(T6) = 0.486876584139
+    kappa(T8) = 0.485017431402
+    kappa(T10) = 0.483935960974
+    kappa(T12) = 0.483242571709
+
+--- T3 interpolation V_lambda = T4 + lambda (V_ex - T4) ---
+    kappa(0) = 0.490581257864; kappa(1) = 0.514732512148; bracket = True; lambda* = 0.9373482542620906
+
+--- T4 tail growth at y=10 and asymptotics ---
+    T4(10) = 6650.000000; V_ex(10) = 22.806314; ratio = 291.586
+    asymptotics: V_ex ~ 3y - 3 ln y (linear); T4 ~ (3/4) y^4 (quartic)
+
+--- T5 shape monotonicity and steepness ---
+    sampled kappa(lambda): {'0.0': 0.490581258, '0.5': 0.492407829, '0.9': 0.498040262, '0.9373482542620906': 0.5, '0.95': 0.500978299, '1.0': 0.514732512}
+
+--- T6 verdict ---
+    TAIL-DOMINATED: finite Taylor truncations all give kappa<1/2; exact J_x linear tail gives +2.95%; same-Taylor family hits 1/2 only at lambda*=0.937348
+    K9 exact value stands; exact 1/2 is codimension-1 in this shape family, not Gaussian-unique;
+    frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never pooled
+[PASS] T0 V_ex coefficients 3(-1)^n/n exact; V_ex - T4 = O(y^5); each T_2m has positive even leading term
+      coeffs y2..y6=[3/2, -1, 3/4, -3/5, 1/2]; diff y1..y7=[0, 0, 0, 0, -3/5, 1/2, -3/7]; leading_ok=True
+      reading: Taylor through y^4 identical for V_ex and every truncation from T4 up
+[PASS] T1 quadrature reproduces exact K9 kappa = 0.5147325121477365 to 1e-9
+      kappa=0.514732512147737, exact=0.514732512147737, diff=-1.11e-16
+      reading: independent scipy quadrature of same V_ex
+[PASS] T2 all even Taylor truncations T4..T12 give kappa < 0.491 (< 1/2), opposite to exact J_x
+      T4=0.490581258, T6=0.486876584, T8=0.485017431, T10=0.483935961, T12=0.483242572
+      reading: every finite even Taylor truncation suppresses the tail and lands below 1/2
+[PASS] T3 V_lambda shares T4 Taylor through y^4; kappa(0)<0.5<kappa(1); unique root in (0.9,0.96)
+      kappa(0)=0.490581258, kappa(1)=0.514732512, root lambda*=0.9373482542620906, same_Taylor=True
+      reading: a non-Gaussian potential with the same first four Taylor terms hits exactly 1/2 at lambda*
+[PASS] T4 tail dominance: T4 grows quartically, V_ex linearly; T4(10)/V_ex(10) > 100
+      T4(10)=6650.000, V_ex(10)=22.806, ratio=291.59
+      reading: the heavy linear tail of the exact J_x potential is what lifts kappa above 1/2
+[PASS] T5 kappa(lambda) increases across the sampled family; derivative at root reported
+      values={'0.0': 0.490581258, '0.5': 0.492407829, '0.9': 0.498040262, '0.9373482542620906': 0.5, '0.95': 0.500978299, '1.0': 0.514732512}; dkappa/dlambda@root=0.068613
+      reading: the interpolation stays below 1/2 until the exact J_x tail turns on, then crosses 1/2 near lambda*=0.937
+[PASS] T6 verdict: tail decides sign; tuned non-Gaussian 1/2 exists at lambda*; K9 stands; no gate word moves
+      verdict=TAIL-DOMINATED: finite Taylor truncations all give kappa<1/2; exact J_x linear tail gives +2.95%; same-Taylor family hits 1/2 only at lambda*=0.937348; lambda*=0.9373482542620906
+      reading: Taylor-only arguments cannot determine the sign of the non-Gaussian shift
+
+====================================================================================================
+K10 TAIL COMPLETE: 7/7 checks PASS
+====================================================================================================
+results written to kappa10_results.json

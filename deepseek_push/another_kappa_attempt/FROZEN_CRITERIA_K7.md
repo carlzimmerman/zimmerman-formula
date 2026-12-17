@@ -99,3 +99,11 @@ fail, exit 1.
 `kappa7_dictionary.py` (+ `.out`, `_MUTATE.out`, `kappa7_results.json`),
 `DictionaryKappa.lean` (+ build/axioms), `K7_DICTIONARY.md`,
 `OWNER_DECISION_2026-12-16_TVP_COMPLETION.md`, README/build.sh update.
+
+## Amendment 2026-12-17 (audit correction; original criteria kept)
+
+D2's use of "Unruh matching" to fix a_T is corrected: the Unruh-matching identification gives
+α=2π and κ=π. The value α=1, a_T = M_1 = c k_B T_dS/ħ = cH/2π, is the separate postulate TVP-T;
+K7's response-degree rule selects the moment pair (q_T,q_v)=(1,2) only. The "zero free numbers"
+language is to be read as "derived given TVP-1 and TVP-T". The check counts (11/11; MUTATE 9/11)
+stand. Frozen v3s unchanged.

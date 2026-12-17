@@ -1,5 +1,14 @@
 # K7 — the TVP dictionary derived from response degree; TVP completion closed with κ = 1/2 DERIVED
 
+> **Status correction (2026-12-17, after independent audit).** This note's original wording
+> derived the thermal normalisation a_T = cH/2π from "Unruh matching"; that is superseded.
+> Unruh matching T_U = T_dS gives |A| = cH (α = 2π), hence κ = π. The value α = 1 (a_T = c k_B T_dS/ħ)
+> is the separate normalisation postulate **TVP-T**. K7's response-degree argument supplies the
+> moment assignment (first vs second) only; it does not derive α = 1. TVP-3 is therefore a
+> physical reading, not a theorem of the distribution, and "zero fitted numbers" is replaced by
+> "derived given TVP-1 and TVP-T". The v3s status is unchanged (κ = 1/2 FITTED). See addendum.
+
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K7.md` committed alone
 (`f065899e90`) before any script, run or number. Script `kappa7_dictionary.py` 11/11 PASS
 (exit 0); MUTATE (`KAPPA7_MUTATE=1`, degrees (2,1), rms-as-thermal) 9/11, D2 and D3 fail as
@@ -114,3 +123,16 @@ Reproduce:
     KAPPA7_MUTATE=1 python3 kappa7_dictionary.py    # 9/11, exit 1 (declared)
     cd fable_independent_2026/lean_2026
     lake build DictionaryKappa && lake env lean DictionaryKappa.lean
+
+## Addendum 2026-12-17 (TVP-T correction)
+
+- The thermal scale is $a_T=M_1=c\,k_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$ by the postulate TVP-T.
+- Unruh matching, $\hbar M_1/(2\pi c k_B)=T_{\rm dS}$, gives $M_1=cH_\Lambda$ (α=2π) and $\kappa=\pi$;
+  this is a rival, not this derivation (Lean `TVPTKappa.lean`: `tvpt_alpha_one_landing`,
+  `unruh_matching_kappa_pi`, `unruh_pi_ne_half`).
+- The response-degree rule chooses the pair (q_T,q_v)=(1,2) among {1,2}²; it is a physical
+  identification (TVP-3), not an algebraic consequence.
+- The $a_0$ scale is degree 2 from the quadratic vacuum relation; the v3s algebraic law S
+  ($g_N=g^2/(g+a_0)$) has deep-MOND limit $g^2=a_0g_N$. The B-law's $g_{\rm obs}^2-g_N^2$ is not
+  asserted as v3s's own left side.
+- Frozen v3s unchanged: κ = 1/2 FITTED; no gate word moves.

@@ -24,12 +24,12 @@ exactly: **3 spatial dimensions, quadratic free energy, isotropy, T_dS = ħH_Λ/
 | variation | result | reading |
 |---|---|---|
 | R1 stiffness M, T, modes, quantum coth | ratio √(3π/8), d/dσ = 0; five coth sets 1…100 all κ=0.5 to 1e-15 | any isotropic quadratic Hamiltonian gives ½ exactly; no microphysical tuning |
-| R2 temperature convention α (a_T=α cH/2π) | κ(α)=α/2; d/dα=1/2; equality iff α=1 | GH 2π period fixes α=1; empirical α=2κ=1.060292±0.074850, z_α=+0.806; Unruh-2π (α=2π) gives κ=π |
+| R2 temperature convention α (a_T=α cH/2π) | κ(α)=α/2; d/dα=1/2; equality iff α=1 | α=1 is TVP-T (postulate); GH fixes T_dS; Unruh matching (α=2π) gives κ=π; empirical α=2κ=1.060292±0.074850, z_α=+0.806 |
 | R3 dimension (p=2) | d=1 0.577350, d=2 0.519798, **d=3 0.500000**, d=4 0.490070, d=5 0.484123, d=6 0.480169 | only d=3 exact; dκ/dd(3)=−0.0132403 (1 % in d → −0.08 % in κ); d=3 is fixed by 4D and a·u=0 |
-| R4 anisotropy σ_i=(1+ε,1−ε,1) etc. | κ(0)=1/2; symmetric derivative 0; c₂=0.3167 (sym), 0.2365 (trace-fixed) | CMB-level ε≤1e-5 shifts κ by ≤3.2e-11; SO(3) fixes ε=0 |
+| R4 anisotropy σ_i=(1+ε,1−ε,1) etc. | κ(0)=1/2; symmetric derivative 0; c₂=1/15 (sym), 1/20 (trace-fixed) | CMB-level ε≤1e-5 shifts κ by ≤6.7e-12; SO(3) fixes ε=0 |
 | R5 coherent mean/EFE (noncentral χ₃) | total-rms κ even in μ, derivative 0 at μ=0; shifts −4.36 / −154.6 / −1807 ppm at μ=0.2/0.5/1.0σ | external/EFE mean field does not destabilize κ (0.36 % at μ=σ); central-rms reading drifts more (0.431 at μ=σ) and is NOT the dictionary |
 | R6a generalized Gaussian p | dκ/dp(2)=−0.0151862; p=2.1/1.9 → 0.4985583/0.5016039 (−0.001442/+0.001604; linear estimate ±0.001519); p=4 0.4854918; p=1 0.5319230 | 1 % non-Gaussianity in p shifts κ ~6e-4 absolute; exact ½ requires p=2 |
-| R6b quartic anharmonicity εr⁴ | dm₁/dε=−18√(2/π), dm₂/dε=−60, **dκ/dε(0)=−1/2 exactly** | exact ½ requires exactly quadratic energy; TVP-1's free quadratic Hamiltonian supplies it |
+| R6b quartic anharmonicity εr⁴ | dm₁/dε=−18√(2/π), d⟨r²⟩/dε=−60 (dM₂/dε=−10√3), **dκ/dε(0)=−1/2 exactly** | exact ½ requires exactly quadratic energy; TVP-1's free quadratic Hamiltonian supplies it |
 | R7 finite-sample estimator | plug-in bias b/N with b=−0.0780434 (relative −7.1903 %/N); MC N=100/1000/10000: −6.89e-4/−5.05e-5/+2.89e-5 vs pred −7.80e-4/−7.80e-5/−7.80e-6 (within 4 se) | bias → 0; the completion is an ensemble/coarse-grained statement; single-draw W1 excluded (0.104975 vs 0.056047 dex) |
 | R8 Lean `RobustKappa` | `kappa_alpha`, `kappa_alpha_half_iff`, `kappa_d1_ne_half`; build exit 0, axioms clean, sorryAx 0 | temperature convention and d=1 alternative certified |
 | R9 gate | TVP completion κ=1/2 DERIVED unchanged; v3s κ=1/2 FITTED unchanged | no gate word moves; footings never pooled |

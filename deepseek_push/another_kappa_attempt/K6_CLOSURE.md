@@ -97,3 +97,11 @@ Reproduce:
     KAPPA6_MUTATE=1 python3 kappa6_closure.py    # 9/11, exit 1 (declared)
     cd fable_independent_2026/lean_2026
     lake build ClosureKappa && lake env lean ClosureKappa.lean
+
+## Addendum 2026-12-17
+
+Nothing in the K6 classification changes: (3,2) is the unique integer-grid hit and the
+(M₁,M₂) dictionary is unique and irreducible. The single physical identification named at the
+end of this note is TVP-3; the normalisation α=1 is the separate postulate TVP-T (see K5/K7
+addenda and `TVPTKappa.lean`). κ=1/2 is derived given TVP-1 and TVP-T, not from the frozen v3s
+action.

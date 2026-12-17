@@ -32,3 +32,5 @@ TVP-T), the uniqueness results, and the status in the frozen action (kappa fitte
 
 Supersedes the interim `ERRATUM_2026-12-17.md` once deposited. Nothing here changes the frozen
 v3s status (kappa FITTED) or any gate word; footings never pooled.
+
+The completion is stated with two postulates (TVP-1, TVP-T) and one physical reading (TVP-3: the response-degree identification of $a_T$ with the first moment and $a_0$ with the second).

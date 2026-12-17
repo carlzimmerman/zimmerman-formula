@@ -99,3 +99,16 @@ with coefficient −1/2 (exact Gaussian need)`;
 
 `kappa8_robustness.py` (+ `.out`, `_MUTATE.out`, `kappa8_results.json`), `RobustKappa.lean`
 (+ build/axioms), `K8_ROBUSTNESS.md`, README/build.sh update.
+
+## Amendment 2026-12-17 (audit corrections; original criteria kept)
+
+- R2: Gh fixes T_dS, not α; α=1 is TVP-T (postulate), and Unruh matching is α=2π -> κ=π.
+- R4: the quadrature normalisation divides by det Σ = (σ₁σ₂σ₃)², i.e. by σ₁σ₂σ₃ (previously
+  divided by sqrt(det Σ) by mistake). Corrected coefficients c₂(sym)=1/15, c₂(trace-fixed)=1/20;
+  CMB ε≤1e-5 shift ≤6.7×10⁻¹². Script/outputs/JSON/figures regenerated: 12/12 PASS, MUTATE
+  exit 1 with R2/R6 failing as declared.
+- R5: coherent mean/EFE expansion starts at O(μ⁴/σ⁴) (μ² cancels); leading relative −μ⁴/180;
+  quoted ppm values are relative.
+- R6: 1% shift in p is ~6×10⁻⁴ relative (~3×10⁻⁴ absolute); quartic derivative notation is
+  d⟨r²⟩/dε=−60, dM₂/dε=−10√3.
+- R7: the bias coefficient is relative −7.1903%/N; N=10000 Monte Carlo bias is below the noise.

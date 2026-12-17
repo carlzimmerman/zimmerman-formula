@@ -1,5 +1,15 @@
 # another_kappa_attempt
 
+> **Final status (2026-12-17, flagship paper v1.2).** TVP COMPLETION: **κ = 1/2 DERIVED given
+> TVP-1, TVP-T and the TVP-3 reading** (two postulates + one physical reading; no fitted number
+> on the algebra side). Frozen v3s: **κ = 1/2 FITTED, unchanged**; no v3s gate word moves;
+> footings never pooled. The sections below are the chronological lane record; where earlier
+> paragraphs say "adopts nothing", "zero free numbers", "TVP-3 derived", "Unruh matching fixes
+> a_T", or quote the pre-audit anisotropy numbers (0.3167/0.2365, 3.2e-11), the final statements
+> are the ones in this block and in the addenda of K5/K7/K8 and the frozen criteria (TVP-T
+> correction, R4 c₂=1/15 and 1/20, CMB shift ≤6.7e-12, EFE O(μ⁴)). Independent audit findings
+> and corrections are recorded in `paper/README.md` and the notes' addenda.
+
 Lane `deepseek_push/another_kappa_attempt` (2026-12-16). Information only; adopts nothing;
 changes no gate word; **kappa = 1/2, 5.41, L\* FITTED**; footings never pooled.
 
@@ -99,14 +109,56 @@ K8 robustness audit (`K8_ROBUSTNESS.md`, `FROZEN_CRITERIA_K8.md`, `kappa8_robust
 frozen v3s: TVP COMPLETION kappa=1/2 DERIVED unchanged; v3s kappa=1/2 FITTED unchanged.
 R1 exact microphysical invariance: 3D Gaussian ratio sqrt(3pi/8) independent of sigma and of
 quantum coth; 5 stiffness/T/coth sets kappa=0.5 to 1e-15. R2 a_T=alpha cH/(2pi) -> kappa=alpha/2,
-equality iff alpha=1 (Lean kappa_alpha, kappa_alpha_half_iff); empirical alpha=1.060292+-0.074850
+equality iff alpha=1; alpha=1 is TVP-T (postulate), GH fixes T_dS, Unruh matching alpha=2pi gives
+kappa=pi (Lean kappa_alpha, kappa_alpha_half_iff, TVPTKappa); empirical alpha=1.060292+-0.074850
 z +0.806. R3 d=1..6 only d=3 exact; dkappa/dd(3)=-0.0132403. R4 anisotropy exact angular
-quadrature: kappa(0)=1/2, symmetric derivative 0, c2 0.3167 sym / 0.2365 trace-fixed; CMB
-epsilon 1e-5 shift <=3.2e-11. R5 noncentral chi3 coherent mean/EFE: total-rms kappa even in mu,
-derivative 0, shifts -4.36/-154.6/-1807 ppm at 0.2/0.5/1.0 sigma; central-rms reading separate
-and NOT the dictionary. R6 non-Gaussianity: generalized p dkappa/dp(2)=-0.0151862, p=2.1/1.9
+quadrature: kappa(0)=1/2, symmetric derivative 0, c2 1/15 sym / 1/20 trace-fixed; CMB
+epsilon 1e-5 shift <=6.7e-12. R5 noncentral chi3 coherent mean/EFE: total-rms kappa even in mu,
+mu^2 cancels, leading -mu^4/180 relative, absolute shifts -4.36/-154.6/-1807 ppm (relative
+-8.72/-309.2/-3615 ppm) at 0.2/0.5/1.0 sigma; central-rms reading separate
+and NOT the dictionary. R6 non-Gaussianity: generalized p dkappa/dp(2)=-0.0151862 (1% shift ~6e-4 relative, ~3e-4 absolute), p=2.1/1.9
 0.4985583/0.5016039, p=4 0.4854918, p=1 0.5319230; quartic anharmonic dkappa/deps(0)=-1/2
 exact -> exact 1/2 requires quadratic free energy (TVP-1). R7 finite-sample bias b=-0.0780434/N
 (relative -7.1903%/N), MC 100/1000/10000 within 4 se; single-draw W1 excluded. R8 Lean
 RobustKappa 3 theorems, build exit 0, axioms standard, sorryAx 0 (kappa_d1_ne_half 1/sqrt3 !=
 1/2). R9 gates unchanged; footings never pooled.
+
+## K9 — exact nonlinear J_x one-point law (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K9.md` (committed alone `50aa6d0e95`; mutation amendment alone
+`6796d53b85`); `kappa9_full_jx.py` normal **8/8 PASS** (exit 0), MUTATE wrong-sign cubic
+**6/8** (exit 1, J1/J2 fail as declared); `FullJxKappa.lean` 3 theorems, third installed
+library addition after TVPTKappa, build exit 0, axioms standard, sorryAx 0. Opening K5 V9 /
+K8 R6's open step: the normalizable branch V=-J_x+Lambda = 2 a0^2[y-ln(1+y)] with TVP
+quadratic matching beta=3/(2a0^2) gives p(y) ∝ y^2(1+y)^3 e^{-3y}, exact Z=184/243,
+m1=145/92, m2=214/69, ratio=4 sqrt(14766)/435, kappa_Jx=8 sqrt(2461)/(435 sqrt(pi)) =
+0.5147325121477365, +29465 ppm relative above 1/2; equality would force pi=630016/189225
+rational. Temperature family p_c ∝ y^2(1+y)^c e^{-cy}: kappa(c)>1/2 at all 161 log points
+c∈[1e-4,1e4], decreasing from P-ME 0.531923 to Gaussian 0.5, no finite root; large-c slope
+-0.4994 ~ -1/2. Wrong-sign +J_x branch does not normalise. Record comparison
+kappa_meas=0.530146±0.037425: z(1/2)=+0.806, z(Jx)=+0.412, both consistent. Verdict
+FULL-JX-NONGAUSSIAN-NE-HALF; TVP-1 free quadratic load-bearing; frozen v3s kappa=1/2
+FITTED unchanged; no gate word moves; footings never pooled.
+
+## K10 — tail dominance and Taylor truncations (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K10.md` (`6f482e9d43`); `kappa10_tail.py` normal **7/7 PASS**, MUTATE
+**3/7** exit 1 (T1/T3 declared). K9's V_ex=3(y-ln(1+y)) has Taylor 3(-1)^n/n; every even
+truncation T4..T12 gives kappa<0.491 (T4=0.490581258, T6=0.486876584, T8=0.485017431,
+T10=0.483935961, T12=0.483242572), opposite to exact Jx 0.514732512, because T4 grows as
+(3/4)y^4 while V_ex grows as 3y (T4(10)/Vex(10)=291.6). Interpolation V_lambda=T4+lambda(Vex-T4)
+shares Taylor through y^4 for all lambda and hits 1/2 at lambda*=0.937348254 (dkappa/dlambda
+~0.0686); exact 1/2 is codimension-1 in shape space, not Gaussian-unique; K9 stands. Verdict
+TAIL-DOMINATED.
+
+## K11 — falsifier ladder and a0 precision forecast (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K11.md` (`53f839d0b4`); `kappa11_forecast.py` normal **7/7 PASS**,
+MUTATE **5/7** exit 1 (P2/P4 declared). Candidates (sympy exact): Gaussian 0.5; d4 0.4900701
+(1.986%); p4 0.4854918 (2.902%); Jx 0.5147325 (2.947%); d2 0.5197979 (3.960%); P-ME 0.5319230
+(6.385%); rms-time 0.4606589; mode-time 0.5641896; swapped 0.4244132; d1 0.5773503;
+component-time 0.7978846. f2s=alpha0 precision for 2sigma separation from 1/2: p4 1.451%, Jx
+1.473%, d4 0.993%, P-ME 3.192%. Record kappa_meas=0.530146+-0.037425: P-ME best central
+(chi2=0.0023,z=-0.047), Jx z=+0.412 (chi2=0.170), Gaussian z=+0.806 (chi2=0.649); 9/11 within
+2sigma; swapped/component excluded. Old 'nearest rival 0.531923' wording corrected (p4/Jx tied
+at ~1.5%); no gate word moves; frozen v3s unchanged; footings never pooled.

@@ -1,5 +1,15 @@
 # K5 — the thermal-vector derivation of κ = 1/2
 
+> **Status note (2026-12-17, after independent audit).** The TVP numbering used in the original
+> K5 note differs from the final paper/owner addendum: TVP-1 = field/quadratic energy (postulate),
+> TVP-T = thermal normalisation $a_T=ck_BT_{\rm dS}/\hbar$ (second postulate, added in the
+> TVP-T / `TVPTKappa` correction), TVP-2 = maximum-entropy Gaussian (derived), TVP-3 =
+> response-degree dictionary (physical reading). Statements below that TVP-1 is "derived not
+> posited" or that the normalisation is "standard GR" are superseded: the normalisation is
+> TVP-T, and $κ=1/2$ is derived given TVP-1 and TVP-T. Unruh matching gives α=2π, κ=π.
+> Frozen v3s remains κ=1/2 FITTED. See addendum at end.
+
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_THERMAL.md` committed alone
 (`011c36e20e`) before any script, run or number. Script `kappa5_thermal_derivation.py` 20/20 PASS
 (exit 0); MUTATE (`KAPPA5_MUTATE=1`, d = 2) 14/20, the landing V4 fails as declared (exit 1).
@@ -141,3 +151,12 @@ Reproduce:
     KAPPA5_MUTATE=1 python3 kappa5_thermal_derivation.py    # 14/20, exit 1 (declared)
     cd fable_independent_2026/lean_2026
     lake build ThermalKappa && lake env lean ThermalKappa.lean
+
+## Addendum 2026-12-17 (numbering and TVP-T correction)
+
+Final numbering: TVP-1 field existence and quadratic energy (postulate); TVP-T
+$a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$ (postulate); TVP-2 maximum-entropy Gaussian
+(derived in K5); TVP-3 response-degree moment reading (K7, physical identification). The
+original K5 labels "TVP-2 dictionary" and "TVP-3 standard GR" are retained only as historical
+labels in the text above; the physical content is unchanged, but α=1 is not derived from GR.
+Gibbons–Hawking fixes T_dS; Unruh matching gives α=2π and κ=π (Lean `TVPTKappa`).

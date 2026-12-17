@@ -13,6 +13,7 @@ matplotlib.use("pdf")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 import numpy as np
+from matplotlib.colors import TwoSlopeNorm
 from scipy import integrate, special
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,12 +24,13 @@ KPT = math.sqrt(8 * PI / 3) / (2 * PI)
 
 plt.rcParams.update({
     "font.family": "DejaVu Serif",
-    "font.size": 9.5,
-    "axes.labelsize": 10,
-    "axes.titlesize": 10.5,
+    "font.size": 10.5,
+    "axes.labelsize": 11,
+    "axes.titlesize": 11.5,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "legend.frameon": False,
+    "legend.fontsize": 9.5,
     "pdf.fonttype": 42,
 })
 
@@ -42,23 +44,23 @@ boxes = [
     (0.15, 1.85, 2.05, 0.95, "TVP-1 (postulate)\n3-component acceleration\nfield, quadratic energy,\nGibbs at $T_{\\rm dS}=\\hbar H_\\Lambda/2\\pi k_B$"),
     (2.55, 1.85, 2.05, 0.95, "TVP-2 (derived)\nmax entropy at fixed\nmean energy\n$\\Rightarrow$ 3D Gaussian"),
     (4.95, 1.85, 2.05, 0.95, "Response degrees + TVP-T\nUnruh: $T\\propto|A|$ (1)\nvacuum: $\\rho\\propto a_0^2$ (2)\n$a_T=M_1=ck_BT_{\\rm dS}/\\hbar$ (postulate)"),
-    (7.45, 1.85, 2.35, 0.95, "Landing\n$\\kappa=\\frac{M_2}{M_1}\\kappa_{\\rm PT}$\n$=\\sqrt{\\frac{3\\pi}{8}}\\frac{\\sqrt{8\\pi/3}}{2\\pi}=\\frac{1}{2}$"),
+    (7.45, 1.85, 2.35, 0.95, "Landing\n$\\kappa=\\frac{M_2}{M_1}\\kappa_{\\rm PT}$\n$=\\sqrt{\\frac{3\\pi}{8}}\\cdot\\frac{\\sqrt{8\\pi/3}}{2\\pi}=\\frac{1}{2}$"),
 ]
 for x, y, w, h, txt in boxes:
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.08",
                                 fc="#eef3f8", ec="#2c4b6b", lw=1.0))
-    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=8.1)
+    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=9.0)
 
 for x0, x1 in [(2.22, 2.52), (4.62, 4.92), (7.02, 7.42)]:
     ax.add_patch(FancyArrowPatch((x0, 2.32), (x1, 2.32), arrowstyle="-|>", mutation_scale=11, lw=1.0, color="#2c4b6b"))
 
 ax.text(0.15, 1.28, "Uniqueness and robustness (K6-K8)", fontsize=9.3, weight="bold", color="#2c4b6b")
 ax.text(0.15, 0.86, "K6: integer (d,p) $\\in\\{1..6\\}^2$ — only $(3,2)$ gives $\\frac{1}{2}$; only $(M_1,M_2)$ does.",
-        fontsize=8.4)
+        fontsize=9.0)
 ax.text(0.15, 0.52, "K7: degree pairs $(q_T,q_v)\\in\\{1,2\\}^2$ — only $(1,2)$ gives $\\frac{1}{2}$; alternatives $4/3\\pi,\\ 1/\\sqrt{\\pi},\\ \\sqrt{2/\\pi}$.",
-        fontsize=8.4)
-ax.text(0.15, 0.18, "K8: exact in any isotropic quadratic sector ($\\sigma,M,T$, modes, quantum coth); anisotropy $O(\\varepsilon^2)$; EFE $O(\\mu^2/\\sigma^2)$; quartic $d\\kappa/d\\varepsilon=-\\frac{1}{2}$.",
-        fontsize=8.4)
+        fontsize=9.0)
+ax.text(0.15, 0.18, "K8: exact in any isotropic quadratic sector ($\\sigma,M,T$, modes, quantum coth); anisotropy $O(\\varepsilon^2)$; EFE $O(\\mu^4/\\sigma^4)$; quartic $d\\kappa/d\\varepsilon=-\\frac{1}{2}$.",
+        fontsize=9.0)
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(FIG, "fig_chain.pdf"), bbox_inches="tight")
 plt.close(fig)
@@ -70,7 +72,8 @@ def kappa_dp(d, p):
 
 M = np.array([[kappa_dp(d, p) for p in range(1, 7)] for d in range(1, 7)])
 fig, ax = plt.subplots(figsize=(5.6, 4.6))
-im = ax.imshow(M, origin="lower", cmap="RdBu_r", vmin=0.45, vmax=0.62)
+norm = TwoSlopeNorm(vmin=float(M.min()), vcenter=0.5, vmax=float(M.max()))
+im = ax.imshow(M, origin="lower", cmap="RdBu_r", norm=norm)
 for i in range(6):
     for j in range(6):
         v = M[i, j]
@@ -117,7 +120,7 @@ def E_r_aniso(sig):
         return 2.0 / q ** 2
     val, _ = integrate.dblquad(integrand, -1, 1, lambda c: 0, lambda c: 2 * math.pi,
                                epsabs=1e-11, epsrel=1e-11)
-    return float(val / ((2 * math.pi) ** 1.5 * math.sqrt(det)))
+    return float(val / ((2 * math.pi) ** 1.5 * det))
 
 eps = np.linspace(0, 0.2, 9)
 kk = []
@@ -129,7 +132,7 @@ ax.plot(eps, kk, "o-", color="#1f4e79", lw=1.4, ms=4)
 ax.axhline(0.5, color="0.5", lw=0.8, ls="--")
 ax.set_xlabel("anisotropy $\\varepsilon$"); ax.set_ylabel("$\\kappa$")
 ax.set_title("(b) anisotropy $(1+\\varepsilon,1-\\varepsilon,1)$")
-ax.text(0.030, 0.5065, "$\\kappa\\simeq\\frac{1}{2}+0.3167\\varepsilon^2$", fontsize=8.5)
+ax.text(0.32, 0.12, "$\\kappa\\simeq\\frac{1}{2}+\\frac{1}{15}\\varepsilon^2$", transform=ax.transAxes, fontsize=9.0)
 
 # (c) coherent mean / EFE
 ax = axes[1, 0]
@@ -161,7 +164,7 @@ se = [data["mc_bias"][str(int(n))][2] for n in Ns]
 pred = np.array([data["mc_bias"][str(int(n))][1] for n in Ns])
 ax.loglog(Ns, np.abs(pred), "-", color="#1f4e79", lw=1.5, label="delta-method $|b|/N$")
 ax.errorbar(Ns, np.abs(mc), yerr=se, fmt="o", color="#b22222", ms=5, capsize=2, label="Monte Carlo")
-ax.set_xlabel("sample size $N$"); ax.set_ylabel("$|\\mathrm{bias}|$ of $\\hat r_{\\rm rms}/\\hat r_{\\rm mean}$")
+ax.set_xlabel("sample size $N$"); ax.set_ylabel("absolute bias of rms/mean ratio")
 ax.set_title("(d) finite-sample estimator bias")
 ax.legend(fontsize=8)
 fig.tight_layout()
@@ -173,19 +176,20 @@ fig, ax = plt.subplots(figsize=(9.2, 3.25))
 ax.set_xlim(0, 17); ax.set_ylim(0, 3.2); ax.axis("off")
 gates = [("G1", "PASS"), ("G3", "PASS"), ("G4", "PASS"), ("G5", "PASS"), ("G6", "PASS"),
          ("G7", "PASS"), ("G8", "PASS"), ("G9", "PASS"), ("G12", "PASS"), ("G14", "PASS"),
-         ("G13a", "FRAGILE"), ("G0b", "FAILS"), ("G2", "FAILS"), ("G10c", "FAILS"),
+         ("G13a", "PASS*"), ("G0b", "FAILS"), ("G2", "FAILS"), ("G10c", "FAILS"),
          ("G11a", "FAILS"), ("G15", "ND"), ("G16", "ND")]
-colors = {"PASS": "#cfe8cf", "FRAGILE": "#f6e7a8", "FAILS": "#f3c4c4", "ND": "#d9d9d9"}
-edge = {"PASS": "#2e6b34", "FRAGILE": "#8a6d00", "FAILS": "#8b1a1a", "ND": "#555555"}
+colors = {"PASS": "#cfe8cf", "PASS*": "#cfe8cf", "FAILS": "#f3c4c4", "ND": "#d9d9d9"}
+edge = {"PASS": "#2e6b34", "PASS*": "#8a6d00", "FAILS": "#8b1a1a", "ND": "#555555"}
 for i, (name, st) in enumerate(gates):
     x = 0.1 + i * 1.0
     ax.add_patch(Rectangle((x, 1.25), 0.9, 0.95, fc=colors[st], ec=edge[st], lw=0.9))
-    ax.text(x + 0.45, 1.73, name, ha="center", va="center", fontsize=8.3, weight="bold")
-    ax.text(x + 0.45, 0.68, st, ha="center", va="center", fontsize=7.1, rotation=0)
+    ax.text(x + 0.45, 1.73, name, ha="center", va="center", fontsize=9.0, weight="bold")
+    lab = "PASS*" if st == "PASS*" else st
+    ax.text(x + 0.45, 0.68, lab, ha="center", va="center", fontsize=7.4, rotation=0)
 ax.text(0.1, 2.75, "The 17-row gate card at 2026-12-16", fontsize=11, weight="bold")
-ax.text(0.1, 2.35, "11 PASS (incl. G13a PASSES-FRAGILE)   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   2 NOT DECIDED (G15, G16)",
-        fontsize=8.6)
-ax.text(0.1, 0.22, "Every row carries a final word.  Reachable maximum 14/17; 17/17 unreachable in the frozen row set.",
+ax.text(0.1, 2.35, "11 PASS (incl. G13a PASSES, FRAGILE)   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   2 NOT DECIDED (G15, G16)",
+        fontsize=9.2)
+ax.text(0.1, 0.22, "PASS* = PASSES, FRAGILE.  Every row carries a final word.  Reachable maximum 14/17; 17/17 unreachable in the frozen row set.",
         fontsize=8.3, style="italic")
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(FIG, "fig_gateboard.pdf"), bbox_inches="tight")
