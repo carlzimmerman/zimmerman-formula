@@ -153,10 +153,15 @@ of targets without a spectrum and the finder's satellite flag, each take part of
 
 - Reproduced: the gas-to-star ratio rises with quiescence among the X-ray groups (Spearman +0.39
   with F4 in the finder basis, p 2e-10; +0.26 with s_q in the fixed-window basis).
-- Not reproduced as a test: DGA1 did not re-run this note's regression. In its own basis, with
-  richness and redshift also controlled, the matched groups show no s_q slope before or after the
-  gas is added (+0.002 +- 0.015, then -0.015 +- 0.014). A sample of 211 to 247 of the richest
-  groups cannot decide whether gas carries the slope in the other 98 %.
+- Basis-dependent: this note's regression (finder basis; controls mass and two richness counts,
+  no redshift) gives +0.051 before the gas and -0.006 after. DGA1's own regression (fixed-window
+  basis; controls mass, richness and redshift) gives no s_q slope on the matched groups before
+  or after (+0.002 +- 0.015, then -0.015 +- 0.014). The two disagree before any gas is added. A
+  sample of 211 to 247 of the richest groups cannot decide whether gas carries the slope in the
+  other 98 %.
+- The scripts here were re-run on 2026-12-17 after their data paths were made repo-relative; all
+  stored outputs reproduce exactly, so the numbers of Diagnostics 1 to 3 are as computed. The
+  correction concerns their reading, not their arithmetic.
 - So "needs no second argument" is one reading, not a result. With point 1, a gas-only account
   would also have to explain why the matched groups stay 0.2 dex high with their gas counted.
 
