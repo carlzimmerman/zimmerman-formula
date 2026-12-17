@@ -14,7 +14,7 @@ $a=cH_\Lambda$ and $\kappa=\pi$, so the normalisation of $a_T$ is an input, not 
 Unruh linearity. Also fixed: appendix $\kappa(d,p)$ grid recomputed (most p=3-6 entries were
 wrong), EFE shifts now relative ppm, sigma_kappa 0.016 for 2 sigma, rational-count wording.
 
-v1.4 (2026-12-17, K10/K11): adds tail-dominance result (finite even Taylor truncations of
+v1.4 (2026-12-17, K10/K11; repository URL removed from Sec 1): adds tail-dominance result (finite even Taylor truncations of
 $J_x$ all give $\kappa<1/2$; same-Taylor family $V_\lambda$ hits $1/2$ only at
 $\lambda^*=0.937348$; tail growth linear vs quartic decisive) and corrects the falsifier
 ladder: nearest fixed-$d=3$ rivals p=4 Gaussian 0.4854918 (2.902%, $f_{2\sigma}=1.451\%$)
