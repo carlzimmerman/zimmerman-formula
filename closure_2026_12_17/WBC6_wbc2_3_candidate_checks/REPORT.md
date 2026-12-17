@@ -89,3 +89,23 @@ Reproduce: `WBC_WORK=<scratch> python3 closure_2026_12_17/WBC6_wbc2_3_candidate_
 then `WBC6_epoch.py --out-dir <dir>` and
 `closure_2026_12_17/WBC5_more_companions/WBC5_novelty.py <dir>/WBC6_novelty_targets.csv <out.csv> --work <dir>/nov`.
 Information only; adopts nothing; changes no gate word.
+
+## Addendum (2026-12-17): WBC7 clean candidate wb7_10-5
+
+Criteria: `ADDENDUM_wb7_10_5_CRITERIA.md` (committed before the run, 004d03235b). Run after the
+WBC9 chunks finished: `WBC6_decoys.py --chunks wb7_10`.
+
+**Gaia DR4 6233808717027514624 passes.** Real run: recovered as R and Q (RUWE 0.98, ipd 0,
+ϖ/σ 42.5), bound (v_rel/v_esc 0.55). Own cone: 15 kinematic decoy rows over the 8 decoys, 0 bound.
+
+Chunk wb7_10 (1,000 cones, 8,000 decoy cones): 7 reliable+bound decoy matches (8.8e-4 per cone,
+about 9 per 10,000-cone wave), **0 at claim-grade quality** (95% UL 3.8e-4 per cone). The 7 fail Q
+on ipd (51-65), RUWE 2.38 or ϖ/σ near 3 (`ADD_wb7_10_decoy_hits.csv`).
+
+Also on record (same day, not part of the frozen pass rule): PS1 DR2 at 2011.83 is 12 mas from
+the DR4-motion position vs 158 mas for zero motion (164 mas lever); hosts' parallaxes 6.48 and 6.50
+vs 6.52 ± 0.15 mas. SIMBAD lists the star as 2MASS J15524513-2705560 (single star, no companion
+designation), which under WBC5's rule counts as a SIMBAD match, as for ch03-346. Strong
+candidate, not a discovery: projected separation, 2-D velocity, photometric masses, no RV.
+Files: `ADD_wb7_10_counts_by_decoy.csv`, `ADD_wb7_10_control_summary.csv`,
+`ADD_wb7_10_target_decoy_Q.csv`, `ADD_wb7_10_decoy_hits.csv`.
