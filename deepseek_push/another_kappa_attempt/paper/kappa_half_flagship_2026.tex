@@ -1,0 +1,868 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newcommand{\kT}{\kappa_{\rm PT}}
+\newcommand{\kTVP}{\kappa_{\rm TVP}}
+\newcommand{\aT}{a_T}
+\newcommand{\aZ}{a_0}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Lean}[1]{\texttt{#1}}
+
+\title{\bfseries The one-half in $\boldsymbol{a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}}$:\\
+a thermal-vector derivation, its uniqueness and robustness,\\
+and the remaining failure map of the $a_0$ framework}
+\author{Carl P. Zimmerman\\ \small Briar Creek Tech}
+\date{16 December 2026 \quad (flagship version 1.0)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+The acceleration scale of the $a_0$ law, $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$, has carried
+$\kappa=1/2$ as a fitted number in every earlier record. This paper gives the complete
+derivation, uniqueness, robustness audit and formal certification of $\kappa=1/2$ in the
+\emph{thermal-vector completion} (TVP), and then states, without hedging, where the wider
+framework still fails and what new physics would be required.
+
+The completion's one structural postulate is that the vacuum carries a three-component
+acceleration field with quadratic energy in the de~Sitter Gibbs state at
+$T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. Maximum entropy at fixed mean energy makes the field an
+isotropic three-dimensional Gaussian. The thermal scale is the first moment, because the Unruh
+response is linear in acceleration magnitude, and $a_0$ is the second moment, because the
+vacuum relation is quadratic in $a_0$. The ratio is $\sqrt{3\pi/8}$, turning Milgrom's
+$a_T=cH_\Lambda/2\pi=\kT\,c\sqrt{G\rho_\Lambda}$ with $\kT=\sqrt{2/(3\pi)}=0.460659$ into exactly
+$\tfrac12\,c\sqrt{G\rho_\Lambda}$. Among isotropic maximum-entropy laws $f\propto e^{-\lambda|A|^p}$
+in integer dimensions $d$ and powers $p\in\{1,\dots,6\}$, only $(d,p)=(3,2)$ gives $1/2$; among
+moment assignments only (first, second) does; among response-degree pairs $(q_T,q_v)\in\{1,2\}^2$
+only $(1,2)$ does. A robustness audit shows exact invariance under every microphysical parameter
+of an isotropic quadratic sector (stiffness, temperature, mode count, classical or quantum
+statistics), and controlled sensitivity to everything the completion does not fix: anisotropy
+$O(\varepsilon^2)$ (CMB-level $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le3.2\times10^{-11}$),
+a coherent mean field/EFE $O(\mu^2/\sigma^2)$ ($-0.36\%$ at $\mu=\sigma$), and non-Gaussianity
+($\dd\kappa/\dd p|_2=-0.015186$; a quartic anharmonic deformation gives
+$\dd\kappa/\dd\varepsilon|_0=-1/2$ exactly, so exact $1/2$ requires exactly quadratic free energy).
+All landing identities and exclusions are certified in Lean~4 (31 theorems, no \texttt{sorry},
+standard axioms only); six Python audit scripts pass with planted mutations that fail as declared.
+
+The derivation holds inside TVP. The frozen action of the $a_0$ law contains no de~Sitter
+temperature and no coupling to $a_T$, so in that action $\kappa$ remains fitted. The 17-row gate
+card stands at 11 PASS (including one PASSES-FRAGILE) / 4 FAILS (G0b POSTULATED, G2, G10c, G11a)
+/ 2 NOT DECIDED (G15, G16); the reachable maximum is 14/17 and 17/17 is unreachable in the frozen
+row set. No in-repository theory door to a gate word is open. The remaining theoretical exposure
+of the $\kappa$ result is isolated to one statement---TVP-1, a free quadratic isotropic
+three-component acceleration field at $T_{\rm dS}$---and the paper lists the places where a
+different answer would mean new physics.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and summary}
+
+The $a_0$ law replaces Newtonian gravity at low acceleration by a single scale
+\begin{equation}
+  a_0=\kappa\,c\sqrt{G\rho_\Lambda}=\kappa\,cH_\Lambda\sqrt{\frac{3}{8\pi}},
+  \qquad
+  \Lambda=\frac{8\pi G\rho_\Lambda}{c^2},
+  \label{eq:a0def}
+\end{equation}
+with two footings that are never pooled: canonical $\rho_\Lambda$ from $\Omega_\Lambda=0.6847$,
+giving $a_0=9.360324825\times10^{-11}\,\mathrm{m\,s^{-2}}$, and the alternative
+$\Omega_\Lambda=1$, giving $a_0=1.131203541\times10^{-10}\,\mathrm{m\,s^{-2}}$. Equivalently,
+at $\kappa=1/2$,
+\begin{equation}
+  \Lambda=\frac{32\pi a_0^2}{c^4}.
+\end{equation}
+Every earlier record states $\kappa=1/2$ as fitted: the status note
+\cite{statusnote}, the one-postulate note on the $32\pi$ \cite{note32pi}, and the
+de~Sitter--Unruh note \cite{dsunruh}. The obvious thermal route is Milgrom's (1999) value
+\cite{Milgrom1999}
+\begin{equation}
+  a_T=\frac{cH_\Lambda}{2\pi},\qquad
+  H_\Lambda^2=\frac{8\pi G\rho_\Lambda}{3}
+  \quad\Longrightarrow\quad
+  \frac{a_T}{c\sqrt{G\rho_\Lambda}}
+  =\frac{\sqrt{8\pi/3}}{2\pi}
+  =\sqrt{\frac{2}{3\pi}}
+  =\kT=0.460659\ldots,
+  \label{eq:kPT}
+\end{equation}
+which is not $1/2$. The missing factor is
+\begin{equation}
+  \frac{1}{2\kT}=\sqrt{\frac{3\pi}{8}}=1.085401881837\ldots .
+\end{equation}
+It contains a $\sqrt{\pi}$. No rational channel count supplies it: $32\pi N^2=3$ has no
+rational solution, and a census of the horizon/thermal conversions never produces $1/2$
+without writing the target in \cite{A0prefactor}.
+
+\paragraph{What this paper does.}
+This paper is the full account behind the short note \cite{TVP1}. Its results are:
+\begin{enumerate}
+\item \textbf{The derivation inside TVP} (Section~\ref{sec:tvp}). One structural postulate
+(TVP-1), a maximum-entropy theorem for the one-point law (TVP-2, derived), and a response-degree
+derivation of the moment dictionary (TVP-3, derived). The landing
+$\kappa=(M_2/M_1)\kT=\sqrt{3\pi/8}\,\kT=1/2$ has zero adjustable numbers.
+\item \textbf{Uniqueness} (Section~\ref{sec:uniqueness}). Among isotropic maximum-entropy laws
+$f\propto e^{-\lambda|A|^p}$ with integer $d,p\in\{1,\dots,6\}$, only $(d,p)=(3,2)$ gives
+$1/2$ exactly. Among homogeneous degree-1 moment assignments, only
+$(a_T=\text{mean},a_0=\text{rms})$ gives $1/2$; every other assignment is an exact different
+number, and equality would force $\pi$ to be rational. Among response-degree pairs
+$(q_T,q_v)\in\{1,2\}^2$, only $(1,2)$ gives $1/2$.
+\item \textbf{Robustness} (Section~\ref{sec:robustness}). The result is exact in any isotropic
+quadratic sector and stable at the ppm--sub-percent level to anisotropy, coherent mean fields
+and weak non-Gaussianity; the exact boundary at quadratic free energy is quantified.
+\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Thirty-one Lean~4 theorems in
+six libraries, all standard axioms, no \texttt{sorry}; six Python audit scripts, each with a
+planted mutation that fails as declared.
+\item \textbf{The failure map} (Section~\ref{sec:failures}). Where the wider framework still
+fails, what the 17-row gate card says, and which open points would require new physics rather
+than a better calculation.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_chain.pdf}
+\caption{The derivation chain. TVP-1 is the one structural postulate; TVP-2 (the Gaussian) and
+the response-degree dictionary (TVP-3) are derived; K6--K8 establish uniqueness and robustness.
+No number is postulated.}
+\label{fig:chain}
+\end{figure}
+
+\paragraph{Status statement.}
+Inside TVP, $\kappa=1/2$ is \textbf{DERIVED}. In the frozen v3s action it remains
+\textbf{FITTED}: that action contains no $T_{\rm dS}$ and no $a_T$ coupling, so the zero-mode
+no-go \cite{k01} and the census $N_{\rm half}=0$ \cite{CFG891} stand. Footings are never pooled.
+The gate card of the wider theory is unchanged by the $\kappa$ result (Section~\ref{sec:failures}).
+
+\section{The number to be explained}
+\label{sec:number}
+
+\subsection{The two footings and the de~Sitter thermal scale}
+The canonical footing uses $H_0=67.4\,\mathrm{km\,s^{-1}Mpc^{-1}}$, $\Omega_\Lambda=0.6847$,
+$H_\Lambda=H_0\sqrt{\Omega_\Lambda}=1.807421796\times10^{-18}\,\mathrm{s^{-1}}$,
+$\rho_\Lambda=3H_\Lambda^2/(8\pi G)=5.842445931\times10^{-27}\,\mathrm{kg\,m^{-3}}$ and
+$a_T=cH_\Lambda/2\pi=8.623833238\times10^{-11}\,\mathrm{m\,s^{-2}}$. The alternative footing
+sets $\Omega_\Lambda=1$, $H_\Lambda=2.184285241\times10^{-18}\,\mathrm{s^{-1}}$,
+$\rho_\Lambda=8.532855164\times10^{-27}\,\mathrm{kg\,m^{-3}}$, $a_T=1.042197881\times10^{-10}$.
+Table~\ref{tab:footings} shows that the TVP relation reproduces each footing's $a_0$ with relative
+error $1.4\times10^{-16}$ (canonical) and $0$ (alternative); the two footings are never pooled.
+
+\begin{table}[t]
+\centering
+\caption{The two footings. $a_T=cH_\Lambda/2\pi$, $a_0^{\rm TVP}=a_T\sqrt{3\pi/8}$ and the
+record value $a_0$. No number is fitted; the relative error is roundoff.}
+\label{tab:footings}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+footing & $H_\Lambda$ (s$^{-1}$) & $a_T$ (m\,s$^{-2}$) & $a_0^{\rm TVP}$ (m\,s$^{-2}$) & $a_0^{\rm record}$ (m\,s$^{-2}$)\\
+\midrule
+canonical & $1.807421796\times10^{-18}$ & $8.623833238\times10^{-11}$ & $9.360324825\times10^{-11}$ & $9.360324825\times10^{-11}$\\
+alternative & $2.184285241\times10^{-18}$ & $1.042197881\times10^{-10}$ & $1.131203541\times10^{-10}$ & $1.131203541\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the missing factor is not a rational count}
+The earlier no-go \cite{note32pi, A0prefactor} may be stated in one line. If a dimensionless
+rational count $N=p/q$ times $Z=\sqrt{8\pi/3}=2.894405$ were required to equal $1/2$, then
+$8\pi N^2/3=1/4$ would give
+\begin{equation}
+  \pi=\frac{3}{32N^2},\qquad N\in\mathbb{Q},
+\end{equation}
+so $\pi$ would be rational. The closest rational count $9/52$ gives $0.500955$ (a $1.9\times10^{-3}$
+relative miss); no rational count hits $1/2$. Likewise, the closed zero-mode and action routes
+\cite{k01,CFG891,p63} leave $\kappa$ as a modulus of the frozen action. The missing object is
+not a rational multiplier of $Z$; it is a statistical moment ratio with a $\sqrt{\pi}$ in it.
+
+\subsection{Why the obvious statistical routes fail or land elsewhere}
+Three natural statistical completions can be compared immediately:
+\begin{itemize}
+\item Fixed mean magnitude (the Laplace/exponential law) gives
+$\kappa_{\rm ME}=2\sqrt{2}/(3\sqrt{\pi})=0.531923$ (Lean \Lean{laplace\_rival\_not\_half}); it
+would equal $1/2$ only if $\pi=32/9$.
+\item The Unruh $2\pi$ reading of the thermal scale gives $\kappa=\pi=3.141593$, which is
+$\alpha=2\pi$ in the temperature-convention family of Section~\ref{sec:robustness}.
+\item A literal single classical draw per galaxy is excluded by the radial-acceleration-relation
+scatter: the 3D Gaussian coefficient of variation predicts $0.104975$\,dex against the record's
+observed total $0.056047$\,dex (ratio $1.873$); see Section~\ref{sec:finiteN} and
+\cite{FOLLOWUP}.
+\end{itemize}
+The TVP derivation is the unique route in the classification of Section~\ref{sec:uniqueness}
+that lands on $1/2$ with no fitted number and no excluded scatter.
+
+\section{The thermal-vector completion}
+\label{sec:tvp}
+
+\subsection{TVP-1: the structural postulate}
+\begin{quote}
+\textbf{TVP-1.} The vacuum carries an acceleration field $\mathbf A\in\mathbb R^3$, a
+three-component canonical degree of freedom with quadratic energy $E\propto|\mathbf A|^2$, in
+the de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$.
+\end{quote}
+No number is postulated. The factors that enter are $2\pi$ (Gibbons--Hawking), $8\pi/3$
+(Einstein--Friedmann) and $d=3$ (the spatial acceleration components orthogonal to the observer's
+four-velocity). TVP-1 is the completion's only structural input; it is not a theorem of the
+frozen v3s action (Section~\ref{sec:failures}).
+
+\subsection{TVP-2: the one-point law is the 3D Gaussian (derived)}
+Among one-point laws $f(\mathbf A)$ with fixed mean energy
+$\langle|\mathbf A|^2\rangle=\mathrm{const}$, the maximum-entropy law is the isotropic Gaussian
+\begin{equation}
+  f(\mathbf A)=\frac{1}{(2\pi\sigma^2)^{3/2}}\exp\!\left(-\frac{|\mathbf A|^2}{2\sigma^2}\right).
+  \label{eq:gauss}
+\end{equation}
+The Euler--Lagrange equation gives $\ln f+1+\lambda|\mathbf A|^2=0$, i.e.\
+$f\propto e^{-\lambda|\mathbf A|^2}$, so the Gaussian is stationary; the entropy is strictly
+concave and $S=(3/2)\ln(2\pi e\sigma^2)$, with
+$\dd S/\dd\sigma=3/\sigma$ and $\dd S/\dd E=1/(M\sigma^2)=1/(k_BT)$. The Gibbs inequality
+$\sum_i p_i\ln(p_i/q_i)\ge0$ holds with equality iff $p=q$ (Lean \Lean{kl\_nonneg},
+\Lean{kl\_eq\_zero\_iff}, \Lean{maxent\_finset}, \Lean{maxent\_finset\_eq}). The rival law at fixed
+mean \emph{magnitude}, the exponential, is not stationary for a quadratic-energy constraint: its
+Euler--Lagrange residual is $-\mu+r/\sigma^2+2/r\ne0$ (K5 V2e). Hence its $0.531923$ is not the
+thermal ensemble.
+
+For the 3D Gaussian, with per-component scale $\sigma$,
+\begin{equation}
+  M_1:=\langle|\mathbf A|\rangle=\sqrt{\frac{8}{\pi}}\,\sigma,\qquad
+  M_2:=\langle|\mathbf A|^2\rangle^{1/2}=\sqrt3\,\sigma,\qquad
+  \frac{M_2}{M_1}=\sqrt{\frac{3\pi}{8}}=1.085401881837\ldots .
+  \label{eq:moments}
+\end{equation}
+The moments follow from the radial integrals
+$\int_0^\infty r^3e^{-r^2/2}\dd r=2$ and $\int_0^\infty r^4e^{-r^2/2}\dd r=3\sqrt{2\pi}/2$
+(Lean \Lean{gauss\_radial\_moment\_one}, \Lean{gauss\_radial\_moment\_two},
+\Lean{gauss\_mean\_abs}, \Lean{gauss\_mean\_sq}, \Lean{gauss\_rms\_over\_mean}).
+
+\subsection{TVP-3: which moment is which scale (derived)}
+The distribution alone cannot say which physical scale is which moment: every homogeneous
+degree-1 statistic scales as $\lambda\sigma$ under $\mathbf A\to\lambda\mathbf A$, so the ratio is
+scale-free. The assignment must come from the coupling that defines each scale. It does:
+\begin{itemize}
+\item \textbf{Thermal scale: degree 1.} An Unruh--DeWitt detector responds linearly to
+acceleration magnitude, $k_BT_U=\hbar|\mathbf A|/(2\pi c)$ \cite{Unruh}. The mean response of the
+bath is therefore the first moment $M_1$. Setting the mean Unruh temperature equal to $T_{\rm dS}$
+gives
+\begin{equation}
+  a_T=M_1=\frac{c k_BT_{\rm dS}}{\hbar}=\frac{cH_\Lambda}{2\pi}.
+\end{equation}
+\item \textbf{$a_0$ scale: degree 2.} The vacuum relation
+$\rho_\Lambda c^2=a_0^2/(\kappa^2 G)$ is quadratic in $a_0$, and the $a_0$ law's left side
+$g_{\rm obs}^2-g_N^2$ is quadratic in the field. The scale that saturates a quadratic relation is
+the second moment, so
+\begin{equation}
+  a_0=M_2=\sqrt3\,\sigma.
+\end{equation}
+\end{itemize}
+This response-degree rule (K7) is a reading of the two relations already present---Unruh
+linearity and the quadratic vacuum relation---not a new number. The degree-selection table
+(Section~\ref{sec:uniqueness}) shows that among $(q_T,q_v)\in\{1,2\}^2$ only $(1,2)$ gives $1/2$.
+
+\subsection{Landing}
+Combining \eqref{eq:moments} and the thermal scale,
+\begin{equation}
+  a_0=\sqrt{\frac{3\pi}{8}}\;\frac{c}{2\pi}\sqrt{\frac{8\pi G\rho_\Lambda}{3}}
+      =\frac12\,c\sqrt{G\rho_\Lambda},\qquad
+  \kappa=\frac12 .
+  \label{eq:landing}
+\end{equation}
+Lean: \Lean{maxwell\_landing}, \Lean{kappa\_dictionary\_landing}, \Lean{thermal\_kappa},
+\Lean{kappa\_half}. The algebra has no adjustable factor: $2\pi$ (Gibbs--Hawking), $8\pi/3$
+(Einstein--Friedmann), $3$ (spatial dimensions), and the Gaussian ratio $\sqrt{3\pi/8}$.
+
+\section{Uniqueness of the law and of the dictionary}
+\label{sec:uniqueness}
+
+\subsection{Isotropic maximum-entropy laws in $d$ dimensions}
+For the family $f\propto e^{-\lambda|\mathbf A|^p}$ in $d$ dimensions,
+\begin{equation}
+  \kappa(d,p)=\kT\,
+  \frac{\Gamma\!\left(\frac{d+2}{p}\right)^{1/2}
+        \Gamma\!\left(\frac{d}{p}\right)^{1/2}}
+       {\Gamma\!\left(\frac{d+1}{p}\right)} .
+  \label{eq:kapdp}
+\end{equation}
+For integer $d,p\in\{1,\dots,6\}$ (36 pairs) only $(d,p)=(3,2)$ gives exactly $1/2$; the check is
+symbolic in sympy and the full grid is Figure~\ref{fig:classification} and Appendix~\ref{app:table}.
+The near misses are exact other numbers: $(2,4)$ gives $0.500476$, $(3,1)$ gives $0.531923$,
+$(4,2)$ gives $0.490070$, $(1,2)$ gives $0.577350$. For $p=2$ the dimension table is
+\begin{align*}
+  \kappa(1,2)&=0.577350,& \kappa(2,2)&=0.519798,& \kappa(3,2)&=\tfrac12,\\
+  \kappa(4,2)&=0.490070,& \kappa(5,2)&=0.484123,& \kappa(6,2)&=0.480169.
+\end{align*}
+The continuous function has $\partial\kappa/\partial d|_3=-0.0132403$ and
+$\partial\kappa/\partial p|_2=-0.0151862$; a continuous $(d,p)$ curve crosses $1/2$ at non-integer
+$p$ (e.g.\ $d=2$, $p\approx4.13$), so the exact hit is the \emph{integer} point $(3,2)$, not a
+fine-tuned continuous coincidence. In the physical theory $d=3$ is fixed by four-dimensional
+spacetime and $\mathbf a\cdot\mathbf u=0$ (acceleration has exactly three spatial components).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/fig_classification.pdf}
+\caption{The classification grid $\kappa(d,p)$ for isotropic maximum-entropy laws
+$f\propto e^{-\lambda|A|^p}$, integer $d,p=1..6$. The boxed cell $(d,p)=(3,2)$ is the unique
+exact $1/2$.}
+\label{fig:classification}
+\end{figure}
+
+\subsection{Moment assignments}
+For the fixed 3D Gaussian, the homogeneous degree-1 statistics are
+$M_1=\sqrt{8/\pi}\,\sigma$ (mean), $M_2=\sqrt3\,\sigma$ (rms), $\sqrt2\,\sigma$ (mode) and
+$\sigma$ (per-component). With $a_T$ read as the reference statistic and $a_0=M_2$, the values are
+\begin{equation}
+\begin{array}{lcccc}
+a_T & M_1 & M_2 & \text{mode} & \sigma\\ \hline
+\kappa & \tfrac12 & \sqrt{2/(3\pi)}=0.460659 & 1/\sqrt{\pi}=0.564190 & \sqrt{2/\pi}=0.797885
+\end{array}
+\end{equation}
+and the swapped mean/rms assignment gives $4/(3\pi)=0.424413$. Only (mean, rms) gives $1/2$.
+Equality of any alternative to $1/2$ would force $\pi=8/3$, $4$ or $8$ (Lean
+\Lean{kappa\_swapped\_ne\_half}, \Lean{kappa\_mode\_ne\_half}, \Lean{kappa\_component\_ne\_half},
+\Lean{kappa\_PT\_ne\_half}), impossible by \Lean{irrational\_pi}. The $d=1$ half-normal gives
+$1/\sqrt3\ne1/2$ (Lean \Lean{kappa\_d1\_ne\_half}).
+
+\subsection{Degree-selection and irreducibility}
+The four degree assignments $(q_T,q_v)\in\{1,2\}^2$ give
+\begin{equation}
+\begin{array}{c|cccc}
+(q_T,q_v) & (1,1) & (1,2) & (2,1) & (2,2)\\ \hline
+\kappa & \kT=0.460659 & \mathbf{1/2} & 4/(3\pi)=0.424413 & \kT=0.460659
+\end{array}
+\end{equation}
+Only $(1,2)$ hits $1/2$ (Lean \Lean{degree\_selection\_only\_one\_two}). The assignment is fixed by
+the physical degrees: Unruh temperature is linear in acceleration magnitude (degree 1), the
+vacuum relation is quadratic in $a_0$ (degree 2). It is not chosen to hit the target.
+
+Nevertheless the assignment is a physical dictionary, not a theorem of the distribution. Both
+moments scale with $\sigma$; the ratio of any two degree-1 statistics is independent of
+$\sigma$; and the frozen v3s action line contains no temperature and no $a_T$ coupling
+(K6 C3, K8 R1). No algebraic identity of the frozen theory can force the dictionary; K6 makes
+that impossibility explicit. The response-degree rule is the completion's physical input at
+this point, and the remaining exposition is the robustness of what follows from it.
+
+\section{Robustness audit}
+\label{sec:robustness}
+
+This section varies every ingredient the completion does not fix and measures the response of
+$\kappa$. Table~\ref{tab:robust} is the summary; the checks are reproducible in
+\texttt{kappa8\_robustness.py} (12/12 PASS, MUTATE 9/11 with R2/R6 failing as declared).
+
+\begin{table}[t]
+\centering
+\caption{Robustness of $\kappa=1/2$ in the TVP completion. ``Exact'' means an algebraic
+identity; ppm shifts are relative to $1/2$.}
+\label{tab:robust}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.41\textwidth}p{0.33\textwidth}@{}}
+\toprule
+variation & result & reading\\
+\midrule
+stiffness $M$, $T$, modes, quantum coth & ratio $\sqrt{3\pi/8}$; $\dd/\dd\sigma=0$; five coth sets $1\ldots100$ give $\kappa=0.5$ to $10^{-15}$ & any isotropic quadratic Hamiltonian; no microphysical tuning\\
+temperature convention $a_T=\alpha cH/(2\pi)$ & $\kappa=\alpha/2$; $\dd\kappa/\dd\alpha=1/2$; equality iff $\alpha=1$ & GH $2\pi$ period fixes $\alpha=1$; empirical $\alpha=1.060292\pm0.074850$, $z=+0.806$\\
+dimension ($p=2$) & $d=1..6$: $0.57735$, $0.51980$, $\mathbf{0.5}$, $0.49007$, $0.48412$, $0.48017$ & only $d=3$ exact; $\dd\kappa/\dd d|_3=-0.0132403$\\
+anisotropy $(\sigma_1,\sigma_2,\sigma_3)$ & $\kappa(0)=\tfrac12$; symmetric first derivative $0$; $c_2=0.3167$ (sym) / $0.2365$ (trace-fixed) & CMB $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le3.2\times10^{-11}$\\
+coherent mean/EFE (noncentral $\chi_3$) & total-rms $\kappa$ even in $\mu$, derivative $0$; shifts $-4.36/-154.6/-1807$ ppm at $\mu=0.2/0.5/1.0\sigma$ & external mean field does not destabilize $\kappa$; central-rms reading drifts more and is not the dictionary\\
+generalized Gaussian $p$ & $\dd\kappa/\dd p|_2=-0.0151862$; $p=2.1/1.9$ give $0.4985583/0.5016039$; $p=4$: $0.4854918$; $p=1$: $0.5319230$ & $1\%$ non-Gaussianity in $p$ shifts $\kappa$ by $\sim6\times10^{-4}$; exact $1/2$ needs $p=2$\\
+quartic anharmonicity $\varepsilon r^4$ & $\dd m_1/\dd\varepsilon=-18\sqrt{2/\pi}$, $\dd m_2/\dd\varepsilon=-60$, $\dd\kappa/\dd\varepsilon|_0=-\tfrac12$ exactly & exact $1/2$ requires exactly quadratic energy; TVP-1 supplies it\\
+finite-sample estimator & bias $b/N$, $b=-0.0780434$ (relative $-7.1903\%/N$); MC $N=100/1000/10000$ within $4$ se & bias $\to0$; ensemble/coarse-grained reading; single-draw W1 excluded\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact microphysical invariance}
+For any isotropic quadratic Hamiltonian, the per-component variance is
+$\sigma^2=k_BT/(M\omega^2)$ classically and
+$\sigma^2=(\hbar/(2M\omega))\coth(\beta\hbar\omega/2)$ quantum mechanically. The Gaussian moment
+ratio $\sqrt{3\pi/8}$ is independent of $\sigma$ (sympy derivative zero; $\sigma$ cancels
+identically in the quantum expression). Five parameter sets spanning zero-point ($\coth\to1$) to
+classical ($\coth=100$) give $\kappa=0.500000000000000$ to machine precision. Stiffness,
+temperature, number of modes and statistics all cancel: no microphysical detail enters the
+number.
+
+\subsection{Temperature convention}
+Write $a_T=\alpha\,cH_\Lambda/(2\pi)$. Then
+\begin{equation}
+  \kappa(\alpha)=\alpha\,\kT\,\sqrt{\frac{3\pi}{8}}=\frac{\alpha}{2},
+  \qquad \left.\frac{\dd\kappa}{\dd\alpha}\right|_1=\frac12,
+  \qquad \kappa(\alpha)=\frac12\iff\alpha=1.
+\end{equation}
+Lean \Lean{kappa\_alpha} and \Lean{kappa\_alpha\_half\_iff}. $\alpha=1$ is the standard
+Gibbons--Hawking value \cite{GH} (Euclidean time period $2\pi$); $\alpha=2\pi$ is the Unruh-$2\pi$
+reading and gives $\kappa=\pi$. The record's empirical combination
+$\kappa_{\rm meas}=0.530146\pm0.037425$ gives $\alpha=1.060292\pm0.074850$;
+$z_\alpha=+0.806$ ($z_\kappa=-0.805$ for $\kappa=1/2$). The data do not decide between $1/2$ and
+the fixed-mean rival $0.531923$ today, but a $\sim3\%$ determination of $a_0$
+($\sigma_\kappa\lesssim0.017$) separates them at $2\sigma$.
+
+\subsection{Dimension and anisotropy}
+The dimension table in Section~\ref{sec:uniqueness} shows only $d=3$ exact. Since acceleration is
+orthogonal to the observer's four-velocity in four spacetime dimensions, $d=3$ is not a dial; the
+continuous derivative $\partial\kappa/\partial d|_3=-0.0132403$ merely quantifies how a
+hypothetical non-integer dimension would move the answer.
+
+For an anisotropic Gaussian with diagonal variances $\sigma_i^2$, the mean magnitude is
+\begin{equation}
+  \langle r\rangle=\frac{2}{(2\pi)^{3/2}\sqrt{\sigma_1^2\sigma_2^2\sigma_3^2}}
+  \int_{S^2}\dd\Omega\;s(\Omega)^4,\qquad
+  s(\Omega)^{-2}=\sum_{i=1}^3\frac{n_i^2}{\sigma_i^2},
+  \label{eq:aniso}
+\end{equation}
+and $\langle r^2\rangle^{1/2}=(\sum_i\sigma_i^2)^{1/2}$. Exact angular quadrature gives
+$\kappa(0)=0.500000000000$; for $(1+\varepsilon,1-\varepsilon,1)$ the symmetric parameterization
+has first derivative zero at $\varepsilon=0$ and leading shift
+$\kappa=\tfrac12+0.3167\varepsilon^2$; for the trace-fixed parameterization
+$(1+\varepsilon,1-\varepsilon/2,1-\varepsilon/2)$ the coefficient is $0.2365$. At the CMB
+anisotropy level $\varepsilon\le10^{-5}$ the shift is $\le3.2\times10^{-11}$. De~Sitter isotropy
+($SO(3)$) sets $\varepsilon=0$; small anisotropy is harmless quadratically.
+
+\subsection{Coherent mean field and the equivalence-principle limit}
+Let the field be a noncentral 3D Gaussian with mean $\boldsymbol\mu=\mu\hat z$ along the external
+direction. Then $\langle|A|^2\rangle=3\sigma^2+\mu^2$ and $\langle r\rangle$ is the noncentral
+$\chi_3$ mean. The total-rms $\kappa(\mu)=\kT\sqrt{3\sigma^2+\mu^2}/\langle r\rangle$ is even in
+$\mu$, with derivative zero at $\mu=0$; its shifts are $-4.36$ ppm at $\mu=0.2\sigma$, $-154.6$ ppm
+at $0.5\sigma$, $-1807$ ppm at $1.0\sigma$ ($0.36\%$) and $-5898$ ppm at $1.5\sigma$. A coherent
+mean field---an external field, the EFE, a host---therefore does not destabilize $\kappa$ at the
+sub-percent level. The central-rms reading (using $\sqrt3\sigma$ as $a_0$) drifts much more
+($0.431$ at $\mu=\sigma$) and is explicitly \emph{not} the dictionary: the vacuum energy sees the
+total second moment.
+
+\subsection{Non-Gaussianity: the exact boundary}
+For generalized Gaussians $\kappa(3,p)$ has derivative $-0.0151862$ at $p=2$; $p=2.1$ and $1.9$
+give $0.4985583$ and $0.5016039$ (exact, versus the linear estimate $\mp0.001519$), and $p=4$,
+$1$ give $0.4854918$, $0.5319230$. For a quartic anharmonic perturbation
+$p(r)\propto r^2e^{-r^2/2}(1-\varepsilon r^4)$ one finds exactly
+\begin{equation}
+  \frac{\dd m_1}{\dd\varepsilon}=-\frac{18\sqrt2}{\sqrt\pi},\qquad
+  \frac{\dd m_2}{\dd\varepsilon}=-60,\qquad
+  \left.\frac{\dd\kappa}{\dd\varepsilon}\right|_0=-\frac12 .
+  \label{eq:quartic}
+\end{equation}
+Thus the exact value $1/2$ is tied to exact quadratic energy: a quartic $J_x$ deformation moves
+$\kappa$ linearly at rate $-1/2$ per unit $\varepsilon$. In the frozen v3s action the small-$u$
+expansion of $J_x$ is quadratic in $u=|A|/a_0$ (K5 V9: at the rms $u\sim1$ the cubic/quadratic
+and quartic/quadratic ratios are $2/3$ and $1/2$, $O(1)$), so if the relevant canonical field is
+the v3s scalar itself rather than a free acceleration sector, the exact $1/2$ is not protected.
+TVP-1 states that the acceleration sector is free and quadratic; that is exactly the hypothesis
+K8 isolates. Sub-percent non-Gaussianity changes $\kappa$ at the $0.1$--$0.5\%$ level, not
+catastrophically, but exactness needs the quadratic free sector.
+
+\subsection{Finite-sample estimator and the single-draw exclusion}
+\label{sec:finiteN}
+For $N$ iid draws from the 3D Gaussian, the plug-in ratio $\hat M_2/\hat M_1$ has an $O(1/N)$
+bias. The delta method gives
+\begin{equation}
+  \mathbb E\!\left[\frac{\hat M_2}{\hat M_1}\right]-\frac{M_2}{M_1}
+  =\frac{b}{N}+O(N^{-2}),\qquad
+  b=\frac{\sqrt{6\pi}(3\pi-10)}{32}=-0.0780434\ldots ,
+\end{equation}
+a relative bias $-7.1903\%/N$. Monte Carlo at $N=100,1000,10000$ gives
+$-6.89\times10^{-4}$, $-5.05\times10^{-5}$, $+2.89\times10^{-5}$ against predictions
+$-7.80\times10^{-4}$, $-7.80\times10^{-5}$, $-7.80\times10^{-6}$ (within $4$ se; the
+$N=10000$ bias is below the Monte Carlo noise). The bias vanishes as $N\to\infty$; TVP is an
+ensemble/coarse-grained statement. A literal single classical draw per galaxy is excluded:
+the Gaussian coefficient of variation
+$\mathrm{CV}=\sqrt{3\pi/8-1}=0.422016$ predicts a deep-MOND RAR scatter
+$0.104975$\,dex, while the record's total scatter is $0.056047$\,dex (ratio $1.873$; a
+sample-averaged sensitivity gives $0.075831$\,dex, ratio $1.353$); the BTFR cross-check
+$0.052487$\,dex against $0.1031$\,dex has the same sense \cite{FOLLOWUP}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_robustness.pdf}
+\caption{Robustness of the TVP value. (a) Generalized Gaussian $p$: exact $1/2$ only at $p=2$,
+with small derivative $-0.0152$; (b) anisotropy $(1+\varepsilon,1-\varepsilon,1)$: even in
+$\varepsilon$, $\kappa\simeq\tfrac12+0.3167\varepsilon^2$; (c) coherent mean field/EFE:
+total-rms $\kappa$ stays within $0.36\%$ at $\mu=\sigma$; (d) finite-sample bias follows the
+delta-method $b/N$ line.}
+\label{fig:robustness}
+\end{figure}
+
+\subsection{Complex mechanisms audited}
+Three heavy-math candidates for forcing the missing factor were tested and closed (K6):
+\begin{enumerate}
+\item \emph{Log-branch monodromy on $S^4$.} The $y-\ln(1+y)$ branch gives
+$\Delta S_E=i(\pi\kappa^2/2)S_{\rm dS}$; requiring $\Delta S_E=2\pi i n$ would quantize
+$\kappa^2=4n/S_{\rm dS}$. At $\kappa=1/2$ this needs $n=S_{\rm dS}/16\approx2.07\times10^{121}$
+for the canonical $S_{\rm dS}=3.309\times10^{122}$; the $\kappa^2$ grid spacing is
+$4/S_{\rm dS}=1.21\times10^{-122}$, a dense set, not a topological selection.
+\item \emph{Euler-characteristic identity.} On the de~Sitter instanton $S^4$,
+$a_0^2V_4/G=\kappa^2S_{\rm dS}$ exactly ($V_4=8\pi^2/(3H^4)$, $S_{\rm dS}=\pi/(GH^2)$); at
+$\kappa=1/2$ the $a_0$ sector carries $S_{\rm dS}/4$, the Bekenstein--Hawking quarter. The
+Euler integral $\int E_4=64\pi^2=32\pi^2\chi$ ($\chi=2$) supplies $32\pi$ but not the $1/2$; the
+identity is an exact rewriting of $\kappa=1/2$, not an independent selection.
+\item \emph{Horizon/thermal menu.} The six conversions
+$\{1/2,1,2\pi,1/(2\pi),4\pi/3,8\pi/3\}$ times $\kT$ never give $\kappa^2=1/4$ with irrational
+$\pi$; only the surface-gravity entry $1/2$ hits, because it writes the target in. The six-entry
+menu is closed by $\pi$-parity.
+\end{enumerate}
+The two-channel/dust channel-count route remains closed by its no-go \cite{AUDIT}; K7 uses a
+different, independent leg (moments only; no second metric channel, no $c_p$ measurement).
+
+\section{Formal certificates and reproduction}
+\label{sec:certificates}
+
+\paragraph{Lean 4.}
+Six libraries are installed in \texttt{fable\_independent\_2026/lean\_2026} with
+\texttt{[[lean\_lib]]} entries (default targets unchanged). All build; axiom lines are exactly
+$\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$; \texttt{sorryAx} count is
+zero. Table~\ref{tab:lean} lists the theorem families.
+
+\begin{table}[t]
+\centering
+\caption{Lean certificate inventory (31 theorems). Build/axioms captures are in the lane.}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.23\textwidth}p{0.08\textwidth}p{0.63\textwidth}@{}}
+\toprule
+library & theorems & content\\
+\midrule
+\texttt{AnotherKappa} & 12 & thermal form not half; Maxwell landing; rational-count obstruction; Gaussian radial moments and rms/mean\\
+\texttt{AnotherKappaFollowup} & 2 & Laplace rival squared; $\kappa_{\rm ME}\ne1/2$\\
+\texttt{ThermalKappa} & 8 & KL/Gibbs inequality, max-entropy theorem at fixed mean energy, thermal kappa\\
+\texttt{ClosureKappa} & 3 & swapped, mode and component dictionaries $\ne1/2$\\
+\texttt{DictionaryKappa} & 3 & $\kappa_{\rm PT}\ne1/2$, dictionary landing, degree selection $(1,2)$\\
+\texttt{RobustKappa} & 3 & $\kappa=\alpha/2$, equality iff $\alpha=1$, $d=1$ value $1/\sqrt3\ne1/2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Python audits.}
+Table~\ref{tab:scripts} lists the six scripts. Each pre-registered its criteria in a separate
+commit before any number; each has a planted mutation that fails as declared.
+
+\begin{table}[t]
+\centering
+\caption{Audit scripts, check counts and declared mutation responses.}
+\label{tab:scripts}
+\begin{tabular}{lccc}
+\toprule
+script & normal & MUTATE & declared failure\\
+\midrule
+\texttt{kappa3\_checks.py} & 15/15 & 14/15 & C6b\\
+\texttt{kappa4\_pg\_uniformity.py} & 8/8 & 5/8 & W1 flips\\
+\texttt{kappa5\_thermal\_derivation.py} & 20/20 & 14/20 & V1b/V1c/V4a/V4b/V5a/V7b (d=2)\\
+\texttt{kappa6\_closure.py} & 11/11 & 9/11 & C1, C2 (d=2,p=4; rms-time)\\
+\texttt{kappa7\_dictionary.py} & 11/11 & 9/11 & D2, D3 (degrees (2,1); rms-thermal)\\
+\texttt{kappa8\_robustness.py} & 12/12 & 9/11 & R2, R6 ($\alpha=2$; $p=4$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproduction.} From the lane
+\texttt{deepseek\_push/another\_kappa\_attempt}: \texttt{python3 kappa5\_thermal\_derivation.py}
+(exit 0), \texttt{...kappa6\_closure.py}, \texttt{...kappa7\_dictionary.py},
+\texttt{...kappa8\_robustness.py}; in \texttt{fable\_independent\_2026/lean\_2026}:
+\texttt{lake build ThermalKappa ClosureKappa DictionaryKappa RobustKappa} and
+\texttt{lake env lean <file>.lean}. The full lane script \texttt{build.sh} runs all checks,
+both mutations, and all Lean builds.
+
+\section{Where the framework still fails, and what new physics would be needed}
+\label{sec:failures}
+
+This section answers the natural next question: if $\kappa=1/2$ is now derived in TVP, where is
+the rest of the framework still failing, and where could something be wrong? The honest answer
+has three layers: the limits of the $\kappa$ result itself, the 17-row gate card, and the wider
+v3s theory.
+
+\subsection{Limits of the $\kappa$ result}
+\begin{enumerate}
+\item \textbf{TVP-1 is not derived from the v3s action.} The frozen action
+$S=\frac{c^3}{16\pi G}\int\sqrt{-g}[R-2J(Y)+2K(Q)]-\frac{\gamma_L}{2}\int\sqrt{-g}(D_iP^i)^2$
+has no de~Sitter temperature and no $a_T$ coupling. Its background sees only
+$\Lambda_{\rm eff}$; the zero-mode theorem \cite{k01} proves no equation of the action relates
+$a_0$ to $\Lambda$, and the census \cite{CFG891} finds no half candidate outside the
+Einstein $8\pi$ normalisation. In v3s, $\kappa$ stays fitted.
+\item \textbf{The dictionary is a physical identification.} The distribution cannot choose which
+moment is $a_T$ and which is $a_0$ (both scale with $\sigma$). The response-degree rule selects
+$(1,2)$ from the degrees of the Unruh and vacuum relations; a reader who rejects the
+identification is left with $\kT=0.4607$, $4/(3\pi)=0.4244$, $1/\sqrt\pi=0.5642$ or another
+entry in the uniqueness tables. The K6 classification that (mean, rms) is the only pair landing
+on $1/2$ was established before the response-degree rule was written down; the rule is a
+reading of a known landing, not a blind prediction.
+\item \textbf{Exact $1/2$ needs exact quadratic free energy.} A quartic anharmonic deformation
+moves $\kappa$ at $\dd\kappa/\dd\varepsilon=-1/2$ (Eq.~\ref{eq:quartic}). At the rms of the
+frozen $J_x$ sector the cubic/quartic terms are $O(1)$ (K5 V9), so if the relevant acceleration
+field is the non-free v3s scalar, the Gaussian is leading order only. TVP-1 is precisely the
+statement that the acceleration sector is a free quadratic isotropic three-component field at
+$T_{\rm dS}$. Deriving TVP-1 from a covariant action or UV completion is the sharpest open
+theoretical problem left by this paper.
+\item \textbf{Ensemble/quantum reading is required.} The literal single-draw classical Gaussian
+predicts $0.104975$\,dex RAR scatter against $0.056047$\,dex observed; TVP survives only as an
+ensemble or quantum/coarse-grained vacuum statement. Whether that is the correct reading of the
+vacuum acceleration field is a physical question, not a mathematical one.
+\end{enumerate}
+
+\subsection{The 17-row gate card}
+The record's closure card is summarized in Figure~\ref{fig:gateboard} and
+Table~\ref{tab:gates}. Every row carries a final word---the record's own definition of closure
+is ``every row carries a final word'', not ``every row passes''. At 2026-12-16 the board is
+\textbf{11 PASS / 4 FAILS / 2 NOT DECIDED}. The reachable maximum is \textbf{14/17}; \textbf{17/17
+is unreachable inside the frozen row set}. No in-repository theory door to a gate word is open.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_gateboard.pdf}
+\caption{The 17-row gate card. PASS includes G13a PASSES-FRAGILE; FAILS are G0b (POSTULATED),
+G2, G10c, G11a; NOT DECIDED are G15 and G16.}
+\label{fig:gateboard}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The 17-row gate card (2026-12-16). Entries from FINAL\_CLOSURE \S50--\S51 and the closure
+plan; the ten frozen passes are G1, G3, G4, G5, G6, G7, G8, G9, G12, G14, plus G13a PASSES-FRAGILE.}
+\label{tab:gates}
+\footnotesize
+\begin{tabular}{p{0.10\textwidth}p{0.19\textwidth}p{0.61\textwidth}}
+\toprule
+gate & word & deciding fact / what changes it\\
+\midrule
+G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 & PASS & ten frozen passes (Cassini, PPN, $c_T$, slip, $L_*$ floor, no particle, health, $\alpha_1=\alpha_2=0$, DR4 MW curve, CMB likelihood)\\
+G13a & PASSES, FRAGILE & raw eRASS1 gas RAW13b APEC, $s=2.825$; Z $+1.256/+1.546$ ($f^*=0.034$) and $+0.910/+1.283$ ($0.0615$); ARF$\times1.1$ gives $+1.855/+2.001$, over by $0.001$; signed after numbers known (disclosed)\\
+G0b & FAILS, POSTULATED & boundary datum; symmetry fixes no amplitude; $\theta$ sector has no period; postulate $A=0.01692958116$ can / $0.01853029632$ alt ($2.720\%$); word moves only to a measured $A$\\
+G2 & FAILS / waits DR5 & frozen DR4 line cannot decide (z$_N$ 2.19--2.99, never 3); K-AQUAL band $1.1614$--$1.1814$/$1.1892$--$1.2242$, asymptote $1.177377080/1.212800198$ BAND-IN 19/20; K-ROUTEA misses by $0.007726/0.000682$; DR5 not before end-2030\\
+G10c & FAILS, NO-DATA & 10/12 strict HUDs (11 permissive); AGC 114905 distance flow-only; $N_{\rm strict,max}=11$ vs floor $12$; processed VLA 17A-210 absent, 295.2\,GB raw un-restored\\
+G11a & FAILS, NO-GO & universal A/F $0.780043< m_{\min}\,0.836789/0.787286$; max-flow 56/64 at $z=0.3$, 64/64 at $z=0$; min-cut 952.36/7000.34; owner's v2 table reading FAILS 1/4; LIP1 SPLIT, LSI1 NOT EVALUABLE\\
+G15 & NOT DECIDED & DR4 $z_A=+0.380/+0.598$ vs $3\sigma$; $\sigma_b$ needed $0.007967/0.011400$ below floor $0.020$; unreachable at filed $\hat\gamma$; waits DR5\\
+G16 & NOT DECIDED & G16-OPEN; every registered shape fires; VC-MISS; D16 in-record unblind (B1 NO) and not independent (B2 NO); R1 excluded; waits a blind independent pulsar sample\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The knife-edge and the kernel fork.}
+Two PASS-adjacent rows deserve emphasis because they are where a small error would change a word.
+G13a passes only because the gas normalisation uses the raw eRASS1 value; a $1.1\times$ ARF
+rescaling crosses the line by $0.001$ (the PASS is fragile). G2's model-side asymptote sits in
+the frozen band for K-AQUAL (19/20 seeds) but misses for K-ROUTEA by $0.0077/0.00068$; the kernel
+attribution QW8\_KERNEL\_ATTR decides whether G2 is model-side PASS or merely waits DR5. Neither
+point is a $\kappa$ issue; both are genuine places where the framework could be wrong.
+
+\subsection{The wider v3s theory: where new physics is actually needed}
+The 17-row card does not exhaust the failures of v3s; it is a selected gate list. The wider
+record documents:
+\begin{itemize}
+\item \textbf{Clusters:} the AeST cluster mass cannot supply the core excess (best-profile
+$\chi^2$ $27.7$--$39.6$ against a pass of $11.07$, law alone $27.3$--$41.8$); the cluster core
+mechanisms are robustly short; G13a's PASS is fragile as above.
+\item \textbf{Growth and the CMB:} linear growth fails as written; the Blanchet--Skordis cap
+$\mu_K\le14.8\,h\,{\rm Mpc}^{-1}$ is $27.8\times$ below the $\sim411\,h\,{\rm Mpc}^{-1}$ needed
+for $\sigma_8\approx0.95$; no analytic $K$ shape or screening route escapes the trilemma.
+The radiation era and CMB remain open.
+\item \textbf{Satellites, hosted dwarfs, the Milky Way:} satellite and Coma UDG masses are high
+by $\sim0.9$--$2$ dex; the Milky Way joint fit fails on the canonical footing with halo-free
+baryons (alt/native survive only at a four-way $2\sigma$ corner); the hosted-dwarf rule and the
+cold-sector abundance remain initial conditions/postulated.
+\item \textbf{The one remaining structural idea (B2):} a second environment-carried invariant at
+matched $u$. The 2D monotone LP admits $t_{\min}=0.1593$ can / $0.5238$ alt across eight families,
+but twelve two-sector covariant models give CLICK$=$False on all twelve; the collision is
+HUD-G10c against low-mass SPARC dwarfs at identical $|\Phi|/c^2$ (slopes $-0.422$ vs $-0.008$).
+Even a pass there would be a theory-side closure, not a gate-word move.
+\end{itemize}
+Thus the user's intuition is right in this precise sense: \emph{either} TVP-1 is the correct new
+physics (a free quadratic isotropic acceleration sector at the de~Sitter temperature) \emph{or}
+the exact $1/2$ is accidental at the $O(1)$ level and the vacuum sector is non-Gaussian. And for
+the gate card, the remaining failures are not places where another algebraic manipulation would
+turn a word: they are data waits (DR5, D16, D10c, D11a) and frozen-rule boundaries (G0b, G11a,
+G2's registration), plus one open structural idea (B2). New physics would be needed in the
+acceleration sector, in the cold sector/growth, or in an environment-dependent law; no such
+mechanism is currently derived.
+
+\subsection{What would falsify or sharpen the result}
+\begin{itemize}
+\item A $\sim3\%$ measurement of $a_0$ ($\sigma_\kappa\lesssim0.017$) separates $\kappa=1/2$
+from the fixed-mean rival $0.531923$ at $2\sigma$; today $|z|=0.805$.
+\item A nonzero detection of the temperature-convention parameter ($\alpha\ne1$), of anisotropy
+in the vacuum acceleration sector at $\varepsilon\gtrsim0.1$, or of non-Gaussianity at
+$\varepsilon_{\rm quartic}\gtrsim0.01$ would move $\kappa$ away from $1/2$ at the percent level.
+\item A literal single-draw classical field is already excluded by the RAR scatter
+($0.105$ vs $0.056$\,dex).
+\item The gate words move only on their frozen data: DR5 (G2/G15), D16 (G16), D10c (G10c),
+D11a/D13-B (G11a/G13a), or a measured $A$ (G0b). None of these is reachable by a calculation.
+\end{itemize}
+
+\section{Outlook}
+The number $1/2$ in $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$ is no longer a free fitted parameter in
+the thermal-vector completion: it is the unique integer-dimensional, degree-selected ratio of the
+first and second moments of a 3D Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied
+to Milgrom's $a_T$. The derivation is exact in the free quadratic isotropic sector and
+perturbatively robust in every direction the completion does not fix; its formal core is
+machine-checked (31 Lean theorems, six runnable audits with declared mutations). In the frozen
+v3s action it remains fitted, and the 17-row gate card is unchanged at 11 PASS / 4 FAILS / 2 NOT
+DECIDED with a reachable maximum of 14/17. The theory is not closed; the shortest honest
+statement of what remains is: derive TVP-1, or find the non-Gaussian/loop correction that shifts
+$\kappa$; and wait for the four named data.
+
+\appendix
+
+\section{Gaussian moment integrals and the $\kappa(d,p)$ formula}
+\label{app:table}
+For $f(\mathbf A)\propto e^{-\lambda|\mathbf A|^p}$ in $d$ dimensions,
+\begin{equation}
+  \langle|\mathbf A|^k\rangle
+  =\frac{\Gamma\!\left(\frac{d+k}{p}\right)}{\Gamma\!\left(\frac{d}{p}\right)}
+   \lambda^{-k/p},
+  \qquad
+  \frac{M_2}{M_1}
+  =\frac{\Gamma\!\left(\frac{d+2}{p}\right)^{1/2}\Gamma\!\left(\frac{d}{p}\right)^{1/2}}
+         {\Gamma\!\left(\frac{d+1}{p}\right)} .
+\end{equation}
+At $d=3,p=2$: $\Gamma(5/2)=\frac34\sqrt\pi$, $\Gamma(3/2)=\frac12\sqrt\pi$,
+$\Gamma(2)=1$, giving
+$M_1=\sqrt{8/\pi}\sigma$ and $M_2=\sqrt3\,\sigma$ for $\lambda=1/(2\sigma^2)$ (per-component
+variance $\sigma^2$). The radial integrals are
+$\int_0^\infty r^3e^{-r^2/2}\dd r=2$ and
+$\int_0^\infty r^4e^{-r^2/2}\dd r=3\sqrt{2\pi}/2$.
+
+\begin{table}[h]
+\centering
+\caption{The full $6\times6$ classification grid $\kappa(d,p)$ (rows $d=1..6$, columns $p=1..6$).
+Only $(3,2)$ is exactly $1/2$; see the symbolic check in \texttt{kappa6\_closure.py}.}
+\label{tab:grid}
+\small
+\begin{tabular}{c|cccccc}
+\toprule
+$d\backslash p$ & 1 & 2 & 3 & 4 & 5 & 6\\ \midrule
+1 & 0.651470 & 0.577350 & 0.550393 & 0.537286 & 0.529379 & 0.524307\\
+2 & 0.560307 & 0.519798 & 0.506921 & 0.500476 & 0.496728 & 0.494217\\
+3 & 0.531923 & \textbf{0.500000} & 0.494510 & 0.490070 & 0.487297 & 0.485307\\
+4 & 0.515856 & 0.490070 & 0.486543 & 0.484000 & 0.482408 & 0.481258\\
+5 & 0.505963 & 0.484123 & 0.481841 & 0.480095 & 0.478946 & 0.478096\\
+6 & 0.499242 & 0.480169 & 0.478466 & 0.477121 & 0.476202 & 0.475512\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dictionary algebra and irreducibility}
+For the 3D Gaussian, write $\mathbf A=\sigma\mathbf Z$, $\mathbf Z\sim N(0,I_3)$. Then
+$M_n=\sigma\,\mu_n$ with $\mu_n=\langle|\mathbf Z|^n\rangle^{1/n}$ independent of $\sigma$.
+Hence for any two degree-1 statistics $S_i=\sigma s_i$, $S_j=\sigma s_j$,
+$S_i/S_j=s_i/s_j$ is independent of $\sigma$; the assignment of $a_T$ and $a_0$ to $(S_i,S_j)$
+cannot be read from the distribution. The response-degree rule fixes $n=1$ for the thermal
+scale (Unruh $T\propto|\mathbf A|$) and $n=2$ for $a_0$ (the vacuum relation
+$\rho c^2=a_0^2/(\kappa^2G)$). The four degree pairs give
+$\kappa_{11}=\kT$, $\kappa_{12}=1/2$, $\kappa_{21}=4/(3\pi)$ and $\kappa_{22}=\kT$;
+only $(1,2)$ hits $1/2$.
+
+\section{Robustness formulas}
+\paragraph{Anisotropy.} For diagonal $\Sigma=\mathrm{diag}(\sigma_1^2,\sigma_2^2,\sigma_3^2)$,
+the radial integral gives
+\begin{equation}
+\langle r\rangle=\frac{2}{(2\pi)^{3/2}\sqrt{\det\Sigma}}\int_{S^2}\frac{\dd\Omega}
+{\left(\sum_i n_i^2/\sigma_i^2\right)^2},\qquad
+\langle r^2\rangle^{1/2}=\left(\sum_i\sigma_i^2\right)^{1/2}.
+\end{equation}
+The integral is evaluated by exact angular quadrature in K8; for
+$(\sigma_1,\sigma_2,\sigma_3)=(1+\varepsilon,1-\varepsilon,1)$,
+$\kappa=\tfrac12+0.3167\varepsilon^2+O(\varepsilon^4)$; for the trace-fixed parametrization,
+$\tfrac12+0.2365\varepsilon^2+\ldots$.
+
+\paragraph{Noncentral $\chi_3$.} With mean $\mu\hat z$, $|A|^2\sim\mathrm{ncx2}(3,\mu^2)$, so
+$\langle r\rangle=\int_0^\infty\sqrt x\,f_{\rm ncx2}(x;3,\mu^2)\dd x$ and
+$\langle r^2\rangle=3+\mu^2$. The shifts of the total-rms $\kappa(\mu)$ are in
+Table~\ref{tab:robust}; the first derivative vanishes because $\kappa(\mu)=\kappa(-\mu)$.
+
+\paragraph{Quartic anharmonicity.} For the perturbation $p(r)\propto r^2e^{-r^2/2}(1-\varepsilon r^4)$,
+\begin{equation}
+\delta\langle f\rangle=-\varepsilon\left(\frac{\int_0^\infty f(r)r^6e^{-r^2/2}\dd r}{Z}
+-\langle f\rangle\langle r^4\rangle\right),
+\end{equation}
+giving $\dd m_1/\dd\varepsilon=-18\sqrt{2/\pi}$, $\dd m_2/\dd\varepsilon=-60$ and
+$\dd\kappa/\dd\varepsilon=-1/2$ at $\varepsilon=0$.
+
+\paragraph{Finite-N bias.} With $M_1=\frac1N\sum r_i$, $M_2=\frac1N\sum r_i^2$,
+$g(M_1,M_2)=M_2^{1/2}/M_1$, the delta method gives
+$\mathbb E[g]=\tfrac12[g_{11}\mathrm{Var}(r)+2g_{12}\mathrm{Cov}(r,r^2)+g_{22}\mathrm{Var}(r^2)]/N+O(N^{-2})$.
+For the 3D Gaussian $\mathrm{Var}(r)=3-8/\pi$, $\mathrm{Cov}(r,r^2)=\sqrt{8/\pi}$,
+$\mathrm{Var}(r^2)=6$, yielding $b=-0.0780434$.
+
+\section{Lean theorem inventory and reproduction}
+\begin{itemize}
+\item \texttt{AnotherKappa.lean}: \Lean{thermal\_form\_not\_half}, \Lean{maxwell\_landing},
+\Lean{target\_N\_sq}, \Lean{target\_N\_alt}, \Lean{target\_N\_relation}, \Lean{no\_rational\_count},
+\Lean{gauss\_radial\_moment\_one}, \Lean{gauss\_radial\_moment\_two}, \Lean{gauss\_mean\_abs},
+\Lean{gauss\_mean\_sq}, \Lean{gauss\_rms\_over\_mean}, \Lean{maxwell\_landing\_from\_moments}.
+\item \texttt{AnotherKappaFollowup.lean}: \Lean{laplace\_rival\_sq}, \Lean{laplace\_rival\_not\_half}.
+\item \texttt{ThermalKappa.lean}: \Lean{kl\_term\_ge}, \Lean{kl\_term\_strict}, \Lean{kl\_nonneg},
+\Lean{kl\_eq\_zero\_iff}, \Lean{maxent\_finset}, \Lean{maxent\_finset\_eq}, \Lean{thermal\_kappa},
+\Lean{kappa\_half}.
+\item \texttt{ClosureKappa.lean}: \Lean{kappa\_swapped\_ne\_half}, \Lean{kappa\_mode\_ne\_half},
+\Lean{kappa\_component\_ne\_half}.
+\item \texttt{DictionaryKappa.lean}: \Lean{kappa\_PT\_ne\_half}, \Lean{kappa\_dictionary\_landing},
+\Lean{degree\_selection\_only\_one\_two}.
+\item \texttt{RobustKappa.lean}: \Lean{kappa\_alpha}, \Lean{kappa\_alpha\_half\_iff},
+\Lean{kappa\_d\_1\_ne\_half}.
+\end{itemize}
+All library builds exit 0; all \texttt{\#print axioms} lines contain only
+\texttt{[propext, Classical.choice, Quot.sound]}; no \texttt{sorryAx}. The lane's
+\texttt{build.sh} reproduces all six scripts (normal and MUTATE) and all Lean builds.
+
+\section{Gate-card details and data waits}
+The four sealed acceptance specifications (from the record's closure plan) are:
+\begin{enumerate}
+\item \emph{S3 (G2, G15):} Gaia DR5 $\hat\gamma$ per footing, $\sigma_{\rm fit}$, $N_{\rm pairs}$,
+estimator version, $\sigma_{\rm sys}(b)$; $\sigma_b<0.0538$ can / $0.0639$ alt; $|z|\le2$ in the
+registered band; no (PASS, PASS) cell; DR5 not before end-2030.
+\item \emph{S4 (G16):} a blind, independent pulsar-acceleration sample (not among the 69 record
+rows, or a $K_z$ from Gaia DR4 not RKZ4's source); B1 blind = YES, B2 independent = YES;
+kill-only grade.
+\item \emph{S2 (G13a):} outer $\Delta\Sigma_t$ at 1.42--3\,Mpc around the eRASS1 G-OUT-M3 sample
+from a survey other than KiDS-1000; $|Z|\le2$ in both $h$ cells, both footings.
+\item \emph{S1 (G10c):} processed VLA 17A-210 plus the ten Gault cubes; $n_{\rm admissible}\ge12$
+including AGC 198596; AGC 114905 distance primary; 105-row median upper 95\% end $\ge-0.10$
+and AGC 114905's $+2\sigma$ end $\ge-0.10$.
+\end{enumerate}
+G0b's word moves only on a measured amplitude $A$; G11a's word is closed in its frozen class by
+$A/F=0.780043<m_{\min}=0.836789/0.787286$ and the v2 table reading (1/4 conjuncts); G13a's PASS
+is fragile at the $0.001$ level under a $1.1\times$ ARF rescaling.
+
+\begin{thebibliography}{9}
+\bibitem{Milgrom1999} M.~Milgrom, ``The modified dynamics as a vacuum effect'', Phys.\ Lett.\ A
+\textbf{253} (1999) 273, \texttt{astro-ph/9805346}.
+\bibitem{GH} G.~W. Gibbons and S.~W. Hawking, ``Cosmological event horizons, thermodynamics, and
+particle creation'', Phys.\ Rev.\ D \textbf{15} (1977) 2738.
+\bibitem{Unruh} W.~G. Unruh, ``Notes on black-hole evaporation'', Phys.\ Rev.\ D \textbf{14}
+(1976) 870.
+\bibitem{TVP1} C.~P. Zimmerman, ``The one-half in $a_0=\tfrac12 c\sqrt{G\rho_\Lambda}$: a
+derivation in a thermal-vector completion'', Zenodo note v1.0 (2026),
+DOI \texttt{10.5281/zenodo.25311998}.
+\bibitem{statusnote} C.~P. Zimmerman, status note, DOI \texttt{10.5281/zenodo.24827962}.
+\bibitem{note32pi} C.~P. Zimmerman, one-postulate note on the $32\pi$, DOI
+\texttt{10.5281/zenodo.24900125}.
+\bibitem{dsunruh} C.~P. Zimmerman, de~Sitter--Unruh note, DOI \texttt{10.5281/zenodo.21312654}.
+\bibitem{A0prefactor} Internal record, \texttt{deepseek\_push/AGENTS\_2026\_12\_16\_A0\_PREFACTOR}
+(note and 39/39 check script; charter hash \texttt{3a1eed472d}).
+\bibitem{FOLLOWUP} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt/FOLLOWUP.md}
+and \texttt{kappa4\_pg\_uniformity.py} (W1 SINGLE-DRAW-EXCLUDED; W2 ME-NOT-HALF).
+\bibitem{k01} Internal record, \texttt{kappa\_closure/README.md} and K1--K6 (zero-mode
+no-go: no equation of the action relates $a_0$ to $\Lambda$).
+\bibitem{CFG891} Internal record, \texttt{campaign\_fresh\_gravity/CFG891\_kappa\_D3\_c\_term\_census}
+($N_{\rm half}=N_{\rm live}=0$).
+\bibitem{p63} Internal record, \texttt{sonnet55\_push/puzzle\_32pi/p63\_a0\_field\_coupling}
+(and CFG493 window).
+\bibitem{AUDIT} Internal record, \texttt{opus\_48\_extended\_research/kappa\_audit\_2026}
+(\texttt{CAPSTONE\_kappa\_nogo.md}; two-channel dust no-go).
+\bibitem{K5K8} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
+\texttt{FROZEN\_CRITERIA\_THERMAL.md} (\texttt{011c36e20e}),
+\texttt{kappa5\_thermal\_derivation.py}, \texttt{ThermalKappa.lean};
+\texttt{FROZEN\_CRITERIA\_K6.md} (\texttt{1a57f16946}), \texttt{kappa6\_closure.py},
+\texttt{ClosureKappa.lean}; \texttt{FROZEN\_CRITERIA\_K7.md} (\texttt{f065899e90}),
+\texttt{kappa7\_dictionary.py}, \texttt{DictionaryKappa.lean}; \texttt{FROZEN\_CRITERIA\_K8.md}
+(\texttt{a59dc75878}), \texttt{kappa8\_robustness.py}, \texttt{RobustKappa.lean};
+\texttt{OWNER\_DECISION\_2026-12-16\_TVP\_COMPLETION.md}.
+\bibitem{FC} Internal record, \texttt{qwen\_4\_push/AGENTS\_2026\_12\_12/FINAL\_CLOSURE\_2026\_12\_12.md}
+\S50--\S51; \texttt{qwen\_4\_push/closure\_plan\_2026\_12\_14/STEPS.md};
+\texttt{check\_final\_closure.py}, \texttt{check\_landing\_paper.py}.
+\end{thebibliography}
+
+\end{document}
