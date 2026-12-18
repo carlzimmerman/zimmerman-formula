@@ -214,3 +214,16 @@ cubic_cov_diag_eq, gauss_radial_moment_one_scaled, gauss_radial_moment_two_scale
 gauss_mean_abs_scaled, gauss_mean_sq_scaled, gauss_rms_over_mean_scaled,
 scalar_gradient_landing_scaled). Totals 77 theorems / 12 libraries, clean axioms, sorryAx 0.
 Realization only; no gate word moves; frozen v3s unchanged.
+
+## K17 — full Lean certification of the K9 exact J_x moment integrals (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K17.md` (committed alone `4e0687015c`); `kappa17_full_jx_moments.py`
+normal **6/6 PASS** exit 0, MUTATE (`KAPPA17_MUTATE=1`, (1+y)^3 -> (1+y)^2) **1/6** exit 1
+(S5 survives; S1-S4/S6 fail naturally). New 13th library `FullJxMomentsKappa.lean` proves the
+K9 integrals in Lean: `full_jx_Z_eq` (Z=184/243), `full_jx_m1_raw_eq` (I1=290/243),
+`full_jx_m2_raw_eq` (I2=1712/729), `full_jx_m1_eq` (m1=145/92), `full_jx_m2_eq` (m2=214/69);
+`lake build` exit 0, axioms `[propext, Classical.choice, Quot.sound]`, `sorryAx` 0. Totals
+**82 captured theorems / 13 libraries**. Verdict `FULL-JX-MOMENTS-LEAN-CERTIFIED`; K9 kappa
+0.5147325 unchanged and never 1/2; TVP COMPLETION kappa=1/2 DERIVED given TVP-1, TVP-T and
+the TVP-3 reading; frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never
+pooled.

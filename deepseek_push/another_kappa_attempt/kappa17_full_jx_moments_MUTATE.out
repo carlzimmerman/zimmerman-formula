@@ -1,0 +1,28 @@
+==========================================================================================
+K17 -- exact K9 J_x moment integrals, Lean certificate audit
+      exponent = 2  [MUTATE: (1+y)^3 -> (1+y)^2]
+==========================================================================================
+I0 = 26/81, I1 = 106/243, I2 = 184/243
+m1 = 53/39, m2 = 92/39
+[FAIL] S1 Z = integral y^2 (1+y)^3 exp(-3y) = 184/243
+       measured: 26/81 ; target 184/243
+       reading : exact sympy; no floats in accepted path
+[FAIL] S2 raw I1 = integral y^3 (1+y)^3 exp(-3y) = 290/243
+       measured: 106/243 ; target 290/243
+       reading : exact sympy; no floats
+[FAIL] S3 raw I2 = integral y^4 (1+y)^3 exp(-3y) = 1712/729
+       measured: 184/243 ; target 1712/729
+       reading : exact sympy; no floats
+[FAIL] S4 normalized m1 = I1/Z = 145/92 and m2 = I2/Z = 214/69
+       measured: m1=53/39 (target 145/92); m2=92/39 (target 214/69)
+       reading : normalized moments; exact
+[PASS] S5 Lean library FullJxMomentsKappa has the five statements and clean axiom captures
+       measured: lean_theorems=True; capture_names=['full_jx_Z_eq', 'full_jx_m1_raw_eq', 'full_jx_m2_raw_eq', 'full_jx_m1_eq', 'full_jx_m2_eq']; clean_axioms=True
+       reading : capture-level audit of the mathematical certificate
+[FAIL] S6 kappa_Jx from the K9 moments equals 8 sqrt(2461)/(435 sqrt(pi)) and is > 1/2
+       measured: kappa=0.520630709787884; exact eq=False
+       reading : K9 value unchanged; never equals 1/2
+
+==========================================================================================
+K17 COMPLETE: 1/6 checks PASS.
+==========================================================================================

@@ -91,6 +91,12 @@ echo "K16 normal exit=$?"
 echo "== K16 MUTATE (anisotropic kernel; expected exit 1: W1/W2/W6 fail) =="
 KAPPA16_MUTATE=1 python3 kappa16_scalar_gradient.py > kappa16_scalar_gradient_MUTATE.out 2>&1
 echo "K16 mutate exit=$?"
+echo "== K17 full J_x moment integrals (normal, expected exit 0) =="
+python3 kappa17_full_jx_moments.py > kappa17_full_jx_moments.out 2>&1
+echo "K17 normal exit=$?"
+echo "== K17 MUTATE ((1+y)^3 -> (1+y)^2; expected exit 1: S1-S4/S6 fail) =="
+KAPPA17_MUTATE=1 python3 kappa17_full_jx_moments.py > kappa17_full_jx_moments_MUTATE.out 2>&1
+echo "K17 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -154,6 +160,11 @@ lake build ScalarGradientKappa
 echo "K16 build exit=$?"
 lake env lean ScalarGradientKappa.lean > "$HERE/ScalarGradientKappa_axioms.out" 2>&1
 echo "K16 axioms exit=$?"
+echo "== lake build FullJxMomentsKappa =="
+lake build FullJxMomentsKappa
+echo "K17 build exit=$?"
+lake env lean FullJxMomentsKappa.lean > "$HERE/FullJxMomentsKappa_axioms.out" 2>&1
+echo "K17 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -167,6 +178,7 @@ grep -c "sorryAx" "$HERE/TemperatureKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TVPCompletion_axioms.out" || true
 grep -c "sorryAx" "$HERE/LadderKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/ScalarGradientKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/FullJxMomentsKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -180,3 +192,4 @@ grep "depends on axioms" "$HERE/TemperatureKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TVPCompletion_axioms.out" || true
 grep "depends on axioms" "$HERE/LadderKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/ScalarGradientKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/FullJxMomentsKappa_axioms.out" || true
