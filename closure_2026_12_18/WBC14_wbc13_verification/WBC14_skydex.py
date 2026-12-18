@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write one Skydex finding per WBC14 NEW companion (findings/<id>.md + findings/assets/<id>/figure.jpg).
 
-Usage: SKYDEX_AUTHOR='Name (@handle)' python3 WBC14_skydex.py FIGURE_DIR SKYDEX_REPO_DIR [--only NAME ...]
+Usage: SKYDEX_AUTHOR='Name (@handle)' python3 WBC14_skydex.py FIGURE_DIR SKYDEX_REPO_DIR [--batch] [--only NAME ...]
 Run in the lane folder.  Reads WBC14_final.csv and WBC14_masses.csv; Zenodo DOI below.
 """
 import os
@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 DOI = "10.5281/zenodo.25392991"
+BATCH_ID = "gaia-dr4-304-uncatalogued-companions-resolved-binaries"
 AUTHOR = os.environ.get("SKYDEX_AUTHOR", "")  # discoverer line, e.g. "Name (@github-handle)"
 WHY = {"Bandit": "the brightest of the 304 new companions", "Smokey": "the widest Newtonian-bound new companion",
        "Crispy Chicken": "the most tightly bound new companion", "Fried Okra": "the nearest Newtonian-bound new companion"}
@@ -82,16 +83,136 @@ We selected Gaia DR4 all-source stars within 30,000 AU of each binary with match
 C has G = {r.G:.2f} and parallax {r.plx:.3f} mas ({d:.0f} pc). It lies {r.th_min:.2f} arcsec ({r.sep_AU:,.0f} AU projected) from the nearer host component, with v_rel = {r.v_rel:.3f} km/s against a Newtonian escape speed of {r.v_esc:.3f} km/s ({'bound only under the a0-line escape speed, ' + f'{r.v_esc_fw:.3f} km/s' if fw else 'bound in projection'}). Pan-STARRS DR2 detects it where the Gaia DR4 motion predicts.
 
 ## Discussion
-Boundness is projected and two-dimensional; a radial velocity of C and the host agreeing within about 1 km/s would confirm the triple in 3D. The name {r['name']} is informal (proposed by the discoverer, not an IAU or WDS designation). Full method, checks and the table of all 304 companions: Zenodo {DOI}.
+Boundness is projected and two-dimensional; a radial velocity of C and the host agreeing within about 1 km/s would confirm the triple in 3D. The name {r['name']} is informal (proposed by the discoverer, not an IAU or WDS designation). Full method, checks and the table of all 304 companions: Zenodo {DOI} and the batch page skydex.org/{BATCH_ID}.
 """
     return fid, "\n".join(y) + body
+
+
+def batch_page(N, repo):
+    """One batch finding for all 304: data-plot of v_rel/v_esc vs separation, catalog CSV, overview figure."""
+    fid = BATCH_ID
+    lead = N[N["name"] == "Bandit"].iloc[0]
+    code = repo / "findings" / "code" / fid
+    code.mkdir(parents=True, exist_ok=True)
+    cat = N[["name", "third_sid", "dr3_source_id", "tier", "sid_A", "sid_B", "ra", "dec", "G", "plx", "pmra", "pmdec", "th_min",
+             "sep_AU", "v_rel", "v_esc", "v_esc_fw", "v_ratio", "simbad_id"]].sort_values("ra").copy()
+    cat["tier"] = cat.tier.map({"clean_pending_simbad": "newtonian_bound", "framework_only": "a0_line_only"})
+    cat.to_csv(code / "catalog.csv", index=False, float_format="%.6g")
+    from PIL import Image
+    a = repo / "findings" / "assets" / fid
+    a.mkdir(parents=True, exist_ok=True)
+    im = Image.open("WBC14_overview.png").convert("RGB")
+    im.thumbnail((1400, 1400))
+    for qq in (85, 75, 65):
+        im.save(a / "overview.jpg", "JPEG", quality=qq, optimize=True)
+        if (a / "overview.jpg").stat().st_size <= 150_000:
+            break
+
+    def pts(d):
+        return "\n".join(f"      - [{x:.0f}, {y:.4f}]" for x, y in zip(d.sep_AU, d.v_ratio))
+    nb = N[(N.tier != "framework_only") & ~N["name"].isin(list(WHY))]
+    fw = N[(N.tier == "framework_only") & ~N["name"].isin(list(WHY))]
+    nm = N[N["name"].isin(list(WHY))]
+    ann = "\n".join(f"    - x: {r.sep_AU:.0f}\n      y: {r.v_ratio:.4f}\n      text: {q(r['name'])}\n      align: left\n      color: '#111827'" for _, r in nm.iterrows())
+    y = f"""---
+id: {fid}
+name: {q(f'{len(N)} Uncatalogued Gaia DR4 Wide-Binary Companions')}
+batch_count: {len(N)}
+short_description: "304 uncatalogued stars moving with Gaia DR4 binaries, turning them into triples"
+claim: {q(f'Gaia DR4 astrometry reveals {len(N)} co-moving third stars of Gaia DR4 resolved binaries that none of the checked double-star catalogues or publication searches lists; a proper-motion decoy test in the same fields gives a mean of 0.125 chance co-movers against 378 real ones.')}
+claim_type: new discovery
+kind: wide binary companions (batch)
+uat: [Wide binary stars, Trinary stars, Multiple stars, Astrometry]
+moving: false
+discoverer: {q(AUTHOR)}
+discovered_date: "2026-12-18"
+viewer: data-plot
+identifiers:
+  - "Informal names: Bandit (HD 108973), Smokey, Crispy Chicken (HD 156924), Fried Okra (own Skydex pages); the rest Zimmerman 2-301"
+summary_rows:
+  - label: new companions
+    value: "{len(N)} (271 Newtonian-bound, 33 bound only on the a0 line)"
+  - label: candidates checked
+    value: "354 (18 in WDS, 1 on Skydex, 3 not recovered, 28 failed Pan-STARRS)"
+  - label: decoy control (8 shifted motions, 344 fields)
+    value: "378 real vs 0.125 per decoy"
+  - label: magnitude range
+    value: "G 6.5 - 20.9 (median 16.2)"
+  - label: projected separation
+    value: "428 - 29,052 AU (median 2,417)"
+viewer_data:
+  export_pill: "304 new co-moving companions · decoys 0.125 vs 378 real"
+  plot:
+    mode: scatter
+    x_label: Projected separation (AU)
+    y_label: v_rel / v_esc (Newtonian)
+    x_log: true
+    y_ref: 1.0
+    legend_pos: top-left
+    annotations:
+{ann}
+    series:
+    - label: Newtonian-bound ({len(nb) + int((nm.tier != 'framework_only').sum())})
+      color: '#2563eb'
+      style: points
+      points:
+{pts(nb)}
+    - label: bound only on the a0 line ({len(fw)})
+      color: '#ea580c'
+      style: points
+      points:
+{pts(fw)}
+    - label: named (Bandit, Smokey, Crispy Chicken, Fried Okra)
+      color: '#111827'
+      style: points
+      points:
+{pts(nm)}
+reproduce:
+  command: {q('see Zenodo ' + DOI + ' (WBC14 archive: scripts, tables, decoy control, a figure per companion)')}
+  files:
+    - path: findings/code/{fid}/catalog.csv
+      label: All {len(N)} new companions with names, Gaia DR4/DR3 ids, host ids, positions, astrometry, separations and velocities
+    - path: findings/assets/{fid}/overview.jpg
+      label: v_rel/v_esc vs separation for all 354 candidates (new vs removed) and sky positions of the 304
+  data_inputs: {q('Gaia DR4 all_source_astrometry cones around 191,477 nss_resolved_pair binaries (ESA Gaia TAP); full method, checks and tables in Zenodo ' + DOI)}
+credit:
+  observed_by: "ESA Gaia; Pan-STARRS1"
+  measured_by: "Gaia DR4 astrometry"
+  found_by: "Carl Zimmerman"
+data:
+  survey: "Gaia"
+  release: "DR4"
+  usage_rules: "Public ESA Gaia archive data; Pan-STARRS DR2 public"
+known_check:
+  date: "2026-12-18"
+  sources: ["WDS (by host, separation and PA)", "SUPERWIDE", "El-Badry & Rix 2018", "El-Badry et al. 2021", "Tian et al. 2020", "NESSI", "Moschella et al. 2022", "Gonzalez-Payo et al. 2023", "Gaia DR4 NSS tables", "SIMBAD", "Zenodo", "OpenAlex", "Skydex"]
+  result: "354 candidates in; 18 listed in WDS as a component of the host, 1 in a Skydex table; no publication found for the 304 under their Gaia DR4 or DR3 ids."
+reported_to: {q('Zenodo ' + DOI + ' (2026-12-18); not yet to WDS')}
+---
+## Plain-language summary
+Many stars that look like pairs are really triples: a third star far out moves through space with the pair. We found 304 such third stars around Gaia DR4 double stars that no catalogue of double or multiple stars lists, from a naked-eye-bright HD star (Bandit) to faint red dwarfs.
+
+## Introduction
+Wide binaries and triples are used to test gravity at low accelerations, and unseen third stars bias those tests. We searched around 191,477 resolved binaries of Gaia DR4 (100-200 pc, 20-5,000 AU apart) for co-moving third stars.
+
+## Methods
+Gaia DR4 all-source stars within 30,000 AU of each binary with matching parallax (3 sigma), matching proper motion (5 sigma or the orbital allowance), clean astrometry and sky-plane relative velocity below escape speed; 354 were absent from SUPERWIDE, Tian+2020, El-Badry+2018/2021, NESSI, Moschella+2022, Gonzalez-Payo+2023 and the Gaia DR4 multiple-star tables. Each was then checked against WDS by host, separation and position angle, SIMBAD, Pan-STARRS DR2, and Zenodo/OpenAlex/Skydex by Gaia id, and re-screened in a fresh Gaia field with 8 decoy motions (10 and 20 km/s in +/-RA, +/-Dec).
+
+## Results
+304 pass every check: 271 are bound in projection by Newtonian escape speed and 33 only under the a0-line escape speed (a0 = 9.36e-11 m/s^2). The decoys give a mean of 0.125 chance co-movers per run against 378 real ones in the same 344 fields, so these are physical co-movers. Four have nicknames and their own pages: Bandit (brightest), Smokey (widest), Crispy Chicken (most tightly bound), Fried Okra (nearest); the rest are Zimmerman 2-301 in order of right ascension.
+
+## Discussion
+Boundness is projected and two-dimensional; radial velocities agreeing within about 1 km/s would confirm each triple in 3D. The 33 bound only on the a0 line depend on the gravity law and on the unknown line-of-sight separation and are listed as co-movers first. The decoy test shows co-motion; it does not decide which law binds them. Full note, scripts and a figure per companion: Zenodo {DOI}.
+"""
+    (repo / "findings" / f"{fid}.md").write_text(y)
+    return fid
 
 
 def main():
     if not AUTHOR:
         sys.exit("set SKYDEX_AUTHOR")
     figdir, repo = Path(sys.argv[1]), Path(sys.argv[2])
-    only = sys.argv[sys.argv.index("--only") + 1:] if "--only" in sys.argv else None
+    only = [x for x in sys.argv[sys.argv.index("--only") + 1:] if not x.startswith("--")] if "--only" in sys.argv else None
     F = pd.read_csv("WBC14_final.csv")
     N = F[F.NEW == True].copy()  # noqa: E712
     Z = np.load(Path.home() / ".hermes/cache/scratch/wbc2/stage_A_wbc13.npz")
@@ -107,6 +228,8 @@ def main():
         a = repo / "findings" / "assets" / fid; a.mkdir(parents=True, exist_ok=True)
         shutil.copy(figdir / f"{fid}.jpg", a / "figure.jpg")
         n += 1
+    if "--batch" in sys.argv:
+        print("batch:", batch_page(N, repo))
     print(f"wrote {n} findings")
 
 
