@@ -21,7 +21,7 @@
 a thermal-vector derivation, uniqueness, robustness,\\
 and the failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech\\ \small ORCID 0009-0008-3508-7982}
-\date{17 December 2026 \quad (flagship version 1.9)}
+\date{18 December 2026 \quad (flagship version 1.9)}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -57,8 +57,10 @@ $-\mu^4/180$ relative, $-0.36\%$ at $\mu=\sigma$), and non-Gaussianity
 ($\dd\kappa/\dd p|_2=-0.015186$; a quartic anharmonic deformation gives
 $\dd\kappa/\dd\varepsilon|_0=-1/2$ exactly, so exact $1/2$ requires exactly quadratic free energy).
 The exact nonlinear $J_x$ one-point law on its normalizable branch gives
-$\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$, not $1/2$ (equality forces $\pi$
-rational); the free quadratic TVP-1 sector is load-bearing (Section~\ref{sec:nonGauss}).
+$\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$ when the temperature is matched to the
+free law ($c=3$), and $0.510630$ when the nonlinear law's own rms is matched ($c_*=6.6086$); either
+way not $1/2$ (equality forces $\pi$ rational), so the free quadratic TVP-1 sector is load-bearing
+(Section~\ref{sec:nonGauss}).
 The temperature family has the exact large-$c$ law $\kappa(c)=\tfrac12+a_1/\sqrt c+\cdots$
 with $a_1=\sqrt2(16-5\pi)/(8\sqrt\pi)=0.02912645$ (K12), and restoring $1/2$ from the full
 $J_x$ tail costs a tuned positive counterterm of $18.1\%$ of the cubic or $4.87\%$ of the
@@ -68,7 +70,12 @@ rivals are certified in Lean~4, and a scalar-gradient realization of the TVP-1 o
 identified (77 captured theorems in twelve libraries, no \texttt{sorry}, standard
 axioms only; the continuous maximum-entropy step is argued analytically, with the discrete Gibbs
 inequality certified); fourteen Python audit scripts pass with planted mutations that fail as
-declared. The full
+declared (checked again with every hard-coded failure removed). The TVP field is coherent over
+the whole de~Sitter horizon (correlation length $11$--$51$\,Gpc, time $73$\,Gyr), so it predicts
+no galaxy-to-galaxy $a_0$ scatter (TSC1), and no classical coarse-graining can reach the ensemble
+value: a classical field would give a local $\kappa$ spread by about $0.2$\,dex (TCV1). Exact
+$1/2$ therefore needs TVP-3 in its quantum form, $a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$.
+The full
 derivation chain is packaged as one theorem with explicit hypotheses and audited as an acyclic
 DAG (K14).
 
@@ -162,7 +169,7 @@ $(q_T,q_v)\in\{1,2\}^2$, only $(1,2)$ gives $1/2$.
 \item \textbf{Robustness} (Section~\ref{sec:robustness}). The result is exact in any isotropic
 quadratic sector and stable at the ppm--sub-percent level to anisotropy, coherent mean fields
 and weak non-Gaussianity; the exact boundary at quadratic free energy is quantified.
-\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Seventy-one Lean~4 theorems in
+\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Seventy-seven Lean~4 theorems in
 twelve libraries, all standard axioms, no \texttt{sorry} (the algebraic landing identities,
 moment lemmas, finite-set Gibbs/max-entropy core, temperature-family bounds, and the integrated
 conditional TVP landing with explicit hypotheses, the full falsifier ladder, and the 3x3
@@ -312,6 +319,12 @@ algebraic law $S$, $g_N=g^2/(g+a_0)$, is $g^2=a_0g_N$, also quadratic in the fie
   a_0=M_2=\sqrt3\,\sigma.
 \end{equation}
 \end{itemize}
+The moments are \emph{quantum (Gibbs-state) expectation values},
+$a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$, not values of one classical realisation of the
+field. This is part of TVP-3, and it is forced: Section~\ref{sec:onepatch} shows that the field
+is coherent over the whole horizon, so no spatial or temporal average of a classical realisation
+reaches the ensemble value. That galaxies respond to the expectation value is a physical input
+of the same standing as TVP-1 and TVP-T.
 
 \subsection{TVP-T: the normalisation of the thermal scale (postulate)}
 \label{sec:tvpT}
@@ -453,8 +466,8 @@ anisotropy $(\sigma_1,\sigma_2,\sigma_3)$ & $\kappa(0)=\tfrac12$; symmetric firs
 coherent mean/EFE (noncentral $\chi_3$) & total-rms $\kappa$ even in $\mu$; $\mu^2$ cancels, leading $-\mu^4/180$ relative; shifts $-8.72/-309.2/-3615$ ppm at $\mu=0.2/0.5/1.0\sigma$ & external mean field does not destabilize $\kappa$; central-rms reading drifts more and is not the dictionary\\
 generalized Gaussian $p$ & $\dd\kappa/\dd p|_2=-0.0151862$; $p=2.1/1.9$ give $0.4985583/0.5016039$; $p=4$: $0.4854918$; $p=1$: $0.5319230$ & $1\%$ non-Gaussianity in $p$ shifts $\kappa$ by $\sim6\times10^{-4}$ relative ($\sim3\times10^{-4}$ absolute); exact $1/2$ needs $p=2$\\
 quartic anharmonicity $\varepsilon r^4$ & $\dd m_1/\dd\varepsilon=-18\sqrt{2/\pi}$, $\dd\langle r^2\rangle/\dd\varepsilon=-60$ ($\dd M_2/\dd\varepsilon=-10\sqrt3$), $\dd\kappa/\dd\varepsilon|_0=-\tfrac12$ exactly & exact $1/2$ requires exactly quadratic energy; TVP-1 supplies it\\
-exact nonlinear $J_x$ (K9) & $p(y)\propto y^2(1+y)^3e^{-3y}$; $\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$ & $+2.95\%$ above $1/2$; equality forces $\pi$ rational; free quadratic TVP-1 load-bearing\\
-finite-sample estimator & bias $b/N$, $b=-0.0780434$ (relative $-7.1903\%/N$); MC $N=100/1000/10000$ within $4$ se & bias $\to0$; ensemble/coarse-grained reading; single-draw W1 excluded\\
+exact nonlinear $J_x$ (K9) & $p(y)\propto y^2(1+y)^3e^{-3y}$; $\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$ & $+2.95\%$ above $1/2$ at $c=3$ ($0.510630$, $+2.13\%$, at rms-matching $c_*=6.6086$); equality forces $\pi$ rational; free quadratic TVP-1 load-bearing\\
+finite-sample estimator & bias $b/N$, $b=-0.0780434$ (relative $-7.1903\%/N$); MC $N=100/1000/10000$ within $4$ se & bias $\to0$; ensemble reading; single-draw W1 excluded; classical coarse-graining excluded (TCV1)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -641,7 +654,7 @@ a relative bias $-7.1903\%/N$. Monte Carlo at $N=100,1000,10000$ gives
 $-6.89\times10^{-4}$, $-5.05\times10^{-5}$, $+2.89\times10^{-5}$ against predictions
 $-7.80\times10^{-4}$, $-7.80\times10^{-5}$, $-7.80\times10^{-6}$ (within $4$ se; the
 $N=10000$ bias is below the Monte Carlo noise). The bias vanishes as $N\to\infty$; TVP is an
-ensemble/coarse-grained statement. A literal single classical draw per galaxy is excluded:
+ensemble statement (Section~\ref{sec:onepatch} excludes the classical coarse-grained alternative). A literal single classical draw per galaxy is excluded:
 the 3D Gaussian has $\mathrm{CV}=\sqrt{3\pi/8-1}=0.422016$ and log-magnitude scatter
 $\mathrm{sd}(\log_{10}r)=0.2099$\,dex; $g_{\rm obs}=\sqrt{a_0g_{\rm bar}}$ halves it, so a
 single draw predicts $0.104975$\,dex against the record's total $0.056047$\,dex (ratio
@@ -658,6 +671,38 @@ total-rms $\kappa$ stays within $0.36\%$ at $\mu=\sigma$; (d) finite-sample bias
 delta-method $b/N$ line.}
 \label{fig:robustness}
 \end{figure}
+
+\subsection{One-patch coherence: no $a_0$ scatter, and why the reading must be quantum}
+\label{sec:onepatch}
+The TVP field sits in the de~Sitter Gibbs state, so its only length is the thermal length
+$L_T=\hbar c/(k_BT_{\rm dS})=2\pi c/H_\Lambda=33.8$\,Gpc. For a massless field the thermal
+(vacuum-subtracted) correlator is $\xi(r)=\bigl[\tfrac\pi2\coth(\pi r)-\tfrac1{2r}\bigr]/(2\pi^2r)$ in
+units of $L_T$, with $\xi(0)=1/12$; its half-correlation length is $50.9$\,Gpc for the vector form
+and $11.5$/$22.8$\,Gpc (longitudinal/transverse) for the scalar-gradient form of K16, and its
+correlation time is $72.9$\,Gyr.
+
+\emph{TSC1 (no scatter).} Placing the 153 SPARC galaxies of the replication in
+\cite{SB2} at their distances, the TVP field gives a galaxy-to-galaxy scatter of $\log_{10}a_0$ of
+at most $1.8\times10^{-3}$\,dex (95th percentile, both forms) and a surface-brightness slope below
+$2\times10^{-4}$\,dex/dex. The $0.176$\,dex intrinsic scatter and the slope $+0.120\pm0.035$ found
+there would need a correlation length near $12$\,kpc, $2.8\times10^6$ times shorter. TVP cannot be
+their source, and the test does not separate TVP from frozen v3s: both have one $a_0$.
+
+\emph{TCV1 (no classical average).} If the field were classical, the local $a_0^2$ would be the
+mean of $|\mathbf A|^2$ over the region an observer can average. Over the whole horizon
+($c/H_\Lambda=5.37$\,Gpc) that region holds only $1.04$ (vector) or $1.19$ (scalar-gradient)
+independent cells, and time averaging adds none ($72.9$\,Gyr against an age of $13.8$\,Gyr). The local
+$\kappa$ would then be random, with $\mathrm{sd}(\log_{10}\kappa)=0.205$ / $0.187$\,dex; the
+probability of landing within $0.05$\,dex of $1/2$ is $0.22$--$0.23$. The flagship's earlier
+exclusion of a classical draw per galaxy therefore extends to every classical reading: exact
+$\kappa=1/2$ requires the quantum form of TVP-3. For context (not graded), $35\%$ (vector) and
+$1.3\%$ (scalar-gradient) of $\langle|\mathbf A|^2\rangle$ sit in modes with Bose occupation above
+one, so the thermal field is mostly quantum and the expectation-value reading is the natural one.
+Flat-space correlators are used out to the horizon, where curvature is $O(1)$; the conclusion
+($\approx1$ cell, $\approx0.2$\,dex) is four times the pre-registered $0.05$\,dex line. Both lanes
+\cite{TSCTCV} were chartered before any number; the TSC1/TCV1 algebra (thermal length, $\xi(0)$, the $|\mathbf
+A|^2$ covariance, $N_{\rm eff}$, the ball separation density) is certified in Lean (6 theorems,
+every false twin fails).
 
 \subsection{Complex mechanisms audited}
 Three heavy-math candidates for forcing the missing factor were tested and closed (K6):
@@ -836,8 +881,12 @@ $T_{\rm dS}$. Deriving TVP-1 and TVP-T from a covariant action or UV completion 
 open theoretical problem left by this paper.
 \item \textbf{Ensemble/quantum reading is required.} The literal single-draw classical Gaussian
 predicts $0.104975$\,dex RAR scatter against $0.056047$\,dex observed; TVP survives only as an
-ensemble or quantum/coarse-grained vacuum statement. Whether that is the correct reading of the
-vacuum acceleration field is a physical question, not a mathematical one.
+ensemble or quantum vacuum statement. A classical coarse-grained reading is also excluded
+(Section~\ref{sec:onepatch}, TCV1): the field is coherent over the whole horizon, so a classical
+TVP gives a local $\kappa$ spread by $0.19$--$0.21$\,dex and exact $1/2$ only by coincidence.
+Exact $1/2$ needs $a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$ and galaxies that respond to
+that expectation value. Whether that is the correct reading of the vacuum acceleration field is a
+physical question, not a mathematical one.
 \end{enumerate}
 
 \subsection{The 17-row gate card}
@@ -1111,6 +1160,12 @@ DOI \texttt{10.5281/zenodo.25311998}; v1.1 correction of the Unruh/GH normalisat
 (note and 39/39 check script; charter hash \texttt{3a1eed472d}).
 \bibitem{FOLLOWUP} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt/FOLLOWUP.md}
 and \texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py} (W1 SINGLE-DRAW-EXCLUDED; W2 ME-NOT-HALF).
+\bibitem{SB2} Internal record, \texttt{deepseek\_\allowbreak push/\allowbreak AGENTS\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 17\_\allowbreak KRXIV\_\allowbreak HARVEST/\allowbreak SB2\_\allowbreak SPARC\_\allowbreak replication\_\allowbreak 2612\_\allowbreak 25635.md}
+(reduced replication of arXiv:2612.25635 on SPARC).
+
+\bibitem{TSCTCV} Internal record, \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 17/\allowbreak TSC1\_\allowbreak tvp\_\allowbreak a0\_\allowbreak scatter} and
+\texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 17/\allowbreak TCV1\_\allowbreak tvp3\_\allowbreak one\_\allowbreak patch} (frozen criteria, scripts, outputs, Lean certificate).
+
 \bibitem{k01} Internal record, \texttt{kappa\_closure/README.md} and K1--K6 (zero-mode
 no-go: no equation of the action relates $a_0$ to $\Lambda$).
 \bibitem{CFG891} Internal record, \texttt{campaign\_fresh\_gravity/CFG891\_kappa\_D3\_c\_term\_census}

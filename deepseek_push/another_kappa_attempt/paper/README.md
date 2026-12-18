@@ -38,6 +38,12 @@ extended to 18 theorems closing c=4,5,6; acyclic derivation-DAG + capture audit 
 10 libraries, clean axioms, sorryAx 0) and wording audit. Paper 23 pp, 0 overfull; twelve
 Python audits.
 
+v1.9 (2026-12-18; published on Zenodo as the next version after v1.8): review fixes (hard-coded MUTATE failures removed
+from K9-K16 and every mutation re-detected on its own; K9 convention: 0.5147 at c=3, 0.510630 at rms-matching c*=6.6086;
+ScalarGradientKappa 9 theorems -> 77 theorems / 12 libraries) plus the one-patch lanes TSC1 (TVP predicts no a0 scatter;
+field coherent over 11-51 Gpc) and TCV1 (no classical coarse-graining reaches the ensemble value; TVP-3 stated in its quantum
+form a0^2 = Tr(rho_Gibbs |A|^2)); new Sec 5.7; TCV1 Lean certificate 6 theorems. 25 pp, 0 overfull.
+
 v1.5 (2026-12-17, K12/K13): adds exact integer-c temperature sequence c=1..6, large-c
 asymptotic law kappa(c)=1/2+sqrt2(16-5pi)/(8sqrtpi)/sqrt(c)+... with a1=0.02912645 matching K9,
 counterterm budget delta*_p=0.180722,0.036517,0.009756,0.002918 for p=3..6 (18.07%,4.87%,
