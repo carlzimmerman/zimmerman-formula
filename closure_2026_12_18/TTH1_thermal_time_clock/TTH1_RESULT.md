@@ -1,4 +1,4 @@
-# TTH1 result — the thermal-time clock gives alpha = 1, kappa = 1/2, with no tuned number
+# TTH1 result — the thermal-time clock gives alpha = 1, kappa = 1/2 (an equivalent reading of TVP-T; see correction)
 
 2026-12-18. Charter `FROZEN_CRITERIA.md` committed alone (local `c48d887e45`) before the script and Lean.
 `tth1_thermal_time.py`: normal **7/7 PASS** (exit 0). MUTATE (`KAPPA_TTH1_MUTATE=1`, rapidity used as the
@@ -65,3 +65,7 @@ Frozen v3s stays FITTED. No gate word moves.
   in de Sitter are not separately checked.
 - The thermal time hypothesis is a hypothesis about time in quantum gravity, not established physics.
 - TVP-1 and the quantum TVP-3 reading (TCV1) are unchanged inputs.
+
+## Correction (2026-12-18, version 1.1)
+
+See `CORRECTION_v1_1.md`. The identification a_T = c ds/dtau is TVP-T restated (identical for every T under the thermal time hypothesis); the temperature guards test only the modular normalisation, and the rapidity identification passes them too; the irrationality obstruction is moved into the clock's definition, not evaded. Above, read "no tuned number" and "cannot have been chosen" as withdrawn. The paper was republished as version 1.1 with a new title and a correction section.
