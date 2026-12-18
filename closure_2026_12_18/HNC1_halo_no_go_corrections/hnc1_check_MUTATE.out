@@ -1,0 +1,77 @@
+HNC1 halo no-go corrections, mode MUTATE. Footings canonical / alt, never pooled.
+TWIN: four errors are planted (M1 the alt supply read at two decimals, 59.50; M2 the Jeans ratio evaluated at
+Q = 1; M3 the witness key values swapped; M4 the old supply 1.727 M_b in place of CLA2's). Each must be caught.
+
+== C1. Supply at turnaround ==
+PASS  C1.1[canonical]  one supply and one set of turnaround radii across RRG1, HRE1, TDK1, ONE1 and PD1's share table: S = 59.486123673272104 M_b (mean of PD1's 33 mass nodes at z 0); 12 cells, x_ta identical in the three lanes
+PASS  C1.1[alt]  one supply and one set of turnaround radii across RRG1, HRE1, TDK1, ONE1 and PD1's share table: S = 59.50285020948403 M_b (mean of PD1's 33 mass nodes at z 0); 12 cells, x_ta identical in the three lanes
+X(60) = (sqrt(14401) - 1)/2 = 59.5020832971656 M_b
+PASS  C1.2[canonical]  NOGO1.lean's H6 as written (S <= 59.5) holds for the recorded supply: S - 59.5 = -0.01387632672790 M_b
+PASS  C1.3[canonical]  at x = 60 r_M the supply is short of the law's demand: S - X(60) = -0.0159596238935 M_b; exact test 3600 > S (S + 1) = 3598.085033
+      [canonical] funded radius sqrt(S (S + 1)) = 59.9840398218 r_M: the law is affordable out to there and no further
+FAIL  C1.2[alt]  NOGO1.lean's H6 as written (S <= 59.5) does NOT hold for the recorded supply: S - 59.5 = +0.00000000000000 M_b
+FAIL  C1.3[alt]  at x = 60 r_M the supply COVERS the law's demand (the rounded argument does not close this radius): S - X(60) = -0.0020832971656 M_b; exact test 3600 > S (S + 1) = 3599.750000
+      [alt] funded radius sqrt(S (S + 1)) = 59.9979166305 r_M: the law is affordable out to there and no further
+PASS  C1.4[canonical]  all 12 recorded cells meet x_ta >= 61 and S <= 60, and the exact test x_ta^2 > S (S + 1): x_ta 84.0817 to 232.2808 r_M; shortfall X(x_ta) - S from 24.0971 to 172.2952 M_b
+PASS  C1.5[canonical]  smallest shortfall at turnaround equals the audit's figure to 1e-12: 24.097057476739 M_b at log M_b 11.5, z 0.3
+PASS  C1.4[alt]  all 12 recorded cells meet x_ta >= 61 and S <= 60, and the exact test x_ta^2 > S (S + 1): x_ta 92.4415 to 255.3753 r_M; shortfall X(x_ta) - S from 32.4400 to 195.3729 M_b
+PASS  C1.5[alt]  smallest shortfall at turnaround equals the audit's figure to 1e-12: 32.439998904801 M_b at log M_b 11.5, z 0.3
+PASS  C1.6[canonical]  the supply re-integrated here (own solver, tolerance 1e-12) agrees with the stored value: 59.48611736 against 59.48612367 (difference -6.31e-06; PD1's node spread 1.21e-05)
+PASS  C1.7[canonical]  the canonical supply is below X(60) in every node and in the re-integrated value: largest node - X(60) = -0.015954; re-integrated - X(60) = -0.015966 M_b
+      [canonical] for information: PD1's share at z 0.3 is 58.5721 M_b; the record's cells use the z 0 share at both redshifts
+PASS  C1.6[alt]  the supply re-integrated here (own solver, tolerance 1e-12) agrees with the stored value: 59.50284428 against 59.50285021 (difference -5.93e-06; PD1's node spread 1.21e-05)
+PASS  C1.7[alt]  the alt excess over X(60) is resolved: every one of PD1's 33 nodes and the re-integrated value lie above X(60): smallest node - X(60) = +0.000761; re-integrated - X(60) = +0.000761 M_b
+      [alt] for information: PD1's share at z 0.3 is 58.5885 M_b; the record's cells use the z 0 share at both redshifts
+PASS  C1.8  the record's wording: Lean bounds 60 and 59.5; the check reads the supply at two decimals: 3/3 sentences found in closure_2026_11_24/NOGO1_counted_once_halo_no_go/NOGO1.lean
+PASS  C1.9  the record's check compares the supply as printed strings: 1/1 sentences found in closure_2026_11_24/NOGO1_counted_once_halo_no_go/nogo1_check.py
+PASS  C1.10  HNC1.lean carries the recorded supplies and the 12 distinct turnaround radii digit for digit: 14/14 literals
+
+== C2. The Jeans wavenumber of the K(Q) dust ==
+PASS  C2.1  own derivation from L = mu^2 (Q - 1)^2 / (2K): k_J^2 = K rho / c_s^2 = mu^2 Q (Q + 1)/2: rho = mu**2*(Q - 1)*(Q + 1)/(2*K); c_s^2 = (Q - 1)/Q; k_J^2 = Q*mu**2*(Q + 1)/2
+PASS  C2.2  k_J^2 / mu^2 - 1 = (Q - 1)(Q + 2)/2: equal to mu only at Q = 1 (zero density), above it at every positive density: excess (Q - 1)*(Q + 2)/2; real roots of equality [-2, 1]
+PASS  C2.3  the density does not cancel: with u = 2 K rho / mu^2, k_J^2 / mu^2 = (1 + u + sqrt(1 + u))/2: d(k_J^2 / mu^2)/du at u = 0 is 3/4, not 0
+FAIL  C2.4  at Q = 1.01 the ratio k_J / mu_K is 1.007497: computed 1.000000
+PASS  C2.5  at the record's galaxy-well offset Q - 1 ~ 1e-6 the correction is far below every quoted window gap: k_J / mu_K - 1 = 7.500e-07 = 3.26e-07 dex, against gaps of +0.78 / +0.89 and +6.50 / +6.60 dex
+PASS  C2.6  the deposited paper (v1.2) says exactly, at any density: 3/3 sentences found in closure_2026_11_28/deposit_nogo1_v1_2/NOGO1_counted_once_halo_no_go_2026.tex
+PASS  C2.7  the joint closure statement says exactly, at any density: 1/1 sentences found in closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md
+PASS  C2.8  FLH1's result file says exactly, whatever the density: 1/1 sentences found in closure_2026_11_28/FLH1_field_law_cold_part_not_gathering/RESULT.md
+PASS  C2.9  FLH1's own criteria, derivation and Lean give the identity and the limit only: 1/1 sentences found in closure_2026_11_28/FLH1_field_law_cold_part_not_gathering/FROZEN_CRITERIA.md
+PASS  C2.10  FLH1's derivation output: 1/1 sentences found in closure_2026_11_28/FLH1_field_law_cold_part_not_gathering/flh1_derive.out
+PASS  C2.11  FLH1.lean L1c: 2/2 sentences found in closure_2026_11_28/FLH1_field_law_cold_part_not_gathering/FLH1.lean
+PASS  C2.12  at Newtonian order the dust is an n = 1 polytrope, p = K N^2 / (2 mu^2), and there k_J^2 = K N / (dp/dN) = mu^2 at every N: the sentence is exact at that order only: p(N) = K*N**2/(2*mu**2); k_J^2 = mu**2
+PASS  C2.13  a later lane (HOLD1, 2026-12-06) already wrote the identity and 'to leading order in Q - 1' in passing: 1/1 sentences found in closure_2026_12_06/HOLD1_holding_mechanism_tie_a0_to_lambda/FROZEN_CRITERIA.md
+PASS  C2.14  HOLD1's ledger: 1/1 sentences found in closure_2026_12_06/HOLD1_holding_mechanism_tie_a0_to_lambda/LEDGER.md
+
+== C3. Route C5: what the proof uses beside H10 ==
+PASS  C3.1  NOGO1.lean: the C5 theorem takes the tested key's two numbers as premises beside the nonincreasing stiffness: 3/3 sentences found in closure_2026_11_24/NOGO1_counted_once_halo_no_go/NOGO1.lean
+PASS  C3.2  THEOREM.md: H10 as written carries no ordering; C5 states it and is limited to tested keys: 4/4 sentences found in closure_2026_11_24/NOGO1_counted_once_halo_no_go/THEOREM.md
+PASS  C3.3  JCL1.lean: the four-exits certificate takes 'C5 does not apply' to be 'not H10': 2/2 sentences found in closure_2026_11_28/JCL1_joint_closure_statement/JCL1.lean
+PASS  C3.4  the closure statement and the paper: C5 uses H10; four exits ... and H10: 2/2 sentences found in closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md
+PASS  C3.5  the deposited paper (v1.2), Combinations paragraph: 2/2 sentences found in closure_2026_11_28/deposit_nogo1_v1_2/NOGO1_counted_once_halo_no_go_2026.tex
+PASS  C3.6[canonical]  the tested (tidal) key has its early value above its largest galaxy value, inside the Lean bounds: early q >= 180071.4 at z 3400, galaxy q <= 2844.4
+PASS  C3.6[alt]  the tested (tidal) key has its early value above its largest galaxy value, inside the Lean bounds: early q >= 180084.1 at z 3400, galaxy q <= 3114.1
+FAIL  C3.7[canonical]  witness f(q) = 1e7 / (1 + 2e7 q) per Mpc on q >= 0: nonincreasing, stiff early at q = 0, soft in galaxies at q = 1: f(1) = 0.49999998 against >= 198 and >= 8.89e6; f(0) = 10000000 against <= 1.00; nonincreasing on 2200 exact points
+FAIL  C3.7[alt]  witness f(q) = 1e7 / (1 + 2e7 q) per Mpc on q >= 0: nonincreasing, stiff early at q = 0, soft in galaxies at q = 1: f(1) = 0.49999998 against >= 198 and >= 8.89e6; f(0) = 10000000 against <= 0.77; nonincreasing on 2200 exact points
+PASS  C3.8  W1's lines as the record states them: 1/1 sentences found in closure_2026_11_24/NOGO1_counted_once_halo_no_go/THEOREM.md
+
+== C4. The negative-charge door: the 100 kpc amount ==
+PASS  C4.1[canonical]  the old amount, (1 + 1.727) / (1 + X(100 kpc)), is what the record's 5-28 % quotes: log M_b 9.4 / 10.45 / 10.7 / 10.9: 0.052 / 0.171 / 0.226 / 0.281
+FAIL  C4.2[canonical]  with CLA2's supply the exterior at 100 kpc in the two KiDS mass cells is 0.76-1.00 of the law: 100 kpc: 0.226 to 0.281 (0 of 8 cells at or above the 0.794 line); 300 kpc: 0.077 to 0.097
+FAIL  C4.3[canonical]  own recomputation reproduces NDT1's stored ratios: max |difference| 7.7e-01 over 32 ratios; r_M from the row against sqrt(G M_b / a0): 1.3e-06
+      [canonical] the 8 KiDS cells at 100 kpc (log M_b 10.7 then 10.9; z 0 k 2, z 0 k 3, z 0.3 k 2, z 0.3 k 3): 0.226, 0.226, 0.226, 0.226, 0.281, 0.281, 0.281, 0.281
+      [canonical] same supply at log M_b 9.4, 100 kpc: 0.052 to 0.052; over all four masses of the 5-28 % quote: 0.052 to 0.281
+PASS  C4.1[alt]  the old amount, (1 + 1.727) / (1 + X(100 kpc)), is what the record's 5-28 % quotes: log M_b 9.4 / 10.45 / 10.7 / 10.9: 0.048 / 0.156 / 0.206 / 0.257
+FAIL  C4.2[alt]  with CLA2's supply the exterior at 100 kpc in the two KiDS mass cells is 0.69-1.00 of the law: 100 kpc: 0.206 to 0.257 (0 of 8 cells at or above the 0.794 line); 300 kpc: 0.071 to 0.088
+FAIL  C4.3[alt]  own recomputation reproduces NDT1's stored ratios: max |difference| 7.9e-01 over 32 ratios; r_M from the row against sqrt(G M_b / a0): 1.6e-06
+      [alt] the 8 KiDS cells at 100 kpc (log M_b 10.7 then 10.9; z 0 k 2, z 0 k 3, z 0.3 k 2, z 0.3 k 3): 0.206, 0.206, 0.206, 0.206, 0.257, 0.257, 0.257, 0.257
+      [alt] same supply at log M_b 9.4, 100 kpc: 0.048 to 0.048; over all four masses of the 5-28 % quote: 0.048 to 0.257
+PASS  C4.4  NDT1's own words on the amount under the graded supply S1: STANDS at 100 and 300 kpc, both footings: minimum against the 0.794 line: 0.759 / 0.693; the reference supply S3 lifts it at 100 kpc: 0.970 / 0.886
+PASS  C4.5  the closure statement quotes the old amount alone: 1/1 sentences found in closure_2026_11_28/JCL1_joint_closure_statement/JOINT_CLOSURE_STATEMENT.md
+PASS  C4.6  THEOREM.md quotes it, and names NDT1's not-static result in section 4: 2/2 sentences found in closure_2026_11_24/NOGO1_counted_once_halo_no_go/THEOREM.md
+PASS  C4.7  the deposited paper (v1.2) quotes it beside NDT1's not-static result: 1/1 sentences found in closure_2026_11_28/deposit_nogo1_v1_2/NOGO1_counted_once_halo_no_go_2026.tex
+PASS  C4.8  NDT1's result file, section 5: 3/3 sentences found in closure_2026_11_22/NDT1_negative_dust_tail/RESULT.md
+
+43 / 52 checks pass.
+TWIN failing checks: C1.2[alt], C1.3[alt], C2.4, C3.7[canonical], C3.7[alt], C4.2[canonical], C4.3[canonical], C4.2[alt], C4.3[alt]
+TWIN verdict: DETECTED (the four planted errors fail exactly the declared checks; every other check passes)
+kappa = 1/2 FITTED; not theory closed. Adopts nothing. Footings never pooled. No label or scorecard word moves.

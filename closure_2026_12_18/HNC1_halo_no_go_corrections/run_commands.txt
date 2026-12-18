@@ -1,0 +1,7 @@
+# HNC1 re-run commands (from this folder; repo root = ../..). CPU only, seconds, nice 19. No download, no network.
+nice -n 19 python3 -I -B hnc1_check.py            # 52 / 52 PASS expected -> hnc1_check.out, hnc1_check.json
+nice -n 19 python3 -I -B hnc1_check.py MUTATE     # four planted errors; 43 / 52, verdict DETECTED -> hnc1_check_MUTATE.out, hnc1_check_MUTATE.json
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_12_18/HNC1_halo_no_go_corrections/HNC1.lean         # exit 0, axioms propext / Classical.choice / Quot.sound (compile.txt)
+cd ../../fable_independent_2026/lean_2026 && nice -n 19 lake env lean ../../closure_2026_12_18/HNC1_halo_no_go_corrections/HNC1_MUTATE.lean  # must fail: 4 errors, exit 1 (compile_MUTATE.txt)
+# Python 3.13 with numpy 1.26.4, scipy 1.14.1, sympy 1.13.1; Lean 4 (leanprover/lean4:v4.34.0-rc2) with the pinned Mathlib of fable_independent_2026/lean_2026.
+# Run on 2026-12-18 (UTC). Reads lane outputs of closure_2026_11_06 to closure_2026_12_06 and fable52_push/ONE1_counted_once read-only.
