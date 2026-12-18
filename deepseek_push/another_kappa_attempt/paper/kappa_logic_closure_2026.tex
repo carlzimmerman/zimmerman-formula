@@ -22,7 +22,7 @@
 \title{\bfseries Conditional derivation of $\kappa=\tfrac12$ in the Thermal-Vector Completion:\\[2pt]
 logic closure, Lean certificates, and the exact boundary}
 \author{Zimmerman Formula Program --- internal review paper for Claude}
-\date{17 December 2026 \quad (companion to flagship v1.10; lanes K14, K17)}
+\date{18 December 2026 \quad (companion to flagship working copy v1.11; lanes K14, K17, K18)}
 
 \begin{document}
 \maketitle
@@ -45,9 +45,11 @@ fully Lean-closed in \Lea{TemperatureKappa} (18 theorems) plus \Lea{FullJxKappa}
 scaled chi-3 moment/landing identities of a scalar-gradient realization of the TVP-1 one-point law,
 a new 13th library \Lea{FullJxMomentsKappa} (5 theorems) proves the exact K9 measure-theoretic
 integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$ and normalised moments $145/92$, $214/69$,
+a new 14th library \Lea{TwoRoutesKappa} (5 theorems) proves that the TVP Gaussian route and the
+critical-sphere route are the same algebraic coefficient $(1/(2\pi))\sqrt{3\pi/8}=1/(2\sqrt{8\pi/3})$,
 and the declared derivation-DAG is acyclic and every evidence item it names resolves in the Lean
-captures (the audit checks the declared table, not Lean's dependency graph): 82 captured
-theorems in 13 libraries, all standard axioms,
+captures (the audit checks the declared table, not Lean's dependency graph): 87 captured
+theorems in 14 libraries, all standard axioms,
 no \texttt{sorryAx}. The audit
 distinguishes what Lean certifies from the named non-Lean physical inputs and records
 the non-Gaussian boundary (full $J_x$ gives $\kappa_{\rm Jx}=0.5147325$, not $1/2$).
@@ -57,7 +59,7 @@ moves; footings are never pooled.
 
 \section{Purpose and headline status}
 
-This note is the review companion to the flagship paper v1.10 and to lanes K14 and K17 in
+This note is the review companion to the flagship paper working copy v1.11 and to lanes K14, K17 and K18 in
 \Lea{deepseek_push/another_kappa_attempt}. It is deliberately narrower than the
 flagship: it states the derivation as a logical proposition with explicit hypotheses,
 lists the machine-checked certificates, and names the gaps that are not machine-checked.
@@ -165,14 +167,14 @@ Landing & derived & TVP-T, Friedmann, TVP-3\_reading, Gaussian\_moments & Lean \
 
 All captures are built in \Lea{fable_independent_2026/lean_2026} with Mathlib
 \texttt{v4.34.0-rc2}; each library has its own \texttt{[[lean\_lib]]} entry and
-\texttt{defaultTargets} is unchanged. Table~\ref{tab:lean} lists the thirteen libraries
-and the 82 captured theorems. Every axiom capture contains only
+\texttt{defaultTargets} is unchanged. Table~\ref{tab:lean} lists the fourteen libraries
+and the 87 captured theorems. Every axiom capture contains only
 \texttt{[propext, Classical.choice, Quot.sound]} and no \texttt{sorryAx}; the audit
 script verifies this mechanically (\Lea{kappa14_logic_audit.py}, check L3).
 
 \begin{table}[t]
 \centering
-\caption{Lean certificate inventory (82 captured theorems in 13 libraries).}
+\caption{Lean certificate inventory (87 captured theorems in 14 libraries).}
 \label{tab:lean}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -193,6 +195,7 @@ library & theorems & content\\
 \texttt{LadderKappa} & 9 & d=4, p=4, d=2 falsifier-ladder squares, inequalities and non-hits of $1/2$\\
 \texttt{ScalarGradientKappa} & 9 & covariance isotropy (3) plus scaled chi-3 moments, ratio and landing (6)\\
 \texttt{FullJxMomentsKappa} & 5 & exact K9 integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$; normalised moments $145/92$, $214/69$\\
+\texttt{TwoRoutesKappa} & 5 & TVP Gaussian route = critical-sphere route: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, $\sqrt{3\pi/8}=\pi/Z$, both $1/2$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -237,6 +240,18 @@ $m_1=145/92$, $m_2=214/69$; until K17 these integrals were evaluated analyticall
 $\int_0^\infty y^ne^{-3y}\,dy=n!/3^{n+1}$ and the four-term polynomial expansions.
 The Python lane reports normal 6/6 and MUTATE ($(1+y)^3\to(1+y)^2$) 1/6. This changes no number:
 $\kappa_{\rm Jx}=0.5147325121477365$ and its non-hit of $1/2$ are unchanged.
+
+\subsection{The two routes to $1/2$ are one coefficient}
+
+The TVP product and the critical-sphere product are algebraically identical:
+$(1/(2\pi))\sqrt{3\pi/8}=1/(2\sqrt{8\pi/3})$ and $\sqrt{3\pi/8}=\pi/Z$, so
+$\kappa_{\rm TVP}=\kappa_{\rm sph}=(4\pi/3)(3/(8\pi))=1/2$, while the coefficient-free
+GHY reading is still $\sqrt{8\pi/3}/(2\pi)=0.460659$. \Lea{TwoRoutesKappa} certifies
+\Lean{tvp\_moment\_to\_sphere}, \Lean{gaussian\_ratio\_eq\_pi\_over\_Z},
+\Lean{tvp\_kappa\_half}, \Lean{sphere\_kappa\_half} and \Lean{two\_routes\_kappa\_equal}.
+The Python lane reports normal 6/6 and MUTATE ($2\pi\to4\pi$) 2/6. The one remaining
+physical choice (TVP-T vs Unruh matching; equivalently the sphere $Z$ footing) is named, not
+hidden.
 
 \subsection{Full integer-$c$ closure}
 
@@ -311,7 +326,7 @@ from Mathlib's integral lemmas; the finite Gibbs/KL inequality and finite-set
 maximum-entropy theorem; the exact integer-$c$ sequence $c=1,\dots,6$ with
 $>1/2$ and non-hit of $1/2$; the full-$J_x$ non-hit; the leading asymptotic
 coefficient $a_1>0$; and all ten K11 rival non-hits; and the exact K9 measure-theoretic integrals and moments.
-Totals: 82 captured theorems, 13 libraries, clean axioms, no \texttt{sorryAx}.
+Totals: 87 captured theorems, 14 libraries, clean axioms, no \texttt{sorryAx}.
 
 \textbf{Named non-Lean inputs.}
 (i) The physical measure selecting TVP-1 and the de~Sitter Gibbs state is a postulate,
@@ -338,17 +353,18 @@ $1.473\%$ threshold for $J_x$ becomes about $1.06\%$ under the rms-matching conv
 \section{Reproduction and review checklist}
 
 All artifacts are in \Lea{deepseek_push/another_kappa_attempt} (lane) and
-\Lea{fable_independent_2026/lean_2026} (Lean). Directly verified for v1.10:
+\Lea{fable_independent_2026/lean_2026} (Lean). Directly verified for v1.11:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
 \item K14 audit: \Lea{python3 kappa14_logic_audit.py} -> normal 6/6 PASS exit 0;
 \Lea{KAPPA14_MUTATE=1} -> 3/6 (L2/L4/L5 fail as declared) exit 1.
 \item Lean: \Lea{lake build TVPCompletion}; \Lea{lake build TemperatureKappa}
 (c=1,2,4,5,6, 18 theorems); captures via \Lea{lake env lean <file>.lean};
-all thirteen libraries captured with allowed axioms and no \texttt{sorryAx}.
+all fourteen libraries captured with allowed axioms and no \texttt{sorryAx}.
 \item K12/K13/K16 numerical lanes: normal 7/7 exit 0; declared mutations exit 1
 (K16: W1/W2/W6 fail under anisotropic kernel); K17 lane: normal 6/6 exit 0,
-MUTATE 1/6 exit 1 (S1--S4, S6 fail; S5 survives).
-\item Flagship v1.10: \Lea{paper/kappa_half_flagship_2026.tex} compiles with
+MUTATE 1/6 exit 1 (S1--S4, S6 fail; S5 survives); K18 lane: normal 6/6 exit 0,
+MUTATE 2/6 exit 1 (S2, S5 survive).
+\item Flagship working copy v1.11: \Lea{paper/kappa_half_flagship_2026.tex} compiles with
 \Lea{tectonic -X compile} to 25 pp and 0 overfull boxes.
 \end{itemize}
 
@@ -364,7 +380,8 @@ verify the rational squares and that the non-hit proofs use only $\pi<16/5$; che
 \Lea{LadderKappa} theorems and the 11-row rival mapping in \Lea{kappa15_ladder_lean.py};
 check the nine \Lea{ScalarGradientKappa} covariance-isotropy and scaled chi-3 theorems and the K16 lattice/MC
 statements in \Lea{kappa16_scalar_gradient.py} (realization only); check the five
-\Lea{FullJxMomentsKappa} integral/moment theorems in \Lea{FullJxMomentsKappa.lean}.
+\Lea{FullJxMomentsKappa} integral/moment theorems in \Lea{FullJxMomentsKappa.lean}; check the five
+\Lea{TwoRoutesKappa} route-equivalence theorems in \Lea{TwoRoutesKappa.lean}.
 \item Run \Lea{kappa14_logic_audit.py}; inspect the DAG for hidden circularity
 or missing evidence; confirm the mutation failure is the declared one.
 \item Check that no v3s gate word or frozen v3s statement was edited, and that status
@@ -379,16 +396,17 @@ Lean theorem.
 \small
 K12 charter: \texttt{ba9cb2d98d}; K13 charter: \texttt{186c206844}; K14 charter:
 \texttt{0c4d3e56fa}; K15 charter: \texttt{a1463df954}; K16 charter: \texttt{7bf6da6e03};
-K17 charter: \texttt{4e0687015c};
+K17 charter: \texttt{4e0687015c}; K18 charter: \texttt{ff8af1def4};
 K12/K13 lane: \texttt{85a7baea33}; K14 lane: \texttt{8450f61e05}; K15 lane:
 \texttt{7ee4eeda90}; K16 lane: \texttt{3173649c8f}; K17 lane: \texttt{0b673fea15};
-flagship v1.10: \texttt{8fe2e5fdc0}.\\
+K18 lane: \texttt{b9a5ee4177}; flagship working copy v1.11: \texttt{(see commit)}.\\
 Files: \texttt{K14\_LOGIC.md}, \texttt{FROZEN\_CRITERIA\_K14.md},
 \Lea{kappa14_logic_audit.py}, \Lea{kappa15_ladder_lean.py}, \Lea{kappa16_scalar_gradient.py},
 \texttt{TVPCompletion.lean}, \texttt{TemperatureKappa.lean}, \texttt{LadderKappa.lean},
 \texttt{ScalarGradientKappa.lean}, \texttt{FullJxMomentsKappa.lean},
-\texttt{paper/kappa\_half\_flagship\_2026.tex} (v1.10),
-and the K9--K17 records in the same lane.
+\texttt{TwoRoutesKappa.lean},
+\texttt{paper/kappa\_half\_flagship\_2026.tex} (working copy v1.11),
+and the K9--K18 records in the same lane.
 \end{flushleft}
 
 \end{document}

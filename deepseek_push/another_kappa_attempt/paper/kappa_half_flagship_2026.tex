@@ -69,9 +69,9 @@ $J_x$ tail costs a tuned positive counterterm of $18.1\%$ of the cubic or $4.87\
 quartic Taylor coefficient (K13). The algebraic landing identities, exclusions and the new
 temperature-family bounds, the integrated conditional landing and all ten K11 falsifier-ladder
 rivals are certified in Lean~4, and a scalar-gradient realization of the TVP-1 one-point law is
-identified (82 captured theorems in thirteen libraries, no \texttt{sorry}, standard
+identified (87 captured theorems in fourteen libraries, no \texttt{sorry}, standard
 axioms only; the continuous maximum-entropy step is argued analytically, with the discrete Gibbs
-inequality certified); fourteen Python audit scripts pass with planted mutations that fail as
+inequality certified); sixteen Python audit scripts pass with planted mutations that fail as
 declared (checked again with every hard-coded failure removed). The TVP field is coherent over
 the whole de~Sitter horizon (correlation length $11$--$51$\,Gpc, time $73$\,Gyr), so it predicts
 no galaxy-to-galaxy $a_0$ scatter (TSC1), and no classical coarse-graining can reach the ensemble
@@ -172,10 +172,10 @@ $(q_T,q_v)\in\{1,2\}^2$, only $(1,2)$ gives $1/2$.
 quadratic sector and stable at the ppm--sub-percent level to anisotropy, coherent mean fields
 and weak non-Gaussianity; the exact boundary at quadratic free energy is quantified.
 \item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Seventy-seven Lean~4 theorems in
-thirteen libraries, all standard axioms, no \texttt{sorry} (the algebraic landing identities,
+fourteen libraries, all standard axioms, no \texttt{sorry} (the algebraic landing identities,
 moment lemmas, finite-set Gibbs/max-entropy core, temperature-family bounds, and the integrated
 conditional TVP landing with explicit hypotheses, the full falsifier ladder, and the 3x3
-covariance-isotropy step of a scalar-gradient realization of TVP-1); fourteen Python
+covariance-isotropy step of a scalar-gradient realization of TVP-1); sixteen Python
 audit scripts, each with a planted mutation that fails as declared.
 \item \textbf{The failure map} (Section~\ref{sec:failures}). Where the wider framework still
 fails, what the 17-row gate card says, and which open points would require new physics rather
@@ -584,7 +584,7 @@ a non-normalizable weight. Against the record's $\kappa_{\rm meas}=0.530146\pm0.
 $z(1/2)=+0.806$ and $z(\kappa_{\rm Jx})=+0.412$: both consistent, with the nonlinear value
 mildly closer to the central value; a $\sim1.5\%$ measurement of $a_0$ would separate them at
 $2\sigma$. Lean certifies the exact square identity, the non-hit and the conditional
-$>1/2$ arithmetic (3 theorems; total 82 captured theorems in thirteen libraries).
+$>1/2$ arithmetic (3 theorems; total 87 captured theorems in fourteen libraries).
 
 \paragraph{Normalisation convention for K9.}
 K9 fixes $c=3$ by matching the quadratic term to the free law with $\sigma=a_0/\sqrt3$.
@@ -744,7 +744,7 @@ as stated in Section~\ref{sec:tvp}.
 
 \begin{table}[t]
 \centering
-\caption{Lean certificate inventory (82 captured theorems). Build/axioms captures are in the lane.}
+\caption{Lean certificate inventory (87 captured theorems). Build/axioms captures are in the lane.}
 \label{tab:lean}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -765,6 +765,7 @@ library & theorems & content\\
 \texttt{LadderKappa} & 9 & d=4, p=4, d=2 K11 candidates: squares, inequalities and non-hits of $1/2$; all ten rivals now Lean-certified\\
 \texttt{ScalarGradientKappa} & 9 & covariance isotropy (3) plus scaled chi-3 moments, ratio and landing (6)\\
 \texttt{FullJxMomentsKappa} & 5 & exact K9 moment integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$; normalised moments $145/92$, $214/69$\\
+\texttt{TwoRoutesKappa} & 5 & TVP Gaussian route = critical-sphere route: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$; $\sqrt{3\pi/8}=\pi/Z$; both $1/2$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -783,8 +784,8 @@ the landing (derived). The audit checks that this table has no cycle and that ev
 script it names exists; the table is written in the audit script, so this is a consistency check
 of the declared chain, not an independent test of Lean's own dependency graph \cite{K14K}. It
 also verifies that the 59 captured theorems of the first ten libraries are axiom-clean with no
-\texttt{sorryAx} (the K16 script does the same for all 77 in twelve, and the K17 script for the five of the
-thirteenth), the integer-$c$ Lean
+\texttt{sorryAx} (the K16 script does the same for all 77 in twelve, the K17 script for the five of the
+thirteenth, and K18 for the five of the fourteenth), the integer-$c$ Lean
 closure c=1..6, and the canonical conditional wording.
 K15 adds \texttt{LadderKappa} (9 theorems) certifying the remaining d=4, p=4, d=2 candidates and
 maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theorem
@@ -792,7 +793,7 @@ maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theo
 \texttt{FullJxMomentsKappa} (5 theorems) proves in Lean the exact measure-theoretic integrals
 $Z=184/243$, $I_1=290/243$, $I_2=1712/729$ and the normalised moments $m_1=145/92$,
 $m_2=214/69$ of the K9 law $p(y)\propto y^2(1+y)^3e^{-3y}$, using Mathlib's Gamma integral;
-K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
+K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K18 proves that the TVP Gaussian route and the critical-sphere route are the same algebraic coefficient: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, $\sqrt{3\pi/8}=\pi/Z$, and both routes give $\frac{4\pi}{3}\frac{3}{8\pi}=\frac12$; the new \texttt{TwoRoutesKappa} (5 theorems) certifies this, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
 canonical scalar in an isotropic centred Gaussian state has $A_i=\partial_i\phi$ a centred 3D
 Gaussian with covariance $\sigma^2\delta_{ij}$; $|A|$ is chi-3 with
 $M_2/M_1=\sqrt{3\pi/8}$ exactly, and the exact lattice gradient covariance is scalar to
@@ -803,7 +804,7 @@ realization/provenance statement only, not a derivation of TVP-1 from frozen v3s
 erase the vector formulation \cite{K16K}.
 
 \paragraph{Python audits.}
-Table~\ref{tab:scripts} lists the fifteen scripts. Each pre-registered its criteria in a separate
+Table~\ref{tab:scripts} lists the sixteen scripts. Each pre-registered its criteria in a separate
 commit before any number; each has a planted mutation that fails as declared.
 
 \begin{table}[t]
@@ -830,6 +831,7 @@ script & normal & MUTATE & declared failure\\
 \texttt{kappa15\_\allowbreak ladder\_\allowbreak lean.py} & 6/6 & 4/6 & V2, V5 (d=4 phantom mapping)\\
 \texttt{kappa16\_\allowbreak scalar\_\allowbreak gradient.py} & 7/7 & 4/7 & W1, W2, W6 (anisotropic kernel)\\
 \texttt{kappa17\_\allowbreak full\_\allowbreak jx\_\allowbreak moments.py} & 6/6 & 1/6 & S1--S4, S6 (weight $(1+y)^3\to(1+y)^2$)\\
+\texttt{kappa18\_\allowbreak two\_\allowbreak routes.py} & 6/6 & 2/6 & S1, S3, S4, S6 (thermal $2\pi\to4\pi$)\\
 \bottomrule
 \end{tabular}
 
@@ -848,13 +850,14 @@ From the lane \texttt{deepseek\_push/another\_kappa\_attempt}: \texttt{python3 k
 \texttt{kappa12\_temperature.py}, \texttt{kappa13\_counterterm.py},
 \texttt{kappa14\_logic\_audit.py}, \texttt{kappa15\_ladder\_lean.py},
 \texttt{kappa16\_scalar\_gradient.py},
-\texttt{kappa17\_full\_jx\_moments.py}
+\texttt{kappa17\_full\_jx\_moments.py},
+\texttt{kappa18\_two\_routes.py}
 (normal exit 0; each with its MUTATE environment variable exiting 1 as declared); in
 \texttt{fable\_independent\_2026/lean\_2026}: \texttt{lake build AnotherKappa
 AnotherKappaFollowup ThermalKappa ClosureKappa DictionaryKappa RobustKappa TVPTKappa FullJxKappa
-TemperatureKappa TVPCompletion LadderKappa ScalarGradientKappa FullJxMomentsKappa}
+TemperatureKappa TVPCompletion LadderKappa ScalarGradientKappa FullJxMomentsKappa TwoRoutesKappa}
 and \texttt{lake env lean <file>.lean} for each theorem file. The full lane script
-\texttt{build.sh} runs all fourteen checks normal and MUTATE and all twelve Lean builds plus axiom
+\texttt{build.sh} runs all sixteen checks normal and MUTATE and all fourteen Lean builds plus axiom
 captures (verified exit 0, no \texttt{sorryAx}).
 \end{sloppypar}
 
@@ -1016,7 +1019,7 @@ the thermal-vector completion, given its postulates TVP-1 and TVP-T and the TVP-
 the unique integer-grid ($d,p\in1..6$), degree-selected ratio of the first and second moments of
 a 3D Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied to Milgrom's $a_T$. The
 derivation is exact in the free quadratic isotropic sector and robust in each direction audited;
-its algebraic core is machine-checked (77 Lean theorems, fourteen runnable audits with declared
+its algebraic core is machine-checked (87 captured Lean theorems, sixteen runnable audits with declared
 mutations). In the frozen v3s action it remains fitted, and the 17-row gate card is unchanged at
 11 PASS / 4 FAILS / 2 NOT DECIDED with a reachable maximum of 14/17. The theory is not closed;
 the shortest honest statement of what remains is: derive TVP-1 and TVP-T, or justify the TVP-3
@@ -1132,11 +1135,14 @@ $\mathrm{Var}(r^2)=6$, yielding $b=-0.0780434$.
 \item \texttt{FullJxMomentsKappa.lean}: \Lean{full\_jx\_Z\_eq},
 \Lean{full\_jx\_m1\_raw\_eq}, \Lean{full\_jx\_m2\_raw\_eq},
 \Lean{full\_jx\_m1\_eq}, \Lean{full\_jx\_m2\_eq}.
+\item \texttt{TwoRoutesKappa.lean}: \Lean{tvp\_moment\_to\_sphere},
+\Lean{gaussian\_ratio\_eq\_pi\_over\_Z}, \Lean{tvp\_kappa\_half},
+\Lean{sphere\_kappa\_half}, \Lean{two\_routes\_kappa\_equal}.
 \end{itemize}
 \end{sloppypar}
 All library builds exit 0; all \texttt{\#print axioms} lines contain only
 \texttt{[propext, Classical.choice, Quot.sound]}; no \texttt{sorryAx}. The lane's
-\texttt{build.sh} reproduces all fifteen scripts (normal and MUTATE) and all thirteen Lean builds.
+\texttt{build.sh} reproduces all sixteen scripts (normal and MUTATE) and all fourteen Lean builds.
 
 \section{Gate-card details and data waits}
 The four sealed acceptance specifications (from the record's closure plan) are listed below;
@@ -1212,6 +1218,10 @@ Astron.\ Astrophys.\ \textbf{641} (2020) A6.
 Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{127} (2021) 161302.
 \bibitem{BlanchetSkordis} L.~Blanchet and C.~Skordis, ``Relativistic MOND theory and cosmology'',
 Phys.\ Rev.\ D \textbf{106} (2022) 044041.
+\bibitem{K18K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
+\texttt{FROZEN\_CRITERIA\_K18.md}, \texttt{kappa18\_two\_routes.py},
+\texttt{K18\_TWO\_ROUTES.md}, \texttt{TwoRoutesKappa.lean} (exact equivalence of the TVP
+Gaussian route and the critical-sphere route to $\kappa=1/2$).
 \bibitem{K17K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K17.md}, \texttt{kappa17\_full\_jx\_moments.py},
 \texttt{K17\_FULL\_JX\_MOMENTS.md}, \texttt{FullJxMomentsKappa.lean} (Lean proof of the K9
