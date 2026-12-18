@@ -55,7 +55,7 @@ def gates(argv):
     if "(flagship version 1.14)" not in open(os.path.join(HERE, "kappa_half_flagship_2026.tex")).read(): refuse("tex is not version 1.14")
     entries = [(os.path.join(HERE, f), f"kappa_half_flagship/paper/{f}") for f in PAPER] + \
               [(os.path.join(LANE, f), f"kappa_half_flagship/lane/{f}") for f in LANEF] + \
-              [(os.path.join(d, f), f"kappa_half_flagship/{tag}/{f}") for d, tag in EXTRA for f in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, f))]
+              [(os.path.join(d, f), f"kappa_half_flagship/{tag}/{f}") for d, tag in EXTRA for f in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, f)) and not f.endswith(".zip")]
     for p, _ in entries + [(PDF, None), (META, None)]:
         if head(p) != open(p, "rb").read(): refuse(f"{os.path.relpath(p, ROOT)} is not committed at HEAD as on disk")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
