@@ -1,0 +1,32 @@
+============================================================================================
+KR22 -- one-parameter kappa family / critical-sphere footing
+      alpha = 1.000000000000  f_sphere = 2.894405018233
+============================================================================================
+[PASS] C0 selected TVP normalisation alpha=1 gives kappa=alpha/2=1/2
+       measured: alpha=1.000000000000; kappa_tvp=0.500000000000
+       reading : alpha=1 is TVP-T; Unruh alpha=2pi gives kappa=pi
+[PASS] C1 alpha/2=1/2 iff alpha=1 at the selected alpha
+       measured: alpha/2==1/2: True; alpha==1: True
+       reading : parametric identity alpha/2=1/2 <=> alpha=1
+[PASS] C2 Unruh alpha=2pi gives kappa=pi
+       measured: kappa(2pi)=3.141592653590; pi=3.141592653590
+       reading : Unruh matching is kappa=pi, not 1/2
+[PASS] C3 critical sphere's own coefficient kappa=Z/2=1.447202509 (not 1/2)
+       measured: Z/2=1.447202509117
+       reading : no a0:=g/Z footing; sphere alone does not give 1/2
+[PASS] C4 sphere footing f=Z gives kappa=Z/(2f)=1/2
+       measured: f=2.894405018233; Z=2.894405018233; kappa_sph=0.500000000000
+       reading : this is the a0:=g/Z identity, not independent support
+[PASS] C5 sphere f=1 gives kappa=Z/2 != 1/2
+       measured: Z/2=1.447202509117; != 1/2: True
+       reading : the uniform critical sphere alone has kappa=1.4472
+[PASS] C6 selected pair alpha, f satisfies TVP=sphere and both equal 1/2
+       measured: tvp=0.500000000000; sph=0.500000000000
+       reading : equality holds at f=Z/alpha; at alpha=2pi it is pi, not 1/2
+[PASS] C7 Lean KappaFamily has the seven theorems and clean axiom captures
+       measured: theorems=True; capture_names=['kappa_alpha_family', 'alpha_half_iff', 'unruh_kappa_pi', 'sphere_kappa_footing', 'sphere_own_kappa', 'sphere_own_kappa_ne_half', 'tvp_sphere_match_iff']; clean=True
+       reading : capture-level audit of the 7-theorem certificate
+
+============================================================================================
+KR22 COMPLETE: 8/8 checks PASS.
+============================================================================================
