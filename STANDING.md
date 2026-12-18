@@ -126,8 +126,15 @@ governs how the wide binaries are scored. Since it was written:
   list of Milky Way rows that are not scored (vertical structure, local density, Oort constants, K_z) is unchanged.
 - **Every outcome is registered in advance**, with a like-for-like test of form B against a halo predicted in advance
   ([2026-11-28](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md),
-  [2026-11-28b](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md); v1.2, DOI [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587)). Stated before
-  the data: inside 27 kpc that test cannot come out for the theory, only level or against it.
+  [2026-11-28b](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md); v1.2, DOI [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587)).
+  **Correction (on the record since 2 December 2026; entered here on 18 December).** This line said that inside 27 kpc that
+  test cannot come out for the theory, only level or against it. That was wrong: the precision bound behind it was computed at
+  the central visible-matter normalisation only. Lower in the registered band (the lower 45 % of it canonical, 34 % alt) the
+  registered scorer can return FORM B PREFERRED; at the band's lower end, 2 % per point with a 0.5 % common term gives that
+  label on both footings at all four solar radii. At the errors registered for the self-built curve every part of the band
+  reads LEVEL, and Gaia DR4 read LEVEL on 2 December
+  ([`DR4LFC1`](closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/CORRECTION.md);
+  [band scan](closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/BAND_SCAN_2026-12-18.md)).
 - This block does not re-audit the two items the addendum lists as not yet done on 2026-11-15; see `dr4_push_2026_11_05/` and
   the deposits above.
 

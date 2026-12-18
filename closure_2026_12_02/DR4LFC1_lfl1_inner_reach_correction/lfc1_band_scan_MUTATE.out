@@ -1,0 +1,23 @@
+DR4LFC1 band scan, 2026-12-18. Scorer lfl1_score.py 32ca3d1f9f3f; sealed CFG553 f8bea44f44c8. Synthetic curves only.
+kappa = 1/2 FITTED; footings never pooled. Nothing here is a measurement; nothing here says the data favour the framework.
+LFC1_BAND_MUTATE = 1: the scan is restricted to s = 1
+radii: 37 from 6.27 to 27.31 kpc; baryon scale s: 1 of 201 grid values, band 0.8950 to 1.1050; gap = best predicted-halo chi2 minus form B chi2; FORM B PREFERRED at gap >= 9
+
+[canonical] truth = form B on this footing at baryon scale s; uniform fractional error per point, no common term, R0 8.122
+      s   error at which the gap reaches 9   gap at 1 %   at 2 %   at 3 %   as error -> 0   best halo
+  1.0000                  NOT SEPARABLE       +5.27    +3.30    +2.04         +6.58   0.85e12
+  FORM B PREFERRED is not reachable at any s scanned
+
+[alt] truth = form B on this footing at baryon scale s; uniform fractional error per point, no common term, R0 8.122
+      s   error at which the gap reaches 9   gap at 1 %   at 2 %   at 3 %   as error -> 0   best halo
+  1.0000                  NOT SEPARABLE       +2.06    +1.29    +0.79         +2.57   1.17e12
+  FORM B PREFERRED is not reachable at any s scanned
+
+CHECK 1 (the original calculation, s = 1): gap as the error goes to zero 6.58 canonical, 2.57 alt (RESULT.md of LFL1: 6.6 and 2.6); both below 9 -> PASS
+CHECK 2 (the correction): largest gap over the s scanned, as the error goes to zero: 6.58 canonical, 2.57 alt; both at least 9 -> FAIL
+  [canonical] s = 1.0000, 2 % per point + 0.5 % common: gap +3.27, +3.10, +2.87, +2.77 at R0 8.122, 8.178, 8.275, 8.34; largest radius 27.31 kpc -> LEVEL
+  [alt] s = 1.0000, 2 % per point + 0.5 % common: gap +1.25, +1.03, +0.70, +0.51 at R0 8.122, 8.178, 8.275, 8.34; largest radius 27.31 kpc -> LEVEL
+CHECK 3 (lowest s scanned, 2 % + 0.5 %, the label at all four solar radii is FORM B PREFERRED on both footings) -> FAIL
+CHECK 4 (3 % per point, 15 % beyond 22 kpc, 3 % common, as MWB1 encodes an Ou-type analysis): largest gap over the band +0.58 canonical, +0.31 alt; every s scanned reads LEVEL -> PASS
+
+CHECKS FAILED (a MUTATE run: FAILED means DETECTED)

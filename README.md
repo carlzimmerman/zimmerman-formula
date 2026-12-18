@@ -159,8 +159,15 @@ Gaia DR4 are sealed before the data.
   against interest in that note: on Gaia DR3 a fitted NFW halo scores better than form B. (iii) "Every Way It Can Land" (v1.2 DOI
   [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587)) registers every outcome in advance and adds a like-for-like test of form B against a halo predicted in advance,
   with no parameter of either fitted to a rotation curve
-  ([`LFL1`](closure_2026_11_28/LFL1_like_for_like_milky_way)); stated before the data, inside 27 kpc that test cannot come out
-  for the theory, only level or against it.
+  ([`LFL1`](closure_2026_11_28/LFL1_like_for_like_milky_way)). **Correction (on the record since 2 December 2026; entered
+  here on 18 December).** This line said that inside 27 kpc that test cannot come out for the theory, only level or against it.
+  That was wrong: the precision check behind it took the theory's curve at the central amount of visible matter only. With the
+  theory's curve lower in the registered band (the lower 45 % of it canonical, 34 % alt) the registered scorer can return FORM B
+  PREFERRED; at the band's lower end, per-point errors of 2 % with a 0.5 % common term give that label on both footings at all
+  four solar radii. At the errors registered for the self-built curve every part of the band reads LEVEL, and LEVEL is what
+  Gaia DR4 gave on 2 December (χ² 7.72 / 7.01 against 7.24 for the best predicted halo)
+  ([`DR4LFC1`](closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/CORRECTION.md);
+  [band scan](closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/BAND_SCAN_2026-12-18.md)).
 - **Two dated ALMA tests have been scored; neither is a pass.** UDS16442 (public 2026-11-25;
   [`UDS1`](closure_2026_11_25/UDS1_uds16442_release_score)): detected; every law including Newton reads the same class, so it
   tests the mass budget and not gravity, and no deposited prediction existed for this galaxy. GS4_24110 (public 2026-11-28; plan
