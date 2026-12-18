@@ -1,5 +1,14 @@
 # WBC14 — verification of the WBC13+ uncatalogued third stars
 
+> **CORRECTION, version 1.1 (2026-12-18): 262 companions, not 304.** A parallax re-check (`ADDENDUM_B_PARALLAX.md`,
+> `WBC14_parallax.py`) withdraws 42 of the 304: the screen's 3-sigma parallax test let distant background stars
+> through where the host pair's parallax was poor. Rule: host parallax/error >= 10, host parallax >= 4.5 mas, companion
+> parallax/error >= 5, |plx_C - plx_host| / sqrt(err_C^2 + err_host^2 + 0.05^2) < 3. **262 survive** (237 Newtonian-bound,
+> 25 a0-only): `WBC14_new_v1_1.csv`; every check in `WBC14_parallax.csv`. Survivors keep their v1.0 names; withdrawn names
+> are retired. Crispy Chicken (HD 156924) is withdrawn; the nickname moves to Gaia DR4 3966667043935767168 (ex-Zimmerman 149,
+> G 16.5, 5,450 AU, v_rel/v_esc 0.061). Published as a new Zenodo version: **10.5281/zenodo.25397900** (v1.0 stays at
+> 10.5281/zenodo.25392991). Receipt `note/WBC14_zenodo_record_v1_1.json`. The sections below describe v1.0.
+
 Criteria: `FROZEN_CRITERIA.md` (committed alone before any result). Addendum A (literature search by Gaia id)
 was added after the freeze, before the final tiers were computed; it can only remove stars.
 
