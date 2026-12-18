@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Thermal Time Fixes the One-Half:\\[4pt] \large the coefficient $\kappa=\tfrac12$ in $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$ read off the de~Sitter modular clock}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{18 December 2026 \quad (note TTH1)}
+\begin{document}
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only. The result is conditional: it replaces one numerical postulate by a physical identification that has no free number but is not derived from an action. In the programme's frozen theory $\kappa=1/2$ remains fitted. The canonical and alt footings are never pooled. This note adopts nothing and changes no registered result.}
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{The problem.} In the thermal-vector completion of the programme \cite{flagship}, $a_0=\kappa c\sqrt{G\rho_\Lambda}$ with $\kappa=\alpha/2$, where the thermal acceleration scale is $a_T=\alpha\,cH_\Lambda/2\pi$. The value $\kappa=1/2$ needs $\alpha=1$. Every standard route we tested gives $\alpha=2\pi$ or another number (Section~\ref{sec:nogo}).
+\item \textbf{Why they fail.} Anything that counts \emph{radians} around the Euclidean thermal circle lands on a rational multiple of $2\pi$, and $2\pi p/q\neq1$ because $\pi$ is irrational (Lean). $\alpha=1$ is the \emph{circumference} of that circle, not its radius.
+\item \textbf{New here.} The modular (Tomita--Takesaki) clock of the vacuum counts \emph{whole KMS periods}. Its normalisation is fixed by the state and, with one and the same normalisation, reproduces the Unruh, Gibbons--Hawking and Deser--Levin temperatures exactly. At the de~Sitter origin it runs at $ds/d\tau=H_\Lambda/2\pi$.
+\item \textbf{Result.} If the $a_0$ clock is the thermal-time clock, $a_T=c\,ds/d\tau$, then $\alpha=1$ and $\kappa=1/2$ with no tuned number; $a_0$ comes out equal to the programme's value on both footings. Using the rapidity clock instead gives $\kappa=\pi$.
+\item \textbf{Certified.} A script (7/7, declared mutation fails) and a Lean~4 certificate (6 theorems; its false twin fails in all 6).
+\end{enumerate}
+
+\section{Setup}
+The programme's acceleration scale is $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$, with $\kappa=1/2$ giving $a_0=9.3603\times10^{-11}$\,m\,s$^{-2}$ (canonical footing) or $1.1312\times10^{-10}$ (alt footing). The thermal-vector completion \cite{flagship} reads $a_0$ as the second moment and a thermal scale $a_T$ as the first moment of an isotropic three-component Gaussian field, so $a_0=a_T\sqrt{3\pi/8}$. With Friedmann, $H_\Lambda^2=8\pi G\rho_\Lambda/3$, and the one-parameter family $a_T=\alpha\,cH_\Lambda/2\pi$,
+\begin{equation}
+\kappa=\frac{\alpha}{2},\qquad \kappa=\tfrac12\iff\alpha=1 .
+\end{equation}
+$\alpha=1$ means $a_T=c\,k_BT_{\rm dS}/\hbar$ with $T_{\rm dS}=\hbar H_\Lambda/2\pi k_B$; matching the Unruh temperature to $T_{\rm dS}$ instead gives $a=cH_\Lambda$, $\alpha=2\pi$, $\kappa=\pi$ \cite{Unruh,GH}. Until now the programme took $\alpha=1$ as a postulate (TVP-T).
+
+\section{Standard routes do not give $\alpha=1$}\label{sec:nogo}
+Three pre-registered audits \cite{lanes} computed $\alpha$ for more than thirty routes.
+\begin{itemize}
+\item \textbf{Action-level scales} (AFA1): Unruh detector, horizon surface gravity, first Matsubara frequency and the Deser--Levin crossover all give $\alpha=2\pi$; the free thermal field's spectral scales give 1.46--3.83; a Milgrom-type vacuum-inertia model gives 11.6; Verlinde's $cH/6$ \cite{Verlinde} gives 0.965.
+\item \textbf{Field amplitude} (NRM1): with $c,G,\hbar,k_B,H$ the only dimensionless group is $G\hbar H^2/c^5\approx10^{-122}$. A field normalised by gravitational thermal fluctuations is Planck-suppressed ($\kappa\sim10^{-61}$); $\hbar$-free routes give $\sqrt{8\pi}$, $\sqrt{16\pi}$, $\sqrt{8\pi/3}$, $\pi$, $\sqrt{2\pi/3}$. Only the \emph{circumference rule}, $c^2/a=\hbar c/k_BT$ (the full Euclidean circle $2\pi c/H$), gives $1/2$.
+\item \textbf{Holonomy} (HOL1): phase windings, Kaluza--Klein modes and Rindler regularity give $2\pi$; antiperiodic and half-quantum conditions give $\pi$; a $\mathbb{Z}_N$ twist gives $2\pi/N$. A twist by a rational fraction $p/q$ of a turn gives $\alpha=2\pi p/q$, and Lean proves $2\pi p/q\neq1$ for all integers (from the irrationality of $\pi$).
+\end{itemize}
+The pattern is that $\alpha=1$ needs a clock whose unit is one whole thermal period, and every geometric or periodic mechanism has the radian as its unit.
+
+\section{The modular clock counts whole periods}
+For a faithful thermal state the Tomita--Takesaki modular group $\sigma_s$ is fixed by the state, which is KMS at inverse temperature $1$ in the parameter $s$ \cite{Takesaki}. For the Minkowski vacuum on a Rindler wedge, Bisognano and Wichmann showed $\sigma_s$ is the boost by rapidity $2\pi s$ \cite{BW}; the same holds for the de~Sitter static patch with the static Killing flow. The thermal time hypothesis \cite{CR,MR} identifies physical time flow with the modular flow and gives temperature as the rate of modular time per proper time, $T=(\hbar/k_B)\,ds/d\tau$. For an observer whose Killing rapidity advances at rate $\kappa_g/(c|\xi|)$ (surface gravity $\kappa_g$, redshift factor $|\xi|$),
+\begin{equation}
+\frac{ds}{d\tau}=\frac{\kappa_g}{2\pi c\,|\xi|}.
+\end{equation}
+One unit of $s$ is one full turn of the Euclidean thermal circle. With this single normalisation:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+observer & $(\hbar/k_B)\,ds/d\tau$ & standard value\\
+\midrule
+Rindler wedge, acceleration $a$ & $\hbar a/2\pi ck_B$ & Unruh \cite{Unruh}\\
+de~Sitter origin & $\hbar H/2\pi k_B$ & Gibbons--Hawking \cite{GH}\\
+de~Sitter static, radius $r$ & $\hbar H/(2\pi k_B\sqrt{1-H^2r^2/c^2})$ & Tolman $=$ Deser--Levin \cite{DL}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three agree exactly (symbolic zero, and Lean). These temperatures have nothing to do with $a_0$, so the normalisation is not chosen to produce the result below.
+
+\section{Result}
+At the de~Sitter origin the modular clock runs at $ds/d\tau=H_\Lambda/2\pi$. Identify the thermal acceleration scale with the speed of light times this rate:
+\begin{equation}
+a_T=c\,\frac{ds}{d\tau}=\frac{cH_\Lambda}{2\pi}\ \Longrightarrow\ \alpha=1,\qquad a_0=a_T\sqrt{\frac{3\pi}{8}}=\frac12\,c\sqrt{G\rho_\Lambda},\qquad \kappa=\frac12 .
+\end{equation}
+Numerically $a_0$ from the clock equals $9.360324825\times10^{-11}$ (canonical) and $1.131203541\times10^{-10}$\,m\,s$^{-2}$ (alt) to $10^{-12}$ relative, each on its own footing. The alternative clock, $c$ times the rapidity rate, gives $a_T=cH_\Lambda$, $\alpha=2\pi$, $\kappa=\pi$: the Unruh value.
+
+\section{What this does and does not establish}
+\textbf{It does} replace the bare number $\alpha=1$ by a definite identification with no free number: \emph{the $a_0$ clock is the vacuum's thermal-time (modular) clock}. That is exactly the circumference rule isolated by the audits, and it evades the irrationality obstruction because the modular parameter's unit is the KMS period, not the radian.
+
+\textbf{It does not} derive that identification from an action. Why inertia, or the MOND scale, should read the modular clock rather than the rapidity clock is the remaining physical postulate. The temperature checks confirm the modular normalisation; they do not by themselves test the identification, since $T=(\hbar/k_B)\,ds/d\tau$ holds for any thermal state. The thermal time hypothesis is itself a hypothesis about time in quantum gravity. The other inputs of the completion (a free isotropic three-component field at $T_{\rm dS}$, and the quantum moment reading) are unchanged \cite{flagship}.
+
+\textbf{Relation to earlier work in the programme.} An earlier route (June 2026) showed that the de~Sitter modular temperature equals the Deser--Levin temperature, and was graded a structural bridge, not a derivation. It did not use the modular clock's normalisation to fix $\alpha$, nor connect it to the circumference rule or the irrationality obstruction; that connection is the content of this note.
+
+\textbf{Status.} $\kappa=1/2$ is derived given the field postulate, the thermal-time identification (in place of TVP-T) and the moment reading. In the programme's frozen theory it stays fitted, and no registered result changes.
+
+\section{Certification}
+\begin{itemize}
+\item \texttt{tth1\_thermal\_time.py}: 7/7 checks pass (three temperature guards, $\alpha$ for both clocks, $\kappa$ symbolic and $a_0$ on both footings, verdict and wording). Declared mutation (the $2\pi$ of the modular normalisation dropped): 0/7, exit 1.
+\item \texttt{TTH1.lean} (Lean~4, Mathlib): \texttt{modular\_unruh}, \texttt{modular\_gh}, \texttt{modular\_tolman}, \texttt{thermal\_clock\_alpha} ($\alpha=1$), \texttt{rapidity\_clock\_alpha} ($\alpha=2\pi$), \texttt{thermal\_clock\_kappa} ($a_0=\tfrac12c\sqrt{G\rho}$). Exit 0, axioms \{propext, Classical.choice, Quot.sound\}. The false twin fails in each of its six theorems.
+\item The criteria were committed before any computation. The three no-go audits (AFA1, NRM1, HOL1) are in the archive with their scripts and Lean files.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{flagship} C.~P. Zimmerman, ``The one-half in $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$: a thermal-vector derivation, uniqueness, robustness, and the failure map of the $a_0$ framework'', version 1.13, Zenodo, doi:10.5281/zenodo.25397706 (2026).
+\bibitem{lanes} Programme record, lanes AFA1 (action routes), NRM1 (field amplitude), HOL1 (holonomy) and TTH1 (this note), December 2026; frozen criteria, scripts, outputs and Lean files in the archive of this record.
+\bibitem{Unruh} W.~G. Unruh, Phys.\ Rev.\ D \textbf{14}, 870 (1976).
+\bibitem{GH} G.~W. Gibbons and S.~W. Hawking, Phys.\ Rev.\ D \textbf{15}, 2738 (1977).
+\bibitem{DL} S.~Deser and O.~Levin, Class.\ Quantum Grav.\ \textbf{14}, L163 (1997).
+\bibitem{Takesaki} M.~Takesaki, \emph{Tomita's Theory of Modular Hilbert Algebras and its Applications}, Lecture Notes in Mathematics 128, Springer (1970).
+\bibitem{BW} J.~J. Bisognano and E.~H. Wichmann, J.\ Math.\ Phys.\ \textbf{16}, 985 (1975); \textbf{17}, 303 (1976).
+\bibitem{CR} A.~Connes and C.~Rovelli, Class.\ Quantum Grav.\ \textbf{11}, 2899 (1994).
+\bibitem{MR} P.~Martinetti and C.~Rovelli, Class.\ Quantum Grav.\ \textbf{20}, 4919 (2003).
+\bibitem{Verlinde} E.~P. Verlinde, SciPost Phys.\ \textbf{2}, 016 (2017).
+\end{thebibliography}
+\end{document}
