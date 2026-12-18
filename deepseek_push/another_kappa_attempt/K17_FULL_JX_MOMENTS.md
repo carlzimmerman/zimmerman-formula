@@ -41,8 +41,8 @@ four-term polynomial sums using integrability from
 `integrableOn_rpow_mul_exp_neg_mul_rpow`. `lake build FullJxMomentsKappa` exits 0 (3444 jobs);
 `lake env lean FullJxMomentsKappa.lean` exits 0; each of the five `#print axioms` lines is
 `[propext, Classical.choice, Quot.sound]`; `sorryAx` 0. Totals **82 captured theorems / 13
-libraries** (five new captured theorems; one additional public helper not printed is absent here
-— exactly the five named theorems are printed).
+libraries** (five new captured theorems, exactly the five named statements; the private
+monomial/integrability/raw-integral helpers are not printed).
 
 ## Python checks (`kappa17_full_jx_moments.py`)
 
