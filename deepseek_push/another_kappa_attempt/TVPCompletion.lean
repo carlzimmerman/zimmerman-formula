@@ -8,10 +8,11 @@
   hypotheses:
     hFriedmann : H_Lambda = sqrt(8 pi G rho / 3)          (standard GR Friedmann/de Sitter)
     hTVPT      : a_T = c H_Lambda / (2 pi)                (TVP-T normalisation, alpha = 1)
-    hTVP3      : a0 = a_T sqrt(3 pi / 8)                  (TVP-3 dictionary reading + TVP-1/2
-                                                           Gaussian moment ratio M2/M1 = sqrt(3 pi/8))
-  The algebraic landing uses the exact timing identity from ThermalKappa (`thermal_kappa`) and
-  the Gaussian moment ratio already certified in AnotherKappa (`gauss_rms_over_mean`).
+    hTVP3      : a0 = a_T * (sqrt 3 / sqrt(8 / pi))       (TVP-3 dictionary reading; sqrt 3 and
+                                                           sqrt(8/pi) are the Gaussian rms, mean)
+  The proof rewrites sqrt 3 / sqrt(8/pi) to sqrt(3 pi/8) with `gauss_rms_over_mean` (AnotherKappa),
+  so the dependency on the Gaussian moments is real in Lean, and then uses the exact timing
+  identity `thermal_kappa` (ThermalKappa).
 
   What is NOT proved here: the physical measure selecting TVP-1, the physical reading TVP-3,
   and the normalisation TVP-T; these are explicit named hypotheses. Frozen v3s is untouched:

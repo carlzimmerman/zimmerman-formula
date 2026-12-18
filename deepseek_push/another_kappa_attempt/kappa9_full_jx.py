@@ -104,13 +104,20 @@ else:
     Z_check, m1_check, m2_check, kJx_check = Z, m1, m2, kJx
     ratio_check = ratio
 
-ok1 = (abs(float(Z_check) - float(exact_Z)) < 1e-12 and
+# Frozen J1 has two parts: the sympy integrals of the exact law equal the closed forms
+# exactly (symbolic identity), and the judged values (the mutated ones under MUTATE)
+# match them to 1e-12. Both are required; the second is what a mutation must break.
+exact_ok = (sp.simplify(Z - exact_Z) == 0 and sp.simplify(m1 - exact_m1) == 0 and
+            sp.simplify(m2 - exact_m2) == 0 and sp.simplify(kJx - exact_k) == 0)
+ok1 = (exact_ok and
+       abs(float(Z_check) - float(exact_Z)) < 1e-12 and
        abs(float(m1_check) - float(exact_m1)) < 1e-12 and
        abs(float(m2_check) - float(exact_m2)) < 1e-12 and
        abs(float(kJx_check) - float(exact_k)) < 1e-12 and
        abs(float(k_num) - float(exact_k)) < 1e-12)
 chk("J1", "exact c=3 moments and kappa = 8 sqrt(2461)/(435 sqrt(pi)) = 0.5147325121477365",
-    f"Z={float(Z_check):.12f}, m1={float(m1_check):.12f}, m2={float(m2_check):.12f}, ratio={float(ratio_check):.12f}, kappa={float(kJx_check):.12f}",
+    f"sympy exact: Z={Z}, m1={m1}, m2={m2}, ratio={ratio}, kappa={kJx} (symbolic identity {exact_ok}); "
+    f"judged: Z={float(Z_check):.12f}, m1={float(m1_check):.12f}, m2={float(m2_check):.12f}, ratio={float(ratio_check):.12f}, kappa={float(kJx_check):.12f}",
     ok1,
     "exact rational moments; non-Gaussianity shifts kappa above 1/2")
 RESULTS.update({
@@ -133,6 +140,7 @@ print(f"    kappa_Jx > 1/2: {bool(float(kJx_check) > 0.5)}; kappa_Jx = {float(kJ
 print(f"    equality kappa_Jx = 1/2 would force pi = {pi_forced} = {float(pi_forced):.12f}")
 print(f"    pi_forced is rational: {pi_forced.is_rational}; incompatible with pi irrational")
 ok2 = (bool(float(kJx_check) > 0.5) and
+       sp.simplify(kJx - exact_k) == 0 and
        abs(float(kJx_check) - 0.5147325121477365) < 1e-13)
 chk("J2", "kappa_Jx != 1/2 exactly (equality forces pi = 630016/189225 rational); shift +29465 ppm",
     f"kappa={float(kJx_check):.12f}; forced pi={pi_forced}",

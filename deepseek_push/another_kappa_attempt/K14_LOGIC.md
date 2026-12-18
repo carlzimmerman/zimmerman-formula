@@ -16,8 +16,9 @@ captures clean (`[propext, Classical.choice, Quot.sound]`), `sorryAx` 0.
 - `hFriedmann : H_Lambda = sqrt(8 π G ρ_Λ / 3)` — standard GR Friedmann/de Sitter relation
   (an explicit hypothesis, not hidden inside algebra);
 - `hTVPT : a_T = c H_Lambda / (2 π)` — the TVP-T normalisation postulate;
-- `hTVP3 : a0 = a_T sqrt(3 π / 8)` — the TVP-3 dictionary reading combined with the
-  Gaussian moment ratio already certified from the radial integrals in `AnotherKappa`;
+- `hTVP3 : a0 = a_T * (sqrt 3 / sqrt(8 / π))` — the TVP-3 dictionary reading, written with the
+  Gaussian rms and mean certified from the radial integrals in `AnotherKappa`; the proof joins
+  them with `gauss_rms_over_mean` (= sqrt(3 π / 8));
 - `hG : 0 < G`, `hrho : 0 < rho`.
 
 Theorems:

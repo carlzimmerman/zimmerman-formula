@@ -208,5 +208,65 @@ with their deposits. I have not touched it.
 - `REVIEW.md`: this note.
 - `review_natural_mutation.py`, `review_natural_mutation.out`: F1.
 - `review_indep_numbers.py`, `review_indep_numbers.out`: item 5, and the c* of F3.
+- `review_natural_mutation_after_fix.out`: the same script run on 2026-12-18, after the lane
+  removed the hard-coded failures (addendum).
 
 Both scripts write nothing in the lane and run from any directory.
+
+## Addendum, 2026-12-18: check of the deposited v1.9
+
+Version 1.9 of the flagship was deposited on 2026-12-18 (DOI 10.5281/zenodo.25381645), built
+on the lane's answer to this review (`CLAUDE_REVIEW_RESPONSE_2026-12-17.md`). This addendum
+checks that state. Information only; it adopts nothing and changes no gate word.
+
+**F1 TO F6 FIXED AS STATED. FOUR SMALL LEFTOVERS, CORRECTED IN THE WORKING COPY.** No number
+changes.
+
+What was checked:
+
+- F1. No hard-coded failure is left in K9 to K16 (0 lines `c["ok"] = False`, 0 `not MUTATE`,
+  0 `ok4 = False`). `review_natural_mutation_after_fix.out`: nothing to strip, all eight
+  mutations detected. K9 now fails J1 and J2 on its computed mutated values (kappa 0.491842).
+- All fourteen scripts K3 to K16 rerun in a scratch mirror of the repository: normal exit 0,
+  MUTATE exit 1, all 28 outputs byte-identical to the committed ones.
+- Lean. Twelve libraries build (exit 0) and re-elaborate (exit 0); 77 `#print axioms` lines,
+  all `[propext, Classical.choice, Quot.sound]`; no `sorry`; fresh captures equal the
+  committed ones; lane copies equal the installed copies.
+- F2. `tvp_completion_landing` now takes `hTVP3 : a0 = aT * (sqrt 3 / sqrt (8 / pi))` and
+  rewrites with `gauss_rms_over_mean`, so the dependency on the Gaussian moments is real.
+- F3. The flagship states c* = 6.6086, kappa = 0.510630, +2.13 %, threshold about 1.06 %.
+  These equal the values of `review_indep_numbers.out`.
+- F4, F5. "77 captured theorems in twelve libraries" is used consistently.
+- K16 extension (3 to 9 theorems), statements read: the scaled radial integrals `2 sigma^4`
+  and `3 sqrt(2 pi) sigma^5 / 2`, mean `2 sigma sqrt(2/pi)`, mean square `3 sigma^2`, their
+  ratio, and the landing for any `sigma > 0`.
+- Deposit. PDF (25 pp, md5 `e3920c47e8c5fde73ffad4f763666ef3`) and archive
+  (md5 `cd53e08144f700514da3cb18c44232a5`) equalled `paper/FLAGSHIP_record_v1_9.json` when
+  checked, before the PDF was rebuilt for the next working version.
+
+Leftovers, corrected after the deposit:
+
+1. F6 again: the deposited v1.9 archive was not committed (HEAD and origin still held the
+   v1.8 pointer, 607,575 bytes). It is committed now (663,339 bytes).
+2. K9, J1. The frozen criterion asks for the sympy integrals to equal the closed forms
+   exactly and for a numeric match to 1e-12. The fixed script kept only float comparisons.
+   The exact identity is back beside them (J1 and J2). Normal 8/8, exit 0; MUTATE 6/8,
+   exit 1, with J1 and J2 failing on computed values. The four K9 outputs changed by one
+   line each.
+3. Flagship wording, three places (the deposited PDF has the old wording). The abstract
+   said the chain is "audited as an acyclic DAG"; it now says the declared dependency table
+   is acyclic and the evidence it names exists. The K14 paragraph gave the old form of the
+   TVP-3 hypothesis. The same paragraph said the K14 audit verifies all 77 theorems in
+   twelve libraries; the K14 script checks 59 in ten (K15: 68 in eleven, K16: 77 in twelve).
+   These went into the lane's next working version, which was being written at the same
+   time (K17, 82 captured theorems in thirteen libraries) and is not deposited. One sentence
+   there said the K17 script checks all 82 theorems; it checks the five of its own library,
+   and the sentence is corrected. The source carries the label "working copy after flagship
+   version 1.9; not deposited", so it needs a version label before any deposit. Rebuilt PDF:
+   25 pp, 0 overfull boxes.
+4. The header comment of `TVPCompletion.lean` and one line of `K14_LOGIC.md` still described
+   the old hypothesis. Comment-only change; the library was rebuilt (exit 0), its two
+   captures refreshed, the installed copy synced; the K14 to K16 outputs did not change.
+
+None of this needs a deposit of its own. The deposited v1.9 PDF and archive are unchanged on
+Zenodo; the archive is now also in the repository.
