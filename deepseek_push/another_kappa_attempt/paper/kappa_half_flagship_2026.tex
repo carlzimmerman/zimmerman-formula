@@ -21,7 +21,7 @@
 a thermal-vector derivation, uniqueness, robustness,\\
 and the failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech\\ \small ORCID 0009-0008-3508-7982}
-\date{18 December 2026 \quad (flagship version 1.13)}
+\date{18 December 2026 \quad (flagship version 1.14)}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -383,6 +383,24 @@ choice, not a consequence of any route tested; a derivation would have to explai
 bath scale carries no $2\pi$. The algebraic values and their non-equality to $1$ are certified in
 Lean (seven theorems, with a failing twin); the route list is the one frozen in the charter and is
 not exhaustive.
+
+\paragraph{Amplitude, holonomy and the thermal-time reading (NRM1, HOL1, TTH1).} Two further
+pre-registered audits close the remaining standard routes \cite{NRMHOL}. With $c,G,\hbar,k_B,H$ the only
+dimensionless group is $G\hbar H^2/c^5\approx10^{-122}$: a field whose amplitude is set by
+gravitational thermal fluctuations is Planck-suppressed ($\kappa\sim10^{-61}$), and the $\hbar$-free
+amplitudes give $\sqrt{8\pi}$, $\sqrt{16\pi}$, $\sqrt{8\pi/3}$, $\pi$ and $\sqrt{2\pi/3}$. Only the
+\emph{circumference rule}, $c^2/a_T=\hbar c/k_BT_{\rm dS}$ (the full Euclidean thermal circle $2\pi c/H$),
+gives $1/2$; the Unruh reading uses the circle's radius. No winding, holonomy or boundary condition picks
+the circumference: a twist by a rational fraction $p/q$ of a turn gives $\alpha=2\pi p/q$, and Lean proves
+$2\pi p/q\neq1$ for all integers from the irrationality of $\pi$. One standard object does count whole
+periods: the vacuum's modular (Tomita--Takesaki) clock, whose Bisognano--Wichmann normalisation reproduces
+the Unruh, Gibbons--Hawking and Deser--Levin temperatures exactly and runs at $ds/d\tau=H_\Lambda/2\pi$ at
+the de~Sitter origin \cite{TTH1}. Reading the $a_0$ scale off that clock, $a_T=c\,ds/d\tau$, gives
+$\alpha=1$. This is an \emph{equivalent reading} of TVP-T, not a derivation: under the thermal time
+hypothesis $ds/d\tau=k_BT/\hbar$ for every thermal state, so $a_T=c\,ds/d\tau$ is TVP-T identically, and
+the rival rapidity clock passes the same temperature checks with $\alpha=2\pi$. TVP-T can therefore be
+stated as ``the $a_0$ scale reads the vacuum's thermal-time clock, not its rapidity clock''; its status as
+a postulate is unchanged.
 
 This response-degree reading (K7) is the completion's physical identification of the two
 moments with the two scales; it is a reading of the relations already present---Unruh linearity
@@ -933,8 +951,9 @@ frozen $J_x$ sector the cubic/quartic terms are $O(1)$ (K5 V9), so if the releva
 field is the non-free v3s scalar, the Gaussian is leading order only. TVP-1 is precisely the
 statement that the acceleration sector is a free quadratic isotropic three-component field at
 $T_{\rm dS}$. Deriving TVP-1 and TVP-T from a covariant action or UV completion is the sharpest
-open theoretical problem left by this paper; for TVP-T, no route in the AFA1 audit gives
-$\alpha=1$, and the kinematic routes all give $2\pi$ (Section~\ref{sec:tvpT}).
+open theoretical problem left by this paper; for TVP-T, no route in the AFA1, NRM1 or HOL1 audits
+gives $\alpha=1$, the kinematic routes all give $2\pi$, and the thermal-time clock gives $1$ only as an
+equivalent restatement (Section~\ref{sec:tvpT}).
 \item \textbf{Ensemble/quantum reading is required.} The literal single-draw classical Gaussian
 predicts $0.104975$\,dex RAR scatter against $0.056047$\,dex observed; TVP survives only as an
 ensemble or quantum vacuum statement. A classical coarse-grained reading is also excluded
@@ -1229,6 +1248,10 @@ and \texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py} (W1 SINGLE-DRAW-E
 \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 17/\allowbreak TCV1\_\allowbreak tvp3\_\allowbreak one\_\allowbreak patch} (frozen criteria, scripts, outputs, Lean certificate).
 
 \bibitem{AFA1} Internal record, \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 18/\allowbreak AFA1\_\allowbreak alpha\_\allowbreak from\_\allowbreak action} (frozen criteria, script, outputs, Lean certificate).
+
+\bibitem{NRMHOL} Internal record, \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 18/\allowbreak NRM1\_\allowbreak field\_\allowbreak amplitude\_\allowbreak first\_\allowbreak principles} and \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 18/\allowbreak HOL1\_\allowbreak thermal\_\allowbreak circle\_\allowbreak holonomy} (frozen criteria, scripts, outputs; Lean for HOL1).
+
+\bibitem{TTH1} C.~P. Zimmerman, ``TVP-T as the de~Sitter thermal-time clock: an equivalent reading, not a derivation, of the coefficient $\kappa=1/2$'', version 1.1, Zenodo, doi:10.5281/zenodo.25399440 (2026).
 
 \bibitem{k01} Internal record, \texttt{kappa\_closure/README.md} and K1--K6 (zero-mode
 no-go: no equation of the action relates $a_0$ to $\Lambda$).
