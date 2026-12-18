@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write one Skydex finding per WBC14 NEW companion (findings/<id>.md + findings/assets/<id>/figure.jpg).
 
-Usage: SKYDEX_AUTHOR='Name (@handle)' python3 WBC14_skydex.py FIGURE_DIR SKYDEX_REPO_DIR [--batch] [--only NAME ...]
+Usage: SKYDEX_AUTHOR='Name (@handle)' python3 WBC14_skydex.py FIGURE_DIR SKYDEX_REPO_DIR [--batch] [--only NAME ...] [--v1.1]
+--v1.1: the corrected list after addendum B (WBC14_new_v1_1.csv, 262), Zenodo 10.5281/zenodo.25397900, with a ## Corrections section.
 Run in the lane folder.  Reads WBC14_final.csv and WBC14_masses.csv; Zenodo DOI below.
 """
 import os
@@ -12,10 +13,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DOI = "10.5281/zenodo.25392991"
+V11 = "--v1.1" in sys.argv
+DOI = "10.5281/zenodo.25397900" if V11 else "10.5281/zenodo.25392991"
+NNEW, NNB, NFW = (262, 237, 25) if V11 else (304, 271, 33)
+TODAY = "2026-12-18"
+CORR_PAGE = (f"\n## Corrections\n- {TODAY}: version 1.1 of the search (Zenodo 10.5281/zenodo.25397900) re-checked every companion's and host's Gaia DR4 parallax and withdrew 42 of the 304 version 1.0 companions as background stars. This one passes. Counts on this page now refer to the 262 survivors; version 1.0 is Zenodo 10.5281/zenodo.25392991.\n") if V11 else ""
 BATCH_ID = "gaia-dr4-304-uncatalogued-companions-resolved-binaries"
 AUTHOR = os.environ.get("SKYDEX_AUTHOR", "")  # discoverer line, e.g. "Name (@github-handle)"
-WHY = {"Bandit": "the brightest of the 304 new companions", "Smokey": "the widest Newtonian-bound new companion",
+WHY = {"Bandit": f"the brightest of the {NNEW} new companions", "Smokey": "the widest Newtonian-bound new companion",
        "Crispy Chicken": "the most tightly bound new companion", "Fried Okra": "the nearest Newtonian-bound new companion"}
 
 
@@ -50,7 +55,7 @@ def page(r, Hg):
          "claim_type: new discovery", "kind: wide binary companion", "uat: [Wide binary stars, Trinary stars, Multiple stars, Astrometry]", "moving: false",
          f"discoverer: {q(AUTHOR)}", 'discovered_date: "2026-12-18"', "viewer: figure", "images:",
          f"  figure: findings/assets/{fid}/figure.jpg",
-         f"  figure_caption: {q('Left: the system on the sky with Gaia DR4 proper motions (parallel arrows = co-motion). Right: sky-plane relative velocity vs projected separation with Newtonian (black) and a0-line (blue dashed) escape-speed curves for this system; grey dots are the other 303 new companions.')}",
+         f"  figure_caption: {q('Left: the system on the sky with Gaia DR4 proper motions (parallel arrows = co-motion). Right: sky-plane relative velocity vs projected separation with Newtonian (black) and a0-line (blue dashed) escape-speed curves for this system; grey dots are the other ' + str(NNEW - 1) + ' new companions.')}",
          f"  fov_arcsec: {max(36, int(np.ceil(2.6 * r.th_min)))}", "  survey: auto", '  blink_surveys: ["dss2", "ps1", "unwise"]',
          f"  scale_label: {q(f'{r.th_min:.1f} arcsec = {r.sep_AU:,.0f} AU at {d:.0f} pc')}",
          "coords:", f"  ra_deg: {r.ra:.7f}", f"  dec_deg: {r.dec:.7f}", "identifiers:"] + [f"  - {q(i)}" for i in ids] + [
@@ -77,13 +82,13 @@ A star {r.sep_AU:,.0f} AU from the Gaia DR4 double star {int(r.sid_A)} moves thr
 Wide binaries and triples are used to test gravity at low accelerations, and unseen third stars bias those tests. We searched around 191,477 Gaia DR4 resolved binaries for co-moving third stars that no catalogue lists.
 
 ## Methods
-We selected Gaia DR4 all-source stars within 30,000 AU of each binary with matching parallax (within 3 sigma) and proper motion (within 5 sigma or the orbital-motion allowance), clean astrometry, and sky-plane relative velocity below the escape speed. The same search with the host motion shifted by 10 or 20 km/s (8 decoys) gives a mean of 0.125 chance co-movers in the 344 target fields against 378 real ones. Each candidate was checked against WDS by host, separation and position angle, SIMBAD, Pan-STARRS DR2, and Zenodo/OpenAlex/Skydex by Gaia id; 304 of 354 pass.
+We selected Gaia DR4 all-source stars within 30,000 AU of each binary with matching parallax (within 3 sigma) and proper motion (within 5 sigma or the orbital-motion allowance), clean astrometry, and sky-plane relative velocity below the escape speed. The same search with the host motion shifted by 10 or 20 km/s (8 decoys) gives a mean of 0.125 chance co-movers in the 344 target fields against 378 real ones. Each candidate was checked against WDS by host, separation and position angle, SIMBAD, Pan-STARRS DR2, and Zenodo/OpenAlex/Skydex by Gaia id{', and its and its host\'s parallaxes were re-checked against Gaia DR4 (precision cuts and 3-sigma agreement with a 0.05 mas allowance)' if V11 else ''}; {NNEW} of 354 pass.
 
 ## Results
 C has G = {r.G:.2f} and parallax {r.plx:.3f} mas ({d:.0f} pc). It lies {r.th_min:.2f} arcsec ({r.sep_AU:,.0f} AU projected) from the nearer host component, with v_rel = {r.v_rel:.3f} km/s against a Newtonian escape speed of {r.v_esc:.3f} km/s ({'bound only under the a0-line escape speed, ' + f'{r.v_esc_fw:.3f} km/s' if fw else 'bound in projection'}). Pan-STARRS DR2 detects it where the Gaia DR4 motion predicts.
 
 ## Discussion
-Boundness is projected and two-dimensional; a radial velocity of C and the host agreeing within about 1 km/s would confirm the triple in 3D. The name {r['name']} is informal (proposed by the discoverer, not an IAU or WDS designation). Full method, checks and the table of all 304 companions: Zenodo {DOI} and the batch page skydex.org/{BATCH_ID}.
+Boundness is projected and two-dimensional; a radial velocity of C and the host agreeing within about 1 km/s would confirm the triple in 3D. The name {r['name']} is informal (proposed by the discoverer, not an IAU or WDS designation). Full method, checks and the table of all {NNEW} companions: Zenodo {DOI} and the batch page skydex.org/{BATCH_ID}.
 """
     return fid, "\n".join(y) + body
 
@@ -101,7 +106,7 @@ def batch_page(N, repo):
     from PIL import Image
     a = repo / "findings" / "assets" / fid
     a.mkdir(parents=True, exist_ok=True)
-    im = Image.open("WBC14_overview.png").convert("RGB")
+    im = Image.open("WBC14_overview_v1_1.png" if V11 else "WBC14_overview.png").convert("RGB")
     im.thumbnail((1400, 1400))
     for qq in (85, 75, 65):
         im.save(a / "overview.jpg", "JPEG", quality=qq, optimize=True)
@@ -114,11 +119,12 @@ def batch_page(N, repo):
     fw = N[(N.tier == "framework_only") & ~N["name"].isin(list(WHY))]
     nm = N[N["name"].isin(list(WHY))]
     ann = "\n".join(f"    - x: {r.sep_AU:.0f}\n      y: {r.v_ratio:.4f}\n      text: {q(r['name'])}\n      align: left\n      color: '#111827'" for _, r in nm.iterrows())
+    BATCH_CORR = (f"\n## Corrections\n- {TODAY}: superseded counts withdrawn. Version 1.0 (Zenodo 10.5281/zenodo.25392991) listed 304 companions; its 3-sigma parallax test let distant background stars through where a host pair's parallax was poor. Version 1.1 (Zenodo 10.5281/zenodo.25397900) re-checks every parallax and withdraws 42 stars, listed with reasons in the note and in WBC14_parallax.csv; 262 remain (237 Newtonian-bound, 25 a0-line only). The page id keeps its original number. The version 1.0 Crispy Chicken (HD 156924, skydex.org/crispy-chicken-gaia-dr4-1360196939846587136) is withdrawn; the nickname moved to Gaia DR4 3966667043935767168.\n") if V11 else ""
     y = f"""---
 id: {fid}
 name: {q(f'{len(N)} Uncatalogued Gaia DR4 Wide-Binary Companions')}
 batch_count: {len(N)}
-short_description: "304 uncatalogued stars moving with Gaia DR4 binaries, turning them into triples"
+short_description: "{len(N)} uncatalogued stars moving with Gaia DR4 binaries, turning them into triples"
 claim: {q(f'Gaia DR4 astrometry reveals {len(N)} co-moving third stars of Gaia DR4 resolved binaries that none of the checked double-star catalogues or publication searches lists; a proper-motion decoy test in the same fields gives a mean of 0.125 chance co-movers against 378 real ones.')}
 claim_type: new discovery
 kind: wide binary companions (batch)
@@ -131,7 +137,7 @@ identifiers:
   - "Informal names: Bandit (HD 108973), Smokey, Crispy Chicken (HD 156924), Fried Okra (own Skydex pages); the rest Zimmerman 2-301"
 summary_rows:
   - label: new companions
-    value: "{len(N)} (271 Newtonian-bound, 33 bound only on the a0 line)"
+    value: "{len(N)} ({NNB} Newtonian-bound, {NFW} bound only on the a0 line)"
   - label: candidates checked
     value: "354 (18 in WDS, 1 on Skydex, 3 not recovered, 28 failed Pan-STARRS)"
   - label: decoy control (8 shifted motions, 344 fields)
@@ -141,7 +147,7 @@ summary_rows:
   - label: projected separation
     value: "428 - 29,052 AU (median 2,417)"
 viewer_data:
-  export_pill: "304 new co-moving companions · decoys 0.125 vs 378 real"
+  export_pill: "{len(N)} new co-moving companions · decoys 0.125 vs 378 real"
   plot:
     mode: scatter
     x_label: Projected separation (AU)
@@ -173,7 +179,7 @@ reproduce:
     - path: findings/code/{fid}/catalog.csv
       label: All {len(N)} new companions with names, Gaia DR4/DR3 ids, host ids, positions, astrometry, separations and velocities
     - path: findings/assets/{fid}/overview.jpg
-      label: v_rel/v_esc vs separation for all 354 candidates (new vs removed) and sky positions of the 304
+      label: v_rel/v_esc vs separation for all 354 candidates (new vs removed) and sky positions of the {len(N)}
   data_inputs: {q('Gaia DR4 all_source_astrometry cones around 191,477 nss_resolved_pair binaries (ESA Gaia TAP); full method, checks and tables in Zenodo ' + DOI)}
 credit:
   observed_by: "ESA Gaia; Pan-STARRS1"
@@ -186,24 +192,24 @@ data:
 known_check:
   date: "2026-12-18"
   sources: ["WDS (by host, separation and PA)", "SUPERWIDE", "El-Badry & Rix 2018", "El-Badry et al. 2021", "Tian et al. 2020", "NESSI", "Moschella et al. 2022", "Gonzalez-Payo et al. 2023", "Gaia DR4 NSS tables", "SIMBAD", "Zenodo", "OpenAlex", "Skydex"]
-  result: "354 candidates in; 18 listed in WDS as a component of the host, 1 in a Skydex table; no publication found for the 304 under their Gaia DR4 or DR3 ids."
+  result: "354 candidates in; 18 listed in WDS as a component of the host, 1 in a Skydex table; no publication found for the {len(N)} under their Gaia DR4 or DR3 ids."
 reported_to: {q('Zenodo ' + DOI + ' (2026-12-18); not yet to WDS')}
 ---
 ## Plain-language summary
-Many stars that look like pairs are really triples: a third star far out moves through space with the pair. We found 304 such third stars around Gaia DR4 double stars that no catalogue of double or multiple stars lists, from a naked-eye-bright HD star (Bandit) to faint red dwarfs.
+Many stars that look like pairs are really triples: a third star far out moves through space with the pair. We found {len(N)} such third stars around Gaia DR4 double stars that no catalogue of double or multiple stars lists, from a naked-eye-bright HD star (Bandit) to faint red dwarfs.
 
 ## Introduction
 Wide binaries and triples are used to test gravity at low accelerations, and unseen third stars bias those tests. We searched around 191,477 resolved binaries of Gaia DR4 (100-200 pc, 20-5,000 AU apart) for co-moving third stars.
 
 ## Methods
-Gaia DR4 all-source stars within 30,000 AU of each binary with matching parallax (3 sigma), matching proper motion (5 sigma or the orbital allowance), clean astrometry and sky-plane relative velocity below escape speed; 354 were absent from SUPERWIDE, Tian+2020, El-Badry+2018/2021, NESSI, Moschella+2022, Gonzalez-Payo+2023 and the Gaia DR4 multiple-star tables. Each was then checked against WDS by host, separation and position angle, SIMBAD, Pan-STARRS DR2, and Zenodo/OpenAlex/Skydex by Gaia id, and re-screened in a fresh Gaia field with 8 decoy motions (10 and 20 km/s in +/-RA, +/-Dec).
+Gaia DR4 all-source stars within 30,000 AU of each binary with matching parallax (3 sigma), matching proper motion (5 sigma or the orbital allowance), clean astrometry and sky-plane relative velocity below escape speed; 354 were absent from SUPERWIDE, Tian+2020, El-Badry+2018/2021, NESSI, Moschella+2022, Gonzalez-Payo+2023 and the Gaia DR4 multiple-star tables. Each was then checked against WDS by host, separation and position angle, SIMBAD, Pan-STARRS DR2, and Zenodo/OpenAlex/Skydex by Gaia id, and re-screened in a fresh Gaia field with 8 decoy motions (10 and 20 km/s in +/-RA, +/-Dec){". Version 1.1 then re-checked every companion and host parallax against Gaia DR4 gaia_source (host parallax/error >= 10 and >= 4.5 mas, companion parallax/error >= 5, agreement within 3 sigma with a 0.05 mas allowance)" if V11 else ""}.
 
 ## Results
-304 pass every check: 271 are bound in projection by Newtonian escape speed and 33 only under the a0-line escape speed (a0 = 9.36e-11 m/s^2). The decoys give a mean of 0.125 chance co-movers per run against 378 real ones in the same 344 fields, so these are physical co-movers. Four have nicknames and their own pages: Bandit (brightest), Smokey (widest), Crispy Chicken (most tightly bound), Fried Okra (nearest); the rest are Zimmerman 2-301 in order of right ascension.
+{len(N)} pass every check: {NNB} are bound in projection by Newtonian escape speed and {NFW} only under the a0-line escape speed (a0 = 9.36e-11 m/s^2). The decoys give a mean of 0.125 chance co-movers per run against 378 real ones in the same 344 fields, so these are physical co-movers. Four have nicknames and their own pages: Bandit (brightest), Smokey (widest), Crispy Chicken (most tightly bound), Fried Okra (nearest); {"the rest keep their version 1.0 names Zimmerman N (numbers of withdrawn stars are retired)" if V11 else "the rest are Zimmerman 2-301 in order of right ascension"}.
 
 ## Discussion
-Boundness is projected and two-dimensional; radial velocities agreeing within about 1 km/s would confirm each triple in 3D. The 33 bound only on the a0 line depend on the gravity law and on the unknown line-of-sight separation and are listed as co-movers first. The decoy test shows co-motion; it does not decide which law binds them. Full note, scripts and a figure per companion: Zenodo {DOI}.
-"""
+Boundness is projected and two-dimensional; radial velocities agreeing within about 1 km/s would confirm each triple in 3D. The {NFW} bound only on the a0 line depend on the gravity law and on the unknown line-of-sight separation and are listed as co-movers first. The decoy test shows co-motion; it does not decide which law binds them. Full note, scripts and a figure per companion: Zenodo {DOI}.
+{BATCH_CORR}"""
     (repo / "findings" / f"{fid}.md").write_text(y)
     return fid
 
@@ -215,6 +221,11 @@ def main():
     only = [x for x in sys.argv[sys.argv.index("--only") + 1:] if not x.startswith("--")] if "--only" in sys.argv else None
     F = pd.read_csv("WBC14_final.csv")
     N = F[F.NEW == True].copy()  # noqa: E712
+    if V11:
+        V = pd.read_csv("WBC14_new_v1_1.csv", dtype={"third_sid": str})[["third_sid", "name"]]
+        N["third_sid_s"] = N.third_sid.astype("int64").astype(str)
+        N = N.drop(columns="name").merge(V.rename(columns={"third_sid": "third_sid_s"}), on="third_sid_s").drop(columns="third_sid_s")
+        assert len(N) == 262, len(N)
     Z = np.load(Path.home() / ".hermes/cache/scratch/wbc2/stage_A_wbc13.npz")
     Hg = dict(zip(Z["source_id"].astype(np.int64).tolist(), Z["phot_g_mean_mag"].astype(float).tolist()))
     n = 0
@@ -224,6 +235,10 @@ def main():
         if only and r["name"] not in only:
             continue
         fid, text = page(r, Hg)
+        if V11:
+            text = text.rstrip("\n") + "\n" + CORR_PAGE
+            if r["name"] == "Crispy Chicken":
+                text = text.replace("This one passes.", "The version 1.0 Crispy Chicken (HD 156924, skydex.org/crispy-chicken-gaia-dr4-1360196939846587136) was withdrawn, and the nickname moved here: this is the most tightly bound of the 262 survivors (it was Zimmerman 149 in version 1.0).")
         (repo / "findings" / f"{fid}.md").write_text(text)
         a = repo / "findings" / "assets" / fid; a.mkdir(parents=True, exist_ok=True)
         shutil.copy(figdir / f"{fid}.jpg", a / "figure.jpg")
