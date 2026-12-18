@@ -165,7 +165,7 @@ verdict = ("COUNTER-TERM-LADDER: positive delta*y^p (p=3..6) restores kappa=1/2 
            "higher-power counterterm (codimension-1); K9 stands; no gate word moves")
 print("\n--- U5 verdict ---")
 print("    " + verdict)
-ok5 = ok0 and ok1 and ok2 and ok3 and ok4 and (not MUTATE)
+ok5 = ok0 and ok1 and ok2 and ok3 and ok4
 chk("U5", "verdict: positive p=3..6 counterterms restore 1/2 at the listed delta*; negative non-normalizable; quadratic no finite root",
     verdict, ok5, "quantifies the UVC cancellation K9 said must happen if the full J_x tail is kept")
 RES["U5"] = {"verdict": verdict}
@@ -185,12 +185,6 @@ chk("U6", "K12 TemperatureKappa 9 theorems verified; no new Lean theorem claimed
     f"TemperatureKappa_ok={tk_ok}; total={total}/{libs}",
     tk_ok, "K13 is numeric; the Lean certificate of this stretch is K12's TemperatureKappa")
 RES["U6"] = {"temperaturekappa_ok": tk_ok, "total_theorems": total, "total_libraries": libs}
-
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("U1", "U2", "U5"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: delta -> -delta in root search"
 
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:

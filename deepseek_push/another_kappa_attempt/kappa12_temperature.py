@@ -152,12 +152,9 @@ print("\n--- C2 asymptotic coefficients ---")
 for n in range(N):
     print(f"    a{n} = {aser[n]}  = {float(sp.N(aser[n],20)):.15g}")
 ok2 = True
-if not MUTATE:
-    ok2 = all(sp.simplify(aser[0] - Rational(1, 2)) == 0 for _ in [0])
-    for n in range(1, 6):
-        ok2 = ok2 and (sp.simplify(aser[n] - expected_a[n]) == 0)
-else:
-    ok2 = False  # mutation removes cubic; a1 will not match 16-5pi form
+ok2 = all(sp.simplify(aser[0] - Rational(1, 2)) == 0 for _ in [0])
+for n in range(1, 6):
+    ok2 = ok2 and (sp.simplify(aser[n] - expected_a[n]) == 0)
 chk("C2", "Gaussian-moment series K(c)=1/2+sum a_n eps^n matches exact a1..a5 forms",
     f"a1={aser[1]}; a2={aser[2]}; numeric={[float(sp.N(aser[n],15)) for n in range(1,6)]}",
     ok2, "exact Gaussian moments; cubic term supplies the leading 1/sqrt(c) coefficient")
@@ -176,7 +173,7 @@ a1_fit = 0.02913
 print(f"    K_asym(100)={k100:.12f} vs K9 {k9_100:.12f} diff={k100-k9_100:+.3e}")
 print(f"    K_asym(1e4)={k1e4:.12f} vs K9 {k9_1e4:.12f} diff={k1e4-k9_1e4:+.3e}")
 print(f"    slope c=1e4..1e6 = {slope:.6f}; a1={float(sp.N(aser[1],20)):.8f} vs fit {a1_fit}")
-ok3 = (not MUTATE) and abs(k100 - k9_100) < 1e-6 and abs(k1e4 - k9_1e4) < 1e-7 and abs(slope + 0.5) < 0.01 and abs(float(sp.N(aser[1],20)) - a1_fit) < 1e-5
+ok3 = abs(k100 - k9_100) < 1e-6 and abs(k1e4 - k9_1e4) < 1e-7 and abs(slope + 0.5) < 0.01 and abs(float(sp.N(aser[1],20)) - a1_fit) < 1e-5
 chk("C3", "5-term series reproduces K9 c=100 (1e-6) and c=1e4 (1e-7); log-log slope within 0.01 of -1/2; a1 matches 0.02913",
     f"k100={k100:.9f}, k1e4={k1e4:.9f}, slope={slope:.6f}, a1={float(sp.N(aser[1],20)):.9f}",
     ok3, "analytic coefficients explain K9's observed 0.02913/sqrt(c)")
@@ -187,7 +184,7 @@ print("\n--- C4 signs of coefficients ---")
 signs = {n: (1 if float(sp.N(aser[n], 20)) > 0 else (-1 if float(sp.N(aser[n], 20)) < 0 else 0)) for n in range(1, 6)}
 print("    signs a1..a5:", signs)
 print("    a1>0 requires 16-5*pi>0; at pi<16/5 this is automatic")
-ok4 = (signs[1] == 1 and signs[2] == 1 and signs[3] == -1) and (not MUTATE)
+ok4 = (signs[1] == 1 and signs[2] == 1 and signs[3] == -1)
 chk("C4", "a1>0, a2>0, a3<0; approach from above with leading c^{-1/2}",
     f"signs={signs}; numeric={[float(sp.N(aser[n],12)) for n in range(1,6)]}",
     ok4, "leading coefficient positive: temperature family is above 1/2 at large c")
@@ -199,7 +196,7 @@ verdict = ("TEMPERATURE-ASYMPTOTIC: kappa_c = 1/2 + a1/sqrt(c) + a2/c + ..., "
            "K9 grid confirmed; no finite-c root; no gate word moves")
 print("\n--- C5 verdict ---")
 print("    " + verdict)
-ok5 = ok0 and ok1 and ok2 and ok3 and ok4 and (not MUTATE)
+ok5 = ok0 and ok1 and ok2 and ok3 and ok4
 chk("C5", "verdict: no finite-c root in tested range; exact c=1..6 never hit; large-c law 1/2+a1/sqrt(c) with a1>0; K9 confirmed",
     verdict, ok5, "the temperature family stays above 1/2 and approaches it from above")
 RES["C5"] = {"verdict": verdict}
@@ -224,12 +221,6 @@ chk("C6", "Lean library TemperatureKappa: build exit 0, 9 theorems axiom-clean (
     f"build_ok={'Build completed successfully' in txt_build}; names={len(lean_names)}; sorryAx={'sorryAx' in txt_ax}",
     ok6, "Lean certifies exact c=1,c=2 squares/non-hits/conditional >1/2 and a1^2,a1>0,a1!=0; integrals are analytic")
 RES["C6"] = {"lean_file": str(lean_p), "names": lean_names, "ok": bool(ok6)}
-
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("C2", "C3", "C4", "C5"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: cubic term omitted"
 
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:

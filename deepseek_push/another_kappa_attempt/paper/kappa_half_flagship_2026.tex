@@ -65,7 +65,7 @@ $J_x$ tail costs a tuned positive counterterm of $18.1\%$ of the cubic or $4.87\
 quartic Taylor coefficient (K13). The algebraic landing identities, exclusions and the new
 temperature-family bounds, the integrated conditional landing and all ten K11 falsifier-ladder
 rivals are certified in Lean~4, and a scalar-gradient realization of the TVP-1 one-point law is
-identified (77 theorems in twelve libraries, no \texttt{sorry}, standard
+identified (77 captured theorems in twelve libraries, no \texttt{sorry}, standard
 axioms only; the continuous maximum-entropy step is argued analytically, with the discrete Gibbs
 inequality certified); fourteen Python audit scripts pass with planted mutations that fail as
 declared. The full
@@ -569,7 +569,16 @@ a non-normalizable weight. Against the record's $\kappa_{\rm meas}=0.530146\pm0.
 $z(1/2)=+0.806$ and $z(\kappa_{\rm Jx})=+0.412$: both consistent, with the nonlinear value
 mildly closer to the central value; a $\sim1.5\%$ measurement of $a_0$ would separate them at
 $2\sigma$. Lean certifies the exact square identity, the non-hit and the conditional
-$>1/2$ arithmetic (3 theorems; total 77 in twelve libraries).
+$>1/2$ arithmetic (3 theorems; total 77 captured theorems in twelve libraries).
+
+\paragraph{Normalisation convention for K9.}
+K9 fixes $c=3$ by matching the quadratic term to the free law with $\sigma=a_0/\sqrt3$.
+At $c=3$ the nonlinear law has mean square $214/69=3.10$, so its rms is $1.76\,a_0$ and that
+matching no longer holds; requiring the nonlinear law itself to satisfy $\mathrm{rms}=a_0$
+gives $c_*=6.6086$ and $\kappa=0.510630$ ($+2.13\%$ above $1/2$ rather than $+2.95\%$).
+The conclusion is unchanged: K12 shows $\kappa(c)>1/2$ for every finite $c$ under either
+convention, so the nonlinear sector never lands on $1/2$. The K11 $1.473\%$ threshold for
+$J_x$ becomes about $1.06\%$ under the rms-matching convention.
 
 \paragraph{Tail dominance and tuned non-Gaussian hits (K10).}
 Finite even Taylor truncations of $V_{\rm ex}$ all move $\kappa$ in the opposite direction:
@@ -688,7 +697,7 @@ as stated in Section~\ref{sec:tvp}.
 
 \begin{table}[t]
 \centering
-\caption{Lean certificate inventory (77 theorems). Build/axioms captures are in the lane.}
+\caption{Lean certificate inventory (77 captured theorems). Build/axioms captures are in the lane.}
 \label{tab:lean}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -721,7 +730,7 @@ $a_0=a_T\sqrt{3\pi/8}$, and returns $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$
 nodes are TVP-1 (postulate), TVP-2 maximum-entropy Gaussian (derived), Gaussian moments
 (derived), TVP-T (postulate), Friedmann (standard GR), TVP-3 dictionary reading (reading), and
 the landing (derived), with every derived node backed by a Lean theorem or script capture
-\cite{K14K}. It also verifies all 77 theorems in twelve libraries are axiom-clean with no
+\cite{K14K}. It also verifies all 77 captured theorems in twelve libraries are axiom-clean with no
 \texttt{sorryAx}, the integer-$c$ Lean closure c=1..6, and the canonical conditional wording.
 K15 adds \texttt{LadderKappa} (9 theorems) certifying the remaining d=4, p=4, d=2 candidates and
 maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theorem
@@ -1139,7 +1148,7 @@ lattice covariance; cubic covariance-isotropy and scaled chi-3 moment theorems).
 \texttt{LadderKappa.lean} (d=4, p=4, d=2 candidates; full 11-row K11 rival mapping).
 \bibitem{K14K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K14.md}, \texttt{kappa14\_logic\_audit.py}, \texttt{K14\_LOGIC.md},
-\texttt{TVPCompletion.lean} (integrated conditional TVP theorem; acyclic derivation DAG; 77 theorems / 12 libraries).
+\texttt{TVPCompletion.lean} (integrated conditional TVP theorem; declared acyclic derivation DAG; 77 captured theorems / 12 libraries).
 \bibitem{K12K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K12.md}, \texttt{kappa12\_temperature.py}, \texttt{K12\_TEMPERATURE.md},
 \texttt{TemperatureKappa.lean} (integer-$c$ sequence; large-$c$ asymptotic coefficients; 9 Lean theorems).

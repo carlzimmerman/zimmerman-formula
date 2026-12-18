@@ -228,14 +228,6 @@ chk("L5", "verdict: derivation logic closed and audited; 59 theorems/10 librarie
     verdict, ok5, "what remains outside Lean is the physical measure TVP-1, the reading TVP-3 and the normalisation TVP-T, all named")
 RES["L5"] = {"verdict": verdict}
 
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("L2", "L4"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: TVP-1 relabelled derived with no evidence"
-            if c["id"] == "L5":
-                c["ok"] = False
-
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:
     print(f"[{'PASS' if c['ok'] else 'FAIL'}] {c['id']} {c['name']}")

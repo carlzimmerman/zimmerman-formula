@@ -9,7 +9,7 @@ Lane: `deepseek_push/another_kappa_attempt`.
 - Paper (PDF): `deepseek_push/another_kappa_attempt/paper/kappa_logic_closure_2026.pdf`
   (6 pp, 0 overfull boxes; compile with `tectonic -X compile kappa_logic_closure_2026.tex --outdir .`)
 - Companion flagship: `deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.tex`
-  (v1.6, 23 pp, 0 overfull boxes)
+  (v1.9, 24 pp, 0 overfull boxes)
 - Lane note: `deepseek_push/another_kappa_attempt/K14_LOGIC.md`
 - Frozen K14 criteria: `deepseek_push/another_kappa_attempt/FROZEN_CRITERIA_K14.md`
   (commit `0c4d3e56fa`, written/committed alone before Lean edits and script).
@@ -24,7 +24,7 @@ The claim is conditional and the hypotheses are named in one Lean theorem,
 - `0 < G`, `0 < rho_Λ`;
 - `H_Λ = sqrt(8 π G ρ_Λ / 3)` (standard GR Friedmann/de Sitter);
 - `a_T = c H_Λ / (2 π)` (TVP-T normalisation postulate);
-- `a0 = a_T sqrt(3 π / 8)` (TVP-3 dictionary reading with the 3D Gaussian moment ratio).
+- `a0 = a_T * (sqrt 3 / sqrt(8/π))` (TVP-3 dictionary reading with the 3D Gaussian moment ratio; rewritten with `gauss_rms_over_mean`).
 Concludes `a0 = (1/2) c sqrt(G ρ_Λ)`. Companion theorems give `κ = 1/2` explicitly,
 the general `α` family, and `α/2 = 1/2 ↔ α = 1`.
 
@@ -38,8 +38,9 @@ the general `α` family, and `α/2 = 1/2 ↔ α = 1`.
    `>1/2` and non-hit proofs for the K9 temperature family. Together with
    `FullJxKappa` (`c=3`), all integer `c=1..6` values in the K12 sequence are now
    Lean-certified.
-3. `kappa14_logic_audit.py`: acyclic derivation-DAG audit + Lean capture audit +
-   canonical wording audit. Normal 6/6 PASS exit 0; MUTATE (TVP-1 relabelled
+3. `kappa14_logic_audit.py`: declared acyclic derivation-DAG audit + Lean capture audit +
+   canonical wording audit (the DAG is a declared table checked for acyclicity and evidence
+   existence, not an independent test of Lean's dependency graph). Normal 6/6 PASS exit 0; MUTATE (TVP-1 relabelled
    `derived` with no evidence) 3/6 exit 1 (L2/L4/L5 fail as declared).
 4. K15 adds the 11th Lean library `LadderKappa` (9 theorems) certifying the remaining
    d=4, p=4, d=2 K11 falsifier-ladder rows; the audit maps all 11 rows to the reference
@@ -50,7 +51,7 @@ the general `α` family, and `α/2 = 1/2 ↔ α = 1`.
    scalar's gradient has the exact chi-3 law and `M2/M1 = sqrt(3π/8)`; lattice covariance
    scalar to `1e-12`, 100k MC ratio to `1.3e-4`; realization only, TVP-1 not derived from
    frozen v3s and the vector formulation is kept in the record.
-6. Totals: **77 theorems / 12 libraries**, all captures clean, `sorryAx` 0.
+6. Totals: **77 captured theorems / 12 libraries**, all captures clean, `sorryAx` 0.
 
 ## Review checklist (also printed in the paper)
 
@@ -84,7 +85,7 @@ lake env lean TVPCompletion.lean
 lake env lean TemperatureKappa.lean
 
 cd deepseek_push/another_kappa_attempt/paper
-tectonic -X compile kappa_logic_closure_2026.tex --outdir .   # 5 pp, 0 overfull
+tectonic -X compile kappa_logic_closure_2026.tex --outdir .   # 6 pp, 0 overfull
 ```
 
 ## Explicit non-Lean boundary
@@ -102,10 +103,11 @@ variational theorem is newly formalised.
 - `0c4d3e56fa` K14 charter
 - `85a7baea33` K12 + K13 lanes + TemperatureKappa (9 theorems)
 - `8450f61e05` K14 lane + TVPCompletion + TemperatureKappa 18 theorems
-- `6b58e7ea8a` flagship v1.6
+- `6b58e7ea8a` flagship v1.6 (superseded by v1.9)
 - `a1463df954` K15 charter
 - `7ee4eeda90` K15 lane + LadderKappa
 - `7bf6da6e03` K16 charter
 - `3173649c8f` K16 lane + ScalarGradientKappa
 - `1b71fc35c4` flagship v1.8
+- `8f201b4618` K16 scaled chi-3 extension (flagship v1.9)
 - current commit: review paper `kappa_logic_closure_2026.tex/.pdf` + this handoff

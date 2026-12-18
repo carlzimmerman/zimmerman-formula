@@ -129,8 +129,6 @@ ok4 = (abs(forecast["0.015"]["full Jx (K9)"] - fjx["frac_dist"] / 0.015) < 1e-9 
        forecast["0.015"]["full Jx (K9)"] > 2 - 0.05 and
        forecast["0.03"]["P-ME / p=1 (d=3)"] > 2 and
        forecast["0.015"]["P-ME / p=1 (d=3)"] < 5)
-if MUTATE:
-    ok4 = False
 chk("P4", "forecast at f=3/2/1.5/1%: Jx crosses 2sigma at f<=1.473%, P-ME at f<=3.192%",
     f"at 1.5%: Jx {forecast['0.015']['full Jx (K9)']:.2f}sigma, PME {forecast['0.015']['P-ME / p=1 (d=3)']:.2f}sigma; at 3%: PME {forecast['0.03']['P-ME / p=1 (d=3)']:.2f}sigma",
     ok4, "a 1.5% a0 measurement separates full Jx from Gaussian at 2sigma; 3.2% for P-ME")
@@ -160,12 +158,6 @@ ok6 = set(outside) == {"swapped dictionary", "component-time dictionary"} and le
 chk("P6", "9/11 candidates within 2sigma; swapped and component-time excluded; ladder adopted; no gate word moves",
     f"inside={len(inside)}/11; outside={outside}",
     ok6, "current data do not decide between Gaussian, Jx, P-ME and nearby rows")
-
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("P2", "P4"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: 1-sigma thresholds"
 
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:

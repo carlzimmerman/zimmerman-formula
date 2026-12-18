@@ -33,9 +33,9 @@ theorem tvp_completion_landing (a0 aT H c G rho : ℝ)
     (hG : 0 < G) (hrho : 0 < rho)
     (hFriedmann : H = Real.sqrt (8 * Real.pi * G * rho / 3))
     (hTVPT : aT = c * H / (2 * Real.pi))
-    (hTVP3 : a0 = aT * Real.sqrt (3 * Real.pi / 8)) :
+    (hTVP3 : a0 = aT * (Real.sqrt 3 / Real.sqrt (8 / Real.pi))) :
     a0 = (1 / 2) * c * Real.sqrt (G * rho) := by
-  rw [hTVP3, hTVPT, hFriedmann]
+  rw [hTVP3, hTVPT, hFriedmann, gauss_rms_over_mean]
   have hmain := ThermalKappa.thermal_kappa c G rho hG hrho
   rw [hmain]
   ring
@@ -45,7 +45,7 @@ theorem tvp_completion_kappa_half (a0 aT H c G rho : ℝ)
     (hc : 0 < c) (hG : 0 < G) (hrho : 0 < rho)
     (hFriedmann : H = Real.sqrt (8 * Real.pi * G * rho / 3))
     (hTVPT : aT = c * H / (2 * Real.pi))
-    (hTVP3 : a0 = aT * Real.sqrt (3 * Real.pi / 8)) :
+    (hTVP3 : a0 = aT * (Real.sqrt 3 / Real.sqrt (8 / Real.pi))) :
     a0 / (c * Real.sqrt (G * rho)) = 1 / 2 := by
   have h := tvp_completion_landing a0 aT H c G rho hG hrho hFriedmann hTVPT hTVP3
   have hGr : 0 < Real.sqrt (G * rho) := Real.sqrt_pos.mpr (mul_pos hG hrho)
@@ -58,9 +58,9 @@ theorem tvp_completion_alpha (a0 aT H c G rho alpha : ℝ)
     (hG : 0 < G) (hrho : 0 < rho)
     (hFriedmann : H = Real.sqrt (8 * Real.pi * G * rho / 3))
     (hTVPT : aT = alpha * (c * H / (2 * Real.pi)))
-    (hTVP3 : a0 = aT * Real.sqrt (3 * Real.pi / 8)) :
+    (hTVP3 : a0 = aT * (Real.sqrt 3 / Real.sqrt (8 / Real.pi))) :
     a0 = (alpha / 2) * c * Real.sqrt (G * rho) := by
-  rw [hTVP3, hTVPT, hFriedmann]
+  rw [hTVP3, hTVPT, hFriedmann, gauss_rms_over_mean]
   have hmain := ThermalKappa.thermal_kappa c G rho hG hrho
   calc
     alpha * (c * Real.sqrt (8 * Real.pi * G * rho / 3) / (2 * Real.pi)) *

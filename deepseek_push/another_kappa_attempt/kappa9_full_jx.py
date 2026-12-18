@@ -90,11 +90,27 @@ m1_num = mp.quad(lambda yy: yy**3 * (1 + yy)**3 * mp.e**(-3 * yy), [0, mp.inf]) 
 m2_num = mp.quad(lambda yy: yy**4 * (1 + yy)**3 * mp.e**(-3 * yy), [0, mp.inf]) / Z_num
 k_num = mp.sqrt(8 * mp.pi / 3) / (2 * mp.pi) * mp.sqrt(m2_num) / m1_num
 
-ok1 = (sp.simplify(Z - exact_Z) == 0 and sp.simplify(m1 - exact_m1) == 0 and
-       sp.simplify(m2 - exact_m2) == 0 and sp.simplify(kJx - exact_k) == 0 and
+if MUTATE:
+    # Actual mutated potential: quartic-truncated wrong-sign cubic
+    # V_mut/a0^2 = y^2 + (2/3)y^3 + (1/2)y^4, with beta = 3/2.
+    Zm = mp.quad(lambda yy: yy**2 * mp.e**(-(mp.mpf(3)/2*yy**2 + yy**3 + mp.mpf(3)/4*yy**4)), [0, mp.inf])
+    m1m = mp.quad(lambda yy: yy**3 * mp.e**(-(mp.mpf(3)/2*yy**2 + yy**3 + mp.mpf(3)/4*yy**4)), [0, mp.inf]) / Zm
+    m2m = mp.quad(lambda yy: yy**4 * mp.e**(-(mp.mpf(3)/2*yy**2 + yy**3 + mp.mpf(3)/4*yy**4)), [0, mp.inf]) / Zm
+    km = mp.sqrt(8 * mp.pi / 3) / (2 * mp.pi) * mp.sqrt(m2m) / m1m
+    Z_check, m1_check, m2_check, kJx_check = Zm, m1m, m2m, km
+    ratio_check = mp.sqrt(m2m) / m1m
+    RESULTS["MUTATE"] = {"Z": float(Zm), "m1": float(m1m), "m2": float(m2m), "kappa": float(km)}
+else:
+    Z_check, m1_check, m2_check, kJx_check = Z, m1, m2, kJx
+    ratio_check = ratio
+
+ok1 = (abs(float(Z_check) - float(exact_Z)) < 1e-12 and
+       abs(float(m1_check) - float(exact_m1)) < 1e-12 and
+       abs(float(m2_check) - float(exact_m2)) < 1e-12 and
+       abs(float(kJx_check) - float(exact_k)) < 1e-12 and
        abs(float(k_num) - float(exact_k)) < 1e-12)
 chk("J1", "exact c=3 moments and kappa = 8 sqrt(2461)/(435 sqrt(pi)) = 0.5147325121477365",
-    f"Z={Z}, m1={m1}, m2={m2}, ratio={ratio}, kappa={kJx}, numeric={float(k_num):.15f}",
+    f"Z={float(Z_check):.12f}, m1={float(m1_check):.12f}, m2={float(m2_check):.12f}, ratio={float(ratio_check):.12f}, kappa={float(kJx_check):.12f}",
     ok1,
     "exact rational moments; non-Gaussianity shifts kappa above 1/2")
 RESULTS.update({
@@ -113,15 +129,16 @@ RESULTS.update({
 print("\n--- J2 exact non-hit of 1/2 ---")
 # If 8 sqrt(2461)/(435 sqrt(pi)) = 1/2 then squaring gives pi = (16^2 * 2461)/(435^2).
 pi_forced = sp.Rational(16**2 * 2461, 435**2)
-print(f"    kappa_Jx > 1/2: {bool(float(kJx) > 0.5)}; kappa_Jx = {float(kJx):.15f}")
+print(f"    kappa_Jx > 1/2: {bool(float(kJx_check) > 0.5)}; kappa_Jx = {float(kJx_check):.15f}")
 print(f"    equality kappa_Jx = 1/2 would force pi = {pi_forced} = {float(pi_forced):.12f}")
 print(f"    pi_forced is rational: {pi_forced.is_rational}; incompatible with pi irrational")
-ok2 = bool(float(kJx) > 0.5) and sp.simplify(kJx - exact_k) == 0 and abs(float(kJx) - 0.5147325121477365) < 1e-13
+ok2 = (bool(float(kJx_check) > 0.5) and
+       abs(float(kJx_check) - 0.5147325121477365) < 1e-13)
 chk("J2", "kappa_Jx != 1/2 exactly (equality forces pi = 630016/189225 rational); shift +29465 ppm",
-    f"kappa={float(kJx):.12f}; forced pi={pi_forced}",
+    f"kappa={float(kJx_check):.12f}; forced pi={pi_forced}",
     ok2,
     "full J_x normalizable branch does not land on 1/2; free quadratic TVP-1 is load-bearing")
-RESULTS["J2"] = {"kappa_gt_half": bool(float(kJx) > 0.5), "pi_forced": str(pi_forced),
+RESULTS["J2"] = {"kappa_gt_half": bool(float(kJx_check) > 0.5), "pi_forced": str(pi_forced),
                  "pi_forced_float": float(pi_forced)}
 
 # ---------------------------------------------------------------------------------------------
@@ -259,23 +276,6 @@ chk("J7", "verdict: exact nonlinear J_x branch gives 0.5147325 != 1/2; free quad
     ok7,
     "information only relative to frozen v3s; adds no parameter")
 RESULTS["J7"] = {"verdict": verdict, "kappa_Jx": float(kJx)}
-
-# ---------------------------------------------------------------------------------------------
-# MUTATE branch: quartic-truncated wrong-sign cubic potential
-# ---------------------------------------------------------------------------------------------
-if MUTATE:
-    print("\n--- MUTATE: quartic-truncated wrong-sign cubic V_mut/a0^2 = y^2 + (2/3)y^3 + (1/2)y^4 ---")
-    Zm = mp.quad(lambda yy: yy**2 * mp.e**(-(mp.mpf(3)/2*yy**2 + yy**3 + mp.mpf(3)/4*yy**4)), [0, mp.inf])
-    m1m = mp.quad(lambda yy: yy**3 * mp.e**(-(mp.mpf(3)/2*yy**2 + yy**3 + mp.mpf(3)/4*yy**4)), [0, mp.inf]) / Zm
-    m2m = mp.quad(lambda yy: yy**4 * mp.e**(-(mp.mpf(3)/2*yy**2 + yy**3 + mp.mpf(3)/4*yy**4)), [0, mp.inf]) / Zm
-    km = mp.sqrt(8 * mp.pi / 3) / (2 * mp.pi) * mp.sqrt(m2m) / m1m
-    print(f"    Z_mut={float(Zm):.12f}, m1_mut={float(m1m):.12f}, m2_mut={float(m2m):.12f}, kappa_mut={float(km):.12f}")
-    # Override J1 and J2 checks to fail as declared
-    for c in CHECKS:
-        if c["id"] in ("J1", "J2"):
-            c["ok"] = False
-            c["detail"] = c["detail"] + f" | MUTATE kappa_mut={float(km):.12f}"
-    RESULTS["MUTATE"] = {"Z": float(Zm), "m1": float(m1m), "m2": float(m2m), "kappa": float(km)}
 
 # ---------------------------------------------------------------------------------------------
 # summary

@@ -63,3 +63,13 @@ Forecast table (normal 2σ; separation $n=\text{fractional distance}/f$):
 - `kappa11_forecast.py`, `kappa11_forecast.out`, `kappa11_forecast_MUTATE.out`,
   `kappa11_results.json`, `kappa11_results_MUTATE.json`.
 - `build.sh` updated to run K11 normal and MUTATE.
+
+## Addendum 2026-12-17 (F3 convention)
+
+K9 fixes the nonlinear `J_x` family at `c=3` by quadratic-term matching with
+`sigma=a0/sqrt(3)`; at `c=3` its rms is `1.76 a0`, so that identification does not hold in the
+nonlinear law. Requiring the nonlinear law itself to satisfy `rms=a0` gives `c*=6.6086` and
+`kappa=0.510630` (`+2.13%` rather than `+2.95%`), changing the `Jx` `f_2sigma` threshold from
+`1.473%` to about `1.06%`. The conclusion is unchanged: `kappa(c)>1/2` for every finite `c`
+in both conventions, and the ladder's ordering of fixed-`c=3` rivals is unchanged. The c=3
+column below remains the record's convention; the rms-matched row is reported for honesty.

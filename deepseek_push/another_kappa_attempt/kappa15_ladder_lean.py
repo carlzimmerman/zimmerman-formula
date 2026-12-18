@@ -176,12 +176,6 @@ chk("V5", "verdict: LADDER-LEAN-CLOSED; all ten rivals have Lean non-hits; 68 th
     verdict, okv5, "the K11 falsifier ladder is now fully backed by Lean theorem names")
 RES["V5"] = {"verdict": verdict}
 
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("V2", "V5"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: d=4 mapping points at d4_phantom_not_half"
-
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:
     print(f"[{'PASS' if c['ok'] else 'FAIL'}] {c['id']} {c['name']}")

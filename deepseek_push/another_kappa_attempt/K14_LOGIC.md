@@ -96,3 +96,16 @@ boundary is stated in the charter and note.
   10th `[[lean_lib]]` entry in `fable_independent_2026/lean_2026/lakefile.toml`.
 - `TemperatureKappa.lean` extended to 18 theorems; build/axioms captures refreshed.
 - `build.sh` updated to run K14 normal/MUTATE and the TVPCompletion build/axioms.
+
+## Addendum 2026-12-17 (Claude review F2/F4, post-K15/K16)
+
+- **F2 (description).** This K14 file records the *declared* DAG table inside
+  `kappa14_logic_audit.py`. The audit proves that the declared table is acyclic and that every
+  evidence item it names exists; it is not an independent check against Lean's dependency
+  graph. The `TVPCompletion` hypotheses have since been strengthened: `hTVP3` is stated as
+  `a0 = aT * (sqrt 3 / sqrt (8 / pi))` and the landing rewrites with
+  `gauss_rms_over_mean`, so the Gaussian-moments dependency is now real in Lean.
+- **F4 (count).** The Lean count is a count of `#print axioms` lines. The current full
+  inventory (after K15/K16 and the K16 scaled chi-3 closure) is **77 captured theorems in 12
+  libraries**; one additional public theorem (`pi_lt_16_5`) is not printed, and four private
+  helper lemmas exist.

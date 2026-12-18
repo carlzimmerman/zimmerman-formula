@@ -22,7 +22,7 @@
 \title{\bfseries Conditional derivation of $\kappa=\tfrac12$ in the Thermal-Vector Completion:\\[2pt]
 logic closure, Lean certificates, and the exact boundary}
 \author{Zimmerman Formula Program --- internal review paper for Claude}
-\date{17 December 2026 \quad (companion to flagship v1.6; lane K14)}
+\date{17 December 2026 \quad (companion to flagship v1.9; lane K14)}
 
 \begin{document}
 \maketitle
@@ -42,8 +42,9 @@ fully Lean-closed in \Lea{TemperatureKappa} (18 theorems) plus \Lea{FullJxKappa}
 ($c=3$), the K11 falsifier ladder is fully Lean-closed in a new 11th library
 \Lea{LadderKappa} (all ten rivals have non-hit theorems), a new 12th library
 \Lea{ScalarGradientKappa} (9 theorems) certifies the covariance-isotropy step and the
-scaled chi-3 moment/landing identities of a scalar-gradient realization of the TVP-1 one-point law, and an acyclic derivation-DAG audit
-checks every node against Lean captures: 77 theorems in 12 libraries, all standard axioms,
+scaled chi-3 moment/landing identities of a scalar-gradient realization of the TVP-1 one-point law, and the declared derivation-DAG is acyclic and every evidence item it names resolves in the Lean
+captures (the audit checks the declared table, not Lean's dependency graph): 77 captured
+theorems in 12 libraries, all standard axioms,
 no \texttt{sorryAx}. The audit
 distinguishes what Lean certifies from the named non-Lean physical inputs and records
 the non-Gaussian boundary (full $J_x$ gives $\kappa_{\rm Jx}=0.5147325$, not $1/2$).
@@ -76,8 +77,8 @@ The integrated Lean theorem is in \Lea{TVPCompletion.lean} (10th library, 4 theo
 \item $0<G$, $0<\rho$;
 \item $H_\Lambda=\sqrt{8\pi G\rho_\Lambda/3}$ (standard GR Friedmann/de Sitter);
 \item $a_T=cH_\Lambda/(2\pi)$ (TVP-T normalisation);
-\item $a_0=a_T\sqrt{3\pi/8}$ (TVP-3 dictionary reading, with the 3D Gaussian moment
-ratio $M_2/M_1=\sqrt{3\pi/8}$);
+\item $a_0=a_T\,(\sqrt3/\sqrt{8/\pi})$ (TVP-3 dictionary reading, with the 3D Gaussian moment
+ratio $M_2/M_1=\sqrt{3\pi/8}$; the Lean proof rewrites via \Lean{gauss_rms_over_mean});
 \end{enumerate}
 yields $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$. The companion theorem
 \Lean{tvp_completion_kappa_half} additionally assumes $0<c$ and returns
@@ -86,7 +87,7 @@ $a_T$ by $\alpha cH_\Lambda/(2\pi)$ and returns
 $a_0=(\alpha/2)c\sqrt{G\rho_\Lambda}$; and
 \Lean{tvp_completion_alpha_half_iff} proves $\alpha/2=1/2\iff\alpha=1$.
 \end{quote}
-The constant $\sqrt{3\pi/8}$ in hypothesis 4 is the Gaussian moment ratio certified
+The constant $\sqrt3/\sqrt{8/\pi}$ in hypothesis 4 is rewritten by the Lean proof to $\sqrt{3\pi/8}$, the Gaussian moment ratio certified
 from the exact radial integrals in \Lea{AnotherKappa}:
 \Lean{gauss_radial_moment_one},
 \Lean{gauss_radial_moment_two},
@@ -124,8 +125,12 @@ relations already present, not a theorem of the distribution alone.
 an explicit hypothesis, not hidden in the algebra.
 \end{itemize}
 
-The logical structure is recorded as an acyclic DAG in
-\Lea{kappa14_logic_audit.py}; Table~\ref{tab:dag} reproduces it. The topological order
+The declared logical structure is recorded as an acyclic DAG in
+\Lea{kappa14_logic_audit.py}; Table~\ref{tab:dag} reproduces it. The audit establishes that
+this declared table is acyclic and that every evidence item it names exists; it is not an
+independent test of Lean's internal dependency graph. The TVP-3 hypothesis now uses
+$\sqrt3/\sqrt{8/\pi}$ and rewrites through \Lean{gauss_rms_over_mean}, so the
+Gaussian-moments dependency is real in Lean. The topological order
 is \texttt{Friedmann}, \texttt{TVP-1}, \texttt{TVP-2\_maxent},
 \texttt{Gaussian\_moments}, \texttt{TVP-3\_reading}, \texttt{TVP-T},
 \texttt{Landing}; there are exactly two postulates, one reading, and one standard-GR
@@ -157,14 +162,14 @@ Landing & derived & TVP-T, Friedmann, TVP-3\_reading, Gaussian\_moments & Lean \
 
 All captures are built in \Lea{fable_independent_2026/lean_2026} with Mathlib
 \texttt{v4.34.0-rc2}; each library has its own \texttt{[[lean\_lib]]} entry and
-\texttt{defaultTargets} is unchanged. Table~\ref{tab:lean} lists the eleven libraries
-and the 68 theorems. Every axiom capture contains only
+\texttt{defaultTargets} is unchanged. Table~\ref{tab:lean} lists the twelve libraries
+and the 77 captured theorems. Every axiom capture contains only
 \texttt{[propext, Classical.choice, Quot.sound]} and no \texttt{sorryAx}; the audit
 script verifies this mechanically (\Lea{kappa14_logic_audit.py}, check L3).
 
 \begin{table}[t]
 \centering
-\caption{Lean certificate inventory (68 theorems in 11 libraries).}
+\caption{Lean certificate inventory (77 captured theorems in 12 libraries).}
 \label{tab:lean}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -289,7 +294,7 @@ $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$; the 3D Gaussian radial integrals and moment
 from Mathlib's integral lemmas; the finite Gibbs/KL inequality and finite-set
 maximum-entropy theorem; the exact integer-$c$ sequence $c=1,\dots,6$ with
 $>1/2$ and non-hit of $1/2$; the full-$J_x$ non-hit; the leading asymptotic
-coefficient $a_1>0$; and all ten K11 rival non-hits. Totals: 77 theorems,
+coefficient $a_1>0$; and all ten K11 rival non-hits. Totals: 77 captured theorems,
 12 libraries, clean axioms, no \texttt{sorryAx}.
 
 \textbf{Named non-Lean inputs.}
@@ -304,10 +309,20 @@ No continuum variational theorem is newly formalised in K14. These boundaries ar
 stated in the charter and note; the logic audit records postulates and reading as
 non-derived nodes rather than hiding them inside the landing theorem.
 
+\paragraph{Normalisation convention for the nonlinear $J_x$ boundary.}
+K9 fixes $c=3$ by matching the quadratic term to the free law with
+$\sigma=a_0/\sqrt3$; in the nonlinear law at $c=3$ the rms is $1.76\,a_0$, so the $a_0$
+identification no longer holds there. Requiring the nonlinear law itself to satisfy
+$\mathrm{rms}=a_0$ gives $c_*=6.6086$ and $\kappa=0.510630$ ($+2.13\%$ above $1/2$ rather
+than $+2.95\%$). The conclusion is unchanged: K12 proves $\kappa(c)>1/2$ for every finite
+$c$ under either convention, so the nonlinear sector never lands on $1/2$. The K11 ladder's
+$1.473\%$ threshold for $J_x$ becomes about $1.06\%$ under the rms-matching convention.
+
+
 \section{Reproduction and review checklist}
 
 All artifacts are in \Lea{deepseek_push/another_kappa_attempt} (lane) and
-\Lea{fable_independent_2026/lean_2026} (Lean). Directly verified for v1.6:
+\Lea{fable_independent_2026/lean_2026} (Lean). Directly verified for v1.9:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
 \item K14 audit: \Lea{python3 kappa14_logic_audit.py} -> normal 6/6 PASS exit 0;
 \Lea{KAPPA14_MUTATE=1} -> 3/6 (L2/L4/L5 fail as declared) exit 1.

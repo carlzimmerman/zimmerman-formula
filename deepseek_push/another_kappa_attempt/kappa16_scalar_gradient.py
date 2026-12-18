@@ -236,12 +236,6 @@ ok6 = ok0 and w1_ok and ok2 and ok3 and ok4 and ok5
 chk("W6", "verdict: SCALAR-GRADIENT-REALIZATION; 77 theorems/12 libraries; no gate word moves",
     verdict, ok6, "one scalar degree + spatial dimension 3 reproduces the TVP-1 one-point law")
 
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("W1", "W2", "W6"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: anisotropic kernel breaks scalar covariance"
-
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:
     print(f"[{'PASS' if c['ok'] else 'FAIL'}] {c['id']} {c['name']}")

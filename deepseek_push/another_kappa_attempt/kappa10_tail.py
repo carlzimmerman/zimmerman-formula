@@ -82,7 +82,7 @@ RES["T0"] = {"coeffs": [str(c) for c in coeffs[:7]], "diff4": [str(c) for c in d
 kex = kap(Vex, upper=120.0)
 if MUTATE:
     kex = kap(VT4, upper=20.0)
-ok1 = (not MUTATE) and abs(kex - K9_EXACT) < 1e-9
+ok1 = abs(kex - K9_EXACT) < 1e-9
 print("\n--- T1 exact K9 quadrature ---")
 print(f"    kappa(V_ex) = {kex:.15f}; K9 exact = {K9_EXACT:.15f}; diff = {kex - K9_EXACT:+.2e}")
 chk("T1", "quadrature reproduces exact K9 kappa = 0.5147325121477365 to 1e-9",
@@ -158,7 +158,7 @@ if lam_star is not None:
 else:
     deriv = float("nan")
 mono = all(grid_vals[str(pts[i])] <= grid_vals[str(pts[i+1])] + 1e-12 for i in range(len(pts)-1)) and grid_vals["0.95"] <= grid_vals["1.0"] + 1e-12
-ok5 = mono and (not MUTATE) and (lam_star is not None) and (grid_vals[str(lam_star)] - 0.5) ** 2 < 1e-12
+ok5 = mono and (lam_star is not None) and (grid_vals[str(lam_star)] - 0.5) ** 2 < 1e-12
 chk("T5", "kappa(lambda) increases across the sampled family; derivative at root reported",
     f"values={ {k: round(v,9) for k,v in grid_vals.items()} }; dkappa/dlambda@root={deriv:.6f}",
     ok5, "the interpolation stays below 1/2 until the exact J_x tail turns on, then crosses 1/2 near lambda*=0.937")
@@ -171,17 +171,11 @@ verdict = ("TAIL-DOMINATED: finite Taylor truncations all give kappa<1/2; exact 
 print(f"    {verdict}")
 print("    K9 exact value stands; exact 1/2 is codimension-1 in this shape family, not Gaussian-unique;")
 print("    frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never pooled")
-ok6 = ok1 and ok2 and ok3 and ok4 and ok5 and (not MUTATE)
+ok6 = ok1 and ok2 and ok3 and ok4 and ok5
 chk("T6", "verdict: tail decides sign; tuned non-Gaussian 1/2 exists at lambda*; K9 stands; no gate word moves",
     f"verdict={verdict}; lambda*={lam_star}",
     ok6, "Taylor-only arguments cannot determine the sign of the non-Gaussian shift")
 RES["T6"] = {"verdict": verdict, "lambda_star": lam_star}
-
-if MUTATE:
-    for c in CHECKS:
-        if c["id"] in ("T1", "T3", "T5", "T6"):
-            c["ok"] = False
-            c["detail"] += " | MUTATE: V_ex replaced by T4"
 
 n_pass = sum(1 for c in CHECKS if c["ok"])
 for c in CHECKS:
