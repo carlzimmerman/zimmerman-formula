@@ -49,3 +49,7 @@ Newtonian and a0-line escape-speed curves); the 304 figures go with the Zenodo r
 
 **Caveats.** Boundness is projected and two-dimensional (no radial velocities). Chunks of WBC13+ finished
 after 11:09 on 2026-12-18 are not in this lane. Information only; adopts nothing; changes no gate word.
+
+**Published.** Zenodo 10.5281/zenodo.25392991 (2026-12-18): NOTE.pdf, WBC14_new.csv, WBC14_final.csv and
+WBC14_archive.zip (scripts, tables, note source, 304 figures); receipt `note/WBC14_zenodo_record.json`;
+decision `note/CARL_DECISION_2026-12-18_ZENODO.md`.
