@@ -1,0 +1,168 @@
+==============================================================================
+S1  anchors and the exact TVP chain
+==============================================================================
+  rho_Lambda        5.842446e-27 kg/m^3   (8.6304e+10 Msun/Mpc^3)
+  H_Lambda          1.807422e-18 s^-1   (H0*sqrt(OL))
+  T_dS              2.1972e-30 K
+  a_T = c k_B T/hbar 8.623833e-11 m/s^2
+  a0 = a_T*sqrt(3pi/8) 9.360324825e-11  (record 9.360324825e-11, rel +0.00e+00)
+  kappa = a0/(c sqrt(G rho)) = 0.500000
+  a0/(c H_Lambda)   0.172747   sqrt(3/(32pi)) = 0.172747
+
+==============================================================================
+S2  every parameter of the de Sitter Gibbs state and its a0 response
+==============================================================================
+  reference: isotropic 3D Gaussian -> kappa_eff/kappa = 1.000000000000
+
+  (a) number of components d  [kappa(d)/kappa(3), dlog10 a0]
+     d=1: kappa_eff/kappa 1.154701  Dlog10 a0 +0.062469 dex
+     d=2: kappa_eff/kappa 1.039596  Dlog10 a0 +0.016864 dex
+     d=3: kappa_eff/kappa 1.000000  Dlog10 a0 -0.000000 dex
+     d=4: kappa_eff/kappa 0.980140  Dlog10 a0 -0.008712 dex
+     d=5: kappa_eff/kappa 0.968246  Dlog10 a0 -0.014014 dex
+     d=6: kappa_eff/kappa 0.960337  Dlog10 a0 -0.017576 dex
+     d kappa/dd at d=3: -0.029728  (K8: -0.0132403; FD from d=2/d=4 endpoints)
+
+  (b) anisotropy eps (sigma_z=1+eps, sigma_perp=(1+eps)^-1/2) -- from cl4_moments.py:
+     eps= -0.90: Dlog10 a0 +0.016762 dex
+     eps= -0.50: Dlog10 a0 +0.009590 dex
+     eps=  0.00: Dlog10 a0 +0.000000 dex
+     eps=  0.10: Dlog10 a0 +0.000419 dex
+     eps=  0.20: Dlog10 a0 +0.001596 dex
+     eps=  0.30: Dlog10 a0 +0.003387 dex
+     eps=  0.50: Dlog10 a0 +0.008192 dex
+     eps=  1.00: Dlog10 a0 +0.022017 dex
+     eps=  2.00: Dlog10 a0 +0.041356 dex
+     eps=  5.00: Dlog10 a0 +0.057713 dex
+     eps= 20.00: Dlog10 a0 +0.062270 dex
+     eps=100.00: Dlog10 a0 +0.062467 dex
+     ceiling: needle (eps->inf) -> d=1 value +0.062470 dex; pancake (eps->-1) -> d=2 value +0.016864 dex
+
+  (c) coherent mean mu = |A_0|/sigma along z (non-central chi_3):
+     mu=   0.0: kappa_eff/kappa 1.000000000  Dkappa/kappa -2.220e-16  Dlog10 a0 -0.000000000 dex
+     mu=   0.1: kappa_eff/kappa 0.999999447  Dkappa/kappa -5.529e-07  Dlog10 a0 -0.000000240 dex
+     mu=   0.2: kappa_eff/kappa 0.999991278  Dkappa/kappa -8.722e-06  Dlog10 a0 -0.000003788 dex
+     mu=   0.5: kappa_eff/kappa 0.999690752  Dkappa/kappa -3.092e-04  Dlog10 a0 -0.000134326 dex
+     mu=   1.0: kappa_eff/kappa 0.996385175  Dkappa/kappa -3.615e-03  Dlog10 a0 -0.001572743 dex
+     mu=   2.0: kappa_eff/kappa 0.977286117  Dkappa/kappa -2.271e-02  Dlog10 a0 -0.009978270 dex
+     mu=   5.0: kappa_eff/kappa 0.937529846  Dkappa/kappa -6.247e-02  Dlog10 a0 -0.028014898 dex
+     mu=  10.0: kappa_eff/kappa 0.925777600  Dkappa/kappa -7.422e-02  Dlog10 a0 -0.033493332 dex
+     mu= 100.0: kappa_eff/kappa 0.921363783  Dkappa/kappa -7.864e-02  Dlog10 a0 -0.035568863 dex
+     leading law Dkappa/kappa = -mu^4/180 (this run: -0.005549, -0.005529, -0.005451)
+     monotone decreasing -> asymptote 0.460659 (d -> 1 value, -0.0356 dex)
+
+  (d) overall variance sigma (equivalently the field mass, or a coth factor):
+     m1 = 2 sqrt(2/pi) sigma, m2 = sqrt3 sigma -> m2/m1 = sqrt(3pi/8) for EVERY sigma.
+     d ln a0 / d ln sigma = 0 exactly (K8 R1; no mass, no coth factor can move a0).
+
+==============================================================================
+S3  physical channels that could move T_dS or rho
+==============================================================================
+
+  (i) Tolman: T_local = T_dS/sqrt(-g_tt), |Phi|/c^2 ~ (V_circ/c)^2
+     V_circ    50 km/s: |Phi|/c^2 2.782e-08  Dlog10a0 1.208e-08 dex
+     V_circ   150 km/s: |Phi|/c^2 2.503e-07  Dlog10a0 1.087e-07 dex
+     V_circ   300 km/s: |Phi|/c^2 1.001e-06  Dlog10a0 4.349e-07 dex
+
+  (ii) SdS horizon: kappa_c = H(1 - 2 G M H/c^3 + ...) -> Dlog10a0 = -2GMH/(c^3 ln10)
+     M 1e+09 Msun: 2GMH/c^3 1.781e-14  Dlog10a0 -7.735e-15 dex   (M/M_horizon 8.90e-15)
+     M 1e+11 Msun: 2GMH/c^3 1.781e-12  Dlog10a0 -7.735e-13 dex   (M/M_horizon 8.90e-13)
+     M 1e+13 Msun: 2GMH/c^3 1.781e-10  Dlog10a0 -7.735e-11 dex   (M/M_horizon 8.90e-11)
+
+  (iii) a0 = kappa c sqrt(G rho): what rho is needed, and what rho a galaxy has
+     rho_Lambda 5.842e-27 kg/m^3
+     SPARC median within Reff (Mb_tot=1e10, Reff=3 kpc) rho/rho_L  1.024e+06  sqrt 1012.173  Dlog10a0  +3.005 dex
+     Milky-way-like  v=220 km/s, r=8 kpc                rho/rho_L  4.863e+05  sqrt  697.324  Dlog10a0  +2.843 dex
+     halo at r=100 kpc, M=1e12                          rho/rho_L  2.766e+03  sqrt   52.594  Dlog10a0  +1.721 dex
+     cosmic mean matter today                           rho/rho_L  4.605e-01  sqrt    0.679  Dlog10a0  -0.168 dex
+     cosmic mean matter at z=1                          rho/rho_L  3.684e+00  sqrt    1.919  Dlog10a0  +0.283 dex
+
+  (iv) thermal: if the field's variance tracked the local matter temperature
+     sigma_v    50 km/s: T_vir 6.057e+04 K, T_vir/T_dS 2.757e+34, sqrt -> a0 x 1.660e+17
+     sigma_v   150 km/s: T_vir 5.452e+05 K, T_vir/T_dS 2.481e+35, sqrt -> a0 x 4.981e+17
+     sigma_v   300 km/s: T_vir 2.181e+06 K, T_vir/T_dS 9.925e+35, sqrt -> a0 x 9.962e+17
+
+  (v) fossil: a0 ~ H(z_form)  ->  a0_eff/a0 = H(z_f)/H(0)
+     z_f  0.2: H/H0 1.109  Dlog10a0 +0.045 dex   (a0 would be 10.38e-11)
+     z_f  0.5: H/H0 1.322  Dlog10a0 +0.121 dex   (a0 would be 12.38e-11)
+     z_f  1.0: H/H0 1.791  Dlog10a0 +0.253 dex   (a0 would be 16.76e-11)
+     z_f  2.0: H/H0 3.033  Dlog10a0 +0.482 dex   (a0 would be 28.39e-11)
+     z_f  3.0: H/H0 4.568  Dlog10a0 +0.660 dex   (a0 would be 42.76e-11)
+     z_f  5.0: H/H0 8.294  Dlog10a0 +0.919 dex   (a0 would be 77.63e-11)
+
+  (vi) single-galaxy finite-sample bias on kappa (K8 R7: b = -0.0780434/N)
+     N_cells        1: Dkappa/kappa -7.804e-02  Dlog10a0 -0.033894 dex
+     N_cells        3: Dkappa/kappa -2.601e-02  Dlog10a0 -0.011298 dex
+     N_cells       10: Dkappa/kappa -7.804e-03  Dlog10a0 -0.003389 dex
+     N_cells      100: Dkappa/kappa -7.804e-04  Dlog10a0 -0.000339 dex
+     N_cells    10000: Dkappa/kappa -7.804e-06  Dlog10a0 -0.000003 dex
+
+  (vii) the fitted share 5.41 as a density multiplier
+     cosmic baryons x 5.41: a0/a0 = 0.622  (Omega_b=0.049);  Dlog10a0 -0.206 dex
+     a galaxy's own baryons x 5.41 (rho_b = 1.02e6 rho_L): a0/a0 = 2353.7  Dlog10a0 +3.37 dex
+     screening needed to keep the shift at 0.15 dex: 1.95e-06 of the local density
+     a0(rho_m)/a0 = sqrt(Omega_m/Omega_L) = 0.6786
+
+==============================================================================
+S4  ceilings on any Gibbs-state shift (target: 0.30 dex per dex / 0.27 dex span)
+==============================================================================
+  target: 0.1312 dex per dex of SBeff; observed span 0.271 dex
+  (exact values from cl4_moments.py; each is the extreme of one state parameter)
+     anisotropy, needle eps->inf (= d=1)          +0.062470 dex
+     anisotropy, pancake eps->-1 (= d=2)          +0.016864 dex
+     anisotropy, realistic eps=0.3                +0.003387 dex
+     anisotropy, realistic eps=0.1                +0.000419 dex
+     number of components d=2                     +0.016864 dex
+     number of components d=4                     -0.008712 dex
+     number of components d=6                     -0.017576 dex
+     coherent mean mu=1 (leading -mu^4/180)       -0.001573 dex
+     coherent mean mu->inf (asymptote)            -0.035569 dex
+     finite-sample N_cells=1 (K8 R7)              -0.033894 dex
+     finite-sample N_cells=10                     -0.003389 dex
+     Tolman, V_circ=300 km/s                      +4.349e-07 dex
+     SdS horizon mass, M=1e13 Msun                -7.735e-11 dex
+     variance sigma / field mass / coth           +0.000e+00 dex
+  largest |shift| available in the Gibbs state (any parameter): 0.0625 dex
+  target span: 0.271 dex -> short by a factor 4.3
+
+==============================================================================
+S5  the clock test: kappa and its multiples
+==============================================================================
+  SPARC slope      0.1312 +- 0.0345 (record) ; 0.1312 +- 0.0345 (this memo)
+  GQS1 exponent    0.49984 +- 0.03417
+
+  z of each measurement against multiples of kappa:
+     kappa/8  = 0.06250:  SPARC z  +1.99   GQS1 z +12.80
+     kappa/4  = 0.12500:  SPARC z  +0.18   GQS1 z +10.97
+     kappa/2  = 0.25000:  SPARC z  -3.44   GQS1 z  +7.31
+     kappa    = 0.50000:  SPARC z -10.69   GQS1 z  -0.00
+     2 kappa  = 1.00000:  SPARC z -25.18   GQS1 z -14.64
+
+  reproduction (identical to 4 dp): kappa/4 -> z +0.18
+  ratio GQS1/SPARC = 3.81 +- 1.04 (record) ; 3.81 +- 1.04 (reproduction)
+     z vs 4: -0.18 ; z vs 1: +2.71 ; z vs 2: +1.75
+
+  per-standard-deviation amplitudes (sd log10 SBeff = 0.764 dex in SPARC):
+     SPARC: 0.1002 dex per SD = 0.2308 in ln a0
+     GQS1 : 0.4998 in ln a0 per SD of s_q
+     ratio 2.17  -> implied proxy efficiency if one clock: r_SBeff = 0.462
+  if one clock with exponent kappa: dtheta/dlnSBeff = 0.2624 (=1/4 -> 0.2500)
+
+  dimensional routes: a0 ~ (G rho)^(1/2), rho from a surface density Sigma
+     fixed scale height: rho ~ Sigma               slope 0.500  vs measured 0.131: z -10.69
+     fixed mass, h ~ R: rho ~ Sigma^3/2            slope 0.750  vs measured 0.131: z -17.94
+     potential: a0 ~ sqrt(Phi), Phi ~ Sigma^1/2    slope 0.250  vs measured 0.131: z -3.44
+     a0 ~ Sigma^1/8 (needs rho ~ Sigma^1/4)        slope 0.125  vs measured 0.131: z +0.18
+
+==============================================================================
+S6  two-sidedness of the observed shift
+==============================================================================
+  Q1: a0_eff/a0 0.644  (-0.191 dex +- 0.060)  z vs 1: -3.19
+  Q2: a0_eff/a0 1.030  (+0.013 dex +- 0.054)  z vs 1: +0.24
+  Q3: a0_eff/a0 1.061  (+0.026 dex +- 0.051)  z vs 1: +0.50
+  Q4: a0_eff/a0 1.203  (+0.080 dex +- 0.046)  z vs 1: +1.74
+  span ln(a0_eff/a0) Q1->Q4: +0.625 = +0.271 dex
+  sign capability of each channel (can it go below a0?):
+     fossil H(z), local density, anisotropy, d=2, Tolman : UP only
+     coherent mean mu, finite-sample N                    : DOWN only
+     sigma / field mass / coth                            : exactly 0
