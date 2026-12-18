@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WBC14 companion note: build, verify and (with --publish) deposit as a new Zenodo record.
+"""WBC14 companion note v1.1: build, verify and (with --publish) deposit as a NEW VERSION of 10.5281/zenodo.25392991.
 
   --check    build the archive and run every gate; never reads the token or contacts Zenodo
   --publish  the same gates, then upload NOTE.pdf, WBC14_new.csv, WBC14_final.csv and the archive to a new
@@ -23,10 +23,11 @@ HERE = Path(__file__).resolve().parent
 LANE = HERE.parent
 REPO = LANE.parents[1]
 HELP = REPO / "closure_2026_11_15/DR4REC1_gaia_dr4_predata_record/DR4REC1_zenodo_publish.py"
-PDF, META = HERE / "NOTE.pdf", HERE / "WBC14_zenodo.json"
-DECISION = HERE / "CARL_DECISION_2026-12-18_ZENODO.md"
-ZIP, RECEIPT = HERE / "WBC14_archive.zip", HERE / "WBC14_zenodo_record.json"
-TABLES = [LANE / "WBC14_new.csv", LANE / "WBC14_final.csv"]
+PDF, META = HERE / "NOTE.pdf", HERE / "WBC14_zenodo_v1_1.json"
+OLD_ID = 25392991
+DECISION = HERE / "CARL_DECISION_2026-12-18_ZENODO_V1_1.md"
+ZIP, RECEIPT = HERE / "WBC14_archive_v1_1.zip", HERE / "WBC14_zenodo_record_v1_1.json"
+TABLES = [LANE / "WBC14_new_v1_1.csv", LANE / "WBC14_parallax.csv", LANE / "WBC14_final.csv"]
 
 
 def refuse(m):
@@ -44,8 +45,8 @@ def gates(figdir):
     if subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", "HEAD", "--", rel]).returncode:
         refuse(f"{rel} differs from its committed copy")
     figs = sorted(Path(figdir).glob("*-gaia-dr4-*.jpg"))
-    if len(figs) != 304:
-        refuse(f"{len(figs)} star figures, expected 304")
+    if len(figs) != 262:
+        refuse(f"{len(figs)} star figures, expected 262")
     entries = [(f"figures/{p.name}", p) for p in figs]
     for p in sorted(LANE.glob("*")):
         if p.is_file() and p.suffix in (".py", ".csv", ".md", ".png"):
@@ -65,15 +66,15 @@ def gates(figdir):
     txt = subprocess.run(["pdftotext", str(PDF), "-"], capture_output=True, text=True).stdout
     if not txt or "/" + "Users/" in txt or "github" + ".com" in txt.lower():
         refuse("PDF text unreadable or has a home path / repository URL")
-    if "304 companions pass every check" not in txt:
-        refuse("the PDF is not the 304-companion build")
+    if "262 companions pass every check" not in txt or "Correction to version 1.0" not in txt:
+        refuse("the PDF is not the v1.1 262-companion build")
     for t in TABLES:
         b = t.read_bytes()
         if b"/" + b"Users/" in b:
             refuse(f"home path in {t.name}")
     n = sum(1 for _ in open(TABLES[0])) - 1
-    if n != 304:
-        refuse(f"WBC14_new.csv has {n} rows")
+    if n != 262:
+        refuse(f"WBC14_new_v1_1.csv has {n} rows")
     meta = json.load(open(META))["metadata"]
     print("=" * 30, "metadata description (full)", "=" * 30)
     print(meta["title"]); print(meta["description"]); print("=" * 88)
@@ -85,11 +86,14 @@ def publish(meta):
     req, BASE = H.req, H.BASE; tok = H.token()
     files = [PDF] + TABLES + [ZIP]
     local = {p.name: (md5(p), p.stat().st_size) for p in files}
-    st, dep = req("POST", f"{BASE}/deposit/depositions", tok, data={}, tries=3)
+    st, d = req("POST", f"{BASE}/deposit/depositions/{OLD_ID}/actions/newversion", tok, tries=3)
     if st not in (200, 201):
-        sys.exit(f"create failed [{st}] {dep}")
+        sys.exit(f"newversion failed [{st}] {d}")
+    st, dep = req("GET", d["links"]["latest_draft"], tok, tries=6)
     dep_id, bucket = dep["id"], dep["links"]["bucket"]
-    print(f"draft {dep_id}")
+    for f in dep.get("files", []):
+        req("DELETE", f"{BASE}/deposit/depositions/{dep_id}/files/{f['id']}", tok, tries=3)
+    print(f"new-version draft {dep_id} (old files removed)")
     for p in files:
         req("PUT", f"{bucket}/{p.name}", tok, raw=p.read_bytes(), ctype="application/octet-stream", tries=2)
 
@@ -109,7 +113,7 @@ def publish(meta):
         sys.exit(f"NOT published [{st}] {pub}; draft {dep_id}")
     after = server(); doi = pub.get("doi") or pub.get("metadata", {}).get("doi")
     print(f"PUBLISHED  DOI = {doi}  deposition {dep_id}  read-back equal: {after == local}")
-    json.dump(dict(record="WBC14: 304 uncatalogued co-moving companions of Gaia DR4 resolved binaries", deposition_id=int(dep_id), doi=doi,
+    json.dump(dict(record="WBC14 v1.1 (new version of 10.5281/zenodo.25392991): 262 uncatalogued co-moving companions of Gaia DR4 resolved binaries", deposition_id=int(dep_id), doi=doi,
                    conceptdoi=pub.get("conceptdoi"), decision=DECISION.name,
                    files=[dict(name=k, md5=v[0], bytes=v[1]) for k, v in sorted(after.items())], read_back_equal=after == local),
               open(RECEIPT, "w"), indent=1)

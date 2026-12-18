@@ -7,7 +7,8 @@ with the Newtonian escape-speed curve 42.1 sqrt(M_tot/s) and the a0-line curve s
 for this system's mass, the companion as a star and every other NEW companion as grey dots (scaled to their own masses).
 Overview: separation vs v_rel/v_esc for every target, NEW highlighted, named ones labelled; sky positions.
 
-Usage: python3 WBC14_figures.py STAGE_A.npz MASSES.csv OUT_DIR
+Usage: python3 WBC14_figures.py STAGE_A.npz MASSES.csv OUT_DIR [--v1.1]
+--v1.1: the list after addendum B (WBC14_new_v1_1.csv): withdrawn stars drawn as red crosses, overview to WBC14_overview_v1_1.png.
 (MASSES.csv: third_sid, M_A, M_B, M_C, M_tot from the WBC13+ uncatalogued tables)
 """
 import sys
@@ -65,7 +66,7 @@ def star_figure(r, H, N, out):
     b.scatter([r.sep_AU], [r.v_rel], marker="*", s=260, color=ORANGE, edgecolor=INK, zorder=4, label=f"{r['name']}: v_rel/v_esc = {r.v_ratio:.2f}")
     b.set_xscale("log"); b.set_yscale("log")
     b.set_xlabel("projected separation (AU)"); b.set_ylabel("sky-plane relative velocity (km/s)")
-    b.set_title("bound test", fontsize=10); b.legend(fontsize=7, loc="lower left"); b.grid(alpha=0.25, which="both")
+    b.set_title("bound test", fontsize=10); b.legend(fontsize=7, loc="upper right", framealpha=0.85); b.grid(alpha=0.25, which="both")
     fig.suptitle(f"Gaia DR4 {r.third_sid}: uncatalogued co-moving companion", fontsize=11)
     fig.tight_layout()
     f = out / f"{slug(r['name'], r.third_sid)}.jpg"
@@ -77,11 +78,13 @@ def star_figure(r, H, N, out):
     return f
 
 
-def overview(F, N, out):
+def overview(F, N, out, W=None, fname="WBC14_overview.png", title="354 WBC13+ candidates after WBC14 checks"):
     fig, ax = plt.subplots(1, 2, figsize=(12, 5), dpi=120)
     a = ax[0]
-    o = F[~F.NEW]
-    a.scatter(o.sep_AU, o.v_ratio, s=10, color=GREY, label=f"dropped by a check ({len(o)})")
+    o = F[~F.NEW & ~F.third_sid.isin([] if W is None else W.third_sid)]
+    a.scatter(o.sep_AU, o.v_ratio, s=10, color=GREY, label=f"dropped by a v1.0 check ({len(o)})")
+    if W is not None:
+        a.scatter(W.sep_AU, W.v_ratio, s=22, color="#dc2626", marker="x", label=f"withdrawn in v1.1, parallax ({len(W)})")
     for t, c, m in (("clean_pending_simbad", BLUE, "o"), ("framework_only", ORANGE, "^")):
         n = N[N.tier == t]
         a.scatter(n.sep_AU, n.v_ratio, s=18, color=c, marker=m, label=f"new, {'Newtonian-bound' if t != 'framework_only' else 'bound only on the a0 line'} ({len(n)})")
@@ -89,14 +92,14 @@ def overview(F, N, out):
         a.annotate(r.name, (r.sep_AU, r.v_ratio), xytext=(6, 6), textcoords="offset points", fontsize=9, weight="bold")
     a.axhline(1, color=INK, lw=1); a.set_xscale("log")
     a.set_xlabel("projected separation (AU)"); a.set_ylabel("v_rel / v_esc (Newtonian)")
-    a.set_title("354 WBC13+ candidates after WBC14 checks"); a.legend(fontsize=8); a.grid(alpha=0.25)
+    a.set_title(title); a.legend(fontsize=8); a.grid(alpha=0.25)
     b = ax[1]
     ra = np.radians(np.where(N.ra > 180, N.ra - 360, N.ra))
     b.remove(); b = fig.add_subplot(1, 2, 2, projection="mollweide")
     b.scatter(-ra, np.radians(N.dec), s=10, color=BLUE)
     b.grid(alpha=0.3); b.set_xticklabels([]); b.set_title("sky positions of the new companions (RA increases left)")
     fig.tight_layout()
-    fig.savefig(out / "WBC14_overview.png")
+    fig.savefig(out / fname)
     plt.close(fig)
 
 
@@ -108,11 +111,20 @@ def main():
     out = Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
     F = pd.read_csv("WBC14_final.csv").merge(M, on="third_sid", how="left")
     F["NEW"] = F.NEW.astype(bool)
-    N = F[F.NEW].copy()
-    overview(F, N, Path("."))
+    if "--v1.1" in sys.argv:
+        V = pd.read_csv("WBC14_new_v1_1.csv")[["third_sid", "name"]]
+        W = F[F.NEW & ~F.third_sid.isin(V.third_sid)].copy()
+        F = F.drop(columns="name").merge(V, on="third_sid", how="left")
+        F["NEW"] = F.name.notna()
+        N = F[F.NEW].copy()
+        overview(F, N, Path("."), W, "WBC14_overview_v1_1.png", "354 WBC13+ candidates after WBC14 checks and addendum B")
+        print(f"withdrawn: {len(W)}; new: {len(N)}")
+    else:
+        N = F[F.NEW].copy()
+        overview(F, N, Path("."))
     for _, r in N.iterrows():
         star_figure(r, H, N, out)
-    print(f"{len(N)} star figures in {out}; overview WBC14_overview.png")
+    print(f"{len(N)} star figures in {out}")
 
 
 if __name__ == "__main__":
