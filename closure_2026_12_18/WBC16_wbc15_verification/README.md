@@ -14,3 +14,7 @@ has since been run for all 118 (`WBC16_simbad.csv`). No names are proposed.
 
 Order: `WBC16_parallax.py`, `WBC16_wds.py`, `WBC16_simbad.py`, `WBC16_literature.py`, `WBC16_fields.py`,
 `WBC16_final.py`, `WBC16_figures.py`, `WBC16_note.py`, then `note/WBC16_publish.py --check`.
+
+**Skydex.** One batch finding, skydex.org/gaia-dr4-98-uncatalogued-companions-acceleration-solution-stars
+(macrogrants/skydex #2300, merged 2026-12-18), written by `WBC16_skydex.py` from the lane tables. Before submitting, none
+of the 98, their hosts or their DR3 ids appeared anywhere in Skydex; its own checker gave dedup CLEAR.
