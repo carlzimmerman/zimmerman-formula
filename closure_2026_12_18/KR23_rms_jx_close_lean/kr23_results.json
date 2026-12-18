@@ -1,0 +1,53 @@
+{
+  "mutation": false,
+  "A": 3.0,
+  "B": 4.0,
+  "C_STAR": 6.60855434170964,
+  "checks": [
+    {
+      "id": "S1",
+      "name": "recurrence c*E[y^2] = A + B E[y] at c*",
+      "measured": "c*q=6.608554341710; A+B*m=6.608554341710; |res|=0.000e+00",
+      "pass": true,
+      "reading": "integration by parts gives A=3,B=4 for p_c ~ y^2(1+y)^c e^{-cy}"
+    },
+    {
+      "id": "S2",
+      "name": "RMS-matched mean m=(c-A)/B equals quadrature m",
+      "measured": "m_quad=0.902138585427; m_pred=0.902138585427; diff=1.110e-15",
+      "pass": true,
+      "reading": "q=1 plus recurrence fixes mean"
+    },
+    {
+      "id": "S3",
+      "name": "numeric kappa equals sqrt(2/(3pi))*B/(c-A)",
+      "measured": "kappa_num=0.510629822738; formula=0.510629822738; diff=4.441e-16",
+      "pass": true,
+      "reading": "exact squared identity kappa^2=32/(3pi(c-3)^2) at A=3,B=4"
+    },
+    {
+      "id": "S4",
+      "name": "q=1 bracket: q(6.608554)>1 and q(6.608555)<1",
+      "measured": "q_lo-1=7.077e-08; q_hi-1=-1.363e-07",
+      "pass": true,
+      "reading": "astra day17 rational enclosure independently brackets the root"
+    },
+    {
+      "id": "S5",
+      "name": "0.5106 < kappa < 0.5107 and kappa>1/2",
+      "measured": "kappa=0.510629822738; kappa-1/2=0.010629822738",
+      "pass": true,
+      "reading": "Lean rms_jx_kappa_bracket / rms_jx_close_to_half certify this consequence"
+    },
+    {
+      "id": "S6",
+      "name": "Lean RmsJxKappa has the four theorems and clean captures",
+      "measured": "theorems=True; capture_names=['rms_jx_kappa_sq', 'rms_jx_kappa_pos', 'rms_jx_kappa_bracket', 'rms_jx_close_to_half']; clean=True",
+      "pass": true,
+      "reading": "capture-level audit of the 4-theorem certificate"
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "verdict": "RMS-JX-CLOSE-LEAN-CERTIFIED"
+}

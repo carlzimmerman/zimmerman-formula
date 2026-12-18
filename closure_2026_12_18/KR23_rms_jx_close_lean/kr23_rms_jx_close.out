@@ -1,0 +1,26 @@
+============================================================================================
+KR23 -- full-Jx RMS-matched kappa close value
+      recurrence A=3.0 B=4.0  c*=6.608554341710
+============================================================================================
+[PASS] S1 recurrence c*E[y^2] = A + B E[y] at c*
+       measured: c*q=6.608554341710; A+B*m=6.608554341710; |res|=0.000e+00
+       reading : integration by parts gives A=3,B=4 for p_c ~ y^2(1+y)^c e^{-cy}
+[PASS] S2 RMS-matched mean m=(c-A)/B equals quadrature m
+       measured: m_quad=0.902138585427; m_pred=0.902138585427; diff=1.110e-15
+       reading : q=1 plus recurrence fixes mean
+[PASS] S3 numeric kappa equals sqrt(2/(3pi))*B/(c-A)
+       measured: kappa_num=0.510629822738; formula=0.510629822738; diff=4.441e-16
+       reading : exact squared identity kappa^2=32/(3pi(c-3)^2) at A=3,B=4
+[PASS] S4 q=1 bracket: q(6.608554)>1 and q(6.608555)<1
+       measured: q_lo-1=7.077e-08; q_hi-1=-1.363e-07
+       reading : astra day17 rational enclosure independently brackets the root
+[PASS] S5 0.5106 < kappa < 0.5107 and kappa>1/2
+       measured: kappa=0.510629822738; kappa-1/2=0.010629822738
+       reading : Lean rms_jx_kappa_bracket / rms_jx_close_to_half certify this consequence
+[PASS] S6 Lean RmsJxKappa has the four theorems and clean captures
+       measured: theorems=True; capture_names=['rms_jx_kappa_sq', 'rms_jx_kappa_pos', 'rms_jx_kappa_bracket', 'rms_jx_close_to_half']; clean=True
+       reading : capture-level audit of the 4-theorem certificate
+
+============================================================================================
+KR23 COMPLETE: 6/6 checks PASS.
+============================================================================================
