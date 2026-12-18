@@ -26,6 +26,12 @@
   novel: 37 clean_pending_simbad + 6 framework_only** (details and funnel in
   `WBC11_nss_resolved_pair_hosts_block2/README.md`). **Tally now 91** = 82 Newtonian-bound + 9
   framework-only (88 if framework-only excluded; SIMBAD pending on these and WBC8/9).
+- **WBC12 (rows 20,001–30,000 of `nss_resolved_pair`, same technique, frozen `5b433a3ab1` /
+  `3782f4ec1c`).** 911 reliable+bound_fw → cleaned 480 → quality 291 → no NSS 254 → Gaia-id
+  catalogue match excludes 130 → 124 → WDS/GP positional excludes 4 → **120 novel: 112
+  clean_pending_simbad + 8 framework_only** (`WBC12_nss_resolved_pair_hosts_block3/README.md`).
+  **Tally now 211** = 194 Newtonian-bound + 17 framework-only (194 if framework-only excluded;
+  SIMBAD pending on WBC8/9/11/12).
 - Lane id **WBC10 is taken** (Claude's verification lane); the next sweep is **WBC11**.
 
 ---
