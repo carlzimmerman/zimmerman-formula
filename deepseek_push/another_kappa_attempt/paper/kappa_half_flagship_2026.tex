@@ -21,7 +21,7 @@
 a thermal-vector derivation, uniqueness, robustness,\\
 and the failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech\\ \small ORCID 0009-0008-3508-7982}
-\date{18 December 2026 \quad (flagship version 1.12)}
+\date{18 December 2026 \quad (flagship version 1.13)}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -367,6 +367,22 @@ against $\alpha=2\pi$ at many~$\sigma$, but it is not derived here. TVP-T at $\a
 Unruh-matching value $\alpha=2\pi$ are certified in Lean
 (\Lean{tvpt\_alpha\_one\_landing}, \Lean{unruh\_matching\_kappa\_pi},
 \Lean{unruh\_pi\_ne\_half}).
+
+\paragraph{Can an action fix $\alpha=1$? (AFA1.)} A pre-registered audit \cite{AFA1} computed
+$\alpha$ for thirteen routes. Every route that comes from the kinematics of an action gives
+$\alpha=2\pi$ ($\kappa=\pi$): an Unruh--DeWitt detector matched to $T_{\rm dS}$, the de~Sitter
+horizon's surface gravity, the first Matsubara (KMS) frequency, and the Deser--Levin crossover.
+The free massless thermal field's own spectral scales give $\alpha$ between $1.46$
+($2\zeta(3)/\zeta(2)$) and $3.83$ ($4\zeta(5)/\zeta(4)$); a Milgrom-type vacuum-inertia model gives
+$a_0=2cH$, $\alpha=\sqrt{128\pi/3}=11.58$; the TVP-1 field's normalisation is a free coupling.
+The nearest is Verlinde's $a_M=cH/6$, $\alpha=\sqrt{8\pi/27}=0.9648$ ($-3.5\%$), from a different
+construction. None gives $1$. $\alpha=1$ is exactly the choice $\hbar\omega=k_BT_{\rm dS}$: the
+acceleration scale is set by the temperature itself rather than by the thermal-circle frequency
+$2\pi k_BT_{\rm dS}/\hbar$ that every kinematic route picks. TVP-T is therefore a normalisation
+choice, not a consequence of any route tested; a derivation would have to explain why the $a_0$
+bath scale carries no $2\pi$. The algebraic values and their non-equality to $1$ are certified in
+Lean (seven theorems, with a failing twin); the route list is the one frozen in the charter and is
+not exhaustive.
 
 This response-degree reading (K7) is the completion's physical identification of the two
 moments with the two scales; it is a reading of the relations already present---Unruh linearity
@@ -917,7 +933,8 @@ frozen $J_x$ sector the cubic/quartic terms are $O(1)$ (K5 V9), so if the releva
 field is the non-free v3s scalar, the Gaussian is leading order only. TVP-1 is precisely the
 statement that the acceleration sector is a free quadratic isotropic three-component field at
 $T_{\rm dS}$. Deriving TVP-1 and TVP-T from a covariant action or UV completion is the sharpest
-open theoretical problem left by this paper.
+open theoretical problem left by this paper; for TVP-T, no route in the AFA1 audit gives
+$\alpha=1$, and the kinematic routes all give $2\pi$ (Section~\ref{sec:tvpT}).
 \item \textbf{Ensemble/quantum reading is required.} The literal single-draw classical Gaussian
 predicts $0.104975$\,dex RAR scatter against $0.056047$\,dex observed; TVP survives only as an
 ensemble or quantum vacuum statement. A classical coarse-grained reading is also excluded
@@ -1210,6 +1227,8 @@ and \texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py} (W1 SINGLE-DRAW-E
 
 \bibitem{TSCTCV} Internal record, \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 17/\allowbreak TSC1\_\allowbreak tvp\_\allowbreak a0\_\allowbreak scatter} and
 \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 17/\allowbreak TCV1\_\allowbreak tvp3\_\allowbreak one\_\allowbreak patch} (frozen criteria, scripts, outputs, Lean certificate).
+
+\bibitem{AFA1} Internal record, \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 18/\allowbreak AFA1\_\allowbreak alpha\_\allowbreak from\_\allowbreak action} (frozen criteria, script, outputs, Lean certificate).
 
 \bibitem{k01} Internal record, \texttt{kappa\_closure/README.md} and K1--K6 (zero-mode
 no-go: no equation of the action relates $a_0$ to $\Lambda$).

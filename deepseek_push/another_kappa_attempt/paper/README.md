@@ -58,6 +58,12 @@ emergent gravity (arXiv:1611.02269, read in full): a0 = cH0 and Milgrom scale a_
 0.582986 with total H0 on the canonical footing; his stated limits; Brouwer et al. 2017 and Lelli, McGaugh, Schombert 2017.
 Uniqueness-section line now says a_M. No number, theorem or gate word moves. 26 pp, 0 overfull.
 
+v1.13 (2026-12-18): the AFA1 audit in the TVP-T section (closure_2026_12_18/AFA1_alpha_from_action): no action-level route
+tested fixes alpha = 1. Kinematic routes (Unruh detector, horizon surface gravity, Matsubara, Deser-Levin) all give 2 pi
+(kappa = pi); free-field spectral scales 1.46-3.83; vacuum inertia 11.58; TVP-1 normalisation free; nearest Verlinde 0.9648.
+alpha = 1 is the hbar omega = k_B T choice; TVP-T stated as a normalisation choice. AFA1 lane added to the archive.
+No other number, theorem or gate word moves. 26 pp, 0 overfull.
+
 v1.5 (2026-12-17, K12/K13): adds exact integer-c temperature sequence c=1..6, large-c
 asymptotic law kappa(c)=1/2+sqrt2(16-5pi)/(8sqrtpi)/sqrt(c)+... with a1=0.02912645 matching K9,
 counterterm budget delta*_p=0.180722,0.036517,0.009756,0.002918 for p=3..6 (18.07%,4.87%,
