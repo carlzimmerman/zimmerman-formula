@@ -5,7 +5,7 @@ before the run. Lane id WBC12 (WBC10 is the verification lane; WBC11 covered row
 
 **Host sample (deterministic).** From `gaiadr4.nss_resolved_pair`, all rows with 5 < parallax < 10
 mas and 20 < separation_au < 5000, ordered by `bic` ascending; take rows 20,001–30,000 (WBC9 rows
-1–10,000; WBC11 rows 10,001–20,000). 10,000 pairs, 19,955 unique component sources; separation 20–793 AU (median 364 AU); component astrometry from DR4 `all_source_astrometry`, `phot_g_mean_mag`
+1–10,000; WBC11 rows 10,001–20,000). 10,000 pairs, 19,955 unique component sources; separation 20–793 AU (median 195 AU); component astrometry from DR4 `all_source_astrometry`, `phot_g_mean_mag`
 from `gaiadr4.gaia_source` with raw-`raw_g_mean_mag` fill. Ten spatially coherent HEALPix nside-8
 chunks of 1,000 pairs (`wb12_01`–`wb12_10`).
 
