@@ -79,6 +79,18 @@ echo "K14 normal exit=$?"
 echo "== K14 MUTATE (TVP-1 relabelled derived; expected exit 1: L2/L4/L5 fail) =="
 KAPPA14_MUTATE=1 python3 kappa14_logic_audit.py > kappa14_logic_audit_MUTATE.out 2>&1
 echo "K14 mutate exit=$?"
+echo "== K15 ladder Lean closure (normal, expected exit 0) =="
+python3 kappa15_ladder_lean.py > kappa15_ladder_lean.out 2>&1
+echo "K15 normal exit=$?"
+echo "== K15 MUTATE (d4 phantom mapping; expected exit 1: V2/V5 fail) =="
+KAPPA15_MUTATE=1 python3 kappa15_ladder_lean.py > kappa15_ladder_lean_MUTATE.out 2>&1
+echo "K15 mutate exit=$?"
+echo "== K16 scalar-gradient realization (normal, expected exit 0) =="
+python3 kappa16_scalar_gradient.py > kappa16_scalar_gradient.out 2>&1
+echo "K16 normal exit=$?"
+echo "== K16 MUTATE (anisotropic kernel; expected exit 1: W1/W2/W6 fail) =="
+KAPPA16_MUTATE=1 python3 kappa16_scalar_gradient.py > kappa16_scalar_gradient_MUTATE.out 2>&1
+echo "K16 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -132,6 +144,16 @@ lake build TVPCompletion
 echo "K14 build exit=$?"
 lake env lean TVPCompletion.lean > "$HERE/TVPCompletion_axioms.out" 2>&1
 echo "K14 axioms exit=$?"
+echo "== lake build LadderKappa =="
+lake build LadderKappa
+echo "K15 build exit=$?"
+lake env lean LadderKappa.lean > "$HERE/LadderKappa_axioms.out" 2>&1
+echo "K15 axioms exit=$?"
+echo "== lake build ScalarGradientKappa =="
+lake build ScalarGradientKappa
+echo "K16 build exit=$?"
+lake env lean ScalarGradientKappa.lean > "$HERE/ScalarGradientKappa_axioms.out" 2>&1
+echo "K16 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -143,6 +165,8 @@ grep -c "sorryAx" "$HERE/TVPTKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/FullJxKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TemperatureKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TVPCompletion_axioms.out" || true
+grep -c "sorryAx" "$HERE/LadderKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/ScalarGradientKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -154,3 +178,5 @@ grep "depends on axioms" "$HERE/TVPTKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/FullJxKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TemperatureKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TVPCompletion_axioms.out" || true
+grep "depends on axioms" "$HERE/LadderKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/ScalarGradientKappa_axioms.out" || true

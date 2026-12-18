@@ -4,6 +4,11 @@
 $\kappa=1/2$, its uniqueness (K6), response-degree dictionary (K7), robustness (K8),
 Lean certificates, and the remaining failure map / new-physics list (Section 7).
 
+Companion review paper for Claude (2026-12-17): `kappa_logic_closure_2026.tex` / `.pdf`
+(5 pp, 0 overfull) — K14 logic closure, integrated `TVPCompletion` theorem, full integer-c
+Lean closure, acyclic derivation DAG audit; handoff memo in
+`../REVIEW_FOR_CLAUDE_2026-12-17.md`.
+
 Status: information only relative to the frozen v3s action.
 **TVP COMPLETION: κ = 1/2 DERIVED given TVP-1, TVP-T and the TVP-3 reading**; **frozen v3s: κ = 1/2 FITTED unchanged**;
 gate board unchanged (11 PASS / 4 FAILS / 2 NOT DECIDED); footings never pooled.
@@ -13,6 +18,15 @@ plus the TVP-3 response-degree reading; matching the Unruh temperature to $T_{\r
 $a=cH_\Lambda$ and $\kappa=\pi$, so the normalisation of $a_T$ is an input, not a consequence of
 Unruh linearity. Also fixed: appendix $\kappa(d,p)$ grid recomputed (most p=3-6 entries were
 wrong), EFE shifts now relative ppm, sigma_kappa 0.016 for 2 sigma, rational-count wording.
+
+v1.8 (2026-12-17, K16): adds `ScalarGradientKappa` (12th library, 3 covariance-isotropy
+theorems) and the scalar-gradient realization of the TVP-1 one-point law; totals 71 theorems /
+12 libraries, fourteen scripts; 24 pp, 0 overfull. Review paper updated to 6 pp with K16.
+
+v1.7 (2026-12-17, K15): adds `LadderKappa` (11th library, 9 theorems) certifying d=4,
+p=4, d=2 K11 candidates and the full 11-row rival mapping; totals 68 theorems / 11 libraries,
+thirteen scripts; 23 pp, 0 overfull. Review paper updated to 6 pp with LadderKappa and full
+falsifier mapping.
 
 v1.6 (2026-12-17, K14): adds integrated `TVPCompletion` Lean theorem (10th library, 4
 theorems: explicit Friedmann/TVP-T/TVP-3 hypotheses -> a0=1/2 c sqrt(G rho)); TemperatureKappa

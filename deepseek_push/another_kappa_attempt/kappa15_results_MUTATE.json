@@ -1,0 +1,103 @@
+{
+  "V0_V1": {
+    "names": [
+      "d2_gt_half",
+      "d2_ne_half",
+      "d2_sq",
+      "d4_lt_half",
+      "d4_ne_half",
+      "d4_sq",
+      "p4_lt_half",
+      "p4_ne_half",
+      "p4_sq"
+    ],
+    "count": 9,
+    "build_ok": true
+  },
+  "V2": {
+    "mapping": {
+      "Gaussian TVP (d=3,p=2)": null,
+      "full Jx (K9)": "full_jx_kappa_ne_half",
+      "P-ME / p=1 (d=3)": "laplace_rival_not_half",
+      "d=4 Gaussian": "d4_phantom_not_half",
+      "p=4 Gaussian (d=3)": "p4_ne_half",
+      "d=2 Gaussian": "d2_ne_half",
+      "rms-time dictionary": "kappa_PT_ne_half",
+      "swapped dictionary": "kappa_swapped_ne_half",
+      "mode-time dictionary": "kappa_mode_ne_half",
+      "component-time dictionary": "kappa_component_ne_half",
+      "d=1 Gaussian": "kappa_d1_ne_half"
+    },
+    "rows": 11
+  },
+  "V3": {
+    "counts": {
+      "AnotherKappa": 12,
+      "AnotherKappaFollowup": 2,
+      "ThermalKappa": 8,
+      "ClosureKappa": 3,
+      "DictionaryKappa": 3,
+      "RobustKappa": 3,
+      "TVPTKappa": 3,
+      "FullJxKappa": 3,
+      "TemperatureKappa": 18,
+      "TVPCompletion": 4,
+      "LadderKappa": 9
+    },
+    "total": 68
+  },
+  "V4": {
+    "words_ok": true,
+    "k11_values_unchanged": true
+  },
+  "V5": {
+    "verdict": "LADDER-LEAN-CLOSED: all ten K11 rivals now have Lean non-hit theorems; d4=0.4900701, p4=0.4854918 (<1/2), d2=0.5197979 (>1/2) certified in LadderKappa (9 theorems); totals 68 theorems / 11 libraries, clean axioms, no sorryAx; K11 numbers unchanged; no gate word moves; frozen v3s unchanged"
+  },
+  "checks": [
+    {
+      "id": "V0",
+      "name": "LadderKappa defines kD4,kP4,kD2 and proves d4_sq,p4_sq,d2_sq; build exit0; axioms clean; no sorry",
+      "detail": "names=['d2_gt_half', 'd2_ne_half', 'd2_sq', 'd4_lt_half', 'd4_ne_half', 'd4_sq', 'p4_lt_half', 'p4_ne_half', 'p4_sq']; build_ok=True; axioms_clean=True",
+      "ok": true,
+      "reading": "exact squares: 64/(27 pi^2), sqrt(2)/6, 8/(3 pi^2)"
+    },
+    {
+      "id": "V1",
+      "name": "LadderKappa proves d4_lt_half, d4_ne_half, p4_lt_half, p4_ne_half, d2_gt_half, d2_ne_half; 9 theorems",
+      "detail": "count=9; expected9=True",
+      "ok": true,
+      "reading": "inequalities use only the Mathlib pi bounds and sqrt(2)<3/2"
+    },
+    {
+      "id": "V2",
+      "name": "all 11 K11 rows mapped: Gaussian reference + ten rivals each backed by an existing Lean non-hit theorem",
+      "detail": "rows=11; missing/thin=['d=4 Gaussian'] | MUTATE: d=4 mapping points at d4_phantom_not_half",
+      "ok": false,
+      "reading": "every rival in the K11 ladder now has an explicit Lean non-hit theorem"
+    },
+    {
+      "id": "V3",
+      "name": "all 11 captures match expected counts (68 theorems); allowed axioms only; no sorryAx; all builds clean",
+      "detail": "counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9}; total=68",
+      "ok": true,
+      "reading": "previous 59 + LadderKappa 9 = 68 theorems / 11 libraries"
+    },
+    {
+      "id": "V4",
+      "name": "certification-only scope: canonical conditional wording and frozen v3s FITTED unchanged; K11 numbers unchanged; no gate word moves",
+      "detail": "owner_conditional=True; owner_fitted=True; no_move=True; k11_unchanged=True",
+      "ok": true,
+      "reading": "K15 adds no dynamics and does not alter the frozen record"
+    },
+    {
+      "id": "V5",
+      "name": "verdict: LADDER-LEAN-CLOSED; all ten rivals have Lean non-hits; 68 theorems/11 libraries; no gate word moves",
+      "detail": "LADDER-LEAN-CLOSED: all ten K11 rivals now have Lean non-hit theorems; d4=0.4900701, p4=0.4854918 (<1/2), d2=0.5197979 (>1/2) certified in LadderKappa (9 theorems); totals 68 theorems / 11 libraries, clean axioms, no sorryAx; K11 numbers unchanged; no gate word moves; frozen v3s unchanged | MUTATE: d=4 mapping points at d4_phantom_not_half",
+      "ok": false,
+      "reading": "the K11 falsifier ladder is now fully backed by Lean theorem names"
+    }
+  ],
+  "n_pass": 4,
+  "n_total": 6,
+  "mutate": true
+}

@@ -1,0 +1,67 @@
+====================================================================================================
+K15 -- Lean closure of the K11 falsifier ladder
+====================================================================================================
+
+--- V0/V1 LadderKappa capture ---
+    theorems=9 named=['d2_gt_half', 'd2_ne_half', 'd2_sq', 'd4_lt_half', 'd4_ne_half', 'd4_sq', 'p4_lt_half', 'p4_ne_half', 'p4_sq']
+    build_ok=True axioms_clean=True sorryAx=False
+
+--- V2 full 11-row mapping ---
+    Gaussian TVP (d=3,p=2)       value=0.500000000 -> reference (1/2)
+    full Jx (K9)                 value=0.514732512 -> Lean full_jx_kappa_ne_half
+    P-ME / p=1 (d=3)             value=0.531923041 -> Lean laplace_rival_not_half
+    d=4 Gaussian                 value=0.490070129 -> Lean d4_ne_half
+    p=4 Gaussian (d=3)           value=0.485491772 -> Lean p4_ne_half
+    d=2 Gaussian                 value=0.519797867 -> Lean d2_ne_half
+    rms-time dictionary          value=0.460658866 -> Lean kappa_PT_ne_half
+    swapped dictionary           value=0.424413182 -> Lean kappa_swapped_ne_half
+    mode-time dictionary         value=0.564189584 -> Lean kappa_mode_ne_half
+    component-time dictionary    value=0.797884561 -> Lean kappa_component_ne_half
+    d=1 Gaussian                 value=0.577350269 -> Lean kappa_d1_ne_half
+    values match K11: d4=0.490070129264, p4=0.485491771707, d2=0.519797867489
+
+--- V3 Lean capture totals ---
+    AnotherKappa           12/12 build_ok=True clean=True bad=[]
+    AnotherKappaFollowup    2/ 2 build_ok=True clean=True bad=[]
+    ThermalKappa            8/ 8 build_ok=True clean=True bad=[]
+    ClosureKappa            3/ 3 build_ok=True clean=True bad=[]
+    DictionaryKappa         3/ 3 build_ok=True clean=True bad=[]
+    RobustKappa             3/ 3 build_ok=True clean=True bad=[]
+    TVPTKappa               3/ 3 build_ok=True clean=True bad=[]
+    FullJxKappa             3/ 3 build_ok=True clean=True bad=[]
+    TemperatureKappa       18/18 build_ok=True clean=True bad=[]
+    TVPCompletion           4/ 4 build_ok=True clean=True bad=[]
+    LadderKappa             9/ 9 build_ok=True clean=True bad=[]
+    total=68 across 11 libraries
+
+--- V4 scope / wording ---
+    canonical conditional status in owner decision: True
+    frozen v3s FITTED in owner decision: True
+    no gate word moves in owner decision: True
+    K11 values unchanged: True
+
+--- V5 verdict ---
+    LADDER-LEAN-CLOSED: all ten K11 rivals now have Lean non-hit theorems; d4=0.4900701, p4=0.4854918 (<1/2), d2=0.5197979 (>1/2) certified in LadderKappa (9 theorems); totals 68 theorems / 11 libraries, clean axioms, no sorryAx; K11 numbers unchanged; no gate word moves; frozen v3s unchanged
+[PASS] V0 LadderKappa defines kD4,kP4,kD2 and proves d4_sq,p4_sq,d2_sq; build exit0; axioms clean; no sorry
+      names=['d2_gt_half', 'd2_ne_half', 'd2_sq', 'd4_lt_half', 'd4_ne_half', 'd4_sq', 'p4_lt_half', 'p4_ne_half', 'p4_sq']; build_ok=True; axioms_clean=True
+      reading: exact squares: 64/(27 pi^2), sqrt(2)/6, 8/(3 pi^2)
+[PASS] V1 LadderKappa proves d4_lt_half, d4_ne_half, p4_lt_half, p4_ne_half, d2_gt_half, d2_ne_half; 9 theorems
+      count=9; expected9=True
+      reading: inequalities use only the Mathlib pi bounds and sqrt(2)<3/2
+[PASS] V2 all 11 K11 rows mapped: Gaussian reference + ten rivals each backed by an existing Lean non-hit theorem
+      rows=11; missing/thin=[]
+      reading: every rival in the K11 ladder now has an explicit Lean non-hit theorem
+[PASS] V3 all 11 captures match expected counts (68 theorems); allowed axioms only; no sorryAx; all builds clean
+      counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9}; total=68
+      reading: previous 59 + LadderKappa 9 = 68 theorems / 11 libraries
+[PASS] V4 certification-only scope: canonical conditional wording and frozen v3s FITTED unchanged; K11 numbers unchanged; no gate word moves
+      owner_conditional=True; owner_fitted=True; no_move=True; k11_unchanged=True
+      reading: K15 adds no dynamics and does not alter the frozen record
+[PASS] V5 verdict: LADDER-LEAN-CLOSED; all ten rivals have Lean non-hits; 68 theorems/11 libraries; no gate word moves
+      LADDER-LEAN-CLOSED: all ten K11 rivals now have Lean non-hit theorems; d4=0.4900701, p4=0.4854918 (<1/2), d2=0.5197979 (>1/2) certified in LadderKappa (9 theorems); totals 68 theorems / 11 libraries, clean axioms, no sorryAx; K11 numbers unchanged; no gate word moves; frozen v3s unchanged
+      reading: the K11 falsifier ladder is now fully backed by Lean theorem names
+
+====================================================================================================
+K15 LADDER COMPLETE: 6/6 checks PASS
+====================================================================================================
+results written to kappa15_results.json

@@ -1,0 +1,89 @@
+====================================================================================================
+K16 -- scalar-gradient realization of TVP-1 one-point law
+====================================================================================================
+MUTATE: anisotropic scalar spectrum P_aniso = P * exp(0.25(kx^2-ky^2)+0.15 kx ky) (declared)
+
+--- W0 continuum moment identity ---
+    M1 = 2*sqrt(2)*sigma/sqrt(pi)
+    M2^2 = 3*sigma**2
+    M2/M1 = sqrt(6)*sqrt(pi)/4 = 1.085401881837
+    kappa_PT = sqrt(6)/(3*sqrt(pi)) = 0.460658865962
+    (M2/M1)*kappa_PT = 1/2 (exact 1/2)
+
+--- W1 exact lattice scalar covariance ---
+    L=4 m=0.1 lorentz  diag=[1.178370e-01,1.988764e-01,2.160187e-01] offmax=1.67e-02 spread=5.53e-01 FAIL
+    L=4 m=0.1 squared  diag=[3.247235e-02,3.324970e-02,4.055412e-02] offmax=3.15e-03 spread=2.28e-01 FAIL
+    L=4 m=0.5 lorentz  diag=[1.106240e-01,1.912690e-01,2.068033e-01] offmax=1.60e-02 spread=5.67e-01 FAIL
+    L=4 m=0.5 squared  diag=[2.784437e-02,3.023769e-02,3.638656e-02] offmax=2.87e-03 spread=2.71e-01 FAIL
+    L=4 m=1.0 lorentz  diag=[9.350622e-02,1.713335e-01,1.831891e-01] offmax=1.41e-02 spread=6.01e-01 FAIL
+    L=4 m=1.0 squared  diag=[1.881203e-02,2.344704e-02,2.736486e-02] offmax=2.20e-03 spread=3.69e-01 FAIL
+    L=6 m=0.1 lorentz  diag=[1.338778e-01,1.878227e-01,1.964111e-01] offmax=2.49e-02 spread=3.62e-01 FAIL
+    L=6 m=0.1 squared  diag=[3.950434e-02,4.015118e-02,4.478364e-02] offmax=4.83e-03 spread=1.27e-01 FAIL
+    L=6 m=0.5 lorentz  diag=[1.252958e-01,1.788813e-01,1.864905e-01] offmax=2.38e-02 spread=3.74e-01 FAIL
+    L=6 m=0.5 squared  diag=[3.249949e-02,3.468108e-02,3.828898e-02] offmax=4.34e-03 spread=1.65e-01 FAIL
+    L=6 m=1.0 lorentz  diag=[1.058503e-01,1.570506e-01,1.626308e-01] offmax=2.10e-02 spread=4.00e-01 FAIL
+    L=6 m=1.0 squared  diag=[2.098327e-02,2.470453e-02,2.675661e-02] offmax=3.26e-03 spread=2.39e-01 FAIL
+    L=8 m=0.1 lorentz  diag=[1.378427e-01,1.788976e-01,1.865464e-01] offmax=2.84e-02 spread=2.90e-01 FAIL
+    L=8 m=0.1 squared  diag=[4.271834e-02,4.228237e-02,4.642840e-02] offmax=5.44e-03 spread=9.46e-02 FAIL
+    L=8 m=0.5 lorentz  diag=[1.287460e-01,1.697004e-01,1.764808e-01] offmax=2.72e-02 spread=3.02e-01 FAIL
+    L=8 m=0.5 squared  diag=[3.393697e-02,3.501365e-02,3.820010e-02] offmax=4.86e-03 spread=1.19e-01 FAIL
+    L=8 m=1.0 lorentz  diag=[1.087239e-01,1.481769e-01,1.531524e-01] offmax=2.40e-02 spread=3.25e-01 FAIL
+    L=8 m=1.0 squared  diag=[2.144844e-02,2.397050e-02,2.581648e-02] offmax=3.64e-03 spread=1.84e-01 FAIL
+
+--- W2 Monte Carlo scalar gradient (L=8, m=0.5, N=100000) ---
+    empirical diag = [1.279887e-01, 1.638064e-01, 1.713431e-01], spread=0.2808
+    offdiag max=2.7667e-02  (threshold 3.0876e-03)
+    M2/M1 empirical=1.08758438 exact=1.08540188 relerr=2.0108e-03
+
+--- W3 ScalarGradientKappa capture ---
+    theorems=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero']
+    build_ok=True axioms_clean=True sorryAx=False
+
+--- W4 Lean capture totals ---
+    AnotherKappa             12/12 build_ok=True clean=True
+    AnotherKappaFollowup      2/ 2 build_ok=True clean=True
+    ThermalKappa              8/ 8 build_ok=True clean=True
+    ClosureKappa              3/ 3 build_ok=True clean=True
+    DictionaryKappa           3/ 3 build_ok=True clean=True
+    RobustKappa               3/ 3 build_ok=True clean=True
+    TVPTKappa                 3/ 3 build_ok=True clean=True
+    FullJxKappa               3/ 3 build_ok=True clean=True
+    TemperatureKappa         18/18 build_ok=True clean=True
+    TVPCompletion             4/ 4 build_ok=True clean=True
+    LadderKappa               9/ 9 build_ok=True clean=True
+    ScalarGradientKappa       3/ 3 build_ok=True clean=True
+    total=71 across 12 libraries
+
+--- W5 scope / wording ---
+    canonical conditional wording: True
+    frozen v3s FITTED: True
+    no v3s gate word moves: True
+
+--- W6 verdict ---
+    SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 3 theorems; totals 71 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.
+[PASS] W0 sympy: chi-3 M1=2 sigma sqrt(2/pi), M2=sqrt(3) sigma, ratio=sqrt(3pi/8), times kappa_PT = 1/2 exactly
+      M1=2*sqrt(2)*sigma/sqrt(pi); M2^2=3*sigma**2; ratio=sqrt(6)*sqrt(pi)/4; landing=1/2
+      reading: one-point radial law from a single isotropic Gaussian scalar gradient gives the TVP-1 moment ratio
+[FAIL] W1 periodic cubic lattice L=4,6,8 x m=0.1,0.5,1.0 x two isotropic kernels: gradient covariance scalar to <1e-12
+      0/18 configurations pass | MUTATE: anisotropic kernel breaks scalar covariance
+      reading: central-difference gradient covariance C_ij = <sin(k_i) sin(k_j) P(k)>; cubic symmetry forces off-diagonals 0 and equal diagonals
+[FAIL] W2 N=100000 Gaussian scalar realizations L=8 m=0.5: covariance scalar within 2%; empirical M2/M1 within 2% of sqrt(3pi/8)
+      spread=2.8083e-01; offmax/mean=1.7921e-01; relerr=2.0108e-03 | MUTATE: anisotropic kernel breaks scalar covariance
+      reading: one-point gradient samples check the chi-3 law and scalar covariance
+[PASS] W3 new 12th Lean library ScalarGradientKappa proves the 3 covariance-isotropy theorems; build exit0; axioms clean; no sorry
+      names=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero']; build_ok=True; clean=True
+      reading: cubic symmetry P3/R3 + symmetry forces a 3x3 covariance matrix to be scalar
+[PASS] W4 all 12 captures match expected counts (71 theorems); allowed axioms only; no sorryAx; all builds clean
+      counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9, 'ScalarGradientKappa': 3}; total=71
+      reading: previous 68 + 3 = 71 theorems / 12 libraries
+[PASS] W5 realization scope only: canonical conditional wording and frozen v3s FITTED unchanged; TVP-1 not erased/claimed derived from frozen v3s
+      owner_conditional=True; owner_fitted=True
+      reading: scalar-gradient realization identifies a single-scalar provenance of the one-point 3D Gaussian; no gate word moves
+[FAIL] W6 verdict: SCALAR-GRADIENT-REALIZATION; 71 theorems/12 libraries; no gate word moves
+      SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 3 theorems; totals 71 theorems / 12 libraries; no gate word moves; frozen v3s unchanged. | MUTATE: anisotropic kernel breaks scalar covariance
+      reading: one scalar degree + spatial dimension 3 reproduces the TVP-1 one-point law
+
+====================================================================================================
+K16 SCALAR GRADIENT: 4/7 checks PASS (MUTATE branch)
+====================================================================================================
+results written to kappa16_results_MUTATE.json

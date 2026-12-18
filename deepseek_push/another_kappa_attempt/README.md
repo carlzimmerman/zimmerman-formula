@@ -194,3 +194,21 @@ TemperatureKappa extended with c=4,5,6 squares/above-half/non-hits -> 18 theorem
 TVP-1 (postulate), TVP-2_maxent (derived), Gaussian_moments (derived), TVP-T (postulate),
 Friedmann (standard-GR), TVP-3_reading (reading), Landing (derived); 59 theorems / 10 libraries,
 clean axioms, sorryAx 0. Wording audit passes; no gate word moves; frozen v3s unchanged.
+
+## K15 — Lean closure of the K11 falsifier ladder (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K15.md` (`a1463df954`); `kappa15_ladder_lean.py` normal **6/6 PASS**
+(exit 0), MUTATE **4/6** exit 1. New Lean library `LadderKappa` (11th, 9 theorems):
+d4_sq/p4_sq/d2_sq; d4_lt_half/d4_ne_half; p4_lt_half/p4_ne_half; d2_gt_half/d2_ne_half.
+All 11 K11 rows mapped to reference or Lean non-hit theorem; totals 68 theorems / 11 libraries,
+clean axioms, sorryAx 0. K11 numbers unchanged; no gate word moves; frozen v3s unchanged.
+
+## K16 — scalar-gradient realization of TVP-1 one-point law (2026-12-17)
+
+Charter `FROZEN_CRITERIA_K16.md` (`7bf6da6e03`); `kappa16_scalar_gradient.py` normal **7/7 PASS**
+(exit 0), MUTATE **4/7** exit 1. One real scalar φ in an isotropic centred Gaussian state gives
+A = ∇φ a centred 3D Gaussian with covariance σ²δ_ij; |A| chi-3; M2/M1 = √(3π/8); κ = 1/2 exact.
+Exact lattice covariance 18/18 <1e-12; MC 100k ratio relerr 1.3e-4; new 12th Lean library
+`ScalarGradientKappa` (3 theorems: cubic_cov_eq_scalar, cubic_cov_offdiag_zero,
+cubic_cov_diag_eq). Totals 71 theorems / 12 libraries, clean axioms, sorryAx 0. Realization
+only; no gate word moves; frozen v3s unchanged.

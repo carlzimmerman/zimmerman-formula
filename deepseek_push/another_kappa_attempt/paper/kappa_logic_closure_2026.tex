@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{titlesec}
+\sloppy
+\setlength{\emergencystretch}{3em}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{2pt}
+\newcommand{\Lea}[1]{\nolinkurl{#1}}
+\newcommand{\kT}{\kappa_{\rm PT}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Lean}[1]{\nolinkurl{#1}}
+
+\title{\bfseries Conditional derivation of $\kappa=\tfrac12$ in the Thermal-Vector Completion:\\[2pt]
+logic closure, Lean certificates, and the exact boundary}
+\author{Zimmerman Formula Program --- internal review paper for Claude}
+\date{17 December 2026 \quad (companion to flagship v1.6; lane K14)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We write up the logic closure of the Thermal-Vector Completion (TVP) derivation of
+$a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$, i.e.\ $\kappa=\tfrac12$, for review. The
+result is \emph{conditional and explicit}: TVP-1 (a 3-component canonical acceleration
+field with quadratic energy at $T_{\rm dS}$), TVP-T (the normalisation
+$a_T=c k_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$), and the TVP-3 dictionary reading
+($a_T=M_1$, $a_0=M_2$) together with the standard Friedmann relation
+$H_\Lambda^2=8\pi G\rho_\Lambda/3$ imply
+$a_0=\tfrac12c\sqrt{G\rho_\Lambda}$ with no fitted number. The algebraic chain is
+Lean-certified in a new library \Lea{TVPCompletion} (4 theorems with explicit
+hypotheses), the exact integer-$c$ temperature-family sequence $c=1,\dots,6$ is now
+fully Lean-closed in \Lea{TemperatureKappa} (18 theorems) plus \Lea{FullJxKappa}
+($c=3$), the K11 falsifier ladder is fully Lean-closed in a new 11th library
+\Lea{LadderKappa} (all ten rivals have non-hit theorems), a new 12th library
+\Lea{ScalarGradientKappa} (3 theorems) certifies the covariance-isotropy step of a
+scalar-gradient realization of the TVP-1 one-point law, and an acyclic derivation-DAG audit
+checks every node against Lean captures: 71 theorems in 12 libraries, all standard axioms,
+no \texttt{sorryAx}. The audit
+distinguishes what Lean certifies from the named non-Lean physical inputs and records
+the non-Gaussian boundary (full $J_x$ gives $\kappa_{\rm Jx}=0.5147325$, not $1/2$).
+Frozen v3s is untouched: $\kappa=\tfrac12$ remains FITTED there; no v3s gate word
+moves; footings are never pooled.
+\end{abstract}
+
+\section{Purpose and headline status}
+
+This note is the review companion to the flagship paper v1.8 and to lane K14 in
+\Lea{deepseek_push/another_kappa_attempt}. It is deliberately narrower than the
+flagship: it states the derivation as a logical proposition with explicit hypotheses,
+lists the machine-checked certificates, and names the gaps that are not machine-checked.
+The headline status is unchanged from the owner decision and its audited correction:
+\begin{quote}
+\textbf{TVP COMPLETION: $\kappa=\tfrac12$ DERIVED given TVP-1, TVP-T and TVP-3.}\\
+\textbf{Frozen v3s: $\kappa=\tfrac12$ FITTED (unchanged); no v3s gate word moves; footings never pooled.}
+\end{quote}
+The number $1/2$ is not fitted inside the completion: the algebra has no free factor.
+The completion itself is not derived from the frozen v3s action; that limitation is
+explicit and unchanged (Section~\ref{sec:boundary}).
+
+\section{The derivation as an explicit conditional theorem}
+\label{sec:theorem}
+
+The integrated Lean theorem is in \Lea{TVPCompletion.lean} (10th library, 4 theorems):
+\begin{quote}
+\Lean{theorem tvp_completion_landing} (\Lea{a0 aT H c G rho : Real}) with hypotheses
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item $0<G$, $0<\rho$;
+\item $H_\Lambda=\sqrt{8\pi G\rho_\Lambda/3}$ (standard GR Friedmann/de Sitter);
+\item $a_T=cH_\Lambda/(2\pi)$ (TVP-T normalisation);
+\item $a_0=a_T\sqrt{3\pi/8}$ (TVP-3 dictionary reading, with the 3D Gaussian moment
+ratio $M_2/M_1=\sqrt{3\pi/8}$);
+\end{enumerate}
+yields $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$. The companion theorem
+\Lean{tvp_completion_kappa_half} additionally assumes $0<c$ and returns
+$a_0/(c\sqrt{G\rho_\Lambda})=1/2$; \Lean{tvp_completion_alpha} replaces
+$a_T$ by $\alpha cH_\Lambda/(2\pi)$ and returns
+$a_0=(\alpha/2)c\sqrt{G\rho_\Lambda}$; and
+\Lean{tvp_completion_alpha_half_iff} proves $\alpha/2=1/2\iff\alpha=1$.
+\end{quote}
+The constant $\sqrt{3\pi/8}$ in hypothesis 4 is the Gaussian moment ratio certified
+from the exact radial integrals in \Lea{AnotherKappa}:
+\Lean{gauss_radial_moment_one},
+\Lean{gauss_radial_moment_two},
+\Lean{gauss_mean_abs},
+\Lean{gauss_mean_sq},
+\Lean{gauss_rms_over_mean}. The Lean landing uses the timing identity
+\Lean{ThermalKappa.thermal_kappa} (which also uses \Lean{maxwell_landing}); no
+floating-point values and no numerical fits enter the proof.
+
+\subsection{Why each input is there}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{TVP-1 (postulate).} The vacuum carries a three-component canonical
+acceleration field $\mathbf A$ with quadratic energy $E\propto|\mathbf A|^2$ in the
+de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. It supplies the
+three spatial components and the quadratic energy; no number is postulated.
+\item \textbf{TVP-2 (derived).} Maximum entropy at fixed mean energy gives the isotropic
+3D Gaussian. The finite Gibbs/KL inequality and finite-set maximum-entropy theorem are
+Lean-certified in \Lea{ThermalKappa}: \Lean{kl_nonneg},
+\Lean{kl_eq_zero_iff}, \Lean{maxent_finset}, \Lean{maxent_finset_eq}. The continuum
+Euler--Lagrange and strict-concavity step is analytic/sympy (K5), not newly formalised
+in Lean; this is stated in the boundary section.
+\item \textbf{TVP-T (postulate).} $a_T=c k_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$ is the
+normalisation of the thermal acceleration scale. Unruh matching instead gives
+$\alpha=2\pi$ and $\kappa=\pi$, certified in \Lea{TVPTKappa}:
+\Lean{unruh_matching_kappa_pi}, \Lean{unruh_pi_ne_half}. TVP-T is a physical input, not
+a theorem of the distribution.
+\item \textbf{TVP-3 (physical reading).} The Unruh--DeWitt response is linear in
+acceleration magnitude (degree 1) $\Rightarrow a_T=M_1$; the $a_0$ relation is
+quadratic (degree 2) $\Rightarrow a_0=M_2$. The degree-selection check
+\Lean{degree_selection_only_one_two} in \Lea{DictionaryKappa} rules out the competing
+degree pair $(2,1)$ and the degenerate $(1,1)/(2,2)$ value. This is a reading of the
+relations already present, not a theorem of the distribution alone.
+\item \textbf{Friedmann (standard GR).} $H_\Lambda^2=8\pi G\rho_\Lambda/3$ is carried as
+an explicit hypothesis, not hidden in the algebra.
+\end{itemize}
+
+The logical structure is recorded as an acyclic DAG in
+\Lea{kappa14_logic_audit.py}; Table~\ref{tab:dag} reproduces it. The topological order
+is \texttt{Friedmann}, \texttt{TVP-1}, \texttt{TVP-2\_maxent},
+\texttt{Gaussian\_moments}, \texttt{TVP-3\_reading}, \texttt{TVP-T},
+\texttt{Landing}; there are exactly two postulates, one reading, and one standard-GR
+hypothesis, and every derived node resolves to a Lean theorem or script capture.
+
+\begin{table}[t]
+\centering
+\caption{The audited derivation DAG (K14). ``Evidence'' is either a Lean theorem name
+or a committed lane script; ``---'' means an explicit non-derived input.}
+\label{tab:dag}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\toprule
+node & status & dependencies & evidence\\
+\midrule
+TVP-1 & postulate & --- & none (3-component quadratic field at $T_{\rm dS}$)\\
+TVP-2\_maxent & derived & TVP-1 & \Lea{kappa5_thermal_derivation.py}; Lean \Lean{maxent_finset}, \Lean{maxent_finset_eq}\\
+Gaussian\_moments & derived & TVP-2\_maxent & Lean \Lean{gauss_radial_moment_one}, \Lean{gauss_radial_moment_two},\newline \Lean{gauss_mean_abs}, \Lean{gauss_mean_sq}, \Lean{gauss_rms_over_mean}\\
+TVP-T & postulate & TVP-1 & none (normalisation $a_T=cH_\Lambda/2\pi$)\\
+Friedmann & standard-GR & --- & none ($H_\Lambda^2=8\pi G\rho_\Lambda/3$)\\
+TVP-3\_reading & reading & Gaussian\_moments & \Lea{kappa7_dictionary.py};\allowbreak{} Lean \Lean{degree_selection_only_one_two}\\
+Landing & derived & TVP-T, Friedmann, TVP-3\_reading, Gaussian\_moments & Lean \Lean{tvp_completion_landing}, \Lean{tvp_completion_kappa_half}, \Lean{tvp_completion_alpha}, \Lean{tvp_completion_alpha_half_iff}, \Lean{thermal_kappa}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean certificate inventory}
+
+All captures are built in \Lea{fable_independent_2026/lean_2026} with Mathlib
+\texttt{v4.34.0-rc2}; each library has its own \texttt{[[lean\_lib]]} entry and
+\texttt{defaultTargets} is unchanged. Table~\ref{tab:lean} lists the eleven libraries
+and the 68 theorems. Every axiom capture contains only
+\texttt{[propext, Classical.choice, Quot.sound]} and no \texttt{sorryAx}; the audit
+script verifies this mechanically (\Lea{kappa14_logic_audit.py}, check L3).
+
+\begin{table}[t]
+\centering
+\caption{Lean certificate inventory (68 theorems in 11 libraries).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}@{}}
+\toprule
+library & theorems & content\\
+\midrule
+\texttt{AnotherKappa} & 12 & thermal form not half; Maxwell landing; rational-count obstruction; 3D Gaussian radial integrals and rms/mean\\
+\texttt{AnotherKappaFollowup} & 2 & Laplace rival squared; $\kappa_{\rm ME}\ne1/2$\\
+\texttt{ThermalKappa} & 8 & finite Gibbs/KL inequality, finite-set maximum entropy, thermal landing, $\kappa=1/2$\\
+\texttt{ClosureKappa} & 3 & swapped, mode and component dictionaries $\ne1/2$\\
+\texttt{DictionaryKappa} & 3 & $\kT\ne1/2$, dictionary landing, degree selection $(1,2)$\\
+\texttt{RobustKappa} & 3 & $\kappa=\alpha/2$, equality iff $\alpha=1$, $d=1$ value $1/\sqrt3\ne1/2$\\
+\texttt{TVPTKappa} & 3 & TVP-T $\alpha=1$ landing; Unruh matching $\alpha=2\pi$ gives $\kappa=\pi$; $\pi\ne1/2$\\
+\texttt{FullJxKappa} & 3 & $\kappa_{\rm Jx}^2=157504/(189225\pi)$; $\kappa_{\rm Jx}\ne1/2$; $>1/2$ given $\pi<630016/189225$\\
+\texttt{TemperatureKappa} & 18 & $c=1,2,4,5,6$ exact squares, $>1/2$ and non-hits; $a_1^2$, $a_1>0$, $a_1\ne0$\\
+\texttt{TVPCompletion} & 4 & integrated conditional landing with explicit Friedmann/TVP-T/TVP-3 hypotheses; $\alpha$ family; $\alpha/2=1/2\iff\alpha=1$\\
+\texttt{LadderKappa} & 9 & d=4, p=4, d=2 falsifier-ladder squares, inequalities and non-hits of $1/2$\\
+\texttt{ScalarGradientKappa} & 3 & cubic-symmetry 3x3 covariance isotropy: scalar matrix, zero off-diagonals, equal diagonals\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Full falsifier-ladder closure}
+
+K11 listed 11 candidate rows (the Gaussian reference and ten rivals). K15 adds
+\Lea{LadderKappa} (9 theorems) for the three rows previously sympy-only --- d=4, p=4 and
+d=2 --- and the audit maps all eleven rows to either the reference $1/2$ or an existing Lean
+non-hit theorem: \Lean{full_jx_kappa_ne_half}, \Lean{laplace_rival_not_half}, \Lean{d4_ne_half},
+\Lean{p4_ne_half}, \Lean{d2_ne_half}, \Lean{kappa_PT_ne_half}, \Lean{kappa_swapped_ne_half},
+\Lean{kappa_mode_ne_half}, \Lean{kappa_component_ne_half}, \Lean{kappa_d1_ne_half}. No rival is left with
+only a numerical non-hit.
+
+\subsection{Scalar-gradient realization of the TVP-1 one-point law}
+
+K16 shows that the one-point 3D Gaussian of TVP-1 can be realized by a single real
+canonical scalar $\phi$ in an isotropic centred Gaussian state: at a point
+$A_i=\partial_i\phi$ has covariance $\langle A_iA_j\rangle
+=\tfrac13\delta_{ij}\langle|\nabla\phi|^2\rangle=\sigma^2\delta_{ij}$, so $|A|$ is
+chi-3 and $M_2/M_1=\sqrt{3\pi/8}$ exactly, independent of $\sigma$. The exact lattice
+gradient covariance is scalar to $<10^{-12}$ in 18/18 configurations, and the
+$N=10^5$ Monte Carlo ratio agrees to $1.3\times10^{-4}$. The new library
+\Lea{ScalarGradientKappa} proves \Lean{cubic_cov_eq_scalar},
+\Lean{cubic_cov_offdiag_zero} and \Lean{cubic_cov_diag_eq}: cyclic and reflection
+symmetry force a 3x3 covariance matrix to be scalar. This is a realization/provenance
+statement only --- it does not derive TVP-1 from frozen v3s, erase the vector
+formulation, or change TVP-T/TVP-3; TVP-1 remains a postulate in the DAG.
+
+\subsection{Full integer-$c$ closure}
+
+K12 derived the exact integer-$c$ sequence for the temperature family
+$p_c(y)\propto y^2(1+y)^ce^{-cy}$; K14 extended \Lea{TemperatureKappa} from 9 to 18
+theorems so all of $c=1,\dots,6$ are certifiable. For every member
+$\kappa_c^2=r_c/\pi$ with rational $r_c$ and $4r_c>16/5$; equality to $1/2$ would force
+$\pi=4r_c>16/5$, contradicting $\pi<16/5$ (proved in Lean from the Mathlib bound
+$\pi<3.15$). The exact sequence ($c=3$ is in \Lea{FullJxKappa}) is:
+
+\begin{table}[h]
+\centering
+\caption{Exact integer-$c$ values of the K9 temperature family (all $>1/2$ and
+Lean-certified non-hits).}
+\label{tab:integer-c}
+\footnotesize
+\begin{tabular}{@{}cl c@{}}
+\toprule
+$c$ & $\kappa_c$ & $\kappa_c^2=r_c/\pi$\\
+\midrule
+1 & $8\sqrt3/(15\sqrt\pi)=0.521176012696$ & $64/(75\pi)$\\
+2 & $\sqrt{21}/(5\sqrt\pi)=0.517088294583$ & $21/(25\pi)$\\
+3 & $8\sqrt{2461}/(435\sqrt\pi)=0.514732512148$ & $157504/(189225\pi)$\\
+4 & $4\sqrt{258267}/(2235\sqrt\pi)=0.513147227093$ & $(1377424/1665075)/\pi$\\
+5 & $8\sqrt{4977943}/(19669\sqrt\pi)=0.511985580839$ & $(318588352/386869561)/\pi$\\
+6 & $32\sqrt{312747}/(19755\sqrt\pi)=0.511086705550$ & $(106750976/130086675)/\pi$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Non-Gaussian boundary: why the quadratic sector is load-bearing}
+
+The Lean chain proves the Gaussian completion. It does not prove that the physical
+one-point law must be Gaussian. K9--K13 delimit the boundary quantitatively:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{Full nonlinear $J_x$ (K9).} On its normalizable branch
+$p_{\rm Jx}(y)\propto y^2(1+y)^3e^{-3y}$ exactly, with
+$\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.514732512$ --- $+2.95\%$ above $1/2$;
+equality to $1/2$ would force the rational value $\pi=630016/189225$, impossible
+(Lean \Lea{FullJxKappa}). The free quadratic TVP-1 sector is therefore
+load-bearing.
+\item \textbf{Tail dominance (K10).} Finite even Taylor truncations
+$T_4,\dots,T_{12}$ of $V_{\rm ex}=3[y-\ln(1+y)]$ all give $\kappa<1/2$
+($T_4=0.490581$), opposite to the exact linear tail; the same-Taylor interpolation
+$V_\lambda=T_4+\lambda(V_{\rm ex}-T_4)$ crosses $1/2$ only at the tuned
+$\lambda^*=0.937348254$.
+\item \textbf{Temperature family (K12).} For $p_c\propto y^2(1+y)^ce^{-cy}$,
+$\kappa(c)=\tfrac12+a_1c^{-1/2}+a_2c^{-1}+\cdots$ with
+$a_1=\sqrt2(16-5\pi)/(8\sqrt\pi)=0.029126449961>0$, matching K9's grid coefficient;
+the family approaches $1/2$ from above, and integer $c=1,\dots,6$ never hit it.
+\item \textbf{Counterterm budget (K13).} Adding $\delta y^p$ to $V_{\rm ex}$ restores
+$1/2$ at $\delta^*=(0.180722011750,\,0.036517389272,\,0.009755945194,\,0.002917900368)$
+for $p=3,4,5,6$ ($18.07\%,4.87\%,1.63\%,0.58\%$ of the corresponding Taylor
+coefficient); negative counterterms are non-normalizable, and a quadratic
+$\delta y^2$ has no finite root. Restoring $1/2$ from the full tail is a
+codimension-1 tuned positive counterterm.
+\item \textbf{Falsifier ladder (K11).} The nearest fixed-$d=3$ rivals are the $p=4$
+Gaussian $0.4854918$ (2.902\%, $f_{2\sigma}=1.451\%$) and the full $J_x$ value
+$0.5147325$ (2.947\%, $1.473\%$); the nearest overall row is the 3+1D-excluded $d=4$
+Gaussian $0.4900701$ (1.986\%, $0.993\%$); the fixed-mean rival $0.5319230$ is
+6.385\% away and needs $3.192\%$ in $a_0$. The current record
+$\kappa_{\rm meas}=0.530146\pm0.037425$ has $z(1/2)=+0.806$ and
+$z(\kappa_{\rm Jx})=+0.412$; 9 of 11 candidates lie within $2\sigma$.
+\end{itemize}
+
+\section{What is and is not machine-checked}
+\label{sec:boundary}
+
+\textbf{Lean-certified.} The algebraic landing from the stated hypotheses to
+$a_0=\tfrac12c\sqrt{G\rho_\Lambda}$; the 3D Gaussian radial integrals and moment ratio
+from Mathlib's integral lemmas; the finite Gibbs/KL inequality and finite-set
+maximum-entropy theorem; the exact integer-$c$ sequence $c=1,\dots,6$ with
+$>1/2$ and non-hit of $1/2$; the full-$J_x$ non-hit; the leading asymptotic
+coefficient $a_1>0$; and all ten K11 rival non-hits. Totals: 71 theorems,
+12 libraries, clean axioms, no \texttt{sorryAx}.
+
+\textbf{Named non-Lean inputs.}
+(i) The physical measure selecting TVP-1 and the de~Sitter Gibbs state is a postulate,
+not a theorem of the frozen v3s action;
+(ii) TVP-T ($a_T=c k_BT_{\rm dS}/\hbar$) is a normalisation postulate;
+(iii) TVP-3 ($a_T=M_1$, $a_0=M_2$) is a physical reading of the response degrees;
+(iv) $H_\Lambda^2=8\pi G\rho_\Lambda/3$ is standard-GR input;
+(v) the continuum variational step of the maximum-entropy argument is analytic/sympy
+(K5), while Lean formalises the finite Gibbs/KL and finite-set max-entropy core.
+No continuum variational theorem is newly formalised in K14. These boundaries are
+stated in the charter and note; the logic audit records postulates and reading as
+non-derived nodes rather than hiding them inside the landing theorem.
+
+\section{Reproduction and review checklist}
+
+All artifacts are in \Lea{deepseek_push/another_kappa_attempt} (lane) and
+\Lea{fable_independent_2026/lean_2026} (Lean). Directly verified for v1.6:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item K14 audit: \Lea{python3 kappa14_logic_audit.py} -> normal 6/6 PASS exit 0;
+\Lea{KAPPA14_MUTATE=1} -> 3/6 (L2/L4/L5 fail as declared) exit 1.
+\item Lean: \Lea{lake build TVPCompletion}; \Lea{lake build TemperatureKappa}
+(c=1,2,4,5,6, 18 theorems); captures via \Lea{lake env lean <file>.lean};
+all twelve libraries captured with allowed axioms and no \texttt{sorryAx}.
+\item K12/K13/K16 numerical lanes: normal 7/7 exit 0; declared mutations exit 1
+(K16: W1/W2/W6 fail under anisotropic kernel).
+\item Flagship v1.8: \Lea{paper/kappa_half_flagship_2026.tex} compiles with
+\Lea{tectonic -X compile} to 24 pp and 0 overfull boxes.
+\end{itemize}
+
+\paragraph{Reviewer checklist for Claude.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item Check the exact statements and hypotheses of \Lean{tvp_completion_landing},
+\Lean{tvp_completion_kappa_half}, \Lean{tvp_completion_alpha} and
+\Lean{tvp_completion_alpha_half_iff} in \Lea{TVPCompletion.lean}; confirm no hidden
+positivity or division assumptions and that the $\sqrt{3\pi/8}$ coefficient is the
+one proved by \Lean{AnotherKappa.gauss_rms_over_mean}.
+\item Check the four new c=4,5,6 square statements in \Lea{TemperatureKappa.lean};
+verify the rational squares and that the non-hit proofs use only $\pi<16/5$; check the nine
+\Lea{LadderKappa} theorems and the 11-row rival mapping in \Lea{kappa15_ladder_lean.py};
+check the three \Lea{ScalarGradientKappa} covariance-isotropy theorems and the K16 lattice/MC
+statements in \Lea{kappa16_scalar_gradient.py} (realization only).
+\item Run \Lea{kappa14_logic_audit.py}; inspect the DAG for hidden circularity
+or missing evidence; confirm the mutation failure is the declared one.
+\item Check that no v3s gate word or frozen v3s statement was edited, and that status
+wording remains conditional (TVP completion derived; frozen v3s FITTED).
+\item Check the non-Gaussian boundary numbers in K9--K13 against the committed
+scripts and JSON outputs; confirm the paper does not upgrade a numerical result to a
+Lean theorem.
+\end{enumerate}
+
+\section*{Record and commit index}
+\begin{flushleft}
+\small
+K12 charter: \texttt{ba9cb2d98d}; K13 charter: \texttt{186c206844}; K14 charter:
+\texttt{0c4d3e56fa}; K15 charter: \texttt{a1463df954}; K16 charter: \texttt{7bf6da6e03};
+K12/K13 lane: \texttt{85a7baea33}; K14 lane: \texttt{8450f61e05}; K15 lane:
+\texttt{7ee4eeda90}; K16 lane: \texttt{3173649c8f}; flagship v1.8: \texttt{1b71fc35c4}.\\
+Files: \texttt{K14\_LOGIC.md}, \texttt{FROZEN\_CRITERIA\_K14.md},
+\Lea{kappa14_logic_audit.py}, \Lea{kappa15_ladder_lean.py}, \Lea{kappa16_scalar_gradient.py},
+\texttt{TVPCompletion.lean}, \texttt{TemperatureKappa.lean}, \texttt{LadderKappa.lean},
+\texttt{ScalarGradientKappa.lean}, \texttt{paper/kappa\_half\_flagship\_2026.tex} (v1.8),
+and the K9--K16 records in the same lane.
+\end{flushleft}
+
+\end{document}
