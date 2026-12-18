@@ -44,8 +44,8 @@ ScalarGradientKappa 9 theorems -> 77 theorems / 12 libraries) plus the one-patch
 field coherent over 11-51 Gpc) and TCV1 (no classical coarse-graining reaches the ensemble value; TVP-3 stated in its quantum
 form a0^2 = Tr(rho_Gibbs |A|^2)); new Sec 5.7; TCV1 Lean certificate 6 theorems. 25 pp, 0 overfull.
 
-v1.11 (2026-12-18; prepared for Zenodo as the next version after v1.9; v1.10 was the K17 working copy and was not
-deposited): K17 `FullJxMomentsKappa` (13th library, 5 theorems: the exact K9 integrals Z=184/243, I1=290/243,
+v1.11 (2026-12-18; published on Zenodo as the next version after v1.9, DOI 10.5281/zenodo.25388366; v1.10 was the
+K17 working copy and was not deposited): K17 `FullJxMomentsKappa` (13th library, 5 theorems: the exact K9 integrals Z=184/243, I1=290/243,
 I2=1712/729 and the moments 145/92, 214/69) and K18 `TwoRoutesKappa` (14th library, 5 theorems: the TVP route and the
 critical-sphere route give the same a0, an algebraic consistency check, not independent support); totals 87 captured
 theorems / 14 libraries, sixteen scripts. Corrections from the check of the deposited v1.9: the K14 audit is described as a
