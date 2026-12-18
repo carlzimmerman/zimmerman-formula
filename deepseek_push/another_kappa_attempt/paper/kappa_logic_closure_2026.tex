@@ -45,8 +45,9 @@ fully Lean-closed in \Lea{TemperatureKappa} (18 theorems) plus \Lea{FullJxKappa}
 scaled chi-3 moment/landing identities of a scalar-gradient realization of the TVP-1 one-point law,
 a new 13th library \Lea{FullJxMomentsKappa} (5 theorems) proves the exact K9 measure-theoretic
 integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$ and normalised moments $145/92$, $214/69$,
-a new 14th library \Lea{TwoRoutesKappa} (5 theorems) proves that the TVP Gaussian route and the
-critical-sphere route are the same algebraic coefficient $(1/(2\pi))\sqrt{3\pi/8}=1/(2\sqrt{8\pi/3})$,
+a new 14th library \Lea{TwoRoutesKappa} (5 theorems) proves that the TVP route and the
+critical-sphere route give the same $a_0$, $(1/(2\pi))\sqrt{3\pi/8}=1/(2\sqrt{8\pi/3})$ (a consistency check:
+each route has its own normalisation choice),
 and the declared derivation-DAG is acyclic and every evidence item it names resolves in the Lean
 captures (the audit checks the declared table, not Lean's dependency graph): 87 captured
 theorems in 14 libraries, all standard axioms,
@@ -195,7 +196,7 @@ library & theorems & content\\
 \texttt{LadderKappa} & 9 & d=4, p=4, d=2 falsifier-ladder squares, inequalities and non-hits of $1/2$\\
 \texttt{ScalarGradientKappa} & 9 & covariance isotropy (3) plus scaled chi-3 moments, ratio and landing (6)\\
 \texttt{FullJxMomentsKappa} & 5 & exact K9 integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$; normalised moments $145/92$, $214/69$\\
-\texttt{TwoRoutesKappa} & 5 & TVP Gaussian route = critical-sphere route: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, $\sqrt{3\pi/8}=\pi/Z$, both $1/2$\\
+\texttt{TwoRoutesKappa} & 5 & TVP and critical-sphere routes give the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, $\sqrt{3\pi/8}=\pi/Z$ (consistency, not support)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -241,17 +242,20 @@ $\int_0^\infty y^ne^{-3y}\,dy=n!/3^{n+1}$ and the four-term polynomial expansion
 The Python lane reports normal 6/6 and MUTATE ($(1+y)^3\to(1+y)^2$) 1/6. This changes no number:
 $\kappa_{\rm Jx}=0.5147325121477365$ and its non-hit of $1/2$ are unchanged.
 
-\subsection{The two routes to $1/2$ are one coefficient}
+\subsection{The two routes to $1/2$ agree, by construction}
 
-The TVP product and the critical-sphere product are algebraically identical:
-$(1/(2\pi))\sqrt{3\pi/8}=1/(2\sqrt{8\pi/3})$ and $\sqrt{3\pi/8}=\pi/Z$, so
-$\kappa_{\rm TVP}=\kappa_{\rm sph}=(4\pi/3)(3/(8\pi))=1/2$, while the coefficient-free
+The TVP product and the critical-sphere product give the same $a_0$:
+$(1/(2\pi))\sqrt{3\pi/8}=1/(2\sqrt{8\pi/3})$, i.e.\ $a_0\simeq0.1727\,cH$ in both, so
+$\kappa_{\rm TVP}=\kappa_{\rm sph}=1/2$. This is a consistency check, not independent support:
+each route reaches $1/2$ through its own normalisation choice (TVP-T with the TVP-3 reading;
+the sphere's $a_0:=g(c/H)/\sqrt{8\pi/3}$), and two expressions that each equal $1/2$ in one
+convention are necessarily equal. Meanwhile the coefficient-free
 GHY reading is still $\sqrt{8\pi/3}/(2\pi)=0.460659$. \Lea{TwoRoutesKappa} certifies
 \Lean{tvp\_moment\_to\_sphere}, \Lean{gaussian\_ratio\_eq\_pi\_over\_Z},
 \Lean{tvp\_kappa\_half}, \Lean{sphere\_kappa\_half} and \Lean{two\_routes\_kappa\_equal}.
-The Python lane reports normal 6/6 and MUTATE ($2\pi\to4\pi$) 2/6. The one remaining
-physical choice (TVP-T vs Unruh matching; equivalently the sphere $Z$ footing) is named, not
-hidden.
+The Python lane reports normal 6/6 and MUTATE ($2\pi\to4\pi$) 2/6. The normalisation choices
+(TVP-T vs Unruh matching for TVP; the $\sqrt{8\pi/3}$ division for the sphere) are named, not
+hidden; K18 does not remove either.
 
 \subsection{Full integer-$c$ closure}
 

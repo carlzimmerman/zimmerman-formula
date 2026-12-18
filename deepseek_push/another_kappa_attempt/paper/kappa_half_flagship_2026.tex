@@ -765,7 +765,7 @@ library & theorems & content\\
 \texttt{LadderKappa} & 9 & d=4, p=4, d=2 K11 candidates: squares, inequalities and non-hits of $1/2$; all ten rivals now Lean-certified\\
 \texttt{ScalarGradientKappa} & 9 & covariance isotropy (3) plus scaled chi-3 moments, ratio and landing (6)\\
 \texttt{FullJxMomentsKappa} & 5 & exact K9 moment integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$; normalised moments $145/92$, $214/69$\\
-\texttt{TwoRoutesKappa} & 5 & TVP Gaussian route = critical-sphere route: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$; $\sqrt{3\pi/8}=\pi/Z$; both $1/2$\\
+\texttt{TwoRoutesKappa} & 5 & TVP and critical-sphere routes give the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$; $\sqrt{3\pi/8}=\pi/Z$ (algebraic consistency; each route has its own normalisation choice)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -793,7 +793,7 @@ maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theo
 \texttt{FullJxMomentsKappa} (5 theorems) proves in Lean the exact measure-theoretic integrals
 $Z=184/243$, $I_1=290/243$, $I_2=1712/729$ and the normalised moments $m_1=145/92$,
 $m_2=214/69$ of the K9 law $p(y)\propto y^2(1+y)^3e^{-3y}$, using Mathlib's Gamma integral;
-K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K18 proves that the TVP Gaussian route and the critical-sphere route are the same algebraic coefficient: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, $\sqrt{3\pi/8}=\pi/Z$, and both routes give $\frac{4\pi}{3}\frac{3}{8\pi}=\frac12$; the new \texttt{TwoRoutesKappa} (5 theorems) certifies this, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
+K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K18 checks the TVP route against the critical-sphere route of the record: both routes land on the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, i.e.\ $a_0\simeq0.1727\,cH$ in each, hence $\kappa=1/2$ in each. This is an algebraic consistency check, not independent support: each route reaches $1/2$ through its own normalisation choice---TVP-T with the TVP-3 moment reading for TVP, and defining $a_0$ as the horizon surface gravity $cH/2$ divided by $\sqrt{8\pi/3}$ for the sphere---and two expressions that each equal $1/2$ in one convention are necessarily equal. The new \texttt{TwoRoutesKappa} (5 theorems) certifies the algebra only, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
 canonical scalar in an isotropic centred Gaussian state has $A_i=\partial_i\phi$ a centred 3D
 Gaussian with covariance $\sigma^2\delta_{ij}$; $|A|$ is chi-3 with
 $M_2/M_1=\sqrt{3\pi/8}$ exactly, and the exact lattice gradient covariance is scalar to
@@ -1220,8 +1220,8 @@ Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{127} (2021) 161302.
 Phys.\ Rev.\ D \textbf{106} (2022) 044041.
 \bibitem{K18K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K18.md}, \texttt{kappa18\_two\_routes.py},
-\texttt{K18\_TWO\_ROUTES.md}, \texttt{TwoRoutesKappa.lean} (exact equivalence of the TVP
-Gaussian route and the critical-sphere route to $\kappa=1/2$).
+\texttt{K18\_TWO\_ROUTES.md}, \texttt{TwoRoutesKappa.lean} (algebraic consistency of the TVP
+route and the critical-sphere route; not independent support).
 \bibitem{K17K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K17.md}, \texttt{kappa17\_full\_jx\_moments.py},
 \texttt{K17\_FULL\_JX\_MOMENTS.md}, \texttt{FullJxMomentsKappa.lean} (Lean proof of the K9
