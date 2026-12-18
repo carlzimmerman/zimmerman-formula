@@ -30,7 +30,7 @@ LEAN_SPEC = {
     "TemperatureKappa": 18,
     "TVPCompletion": 4,
     "LadderKappa": 9,
-    "ScalarGradientKappa": 3,
+    "ScalarGradientKappa": 9,
 }
 
 print("=" * 100)
@@ -178,14 +178,17 @@ def parse_capture(lib):
 
 caps = {lib: parse_capture(lib) for lib in LEAN_SPEC}
 sg = caps["ScalarGradientKappa"]
-expected = ["cubic_cov_eq_scalar", "cubic_cov_offdiag_zero", "cubic_cov_diag_eq"]
+expected = ["cubic_cov_eq_scalar", "cubic_cov_offdiag_zero", "cubic_cov_diag_eq",
+            "gauss_radial_moment_one_scaled", "gauss_radial_moment_two_scaled",
+            "gauss_mean_abs_scaled", "gauss_mean_sq_scaled",
+            "gauss_rms_over_mean_scaled", "scalar_gradient_landing_scaled"]
 print("\n--- W3 ScalarGradientKappa capture ---")
 print(f"    theorems={sorted(sg['thms'].keys())}")
 print(f"    build_ok={sg['build_ok']} axioms_clean={sg['axioms_clean']} sorryAx={sg['sorryAx']}")
 ok3 = (set(sg["thms"].keys()) == set(expected) and sg["build_ok"] and sg["axioms_clean"])
-chk("W3", "new 12th Lean library ScalarGradientKappa proves the 3 covariance-isotropy theorems; build exit0; axioms clean; no sorry",
+chk("W3", "new 12th Lean library ScalarGradientKappa proves 9 theorems: 3 covariance-isotropy + 6 scaled chi-3 moment/landing; build exit0; axioms clean; no sorry",
     f"names={sorted(sg['thms'].keys())}; build_ok={sg['build_ok']}; clean={sg['axioms_clean']}",
-    ok3, "cubic symmetry P3/R3 + symmetry forces a 3x3 covariance matrix to be scalar")
+    ok3, "cubic symmetry forces scalar covariance; scaled chi-3 moments and landing certified for arbitrary sigma")
 RES["W3"] = {"names": sorted(sg["thms"].keys()), "build_ok": sg["build_ok"], "clean": sg["axioms_clean"]}
 
 print("\n--- W4 Lean capture totals ---")
@@ -198,10 +201,10 @@ for lib, exp in LEAN_SPEC.items():
     ok4 = ok4 and ok_lib
     print(f"    {lib:24s} {len(c['thms']):2d}/{exp:2d} build_ok={c['build_ok']} clean={c['axioms_clean']}")
 total = sum(counts.values())
-ok4 = ok4 and total == 71 and len(LEAN_SPEC) == 12
+ok4 = ok4 and total == 77 and len(LEAN_SPEC) == 12
 print(f"    total={total} across {len(LEAN_SPEC)} libraries")
-chk("W4", "all 12 captures match expected counts (71 theorems); allowed axioms only; no sorryAx; all builds clean",
-    f"counts={counts}; total={total}", ok4, "previous 68 + 3 = 71 theorems / 12 libraries")
+chk("W4", "all 12 captures match expected counts (77 theorems); allowed axioms only; no sorryAx; all builds clean",
+    f"counts={counts}; total={total}", ok4, "previous 71 + 6 = 77 theorems / 12 libraries")
 RES["W4"] = {"counts": counts, "total": total}
 
 # ---------- W5 scope / wording ----------
@@ -226,11 +229,11 @@ verdict = ("SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an is
            "centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance "
            "G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. "
            "Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa "
-           "3 theorems; totals 71 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.")
+           "9 theorems; totals 77 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.")
 print("\n--- W6 verdict ---")
 print("    " + verdict)
 ok6 = ok0 and w1_ok and ok2 and ok3 and ok4 and ok5
-chk("W6", "verdict: SCALAR-GRADIENT-REALIZATION; 71 theorems/12 libraries; no gate word moves",
+chk("W6", "verdict: SCALAR-GRADIENT-REALIZATION; 77 theorems/12 libraries; no gate word moves",
     verdict, ok6, "one scalar degree + spatial dimension 3 reproduces the TVP-1 one-point law")
 
 if MUTATE:

@@ -209,6 +209,8 @@ Charter `FROZEN_CRITERIA_K16.md` (`7bf6da6e03`); `kappa16_scalar_gradient.py` no
 (exit 0), MUTATE **4/7** exit 1. One real scalar φ in an isotropic centred Gaussian state gives
 A = ∇φ a centred 3D Gaussian with covariance σ²δ_ij; |A| chi-3; M2/M1 = √(3π/8); κ = 1/2 exact.
 Exact lattice covariance 18/18 <1e-12; MC 100k ratio relerr 1.3e-4; new 12th Lean library
-`ScalarGradientKappa` (3 theorems: cubic_cov_eq_scalar, cubic_cov_offdiag_zero,
-cubic_cov_diag_eq). Totals 71 theorems / 12 libraries, clean axioms, sorryAx 0. Realization
-only; no gate word moves; frozen v3s unchanged.
+`ScalarGradientKappa` (9 theorems: cubic_cov_eq_scalar, cubic_cov_offdiag_zero,
+cubic_cov_diag_eq, gauss_radial_moment_one_scaled, gauss_radial_moment_two_scaled,
+gauss_mean_abs_scaled, gauss_mean_sq_scaled, gauss_rms_over_mean_scaled,
+scalar_gradient_landing_scaled). Totals 77 theorems / 12 libraries, clean axioms, sorryAx 0.
+Realization only; no gate word moves; frozen v3s unchanged.

@@ -35,7 +35,7 @@ K16 -- scalar-gradient realization of TVP-1 one-point law
     M2/M1 empirical=1.08554442 exact=1.08540188 relerr=1.3132e-04
 
 --- W3 ScalarGradientKappa capture ---
-    theorems=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero']
+    theorems=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero', 'gauss_mean_abs_scaled', 'gauss_mean_sq_scaled', 'gauss_radial_moment_one_scaled', 'gauss_radial_moment_two_scaled', 'gauss_rms_over_mean_scaled', 'scalar_gradient_landing_scaled']
     build_ok=True axioms_clean=True sorryAx=False
 
 --- W4 Lean capture totals ---
@@ -50,8 +50,8 @@ K16 -- scalar-gradient realization of TVP-1 one-point law
     TemperatureKappa         18/18 build_ok=True clean=True
     TVPCompletion             4/ 4 build_ok=True clean=True
     LadderKappa               9/ 9 build_ok=True clean=True
-    ScalarGradientKappa       3/ 3 build_ok=True clean=True
-    total=71 across 12 libraries
+    ScalarGradientKappa       9/ 9 build_ok=True clean=True
+    total=77 across 12 libraries
 
 --- W5 scope / wording ---
     canonical conditional wording: True
@@ -59,7 +59,7 @@ K16 -- scalar-gradient realization of TVP-1 one-point law
     no v3s gate word moves: True
 
 --- W6 verdict ---
-    SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 3 theorems; totals 71 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.
+    SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 9 theorems; totals 77 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.
 [PASS] W0 sympy: chi-3 M1=2 sigma sqrt(2/pi), M2=sqrt(3) sigma, ratio=sqrt(3pi/8), times kappa_PT = 1/2 exactly
       M1=2*sqrt(2)*sigma/sqrt(pi); M2^2=3*sigma**2; ratio=sqrt(6)*sqrt(pi)/4; landing=1/2
       reading: one-point radial law from a single isotropic Gaussian scalar gradient gives the TVP-1 moment ratio
@@ -69,17 +69,17 @@ K16 -- scalar-gradient realization of TVP-1 one-point law
 [PASS] W2 N=100000 Gaussian scalar realizations L=8 m=0.5: covariance scalar within 2%; empirical M2/M1 within 2% of sqrt(3pi/8)
       spread=7.1091e-03; offmax/mean=4.2469e-03; relerr=1.3132e-04
       reading: one-point gradient samples check the chi-3 law and scalar covariance
-[PASS] W3 new 12th Lean library ScalarGradientKappa proves the 3 covariance-isotropy theorems; build exit0; axioms clean; no sorry
-      names=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero']; build_ok=True; clean=True
-      reading: cubic symmetry P3/R3 + symmetry forces a 3x3 covariance matrix to be scalar
-[PASS] W4 all 12 captures match expected counts (71 theorems); allowed axioms only; no sorryAx; all builds clean
-      counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9, 'ScalarGradientKappa': 3}; total=71
-      reading: previous 68 + 3 = 71 theorems / 12 libraries
+[PASS] W3 new 12th Lean library ScalarGradientKappa proves 9 theorems: 3 covariance-isotropy + 6 scaled chi-3 moment/landing; build exit0; axioms clean; no sorry
+      names=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero', 'gauss_mean_abs_scaled', 'gauss_mean_sq_scaled', 'gauss_radial_moment_one_scaled', 'gauss_radial_moment_two_scaled', 'gauss_rms_over_mean_scaled', 'scalar_gradient_landing_scaled']; build_ok=True; clean=True
+      reading: cubic symmetry forces scalar covariance; scaled chi-3 moments and landing certified for arbitrary sigma
+[PASS] W4 all 12 captures match expected counts (77 theorems); allowed axioms only; no sorryAx; all builds clean
+      counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9, 'ScalarGradientKappa': 9}; total=77
+      reading: previous 71 + 6 = 77 theorems / 12 libraries
 [PASS] W5 realization scope only: canonical conditional wording and frozen v3s FITTED unchanged; TVP-1 not erased/claimed derived from frozen v3s
       owner_conditional=True; owner_fitted=True
       reading: scalar-gradient realization identifies a single-scalar provenance of the one-point 3D Gaussian; no gate word moves
-[PASS] W6 verdict: SCALAR-GRADIENT-REALIZATION; 71 theorems/12 libraries; no gate word moves
-      SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 3 theorems; totals 71 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.
+[PASS] W6 verdict: SCALAR-GRADIENT-REALIZATION; 77 theorems/12 libraries; no gate word moves
+      SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = ∂_i φ a centred 3D Gaussian with covariance G_ij = σ² δ_ij; |A| is chi-3 with M2/M1 = sqrt(3π/8) and (M2/M1)κ_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 9 theorems; totals 77 theorems / 12 libraries; no gate word moves; frozen v3s unchanged.
       reading: one scalar degree + spatial dimension 3 reproduces the TVP-1 one-point law
 
 ====================================================================================================

@@ -44,12 +44,13 @@ the general `α` family, and `α/2 = 1/2 ↔ α = 1`.
 4. K15 adds the 11th Lean library `LadderKappa` (9 theorems) certifying the remaining
    d=4, p=4, d=2 K11 falsifier-ladder rows; the audit maps all 11 rows to the reference
    `1/2` or an existing Lean non-hit theorem.
-5. K16 adds the 12th Lean library `ScalarGradientKappa` (3 covariance-isotropy theorems)
+5. K16 adds the 12th Lean library `ScalarGradientKappa` (9 theorems: 3 covariance-isotropy
+   plus 6 scaled chi-3 moment/landing)
    and the scalar-gradient realization of the TVP-1 one-point law: one isotropic Gaussian
    scalar's gradient has the exact chi-3 law and `M2/M1 = sqrt(3π/8)`; lattice covariance
    scalar to `1e-12`, 100k MC ratio to `1.3e-4`; realization only, TVP-1 not derived from
    frozen v3s and the vector formulation is kept in the record.
-6. Totals: **71 theorems / 12 libraries**, all captures clean, `sorryAx` 0.
+6. Totals: **77 theorems / 12 libraries**, all captures clean, `sorryAx` 0.
 
 ## Review checklist (also printed in the paper)
 
@@ -66,7 +67,7 @@ the general `α` family, and `α/2 = 1/2 ↔ α = 1`.
 5. Check the K9–K13 boundary numbers against the committed scripts/JSON and confirm the
    paper does not upgrade a numerical result to a Lean theorem; check the K15 `LadderKappa`
    9 theorems and the full 11-row mapping in `kappa15_ladder_lean.py`; check the K16
-   `ScalarGradientKappa` covariance-isotropy theorems and the lattice/MC claims in
+   `ScalarGradientKappa` covariance-isotropy and scaled chi-3 moment theorems and the lattice/MC claims in
    `kappa16_scalar_gradient.py` (realization only, no gate word).
 
 ## Commands

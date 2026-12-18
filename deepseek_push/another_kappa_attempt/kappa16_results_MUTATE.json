@@ -261,7 +261,13 @@
     "names": [
       "cubic_cov_diag_eq",
       "cubic_cov_eq_scalar",
-      "cubic_cov_offdiag_zero"
+      "cubic_cov_offdiag_zero",
+      "gauss_mean_abs_scaled",
+      "gauss_mean_sq_scaled",
+      "gauss_radial_moment_one_scaled",
+      "gauss_radial_moment_two_scaled",
+      "gauss_rms_over_mean_scaled",
+      "scalar_gradient_landing_scaled"
     ],
     "build_ok": true,
     "clean": true
@@ -279,9 +285,9 @@
       "TemperatureKappa": 18,
       "TVPCompletion": 4,
       "LadderKappa": 9,
-      "ScalarGradientKappa": 3
+      "ScalarGradientKappa": 9
     },
-    "total": 71
+    "total": 77
   },
   "W5": {
     "words_ok": true
@@ -310,17 +316,17 @@
     },
     {
       "id": "W3",
-      "name": "new 12th Lean library ScalarGradientKappa proves the 3 covariance-isotropy theorems; build exit0; axioms clean; no sorry",
-      "detail": "names=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero']; build_ok=True; clean=True",
+      "name": "new 12th Lean library ScalarGradientKappa proves 9 theorems: 3 covariance-isotropy + 6 scaled chi-3 moment/landing; build exit0; axioms clean; no sorry",
+      "detail": "names=['cubic_cov_diag_eq', 'cubic_cov_eq_scalar', 'cubic_cov_offdiag_zero', 'gauss_mean_abs_scaled', 'gauss_mean_sq_scaled', 'gauss_radial_moment_one_scaled', 'gauss_radial_moment_two_scaled', 'gauss_rms_over_mean_scaled', 'scalar_gradient_landing_scaled']; build_ok=True; clean=True",
       "ok": true,
-      "reading": "cubic symmetry P3/R3 + symmetry forces a 3x3 covariance matrix to be scalar"
+      "reading": "cubic symmetry forces scalar covariance; scaled chi-3 moments and landing certified for arbitrary sigma"
     },
     {
       "id": "W4",
-      "name": "all 12 captures match expected counts (71 theorems); allowed axioms only; no sorryAx; all builds clean",
-      "detail": "counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9, 'ScalarGradientKappa': 3}; total=71",
+      "name": "all 12 captures match expected counts (77 theorems); allowed axioms only; no sorryAx; all builds clean",
+      "detail": "counts={'AnotherKappa': 12, 'AnotherKappaFollowup': 2, 'ThermalKappa': 8, 'ClosureKappa': 3, 'DictionaryKappa': 3, 'RobustKappa': 3, 'TVPTKappa': 3, 'FullJxKappa': 3, 'TemperatureKappa': 18, 'TVPCompletion': 4, 'LadderKappa': 9, 'ScalarGradientKappa': 9}; total=77",
       "ok": true,
-      "reading": "previous 68 + 3 = 71 theorems / 12 libraries"
+      "reading": "previous 71 + 6 = 77 theorems / 12 libraries"
     },
     {
       "id": "W5",
@@ -331,8 +337,8 @@
     },
     {
       "id": "W6",
-      "name": "verdict: SCALAR-GRADIENT-REALIZATION; 71 theorems/12 libraries; no gate word moves",
-      "detail": "SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = \u2202_i \u03c6 a centred 3D Gaussian with covariance G_ij = \u03c3\u00b2 \u03b4_ij; |A| is chi-3 with M2/M1 = sqrt(3\u03c0/8) and (M2/M1)\u03ba_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 3 theorems; totals 71 theorems / 12 libraries; no gate word moves; frozen v3s unchanged. | MUTATE: anisotropic kernel breaks scalar covariance",
+      "name": "verdict: SCALAR-GRADIENT-REALIZATION; 77 theorems/12 libraries; no gate word moves",
+      "detail": "SCALAR-GRADIENT-REALIZATION: a single real canonical scalar in an isotropic centred Gaussian state has A_i = \u2202_i \u03c6 a centred 3D Gaussian with covariance G_ij = \u03c3\u00b2 \u03b4_ij; |A| is chi-3 with M2/M1 = sqrt(3\u03c0/8) and (M2/M1)\u03ba_PT = 1/2 exactly. Lattice covariance scalar to <1e-12; MC ratio within 2%; Lean ScalarGradientKappa 9 theorems; totals 77 theorems / 12 libraries; no gate word moves; frozen v3s unchanged. | MUTATE: anisotropic kernel breaks scalar covariance",
       "ok": false,
       "reading": "one scalar degree + spatial dimension 3 reproduces the TVP-1 one-point law"
     }

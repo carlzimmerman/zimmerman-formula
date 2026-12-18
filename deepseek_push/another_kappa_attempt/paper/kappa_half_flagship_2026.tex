@@ -21,7 +21,7 @@
 a thermal-vector derivation, uniqueness, robustness,\\
 and the failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech\\ \small ORCID 0009-0008-3508-7982}
-\date{17 December 2026 \quad (flagship version 1.8)}
+\date{17 December 2026 \quad (flagship version 1.9)}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -65,7 +65,7 @@ $J_x$ tail costs a tuned positive counterterm of $18.1\%$ of the cubic or $4.87\
 quartic Taylor coefficient (K13). The algebraic landing identities, exclusions and the new
 temperature-family bounds, the integrated conditional landing and all ten K11 falsifier-ladder
 rivals are certified in Lean~4, and a scalar-gradient realization of the TVP-1 one-point law is
-identified (71 theorems in twelve libraries, no \texttt{sorry}, standard
+identified (77 theorems in twelve libraries, no \texttt{sorry}, standard
 axioms only; the continuous maximum-entropy step is argued analytically, with the discrete Gibbs
 inequality certified); fourteen Python audit scripts pass with planted mutations that fail as
 declared. The full
@@ -569,7 +569,7 @@ a non-normalizable weight. Against the record's $\kappa_{\rm meas}=0.530146\pm0.
 $z(1/2)=+0.806$ and $z(\kappa_{\rm Jx})=+0.412$: both consistent, with the nonlinear value
 mildly closer to the central value; a $\sim1.5\%$ measurement of $a_0$ would separate them at
 $2\sigma$. Lean certifies the exact square identity, the non-hit and the conditional
-$>1/2$ arithmetic (3 theorems; total 71 in twelve libraries).
+$>1/2$ arithmetic (3 theorems; total 77 in twelve libraries).
 
 \paragraph{Tail dominance and tuned non-Gaussian hits (K10).}
 Finite even Taylor truncations of $V_{\rm ex}$ all move $\kappa$ in the opposite direction:
@@ -688,7 +688,7 @@ as stated in Section~\ref{sec:tvp}.
 
 \begin{table}[t]
 \centering
-\caption{Lean certificate inventory (71 theorems). Build/axioms captures are in the lane.}
+\caption{Lean certificate inventory (77 theorems). Build/axioms captures are in the lane.}
 \label{tab:lean}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -707,7 +707,7 @@ library & theorems & content\\
 \texttt{TemperatureKappa} & 18 & $c=1,2,4,5,6$ squares, non-hits, conditional $>1/2$; $a_1^2$, $a_1>0$, $a_1\ne0$\\
 \texttt{TVPCompletion} & 4 & explicit Friedmann/TVP-T/TVP-3 landing $a_0=\tfrac12c\sqrt{G\rho}$; $\alpha$ family; $\alpha/2=1/2\iff\alpha=1$\\
 \texttt{LadderKappa} & 9 & d=4, p=4, d=2 K11 candidates: squares, inequalities and non-hits of $1/2$; all ten rivals now Lean-certified\\
-\texttt{ScalarGradientKappa} & 3 & cubic-symmetry 3x3 covariance isotropy: scalar matrix, zero off-diagonals, equal diagonals\\
+\texttt{ScalarGradientKappa} & 9 & covariance isotropy (3) plus scaled chi-3 moments, ratio and landing (6)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -721,7 +721,7 @@ $a_0=a_T\sqrt{3\pi/8}$, and returns $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$
 nodes are TVP-1 (postulate), TVP-2 maximum-entropy Gaussian (derived), Gaussian moments
 (derived), TVP-T (postulate), Friedmann (standard GR), TVP-3 dictionary reading (reading), and
 the landing (derived), with every derived node backed by a Lean theorem or script capture
-\cite{K14K}. It also verifies all 71 theorems in twelve libraries are axiom-clean with no
+\cite{K14K}. It also verifies all 77 theorems in twelve libraries are axiom-clean with no
 \texttt{sorryAx}, the integer-$c$ Lean closure c=1..6, and the canonical conditional wording.
 K15 adds \texttt{LadderKappa} (9 theorems) certifying the remaining d=4, p=4, d=2 candidates and
 maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theorem
@@ -730,9 +730,10 @@ canonical scalar in an isotropic centred Gaussian state has $A_i=\partial_i\phi$
 Gaussian with covariance $\sigma^2\delta_{ij}$; $|A|$ is chi-3 with
 $M_2/M_1=\sqrt{3\pi/8}$ exactly, and the exact lattice gradient covariance is scalar to
 $<10^{-12}$ (18/18 configurations; Monte Carlo ratio to $1.3\times10^{-4}$). The new
-\texttt{ScalarGradientKappa} (3 theorems) certifies the finite-dimensional covariance-isotropy
-step; this is a realization/provenance statement only, not a derivation of TVP-1 from frozen
-v3s, and does not erase the vector formulation \cite{K16K}.
+\texttt{ScalarGradientKappa} (9 theorems) certifies the finite-dimensional covariance-isotropy
+step and the scaled chi-3 moment/landing identities for arbitrary $\sigma>0$; this is a
+realization/provenance statement only, not a derivation of TVP-1 from frozen v3s, and does not
+erase the vector formulation \cite{K16K}.
 
 \paragraph{Python audits.}
 Table~\ref{tab:scripts} lists the fourteen scripts. Each pre-registered its criteria in a separate
@@ -942,7 +943,7 @@ the thermal-vector completion, given its postulates TVP-1 and TVP-T and the TVP-
 the unique integer-grid ($d,p\in1..6$), degree-selected ratio of the first and second moments of
 a 3D Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied to Milgrom's $a_T$. The
 derivation is exact in the free quadratic isotropic sector and robust in each direction audited;
-its algebraic core is machine-checked (71 Lean theorems, fourteen runnable audits with declared
+its algebraic core is machine-checked (77 Lean theorems, fourteen runnable audits with declared
 mutations). In the frozen v3s action it remains fitted, and the 17-row gate card is unchanged at
 11 PASS / 4 FAILS / 2 NOT DECIDED with a reachable maximum of 14/17. The theory is not closed;
 the shortest honest statement of what remains is: derive TVP-1 and TVP-T, or justify the TVP-3
@@ -1132,13 +1133,13 @@ Phys.\ Rev.\ D \textbf{106} (2022) 044041.
 \bibitem{K16K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K16.md}, \texttt{kappa16\_scalar\_gradient.py}, \texttt{K16\_SCALAR\_GRADIENT.md},
 \texttt{ScalarGradientKappa.lean} (scalar-gradient realization of the TVP-1 one-point law; exact
-lattice covariance; cubic covariance-isotropy theorems).
+lattice covariance; cubic covariance-isotropy and scaled chi-3 moment theorems).
 \bibitem{K15K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K15.md}, \texttt{kappa15\_ladder\_lean.py}, \texttt{K15\_LADDER\_LEAN.md},
 \texttt{LadderKappa.lean} (d=4, p=4, d=2 candidates; full 11-row K11 rival mapping).
 \bibitem{K14K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K14.md}, \texttt{kappa14\_logic\_audit.py}, \texttt{K14\_LOGIC.md},
-\texttt{TVPCompletion.lean} (integrated conditional TVP theorem; acyclic derivation DAG; 71 theorems / 12 libraries).
+\texttt{TVPCompletion.lean} (integrated conditional TVP theorem; acyclic derivation DAG; 77 theorems / 12 libraries).
 \bibitem{K12K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K12.md}, \texttt{kappa12\_temperature.py}, \texttt{K12\_TEMPERATURE.md},
 \texttt{TemperatureKappa.lean} (integer-$c$ sequence; large-$c$ asymptotic coefficients; 9 Lean theorems).

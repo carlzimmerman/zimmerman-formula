@@ -19,6 +19,10 @@ $a=cH_\Lambda$ and $\kappa=\pi$, so the normalisation of $a_T$ is an input, not 
 Unruh linearity. Also fixed: appendix $\kappa(d,p)$ grid recomputed (most p=3-6 entries were
 wrong), EFE shifts now relative ppm, sigma_kappa 0.016 for 2 sigma, rational-count wording.
 
+v1.9 (2026-12-17, K16 scaled): adds six scaled chi-3 moment/landing theorems to
+`ScalarGradientKappa` (9 theorems total); totals 77 theorems / 12 libraries; 24 pp, 0 overfull.
+Review paper 6 pp, 0 overfull.
+
 v1.8 (2026-12-17, K16): adds `ScalarGradientKappa` (12th library, 3 covariance-isotropy
 theorems) and the scalar-gradient realization of the TVP-1 one-point law; totals 71 theorems /
 12 libraries, fourteen scripts; 24 pp, 0 overfull. Review paper updated to 6 pp with K16.

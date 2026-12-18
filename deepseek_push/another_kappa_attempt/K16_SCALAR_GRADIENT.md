@@ -5,7 +5,7 @@ Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K16.md` com
 **7/7 PASS** (exit 0); MUTATE (`KAPPA16_MUTATE=1`, anisotropic scalar kernel) **4/7**, W1/W2/W6
 fail as declared (exit 1). No fitted number and no gate word moves.
 
-**Verdict: `SCALAR-GRADIENT-REALIZATION`.** If a single real canonical scalar $\phi$ is in an
+**Verdict: `SCALAR-GRADIENT-REALIZATION`** (Lean: 9 theorems in `ScalarGradientKappa`). If a single real canonical scalar $\phi$ is in an
 isotropic centred Gaussian state, then at a point
 $$A_i=\partial_i\phi,\qquad
 \langle A_iA_j\rangle=\frac13\delta_{ij}\langle|\nabla\phi|^2\rangle\equiv\sigma^2\delta_{ij}.$$
@@ -42,9 +42,9 @@ off-diagonal max $4.11\times10^{-4}$ ($0.42\%$ of mean, threshold $2\%$); empiri
 $M_2/M_1=1.08554442$ vs exact $1.08540188$ (relative error $1.3\times10^{-4}$). The one-point
 gradient vector passes the scalar-covariance and chi-3 ratio checks.
 
-## 4 · Lean covariance isotropy (W3; new 12th library)
+## 4 · Lean covariance isotropy and scaled chi-3 moments (W3; new 12th library)
 
-`ScalarGradientKappa` (3 theorems; `lake build ScalarGradientKappa` exit 0; axioms
+`ScalarGradientKappa` (9 theorems; `lake build ScalarGradientKappa` exit 0; axioms
 `[propext, Classical.choice, Quot.sound]`; `sorryAx` 0):
 
 | theorem | statement |
@@ -52,11 +52,15 @@ gradient vector passes the scalar-covariance and chi-3 ratio checks.
 | `cubic_cov_eq_scalar` | symmetric 3x3 real $C$ invariant under cyclic $P_3$ and reflection $R_3=\mathrm{diag}(1,-1,1)$ satisfies $C=\lambda\mathbf 1$ |
 | `cubic_cov_offdiag_zero` | $C_{01}=C_{02}=C_{12}=0$ |
 | `cubic_cov_diag_eq` | $C_{00}=C_{11}=C_{22}$ |
+| `gauss_radial_moment_one_scaled`, `gauss_radial_moment_two_scaled` | scaled radial integrals $2\sigma^4$ and $3\sqrt{2\pi}\sigma^5/2$ |
+| `gauss_mean_abs_scaled`, `gauss_mean_sq_scaled` | $M_1=2\sigma\sqrt{2/\pi}$, $M_2^2=3\sigma^2$ for arbitrary $\sigma>0$ |
+| `gauss_rms_over_mean_scaled` | $(\sqrt3\sigma)/(2\sigma\sqrt{2/\pi})=\sqrt{3\pi/8}$ |
+| `scalar_gradient_landing_scaled` | $(M_2/M_1)\,\kappa_{\rm PT}=1/2$ |
 
-This certifies the finite-dimensional covariance step; the Gaussian moment/measure step is
-analytic (W0) with the existing Lean radial ratio in `AnotherKappa.gauss_rms_over_mean`.
-Capture totals: every library 12/12 matches; **71 theorems / 12 libraries**, clean axioms,
-no `sorryAx`.
+This certifies both the finite-dimensional covariance step and the scaled chi-3 moment/landing
+identities for arbitrary $\sigma>0$; the continuum scalar-gradient identification itself is
+analytic (W0), not a theorem of frozen v3s. Capture totals: every library 12/12 matches;
+**77 theorems / 12 libraries**, clean axioms, no `sorryAx`.
 
 ## 5 · Scope and interpretation
 
