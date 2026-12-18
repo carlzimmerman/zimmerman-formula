@@ -154,23 +154,24 @@ RES = {"table_sha256": ZT.RAW_SHA256, "mutate": MUT}
 # ---------------- K4 independence (before anything is graded)
 P("\n== K4 independence ==")
 agc = {x["agc"] for x in LEIS}
-drop = {}
+drop = {}; LISTED = {}
 for r in UDG + LSB:
     why = []
     if r["survey"] == "ALFALFA" and r["ID"] in agc: why.append("AGC number in Leisman's table")
     m = min(sep_arcmin(r["RAoc"], r["DEoc"], x["ra"], x["de"]) for x in LEIS)
     if m <= 1.0: why.append(f"position within {m:.2f} arcmin of a Leisman source")
-    if r["Name"] in PREV: why.append(f"listed in the paper's Table 1 ({PREV[r['Name']]})")
     if why: drop[r["Name"]] = "; ".join(why)
+    if r["Name"] in PREV: LISTED[r["Name"]] = PREV[r["Name"]]      # reported only (DEPARTURES D1)
 nearest = sorted(min(sep_arcmin(r["RAoc"], r["DEoc"], x["ra"], x["de"]) for x in LEIS) for r in UDG)
 P(f"Leisman sources on record {len(LEIS)}; the paper's Table 1 lists {len(PREV)} removed candidates "
   f"({sum(1 for v in PREV.values() if 'L17' in v)} from Leisman et al. 2017)")
-P(f"matches among the 160 rows: {len(drop)} {dict(list(drop.items())[:6])}")
+P(f"matches with a Leisman source among the 160 rows (AGC number, or position within 1 arcmin): {len(drop)} {drop}")
 P(f"nearest Leisman source to any ultra-diffuse row: {nearest[0]:.1f} arcmin (next {nearest[1]:.1f}, {nearest[2]:.1f})")
+P(f"rows that the paper's own Table 1 lists as already studied, kept and flagged: {LISTED}")
 UDG = [r for r in UDG if r["Name"] not in drop]; LSB = [r for r in LSB if r["Name"] not in drop]
 K4 = True
 P(f"K4 PASS: graded ultra-diffuse rows {len(UDG)} (dropped {112 - len(UDG)}), comparison rows {len(LSB)}")
-RES["K4"] = dict(matches=drop, n_udg=len(UDG), n_lsb=len(LSB), nearest_arcmin=nearest[:3], leisman_n=len(LEIS), table1_n=len(PREV))
+RES["K4"] = dict(matches=drop, listed_in_table1=LISTED, n_udg=len(UDG), n_lsb=len(LSB), nearest_arcmin=nearest[:3], leisman_n=len(LEIS), table1_n=len(PREV))
 
 # ---------------- chains on the ultra-diffuse rows
 OBJ = {}; SKIP = {}
@@ -349,6 +350,45 @@ REP["matched_sparc"] = MC
 P(f"  ranges of the graded rows: log M_b {min(o['lMb'] for o in OBJ['P']):.2f} to {max(o['lMb'] for o in OBJ['P']):.2f} (median {np.median([o['lMb'] for o in OBJ['P']]):.2f}); "
   f"W50 median {np.median([r['W50'] for r in UDG]):.0f} km/s; Leisman rows log M_b median {np.median([o['lMb'] for o in LOBJ]):.2f}, W50 median {np.median([h['W'] for h in HUD]):.0f}")
 RES["reported"] = REP
+
+# ---------------- post hoc (DEPARTURES P1 to P5): added after the first run, no word
+P("\n== Post hoc, added after the first run (no word) ==")
+PH = {}
+def boot_diff(A, B, f, seed=21, nb=4000):
+    rng = np.random.default_rng(seed)
+    da = np.array([delta(o, f) for o in A]); sa = np.array([o["s"] for o in A])
+    db = np.array([delta(o, f) for o in B]); sb = np.array([o["s"] for o in B]); dd = []
+    for _ in range(nb):
+        i1 = rng.integers(0, len(da), len(da)); i2 = rng.integers(0, len(db), len(db))
+        dd.append(np.median(da[i1] + rng.normal(0, 1, len(da)) * sa[i1]) - np.median(db[i2] + rng.normal(0, 1, len(db)) * sb[i2]))
+    q = np.percentile(dd, [2.5, 97.5])
+    return dict(diff=float(np.median(da) - np.median(db)), ci95=[float(q[0]), float(q[1])], n_a=len(A), n_b=len(B))
+def fd(b): return f"{b['diff']:+.3f} [{b['ci95'][0]:+.3f}, {b['ci95'][1]:+.3f}]"
+UL = [r for r in UDG if r["Name"] not in LISTED]
+for c in ("P", "Z"):
+    ob, _ = build(UL, **CHAINS[c]); PH[f"P1_{c}"] = {f: stat(ob, f) for f in FOOTS}
+    P(f"  P1 chain {c} without the {len(UDG) - len(UL)} row(s) the paper's Table 1 lists: canonical {fmt(PH[f'P1_{c}']['canonical'])}   alt {fmt(PH[f'P1_{c}']['alt'])}")
+ob, _ = build(UDG, tilt="b"); PH["P2"] = {f: stat(ob, f) for f in FOOTS}
+P(f"  P2 W50 with the b/a tilt, every row: canonical {fmt(PH['P2']['canonical'])}   alt {fmt(PH['P2']['alt'])}")
+for c in ("P", "Z"):
+    lo, _ = build(LSB, **CHAINS[c]); PH[f"P3_{c}"] = {f: boot_diff(OBJ[c], lo, f) for f in FOOTS}
+    P(f"  P3 ultra-diffuse minus the paper's low-surface-brightness rows, chain {c}: canonical {fd(PH[f'P3_{c}']['canonical'])}   alt {fd(PH[f'P3_{c}']['alt'])}")
+fr = lambda rows: float(np.mean([r["ba"] > 0.7 for r in rows]))
+lb = [h["ba"] for h in HUD if h["ba"] is not None]
+PH["P4"] = dict(udg=fr(UDG), lsb=fr(LSB), leisman_sdss=float(np.mean([b > 0.7 for b in lb])), leisman_n=len(lb), thin_random=0.30)
+P(f"  P4 share of rows with b/a > 0.7: ultra-diffuse {PH['P4']['udg']:.2f}, low-surface-brightness {PH['P4']['lsb']:.2f}; the record's Leisman rows "
+  f"(SDSS b/a, n {len(lb)}) {PH['P4']['leisman_sdss']:.2f}; randomly oriented thin discs 0.30")
+LZ = []
+for h in HUD:
+    if h["ba"] is None: continue
+    W = h["W"] + 19.0; si = sini_of(h["ba"], "b"); V = W / (2 * si); Ms = 0.77 * h["Lr"]; Mb = Ms + 1.33 * h["MHI"]; R = 3 * h["rh"]
+    s_i = abs(math.log10(sini_of(h["ba"] - 0.10, "b") / sini_of(h["ba"] + 0.10, "b")))
+    LZ.append(dict(name=h["name"], R=np.array([R]), gbar=np.array([G * Mb * MSUN / (R * KPC) ** 2]), gobs=np.array([(V * 1e3) ** 2 / (R * KPC)]),
+                   lMb=math.log10(Mb), s=math.sqrt(((2 / LN10) * h["eW"] / W) ** 2 + s_i ** 2 + 0.10 ** 2)))
+PH["P5"] = {f: stat(LZ, f) for f in FOOTS}; PH["P5_diff"] = {f: boot_diff(OBJ["Z"], LZ, f) for f in FOOTS}
+P(f"  P5 the record's Leisman rows in the paper's convention (W20 := W50 + 19, cos i = SDSS b/a): canonical {fmt(PH['P5']['canonical'])}   alt {fmt(PH['P5']['alt'])}")
+P(f"     Zhou chain Z minus that: canonical {fd(PH['P5_diff']['canonical'])}   alt {fd(PH['P5_diff']['alt'])}")
+RES["post_hoc"] = PH
 
 # ---------------- outputs
 ZO = {o["name"]: o for o in OBJ["Z"]}
