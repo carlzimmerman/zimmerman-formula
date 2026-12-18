@@ -1,8 +1,9 @@
 # WBC14 addendum B: parallax re-check (2026-12-18)
 
 Written AFTER the v1.0 list of 304 was published (10.5281/zenodo.25392991) and after a look at the
-parallaxes showed background stars in it. It is stated here before the re-check script is run on the
-full list, and it can only remove stars.
+parallaxes showed background stars in it. The rule was NOT fixed blind: an exploratory scratch run had
+already tried two rules on all 304 (this one: 262 pass; a looser one, |difference| < 10 % with the same
+precision cuts: 279 pass). Carl chose this, the stricter one. It can only remove stars.
 
 ## Why
 
