@@ -46,3 +46,24 @@ disk; other sessions restored them (7112f91720, a67bf32974). Commit with explici
 (`git commit -m ... -- <paths>`); the shared index carries other sessions' staged changes.
 
 Information only; adopts nothing; changes no gate word.
+
+## 4. Disk (added 2026-12-18): WBC13+ filled the disk
+
+On the night of 12-17 the WBC13+ chunks ran several at once; their bulk caches reached 2.8-8.8 GB
+each (about 25 GB across wbc13_055-060 alone) and the disk ran out ("No space left on device" in
+`out_wbc13_060_run.log`). The machine had to be restarted. Wave 1 (001-020) was already pushed;
+15 chunks (038, 041, 044, 047-050, 053-060) were left half-done.
+
+Claude cleared those 15 half-finished `bulk/` caches and is rerunning the 15 chunks **one at a
+time**, each started only when at least 20 GiB is free; the runner deletes the chunk's cache when it
+finishes. **Do not start these 15 chunks again while that run is going** (check for `w3_cones.py`
+processes with `wbc13_` in the arguments first).
+
+For every later wave:
+- Run **one chunk at a time** (two at most), never a whole wave of 20 in parallel.
+- Start a chunk only with **>= 20 GiB free**, and stop the wave, rather than wait, if free space
+  falls below 10 GiB.
+- Delete each chunk's `out_<chunk>/bulk` as soon as its screen has written `_candidates.csv`; the
+  runner does this, but a crash leaves the cache behind, so clear half-finished caches before a
+  rerun.
+- The disk is shared with other sessions; a full disk stops all of them.
