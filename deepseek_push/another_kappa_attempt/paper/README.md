@@ -53,6 +53,11 @@ check of the declared dependency table; the TVP-3 hypothesis is given in its cur
 script checks are stated correctly (K14 59/10, K16 77/12, K17 and K18 their own five); K9's J1 exact identity restored.
 26 pp, 0 overfull.
 
+v1.12 (2026-12-18; deposited on Zenodo as the next version after v1.11): related-work paragraph on Verlinde's
+emergent gravity (arXiv:1611.02269, read in full): a0 = cH0 and Milgrom scale a_M = a0/6; kappa 0.482401 with H = H_Lambda,
+0.582986 with total H0 on the canonical footing; his stated limits; Brouwer et al. 2017 and Lelli, McGaugh, Schombert 2017.
+Uniqueness-section line now says a_M. No number, theorem or gate word moves. 26 pp, 0 overfull.
+
 v1.5 (2026-12-17, K12/K13): adds exact integer-c temperature sequence c=1..6, large-c
 asymptotic law kappa(c)=1/2+sqrt2(16-5pi)/(8sqrtpi)/sqrt(c)+... with a1=0.02912645 matching K9,
 counterterm budget delta*_p=0.180722,0.036517,0.009756,0.002918 for p=3..6 (18.07%,4.87%,
