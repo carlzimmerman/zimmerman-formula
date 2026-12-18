@@ -8,7 +8,7 @@ exit 0, no warnings, axioms {propext, Classical.choice, Quot.sound} (`axioms.txt
 exit 1 with an error inside each of its 6 theorems (no theorem uses another). Information only; no gate
 word moves; frozen v3s kappa = 1/2 FITTED; footings never pooled (a0 reproduced on each separately).
 
-**Verdict: `THERMAL-TIME-GIVES-ALPHA-ONE`.**
+**Verdict: `THERMAL-TIME-GIVES-ALPHA-ONE`.** Published on Zenodo as its own paper: DOI 10.5281/zenodo.25399051 (receipt `TTH1_record.json`).
 
 ## The result
 
