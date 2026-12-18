@@ -32,6 +32,12 @@
   clean_pending_simbad + 8 framework_only** (`WBC12_nss_resolved_pair_hosts_block3/README.md`).
   **Tally now 211** = 194 Newtonian-bound + 17 framework-only (194 if framework-only excluded;
   SIMBAD pending on WBC8/9/11/12).
+- **WBC13+ wave 1 (remaining NSS resolved-pair DB chunks wbc13_001–020; 20,000 pairs; frozen
+  `2948b1629c`).** 1,953 reliable+bound_fw → cleaned 891 → quality 445 → no NSS 335 → Gaia-id
+  catalogues exclude 178 → 157 → WDS/GP exclude 7 → 1 previous-WBC → **149 pair rows / 148
+  unique novel: 133 unique clean_pending_simbad + 15 unique framework_only**
+  (`WBC13plus_nss_resolved_pair_remaining/README_WAVE1.md`). **Tally now 359** = 327
+  Newtonian-bound + 32 framework-only (327 if framework-only excluded).
 - Lane id **WBC10 is taken** (Claude's verification lane); the next sweep is **WBC11**.
 
 ---
