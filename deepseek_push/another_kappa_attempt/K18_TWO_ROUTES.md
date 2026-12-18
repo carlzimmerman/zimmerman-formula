@@ -72,3 +72,13 @@ survive. No check is flipped by hand.
   `TwoRoutesKappa_axioms.out`, `kappa18_two_routes.py`, `.out`, `_MUTATE.out`,
   `kappa18_results.json`, `kappa18_results_MUTATE.json`; installed copy and 14th `[[lean_lib]]`
   in `fable_independent_2026/lean_2026/lakefile.toml`; `README.md`, `build.sh` extended.
+
+## Addendum 2026-12-18 (KR21 red team)
+
+The phrase "the shared \(1/2\) is the critical-sphere geometry" in the Result is withdrawn.
+The algebra of the two routes is correct as a consistency check, but the uniform critical
+sphere's own coefficient is \(\kappa_{\rm sph}=Z/2=1.447202509\) unless one adds the footing
+\(a_0:=g(R_H)/\sqrt{8\pi/3}\); TVP's \(1/2\) is \(\alpha/2\) at \(\alpha=1\) (TVP-T),
+while Unruh matching gives \(\alpha=2\pi,\ \kappa=\pi\). The two routes share one number in
+different normalisations, not an independent derivation. Full red-team closure and corrected
+closest-rival/data values: `closure_2026_12_18/KR21_kappa_redteam_closure/KR21_REDTEAM_CLOSURE.md`.
