@@ -1,0 +1,44 @@
+0. kappa_PT = sqrt(8 pi/3)/(2 pi) = 0.460658865962 | times sqrt(3 pi/8) = 0.5
+
+A. ladder: record value | my value from the definition | Lean constant | z in the record
+   Gaussian TVP (d=3,p=2)       0.500000000 |          0.5 |            - | +0.806
+   full Jx (K9)                 0.514732512 |            - | 0.5147325121 | +0.412
+   P-ME / p=1 (d=3)             0.531923041 | 0.5319230405 | 0.5319230405 | -0.047
+   d=4 Gaussian                 0.490070129 | 0.4900701293 | 0.4900701293 | +1.071
+   p=4 Gaussian (d=3)           0.485491772 | 0.4854917717 | 0.4854917717 | +1.193
+   d=2 Gaussian                 0.519797867 | 0.5197978675 | 0.5197978675 | +0.277
+   rms-time dictionary          0.460658866 |  0.460658866 |  0.460658866 | +1.857
+   swapped dictionary           0.424413182 | 0.4244131816 | 0.4244131816 | +2.825
+   mode-time dictionary         0.564189584 | 0.5641895835 | 0.5641895835 | -0.910
+   component-time dictionary    0.797884561 | 0.7978845608 | 0.7978845608 | -7.154
+   d=1 Gaussian                 0.577350269 | 0.5773502692 | 0.5773502692 | -1.261
+   worst |difference| over all entries: 4.98e-17
+   rows within 2 sigma of the measurement: 9 of 11
+   measurement implied by the z column: kappa = 0.530146 +- 0.037425
+   exact hits of 1/2 for d = 1..12, p = 1..6: [(3, 2)]
+   nearest four: [(3, 2, 0.5), (2, 4, 0.500476), (6, 1, 0.497568), (2, 5, 0.497101)]
+
+B. temperature family, kappa_c^2 = r_c/pi, exact rational arithmetic
+   c=1: r_c = 64/75 | equals the Lean rational: True | kappa = 0.521176012696448 | <y^2> = 18.0000
+   c=2: r_c = 21/25 | equals the Lean rational: True | kappa = 0.517088294582641 | <y^2> = 5.7857
+   c=3: r_c = 157504/189225 | equals the Lean rational: True | kappa = 0.514732512147737 | <y^2> = 3.1014
+   c=4: r_c = 1377424/1665075 | equals the Lean rational: True | kappa = 0.513147227093079 | <y^2> = 2.0286
+   c=5: r_c = 318588352/386869561 | equals the Lean rational: True | kappa = 0.511985580838738 | <y^2> = 1.4739
+   c=6: r_c = 106750976/130086675 | equals the Lean rational: True | kappa = 0.511086705550076 | <y^2> = 1.1422
+   closed forms: a1 = 0.0291264499614 | a2 = 0.000796400181794
+   c=100: kappa = 0.502904442163 | (kappa-1/2) sqrt(c) = 0.029044422 | (kappa-1/2-a1/sqrt(c)) c = -0.000820283
+   c=10000: kappa = 0.500291327581 | (kappa-1/2) sqrt(c) = 0.029132758 | (kappa-1/2-a1/sqrt(c)) c = 0.00063081
+   c=1000000: kappa = 0.50002912723 | (kappa-1/2) sqrt(c) = 0.02912723 | (kappa-1/2-a1/sqrt(c)) c = 0.000779813
+   review note: the law's own rms equals a0 (<y^2> = 1) at c* = 6.6085543 | kappa(c*) = 0.510629823 | +2.126% from 1/2
+
+C. K10: kappa(T4) = 0.4905812579 | kappa(V_ex) = 0.5147325121477366
+   lambda* = 0.93734825
+
+D. K13: delta* with kappa(V_ex + delta y^p) = 1/2
+   p=3: delta* = 0.18072201175
+   p=4: delta* = 0.03651738927176
+   p=5: delta* = 0.009755945194002
+   p=6: delta* = 0.002917900367675
+
+E. K16 lattice, L=8, m=0.5: diagonal [0.09687722 0.09687722 0.09687722] | max off-diagonal 3.3e-19
+   own 3D Gaussian Monte Carlo, rms/mean = 1.085393 | exact sqrt(3 pi/8) = 1.085402

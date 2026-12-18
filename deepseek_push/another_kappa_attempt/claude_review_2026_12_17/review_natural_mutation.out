@@ -1,0 +1,44 @@
+script | hard-coded FAIL lines | `not MUTATE` clauses | forced ok4 | exit as committed | exit stripped
+checks are listed as id+ (PASS) or id- (FAIL)
+
+K9 kappa9_full_jx.py: 1 | 0 | 0 | 1 | 0
+  as committed: J0+ J1- J2- J3+ J4+ J5+ J6+ J7+
+  stripped    : J0+ J1+ J2+ J3+ J4+ J5+ J6+ J7+
+  -> the mutation is NOT detected by any check once the hard-coded failure is removed
+
+K10 kappa10_tail.py: 1 | 4 | 0 | 1 | 1
+  as committed: T0+ T1- T2+ T3- T4+ T5- T6-
+  stripped    : T0+ T1- T2+ T3- T4+ T5- T6-
+  -> detected on its own; the hard-coded failure is redundant
+
+K11 kappa11_forecast.py: 1 | 0 | 1 | 1 | 1
+  as committed: P0+ P1+ P2- P3+ P4- P5+ P6+
+  stripped    : P0+ P1+ P2- P3+ P4- P5+ P6+
+  -> detected on its own; the hard-coded failure is redundant
+
+K12 kappa12_temperature.py: 1 | 3 | 0 | 1 | 1
+  as committed: C0+ C1+ C2- C3- C4- C5- C6+
+  stripped    : C0+ C1+ C2- C3- C4- C5- C6+
+  -> detected on its own; the hard-coded failure is redundant
+
+K13 kappa13_counterterm.py: 1 | 1 | 0 | 1 | 1
+  as committed: U0+ U1- U2- U3+ U4+ U5- U6+
+  stripped    : U0+ U1- U2- U3+ U4+ U5- U6+
+  -> detected on its own; the hard-coded failure is redundant
+
+K14 kappa14_logic_audit.py: 2 | 0 | 0 | 1 | 1
+  as committed: L0+ L1+ L2- L3+ L4- L5-
+  stripped    : L0+ L1+ L2- L3+ L4- L5-
+  -> detected on its own; the hard-coded failure is redundant
+
+K15 kappa15_ladder_lean.py: 1 | 0 | 0 | 1 | 1
+  as committed: V0+ V1+ V2- V3+ V4+ V5-
+  stripped    : V0+ V1+ V2- V3+ V4+ V5-
+  -> detected on its own; the hard-coded failure is redundant
+
+K16 kappa16_scalar_gradient.py: 1 | 0 | 0 | 1 | 1
+  as committed: W0+ W1- W2- W3+ W4+ W5+ W6-
+  stripped    : W0+ W1- W2- W3+ W4+ W5+ W6-
+  -> detected on its own; the hard-coded failure is redundant
+
+SUMMARY: mutations not detected without the hard-coded failure: ['K9']
