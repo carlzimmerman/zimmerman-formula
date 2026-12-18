@@ -63,6 +63,17 @@ def head(path):
     return r.stdout if r.returncode == 0 else None
 
 
+def committed(path):
+    """True if the file at HEAD is the file on disk. An archive kept in Git LFS is compared through its pointer's sha256."""
+    b = head(path)
+    if b is None or not os.path.exists(path):
+        return False
+    disk = open(path, "rb").read()
+    if b.startswith(b"version https://git-lfs"):
+        return ("oid sha256:" + sha(disk)).encode() in b
+    return b == disk
+
+
 def lane_zip():
     """The archive, rebuilt from the commits: deterministic bytes, plus its manifest."""
     rows, buf = [], io.BytesIO()
@@ -102,7 +113,7 @@ def gates(mode, argv):
         refuse("DR4LFC1_lane_manifest.json does not describe the archive: run --build")
     n += 2
     for p in [TEX, PDF, META, AUDIT, ZIP, MAN, os.path.abspath(__file__)] + AOUT:
-        if head(p) != open(p, "rb").read():
+        if not committed(p):
             refuse(f"{os.path.relpath(p, ROOT)} is not committed at HEAD as on disk")
         n += 1
     tex = open(TEX, encoding="utf-8").read()
@@ -123,7 +134,7 @@ def gates(mode, argv):
         refuse("the audit's mutated twin does not bite:\n" + m.stdout[-300:])
     subprocess.run([sys.executable, "-B", AUDIT], capture_output=True)   # leave the unmutated output as the last one written
     for p in AOUT:
-        if head(p) != open(p, "rb").read():
+        if not committed(p):
             refuse(f"{os.path.basename(p)} as committed is not what the audit writes now")
     n += 3
     for p in [TEX, PDF, META, MAN] + AOUT:
