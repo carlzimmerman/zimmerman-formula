@@ -5,8 +5,8 @@ $\kappa=1/2$, its uniqueness (K6), response-degree dictionary (K7), robustness (
 Lean certificates, and the remaining failure map / new-physics list (Section 7).
 
 Companion review paper for Claude (2026-12-17): `kappa_logic_closure_2026.tex` / `.pdf`
-(5 pp, 0 overfull) — K14 logic closure, integrated `TVPCompletion` theorem, full integer-c
-Lean closure, acyclic derivation DAG audit; handoff memo in
+(7 pp, 0 overfull) — K14 logic closure, integrated `TVPCompletion` theorem, full integer-c
+Lean closure, declared derivation DAG audit, K17 and K18; handoff memo in
 `../REVIEW_FOR_CLAUDE_2026-12-17.md`.
 
 Status: information only relative to the frozen v3s action.
@@ -43,6 +43,15 @@ from K9-K16 and every mutation re-detected on its own; K9 convention: 0.5147 at 
 ScalarGradientKappa 9 theorems -> 77 theorems / 12 libraries) plus the one-patch lanes TSC1 (TVP predicts no a0 scatter;
 field coherent over 11-51 Gpc) and TCV1 (no classical coarse-graining reaches the ensemble value; TVP-3 stated in its quantum
 form a0^2 = Tr(rho_Gibbs |A|^2)); new Sec 5.7; TCV1 Lean certificate 6 theorems. 25 pp, 0 overfull.
+
+v1.11 (2026-12-18; prepared for Zenodo as the next version after v1.9; v1.10 was the K17 working copy and was not
+deposited): K17 `FullJxMomentsKappa` (13th library, 5 theorems: the exact K9 integrals Z=184/243, I1=290/243,
+I2=1712/729 and the moments 145/92, 214/69) and K18 `TwoRoutesKappa` (14th library, 5 theorems: the TVP route and the
+critical-sphere route give the same a0, an algebraic consistency check, not independent support); totals 87 captured
+theorems / 14 libraries, sixteen scripts. Corrections from the check of the deposited v1.9: the K14 audit is described as a
+check of the declared dependency table; the TVP-3 hypothesis is given in its current Lean form; the theorem totals each
+script checks are stated correctly (K14 59/10, K16 77/12, K17 and K18 their own five); K9's J1 exact identity restored.
+26 pp, 0 overfull.
 
 v1.5 (2026-12-17, K12/K13): adds exact integer-c temperature sequence c=1..6, large-c
 asymptotic law kappa(c)=1/2+sqrt2(16-5pi)/(8sqrtpi)/sqrt(c)+... with a1=0.02912645 matching K9,

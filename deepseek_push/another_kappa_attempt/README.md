@@ -234,8 +234,10 @@ Charter `FROZEN_CRITERIA_K18.md` alone (`ff8af1def4`); `kappa18_two_routes.py` n
 PASS** exit 0, MUTATE (`KAPPA18_MUTATE=1`, thermal 2*pi -> 4*pi) **2/6** exit 1 (S2/S5 only).
 New 14th library `TwoRoutesKappa.lean` proves `tvp_moment_to_sphere`,
 `gaussian_ratio_eq_pi_over_Z`, `tvp_kappa_half`, `sphere_kappa_half`,
-`two_routes_kappa_equal`: the TVP product (1/(2pi))*sqrt(3pi/8) equals the critical-sphere
-factor (4pi/3)(3/(8pi)) = 1/2, and sqrt(3pi/8)=pi/Z. Build exit 0, axioms
+`two_routes_kappa_equal`: (1/(2pi))*sqrt(3pi/8) = 1/(2 sqrt(8pi/3)) (the same a0 = 0.1727 cH on
+both routes), the TVP product (sqrt(8pi/3)/(2pi))*sqrt(3pi/8) equals the critical-sphere
+factor (4pi/3)(3/(8pi)) = 1/2, and sqrt(3pi/8)=pi/Z. This is an algebraic consistency check,
+not independent support: each route reaches 1/2 through its own normalisation choice. Build exit 0, axioms
 `[propext, Classical.choice, Quot.sound]`, `sorryAx` 0. Totals **87 captured theorems / 14
 libraries**. Verdict `TWO-ROUTES-SAME-COEFFICIENT`; GHY 0.460659 != 1/2; one physical choice
 (TVP-T vs Unruh; Z footing) remains named; frozen v3s kappa=1/2 FITTED unchanged; no gate

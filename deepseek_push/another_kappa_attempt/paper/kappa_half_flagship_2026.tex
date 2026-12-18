@@ -21,9 +21,7 @@
 a thermal-vector derivation, uniqueness, robustness,\\
 and the failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech\\ \small ORCID 0009-0008-3508-7982}
-% Working copy, ahead of the deposited version 1.9 (DOI 10.5281/zenodo.25381645; its source is
-% inside the deposited archive). Give it a new version label before any deposit.
-\date{18 December 2026 \quad (working copy after flagship version 1.9; not deposited)}
+\date{18 December 2026 \quad (flagship version 1.11)}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -171,7 +169,7 @@ $(q_T,q_v)\in\{1,2\}^2$, only $(1,2)$ gives $1/2$.
 \item \textbf{Robustness} (Section~\ref{sec:robustness}). The result is exact in any isotropic
 quadratic sector and stable at the ppm--sub-percent level to anisotropy, coherent mean fields
 and weak non-Gaussianity; the exact boundary at quadratic free energy is quantified.
-\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Seventy-seven Lean~4 theorems in
+\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Eighty-seven captured Lean~4 theorems in
 fourteen libraries, all standard axioms, no \texttt{sorry} (the algebraic landing identities,
 moment lemmas, finite-set Gibbs/max-entropy core, temperature-family bounds, and the integrated
 conditional TVP landing with explicit hypotheses, the full falsifier ladder, and the 3x3
@@ -793,7 +791,7 @@ maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theo
 \texttt{FullJxMomentsKappa} (5 theorems) proves in Lean the exact measure-theoretic integrals
 $Z=184/243$, $I_1=290/243$, $I_2=1712/729$ and the normalised moments $m_1=145/92$,
 $m_2=214/69$ of the K9 law $p(y)\propto y^2(1+y)^3e^{-3y}$, using Mathlib's Gamma integral;
-K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K18 checks the TVP route against the critical-sphere route of the record: both routes land on the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, i.e.\ $a_0\simeq0.1727\,cH$ in each, hence $\kappa=1/2$ in each. This is an algebraic consistency check, not independent support: each route reaches $1/2$ through its own normalisation choice---TVP-T with the TVP-3 moment reading for TVP, and defining $a_0$ as the horizon surface gravity $cH/2$ divided by $\sqrt{8\pi/3}$ for the sphere---and two expressions that each equal $1/2$ in one convention are necessarily equal. The new \texttt{TwoRoutesKappa} (5 theorems) certifies the algebra only, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
+K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K18 checks the TVP route against the critical-sphere route of the record: both routes land on the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, i.e.\ $a_0\simeq0.1727\,cH$ in each, hence $\kappa=1/2$ in each. This is an algebraic consistency check, not independent support: each route reaches $1/2$ through its own normalisation choice---TVP-T with the TVP-3 moment reading for TVP, and, for the sphere, defining $a_0$ as the surface gravity $cH/2$ of a uniform critical-density sphere at the Hubble radius divided by $\sqrt{8\pi/3}$ (the de~Sitter horizon's own surface gravity is $cH$)---and two expressions that each equal $1/2$ in one convention are necessarily equal. The new \texttt{TwoRoutesKappa} (5 theorems) certifies the algebra only, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
 canonical scalar in an isotropic centred Gaussian state has $A_i=\partial_i\phi$ a centred 3D
 Gaussian with covariance $\sigma^2\delta_{ij}$; $|A|$ is chi-3 with
 $M_2/M_1=\sqrt{3\pi/8}$ exactly, and the exact lattice gradient covariance is scalar to
@@ -1235,10 +1233,10 @@ lattice covariance; cubic covariance-isotropy and scaled chi-3 moment theorems).
 \texttt{LadderKappa.lean} (d=4, p=4, d=2 candidates; full 11-row K11 rival mapping).
 \bibitem{K14K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K14.md}, \texttt{kappa14\_logic\_audit.py}, \texttt{K14\_LOGIC.md},
-\texttt{TVPCompletion.lean} (integrated conditional TVP theorem; declared acyclic derivation DAG; 77 captured theorems / 12 libraries).
+\texttt{TVPCompletion.lean} (integrated conditional TVP theorem; declared acyclic derivation DAG; 59 captured theorems in ten libraries at K14).
 \bibitem{K12K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K12.md}, \texttt{kappa12\_temperature.py}, \texttt{K12\_TEMPERATURE.md},
-\texttt{TemperatureKappa.lean} (integer-$c$ sequence; large-$c$ asymptotic coefficients; 9 Lean theorems).
+\texttt{TemperatureKappa.lean} (integer-$c$ sequence; large-$c$ asymptotic coefficients; 9 Lean theorems at K12, 18 after K14).
 \bibitem{K13K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K13.md}, \texttt{kappa13\_counterterm.py}, \texttt{K13\_COUNTERTERM.md}
 (counterterm budget $\delta_p^*$ for $p=3..6$; negative non-normalizable; quadratic no finite root).

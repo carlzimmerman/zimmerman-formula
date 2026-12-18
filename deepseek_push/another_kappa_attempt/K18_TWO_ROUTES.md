@@ -61,6 +61,12 @@ survive. No check is flipped by hand.
 - **Still a choice, named:** TVP-T (\(a_T=c k_B T_{\rm dS}/\hbar\)) versus Unruh matching
   (which gives \(\alpha=2\pi\), \(\kappa=\pi\)); equivalently the sphere route's \(Z\) footing.
   K18 does not remove this choice and does not derive TVP-1 from frozen v3s.
+- **Reading (added 2026-12-18 with flagship v1.11):** the agreement is an algebraic consistency
+  check, not independent support for 1/2. Each route reaches 1/2 through its own normalisation
+  choice (TVP-T with the TVP-3 reading; the sphere route's footing \(a_0:=g(R_H)/\sqrt{8\pi/3}\)),
+  and two expressions that each equal 1/2 are necessarily equal. The sphere's \(cH/2\) is the
+  surface gravity of a uniform critical-density sphere at the Hubble radius, not the de Sitter
+  horizon's own surface gravity (\(cH\)).
 - No K9/K10/K11/K12/K13/K15/K17 number or gate word moves.
 - Files: `FROZEN_CRITERIA_K18.md`, `TwoRoutesKappa.lean`, `TwoRoutesKappa_build.out`,
   `TwoRoutesKappa_axioms.out`, `kappa18_two_routes.py`, `.out`, `_MUTATE.out`,
