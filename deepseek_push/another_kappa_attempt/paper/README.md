@@ -64,7 +64,7 @@ tested fixes alpha = 1. Kinematic routes (Unruh detector, horizon surface gravit
 alpha = 1 is the hbar omega = k_B T choice; TVP-T stated as a normalisation choice. AFA1 lane added to the archive.
 No other number, theorem or gate word moves. 26 pp, 0 overfull.
 
-v1.14 (2026-12-18): paragraph on NRM1 (field amplitude: Planck-suppressed or sqrt(8 pi), sqrt(16 pi), ...; only the
+v1.14 (2026-12-18; published on Zenodo as the next version after v1.13, DOI 10.5281/zenodo.25399486): paragraph on NRM1 (field amplitude: Planck-suppressed or sqrt(8 pi), sqrt(16 pi), ...; only the
 circumference rule gives 1/2), HOL1 (no holonomy picks the circumference; Lean: 2 pi p/q != 1, pi irrational) and TTH1
 (the modular thermal-time clock gives alpha = 1, an equivalent reading of TVP-T, not a derivation; TTH1 v1.1,
 DOI 10.5281/zenodo.25399440). NRM1, HOL1 and TTH1 lanes added to the archive. No gate word moves.
