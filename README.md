@@ -10,6 +10,114 @@
 
 **One claim: the galactic acceleration scale is set by the dark-energy density.**
 
+**Start here (18 December 2026): the gate card, the fails, and what was published since 29 November.** The law is unchanged:
+a₀ = ½ c √(G ρ_Λ). In the frozen theory (form B, frozen as v3s) the coefficient κ = ½, the cold share 5.41 and the screening
+length L* = 24 pc are FITTED. Gaia DR4 arrived on 2 December and was scored by the rows fixed before the data. The record now
+carries a seventeen-row gate card: each row has a frozen criterion, a final word and the datum that could change it. The card
+reads **11 PASS / 4 FAILS / 2 NOT DECIDED**, and inside the frozen row set a clean sweep is not reachable. Two of the four
+fails (G10c, G11a) are also fails for ΛCDM on the record's own like-for-like grades, and a third (G0b) is a number fitted on both
+sides; all are listed below with the numbers. The blocks further down are kept as the record of their dates; where they differ, this block is current.
+
+| row | word | what it tests, and the deciding fact |
+|---|---|---|
+| G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 | PASS | Cassini; PPN; the speed of gravitational waves; lensing slip; the L* floor; no particle; health; preferred-frame parameters α₁ = α₂ = 0; the Gaia DR4 Milky Way rotation curve (level with the halo predicted in advance, χ² 7.72 / 7.01 against 7.24, on a self-built curve); the CMB likelihood |
+| G13a | PASSES, FRAGILE | outer cluster shear on KiDS-Legacy, re-registered on 2026-12-16 and signed after the numbers were known (disclosed); a 1.1× rescaling of the X-ray effective area crosses the line by 0.001 |
+| G0b | FAILS, POSTULATED | the amount of cold dark energy a halo holds: the action's own flow does not deliver it and its symmetry fixes no amplitude |
+| G2 | FAILS, waits Gaia DR5 | wide binaries against the bare law's boost band (1.1614 to 1.1814 / 1.1917 to 1.2267): Gaia DR4 cannot separate the band from Newton at 3σ |
+| G10c | FAILS, NO-DATA | gas-rich ultra-diffuse galaxies: the row needs twelve resolved HI cubes and a measured distance for AGC 114905; ten strict (eleven permissive) exist, and the source programme's twelfth target has no recoverable image |
+| G11a | FAILS, NO-GO | galaxy-galaxy lensing at 0.5 to 1.1 Mpc: closed by its frozen supply rule (0.780 available against 0.837 / 0.787 needed) |
+| G15 | NOT DECIDED | the registered Gaia DR4 wide-binary label: UNDECIDED on both footings; no error bar gives a pass at the measured value; waits Gaia DR5 |
+| G16 | NOT DECIDED | pulsar line-of-sight accelerations: every model graded is excluded, Newton included; waits a blind, independent sample |
+
+The table and its sources are in Sec. 7 of the flagship paper below and in
+[`FINAL_CLOSURE_2026_12_12.md`](qwen_4_push/AGENTS_2026_12_12/FINAL_CLOSURE_2026_12_12.md). The gate-table paper of 10 December
+(v3.3, DOI [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690)) reads ten passes, five fails and two undecided; G13a moved on 16 December.
+
+- **G0b, the amount is fitted.** A halo needs a set amount of cold dark energy. The action's own flow delivers a fraction 0.0095 to
+  0.068 / 0.0086 to 0.062 of it (8 to 100 times short), and its shift symmetry selects no amplitude. By
+  [Carl's decision of 2026-12-10](closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md) the share 5.41 is read as a
+  free initial condition, beside κ = ½. ΛCDM beside: its ratio of dark to ordinary matter is fitted too, and it has no law to derive.
+- **G10c, gas-rich ultra-diffuse galaxies miss the law and ΛCDM alike.** The 105 ALFALFA galaxies of this class read −0.647 / −0.686 dex
+  against the law. ΛCDM with published halo relations and no freedom per object reads −0.60 to −0.68 dex in all eight combinations:
+  a shared fail. Rebuilt from raw spectra and images, 91 galaxies read −0.507 / −0.545 against a line of −0.10, and ΛCDM −0.46 to −0.56
+  ("Gas-Rich Ultra-Diffuse Galaxies Miss Both an Acceleration Law and LCDM", DOI
+  [10.5281/zenodo.25031434](https://doi.org/10.5281/zenodo.25031434)). Normal discs matched in baryonic mass and radius sit on the law
+  (+0.005 / −0.03), so no formula of mass and size serves both. Inclination selection recovers 0.07 to 0.19 dex
+  ([`INC2`](closure_2026_11_19/INC2_udg_inclination_selection)); turbulence and asymmetric drift 0.02 and 0.06
+  ([`HIW1`](closure_2026_11_19/HIW1_udg_hi_width_red_team)); no object has a redshift-independent distance. The test that would decide
+  is designed in "A Decisive HI Test for Gas-Rich Ultra-Diffuse Galaxies" (DOI [10.5281/zenodo.25026671](https://doi.org/10.5281/zenodo.25026671)).
+- **G11a, lensing beyond 0.5 Mpc: the miss depends on how the lenses are chosen.** The row fails on its registered sample ("Form B Does
+  Not Fit Galaxy-Galaxy Lensing Beyond 0.5 Mpc or the Outer Cluster Shear", DOI [10.5281/zenodo.24810483](https://doi.org/10.5281/zenodo.24810483)).
+  A blind re-run on the KiDS-Legacy shear around 40,667 host-free lenses ([`KLG1`](closure_2026_12_08/KLG1_kids_legacy_hostfree_g11a),
+  information; a sample chosen after the first fail) reads data / model 1.217 ± 0.090 / 1.209 ± 0.090 at 0.5 to 1.1 Mpc, with the
+  ring outside it on the law. One ΛCDM chain on the same harness, with no halo fitted, fails every variant (outer rings 0.68 and 0.52 dex
+  low); that is not a statement about analyses that fit halo parameters. On the published profile of Li et al. around
+  spectroscopically isolated galaxies the same ring reads 1.004 ± 0.089 / 0.994 ± 0.088 with nothing fitted, word SPLIT: the shape is
+  steeper than the law's and the lens masses were rebuilt ([`LIP1`](closure_2026_12_16/LIP1_li_isolated_profile_test)). A third sample,
+  DESI spectroscopic lenses on the KiDS-Legacy shear, is NOT EVALUABLE and reads below the law, with the signal at the systematics
+  floor ([`LSI1`](closure_2026_12_16/LSI1_spectroscopic_isolation_lensing)). The word stays FAILS. See also "How Isolated Are
+  Photometrically Isolated Lenses?" (DOI [10.5281/zenodo.24848133](https://doi.org/10.5281/zenodo.24848133)).
+- **G2 and G15, wide binaries in Gaia DR4 cannot be called.** On 7,416 pairs the registered fit gives a velocity boost of
+  1.1375 ± 0.0629 / 1.1575 ± 0.0572: 2.19 / 2.75σ above Newton and 0.38 / 0.60σ below the floor of the bare law's band. The frozen
+  theory's own sealed prediction is Newton (a boost of 8.1 × 10⁻⁶ at 20,000 AU, through L* = 24 pc), and ΛCDM predicts Newton as
+  well, so an excess that held would be a shared fail, and the bare law without its screen would be the reading left. In the
+  record's sub-sample where both stars pass a radial-velocity quiet screen (1,673 pairs) the boost reads 1.0475 / 1.0200
+  (information only, no word): hidden companions are the first thing to rule out. A search for them found a co-moving companion to
+  BD+17 3346 that no catalogue checked lists (DOI [10.5281/zenodo.25311993](https://doi.org/10.5281/zenodo.25311993)). "Gaia DR4
+  Scored as Registered" (v2.0, DOI [10.5281/zenodo.24763220](https://doi.org/10.5281/zenodo.24763220)) holds the registered results;
+  "The Question Is γ" (DOI [10.5281/zenodo.24863666](https://doi.org/10.5281/zenodo.24863666)) says what DR4 can and cannot yet say.
+  The decider is Gaia DR5, pre-registered in DOI [10.5281/zenodo.24764094](https://doi.org/10.5281/zenodo.24764094) and not expected
+  before the end of 2030.
+- **G16, pulsar accelerations decide nothing yet.** On the 24 new pulsars of Donlon et al. 2025
+  ([`DPS1`](closure_2026_12_08/DPS1_donlon2025_new_pulsars_g16)) χ² per pulsar is 12.2 to 14.6 for the three readings of the law,
+  12.5 to 14.6 for the comparison halo and 11.8 to 13.1 for Newton on the visible matter alone. Every model is excluded, also with
+  the paper's own noise term added. By [Carl's decision of 2026-12-09](closure_2026_12_08/CARLS_DECISION_2026-12-09_G16_KILL_NEEDS_A_SURVIVOR.md) an exclusion
+  counts only if some comparison model survives the same line. The row can kill the law and cannot pass it: no equation of the record fixes the field's direction off the disc.
+- **κ = ½ is derived inside one completion and stays fitted in the frozen theory.** "The one-half in a₀ = ½ c √(G ρ_Λ)" (flagship,
+  **v1.11 DOI [10.5281/zenodo.25388366](https://doi.org/10.5281/zenodo.25388366)**, 2026-12-18; concept DOI
+  [10.5281/zenodo.25331605](https://doi.org/10.5281/zenodo.25331605), always the latest version;
+  [PDF](deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.pdf)): given three stated assumptions (the vacuum carries a
+  three-component acceleration field in the de Sitter thermal state; its mean magnitude is the thermal scale c H_Λ / 2π; a₀ is
+  its root-mean-square), the de Sitter value 0.460659 times the Gaussian ratio √(3π/8) is ½ exactly. The reading must be a quantum expectation value: a
+  classical field coherent over the horizon would spread a₀ by about 0.2 dex
+  ([`TCV1`](closure_2026_12_17/TCV1_tvp3_one_patch), [`TSC1`](closure_2026_12_17/TSC1_tvp_a0_scatter)). 87 Lean theorems in fourteen
+  libraries certify the algebra; the paper's "two routes agree" identity is an algebraic consistency check, not independent support.
+  The notes of 30 November to 4 December record the routes that do not derive it (DOIs
+  [10.5281/zenodo.24670247](https://doi.org/10.5281/zenodo.24670247), [10.5281/zenodo.24721031](https://doi.org/10.5281/zenodo.24721031),
+  [10.5281/zenodo.24827962](https://doi.org/10.5281/zenodo.24827962)).
+- **Machine-checked notes (10 to 16 December).** A derivation spine that separates what is proved, postulated and fitted (v2.0, DOI
+  [10.5281/zenodo.25110474](https://doi.org/10.5281/zenodo.25110474)); a conditional chain and the one-stiffness problem it leaves
+  open (v2.0, DOI [10.5281/zenodo.25110479](https://doi.org/10.5281/zenodo.25110479)); a stealth Schwarzschild-de Sitter solution of
+  the khronon-flux action (v2.0, DOI [10.5281/zenodo.25110485](https://doi.org/10.5281/zenodo.25110485)); and the black hole whose
+  surface gravity is a₀, with an entropy 8π/3 times the cosmic horizon's and no Schwarzschild-de Sitter horizon that realises it
+  (DOI [10.5281/zenodo.25264367](https://doi.org/10.5281/zenodo.25264367)).
+- **A lead, not a verdict: DESI groups.** In 9,854 DESI DR1 groups, those with more quiescent satellites move faster than their
+  stars predict under the law: +0.054 dex in velocity dispersion per standard deviation of the quiescent fraction (z +14.6),
+  replicated on a held-out half of the sky (v1.1, DOI [10.5281/zenodo.25266892](https://doi.org/10.5281/zenodo.25266892)). An
+  audit of the catalogue's assumptions keeps the slope and lowers its size to 0.025 to 0.058; modelled hot gas does not cover the
+  offset ([`DGA1`](closure_2026_12_17/DGA1_desi_groups_assumption_audit)). It moves no gate word.
+- **Nulls since 29 November, published as nulls.** The bare law made relativistic fails the Solar System at rest and is unhealthy
+  (DOI [10.5281/zenodo.24782161](https://doi.org/10.5281/zenodo.24782161)). A smooth, convex screen fails at well-posedness (DOI
+  [10.5281/zenodo.24958265](https://doi.org/10.5281/zenodo.24958265)). A cold share of 7 to 9.9 in place of 5.41 fails the CMB
+  ([`QW12_SHARE_NINE`](qwen_4_push/AGENTS_2026_12_12/QW12_SHARE_NINE)). A hydrostatic or polytropic minority fluid and a two-fluid
+  action fail ([`QW7_HYDROSTATIC_FLUID`](qwen_4_push/AGENTS_2026_12_12/QW7_HYDROSTATIC_FLUID),
+  [`QW7_POLYTROPE_FLUID`](qwen_4_push/AGENTS_2026_12_12/QW7_POLYTROPE_FLUID),
+  [`QW7_TWOFLUID_BOGOLIUBOV`](qwen_4_push/AGENTS_2026_12_12/QW7_TWOFLUID_BOGOLIUBOV)). A brute-force search over about 1.1 billion
+  formulas and 1.1 million parameter-free Lagrangians found no candidate that passes on both footings
+  ([`QW_MONKEY_LAB`](qwen_4_push/QW_MONKEY_LAB)). Nearby strong lenses (SNELLS) and SLACS ask the law for different stellar mass
+  scales, about 7σ apart ([`SNL1`](closure_2026_12_13/SNL1_snells_nearby_lenses)). Spiral-arm counts cannot tell the law from a
+  halo (DOI [10.5281/zenodo.24962499](https://doi.org/10.5281/zenodo.24962499)).
+- **Like for like.** ΛCDM was graded on the same rows from the record's own numbers on 5 December, when the card had sixteen rows
+  ([`LCG1`](closure_2026_12_05/LCG1_lcdm_on_the_same_gates)): 7 passes, 5 fails, 1 not decided and 3 rows the record does not
+  hold. It has not been re-run since G16 was added and G13a re-registered.
+- **What decides next.** Gaia DR5 for G2 and G15. A blind, independent pulsar sample for G16. A twelfth resolved HI cube and a
+  measured distance for AGC 114905 for G10c. For G11a a second deciding cell for spectroscopically isolated profiles was registered
+  on 2026-12-16; the profile of Li et al. cannot be its first grade because it was read before the registration. G0b moves only on
+  a measured amplitude. None of these can be reached by a calculation.
+- κ = ½, the share 5.41 and L* are FITTED; the two footings (a₀ = 9.3603 × 10⁻¹¹ and 1.1312 × 10⁻¹⁰ m s⁻²) are never pooled; the
+  theory is not closed; nothing here says the data favour the framework. AI-assisted research programme; not peer reviewed; not
+  reproduced by any outside group.
+
 **Start here (29 November 2026): what changed since the bounded closure statement.** The form is unchanged: form B, as the
 15 November block below describes it. The work of 15 to 29 November was deposited on Zenodo as it landed and was pushed to this
 repository on 29 November. In one line: the search for what builds the law's halo ended in a no-go, and the tests registered for
@@ -564,6 +672,15 @@ Enforced by the scripts, not by trust.
 
 ## Publication record
 
+[![The One-Half in a0: a Thermal-Vector Derivation and the Failure Map](https://img.shields.io/badge/The%20One--Half%20in%20a0%3A%20a%20Thermal--Vector%20Derivation%20and%20the%20Failure%20Map%20%28v1.11%2C%20Dec%2018%202026%29-10.5281%2Fzenodo.25388366-blue)](https://doi.org/10.5281/zenodo.25388366)
+[![A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law](https://img.shields.io/badge/A%20Closed%20Gate%20Table%20for%20a%20Dark--Energy--Scaled%20Acceleration%20Law%20%28v3.3%2C%20Dec%2010%202026%29-10.5281%2Fzenodo.25030690-blue)](https://doi.org/10.5281/zenodo.25030690)
+[![Gaia DR4 Scored as Registered](https://img.shields.io/badge/Gaia%20DR4%20Scored%20as%20Registered%20%28v2.0%2C%20Dec%202%202026%29-10.5281%2Fzenodo.24763220-blue)](https://doi.org/10.5281/zenodo.24763220)
+[![Gaia DR5 Pre-registration](https://img.shields.io/badge/Gaia%20DR5%20Pre--registration%20%28Dec%203%202026%29-10.5281%2Fzenodo.24764094-blue)](https://doi.org/10.5281/zenodo.24764094)
+[![Gas-Rich Ultra-Diffuse Galaxies Miss Both an Acceleration Law and LCDM](https://img.shields.io/badge/Gas--Rich%20Ultra--Diffuse%20Galaxies%20Miss%20Both%20an%20Acceleration%20Law%20and%20LCDM%20%28Dec%2010%202026%29-10.5281%2Fzenodo.25031434-red)](https://doi.org/10.5281/zenodo.25031434)
+[![Form B Does Not Fit Lensing Beyond 0.5 Mpc](https://img.shields.io/badge/Form%20B%20Does%20Not%20Fit%20Lensing%20Beyond%200.5%20Mpc%20%28Dec%204%202026%29-10.5281%2Fzenodo.24810483-red)](https://doi.org/10.5281/zenodo.24810483)
+[![Quiescent-Rich DESI Groups Move Faster Than Their Stars Predict](https://img.shields.io/badge/Quiescent--Rich%20DESI%20Groups%20Move%20Faster%20Than%20Their%20Stars%20Predict%20%28v1.1%2C%20Dec%2016%202026%29-10.5281%2Fzenodo.25266892-blue)](https://doi.org/10.5281/zenodo.25266892)
+[![A Machine-Checked Derivation Spine](https://img.shields.io/badge/A%20Machine--Checked%20Derivation%20Spine%20%28v2.0%2C%20Dec%2012%202026%29-10.5281%2Fzenodo.25110474-blue)](https://doi.org/10.5281/zenodo.25110474)
+[![A Co-Moving Companion to BD+17 3346 from Gaia DR4](https://img.shields.io/badge/A%20Co--Moving%20Companion%20to%20BD%2B17%203346%20from%20Gaia%20DR4%20%28Dec%2017%202026%29-10.5281%2Fzenodo.25311993-blue)](https://doi.org/10.5281/zenodo.25311993)
 [![A No-Go for the Counted-Once Halo](https://img.shields.io/badge/A%20No--Go%20for%20the%20Counted--Once%20Halo%20(v1.2%2C%20Nov%2029%202026)-10.5281%2Fzenodo.24651726-red)](https://doi.org/10.5281/zenodo.24651726)
 [![What Builds the a0 Law's Standing Halo?](https://img.shields.io/badge/What%20Builds%20the%20a0%20Law%27s%20Standing%20Halo%3F%20(v1.3%2C%20Nov%2023%202026)-10.5281%2Fzenodo.24465082-red)](https://doi.org/10.5281/zenodo.24465082)
 [![Every Way It Can Land: Gaia DR4 Pre-Registration](https://img.shields.io/badge/Every%20Way%20It%20Can%20Land%3A%20Gaia%20DR4%20Pre--Registration%20(v1.2%2C%20Nov%2029%202026)-10.5281%2Fzenodo.24641587-blue)](https://doi.org/10.5281/zenodo.24641587)
@@ -653,6 +770,8 @@ Enforced by the scripts, not by trust.
 
 Plain text on purpose, so that titles and DOIs are searchable. Versions of one record share a concept DOI; cite the concept DOI for "latest".
 
+*Rows dated 2026-11-30 and later were added on 2026-12-18. Each DOI was taken from commit messages and the committed deposit records; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-12-18 (dates are the records' publication dates in UTC). Every version deposited in that period has its own row.*
+
 *Rows dated 2026-11-19 and later were added on 2026-11-29. Each DOI was taken from the committed deposit records and commit messages; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-11-29 (dates are the records' publication dates in UTC, so a deposit made late on 28 November in US Eastern time is dated 29 November).*
 
 *Rows dated 2026-10-27 to 2026-11-15 were added on 2026-11-15 from the committed deposit records (the `*.zenodo.json` files beside each paper, and `closure_2026_11_13/FRZ6Z_zenodo_record/`). Each title is the record's current title.*
@@ -663,6 +782,56 @@ Plain text on purpose, so that titles and DOIs are searchable. Versions of one r
 
 | date | DOI | title | version |
 |---|---|---|---|
+| 2026-12-18 | [10.5281/zenodo.25388366](https://doi.org/10.5281/zenodo.25388366) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.11 |
+| 2026-12-18 | [10.5281/zenodo.25381645](https://doi.org/10.5281/zenodo.25381645) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.9 |
+| 2026-12-17 | [10.5281/zenodo.25365928](https://doi.org/10.5281/zenodo.25365928) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.8 |
+| 2026-12-17 | [10.5281/zenodo.25335910](https://doi.org/10.5281/zenodo.25335910) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.4 |
+| 2026-12-17 | [10.5281/zenodo.25331606](https://doi.org/10.5281/zenodo.25331606) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.2 |
+| 2026-12-17 | [10.5281/zenodo.25329104](https://doi.org/10.5281/zenodo.25329104) (concept 25311997) | The one-half in a0 = (1/2) c sqrt(G rho_Lambda): a derivation in a thermal-vector completion | v1.1 |
+| 2026-12-17 | [10.5281/zenodo.25311998](https://doi.org/10.5281/zenodo.25311998) (concept 25311997) | The one-half in a0 = (1/2) c sqrt(G rho_Lambda): a derivation in a thermal-vector completion | v1.0 |
+| 2026-12-17 | [10.5281/zenodo.25311993](https://doi.org/10.5281/zenodo.25311993) (concept 25311992) | Discovery of a co-moving companion to the wide binary BD+17 3346 from Gaia DR4 all-source astrometry (Zimmerman 1 C = Gaia DR4 4550945633151517952) | v1.0 |
+| 2026-12-16 | [10.5281/zenodo.25266892](https://doi.org/10.5281/zenodo.25266892) (concept 25266422) | Groups With More Quiescent Satellites Move Faster Than Their Stars Predict: A Pre-Registered Lead in 9,854 DESI DR1 Galaxy Groups, Replicated on an Untouched Half of the Sky | v1.1 |
+| 2026-12-16 | [10.5281/zenodo.25266423](https://doi.org/10.5281/zenodo.25266423) (concept 25266422) | Groups With More Quiescent Satellites Move Faster Than Their Stars Predict: A Pre-Registered Lead in 9,854 DESI DR1 Galaxy Groups, Replicated on an Untouched Half of the Sky | v1.0 |
+| 2026-12-16 | [10.5281/zenodo.25264367](https://doi.org/10.5281/zenodo.25264367) (concept 25264366) | The Black Hole Whose Surface Gravity Is a0: an Entropy Ratio of 8π/3, and Why No Schwarzschild-de Sitter Horizon Realises It | v1.0 |
+| 2026-12-12 | [10.5281/zenodo.25110485](https://doi.org/10.5281/zenodo.25110485) (concept 25096658) | A Machine-Checked Stealth Schwarzschild-de Sitter Solution of a Khronon-Flux Action | v2.0 |
+| 2026-12-12 | [10.5281/zenodo.25110479](https://doi.org/10.5281/zenodo.25110479) (concept 25078450) | A Machine-Checked Conditional Chain for a Dark-Energy-Scaled Acceleration Law, and the One-Stiffness Problem It Leaves Open | v2.0 |
+| 2026-12-12 | [10.5281/zenodo.25110474](https://doi.org/10.5281/zenodo.25110474) (concept 25063947) | A Machine-Checked Derivation Spine for a Dark-Energy-Scaled Acceleration Law: What Is Proved, What Is Postulated, What Is Fitted | v2.0 |
+| 2026-12-11 | [10.5281/zenodo.25096659](https://doi.org/10.5281/zenodo.25096659) (concept 25096658) | A Machine-Checked Stealth Schwarzschild-de Sitter Solution of a Khronon-Flux Action, Modulo the Hilbert Variation | v1.0 |
+| 2026-12-11 | [10.5281/zenodo.25078451](https://doi.org/10.5281/zenodo.25078451) (concept 25078450) | A Machine-Checked Conditional Chain for a Dark-Energy-Scaled Acceleration Law, and the One-Stiffness Problem It Leaves Open | v1.0 |
+| 2026-12-10 | [10.5281/zenodo.25063948](https://doi.org/10.5281/zenodo.25063948) (concept 25063947) | A Machine-Checked Derivation Spine for a Dark-Energy-Scaled Acceleration Law: What Is Proved, What Is Postulated, What Is Fitted | v1.0 |
+| 2026-12-10 | [10.5281/zenodo.25031434](https://doi.org/10.5281/zenodo.25031434) (concept 25031433) | Gas-Rich Ultra-Diffuse Galaxies Miss Both an Acceleration Law and LCDM: A Raw-Data Rebuild Graded Like for Like | v1.0 |
+| 2026-12-10 | [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690) (concept 25030689) | A Closed Gate Table for a Dark-Energy-Scaled Acceleration Law: Ten Passes, Five Named Fails, Two Undecided, and the Data That Decide Them | v3.3 |
+| 2026-12-10 | [10.5281/zenodo.25026671](https://doi.org/10.5281/zenodo.25026671) (concept 25026670) | A Decisive HI Test for Gas-Rich Ultra-Diffuse Galaxies: Sixteen Targets, the Power to Test an Acceleration Law and LCDM Separately, and What Each Result Would Mean | v1.0 |
+| 2026-12-08 | [10.5281/zenodo.24982789](https://doi.org/10.5281/zenodo.24982789) (concept 24982788) | Gaia DR4 Wide Binaries: Two Readings, One Pair List. A Frozen, Pre-registered Estimator Run on an Independent Published DR4 Pair Catalogue | v1.0 |
+| 2026-12-08 | [10.5281/zenodo.24962499](https://doi.org/10.5281/zenodo.24962499) (concept 24962498) | Can Spiral-Arm Counts Tell a MOND-type Acceleration Law from a Dark Halo? Three Pre-registered Attempts, Why None Could Decide, and the Sample That Would | v1.0 |
+| 2026-12-08 | [10.5281/zenodo.24958265](https://doi.org/10.5281/zenodo.24958265) (concept 24958264) | A Smooth, Convex Screen for the Relativistic a0 Law Fails at Well-Posedness: a Graded Negative Result | v1.0 |
+| 2026-12-06 | [10.5281/zenodo.24900125](https://doi.org/10.5281/zenodo.24900125) (concept 24900124) | One Postulate for the Galaxy Acceleration Scale: a0 = (1/2) c sqrt(G rho_Lambda), and How It Turns Einstein's 8 pi into 32 pi | v1.0 |
+| 2026-12-06 | [10.5281/zenodo.24878866](https://doi.org/10.5281/zenodo.24878866) (concept 24878865) | Gaia DR4 wide binaries, three days after release: an injection audit, a companion fit without pair velocities, companion fingerprints, what a missing RUWE means, and a pre-registered epoch-RV veto | v1.0 |
+| 2026-12-05 | [10.5281/zenodo.24863666](https://doi.org/10.5281/zenodo.24863666) (concept 24863665) | The Question Is γ: what Gaia DR4 wide binaries can and cannot yet say | v1.0 |
+| 2026-12-05 | [10.5281/zenodo.24851155](https://doi.org/10.5281/zenodo.24851155) (concept 24851154) | The Gaia DR4 Quasar Glide and the Circular-Orbit Acceleration at the Sun: a Quantified Excess | v1.0 |
+| 2026-12-04 | [10.5281/zenodo.24848383](https://doi.org/10.5281/zenodo.24848383) (concept 21966645) | The Oort Cloud as an External-Field-Effect Instrument: a Conditional Joint Signature with Gaia DR4 | v2 (erratum added) |
+| 2026-12-04 | [10.5281/zenodo.24848142](https://doi.org/10.5281/zenodo.24848142) (concept 24848141) | Gaia DR4 Wide Binaries: at Matched Acceleration the Velocity Excess over Newtonian Mock Skies is Larger at 250-500 pc than within 250 pc, and Rises over 100-500 pc on a Common Star Mix | v1.0 |
+| 2026-12-04 | [10.5281/zenodo.24848133](https://doi.org/10.5281/zenodo.24848133) (concept 24848132) | How Isolated Are Photometrically Isolated Lenses? The KiDS Galaxy-Galaxy Lensing Signal at 0.5-1.1 Mpc Under Stricter Photometric Selections and a DESI Spectroscopic Check | v1.0 |
+| 2026-12-04 | [10.5281/zenodo.24827962](https://doi.org/10.5281/zenodo.24827962) (concept 24827961) | kappa = 1/2 Is Still Fitted: A Certified Conditional Chain, Nineteen Vacuum-Energy Rules, the Framework's Own Action and a Mutation Engine on Premise A | v1.0 |
+| 2026-12-04 | [10.5281/zenodo.24810483](https://doi.org/10.5281/zenodo.24810483) (concept 24810482) | Form B Does Not Fit Galaxy-Galaxy Lensing Beyond 0.5 Mpc or the Outer Cluster Shear: At Its Adopted Stiffness, Two Repair Attempts and a Red Team of the Cluster Measurement Assumptions Leave Both Rows Failing | v1.0 |
+| 2026-12-04 | [10.5281/zenodo.24808043](https://doi.org/10.5281/zenodo.24808043) (concept 24808042) | Gaia DR4: first measurements, registered and post hoc | v1.0 |
+| 2026-12-04 | [10.5281/zenodo.24807968](https://doi.org/10.5281/zenodo.24807968) (concept 24807967) | Checking a Public Hidden-Triple Veto on the Gaia DR4 Wide Binaries: the Multiple-Star Tables and RUWE Barely Move the Velocity Ratio; the IPD Cut Moves It About Halfway to Newton | v1.0 |
+| 2026-12-03 | [10.5281/zenodo.24798824](https://doi.org/10.5281/zenodo.24798824) (concept 24798823) | What Carries the Gaia DR4 Wide-Binary Excess? A Flat Offset Already Present at High Acceleration, Tied to the Fainter Star, and a Rise Not Yet Separable from Companions | v1.0 |
+| 2026-12-03 | [10.5281/zenodo.24782161](https://doi.org/10.5281/zenodo.24782161) (concept 24782160) | The Bare a0 Law Made Relativistic: One Action, Which Fails the Solar System at Rest, Goes Newtonian in Motion and Is Unhealthy | v1.0 |
+| 2026-12-03 | [10.5281/zenodo.24766965](https://doi.org/10.5281/zenodo.24766965) (concept 24766964) | The Framework's Own Baryonic Tully-Fisher Zero Point at z = 2-2.5: No Retained Halo, and Where the Funnel Still Separates It from LambdaCDM | v1.0 |
+| 2026-12-03 | [10.5281/zenodo.24764103](https://doi.org/10.5281/zenodo.24764103) (concept 24764102) | Closure Statement after Gaia DR4 (2026-12-02): What the Registered Results Leave Open | v1.0 |
+| 2026-12-03 | [10.5281/zenodo.24764094](https://doi.org/10.5281/zenodo.24764094) (concept 24764093) | Gaia DR5 Pre-registration, Filed Before Gaia DR5: The Clean-Astrometry Wide-Binary Subset (gamma = 1.0725 / 1.0900) | v1.0 |
+| 2026-12-02 | [10.5281/zenodo.24763220](https://doi.org/10.5281/zenodo.24763220) (concept 24760340) | Gaia DR4 Scored as Registered: Wide Binaries and the Milky Way Against Rows Fixed Before the Data | v2.0 (full results) |
+| 2026-12-02 | [10.5281/zenodo.24760493](https://doi.org/10.5281/zenodo.24760493) (concept 24760340) | Gaia DR4 wide binaries: the registered primary fit (statistical error only; labels to follow) | v1.1 (primary fit with figures, labels to follow) |
+| 2026-12-02 | [10.5281/zenodo.24760341](https://doi.org/10.5281/zenodo.24760341) (concept 24760340) | Gaia DR4 wide binaries: the registered primary fit (statistical error only; labels to follow) | v1.0 (primary fit, labels to follow) |
+| 2026-12-02 | [10.5281/zenodo.24752747](https://doi.org/10.5281/zenodo.24752747) (concept 24752746) | Premise A Is a Unit: the Length Behind kappa = 1/2 Exists Only If the Vacuum's Source Is Counted per Steradian | v1.0 |
+| 2026-12-01 | [10.5281/zenodo.24721031](https://doi.org/10.5281/zenodo.24721031) (concept 24697558) | The kappa = 1/2 Branch, Closed as a Boundary: Not Derived, and the Last Premise Borrows a Horizon That Is Not There | v1.2 |
+| 2026-12-01 | [10.5281/zenodo.24717012](https://doi.org/10.5281/zenodo.24717012) (concept 24697558) | The kappa = 1/2 Branch, Closed as a Boundary: Not Derived, and the Last Premise Borrows a Horizon That Is Not There | v1.1 |
+| 2026-11-30 | [10.5281/zenodo.24697559](https://doi.org/10.5281/zenodo.24697559) (concept 24697558) | The kappa = 1/2 Branch, Closed as a Boundary: Not Derived, and the Last Premise Borrows a Horizon That Is Not There | v1.0 |
+| 2026-11-30 | [10.5281/zenodo.24670247](https://doi.org/10.5281/zenodo.24670247) (concept 24670246) | Horizon, Entropic and Nonlocal Routes to a0 ∝ sqrt(rho_DE), Checked: None Passes, and None Derives kappa = 1/2 | v1.0 |
+| 2026-11-30 | [10.5281/zenodo.24667558](https://doi.org/10.5281/zenodo.24667558) (concept 24667557) | Three Claimed No-Go Results for Separating the Cold Clock from the a0 Law, Checked: All Three Hold, Two with a Corrected Step | v1.0 |
+| 2026-11-30 | [10.5281/zenodo.24667539](https://doi.org/10.5281/zenodo.24667539) (concept 24106866) | The a0 Law with Cold Dark Energy Counted Once: the Form the Record Closes On, Its Gates, and What Stays Open (Working Note) | v1.8 |
+| 2026-11-30 | [10.5281/zenodo.24665106](https://doi.org/10.5281/zenodo.24665106) (concept 24665105) | A Stiffness Keyed on the Slip Between Two Frames: Closed at Rest, Unstable at the Keep-Out Density | v1.0 |
 | 2026-11-29 | [10.5281/zenodo.24651726](https://doi.org/10.5281/zenodo.24651726) (concept 24504172) | A No-Go for the Counted-Once Halo of a Conserved Cold Field | v1.2 (five lanes on the doors left open; the joint closure statement) |
 | 2026-11-29 | [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587) (concept 24540576) | Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4 Wide Binaries and the Milky Way | v1.2 (DR4OC1; a like-for-like Milky Way test registered before the data) |
 | 2026-11-29 | [10.5281/zenodo.24641502](https://doi.org/10.5281/zenodo.24641502) (concept 24636574) | A Sealed Test on the Day: GS4_24110 in ALMA \[CI\](2-1). No Verdict Under the Frozen Plan, a Post Hoc Line Candidate, and CO(7-6) Found in the Cell Registered Before It Was Read | v1.4 (GS4P1; a third published stellar mass and what was already published; NO VERDICT under the frozen plan) |
