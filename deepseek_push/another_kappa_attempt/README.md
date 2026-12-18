@@ -227,3 +227,16 @@ K9 integrals in Lean: `full_jx_Z_eq` (Z=184/243), `full_jx_m1_raw_eq` (I1=290/24
 0.5147325 unchanged and never 1/2; TVP COMPLETION kappa=1/2 DERIVED given TVP-1, TVP-T and
 the TVP-3 reading; frozen v3s kappa=1/2 FITTED unchanged; no gate word moves; footings never
 pooled.
+
+## K18 — the two exact routes to kappa = 1/2 are the same coefficient (2026-12-18)
+
+Charter `FROZEN_CRITERIA_K18.md` alone (`ff8af1def4`); `kappa18_two_routes.py` normal **6/6
+PASS** exit 0, MUTATE (`KAPPA18_MUTATE=1`, thermal 2*pi -> 4*pi) **2/6** exit 1 (S2/S5 only).
+New 14th library `TwoRoutesKappa.lean` proves `tvp_moment_to_sphere`,
+`gaussian_ratio_eq_pi_over_Z`, `tvp_kappa_half`, `sphere_kappa_half`,
+`two_routes_kappa_equal`: the TVP product (1/(2pi))*sqrt(3pi/8) equals the critical-sphere
+factor (4pi/3)(3/(8pi)) = 1/2, and sqrt(3pi/8)=pi/Z. Build exit 0, axioms
+`[propext, Classical.choice, Quot.sound]`, `sorryAx` 0. Totals **87 captured theorems / 14
+libraries**. Verdict `TWO-ROUTES-SAME-COEFFICIENT`; GHY 0.460659 != 1/2; one physical choice
+(TVP-T vs Unruh; Z footing) remains named; frozen v3s kappa=1/2 FITTED unchanged; no gate
+word moves; footings never pooled.

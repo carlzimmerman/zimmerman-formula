@@ -1,0 +1,51 @@
+{
+  "mutation": false,
+  "thermal_denominator": 2,
+  "checks": [
+    {
+      "id": "S1",
+      "name": "(1/(2 pi))*sqrt(3 pi/8) = 1/(2 sqrt(8 pi/3))",
+      "measured": "lhs=sqrt(6)/(8*sqrt(pi)) (0.172747074735668); target=0.172747074735668",
+      "pass": true,
+      "reading": "exact thermal x Gaussian coefficient = 1/(2Z); Z=sqrt(8pi/3)"
+    },
+    {
+      "id": "S2",
+      "name": "critical-sphere surface gravity factor (4 pi/3)(3/(8 pi)) = 1/2",
+      "measured": "value=1/2",
+      "pass": true,
+      "reading": "Einstein 8pi against sphere 4pi/3; independent of the mutation"
+    },
+    {
+      "id": "S3",
+      "name": "(sqrt(8 pi/3)/(2 pi))*sqrt(3 pi/8) = 1/2",
+      "measured": "tvp_kappa=1/2 (0.500000000000000)",
+      "pass": true,
+      "reading": "TVP route: kappa_PT times 3D Gaussian moment ratio"
+    },
+    {
+      "id": "S4",
+      "name": "TVP route coefficient equals critical-sphere route coefficient",
+      "measured": "tvp=1/2; sphere=1/2",
+      "pass": true,
+      "reading": "the two algebraic routes are the same number, not two fits"
+    },
+    {
+      "id": "S5",
+      "name": "Lean library TwoRoutesKappa has the five theorems and clean axiom captures",
+      "measured": "theorems=True; capture_names=['tvp_moment_to_sphere', 'gaussian_ratio_eq_pi_over_Z', 'tvp_kappa_half', 'sphere_kappa_half', 'two_routes_kappa_equal']; clean=True",
+      "pass": true,
+      "reading": "capture-level audit of the exact algebra certificate"
+    },
+    {
+      "id": "S6",
+      "name": "equivalence holds and differs from GHY; M2/M1 = pi/Z",
+      "measured": "tvp=1/2; GHY=0.460658865962; M2/M1-pi/Z=0",
+      "pass": true,
+      "reading": "1/2 is the shared sphere factor; GHY 0.460659 is the coefficient-free rival"
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "verdict": "TWO-ROUTES-SAME-COEFFICIENT"
+}

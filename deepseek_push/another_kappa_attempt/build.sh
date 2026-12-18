@@ -97,6 +97,12 @@ echo "K17 normal exit=$?"
 echo "== K17 MUTATE ((1+y)^3 -> (1+y)^2; expected exit 1: S1-S4/S6 fail) =="
 KAPPA17_MUTATE=1 python3 kappa17_full_jx_moments.py > kappa17_full_jx_moments_MUTATE.out 2>&1
 echo "K17 mutate exit=$?"
+echo "== K18 two-routes equivalence (normal, expected exit 0) =="
+python3 kappa18_two_routes.py > kappa18_two_routes.out 2>&1
+echo "K18 normal exit=$?"
+echo "== K18 MUTATE (thermal 2*pi -> 4*pi; expected exit 1: S1/S3/S4/S6 fail) =="
+KAPPA18_MUTATE=1 python3 kappa18_two_routes.py > kappa18_two_routes_MUTATE.out 2>&1
+echo "K18 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -165,6 +171,11 @@ lake build FullJxMomentsKappa
 echo "K17 build exit=$?"
 lake env lean FullJxMomentsKappa.lean > "$HERE/FullJxMomentsKappa_axioms.out" 2>&1
 echo "K17 axioms exit=$?"
+echo "== lake build TwoRoutesKappa =="
+lake build TwoRoutesKappa
+echo "K18 build exit=$?"
+lake env lean TwoRoutesKappa.lean > "$HERE/TwoRoutesKappa_axioms.out" 2>&1
+echo "K18 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -179,6 +190,7 @@ grep -c "sorryAx" "$HERE/TVPCompletion_axioms.out" || true
 grep -c "sorryAx" "$HERE/LadderKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/ScalarGradientKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/FullJxMomentsKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/TwoRoutesKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -193,3 +205,4 @@ grep "depends on axioms" "$HERE/TVPCompletion_axioms.out" || true
 grep "depends on axioms" "$HERE/LadderKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/ScalarGradientKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/FullJxMomentsKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/TwoRoutesKappa_axioms.out" || true
