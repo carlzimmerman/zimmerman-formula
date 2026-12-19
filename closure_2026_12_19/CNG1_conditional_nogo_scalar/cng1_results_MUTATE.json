@@ -1,0 +1,42 @@
+{
+ "lane": "CNG1",
+ "mutation": true,
+ "families": {
+  "decreasing 1/(1+x) [MUTATION]": {
+   "max_c2": 0.9990009990009991,
+   "x_at_max": 0.001,
+   "c2_at_1e-3": 0.9990009990009991,
+   "c2_at_1e3": 0.000999000999000999,
+   "min_c2": 0.000999000999000999
+  }
+ },
+ "c2_par": "2*Y*Derivative(F(Y), (Y, 2))/Derivative(F(Y), Y) + 1",
+ "word": "CNG1-ESCAPE",
+ "checks": [
+  {
+   "check": "C1 dispersion from the Lagrangian",
+   "pass": true,
+   "detail": "c_par^2 = 2*Y*Derivative(F(Y), (Y, 2))/Derivative(F(Y), Y) + 1; c_perp^2 = 1"
+  },
+  {
+   "check": "C1 chain rule 2YF''/F' = x mu'/mu",
+   "pass": true,
+   "detail": "sqrt(Y)*Subs(Derivative(mu(_xi_1), _xi_1), _xi_1, sqrt(Y)/a_0)/(a_0*mu(sqrt(Y)/a_0))"
+  },
+  {
+   "check": "C5 (d phi)^4 coefficient = -F''/2",
+   "pass": true,
+   "detail": "-Subs(Derivative(F(_xi_1), (_xi_1, 2)), _xi_1, 0)/2"
+  },
+  {
+   "check": "C4 mu = x gives c_par^2 = 2 exactly",
+   "pass": true,
+   "detail": "exact"
+  },
+  {
+   "check": "BITE superluminal somewhere (max c_par^2 > 1)",
+   "pass": false,
+   "detail": "max c_par^2 = 0.999001"
+  }
+ ]
+}
