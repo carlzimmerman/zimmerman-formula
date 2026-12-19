@@ -7,18 +7,18 @@
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
-\title{Every Single-Scalar Realisation of MOND Is Superluminal:\\[4pt] \large a conditional, Lean-certified obstruction to analytic UV completion, perturbative string theory included}
+\title{Single-Scalar MOND Is Superluminal (a Known Result):\\[4pt] \large a Lean-certified restatement and its conditional consequence for analytic UV completion}
 \author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
-\date{19 December 2026 \quad (note CNG1, version 1.0)}
+\date{19 December 2026 \quad (note CNG1, version 1.1)}
 \begin{document}
 \maketitle
-\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only. The no-go is conditional on a stated premise, the Adams et al.\ (2006) criterion, which is respected but contested (Section~\ref{sec:premise}). It covers one class of realisations and names its escapes (Section~\ref{sec:escapes}). It does not exclude string theory as a whole. In the programme's frozen theory $\kappa=1/2$ remains fitted; the canonical and alt footings are never pooled. This note adopts nothing and changes no registered result.}
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only. Version 1.1 corrects version 1.0, which presented the superluminality of single-scalar MOND as its own theorem without credit: the result is due to Bekenstein and Milgrom (1984) and was analysed in general form by Bruneton and Esposito-Far\`ese (2007) (Section~\ref{sec:correction}). The no-go is conditional on a stated premise, the Adams et al.\ (2006) criterion, which is respected but contested (Section~\ref{sec:premise}). It covers one class of realisations and names its escapes (Section~\ref{sec:escapes}). It does not exclude string theory as a whole. In the programme's frozen theory $\kappa=1/2$ remains fitted; the canonical and alt footings are never pooled. This note adopts nothing and changes no registered result.}
 
 \section*{On this page}
 \begin{enumerate}
 \item \textbf{Class.} One real scalar with a local, Lorentz-invariant, first-derivative Lagrangian $-F(Y)$, $Y=(\nabla\phi)^2-\dot\phi^2/c^2$, and $F'(Y)=\mu(\sqrt Y/a_0)$ (AQUAL/RAQUAL type \cite{BM}), with $\mu$ \emph{any} positive differentiable function obeying the two MOND limits.
-\item \textbf{Theorem.} Fluctuations around a static field gradient move at $c$ across the gradient and at $c_\parallel^2=1+x\mu'(x)/\mu(x)$ along it. Every admissible $\mu$ increases somewhere, so every theory in the class is superluminal somewhere; in the deep-MOND regime $c_\parallel^2=2$.
-\item \textbf{Conditional no-go.} Under the criterion of Adams, Arkani-Hamed, Dubovsky, Nicolis and Rattazzi \cite{AADNR} (superluminality around a background $\Rightarrow$ no UV completion with an analytic S-matrix), no theory in this class has such a completion. By that paper's own scope this includes local QFT and perturbative string theory.
+\item \textbf{Known result, restated.} As Bekenstein and Milgrom found for relativistic AQUAL \cite{BM,TeVeS} and Bruneton and Esposito-Far\`ese derived for general k-essence/RAQUAL models \cite{BEF}, fluctuations around a static field gradient move at $c$ across the gradient and at $c_\parallel^2=1+x\mu'(x)/\mu(x)$ along it. Every admissible $\mu$ increases somewhere, so every theory in the class is superluminal somewhere; in the deep-MOND regime $c_\parallel^2=2$.
+\item \textbf{What this note adds.} A Lean certificate for arbitrary $\mu$, an explicit statement of the consequence under the criterion below, and a list of escapes. \textbf{Conditional no-go.} Under the criterion of Adams, Arkani-Hamed, Dubovsky, Nicolis and Rattazzi \cite{AADNR} (superluminality around a background $\Rightarrow$ no UV completion with an analytic S-matrix), no theory in this class has such a completion. By that paper's own scope this includes local QFT and perturbative string theory.
 \item \textbf{Certified.} Criteria committed before computation; script 7/7 with a declared mutation that fails; Lean~4 certificate of 6 theorems for arbitrary $\mu$, with the premise as an explicit hypothesis and no added axioms. The false twin, including the no-go \emph{without} the premise, fails to build.
 \end{enumerate}
 
@@ -38,7 +38,7 @@ so plane waves obey $F'\omega^2=F'k^2+2F''(\nabla\phi_0\cdot k)^2$:
 \begin{equation}
 c_\perp^2=1,\qquad c_\parallel^2=1+\frac{2YF''}{F'}=1+\frac{x\,\mu'(x)}{\mu(x)} .
 \end{equation}
-The second equality is the chain rule with $F''=\mu'(x)/(2a_0\sqrt Y)$. For $\mu=x$, $c_\parallel^2=2$ exactly. Numerically, on $x\in[10^{-3},10^{3}]$ the simple, standard and RAR forms all run from $c_\parallel^2\to2$ (deep) to $c_\parallel^2\to1$ (Newtonian) and never fall below 1.
+The second equality is the chain rule with $F''=\mu'(x)/(2a_0\sqrt Y)$. This is the general k-essence result $c_s^2=f'/(2sf''+f')$ of \cite{BEF} specialised to class S; superluminality in the MOND regime was first noted for relativistic AQUAL in \cite{BM} (see also \cite{TeVeS}, Sec.~I and Appendix~A). For $\mu=x$, $c_\parallel^2=2$ exactly. Numerically, on $x\in[10^{-3},10^{3}]$ the simple, standard and RAR forms all run from $c_\parallel^2\to2$ (deep) to $c_\parallel^2\to1$ (Newtonian) and never fall below 1.
 
 \paragraph{Every admissible $\mu$ is superluminal somewhere.} By the deep limit there is $x_1>0$ with $\mu(x_1)<2x_1<\tfrac12$. By the Newtonian limit there is $x_2>x_1$ with $\mu(x_2)>\tfrac12$. By the mean value theorem some $\xi\in(x_1,x_2)$ has $\mu'(\xi)=(\mu(x_2)-\mu(x_1))/(x_2-x_1)>0$, hence $c_\parallel^2(\xi)>1$. This holds for \emph{every} $\mu$ with the two limits (Lean, \texttt{every\_mond\_mu\_increases}). No interpolating function escapes.
 
@@ -56,7 +56,7 @@ In the Lean file, P-AADNR is a hypothesis of the theorem, not an axiom. The muta
 \section{The case against the premise}\label{sec:premise}
 P-AADNR is a criterion, not a theorem, and we give the objections equal weight.
 (i) QED in curved spacetime has superluminal low-energy photon velocities \cite{DH}, yet the theory is causal; the full dispersion relation restores causality \cite{HS}.
-(ii) k-essence theories can propagate superluminally without causal paradoxes \cite{BMV}.
+(ii) k-essence theories can propagate superluminally without causal paradoxes \cite{BMV}; Bruneton and Esposito-Far\`ese argue specifically that the superluminality of the MOND RAQUAL model does not threaten causality provided its field equations stay hyperbolic \cite{BEF}.
 (iii) The positivity derivation expands around the trivial vacuum. In class S, $F\propto Y^{3/2}$ near $Y=0$ is non-analytic there (its second derivative is unbounded). Only the superluminality-around-backgrounds form of the criterion applies, not the dispersion-relation form.
 
 \section{Escapes}\label{sec:escapes}
@@ -64,12 +64,17 @@ The theorem says nothing about Lorentz-violating realisations (TeVeS, aether, pr
 
 A companion audit in the same archive (VMX1) asked whether the data on record force the $a_0$ effect to be a property of the vacuum, which is the only route to excluding every UV completion. It found no environment in which $a_0$ is shown to be constant. One residual (DESI groups at fixed stellar mass, by quiescence) depends on environment and survives its own audit. In the flat limit $\rho_\Lambda\to0$, $a_0\to0$ and the law reduces to general relativity, where flat-space bounds are defined. So no unconditional no-go follows. The consistent reading of both lanes: \emph{if the law holds, it is a medium or Lorentz-violating effect, not a vacuum field of the simplest kind.}
 
+\section{Correction in version 1.1}\label{sec:correction}
+Version 1.0 was titled ``Every Single-Scalar Realisation of MOND Is Superluminal'' and presented the dispersion relation and its superluminal sign as the note's theorem. That result is not new. Bekenstein and Milgrom observed in 1984 that relativistic AQUAL propagates scalar waves faster than light in the MOND regime \cite{BM}, which motivated phase-coupling gravity and TeVeS \cite{TeVeS}; Bruneton and Esposito-Far\`ese derived the general perturbation speed $c_s^2=f'/(2sf''+f')$ and the no-superluminality condition $f''\le0$, and noted that the MOND regime violates it for any function with the MOND asymptotics \cite{BEF}. Indeed the deep limit alone gives $c_\parallel^2\to2$ for every admissible $\mu$, so the mean-value argument above adds rigour, not content. What this note adds is the Lean certificate, the explicit conditional link to the Adams et al.\ criterion, and the list of escapes; the objections now include \cite{BEF}'s causality argument. No equation, number or certificate changes.
+
 \section{Certificates}
 Script \texttt{cng1\_conditional\_nogo.py}: dispersion derived symbolically from the Lagrangian, chain rule, positivity sign, and numbers for three families; 7/7. Mutation ($\mu=1/(1+x)$, decreasing): maximum $c_\parallel^2=0.999$, the bite line fails, exit 1. Lean~4 \texttt{ConditionalNoGo.lean}: \texttt{superluminal\_of\_increasing}, \texttt{every\_mond\_mu\_increases} (arbitrary $\mu$, mean value theorem), \texttt{chain\_rule\_ratio}, \texttt{deep\_speed\_two}, \texttt{simple\_speed}, \texttt{conditional\_nogo}; axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only. The false twin (deep speed$^2=1$; the no-go without the premise; a subluminal simple $\mu$) fails with 3 errors. The archive also holds VMX1 (script 20/20; Lean 11 theorems).
 
 \begin{thebibliography}{99}
 \bibitem{flagship} C.~P. Zimmerman, flagship note on $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$, version 1.14, Zenodo, doi:10.5281/zenodo.25399486 (2026).
 \bibitem{BM} J.~Bekenstein and M.~Milgrom, Astrophys.\ J.\ \textbf{286}, 7 (1984).
+\bibitem{TeVeS} J.~D. Bekenstein, Phys.\ Rev.\ D \textbf{70}, 083509 (2004), arXiv:astro-ph/0403694.
+\bibitem{BEF} J.-P. Bruneton and G.~Esposito-Far\`ese, Phys.\ Rev.\ D \textbf{76}, 124012 (2007); Erratum ibid.\ \textbf{76}, 129902 (2007), arXiv:0705.4043.
 \bibitem{AADNR} A.~Adams, N.~Arkani-Hamed, S.~Dubovsky, A.~Nicolis and R.~Rattazzi, JHEP \textbf{10}, 014 (2006), arXiv:hep-th/0602178.
 \bibitem{RAR} S.~S. McGaugh, F.~Lelli and J.~M. Schombert, Phys.\ Rev.\ Lett.\ \textbf{117}, 201101 (2016).
 \bibitem{DH} I.~T. Drummond and S.~J. Hathrell, Phys.\ Rev.\ D \textbf{22}, 343 (1980).

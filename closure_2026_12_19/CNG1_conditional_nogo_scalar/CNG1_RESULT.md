@@ -72,3 +72,7 @@ leaves open.
 `cng1_conditional_nogo_MUTATE.out`, `cng1_results.json`, `cng1_results_MUTATE.json`,
 `ConditionalNoGo.lean`, `ConditionalNoGo_build.out`, `ConditionalNoGo_axioms.out`,
 `ConditionalNoGo_MUTATE.lean`, `ConditionalNoGo_MUTATE_build.out`, `CNG1_RESULT.md`.
+
+## Correction (2026-12-19, version 1.1)
+
+See `CORRECTION_v1_1.md`. The superluminality of single-scalar (AQUAL/RAQUAL) MOND is a known result (Bekenstein & Milgrom 1984; Bekenstein 2004; Bruneton & Esposito-Farese 2007, who derive c_s^2 = f'/(2sf''+f')). CNG1's own contribution is the Lean certificate, the conditional link to the Adams et al. criterion, and the escapes. Republished as version 1.1 with credit and a correction section.
