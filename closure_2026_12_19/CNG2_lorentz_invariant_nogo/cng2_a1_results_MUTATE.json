@@ -1,0 +1,105 @@
+{
+ "mutation": true,
+ "families": [
+  {
+   "label": "O2 h(Y11+Y22), c=(0.6,0.8)",
+   "min_bound": 1.0000000005872192,
+   "bound_deepest": 1.0000000005873586,
+   "lam_min": 1.0,
+   "lam_deepest": 1.0,
+   "bound_holds": true,
+   "worst_violation": 5.873919125423402e-10,
+   "superluminal_every_radius": false,
+   "max_BGp_minus_c": 5.873856512701033e-10,
+   "max_AG_minus_yc": 0.0,
+   "bound_gt_margin_somewhere": false
+  },
+  {
+   "label": "decoupled h(Y11)+Y22, c=(1,1)",
+   "healthy": false
+  },
+  {
+   "label": "linear mixing +0.3 Y12, c=(1,0)",
+   "min_bound": 1.0000000005872265,
+   "bound_deepest": 1.0000000005873586,
+   "lam_min": 0.9999999999999999,
+   "lam_deepest": 1.000000000000011,
+   "bound_holds": true,
+   "worst_violation": 5.87382808713549e-10,
+   "superluminal_every_radius": false,
+   "max_BGp_minus_c": 5.873951425952828e-10,
+   "max_AG_minus_yc": 3.759401897722632e-15,
+   "bound_gt_margin_somewhere": false
+  },
+  {
+   "label": "quadratic mixing +0.2 Y12^2, c=(1,1)",
+   "healthy": false
+  },
+  {
+   "label": "cross +0.2 Y11 Y22, c=(1,0.5)",
+   "min_bound": 1.0000000005872265,
+   "bound_deepest": 1.0000000005873586,
+   "lam_min": 1.0000000000000386,
+   "lam_deepest": 1.0000000000000877,
+   "bound_holds": true,
+   "worst_violation": 5.873339589005002e-10,
+   "superluminal_every_radius": true,
+   "max_BGp_minus_c": 1.176549063691233e-08,
+   "max_AG_minus_yc": 8.657490450458632e-13,
+   "bound_gt_margin_somewhere": false
+  },
+  {
+   "label": "det +0.2 det Y, c=(1,1)",
+   "healthy": false
+  },
+  {
+   "label": "mixed +0.05 Y11 Y12, c=(1,-0.5)",
+   "min_bound": 1.0000000005872265,
+   "bound_deepest": 1.0000000005873586,
+   "lam_min": 1.0000000000000413,
+   "lam_deepest": 1.000000000000053,
+   "bound_holds": true,
+   "worst_violation": 5.873281857407726e-10,
+   "superluminal_every_radius": true,
+   "max_BGp_minus_c": 1.0735580562611042e-08,
+   "max_AG_minus_yc": 3.590547410493759e-14,
+   "bound_gt_margin_somewhere": false
+  }
+ ],
+ "adversarial": {
+  "healthy": 143,
+  "all_bound_holds": true,
+  "all_superluminal_every_radius": false,
+  "min_bound": 1.0000000005872092,
+  "worst_violation": 5.880844696647073e-10,
+  "lam_min": 0.9999999999992703
+ },
+ "superluminal_every_radius_all": false,
+ "checks": [
+  {
+   "name": "M4a grad Psi = A G (general F)",
+   "ok": true,
+   "detail": "residual 0"
+  },
+  {
+   "name": "M4a Hess Psi = B, the radial fluctuation matrix of CNG2 M1 (general F)",
+   "ok": true,
+   "detail": "residual 0"
+  },
+  {
+   "name": "M4c numeric: lambda_max >= a/(y a') at every interior radius (1e-6 relative), all healthy runs",
+   "ok": true,
+   "detail": "runs 147, worst relative violation 5.88e-10"
+  },
+  {
+   "name": "M4b numeric: B G' = c along every healthy solution",
+   "ok": true,
+   "detail": "max |B G' - c|/|c| 4.43e-07; field |A G - y c| max 1.37e-11"
+  },
+  {
+   "name": "M4 bite: bound 1/(dln a/dln y) > 1.01 somewhere on every healthy run",
+   "ok": false,
+   "detail": "min over runs of max bound: 1.000000 (min), deepest bound range 1.000000..1.000000"
+  }
+ ]
+}
