@@ -152,3 +152,7 @@ it, without hurry.
 *Kepler published* Somnium *— a dream of a voyage to the Moon — in 1634, four years after his
 death. He is generally credited with having written the first work of science fiction. He never
 mentioned the cube.*
+
+---
+
+*Previous: [The Oracle of Prague](01_the_oracle_of_prague.md) · Next: [Two Cups](03_two_cups.md) · [All the Kepler stories](README.md)*

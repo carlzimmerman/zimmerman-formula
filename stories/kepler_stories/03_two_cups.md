@@ -161,3 +161,7 @@ Everett looked at him across the two cups, and for the first time something in h
 Kepler looked Everett dead in the eye.
 
 "Yes," he said.
+
+---
+
+*Previous: [The Outermost Solid](02_the_outermost_solid.md) · [All the Kepler stories](README.md)*

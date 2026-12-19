@@ -131,3 +131,7 @@ Fabricius, standing at the head of the hall, said nothing for a long moment. The
 "Then teach it," Fabricius said quietly. "Teach it the ellipse. Properly. Not as a correction. As the law."
 
 Kepler picked up the waxed paper, the long curling record of every wheel and gear the Oracle had ever offered him in place of an answer, and set it down, and began, for the first time in six years, to speak to the machine not as a supplicant asking it to explain the world, but as a teacher, laying before it a single curve simple enough that no wheel would ever be needed again—and the Oracle, patient as ever, and for once with nothing yet to disagree with, listened.
+
+---
+
+*Next: [The Outermost Solid](02_the_outermost_solid.md) · [All the Kepler stories](README.md)*
