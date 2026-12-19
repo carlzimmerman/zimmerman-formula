@@ -253,6 +253,9 @@ log(f"  H3b static change (Lambda = lab lower end): " + "; ".join(f"{k_}: {v_['m
                                                                   for k_, v_ in h3b.items()))
 
 # =========================================================================== H4x: exact Minkowski scalar block (cross-check)
+def to_mpc(z):                                       # Hermitian block: off-diagonal entries are complex (i k couplings)
+    zn = sp.N(z, 400)
+    return mp.mpc(mp.mpf(str(sp.re(zn))), mp.mpf(str(sp.im(zn))))
 def exact_scalar(sgn, kv, LamE):
     SY = g["SYM"]
     base = {SY["P0"]: 0, SY["g"]: 0, SY["mu_K"]: 0, SY["xi"]: 1, SY["W1"]: sp.Rational(1, 2), SY["W2"]: 0, SY["theta"]: 0,
@@ -270,8 +273,8 @@ def exact_scalar(sgn, kv, LamE):
         if not (sp.im(W0n) == 0 and W0n > 0):
             out.append({"w2_over_k2": str(sp.N(W0n / kv ** 2, 6)), "status": "UNSTABLE (w^2 < 0 or complex)"}); continue
         r = sp.sqrt(W0n)
-        A = mp.matrix([[mp.mpf(str(sp.N(Mk[i, j].subs(w, r), 400))) for j in range(4)] for i in range(4)])
-        dA = mp.matrix([[mp.mpf(str(sp.N(sp.diff(Mk[i, j], w).subs(w, r), 400))) for j in range(4)] for i in range(4)])
+        A = mp.matrix([[to_mpc(Mk[i, j].subs(w, r)) for j in range(4)] for i in range(4)])
+        dA = mp.matrix([[to_mpc(sp.diff(Mk[i, j], w).subs(w, r)) for j in range(4)] for i in range(4)])
         sc = [1 / mp.sqrt(max(abs(A[i, j]) for j in range(4))) for i in range(4)]
         A = mp.matrix([[sc[i] * A[i, j] * sc[j] for j in range(4)] for i in range(4)])
         dA = mp.matrix([[sc[i] * dA[i, j] * sc[j] for j in range(4)] for i in range(4)])
