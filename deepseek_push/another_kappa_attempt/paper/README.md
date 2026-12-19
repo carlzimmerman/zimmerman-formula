@@ -121,7 +121,7 @@ The PDF is 21 pages; no Overfull boxes. Lean: 37 theorems in 8 libraries, all st
 Companion short note: Zenodo `10.5281/zenodo.25311998` (TVP1 v1.0; erratum and v1.1 prepared
 in `closure_2026_12_16/TVP1_kappa_half_note/`).
 
-v1.15 (2026-12-19; prepared as the next version after v1.14, DOI 10.5281/zenodo.25399486): subsection 7.4 on the
+v1.15 (2026-12-19; published on Zenodo as the next version after v1.14, DOI 10.5281/zenodo.25425225): subsection 7.4 on the
 relativistic realisation (CNG1, closure_2026_12_19/CNG1_conditional_nogo_scalar, DOI 10.5281/zenodo.25423011): every
 single Lorentz-invariant scalar realisation F(Y), F' = mu, is superluminal somewhere (c_par^2 = 1 + x mu'/mu; 2 deep);
 under the Adams et al. (2006) criterion, an explicit and contested premise, none has an analytic-S-matrix UV completion,
