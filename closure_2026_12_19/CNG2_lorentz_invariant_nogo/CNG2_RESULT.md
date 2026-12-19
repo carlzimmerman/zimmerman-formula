@@ -78,6 +78,23 @@ Lagrangian, any F, any field-space direction) has a UV completion with an analyt
 perturbative string theory included. Its fastest mode obeys c² ≥ 1/(d ln a/d ln g_N), which
 is ≥ 2 in the deep regime. Lean-certified with the criterion as the only premise."
 
+## Prior art (checked at write-up, 2026-12-19)
+
+- **Single-scalar superluminality is known:** Bekenstein & Milgrom 1984; Bruneton & Esposito-Farèse
+  2007 (BEF, PRD 76 124012), who give c_s² = f'/(2sf'' + f') and the condition f'' ≤ 0. CNG1 v1.1
+  (doi 10.5281/zenodo.25426271) credits them.
+- **BEF on several scalars:** only that the phenomenology is "similar to the single scalar case".
+  No general theorem, and no bound tied to the acceleration law.
+- **Babichev, Deffayet & Esposito-Farèse 2011 (PRD 84 061502):** one scalar, k-essence plus a
+  curvature-coupled Galileon. The MOND regime is carried by the k-essence term, which has f'' > 0,
+  so it is superluminal there. Speeds are not discussed and stability is deferred. Matter couples
+  through a timelike vector, so the model has a preferred frame.
+- **Hertzberg, Litterer & Shah 2021 (JCAP 11 015):** Lorentz-invariant completions of superfluid
+  MOND models (one complex U(1) scalar, time-dependent background) violate hyperbolicity in the
+  MOND regime. This weakens the "medium" escape for Lorentz-invariant superfluids.
+- **The bound c²_max ≥ (d ln a/d ln g_N)⁻¹ for N scalars was not found in these papers.** The
+  literature was not searched exhaustively, and the note says so.
+
 ## Part M — N scalars
 
 | check | result |

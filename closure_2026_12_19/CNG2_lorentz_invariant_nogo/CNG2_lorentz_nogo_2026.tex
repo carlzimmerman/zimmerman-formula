@@ -1,0 +1,107 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{A Speed Bound for Multi-Scalar Realisations of MOND:\\[4pt] \large $c^2_{\max}\ge\big(d\ln a/d\ln g_N\big)^{-1}$, Lean-certified, and its conditional consequence for analytic UV completion}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{19 December 2026 \quad (note CNG2, version 1.0)}
+\begin{document}
+\sloppy
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only.} The superluminality of \emph{single}-scalar MOND is a known result (Bekenstein and Milgrom 1984; Bruneton and Esposito-Far\`ese 2007). This note extends it to any number of scalar fields with a first-derivative Lagrangian, with no assumption on the field-space direction of the background. We did not find this bound in the papers we checked (\cite{BEF,BDEF,HLS}); we have not searched the literature exhaustively. The no-go is \emph{conditional} on the Adams et al.\ (2006) criterion, which is respected but contested (Section~\ref{sec:premise}). It does not exclude string theory as a whole (Section~\ref{sec:escapes}). The lane's registered word is \textbf{CNG2-PARTIAL}: general vector and bimetric realisations are not evaluated. In the programme's frozen theory $\kappa=1/2$ remains fitted; the canonical and alt footings are never pooled. This note adopts nothing and changes no registered result.
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{Class.} $N$ real scalars, $\mathcal L=-F(Y)$ with $Y_{ab}=\partial\phi_a\!\cdot\!\partial\phi_b$, any smooth $F$; matter couples to $c\cdot\phi$, possibly beside the metric's Newtonian part. Static spherical backgrounds that realise an acceleration law $a(g_N)$ with the MOND limits.
+\item \textbf{Bound (Theorem~\ref{thm:bound}).} On every healthy background the fastest radial mode obeys
+\[ c^2_{\max}\;\ge\;\Big(\frac{d\ln a}{d\ln g_N}\Big)^{-1}, \]
+the inverse log-log slope of the acceleration relation. In the deep regime ($a\propto\sqrt{g_N}$) this is $c^2_{\max}\ge2$. Every MOND law has slope $<1$ somewhere, so every such realisation is superluminal somewhere. For $N=1$ the bound is an equality and reproduces the known speed formula.
+\item \textbf{Conditional no-go.} Under the criterion of Adams, Arkani-Hamed, Dubovsky, Nicolis and Rattazzi \cite{AADNR}, no theory in the class has a UV completion with an analytic S-matrix, perturbative string theory included by that paper's scope.
+\item \textbf{Also tested (numerical, no escape found).} $P(X)$ plus cubic, quartic and quintic Galileons; the cubic sector of a vector field in the decoupling limit.
+\item \textbf{Certified.} Criteria and an addendum committed before each computation; scripts 12/12 and 5/5 with declared mutations that fail; two Lean~4 certificates (12 theorems), the criterion an explicit hypothesis, no added axioms; false twins fail to build.
+\end{enumerate}
+
+\section{Setup and prior work}
+The programme's scale is $a_0=\kappa c\sqrt{G\rho_\Lambda}$ \cite{flagship}. A single scalar with $\mathcal L=-F(Y)$, $F'=\mu(\sqrt Y/a_0)$ (AQUAL/RAQUAL \cite{BM}) propagates superluminally along the field gradient in the MOND regime. Bekenstein and Milgrom noticed this in 1984 \cite{BM,TeVeS}. Bruneton and Esposito-Far\`ese gave the general k-essence speed $c_s^2=f'/(2sf''+f')$ and the subluminality condition $f''\le0$ \cite{BEF}. Our earlier note CNG1 \cite{CNG1} certifies the single-scalar case in Lean and states its conditional consequence. For several scalars, \cite{BEF} remark that the phenomenology is similar to the single-scalar case; we found no general result there. Babichev, Deffayet and Esposito-Far\`ese \cite{BDEF} add a curvature-coupled Galileon term to a single MOND scalar for screening; their MOND regime is carried by the k-essence term, and they do not discuss propagation speeds. Hertzberg, Litterer and Shah \cite{HLS} show that Lorentz-invariant completions of superfluid MOND models (one complex scalar, time-dependent background) violate hyperbolicity in the MOND regime. The bound below concerns a different question: any number of real scalars on the static galaxy background, with speeds tied directly to the acceleration law.
+
+\section{The structure identity}
+Let the static spherical background have radial gradient vector $G\in\mathbb R^N$ in field space, at Newtonian field strength $y=g_N$. Write $A_{ab}=\partial F/\partial Y_{ab}$ (the time-kinetic matrix) and let $B$ be the matrix of radial gradient terms in the quadratic action, so radial modes have speeds$^2$ equal to the eigenvalues of $A^{-1}B$. With $\Psi(G)=\tfrac12F(GG^{\mathsf T})$:
+\begin{equation}
+\nabla_G\Psi=A\,G,\qquad \nabla_G^2\Psi=B .
+\end{equation}
+Both hold for a fully general $F$ (symbolic gradient and Hessian; sympy residual 0). Outside the source the static field equation integrates to $\nabla_G\Psi(G)=c\,y$. Differentiating along the solution gives
+\begin{equation}
+B\,G'=c,\qquad G'=dG/dy .
+\end{equation}
+The scalar-carried acceleration is $a=c\cdot G$, with $a'=c\cdot G'$.
+
+\section{The bound}
+\begin{theorem}\label{thm:bound}
+If $B$ is symmetric positive semidefinite (no gradient instability), $A G=y\,c$, $B G'=c$, $a=c\cdot G>0$, and every radial mode has speed$^2\le\lambda$ ($B\le\lambda A$ as quadratic forms), then $a\le\lambda\,y\,a'$. Hence $c^2_{\max}\ge a/(y a')=(d\ln a/d\ln y)^{-1}$.
+\end{theorem}
+\noindent\emph{Proof.} $a=c\cdot G=G^{\mathsf T}BG'$. Cauchy--Schwarz in the $B$ inner product gives $a^2\le(G^{\mathsf T}BG)(G'^{\mathsf T}BG')\le\lambda(G^{\mathsf T}AG)\,a'=\lambda\,y\,a\,a'$. Divide by $a>0$. \hfill$\square$
+
+\begin{corollary}
+(i) Deep regime, $a\propto\sqrt y$: $c^2_{\max}\ge2$. (ii) If $a(y)/y\to\infty$ as $y\to0^+$ and $a(y)/y\to L$ as $y\to\infty$, then $\nu=a/y$ decreases somewhere (mean value theorem). There $a>y a'$, so some mode is superluminal. This holds whether the scalar carries the whole acceleration ($L=1$) or sits beside the metric's Newtonian part ($a_s=a-y$, $L=0$). No assumption is made on how the field-space direction $G/|G|$ varies.
+\end{corollary}
+For $N=1$, $B/A=1+2YF''/F'$ and Cauchy--Schwarz is an equality, so the bound becomes the known speed formula. For the simple interpolating function the bound is $\ge1.0856$ at every radius, so realisations with that law are superluminal at \emph{every} radius.
+
+\section{Numerical checks}
+Seven two-field families (decoupled, $O(2)$, linear, quadratic, cross, determinant and mixed couplings) and 144 healthy random two-field theories from a seeded search of 200 were each solved for a background realising the simple-$\nu$ law. In all 151 runs, $\lambda_{\max}\ge a/(ya')$ at every interior radius; the worst relative violation is $-1.2\times10^{-10}$, so the bound holds and is tight for one field. $BG'=c$ holds to $5\times10^{-6}$. The field-space direction drifts by up to 0.10\,rad through the deep regime in five families, and the bound holds there too. Deepest $c^2_{\max}$: 1.996--1.998. A first theorem (\texttt{LorentzNoGo.lean}) needed a fixed direction. The drift-free theorem (\texttt{DriftNoGo.lean}) replaced it under a charter addendum committed before the computation.
+
+\section{Galileon terms and the cubic vector sector}
+For $P(X)$ plus the cubic, quartic and quintic Galileons \cite{NRT}, the static equation integrates to $r^3[P'y+a_2y^2+a_3y^3/3]=GM$, with $y=\pi'/r$; the quintic drops out of statics. On the deep law, the cubic and quartic terms scale as $1/r$ and $\sqrt M/r^3$ relative to the source. No $P'(X)$ can absorb them, and they vanish at large $r$, so the deep regime is carried by $P(X)$. On a 125-point coefficient grid, 33 points are healthy at every radius, all are superluminal somewhere, and large-$r$ $c_r^2=1.9987$--$1.9988$. For $P(X)+G_3(X)\Box\pi$, the cubic sector of a generalised Proca field in the decoupling limit \cite{Heisenberg,APR}, the principal symbol gives 5 healthy cases of 10, all superluminal. The cubic Galileon computed both ways agrees to $2\times10^{-11}$. These results are numerical, not theorems. The scalar of \cite{BDEF} in its MOND regime is a single-scalar k-essence with $f''>0$, so it is superluminal there; but that model's matter coupling uses a timelike vector, so the model as a whole has a preferred frame (Section~\ref{sec:escapes}).
+
+\section{The premise and the case against it}\label{sec:premise}
+\textbf{P-AADNR} \cite{AADNR}: a Lorentz-invariant effective theory with superluminal fluctuations around some background cannot be the low-energy limit of a UV theory whose S-matrix has the canonical analyticity properties. The scope includes local QFT and perturbative string theory. It is a respected criterion, not a theorem. Against it:
+\begin{itemize}
+\item Curved-space QED has superluminal low-energy photons \cite{DH} and a causal UV completion \cite{HS}.
+\item k-essence superluminality need not produce causal paradoxes \cite{BMV}. Bruneton and Esposito-Far\`ese argue causality survives whenever the field equations stay hyperbolic \cite{BEF}.
+\item The deep-MOND kinetic term is non-analytic at $Y=0$, so only the around-a-background form of the criterion applies.
+\item Galileon superluminality has its own literature arguing that it can be harmless.
+\end{itemize}
+In the Lean certificates the criterion is a hypothesis of the final theorem, never an axiom. The false twins show the no-go cannot be proved without it.
+
+\section{Escapes and what is not covered}\label{sec:escapes}
+\begin{itemize}
+\item \textbf{Lorentz-violating realisations} (preferred frame, aether, khronon, TeVeS) are outside the class. The programme's frozen theory is built on the Blanchet--Skordis khronon \cite{BS2024} and is not covered. The model of \cite{BDEF} couples matter through a timelike vector and is formally in this escape class.
+\item \textbf{Media and condensates} \cite{BK}: the Lorentz-invariant superfluid completions analysed in \cite{HLS} violate hyperbolicity in the MOND regime. Media described with a preferred frame are covered by neither result.
+\item \textbf{Not evaluated:} non-local kernels, general $G_4$/$G_5$ Proca couplings, and bimetric MOND \cite{BIMOND}. This is why the registered word is CNG2-PARTIAL.
+\end{itemize}
+The note does not exclude string theory as a whole. If the criterion holds, it narrows where a relativistic realisation of the law can live: a preferred frame or a medium, with Lorentz-invariant superfluid completions themselves obstructed \cite{HLS}.
+
+\section{Certificates}
+\begin{itemize}
+\item \textbf{Scripts.} \texttt{cng2\_lorentz\_nogo.py}: 12/12, word CNG2-PARTIAL. The mutation (Newtonian law) flips the word to CNG2-ESCAPE, exit 1. \texttt{cng2\_a1\_drift.py}: 5/5. Its mutation makes the bound exactly 1 and the bite fails, exit 1.
+\item \textbf{Lean~4.} \texttt{LorentzNoGo.lean} (fixed-direction version, 6 theorems). \texttt{DriftNoGo.lean} (6 theorems): \texttt{cs\_psd}, \texttt{drift\_bound}, \texttt{deep\_bound\_two}, \texttt{every\_mond\_nu\_decreases}, \texttt{superluminal\_somewhere}, \texttt{conditional\_drift\_nogo}. Axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only.
+\item \textbf{False twins.} Both fail with 3 errors each, including the no-go without the premise.
+\item \textbf{Not certified in Lean.} The structure identity and $BG'=c$ (sympy and numerics), and the Galileon and vector parts (numerics).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{flagship} C.~P. Zimmerman, flagship note on $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$, version 1.15, Zenodo, doi:10.5281/zenodo.25425225 (2026).
+\bibitem{CNG1} C.~P. Zimmerman, ``Single-scalar MOND is superluminal (a known result)'', note CNG1 v1.1, Zenodo, doi:10.5281/zenodo.25426271 (2026).
+\bibitem{BM} J.~Bekenstein and M.~Milgrom, Astrophys.\ J.\ \textbf{286}, 7 (1984).
+\bibitem{TeVeS} J.~D. Bekenstein, Phys.\ Rev.\ D \textbf{70}, 083509 (2004), arXiv:astro-ph/0403694.
+\bibitem{BEF} J.-P. Bruneton and G.~Esposito-Far\`ese, ``Field-theoretical formulations of MOND-like gravity'', Phys.\ Rev.\ D \textbf{76}, 124012 (2007), arXiv:0705.4043.
+\bibitem{BDEF} E.~Babichev, C.~Deffayet and G.~Esposito-Far\`ese, ``Improving relativistic MOND with Galileon k-mouflage'', Phys.\ Rev.\ D \textbf{84}, 061502 (2011), arXiv:1106.2538.
+\bibitem{HLS} M.~P. Hertzberg, J.~A. Litterer and N.~Shah, ``Acausality in superfluid dark matter and MOND-like theories'', JCAP \textbf{11} (2021) 015, arXiv:2105.02241.
+\bibitem{AADNR} A.~Adams, N.~Arkani-Hamed, S.~Dubovsky, A.~Nicolis and R.~Rattazzi, ``Causality, analyticity and an IR obstruction to UV completion'', JHEP \textbf{10}, 014 (2006), arXiv:hep-th/0602178.
+\bibitem{NRT} A.~Nicolis, R.~Rattazzi and E.~Trincherini, ``The Galileon as a local modification of gravity'', Phys.\ Rev.\ D \textbf{79}, 064036 (2009).
+\bibitem{Heisenberg} L.~Heisenberg, ``Generalization of the Proca action'', JCAP \textbf{05} (2014) 015.
+\bibitem{APR} E.~Allys, P.~Peter and Y.~Rodr\'iguez, ``Generalized Proca action for an Abelian vector field'', JCAP \textbf{02} (2016) 004.
+\bibitem{DH} I.~T. Drummond and S.~J. Hathrell, Phys.\ Rev.\ D \textbf{22}, 343 (1980).
+\bibitem{HS} T.~J. Hollowood and G.~M. Shore, ``The refractive index of curved spacetime: the fate of causality in QED'', Nucl.\ Phys.\ B \textbf{795}, 138 (2008).
+\bibitem{BMV} E.~Babichev, V.~Mukhanov and A.~Vikman, ``k-Essence, superluminal propagation, causality and emergent geometry'', JHEP \textbf{02}, 101 (2008).
+\bibitem{BK} L.~Berezhiani and J.~Khoury, ``Theory of dark matter superfluidity'', Phys.\ Rev.\ D \textbf{92}, 103510 (2015).
+\bibitem{BS2024} L.~Blanchet and C.~Skordis, ``Relativistic Khronon theory in agreement with modified Newtonian dynamics and large-scale cosmology'', arXiv:2404.06584 (2024).
+\bibitem{BIMOND} M.~Milgrom, ``Bimetric MOND gravity'', Phys.\ Rev.\ D \textbf{80}, 123536 (2009).
+\end{thebibliography}
+\end{document}
