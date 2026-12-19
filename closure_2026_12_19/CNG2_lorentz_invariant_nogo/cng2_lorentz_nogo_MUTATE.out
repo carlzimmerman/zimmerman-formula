@@ -1,0 +1,53 @@
+== Part M1: trial-mode dispersion, N = 2, general F (sympy)
+[PASS] M1 N=2 general F (symbolic gradient + Hessian): c2_trial == 1 + 2Y f''/f'  residual 0
+[PASS] M1 N=2 explicit random F (5 draws, incl. exp terms)  max |diff| 4.44e-16
+== Part M1: N = 3 random polynomial
+[PASS] M1 N=3 random polynomial: trial formula  0.885481528556 vs 0.885481528556
+== Part M3: deep-regime growth along the ray (sympy)
+[PASS] M3 f'(Y) = (c.n)^3 sqrt(Y)/a0 along a fixed ray  f' = sqrt(Ysym)*cn**3/a0
+[PASS] M3 deep c2_trial = 1 + 2Y f''/f' = 2  2Yf''/f' = 1
+== Part M: 2-field families (P-U test) and adversarial search
+   {'label': 'O2 h(Y11+Y22), c=(0.6,0.8)', 'realisable': True, 'healthy': True, 'maxc2': 1.0, 'c2_deepest': 1.0, 'trial_deepest': 1.0, 'trial_le_max': True, 'max_trial_deep': 1.0, 'rotation_deep_rad': 0.0, 'rotation_tail_rad': 0.0, 'PU_exact': True}
+   {'label': 'decoupled h(Y11)+Y22, c=(1,1)', 'realisable': False, 'reason': 'no background at g_N=10'}
+   {'label': 'linear mixing +0.3 Y12, c=(1,0)', 'realisable': True, 'healthy': True, 'maxc2': 1.0, 'c2_deepest': 1.0, 'trial_deepest': 1.0, 'trial_le_max': True, 'max_trial_deep': 1.0, 'rotation_deep_rad': 0.0, 'rotation_tail_rad': 0.0, 'PU_exact': True}
+   {'label': 'quadratic mixing +0.2 Y12^2, c=(1,1)', 'realisable': False, 'reason': 'no background at g_N=4.46'}
+   {'label': 'cross +0.2 Y11 Y22, c=(1,0.5)', 'realisable': True, 'healthy': True, 'maxc2': 1.37196, 'c2_deepest': 1.0, 'trial_deepest': 1.0, 'trial_le_max': True, 'max_trial_deep': 1.0, 'rotation_deep_rad': 7e-06, 'rotation_tail_rad': 0.0, 'PU_exact': False}
+   {'label': 'det +0.2 det Y, c=(1,1)', 'realisable': False, 'reason': 'no background at g_N=10'}
+   {'label': 'mixed +0.05 Y11 Y12, c=(1,-0.5)', 'realisable': True, 'healthy': True, 'maxc2': 3.583903, 'c2_deepest': 1.0, 'trial_deepest': 1.0, 'trial_le_max': True, 'max_trial_deep': 1.0, 'rotation_deep_rad': 1e-06, 'rotation_tail_rad': 0.0, 'PU_exact': False}
+== adversarial search: 200 random healthy-candidate 2-field F (seed 20261219)
+   realisable 143/200, healthy 143/200, escapes (healthy, max c^2 <= 1.01) 92, smallest max c^2 among healthy 1.0000736296629626
+[FAIL] M3 bite: every healthy family has a trial c^2 > 1.01 on the deep segment  min over families 1.0000000000000122
+[PASS] M2 numeric: trial c^2 <= largest mode c^2 everywhere (all healthy runs)  
+== Part G1: Galileon terms cannot carry the deep law (sympy)
+[PASS] G1 static e_n(pi'', y, y) are total derivatives (1/r^2)(r^3 y^n)'/n-type; e_4 = 0 (time eigenvalue 0)  
+   cubic (a2 y^2): relative to source = 1/r; at fixed u = M/r^2 depends on r: True; r->oo: 0
+   quartic (a3 y^3/3): relative to source = sqrt(M)/(3*r**3); at fixed u = M/r^2 depends on r: True; r->oo: 0
+[PASS] G1 each Galileon term has an (M, r) scaling no P'(X) can absorb, and vanishes relative to the source at large r  
+== Part G2: radial/angular speeds of P(X) + Galileons on the law's background
+   grid 125: healthy 30, escapes 13; large-r c_r^2 over healthy points: 1.000000..1.000000
+[FAIL] G2 every healthy grid point is superluminal somewhere (no Part-G escape)  healthy 30/125, escapes 13
+== Part V: P(X) + G3(X) box(pi) (decoupling-limit cubic sector), principal symbol (sympy)
+   b=0.1, m=1: r^2 J -> P_X = -0.2*pr/r + 1/(pr*r**2)
+   {'b': 0.1, 'm': '1', 'healthy': False, 'max_c2': 516.4423177948646, 'cr2_large_r': 1.0000000000000895, 'cO2_large_r': 0.9999999999998003, 'escape': False}
+   b=-0.1, m=1: r^2 J -> P_X = 0.2*pr/r + 1/(pr*r**2)
+   {'b': -0.1, 'm': '1', 'healthy': True, 'max_c2': 2.001899496607596, 'cr2_large_r': 0.9999999999998865, 'cO2_large_r': 1.0000000000001998, 'escape': False}
+   b=1.0, m=1: r^2 J -> P_X = -2.0*pr/r + 1/(pr*r**2)
+   {'b': 1.0, 'm': '1', 'healthy': False, 'max_c2': 1147.136968601342, 'cr2_large_r': 1.0000000000010145, 'cO2_large_r': 0.9999999999979998, 'escape': False}
+   b=-1.0, m=1: r^2 J -> P_X = 2.0*pr/r + 1/(pr*r**2)
+   {'b': -1.0, 'm': '1', 'healthy': True, 'max_c2': 2.0064370661623947, 'cr2_large_r': 0.9999999999990092, 'cO2_large_r': 1.0000000000020002, 'escape': False}
+   b=0.1, m=1/2: r^2 J -> P_X = 0.1*(1.4142135623731*r*sqrt(pr**2) + 10.0)/(pr*r**2)
+   {'b': 0.1, 'm': '1/2', 'healthy': True, 'max_c2': 2.4211432478112314, 'cr2_large_r': 1.0000069977098758, 'cO2_large_r': 1.0000141421349313, 'escape': False}
+   b=-0.1, m=1/2: r^2 J -> P_X = 0.1*(-1.4142135623731*r*sqrt(pr**2) + 10.0)/(pr*r**2)
+   {'b': -0.1, 'm': '1/2', 'healthy': False, 'max_c2': 0.9999930022894389, 'cr2_large_r': 0.9999930022894389, 'cO2_large_r': 0.9999858578636839, 'escape': False}
+   b=0.1, m=3/2: r^2 J -> P_X = 0.05*(4.24264068711929*r*(pr**2)**(3/2) + 20.0)/(pr*r**2)
+   {'b': 0.1, 'm': '3/2', 'healthy': True, 'max_c2': 1.5025874969907584, 'cr2_large_r': 1.0, 'cO2_large_r': 1.0, 'escape': False}
+   b=-0.1, m=3/2: r^2 J -> P_X = 0.05*(-4.24264068711929*r*(pr**2)**(3/2) + 20.0)/(pr*r**2)
+   {'b': -0.1, 'm': '3/2', 'healthy': False, 'max_c2': 127.6451361371178, 'cr2_large_r': 1.0, 'cO2_large_r': 1.0, 'escape': False}
+   b=0.1, m=2: r^2 J -> P_X = 0.2*(pr**4*r + 5.0)/(pr*r**2)
+   {'b': 0.1, 'm': '2', 'healthy': True, 'max_c2': 1.3348727759358912, 'cr2_large_r': 1.0, 'cO2_large_r': 1.0, 'escape': False}
+   b=-0.1, m=2: r^2 J -> P_X = 0.2*(-pr**4*r + 5.0)/(pr*r**2)
+   {'b': -0.1, 'm': '2', 'healthy': False, 'max_c2': 181.6865049201884, 'cr2_large_r': 1.0, 'cO2_large_r': 1.0, 'escape': False}
+[PASS] V/G cross-check: cubic Galileon speeds agree between e_n method and principal symbol  max |diff| c_r^2 1.76e-10, c_Omega^2 3.19e-10
+[PASS] V every healthy KGB point is superluminal somewhere (no escape)  healthy 5/10, escapes 0
+
+checks 10/12   WORD: CNG2-ESCAPE
