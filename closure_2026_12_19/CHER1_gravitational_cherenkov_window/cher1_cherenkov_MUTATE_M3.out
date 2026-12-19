@@ -1,0 +1,15 @@
+CHER1  mutate=M3  beta=1e-3  gamma_F=gamma_L  mu_K=0  L*=24 pc  v_T^2(ref)=0.8
+  L33 control D_loss 1.0675e+22 m (rel dev 0.000426); MN (4.1) recomputed 1.879e-15; sin^4 shape dev ['1.26e-120', '1.45e-120']
+C1 PASS  L33 rel 0.000426; MN(4.1) 1.88e-15; sin^4 law dev 1.45e-120  [L33 to 1e-3 AND MN 2e-15 within x2 AND reference v^2 sin^4 law to 1e-9 (A2)]
+  tensor |j.e|^2/N at 60 deg: theory 0.28125 (x2) vs GR block 2.8125e-7 (x2)
+  grid: 96 solves
+  grid done 10 s
+C2 FAIL  tensor/GR rel 1.0e+6; all S finite True  [tensor = GR to 1e-9 AND every S finite]
+  canonical eta/gL=1.25: S(y=0)=6.4e-18  S(1)=1.68927e-13  S(1e6)=5.19706e-13  slope -0.5048  D_lin 1.245e+74 m  D_Mil 6.588e+32 m  premise False  survives all True
+  alt eta/gL=1.25: S(y=0)=6.4e-18  S(1)=3.10528e-13  S(1e6)=8.66565e-13  slope -0.4897  D_lin 1.245e+74 m  D_Mil 3.482e+32 m  premise False  survives all True
+C3 PASS  linear D reported per row (information unless the premise fails)  [reported]
+C4 FAIL  premise (S falls faster than 1/y at y 1e4..1e6) holds in all rows: False  [premise holds -> Milgrom form governs; else C3 governs]
+C5 PASS  allowed eta rows {'canonical': ['canonical eta/gL=1.25'], 'alt': ['alt eta/gL=1.25']}  [reported per footing]
+C6 PASS  window non-empty True; candidate 1.25 survives True; edge 1+1e-6 survives None; all eta >= 32/27 survive True  [non-empty]
+CHER1 4/6 checks PASS   VERDICT CHER1-NOT-EVALUABLE
+mutation M3: governing D falls by >= 1e5 at the candidate: True (min ratio 1.0e+6)

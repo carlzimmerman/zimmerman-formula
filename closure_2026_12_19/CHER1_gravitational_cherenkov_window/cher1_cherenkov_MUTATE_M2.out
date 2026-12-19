@@ -1,0 +1,15 @@
+CHER1  mutate=M2  beta=1e-3  gamma_F=gamma_L  mu_K=0  L*=24 pc  v_T^2(ref)=0.8
+  L33 control D_loss 1.0675e+22 m (rel dev 0.000426); MN (4.1) recomputed 1.879e-15; sin^4 shape dev ['1.26e-120', '1.45e-120']
+C1 PASS  L33 rel 0.000426; MN(4.1) 1.88e-15; sin^4 law dev 1.45e-120  [L33 to 1e-3 AND MN 2e-15 within x2 AND reference v^2 sin^4 law to 1e-9 (A2)]
+  tensor |j.e|^2/N at 60 deg: theory 2.8125e-7 (x2) vs GR block 2.8125e-7 (x2)
+  grid: 96 solves
+  grid done 10 s
+C2 PASS  tensor/GR rel 1.94e-121; all S finite True  [tensor = GR to 1e-9 AND every S finite]
+  canonical eta/gL=1.25: S(y=0)=0.0  S(1)=0.0  S(1e6)=0.0  slope -inf  D_lin +inf m  D_Mil +inf m  premise True  survives all True
+  alt eta/gL=1.25: S(y=0)=0.0  S(1)=0.0  S(1e6)=0.0  slope -inf  D_lin +inf m  D_Mil +inf m  premise True  survives all True
+C3 PASS  linear D reported per row (information unless the premise fails)  [reported]
+C4 PASS  premise (S falls faster than 1/y at y 1e4..1e6) holds in all rows: True  [premise holds -> Milgrom form governs; else C3 governs]
+C5 PASS  allowed eta rows {'canonical': ['canonical eta/gL=1.25'], 'alt': ['alt eta/gL=1.25']}  [reported per footing]
+C6 PASS  window non-empty True; candidate 1.25 survives True; edge 1+1e-6 survives None; all eta >= 32/27 survive True  [non-empty]
+CHER1 6/6 checks PASS   VERDICT CHER1-WIDE-WINDOW-SURVIVES
+mutation M2: no coupling/no channel -> D = inf everywhere and verdict not CLOSED: True
