@@ -137,7 +137,15 @@ def modes_uv(par, kval, lamv):
     nz = 0
     while cs and cs[0] == 0: cs, nz = cs[1:], nz + 1
     while cs and cs[-1] == 0: cs = cs[:-1]
-    roots = mp.polyroots(cs[::-1], maxsteps=2000, extraprec=1200) if len(cs) > 1 else []
+    roots = []
+    if len(cs) > 1:
+        for ms_, ep_ in ((2000, 1200), (40000, 3000), (200000, 6000)):   # repeated roots (u0 = 0) converge slowly
+            try:
+                roots = mp.polyroots(cs[::-1], maxsteps=ms_, extraprec=ep_); break
+            except mp.libmp.libhyper.NoConvergence:
+                roots = None
+        if roots is None:
+            return {"zero_roots": nz, "deg": len(cs) - 1, "roots": [], "Ms": Ms, "failed": True}
     out = []
     for r in roots:
         if mp.re(r) < -mp.mpf(10) ** -60 * abs(r) or (abs(mp.re(r)) <= mp.mpf(10) ** -60 * abs(r) and mp.im(r) < 0):
@@ -176,7 +184,11 @@ def point(task):
     par = bg(a0L(foot), y=y, beta_v=BETA, etaf=ETAF, gFf=1, mu=0, theta=th)
     out = {"foot": foot, "vi": vi, "ti": ti, "lam": lname, "k": []}
     for kk in KLOW + [q * lamv for q in KREL]:
-        sm = summarize(modes_uv(par, kk, lamv), kk)
+        mo = modes_uv(par, kk, lamv)
+        if mo.get("failed"):
+            out["k"].append({"kL": mp.nstr(kk, 4), "k_over_Lam": mp.nstr(kk / lamv, 3), "n_modes": 0, "zero_roots": 0,
+                             "n_unstable": 0, "n_ghost": 0, "max_w2_over_k2": None, "root_solve_failed": True}); continue
+        sm = summarize(mo, kk)
         out["k"].append({"kL": mp.nstr(kk, 4), "k_over_Lam": mp.nstr(kk / lamv, 3), "n_modes": sm["n_modes"],
                          "zero_roots": sm["zero_roots"], "n_unstable": sm["n_unstable"], "n_ghost": sm["n_ghost"],
                          "max_w2_over_k2": mp.nstr(max(sm["w2_over_k2"]), 8) if sm["w2_over_k2"] else None})
