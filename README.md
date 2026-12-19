@@ -44,7 +44,17 @@ The table and its sources are in Sec. 7 of the flagship paper below and in
   [10.5281/zenodo.25031434](https://doi.org/10.5281/zenodo.25031434)). Normal discs matched in baryonic mass and radius sit on the law
   (+0.005 / −0.03), so no formula of mass and size serves both. Inclination selection recovers 0.07 to 0.19 dex
   ([`INC2`](closure_2026_11_19/INC2_udg_inclination_selection)); turbulence and asymmetric drift 0.02 and 0.06
-  ([`HIW1`](closure_2026_11_19/HIW1_udg_hi_width_red_team)); no object has a redshift-independent distance. The test that would decide
+  ([`HIW1`](closure_2026_11_19/HIW1_udg_hi_width_red_team)); no object has a redshift-independent distance. An independent sample
+  repeats the miss, at a size that depends on the recipe (added 18 December 2026). On the 112 HI-detected ultra-diffuse galaxies of
+  Zhou et al. 2026 (ApJ 1009, 5, DOI [10.3847/1538-4357/ae99dc](https://doi.org/10.3847/1538-4357/ae99dc); 67 from FAST, 45 from
+  ALFALFA, none among the 105) the record's recipe (W50, one tilt for all) reads −0.627 / −0.666 dex, the same size as the 105
+  through the same code (−0.698 / −0.735; the −0.647 / −0.686 above adds `HIW1`'s +0.05 conversion), and ΛCDM reads −0.54 to −0.69
+  in all eight combinations. The paper's own convention (W20, each galaxy tilted by its optical axis ratio) reads −0.170 / −0.209;
+  there two of ΛCDM's eight combinations no longer fail and the law still does. The frozen word is NO VERDICT: the alt footing reads
+  REPLICATES, ROBUST and the canonical footing misses that line by 0.024 dex in the paper's convention. The paper's 48 faint galaxies
+  that are not ultra-diffuse read −0.563 / −0.600 in the record's recipe, about as low as the ultra-diffuse ones, so within that
+  sample the recipe does not single out the class. The miss is to be quoted with its recipe, or as the range −0.17 to −0.63; no gate
+  word moves ([`ZUD1`](closure_2026_12_18/ZUD1_zhou_udg_independent_sample/RESULT.md)). The test that would decide
   is designed in "A Decisive HI Test for Gas-Rich Ultra-Diffuse Galaxies" (DOI [10.5281/zenodo.25026671](https://doi.org/10.5281/zenodo.25026671)).
 - **G11a, lensing beyond 0.5 Mpc: the miss depends on how the lenses are chosen.** The row fails on its registered sample ("Form B Does
   Not Fit Galaxy-Galaxy Lensing Beyond 0.5 Mpc or the Outer Cluster Shear", DOI [10.5281/zenodo.24810483](https://doi.org/10.5281/zenodo.24810483)).

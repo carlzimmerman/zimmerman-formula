@@ -159,6 +159,19 @@ Way's rotation curve, scored by the sealed rules of item 5. Euclid calibrated sh
 are dated 29 November and say so). For those, this repository's history does not show that a criteria file preceded its run;
 each lane's sha256 file and, where a deposit exists, the Zenodo time stamp are the record of the order.
 
+**11. Gas-rich ultra-diffuse galaxies, gate G10c (entered 18 December 2026).** The README's gate card of 18 December reads this
+row FAILS, NO-DATA, a miss shared with ΛCDM; the numbers for the record's 105 galaxies are in that block. An independent sample
+repeats the miss, at a size that depends on the recipe. On the 112 HI-detected ultra-diffuse galaxies of Zhou et al. 2026
+(ApJ 1009, 5, DOI [10.3847/1538-4357/ae99dc](https://doi.org/10.3847/1538-4357/ae99dc); 67 from FAST, 45 from ALFALFA, none among
+the 105) the record's recipe (W50, one tilt for all) reads −0.627 / −0.666 dex against the law, the same size as the 105 through
+the same code (−0.698 / −0.735), and ΛCDM reads −0.54 to −0.69 in all eight combinations. The paper's own convention (W20, each
+galaxy tilted by its optical axis ratio) reads −0.170 / −0.209; there two of ΛCDM's eight combinations no longer fail and the law
+still does. The frozen word is NO VERDICT: the alt footing reads REPLICATES, ROBUST and the canonical footing misses that line by
+0.024 dex in the paper's convention. The paper's 48 faint galaxies that are not ultra-diffuse read −0.563 / −0.600 in the
+record's recipe, about as low as the ultra-diffuse ones, so within that sample the recipe does not single out the class. The miss
+is to be quoted with its recipe, or as the range −0.17 to −0.63. No gate word moves
+([`ZUD1`](closure_2026_12_18/ZUD1_zhou_udg_independent_sample/RESULT.md)).
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
