@@ -1,0 +1,30 @@
+PASS  A1_baseline_set_153  n_base=153  n_rows=153  only_rows=0  only_base=0
+PASS  A2_yN_reproduced_from_rotmod  max_rel=4.440892098500626e-16  with_canonical_a0=2.65e-06
+PASS  A3_R_reproduced_from_rotmod  max_rel=2.220446049250313e-16  median_rel=0.0
+   provenance: the rows carry yN = gbar/9.3603e-11 (not the full-precision canonical a0); using the canonical a0 shifts every yN by 2.65e-06 (constant)
+PASS  A4_nu_cancels_exactly  max_rel=9.992007221626409e-16  note=R = (gobs/gbar)/nu(y) by construction, so R*nu(y)=gobs/gbar
+PASS  A5_a0eff_selfconsistent  max_rel=9.992007221626409e-16
+PASS  A6_a0eff_positive_all153  n_pos=153  min_a=0.06896358085270696  min_x=1.4802792064963601  argmin_x=NGC4051
+   lowest x: [('NGC4051', 1.4802792064963601, -0.4957705282692612), ('NGC3877', 1.5096136998122456, -0.3526248265116139), ('UGC11557', 1.6837720360960733, -0.795682633331571), ('NGC5005', 1.7298134770615103, 0.18949674023144258), ('NGC4085', 1.7943775291157544, -0.08593039088295758), ('NGC3953', 1.8246072778056215, -0.07486544376510541), ('NGC2955', 1.8618882238051087, -0.36251195978856454), ('NGC0891', 1.9645379619609558, -0.07344748320242184)]
+PASS  B1_slope_0.1312  slope=0.131246
+PASS  B2_se_0.03452  se=0.034521
+PASS  B3_r_0.296  r=0.2956  r2=0.08736
+PASS  B4_spearman_0.294_p2.2e-4  rho=0.294096  p=2.244e-04
+PASS  B5_kendall_0.203  tau=0.202564  p=2.043e-04
+PASS  B6_theilsen_0.1277  slope=0.127668  ci=[0.0606,0.1947]
+   OLS slope 0.131246 +- 0.034521 (HC3 0.034960), r 0.2956, p 2.079e-04
+PASS  B7_bootstrap_CI  ci=[0.0598,0.1961]
+PASS  B8_loo_range  lo=0.11968  hi=0.13983
+PASS  C1_alt_over_can_constant  mean=0.8274664073550212  sd=2.6610862560590114e-16  expected=0.8274664073550212  rel_dev=0.0
+PASS  C2_a0eff_footing_invariant  max_rel=7.771561172376096e-16
+PASS  C3_alt_slope_identical  slope_alt=0.131246210  slope_can=0.131246210
+PASS  C4_yN_alt_is_exact_rescale  max_rel=2.220446049250313e-16
+   footing: yN_alt/yN_can - 1 = -0.172534 (sd 7.0e-17); R_alt/R_can in [0.9135,0.9517]; a0_eff ratio = 0.827466407 (sd 2.7e-16)
+PASS  D1_cooks_D_max  D_max=0.0888  gal=UGC07577  slope_drop_top5=0.1145+-0.0310
+PASS  D2_leverage_none_degenerate  h_max=0.027  n_h_gt_0p1=0
+   Cook's D top: [('UGC07577', 0.0888), ('CamB', 0.0608), ('NGC6789', 0.0573), ('UGC09992', 0.0415), ('UGC02916', 0.0414), ('ESO444-G084', 0.0399), ('UGC11914', 0.0382), ('UGC07125', 0.0307)]
+PASS  E1_channel_sum_equals_slope  log_y=0.2799  log_x=-0.0605  log_xm1=-0.0882
+PASS  F1_distance_controlled_slope  r_logD_SBeff=+0.336  slope=0.1456+-0.0366  slope_logD=-0.0749+-0.0645
+PASS  G1_gas_only_estimator  n=153  slope=0.5375+-0.0427
+
+RT1 COMPLETE: 23/23 checks PASS.

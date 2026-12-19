@@ -37,3 +37,18 @@ trend, analysed without it) and a CORRECTION (real data re-analysed with the tre
 R1's full-sample slope is not robust to a plausible M/L trend (+0.131 -> +0.035 ± 0.035 at g = 0.10). A residual
 **gas-dominated slope of about +0.17 to +0.27 at z ≈ 2** survives M/L and gas-mass systematics. It is modest evidence,
 confined to faint gas-rich galaxies, where kinematic systematics are largest. Not yet evidence for a varying a0.
+
+## Addendum (2026-12-19): morphological-type control
+
+R5 found SBeff degenerate with type T (r = −0.85 on the full sample). Script `r1_gas_type_control.py`, output
+`r1_gas_type_control.out`: OLS of log a0_eff on log SBeff, without and with T as a covariate.
+
+| sample | g = 0.10, SB only | g = 0.10, SB + T | corr(SB, T) |
+|---|---|---|---|
+| all (153) | +0.035 ± 0.035 | +0.015 ± 0.068 | −0.85 |
+| fg > 0.5 (70) | +0.167 ± 0.079 | +0.114 ± 0.104 | −0.64 |
+| fg > 0.7 (38) | +0.270 ± 0.128 | +0.277 ± 0.135 | −0.28 |
+
+In the most gas-dominated galaxies SB and T are nearly independent, and the slope survives the type control
+unchanged (z ≈ 2.1, n = 38). The residual is still about 2σ, and kinematic systematics in faint dwarfs remain
+untested. The full-sample slope is consistent with zero once both M/L and type are allowed for.

@@ -1,0 +1,1116 @@
+R ESEARCH L ETTER — G AIA DR4 W IDE -B INARY DYNAMICS
+
+D ECEMBER 6, 2026
+
+Newtonian Gravity Confirmed at Low Accelerations with Gaia DR4
+66-Month Wide Binaries
+Philip P. Devine1
+1 Independent Researcher
+
+|
+
+ORCID: 0009-0000-3526-7213 | Open Data Archive: doi:10.5281/zenodo.24903799
+
+ABSTRACT Wide binary stars with separations s ≳ 3,000 AU probe accelerations below Milgrom’s scale a0 = 1.2 × 10−10 m s−2
+where MOND with the Galactic external field effect (gext ≈ 1.8 a0 ) predicts asymptotic orbital velocity boosts of +19.2% (Simple-ν
+QUMOND), +16.9% (MLS/RAR QUMOND), or +16.0% (AQUAL). Gaia DR3 analyses disagreed sharply because unresolved
+hierarchical triples could only be inferred statistically from 34-month summaries. We present a full-sky wide-binary gravity
+test using Gaia DR4 (66-month astrometry, non-single-star orbits, multi-epoch radial velocities, and direct transit-level epoch
+astrometry). From 2,165,442 stars (d < 222 pc), we assemble 57,874 wide binaries (d < 200 pc, 200 ≤ s ≤ 30,000 AU, ṽ < 5,
+shifted-sky chance contamination 0.362%). Cross-matching all 111,651 component stars across 19 DR4 multiplicity tables
+catches 12,816 hidden inner companions and 6,261 resolved third-star triples, supplemented by direct 66-month along-scan 5p/7p
+fits for 2,227 stars across 350 EpochAstrometryGoldenSample shards. Using a Jacobian-weighted GPU 2D Bayesian likelihood
+(4 × 106 orbits per eccentricity index; 2 × 106 per bin), the apparent DR3-like excess in Tier 0 (RUWE < 1.4, N = 33,548:
+ftriple = 18.2 ± 0.7%, αgrav = +0.367 ± 0.055) collapses once DR4 multiplicity catalogs are applied in Tier 1 (N = 17,229:
+ftriple = 5.0 ± 0.4%, αgrav = +0.076 ± 0.055, ∆ ln LN−M = +111.26, Bayes-factor ZN−M = +14.72σ over Simple-ν QUMOND,
++13.59σ over MLS/RAR, +12.84σ over AQUAL, and +29.96σ over unscreened MOND). Tier 3 fiducial (N = 4,881) yields
+αgrav = +0.128 ± 0.100 (ZN−M = +7.60σ ), and Tier 4 Platinum (N = 755) yields αgrav = +0.037 ± 0.289 (0.13σ Wald / 0.38σ
+profile from Newton; ZN−M = +2.93σ ). Newtonian gravity is favored in 20/21 systematic stress tests, and we document four
+critical Gaia DR4 calibration effects.
+Keywords: gravitation — binaries: visual — binaries: general — astrometry — stars: kinematics and dynamics — catalogs (Gaia DR4)
+
+1. Introduction
+
+tordis et al. (2025), and Cookson et al. (2026) strongly favored
+Newtonian gravity (up to 16σ –19σ in Banik et al. 2024 and
+1,500× in Cookson et al. 2026), attributing the apparent excess
+to unresolved hierarchical triples whose inner photocenter recoil
+and unseen mass inflate apparent relative velocities at wide separations (see El-Badry 2024 for a review). Independent 2026 tests
+using forward-modeled 3D orbits and high-precision differential
+RVs (Saad and Ting, 2026a,b), orbital-parameter reconstructions
+of 64 well-characterized pairs (Pasquini et al., 2026), estimator
+forensics demonstrating eccentricity–triple coupling in median
+statistics (Boufourou, 2026), and triple-detectability forecasts
+(Shepherd et al., 2026) likewise supported Newtonian gravity
+and predicted ∼ 18% hidden-triple contamination in DR3-era selections. Because Gaia DR3 had a 34-month baseline, no public
+epoch astrometry, incomplete non-single-star (NSS) coverage,
+and limited multi-epoch radial-velocity (RV) diagnostics, the
+hidden-triple fraction ( ftriple ) had to be inferred statistically from
+the same velocity distribution used to test gravity.
+
+Testing whether Newtonian gravitation breaks down at accelerations below Milgrom’s scale a0 ≈ 1.2 × 10−10 m s−2 (Milgrom, 1983) provides a direct, dark-matter-free discriminant
+between particle dark matter and Modified Newtonian Dynamics (MOND; Bekenstein and Milgrom 1984; Famaey and McGaugh 2012). Local Solar-neighborhood wide binary stars with
+projected separations s ≈ 3,000–30,000 AU enclose negligible
+dark-matter mass (∼ 10−7 M⊙ within 104 AU) while spanning
+internal Newtonian accelerations aN ≡ GMtot /s2 from aN ≫
+10 a0 (a built-in Newtonian control regime at s < 1,000 AU)
+down to aN ≈ 0.1 a0 . In non-linear Lagrangian realizations of
+MOND such as AQUAL (Bekenstein and Milgrom, 1984; Banik
+and Zhao, 2018; Chae and Milgrom, 2022) and Quasi-Linear
+MOND (QUMOND; Milgrom 2010; Pflamm-Altenburg 2025),
+the Galactic external field at the Solar circle (gext ≈ 1.79 a0 )
+screens part of the low-acceleration boost via the External Field
+Effect (EFE), leaving a falsifiable asymptotic sky-projected velocity boost of +19.2% for Simple-ν QUMOND (γ∞ = 1.1921),
++16.9% for the Radial Acceleration Relation (MLS/RAR) interpolating function (McGaugh et al., 2016) in QUMOND (γ∞ =
+1.1693), and ≈ +16.0% for AQUAL (γ∞ ≈ 1.160), whereas
+unscreened MOND diverges as (a0 /aN )1/4 .
+
+The public release of Gaia DR4 on 2026 December 2 (Gaia
+Collaboration et al., 2026b) transforms this statistical degeneracy into a direct observational measurement. Doubling the
+astrometric baseline to 66 months (Hernández et al., 2026) improves proper-motion precision by ∼ 2.7× and expands sensitivity to 1–15 yr inner binaries across 19 dedicated NSS,
+alternative-validation (AltNSS), resolved-pair, spectroscopicorbit, and eclipsing-binary catalogs (Arenou et al., 2026;
+Dsilva et al., 2026). Crucially, Gaia DR4 publishes multiepoch RVS constancy metrics (AllSourceRvs; Lobel et al.
+2026) and direct 66-month along-scan (AL) transit centroids
+(EpochAstrometryGoldenSample; Hernández et al. 2026), enabling
+physical removal of unresolved triples prior to measuring the
+gravity law.
+
+Analyses of Gaia EDR3 and DR3 (El-Badry et al., 2021;
+Gaia Collaboration et al., 2023) reached sharply conflicting
+conclusions. Chae (2023, 2024a,b, 2025), Hernandez et al.
+(2024), Hernández and Kroupa (2025), and subsequent 3D and
+quality-control follow-ups (Chae et al., 2026a; Chae and Yoon,
+2026; Chae et al., 2026b) reported a 5σ –10σ velocity excess at
+s ≳ 3,000 AU consistent with AQUAL/QUMOND+EFE. Conversely, forward-modeled 2D likelihood and high-purity analyses by Pittordis and Sutherland (2023), Banik et al. (2024), Pit1
+
+In this Letter, we execute a full-sky, 5-tier hidden-triple purge
+and Jacobian-weighted GPU forward-modeled 2D Bayesian
+gravity inference across 57,874 Gaia DR4 wide binaries within
+200 pc. Section 2 presents catalog assembly, the empirical
+chance-alignment control, the 5-tier DR4 purge, and four DR4
+calibration findings. Section 3 describes the GPU orbital forward model and Bayesian likelihood. Section 4 presents the
+tier-by-tier collapse of the anomaly, comparisons against Simpleν QUMOND, MLS/RAR QUMOND, AQUAL, and unscreened
+MOND, and our 21-test systematic stress-test matrix. Section 5
+summarizes conclusions and caveats.
+
+shifted-sky control and scale by each subset’s empirical quality/footprint survival ratio (yielding fch ≤ 0.58% in Tier 3 and
+≤ 0.69% in Tier 4 across all bins, even conservatively retaining
+open-cluster/moving-group pairs in the shifted-sky RV control).
+2.2. The 5-Tier DR4 Hidden-Triple Purge
+Using HEALPix-indexed HTTP Range reads against the
+public Gaia DR4 Parquet archive, we cross-matched all
+111,651 wide-binary stars across 19 DR4 multiplicity tables plus GbmsMultiples, AllSourceFlags, AllSourceRvs, and
+EpochAstrometryGoldenSample:
+• DR4 NSS & Spectroscopy (Arenou et al., 2026;
+Lobel et al., 2026): NssTwoBodyOrbit (9,570) + Supp
+(346), NssAccelerationAstro (2,633) + Supp (47),
+NssNonLinearSpectro (137), NssMultipleOrbits (1,175)
++ Supp (79), NssVimFl (0), RvsTwoBodyOrbit (2,498), and
+VariEclipsingBinary (269).
+• DR4 AltNSS & PV Multiples (Arenou et al., 2026;
+Gaia Collaboration et al., 2026c): NssOrbitalAlternative
+ValidationCriteria K1A0 (7,827), K1A23 (1,115), and
+K2A0 (87); RvConstrainedMultipleSystems (4); RvCombined
+OrbitalSolutions (17); BhTwoBodyOrbit (0); GaiaExoplanet
+Candidates (364 audited); and GbmsMultiples with
+multiplicity ≥ 3 (14,967 stars).
+• Partner-Aware Resolved Pairs (Dsilva et al., 2026):
+NssResolvedPair (19,044) + Supp (99) identify 15,155 wide
+binaries flagging each other alongside 6,261 genuine resolved third-star hierarchical triples (source id secondary
+̸= wide partner).
+
+2. Data and the 5-Tier Gaia DR4 Hidden-Triple
+Purge
+2.1. Full-Sky d < 200 pc Catalog and Chance-Alignment
+Control
+We queried the complete Gaia DR4 gaiadr4.gaia source catalog
+(Gaia Collaboration et al., 2026b; Hernández et al., 2026) across
+144/144 contiguous source id slices spanning the full sky via
+ADQL TAP, selecting all stars with ϖ > 4.5 mas (d < 222 pc),
+ϖ/σϖ > 15, G < 18.5, and valid GBP − GRP photometry and
+proper motions (2,165,442 parent stars). From an ultra-clean
+nearby subset (d < 120 pc, ϖ/σϖ > 50, RUWE < 1.12, reliable
+astrometry), we fit the empirical DR4 single-star Main-Sequence
+(MS) median ridge MG,MS (GBP − GRP ) in 0.05 mag color bins
+via iterative clipping against the −0.75 mag photometric binary
+locus, defining the overluminosity offset ∆MG ≡ MG,MS − MG
+(positive for overluminous binaries).
+We isolate 1,444,223 clean F5–M5 MS dwarfs satisfying
+ϖ > 4.8 mas, ϖ/σϖ > 20, G < 17.5, 0.45 ≤ GBP − GRP ≤
+3.80, 2.2 < MG < 14.5, and −1.2 < ∆MG < 1.5. Candidate wide binaries are identified via a distance-shelled
+3D unit-sphere
+cKDTree to s = 30,000 AU, requiring |ϖ1 −
+q
+
+In total, the union of unresolved-inner NSS, AltNSS, RVS-orbit,
+and eclipsing-binary tables directly catches 12,816 unique stars
+with hidden inner companions alongside 6,261 pairs with a resolved third star. We organize our analysis into five nested
+cleanliness tiers (plus two parallel no-RV tiers, 3a and 4a):
+
+allowance), inverse-variance pair distance dpair = 1000/ϖpair <
+200 pc, and 200 ≤ s ≤ 30,000 AU. Relative proper motions
+(∆µα∗ , ∆µδ ) are evaluated in the midpoint spherical tangent
+plane including basis rotation ψ = ∆α sin δ̄ and systemic-RV
+perspective correction (El-Badry, 2019), propagating the full
+DR4 proper-motion covariance (pmra pmdec corr) and pair parallax error into σv2D .
+This search yields 57,874 unique candidate wide binaries (ṽ < 5.0, 111,651 unique component stars), of which
+52,365 lie in the bound core (ṽ < 2.0): 26,843 in the highacceleration control (200–1,000 AU) and 11,183 in the wide
+regime (3,000–30,000 AU). To measure chance alignments empirically, we pair the original star catalog against a copy shifted
+by +1.0◦ in declination (reversing sign near +90◦ ) with the identical algorithm and divide matched counts by two for orderedpair symmetry. Across the full sky, this shifted-sky control
+yields 161.5 effective chance pairs at ṽ < 5, 41.5 at ṽ < 2, and
+40.5 in the wide bound regime (s ≥ 3,000 AU, ṽ < 2), establishing a raw wide-regime chance contamination of 0.362%. To
+avoid inflating chance-alignment priors in spatial, brightness,
+or HEALPix-footprint subsets, we apply matching distance, |b|,
+G1 , θ , ϖ/σϖ , RUWE, and RV availability masks directly to the
+
+1. Tier 0 (DR3-like Baseline, N = 33,548 at ṽ < 3): dpair <
+200 pc, ϖ/σϖ > 20, RUWE < 1.4 on both stars, excluding
+wide multiplets (is multiplet) and resolved comoving third
+stars within 3θ (n comoving 3rd == 0).
+2. Tier 1 (DR4 NSS + AltNSS + Strict Astrometry,
+N = 17,229): Sequentially removes 3,177 pairs hit in
+unresolved-inner NSS/AltNSS/RVS/EB or resolved thirdstar tables, 2,521 additional pairs in GbmsMultiples (mult ≥
+3; 2,964 from Tier 0 alone; (non single star & 7) == 0
+flags 2,292 Tier 0 pairs already subsumed by the direct catalog union), 3,189 via RUWE < 1.15, 2,645 via ipd gof
+harmonic amplitude < 0.50, 2,590 via ipd frac multi peak
+== 0, 848 via astrometric excess noise < 0.15 mas,
+and 1,349 via astrometric gof al < 3.0 (~unreliable
+astrometry and ~blended flag 32 and 5 Tier 0 pairs already
+removed above).
+3. Tier 2 (+ DR4 Multi-Epoch RVS & 3D Consistency, N = 8,436): Adds DR4 RVs on both stars
+with rv nb transits ≥ 3, separation-aware 3D consistency |∆RV| < max(3.0 km s−1 , 2vcirc + 3σ∆RV ),
+rv renormalised gof
+< 3.0,
+~rv assumed sb2,
+and
+fraction double lined < 0.10.
+
+ϖ2 | ≤ 3
+
+2 + σ 2 + ϖ̄(0.30 ϖ̄/1000) (0.3 pc line-of-sight
+σϖ,1
+ϖ,2
+
+2
+
+4. Tier 3 (DR4 Fiducial: + CMD Single-Star & Isolation,
+N = 4,881; parallel Tier 3a no-RV N = 8,523): Adds
+single-star locus −0.50 < ∆MG < +0.25 mag, BP/RP flux
+excess < 1.30 + 0.06(GBP − GRP )2 , and zero extraneous
+d < 200 pc stars within max(5′′ , 0.5θ ) (n near gaia 200pc
+== 0).
+5. Tier 4 (DR4 Platinum: Direct 66-Month EpochAstrometry Veto, N = 755; parallel Tier 4a no-RV
+N = 862): Streams 350 sky-complete EpochAstrometry
+GoldenSample shards (46 HEALPix regions, 15.4% of sky)
+without separation bias, fitting 2,227 unique stars directly
+from 66-month AL centroids with weighted 5-parameter
+and 7-parameter acceleration models (0.05 mas transit
+floor). Requiring Ntr ≥ 15 (Tier 4 all-star median 68,
+2 < 2.0 (all-star median
+primary median 69), reduced χ5p
+0.36, primary median 0.31), 7-parameter F-test p7p > 0.01,
+and RMS5p < max(0.50 mas, 2.2 σ̃AL ) vetoes an additional
+5.6% of audited Tier 3 pairs (755/800 pass at ṽ < 3) and
+5.5% of Tier 3a pairs (862/912 pass) as sub-RUWE astrometric wobbles.
+
+61.1%). Because rejection accelerates sharply toward the faint
+end where photon noise dominates over intrinsic stellar jitter,
+this behavior indicates faint-end formal RVS single-transit error
+underestimation and transit-level calibration systematics rather
+than bright-star convective granulation. Gaia DPAC specifically
+supplies rv renormalised gof (Lobel et al., 2026) (Tier 3 all-star
+median 0.147, primary median 0.132, 90th percentile 1.61, vs.
+NSS binary 90th percentile +90.2) to remove this magnitude
+trend. Pairing rv renormalised gof < 3.0 with separation-aware
+|∆RV| < max(3.0 km s−1 , 2vcirc + 3σ∆RV ) preserves tight highvelocity orbits at 200–550 AU while maintaining 3D chancealignment rejection.
+(4) Local-Bubble GSP-Phot AG Overestimation Bias.
+Within the Local Bubble (d < 200 pc), Gaia Apsis GSP-Phot
+(Creevey et al., 2026) systematically overestimates AG for cool
+K/M dwarfs by up to +0.43 mag—independently corroborating
+the official DR4 validation finding of overestimated extinctions
+(Fabricius et al., 2026)—artificially brightening MG and inflating
+inferred masses by ∼ 5% (shifting the global velocity zero-point
+smass downward from 1.030 in ST01 to 1.005 in ST07b). Adopting a zero-GSP-Phot-bias MG → M relation avoids differential
+mass inflation between bright F/G/K and faint M-dwarf pairs,
+while our likelihood simultaneously fits smass as a free nuisance
+parameter.
+
+2.3. Four Critical Gaia DR4 Calibration Findings
+Forensic validation uncovered four Gaia DR4-specific calibration effects that strongly bias wide-binary tests if legacy DR3
+cuts are applied unmodified:
+
+3. GPU Forward Model and 2D Bayesian Likelihood
+
+(1) non single star Bit 3 (= 8) Encodes NssResolvedPair. In
+DR4, AllSourceFlags.non single star sets bit 3 (value 8) whenever a star appears in NssResolvedPair (Dsilva et al., 2026),
+frequently flagging the two components of a tight wide binary (s ≈ 200–850 AU, θ ∼ 1′′ –8′′ ) against each other. Across
+Tier 1, 43.7% of Newtonian control pairs (200–850 AU) carry
+bit 3, versus 0.04% at s ≥ 3,000 AU. A naive non single star
+== 0 cut amputates nearly half the control regime while
+sparing wide pairs. Masking unresolved inner-binary bits
+only, (non single star & 7) == 0, combined with partner-aware
+NssResolvedPair matching (source id secondary ̸= wide partner),
+removes all 6,261 resolved third-star triples while retaining
+15,155 self-paired binaries. Likewise, sea env flag from the
+Source Environment Analysis pipeline (Harrison et al., 2026)
+flags the wide partner at θ ≲ 10′′ and must be replaced by partneraware isolation.
+
+3.1. Velocity Ratio, Stellar Masses, and Empirical Eccentricities
+For each wide binary we compute the dimensionless skyprojected velocity ratio
+ṽ ≡
+
+4.74047 (∆µ/ϖpair )
+v2D
+p
+,
+=
+vcirc
+GMtot /s
+
+(1)
+
+where s = θarcsec (1000/ϖpair ) in AU and G =
+−1
+.
+Fiducial component masses
+887.128 AU (km s−1 )2 M⊙
+M1 , M2 are interpolated from the empirical Pecaut and Mamajek (2013) / Mamajek (2022) and Mann et al. (2019)
+solar-metallicity MG → M sequence (0.085–1.65 M⊙ , consistent
+with the newly calibrated DR4 dynamical mass–luminosity
+relation of Gaia Collaboration et al. 2026a; Tier 3 median
+Mtot = 1.264 M⊙ , median d = 130.7 pc, median σṽ = 0.0061
+overall and 0.0127 at s ≥ 3,000 AU). Because this singlemetallicity relation does not account for star-by-star [Fe/H]
+scatter (which introduces ∼ 5–10% M-dwarf mass dispersion;
+Mann et al. 2019), we verify invariance under GBP − GRP color
+masses (ST07), GSP-Phot-dereddened masses (ST07b), and a free
+global mass zero-point parameter smass .
+Because orbital eccentricity shapes P(ṽ), we measure the
+power-law distribution p(e) = (1 + α) eα directly from the DR4
+sky-projected v–r angle γvr ∈ [0◦ , 90◦ ] (Hwang et al., 2022).
+Sampling wide binaries at fixed projected separation s from an
+intrinsic semi-major axis distribution dN/da ∝ a−β introduces
+β −1
+a projection Jacobian weight w = so per orbit, where so ≡ s/a
+(Hwang et al., 2022; Banik et al., 2024). We adopt β = 1.65
+(w = s0.65
+o ; our own DR4 catalog exhibits βobs = 1.49–1.50
+
+(2) An 8–10× Rescale of DR4 ipd gof harmonic amplitude.
+Whereas DR3 single stars had ipd gof harmonic amplitude ∼
+0.01–0.05, DR4 rescales this metric upward by ∼ 8–10×: Tier 0
+stars exhibit all-star median 0.103 and 90th percentile 0.510 (primary median 0.103, 90th percentile 0.490), falling to all-star
+median 0.079 and 90th percentile 0.232 inside Tier 1 (primary
+0.082 / 0.249). Legacy < 0.05 thresholds discard > 80% of
+clean DR4 single stars; DR4 requires recalibrated cuts (< 0.50
+paired with ipd frac multi peak == 0).
+(3) rv renormalised gof vs. Faint-End Bias in Raw
+Imposing raw rv chisq pvalue > 0.01 alone
+on already NSS+CMD-cleaned Tier 3 pairs (ST06d, N = 2,100)
+rejects 57.0% of pairs—rising steeply from 32.1% at G1 < 11 to
+87.6% at G1 > 13—and shifts median primary magnitude from
+G1 = 12.05 to 10.86 (10.74 in the compound cut ST06c, which
+also adds |∆RV| < 3 km s−1 and rv uwe robust < 2, rejecting
+rv chisq pvalue.
+
+3
+
+truncation even for low-N Tier 4 subsets; 0 = Newton,
+1 = Simple-ν QUMOND+EFE), so bin b has effective boost
+h
+i
+γeff,b (αgrav , smass ) = smass 1 + αgrav γQUMOND,b − 1 , (3)
+
+across 500–15,000 AU, closely bracketing the canonical field
+slope). On an NVIDIA Tesla T4 GPU, we synthesize 4 × 106
+Jacobian-weighted 3D Keplerian orbits per grid point across
+an unclipped grid α ∈ [0.20, 2.40] (∆α = 0.05, 8 Newton–
+Raphson Kepler iterations, isotropic 3D viewing) to build exact
+γvr templates and fit α(s) = α0 + α1 log10 (s/1000 AU) globally per tier over α0 ∈ [0.30, 2.20] and α1 ∈ [−0.80, +0.80]
+(recovering e.g. α(s) = 1.40 − 0.03 log10 (s/kAU) in Tier 0,
+1.61 − 0.20 log10 (s/kAU) in Tier 1, 1.70 − 0.41 log10 (s/kAU)
+in Tier 3, and 1.31 − 0.09 log10 (s/kAU) in Tier 4). Fixed thermal (α = 1.0, ST11) and superthermal (α = 1.3, ST11b) priors are
+also verified.
+
+√
+with smass = κM ∼ N (1.0, 0.052 ) anchored by the highacceleration control bins (200–850 AU). Combining pure binaries, residual triples ( ftriple ∈ [0, 0.65]), and subset-matched
+shifted-sky chance alignments (Pchance (ṽ) ∝ ṽ with fraction fch,b ),
+the 2D multinomial log-likelihood is
+10 60
+
+ln L (θ ) = ∑ ∑ nbk ln Pmix,b (ṽk ) −
+
+3.2. MOND+EFE Curves and 2D Hierarchical Likelihood
+
+b=1 k=1
+
+For QUMONDqwith the simple interpolating function
+νsimple (y) = 12 + 14 + y−1 at Solar-circle external Newtonian
+field ye = 1.15 (gext = ν(ye )ye a0 = 1.792 a0 ; Chae 2023; Banik
+et al. 2024), the 3D spherical-angle-averaged effective velocity
+boost at a ≡ aN /a0 is computed by 64-point Gauss–Legendre
+quadrature:
+2
+γQUMOND
+(a) =
+
+1
+2a
+
+(4)
+
+where θ = (αgrav , ftriple , smass ) and Pmix,b = (1 − fch,b )[(1 −
+ftriple )Pbin,b + ftriple Ptrip,b ] + fch,b Pchance .
+Because Newton
+(αgrav = 0) and each fixed MOND model (αgrav = 1, MLS/RAR,
+AQUAL, or unscreened MOND) share identical nuisance degrees of freedom ( ftriple , smass ), their profile log-likelihood difference ∆ ln LN−M ≡ ln LNewton −ln LMOND gives ∆BICN−M =
+−2∆ ln LN−M . Following Banik et al. (2024), we convert nonnested Bayes-factor odds into an exact two-sided Gaussianequivalent significance
+
+
+√
+1
+ZN−M = sgn(∆ ln LN−M ) 2 erfc−1
+, (5)
+1 + e|∆ ln LN−M |
+
+Z 1h
+−1
+
+(smass − 1)2
+,
+2(0.05)2
+
+i
+ν(gtot )(a + ye µ) − ν(ye )ye µ dµ, (2)
+
+p
+
+where gtot = a2 + y2e + 2aye µ, approaching γ∞ = 1.1921 for
+a ≪ 1. We also explicitly evaluate: (i) QUMOND
+with the
+√
+MLS/RAR interpolating function νMLS (y) = (1 − e− y )−1 (McGaugh et al., 2016) at the same total external field gext = 1.792 a0
+(ye = 1.190, γ∞ = 1.1693), (ii) a 3D-averaged AQUAL+EFE profile scaled to its numerical asymptotic boost γ∞ = 1.160 (Banik
+and Zhao, 2018; Chae
+p and Milgrom, 2022), and (iii) unscreened
+MOND γunscr (a) = νsimple (a). We note that Equation (2) employs the standard spherical-averaged QUMOND approximation
+rather than full 3D non-axisymmetric two-body QUMOND integration in a quadrupole Galactic field, though both agree on the
+∼ 16–19% asymptotic velocity excess tested here (Banik et al.,
+2024; Pflamm-Altenburg, 2025).
+We partition each tier into 10 log-spaced separation bins
+spanning s ∈ [200, 30,000] AU (log10 (aN /a0 ) from +2.75 to
+−0.83) and 60 bins in ṽ ∈ [0, 3.0] (∆ṽ = 0.05). Within each
+bin b, we generate Jacobian-weighted GPU template banks
+(2 × 106 orbits per bin across an unclamped velocity-boost grid
+γ ∈ [0.60, 2.15], ∆γ = 0.005, ensuring neither negative αgrav
+nor Bin 10 unscreened MOND γ ≈ 1.77 is ever clipped) for
+pure binaries Pbin,b (ṽ | γ) and unresolved hierarchical triples
+Ptrip,b (ṽ | γ), convolved with the empirical bin distributions of
+additive 2D proper-motion error σpm,ṽ and multiplicative parallax scale error (ṽ ∝ d 1.25 ). Following Banik et al. (2024),
+Ptrip,b models√unseen inner-companion mass (qin ∈ [0.1, 0.9],
+mass boost 1 + 0.5qin ) and 2D photocenter recoil across
+log-uniform ain ∈ [0.1 AU, min(35 AU, 0.08sb )] with lever arm
+3.5
+|qin /(1 + qin ) − q3.5
+in /(1 + qin )| damped over the TDR4 = 5.5 yr
+baseline by |sinc(πTDR4 /Pin )|. This parametric triple template
+captures the bulk photocenter recoil and mass inflation cleanly,
+though it approximates the full transit-level astrometric detection
+selection of DR4.
+We parameterize gravity continuously via αgrav ∈
+[−1.50, +1.50] (∆αgrav = 0.01, eliminating boundary
+
+and report both cubic-spline profile-likelihood tensions (σprof )
+and marginalized Wald tensions (|ᾱgrav |/σα ) alongside per-bin
+2D MLE boosts γMLE,b .
+
+4. Results
+4.1. Tier-by-Tier Collapse of the DR3-Like Anomaly
+Table 1 and Figure 1 present our central result. Under DR3-like
+astrometric cuts alone (Tier 0, RUWE < 1.4, N = 33,548), our
+forward model recovers an apparent low-acceleration excess
+αgrav = +0.367 ± 0.055 (7.10σ profile / 6.66σ Wald tension
+with Newton, though QUMOND+EFE is still disfavored by
+ZQUM = +8.52σ ), accompanied by a heavy hidden-triple fraction ftriple = 18.2 ± 0.7% and a wide super-Newtonian tail f (ṽ >
+1.5) = 6.69% within ṽ < 3 (9.09% within ṽ < 5). In Panel A
+of Figure 1, the Tier 0 gray squares climb steadily below a0 ,
+reaching γMLE = 1.097 ± 0.015 at 14–30 kAU—quantitatively
+reproducing the DR3-era anomaly.
+The instant Gaia DR4’s native multiplicity catalogs and recalibrated astrometric vetoes are applied in Tier 1 (N = 17,229),
+the apparent anomaly collapses:
+• Residual hidden-triple contamination drops by 3.6×, from
+ftriple = 18.2% to 5.0±0.4%, while the wide tail f (ṽ > 1.5)
+drops by 3.4×, from 6.69% to 1.98% (9.09% → 2.81% at
+ṽ < 5).
+• Inferred gravity shifts from αgrav = +0.367 ± 0.055
+straight into agreement with Newtonian dynamics: αgrav =
++0.076 ± 0.055 (1.33σ profile / 1.37σ Wald from Newton).
+• Newtonian gravity is favored over Simpleν
+QUMOND+EFE by ∆ ln LN−M = +111.26
+4
+
+Table 1: Evolution of inferred gravity (αgrav ), residual hidden-triple fraction ( ftriple ), wide high-velocity tail f (ṽ > 1.5) within the ṽ < 3 fit domain
+at s ≥ 3,000 AU, and Newtonian vs. MOND model comparisons across the 5-tier Gaia DR4 purge (plus parallel no-RV tiers 3a and 4a). Positive
+∆ ln LN−M and positive Bayes-factor Gaussian significance Z (Equation 5) favor Newtonian gravity over Simple-ν QUMOND (ZQUM ), MLS/RAR
+QUMOND (ZMLS ), AQUAL+EFE (ZAQ ), and unscreened MOND (ZUnscr ); σprof,N and σW,N report profile-likelihood and Wald tensions against
+Newton (αgrav = 0).
+Cleanliness Tier
+
+Ntot
+Nwide
+(ṽ < 3) (≥ 3 kAU)
+
+Tier 0: DR3-like RUWE < 1.4
+33,548
+Tier 1: DR4 NSS + AltNSS + 3rd-Star
+17,229
+Tier 2: + DR4 RVS Constancy + 3D ∆RV
+8,436
+Tier 3a: Tier 1 + CMD + Iso (no RV)
+8,523
+Tier 3: DR4 Fiducial (RVS+CMD+Iso)
+4,881
+Tier 4a: DR4 Platinum 66-mo EA (no RV)
+862
+Tier 4: DR4 Platinum (66-mo EA+RVS)
+755
+
+7,427
+4,700
+2,541
+2,293
+1,397
+218
+192
+
+αgrav
+(0=N, 1=M)
+
+ftriple
+(%)
+
++0.367 ± 0.055 18.2 ± 0.7
++0.076 ± 0.055 5.0 ± 0.4
++0.098 ± 0.075 5.2 ± 0.7
++0.178 ± 0.078 4.0 ± 0.6
++0.128 ± 0.100 4.4 ± 0.8
++0.209 ± 0.245 4.2 ± 2.1
++0.037 ± 0.289 5.5 ± 2.6
+
+(∆BICN−M = −222.53, Bayes-factor ZQUM = +14.72σ ),
+over MLS/RAR QUMOND by ∆ ln L = +95.24
+(+13.59σ ), over AQUAL+EFE by ∆ ln L = +85.28
+(+12.84σ ),
+and over unscreened MOND by
+∆ ln L = +452.36 (+29.96σ ).
+
+Tail f (> 1.5) ∆ ln LN−M
+(ṽ < 3, %)
+(N − M)
+6.69
+1.98
+1.93
+1.53
+1.57
+1.83
+2.08
+
+ZQUM
+(σ )
+
+ZMLS
+(σ )
+
+ZAQ
+(σ )
+
+ZUnscr σprof,N / σW,N
+(σ )
+(σ )
+
++38.71 +8.52 +6.39 +5.10 +28.16
++111.26 +14.72 +13.59 +12.84 +29.96
++57.43 +10.47 +9.52 +8.95 +21.52
++41.77 +8.87 +8.12 +7.55 +19.95
++31.12 +7.60 +6.81 +6.37 +15.38
++4.44 +2.52 +2.07 +1.87 +5.07
++5.67 +2.93 +2.49 +2.32 +4.94
+
+7.10 / 6.66
+1.33 / 1.37
+1.37 / 1.31
+2.29 / 2.27
+1.31 / 1.28
+1.06 / 0.85
+0.38 / 0.13
+
+4.2. 21-Test Systematic Stress-Test Matrix
+Table 2 details all 21 systematic stress tests. Standard Newtonian gravity is favored over QUMOND+EFE in 20/21 tests (by
+ZN−M = +1.34σ to +8.87σ ):
+• Distance, Precision, and Blending: Splitting at 100 pc
+(ST02, ST03: 100–200 pc yields αgrav = +0.039 ± 0.109,
+0.46σ from Newton, ZN−M = +7.44σ ), enforcing genuinely restrictive ϖ/σϖ > 150 (ST04: αgrav = +0.096 ±
+0.099, +7.95σ ; ST12: N = 7,280, +8.87σ ) or σṽ <
+0.05 (ST05: +7.71σ ), restricting to unblended θ > 6′′
+(ST06b: +6.37σ ), or enforcing fixed |∆RV| < 3 km s−1
+(ST06: +6.75σ ) all consistently prefer Newton.
+• Mass Relation, Perspective, Eccentricity, and Core
+Truncation: Adopting GBP − GRP color masses (ST07:
+αgrav = +0.095 ± 0.100, +7.93σ ), GSP-Phot-dereddened
+masses (ST07b: +7.35σ ), disabling perspective corrections (ST08: +7.39σ ), excising the entire ṽ ≥ 1.5 tail
+(ST09: αgrav = +0.119 ± 0.096, +7.83σ ), or fixing thermal
+α = 1.0 (ST11: +7.32σ ) or superthermal α = 1.3 (ST11b:
++6.98σ ) leaves the Newtonian preference unaltered.
+• Galactic Latitude and Brightness Splits: At high Galactic
+latitude |b| > 30◦ (ST10), we find αgrav = +0.011 ± 0.140
+(0.03σ profile / 0.08σ Wald from Newton; +6.25σ over
+QUMOND+EFE). Splitting Tier 3a at G1 = 13.5 confirms
+bright F/G/K dwarfs (ST14, N = 4,894, highest DR4 NSS
+completeness) at αgrav = +0.052 ± 0.104 (0.25σ profile
+from Newton, +8.20σ over QUMOND+EFE, ftriple =
+5.7 ± 0.9%). Faint M dwarfs (ST13, G1 ≥ 13.5, N =
+3,629) yield a modest residual αgrav = +0.296 ± 0.124
+with smaller fitted ftriple = 2.4 ± 0.7% while still favoring Newton by +4.21σ (5.20σ profile rejection of
+QUMOND+EFE); this contrast is physically consistent
+with lower-mass inner M/brown-dwarf companions producing subtler photocenter kicks below DR4’s faint-end NSS
+threshold that partially trade off with αgrav at reduced ftriple .
+• Decomposition of Raw rv chisq pvalue Cuts (ST06d vs.
+ST06c): Isolating rv chisq pvalue > 0.01 alone on Tier 3
+(ST06d, N = 2,100) still prefers Newton (∆ ln LN−M =
++1.52, ZN−M = +1.34σ , αgrav = +0.443 ± 0.165, 3.27σ
+below QUMOND+EFE), while shifting median ṽ downward in the close control bin (0.5201 → 0.5094 at
+200–850 AU) and leaving wide pairs unchanged (0.5320 →
+0.5341). Only the compound cut ST06c (p > 0.01 +
+|∆RV| < 3 + uwe < 2, N = 1,901) further clips close high-
+
+Adding multi-epoch DR4 RVS constancy and 3D |∆RV|
+matching (Tier 2, N = 8,436: αgrav = +0.098 ± 0.075, ZQUM =
++10.47σ ) and photometric single-star CMD/isolation cuts
+(Tier 3 fiducial, N = 4,881) further reduces the wide tail
+to 1.57% (1.93% at ṽ < 5) and yields αgrav = +0.128 ±
+0.100 (1.31σ profile / 1.28σ Wald from Newton), favoring
+Newton by ∆ ln LN−M = +31.12 (ZQUM = +7.60σ ), +6.81σ
+over MLS/RAR QUMOND, +6.37σ over AQUAL+EFE, and
++15.38σ over unscreened MOND. The mild statistical drift from
+Tier 1 (+0.076 ± 0.055) to Tier 3a (+0.178 ± 0.078) and Tier 3
+(+0.128 ± 0.100) lies well within 1σ sampling variance and
+brightness-completeness shifts (Section 4.2). In Panel B of Figure 1, the Tier 3 Low-Acceleration Bin (4–25 kAU, N = 1,032,
+median aN = 1.15 a0 , αecc = 1.05) closely tracks the Newto√
+nian GPU forward model (γ = 1.000) through the ṽ = 2 escape cutoff, leaving no room for the +18.6% QUMOND+EFE
+shift. Across Tier 3’s four widest bins, γMLE remains flat around
+unity: 1.000 ± 0.017 at 3.2–5 kAU (4.05 a0 ), 1.015 ± 0.022 at
+5–8 kAU (1.49 a0 ), 1.034 ± 0.024 at 8–14 kAU (0.60 a0 ), and
+1.029 ± 0.032 at 14–30 kAU (0.17 a0 ), everywhere 4.5–7.5σ below Simple-ν QUMOND and 4–6.5σ below MLS/RAR and
+AQUAL. With the β = 1.65 projection Jacobian included, the
+fitted global velocity zero-point stays tightly anchored near unity
+(smass,MLE = 1.030–1.045, corresponding to a ∼ 6–9% massscale offset well inside the 10% MG → M metallicity prior).
+Finally, applying direct 66-month AL transit-centroid auditing
+in Tier 4 Platinum (N = 755, 192 pairs at s ≥ 3,000 AU; parallel
+Tier 4a no-RV N = 862, 218 wide pairs) removes the final 5.6%
+of sub-RUWE astrometric wobbles, yielding
+αgrav = +0.037 ± 0.289 (0.13σ Wald, 0.38σ profile), (6)
+consistent with Newtonian gravity and favoring Newton over
+Simple-ν QUMOND+EFE by ∆ ln LN−M = +5.67 (ZQUM =
++2.93σ ; 3.39σ profile / 3.34σ Wald rejection of αgrav = 1),
+over MLS/RAR by +2.49σ , over AQUAL by +2.32σ , and
+over unscreened MOND by +4.94σ . Tier 4a similarly gives
+αgrav = +0.209 ± 0.245 (0.85σ Wald / 1.06σ profile from Newton; ZQUM = +2.52σ , ZUnscr = +5.07σ ).
+
+5
+
+Figure 1: Full-sky Gaia DR4 66-monthpwide-binary test of low-acceleration gravity (d < 200 pc, 200 ≤ s ≤ 30,000 AU). Panel A: Uniform
+2D-MLE effective gravity boost γMLE = gobs /gN across all 10 separation/acceleration bins for Tiers 0, 2, 3, and 4 compared against Newtonian
+gravity (γ = 1.000, dashed green), Simple-ν QUMOND+EFE (gext = 1.79 a0 , γ∞ = 1.192, solid crimson), MLS/RAR QUMOND+EFE (γ∞ = 1.169,
+dash-dotted magenta), and unscreened MOND (dotted amber). Panel B: Empirical P(ṽ) distributions in Tier 3 comparing the Newtonian control
+(200–850 AU, N = 1,428, teal histogram) with the Low-Acceleration Bin (4–25 kAU, N = 1,032, median aN = 1.15 a0 , amber points) and
+Jacobian-weighted GPU forward-model
+predictions for Newton (γ = 1.000), QUMOND+EFE (γ = 1.186), and unresolved triples, with the
+√
+Newtonian escape velocity ṽ = 2 marked. Panel C: Collapse of the DR3-like anomaly across the 5-tier purge: fitted ftriple drops from 18.2% to
+4.0%–5.5% and wide tail f (ṽ > 1.5) (ṽ < 3) from 6.69% to 1.53%–2.08%, bringing αgrav into statistical consistency with Newton (αgrav = 0)
+with Bayes-factor ZN−M preferences labeled above each tier. Panel D1: Unclipped 2D profile-likelihood contours (1σ , 2σ , 3σ ) in (αgrav , ftriple )
+for Tier 3 RVS (filled blue contours, amber star) and Tier 4 Platinum 66-month EA (purple solid/dashed/dotted contours, diamond), enclosing
+Newton and excluding QUMOND+EFE. Panel D2: Forest plot of 18 representative systematic stress tests from Table 2, demonstrating invariance
+across distance, parallax SNR, RV cuts, angular separation, mass relations, perspective correction, truncation, Galactic latitude, eccentricity priors,
+brightness, and direct epoch astrometry.
+
++7.1σ departure from Newton (αgrav = +0.367 ± 0.055).
+Physically purging 12,816 hidden inner companions and
+6,261 resolved third-star triples in DR4 Tier 1 immediately collapses ftriple to 5.0% and αgrav to +0.076 ± 0.055
+(ZQUM = +14.72σ preference for Newton).
+2. High-completeness subsets and 66-month epoch astrometry are statistically consistent with Newton: Wherever DR4’s binary sensitivity is deepest—bright G1 < 13.5
+pairs (αgrav = +0.052 ± 0.104, ZQUM = +8.20σ ), highlatitude |b| > 30◦ pairs (αgrav = +0.011 ± 0.140, +6.25σ ),
+outer 100–200 pc pairs (αgrav = +0.039 ± 0.109, +7.44σ ),
+and Tier 4 Platinum pairs audited transit-by-transit in
+66-month EpochAstrometryGoldenSample (αgrav = +0.037 ±
+0.289, 0.13σ Wald / 0.38σ profile from Newton)—the inferred low-acceleration offset is statistically consistent with
+zero.
+
+velocity orbits (med ṽ = 0.5029 at 200–850 AU vs. 0.5333
+at ≥ 3 kAU), producing the sole marginal ∆ ln LN−M =
+−1.43 (ZN−M = −1.30σ , αgrav = +0.526 ± 0.176) that
+nonetheless rejects QUMOND+EFE at 2.61σ .
+
+5. Discussion and Conclusions
+Our Gaia DR4 analysis resolves the Gaia DR3 wide-binary gravity debate through direct physical identification of unresolved
+triples rather than statistical inference alone. Tracking the same
+d < 200 pc population across five nested DR4 vetoes (Table 1,
+Figure 1C) establishes three main conclusions:
+1. Unresolved triples explain the DR3-like anomaly: Under DR3-like RUWE < 1.4 cuts alone (Tier 0), unresolved
+multiples inflate ftriple to 18.2%, drive 6.69% of wide pairs
+(ṽ < 3; 9.09% at ṽ < 5) above ṽ = 1.5, and create a spurious
+6
+
+Table 2: Complete 21-test systematic stress-test matrix (ST01–ST16, separating compound ST06c from pure rv chisq pvalue > 0.01 in ST06d,
+and enforcing restrictive ϖ/σϖ > 150 in ST04/ST12). Newtonian gravity is preferred over Simple-ν QUMOND+EFE (ZN−M > 0) in 20/21
+tests; the sole marginal outlier (ST06c, marked † ) combines the faint-end biased rv chisq pvalue > 0.01 cut with fixed |∆RV| < 3 km s−1 and
+rv uwe robust < 2, yet still excludes QUMOND+EFE (αgrav = 1) at 2.61σ profile tension.
+ID
+
+Systematic Variation
+
+ST01
+ST02
+ST03
+ST04
+ST05
+ST06
+ST06b
+ST06c†
+ST06d
+ST07
+ST07b
+ST08
+ST09
+ST10
+ST11
+ST11b
+ST12
+ST13
+ST14
+ST15
+ST16
+
+Tier 3 RVS Fiducial (DR4-optimal)
+Nearby volume (d < 100 pc)
+Outer volume (100 ≤ d < 200 pc)
+Gold parallax precision (ϖ/σϖ > 150)
+Ultra-precise velocities (σṽ < 0.05)
+Fixed strict 3D velocity cut (|∆RV| < 3 km s−1 )
+Unblended angular separation (θ > 6′′ )
+Compound RV cut (p > 0.01 + |∆RV| < 3 + uwe < 2)
+Pure rv chisq pvalue > 0.01 only (on Tier 3)
+GBP − GRP color mass–luminosity relation
+GSP-Phot AG -dereddened masses (Local-Bubble bias)
+Perspective correction disabled (ṽraw )
+Bound core only (ṽ < 1.5, tail excluded)
+High Galactic latitude (|b| > 30◦ )
+Fixed thermal eccentricity (α = 1.0)
+Fixed superthermal eccentricity (α = 1.3)
+Tier 3a no-RV + Gold parallax (ϖ/σϖ > 150)
+Faint M dwarfs (G1 ≥ 13.5, Tier 3a no-RV)
+Bright F/G/K dwarfs (G1 < 13.5, Tier 3a no-RV)
+Tier 4 Platinum 66-mo Epoch Astrometry + RVS
+Tier 4a Platinum 66-mo Epoch Astrometry (no RV)
+
+Ntot
+
+Nwide
+
+αgrav ± 1σ
+
+ftriple (%)
+
+∆ ln LN−M
+
+ZN−M
+
+σprof,N
+
+σprof,M
+
+4,881
+1,366
+3,515
+4,839
+4,835
+3,993
+3,800
+1,901
+2,100
+4,881
+4,882
+4,881
+4,849
+2,440
+4,881
+4,881
+7,280
+3,629
+4,894
+755
+862
+
+1,397
+265
+1,132
+1,378
+1,351
+1,144
+1,397
+486
+566
+1,397
+1,397
+1,397
+1,375
+690
+1,397
+1,397
+1,926
+803
+1,490
+192
+218
+
++0.128 ± 0.100
++0.377 ± 0.218
++0.039 ± 0.109
++0.096 ± 0.099
++0.110 ± 0.100
++0.121 ± 0.116
++0.180 ± 0.111
++0.526 ± 0.176
++0.443 ± 0.165
++0.095 ± 0.100
++0.131 ± 0.105
++0.148 ± 0.097
++0.119 ± 0.096
++0.011 ± 0.140
++0.166 ± 0.100
++0.177 ± 0.100
++0.141 ± 0.084
++0.296 ± 0.124
++0.052 ± 0.104
++0.037 ± 0.289
++0.209 ± 0.245
+
+4.4 ± 0.8
+2.3 ± 1.1
+5.0 ± 1.0
+4.3 ± 0.8
+4.1 ± 0.8
+4.9 ± 1.0
+4.7 ± 0.9
+5.2 ± 1.5
+5.6 ± 1.5
+4.3 ± 0.8
+4.5 ± 0.8
+4.3 ± 0.8
+2.1 ± 1.8
+4.9 ± 1.2
+4.9 ± 0.9
+4.6 ± 0.8
+4.1 ± 0.6
+2.4 ± 0.7
+5.7 ± 0.9
+5.5 ± 2.6
+4.2 ± 2.1
+
++31.12
++2.13
++29.93
++33.94
++31.98
++24.96
++22.38
+−1.43
++1.52
++33.79
++29.26
++29.59
++32.95
++21.59
++29.00
++26.52
++41.80
++10.58
++35.95
++5.67
++4.44
+
++7.60
++1.62
++7.44
++7.95
++7.71
++6.75
++6.37
+−1.30
++1.34
++7.93
++7.35
++7.39
++7.83
++6.25
++7.32
++6.98
++8.87
++4.21
++8.20
++2.93
++2.52
+
+1.31
+2.04
+0.46
+1.05
+1.13
+1.09
+1.59
+3.11
+2.76
+0.98
+1.22
+1.59
+1.44
+0.03
+1.62
+1.85
+1.61
+2.42
+0.25
+0.38
+1.06
+
+8.00
+2.90
+7.75
+8.31
+8.08
+7.15
+6.88
+2.61
+3.27
+8.28
+7.75
+7.86
+8.24
+6.57
+7.79
+7.51
+9.28
+5.20
+8.48
+3.39
+3.16
+
+3. Strong falsification of QUMOND+EFE, MLS/RAR,
+AQUAL, and unscreened MOND: Across Tiers 1–4,
+Simple-ν QUMOND+EFE (γ∞ = 1.192) is disfavored
+at 2.9σ –14.7σ , MLS/RAR QUMOND (γ∞ = 1.169) at
+2.5σ –13.6σ , 3D-averaged AQUAL+EFE (γ∞ = 1.160) at
+2.3σ –12.8σ , and unscreened MOND at 4.9σ –30.0σ , corroborating Pittordis and Sutherland (2023), Banik et al.
+(2024), Pittordis et al. (2025), Cookson et al. (2026), Saad
+and Ting (2026a,b), Boufourou (2026), and Pasquini et al.
+(2026). Any viable low-acceleration modification of gravity must therefore screen velocity boosts below ∼ 2–3% at
+aN ∼ 0.1–1 a0 or abandon universal acceleration-dependent
+modifications below a0 .
+
+DR4 Zenodo pre-registered analyses—notably Vats (2026), who
+obtains αc = 0.157 ± 0.122 (7.4σ MOND exclusion across
+N = 13,575 pairs), and Rodarte (2026), who favors Newton
+at 11.6–16σ (N = 9,612)—while our analysis uniquely adds direct 66-month transit-level EpochAstrometryGoldenSample 5p/7p
+F-test vetting in Tier 4.
+Remaining limitations—our solar-metallicity MG → M approximation, simplified parametric triple recoil model, sphericalaveraged EFE curve, and 15.4% sky coverage in the initial 350shard Tier 4 audit—are directly addressable in future work. Auditing the full-sky EpochAstrometryGoldenSample archive alongside DR4’s dynamical mass–luminosity calibration (Gaia Collaboration et al., 2026a), metallicity-dependent mass relations, and
+adaptive-optics imaging of faint M-dwarf pairs will push Tier 4
+Platinum samples past N > 4,000 and tighten |αgrav | constraints
+below 0.05.
+
+Comparison with Official DR4 Validation and Concurrent
+Early-DR4 Studies. Three immediate cross-confirmations anchor our results within the Day-4 Gaia DR4 literature. First,
+our tier-by-tier collapse of hidden triples quantitatively confirms
+the pre-DR4 detectability forecast of Shepherd et al. (2026):
+their simulated ∼ 18% undetected-triple contamination in DR3era wide binaries and irreducible ∼ 6% post-cleansing floor
+match our empirical measurements ( ftriple = 18.2 ± 0.7% in
+Tier 0 collapsing to 4.0%–5.5% across Tiers 1–4). Second,
+our Local-Bubble +0.43 mag GSP-Phot AG bias independently
+corroborates the official DR4 catalog validation warning of overestimated extinctions (Fabricius et al., 2026; Creevey et al.,
+2026). Moreover, ESA’s DR4 Known Issues report notes
+that AllSourceFlags.non single star omits bright-star nss * supp,
+EclipsingSpectroSB1/SB2, and OrbitalAlternativeMultiple solutions; our Tier 1 pipeline is directly immune to this omission
+because it unions all 19 individual NSS, Supp, AltNSS, and
+RVS-orbit tables plus GbmsMultiples (Arenou et al., 2026; Dsilva
+et al., 2026; Gaia Collaboration et al., 2026c). We also note
+that ∼ 3.5 × 106 DR4 JerkColour and AstroSpectroSB2 binaries
+carry NULL parallaxes in gaia source (Hernández et al., 2026;
+Arenou et al., 2026) and are thus pre-excluded by our parallax
+selection. Third, our Tier 3 fiducial (αgrav = +0.128 ± 0.100,
+ZQUM = +7.60σ ) independently agrees with concurrent post-
+
+Data Availability. All machine-readable products generated
+in this work—including the 17,241-pair clean DR4 Tier 1–
+4 wide-binary catalog (wave7A dr4 wide binaries catalog.csv,
+ṽ < 3.5, with Tier 1–4 membership, astrometric, RVS, NSS,
+and 66-month epoch-astrometry flags), the complete Tier 0–
+4 10-bin acceleration profiles and 21-test stress-test table
+(wave7A dr4 accel bins and stress tests.csv), the master JSON
+archive (wave7A dr4 wide binary mond summary.json), and Figure 1—are archived openly under a CC-BY-4.0 license on
+Zenodo (doi:10.5281/zenodo.24903799). This work made
+use of data from the European Space Agency (ESA) mission
+Gaia (https://www.cosmos.esa.int/gaia), processed by
+the Gaia Data Processing and Analysis Consortium (DPAC).
+
+References
+F. Arenou, P. Panuzzo, N. Leclerc, J.-L. Halbwachs, S. Faes, W. Roux, et al.
+Gaia DR4: Astrometric binary processing. Astronomy & Astrophysics, 2026.
+arXiv:2612.04623.
+Indranil Banik and Hongsheng Zhao. Testing gravity with wide binary stars
+like α Centauri. Monthly Notices of the Royal Astronomical Society, 480(2):
+2660–2688, 2018. doi: 10.1093/mnras/sty2007.
+Indranil Banik, Charalambos Pittordis, Will Sutherland, Benoit Famaey, Rodrigo
+
+7
+
+Ibata, Steffen Mieske, and Hongsheng Zhao. Strong constraints on the
+gravitational law from Gaia DR3 wide binaries. Monthly Notices of the
+Royal Astronomical Society, 527(3):4573–4615, 2024. doi: 10.1093/mnras/
+stad3393.
+Jacob Bekenstein and Mordehai Milgrom. Does the missing mass problem
+signal the breakdown of Newtonian gravity? Astrophysical Journal, 286:
+7–14, 1984. doi: 10.1086/162570.
+Hicham Boufourou. Estimator forensics for the wide-binary gravity test:
+the eccentricity-triple coupling manufactures a pseudo-signal, and a preregistered protocol for Gaia DR4. arXiv e-prints, 2026. arXiv:2608.24556.
+Kyu-Hyun Chae. Breakdown of the Newton–Einstein standard gravity at low
+acceleration in internal dynamics of wide binary stars. Astrophysical Journal,
+952(2):128, 2023. doi: 10.3847/1538-4357/ace101.
+Kyu-Hyun Chae. Robust evidence for the breakdown of standard gravity at
+low acceleration from statistically pure binaries free of hidden companions.
+Astrophysical Journal, 960(2):114, 2024a. doi: 10.3847/1538-4357/ad0ed5.
+Kyu-Hyun Chae. Measurements of the low-acceleration gravitational anomaly
+from the normalized velocity profile of Gaia wide binary stars and statistical
+testing of Newtonian and Milgromian theories. Astrophysical Journal, 972
+(2):186, 2024b. doi: 10.3847/1538-4357/ad61e9.
+Kyu-Hyun Chae. Low-acceleration gravitational anomaly from Bayesian 3D
+modeling of wide binary orbits: Methodology and results with Gaia data
+release 3. Astrophysical Journal, 985(2):210, 2025. doi: 10.3847/1538-4357/
+adce09.
+Kyu-Hyun Chae and Mordehai Milgrom. Numerical solutions of the external
+field effect on the radial acceleration in disk galaxies. Astrophysical Journal,
+928(1):24, 2022. doi: 10.3847/1538-4357/ac5405.
+Kyu-Hyun Chae and Youngsub Yoon. Revisiting data quality control and
+multiple-star modeling in wide binary gravity tests: Confirmation of MONDtype gravitational anomaly at low acceleration. arXiv e-prints, 2026.
+arXiv:2607.14450.
+Kyu-Hyun Chae, Byeong-Cheol Lee, Xavier Hernandez, Valeri G. Orlov,
+Dongwook Lim, David A. Turnshek, and Young-Wook Lee. Detection
+of gravitational anomaly at low acceleration from a highest-quality sample of 36 wide binaries with accurate 3D velocities. arXiv e-prints, 2026a.
+arXiv:2601.21728.
+Kyu-Hyun Chae, Hyoseok Park, and Youngsub Yoon. On the proper 3D
+modeling of orbits in wide binary gravity tests. arXiv e-prints, 2026b.
+arXiv:2610.40388.
+Stephen A. Cookson, Indranil Banik, Kareem El-Badry, Will Sutherland, Zephyr
+Penoyre, Charalambos Pittordis, and Cathie J. Clarke. A quality framework
+for testing gravity with wide binaries: No evidence for MOND. Monthly
+Notices of the Royal Astronomical Society, 547(2):stag342, 2026. doi: 10.
+1093/mnras/stag342.
+O. L. Creevey, R. Andrae, N. Baudeau, I. Bellas-Velidis, L. Delchambre, R. Drimmel, et al. Gaia data release 4: The astrophysical parameters. Astronomy &
+Astrophysics, 2026. doi: 10.1051/0004-6361/202663161. arXiv:2612.04802.
+K. Dsilva, A. Jorissen, G. Sadowski, C. Siopis, J. Sahlmann, J. Portell i Mora,
+et al. Gaia DR4: Astrometric processing of resolved pairs. Astronomy &
+Astrophysics, 2026. arXiv:2612.05719.
+Kareem El-Badry. The geometric challenge of testing gravity with wide binaries.
+Monthly Notices of the Royal Astronomical Society, 482(4):5018–5022, 2019.
+doi: 10.1093/mnras/sty3109.
+Kareem El-Badry. Gaia’s binary star renaissance. New Astronomy Reviews, 98:
+101694, 2024. doi: 10.1016/j.newar.2024.101694.
+Kareem El-Badry, Hans-Walter Rix, and Tyler M. Heintz. A million binaries
+from Gaia eDR3: sample selection and validation of Gaia parallax uncertainties. Monthly Notices of the Royal Astronomical Society, 506(2):2269–2295,
+2021. doi: 10.1093/mnras/stab323.
+C. Fabricius, C. Babusiaux, X. Luri, M. Manteiga, T. Muraveva, C. Reylé, et al.
+Gaia data release 4: Catalogue validation. Astronomy & Astrophysics, 2026.
+arXiv:2612.02792.
+Benoit Famaey and Stacy S. McGaugh. Modified Newtonian dynamics (MOND):
+Observational phenomenology and relativistic extensions. Living Reviews in
+Relativity, 15:10, 2012. doi: 10.12942/lrr-2012-10.
+Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, et al. Gaia data
+release 3: Summary of the content and survey properties. Astronomy &
+Astrophysics, 674:A1, 2023. doi: 10.1051/0004-6361/202243940.
+Gaia Collaboration, C. Babusiaux, A. Jorissen, K. Dsilva, P. Gavras, et al. Gaia
+data release 4: Mass-luminosity relation. Astronomy & Astrophysics, 2026a.
+doi: 10.1051/0004-6361/202663542. arXiv:2612.03650.
+Gaia Collaboration, A. G. A. Brown, A. Vallenari, J. Sahlmann, J. H. J. de Bruijne, T. Prusti, et al. Gaia data release 4: Content and properties. Astronomy
+& Astrophysics, 2026b. arXiv:2612.06191; accepted for publication in A&A
+(Gaia DR4 Special Issue).
+Gaia Collaboration, L. M. Sarro, R. L. Smart, et al. Gaia data release 4: The
+bottom of the main sequence. Astronomy & Astrophysics, 2026c. doi:
+10.1051/0004-6361/202663115. arXiv:2612.03434.
+
+D. L. Harrison, P. W. Burgess, P. J. Osborne, D. Teyssier, A. Mora, M. Riello,
+et al. Gaia data release 4: Source environment analysis. Astronomy &
+Astrophysics, 2026. arXiv:2612.03779.
+J. Hernández, L. Lindegren, S. Klioner, U. Bastian, A. Bombrun, C. Crowley,
+et al. Gaia data release 4: The astrometric solution. Astronomy & Astrophysics,
+2026. doi: 10.1051/0004-6361/202662345. arXiv:2612.03167.
+Xavier Hernández and Pavel Kroupa. A recent confirmation of the wide binary
+gravitational anomaly. Monthly Notices of the Royal Astronomical Society,
+537(3):2925–2930, 2025. doi: 10.1093/mnras/staf210.
+Xavier Hernandez, V. Verteletskyi, L. Nasser, and A. Aguayo-Ortiz. Statistical
+analysis of the gravitational anomaly in Gaia wide binaries. Monthly Notices
+of the Royal Astronomical Society, 528(3):4720–4732, 2024. doi: 10.1093/
+mnras/stad3446.
+Hsiang-Chih Hwang, Yuan-Sen Ting, and Nadia L. Zakamska. The eccentricity
+distribution of wide binaries and their individual measurements. Monthly
+Notices of the Royal Astronomical Society, 512(3):3383–3399, 2022. doi:
+10.1093/mnras/stac675.
+A. Lobel, K. Benson, L. Guy, G. M. Seabroke, M. Smith, P. Sartoretti, et al.
+Gaia data release 4: Statistical parameters for radial velocity, line broadening,
+and RVS magnitude time series. Astronomy & Astrophysics, 2026. doi:
+10.1051/0004-6361/202662630. arXiv:2612.02866.
+Eric E. Mamajek. A modern mean dwarf stellar color and effective temperature sequence (version 2022.04.16). https://www.pas.rochester.edu/
+~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt, 2022.
+Andrew W. Mann, Trent Dupuy, Adam L. Kraus, Eric Gaidos, Megan Ansdell, Michael Ireland, Aaron C. Rizzuto, Chao-Ling Hung, Jason Dittmann,
+Samuel Factor, Gregory Feiden, Raquel A. Martinez, Dary Ruı́z-Rodrı́guez,
+and Pa Chia Thao. How to constrain your M dwarf. II. the mass–luminosity–
+metallicity relation from 0.075 to 0.70 solar masses. Astrophysical Journal,
+871(1):63, 2019. doi: 10.3847/1538-4357/aaf3bc.
+Stacy S. McGaugh, Federico Lelli, and James M. Schombert. Radial acceleration
+relation in rotationally supported galaxies. Physical Review Letters, 117(20):
+201101, 2016. doi: 10.1103/PhysRevLett.117.201101.
+Mordehai Milgrom. A modification of the Newtonian dynamics as a possible
+alternative to the hidden mass hypothesis. Astrophysical Journal, 270:365–
+370, 1983. doi: 10.1086/161130.
+Mordehai Milgrom. Quasi-linear formulation of MOND. Monthly Notices
+of the Royal Astronomical Society, 403(2):886–895, 2010. doi: 10.1111/j.
+1365-2966.2009.16184.x.
+L. Pasquini, R. Saglia, F. Patat, L. Berni, D. Bossini, L. Magrini, H.-G. Ludwig,
+M. T. Murphy, J. R. de Medeiros, B. L. Canto Martins, and J. Chanamé.
+Orbital parameters for 64 wide binary systems: no evidence for gravitational
+anomaly at low acceleration. arXiv e-prints, 2026. arXiv:2610.28220.
+Mark J. Pecaut and Eric E. Mamajek. Intrinsic colors, temperatures, and bolometric corrections of pre-main-sequence stars. Astrophysical Journal Supplement
+Series, 208(1):9, 2013. doi: 10.1088/0067-0049/208/1/9.
+Jan Pflamm-Altenburg. Numerical solutions of the complete two-body system
+in QUMOND. Astronomy & Astrophysics, 703:A68, 2025. doi: 10.1051/
+0004-6361/202555656.
+Charalambos Pittordis and Will Sutherland. Wide binaries from GAIA EDR3:
+preference for GR over MOND? The Open Journal of Astrophysics, 6:4,
+2023. doi: 10.21105/astro.2205.02846.
+Charalambos Pittordis, Will Sutherland, and Paul Shepherd. Wide binaries from
+Gaia DR3: testing GR vs MOND with realistic triple modelling. The Open
+Journal of Astrophysics, 8, 2025. doi: 10.33232/001c.142887.
+John Rodarte. Gaia DR4 wide star pairs: the sealed test, the full run,
+and entangled stars (update record, 5 December 2026). Zenodo, 2026.
+doi:10.5281/zenodo.24867253.
+Serat M. Saad and Yuan-Sen Ting. No gravitational anomaly in wide binaries
+from forward modeling of 3D orbits. The Open Journal of Astrophysics, 9,
+2026a. doi: 10.33232/001c.170182.
+Serat M. Saad and Yuan-Sen Ting. High-precision differential radial velocities
+of C3PO wide binaries: A test of modified Newtonian dynamics (MOND).
+The Open Journal of Astrophysics, 9, 2026b. doi: 10.33232/001c.172194.
+Paul Shepherd, Will Sutherland, and Charalambos Pittordis. Wide binary gravity
+test: Detectability and impact of triple system contamination. arXiv e-prints,
+2026. arXiv:2612.01848.
+Jagrit Vats. wideprior plan v6: result on Gaia DR4 (registered decision: NEWTON FAVOURED). Zenodo, 2026. doi:10.5281/zenodo.24885330 (v2, 2026
+December 6); v1 doi:10.5281/zenodo.24854324.
+
+8
+
+
