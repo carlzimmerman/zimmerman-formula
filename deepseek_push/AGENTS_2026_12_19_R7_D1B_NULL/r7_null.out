@@ -1,0 +1,47 @@
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/numpy/core/_methods.py:206: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/site-packages/numpy/core/_methods.py:198: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+REAL         {"unweighted_mean": -0.1011, "pooled_fe": -0.0082, "median": -0.0611, "n_weighted": -0.0525, "ivw_mean": 0.0383, "random_effects_mean": -0.0527, "Q": 3424.4849, "sd_slopes": 0.3675, "neg_frac": 0.5828, "median_se_per_gal": 0.0667, "n_gal": 151, "n_pts": 2700}
+a0line_noise         unw -0.0143 (sd 0.0150; 5-95 -0.0398..+0.0092) | med -0.0174 | FE -0.0086 | nw -0.0048 | IVW -0.0225 | RE -0.0166+-0.0054 | Q 383 | SD 0.182 | neg 58.7% | se 0.064 | n 152/2794
+a0line_noiseless     unw -0.0213 (sd nan; 5-95 -0.0213..-0.0213) | med -0.0266 | FE -0.0341 | nw -0.0267 | IVW -0.0306 | RE -0.0231+-0.0011 | Q 13006 | SD 0.023 | neg 85.5% | se 0.002 | n 152/2897
+simplemu_noise       unw -0.1215 (sd 0.0078; 5-95 -0.1347..-0.1091) | med -0.1749 | FE -0.1937 | nw -0.1413 | IVW -0.1968 | RE -0.1631+-0.0075 | Q 1879 | SD 0.217 | neg 82.9% | se 0.043 | n 152/2847
+simplemu_noiseless   unw -0.1225 (sd nan; 5-95 -0.1225..-0.1225) | med -0.1775 | FE -0.2041 | nw -0.1499 | IVW -0.1974 | RE -0.1648+-0.0052 | Q 6559 | SD 0.197 | neg 84.9% | se 0.017 | n 152/2897
+
+NULL PREDICTS GALAXY {
+ "a0line_noise": {
+  "n": 151,
+  "corr": -0.01888833673786004,
+  "ols": [
+   -0.134630014623566,
+   -0.10303637969976874
+  ],
+  "mean_obs": -0.10113292591263118,
+  "mean_null": -0.014138405855928604
+ },
+ "simplemu_noise": {
+  "n": 151,
+  "corr": 0.011995919592087859,
+  "ols": [
+   0.02253359250382991,
+   -0.09838184335256069
+  ],
+  "mean_obs": -0.10113292591263118,
+  "mean_null": -0.12208805851099648
+ }
+}
+
+SB PERMUTATION
+  shuffle     -0.0007 (sd 0.0147)  FE -0.0004  med -0.0008
+  reverse     +0.0816 (sd 0.0000)  FE +0.0264  med +0.0077
+  transplant  +0.0683 (sd 0.0166)  FE +0.0144  med +0.0445
+  null a0line + shuffled SB: -0.0005 FE -0.0008
+
+CUT ABLATION real / a0line / simplemu
+  baseline     -0.1011 | -0.0163 | -0.1215   (FE -0.0082 | -0.0085 | -0.1934)   n=151/152
+  nmin3        -0.1096 | -0.0153 | -0.1218   (FE -0.0085 | -0.0085 | -0.1934)   n=153/153
+  nmin5        -0.0901 | -0.0169 | -0.1223   (FE -0.0076 | -0.0085 | -0.1935)   n=147/148
+  nmin6        -0.0853 | -0.0161 | -0.1209   (FE -0.0072 | -0.0084 | -0.1936)   n=142/144
+  sbsig0       -0.1011 | -0.0163 | -0.1215   (FE -0.0082 | -0.0085 | -0.1934)   n=151/152
+  sb_floor     -0.0878 | -0.0186 | -0.1393   (FE -0.0068 | -0.0138 | -0.2085)   n=152/153
+  no_pos_cut   -0.1095 | -0.0322 | -0.1242   (FE -0.0230 | -0.0117 | -0.1944)   n=152/152

@@ -1,0 +1,269 @@
+D3/theta -- computed numbers  (d3_theta.py)
+python 3.13.9
+============================================================================================
+S0 -- anchor: the record's own 153-row numbers, recomputed from the pinned data
+============================================================================================
+  canonical: n=153  median a0_eff/a0 = 0.9607  scatter = 0.3393 dex  sd(lSBeff) = 0.7642  range(lSBeff) = 2.704 dex
+  [canonical la~lSBeff] n=153  r2=0.0874  resid_sd=0.3242 dex
+      const                  -0.2915 +- 0.0763   (z -3.82)
+      lSBeff                 +0.1312 +- 0.0345   (z +3.80)
+  [canonical la~T] n=153  r2=0.0723  resid_sd=0.3269 dex
+      const                  +0.1871 +- 0.0657   (z +2.85)
+      T                      -0.0318 +- 0.0093   (z -3.43)
+  [canonical la~fg] n=153  r2=0.0359  resid_sd=0.3332 dex
+      const                  +0.0897 +- 0.0533   (z +1.68)
+      fg                     -0.2385 +- 0.1005   (z -2.37)
+  [canonical la~lMb] n=153  r2=0.0190  resid_sd=0.3361 dex
+      const                  -0.5030 +- 0.2845   (z -1.77)
+      lMb                    +0.0492 +- 0.0288   (z +1.71)
+  [canonical la~lSBeff+T] n=153  r2=0.0884  resid_sd=0.3240 dex
+      const                  -0.1949 +- 0.2434   (z -0.80)
+      lSBeff                 +0.1077 +- 0.0661   (z +1.63)
+      T                      -0.0074 +- 0.0176   (z -0.42)
+  [canonical la~lSBeff+lMb] n=153  r2=0.1149  resid_sd=0.3193 dex
+      const                  +0.4794 +- 0.3645   (z +1.32)
+      lSBeff                 +0.2302 +- 0.0571   (z +4.03)
+      lMb                    -0.0993 +- 0.0459   (z -2.16)
+      SBeff quartile geometric means: 0.644 / 1.030 / 1.061 / 1.203
+      fraction below a0: 81/153 = 52.9 %
+      d la / d lSBeff = +0.1312 -> d log10 a0 per SD of SBeff = +0.1003 dex  (theta = 2 ln10 la -> dtheta/dlSBeff = +0.6044 per dex)
+  alt: n=153  median a0_eff/a0 = 0.7950  scatter = 0.3393 dex  sd(lSBeff) = 0.7642  range(lSBeff) = 2.704 dex
+  [alt la~lSBeff] n=153  r2=0.0874  resid_sd=0.3242 dex
+      const                  -0.3738 +- 0.0763   (z -4.90)
+      lSBeff                 +0.1312 +- 0.0345   (z +3.80)
+  [alt la~T] n=153  r2=0.0723  resid_sd=0.3269 dex
+      const                  +0.1048 +- 0.0657   (z +1.59)
+      T                      -0.0318 +- 0.0093   (z -3.43)
+  [alt la~fg] n=153  r2=0.0359  resid_sd=0.3332 dex
+      const                  +0.0075 +- 0.0533   (z +0.14)
+      fg                     -0.2385 +- 0.1005   (z -2.37)
+  [alt la~lMb] n=153  r2=0.0190  resid_sd=0.3361 dex
+      const                  -0.5853 +- 0.2845   (z -2.06)
+      lMb                    +0.0492 +- 0.0288   (z +1.71)
+  [alt la~lSBeff+T] n=153  r2=0.0884  resid_sd=0.3240 dex
+      const                  -0.2772 +- 0.2434   (z -1.14)
+      lSBeff                 +0.1077 +- 0.0661   (z +1.63)
+      T                      -0.0074 +- 0.0176   (z -0.42)
+  [alt la~lSBeff+lMb] n=153  r2=0.1149  resid_sd=0.3193 dex
+      const                  +0.3972 +- 0.3645   (z +1.09)
+      lSBeff                 +0.2302 +- 0.0571   (z +4.03)
+      lMb                    -0.0993 +- 0.0459   (z -2.16)
+      SBeff quartile geometric means: 0.533 / 0.852 / 0.878 / 0.996
+      fraction below a0: 101/153 = 66.0 %
+      d la / d lSBeff = +0.1312 -> d log10 a0 per SD of SBeff = +0.1003 dex  (theta = 2 ln10 la -> dtheta/dlSBeff = +0.6044 per dex)
+
+============================================================================================
+S1 -- is theta a function of the local acceleration ratio?  (any theta = f(y) is)
+============================================================================================
+  canonical: sd(l y) = 0.400 dex, range 2.17 dex
+  [canonical la~ly] n=153  r2=0.0092  resid_sd=0.3378 dex
+      const                  +0.0751 +- 0.0843   (z +0.89)
+      ly                     +0.0813 +- 0.0687   (z +1.18)
+      -> a law a0_eff/a0 = F(y) can remove at most 0.9 % of the variance; residual 0.338 dex.
+  [canonical la~ly+lSBeff] n=153  r2=0.0928  resid_sd=0.3232 dex
+      const                  -0.4201 +- 0.1559   (z -2.70)
+      ly                     -0.0738 +- 0.0780   (z -0.95)
+      lSBeff                 +0.1519 +- 0.0409   (z +3.72)
+  alt: sd(l y) = 0.400 dex, range 2.17 dex
+  [alt la~ly] n=153  r2=0.0092  resid_sd=0.3378 dex
+      const                  -0.0005 +- 0.0897   (z -0.01)
+      ly                     +0.0813 +- 0.0687   (z +1.18)
+      -> a law a0_eff/a0 = F(y) can remove at most 0.9 % of the variance; residual 0.338 dex.
+  [alt la~ly+lSBeff] n=153  r2=0.0928  resid_sd=0.3232 dex
+      const                  -0.5084 +- 0.1615   (z -3.15)
+      ly                     -0.0738 +- 0.0780   (z -0.95)
+      lSBeff                 +0.1519 +- 0.0409   (z +3.72)
+
+  If theta is a deterministic function of the local ratio x = g_obs/g_bar or y,
+  then a0_eff/a0 = e^{kappa theta(y)} is a curve in y.  Two independent statements:
+  (i) the r2 of la on ly alone is 0.009: a function of y can carry at most 1 % of the
+      anomaly, leaving 0.338 dex of the 0.339 dex total (S1 above; CL2 quotes
+      +0.0728 +- 0.0649 with 0.318 dex residual on its mask, same conclusion);
+  (ii) the record's own reading of a local-density response is CL3's within-galaxy
+      fixed-effect slope -0.0070 +- 0.0062 (D1), and R4's per-galaxy mean -0.101 +- 0.030
+      (D1b).  Both are slopes on local SB, i.e. on the local state; neither is a
+      per-galaxy offset, and CL3's point is that the anomaly is a per-galaxy offset.
+
+============================================================================================
+S2 -- candidate: theta from the de Sitter / Deser-Levin thermal time (record-native)
+============================================================================================
+  TTH1 guard G3 (exact):  T(r) = hbar H/(2 pi k_B sqrt(1-H^2 r^2))
+                        = sqrt(a^2 + c^2 H^2) hbar/(2 pi c k_B)          [Deser-Levin]
+  => the only dimensionless per-observer clock variable the record owns is
+       theta_loc = ln(T_loc/T_dS) = (1/2) ln(1 + a^2/(c H_Lambda)^2),
+  with a the observer's own observed acceleration g_obs = R y a0.
+  c H_Lambda = 5.418515e-10 m/s^2 = Z a0 = 5.7888 a0 (canonical).
+  canonical: g_obs 5.93e-13 .. 2.03e-10 m/s^2 ; a/(cH) 0.00 .. 0.37
+      theta_loc: sd 0.0058 ln, range 0.0658 ln
+      postulate kappa=1/2 predicts Dlog10 a0 sd 0.0013 dex (range 0.0143) vs observed sd 0.339 dex
+      the data, read as la = c * theta_loc, give c = +12.19 +- 4.64 (z +2.6) ; the postulate demands c = kappa/ln10 = 0.2171
+      -> the coupling needed is 56.1 x the postulate's; correlation r = +0.209
+      between-galaxy sd of the prediction (galaxy means): 0.0013 dex
+  alt: g_obs 5.42e-13 .. 1.93e-10 m/s^2 ; a/(cH) 0.00 .. 0.36
+      theta_loc: sd 0.0053 ln, range 0.0599 ln
+      postulate kappa=1/2 predicts Dlog10 a0 sd 0.0012 dex (range 0.0130) vs observed sd 0.339 dex
+      the data, read as la = c * theta_loc, give c = +13.29 +- 5.10 (z +2.6) ; the postulate demands c = kappa/ln10 = 0.2171
+      -> the coupling needed is 61.2 x the postulate's; correlation r = +0.207
+      between-galaxy sd of the prediction (galaxy means): 0.0012 dex
+
+  The decisive test is the within-galaxy one (CL3's design): theta_loc is a LOCAL
+  variable, so it predicts a within-galaxy slope.  Per galaxy, per point, on the
+  record's own rotmod files (SBdisk+SBbul as the local SB, mask SB>0, nmin 4):
+      galaxies 152, points 2897
+      predicted within-galaxy sd of log10 a0_eff: mean 0.0149 dex (max 0.1447)
+      predicted within-galaxy slope on log10(SBdisk+SBbul): +0.0110 +- 0.0021 dex/dex
+      MEASURED: CL3 pooled fixed-effect slope -0.0070 +- 0.0062; R4 per-galaxy mean
+      -0.101 +- 0.030; R3/R4 radial slope sR = +0.233 +- 0.058 per dex R.
+      predicted within-galaxy radial slope d la / d log10 R: -0.0302 +- 0.0050 dex/dex
+      MEASURED radial slope (R3/R4): sR = +0.233 +- 0.058 dex/dex
+      -> the thermal-time theta has the RIGHT sign BETWEEN galaxies (r +0.21 with the
+         anomaly: high g, high SBeff, high a0_eff) and the WRONG sign WITHIN a galaxy
+         (mean -0.0302 predicted against sR = +0.233 +- 0.058 measured: 4.5 sigma).
+         It predicts a within-galaxy scatter of 0.015 dex where 0.320 dex is observed.
+
+  The self-consistent version of this route is the record's DSU1, and it produces NO
+  per-galaxy theta: T(A) = sqrt(A^2+H^2)/(2 pi) inverted with g_N = 2 pi dT gives
+  A^2 = g_N^2 + 2 H g_N, i.e. the a0-line with a0 = 2cH = 11.5776 x cH/Z (DSU1,
+  verbatim).  A constant of the spacetime cannot carry a per-galaxy spread; the Tolman
+  residual is (V/c)^2 = 1.1e-7 at 150 km/s, 4.3e-7 at 300 km/s (CL4 W1).
+
+============================================================================================
+S3 -- candidate: theta from form B's formation-set normalisation (X_f / X_L)
+============================================================================================
+  FRM1 / rule 2:  X_f = M_C,f/M_b,f = X_L(g_b,f; a0),  X_L(g) = (sqrt(1+4a0/g)-1)/2.
+  The only algebraic construction the record offers for a per-galaxy charge excess is
+       theta_X = ln[ X_f / X_L(g_bar) ]   =>   a0_eff/a0 = e^{kappa theta_X}.
+  X_f is the charge the comoving region brought (set at assembly, at the field g_b,f);
+  X_L(g_bar) is the law's own halo at the present field.  Three readings:
+  (a) X_f = const (one additive constant fitted, shape fixed):
+      residual sd 0.3479 dex against total 0.3393 dex (r2 -0.051) -> explains -5 % of the
+      variance  (the model is worse than a constant: it fits the wrong shape)
+      predicted d la / d l y = +0.2921 ; measured +0.0813 +- 0.0687 (this run/CL2)
+      (asymptotes of the shape: 0.25 in the deep-MOND limit y<<1, 0.50 for y>>1)
+      -> the y-dependence the construction demands is 3.1 sigma from the measured one.
+  (b) X_f free per galaxy: theta_X reproduces la exactly and predicts nothing (one free
+      number per galaxy).  The record states the same: 'no record equation fixes g_b,f',
+      and FRM1's cluster requirement g_b,f/g_bar = 0.098 is 'unfalsifiable here'.
+  (c) X_f = X_0 (SBeff/S_0)^p (two constants): residual sd 0.3233 dex, r2 0.092.
+      The SBeff slope is then fitted, not predicted: p = 0.302, i.e. the construction
+      has been given back exactly the freedom the anomaly needs.  No prediction.
+  And the normalisation itself carries no AMOUNT: QW5_FORMATION_NORM -- 'the delivered
+  charge per unit comoving volume equals the brought one EXACTLY', 'the stationary split
+  family admits every amplitude tried', word FREE (proof), 5.41 stays FITTED.  A
+  transport statement cannot supply a per-galaxy spread.
+
+============================================================================================
+S4 -- candidate: theta = z(s_q), the record's explicit identification
+============================================================================================
+  CL4 4.4: theta = (1/4) ln(SBeff/S_0) = z(s_q).  Consequences, arithmetic only:
+    * a0_eff/a0 = e^{kappa theta} = (SBeff/S_0)^{1/8} -> slope 0.125 dex/dex;
+      record +0.1312 +- 0.0345 (0.18 sigma).  NB the '0.2624 ~ 1/4' in CL4 4.4 is
+      dtheta/d(log10 SBeff); per ln it is 0.114, and the (1/4)ln form is the
+      self-consistent one (it gives 0.125).  A base-10/base-e slip, no conclusion moves.
+    * theta = 1 (one SD of s_q) needs ln(SBeff/S_0) = 4 = 1.74 dex of SBeff.
+    * SPARC sd(log10 SBeff) = 0.764 dex = 0.44 of one s_q SD
+      spans: full 2.70 dex (1.56 SD), 5-95 % 2.32 (1.34), 10-90 % 2.05 (1.18), IQR 1.34 (0.77).
+      CL4's 'the whole SPARC range is only 1.9 dex' is none of these (recorded as
+      printed; the conclusion -- under 1.6 SD of s_q -- is unaffected)
+    * observed effect per SD of SBeff: 0.1003 dex; per SD of s_q it would be 0.2171 dex;
+      efficiency = 0.1003 / 0.2171 = 0.462
+    * GQS1 gives 4 beta ln10 = 0.49984 +- 0.03417 = kappa at 0.005 sigma; CL4 4.2 shows
+      that exponent is forced by dimensions for ANY a0 ~ rho^{1/2} theory.
+    * P3 (measured): D4000_n +0.044 +- 0.044 dex/SD (4.0 sigma short of 0.217);
+      Ha -0.049; sSFR -0.059; [3.6]-[4.5] +0.007 +- 0.033.  No proxy is even as
+      efficient as SBeff (0.100).  The identification theta = z(s_q) therefore has no
+      bridge to any galaxy-side measurement the record holds.
+
+============================================================================================
+S5 -- the 46 % efficiency: can it fix kappa or theta?
+============================================================================================
+  Efficiency is DEFINED as (measured dex per SD of the proxy) / (0.5/ln10 = 0.2171).
+  Full-sample form-B: 0.1003 dex/SD -> efficiency 0.462  (CL4 quotes 46 %)
+  It is not a theory number: its ingredients are a measured slope, a measured scatter,
+  and the number 4 that sets 0.2171 (one SD of s_q = 0.5 in ln).  kappa cancels in it:
+  (kappa dtheta per SD)/(kappa x 1), so no value of the efficiency fixes kappa.
+
+  The record's own scans move the efficiency by more than the effect it measures
+  (slope in dex/dex, sd(lSBeff) = 0.764 dex throughout):
+    full sample, la_outer     0.1312 dex/dex -> 0.100 dex/SD -> 0.46   [this run, SB4]
+    per-galaxy median (R5)    0.0820 dex/dex -> 0.063 dex/SD -> 0.29   [R5]
+    + T in the model (R5)     0.009  dex/dex -> 0.007 dex/SD -> 0.03   [R5]
+    Ud 0.3, Ub 0.5 (R5)       0.223  dex/dex -> 0.170 dex/SD -> 0.79   [R5]
+    Ud 0.7, Ub 1.0 (R5)      -0.019  dex/dex -> -0.015 dex/SD -> -0.07  [R5]
+    stars x 0.5 (R5)          0.282  dex/dex -> 0.215 dex/SD -> 0.99   [R5]
+    stars x 1.5 (R5)         -0.024  dex/dex -> -0.018 dex/SD -> -0.08  [R5]
+  So '46 %' is one estimator's value on one stellar normalisation; the record's own
+  scan spans 0.99 to -0.08 on the same 153 galaxies, and P3's proxies give ~0.20.
+  Nothing in this ratio can fix kappa or theta.
+
+  Numeric near-coincidence, recorded and rejected:
+    efficiency         0.1312 x 0.764 / 0.2171 = 0.4619
+    kappa_PT           sqrt(8 pi/3)/(2 pi)     = 0.460659
+    agree to 0.27 %; and 2 x efficiency = 0.9238 vs kappa_PT/kappa = 0.921318 (0.27 %).
+    No route exists: one is a measured proxy ratio, the other a 3D Gaussian moment
+    ratio (CL5, Lean).  The first is broken by the record's own UD/UB scan (0.99 ..
+    -0.08) and by P3 (0.20); the second is a theorem.  A coincidence of digit strings.
+
+============================================================================================
+S6 -- the theta budget any postulate must meet
+============================================================================================
+  canonical: theta = 2 ln10 * log10(a0_eff/a0):
+      median -0.080 (rho_eff/rho_L = 0.92), sd 1.563, 5-95 % range 4.69 (factor 108.9)
+      fraction with theta < 0: 52.9 % -> the variable must be SIGNED
+      dtheta/dlSBeff = +0.6044 per dex ; theta part correlated with SBeff: sd 0.462
+      dtheta per SD of s_q = 1.000 (that is s_q's definition); ratio 2.16
+  alt: theta = 2 ln10 * log10(a0_eff/a0):
+      median -0.459 (rho_eff/rho_L = 0.63), sd 1.563, 5-95 % range 4.69 (factor 108.9)
+      fraction with theta < 0: 66.0 % -> the variable must be SIGNED
+      dtheta/dlSBeff = +0.6044 per dex ; theta part correlated with SBeff: sd 0.462
+      dtheta per SD of s_q = 1.000 (that is s_q's definition); ratio 2.16
+  Within-galaxy: CL3's pooled fixed-effect slope bounds a local theta at
+  |dla/dln Sigma| <~ 0.02 (D1); R4's per-galaxy mean is -0.101 +- 0.030 (D1b); and
+  R3/R4 measure a0_eff RISING outward, sR = +0.233 +- 0.058 per dex R.  Any theta that
+  is a functional of the local state must satisfy all three at once.
+
+============================================================================================
+S7 -- theta as morphology: the degenerate variable, and the best empirical theta
+============================================================================================
+  canonical: corr(lSBeff, T) = -0.852 ; sd(T) = 2.87
+  [canonical la~T] n=153  r2=0.0723  resid_sd=0.3269 dex
+      const                  +0.1871 +- 0.0657   (z +2.85)
+      T                      -0.0318 +- 0.0093   (z -3.43)
+      -> dex per SD of T = -0.0913 (SBeff gives +0.1003): morphology alone is the
+         LESS efficient proxy, not a better one
+  [canonical la~lSBeff+T] n=153  r2=0.0884  resid_sd=0.3240 dex
+      const                  -0.1949 +- 0.2434   (z -0.80)
+      lSBeff                 +0.1077 +- 0.0661   (z +1.63)
+      T                      -0.0074 +- 0.0176   (z -0.42)
+      (record's form-B joint: SBeff +0.1077 +- 0.0661, T -0.0074 +- 0.0176 [SB4];
+       R5's per-galaxy-median estimator: SBeff +0.009 +- 0.074 with T in the model.)
+  So the variable that absorbs the anomaly is a label (T, or SBeff), not a clock: it is
+  measured, it is degenerate, and no equation of the record produces it.
+
+============================================================================================
+S8 -- candidate: theta from the potential (the record's one live kernel regime, D8)
+============================================================================================
+  a0 ~ sqrt(Phi) is the only surviving single-square-root regime in the record
+  (U18b D8: slope 0.25, 3.4 sigma from the raw 0.1312 +- 0.0345, 0.35 sigma from the
+  fixed-mass +0.2302 +- 0.0571).  Written as a theta it is
+       theta_pot = ln(Phi/Phi_ref)  =>  a0_eff/a0 = (Phi/Phi_ref)^{1/2},
+  one arbitrary dimensionful constant Phi_ref (CL4 5.3: 'Phi_ref/c^2 ~ 5e-7, an
+  arbitrary number').  Its sharp prediction: with Phi ~ V_c^2 the slope of
+  log10(a0_eff/a0) on log10 V_c is exactly 1.0 (dex per dex), and the potential must
+  span a factor 4.8 to produce the observed 0.339 dex.
+  [canonical la~logVflat] n=123  r2=0.0887  resid_sd=0.2784 dex
+      const                  -0.7526 +- 0.2270   (z -3.32)
+      log10 Vflat            +0.3706 +- 0.1080   (z +3.43)
+      -> measured 0.37 +- 0.11 against the predicted 1.00: 5.8 sigma.
+      The potential reading of theta is thus excluded at 6 sigma on its own
+      normalisation-free prediction, before any Phi_ref is chosen.
+  The exact version of the same test, in the record's own two-variable language:
+  with Phi = GM/R and SBeff ~ M/(2 pi R^2), the model predicts
+       log10(a0_eff/a0) = (1/4) log10 SBeff + (1/4) log10 Mb + const,
+  i.e. EQUAL coefficients 0.25 and 0.25.  The record's joint fit gives
+  (+0.2302 +- 0.0571, -0.0993 +- 0.0459) [SB4, reproduced in S0]: the SBeff
+  coefficient matches (0.35 sigma) and the MASS coefficient is 7.6 sigma away with
+  the opposite sign.  So the potential-level kernel survives only in the one projection
+  that ignores mass; its two-variable prediction is excluded.  (Caveat: SBeff is stellar
+  and Mb baryonic, so the gas fraction tilts the identity -- by ~0.02 in the coefficients
+  at fg ~ 0.3, not by 0.35.)
