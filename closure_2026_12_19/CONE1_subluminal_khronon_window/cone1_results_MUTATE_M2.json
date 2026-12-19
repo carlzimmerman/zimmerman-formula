@@ -1,0 +1,121 @@
+{
+ "mutate": "M2",
+ "C1_H1_symbolic": {
+  "det_over_expected": "beta*k**8/512",
+  "omega_free": "0",
+  "pass": true
+ },
+ "C6_static_dependence": [],
+ "grid": {
+  "points": 88,
+  "k_per_point": 11,
+  "bad_mode_count": 0,
+  "ghost_points": 0,
+  "unstable_points": 0,
+  "max_front_v2": "2.0000000000031913621",
+  "C1_numeric_max_rel_dev": "1.5957e-12",
+  "examples": {
+   "modes": [],
+   "ghost": [],
+   "unstable": []
+  }
+ },
+ "deSitter": {
+  "canonical": {
+   "H_Lstar": "4.46479e-9",
+   "ghost_free": true,
+   "stable": true,
+   "front_v2": "2.0"
+  },
+  "alt": {
+   "H_Lstar": "5.39573e-9",
+   "ghost_free": true,
+   "stable": true,
+   "front_v2": "2.0"
+  }
+ },
+ "C4_boundary": {
+  "beta_star": "1.487176831e-19",
+  "2_eta_u0^2": "1.487176831e-19",
+  "rel": "3.99e-18"
+ },
+ "region": {
+  "canonical": {
+   "a0_Lstar": "7.7127863e-10",
+   "eta_min_over_gamma_L": "1.000000000000000001189741",
+   "beta_min_at_candidate_eta": "2.9743537e-19",
+   "candidate_inside": false
+  },
+  "alt": {
+   "a0_Lstar": "9.3209706e-10",
+   "eta_min_over_gamma_L": "1.00000000000000000173761",
+   "beta_min_at_candidate_eta": "4.3440246e-19",
+   "candidate_inside": false
+  }
+ },
+ "info_group_velocity": {
+  "max_vg2_over_frontv2": "1.185185185",
+  "at_s=eta k^2/B": "2.0",
+  "eta_over_gamma_L_for_all_group_v<=1": "1.185185185"
+ },
+ "info_muK_row_min_w2": {
+  "1.0e-6": "1.15201e-7",
+  "0.0001": "4.15824e-10",
+  "0.01": "4.56731e-11"
+ },
+ "checks": [
+  {
+   "id": "C1",
+   "pass": true,
+   "value": "H1 symbolic True; numeric front-speed dev 1.596e-12",
+   "threshold": "H1 exact AND front speeds = {gL Delta/eta, gF/eta x2, 1 x2} to rel 1e-9"
+  },
+  {
+   "id": "C2",
+   "pass": true,
+   "value": "0 (point,k) with modes != 5 or omega=0 roots",
+   "threshold": "none (no instantaneous direction)"
+  },
+  {
+   "id": "C3",
+   "pass": true,
+   "value": "ghost points 0; dS ghost-free True",
+   "threshold": "none"
+  },
+  {
+   "id": "C4",
+   "pass": true,
+   "value": "unstable points 0; boundary rel 3.99e-18",
+   "threshold": "none AND beta*=2 eta u0^2/K to rel 1e-6"
+  },
+  {
+   "id": "C5",
+   "pass": false,
+   "value": "max front v^2 2.0; dS ['2.0', '2.0']",
+   "threshold": "<= 1"
+  },
+  {
+   "id": "C6",
+   "pass": true,
+   "value": "static-block beta/eta dependences 0; tensor |v-1|<1e-15 True",
+   "threshold": "0 AND tensor luminal"
+  },
+  {
+   "id": "C7",
+   "pass": false,
+   "value": "candidate (beta 1e-3, eta 1.25 gamma_L) passes C2-C6 on both footings: False; region {'canonical': {'a0_Lstar': '7.7127863e-10', 'eta_min_over_gamma_L': '1.000000000000000001189741', 'beta_min_at_candidate_eta': '2.9743537e-19', 'candidate_inside': False}, 'alt': {'a0_Lstar': '9.3209706e-10', 'eta_min_over_gamma_L': '1.00000000000000000173761', 'beta_min_at_candidate_eta': '4.3440246e-19', 'candidate_inside': False}}",
+   "threshold": "non-empty on both footings"
+  },
+  {
+   "id": "C8",
+   "pass": false,
+   "value": "not all cones inside the light cone",
+   "threshold": "BEF criterion"
+  }
+ ],
+ "n_pass": 5,
+ "word": "CONE1-HEALTHY-CAUSAL-NOT-SUBLUMINAL",
+ "runtime_s": 94.32102298736572,
+ "max_rss_GB": 0.07880704,
+ "mutation_bites": true
+}
