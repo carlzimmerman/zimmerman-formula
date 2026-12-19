@@ -168,7 +168,11 @@ the same code (−0.698 / −0.735), and ΛCDM reads −0.54 to −0.69 in all e
 galaxy tilted by its optical axis ratio) reads −0.170 / −0.209; there two of ΛCDM's eight combinations no longer fail and the law
 still does. The frozen word is NO VERDICT: the alt footing reads REPLICATES, ROBUST and the canonical footing misses that line by
 0.024 dex in the paper's convention. The paper's 48 faint galaxies that are not ultra-diffuse read −0.563 / −0.600 in the
-record's recipe, about as low as the ultra-diffuse ones, so within that sample the recipe does not single out the class. The miss
+record's recipe, about as low as the ultra-diffuse ones, so within that sample the recipe does not single out the class, and
+ΛCDM fails those 48 as well, in all eight combinations (−0.39 to −0.68). In the paper's convention six of ΛCDM's eight fit the 48
+and two read high, while the law reads +0.122 / +0.082 with NO VERDICT on both footings, so there no model holds both groups
+([addendum A1](closure_2026_12_18/ZUD1_zhou_udg_independent_sample/ADDENDUM_A1_RESULT.md)). The 48 are about twelve times lighter
+and their line widths sit near the gas-pressure floor, so they are a weak control. The miss
 is to be quoted with its recipe, or as the range −0.17 to −0.63. No gate word moves
 ([`ZUD1`](closure_2026_12_18/ZUD1_zhou_udg_independent_sample/RESULT.md)).
 
