@@ -128,3 +128,7 @@ under the Adams et al. (2006) criterion, an explicit and contested premise, none
 perturbative string theory included. Escapes named; does not exclude string theory as a whole. v3s's Blanchet-Skordis
 khronon is Lorentz-violating and outside the class. VMX1 (medium reading of the data) cited as companion. One Outlook
 sentence, seven references; CNG1 and VMX1 lanes added to the archive. No gate word moves. 28 pp, 0 overfull.
+
+v1.16 (2026-12-19): correction to subsection 7.4. The superluminality of single-scalar MOND is credited to Bekenstein and
+Milgrom (1984), Bekenstein (2004) and Bruneton and Esposito-Farese (2007); CNG1 cited as its corrected v1.1 (DOI 10.5281/zenodo.25426271);
+the Bruneton and Esposito-Farese causality argument added to the objections. No other change; no gate word moves.
