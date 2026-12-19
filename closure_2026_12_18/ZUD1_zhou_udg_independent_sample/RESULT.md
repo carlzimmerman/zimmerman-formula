@@ -141,3 +141,15 @@ only resolved maps place it. Independence here is of objects and of telescope, n
 `zud1_availability.out`, `zud1.py` with `zud1.out`, `zud1.json`, `zud1_table.csv` (per-galaxy rows),
 `zud1_MUTATE.out`, `zud1_MUTATE.json`, and the first run kept as `zud1_run1.out`, `zud1_run1.json`.
 No Lean certificate: nothing here goes into a deposit.
+
+## Addendum A1 (added later on 2026-12-18): LCDM on the 48 comparison rows
+
+`ADDENDUM_A1_RESULT.md`, criteria `ADDENDUM_A1_CRITERIA.md` committed alone first. Nothing above is changed by it.
+- Chain P: SHARED LOW. LCDM reads the 48 comparison rows FAILS LOW in all eight combinations (-0.393 to -0.676), as
+  the law does (-0.563 / -0.600), and under LCDM the ultra-diffuse rows are NOT DISTINCT from them in any of the
+  eight. So the second reading above holds for LCDM too: chain P reads this whole table low under both models.
+- Chain Z: SPLIT. LCDM FITS the comparison rows in six combinations and FAILS HIGH in two (the two that were
+  NO VERDICT on the ultra-diffuse rows). The law reads +0.122 / +0.082, NO VERDICT on both footings. No combination
+  of either model holds both classes in chain Z.
+- The comparison rows are a factor 12 lighter than the ultra-diffuse rows and their widths sit near the pressure
+  floor (median W50 31 km/s), so they are a weak control in either chain.
