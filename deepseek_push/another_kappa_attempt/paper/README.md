@@ -120,3 +120,11 @@ The PDF is 21 pages; no Overfull boxes. Lean: 37 theorems in 8 libraries, all st
 `sorryAx` 0 (`build.sh` in the lane runs all scripts normal+MUTATE and all Lean builds/axioms).
 Companion short note: Zenodo `10.5281/zenodo.25311998` (TVP1 v1.0; erratum and v1.1 prepared
 in `closure_2026_12_16/TVP1_kappa_half_note/`).
+
+v1.15 (2026-12-19; prepared as the next version after v1.14, DOI 10.5281/zenodo.25399486): subsection 7.4 on the
+relativistic realisation (CNG1, closure_2026_12_19/CNG1_conditional_nogo_scalar, DOI 10.5281/zenodo.25423011): every
+single Lorentz-invariant scalar realisation F(Y), F' = mu, is superluminal somewhere (c_par^2 = 1 + x mu'/mu; 2 deep);
+under the Adams et al. (2006) criterion, an explicit and contested premise, none has an analytic-S-matrix UV completion,
+perturbative string theory included. Escapes named; does not exclude string theory as a whole. v3s's Blanchet-Skordis
+khronon is Lorentz-violating and outside the class. VMX1 (medium reading of the data) cited as companion. One Outlook
+sentence, seven references; CNG1 and VMX1 lanes added to the archive. No gate word moves. 28 pp, 0 overfull.
