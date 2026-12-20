@@ -1,0 +1,95 @@
+LIP2. INFORMATION ONLY; changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled.
+  [lip1.py] LIP1. K1 Li SHA256SUMS mismatches 0; covariances SPD True -> PASS
+  [lip1.py] Li radii in groups: G100 [0.089, 0.112]; G200 [0.177, 0.223]; G300 [0.281, 0.354, 0.446]; G1M [0.561, 0.706, 0.889]; G3M [1.409, 1.774, 2.233]; chi2 bins 15
+  [lip1.py] harness built  [22 s]
+  [lip1.py] K4 lens-term code vs harness CENTRAL base (HF230 bin 3): max rel 1.9e-15; host term nan -> FAIL
+  [lip1.py] rebuilt 1-Mpc veto lenses: 265,669 of 573,706 candidates (Li et al.: 66,218 inside their shear footprints)  [35 s]
+  [lip1.py]   median log M* 10.80, median z 0.190, quiescent 0.54, median log M_b (with CENTRAL shifts) 11.04
+lip1.py prefix executed: 265,669 lenses  [36 s]
+KL1 cut NFW = point mass beyond 1.5 R200c: max rel 4.73e-04 (line 2e-3) -> PASS   [this lane's builder vs the harness's M3_lcdm: 5.1e-15]
+KL2 independent quadrature: away from the cut 1.96e-03 (line 5e-3), within 10 % of it 1.56e-02 (line 3e-2) -> PASS
+KL3 Moster 2013: M*(M_1, z=0)/M_1 vs 0.0351 rel 0.0e+00; inversion round trip 1.9e-09 dex -> PASS
+KL4 Duffy 2008: c(2e12/h, z=0) vs 5.71 rel 0.0e+00 -> PASS
+KL5 scatter machinery: 0.001 dex scatter vs inverted, max rel 2.7e-04 (line 1e-3); power-law toy mean -0.2487 vs -0.2487 dex, width 0.3000 vs 0.3000 -> PASS
+
+KB form B reproduced: stored LIP1 model max rel 0.0e+00 (line 1e-8); A at G1M max abs 0.0e+00 (line 1e-9) -> PASS  [96 s]
+  [form B canonical] D-ABS  : G100 1.118+-0.091(+1.30s) G200 1.208+-0.071(+2.92s)* G300 0.946+-0.067(-0.81s) G1M 1.004+-0.089(+0.04s) G3M 0.939+-0.112(-0.54s) | chi2 27.0/15 p 0.0288
+  [form B canonical] D-SHAPE: G300 0.802+-0.056(-3.50s)* G1M 0.851+-0.076(-1.97s) G3M 0.796+-0.095(-2.15s)* | chi2 19.1/9 p 0.0242 (anchor 1.180) -> SPLIT
+  [form B alt] D-ABS  : G100 1.022+-0.083(+0.27s) G200 1.144+-0.068(+2.14s)* G300 0.922+-0.065(-1.21s) G1M 0.994+-0.088(-0.06s) G3M 0.938+-0.112(-0.56s) | chi2 19.7/15 p 0.184
+  [form B alt] D-SHAPE: G300 0.836+-0.059(-2.78s)* G1M 0.902+-0.080(-1.22s) G3M 0.851+-0.101(-1.47s) | chi2 11.6/9 p 0.236 (anchor 1.102) -> SPLIT
+
+LCDM lines (no footing dependence; one word each):
+
+================ [L0] shifts True, scatter 0.0, cut True, two-halo False, host True; log10 mean M_h 14.526; 2022 (mass, z) cells  [144 s]
+  model (Msun/pc^2) at Li's radii: 0.06:132.50 0.07:121.55 0.09:111.14 0.11:103.29 0.14:95.06 0.18:86.81 0.22:77.55 0.28:70.23 0.35:62.07 0.45:54.53 0.56:47.09 0.71:40.05 0.89:33.60 1.12:27.66 1.41:22.25 1.77:17.33 2.23:13.44 2.81:10.39 3.54:7.67 4.46:5.45
+  [L0] D-ABS  : G100 0.263+-0.021(-34.38s)* G200 0.202+-0.012(-67.21s)* G300 0.124+-0.009(-100.18s)* G1M 0.086+-0.008(-117.95s)* G3M 0.050+-0.006(-159.26s)* | chi2 50070.8/15 p 0
+  [L0] D-SHAPE: G300 0.579+-0.041(-10.30s)* G1M 0.402+-0.036(-16.52s)* G3M 0.235+-0.028(-27.46s)* | chi2 981.6/9 p 1.58e-205 (anchor 0.214) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L1] shifts False, scatter 0.0, cut True, two-halo False, host True; log10 mean M_h 13.776; 1887 (mass, z) cells  [149 s]
+  model (Msun/pc^2) at Li's radii: 0.06:83.02 0.07:74.09 0.09:65.86 0.11:58.79 0.14:51.97 0.18:45.49 0.22:39.05 0.28:33.50 0.35:28.13 0.45:23.37 0.56:19.04 0.71:15.19 0.89:11.87 1.12:9.03 1.41:6.64 1.77:4.67 2.23:3.30 2.81:2.41 3.54:1.67 4.46:1.12
+  [L1] D-ABS  : G100 0.454+-0.037(-14.74s)* G200 0.394+-0.023(-26.09s)* G300 0.274+-0.019(-37.59s)* G1M 0.231+-0.021(-37.33s)* G3M 0.182+-0.022(-37.94s)* | chi2 4355.5/15 p 0
+  [L1] D-SHAPE: G300 0.671+-0.047(-6.96s)* G1M 0.564+-0.050(-8.64s)* G3M 0.445+-0.053(-10.52s)* | chi2 194.8/9 p 4.16e-37 (anchor 0.409) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L2] shifts False, scatter 0.15, cut True, two-halo False, host True; log10 mean M_h 13.250; 1887 (mass, z) cells  [200 s]
+  model (Msun/pc^2) at Li's radii: 0.06:66.99 0.07:58.04 0.09:50.20 0.11:43.22 0.14:36.91 0.18:31.18 0.22:25.97 0.28:21.29 0.35:17.11 0.45:13.49 0.56:10.39 0.71:7.79 0.89:5.68 1.12:3.99 1.41:2.69 1.77:1.72 2.23:1.11 2.81:0.77 3.54:0.51 4.46:0.32
+  [L2] D-ABS  : G100 0.609+-0.050(-7.90s)* G200 0.585+-0.034(-12.04s)* G300 0.450+-0.032(-17.35s)* G1M 0.453+-0.040(-13.59s)* G3M 0.476+-0.057(-9.24s)* | chi2 626.2/15 p 9.53e-124
+  [L2] D-SHAPE: G300 0.762+-0.054(-4.44s)* G1M 0.766+-0.068(-3.44s)* G3M 0.805+-0.096(-2.03s)* | chi2 33.0/9 p 0.000135 (anchor 0.591) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L3] shifts False, scatter 0.15, cut True, two-halo True, host True; log10 mean M_h 13.250; 1887 (mass, z) cells  [200 s]
+  model (Msun/pc^2) at Li's radii: 0.06:66.99 0.07:58.04 0.09:50.19 0.11:43.20 0.14:36.88 0.18:31.14 0.22:25.92 0.28:21.24 0.35:17.07 0.45:13.47 0.56:10.41 0.71:7.87 0.89:5.81 1.12:4.19 1.41:2.95 1.77:2.04 2.23:1.49 2.81:1.18 3.54:0.95 4.46:0.79
+  [L3] D-ABS  : G100 0.609+-0.050(-7.90s)* G200 0.586+-0.035(-11.99s)* G300 0.451+-0.032(-17.29s)* G1M 0.447+-0.040(-13.89s)* G3M 0.410+-0.049(-12.15s)* | chi2 674.1/15 p 6.03e-134
+  [L3] D-SHAPE: G300 0.762+-0.054(-4.43s)* G1M 0.756+-0.067(-3.63s)* G3M 0.692+-0.082(-3.75s)* | chi2 38.8/9 p 1.26e-05 (anchor 0.592) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L3u] shifts False, scatter 0.15, cut False, two-halo False, host True; log10 mean M_h 13.250; 1887 (mass, z) cells  [250 s]
+  model (Msun/pc^2) at Li's radii: 0.06:66.93 0.07:57.99 0.09:50.07 0.11:43.15 0.14:36.80 0.18:31.04 0.22:25.74 0.28:21.21 0.35:17.16 0.45:13.71 0.56:10.78 0.71:8.34 0.89:6.38 1.12:4.80 1.41:3.56 1.77:2.57 2.23:1.89 2.81:1.44 3.54:1.04 4.46:0.75
+  [L3u] D-ABS  : G100 0.610+-0.050(-7.86s)* G200 0.589+-0.035(-11.83s)* G300 0.448+-0.032(-17.47s)* G1M 0.420+-0.037(-15.49s)* G3M 0.331+-0.039(-17.01s)* | chi2 843.7/15 p 3.85e-170
+  [L3u] D-SHAPE: G300 0.755+-0.053(-4.62s)* G1M 0.707+-0.063(-4.66s)* G3M 0.557+-0.066(-6.69s)* | chi2 71.9/9 p 6.43e-12 (anchor 0.594) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L3s] shifts False, scatter 0.2, cut True, two-halo True, host True; log10 mean M_h 13.066; 1887 (mass, z) cells  [302 s]
+  model (Msun/pc^2) at Li's radii: 0.06:60.53 0.07:51.68 0.09:44.02 0.11:37.30 0.14:31.34 0.18:26.04 0.22:21.32 0.28:17.14 0.35:13.49 0.45:10.39 0.56:7.83 0.71:5.77 0.89:4.17 1.12:2.96 1.41:2.08 1.77:1.46 2.23:1.10 2.81:0.90 3.54:0.76 4.46:0.66
+  [L3s] D-ABS  : G100 0.700+-0.057(-5.27s)* G200 0.707+-0.042(-7.03s)* G300 0.569+-0.040(-10.74s)* G1M 0.609+-0.054(-7.21s)* G3M 0.572+-0.068(-6.30s)* | chi2 225.8/15 p 1.18e-39
+  [L3s] D-SHAPE: G300 0.809+-0.057(-3.35s)* G1M 0.866+-0.077(-1.75s) G3M 0.813+-0.096(-1.94s) | chi2 15.8/9 p 0.072 (anchor 0.704) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L3c] shifts True, scatter 0.15, cut True, two-halo True, host True; log10 mean M_h 13.742; 2022 (mass, z) cells  [310 s]
+  model (Msun/pc^2) at Li's radii: 0.06:99.26 0.07:87.83 0.09:77.96 0.11:69.24 0.14:61.15 0.18:53.53 0.22:46.28 0.28:39.56 0.35:33.25 0.45:27.53 0.56:22.39 0.71:17.84 0.89:13.92 1.12:10.56 1.41:7.75 1.77:5.44 2.23:3.81 2.81:2.78 3.54:2.03 4.46:1.53
+  [L3c] D-ABS  : G100 0.385+-0.031(-19.61s)* G200 0.334+-0.020(-33.92s)* G300 0.232+-0.016(-46.95s)* G1M 0.196+-0.018(-45.80s)* G3M 0.156+-0.019(-45.56s)* | chi2 6642.5/15 p 0
+  [L3c] D-SHAPE: G300 0.671+-0.047(-6.96s)* G1M 0.567+-0.051(-8.53s)* G3M 0.451+-0.054(-10.26s)* | chi2 188.5/9 p 8.43e-36 (anchor 0.346) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [L0n] shifts True, scatter 0.0, cut True, two-halo False, host False; log10 mean M_h 14.526; 2022 (mass, z) cells  [310 s]
+  model (Msun/pc^2) at Li's radii: 0.06:133.12 0.07:121.93 0.09:112.19 0.11:103.28 0.14:94.80 0.18:86.50 0.22:78.26 0.28:70.11 0.35:62.13 0.45:54.41 0.56:47.03 0.71:40.08 0.89:33.62 1.12:27.69 1.41:22.33 1.77:17.59 2.23:13.47 2.81:10.02 3.54:7.20 4.46:5.00
+  [L0n] D-ABS  : G100 0.262+-0.021(-34.57s)* G200 0.201+-0.012(-67.57s)* G300 0.124+-0.009(-100.07s)* G1M 0.086+-0.008(-117.98s)* G3M 0.050+-0.006(-160.38s)* | chi2 50471.0/15 p 0
+  [L0n] D-SHAPE: G300 0.582+-0.041(-10.19s)* G1M 0.403+-0.036(-16.44s)* G3M 0.234+-0.028(-27.58s)* | chi2 985.3/9 p 2.51e-206 (anchor 0.213) -> FAILS ON LI'S ISOLATED PROFILE
+
+A at 0.5-1.1 Mpc (D-ABS): form B 1.004 +- 0.089 / 0.994 +- 0.088; L0 0.086 +- 0.008; L1 0.231 +- 0.021; L2 0.453 +- 0.040; L3 0.447 +- 0.040; L3u 0.420 +- 0.037; L3s 0.609 +- 0.054; L3c 0.196 +- 0.018; L0n 0.086 +- 0.008
+share of the host term in L0, per group: G100 -0.005, G200 -0.003, G300 0.001, G1M -0.000, G3M -0.007
+Li et al.'s own NFW fit to clean1 (information; fitted, not predicted): {'inner': {'log10_M200c': 12.4975734116562, 'c': 4.803045676408408}, 'full': {'log10_M200c': 12.528223350098985, 'c': 4.007237470758878}}
+
+K2 clean1 cross shear vs zero: chi2 28.1/15 p 0.0211 -> PASS
+K3 Li's noisy-minus-spec Delta Sigma at 0.5-1.1 Mpc: +0.725 +- 0.200 (+3.62 sigma) -> PASS
+
+Head to head: Dchi2 = chi2(LCDM line) - chi2(form B); D-ABS sets the word (15 bins), D-SHAPE printed beside (9 bins).
+  [canonical] form B chi2 D-ABS 27.0, D-SHAPE 19.1
+    L0   chi2 D-ABS   50070.8  Dchi2  +50043.8 -> FORM B CLOSER  | D-SHAPE chi2    981.6  Dchi2   +962.5 -> FORM B CLOSER
+    L1   chi2 D-ABS    4355.5  Dchi2   +4328.6 -> FORM B CLOSER  | D-SHAPE chi2    194.8  Dchi2   +175.6 -> FORM B CLOSER
+    L2   chi2 D-ABS     626.2  Dchi2    +599.2 -> FORM B CLOSER  | D-SHAPE chi2     33.0  Dchi2    +13.9 -> FORM B CLOSER
+    L3   chi2 D-ABS     674.1  Dchi2    +647.1 -> FORM B CLOSER  | D-SHAPE chi2     38.8  Dchi2    +19.7 -> FORM B CLOSER
+    L3u  chi2 D-ABS     843.7  Dchi2    +816.7 -> FORM B CLOSER  | D-SHAPE chi2     71.9  Dchi2    +52.8 -> FORM B CLOSER
+    L3s  chi2 D-ABS     225.8  Dchi2    +198.8 -> FORM B CLOSER  | D-SHAPE chi2     15.8  Dchi2     -3.4 -> NOT SEPARATED
+    L3c  chi2 D-ABS    6642.5  Dchi2   +6615.5 -> FORM B CLOSER  | D-SHAPE chi2    188.5  Dchi2   +169.4 -> FORM B CLOSER
+    fragility lane words: {'node variant m': 'LIP2-FORM-B-CLOSER-EVERY-LINE', 'node variant p': 'LIP2-FORM-B-CLOSER-EVERY-LINE', 'D_l^2 weights (both models)': 'LIP2-FORM-B-CLOSER-EVERY-LINE'}
+  [alt] form B chi2 D-ABS 19.7, D-SHAPE 11.6
+    L0   chi2 D-ABS   50070.8  Dchi2  +50051.1 -> FORM B CLOSER  | D-SHAPE chi2    981.6  Dchi2   +970.0 -> FORM B CLOSER
+    L1   chi2 D-ABS    4355.5  Dchi2   +4335.9 -> FORM B CLOSER  | D-SHAPE chi2    194.8  Dchi2   +183.1 -> FORM B CLOSER
+    L2   chi2 D-ABS     626.2  Dchi2    +606.5 -> FORM B CLOSER  | D-SHAPE chi2     33.0  Dchi2    +21.4 -> FORM B CLOSER
+    L3   chi2 D-ABS     674.1  Dchi2    +654.5 -> FORM B CLOSER  | D-SHAPE chi2     38.8  Dchi2    +27.2 -> FORM B CLOSER
+    L3u  chi2 D-ABS     843.7  Dchi2    +824.0 -> FORM B CLOSER  | D-SHAPE chi2     71.9  Dchi2    +60.3 -> FORM B CLOSER
+    L3s  chi2 D-ABS     225.8  Dchi2    +206.1 -> FORM B CLOSER  | D-SHAPE chi2     15.8  Dchi2     +4.2 -> NOT SEPARATED
+    L3c  chi2 D-ABS    6642.5  Dchi2   +6622.9 -> FORM B CLOSER  | D-SHAPE chi2    188.5  Dchi2   +176.9 -> FORM B CLOSER
+    fragility lane words: {'node variant m': 'LIP2-FORM-B-CLOSER-EVERY-LINE', 'node variant p': 'LIP2-FORM-B-CLOSER-EVERY-LINE', 'D_l^2 weights (both models)': 'LIP2-FORM-B-CLOSER-EVERY-LINE'}
+
+Registered like-for-like word (PRX1 section 6 (c), addendum A3): form B's SPLIT maps to CANNOT BE DECIDED whatever LCDM reads. Unchanged.
+LCDM line L0 own word: FAILS ON LI'S ISOLATED PROFILE
+LCDM line L3 own word: FAILS ON LI'S ISOLATED PROFILE
+LIP2 WORD [canonical]: LIP2-FORM-B-CLOSER-EVERY-LINE
+LIP2 WORD [alt]: LIP2-FORM-B-CLOSER-EVERY-LINE
+done [310 s]. G11a's frozen word unchanged. Information only. Adopts nothing.

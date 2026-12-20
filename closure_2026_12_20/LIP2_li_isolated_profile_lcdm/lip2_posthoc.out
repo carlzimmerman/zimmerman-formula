@@ -1,0 +1,53 @@
+LIP2 POST HOC (D2). lane prefix executed: 265,669 lenses  [39 s]. None of this is a word of the lane.
+
+reference (as graded)  [109 s]
+  L3            : G100 0.609+-0.050 G200 0.586+-0.035 G300 0.451+-0.032 G1M 0.447+-0.040 G3M 0.410+-0.049 | chi2 674.1/15 | shape chi2 38.8/9 -> FAILS
+  form B canonical: G100 1.118+-0.091 G200 1.208+-0.071 G300 0.946+-0.067 G1M 1.004+-0.089 G3M 0.939+-0.112 | chi2 27.0/15 | shape chi2 19.1/9 -> SPLIT
+  form B alt      : G100 1.022+-0.083 G200 1.144+-0.068 G300 0.922+-0.065 G1M 0.994+-0.088 G3M 0.938+-0.112 | chi2 19.7/15 | shape chi2 11.6/9 -> SPLIT
+catalogue log M* of the lenses, percentiles 5/25/50/75/95/99: 9.74 10.45 10.80 11.08 11.41 11.61
+
+(a) share of the stacked model signal carried by lenses above a stellar mass (share of lenses in brackets)
+  log M* >= 11.0 [0.324]: L3 0.73 at 0.15-0.25 Mpc, 0.85 at 0.5-1.1 Mpc; form B 0.51, 0.60 / 0.52, 0.60
+  log M* >= 11.2 [0.160]: L3 0.51 at 0.15-0.25 Mpc, 0.66 at 0.5-1.1 Mpc; form B 0.28, 0.37 / 0.29, 0.37
+  log M* >= 11.4 [0.055]: L3 0.25 at 0.15-0.25 Mpc, 0.37 at 0.5-1.1 Mpc; form B 0.11, 0.16 / 0.11, 0.16
+
+(b) population capped in stellar mass, both models re-graded on Li's profile  [155 s]
+  cap log M* < 11.5 (removes 0.0268 of the lenses)
+    L3            : G100 0.670+-0.055 G200 0.668+-0.039 G300 0.534+-0.038 G1M 0.570+-0.051 G3M 0.565+-0.067 | chi2 298.7/15 | shape chi2 16.9/9 -> FAILS
+    form B canonical: G100 1.172+-0.095 G200 1.245+-0.073 G300 0.993+-0.070 G1M 1.073+-0.095 G3M 1.019+-0.121 | chi2 31.9/15 | shape chi2 15.9/9 -> SPLIT
+    form B alt      : G100 1.071+-0.087 G200 1.183+-0.070 G300 0.969+-0.068 G1M 1.063+-0.095 G3M 1.018+-0.121 | chi2 23.3/15 | shape chi2 9.8/9 -> SPLIT
+  cap log M* < 11.3 (removes 0.0987 of the lenses)
+    L3            : G100 0.804+-0.065 G200 0.848+-0.050 G300 0.718+-0.051 G1M 0.860+-0.076 G3M 0.862+-0.102 | chi2 55.6/15 | shape chi2 7.3/9 -> FAILS
+    form B canonical: G100 1.280+-0.104 G200 1.336+-0.079 G300 1.099+-0.077 G1M 1.217+-0.108 G3M 1.185+-0.141 | chi2 48.6/15 | shape chi2 11.7/9 -> SPLIT
+    form B alt      : G100 1.168+-0.095 G200 1.275+-0.075 G300 1.073+-0.076 G1M 1.207+-0.107 G3M 1.184+-0.141 | chi2 38.1/15 | shape chi2 7.6/9 -> SPLIT
+  cap log M* < 11.0 (removes 0.3238 of the lenses)
+    L3            : G100 1.249+-0.102 G200 1.478+-0.087 G300 1.428+-0.101 G1M 2.074+-0.184 G3M 1.594+-0.190 | chi2 104.5/15 | shape chi2 17.4/9 -> FAILS
+    form B canonical: G100 1.585+-0.129 G200 1.667+-0.099 G300 1.455+-0.103 G1M 1.696+-0.151 G3M 1.765+-0.210 | chi2 121.9/15 | shape chi2 8.0/9 -> SPLIT
+    form B alt      : G100 1.447+-0.118 G200 1.604+-0.095 G300 1.426+-0.101 G1M 1.685+-0.150 G3M 1.765+-0.210 | chi2 110.2/15 | shape chi2 7.5/9 -> SPLIT
+
+(c) L3 with every stellar mass lowered before the halo is assigned  [200 s]
+  shift -0.1 dex (log mean M_h 13.03): G100 0.757+-0.062 G200 0.765+-0.045 G300 0.619+-0.044 G1M 0.662+-0.059 G3M 0.622+-0.074 | chi2 143.1/15 | shape chi2 14.9/9 -> FAILS
+  shift -0.2 dex (log mean M_h 12.81): G100 0.939+-0.076 G200 0.999+-0.059 G300 0.853+-0.060 G1M 0.987+-0.088 G3M 0.914+-0.108 | chi2 16.2/15 | shape chi2 5.5/9 -> FAILS
+  shift -0.3 dex (log mean M_h 12.59): G100 1.157+-0.094 G200 1.296+-0.077 G300 1.172+-0.083 G1M 1.460+-0.130 G3M 1.276+-0.151 | chi2 49.2/15 | shape chi2 5.4/9 -> SPLIT
+
+(d) veto-aware L3: P(M_h | M*) x exp(-f N_sat)  [351 s]
+  N_sat above half the lens's stellar mass, lens log M* 10.8 / 11.3 at z 0.2, G08: log M_h 12.5: 0.12 / 0.00; log M_h 13.0: 0.89 / 0.03; log M_h 13.5: 3.01 / 0.27; log M_h 14.0: 8.36 / 1.17; log M_h 14.5: 21.82 / 3.67
+  N_sat above half the lens's stellar mass, lens log M* 10.8 / 11.3 at z 0.2, JB14: log M_h 12.5: 0.24 / 0.00; log M_h 13.0: 1.49 / 0.06; log M_h 13.5: 5.22 / 0.47; log M_h 14.0: 15.88 / 2.02; log M_h 14.5: 46.28 / 6.68
+  G08 f = 1.0 (log mean M_h 13.11; model's own kept fraction 0.87): G100 0.674+-0.055 G200 0.674+-0.040 G300 0.537+-0.038 G1M 0.567+-0.050 G3M 0.537+-0.064 | chi2 300.4/15 | shape chi2 19.0/9 -> FAILS
+      Dchi2 (this line - form B) on D-ABS: +273.4 / +280.7
+  G08 f = 0.5 (log mean M_h 13.16; model's own kept fraction 0.92): G100 0.647+-0.053 G200 0.637+-0.038 G300 0.501+-0.035 G1M 0.515+-0.046 G3M 0.483+-0.057 | chi2 422.0/15 | shape chi2 25.4/9 -> FAILS
+      Dchi2 (this line - form B) on D-ABS: +395.0 / +402.4
+  JB14 f = 1.0 (log mean M_h 13.05; model's own kept fraction 0.80): G100 0.704+-0.057 G200 0.715+-0.042 G300 0.578+-0.041 G1M 0.625+-0.056 G3M 0.597+-0.071 | chi2 205.2/15 | shape chi2 13.9/9 -> FAILS
+      Dchi2 (this line - form B) on D-ABS: +178.2 / +185.5
+  JB14 f = 0.5 (log mean M_h 13.12; model's own kept fraction 0.88): G100 0.667+-0.054 G200 0.664+-0.039 G300 0.528+-0.037 G1M 0.553+-0.049 G3M 0.523+-0.062 | chi2 327.8/15 | shape chi2 20.4/9 -> FAILS
+      Dchi2 (this line - form B) on D-ABS: +300.8 / +308.1
+  for scale: the catalogue veto kept 265,669 of 573,706 candidates = 0.46 (it also removes lenses for companions in other haloes and for incomplete spectroscopy)
+
+(e) single NFW closest to each profile (mass and concentration free; data covariance; 15 bins)  [582 s]
+  Li's data (clean1)       log M200c 12.52, c 3.9  (distance 18.9)
+  L3 stack                 log M200c 12.96, c 3.5  (distance 1.2)
+  L1 stack                 log M200c 13.35, c 2.7  (distance 6.8)
+  form B canonical stack   log M200c 12.48, c 3.1  (distance 2.0)
+  Li et al.'s own fit to clean1: log M200c 12.50, c 4.8 (inner bins); 12.53, c 4.0 (all bins)
+  the record's inverted relation at the median lens (log M* 10.80, z 0.19): log M_h 12.50
+done [639 s]. POST HOC; the frozen word stands. Adopts nothing.
