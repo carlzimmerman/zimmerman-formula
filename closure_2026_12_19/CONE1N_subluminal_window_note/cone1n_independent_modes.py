@@ -99,7 +99,7 @@ L2s = sp.expand(L2.subs(sub).doit())
 L2s = sp.expand(sp.powsimp(sp.expand(L2s.subs(sp.exp(sp.I * psi), Ex).subs(sp.exp(-sp.I * psi), 1 / Ex))))
 avg = sp.expand(L2s.coeff(Ex, 0))
 M = sp.Matrix(10, 10, lambda i, j: sp.simplify(avg.coeff(cb[i]).coeff(ca[j])))
-log(f"CONE1N V3  mutate={MUTATE}  quadratic matrix built ({time.time() - T0:.0f} s)")
+log(f"CONE1N V3  mutate={MUTATE}  quadratic matrix built")
 
 # ------------------------------------------------------------------ flat background, P-bar = 0
 M0 = M.subs({p0: 0, g1: 0, g2: 0, g3: 0, w1: K / 2, w2: 0})
@@ -172,7 +172,7 @@ check("I8", g_ok, f"scalar v_group^2/v_front^2 = x(2+x)^2/(1+x)^3, stationary at
 Mg = M.subs({g1: 2 * w1 * p0 * sth, g2: 0, g3: 2 * w1 * p0 * cth})    # P equation: d ln N = 2 w1 P-bar
 D = sp.expand(Mg.det(method="berkowitz"))
 D = sp.expand(D.subs(sth ** 2, 1 - cth ** 2))
-log(f"  background determinant done ({time.time() - T0:.0f} s); still contains sin(theta0): {D.has(sth)}")
+log(f"  background determinant done; still contains sin(theta0): {D.has(sth)}")
 PD = sp.Poly(sp.expand(D.subs(w, v * k)), k)
 lead = sp.factor(PD.coeff_monomial(k ** PD.degree()))
 u2 = K ** 2 * p0 ** 2                                                 # u0 = K p0
@@ -222,7 +222,8 @@ check("I12", worst < mp.mpf("1e-5"), f"window numbers {num}; largest relative di
       "canonical and alt each reproduce the lane's a0 L*, eta_min/gamma - 1 and beta_min to 1e-5 (its printed digits)")
 
 npass = sum(c["pass"] for c in checks)
-log(f"CONE1N V3: {npass}/{len(checks)} checks PASS   ({time.time() - T0:.0f} s)")
+log(f"CONE1N V3: {npass}/{len(checks)} checks PASS")
+print(f"  wall time {time.time() - T0:.0f} s (not written to the output files)", file=sys.stderr)
 res = {"mutate": MUTATE, "checks": checks, "n_pass": npass, "n_checks": len(checks), "dispersion": disp,
        "front_speeds_squared": {a: str(q) for a, q in fronts.items()}, "principal_symbol_ratio": str(rat),
        "scalar_front_v2_with_background": str(vs2), "numbers": num}
