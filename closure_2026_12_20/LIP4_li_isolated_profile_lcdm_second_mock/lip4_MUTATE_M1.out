@@ -1,0 +1,34 @@
+LIP4 MUTATE M1. INFORMATION ONLY; changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled.
+lip3.py prefix executed: 265,669 lenses; LIP2 machinery {'KL1': True, 'KL2': True, 'KL3': True, 'KL4': True, 'KL5': True}; LIP3's KM2 True, KM3 True, KM4 True  [40 s]
+KM4b estimator on 40 synthetic samples of 8,000: target 11.0: truth 12.360, estimator 12.358, unshifted window 12.350; target 11.4: truth 13.080, estimator 13.085, unshifted window 13.044; target 11.7: truth 13.620, estimator 13.620, unshifted window 13.560 -> max 0.005 dex (line 0.03) -> PASS
+KM1 second mock file: 2,807,485,395 bytes, sha256 4500856497878376202cde482f09ff77616ad0bef03896c36a0c16e3d0a14d1d; unit labels {'pos': 'kpccm', 'vel': 'km/s', 'mstar': 'Msun', 'm200': 'Msun', 'r200': 'kpccm', 'm500': 'Msun'}; h 0.68 (file), Omega_m 0.3 (file), z 0.1920 (file)
+    51,040 galaxies (centrals 0.644; smallest log M* 8.42), 478,980 haloes; positions 0.001 to 99.999 Mpc/h, 0.1-99.9 % range [99.89, 99.79, 99.9], share outside the box 0.00000
+    unit closure of m200c against r200c (3,845 haloes above 1e12): +0.0001 dex (line 0.05); 1-d velocity rms 300 km/s; centrals above log M* 11.0: 1.783e-04 per Mpc^3 = 0.69 x the catalogue's
+    clauses {'span': True, 'inside': True, 'closure': True, 'velocity': True, 'attributes': True, 'density': True} -> PASS  [41 s]
+KM3s conversions to the lane's M200c (simulation's 200c and 500c): vs bisection 2.3e-08 dex (line 1e-4); 200c 11.5 -> 11.492, 200c 13.0 -> 12.991, 200c 14.5 -> 14.489, 500c 11.5 -> 11.616, 500c 13.0 -> 13.136, 500c 14.5 -> 14.660 -> PASS
+veto: 20,084 candidate centrals above log M* 9.1; kept V0 0.349, V0+V1 0.341; candidates without a positive host m200c: 0.0036  [41 s]
+KM5 brute-force veto for 1000 random candidates: 0 disagreements -> PASS
+kept fraction by log M* (catalogue | first mock V0 | this mock V0 | this mock V0+V1), each mock in its own masses:
+    9.50-9.75: 0.30 | 0.21 | 0.28 | 0.28   (candidate share 0.039; mock N 4,203)
+    9.75-10.00: 0.33 | 0.26 | 0.31 | 0.31   (candidate share 0.059; mock N 3,848)
+    10.00-10.25: 0.37 | 0.31 | 0.37 | 0.37   (candidate share 0.087; mock N 2,884)
+    10.25-10.50: 0.41 | 0.36 | 0.48 | 0.48   (candidate share 0.129; mock N 1,719)
+    10.50-10.75: 0.46 | 0.43 | 0.60 | 0.58   (candidate share 0.178; mock N 1,114)
+    10.75-11.00: 0.51 | 0.51 | 0.68 | 0.61   (candidate share 0.203; mock N 727)
+    11.00-11.25: 0.56 | 0.61 | 0.73 | 0.60   (candidate share 0.161; mock N 366)
+    11.25-11.50: 0.63 | 0.72 | 0.79 | 0.63   (candidate share 0.074; mock N 124)
+    11.50-11.75: 0.68 | 0.81 | 0.90 | 0.54   (candidate share 0.017; mock N 48)
+    11.75-12.00: 0.72 | 0.91 | 1.00 | 0.65   (candidate share 0.001; mock N 23)
+  all candidates: catalogue 0.463; weighted to the catalogue's candidate masses: first mock V0 0.468; this mock V0 0.592, V0+V1 0.533
+satellites among all mock galaxies passing V0: 0.013 (log M* >= 10), 0.035 (>= 11)
+abundance offsets (catalogue minus mock, dex), 15 of 19 thresholds usable: 10.8:+0.14 10.9:+0.13 11.0:+0.10 11.1:+0.08 11.2:+0.05 11.3:+0.00 11.4:-0.09 11.5:-0.20 11.6:-0.20 11.7:-0.20
+    centrals at log M* 10.4-10.6: median log M200c all 12.11 (N 1038), kept 12.11 (N 558)
+    centrals at log M* 10.9-11.1: median log M200c all 12.65 (N 410), kept 12.60 (N 282)
+    centrals at log M* 11.4-11.6: median log M200c all 13.31 (N 77), kept 13.27 (N 67)
+
+================ [LM] sample 6,999 mock centrals; log10 mean M200c 12.821; stack weight in cells with fewer than 50 mock haloes 0.0146, beyond the mock's mass range 0.0110  [86 s]
+  D-ABS  : G100 0.803+-0.065(-3.01s)* G200 0.860+-0.051(-2.76s)* G300 0.736+-0.052(-5.09s)* G1M 0.879+-0.078(-1.56s) G3M 0.876+-0.104(-1.20s) | chi2 49.0/15 p 1.78e-05
+  D-SHAPE: G300 0.876+-0.062(-2.00s) G1M 1.046+-0.093(+0.50s) G3M 1.043+-0.124(+0.35s) | chi2 6.5/9 p 0.688 (anchor 0.840) -> SPLIT
+  [M1] [canonical] form B chi2 76.7; Dchi2 (LM - form B) -76.7 -> LCDM CLOSER
+  [M1] [alt] form B chi2 54.7; Dchi2 (LM - form B) -54.7 -> LCDM CLOSER
+M1 (data := LM model): LM reads PASSES ON LI'S ISOLATED PROFILE. registered bite: True
