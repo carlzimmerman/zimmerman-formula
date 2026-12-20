@@ -1119,5 +1119,5 @@ limited by the 2026-09-02 exclusion and by the 2026-08-28 retraction of the "der
 the record against the source. **Not checked:** the journal version's text and equation numbers; whether the
 programme's later exclusions of its own DBI sector apply at Blanchet & Skordis's parameter values (nothing here says
 their result is wrong); other documents that may repeat the wording. Source reading and the mapping between the two
-functions: `closure_2026_12_20/CMPL11_completion_v11_errata/THE_COMPLETION_V11_ERRATA_NOTE.md`. The sources of THE
-COMPLETION carry this as errata item 5 (version 11, prepared 2026-12-20).
+functions: `closure_2026_12_20/CMPL11_completion_v11_errata/THE_COMPLETION_V11_ERRATA_NOTE.md`. THE COMPLETION carries
+this as errata item 5 from version 11, published 2026-12-20, DOI 10.5281/zenodo.25451343.
