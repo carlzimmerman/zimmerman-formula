@@ -2,7 +2,7 @@
 """SPC1: is CONE1's mildly superluminal causal branch (eta < gamma_L) open? S1 health, S2 causality, S3 Cherenkov
 closure, S5 PFT1 bounds (driver), S6 eta window. S4 (the z = 3 heavy mode) is spc1_heavy.py.
 
-Charter FROZEN_CRITERIA.md, addenda CHARTER_ADDENDUM_A1.md and CHARTER_ADDENDUM_A2.md (precision ladder from C5's dps 120;
+Charter FROZEN_CRITERIA.md, addenda CHARTER_ADDENDUM_A1.md, _A2.md and _A3.md (precision ladder from C5's dps 120;
 CHER1's null_vectors rebound to CUT1's term-magnitude congruence routine; every strength validated at dps 300; control C0). C5 loaded as CONE1/CHER1 do (outputs to devnull); CHER1's
 committed cher1_cherenkov.py executed without main() for strength / ref_R / VT2; nothing committed is edited.
 Information only; frozen v3s kappa = 1/2 FITTED; footings computed separately, never pooled.
@@ -106,6 +106,23 @@ def S_of(Ms, r, kk, foot):
     R, _ = strength(Ms, mp.re(r), kk, v)
     return VT2 * (1 - VT2) ** 2 * R / ref_R(kk, VT2, foot=foot)[0]
 
+def S_fallback(par, kk, foot, r0):
+    """A3: strength raised at the working precision -> dps 300 and dps 800, each re-solved; agree to 1e-6 or UNRESOLVED."""
+    vals = []
+    for dps in (300, 800):
+        mp.mp.dps = dps
+        try:
+            mo2 = modes(par, kk)
+            r2 = min(roots_pos(mo2), key=lambda q: abs(q - r0))
+            vals.append(S_of(mo2["Ms"], r2, kk, foot))
+        except Exception:
+            vals.append(None)
+    mp.mp.dps = 120
+    a, b = vals
+    if a is not None and b is not None and ((a == 0 and b == 0) or (b != 0 and abs(a / b - 1) < mp.mpf("1e-6"))):
+        return a, "validated (120 raised)"
+    return mp.mpf(0), "UNRESOLVED"
+
 def roots_pos(mo):
     seen = []
     for rr in mo["roots"]:
@@ -128,8 +145,12 @@ def solve(par, kk, foot, with_S=True):
         v = mp.re(r) / kk
         m = {"v": v, "S": mp.mpf(0), "S_status": "kinematic-zero", "r": r}
         if with_S and v < VP_HI:                      # S for every mode a 1e20 eV proton could emit
-            m["S"] = S_of(mo["Ms"], r, kk, foot)
-            m["S_status"] = ("unvalidated (accepted at dps %d)" % d0) if d0 != 120 else "pending"
+            try:
+                m["S"] = S_of(mo["Ms"], r, kk, foot)
+                m["S_status"] = ("unvalidated (accepted at dps %d)" % d0) if d0 != 120 else "pending"
+            except Exception:
+                m["S"], m["S_status"] = S_fallback(par, kk, foot, r)
+                mp.mp.dps = d0
         out.append(m)
     w2k2 = sorted(mp.re(x) for x in sm["w2_over_k2"])
     pend = [m for m in out if m["S_status"] == "pending"]     # A2 repair 3: validate every S at dps 300
