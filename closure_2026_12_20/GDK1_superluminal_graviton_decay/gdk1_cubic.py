@@ -5,10 +5,12 @@ Charter FROZEN_CRITERIA.md; addenda CHARTER_ADDENDUM_A1.md (section 4) and CHART
 C5 (covariant_push_2026_10_22/C5_health/c5_health.py) is executed unedited up to its H4 block with outputs to devnull,
 as LVUV1 did; no record file is edited.
 
-Output: gdk1_cubic.pkl (the order-3 monomials with at most one tensor field, and the order-2 part's C0 result) and
-gdk1_cubic.out. Bookkeeping: tensor fields (h+, hx) carry an extra marker tau; at order 3 only tau^0 and tau^1 terms are
-kept (vertices with two or more graviton legs are used by no route C channel); at order 2 all terms are kept, so C0 sees
-the full quadratic matrix. Budget: 8 CPU-hours (A1 section 4), checked between stages.
+Output: gdk1_cubic.pkl (the order-3 monomials with at most two tensor fields, and the order-2 part's C0 result) and
+gdk1_cubic.out. Bookkeeping: tensor fields (h+, hx) carry an extra marker tau; at order 3 tau^0, tau^1 and tau^2 terms are
+kept (only the three-graviton vertex is dropped: T -> T + T is collinear-only for luminal gravitons in the EFT); at
+order 2 all terms are kept, so C0 sees the full quadratic matrix. (First run kept tau <= 1; the decay script's smoke test
+showed open channels needing two graviton legs, S -> T + T, V -> T + T, T -> T + S, so the stage was re-run with tau <= 2
+before any graded rate.) Budget: 8 CPU-hours (A1 section 4), checked between stages.
 
   OMP_NUM_THREADS=1 nice -n 10 python3 -B gdk1_cubic.py
 """
@@ -54,14 +56,14 @@ X4 = (t, x, y, z); Xs = (x, y, z)
 F = {nm: sp.Function(nm)(*X4) for nm in NAMES}
 
 def trunc(e):
-    """keep eps^0..2 (all tau) and eps^3 with tau^0, tau^1"""
+    """keep eps^0..2 (all tau) and eps^3 with tau^0, tau^1, tau^2"""
     e = sp.expand(e)
     out = 0
     for i in range(4):
         c = e.coeff(eps, i)
         if c == 0: continue
         if i == 3:
-            c = sp.expand(c); c = c.coeff(tau, 0) + tau * c.coeff(tau, 1)
+            c = sp.expand(c); c = c.coeff(tau, 0) + tau * c.coeff(tau, 1) + tau ** 2 * c.coeff(tau, 2)
         out += c * eps ** i
     return out
 def mul(a, b): return trunc(sp.expand(a) * sp.expand(b))
@@ -126,7 +128,7 @@ budget("P sector")
 Ltot = sp.expand(Lgrav + LW + clock + LE + LL + LF)
 L2 = Ltot.coeff(eps, 2).subs(tau, 1)
 L3 = Ltot.coeff(eps, 3)
-L3_0, L3_1 = sp.expand(L3.coeff(tau, 0)), sp.expand(L3.coeff(tau, 1))
+L3_0, L3_1, L3_2 = sp.expand(L3.coeff(tau, 0)), sp.expand(L3.coeff(tau, 1)), sp.expand(L3.coeff(tau, 2))
 budget("collect")
 
 # ---------------------------------------------------------------- C0: order-2 part on (t, z) equals C5's Mloc (flat)
@@ -160,11 +162,12 @@ def monomials(L):
         key = tuple(sorted(fl))
         out[key] = out.get(key, 0) + coef
     return [(sp.simplify(c), list(kk)) for kk, c in out.items() if sp.simplify(c) != 0]
-mono0, mono1 = monomials(L3_0), monomials(L3_1)
-log(f"  cubic monomials: {len(mono0)} with no tensor field, {len(mono1)} with one tensor field")
+mono0, mono1, mono2 = monomials(L3_0), monomials(L3_1), monomials(L3_2)
+log(f"  cubic monomials: {len(mono0)} with no tensor field, {len(mono1)} with one, {len(mono2)} with two")
 budget("monomials")
 pickle.dump({"NAMES": NAMES, "C0_pass": bool(C0_ok), "mono_tau0": [(str(c), m) for c, m in mono0],
-             "mono_tau1": [(str(c), m) for c, m in mono1], "cpu_s": cpu()}, open(PKL, "wb"))
+             "mono_tau1": [(str(c), m) for c, m in mono1],
+             "mono_tau2": [(str(c), m) for c, m in mono2], "cpu_s": cpu()}, open(PKL, "wb"))
 log(f"done: wall {time.time() - T0:.0f} s, cpu {cpu():.0f} s; written {os.path.basename(PKL)}")
 open(OUTF, "w").write("\n".join(lines) + "\n")
 sys.exit(0 if C0_ok else 1)
