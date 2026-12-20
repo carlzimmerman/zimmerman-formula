@@ -24,7 +24,7 @@ shuffled, so the test discriminates.
 **The one NOT_BOUND_3D: Zimmerman 266** (Gaia DR4 1967171682449670016, WBC14). RV(C) = −59.2 ± 1.3 km/s against
 the host centre-of-mass −49.0 ± 0.7 (6.9σ). Caveats: host A has `rv_renormalised_gof` 32.7 (RV-variable, likely a
 spectroscopic binary itself), host B has only 3 RV transits, and A and B differ by 10 km/s from each other; C vs A
-alone is 5.5 km/s (3.1σ). Its sky-plane v/v_esc was already 0.985. Per the criteria it is a **candidate
-retraction**: no change to Zenodo or Skydex without Carl's decision.
+alone is 5.5 km/s (3.1σ). Its sky-plane v/v_esc was already 0.985. Per the criteria it was a candidate
+retraction; **Carl's decision (2026-12-20): keep it listed with a flag** (`CARL_DECISION_2026-12-20_ZIMMERMAN_266.md`).
 
 WBC16 results carry the caveat that the host's unseen inner companion can shift its RV; the inner orbit is not removed.
