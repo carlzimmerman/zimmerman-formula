@@ -1076,3 +1076,48 @@ galaxies live in (e_N = 0.03–0.1) the accreted charge multiplies the lensing a
 Δχ² ≥ +100 on both footings; only an external field of order a₀ itself throttles the accretion enough (8–19 M_b inside 500 kpc)
 for the amplitude budget to absorb the rest. Both ways recorded. Two bugs fixed on the way (boost applied to the homogeneous
 background; no external field) and the audit that prompted this was the user's: ΛCDM-native inputs had entered a framework verdict.
+
+## ⚠ 2026-12-20 — MISATTRIBUTED AND OVERSTATED: "a bounded K(Q) reverses / dissolves Blanchet & Skordis's published 455× no-go"
+
+**Carried by** THE COMPLETION (v10, DOI 10.5281/zenodo.24521154, and the earlier versions with the DBI sector), The
+Completion, For Everyone (v1, DOI 10.5281/zenodo.21865866) and the covariant modified-inertia field theory (v7, DOI
+10.5281/zenodo.21863384). In this
+repository: `opus_48_extended_research/papers/THE_COMPLETION_PAPER.tex` (abstract and the subsection "Boundedness is
+necessary: a no-go for power laws"), `THE_COMPLETION.md` (table rows 7 and 8), `THE_COMPLETION_FOR_EVERYONE.md`,
+`COVARIANT_MI_FIELD_THEORY.md` §13.2 with its Zenodo description, and the printed output of
+`real_research/reviews/mi_dbi_khronon_2026.py` and `mi_virialisation_verdict_2026.py`.
+
+**What the source says.** L. Blanchet & C. Skordis, JCAP 11 (2024) 040, arXiv:2404.06584 (version 2 read on 2026-12-19,
+Secs. 4.3.1 to 4.3.3, twice and independently). Sec. 4.3.1: for the quadratic function, chosen for definiteness, cosmology
+wants μ⁻¹ below about 0.22 kpc and MOND wants it above about 100 kpc; the authors call this a tension. They give no
+ratio and never use the word "no-go". Sec. 4.3.2: a cubic or quartic term with a large coefficient (of order 10⁵ or 10⁶)
+reconciles the two requirements, at a naturalness cost the authors state. Sec. 4.3.3: a DBI-inspired function,
+K = (2μ²/λ_D)[1 − √(1 − λ_D(Q−1)²)], behaves approximately as dust in the early universe as well and matches both MOND
+and the CMB at λ_D of order 1; a full comparison with data is left for future work.
+
+**The error.** The August function, K = −M⁴ + μ²Λ_D²[1 − √(1 − u²/Λ_D²)], is theirs plus the constant −M⁴, with
+λ_D = (Q₀/Λ_D)² and μ² normalised differently. The reconciliation of MOND with cosmology by a DBI-type function is
+their result, published in the same paper the August text cited for the tension. No version credited it.
+
+**Withdrawn.**
+- "reverses the sign", "dissolved", "no-go": the quadratic case was a tension for one illustrative function, and its
+  authors resolved it themselves.
+- "published 455×": the factor is this programme's arithmetic (100 kpc / 0.22 kpc), not a published figure.
+- "boundedness is necessary", "every polynomial fails", "only boundedness gives w → 0": their Sec. 4.3.2 reconciles the
+  two requirements with polynomial terms. What stands is the algebra for a single power: K ~ uⁿ gives early-time
+  w → 1/(n−1).
+- "226× margin": computed at Λ_D = Q₀ against a bound at one epoch. At that setting the programme's own CLASS run
+  returns a 325% deviation in TT (correction banner of 2026-08-09 in `mi_dbi_khronon_2026.py`), and the entry of
+  2026-09-02 above excludes the single-field sector outright. The margin should not have stayed in the abstract.
+- "cosmology becomes a lower bound on μ⁻¹": the August papers' own reading of the early-time scaling; the source does not
+  state it, and it is not claimed as a new result.
+
+**What remains this programme's own in that sector:** the constant offset −M⁴ = −ρ_Λ (w = −1 at the minimum), already
+limited by the 2026-09-02 exclusion and by the 2026-08-28 retraction of the "derived" framing.
+
+**Direction of the error:** too favourable to this programme. Found on 2026-12-19 while checking an outside summary of
+the record against the source. **Not checked:** the journal version's text and equation numbers; whether the
+programme's later exclusions of its own DBI sector apply at Blanchet & Skordis's parameter values (nothing here says
+their result is wrong); other documents that may repeat the wording. Source reading and the mapping between the two
+functions: `closure_2026_12_20/CMPL11_completion_v11_errata/THE_COMPLETION_V11_ERRATA_NOTE.md`. The sources of THE
+COMPLETION carry this as errata item 5 (version 11, prepared 2026-12-20).
