@@ -1,0 +1,14 @@
+462a463,471
+> def read_xm(path):   # OCR1B departure D1: Gaia source ids are 19-digit integers; float64 rounds them
+>     import csv
+>     out = read_csv(path)
+>     rows = list(csv.DictReader(open(path)))
+>     for k in ("dr3_source_id", "source_id"):
+>         out[k] = np.array([int(r[k]) for r in rows], dtype=np.int64)
+>     return out
+> 
+> 
+663c672
+<     S = hb_sample(fits_path, read_csv(xm_csv) if xm_csv else None)
+---
+>     S = hb_sample(fits_path, read_xm(xm_csv) if xm_csv else None)
