@@ -598,6 +598,13 @@ $g^2$) at $g_{\rm bar}=a_0$, and the data choose the Langmuir one.)*
 > **Note (29 November 2026).** Version 10 (DOI [10.5281/zenodo.24521154](https://doi.org/10.5281/zenodo.24521154), published 2026-11-25) is errata only and says the document is no
 > longer a viable field theory; see the 29 November block at the top of this page. The text below describes version 9 and is kept
 > as the record of that date.
+>
+> **Note (20 December 2026).** Version 11 (DOI [10.5281/zenodo.25451343](https://doi.org/10.5281/zenodo.25451343)) is errata only. It adds errata item 5: apart from a
+> constant, the paper's offset-DBI function is the DBI-inspired function that Blanchet & Skordis introduce themselves in Sec. 4.3.3 of
+> JCAP 11 (2024) 040, where they show it can match both MOND and the CMB. Four claims of the paper are withdrawn: that it reverses or
+> dissolves a published no-go; the 455× as a published figure; that every polynomial fails; and the 226× margin. The plain-language
+> companion (v2, DOI [10.5281/zenodo.25452500](https://doi.org/10.5281/zenodo.25452500)) and the covariant modified-inertia paper (v8, DOI
+> [10.5281/zenodo.25452517](https://doi.org/10.5281/zenodo.25452517)) carry the same notice. See the entry of 2026-12-20 in [RETRACTIONS.md](RETRACTIONS.md).
 
 The full action, the pressure promotion, the derived a₀(z), and the no-ghost/c_T = 1 health
 results — with the non-claims led by "κ = ½ NOT DERIVED".
@@ -791,6 +798,8 @@ Enforced by the scripts, not by trust.
 
 Plain text on purpose, so that titles and DOIs are searchable. Versions of one record share a concept DOI; cite the concept DOI for "latest".
 
+*The eighteen rows above the v1.11 row of "The one-half in a₀" were added on 2026-12-20: every version deposited after the 2026-12-18 update. Each DOI was taken from the committed deposit receipts; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-12-20 (dates are the records' publication dates in UTC). A row marked SUPERSEDED has a corrected later version; cite that one.*
+
 *Rows dated 2026-11-30 and later were added on 2026-12-18. Each DOI was taken from commit messages and the committed deposit records; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-12-18 (dates are the records' publication dates in UTC). Every version deposited in that period has its own row.*
 
 *Rows dated 2026-11-19 and later were added on 2026-11-29. Each DOI was taken from the committed deposit records and commit messages; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-11-29 (dates are the records' publication dates in UTC, so a deposit made late on 28 November in US Eastern time is dated 29 November).*
@@ -803,6 +812,24 @@ Plain text on purpose, so that titles and DOIs are searchable. Versions of one r
 
 | date | DOI | title | version |
 |---|---|---|---|
+| 2026-12-20 | [10.5281/zenodo.25452517](https://doi.org/10.5281/zenodo.25452517) (concept 21854914) | A local, generally covariant field theory of modified inertia | v8 (errata only: status notice, and credit to Blanchet & Skordis) |
+| 2026-12-20 | [10.5281/zenodo.25452500](https://doi.org/10.5281/zenodo.25452500) (concept 21865865) | The Completion, For Everyone: the whole theory in plain words | v2 (errata only: status notice, and credit to Blanchet & Skordis) |
+| 2026-12-20 | [10.5281/zenodo.25451343](https://doi.org/10.5281/zenodo.25451343) (concept 21863521) | The completion: a relativistic field theory carrying a_0 = kappa c sqrt(G rho_Lambda) | v11 (errata only: credit to Blanchet & Skordis, four claims withdrawn) |
+| 2026-12-20 | [10.5281/zenodo.25437098](https://doi.org/10.5281/zenodo.25437098) (concept 25437097) | A Ghost-Free, Subluminal Window in a Khronon Realisation of a MOND-Type Law, and the Cherenkov Condition on It | v1.0 |
+| 2026-12-19 | [10.5281/zenodo.25435157](https://doi.org/10.5281/zenodo.25435157) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.17 |
+| 2026-12-19 | [10.5281/zenodo.25428043](https://doi.org/10.5281/zenodo.25428043) (concept 25428042) | A Speed Bound for Multi-Scalar Realisations of MOND: c²_max ≥ (d ln a/d ln g_N)⁻¹, Lean-certified, and its conditional consequence for analytic UV completion | v1.0 |
+| 2026-12-19 | [10.5281/zenodo.25426311](https://doi.org/10.5281/zenodo.25426311) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.16 |
+| 2026-12-19 | [10.5281/zenodo.25426271](https://doi.org/10.5281/zenodo.25426271) (concept 25423010) | Single-Scalar MOND Is Superluminal (a Known Result): a Lean-certified restatement and its conditional consequence for analytic UV completion | v1.1 (corrects v1.0: the superluminality result is prior art) |
+| 2026-12-19 | [10.5281/zenodo.25425225](https://doi.org/10.5281/zenodo.25425225) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.15 |
+| 2026-12-19 | [10.5281/zenodo.25423011](https://doi.org/10.5281/zenodo.25423011) (concept 25423010) | Every Single-Scalar Realisation of MOND Is Superluminal: a conditional, Lean-certified obstruction to analytic UV completion, perturbative string theory included | v1.0 — SUPERSEDED by v1.1 |
+| 2026-12-18 | [10.5281/zenodo.25400156](https://doi.org/10.5281/zenodo.25400156) (concept 25400155) | 98 uncatalogued co-moving companions of Gaia DR4 stars with astrometric acceleration solutions: candidate hierarchical triples | v1.0 |
+| 2026-12-18 | [10.5281/zenodo.25399486](https://doi.org/10.5281/zenodo.25399486) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.14 |
+| 2026-12-18 | [10.5281/zenodo.25399440](https://doi.org/10.5281/zenodo.25399440) (concept 25399050) | TVP-T as the de Sitter Thermal-Time Clock: an equivalent reading, not a derivation, of the coefficient kappa = 1/2 in a0 = kappa c sqrt(G rho_Lambda) | v1.1 (corrects v1.0: an equivalent reading, not a derivation) |
+| 2026-12-18 | [10.5281/zenodo.25399051](https://doi.org/10.5281/zenodo.25399051) (concept 25399050) | Thermal Time Fixes the One-Half: the coefficient kappa = 1/2 in a0 = kappa c sqrt(G rho_Lambda) read off the de Sitter modular clock | v1.0 — SUPERSEDED by v1.1 |
+| 2026-12-18 | [10.5281/zenodo.25397900](https://doi.org/10.5281/zenodo.25397900) (concept 25392990) | 262 uncatalogued co-moving companions of Gaia DR4 resolved binaries, including Bandit (HD 108973), Smokey, Crispy Chicken and Fried Okra | v1.1 (corrects v1.0: 262 companions, not 304) |
+| 2026-12-18 | [10.5281/zenodo.25397706](https://doi.org/10.5281/zenodo.25397706) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.13 |
+| 2026-12-18 | [10.5281/zenodo.25394691](https://doi.org/10.5281/zenodo.25394691) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.12 |
+| 2026-12-18 | [10.5281/zenodo.25392991](https://doi.org/10.5281/zenodo.25392991) (concept 25392990) | 304 uncatalogued co-moving companions of Gaia DR4 resolved binaries, including Bandit (HD 108973), Smokey, Crispy Chicken (HD 156924) and Fried Okra | v1.0 — SUPERSEDED by v1.1 |
 | 2026-12-18 | [10.5281/zenodo.25388366](https://doi.org/10.5281/zenodo.25388366) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.11 |
 | 2026-12-18 | [10.5281/zenodo.25381645](https://doi.org/10.5281/zenodo.25381645) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.9 |
 | 2026-12-17 | [10.5281/zenodo.25365928](https://doi.org/10.5281/zenodo.25365928) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.8 |
