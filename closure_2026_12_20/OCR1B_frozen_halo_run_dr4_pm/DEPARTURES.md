@@ -31,3 +31,34 @@ reduced sample (20-30 kpc 0.663 +- 0.032, N 360; 30-40 kpc 0.707 +- 0.049, N 116
 word. Nothing from the exact-id run, which does not exist yet.
 
 kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
+
+## D2 (2026-12-20, after both runs and the robustness check; before any variant number exists): the new outer anisotropy rests on a few stars far above escape speed; two post hoc variants, information only
+
+**What the two runs gave (frozen words unchanged by this entry).** As frozen (float ids, 607 stars with proper motions):
+RR Lyrae s = +0.128 +- 0.082, LEVEL (FRAGILE) on both footings; BHB s = -0.165 +- 0.054; 55-80 kpc beta NOT USABLE.
+Exact ids (1,445 stars): RR Lyrae s = +0.102 +- 0.063, LEVEL (FRAGILE) on both footings (d_B 3.00 / 2.90, d_L 3.45);
+BHB s = -0.019 +- 0.075; 55-80 kpc beta measured for the first time, -0.235 +- 0.259 (N 99).
+
+**What the check found (`ocr1b_beta_check.py` / `.out`, committed before its run).** The outer value is not robust.
+The two outer bins each hold three stars whose Galactocentric-rest tangential speed (two sky components) is 566 to
+1,011 km/s, with errors of 21 to 48 km/s: 1,011 / 617 / 566 km/s on 40-55 kpc and 975 / 720 / 700 km/s on 55-80 kpc.
+The inner two bins (1,115 stars) have none above 328 km/s. Under the fitted model itself (dispersion near 100 km/s per
+component plus errors) the expected number above 500 km/s among 99 stars is about 0.002; three are seen. Such speeds
+are two to three times any escape speed at these radii, so these are most likely not halo stars at the assigned
+distance (a star nearer than assigned has its speed overstated in proportion). Without the three fastest the lane's own
+fit gives beta = +0.330 +- 0.145 on 55-80 kpc, and with the error terms times 1.3 it gives +0.350 +- 0.168; an
+estimator that shares no code with the fit gives -1.14 +- 0.73 on all 99 stars and -0.001 without the three fastest.
+The frozen RR Lyrae route has a tangential-speed cut (800 km/s, criteria section 3). The frozen BHB route has none,
+and the twins contain no contaminants, so no gate could see this.
+
+**Two post hoc variants (information only; no word of OCR1 or of this lane changes).** `ocr1b_variant.py` runs
+`ocr1_exactid.py` unchanged except that BHB stars whose tangential speed exceeds a cut lose their proper motion for
+the beta fit (they stay in the line-of-sight sample, as any star without a proper motion does):
+- V800: cut at 800 km/s, the number the frozen criteria already use for the RR Lyrae route.
+- V500: cut at 500 km/s, which removes the six stars listed above and no other (the next fastest are 487 and 481).
+For a Gaussian population with the fitted dispersion a cut at 500 km/s removes about one star in 10^5, so the cut
+itself does not move beta; what it removes is the tail.
+
+**What I had seen when writing this.** Everything in both runs and in the check output. Not blind in any sense.
+
+kappa = 1/2 and 5.41 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.
