@@ -2,7 +2,8 @@
 """SPC1: is CONE1's mildly superluminal causal branch (eta < gamma_L) open? S1 health, S2 causality, S3 Cherenkov
 closure, S5 PFT1 bounds (driver), S6 eta window. S4 (the z = 3 heavy mode) is spc1_heavy.py.
 
-Charter FROZEN_CRITERIA.md, addendum CHARTER_ADDENDUM_A1.md. C5 loaded as CONE1/CHER1 do (outputs to devnull); CHER1's
+Charter FROZEN_CRITERIA.md, addenda CHARTER_ADDENDUM_A1.md and CHARTER_ADDENDUM_A2.md (precision ladder from C5's dps 120;
+CHER1's null_vectors rebound to CUT1's term-magnitude congruence routine; every strength validated at dps 300; control C0). C5 loaded as CONE1/CHER1 do (outputs to devnull); CHER1's
 committed cher1_cherenkov.py executed without main() for strength / ref_R / VT2; nothing committed is edited.
 Information only; frozen v3s kappa = 1/2 FITTED; footings computed separately, never pooled.
 
@@ -28,7 +29,27 @@ sys.argv = _argv
 mp, bg, modes, PC = gc["mp"], gc["bg"], gc["modes"], gc["PC"]
 summarize = gc["g"]["summarize"]
 strength, ref_R, VT2, a0L, FOOT, LPC = gc["strength"], gc["ref_R"], gc["VT2"], gc["a0L"], gc["FOOT"], gc["LPC"]
-mp.mp.dps = 300
+assert mp.mp.dps == 120                                   # C5's own precision (A2 repair 1)
+
+def null_vectors_scaled(Ms, r):
+    """CUT1's committed null_vectors_scaled (cut1_cutoff.py, ADDENDUM_A2 there): diagonal congruence by the size of the
+    pencil's terms, null v' of D A D gives v = D v'. Constants tied to the working precision (SPC1 A2 repair 2):
+    floor 10^-(dps - 50), null threshold 10^-floor(2 dps/7); at dps 700 these are CUT1's 1e-650 and 1e-200."""
+    A = Ms[0] + r * Ms[1] + r * r * Ms[2]
+    n = A.rows
+    floor = mp.mpf(10) ** -(mp.mp.dps - 50)
+    sc = [1 / mp.sqrt(max(max(abs(Ms[0][i, j]) + abs(r * Ms[1][i, j]) + abs(r * r * Ms[2][i, j]) for j in range(n)),
+                          floor)) for i in range(n)]
+    As = mp.matrix([[sc[i] * A[i, j] * sc[j] for j in range(n)] for i in range(n)])
+    U, Sv, V = mp.svd_c(As)
+    Vh = V.transpose_conj()
+    out = []
+    for i in range(n):
+        if Sv[i] < mp.mpf(10) ** -((2 * mp.mp.dps) // 7) * Sv[0]:
+            v = mp.matrix([sc[a] * Vh[a, i] for a in range(n)])
+            out.append(v / mp.norm(v))
+    return out
+gc["null_vectors"] = null_vectors_scaled                  # used by CHER1's strength and ref_R (A2 repair 2)
 
 HBARC_EVM = mp.mpf("1.97327e-7")
 HBARC_GEVM = mp.mpf("1.97327e-16")
@@ -64,26 +85,29 @@ def check(cid, ok, val, thr):
     log(f"{cid} {'PASS' if ok else 'FAIL'}  {val}  [{thr}]")
 
 # ------------------------------------------------------------------ one (background, k)
-def solve(par, kk, foot, with_S=True):
-    mo, err = None, None
-    for dps in (300, 800):
+def modes_ladder(par, kk):
+    """A2 repair 1: dps 120, nudge, dps 300, dps 800; first with 5 modes accepted."""
+    err = None
+    for dps, nudge in ((120, False), (120, True), (300, False), (800, False)):
         mp.mp.dps = dps
+        k_ = kk * (1 + mp.mpf("1e-6")) if nudge else kk
         try:
-            try:
-                mo = modes(par, kk)
-            except mp.libmp.libhyper.NoConvergence:
-                kk = kk * (1 + mp.mpf("1e-6")); mo = modes(par, kk)
-            sm = summarize(mo, kk)
+            mo = modes(par, k_)
+            sm = summarize(mo, k_)
             if sm["n_modes"] >= 5:
-                break
-        except Exception as ex:                       # counted as an unhealthy point (A1 sec. 2)
-            mo, err = None, repr(ex)
-    if mo is None:
-        mp.mp.dps = 300
-        return {"k": kk, "failed": True, "err": err, "healthy": False, "modes": [], "w2k2": []}
-    healthy = not (sm["n_ghost"] or sm["n_unstable"] or sm["zero_roots"] or sm["n_modes"] != 5)
-    seen, out = [], []
-    Rref = None
+                return mo, sm, k_, dps
+            err = f"n_modes {sm['n_modes']}"
+        except Exception as ex:
+            err = repr(ex)[:120]
+    return None, None, kk, err
+
+def S_of(Ms, r, kk, foot):
+    v = mp.re(r) / kk
+    R, _ = strength(Ms, mp.re(r), kk, v)
+    return VT2 * (1 - VT2) ** 2 * R / ref_R(kk, VT2, foot=foot)[0]
+
+def roots_pos(mo):
+    seen = []
     for rr in mo["roots"]:
         r = rr["w"]
         if abs(mp.im(r)) > mp.mpf(10) ** -20 * abs(r) or mp.re(r) <= 0:
@@ -91,18 +115,43 @@ def solve(par, kk, foot, with_S=True):
         if any(abs(r - q) <= mp.mpf(10) ** -12 * abs(q) for q in seen):
             continue
         seen.append(r)
+    return seen
+
+def solve(par, kk, foot, with_S=True):
+    mo, sm, kk, d0 = modes_ladder(par, kk)
+    if mo is None:
+        mp.mp.dps = 120
+        return {"k": kk, "failed": True, "err": d0, "healthy": False, "modes": [], "w2k2": []}
+    healthy = not (sm["n_ghost"] or sm["n_unstable"] or sm["zero_roots"] or sm["n_modes"] != 5)
+    out = []
+    for r in roots_pos(mo):
         v = mp.re(r) / kk
-        S = mp.mpf(0)
-        if with_S and v < VP_HI:                      # S computed for every mode a 1e20 eV proton could emit
-            if Rref is None:
-                Rref = ref_R(kk, VT2, foot=foot)[0]
-            R, _ = strength(mo["Ms"], mp.re(r), kk, v)
-            S = VT2 * (1 - VT2) ** 2 * R / Rref
-        out.append({"v": v, "S": S})
-    out.sort(key=lambda m: m["v"])
+        m = {"v": v, "S": mp.mpf(0), "S_status": "kinematic-zero", "r": r}
+        if with_S and v < VP_HI:                      # S for every mode a 1e20 eV proton could emit
+            m["S"] = S_of(mo["Ms"], r, kk, foot)
+            m["S_status"] = ("unvalidated (accepted at dps %d)" % d0) if d0 != 120 else "pending"
+        out.append(m)
     w2k2 = sorted(mp.re(x) for x in sm["w2_over_k2"])
-    mp.mp.dps = 300
-    return {"k": kk, "failed": False, "healthy": healthy, "modes": out, "w2k2": w2k2,
+    pend = [m for m in out if m["S_status"] == "pending"]     # A2 repair 3: validate every S at dps 300
+    if pend:
+        mp.mp.dps = 300
+        try:
+            mo2 = modes(par, kk)
+            rs2 = roots_pos(mo2)
+            for m in pend:
+                r2 = min(rs2, key=lambda q: abs(q - m["r"]))
+                S2 = S_of(mo2["Ms"], r2, kk, foot)
+                ok = (S2 == 0 and m["S"] == 0) or (S2 != 0 and abs(m["S"] / S2 - 1) < mp.mpf("1e-6"))
+                m["S_status"] = "validated" if ok else "UNRESOLVED"
+                m["S_300"] = S2
+        except Exception:
+            for m in pend:
+                m["S_status"] = "unvalidated (dps-300 solve failed)"
+    for m in out:
+        m.pop("r", None)
+    out.sort(key=lambda m: m["v"])
+    mp.mp.dps = 120
+    return {"k": kk, "failed": False, "healthy": healthy, "modes": out, "w2k2": w2k2, "dps": d0,
             "n": (sm["n_modes"], sm["zero_roots"], sm["n_ghost"], sm["n_unstable"])}
 
 def nontensor(pt):
@@ -141,17 +190,19 @@ def point(task):
     Delta = 1 + 4 * et * par["P0"] ** 2
     expected = sorted([gl * Delta / et, gf / et, gf / et, mp.mpf(1), mp.mpf(1)])
     # loss integrals I(E) in GeV^2 (trapezoid in ln k of S_tot k^2), emission iff v < v_p(E)
-    I, unres = {}, {}
+    I, unres, bad_S = {}, {}, {}
     for En, E in EN.items():
         xs, ys_ = [], []
         good = [q for q in pts if not q["failed"] and q["k"] <= kL(E) * (1 + mp.mpf("1e-9"))]
         for q in good:
             kG = q["k"] / LSTAR_M * HBARC_GEVM
             st = sum(m["S"] for m in nontensor(q) if m["v"] < vp(E))
+            if any(m["S_status"] == "UNRESOLVED" for m in nontensor(q) if m["v"] < vp(E)):
+                bad_S[En] = True
             xs.append(mp.log(kG)); ys_.append(st * kG ** 2)
         I[En] = sum((xs[i + 1] - xs[i]) * (ys_[i] + ys_[i + 1]) / 2 for i in range(len(xs) - 1))
         top = good[-1] if good else None
-        unres[En] = bool(top is None or (abs(top["k"] / kL(E) - 1) > 1e-6 and ys_[-1] > 0))
+        unres[En] = bool(top is None or (abs(top["k"] / kL(E) - 1) > 1e-6 and ys_[-1] > 0) or bad_S.get(En, False))
     vmin = min((m["v"] for q in pts if not q["failed"] for m in nontensor(q)), default=mp.mpf("nan"))
     kvmin = min(((m["v"], q["k"]) for q in pts if not q["failed"] for m in nontensor(q)), default=(None, None))[1]
     ctdev = [abs(m["v"] - 1) for q in pts if not q["failed"] and q["k"] >= mp.mpf(10) ** 5 for m in q["modes"]
@@ -165,6 +216,9 @@ def point(task):
             "vmin": mp.nstr(vmin, 30), "k_at_vmin": mp.nstr(kvmin, 6) if kvmin is not None else None,
             "emit_k_1e20": [mp.nstr(q["k"], 6) for q in pts if not q["failed"] and n_slow(q, VP_HI) > 0],
             "I_GeV2": {k_: mp.nstr(v_, 8) for k_, v_ in I.items()}, "unresolved": unres,
+            "S_rows": [(mp.nstr(q["k"], 6), mp.nstr(m["v"], 10), mp.nstr(m["S"], 8), m["S_status"]) for q in pts
+                       if not q["failed"] for m in q["modes"] if m["S_status"] != "kinematic-zero"],
+            "dps_used": sorted(set(q.get("dps") for q in pts if not q["failed"])),
             "max_cT_minus_1": mp.nstr(max(ctdev), 5) if ctdev else None}
 
 def run(pool, etaf, us, ths, label):
@@ -237,12 +291,28 @@ def main():
         open(OUTF, "w").write("\n".join(lines) + "\n"); json.dump(res, open(JSONF, "w"), indent=1, default=str)
         sys.exit(1 if bite else 0)
 
-    # ---------------- PFT1 at every scan eta (S5, S6), three at a time, while the grids run
+    # ---------------- control C0 (A2 repair 4): CHER1's S_inf with the rebinding
+    GLx = [(1 - mp.sqrt(mp.mpf(3) / 5)) / 2, mp.mpf(1) / 2, (1 + mp.sqrt(mp.mpf(3) / 5)) / 2]
+    GLw = [mp.mpf(5) / 18, mp.mpf(8) / 18, mp.mpf(5) / 18]
+    c0 = {}
+    for foot in FOOTS:
+        Sb = mp.mpf(0)
+        for w_, c_ in zip(GLw, GLx):
+            par0 = bg(a0L(foot), y=mp.mpf("1e8"), beta_v=BETA, etaf=mp.mpf("1.25"), gFf=1, mu=0, theta=mp.acos(c_))
+            pt = solve(par0, mp.mpf(10) ** 24, foot)
+            Sb += w_ * sum(m["S"] for m in pt["modes"] if m["v"] < VP_HI)
+        c0[foot] = Sb / a0L(foot) ** 2
+    c0dev = max(abs(v_ / (mp.mpf(8) / 3) - 1) for v_ in c0.values())
+    res["C0"] = {f: mp.nstr(v_, 12) for f, v_ in c0.items()}
+    check("C0", c0dev < mp.mpf("1e-6"), f"S_inf/(a0L*/c^2)^2 {res['C0']} (rel dev from 8/3 {mp.nstr(c0dev, 3)})",
+          "control: CHER1's saturated strength reproduced with the A2 rebinding")
+
+    # ---------------- PFT1 at every scan eta (S5, S6), two at a time, while the grids run
     etas_str = [mp.nstr(e, 15) for e in ETAS_SCAN]
     queue, running = list(etas_str), []
     def pump():
         running[:] = [p for p in running if p.poll() is None]
-        while queue and len(running) < 3:
+        while queue and len(running) < 2:
             running.append(pft1(queue.pop(0)))
     pump()
     with mpr.get_context("fork").Pool(4) as pool:
@@ -281,7 +351,15 @@ def main():
     res["S6_window"] = window
     log(f"S6 window (S1, S2, S3, S5 pass) eta/gamma_L: {window}")
     K = {c["id"]: c["pass"] for c in checks}
-    if all(K[c] for c in ("S1", "S2", "S3", "S5")):
+    res["S6_info_own_tensor_dev"] = {es: scan[es]["grade"]["max_cT_minus_1"] for es in etas_str}
+    res["S6_info_fail_only_PFT1_O3"] = [es for es in etas_str if all(scan[es]["grade"][c] for c in ("S1", "S2", "S3"))
+                                        and not scan[es]["S5"]["O1-O4"]
+                                        and all(scan[es]["S5"].get("flags", {}).get(c) for c in ("O1", "O2", "O4"))]
+    log(f"  S6 info: own tensor |c_T - 1| per eta {res['S6_info_own_tensor_dev']}; fail S5 only via PFT1 O3 selector: "
+        f"{res['S6_info_fail_only_PFT1_O3']}")
+    if not K["C0"]:
+        word = "NOT EVALUABLE (control C0 failed)"
+    elif all(K[c] for c in ("S1", "S2", "S3", "S5")):
         word = "BRANCH-OPEN (pending S4: OPEN if S4 passes, OPEN-EFT-ONLY if not)"
     elif not window:
         word = "SPC1-BRANCH-CLOSED"
