@@ -5,7 +5,8 @@
   python3 -B CONE1N_publish.py --decision <committed decision file> --check    all gates; no network; token not read
   python3 -B CONE1N_publish.py --decision <committed decision file> --publish  all gates, then the record
 
-Gates: the decision file is committed at HEAD as on disk and names CONE1 and Zenodo (not in --prepare); no receipt yet; the
+Gates: the decision file is this folder's CARLS_DECISION_<date>_CONE1N_ZENODO.md, committed at HEAD as on disk and naming
+CONE1 and Zenodo (not in --prepare; no other committed file can stand in for it); no receipt yet; the
 Lean rebuild logs equal the lane's committed logs, the good build ends "exit 0" with four axiom lines and no sorryAx, the
 false twin ends "exit 1"; the lane's committed outputs carry 8/8 and its word, and each mutation its registered bite;
 rerun_compare.py re-runs with exit 0; cone1n_independent_modes.py re-runs 12/12 with exit 0 and its false twin exits 1
@@ -44,7 +45,10 @@ def gates(argv):
         if "--decision" in argv: refuse("--prepare takes no decision file; it never deposits")
     else:
         if "--decision" not in argv or argv.index("--decision") + 1 >= len(argv): refuse("no --decision <committed file>")
-        perm = argv[argv.index("--decision") + 1]; b = head(perm)
+        perm = argv[argv.index("--decision") + 1]; bn = os.path.basename(perm)
+        if os.path.dirname(perm) != REL or not (bn.startswith("CARLS_DECISION_") and bn.endswith("_CONE1N_ZENODO.md")):
+            refuse(f"the decision file must be {REL}/CARLS_DECISION_<date>_CONE1N_ZENODO.md")
+        b = head(perm)
         if b is None or rd(perm) != b: refuse(f"{perm} is not committed at HEAD as on disk")
         if b"CONE1" not in b or b"Zenodo" not in b: refuse("the decision file does not name CONE1 and Zenodo")
     if os.path.exists(RECEIPT): refuse(f"{RECN} exists: already published")
