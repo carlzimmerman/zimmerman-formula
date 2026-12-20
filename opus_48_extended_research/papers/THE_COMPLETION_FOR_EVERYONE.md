@@ -4,7 +4,38 @@
 
 Zimmerman, Carl P. — Briar Creek Tech
 
-Version 1, 2026-08-09.
+Version 1, 2026-08-09; version 2, 2026-12-20 (errata only).
+
+<!-- v2 erratum begin -->
+**VERSION 2 ERRATA (2026-12-20) — read before citing anything below.** Two notices. Nothing below has
+been rewritten; the text stands as version 1 published it.
+
+1. **The theory described here is no longer viable.** The technical paper this document accompanies,
+   *The Completion*, has carried an errata notice since its version 10 of 2026-10-12 (latest version:
+   DOI 10.5281/zenodo.25451343). Later tests by this same program closed four of its pillars. The
+   single dark field cannot do the job of dark matter: it suppresses the clustering of matter by
+   44–100% at the scale tested. The gravity law fails a Solar System test when read as modified
+   gravity, and fails gravitational lensing (at about 21σ) when read as modified inertia. The link
+   between a₀ and dark energy is a target relation, not a derivation. The coefficient κ = ½ is
+   fitted. What survives is the a₀ pattern in galaxy data, its fit to the SPARC galaxies, and a
+   testable prediction for how a₀ changes with redshift. As this document says of itself, the
+   technical paper governs.
+2. **Credit to Blanchet and Skordis, and four withdrawn claims** (Section 8, "Feature three";
+   Sections 14 and 18). Section 8 says that Blanchet and Skordis published "what amounted to a
+   no-go" and that this program's capped function "dissolves" it. That is wrong on credit and
+   overstated. In the same 2024 paper (JCAP 11 (2024) 040, arXiv:2404.06584, their Sec. 4.3.3)
+   Blanchet and Skordis introduce a capped function of the DBI type themselves, and show that it can
+   match both galaxies and the microwave background, with a full comparison with data left open.
+   The function used here is theirs plus a constant. They call the trouble with the parabola a
+   tension, and they resolve it themselves. Withdrawn: "no-go", "dissolves" and "the dissolution of
+   the 455× no-go", including where Sections 14 and 18 list it as original to this program; the
+   "factor of 455" as a published figure (it is this program's arithmetic on their two bounds,
+   100 kpc and 0.22 kpc); "No power law can work" (their Sec. 4.3.2 reconciles the two requirements
+   by adding cubic or quartic terms, at a cost in naturalness that they state; what stands is that a
+   single power law gives the wrong early universe); and the "226-fold margin" (computed at a
+   setting that this program's own microwave-background run rejects). The source reading is in the
+   file `THE_COMPLETION_V11_ERRATA_NOTE.md` of the technical paper's record.
+<!-- v2 erratum end -->
 
 *This is the plain-language companion to a technical paper called **The Completion** (DOI
 10.5281/zenodo.21863521). Nothing in this document is new. Every claim here is the readable version

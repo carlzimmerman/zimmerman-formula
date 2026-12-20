@@ -3,7 +3,39 @@
 **Carl P. Zimmerman**
 Briar Creek Tech
 
-*Version 7 (2026-08-09). Changes from earlier versions are listed in §12.*
+*Version 7 (2026-08-09); version 8 (2026-12-20, errata only). Changes from earlier versions are listed in §12.*
+
+<!-- v8 erratum begin -->
+**VERSION 8 ERRATA (2026-12-20) — read before citing §13.** Two notices. Nothing below has been
+rewritten; the text stands as version 7 published it.
+
+1. **§13 is governed by the errata of the paper it summarises.** §13 summarises the relativistic
+   completion published as *The Completion* (latest version: DOI 10.5281/zenodo.25451343). That
+   record has carried an errata notice since its version 10 of 2026-10-12, which states that it is no
+   longer a viable field theory: the single-field dark sector is excluded; the static limit fails the
+   Solar System as modified gravity and fails lensing as modified inertia (about $21\sigma$; compare
+   §8 here); the $a_0$–dark-energy link is a target relation, not a derivation; and
+   $\kappa=\tfrac12$ is fitted. The "Changes in v7" entries of §12 that report the completion as
+   achieved are to be read with that notice.
+2. **§13.2: credit to Blanchet & Skordis, and four withdrawn claims.** Apart from the constant
+   $-M^4$ and normalisations, the bounded function of §13.2 is the DBI-inspired function that
+   Blanchet & Skordis introduce in Sec. 4.3.3 of the paper cited there (JCAP **11** (2024) 040,
+   arXiv:2404.06584), with $\lambda_D=(Q_0/\Lambda_D)^2$. They show there that it behaves
+   approximately as dust in the early universe and can match both MOND and the CMB, with a full
+   comparison with data left open. No version of this document said so, and it should have.
+   Accordingly, in §12 ("Changes in v7", item 2) and in §13.2: "dissolves" / "is dissolved",
+   "reverses" and "a published no-go" are withdrawn (the authors adopt the quadratic for
+   definiteness, call the result a tension, and resolve it themselves in their Secs. 4.3.2 and
+   4.3.3); the factor $455\times$ is this work's arithmetic on their two bounds ($100$ kpc and
+   $0.22$ kpc), not a published figure; "No finite power reaches $w=0$; only boundedness does" is
+   withdrawn as a statement that polynomial functions fail (their Sec. 4.3.2, which §13.2 mentions,
+   reconciles the two requirements with cubic or quartic terms, at a naturalness cost), leaving
+   only the limit $w\to1/(n-1)$ for a single power; and the "$226\times$ margin" is withdrawn (it
+   was computed at $\Lambda_D=Q_0$, a setting that this work's own Boltzmann-code script
+   `mi_dbi_cmb_class_run_2026.py` rejects: there the khronon's equation of state peaks at $0.207$ at
+   recombination; the CMB pass quoted in §13.2 is at $\Lambda_D\le10^{-2}$). The source reading is
+   in the file `THE_COMPLETION_V11_ERRATA_NOTE.md` of the record of *The Completion*.
+<!-- v8 erratum end -->
 
 ---
 
