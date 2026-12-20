@@ -11,3 +11,41 @@ Nothing else changes. Seen so far beyond the criteria's list: the keys of Li's `
 and `tables/samples.csv` (lens counts).
 
 kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
+
+## D2 (2026-12-20, after the graded run, before any number below exists): post hoc red-team of the LCDM lines
+
+The graded run read LIP2-FORM-B-CLOSER-EVERY-LINE on both footings: every frozen LCDM line predicts more signal than
+Li's profile shows (standard line L3: data / model 0.447 +- 0.040 at 0.5-1.1 Mpc). That word stands as frozen and is
+not re-graded. Before it is reported, the LCDM side is attacked as hard as a fail would be, because three things the
+frozen lines do not control could each produce an over-prediction without LCDM being at fault:
+
+1. **The massive tail of the rebuilt population.** Li's lens masses are not published; LIP1 rebuilt the population.
+   An NFW stack is carried by its most massive lenses far more than a form B stack is, so a tail that Li's sample does
+   not have would hurt only LCDM.
+2. **The stellar-mass scale.** Moster et al. calibrated on one catalogue's masses; the DESI group catalogue's may sit
+   higher at the massive end, where the inverted relation is steepest.
+3. **The veto itself.** A lens is kept only if no galaxy above half its stellar mass lies within 1 Mpc and 1000 km/s.
+   At fixed stellar mass that removes rich haloes, so P(M_h given M*, kept) is cut at the top. No frozen line has this.
+
+Script `lip2_posthoc.py` (committed before its run), all POST HOC, none a word of this lane:
+- (a) share of the stacked signal carried by lenses above log M* 11.0, 11.2, 11.4, for L3 and for form B;
+- (b) L3 and form B re-graded with the population capped at log M* < 11.5, 11.3, 11.0 (both models, same cap);
+- (c) L3 with every stellar mass lowered by 0.1, 0.2, 0.3 dex before the halo is assigned;
+- (d) a veto-aware line: P(M_h given M*) times exp(-f N_sat), N_sat the expected number of accreted subhaloes whose
+  galaxy (same relation, same 0.15 dex scatter) exceeds half the lens's stellar mass, from the unevolved subhalo mass
+  function in two published forms; f = 1 counts every accreted subhalo as a surviving companion seen by the survey
+  (the most the veto can do in this model), f = 0.5 half of them. f = 0 is L3.
+- (e) the single NFW (mass and concentration free) that best matches each LCDM stack, beside Li et al.'s own fit to
+  the data (log M200c 12.50, c 4.8), to state the gap in mass.
+
+What I expect: the over-prediction shrinks a lot under (b) and (d), because the excess sits in the few per cent most
+massive lenses. If so the honest word for the result is that the simple LCDM lines are not a fair prediction for a
+veto-selected sample and a mock with the same veto is needed; if the over-prediction survives (b) to (d), it is
+sturdier than that.
+
+Also recorded: the independent check `lip2_verify.py` reproduced the L1 and L2 lens terms to 0.1 % and 0.5 %; its
+two-halo line was MISSED at 1.41 Mpc (28 % against a 25 % line, the side expected from the harness's exclusion radius;
+within 1 % by 4.5 Mpc). And: the mutation runs, done before the graded run, showed L3 about twice form B in amplitude
+(the printed error on A), which with LIP1's known amplitudes told me the sign of the graded result before it ran.
+
+kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
