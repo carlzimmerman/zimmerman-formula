@@ -133,7 +133,7 @@ v1.16 (2026-12-19; published on Zenodo as the next version after v1.15, DOI 10.5
 Milgrom (1984), Bekenstein (2004) and Bruneton and Esposito-Farese (2007); CNG1 cited as its corrected v1.1 (DOI 10.5281/zenodo.25426271);
 the Bruneton and Esposito-Farese causality argument added to the objections. No other change; no gate word moves.
 
-v1.17 (2026-12-19; to be published on Zenodo as the next version after v1.16): new subsection 7.5 on the preferred-frame
+v1.17 (2026-12-19; published on Zenodo as the next version after v1.16, DOI 10.5281/zenodo.25435157): new subsection 7.5 on the preferred-frame
 route. CNG2 (N scalars, DOI 10.5281/zenodo.25428043) cited; CONE1 healthy subluminal khronon window; LVUV1 healthy z = 3
 Horava extension at power-counting level; PFT1 preferred-frame bounds passed (alpha1 <= 6.5e-13, alpha2 <= 2e-14 at 1 AU;
 G_cos/G_N - 1 = -1.5e-3; c_T = c; non-tensor radiation 7.5e-14); CHER1 Cherenkov radiation stated as the open problem.
