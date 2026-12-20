@@ -15,7 +15,17 @@ alt footings computed separately, never pooled; no gate word moves. Nothing here
 
 ## Word
 
-**No charter word is reached.** At the candidate (β = 1e-3, η = 0.99 γ_L) four checks pass:
+**SPC1-BRANCH-OPEN (by Carl's decision of 2026-12-20, `CARLS_DECISION_2026-12-20_SPC1_S2_HIGH_K.md`, commit 658cef429b),
+with the z = 3 completion conditional on Λ_HL ≲ 2.6 eV.**
+
+This word rests on a **post-hoc reading** of S2, made after the graded numbers were seen. At y = 1e8, S2 is read from the
+high-k fronts of `spc1_front_info.py` (< 1e-15 from kL★ ≥ 1e18) instead of the frozen kL★ = 1e5/1e6 recipe, which is
+dominated there by field-induced terms. Everywhere else the frozen recipe is kept and passes to 8.1e-13.
+
+Under this reading the S6 window is η/γ_L ∈ {0.99, 0.9, 0.5, 0.25, 0.1}. The three η closest to γ_L are excluded only by
+PFT1's O3 selector, and 0.8 by one UNRESOLVED strength.
+
+**As graded on the frozen recipe, before that decision, no charter word was reached.** At the candidate (β = 1e-3, η = 0.99 γ_L) four checks pass:
 - S1 health;
 - S3 Cherenkov;
 - S4 the z = 3 completion;
