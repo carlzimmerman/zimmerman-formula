@@ -1120,4 +1120,6 @@ the record against the source. **Not checked:** the journal version's text and e
 programme's later exclusions of its own DBI sector apply at Blanchet & Skordis's parameter values (nothing here says
 their result is wrong); other documents that may repeat the wording. Source reading and the mapping between the two
 functions: `closure_2026_12_20/CMPL11_completion_v11_errata/THE_COMPLETION_V11_ERRATA_NOTE.md`. THE COMPLETION carries
-this as errata item 5 from version 11, published 2026-12-20, DOI 10.5281/zenodo.25451343.
+this as errata item 5 from version 11, published 2026-12-20, DOI 10.5281/zenodo.25451343. The Completion, For Everyone
+carries it from version 2 (DOI 10.5281/zenodo.25452500) and the covariant modified-inertia field theory from version 8
+(DOI 10.5281/zenodo.25452517), both errata-only versions published 2026-12-20.
