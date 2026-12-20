@@ -1,0 +1,21 @@
+CUT1  mutate=M3  beta=1e-3  gamma_F=gamma_L  mu_K=0  L*=24 pc  y=1.0e+8 (saturated self-field)  dps 700
+  Lambda_HL range (LVUV1 addendum A1): [0.005112, 2.419e+16] eV; v_p(1e19 eV) = 1 - 4.402e-21
+K0 PASS  S_inf/(a0L)^2 {'canonical': '2.66666661333', 'alt': '2.66666661333'} (rel dev from 8/3 2.0e-8)  [control: CHER1's S_inf reproduced without the UV block to 1e-6]
+  Lambda 0.005112 eV: survive all False; min D 8.129e+23 m; unresolved False; unhealthy False
+  Lambda 1.0 eV: survive all False; min D 2.125e+19 m; unresolved False; unhealthy False
+  Lambda 1000.0 eV: survive all False; min D 2.125e+13 m; unresolved False; unhealthy False
+  Lambda 1.0e+6 eV: survive all False; min D 2.125e+7 m; unresolved False; unhealthy False
+  Lambda 1.0e+9 eV: survive all False; min D 21.24 m; unresolved False; unhealthy False
+  Lambda 1.0e+11 eV: survive all False; min D 0.002124 m; unresolved False; unhealthy False
+  Lambda 1.0e+12 eV: survive all False; min D 2.124e-5 m; unresolved False; unhealthy False
+  Lambda 1.0e+13 eV: survive all False; min D 2.124e-7 m; unresolved False; unhealthy False
+  Lambda 2.419e+16 eV: survive all False; min D 3.63e-14 m; unresolved False; unhealthy False
+  K1 toy k_x/Lambda for v^2 = 0.8: 0.66874; examples (foot, eta, ct, Lambda, n_slow below, n_slow k>=10 Lambda, edges): [('canonical', '1.25', '0.112701665379', '0.0051121', 1, 0, [{'k_lo_over_Lam': '0.1777228', 'k_hi_over_Lam': '0.17781817', 'n_em_lo': 1, 'n_em_hi': 2}, {'k_lo_over_Lam': '0.70691303', 'k_hi_over_Lam': '0.70732873', 'n_em_lo': 2, 'n_em_hi': 1}, {'k_lo_over_Lam': '5.0831862', 'k_hi_over_Lam': '5.0861754', 'n_em_lo': 1, 'n_em_hi': 0}]), ('canonical', '1.25', '0.5', '0.0051121', 1, 0, [{'k_lo_over_Lam': '0.1777228', 'k_hi_over_Lam': '0.17781817', 'n_em_lo': 1, 'n_em_hi': 2}, {'k_lo_over_Lam': '0.70691303', 'k_hi_over_Lam': '0.70732873', 'n_em_lo': 2, 'n_em_hi': 1}, {'k_lo_over_Lam': '5.0831862', 'k_hi_over_Lam': '5.0861754', 'n_em_lo': 1, 'n_em_hi': 0}])]
+K1 PASS  every combo: no slow mode at k >= 10 Lambda (336 combos)  [every mode slow below Lambda crosses above v_p (k_x exists) at every grid Lambda]
+  K2 heavy (slowest) mode, canonical, eta = 1.25, ct = 0.5, Lambda = lab end: [{'k_over_Lam': '1.0', 'v': '0.044687856', 'S': '499.251123315027', 'emitted': True}, {'k_over_Lam': '3.0', 'v': '0.34760768', 'S': '28997004.4932601', 'emitted': True}, {'k_over_Lam': '5.08319', 'v': '0.9997331', 'S': '1998858028.74998', 'emitted': True}, {'k_over_Lam': '5.08618', 'v': '1.0009098', 'S': '0.0', 'emitted': False}, {'k_over_Lam': '10.0', 'v': '3.8700174', 'S': '0.0', 'emitted': False}, {'k_over_Lam': '100.0', 'v': '387.00819', 'S': '0.0', 'emitted': False}, {'k_over_Lam': '1000.0', 'v': '38700.819', 'S': '0.0', 'emitted': False}, {'k_over_Lam': '10000.0', 'v': '3870081.9', 'S': '0.0', 'emitted': False}, {'k_over_Lam': '100000.0', 'v': '3.8700819e+8', 'S': '0.0', 'emitted': False}, {'k_over_Lam': '1.0e+6', 'v': '3.8700819e+10', 'S': '0.0', 'emitted': False}]
+  K2 reopens the channel at k >= 10 Lambda: False
+K3 FAIL  surviving Lambda_HL [lowest, edge_lo, edge_hi] = None  [some Lambda_HL in LVUV1's range survives 1e19/1e20 eV x 10 kpc/100 Mpc on both footings, all eta, no UNRESOLVED mode, no failed health point; edge bisected to 0.1 dex]
+K4 FAIL  no surviving range  [needs a K3 range]
+K5 PASS  max p_sc/H 3.349e-35  [< 1: strong coupling gives no cutoff (information)]
+CUT1 checks 3/5   WORD: MUTATION RUN   (37 s)
+M3 edge shift (dex, normal/M3 lower bracket): n/a ('NoneType' object is not subscriptable); bites (3 +- 0.2): False
