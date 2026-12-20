@@ -139,3 +139,5 @@ Horava extension at power-counting level; PFT1 preferred-frame bounds passed (al
 G_cos/G_N - 1 = -1.5e-3; c_T = c; non-tensor radiation 7.5e-14); CHER1 Cherenkov radiation stated as the open problem.
 One Outlook sentence, eleven references; CNG2, CONE1, LVUV1, PFT1, CHER1 lanes added to the archive. No gate word moves.
 29 pp, 0 overfull.
+
+v1.18 (2026-12-20; prepared as the next version after v1.17, not yet deposited): subsection 7.5 gains the SPC1 paragraph: CONE1's mildly superluminal causal branch survives gravitational Cherenkov radiation (loss distance >~ 4e76 m); its z = 3 completion survives only for Lambda_HL <~ 2.6 eV; verdict BRANCH-OPEN on a high-k reading of S2 decided after the graded numbers (no word on the frozen recipe). EMS 2005 cited. 30 pp, 0 overfull.
