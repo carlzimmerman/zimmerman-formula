@@ -229,7 +229,14 @@ def s08_task(dps):
     par = params("alt", mp.mpf(1), mp.mpf("0.8"), mp.mpf(0))
     kk = mp.mpf("2.4e-9")
     mp.mp.dps = dps
-    mo = modes(par, kk)
+    mo = None
+    for k_try in (kk, kk * (1 + mp.mpf("1e-6"))):          # fix after the first graded run: CHER1 A3's nudge, then report
+        try:
+            mo = modes(par, k_try); kk = k_try; break
+        except mp.NoConvergence:
+            continue
+    if mo is None:
+        return dps, [("NoConvergence", "NoConvergence")]
     vals = []
     for r in mo["roots"]:
         v = mp.re(r["w"]) / kk

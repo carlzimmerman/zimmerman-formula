@@ -1,0 +1,49 @@
+SPC2  mutate=None  candidate eta/gamma_L = 0.99, beta = 1e-3; F2 kL* = 1e12..1e24
+P0 PASS  y = 0, canonical, theta = 0: F1 vs closed form 2.4e-99, F2 vs closed form 3.71e-39; F1 roots ['1.0', '1.0', '1.010101010101010101010101', '1.010101010101010101010101', '1.010101010101010101010101']  [both <= 1e-12, all five modes]
+candidate grid: 168 points  [14 s]
+P1 PASS  168 of 168 points: five real, finite, positive c^2 (well-formed principal symbol); failing []  [all 168 points]
+P2 PASS  F2 converged at 168 points, UNRESOLVED 0, errors 0; worst F1/F2 relative 2.0e-32; failing []  [all agree to 1e-10]
+P5 (report) max F1 vs CONE1 closed form per y: {'0.0': '2.4e-99', '0.111111': '8.6e-18', '0.25': '3.44e-17', '0.428571': '7.74e-17', '0.666667': '1.38e-16', '1.0': '2.15e-16', '1.5': '3.1e-16', '2.33333': '4.21e-16', '4.0': '5.5e-16', '9.0': '6.97e-16', '999.0': '8.58e-16', '1.0e+8': '8.6e-16'}
+  largest F2 last-step change: 2.0e-26
+P3 window  [584 s]
+  P3 eta/gamma_L=0.999999999999: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.999999: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.999: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.99: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.9: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.8: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.5: P1 12/18, P2 12/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.25: P1 18/18, P2 18/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+  P3 eta/gamma_L=0.1: P1 12/18, P2 12/18, UNRESOLVED 0, worst F1/F2 2.0e-32
+P4  [863 s]
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "<python>/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "<repo>/closure_2026_12_20/SPC2_superluminal_fronts_preregistered/spc2_fronts.py", line 232, in s08_task
+    mo = modes(par, kk)
+  File "<repo>/covariant_push_2026_10_22/C5_health/c5_health.py", line 210, in modes
+    roots = mp.polyroots(cs[::-1], maxsteps=800, extraprec=600) if len(cs) > 1 else []
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>/lib/python3.13/site-packages/mpmath/calculus/polynomials.py", line 196, in polyroots
+    raise ctx.NoConvergence("Didn't converge in maxsteps=%d steps." \
+            % maxsteps)
+mpmath.libmp.libhyper.NoConvergence: Didn't converge in maxsteps=800 steps.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/closure_2026_12_20/SPC2_superluminal_fronts_preregistered/spc2_fronts.py", line 243, in <module>
+    s08 = pool.map(s08_task, [1600, 3200], chunksize=1)
+  File "<python>/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<python>/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+mpmath.libmp.libhyper.NoConvergence: Didn't converge in maxsteps=800 steps.
+exit 1
