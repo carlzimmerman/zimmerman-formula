@@ -798,7 +798,7 @@ Enforced by the scripts, not by trust.
 
 Plain text on purpose, so that titles and DOIs are searchable. Versions of one record share a concept DOI; cite the concept DOI for "latest".
 
-*The eighteen rows above the v1.11 row of "The one-half in a₀" were added on 2026-12-20: every version deposited after the 2026-12-18 update. Each DOI was taken from the committed deposit receipts; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-12-20 (dates are the records' publication dates in UTC). A row marked SUPERSEDED has a corrected later version; cite that one.*
+*The nineteen rows above the v1.11 row of "The one-half in a₀" were added on 2026-12-20: every version deposited after the 2026-12-18 update. Each DOI was taken from the committed deposit receipts; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-12-20 (dates are the records' publication dates in UTC). A row marked SUPERSEDED has a corrected later version; cite that one.*
 
 *Rows dated 2026-11-30 and later were added on 2026-12-18. Each DOI was taken from commit messages and the committed deposit records; each title, version and date is the Zenodo record's own, read from the Zenodo API on 2026-12-18 (dates are the records' publication dates in UTC). Every version deposited in that period has its own row.*
 
@@ -812,6 +812,7 @@ Plain text on purpose, so that titles and DOIs are searchable. Versions of one r
 
 | date | DOI | title | version |
 |---|---|---|---|
+| 2026-12-20 | [10.5281/zenodo.25453208](https://doi.org/10.5281/zenodo.25453208) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.18 |
 | 2026-12-20 | [10.5281/zenodo.25452517](https://doi.org/10.5281/zenodo.25452517) (concept 21854914) | A local, generally covariant field theory of modified inertia | v8 (errata only: status notice, and credit to Blanchet & Skordis) |
 | 2026-12-20 | [10.5281/zenodo.25452500](https://doi.org/10.5281/zenodo.25452500) (concept 21865865) | The Completion, For Everyone: the whole theory in plain words | v2 (errata only: status notice, and credit to Blanchet & Skordis) |
 | 2026-12-20 | [10.5281/zenodo.25451343](https://doi.org/10.5281/zenodo.25451343) (concept 21863521) | The completion: a relativistic field theory carrying a_0 = kappa c sqrt(G rho_Lambda) | v11 (errata only: credit to Blanchet & Skordis, four claims withdrawn) |
