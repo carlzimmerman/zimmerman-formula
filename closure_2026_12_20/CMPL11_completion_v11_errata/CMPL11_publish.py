@@ -102,9 +102,10 @@ def gates(argv):
     # metadata: version 10's plus one paragraph and the version string
     mrel = pin["metadata_file"]; mt = rd(mrel).decode("utf-8")
     if head(mrel) != rd(mrel): refuse(f"{mrel} is not committed at HEAD as on disk")
-    m0, n3 = re.subn(r"<p><strong>v11 \(2026-12-20\).*?</p>(?=<p><strong>v10 \(2026-10-12\))", "", mt, flags=re.S)
-    m0 = m0.replace(f'"version": "{VERSION}"', f'"version": "{pin["version"]}"')
-    if n3 != 1 or md5(m0.encode("utf-8")) != pin["metadata_file_md5_v10"]: refuse("the metadata is not version 10's plus the v11 paragraph and version")
+    hit = re.findall(r"<p><strong>v11 \(2026-12-20\).*?</p>(?=<p><strong>v10 \(2026-10-12\))", mt, flags=re.S)
+    if len(hit) != 1 or hit[0].count("<p>") != 1 or hit[0].count("</p>") != 1: refuse("the metadata does not carry exactly one v11 paragraph before version 10's")
+    m0 = mt.replace(hit[0], "", 1).replace(f'"version": "{VERSION}"', f'"version": "{pin["version"]}"')
+    if md5(m0.encode("utf-8")) != pin["metadata_file_md5_v10"]: refuse("the metadata is not version 10's plus the v11 paragraph and version")
     meta = json.loads(mt)["metadata"]
     if meta["version"] != VERSION or meta["title"] != pin["title"] or not meta["description"].startswith("<p><strong>v11 (2026-12-20) -- ERRATA ONLY"):
         refuse("metadata version, title or leading paragraph is wrong")
