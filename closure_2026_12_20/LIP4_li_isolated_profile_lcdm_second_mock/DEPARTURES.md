@@ -30,3 +30,23 @@ veto's mass test inverted) and `lip4.py` with no second mock on disk (exit 2 by 
    the file's values are used; the criteria said only what happens when they are absent.
 
 kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
+
+## D2 (2026-12-20, after the download and mutations M4, M3, M1; before the graded run): record, no change
+
+The file arrived whole (2,807,485,395 bytes, equal to the server's header; sha256 4500856497878376...d0a14d1d).
+Nothing in the criteria or the script is changed by this entry. The three mutations that need the file bit as
+registered:
+- **M4** (masses read as Msun/h): unit closure reads +0.1676 dex, the clause fails, NOT EVALUABLE.
+- **M3** (halo masses tripled): LM's data / model at 0.5-1.1 Mpc falls to 0.418 of its unmutated value (line 0.75).
+- **M1** (data := LM model): LM PASSES; LCDM CLOSER on both footings.
+
+Seen from the second mock before the graded run, all of it from the mutation runs' control lines: the file's layout
+and unit labels are as the documentation described (positions and r200c in comoving kpc, masses in solar masses,
+velocities in km/s; h 0.68, Omega_m 0.3, z 0.1920 in the attributes); **KM1 passes every clause**, with the unit
+closure at +0.0001 dex over 3,845 haloes and every position inside the box; KM3s 2.3e-8 dex; KM5 0 disagreements in
+1,000; 51,040 galaxies and 478,980 haloes; 20,084 candidate centrals above log M* 9.1, of which the veto keeps 0.349
+(0.341 with the completeness stand-in); 0.36 % of candidates have no positive host m200c; the density of centrals
+above log M* 11.0 is 0.69 times the catalogue's (I had expected it above 1). The M3 and M1 outputs also hold the
+unmutated LM line itself; I read only their bite lines and the lines above, not the graded numbers.
+
+kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
