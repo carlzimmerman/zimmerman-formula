@@ -1,6 +1,6 @@
 # TFX1 result: TFX1-NO-SELECTION
 
-A magnetic flux through the torus, added to Astra 63's Pauli model, does **not** pin the channel area at a = 𝒜/(8πG₄) = 1, so it does not give κ_proxy = ½. It does give something CWJ1 could not: a Planck-scale area fixed by the field content, a = k/(2π) with k = 1/6 − 6c². That area is always below 1/(12π), so its κ_proxy is at least √(3π) ≈ 3.07. Information only; adopts nothing; frozen v3s κ = ½ stays FITTED; footings never pooled. Criteria: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), charter d638260120, committed before the script. The hand algebra and a scratch check of k(c) were seen first, as disclosed there.
+A magnetic flux through the torus, added to Astra 63's Pauli model, does **not** pin the channel area at a = 𝒜/(8πG₄) = 1, so it does not give κ_proxy = ½. It does give something CWJ1 could not: a Planck-scale area fixed by the field content and the Pauli coupling, a = k/(2π) with k = 1/6 − 6c². That area is always below 1/(12π), so its κ_proxy is at least √(3π) ≈ 3.07. Information only; adopts nothing; frozen v3s κ = ½ stays FITTED; footings never pooled. Criteria: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), charter d638260120, committed before the script. The hand algebra and a scratch check of k(c) were seen first, as disclosed there.
 
 ## The mechanism
 
@@ -19,9 +19,13 @@ The second line is a ζ(0) count: each sphere scalar tower gives −2/3, the two
 - C_eff = 0 (flux cancels the Casimir term): a = k/(2π), independent of h. This is a genuine Planck-scale area set by field content, the Candelas–Weinberg outcome. Its largest value is 1/(12π) = 0.0265 at c = 0, and positive solutions need |c| < 1/6.
 - a = 1 sits on this family only at C_eff = h(2π − k): Ψ² tuned to relative precision 1.7 × 10⁻¹²⁰.
 
-## Why the half cannot come from this class
+## Why the half does not come out here (corrected 2026-12-20, after the first version of this note)
 
-κ_proxy² = 1/(4a) = π/(2k). Exact ½ needs k = 2π. Every coefficient k from tower counts, zero modes or trace anomalies is rational: here 1/6 at c = 0. So the tuning-free point always has κ² ∈ π·ℚ, never ¼. The Gauss–Bonnet 4π on one side and a rational count on the other leave a stray π. This is the same obstruction as the flagship's "no rational channel count supplies √π" and Astra's ANOMALY note (central charge 24π needed). In TVP the √π comes from a Gaussian moment ratio, √(3π/8). A geometric route would need an equally non-rational source.
+κ_proxy² = 1/(4a) = π/(2k), so exact ½ needs k = 2π. In this model k = 1/6 − 6c² ≤ 1/6 for every real Pauli coupling c, so the tuning-free point can never reach it: that is the reason, and Lean (i)-(ii) certify it.
+
+The first version of this note went further: it said every such k is rational, so a stray π always remains. That is too strong. k depends on continuous couplings: here c. Off-shell in the sphere flux, the Pauli term is effectively c·f/√h, so k also drifts with the flux. The rational statement (Lean (iii), no rational equals 2π) covers only sectors with no continuous couplings, such as pure free-field counts and anomaly coefficients. With other field content a tuned coupling could put k at 2π. That would be a fit, not a derivation, and the word NO-SELECTION stands. The parallel with the flagship's √π and Astra's ANOMALY (central charge 24π) holds only for the coupling-free case.
+
+Also not in the graded model: the trace-anomaly term β·b·log(h/μ²), which CWJ1 kept. It depends on a separately, but only at order βh (about 10⁻¹²⁰ here), so no number above moves. The equivalence κ = ½ ⇔ 𝒜 = 8πG₄ is inherited from Astra's SHAPE assumptions (unit coupling, thermal prescription) and is not tested here.
 
 ## Steps
 
@@ -37,7 +41,7 @@ The chunked kernel equals Astra's `pauli.model` to 1e-10. The first graded attem
 
 ## What would still be open
 
-A tuning-free a = 1 needs k = 2π: an irrational coefficient in front of log b. Rational counts cannot supply it. A sector with a dimensionful coupling (a mass) brings its own free number. So the half cannot come from the channel-area geometry plus rational one-loop data. It needs a non-rational input of the kind TVP's Gaussian supplies. Caveats as in the charter: the on-shell determinant is used off-shell in the fluxes; the torus-flux photon's own modes are not added (they shift C and k by rational amounts, which Lean (iii) covers); higher loops, measure and Lorentzian stability stay open.
+A tuning-free a = 1 needs k = 2π in front of log b. Coupling-free counts are rational and cannot supply it; a continuous coupling (Pauli c, a mass) can only reach it by tuning. So the channel-area geometry does not select the half by itself. Caveats as in the charter: the on-shell determinant is used off-shell in the fluxes; the torus-flux photon's own modes are not added (they shift C and k by rational amounts, which Lean (iii) covers); higher loops, measure and Lorentzian stability stay open.
 
 ## Files
 
