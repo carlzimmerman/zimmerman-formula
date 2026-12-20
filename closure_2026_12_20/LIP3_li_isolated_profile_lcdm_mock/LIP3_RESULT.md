@@ -110,3 +110,11 @@ Mock: UniverseMachine DR1 (Behroozi, Wechsler, Hearin and Conroy 2019), file `sf
 
 kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy is a gravitating field component, never a
 particle. Adopts nothing.
+
+## Update, 2026-12-20: a second mock (LIP4)
+
+`../LIP4_li_isolated_profile_lcdm_second_mock/` repeated this test on the Simba hydrodynamic simulation. Its LCDM line
+reads data / model 0.879 +- 0.078 at 0.5-1.1 Mpc where this lane's mock reads 0.749 (0.739 through LIP4's estimator,
+which removes a small lean in this lane's mass windows). The two mocks differ by 2.8 times the sampling scatter, so
+"about 1.3 times the signal" above is this mock's answer, not LCDM's: the range over the two mocks is 1.14 to 1.34.
+None of this lane's words change.
