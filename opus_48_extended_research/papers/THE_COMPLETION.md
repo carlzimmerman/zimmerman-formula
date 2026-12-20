@@ -3,7 +3,7 @@
 **A relativistic field theory carrying a₀ = κc√(Gρ_Λ)**
 
 Zimmerman, Carl P. — Briar Creek Tech
-Assembled 2026-08-09; **v2, v3, v4, v5 same day; v6 2026-08-10; v7 2026-08-10 (late); v8 2026-08-10 (night, stages 19–22); v9 2026-08-11; v10 2026-10-12 (errata only)**.
+Assembled 2026-08-09; **v2, v3, v4, v5 same day; v6 2026-08-10; v7 2026-08-10 (late); v8 2026-08-10 (night, stages 19–22); v9 2026-08-11; v10 2026-10-12 (errata only); v11 2026-12-20 (errata only)**.
 **v10 ERRATA — read before citing anything below. This document is no longer a viable field theory;
 it is kept as the record of the 2026-08-11 state.** Four later results close pillars of v9. Nothing
 below has been rewritten; the text stands as v9 published it.
@@ -22,7 +22,26 @@ below has been rewritten; the text stands as v9 published it.
    a₀²(Q) ∝ −K(Q) is a definitional choice. It reproduces −K = ρ_Λ only as an identification at the
    de Sitter minimum (w = −1, a₀ constant); an evolving a₀(z) ∝ √ρ_DE(z) is not derived from the
    action (the open inverse-K(Q) problem).
-4. **κ = ½ is fitted** (already non-claim 1; repeated because it carries every number).
+4. **κ = ½ is fitted** (already non-claim 1; repeated because it carries every number).<!-- v11 erratum begin -->
+5. **(v11, 2026-12-20) Credit to Blanchet & Skordis, and four withdrawn claims.** Apart from the
+   constant −M⁴ and normalisations, the offset-DBI function of §1.2 is the DBI-inspired function
+   that Blanchet & Skordis introduce in Sec. 4.3.3 of the paper cited here for the tension
+   (JCAP 11 (2024) 040, arXiv:2404.06584; §2 row 7 and §6), with λ_D = (Q₀/Λ_D)². They show there
+   that it behaves approximately as dust in the early universe and can match both MOND and the
+   CMB, with a full comparison with data left open. No version of this document said so, and it
+   should have. Accordingly, in §2 rows 7–8 and in the accompanying paper: "reverses sign",
+   "dissolved" and "no-go" are withdrawn (the authors call the quadratic case a tension and
+   resolve it themselves in their Secs. 4.3.2 and 4.3.3); "455×" is this work's arithmetic on
+   their two bounds (100 kpc / 0.22 kpc), not a published figure; "boundedness is necessary",
+   "every polynomial fails" and "only boundedness gives w → 0" are withdrawn as stated (their
+   Sec. 4.3.2 reconciles the two requirements with cubic or quartic terms, at a naturalness
+   cost), leaving only the limit w → 1/(n−1) for a single power; and the "226× margin" is
+   withdrawn (it was computed at Λ_D = Q₀, a value that this work's own Boltzmann-code and
+   stability results exclude for its parameters: they require Λ_D ≤ 10⁻² and ≤ 8.4×10⁻⁷ in units
+   of Q₀). The same wording in the printed output of `real_research/reviews/mi_dbi_khronon_2026.py`
+   and `mi_virialisation_verdict_2026.py` is covered; those scripts are left as published. The
+   source reading, the mapping between the two functions and what was not checked are in
+   `THE_COMPLETION_V11_ERRATA_NOTE.md`.<!-- v11 erratum end -->
 **What survives:** the a₀-line phenomenology g = √(g_N² + g_N a₀), its fit to SPARC, and the
 falsifiable a₀(z) prediction — flat to <1% below z ≈ 5 against the a₀ ∝ H(z) rival. §5's collapse
 speedup stands only as the a₀-line calculation it is (1.96× an upper bound); the theory that would
