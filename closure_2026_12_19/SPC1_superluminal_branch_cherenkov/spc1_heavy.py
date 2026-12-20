@@ -40,13 +40,16 @@ lines, res = [], {"blob": blob_file, "eta_over_gammaL": "0.99"}
 def log(s):
     print(s, flush=True); lines.append(s)
 
+def run_combo(task):                                 # picklable wrapper (CUT1's combo lives in an exec namespace)
+    return combo(task)
+
 def main():
     T0 = time.time()
     log(f"SPC1 S4  eta/gamma_L = 0.99 (superluminal branch)  CUT1 blob {blob_file[:10]}  dps {mp.mp.dps}")
     tasks = [(f, ETA, c, L) for L in LAMS_EV for f in FOOTS for c in GLx]
     cmbs = []
     with mpr.get_context("fork").Pool(4) as pool:
-        for i, r in enumerate(pool.imap_unordered(combo, tasks, chunksize=1)):
+        for i, r in enumerate(pool.imap_unordered(run_combo, tasks, chunksize=1)):
             cmbs.append(r)
             if (i + 1) % 6 == 0:
                 log(f"    {i + 1}/{len(tasks)} combos  {time.time() - T0:.0f} s")
