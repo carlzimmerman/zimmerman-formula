@@ -49,3 +49,27 @@ within 1 % by 4.5 Mpc). And: the mutation runs, done before the graded run, show
 (the printed error on A), which with LIP1's known amplitudes told me the sign of the graded result before it ran.
 
 kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
+
+## D3 (2026-12-20, after the D2 run, before any number below exists): are the two stellar-mass scales the same?
+
+The D2 run showed that the LCDM line's answer turns on the stellar-mass scale: L3 reads data / model 0.45 at 0.5-1.1
+Mpc as frozen, 0.66 with the masses lowered 0.1 dex, 0.99 with 0.2 dex (chi^2 16.2 for 15 bins, below form B's 27.0
+and 19.7), 1.46 with 0.3 dex. Two thirds of L3's signal there comes from the 16 % of lenses above log M* 11.2. The
+relation was calibrated on SDSS masses; the lenses carry the DESI group catalogue's. Nothing so far says whether the
+two scales agree at the massive end, and the reading of this lane depends on it.
+
+One more POST HOC check, script `lip2_abundance.py` (committed before its run), not a word of the lane:
+- count the catalogue's central galaxies above log M* 10.8 to 11.7 in 0.05 <= z <= 0.20 (complete at these masses
+  for r < 19.5), per comoving volume, with the footprint area taken from the catalogue's own sky occupancy;
+- compute the number density of centrals the L3 ingredients themselves imply above the same thresholds (the
+  Sheth-Tormen mass function times the relation with 0.15 dex scatter);
+- report the stellar-mass offset that makes the two agree at each threshold (abundance matching proper), and grade one
+  more line, **L3-AM**: L3 with each lens's stellar mass moved by that offset before the halo is assigned (offset held
+  at its 10.8 value below 10.8). L3-AM has no parameter fitted to the lensing data.
+
+What I expect: I do not know. If the offset is near 0.2 dex, L3-AM will fit and the frozen word, though it stands, is
+a statement about mismatched mass scales and not about LCDM. If it is near zero, the over-prediction is sturdier.
+Limits known now: the footprint area from occupancy is good to roughly 10 %; redshifts assigned from neighbours are
+counted (a variant without them is printed); the mass function is not for M200c.
+
+kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
