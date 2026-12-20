@@ -13,7 +13,7 @@ and the v1.19 receipt does not; the source says version 1.19; metadata is versio
 The archive holds the paper source and figures, the K14/K17/K18 review companion (source and PDF), every top-level lane file
 (scripts, outputs, frozen criteria, notes, Lean files and captures), the independent review folder and the TSC1/TCV1 lane
 folders; the internal review handoff is left out.
-Version 1.19 adds the DIP1 paragraph to subsection 7.5: dipole radiation and the strong-equivalence test of the khronon window pass at leading order for both candidates (neutron-star sensitivity at most 2.4e-18; triple-system bound 1.3e-6). The draft keeps no v1.18 file: PDF and archive are replaced.
+Version 1.19 adds the DIP1 paragraph to subsection 7.5: dipole radiation and the strong-equivalence test of the khronon window pass at leading order for both candidates (neutron-star sensitivity at most 2.4e-18; triple-system bound 1.3e-6), and the GDK1/GKV1 paragraph: graviton emission by the superluminal modes is Planck-suppressed (at most 1.2e-16 per oscillation on the EFT grid, 3.5e-17 on GDK1's grids; words NOT EVALUABLE and ROUTES-DISAGREE, reasons stated). The draft keeps no v1.18 file: PDF and archive are replaced.
 HTTP helpers and token() are those of DR4REC1_zenodo_publish.py, imported read-only. Information only; adopts nothing.
 """
 import glob, hashlib, importlib.util, json, os, subprocess, sys, zipfile
@@ -40,7 +40,9 @@ EXTRA = [(os.path.join(LANE, "claude_review_2026_12_17"), "independent_review"),
          (os.path.join(ROOT, "closure_2026_12_19", "PFT1_preferred_frame_tests"), "PFT1_preferred_frame_tests"),
          (os.path.join(ROOT, "closure_2026_12_19", "CHER1_gravitational_cherenkov_window"), "CHER1_gravitational_cherenkov_window"),
          (os.path.join(ROOT, "closure_2026_12_19", "SPC1_superluminal_branch_cherenkov"), "SPC1_superluminal_branch_cherenkov"),
-         (os.path.join(ROOT, "closure_2026_12_20", "DIP1_dipole_radiation_sensitivities"), "DIP1_dipole_radiation_sensitivities")]
+         (os.path.join(ROOT, "closure_2026_12_20", "DIP1_dipole_radiation_sensitivities"), "DIP1_dipole_radiation_sensitivities"),
+         (os.path.join(ROOT, "closure_2026_12_20", "GDK1_superluminal_graviton_decay"), "GDK1_superluminal_graviton_decay"),
+         (os.path.join(ROOT, "closure_2026_12_20", "GKV1_khronon_graviton_vertex"), "GKV1_khronon_graviton_vertex")]
 LANEF = sorted(f for f in os.listdir(LANE) if os.path.isfile(os.path.join(LANE, f)) and not f.startswith("REVIEW_FOR_CLAUDE"))
 MODES = ("--prepare", "--check", "--publish")
 
