@@ -1,0 +1,16 @@
+# gate refusals, tested in --check and --prepare only (the deposit path is never run as a test)
+## --check with no decision file (FE)
+REFUSED: no --decision <committed file> -- Zenodo not contacted, token not read
+exit 1
+## --check with a committed file that is not a decision file (CMI)
+REFUSED: the decision file must be closure_2026_12_20/CMPL12_companion_errata/CARLS_DECISION_<date>_CMPL12_ZENODO.md -- Zenodo not contacted, token not read
+exit 1
+## --prepare given a decision file (FE)
+REFUSED: --prepare takes no decision file; it never deposits -- Zenodo not contacted, token not read
+exit 1
+## no record named
+REFUSED: say --record FE or --record CMI -- Zenodo not contacted, token not read
+exit 1
+## two modes at once (CMI)
+REFUSED: say exactly one of --prepare / --check / --publish -- Zenodo not contacted, token not read
+exit 1
