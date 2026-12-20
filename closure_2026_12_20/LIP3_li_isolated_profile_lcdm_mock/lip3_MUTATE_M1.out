@@ -1,0 +1,30 @@
+LIP3 MUTATE M1. INFORMATION ONLY; changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled.
+lip2.py prefix executed: 265,669 lenses; LIP2 machinery controls {'KL1': True, 'KL2': True, 'KL3': True, 'KL4': True, 'KL5': True}  [34 s]
+KM2 veto on planted cases: 10 of 10 as constructed -> PASS
+KM3 mass conversion (BN98 Delta 117.6 x mock rho_c -> 200 x lane rho_c): identity 2.6e-12 dex (line 1e-6); vs bisection 7.1e-09 dex (line 1e-4); 11.5 -> 11.431, 13.0 -> 12.921, 14.5 -> 14.408 -> PASS
+KM4 histogram path vs LIP2's posterior (200,000 draws, two masses): max rel 1.30e-03 (line 2e-2) -> PASS  [35 s]
+KM1 mock file: 1,774,199,808 bytes, sha256 7e8292496ef6eaea43c55cee504c9caec9cc5fdaacb194b8c17e5fe17620aaeb; 13,860,936 records; positions -7.799 to 251.955 Mpc/h; 1,560,833 galaxies above 10^8.2 (centrals 0.681); centrals above log M* 11.0: 3.127e-04 per Mpc^3 = 1.22 x the catalogue's -> FAIL  [37 s]
+veto on observed masses: 756,165 candidates; kept V0 0.194, V0+V1 0.189  [41 s]
+veto on true masses: 752,698 candidates; kept V0 0.195  [45 s]
+KM5 brute-force veto for 1000 random candidates: 0 disagreements -> PASS  [53 s]
+kept fraction by log M* (catalogue | mock V0 | mock V0+V1), mock in its own masses:
+    9.50-9.75: 0.30 | 0.21 | 0.21   (candidate share 0.039; mock N 64,623)
+    9.75-10.00: 0.33 | 0.26 | 0.26   (candidate share 0.059; mock N 54,694)
+    10.00-10.25: 0.37 | 0.31 | 0.31   (candidate share 0.087; mock N 48,505)
+    10.25-10.50: 0.41 | 0.36 | 0.36   (candidate share 0.129; mock N 42,616)
+    10.50-10.75: 0.46 | 0.43 | 0.42   (candidate share 0.178; mock N 34,981)
+    10.75-11.00: 0.51 | 0.51 | 0.46   (candidate share 0.203; mock N 22,913)
+    11.00-11.25: 0.56 | 0.61 | 0.48   (candidate share 0.161; mock N 10,766)
+    11.25-11.50: 0.63 | 0.72 | 0.48   (candidate share 0.074; mock N 3,743)
+    11.50-11.75: 0.68 | 0.81 | 0.45   (candidate share 0.017; mock N 959)
+    11.75-12.00: 0.72 | 0.91 | 0.46   (candidate share 0.001; mock N 190)
+  all candidates: catalogue 0.463; mock weighted to the catalogue's candidate masses: V0 0.468, V0+V1 0.407
+satellites among all mock galaxies passing V0: 0.010 (log M* >= 10), 0.023 (>= 11)  [55 s]
+abundance offsets (catalogue minus mock, dex) at log M* 10.8:-0.06 10.9:-0.05 11.0:-0.04 11.1:-0.04 11.2:-0.05 11.3:-0.06 11.4:-0.08 11.5:-0.10 11.6:-0.12 11.7:-0.13   [true masses: -0.06 -0.04 -0.03 -0.03 -0.03 -0.05 -0.06 -0.08 -0.09 -0.10]
+
+================ [LM] sample 147,048 mock centrals; log10 mean M200c 12.903; stack weight in cells with fewer than 100 mock haloes 0.0001  [99 s]
+  D-ABS  : G100 0.732+-0.060(-4.50s)* G200 0.767+-0.045(-5.15s)* G300 0.643+-0.045(-7.89s)* G1M 0.749+-0.067(-3.77s)* G3M 0.759+-0.090(-2.67s)* | chi2 113.0/15 p 4.32e-17
+  D-SHAPE: G300 0.852+-0.060(-2.47s)* G1M 0.993+-0.088(-0.08s) G3M 1.006+-0.119(+0.05s) | chi2 7.8/9 p 0.55 (anchor 0.755) -> FAILS ON LI'S ISOLATED PROFILE
+  [M1] [canonical] form B chi2 156.6; Dchi2 (LM - form B) -156.6 -> LCDM CLOSER
+  [M1] [alt] form B chi2 126.7; Dchi2 (LM - form B) -126.7 -> LCDM CLOSER
+M1 (data := LM model): LM reads PASSES ON LI'S ISOLATED PROFILE. registered bite: True

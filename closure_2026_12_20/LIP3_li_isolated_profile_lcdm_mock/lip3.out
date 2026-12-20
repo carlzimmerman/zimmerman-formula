@@ -1,0 +1,92 @@
+LIP3. INFORMATION ONLY; changes no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled.
+lip2.py prefix executed: 265,669 lenses; LIP2 machinery controls {'KL1': True, 'KL2': True, 'KL3': True, 'KL4': True, 'KL5': True}  [37 s]
+KM2 veto on planted cases: 10 of 10 as constructed -> PASS
+KM3 mass conversion (BN98 Delta 117.6 x mock rho_c -> 200 x lane rho_c): identity 2.6e-12 dex (line 1e-6); vs bisection 7.1e-09 dex (line 1e-4); 11.5 -> 11.431, 13.0 -> 12.921, 14.5 -> 14.408 -> PASS
+KM4 histogram path vs LIP2's posterior (200,000 draws, two masses): max rel 1.30e-03 (line 2e-2) -> PASS  [38 s]
+KM1 mock file: 1,774,199,808 bytes, sha256 7e8292496ef6eaea43c55cee504c9caec9cc5fdaacb194b8c17e5fe17620aaeb; 13,860,936 records; positions -7.799 to 251.955 Mpc/h; 1,560,833 galaxies above 10^8.2 (centrals 0.681); centrals above log M* 11.0: 3.127e-04 per Mpc^3 = 1.22 x the catalogue's -> as frozen FAIL; under D2 (periodic wrap) PASS  [40 s]
+veto on observed masses: 756,165 candidates; kept V0 0.194, V0+V1 0.189  [44 s]
+veto on true masses: 752,698 candidates; kept V0 0.195  [48 s]
+KM5 brute-force veto for 1000 random candidates: 0 disagreements -> PASS  [60 s]
+kept fraction by log M* (catalogue | mock V0 | mock V0+V1), mock in its own masses:
+    9.50-9.75: 0.30 | 0.21 | 0.21   (candidate share 0.039; mock N 64,623)
+    9.75-10.00: 0.33 | 0.26 | 0.26   (candidate share 0.059; mock N 54,694)
+    10.00-10.25: 0.37 | 0.31 | 0.31   (candidate share 0.087; mock N 48,505)
+    10.25-10.50: 0.41 | 0.36 | 0.36   (candidate share 0.129; mock N 42,616)
+    10.50-10.75: 0.46 | 0.43 | 0.42   (candidate share 0.178; mock N 34,981)
+    10.75-11.00: 0.51 | 0.51 | 0.46   (candidate share 0.203; mock N 22,913)
+    11.00-11.25: 0.56 | 0.61 | 0.48   (candidate share 0.161; mock N 10,766)
+    11.25-11.50: 0.63 | 0.72 | 0.48   (candidate share 0.074; mock N 3,743)
+    11.50-11.75: 0.68 | 0.81 | 0.45   (candidate share 0.017; mock N 959)
+    11.75-12.00: 0.72 | 0.91 | 0.46   (candidate share 0.001; mock N 190)
+  all candidates: catalogue 0.463; mock weighted to the catalogue's candidate masses: V0 0.468, V0+V1 0.407
+satellites among all mock galaxies passing V0: 0.010 (log M* >= 10), 0.023 (>= 11)  [61 s]
+abundance offsets (catalogue minus mock, dex) at log M* 10.8:-0.06 10.9:-0.05 11.0:-0.04 11.1:-0.04 11.2:-0.05 11.3:-0.06 11.4:-0.08 11.5:-0.10 11.6:-0.12 11.7:-0.13   [true masses: -0.06 -0.04 -0.03 -0.03 -0.03 -0.05 -0.06 -0.08 -0.09 -0.10]
+
+================ [LM0] sample 756,165 mock centrals; log10 mean M200c 13.001; stack weight in cells with fewer than 100 mock haloes 0.0001  [107 s]
+  D-ABS  : G100 0.680+-0.055(-5.79s)* G200 0.693+-0.041(-7.50s)* G300 0.566+-0.040(-10.88s)* G1M 0.631+-0.056(-6.59s)* G3M 0.638+-0.076(-4.78s)* | chi2 222.2/15 p 6.34e-39
+  D-SHAPE: G300 0.823+-0.058(-3.06s)* G1M 0.916+-0.081(-1.03s) G3M 0.928+-0.110(-0.66s) | chi2 11.1/9 p 0.266 (anchor 0.688) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [LM] sample 147,048 mock centrals; log10 mean M200c 12.903; stack weight in cells with fewer than 100 mock haloes 0.0001  [152 s]
+  D-ABS  : G100 0.732+-0.060(-4.50s)* G200 0.767+-0.045(-5.15s)* G300 0.643+-0.045(-7.89s)* G1M 0.749+-0.067(-3.77s)* G3M 0.759+-0.090(-2.67s)* | chi2 113.0/15 p 4.32e-17
+  D-SHAPE: G300 0.852+-0.060(-2.47s)* G1M 0.993+-0.088(-0.08s) G3M 1.006+-0.119(+0.05s) | chi2 7.8/9 p 0.55 (anchor 0.755) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [LMn] sample 147,048 mock centrals; log10 mean M200c 12.903; stack weight in cells with fewer than 100 mock haloes 0.0001  [152 s]
+  D-ABS  : G100 0.732+-0.060(-4.50s)* G200 0.765+-0.045(-5.21s)* G300 0.640+-0.045(-7.97s)* G1M 0.769+-0.068(-3.38s)* G3M 1.037+-0.124(+0.30s) | chi2 121.8/15 p 8.47e-19
+  D-SHAPE: G300 0.850+-0.060(-2.50s)* G1M 1.021+-0.091(+0.23s) G3M 1.377+-0.164(+2.29s)* | chi2 18.5/9 p 0.0293 (anchor 0.753) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [LMv1] sample 142,670 mock centrals; log10 mean M200c 12.879; stack weight in cells with fewer than 100 mock haloes 0.0005  [197 s]
+  D-ABS  : G100 0.751+-0.061(-4.08s)* G200 0.793+-0.047(-4.42s)* G300 0.669+-0.047(-7.01s)* G1M 0.790+-0.070(-3.00s)* G3M 0.793+-0.094(-2.20s)* | chi2 89.3/15 p 1.32e-12
+  D-SHAPE: G300 0.860+-0.061(-2.30s)* G1M 1.015+-0.090(+0.17s) G3M 1.019+-0.121(+0.16s) | chi2 7.3/9 p 0.608 (anchor 0.778) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [LMf] sample 147,048 mock centrals; log10 mean M200c 12.774; stack weight in cells with fewer than 100 mock haloes 0.0000  [245 s]
+  D-ABS  : G100 0.809+-0.066(-2.90s)* G200 0.876+-0.052(-2.39s)* G300 0.759+-0.054(-4.51s)* G1M 0.939+-0.083(-0.74s) G3M 0.943+-0.112(-0.51s) | chi2 44.4/15 p 9.67e-05
+  D-SHAPE: G300 0.890+-0.063(-1.75s) G1M 1.101+-0.098(+1.04s) G3M 1.107+-0.131(+0.82s) | chi2 7.5/9 p 0.583 (anchor 0.852) -> SPLIT
+
+================ [LMt] sample 147,100 mock centrals; log10 mean M200c 12.921; stack weight in cells with fewer than 100 mock haloes 0.0001  [292 s]
+  D-ABS  : G100 0.720+-0.059(-4.79s)* G200 0.750+-0.044(-5.64s)* G300 0.625+-0.044(-8.50s)* G1M 0.724+-0.064(-4.30s)* G3M 0.736+-0.087(-3.02s)* | chi2 131.5/15 p 1.1e-20
+  D-SHAPE: G300 0.846+-0.060(-2.59s)* G1M 0.979+-0.087(-0.24s) G3M 0.996+-0.118(-0.03s) | chi2 8.3/9 p 0.504 (anchor 0.739) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [LMa] sample 73,301 mock centrals; log10 mean M200c 12.894; stack weight in cells with fewer than 100 mock haloes 0.0006  [339 s]
+  D-ABS  : G100 0.734+-0.060(-4.45s)* G200 0.770+-0.045(-5.05s)* G300 0.646+-0.046(-7.76s)* G1M 0.757+-0.067(-3.61s)* G3M 0.772+-0.092(-2.49s)* | chi2 109.3/15 p 2.2e-16
+  D-SHAPE: G300 0.854+-0.060(-2.43s)* G1M 1.000+-0.089(-0.01s) G3M 1.019+-0.121(+0.16s) | chi2 7.8/9 p 0.551 (anchor 0.757) -> FAILS ON LI'S ISOLATED PROFILE
+
+================ [LMb] sample 73,747 mock centrals; log10 mean M200c 12.901; stack weight in cells with fewer than 100 mock haloes 0.0005  [386 s]
+  D-ABS  : G100 0.733+-0.060(-4.48s)* G200 0.768+-0.045(-5.12s)* G300 0.644+-0.045(-7.85s)* G1M 0.752+-0.067(-3.71s)* G3M 0.763+-0.090(-2.62s)* | chi2 111.7/15 p 7.62e-17
+  D-SHAPE: G300 0.852+-0.060(-2.46s)* G1M 0.995+-0.088(-0.05s) G3M 1.009+-0.120(+0.08s) | chi2 7.8/9 p 0.554 (anchor 0.756) -> FAILS ON LI'S ISOLATED PROFILE
+
+data / model at 0.5-1.1 Mpc: form B 1.004 +- 0.089 / 0.994 +- 0.088; LIP2's L3 0.447; LM0 0.631 +- 0.056; LM 0.749 +- 0.067; LMn 0.769 +- 0.068; LMv1 0.790 +- 0.070; LMf 0.939 +- 0.083; LMt 0.724 +- 0.064; LMa 0.757 +- 0.067; LMb 0.752 +- 0.067
+single NFW closest to the data: log M200c 12.52; to LM: 12.70 (LIP2: data 12.52, L3 12.96)
+
+K2 cross shear p 0.0211 -> PASS; K3 Li's redshift effect +3.62 sigma -> PASS
+
+Head to head: Dchi2 = chi2(line) - chi2(form B); D-ABS sets the word (15 bins), D-SHAPE printed beside (9 bins).
+  [canonical] form B chi2 D-ABS 27.0, D-SHAPE 19.1
+    LM0   chi2 D-ABS    222.2  Dchi2   +195.2 -> FORM B CLOSER  | D-SHAPE chi2    11.1  Dchi2    -8.0 -> NOT SEPARATED
+    LM    chi2 D-ABS    113.0  Dchi2    +86.0 -> FORM B CLOSER  | D-SHAPE chi2     7.8  Dchi2   -11.3 -> LCDM CLOSER
+    LMn   chi2 D-ABS    121.8  Dchi2    +94.8 -> FORM B CLOSER  | D-SHAPE chi2    18.5  Dchi2    -0.6 -> NOT SEPARATED
+    LMv1  chi2 D-ABS     89.3  Dchi2    +62.4 -> FORM B CLOSER  | D-SHAPE chi2     7.3  Dchi2   -11.8 -> LCDM CLOSER
+    LMf   chi2 D-ABS     44.4  Dchi2    +17.4 -> FORM B CLOSER  | D-SHAPE chi2     7.5  Dchi2   -11.6 -> LCDM CLOSER
+    LMt   chi2 D-ABS    131.5  Dchi2   +104.5 -> FORM B CLOSER  | D-SHAPE chi2     8.3  Dchi2   -10.8 -> LCDM CLOSER
+    LMa   chi2 D-ABS    109.3  Dchi2    +82.3 -> FORM B CLOSER  | D-SHAPE chi2     7.8  Dchi2   -11.3 -> LCDM CLOSER
+    LMb   chi2 D-ABS    111.7  Dchi2    +84.7 -> FORM B CLOSER  | D-SHAPE chi2     7.8  Dchi2   -11.3 -> LCDM CLOSER
+    fragility (line in LM's place -> word): {'LMf': 'LIP3-FORM-B-CLOSER-THAN-MOCK', 'LMt': 'LIP3-FORM-B-CLOSER-THAN-MOCK', 'LMa': 'LIP3-FORM-B-CLOSER-THAN-MOCK', 'LMb': 'LIP3-FORM-B-CLOSER-THAN-MOCK'}
+  [alt] form B chi2 D-ABS 19.7, D-SHAPE 11.6
+    LM0   chi2 D-ABS    222.2  Dchi2   +202.5 -> FORM B CLOSER  | D-SHAPE chi2    11.1  Dchi2    -0.5 -> NOT SEPARATED
+    LM    chi2 D-ABS    113.0  Dchi2    +93.3 -> FORM B CLOSER  | D-SHAPE chi2     7.8  Dchi2    -3.8 -> NOT SEPARATED
+    LMn   chi2 D-ABS    121.8  Dchi2   +102.1 -> FORM B CLOSER  | D-SHAPE chi2    18.5  Dchi2    +6.9 -> NOT SEPARATED
+    LMv1  chi2 D-ABS     89.3  Dchi2    +69.7 -> FORM B CLOSER  | D-SHAPE chi2     7.3  Dchi2    -4.3 -> NOT SEPARATED
+    LMf   chi2 D-ABS     44.4  Dchi2    +24.7 -> FORM B CLOSER  | D-SHAPE chi2     7.5  Dchi2    -4.1 -> NOT SEPARATED
+    LMt   chi2 D-ABS    131.5  Dchi2   +111.8 -> FORM B CLOSER  | D-SHAPE chi2     8.3  Dchi2    -3.3 -> NOT SEPARATED
+    LMa   chi2 D-ABS    109.3  Dchi2    +89.6 -> FORM B CLOSER  | D-SHAPE chi2     7.8  Dchi2    -3.8 -> NOT SEPARATED
+    LMb   chi2 D-ABS    111.7  Dchi2    +92.0 -> FORM B CLOSER  | D-SHAPE chi2     7.8  Dchi2    -3.8 -> NOT SEPARATED
+    fragility (line in LM's place -> word): {'LMf': 'LIP3-FORM-B-CLOSER-THAN-MOCK', 'LMt': 'LIP3-FORM-B-CLOSER-THAN-MOCK', 'LMa': 'LIP3-FORM-B-CLOSER-THAN-MOCK', 'LMb': 'LIP3-FORM-B-CLOSER-THAN-MOCK'}
+
+Registered like-for-like word (PRX1 section 6 (c), addendum A3): form B's SPLIT maps to CANNOT BE DECIDED whatever LCDM reads. Unchanged.
+LCDM mock line LM0 own word: FAILS ON LI'S ISOLATED PROFILE
+LCDM mock line LM own word: FAILS ON LI'S ISOLATED PROFILE
+LCDM mock line LMv1 own word: FAILS ON LI'S ISOLATED PROFILE
+LIP3 WORD [canonical] as frozen: NOT EVALUABLE   (KM1 position clause; DEPARTURES D2)
+LIP3 WORD [canonical] under D2: LIP3-FORM-B-CLOSER-THAN-MOCK
+LIP3 WORD [alt] as frozen: NOT EVALUABLE   (KM1 position clause; DEPARTURES D2)
+LIP3 WORD [alt] under D2: LIP3-FORM-B-CLOSER-THAN-MOCK
+done [393 s]. G11a's frozen word unchanged. Information only. Adopts nothing.
