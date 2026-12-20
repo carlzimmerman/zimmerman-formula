@@ -233,7 +233,7 @@ def s08_task(dps):
     for k_try in (kk, kk * (1 + mp.mpf("1e-6"))):          # fix after the first graded run: CHER1 A3's nudge, then report
         try:
             mo = modes(par, k_try); kk = k_try; break
-        except mp.NoConvergence:
+        except Exception:                                   # second fix: any solver failure (mpmath NoConvergence)
             continue
     if mo is None:
         return dps, [("NoConvergence", "NoConvergence")]
@@ -241,9 +241,12 @@ def s08_task(dps):
     for r in mo["roots"]:
         v = mp.re(r["w"]) / kk
         if v < vp(EN["1e20 eV"]):
-            vals.append((v, S_of(mo["Ms"], r["w"], kk, "alt")))
+            try:
+                vals.append((v, S_of(mo["Ms"], r["w"], kk, "alt")))
+            except Exception as ex:                          # second fix: a strength failure is reported, not fatal
+                vals.append((v, f"failed {type(ex).__name__}"))
     vals.sort(key=lambda a: a[0])
-    return dps, [(ns(v, 12), ns(s, 12)) for v, s in vals]
+    return dps, [(ns(v, 12), (ns(s, 12) if not isinstance(s, str) else s)) for v, s in vals]
 o3t = [(f, y, e, th) for e in ETAS_SCAN[:3] for f in FOOTS for y in YW for th in TH_RED]
 with mpr.get_context("fork").Pool(NPROC) as pool:
     o3 = pool.map(o3_task, o3t, chunksize=1)
