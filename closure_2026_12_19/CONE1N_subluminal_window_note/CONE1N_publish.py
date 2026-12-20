@@ -10,7 +10,8 @@ CONE1 and Zenodo (not in --prepare; no other committed file can stand in for it)
 Lean rebuild logs equal the lane's committed logs, the good build ends "exit 0" with four axiom lines and no sorryAx, the
 false twin ends "exit 1"; the lane's committed outputs carry 8/8 and its word, and each mutation its registered bite;
 rerun_compare.py re-runs with exit 0; cone1n_independent_modes.py re-runs 12/12 with exit 0 and its false twin exits 1
-(about three minutes, the two in parallel); every deposit file is committed at HEAD as it is on disk after the re-runs; no
+(about three minutes, the two in parallel); the deposit holds the files tracked at HEAD in the five folders, each equal to
+its copy on disk after the re-runs; no
 home path in any archived file or in the PDF text; the PDF is the v1.0 build. HTTP helpers and token() are those of
 DR4REC1_zenodo_publish.py, imported read-only and only in --publish. Information only. The note states on its first page that
 the subluminal window is closed by cosmic-ray Cherenkov losses unless the new sector decouples (lane CHER1). kappa = 1/2
@@ -81,10 +82,13 @@ def gates(argv):
 
     # every deposit file committed at HEAD as on disk; archive
     entries = []
-    for rel, arc in FOLDERS:
-        d = os.path.join(ROOT, rel)
-        for fn in sorted(f for f in os.listdir(d) if os.path.isfile(os.path.join(d, f)) and not f.startswith(".")):
+    for rel, arc in FOLDERS:                      # the deposit holds the files tracked at HEAD; untracked run logs are not part of it
+        ls = subprocess.run(["git", "-C", ROOT, "ls-tree", "--name-only", "HEAD", rel + "/"], capture_output=True, text=True)
+        names = sorted(os.path.basename(q) for q in ls.stdout.split("\n") if q.strip())
+        if ls.returncode != 0 or not names: refuse(f"no tracked files under {rel}")
+        for fn in names:
             if rel == REL and fn in SKIP: continue
+            if not os.path.isfile(os.path.join(ROOT, rel, fn)): refuse(f"{rel}/{fn} is tracked but is not a file on disk")
             entries.append((f"{rel}/{fn}", f"CONE1/{arc}/{fn}"))
     for rel, _ in entries + [(f"{REL}/{PDFN}", None)]:
         if head(rel) != rd(rel): refuse(f"{rel} is not committed at HEAD as on disk")
