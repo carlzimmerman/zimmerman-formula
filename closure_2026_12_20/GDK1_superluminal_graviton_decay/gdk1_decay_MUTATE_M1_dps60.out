@@ -1,0 +1,15 @@
+GDK1  mutate=M1  beta=1e-3 gamma_F=gamma_L=1/2 mu_K=0 L*=24 pc; eta/gamma_L ['1.25']; G = 4.7632e-106 (L* units); k_L(1e20 eV) = 3.753e+44; k(M_pl) = 4.582e+52
+C_D PASS  det(Mloc flat)/expected = beta*k**8/512  [omega-free, nonzero (EFT y = 0 dispersions of A1 s2)]
+C_D3 PASS  z = 3 factors: tensor W = K + K^3/L^4 True; vector eta W = 1 + gF K + gF K^3/L^4 True; scalar factor quadratic in W; Lambda -> inf limits equal EFT factors True  [all true]
+C_U PASS  code dE/dt / (G p^4 (n-1)^2/3): n-1 = 1e-3: 0.99840205; n-1 = 1e-4 (info): 0.99984002  [Moore-Nelson eq. (6) within 1% at n-1 = 1e-3]
+G1: kinematics (EFT y = 0)
+  eta/gL=1.25: S->S+S ['[2.4e-9, 3.75e+44]']; S->S+T closed; S->S+V ['[75.9, 3.75e+44]']; S->T+T closed; S->V+T closed; S->V+V ['[4.27e+32, 4.27e+32]', '[1.35e+33, 7.59e+34]', '[2.4e+35, 7.59e+38]', '[2.4e+39, 4.27e+39]', '[1.35e+40, 3.75e+44]']; T->S+S ['[1.35e-5, 3.75e+44]']; T->S+T ['[2.4e-9, 3.75e+44]']; T->S+V ['[1.35, 3.75e+44]']; T->T+T closed; T->V+T ['[4.27, 3.75e+44]']; T->V+V ['[7.59, 3.75e+44]']; V->S+S ['[0.0759, 3.75e+44]']; V->S+T ['[0.0135, 427.0]', '[2.4e+31, 2.4e+31]']; V->S+V ['[2.4e-9, 3.75e+44]']; V->T+T ['[0.00135, 2.4]']; V->V+T closed; V->V+V ['[1.35e+31, 7.59e+31]', '[4.27e+32, 4.27e+32]', '[1.35e+33, 7.59e+34]', '[2.4e+35, 4.27e+39]', '[1.35e+40, 3.75e+44]']
+G1: kinematics (linear front-speed surrogate, y in {1, 999, 1e8}, per footing)  [7 s]
+  G1(e) EFT y = 0, T -> two new modes: OPEN somewhere (see table)
+G1 PASS  tables computed: EFT y=0 1 eta; surrogate 6 (footing, y); z=3 0 Lambda  [table on both footings at the candidate and every window eta]
+M1 (eta = 1.25 gamma_L): channels (a)-(c) open cells: [("('canonical', mpf('999.0'))", '1.25', 'V->S+T', ['[0.0135, 427.0]', '[2.4e+31, 2.4e+31]'])]; registered bite = all closed: False
+G4  [39 s]
+  G4(iii) C5 modes() at the flat values: 23 (eta, k) points; bad or failed 0: []
+  G4(iv) Mloc free symbols ['P0', 'W1', 'W2', 'beta', 'eta', 'g', 'gamma_F', 'gamma_L', 'k', 'mu_K', 'omega', 'theta', 'xi']; only khronon-frame background: True; 1/v (vector, scalar) {'1.25': ['1.11803', '1.11803']}
+G4 PASS  (i) EFT y=0 T -> two new modes closed everywhere: False; (ii) SPC1 S3 pass True; (iii) flat C5 modes bad 0 of 23, SPC1 S1 'candidate: 0 unhealthy of 168 points x 23+ k'; (iv) only khronon frame True  [(i)-(iii) hold (an open (e) is reported and rated, not a failure by itself) and (iv) names no harmful frame]
+done in 45 s; exit 0

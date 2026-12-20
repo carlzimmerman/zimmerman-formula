@@ -44,7 +44,7 @@ dM, Lam_s, gLs, gFs = ns["dM"], ns["Lam"], ns["gL_s"], ns["gF_s"]
 beta_s, eta_s, gL_c5, gF_c5 = g["beta"], g["eta"], g["gL"], g["gF"]
 FLAT = {g["P0"]: 0, g["g"]: 0, g["muK"]: 0, g["xi"]: 1, g["W1"]: sp.Rational(1, 2), g["W2"]: 0}
 
-DPS = 60
+DPS = 130                                       # A3 (was 60 in A1)
 mp.mp.dps = DPS
 FOOT = {"canonical": mp.mpf("9.360324825027975e-11"), "alt": mp.mpf("1.1312035414413022e-10")}
 LSTAR = 24 * mp.mpf(PC)
@@ -537,7 +537,7 @@ check("G1", G1_ok, f"tables computed: EFT y=0 {len(G1['eft_y0'])} eta; surrogate
       f"z=3 {len(G1['z3'])} Lambda", "table on both footings at the candidate and every window eta")
 
 if MUT == "M1":
-    abc = [(key, e, ch, iv) for e in G1["eft_y0"] for ch, iv in G1["eft_y0"][e].items()
+    abc = [("y=0", e, ch, iv) for e in G1["eft_y0"] for ch, iv in G1["eft_y0"][e].items()
            if ch in ("S->S+T", "V->V+T", "S->V+T", "V->S+T") and iv] + \
           [(key, e, ch, iv) for key in G1["surrogate"] for e in G1["surrogate"][key]
            for ch, iv in G1["surrogate"][key][e].items() if ch in ("S->S+T", "V->V+T", "S->V+T", "V->S+T") and iv]
@@ -662,6 +662,7 @@ if MUT not in ("M1", "M2", "M3"):
         return Mtot
 
     POLS = {"S": ["S"], "V": ["Vx", "Vy"], "T": ["Tp", "Tx"]}
+    AMP_DPS = 50
     def sum_M2(eta, X, Y, Z, k, k1v, k2v):
         """sum over pols of |M|^2 averaged over X's pols; X along z (or the graviton along z, A1 s4)"""
         par = [BETA, eta * GAM, GAM, GAM]
@@ -688,7 +689,8 @@ if MUT not in ("M1", "M2", "M3"):
         for lX in legpols["X"]:
             for lY in legpols["Y"]:
                 for lZ in legpols["Z"]:
-                    tot += abs(amplitude(par, [lX, lY, lZ])) ** 2
+                    with mp.workdps(AMP_DPS):                    # A1 s4 / A3: amplitudes at dps 50
+                        tot += abs(amplitude(par, [lX, lY, lZ])) ** 2
         return tot / len(POLS[X])
 
     def rate_C(eta, X, Y, Z, k):
@@ -723,7 +725,6 @@ if MUT not in ("M1", "M2", "M3"):
 
     def w_rc(task):
         eta, X, Y, Z, k = task
-        mp.mp.dps = 50                                           # A1 s4: amplitudes at dps 50
         try:
             return task, rate_C(eta, X, Y, Z, k)
         except Exception as e:                                   # noqa
@@ -812,8 +813,8 @@ if MUT not in ("M1", "M2", "M3"):
     # dps 100 repeat at one point per G3 channel (information)
     rep = []
     for X, Y, Z in (("S", "S", "T"), ("V", "V", "T")):
-        mp.mp.dps = 50; a1_ = rate_C(CAND, X, Y, Z, mp.mpf(1000))
-        mp.mp.dps = 100; a2_ = rate_C(CAND, X, Y, Z, mp.mpf(1000)); mp.mp.dps = DPS
+        a1_ = rate_C(CAND, X, Y, Z, mp.mpf(1000))
+        AMP_DPS = 100; a2_ = rate_C(CAND, X, Y, Z, mp.mpf(1000)); AMP_DPS = 50
         rep.append((f"{X}->{Y}+{Z}", ns_(abs(a2_ / a1_ - 1), 3)))
     RC["dps100_rel_change"] = rep
     log(f"  route C dps 100 repeat (rel change): {rep}")
