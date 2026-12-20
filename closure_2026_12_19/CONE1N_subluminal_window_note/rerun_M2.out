@@ -1,0 +1,13 @@
+CONE1  mutate=M2  beta=0.001  eta/gamma_L=0.5  gamma_F=gamma_L  mu_K=0  L*=24 pc
+  grid: 88 (footing, u, theta) points x 11 k; 0 resumed, 88 to do
+  grid done: 88 points; bad mode count 0, ghost 0, unstable 0; max front v^2 2.0; C1 numeric dev 1.596e-12; 221 s
+C1 PASS  H1 symbolic True; numeric front-speed dev 1.596e-12  [H1 exact AND front speeds = {gL Delta/eta, gF/eta x2, 1 x2} to rel 1e-9]
+C2 PASS  0 (point,k) with modes != 5 or omega=0 roots  [none (no instantaneous direction)]
+C3 PASS  ghost points 0; dS ghost-free True  [none]
+C4 PASS  unstable points 0; boundary rel 3.99e-18  [none AND beta*=2 eta u0^2/K to rel 1e-6]
+C5 FAIL  max front v^2 2.0; dS ['2.0', '2.0']  [<= 1]
+C6 PASS  static-block beta/eta dependences 0; tensor |v-1|<1e-15 True  [0 AND tensor luminal]
+C7 FAIL  candidate (beta 1e-3, eta 1.25 gamma_L) passes C2-C6 on both footings: False; region {'canonical': {'a0_Lstar': '7.7127863e-10', 'eta_min_over_gamma_L': '1.000000000000000001189741', 'beta_min_at_candidate_eta': '2.9743537e-19', 'candidate_inside': False}, 'alt': {'a0_Lstar': '9.3209706e-10', 'eta_min_over_gamma_L': '1.00000000000000000173761', 'beta_min_at_candidate_eta': '4.3440246e-19', 'candidate_inside': False}}  [non-empty on both footings]
+C8 FAIL  not all cones inside the light cone  [BEF criterion]
+CONE1 5/8 checks PASS   VERDICT CONE1-HEALTHY-CAUSAL-NOT-SUBLUMINAL
+mutation M2: registered bite C5 FAILS as registered

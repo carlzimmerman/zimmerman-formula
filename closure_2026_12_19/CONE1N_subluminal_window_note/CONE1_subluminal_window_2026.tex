@@ -1,0 +1,153 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{A Ghost-Free, Subluminal Window in a Khronon Realisation of a MOND-Type Law,\\ and the Cherenkov Condition on It\\[4pt] \large five linear modes, none faster than light; by our own follow-up estimate, excluded by cosmic-ray losses unless the new sector decouples near the TeV scale}
+\author{Carl P.\ Zimmerman\\ \small Briar Creek Tech}
+\date{19 December 2026 \quad (note CONE1, version 1.0)}
+\begin{document}
+\sloppy
+\maketitle
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only.} This note reports a linear mode analysis of one specific action: the Blanchet--Skordis Khronon theory \cite{BS2024} with a propagating polarisation field $P^i$ and a Ho\v{r}ava-type $(1+\beta)\theta^2$ term. The health conditions of khronometric gravity are those of Blas, Pujol\`as and Sibiryakov \cite{BPS10,BPS11} (see also \cite{GSS}). A subluminal khronon scalar in a MOND theory was discussed by Sanders \cite{Sanders}, using Milgrom's argument \cite{Milgrom11} that Cherenkov losses are suppressed. A healthy linear spectrum is known for the related AeST theory \cite{SZ21,SZ22}. We did not find the analysis below for this action in the papers we checked; the literature was not searched exhaustively. \textbf{The window found here is a statement about linear health and causal cones. It is not a viable theory as it stands:} by the programme's own follow-up computation (lane CHER1, Section~\ref{sec:limits}), cosmic rays would radiate into the slow modes and every subluminal choice in the window is excluded unless the new sector stops coupling to matter above roughly 0.3--100~TeV. In the programme's frozen theory $\kappa=1/2$ remains fitted; the canonical and alt footings are computed separately and never pooled. This note adopts nothing and changes no registered result.
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{Question.} Lorentz-invariant scalar realisations of a MOND-type law carry a mode faster than light \cite{BM,BEF,CNG1,CNG2}. Does the programme's preferred-frame realisation have a region with no ghost, no gradient instability and no propagating mode faster than light?
+\item \textbf{Flat-space spectrum.} Five modes: two tensors with $\omega^2=k^2$; two transverse $P$ modes with $\omega^2=(K+\gamma_Fk^2)/\eta$; one scalar with $\omega^2=\gamma_Lk^4/\big(K(2+3\beta)/\beta+\eta k^2\big)$. All kinetic terms are positive for $\beta>0$, $\eta>0$.
+\item \textbf{On a static background} of strength $u_0$ at angle $\theta_0$ to the wave, the scalar front speed is exactly
+\[ v_s^2=\frac{\gamma_L}{\eta}\Big[1+\frac{4\eta u_0^2}{K}\sin^2\theta_0-\frac{2\eta u_0^2}{\beta K}\cos^2\theta_0\Big], \]
+and the other four are unchanged. One formula gives both the speed limit and the stability boundary $\beta>2\eta u_0^2/K$.
+\item \textbf{Window.} $\eta\ge\gamma_L/(1-4\gamma_Lu^2/K)$, $\gamma_F\le\eta$, $\beta>2\eta u^2/K$. With the record's $L_\star=24$~pc: $\eta/\gamma_L\ge1+1.19\times10^{-18}$ (canonical), $1+1.74\times10^{-18}$ (alt); at $\eta=1.25\,\gamma_L$, $\beta>7.4\times10^{-19}$ and $1.09\times10^{-18}$. Tensors are exactly luminal; at the candidate point the other three fronts move at $v^2=0.8$.
+\item \textbf{The law is untouched.} The two added terms vanish on static, zero-shift configurations, so the static field equations, $a_0$ and $\kappa$ are those of the frozen theory.
+\item \textbf{What limits it.} Gravitational Cherenkov radiation (above); constrained lapse and shift, so causality is shown only as cone inclusion of the wave modes; a frozen-coefficient background; no preferred-frame (PPN) or BBN bound on $\beta$ yet; an effective theory, not a UV completion.
+\item \textbf{Checked.} Lane criteria committed before any number; 8/8 checks on both footings; three registered mutations fail; a Lean~4 certificate of the window algebra. For this note: 240 grid points recomputed, the Lean files rebuilt, and the spectrum re-derived independently (12/12, false twin fails).
+\end{enumerate}
+
+\section{Setup and prior work}
+The programme's scale is $a_0=\kappa c\sqrt{G\rho_\Lambda}$ with $\kappa=1/2$ fitted \cite{flagship}; its static law is $g_N=g^2/(a_0+g)$. A single scalar that realises a MOND law propagates superluminally in the MOND regime \cite{BM,BEF}; our notes CNG1 and CNG2 certify this and extend it to any number of first-derivative scalars \cite{CNG1,CNG2}. Both results concern Lorentz-invariant theories. Theories with a preferred time foliation are outside that class.
+
+\textbf{Khronometric gravity.} In the infrared limit of non-projectable Ho\v{r}ava gravity \cite{Horava} the scalar graviton has $\omega^2=\frac{\lambda-1}{3\lambda-1}\big(\frac{2}{\alpha}-1\big)p^2$, is ghost-free for $\lambda>1$ (or $\lambda<1/3$) and stable for $0<\alpha<2$ \cite{BPS10,BPS11}; its speed diverges as the coefficient $\alpha$ of the $a_ia^i$ term goes to zero. Those authors, Bonetti and Barausse \cite{BB15}, and G\"umr\"uk\c{c}\"uo\u{g}lu, Saravani and Sotiriou \cite{GSS} take all mode speeds to be at least $c$, because subluminal modes are constrained by gravitational Cherenkov radiation \cite{MN,EMS}.
+
+\textbf{MOND with a preferred foliation.} Blanchet and Marsat gave a khronon-based model \cite{BM11} (see also \cite{Flanagan}). Sanders modified the low-energy limit of non-projectable Ho\v{r}ava gravity to give MOND; he noted that its scalar waves must then propagate below the speed of light in the MOND limit (his $\alpha\to2$, where the formula above gives a speed tending to zero) and argued this is harmless \cite{Sanders}, citing Milgrom's result that in MOND theories which reduce to GR at high acceleration the Cherenkov spectrum is cut off at $1/r_M$, not at the particle's momentum \cite{Milgrom11}. Skordis and Z\l{}o\'snik's AeST theory has a ghost-free quadratic action and healthy dispersion relations on Minkowski space, with massive vector and scalar modes and a non-propagating mode with a linear time dependence whose Hamiltonian may be unbounded for $k<\mu$ \cite{SZ21,SZ22}. The Blanchet--Skordis Khronon theory \cite{BS2024} has, on Minkowski space, luminal tensors, non-dynamical vectors and no propagating scalar wave (a mode linear in time instead); its authors do not discuss Cherenkov radiation. The MOND white paper describes that scalar as non-dynamical with infinite propagation speed \cite{WP}. A polarisation variable coupled to the gravitational field goes back to Blanchet's dipolar medium \cite{Blanchet07,BLT08}.
+
+\textbf{The programme's earlier lanes.} Lane C4 showed that the Khronon theory's static limit is the programme's law at $L_\star\to0$ and that screening inside the Solar System needs $P$ promoted from an auxiliary to an independent spatial field with one extra term, $-(\gamma_L/2)(D_iP^i)^2$, and one length $L_\star$. Lane C5 examined the health of the resulting family. Its literal form ($\beta=\eta=0$) is conditionally healthy but $P$ and the khronon scalar obey elliptic constraints (instantaneous). With $\eta>0$ and $\beta=0$ there is a gradient instability $\omega^2=-\gamma_L\eta u_0^2\cos^2\theta\,k^4$ wherever the field is non-zero. The form with $\beta>0$, $\eta>0$, $\gamma_F=\gamma_L$ and no dust term survived. Lane CONE1, reported here, asked whether that form has a subluminal region.
+
+\section{The theory}
+In unitary gauge (khronon $\tau=t$), with $c=1$, $K=4\pi G$, lapse $N$, shift $N^i$, spatial metric $h_{ij}$, extrinsic curvature $K_{ij}$ with trace $\theta$, and a spatial vector $P^i$:
+\begin{equation}\label{eq:L}
+\frac{\mathcal L}{N\sqrt h}=\frac{R_3+K_{ij}K^{ij}-(1+\beta)\theta^2}{4K}+P^iD_i\ln N-W(u)+\frac{\eta}{2}E_iE^i-\frac{\gamma_L}{2}(D_iP^i)^2-\frac{\gamma_F}{4}F_{ij}F^{ij}.
+\end{equation}
+Here $u=K|P|$, $W(u)=(a_0^2/K)\big[-u/a_0-\ln(1-u/a_0)\big]$ (so $W\simeq K|P|^2/2$ at small $u$, and $u<a_0$), $E_i=(\partial_tP_i-\mathcal L_{\vec N}P_i)/N$, $F_{ij}=D_iP_j-D_jP_i$, and $\gamma_L=KL_\star^2/2$ with $L_\star=24$~pc. General relativity is $\beta=0$ without the $P$ sector. $D_i\ln N$ is the khronon acceleration; eliminating $P$ from the static equations gives $g_N=g^2/(a_0+g)$ with $g=|\nabla\ln N|$ and $u=ga_0/(a_0+g)$. With $P$ auxiliary, the $P$ sector is the Legendre dual of the Blanchet--Skordis function of the khronon acceleration (lane C4), so their theory corresponds to $\beta=\eta=\gamma_F=\gamma_L=0$ with its dust term, which is dropped here ($\mu_K=0$); the choice of $W$ is the programme's law. In Ho\v{r}ava's infrared variables the gravitational part is $\lambda=1+\beta$, $\xi=1$, $\alpha=0$; the $P$ sector takes the place of the missing $a_ia^i$ term. The lane's candidate point is $\beta=10^{-3}$, $\eta=1.25\,\gamma_L$, $\gamma_F=\gamma_L\equiv\gamma$.
+
+\section{Flat-space spectrum}
+Expand \eqref{eq:L} to second order about $N=1$, $N^i=0$, $h_{ij}=\delta_{ij}$, $\bar P=0$, for a wave along $z$. The spatial diffeomorphisms remove three metric components; the lapse perturbation is not a gauge degree of freedom here. The sectors decouple.
+\begin{itemize}
+\item \textbf{Tensor} (2 modes): $\omega^2=k^2$, kinetic coefficient $1/(4K)$.
+\item \textbf{Transverse} (2 modes): the transverse shift is a pure constraint, $N_T=0$. The transverse $P$ has $\omega^2=(K+\gamma_Fk^2)/\eta$, kinetic coefficient $\eta$. For $\gamma_F=\gamma_L$ this is $\omega^2=(\gamma/\eta)(k^2+2/L_\star^2)$: a massive mode with $c/\omega(k{=}0)=L_\star\sqrt{\eta/2\gamma}\approx19$~pc at the candidate.
+\item \textbf{Scalar} (1 mode): the lapse is a Lagrange multiplier that fixes the metric trace in terms of the longitudinal $P_z$, and $N_z$ is fixed by its own equation. The reduced Lagrangian is
+\[ \mathcal L_{\rm eff}=\Big[\big(K\tfrac{2+3\beta}{\beta}+\eta k^2\big)\frac{\omega^2}{k^2}-\gamma_Lk^2\Big]|P_z|^2,\qquad \omega^2=\frac{\gamma_Lk^4}{K(2+3\beta)/\beta+\eta k^2}. \]
+The kinetic coefficient is positive for $\beta>0$ (or $\beta<-2/3$) and $\eta>0$. At long wavelengths $\omega\propto k^2$; the crossover to $\omega^2\simeq(\gamma_L/\eta)k^2$ is at $kL_\star\approx57$ for the candidate. At $\beta=0$ there is no scalar wave.
+\end{itemize}
+So there are five propagating modes, and the determinant of the quadratic form has degree five in $\omega^2$. The front speeds ($k\to\infty$) are $v^2=\{1,1,\gamma_F/\eta,\gamma_F/\eta,\gamma_L/\eta\}$: none exceeds 1 iff $\eta\ge\max(\gamma_L,\gamma_F)$. On the scalar branch the group velocity exceeds the front speed at finite $k$: $v_g^2/v_{\rm front}^2=x(2+x)^2/(1+x)^3$ with $x=\eta k^2\beta/\big(K(2+3\beta)\big)$, maximum $32/27$ at $x=2$. Every group velocity is at most $c$ only if $\eta\ge(32/27)\gamma_L\approx1.185\,\gamma_L$; the candidate meets this.
+
+\section{Static backgrounds}
+Take a constant background $\bar P$ of strength $u_0=K|\bar P|$ at angle $\theta_0$ to the wavevector, with the constant lapse gradient that the $P$ equation requires (a frozen-coefficient, local approximation; see Section~\ref{sec:limits}). The leading power of $k$ in the determinant, exact in $u_0$ and independent of $W'$ and $W''$, is
+\begin{equation}\label{eq:symbol}
+(v^2-1)^2\,(\eta v^2-\gamma)^2\Big[\eta v^2-\gamma\Big(1+\frac{4\eta u_0^2}{K}\sin^2\theta_0\Big)+\frac{2\eta\gamma u_0^2}{\beta K}\cos^2\theta_0\Big]=0\qquad(\gamma_F=\gamma_L=\gamma).
+\end{equation}
+The tensor and transverse fronts are unchanged. The scalar front speed is the expression in item~3 above. Two consequences follow from that one expression.
+\begin{itemize}
+\item Across the field ($\theta_0=\pi/2$) it is largest: $v_s^2=(\gamma/\eta)(1+4\eta u_0^2/K)$, at most 1 iff $\eta\ge\gamma/(1-4\gamma u_0^2/K)$.
+\item Along the field ($\theta_0=0$) it is smallest, and negative (a gradient instability whose rate grows with $k$) iff $\beta<2\eta u_0^2/K$. This is the health boundary C5 found numerically.
+\end{itemize}
+Characteristics depend only on local values of the background, so the front speeds hold on any static background. In the record's units $4\gamma u^2/K=2(uL_\star/c^2)^2\le2(a_0L_\star/c^2)^2\approx10^{-18}$, so every background correction to a speed is of that size.
+
+\textbf{The lane's grid.} With C5's machinery executed unedited, CONE1 solved the full quadratic problem at $2$ footings $\times$ $101$ strengths $u_0\in[0,0.999\,a_0]$ $\times$ $19$ angles $\times$ $11$ wavenumbers from $L_\star/(10~{\rm Gpc})$ to $kL_\star=10^{12}$, plus de Sitter space from C5's closed form.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+check (frozen before any number) & result, both footings \\
+\midrule
+C1 reproduction of C5's dispersion relations & exact symbolically; numeric front speeds agree to $6.4\times10^{-13}$ \\
+C2 mode count & 5 modes at all 42{,}218 (point, $k$); no zero-frequency root \\
+C3 no ghost & none on the grid; de Sitter kinetic term positive \\
+C4 no gradient instability & none; boundary $\beta^*=2\eta u_0^2/K$ reproduced to $4\times10^{-18}$ \\
+C5 front speeds & max $v^2=1$ (tensors); scalar and transverse $0.8$; de Sitter $0.8$ \\
+C6 static law unchanged & static block has no $\beta$ or $\eta$; tensor speed 1 to $<10^{-15}$ \\
+C7 window non-empty & yes on both footings (item 4 above) \\
+C8 cones & every wave cone lies inside the light cone \\
+\bottomrule
+\end{tabular}
+\end{center}
+Verdict word, as registered: \texttt{CONE1-SUBLUMINAL-HEALTHY-WINDOW}. The registered mutations fail as stated: $\eta\to-\eta$ (a wrong-sign kinetic term: all 968 (point, wavenumber) solves of the reduced 88-point mutation grid are unstable, and the de Sitter kinetic coefficient is negative), $\eta=\gamma_L/2$ (front $v^2=2$), $\beta=0$ (660 of the 968 solves unstable, the other 308 without five modes). One correction to the lane's wording: its numerical C1 compared every scalar front speed with $(\gamma_L/\eta)(1+4\eta u^2/K)$. Equation~\eqref{eq:symbol} shows that is the maximum over direction, not the speed in each direction. The difference at the candidate is at most $\beta^*/\beta\approx10^{-15}$, far below the lane's $10^{-9}$ tolerance, so no check changes.
+
+\section{The window, and the static law}
+The region with no ghost, no gradient instability and no front faster than light is
+\[ \eta\ge\frac{\gamma_L}{1-4\gamma_Lu^2/K},\qquad \gamma_F\le\eta,\qquad \beta>\frac{2\eta u^2}{K},\qquad\text{for all }u<a_0 . \]
+With $a_0L_\star/c^2=7.713\times10^{-10}$ (canonical) and $9.321\times10^{-10}$ (alt): $\eta/\gamma_L-1\ge1.190\times10^{-18}$ and $1.738\times10^{-18}$; at $\eta=1.25\,\gamma_L$, $\beta>7.436\times10^{-19}$ and $1.086\times10^{-18}$. The window is wide in both parameters, and the candidate is fifteen orders of magnitude inside the $\beta$ boundary.
+
+\textbf{Why the law is untouched.} The two added terms, $-\beta\theta^2/(4K)$ and $(\eta/2)E_iE^i$, are quadratic in quantities that vanish identically on static, zero-shift configurations. Every term in their variation carries a factor of $\theta$ or $E_i$, so the static field equations do not contain $\beta$ or $\eta$ at any order. At quadratic order this is checked directly: at $\omega=0$ the two parameters appear only in the shift--shift block. The galaxy predictions, $a_0$ and $\kappa$ are therefore exactly those of the frozen theory, and the tensor speed is exactly $c$.
+
+\section{What this does not show}\label{sec:limits}
+\begin{enumerate}
+\item \textbf{Gravitational Cherenkov radiation.} A mode slower than light that couples to matter lets cosmic rays radiate into it \cite{MN,EMS}; this is why \cite{BPS11,BB15,GSS} keep all speeds at or above $c$. Milgrom's suppression \cite{Milgrom11} would rescue a MOND theory if its strong-field screening also switched off the emission. The programme's lane CHER1 tested that premise for \eqref{eq:L} and found it fails: the action screens strong fields through the mass-like stiffness $W''$, while emission at wavelengths far below $L_\star$ is governed by the gradient terms. In the cosmic ray's own field the emission strength saturates at $S_\infty=(8/3)(a_0L_\star/c^2)^2=1.59\times10^{-18}$ (canonical), $2.32\times10^{-18}$ (alt), for every $\eta/\gamma_L$ from $1+10^{-6}$ to 4. The loss lengths are $3.7\times10^{10}$~m at $10^{19}$~eV and $3.7\times10^{7}$~m at $10^{20}$~eV (canonical; alt $2.5\times10^{10}$ and $2.5\times10^{7}$~m), against $3.1\times10^{20}$~m for a 10~kpc path. As an effective theory valid up to the cosmic ray's momentum, the subluminal window is excluded by about ten orders of magnitude. It survives only if the $P$ sector's coupling to matter is cut off below about 30--110~TeV (10~kpc paths) or 0.3--1.1~TeV (100~Mpc paths), depending on the cosmic-ray energy and the footing. CHER1's pre-registered word was \texttt{WIDE-WINDOW-SURVIVES}; its own post-run convergence check withdrew it in substance. That check was written after the run, treats the particle's near field classically and is not re-derived in this note. A lane testing whether a Ho\v{r}ava ultraviolet scale provides the cutoff (CUT1) is running and has no result.
+
+The alternative is the choice the literature already makes: $\eta$ slightly below $\gamma$, so that the scalar and transverse fronts are slightly faster than light, emission is kinematically forbidden, and causality rests on the foliation \cite{Bruneton,BEF}. That is CONE1's registered branch \texttt{HEALTHY-CAUSAL-NOT-SUBLUMINAL}, not the result of this note.
+\item \textbf{Constrained lapse and shift.} The lapse and shift obey elliptic equations. The lapse is the Newtonian potential, it is not gauge here, and it contains non-local pieces sourced by $P$. ``No instantaneous direction'' in C2 is a statement about mode counting, not about the support of a retarded Green's function. Whether a test body sees an instantaneous response was not computed, so causality is shown only as cone inclusion of the five wave modes.
+\item \textbf{A degenerate infrared.} At zero field, integrating out $P$ gives an effective $a_ia^i$ coefficient $\alpha=2$, where the khronometric scalar speed is zero and the linear static response vanishes; this is the deep-MOND degeneracy, and the $\gamma_Lk^4$ term carries the dynamics. C5's weak-coupling estimate uses one cubic vertex of $W$ only and was not re-verified.
+\item \textbf{Near the boundary} $\beta\to2\eta u_0^2/K$ the scalar becomes arbitrarily slow along the field. The region called healthy contains such points; the candidate is far from them.
+\item \textbf{Frozen coefficients.} A constant $\bar P$ on flat space is not an exact solution (the Hamiltonian constraint needs $R_3=4KW(u_0)$), and gradients of the background are dropped. The finite-$k$ results hold for wavelengths short compared with the background's scale. The grid's longest wavelengths do not test galactic-scale perturbations of a galaxy.
+\item \textbf{Not examined.} Matter coupling in the mode analysis; preferred-frame parameters $\alpha_1$, $\alpha_2$ and the BBN bound on $\beta$ (lane PFT1 is chartered, not run); non-linear stability; cosmological backgrounds beyond de Sitter; the $\beta<-2/3$ branch.
+\item \textbf{An effective theory.} Lane LVUV1 maps the window onto healthy Ho\v{r}ava variables, checks $z=3$ power counting and finds no obstruction on a 90-point grid, with a sixth heavy mode and, as $z=3$ requires, no finite maximal speed in the ultraviolet. That is not a UV completion. The positivity question of \cite{AADNR} is posed for Lorentz-invariant theories and is not addressed.
+\end{enumerate}
+
+\section{Checks made for this note}
+These are post-run checks, not pre-registered. Scripts were committed before their first run in the repository.
+\begin{itemize}
+\item \textbf{V1, re-run.} 240 of the 3838 grid points (110 canonical, 130 alt), chosen with a fixed random seed, were removed from a scratch copy of the lane and recomputed by the unedited script. Mode, ghost and instability counts are identical at all 11 wavenumbers and the front speeds are identical to the last printed digit. The script then re-evaluated 8/8. The three mutations were re-run in full and reproduce the committed outputs apart from the timing line (exit codes 1, 1, 1).
+\item \textbf{V2, Lean.} \texttt{SubluminalWindow.lean} rebuilds with exit 0 on \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; the false twin fails with the same three errors. Both logs are byte-identical to the committed ones.
+\item \textbf{V3, independent derivation.} \texttt{cone1n\_independent\_modes.py} expands \eqref{eq:L} with its own code and gauge, without reading or running the lane's machinery. It reproduces the three dispersion relations, the mode count, the kinetic signs, the front speeds, the $32/27$ ratio, the principal symbol \eqref{eq:symbol} (which the lane had not obtained symbolically), the boundary, the static block and the window numbers on each footing: 12/12. Its false twin ($\eta\to-\eta$) fails the transverse and scalar dispersion checks, the kinetic-sign check and the principal-symbol check, and exits 1. Three of the twelve checks (front speeds, the $32/27$ ratio, the boundary) are algebra on formulas the others confirm, so the twin cannot move them; the front speeds are tested against the derived matrix by the principal-symbol check. The script was given the lane's formulas to compare with: it is independent in code and gauge, not blind. The derivation was first made by a separate AI agent that was barred from the lane's code, then consolidated into this script.
+\item \textbf{V4, literature.} The statements about prior work in Section~1 were read by AI agents from the sources' abstract or full-text pages (for \cite{Sanders}, the body text of the arXiv version). The search was not exhaustive.
+\item \textbf{Not re-verified here.} The other 3598 grid points, C5's de Sitter closed form and strong-coupling estimate, and lanes CHER1 and LVUV1.
+\end{itemize}
+
+\section{Certificates}
+\begin{itemize}
+\item \textbf{Lane CONE1.} Charter and addendum committed before any script or number; \texttt{cone1\_window.py}, 8/8 on both footings; mutations M1--M3 exit 1.
+\item \textbf{Lean~4.} Four theorems: \texttt{scalar\_subluminal}, \texttt{transverse\_subluminal}, \texttt{window\_nonempty}, \texttt{transverse\_superluminal\_below}. They certify the window algebra only. The mode analysis is sympy and numerics. The twin's fourth statement is an existence claim whose flipped form is itself true, so it is not a valid falsification; the lane discloses this.
+\item \textbf{Archive.} The lane folder, this note's verification files, and the result notes of CHER1 and LVUV1.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{flagship} C.~P. Zimmerman, ``The one-half in $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$: a thermal-vector derivation, uniqueness, robustness, and the failure map of the $a_0$ framework'', version 1.16, Zenodo, doi:10.5281/zenodo.25426311 (2026).
+\bibitem{CNG1} C.~P. Zimmerman, ``Single-Scalar MOND Is Superluminal (a Known Result): a Lean-certified restatement and its conditional consequence for analytic UV completion'', note CNG1 v1.1, Zenodo, doi:10.5281/zenodo.25426271 (2026).
+\bibitem{CNG2} C.~P. Zimmerman, ``A Speed Bound for Multi-Scalar Realisations of MOND'', note CNG2 v1.0, Zenodo, doi:10.5281/zenodo.25428043 (2026).
+\bibitem{BM} J.~Bekenstein and M.~Milgrom, Astrophys.\ J.\ \textbf{286}, 7 (1984).
+\bibitem{BEF} J.-P. Bruneton and G.~Esposito-Far\`ese, ``Field-theoretical formulations of MOND-like gravity'', Phys.\ Rev.\ D \textbf{76}, 124012 (2007), arXiv:0705.4043.
+\bibitem{Bruneton} J.-P. Bruneton, ``On causality and superluminal behavior in classical field theories: applications to k-essence theories and MOND-like theories of gravity'', Phys.\ Rev.\ D \textbf{75}, 085013 (2007), arXiv:gr-qc/0607055.
+\bibitem{BS2024} L.~Blanchet and C.~Skordis, ``Relativistic Khronon theory in agreement with modified Newtonian dynamics and large-scale cosmology'', JCAP \textbf{11} (2024) 040, arXiv:2404.06584.
+\bibitem{WP} F.~Lelli et al., ``The MOND research program: a white paper on status and prospects'', arXiv:2612.15663 (2026), Section 5.4.4.
+\bibitem{Horava} P.~Ho\v{r}ava, ``Quantum gravity at a Lifshitz point'', Phys.\ Rev.\ D \textbf{79}, 084008 (2009), arXiv:0901.3775.
+\bibitem{BPS10} D.~Blas, O.~Pujol\`as and S.~Sibiryakov, ``Consistent extension of Ho\v{r}ava gravity'', Phys.\ Rev.\ Lett.\ \textbf{104}, 181302 (2010), arXiv:0909.3525.
+\bibitem{BPS11} D.~Blas, O.~Pujol\`as and S.~Sibiryakov, ``Models of non-relativistic quantum gravity: the good, the bad and the healthy'', JHEP \textbf{04} (2011) 018, arXiv:1007.3503.
+\bibitem{GSS} A.~E. G\"umr\"uk\c{c}\"uo\u{g}lu, M.~Saravani and T.~P. Sotiriou, ``Ho\v{r}ava gravity after GW170817'', Phys.\ Rev.\ D \textbf{97}, 024032 (2018), arXiv:1711.08845.
+\bibitem{BB15} M.~Bonetti and E.~Barausse, ``Post-Newtonian constraints on Lorentz-violating gravity theories with a MOND phenomenology'', Phys.\ Rev.\ D \textbf{91}, 084053 (2015), arXiv:1502.05554.
+\bibitem{BM11} L.~Blanchet and S.~Marsat, ``Modified gravity approach based on a preferred time foliation'', Phys.\ Rev.\ D \textbf{84}, 044056 (2011), arXiv:1107.5264.
+\bibitem{Flanagan} \'E.~\'E. Flanagan, ``Khronometric theories of modified Newtonian dynamics'', Astrophys.\ J.\ \textbf{958}, 107 (2023), arXiv:2302.14846.
+\bibitem{Sanders} R.~H. Sanders, ``Hiding Lorentz Invariance Violation with MOND'', Phys.\ Rev.\ D \textbf{84}, 084024 (2011), arXiv:1105.3910.
+\bibitem{Milgrom11} M.~Milgrom, ``Gravitational Cherenkov losses in theories based on modified Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{106}, 111101 (2011), arXiv:1102.1818.
+\bibitem{SZ21} C.~Skordis and T.~Z\l{}o\'snik, ``New relativistic theory for modified Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{127}, 161302 (2021), arXiv:2007.00082.
+\bibitem{SZ22} C.~Skordis and T.~Z\l{}o\'snik, ``Aether scalar tensor theory: Linear stability on Minkowski space'', Phys.\ Rev.\ D \textbf{106}, 104041 (2022), arXiv:2109.13287.
+\bibitem{MN} G.~D. Moore and A.~E. Nelson, ``Lower bound on the propagation speed of gravity from gravitational Cherenkov radiation'', JHEP \textbf{09} (2001) 023, arXiv:hep-ph/0106220.
+\bibitem{EMS} J.~W. Elliott, G.~D. Moore and H.~Stoica, ``Constraining the new aether: gravitational Cherenkov radiation'', JHEP \textbf{08} (2005) 066, arXiv:hep-ph/0505211.
+\bibitem{Blanchet07} L.~Blanchet, ``Gravitational polarization and the phenomenology of MOND'', Class.\ Quantum Grav.\ \textbf{24}, 3529 (2007), arXiv:astro-ph/0605637.
+\bibitem{BLT08} L.~Blanchet and A.~Le~Tiec, ``Model of dark matter and dark energy based on gravitational polarization'', Phys.\ Rev.\ D \textbf{78}, 024031 (2008), arXiv:0804.3518.
+\bibitem{AADNR} A.~Adams, N.~Arkani-Hamed, S.~Dubovsky, A.~Nicolis and R.~Rattazzi, ``Causality, analyticity and an IR obstruction to UV completion'', JHEP \textbf{10}, 014 (2006), arXiv:hep-th/0602178.
+\end{thebibliography}
+\end{document}

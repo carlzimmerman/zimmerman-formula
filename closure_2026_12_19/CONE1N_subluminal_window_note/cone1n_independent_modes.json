@@ -1,0 +1,129 @@
+{
+ "mutate": false,
+ "checks": [
+  {
+   "id": "I1",
+   "pass": true,
+   "value": "tensor, two vector and scalar sectors decouple: True",
+   "threshold": "exact"
+  },
+  {
+   "id": "I2",
+   "pass": true,
+   "value": "tensor omega^2 roots ['k**2'], multiplicity 2",
+   "threshold": "omega^2 = k^2, two modes"
+  },
+  {
+   "id": "I3",
+   "pass": true,
+   "value": "transverse P omega^2 roots ['(K + gamma*k**2)/eta']",
+   "threshold": "omega^2 = (K + gamma k^2)/eta, one mode per polarisation"
+  },
+  {
+   "id": "I4",
+   "pass": true,
+   "value": "scalar omega^2 roots ['beta*gamma*k**4/(3*K*beta + 2*K + beta*eta*k**2)']",
+   "threshold": "omega^2 = gamma k^4/(K(2+3 beta)/beta + eta k^2), one mode"
+  },
+  {
+   "id": "I5",
+   "pass": true,
+   "value": "propagating modes: 5",
+   "threshold": "5 (the determinant has degree 5 in omega^2)"
+  },
+  {
+   "id": "I6",
+   "pass": true,
+   "value": "kinetic coefficients: tensor 1/(4*K), transverse P eta, reduced scalar L_eff/target = 1",
+   "threshold": "all positive for beta, eta, gamma, K > 0 (no ghost)"
+  },
+  {
+   "id": "I7",
+   "pass": true,
+   "value": "front speeds squared {tensor: 1, transverse: gamma/eta, scalar: gamma/eta}",
+   "threshold": "{1, gamma/eta, gamma/eta}: all <= 1 iff eta >= gamma"
+  },
+  {
+   "id": "I8",
+   "pass": true,
+   "value": "scalar v_group^2/v_front^2 = x(2+x)^2/(1+x)^3, stationary at x = [2], maximum 32/27",
+   "threshold": "maximum 32/27 at eta k^2 = 2 K(2+3 beta)/beta: every group velocity <= 1 needs eta >= (32/27) gamma"
+  },
+  {
+   "id": "I9",
+   "pass": true,
+   "value": "principal symbol / expected = beta/(8192*K**7)",
+   "threshold": "(v^2-1)^2 (eta v^2-gamma)^2 [eta v^2 - gamma(1 + 4 eta u0^2 sin^2/K) + 2 eta gamma u0^2 cos^2/(beta K)], exact in u0"
+  },
+  {
+   "id": "I10",
+   "pass": true,
+   "value": "scalar front v^2 = gamma*(1 + 4*eta*u0**2*(1 - c**2)/K - 2*c**2*eta*u0**2/(K*beta))/eta; zero along the field at beta = [2*eta*u0**2/K]; largest across it = gamma/eta + 4*gamma*u0**2/K",
+   "threshold": "health boundary beta > 2 eta u0^2/K; sup over angle (gamma/eta)(1 + 4 eta u0^2/K)"
+  },
+  {
+   "id": "I11",
+   "pass": true,
+   "value": "static entries outside the shift-shift block that depend on beta or eta: 0",
+   "threshold": "0 (the static equations are those of the theory without the two added terms, at quadratic order)"
+  },
+  {
+   "id": "I12",
+   "pass": true,
+   "value": "window numbers {'canonical': {'a0_Lstar': '7.712786348e-10', 'eta_min_over_gamma_minus_1': '1.1897415e-18', 'beta_min_at_eta_1.25_gamma': '7.4358842e-19'}, 'alt': {'a0_Lstar': '9.320970579e-10', 'eta_min_over_gamma_minus_1': '1.7376099e-18', 'beta_min_at_eta_1.25_gamma': '1.0860062e-18'}}; largest relative difference from the lane's 3.91e-7",
+   "threshold": "canonical and alt each reproduce the lane's a0 L*, eta_min/gamma - 1 and beta_min to 1e-5 (its printed digits)"
+  }
+ ],
+ "n_pass": 12,
+ "n_checks": 12,
+ "dispersion": {
+  "tensor": {
+   "degree_in_omega2": 2,
+   "roots": [
+    "k**2"
+   ],
+   "match": true
+  },
+  "vector_x": {
+   "degree_in_omega2": 1,
+   "roots": [
+    "(K + gamma*k**2)/eta"
+   ],
+   "match": true
+  },
+  "vector_y": {
+   "degree_in_omega2": 1,
+   "roots": [
+    "(K + gamma*k**2)/eta"
+   ],
+   "match": true
+  },
+  "scalar": {
+   "degree_in_omega2": 1,
+   "roots": [
+    "beta*gamma*k**4/(3*K*beta + 2*K + beta*eta*k**2)"
+   ],
+   "match": true
+  }
+ },
+ "front_speeds_squared": {
+  "tensor": "1",
+  "vector_x": "gamma/eta",
+  "vector_y": "gamma/eta",
+  "scalar": "gamma/eta"
+ },
+ "principal_symbol_ratio": "beta/(8192*K**7)",
+ "scalar_front_v2_with_background": "gamma*(1 + 4*eta*u0**2*(1 - c**2)/K - 2*c**2*eta*u0**2/(K*beta))/eta",
+ "numbers": {
+  "canonical": {
+   "a0_Lstar": "7.712786348e-10",
+   "eta_min_over_gamma_minus_1": "1.1897415e-18",
+   "beta_min_at_eta_1.25_gamma": "7.4358842e-19"
+  },
+  "alt": {
+   "a0_Lstar": "9.320970579e-10",
+   "eta_min_over_gamma_minus_1": "1.7376099e-18",
+   "beta_min_at_eta_1.25_gamma": "1.0860062e-18"
+  }
+ }
+}
