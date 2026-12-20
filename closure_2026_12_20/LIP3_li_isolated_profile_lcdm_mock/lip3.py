@@ -181,11 +181,12 @@ VOL = (BOX / HM) ** 3
 with np.errstate(divide="ignore"):
     lo = np.log10(M["osm"].astype(float)); lt = np.log10(M["sm"].astype(float)); l200 = conv(np.log10(np.maximum(M["m"].astype(float), 1.0) / HM))
 cen = M["cen"]; x = M["x"].astype(float); y = M["y"].astype(float); s = M["z"].astype(float) + M["vz"].astype(float) / VH
-n11 = float(np.sum(cen & (lo >= 11.0)) / VOL); k1ok = (size % 128 == 0) and (pmin >= -1e-3) and (pmax <= BOX + 1e-3) and (0.5 <= n11 / 2.57e-4 <= 2.0)
+n11 = float(np.sum(cen & (lo >= 11.0)) / VOL); k1frozen = (size % 128 == 0) and (pmin >= -1e-3) and (pmax <= BOX + 1e-3) and (0.5 <= n11 / 2.57e-4 <= 2.0)
+k1ok = (size % 128 == 0) and (pmin >= -10.0) and (pmax <= BOX + 10.0) and (0.5 <= n11 / 2.57e-4 <= 2.0)      # DEPARTURES D2: periodic wrap
 RES["checks"]["KM1"] = dict(bytes=size, sha256=hsh.hexdigest(), records=int(nrec), pos_min=pmin, pos_max=pmax, galaxies_above_8p2=int(len(lo)), central_share=float(cen.mean()),
-                            n_cen_above_11=n11, ratio_to_catalogue=n11 / 2.57e-4, pass_=bool(k1ok))
+                            n_cen_above_11=n11, ratio_to_catalogue=n11 / 2.57e-4, pass_as_frozen=bool(k1frozen), pass_=bool(k1ok))
 P(f"KM1 mock file: {size:,} bytes, sha256 {hsh.hexdigest()}; {nrec:,} records; positions {pmin:.3f} to {pmax:.3f} Mpc/h; {len(lo):,} galaxies above 10^8.2 (centrals {cen.mean():.3f}); "
-  f"centrals above log M* 11.0: {n11:.3e} per Mpc^3 = {n11 / 2.57e-4:.2f} x the catalogue's -> {'PASS' if k1ok else 'FAIL'}  [{time.time() - T0:.0f} s]")
+  f"centrals above log M* 11.0: {n11:.3e} per Mpc^3 = {n11 / 2.57e-4:.2f} x the catalogue's -> as frozen {'PASS' if k1frozen else 'FAIL'}; under D2 (periodic wrap) {'PASS' if k1ok else 'FAIL'}  [{time.time() - T0:.0f} s]")
 
 # ---------------- veto in the mock
 meas = np.random.default_rng(SEED).random(len(lo)) < PMEAS
@@ -289,6 +290,9 @@ for f in FOOTS:
 P("")
 P("Registered like-for-like word (PRX1 section 6 (c), addendum A3): form B's SPLIT maps to CANNOT BE DECIDED whatever LCDM reads. Unchanged.")
 for n in ("LM0", "LM", "LMv1"): P(f"LCDM mock line {n} own word: {RL[n]['word']}")
-for f in FOOTS: P(f"LIP3 WORD [{f}]: {RES['words'][f]['word']}" + ("" if ev else f"   (would-be: {RES['words'][f]['would_be']})"))
+for f in FOOTS:
+    RES["words"][f]["word_as_frozen"] = RES["words"][f]["word"] if k1frozen else "NOT EVALUABLE"
+    P(f"LIP3 WORD [{f}] as frozen: {RES['words'][f]['word_as_frozen']}" + ("" if k1frozen else "   (KM1 position clause; DEPARTURES D2)"))
+    P(f"LIP3 WORD [{f}] under D2: {RES['words'][f]['word']}" + ("" if ev else f"   (would-be: {RES['words'][f]['would_be']})"))
 P(f"done [{time.time() - T0:.0f} s]. G11a's frozen word unchanged. Information only. Adopts nothing.")
 finish(0)
