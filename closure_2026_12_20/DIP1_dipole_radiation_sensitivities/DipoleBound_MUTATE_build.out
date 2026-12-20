@@ -1,0 +1,36 @@
+command: (cd fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_12_20/DIP1_dipole_radiation_sensitivities/DipoleBound_MUTATE.lean)
+closure_2026_12_20/DIP1_dipole_radiation_sensitivities/DipoleBound_MUTATE.lean:20:18: error: linarith failed to find a contradiction
+case left
+sA sB SA SB : ℝ
+hA : -SA ≤ sA ∧ sA ≤ SA
+hB : -SB ≤ sB ∧ sB ≤ SB
+a✝ : sA - sB < -(SA - SB)
+⊢ False
+failed
+closure_2026_12_20/DIP1_dipole_radiation_sensitivities/DipoleBound_MUTATE.lean:20:18: error: linarith failed to find a contradiction
+case right
+sA sB SA SB : ℝ
+hA : -SA ≤ sA ∧ sA ≤ SA
+hB : -SB ≤ sB ∧ sB ≤ SB
+a✝ : SA - SB < sA - sB
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+closure_2026_12_20/DIP1_dipole_radiation_sensitivities/DipoleBound_MUTATE.lean:24:69: error: unsolved goals
+dσ v q : ℝ
+⊢ dσ ^ 2 * q * v⁻¹ ^ 2 * (5 / 48) = dσ ^ 2 * q * v⁻¹ ^ 2 * (5 / 32)
+closure_2026_12_20/DIP1_dipole_radiation_sensitivities/DipoleBound_MUTATE.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 + ?a
+in the target expression
+  |σK + σP| < B
+
+σK σP S B : ℝ
+LO : |σP| ≤ S
+hb : S < B
+⊢ |σK + σP| < B
+exit 1
