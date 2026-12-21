@@ -1,0 +1,45 @@
+1. Closed forms against direct integration of 2 Int x (1 - mu) dx
+  PASS  C2 Delta  closed 25.975758  integral 25.975758
+  PASS  C3 Delta  closed 3.246970  integral 3.246970
+  PASS  C4 Delta  closed 0.822467  integral 0.822467
+  PASS  C5 Delta  closed 2.000000  integral 2.000000
+  PASS  C7 Delta  closed 0.333333  integral 0.333333
+  PASS  C8 Delta  closed 0.438649  integral 0.438649
+2. Infinite Delta: the leading tail of h = x (1 - mu)
+  PASS  C1 tail  x=1e+04  h=4.99988e-01  predicted 5.00000e-01
+  PASS  C6 tail  x=1e+03  h=5.00000e-04  predicted 5.00000e-04
+  PASS  C9 tail  x=1e+04  h=3.00505e-03  predicted 3.00514e-03
+  PASS  C10 tail  x=1e+04  h=4.11226e-01  predicted 4.11234e-01
+3. kappa = sqrt(8 pi / Delta), window 0.47 to 0.71
+  C1   Delta        inf  kappa 0.0000   -4.92 sigma  MISS
+  C2   Delta   25.97576  kappa 0.9836   +3.28 sigma  MISS
+  C3   Delta    3.24697  kappa 2.7822  +18.27 sigma  MISS
+  C4   Delta    0.82247  kappa 5.5279  +41.15 sigma  MISS
+  C5   Delta    2.00000  kappa 3.5449  +24.62 sigma  MISS
+  C6   Delta        inf  kappa 0.0000   -4.92 sigma  MISS
+  C7   Delta    0.33333  kappa 8.6832  +67.44 sigma  MISS
+  C8   Delta    0.43865  kappa 7.5694  +58.16 sigma  MISS
+  C9   Delta        inf  kappa 0.0000   -4.92 sigma  MISS
+  C10  Delta        inf  kappa 0.0000   -4.92 sigma  MISS
+  PASS  no candidate in window  
+  PASS  C2 kappa  0.983639
+4. Galaxy shape: largest |log10(mu (1+x)/x)| for 0.01 <= x <= 10, limit 0.05 dex
+  C1   +0.0969 dex at x = 0.661  outside
+  C2   +0.0224 dex at x = 6.310  within
+  C3   +0.1313 dex at x = 0.955  outside
+  C4   +0.1844 dex at x = 1.148  outside
+  C5   +0.1134 dex at x = 1.778  outside
+  C6   +0.1505 dex at x = 1.000  outside
+  C7   +0.3010 dex at x = 1.000  outside
+  C8   +0.2520 dex at x = 0.955  outside
+  C9   +0.1872 dex at x = 0.776  outside
+  C10  +0.1331 dex at x = 0.617  outside
+  PASS  only C2 keeps the galaxy shape  
+5. Leftover pull h in units of a0 at the planets (a0 taken as 1.2e-10 m/s^2 for scale only)
+  Earth  s=4.94e+07: C1 0.5; C2 10^-3045; C6 1.0e-08; C9 4.3e-05; C10 0.411; C3, C4, C5, C8 smaller than C2; C7 0
+  Saturn s=5.42e+05: C1 0.5; C2 10^-314; C6 9.2e-07; C9 4.1e-04; C10 0.411; C3, C4, C5, C8 smaller than C2; C7 0
+6. Trials
+  N = 10 (all): chance of at least one random hit 1-(6/7)^N = 0.786; observed hits 0
+  N =  6 (finite only): chance of at least one random hit 1-(6/7)^N = 0.603; observed hits 0
+RESULT: 0 check(s) failed
+exit 0

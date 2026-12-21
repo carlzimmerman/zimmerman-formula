@@ -1,0 +1,218 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:196:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  π ^ 4 / (15 * a ^ 4)
+in the target expression
+  ∫ (y : ℝ) in Ioi 0, y ^ 3 / (rexp (a * y) - 1) = π ^ 4 / (14 * a ^ 4)
+
+a : ℝ
+ha : 0 < a
+F : ℕ → ℝ → ℝ := fun n y => y ^ 3 * rexp (-((↑n + 1) * a) * y)
+hb : ∀ (n : ℕ), 0 < (↑n + 1) * a
+hint : ∀ (n : ℕ), Integrable (F n) (volume.restrict (Ioi 0))
+hnorm : ∀ (n : ℕ), ∫ (y : ℝ) in Ioi 0, ‖F n y‖ = 6 / ((↑n + 1) * a) ^ 4
+h1 : ∀ (n : ℕ), ∫ (y : ℝ) in Ioi 0, F n y = 6 / ((↑n + 1) * a) ^ 4
+hS : HasSum (fun x => 6 / ((↑x + 1) * a) ^ 4) (∫ (a : ℝ) in Ioi 0, ∑' (i : ℕ), F i a)
+⊢ ∫ (y : ℝ) in Ioi 0, y ^ 3 / (rexp (a * y) - 1) = π ^ 4 / (14 * a ^ 4)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:256:44: error: unsolved goals
+a : ℝ
+ha : 0 < a
+ha2 : a ≤ 2
+h0 : h a 0 = 0
+hc : ContinuousWithinAt (fun y => h a y ^ 2 / 2) (Ici 0) 0
+this : ∫ (x : ℝ) in Ioi 0, h a x * hp a x = 0 - h a 0 ^ 2 / 2
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:314:2: error: unsolved goals
+case right
+a : ℝ
+ha : 0 < a
+ha2 : a ≤ 2
+mu : ℝ → ℝ
+hmu : ∀ y > 0, mu (f a y) = y ^ 2 / f a y
+hinj : InjOn (f a) (Ioi 0)
+hd : ∀ y ∈ Ioi 0, HasDerivWithinAt (f a) (2 * y + hp a y) (Ioi 0) y
+hpt : EqOn (fun y => |2 * y + hp a y| • (f a y * (1 - mu (f a y)))) (fun y => 2 * (y * h a y) + h a y * hp a y) (Ioi 0)
+hi1 : IntegrableOn (fun y => 2 * (y * h a y)) (Ioi 0) volume
+hi2 : IntegrableOn (fun y => h a y * hp a y) (Ioi 0) volume
+e1 : ∫ (x : ℝ) in Ioi 0, x * (1 - mu x) = ∫ (x : ℝ) in f a '' Ioi 0, x * (1 - mu x)
+e2 : ∫ (y : ℝ) in Ioi 0, y * h a y = a * ∫ (y : ℝ) in Ioi 0, y ^ 3 / (rexp (a * y) - 1)
+⊢ π ^ 4 * 4 + π ^ 4 * a ^ 4 * 60 + a ^ 3 * 28 + a ^ 7 * 420 = π ^ 4 * a ^ 3 * 56
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:366:59: error: linarith failed to find a contradiction
+case h1
+c p : ℝ
+hc : 0 < c
+hlim : Tendsto (fun s => √s / (c * s ^ p)) (𝓝[>] 0) (𝓝 1)
+hz : ∀ (q : ℝ), 0 < q → Tendsto (fun s => s ^ q) (𝓝[>] 0) (𝓝 0)
+hq : 1 / 2 - p = 0
+h1 : Tendsto (fun s => 1) (𝓝[>] 0) (𝓝 c)
+a✝ : p < 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:396:2: error: Tactic `apply` failed: could not unify the conclusion of `power_unique hc`
+  c = 1 ∧ ?m.78 = 1
+with the goal
+  c = 1 ∧ p = 1 / 2
+
+Note: The full type of `power_unique hc` is
+  Tendsto (fun s => √s / (c * s ^ ?m.78)) (𝓝[>] 0) (𝓝 1) → c = 1 ∧ ?m.78 = 1
+
+phi nu : ℝ → ℝ
+c p : ℝ
+hc : 0 < c
+hp : 0 < p
+hphi : Tendsto (fun y => phi y * y) (𝓝[>] 0) (𝓝 1)
+hnu : ∀ s > 0, nu s = phi (c * s ^ p)
+hflat : Tendsto (fun s => nu s * √s) (𝓝[>] 0) (𝓝 1)
+⊢ c = 1 ∧ p = 1 / 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:463:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  IntegrableOn (fun x => x * (1 - mu x)) (Ioi 0) volume ∧ Delta mu = 4 * π ^ 4 / (15 + 1)
+but is expected to have type
+  IntegrableOn (fun x => x * (1 - mu x)) (Ioi 0) volume ∧ Delta mu = 2 * π ^ 4 / 15
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:476:21: error: linarith failed to find a contradiction
+case left
+h1 : 3.1415 < π
+h2 : π < 3.1416
+h0 : 0 < π
+e : 8 * π / (4 * π ^ 4 / 15) = 30 / π ^ 3
+l : 3.1415 ^ 3 < π ^ 3
+u : π ^ 3 < 60559558983 / 1953125000
+a✝ : 30 ≤ 38809 / 40000 * π ^ 3
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:489:31: error: unsolved goals
+nu mu : ℝ → ℝ
+hflat : Tendsto (fun s => nu s * √s) (𝓝[>] 0) (𝓝 1)
+hmu : ∀ s > 0, mu (s * nu s) = 1 / nu s
+hc : 0 < 1
+hp : 0 < 1 / 2
+hfdt : ∀ s > 0, nu s = cosh (1 * s ^ (1 / 2)) / sinh (1 * s ^ (1 / 2))
+this : IntegrableOn (fun x => x * (1 - mu x)) (Ioi 0) volume ∧ Delta mu = 4 * π ^ 4 / (15 * 2 ^ 4 + 1)
+⊢ π ^ 4 * (4 / 241) = π ^ 4 * (1 / 15)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:518:21: error: linarith failed to find a contradiction
+case right
+h1 : 3.1415 < π
+h2 : π < 3.1416
+h0 : 0 < π
+e : 8 * π / (π ^ 4 / 30) = 240 / π ^ 3
+u : π ^ 3 < 3.1416 ^ 3
+l : 248028267187 / 8000000000 < π ^ 3
+a✝ : 76729 / 10000 * π ^ 3 ≤ 240
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:562:2: error: linarith failed to find a contradiction
+case h1
+mu : ℝ → ℝ
+hmul : ∀ x > 0, ∀ y > 0, 1 - mu (x + y) = (1 - mu x) * (1 - mu y)
+hdeep : Tendsto (fun x => mu x / x) (𝓝[>] 0) (𝓝 1)
+x : ℝ
+hx : x > 0
+hz : Tendsto (fun n => x / ↑n) atTop (𝓝[>] 0)
+h1 : Tendsto (fun n => ↑n * -mu (x / ↑n)) atTop (𝓝 (-x))
+h2 : Tendsto (fun n => (1 + -mu (x / ↑n)) ^ n) atTop (𝓝 (rexp (-x)))
+h3 : Tendsto (fun n => (1 + -mu (x / ↑n)) ^ n) atTop (𝓝 (1 - mu x))
+this : rexp (-x) = 1 - mu x
+a✝ : mu x < 1 - rexp (-(2 * x))
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:569:86: error: unsolved goals
+mu : ℝ → ℝ
+hmul : ∀ x > 0, ∀ y > 0, 1 - mu (x + y) = (1 - mu x) * (1 - mu y)
+hdeep : Tendsto (fun x => mu x / x) (𝓝[>] 0) (𝓝 1)
+hl : ∀ x > 0, mu x = 1 - rexp (-(2 * x))
+x : ℝ
+hx : x ∈ Ioi 0
+⊢ x * rexp (-(x * 2)) = x * rexp (-x)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:567:69: error: unsolved goals
+mu : ℝ → ℝ
+hmul : ∀ x > 0, ∀ y > 0, 1 - mu (x + y) = (1 - mu x) * (1 - mu y)
+hdeep : Tendsto (fun x => mu x / x) (𝓝[>] 0) (𝓝 1)
+hl : ∀ x > 0, mu x = 1 - rexp (-(2 * x))
+he : EqOn (fun x => x * (1 - mu x)) (fun x => x ^ 1 * rexp (-1 * x)) (Ioi 0)
+h1 : ∫ (t : ℝ) in Ioi 0, t ^ (2 - 1) * rexp (-(1 * t)) = (1 / 1) ^ 2 * 1
+h3 : ∀ (y : ℝ), y ^ 1 * rexp (-1 * y) = y ^ (2 - 1) * rexp (-(1 * y))
+⊢ False
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:589:50: error: linarith failed to find a contradiction
+case left
+h2 : π < 3.1416
+h1 : 6283 / 2000 < π
+a✝ : 8 * π / 2 ≤ 7921 / 625
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:604:2: error: unsolved goals
+case refine_1
+mu : ℝ → ℝ
+hmu : ∀ y > 0, mu (f 1 y) = y ^ 2 / f 1 y
+s : ℝ
+a✝ : s > 0
+⊢ 1 + 1 / (rexp (s ^ (1 / 2)) - 1) = 1 + 1 / (rexp (s ^ (1 / 3)) - 1)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:621:2: error: unsolved goals
+case refine_1
+mu : ℝ → ℝ
+hmu : ∀ y > 0, mu (f 2 y) = y ^ 2 / f 2 y
+s : ℝ
+a✝ : s > 0
+⊢ cosh (s ^ (1 / 2)) / sinh (s ^ (1 / 2)) = cosh (s ^ (1 / 3)) / sinh (s ^ (1 / 2))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:646:31: error: `simp` made no progress
+../../closure_2026_12_21/SHO_shutoff_swing/SHO3_blind_principles/SHO3_MUTATE.lean:646:10: error: Application type mismatch: The argument
+  h2
+has type
+  Tendsto (slope (fun x => 1 - rexp (-x)) 0) (𝓝[>] 0) (𝓝 1)
+but is expected to have type
+  Tendsto ?m.223 (𝓝[>] 0) (𝓝 2)
+in the application
+  Tendsto.congr (fun y => ?m.228) h2
+'SHO3.exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.em1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.h_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.h_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.h_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.hasDeriv_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.hasDeriv_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.fp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.hp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.f_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.f_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.int_pow_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.cube_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.sum_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.zeta4_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.bose_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.int_yh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.cont_hp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.int_hhp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.h_tendsto_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.Delta_thermal' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.mu_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.power_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.em1_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.arg_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.fix_argument' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.phi2_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.coth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.phi3_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.C2_detailed_balance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C2_kappa' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C3_fluctuation_dissipation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C3_kappa' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.u_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.C5_law' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C5_Delta' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C5_kappa' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.arg_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SHO3.C2_premises_met' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C3_premises_met' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO3.C5_premises_met' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
