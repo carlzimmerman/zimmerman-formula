@@ -1,0 +1,174 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:36:60: error: linarith failed to find a contradiction
+case mp.h1
+S : Type u_1
+m : Avg S
+al C V : ℝ
+f : S → ℝ
+h : al ≠ 0
+h1 : al * V + C + m.A f = 0
+a✝ : V * al < -(C - m.A f)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:36:60: error: linarith failed to find a contradiction
+case mpr.h1
+S : Type u_1
+m : Avg S
+al C V : ℝ
+f : S → ℝ
+h : al ≠ 0
+h1 : V * al = -(C - m.A f)
+a✝ : al * V + C + m.A f < 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:40:79: error: unsolved goals
+S : Type u_1
+m : Avg S
+C : ℝ
+f : S → ℝ
+V W : ℝ
+⊢ (m.A fun s => V + C + f s) = 0 ↔ (m.A fun s => W + C + f s) = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:45:9: error: Invalid `⟨...⟩` notation: The expected type
+  ∀ (C : ℝ), (m.A fun s => al * (8 * Real.pi / k ^ 2) + C + f s) = 0
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:46:6: error: No goals to be solved
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:61:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.272 / eps ≤ ?m.271
+in the target expression
+  k ^ 2 ≤ 8 * Real.pi * |al| / eps
+
+S : Type u_1
+m : Avg S
+al V k eps : ℝ
+f : S → ℝ
+hal : al ≠ 0
+hk : 0 < k
+he : 0 < eps
+hf : ∀ (s : S), |f s| ≤ eps
+hV : V = 8 * Real.pi / k ^ 2
+hc : al * V + 0 + m.A f = 0
+h1 : m.A f ≤ eps
+h2 : -eps ≤ m.A f
+h3 : |al| * (8 * Real.pi / k ^ 2) ≤ eps
+hVp : 0 < V
+hk2 : 0 < k ^ 2
+⊢ k ^ 2 ≤ 8 * Real.pi * |al| / eps
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:70:28: error: linarith failed to find a contradiction
+S : Type u_1
+m : Avg S
+rho g : S → ℝ
+h : m.A g < m.A rho
+e : (fun s => -rho s + g s) = -rho + g
+a✝ : (-m.A rho + m.A g) / 4 ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:77:9: error: typeclass instance problem is stuck
+  SeminormedAddGroup ?m.111
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SeminormedAddGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:101:10: error: Application type mismatch: The argument
+  main
+has type
+  ∀ (C : ℝ) (V : ℝ → ℝ), (∀ (T : ℝ), al * V T + C + I T / vol T = 0) → Tendsto V atTop (𝓝 (-C / al))
+but is expected to have type
+  ∀ (C : ℝ) (V : ℝ → ℝ), (∀ (T : ℝ), al * V T + C + I T / vol T = 0) → Tendsto V atTop (𝓝 (C / al))
+in the application
+  And.intro main
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:113:23: error: Type mismatch
+  h m0 hm0
+has type
+  m0.A (O V) = 0
+but is expected to have type
+  m0.A (O V) = 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:124:10: error: Application type mismatch: The argument
+  h3
+has type
+  V ≤ 16 * L ^ 2 / 3
+but is expected to have type
+  V ≤ 8 * L ^ 2 / 3
+in the application
+  And.intro h3
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:139:2: error: linarith failed to find a contradiction
+St : Type u_2
+a b : St → ℝ
+X1 X2 : ℝ
+hX : X1 < X2
+s1 s2 : St
+h1 : ∀ (s : St), a s1 + b s1 * X1 ≤ a s + b s * X1
+h2 : ∀ (s : St), a s2 + b s2 * X2 ≤ a s + b s * X2
+e1 : a s1 + b s1 * X1 ≤ a s2 + b s2 * X1
+e2 : a s2 + b s2 * X2 ≤ a s1 + b s1 * X2
+hc : b s2 < b s1
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:144:121: error: unsolved goals
+u0 B x : ℝ
+hx : 0 < x
+h :
+  HasDerivAt ((fun x => x ^ 4) * fun x => u0 + B * Real.log x)
+    (↑4 * x ^ (4 - 1) * (u0 + B * Real.log x) + x ^ 4 * (B * x⁻¹)) x
+⊢ x ^ 3 * u0 * 4 + x ^ 3 * B + x ^ 3 * B * Real.log x * 4 = x ^ 3 * u0 * 3 + x ^ 3 * B + x ^ 3 * B * Real.log x * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:150:118: error: unsolved goals
+u0 B x : ℝ
+hx : 0 < x
+h :
+  HasDerivAt ((fun x => x ^ 3) * fun x => 4 * (u0 + B * Real.log x) + B)
+    (↑3 * x ^ (3 - 1) * (4 * (u0 + B * Real.log x) + B) + x ^ 3 * (4 * (B * x⁻¹))) x
+⊢ x ^ 2 * u0 * 12 + x ^ 2 * B * 7 + x ^ 2 * B * Real.log x * 12 =
+    x ^ 2 * u0 * 12 + x ^ 2 * B * 6 + x ^ 2 * B * Real.log x * 12
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:161:2: error: Type mismatch
+  mul_neg_of_pos_of_neg hx h3
+has type
+  x * (u0 + B * Real.log x) < 0
+but is expected to have type
+  U u0 B x > 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:165:105: error: unsolved goals
+Lam M ca cr : ℝ
+hL : 0 < Lam
+hM : 0 < M
+hc : 0 < cr
+this : 0 < Real.pi
+⊢ ca ^ 2 * Lam = ca ^ 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:171:67: error: unsolved goals
+cr k : ℝ
+hc : 0 < cr
+hk : 0 < k
+hp : 0 < Real.pi
+hq : 0 < k ^ 2 * cr / (8 * Real.pi)
+h6 : (((k ^ 2 * cr / (8 * Real.pi)) ^ (1 / 6)) ^ 3) ^ 2 = k ^ 2 * cr / (8 * Real.pi)
+⊢ 1 = -1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:182:51: error: unsolved goals
+L k : ℝ
+hL : 0 < L
+hk : 0 < k
+hp : 0 < Real.pi
+⊢ 1 = -1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO34_empty_space/SHO34_MUTATE.lean:186:60: error: unsolved goals
+S : Type u_1
+m : Avg S
+t : S → ℝ
+K : ℝ
+s : S
+⊢ t s - m.A t = K + t s - m.A t
+exit 1
