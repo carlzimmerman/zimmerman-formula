@@ -1,0 +1,511 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:403:25: error: linarith failed to find a contradiction
+x1 D : ℝ
+hx1 : 0 < x1
+hD : gap x1 - 1 < D
+r : ℝ := D - gap x1
+hr : r = D - gap x1
+a✝ : r ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:474:2: error: linarith failed to find a contradiction
+mu : ℝ → ℝ
+x1 D : ℝ
+hx1 : 0 < x1
+hc : ContinuousOn mu (Ioi 0)
+hle : ∀ (x : ℝ), 0 < x → mu x ≤ 1
+hag : ∀ (x : ℝ), 0 ≤ x → x ≤ x1 → mu x = muS x
+hI : IntegrableOn (boost mu) (Ioi 0) volume
+hD : 2 * (gap x1 / 2 + ∫ (x : ℝ) in Ioi x1, boost mu x) = D
+hbc : ContinuousOn (boost mu) (Ioi 0)
+hnn : ∀ x ∈ Ioi 0, 0 ≤ boost mu x
+hx1v : 0 < boost mu x1
+hsub1 : Ioc 0 x1 ⊆ Ioi 0
+hsub2 : Ioi x1 ⊆ Ioi 0
+hs : ∫ (x : ℝ) in Ioi 0, boost mu x = (∫ (x : ℝ) in Ioc 0 x1, boost mu x) + ∫ (x : ℝ) in Ioi x1, boost mu x
+h1 : ∫ (x : ℝ) in Ioc 0 x1, boost mu x = gap x1 / 2
+h2 : 0 < ∫ (x : ℝ) in Ioi x1, boost mu x
+a✝ : D ≤ gap x1 + 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:483:4: error: Type mismatch
+  delta_lower_bound hx1
+    (ContinuousOn.mono (ContDiffOn.continuousOn hs)
+      (Ioi_subset_Ioi
+        (Mathlib.Meta.NormNum.isInt_le_true
+          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+            (Eq.refl (Int.negOfNat 1)))
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)) (Eq.refl true))))
+    (fun x hx => (hh x hx).right.left) hag hD
+has type
+  gap x1 + 1 < D
+but is expected to have type
+  gap x1 ≤ D
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:486:58: error: Application type mismatch: The argument
+  h
+has type
+  gap x1 ≤ D
+but is expected to have type
+  gap x1 - 1 < ?m.108
+in the application
+  no_selection hx1 h
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:530:12: error: linarith failed to find a contradiction
+k : ℝ
+hk : 0 < k
+hk' : k ≤ 0.73
+this : 10 / 3 < Real.log 29
+hp : 3.1415 < Real.pi
+e : gap 28 = 2 * (28 - Real.log 29)
+a✝ : 8 * Real.pi ≤ 2 * (28 - Real.log 29) * 0.73 ^ 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:531:49: error: unsolved goals
+k : ℝ
+hk : 0 < k
+hk' : k ≤ 0.73
+h1 : gap 28 < 8 * Real.pi / k ^ 2
+⊢ 0 < ?m.167
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:546:21: error: unsolved goals
+k : ℝ
+hk : 0 < k
+hk' : k ≤ 0.711
+h1 : gap 18 + 16 * (1 + 18) / 18 ≤ 8 * Real.pi / k ^ 2
+⊢ gap 18 - 1 < gap 18 + 152 / 9
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:547:16: error: Application type mismatch: The argument
+  b
+has type
+  ∀ (x : ℝ), 0 ≤ x → x ≤ 18 → mu x = muS x
+but is expected to have type
+  ∀ (x : ℝ), 0 ≤ x → x ≤ 30 → mu x = muS x
+in the application
+  And.intro b
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:558:56: error: Application type mismatch: The argument
+  hcon
+has type
+  1 / 3 ≤ k
+but is expected to have type
+  1 / 2 ≤ ?m.89
+in the application
+  eight_pi_div
+    (Mathlib.Meta.NormNum.isNNRat_lt_true
+      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+      (Eq.refl true))
+    hcon
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:582:66: error: unsolved goals
+mu : ℝ → ℝ
+x m' : ℝ
+hm : HasDerivAt mu m' x
+h : mu x ≠ 0
+h2 : deriv (fun s => s * mu s) x = 1 * mu x + x * m'
+⊢ mu x + x * m' = mu x + x * m' * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:596:2: error: unsolved goals
+case refine_1
+x : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+hd : HasDerivAt muS (1 / (1 + x) ^ 2) x
+hne : muS x ≠ 0
+⊢ 3 + x = 4 + x
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:623:77: error: unsolved goals
+w mu : ℝ → ℝ
+hw0 : w 0 = 0
+hwc : ContinuousWithinAt w (Ici 0) 0
+hle : ∀ (x : ℝ), 0 < x → mu x ≤ 1
+heq : ∀ (x : ℝ), 0 < x → x < 1 → w (boost mu x) = x
+D : ℝ
+hI : IntegrableOn (boost mu) (Ioi 0) volume
+right✝ : 2 * ∫ (x : ℝ) in Ioi 0, boost mu x = D
+hnear : ∀ᶠ (p : ℝ) in 𝓝[≥] 0, w p < 1
+δ : ℝ
+hδ : δ > 0
+hball : Metric.ball 0 δ ∩ Ici 0 ⊆ {x | (fun p => w p < 1) x}
+x : ℝ
+hx : 1 ≤ x
+hcon : boost mu x < δ
+hx0 : 0 < x
+hb : 0 ≤ boost mu x
+hmem : boost mu x ∈ Metric.ball 0 δ ∩ Ici 0
+this : w (boost mu x) < 1
+⊢ x < 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:643:56: error: unsolved goals
+x : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+e : boost muS x = x / (1 + x)
+e2 : 1 - x / (1 + x) = 1 / (1 + x)
+⊢ 1 = 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:651:2: error: Tactic `apply` failed: could not unify the conclusion of `PW_action_no_finite_delta ?m.16`
+  False
+with the goal
+  ∃ D, IsDelta muS D
+
+Note: The full type of `PW_action_no_finite_delta ?m.16` is
+  ContinuousWithinAt (fun p => p / (1 - p)) (Ici 0) 0 →
+    (∀ (x : ℝ), 0 < x → ?m.15 x ≤ 1) →
+      (∀ (x : ℝ), 0 < x → x < 1 → boost ?m.15 x / (1 - boost ?m.15 x) = x) → ¬∃ D, IsDelta ?m.15 D
+
+⊢ ∃ D, IsDelta muS D
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:697:2: error: linarith failed to find a contradiction
+ι : Type u_1
+p W : ι → ℝ
+L mu : ℝ → ℝ
+B : ℝ
+hL : ∀ (x : ℝ), 0 ≤ x → IsLUB (range fun i => p i * x - W i) (L x)
+hB : ∀ (x : ℝ), 0 ≤ x → B ≤ L x
+hd : ∀ (x : ℝ), 0 < x → HasDerivAt L (2 * boost mu x) x
+hconv : ConvexOn ℝ (Ici 0) L
+x : ℝ
+hx : 0 < x
+hcon : mu x < 1
+s : ℝ := 2 * boost mu x
+hs : 0 < s
+hsdef : s = 2 * boost mu x
+z : ℝ := x + (|B - L x| + 1) / s
+hz : z = x + (|B - L x| + 1) / s
+hzx : x < z
+hslope : |B - L x| + 1 ≤ L z - L x
+e : s * (z - x) = |B - L x| + 1
+this✝ : B ≤ L z
+this : B - L x ≤ |B - L x|
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:707:31: error: unsolved goals
+a z : ℝ
+ha : a ≠ 0
+⊢ -(z ^ 2 * 2) + z ^ 2 * a = z ^ 2 * 2 - z ^ 2 * a
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:724:30: error: linarith failed to find a contradiction
+case mpr
+mu : ℝ → ℝ
+x : ℝ
+h✝ : DifferentiableAt ℝ mu x
+h1 : HasDerivAt (fun s => s * mu s) (1 * mu x + x * deriv mu x) x
+h2 : HasDerivAt (boost mu) (1 * (1 - mu x) + x * -deriv mu x) x
+h : 0 < 1 * mu x + x * deriv mu x
+a✝ : 1 ≤ 2 * (1 * (1 - mu x) + x * -deriv mu x)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:738:25: error: Type mismatch
+  hstiff
+has type
+  ∀ (x : ℝ), 0 < x → -1 ≤ deriv (boost mu) x
+but is expected to have type
+  ∀ x ∈ Ioi 0, 0 ≤ deriv (boost mu) x
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:767:4: error: Type mismatch
+  (StrictMonoOn.lt_iff_lt gap_strictMono (mem_Ici.mpr hX) (mem_Ici.mpr hx)).mp
+    (lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.add_congr
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.pow_congr
+                        (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                        (Mathlib.Tactic.Ring.Common.pow_add
+                          (Mathlib.Tactic.Ring.Common.single_pow
+                            (Mathlib.Tactic.Ring.Common.mul_pow_mul
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℕ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℕ 2)
+                                  (Eq.refl 2)))
+                              (Mathlib.Tactic.Ring.Common.one_pow (Nat.rawCast 2) { out := rfl })
+                              (Eq.mpr
+                                (id
+                                  (congrArg (fun _a => x ^ Nat.rawCast 2 * Nat.rawCast 1 = x ^ Nat.rawCast 2 * _a)
+                                    (Eq.symm rfl)))
+                                (Eq.refl (x ^ Nat.rawCast 2 * Nat.rawCast 1)))
+                              (Mathlib.Tactic.Ring.Common.mul_pf_left x (Nat.rawCast 2)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 1))))))
+                          (Mathlib.Tactic.Ring.Common.pow_zero (x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0) rfl)
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_left x (Nat.rawCast 2)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 1))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (x ^ Nat.rawCast 2 * Nat.rawCast 1))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 2 * Nat.rawCast 1 + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 2 * Nat.rawCast 1 + 0)))))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (gap x) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => gap x ^ Nat.rawCast 1 * Nat.rawCast 1 = gap x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (gap x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (gap x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (x ^ Nat.rawCast 2 * Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (gap x ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.atom_pf (gap X) rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => gap X ^ Nat.rawCast 1 * Nat.rawCast 1 = gap X ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (gap X ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (x ^ Nat.rawCast 2 * Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (gap x ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add (gap X ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                  (Mathlib.Tactic.Ring.Common.pow_congr
+                    (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                    (Mathlib.Tactic.Ring.Common.pow_add
+                      (Mathlib.Tactic.Ring.Common.single_pow
+                        (Mathlib.Tactic.Ring.Common.mul_pow_mul
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℕ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℕ 2) (Eq.refl 2)))
+                          (Mathlib.Tactic.Ring.Common.one_pow (Nat.rawCast 2) { out := rfl })
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => x ^ Nat.rawCast 2 * Nat.rawCast 1 = x ^ Nat.rawCast 2 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (x ^ Nat.rawCast 2 * Nat.rawCast 1)))
+                          (Mathlib.Tactic.Ring.Common.mul_pf_left x (Nat.rawCast 2)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 1))))))
+                      (Mathlib.Tactic.Ring.Common.pow_zero (x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0) rfl)
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_left x (Nat.rawCast 2)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 1))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (x ^ Nat.rawCast 2 * Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 2 * Nat.rawCast 1 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 2 * Nat.rawCast 1 + 0)))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul x (Nat.rawCast 2)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero x (Nat.rawCast 2)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                        (gap x ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast +
+                          (gap X ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf (gap x) rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => gap x ^ Nat.rawCast 1 * Nat.rawCast 1 = gap x ^ Nat.rawCast 1 * _a)
+                          (Eq.symm rfl)))
+                      (Eq.refl (gap x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.atom_pf (gap X) rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => gap X ^ Nat.rawCast 1 * Nat.rawCast 1 = gap X ^ Nat.rawCast 1 * _a)
+                          (Eq.symm rfl)))
+                      (Eq.refl (gap X ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul (gap X) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (gap x ^ Nat.rawCast 1 * Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                        (gap X ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (gap x) (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (gap X) (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (Mathlib.Tactic.Linarith.sub_neg_of_lt h)
+            (Mathlib.Tactic.Linarith.sub_nonpos_of_le a))))
+has type
+  X < x
+but is expected to have type
+  x < X
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:769:61: error: Application type mismatch: The argument
+  h
+has type
+  x < X
+but is expected to have type
+  X < x
+in the application
+  gap_strictMono (mem_Ici.mpr hX) (mem_Ici.mpr hx) h
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:805:4: error: Type mismatch
+  this (left_mem_Icc.mpr hux) (right_mem_Icc.mpr hux) hux
+has type
+  h u ≤ h x
+but is expected to have type
+  EL V x - 2 * flux u * x ≤ EL V u - 2 * flux u * u
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:814:4: error: Type mismatch
+  this (left_mem_Icc.mpr hxu) (right_mem_Icc.mpr hxu) hxu
+has type
+  h u ≤ h x
+but is expected to have type
+  EL V x - 2 * flux u * x ≤ EL V u - 2 * flux u * u
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:819:84: error: unsolved goals
+V u : ℝ
+hu : 0 ≤ u
+h1 : 1 + u ≠ 0
+⊢ -(u * 4) + u * Real.log (1 + u) * 8 + u * V * 4 - u ^ 2 * 6 + u ^ 2 * Real.log (1 + u) * 4 + u ^ 2 * V * 2 -
+          u ^ 3 * 4 +
+        Real.log (1 + u) * 4 +
+      V * 2 =
+    -(u * 2) + u * Real.log (1 + u) * 4 + u * V * 4 - u ^ 2 * 3 + u ^ 2 * Real.log (1 + u) * 2 + u ^ 2 * V * 2 -
+          u ^ 3 * 2 +
+        Real.log (1 + u) * 2 +
+      V * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:852:79: error: linarith failed to find a contradiction
+V us u : ℝ
+hs : 0 ≤ us
+hbal : 2 * Wall us = V
+hu : 0 ≤ u
+h : EL V u - 2 * flux u * u - (EN (flux u) - 2 * flux u * flux u) = V - Wall u
+hlt : EL V u - 2 * flux u * u < EN (flux u) - 2 * flux u * flux u
+a✝ : Wall u ≤ Wall us
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:854:62: error: Application type mismatch: The argument
+  hlt
+has type
+  u < us
+but is expected to have type
+  us < u
+in the application
+  Wall_strictMono (mem_Ici.mpr hs) (mem_Ici.mpr hu) hlt
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:855:4: error: linarith failed to find a contradiction
+case mpr
+V us u : ℝ
+hs : 0 ≤ us
+hbal : 2 * Wall us = V
+hu : 0 ≤ u
+h : EL V u - 2 * flux u * u - (EN (flux u) - 2 * flux u * flux u) = V - Wall u
+hlt : u < us
+this : Wall us < Wall u
+a✝ : EN (flux u) - 2 * flux u * flux u ≤ EL V u - 2 * flux u * u
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:863:76: error: Application type mismatch: The argument
+  hu'
+has type
+  u ≤ 60
+but is expected to have type
+  u ≤ 54
+in the application
+  StrictMonoOn.monotoneOn Wall_strictMono (mem_Ici.mpr hu) (mem_Ici.mpr ?m.80) hu'
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:875:25: error: linarith failed to find a contradiction
+V : ℝ
+hV : V < 0
+h0 : Wall 0 = 0
+b : ℝ := V + 4
+hb : b = V + 4
+a✝ : b ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:888:58: error: linarith failed to find a contradiction
+V : ℝ
+hV : V < 0
+h0 : Wall 0 = 0
+b : ℝ := V + 4
+hb : b = V + 4
+hb0 : 0 < b
+hbig : V / 2 ≤ Wall b
+a✝ : V / 2 < 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:904:9: error: Application type mismatch: The argument
+  h4
+has type
+  u = 0
+but is expected to have type
+  u = 1
+in the application
+  And.intro h4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:920:2: error: linarith failed to find a contradiction
+V x : ℝ
+hx : 0 ≤ x
+h1 : 0 < 1 + x
+e : 2 * x * boost muS x - gap x = 2 * (Real.log (1 + x) - x / (1 + x))
+h2 : x / (1 + x) ≤ Real.log (1 + x)
+a✝ : V - gap x + 2 * x * boost muS x < V + 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO2_action_conditions/SHO2_MUTATE.lean:941:28: error: linarith failed to find a contradiction
+q X : ℝ
+hq : 0 < q
+hq1 : q ≤ 10
+hX : 0 < X
+h : X = q * √(gap X)
+hg0 : 0 ≤ gap X
+hlog : 2 * X / (X + 2) ≤ Real.log (1 + X)
+hlt : gap X < X ^ 2
+h2 : X ^ 2 = q ^ 2 * gap X
+a✝ : 1 < q ^ 2
+⊢ False
+failed
+exit 1

@@ -1,0 +1,73 @@
+MUTATED RUN
+
+-- 0. sharp end
+   X(kappa): {0.47: 31.938, 0.5: 28.518, 0.59: 21.148, 0.71: 15.252}
+FAIL 0a sharp end at kappa=1/2 is 54.278  | 28.5177
+
+-- A. C-infinity family: adopted law to x1, return of width w
+PASS A1 slope of the step is below the Lean bound 8  | max slope 2.0000
+PASS A2 x1=28.0 kappa=0.47: healthy member with Delta=8pi/kappa^2  | w=7.8748, Newtonian beyond 35.875, max longitudinal speed^2 1.9999
+PASS A2 x1=28.0 kappa=0.5: healthy member with Delta=8pi/kappa^2  | w=1.0354, Newtonian beyond 29.035, max longitudinal speed^2 2.9162
+FAIL A2 x1=28.0 kappa=0.59: family member exists
+FAIL A2 x1=28.0 kappa=0.71: family member exists
+PASS A2 x1=18.0 kappa=0.47: healthy member with Delta=8pi/kappa^2  | w=27.8561, Newtonian beyond 45.856, max longitudinal speed^2 1.9999
+PASS A2 x1=18.0 kappa=0.5: healthy member with Delta=8pi/kappa^2  | w=21.0211, Newtonian beyond 39.021, max longitudinal speed^2 1.9999
+PASS A2 x1=18.0 kappa=0.59: healthy member with Delta=8pi/kappa^2  | w=6.2931, Newtonian beyond 24.293, max longitudinal speed^2 1.9999
+FAIL A2 x1=18.0 kappa=0.71: family member exists
+PASS A3 kappa 0.71 lies below the ceiling for a law kept to 28 a0  | ceiling 0.7142
+   kappa ceiling if the law holds to x1: {10: 1.2857, 20: 0.8609, 28: 0.7142, 40: 0.5885, 54.278: 0.5, 62: 0.466, 100: 0.363}
+   tail n=1.5: Delta to 1e6,1e8,1e10 = 2.728e+04, 2.814e+05, 2.827e+06
+PASS A4 tail n=1.5 gives infinite Delta  | increment ratio 10
+   tail n=2.0: Delta to 1e6,1e8,1e10 = 982.4, 1443, 1903
+PASS A4 tail n=2.0 gives infinite Delta  | increment ratio 1
+   tail n=2.5: Delta to 1e6,1e8,1e10 = 232.5, 233.8, 233.9
+PASS A4 tail n=2.5 gives finite Delta  | increment ratio 0.1
+   tail n=4.0: Delta to 1e6,1e8,1e10 = 113, 113, 113
+PASS A4 tail n=4.0 gives finite Delta  | increment ratio 0.0001
+
+-- B. speeds
+PASS B1 single field: transverse speed^2 = 1, longitudinal = 1 + x mu'/mu  | cT2=1, cL2=(mu + mup*x)/mu
+PASS B2 capped minimum Delta = gap + 1 - 2/(3(1+x1))
+   with the cap the lowest X-equivalent moves by only ~0.5 a0; the cap selects nothing
+
+-- A2. clock (khronon) scalar mode
+PASS A2a kinetic 2(3l-1)/(l-1), potential -2(2-a)/a
+PASS A2b the ending law has negative longitudinal clock stiffness somewhere  | min a = -0.0744 at x = 54.5
+PASS A2c the adopted law keeps 0 < a < 2 at every field
+
+-- A3. the (P, W) form
+PASS A3a ending law: one P, two accelerations, so no function W exists  | K|P|/a0 = 0.4910 at x = 0.9645 and x = 54.2651
+
+-- C. phase balance, dark energy in the law phase
+   kappa=0.47: law field u*=32.423, Newtonian field y*=31.453, same-field X=31.938
+   kappa=0.5: law field u*=29.001, Newtonian field y*=28.035, same-field X=28.518
+   kappa=0.59: law field u*=21.626, Newtonian field y*=20.670, same-field X=21.148
+   kappa=0.71: law field u*=15.723, Newtonian field y*=14.783, same-field X=15.252
+FAIL C1 wall at g_N = 53.8 a0 at kappa=1/2 (W4-24)  | 28.0345
+PASS C2 law phase is higher below the wall, lower above it (direct search)  | 5.411, -5.428
+PASS C3 convexified energy: Newton below, mixture between, law above  | mixture from 28.035 to 29.001
+PASS C4 the right direction is the energy MAXIMUM over phases; it equals the sharp-end law and is convex
+PASS C5 flux balance and P1 share only u=0
+PASS C6 balance curve covers the window
+
+-- D. stress and energy conditions
+PASS D1 energy density = -L + a L_a + div(L_a) from the lapse variation
+PASS D2 local density above the vacuum value: 2 ln(1+x) - 2x/(1+x) >= 0 at every field
+PASS D3 phantom mass (x-y)/y falls with field for the adopted law (positive density around a mass)
+   dominant condition in a uniform field (no phantom part): Delta - gap + x boost >= 0 fails above x = 57.42 at kappa=1/2; an inequality in (kappa, x)
+PASS D4 that field lies beyond the P1 end, so P1 already satisfies it
+
+-- E. second scales
+   [canonical] c^2/L* = 1.434e+09 a0, c^2 mu_K = 3.112e+13 a0
+   [canonical] monomials with powers 0, 1/2, 1, 2 (both signs): 48 tried, hits in 28.3-61.0: []
+   [canonical] fractional roots of c^2/L*: 1/5 -> 67.8, 1/6 -> 33.6, 1/7 -> 20.3; power needed for 54.278: 0.1894
+PASS E1 [canonical] no scale or simple monomial lands in the window
+   [alt] c^2/L* = 1.124e+09 a0, c^2 mu_K = 2.575e+13 a0
+   [alt] monomials with powers 0, 1/2, 1, 2 (both signs): 48 tried, hits in 28.3-61.0: []
+   [alt] fractional roots of c^2/L*: 1/5 -> 64.6, 1/6 -> 32.2, 1/7 -> 19.6; power needed for 54.278: 0.1917
+PASS E1 [alt] no scale or simple monomial lands in the window
+PASS E2 X = q sqrt(Delta) with q <= 1 has no solution
+   X = Delta: X = 2.5129, kappa = 3.1625 (MISS, counted)
+
+29/34 PASS
+exit 1
