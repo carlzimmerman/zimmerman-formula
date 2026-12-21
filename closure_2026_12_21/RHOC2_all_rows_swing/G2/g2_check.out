@@ -1,0 +1,92 @@
+RHOC2 G2 check. Information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+mode: normal
+P  pins (exact excerpt at file:line)
+  [PASS] all 60 pins found verbatim at their lines  -- 60/60
+
+N  numbers reproduced from the filed DR4 cell (outcome_map_dr4.json; pipeline_dr4.log:126,155)
+  [canonical] gamma_hat 1.137500 sigma_fit 0.0475 | sigma_tot 0.051538820 (QW11 0.051538820) z_L -0.463728 (QW11 -0.463728) z_U -0.851785 (QW11 -0.851785) z_N +2.667892 (QW11 +2.667892)
+  [canonical] filed ladder sigma_b 0.062911148 (json 0.062911148) z_N^b +2.185622 (json +2.185622); record scorer label UNDECIDED (filed UNDECIDED); QW11 word primary WAITS / secondary WAITS
+  [PASS] canonical: sigma_tot reproduces QW11
+  [PASS] canonical: z_L, z_U, z_N reproduce QW11 (1e-9)
+  [PASS] canonical: filed-ladder sigma_b and z_N reproduce the filed cell (1e-12)
+  [PASS] canonical: record scorer reproduces the filed label  -- UNDECIDED
+  [PASS] canonical: QW11 data-side word is WAITS under both error models  -- WAITS/WAITS
+  [alt] gamma_hat 1.157500 sigma_fit 0.0487 | sigma_tot 0.052646842 (QW11 0.052646842) z_L -0.649612 (QW11 -0.649612) z_U -1.314419 (QW11 -1.314419) z_N +2.991632 (QW11 +2.991632)
+  [alt] filed ladder sigma_b 0.057198689 (json 0.057198689) z_N^b +2.753560 (json +2.753560); record scorer label UNDECIDED (filed UNDECIDED); QW11 word primary WAITS / secondary WAITS
+  [PASS] alt: sigma_tot reproduces QW11
+  [PASS] alt: z_L, z_U, z_N reproduce QW11 (1e-9)
+  [PASS] alt: filed-ladder sigma_b and z_N reproduce the filed cell (1e-12)
+  [PASS] alt: record scorer reproduces the filed label  -- UNDECIDED
+  [PASS] alt: QW11 data-side word is WAITS under both error models  -- WAITS/WAITS
+  [PASS] alt z_N printed 2.991632 (QW11 REPORT.md:39) is the rounding of the reproduced value  -- 2.9916324178
+  [PASS] canonical z_N printed 2.667892 is the rounding of the reproduced value  -- 2.6678918754
+
+W  words per footing under each admissible reading (no reading is pooled across footings)
+  [canonical] R1 ARA3 model-side (FROZEN_CRITERIA.md:40): form B gamma_v = 1 + 1.985e-05 vs band [1.1614, 1.1814] -> FAILS; short of the floor by 0.161380
+  [canonical] R2 PRX1 adopted table: today (no D15) -> FAILS; over all eight D15 labels -> ['FAILS', 'RETIRED']
+  [canonical] R3 DR4 pre-registration supports rule (QW11 composition): WAITS; footing may decide under the DR4 pre-registration: True (PREREGISTRATION_DR4.md:149, 615)
+  [canonical] R4 QW13 DR5 table (unadopted): DR4 sample is not D15 -> BLOCKED (QW13 FROZEN_CRITERIA.md:536)
+  [PASS] canonical: R1 model-side word FAILS (form B Newtonian at binaries)
+  [PASS] canonical: R2 adopted table today reads FAILS
+  [PASS] canonical: R2 adopted table has no PASSES cell for any D15 label  -- ['FAILS', 'RETIRED']
+  [alt] R1 ARA3 model-side (FROZEN_CRITERIA.md:40): form B gamma_v = 1 + 1.789e-05 vs band [1.1917, 1.2267] -> FAILS; short of the floor by 0.191682
+  [alt] R2 PRX1 adopted table: today (no D15) -> FAILS; over all eight D15 labels -> ['FAILS', 'RETIRED']
+  [alt] R3 DR4 pre-registration supports rule (QW11 composition): WAITS; footing may decide under the DR4 pre-registration: False (PREREGISTRATION_DR4.md:149, 615)
+  [alt] R4 QW13 DR5 table (unadopted): DR4 sample is not D15 -> BLOCKED (QW13 FROZEN_CRITERIA.md:536)
+  [PASS] alt: R1 model-side word FAILS (form B Newtonian at binaries)
+  [PASS] alt: R2 adopted table today reads FAILS
+  [PASS] alt: R2 adopted table has no PASSES cell for any D15 label  -- ['FAILS', 'RETIRED']
+  [PASS] no D15 label gives G2 and G15 both PASS (adopted table)  -- []
+  [PASS] no D15 label gives G2 PASS and G15 PASSES under QW13's G2 cell either (complementary rows)
+
+D  distance to the QW11 data-side pass, per footing, per leg (the band leg AND z_N > 3 are both needed)
+  [canonical] sigma_tot (pre-reg 0.020): band leg needs gamma_hat +0.023900 (to 1.1614); z_N leg needs gamma_hat >= 1.154616 (+0.017116) or sigma_fit <= 0.041239 (filed 0.0475); both legs need gamma_hat in [1.161400, 1.1814] -> feasible
+  [canonical] sigma_b (filed ladder): band leg needs gamma_hat +0.023900 (to 1.1614); z_N leg needs gamma_hat >= 1.188733 (+0.051233) or sigma_fit <= 0.019978 (filed 0.0475); both legs need gamma_hat in [1.188733, 1.1814] -> EMPTY (1 + 3 sigma > U)
+  [alt] sigma_tot (pre-reg 0.020): band leg needs gamma_hat +0.034200 (to 1.1917); z_N leg needs gamma_hat >= 1.157941 (+0.000441) or sigma_fit <= 0.048541 (filed 0.0487); both legs need gamma_hat in [1.191700, 1.2267] -> feasible
+  [alt] sigma_b (filed ladder): band leg needs gamma_hat +0.034200 (to 1.1917); z_N leg needs gamma_hat >= 1.171596 (+0.014096) or sigma_fit <= 0.043084 (filed 0.0487); both legs need gamma_hat in [1.191700, 1.2267] -> feasible
+  [PASS] alt z_N leg short by 0.0084 in z (3 - 2.991632)  -- 0.0083676
+  [PASS] alt z_N leg short by 0.000441 in gamma_hat at sigma_tot  -- 0.0004405
+  [PASS] canonical at the filed sigma_b: both legs together are impossible (1 + 3 sigma_b > U)
+  [PASS] canonical, alt at sigma_tot and alt at sigma_b: both legs feasible inside the band (a data move could pass)
+  [PASS] canonical 1 + 3 sigma_b reproduces the Carl's decision pack's 1.188734 and exceeds U  -- 1.188733443
+  [PASS] band leg binds on both footings at sigma_tot (joint minimum = the band floor)
+
+S  DR4 subsamples in hand: the registered strictness-ladder rungs (PREREGISTRATION_DR4.md:563-566, 'never substituted for' the primary) -- information only
+  sigma_sys_dr4:canonical:V0                 base                           N  7416 gamma 1.1400 +- 0.0487 in band False z_N(sigma_tot) +2.659 z_N(sigma_b) +2.194 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4:canonical:V1                 ladder: R_chance < 0.001       N  6599 gamma 1.2225 +- 0.0575 in band False z_N(sigma_tot) +3.655 z_N(sigma_b) +3.144 label SCREENED_EXCLUDED    QW11-rule WAITS
+  sigma_sys_dr4:canonical:V2                 ladder: sep 3-20 kAU           N  4994 gamma 1.1675 +- 0.0650 in band True  z_N(sigma_tot) +2.463 z_N(sigma_b) +2.176 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4:canonical:V3                 NSS-off probe (s < 30 kAU)     N  7909 gamma 1.1075 +- 0.0462 in band False z_N(sigma_tot) +2.135 z_N(sigma_b) +1.736 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4:alt:V0                       base                           N  7416 gamma 1.1525 +- 0.0462 in band False z_N(sigma_tot) +3.029 z_N(sigma_b) +2.768 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4:alt:V1                       ladder: R_chance < 0.001       N  6599 gamma 1.2125 +- 0.0575 in band True  z_N(sigma_tot) +3.491 z_N(sigma_b) +3.277 label SCREENED_EXCLUDED    QW11-rule PASS
+  sigma_sys_dr4:alt:V2                       ladder: sep 3-20 kAU           N  4994 gamma 1.1850 +- 0.0687 in band False z_N(sigma_tot) +2.586 z_N(sigma_b) +2.468 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4:alt:V3                       NSS-off probe (s < 30 kAU)     N  7909 gamma 1.1225 +- 0.0425 in band False z_N(sigma_tot) +2.608 z_N(sigma_b) +2.355 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:canonical:V0       base                           N  7416 gamma 1.1400 +- 0.0487 in band False z_N(sigma_tot) +2.659 z_N(sigma_b) +2.194 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:canonical:V1       ladder: R_chance < 0.001       N  6599 gamma 1.2225 +- 0.0575 in band False z_N(sigma_tot) +3.655 z_N(sigma_b) +3.144 label SCREENED_EXCLUDED    QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:canonical:V2       ladder: sep 3-20 kAU           N  4994 gamma 1.1675 +- 0.0650 in band True  z_N(sigma_tot) +2.463 z_N(sigma_b) +2.176 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:canonical:V3       NSS-off probe (s < 30 kAU)     N  7909 gamma 1.1075 +- 0.0462 in band False z_N(sigma_tot) +2.135 z_N(sigma_b) +1.736 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:canonical:V6       ladder: RUWE < 1.2 both (O6)   N  7285 gamma 1.1200 +- 0.0462 in band False z_N(sigma_tot) +2.384 z_N(sigma_b) +1.938 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:alt:V0             base                           N  7416 gamma 1.1525 +- 0.0450 in band False z_N(sigma_tot) +3.097 z_N(sigma_b) +2.820 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:alt:V1             ladder: R_chance < 0.001       N  6599 gamma 1.2125 +- 0.0562 in band True  z_N(sigma_tot) +3.562 z_N(sigma_b) +3.336 label SCREENED_EXCLUDED    QW11-rule PASS
+  sigma_sys_dr4_ruwe_info:alt:V2             ladder: sep 3-20 kAU           N  4994 gamma 1.1850 +- 0.0637 in band False z_N(sigma_tot) +2.771 z_N(sigma_b) +2.627 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:alt:V3             NSS-off probe (s < 30 kAU)     N  7909 gamma 1.1200 +- 0.0412 in band False z_N(sigma_tot) +2.620 z_N(sigma_b) +2.355 label UNDECIDED            QW11-rule WAITS
+  sigma_sys_dr4_ruwe_info:alt:V6             ladder: RUWE < 1.2 both (O6)   N  7285 gamma 1.1450 +- 0.0475 in band False z_N(sigma_tot) +2.813 z_N(sigma_b) +2.581 label UNDECIDED            QW11-rule WAITS
+  rungs meeting both legs numerically: ['sigma_sys_dr4:alt:V1', 'sigma_sys_dr4_ruwe_info:alt:V1'] -- NOT admissible: a rung is never substituted for the primary (PREREGISTRATION_DR4.md:563-564); the alt footing does not decide (:615); DR4 samples are post hoc (PREREG_OPEN_ROWS.md:98-99); QW13 BLOCKS any DR4 sample (:536); and for form B a boost-side label reads FAILS (:147)
+  the alt base sample re-fitted inside the two stored sigma_sys runs (same 7,416 pairs, that harness's own master MC, 477,088 after selection): sigma_sys_dr4:alt:V0 gamma 1.1525 +- 0.0462 z_N(sigma_tot) +3.029 in band False; sigma_sys_dr4_ruwe_info:alt:V0 gamma 1.1525 +- 0.0450 z_N(sigma_tot) +3.097 in band False -- the alt z_N leg sits inside the pipeline's run-to-run scatter; the band leg fails in every run
+  [PASS] alt base re-runs: z_N(sigma_tot) crosses 3 in both, gamma_hat below the alt floor in both (information)
+  [PASS] only the alt V1 rung (R_chance < 0.001) meets both legs numerically, in both stored runs  -- ['sigma_sys_dr4:alt:V1', 'sigma_sys_dr4_ruwe_info:alt:V1']
+
+M  planted mutations (normal mode: demonstrations; each expected flip is a check)
+  M1 alt gamma_hat 1.157500 -> 1.157985: z_N +3.000837 (> 3), in band False -> QW11 word WAITS
+  [PASS] M1: moving only the z_N leg past 3 leaves the word WAITS (the band leg binds)
+  M2 alt gamma_hat -> 1.195120: z_N +3.706205, in band True -> QW11 word PASS; scorer label SCREENED_EXCLUDED; adopted G2 word for form B FAILS; G15 FAILS; QW13 G2 PASS
+  [PASS] M2: data moved past both legs flips the QW11 data-side word WAITS -> PASS
+  [PASS] M2: the adopted card word does NOT flip (boost-side label -> FAILS, PREREG_OPEN_ROWS.md:147)
+  M3 planted cell SCREENED_EXCLUDED & in band -> PASSES: adopted G2 word PASSES; G15 on the same sample FAILS
+  [PASS] M3: planting the table cell flips the card word FAILS -> PASSES, and G15 then reads FAILS
+  M4 canonical gamma_hat -> 1.163790: QW11 word PASS (z_N +3.1780 at sigma_tot); scorer label at the filed sigma_b UNDECIDED -> QW13 G2 WAITS; adopted FAILS
+  [PASS] M4: canonical flips to PASS under sigma_tot but stays WAITS under the filed sigma_b
+  M5 form B gamma_v planted at 1.17: ARA3 model-side word canonical PASS / alt FAILS
+  [PASS] M5: a model gamma_v inside the canonical band flips the model-side word there (premise binds)
+
+RESULT: 35 checks, 0 FAIL
+Information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
