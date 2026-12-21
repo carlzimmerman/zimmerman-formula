@@ -448,6 +448,9 @@ def main():
         for key in ("FB-A|canonical", "FB-A|alt"):
             ratio = RES["fields"][key]["F_norefit"] / Jg["fields"][key]["F_norefit"]; RES["fields"][key]["m1_ratio"] = ratio
             P(f"M1 (all masses x 10,000) {key}: F without refit is {ratio:.1f} times the graded value; bites if >= 100 -> {'BITES' if ratio >= 100 else 'DOES NOT BITE'}")
+            rc = RES["fields"][key]["F_clusters_norefit"] / Jg["fields"][key]["F_clusters_norefit"]; RES["fields"][key]["m1_ratio_clusters"] = rc
+            P(f"   information (print-only addition after the graded run): the graded value is already of order one (the Magellanic Clouds), so a hundredfold rise cannot happen; "
+              f"clusters alone, without refit: {rc:.1f} times the graded value ({RES['fields'][key]['F_clusters_norefit']:.4f} against {Jg['fields'][key]['F_clusters_norefit']:.6f})")
     P("\n--- controls")
     for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8"):
         P(f"  {k}: {'PASS' if CTRL[k] else ('not run under mutation' if CTRL[k] is None else 'FAIL')}")
