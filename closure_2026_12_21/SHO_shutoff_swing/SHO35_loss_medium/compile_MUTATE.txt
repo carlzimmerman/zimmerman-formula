@@ -1,0 +1,146 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:116:2: error: Type mismatch
+  is_const_of_deriv_eq_zero (fun s => HasDerivAt.differentiableAt (h s)) (fun s => HasDerivAt.deriv (h s)) t 0
+has type
+  a t - b t = a 0 - b 0
+but is expected to have type
+  a t - b t = a 0 + b 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:135:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.108 = ?m.106 / (r / d + x)
+in the target expression
+  p = r / d * x / (r / d + 2 * x)
+
+r d x y p : ℝ
+hr : 0 < r
+hd : 0 < d
+hx : 0 < x
+htot : x = y + p
+hsteady : r * (x - p) = d * p * x
+hy : y = x - p
+h1 : r / d + x ≠ 0
+⊢ p = r / d * x / (r / d + 2 * x)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:191:4: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:192:2: error: unsolved goals
+F : ℝ → ℝ
+hF1 : F 1 ≠ 0
+hD : 1 ≤ 4
+hF : ∀ (s x : ℝ), 0 < s → 0 < x → F (s * x) = s ^ 4 * F x
+hpow : ∀ (x : ℝ), 0 < x → F x = F 1 * x ^ 4
+hder : ∀ (x : ℝ), 0 < x → HasDerivAt F (F 1 * (↑4 * x ^ (4 - 1))) x
+x : ℝ
+hx : 0 < x
+this : HasDerivAt F (F 1 * (4 * x ^ 3)) x
+⊢ F 1 * x ^ 2 * 3 = F 1 * x ^ 3 * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:277:9: error: Application type mismatch: The argument
+  key
+has type
+  Tendsto (fun x_1 => A * (↑x_1 * Q^[x_1] (x / A / ↑x_1))) atTop (𝓝 (A * x / (A + x)))
+but is expected to have type
+  Tendsto ?m.703 atTop (𝓝 (2 * A * x / (A + x)))
+in the application
+  Tendsto.congr (fun n => ?m.708) key
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:330:28: error: Application type mismatch: The argument
+  hn
+has type
+  1 ≤ n
+but is expected to have type
+  2 ≤ n
+in the application
+  @output_slope e (fun x => 0) q n S hn
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:400:2: error: linarith failed to find a contradiction
+case h1
+e : ℝ → ℝ → ℝ
+t q U : ℝ → ℝ
+n : ℕ
+hn : 2 ≤ n
+S : Stack e t q n
+hjoint : ∀ (a : ℝ), 0 < a → DifferentiableAt ℝ (fun z => e z.1 z.2) (a, q a)
+hqd : ∀ (a : ℝ), 0 < a → DifferentiableAt ℝ q a
+hU : ∀ (a : ℝ), 0 < a → HasDerivAt U (q^[n] a) a
+hd : ∀ (a : ℝ), 0 < a → HasDerivAt (fun a => e a (q a) - (U (q a) - U a)) 0 a
+a : ℝ
+ha : 0 < a
+this : e a (q a) - (U (q a) - U a) = e 1 (q 1) - (U (q 1) - U 1)
+a✝ : e a (q a) < U a - U (q a) + (e 1 (q 1) - (U (q 1) - U 1))
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:454:4: error: Type mismatch
+  h
+has type
+  HasDerivAt ((fun z => U z - U (q^[n - 1] g) + (z - q (q^[n - 1] g)) ^ 2) + -U) 0 (q (q^[n - 1] g))
+but is expected to have type
+  HasDerivAt (fun z => U z - U (q^[n - 1] g) + (z - q (q^[n - 1] g)) ^ 2 + U z) 0 (q (q^[n - 1] g))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:480:4: error: Type mismatch
+  HasDerivAt.congr_deriv (HasDerivAt.add_const 0 hd) ?m.213
+has type
+  HasDerivAt (fun z => -g * z - z - Real.log (1 - z) + 0) ?m.201 (simple g)
+but is expected to have type
+  HasDerivAt (fun z => -2 * simple^[1 - 1] g * z - z - Real.log (1 - z) + 0) 0 (simple^[1] g)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:486:6: error: `simp` made no progress
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:545:4: error: linarith failed to find a contradiction
+ι : Type u_1
+s : Finset ι
+w τ : ι → ℝ
+hw : ∀ i ∈ s, 0 ≤ w i
+hτ : ∀ i ∈ s, 0 ≤ τ i
+h1 : ∑ i ∈ s, w i = 1
+hm : ∑ i ∈ s, w i * τ i = 1
+j : ι
+hj : j ∈ s
+hwj : 0 < w j
+hτj : τ j ≠ 1
+x : ℝ
+hx : 0 < x
+hx1 : 0 < 1 + x
+id1 :
+  ∀ i ∈ s,
+    x / (1 + τ i * x) - (x / (1 + x) - x ^ 2 * (τ i - 1) / (1 + x) ^ 2) =
+      x ^ 3 * (τ i - 1) ^ 2 / ((1 + x) ^ 2 * (1 + τ i * x))
+hsum : ∑ i ∈ s, w i * (x / (1 + x) - x ^ 2 * (τ i - 1) / (1 + x) ^ 2) = simple x
+i : ι
+hi : i ∈ s
+this : 0 < 1 + τ i * x
+h :
+  x / (1 + τ i * x) - (x / (1 + x) - x ^ 2 * (τ i - 1) / (1 + x) ^ 2) =
+    x ^ 3 * (τ i - 1) ^ 2 / ((1 + x) ^ 2 * (1 + τ i * x))
+h2 : 0 ≤ x ^ 3 * (τ i - 1) ^ 2 / ((1 + x) ^ 2 * (1 + τ i * x))
+a✝ : x / (1 + x) - x ^ 2 * (τ i - 1) / (1 + x) ^ 2 < x / (1 + τ i * x)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO35_loss_medium/SHO35_MUTATE.lean:551:4: error: linarith failed to find a contradiction
+case hlt
+ι : Type u_1
+s : Finset ι
+w τ : ι → ℝ
+hw : ∀ i ∈ s, 0 ≤ w i
+hτ : ∀ i ∈ s, 0 ≤ τ i
+h1 : ∑ i ∈ s, w i = 1
+hm : ∑ i ∈ s, w i * τ i = 1
+j : ι
+hj : j ∈ s
+hwj : 0 < w j
+hτj : τ j ≠ 1
+x : ℝ
+hx : 0 < x
+hx1 : 0 < 1 + x
+id1 :
+  ∀ i ∈ s,
+    x / (1 + τ i * x) - (x / (1 + x) - x ^ 2 * (τ i - 1) / (1 + x) ^ 2) =
+      x ^ 3 * (τ i - 1) ^ 2 / ((1 + x) ^ 2 * (1 + τ i * x))
+hsum : ∑ i ∈ s, w i * (x / (1 + x) - x ^ 2 * (τ i - 1) / (1 + x) ^ 2) = simple x
+this : 0 < 1 + τ j * x
+h :
+  x / (1 + τ j * x) - (x / (1 + x) - x ^ 2 * (τ j - 1) / (1 + x) ^ 2) =
+    x ^ 3 * (τ j - 1) ^ 2 / ((1 + x) ^ 2 * (1 + τ j * x))
+h3 : 0 < (τ j - 1) ^ 2
+h2 : 0 < x ^ 3 * (τ j - 1) ^ 2 / ((1 + x) ^ 2 * (1 + τ j * x))
+a✝ : x / (1 + x) - x ^ 2 * (τ j - 1) / (1 + x) ^ 2 ≤ x / (1 + τ j * x)
+⊢ False
+failed
+exit 1
