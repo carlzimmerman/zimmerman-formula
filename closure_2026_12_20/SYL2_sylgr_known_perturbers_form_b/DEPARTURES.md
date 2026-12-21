@@ -57,3 +57,31 @@ One thing K5 never covered is stated here: FB-A's table is filled from the PSR1 
 grid, which is coarser than 0.05 kpc. An information line (K5b, not a control) passes the halo
 field through that same grid and prints how much the ten largest bends move, so the reader has
 the size of that error for form B.
+
+## D3 (2026-12-20, committed alone, before the corrected run; no valid form B number exists yet)
+
+The first run's halo-field table (valid, kept in `syl2_run1_void.out`) shows two things about
+the frozen method itself. Both are fixed here by rules that do not look at any form B number.
+
+1. **The Galaxy's recoil.** The criteria take the tide as the pull at the node minus the pull
+   at the origin *point*. For an object that passes close to that point (bulge clusters) the
+   second term is a kick of the "origin" at every pericentre, and the kicks pile up: clusters
+   whose closest approach to the stream is 7 to 8 kpc and whose impulse figure is 0.002 km/s
+   came out with bends of 0.01 to 0.04 degrees. That is an artefact (the Galaxy's centre is
+   not a free particle; a cluster inside the bulge moves the Galaxy's centre of mass by a
+   fraction of a parsec), and it makes the table control K5 hypersensitive to those orbits.
+   **Graded form from here on:** the recoil term is the acceleration of the centre of mass of
+   a Plummer sphere of scale 3.0 kpc (the scale length of the recipe's disc, not chosen here)
+   under the perturber's pull, G M X / (|X|^2 + 3.0^2)^1.5. For a distant body (the Magellanic
+   Clouds at 50 kpc) this changes the term by under one percent. The frozen point form is
+   still run in the halo field and its F printed as information.
+2. **Where the displacement is read.** The first script read each node's displacement at the
+   node's label (its phi1 before the perturbation). For a massive distant body the nodes also
+   move along the stream, so the displacement is now read at each node's present-day phi1
+   (the perturbed stream as it would be seen), for phi2 and for the three velocity
+   observables the refit needs. The largest along-stream shift of a node is printed per object.
+3. **Table grid.** The tables used by the sweeps start at R = 0 (mirrored across the axis and
+   the plane), so no object is handled by clamping inside 0.2 kpc. The fitted track and the
+   refit keep SYL1's own table and reader, so the fitted orbits are those of SYL1.
+
+Controls, tolerances, word thresholds and mutations are unchanged.
