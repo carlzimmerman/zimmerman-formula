@@ -1,0 +1,97 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+SHO4_MUTATE.lean:18:73: error: unsolved goals
+x : ℝ
+hx : 0 < x
+this : 1 + x ≠ 0
+⊢ 1 = 2
+SHO4_MUTATE.lean:25:81: error: unsolved goals
+x : ℝ
+hx : 0 < x
+this : 1 + x ≠ 0
+⊢ 2 = 3
+SHO4_MUTATE.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.78 / ?m.79 < 1
+in the target expression
+  2 * x / (1 + x) < 1 / 2
+
+case right
+X x : ℝ
+hX : 0 < X
+h : X ≤ x
+hx : 0 < x
+⊢ 2 * x / (1 + x) < 1 / 2
+SHO4_MUTATE.lean:39:23: error: failed to synthesize
+  Zero ?m.74
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+SHO4_MUTATE.lean:45:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+SHO4_MUTATE.lean:43:64: error: unsolved goals
+X x : ℝ
+h : X ≤ x
+⊢ 0 = 1
+SHO4_MUTATE.lean:51:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+SHO4_MUTATE.lean:52:2: error: Type mismatch
+  extra_on X hX
+has type
+  X - lawOn X = 2 * X / (1 + X)
+but is expected to have type
+  X - lawOn X = X / (2 + X)
+SHO4_MUTATE.lean:61:43: error: Type mismatch
+  extra_on X hX
+has type
+  X - lawOn X = 2 * X / (1 + X)
+but is expected to have type
+  X - lawOn X = X / (1 + X)
+SHO4_MUTATE.lean:63:4: error: linarith failed to find a contradiction
+case neg
+X x y : ℝ
+hX : 0 < X
+hy : y < 2 * X
+hlt : ¬x < X
+h : x = y
+h1 : X - lawOn X = X / (1 + X)
+h2 : 0 < X / (1 + X)
+⊢ False
+failed
+SHO4_MUTATE.lean:73:4: error: linarith failed to find a contradiction
+case h2
+x s : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+h2 : x ≠ 0
+h : s * x = 1 + x
+a✝ : x - 1 < s * x
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+SHO4_MUTATE.lean:74:2: error: unsolved goals
+case mpr
+x : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+h2 : x ≠ 0
+⊢ -1 + x = 1 + x
+'SHO4.extra_on' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO4.extra_fraction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO4.extra_bounds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO4.extra_off' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO4.jump_size' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO4.same_outside' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO4.mass_to_light_mimic' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
