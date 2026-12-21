@@ -1,0 +1,131 @@
+RHOC2 G11a check; MUTATE run
+footings: canonical a0 = 9.360324825e-11, alt a0 = 1.131203541e-10 m/s^2 (critical density); never pooled
+
+== Q0 pinned excerpts
+  PIN MISSING qwen_4_push/AGENTS_2026_12_12/QW5_G11A_WITNESS/FROZEN_CRITERIA.md:95 | The frozen reading is a TABLE addition (P1 applies the same table to every
+CHECK Q0 pins verbatim at file:line: FAIL 50/51 found
+
+== S1 universal supply ceiling (FDP1 fdp1.json, z = 0.3 rows)
+CHECK S1 F and A footing-free at z = 0.3: PASS F 0.5617840865190561 A 0.4382159134809439
+  A/F (z = 0.3) = 0.7800433013263706   record 0.7800433013263706
+
+== S3 m_min per variant and footing from astra_63_push/variants.json chi^2 polynomials
+CHECK S3 chi2_48(0.99) line: PASS isf 73.6826385201 vs 73.68263852
+  c|canonical chi2(m) feasible interval [0.836799, 1.088561]  stored grade m 0.9: chi2 72.0417 passed True; m 1.0: chi2 71.6925 passed True  (poly vs stored rel 3.0e-15)
+CHECK S3 polynomial reproduces stored chi2 c|canonical: PASS 
+  c|alt       chi2(m) feasible interval [0.787294, 1.126341]  stored grade m 0.9: chi2 70.1689 passed True; m 1.0: chi2 69.9811 passed True  (poly vs stored rel 1.2e-15)
+CHECK S3 polynomial reproduces stored chi2 c|alt: PASS 
+  m|canonical chi2(m) feasible interval [0.921531, 0.996698]  stored grade m 0.9: chi2 73.9693 passed False; m 1.0: chi2 73.7183 passed False  (poly vs stored rel 2.3e-15)
+CHECK S3 polynomial reproduces stored chi2 m|canonical: PASS 
+  m|alt       chi2(m) feasible interval [0.903110, 1.005309]  stored grade m 0.9: chi2 73.7278 passed False; m 1.0: chi2 73.6118 passed True  (poly vs stored rel 2.7e-15)
+CHECK S3 polynomial reproduces stored chi2 m|alt: PASS 
+  p|canonical chi2(m) feasible interval [0.937992, 0.995974]  stored grade m 0.9: chi2 74.1847 passed False; m 1.0: chi2 73.7170 passed False  (poly vs stored rel 1.7e-15)
+CHECK S3 polynomial reproduces stored chi2 p|canonical: PASS 
+  p|alt       chi2(m) feasible interval [0.787702, 1.131879]  stored grade m 0.9: chi2 70.0959 passed True; m 1.0: chi2 69.8262 passed True  (poly vs stored rel 1.2e-15)
+CHECK S3 polynomial reproduces stored chi2 p|alt: PASS 
+CHECK S3 c-stack m_min canonical reproduces 0.836789 (root at the relaxed line 73.683, LENSING.md:53): PASS 0.836789024; at the exact line 73.68263852: 0.836799451
+CHECK S3 c-stack m_min alt reproduces 0.787286 (root at the relaxed line 73.683, LENSING.md:53): PASS 0.787286335; at the exact line 73.68263852: 0.787294075
+  MUTATE M1: ceiling planted at 0.788019152 (record 0.780043301)
+CHECK S1 ceiling A/F equals the record's 0.7800433013263706: FAIL 0.7880191521002349
+  frozen K1 reading (c-stack, fixed shape), per footing:
+    canonical m_min 0.836799 vs A/F 0.7880191521: ratio 1.0619024x, shortfall +0.048780 -> OVER CEILING
+    alt       m_min 0.787294 vs A/F 0.7880191521: ratio 0.9990799x, shortfall -0.000725 -> WITHIN CEILING
+
+== S2 C2's frozen PASS test, QW5_G11A_WITNESS FROZEN_CRITERIA.md:92-93 (footing-free)
+  0.90 F = 0.505606  vs  A = 0.438216  -> FAIL (demand 1.1538x the outside supply; F and A carry no footing)
+CHECK S2 C2 PASS test reproduces FAIL (0.505602 > 0.43822): PASS frozen text uses F rounded to 0.56178; exact F gives 0.5056057
+
+== S4 every-variant fixed-shape m_min (the row's pass line: every R_3 variant c, m, p)
+  canonical chi^2 needs m in [0.937992, 0.995974] (lower end set by variant p); ratio to A/F 1.20249x
+  alt       chi^2 needs m in [0.903110, 1.005309] (lower end set by variant m); ratio to A/F 1.15777x
+CHECK S4 alt every-variant lower bound is the m variant, 0.9031: PASS 0.903110
+CHECK S4 canonical every-variant lower bound is the p variant, 0.9380: PASS 0.937992
+CHECK S4 stored alt grade: m-variant fails at m 0.9, all three pass at m 1.0: PASS 
+CHECK S4 stored canonical grade: m and p fail at m 1.0 (upper ends below 1): PASS 
+
+== S5 independent re-grade: raw B21 Fig-3 files (KRR1's reading) + stored shell responses (MGL3 resp/)
+CHECK S5 graded points = 48: PASS 48
+CHECK S5 shells.json rows sum to 0.8: PASS [0.8 0.8 0.8 0.8]
+  c|canonical base chi2 199.111759 (stored 199.111759); polynomial rel dev 1.2e-15; group z max dev 1.5e-14; pass at m 0.9 / 1.0: True / True (stored True / True)
+CHECK S5 independent re-grade reproduces c|canonical: PASS 
+  c|alt       base chi2 195.826654 (stored 195.826654); polynomial rel dev 4.3e-16; group z max dev 2.2e-14; pass at m 0.9 / 1.0: True / True (stored True / True)
+CHECK S5 independent re-grade reproduces c|alt: PASS 
+  m|alt       base chi2 198.739054 (stored 198.739054); polynomial rel dev 4.3e-16; group z max dev 1.3e-14; pass at m 0.9 / 1.0: False / True (stored False / True)
+CHECK S5 independent re-grade reproduces m|alt: PASS 
+  p|alt       base chi2 196.490800 (stored 196.490800); polynomial rel dev 2.7e-15; group z max dev 2.1e-14; pass at m 0.9 / 1.0: True / True (stored True / True)
+CHECK S5 independent re-grade reproduces p|alt: PASS 
+  full grade (chi^2 AND five groups): c-stack m_min canonical 0.836799, alt 0.787294
+  full grade, every variant c/m/p, alt: m_min 0.903110 (pass set up to about 1.0053); ratio to A/F 1.15777x
+CHECK S5 full-grade c-stack m_min equals the chi^2 root (groups not binding): PASS 
+CHECK S5 alt every-variant full-grade m_min equals the m-variant chi^2 root: PASS 0.9031103
+  alt every-variant against the S1 ceiling in use (0.788019): OVER CEILING (closing the c-stack 0.9 % does not reach it)
+  MUTATE M2: ceiling planted at 0.915417 for the every-variant comparison
+  alt every-variant word: WITHIN CEILING (m_min 0.903110 vs 0.915417)
+CHECK S5 alt every-variant word is OVER CEILING at the record's A/F: FAIL 
+
+== S6 registered host-contamination bracket (KRR1 FROZEN_CRITERIA.md:42) on the c-stack m_min (MGL9 resp/, c stack only)
+CHECK S6 MGL9 base equals MGL3 base (canonical): PASS 
+  canonical c_F 0.005: c-stack chi^2 root m_min 0.841070; ratio to A/F 1.07824x
+  canonical c_F 0.013: c-stack chi^2 root m_min 0.836799; ratio to A/F 1.07276x
+  canonical c_F 0.024: c-stack chi^2 root m_min 0.832683; ratio to A/F 1.06748x
+CHECK S6 MGL9 base equals MGL3 base (alt): PASS 
+  alt       c_F 0.005: c-stack chi^2 root m_min 0.789398; ratio to A/F 1.01199x
+  alt       c_F 0.013: c-stack chi^2 root m_min 0.787294; ratio to A/F 1.00930x
+  alt       c_F 0.024: c-stack chi^2 root m_min 0.785481; ratio to A/F 1.00697x
+  note: c_F 0.005 / 0.024 are FAVOURABLE-corner ends; by FBR1 FROZEN_CRITERIA.md:41 a FAVOURABLE pass reads NOT DECIDED, never PASSES
+
+== S7 ceiling at the stack's redshift (information; the frozen text fixes z = 0.3, QW5:88)
+  count-weighted z_eff 0.305597; F 0.56001763; A/F 0.78565807 (MGL3 printed 0.78565807)
+CHECK S7 z_eff ceiling reproduces MGL3's 0.78565807: PASS 
+  canonical c-stack                m 0.836799: needs A/F >= m, i.e. F <= 0.544425, z >= 0.3550 (linear in FDP1's rows)
+  alt c-stack                      m 0.787294: needs A/F >= m, i.e. F <= 0.559505, z >= 0.3072 (linear in FDP1's rows)
+  canonical every-variant (chi^2)  m 0.937992: needs A/F >= m, i.e. F <= 0.515998, z >= 0.4451 (linear in FDP1's rows)
+  alt every-variant                m 0.903110: needs A/F >= m, i.e. F <= 0.525456, z >= 0.4151 (linear in FDP1's rows)
+  alt c-stack against the z_eff ceiling: ratio 1.002082x (still over)
+
+== S8 LIP1 (Li et al. v1) under addendum A3 (excluded as the first grade; information)
+  canonical LIP1 word recomputed SPLIT (stored SPLIT); failing groups ['D-ABS G200 +2.919', 'D-SHAPE G300 -3.503', 'D-SHAPE G3M -2.152']; D-ABS 0.5-1.1 Mpc A 1.0037 +- 0.0893; variants m/p SPLIT/SPLIT -> A3 (b') word CANNOT BE DECIDED
+CHECK S8 LIP1 word canonical is SPLIT and A3 maps it to CANNOT BE DECIDED: PASS 
+  alt       LIP1 word recomputed SPLIT (stored SPLIT); failing groups ['D-ABS G200 +2.139', 'D-SHAPE G300 -2.779']; D-ABS 0.5-1.1 Mpc A 0.9943 +- 0.0884; variants m/p SPLIT/SPLIT -> A3 (b') word CANNOT BE DECIDED
+CHECK S8 LIP1 word alt is SPLIT and A3 maps it to CANNOT BE DECIDED: PASS 
+
+== S9 KLG1 (record's own KiDS-Legacy stack; not survey-team data, so not D11a by PRX1:224)
+  alt 0.5-1.1 Mpc: A 1.209 +- 0.090, +2.32 sigma against the 2 sigma line (KLG1 RESULT.md:33): one group out
+
+== S10 commit order (git log, read-only)
+  KRR1 criteria (c_F bracket, FAVOURABLE corner) [7261248f38] before LENSING.md (m_min 0.836789 / 0.787286) [24b957ae51]: True
+CHECK S10 order: KRR1 criteria (c_F bracket, FAVOURABLE corner) < LENSING.md (m_min 0.836789 / 0.787286): PASS 
+  FBR1 criteria (pass line) [0649e68bee] before PRX1 registration [c80879dc2c]: True
+CHECK S10 order: FBR1 criteria (pass line) < PRX1 registration: PASS 
+  PRX1 registration [c80879dc2c] before KLG1 result [0f2655b423]: True
+CHECK S10 order: PRX1 registration < KLG1 result: PASS 
+  LENSING.md (m_min numbers) [24b957ae51] before QW5_G11A_WITNESS criteria (C2, K1) [8eea034487]: True
+CHECK S10 order: LENSING.md (m_min numbers) < QW5_G11A_WITNESS criteria (C2, K1): PASS 
+  QW5_G11A_WITNESS criteria (UNIVERSAL) [8eea034487] before QW5_DONOR criteria (TABLE) [f7c244ed63]: True
+CHECK S10 order: QW5_G11A_WITNESS criteria (UNIVERSAL) < QW5_DONOR criteria (TABLE): PASS 
+  LIP1 result (Li v1 read) [ef39415d8e] before A3 addendum [6d0c36c56c]: True
+CHECK S10 order: LIP1 result (Li v1 read) < A3 addendum: PASS 
+  QW11 report [f4e8d22aca] before A3 addendum (Carl's decision 12-16) [6d0c36c56c]: True
+CHECK S10 order: QW11 report < A3 addendum (Carl's decision 12-16): PASS 
+  LENSING.md (m_min numbers) [24b957ae51] before MGL13 criteria (neighbour f) [805cfb56db]: True
+CHECK S10 order: LENSING.md (m_min numbers) < MGL13 criteria (neighbour f): PASS 
+  MGL13 result (f_min seen) [c63a5de5f9] before MGL19 criteria (base relocation) [49364129fa]: True
+CHECK S10 order: MGL13 result (f_min seen) < MGL19 criteria (base relocation): PASS 
+
+== S11 text checks on the frozen G11a gate texts
+  FBR1 criteria: supply clause absent
+CHECK S11 no supply clause in FBR1 criteria: PASS 
+  PRX1 section 6 (215-243): supply clause absent
+CHECK S11 no supply clause in PRX1 section 6 (215-243): PASS 
+  A3: supply clause absent
+CHECK S11 no supply clause in A3: PASS 
+CHECK S11 no relocation / neighbour-f reading in FBR1 criteria: PASS []
+CHECK S11 no relocation / neighbour-f reading in PRX1 section 6 (215-243): PASS []
+CHECK S11 no relocation / neighbour-f reading in A3: PASS []
+CHECK S11 no relocation / neighbour-f reading in QW5_G11A_WITNESS criteria: PASS []
+
+== SUMMARY (per footing, never pooled)
+  canonical frozen K1 (c-stack): m_min 0.836789 (record, line 73.683; exact line 0.836799) / A/F 0.7800433013 = 1.07275x (1.07276x) -> OVER CEILING; every-variant m_min 0.937992 (chi^2 bound) = 1.20249x; C2 at m 0.90: FAIL (footing-free)
+  alt       frozen K1 (c-stack): m_min 0.787286 (record, line 73.683; exact line 0.787294) / A/F 0.7800433013 = 1.00928x (1.00930x) -> WITHIN CEILING; every-variant m_min 0.903110 = 1.15777x; C2 at m 0.90: FAIL (footing-free)
+FAILED CHECKS: 3 ['Q0 pins verbatim at file:line', "S1 ceiling A/F equals the record's 0.7800433013263706", "S5 alt every-variant word is OVER CEILING at the record's A/F"]
+Information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
