@@ -18,3 +18,9 @@ pulls harder in its plane than that mass would. The difference is counted twice,
 
 **Not done.** No sealed number, decision or word is changed. Whether form B's in-plane rows should be read with the law itself is Carl's decision, and it would be
 made after the data have been seen, so it must be labelled post hoc.
+
+## Correction after SHO36 (2026-12-21)
+
+The expectation above that KAP1's kappa comes out too low was wrong. SHO36 redid KAP1 with the law itself: 0.580 (RM-v), 0.580 (algebraic law), 0.545 (full field) canonical,
+0.483, 0.480, 0.453 alt. The shared 3 per cent level error of the curve takes up the difference. KAP1's word does not change. SHO36 also lists which results lean on RM-v; its largest
+item is G12 on halo-free baryon row H2, which passes with RM-v and fails with the law. On the baryons the gate's scorer uses (McMillan), G12 stays LEVEL by its estimate.
