@@ -38,3 +38,22 @@ The flyby lines in FB-A use neither quantity and stand.
    read before this change and is void in any case.
 4. Mutation M1 compares the no-refit nominal F of the two runs (mutation runs skip the refit,
    the error draws and K4 to K6).
+
+## D2 (2026-12-20, committed alone, before the corrected run)
+
+While setting the first run's outputs aside, its last control lines were printed. K4 and K6
+are void (they used the form B field). **K5 is a halo-field control and its outcome is valid:
+it failed.** The ten largest halo-field bends computed with the tabulated field differ from
+the analytic field by up to 0.035 degrees, against a tolerance of 10 percent or 0.002 degrees.
+
+The tolerance is not changed. The cause addressed is numerical: the tabulated fields were read
+by bilinear interpolation on the 0.05 kpc grid, which is coarse where the field changes fast
+(the bulge, where several of the ten objects orbit). The tables are now read with a cubic
+spline (same grid, same values), for the tabulated halo field of K5 and for FB-A alike. K5 is
+then judged again as frozen. If it still fails, the lane reads NOT EVALUABLE as frozen and the
+size of the tabulation error is reported against the word thresholds as information.
+
+One thing K5 never covered is stated here: FB-A's table is filled from the PSR1 solver's own
+grid, which is coarser than 0.05 kpc. An information line (K5b, not a control) passes the halo
+field through that same grid and prints how much the ten largest bends move, so the reader has
+the size of that error for form B.
