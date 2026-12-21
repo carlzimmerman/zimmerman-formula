@@ -85,3 +85,50 @@ the frozen method itself. Both are fixed here by rules that do not look at any f
    refit keep SYL1's own table and reader, so the fitted orbits are those of SYL1.
 
 Controls, tolerances, word thresholds and mutations are unchanged.
+
+## D4 (2026-12-20, committed alone, before the run it governs)
+
+**What the second run showed** (script c6aeab8738, outputs kept as `syl2_run2_d1rule.out` /
+`.json`; all seven controls pass). The clusters are settled and need nothing below: no
+cluster reaches 1 percent of the observed bend in any field, with or without the refit, and
+the largest 95th percentile of the error draws is 3.8 percent (NGC 6715, alt footing).
+
+The three massive satellites are not settled, because **D1's linearised refit is not valid
+for them**. Their pull moves the nodes 8 to 35 degrees *along* the stream in form B's field
+(the Magellanic Clouds, Sagittarius), the response is far from linear in the mass (doubling
+the LMC's mass gives 0.0000 times its no-refit bend, control K6's information line), and the
+nodes run off the end of the tabulated track. Scaling such a displacement down and the answer
+back up is then meaningless. By D1's rule as written the run printed, on the canonical footing,
+F = 1.96 from the LMC (a "refit bend" of +5.6 degrees from a scale factor 0.018) and
+SYL2-CANDIDATE-PERTURBER, and on the alt footing F = 0.013 and SYL2-NO-KNOWN-PERTURBER, where
+the LMC was never refitted because its no-refit bend happened to be -0.007 degrees. Neither is
+a result; both are recorded here as what the D1 rule gave.
+
+**Rule from here on, fixed before it is run.** An object is *outside the linear regime* in a
+field if, in either bracket, a node moves more than 1 degree along the stream or a member's
+phi2 displacement exceeds 0.5 degrees. For such an object, in every bracket of that field, the
+D1 number is replaced by the **non-linear refit**:
+
+- for orbit parameters p, nodes are placed on the smooth-field orbit of p (every 1.5 Myr over
+  plus and minus 150 Myr), taken back 1 Gyr in the smooth field, and brought forward to today
+  with the object's pull (same tide, recoil and bracket as the direct response); the present-day
+  nodes are the perturbed stream of p;
+- p is fitted so that this perturbed stream matches the noise-free unperturbed sample at the
+  105 members' phi1 (the recipe's four observables, scales and loss; start at the field's
+  fitted orbit; bounds that orbit plus and minus 5 degrees, 2 kpc, 8 and 8 mas/yr, 80 km/s);
+- the object's bend is the Tail-minus-Wall median of (perturbed stream minus sample) in phi2
+  at the best fit, minus the same quantity for a zero-mass object. The final cost, any
+  parameter on a bound and whether the nodes cover the members are printed.
+
+In words: a stream that was an orbit before the object arrived is evolved under the object,
+and the observer is allowed any orbit to explain it; what no orbit absorbs is the bend.
+F and the word thresholds are unchanged; F uses this number for objects outside the linear
+regime, D1's linearised refit for the other objects D1 selects, and the no-refit bend elsewhere.
+
+**Added control K8** (must pass like the others): the zero-mass refit returns a bend below
+0.002 degrees in every field; and for the cluster with the largest no-refit bend that is inside
+the linear regime, in each field's word bracket, the non-linear and the linearised refit agree
+within 0.002 degrees.
+
+**Information line, no word:** the same non-linear refit for the LMC at 3e9 solar masses (the
+order of its stars and gas; form B gives it no dark halo), upper bracket.
