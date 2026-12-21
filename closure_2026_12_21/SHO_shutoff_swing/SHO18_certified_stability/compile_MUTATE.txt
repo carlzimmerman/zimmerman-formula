@@ -1,0 +1,959 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:107:35: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+J J1 : ℝ → ℝ
+j2 : ℝ
+a u : E
+h1 : ∀ᶠ (s : ℝ) in 𝓝 (‖a‖ ^ 2), HasDerivAt J (J1 s) s
+h2 : HasDerivAt J1 j2 (‖a‖ ^ 2)
+hq : ∀ (t : ℝ), ‖a + t • u‖ ^ 2 = ‖a‖ ^ 2 + t * (2 * ⟪a, u⟫) + t ^ 2 * ‖u‖ ^ 2
+hqd : ∀ (t : ℝ), HasDerivAt (fun t => ‖a + t • u‖ ^ 2) (2 * ⟪a, u⟫ + 2 * t * ‖u‖ ^ 2) t
+h0 : ‖a + 0 • u‖ ^ 2 = ‖a‖ ^ 2
+e1 : HasDerivAt (fun t => J1 (‖a + t • u‖ ^ 2)) (j2 * (2 * ⟪a, u⟫ + 2 * 0 * ‖u‖ ^ 2)) 0
+e2 : HasDerivAt (fun t => 2 * ⟪a, u⟫ + 2 * t * ‖u‖ ^ 2) (2 * ‖u‖ ^ 2) 0
+⊢ j2 * ⟪a, u⟫ ^ 2 * 4 + ‖u‖ ^ 2 * J1 (‖a‖ ^ 2) * 2 = j2 * ⟪a, u⟫ ^ 2 * 2 + ‖u‖ ^ 2 * J1 (‖a‖ ^ 2) * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:139:71: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+J mu : ℝ → ℝ
+m a0 : ℝ
+ha0 : 0 < a0
+a : E
+ha : a ≠ 0
+u : E
+hJ : ∀ (s : ℝ), 0 < s → HasDerivAt J (mu (√s / a0) - 1) s
+hm : HasDerivAt mu m (‖a‖ / a0)
+hn : 0 < ‖a‖
+hY : 0 < ‖a‖ ^ 2
+hs : √(‖a‖ ^ 2) = ‖a‖
+h2 : HasDerivAt (fun s => mu (√s / a0) - 1) (m * (1 / (2 * √(‖a‖ ^ 2)) / a0)) (‖a‖ ^ 2)
+F1 : ℝ → ℝ
+k1 : ∀ᶠ (t : ℝ) in 𝓝 0, HasDerivAt (fun t => J (‖a + t • u‖ ^ 2)) (F1 t) t
+k2 : HasDerivAt F1 (2 * (mu (√(‖a‖ ^ 2) / a0) - 1) * ‖u‖ ^ 2 + 4 * (m * (1 / (2 * √(‖a‖ ^ 2)) / a0)) * ⟪a, u⟫ ^ 2) 0
+⊢ ‖u‖ ^ 2 * a0 * 4 - ‖u‖ ^ 2 * a0 * mu (‖a‖ * a0⁻¹) * 4 -
+      ‖u‖ ^ 2 * ‖a‖ * m * Real.cos (InnerProductGeometry.angle a u) ^ 2 * 4 =
+    ‖u‖ ^ 2 * a0 * 2 - ‖u‖ ^ 2 * a0 * mu (‖a‖ * a0⁻¹) * 2 -
+      ‖u‖ ^ 2 * ‖a‖ * m * Real.cos (InnerProductGeometry.angle a u) ^ 2 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:189:83: error: unsolved goals
+β l A : ℝ
+hbl : β + l ≠ 0
+hA : A ≠ 0
+z v f c : ℝ
+⊢ A * β * v * c * 4 + A * β * v * c * l * 8 - A * β * v ^ 2 * 6 - A * β * v ^ 2 * l * 12 - A * β * c ^ 2 * l * 2 -
+                                A * β * z * f * 4 +
+                              A * β * z ^ 2 * 2 +
+                            A * β ^ 2 * v * c * 2 -
+                          A * β ^ 2 * v ^ 2 * 3 -
+                        A * β ^ 2 * c ^ 2 +
+                      A * v * c * l * 4 +
+                    A * v * c * l ^ 2 * 6 -
+                  A * v ^ 2 * l * 6 -
+                A * v ^ 2 * l ^ 2 * 9 -
+              A * c ^ 2 * l ^ 2 -
+            A * l * z * f * 4 +
+          A * l * z ^ 2 * 2 +
+        A ^ 2 * β * f ^ 2 +
+      A ^ 2 * l * f ^ 2 =
+    A * β * v * c * 4 + A * β * v * c * l * 8 - A * β * v ^ 2 * 6 - A * β * v ^ 2 * l * 12 - A * β * c ^ 2 * l * 2 -
+                                    A * β * z * f * 2 +
+                                  A * β * z ^ 2 * 2 +
+                                A * β ^ 2 * v * c * 2 -
+                              A * β ^ 2 * v ^ 2 * 3 -
+                            A * β ^ 2 * c ^ 2 +
+                          A * v * c * l * 4 +
+                        A * v * c * l ^ 2 * 6 -
+                      A * v ^ 2 * l * 6 -
+                    A * v ^ 2 * l ^ 2 * 9 -
+                  A * c ^ 2 * l ^ 2 -
+                A * l * z * f * 2 +
+              A * l * z ^ 2 * 2 +
+            A ^ 2 * β * f ^ 2 +
+          A ^ 2 * l * f ^ 2 -
+        β * z ^ 2 * 3 -
+      l * z ^ 2 * 3
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:306:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  HasDerivAt (fun y => Zc β l * z1 y) (-(Gc A * k ^ 2 * z t)) t
+but is expected to have type
+  HasDerivAt (fun τ => Zc β l * z1 τ) (Gc A * k ^ 2 * z t) t
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:307:13: error: Type mismatch
+  HasDerivAt.const_mul 2 h
+has type
+  HasDerivAt (fun y => 2 * (Zc β l * z1 y)) (2 * (Gc A * k ^ 2 * z t)) t
+but is expected to have type
+  HasDerivAt (fun τ => 2 * (Zc β l * z1 τ)) (2 * -(Gc A * k ^ 2 * z t)) t
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:323:2: error: linarith failed to find a contradiction
+case h1
+β l k : ℝ
+hk : k ≠ 0
+z z1 f b : ℝ → ℝ
+h : ELsys (Mk (Lsw β l 0) k) z z1 f b
+t : ℝ
+this : 2 * 0 * f t - 4 * z t = 0
+a✝ : z t < 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:356:18: error: Application type mismatch: The argument
+  hr
+has type
+  r < 0
+but is expected to have type
+  0 < r
+in the application
+  le_div_iff₀ hr
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:413:80: error: unsolved goals
+case calc.step
+r : ℝ
+hr : r < 0
+z z1 : ℝ → ℝ
+h : Osc r z z1
+h0 : z 0 = 1
+g : ℝ := √(-r)
+h1 : z1 0 = g
+hg2 : g ^ 2 = -r
+he : ∀ (s t : ℝ), HasDerivAt (fun t => Real.exp (s * t)) (Real.exp (s * t) * s) t
+a1 : ∀ (t : ℝ), HasDerivAt (fun t => (z1 t - g * z t) * Real.exp (g * t)) 0 t
+a2 : ∀ (t : ℝ), z1 t = g * z t
+a3 : ∀ (t : ℝ), HasDerivAt (fun t => z t * Real.exp (-g * t)) 0 t
+t : ℝ
+this : z t * Real.exp (-g * t) = 1
+⊢ Real.exp (g * t) = Real.exp (-g * t)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:486:59: error: Application type mismatch: The argument
+  hneg
+has type
+  0 < G / Z
+but is expected to have type
+  G / Z < 0
+in the application
+  mul_neg_of_neg_of_pos hneg
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:491:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0
+in the target expression
+  Osc (G / Z * k ^ 2) z z1
+
+case mp.inr
+Z G k : ℝ
+hk : k ≠ 0
+hk2 : 0 < k ^ 2
+e : G * k ^ 2 / Z = G / Z * k ^ 2
+H : ∀ (z0 v0 : ℝ), ∃ z z1, Osc (G / Z * k ^ 2) z z1 ∧ z 0 = z0 ∧ z1 0 = v0 ∧ ∃ M, ∀ (t : ℝ), 0 ≤ t → |z t| ≤ M
+hn : ¬G / Z < 0
+hzero : 0 = G / Z
+z z1 : ℝ → ℝ
+h : Osc (G / Z * k ^ 2) z z1
+h0 : z 0 = 0
+h1 : z1 0 = 1
+M : ℝ
+hM : ∀ (t : ℝ), 0 ≤ t → |z t| ≤ M
+⊢ False
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:502:38: error: failed to prove positivity/nonnegativity/nonzeroness
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:532:63: error: Application type mismatch: The argument
+  hneg
+has type
+  0 < Gc A / Zc β l
+but is expected to have type
+  Gc A / Zc β l < 0
+in the application
+  mul_neg_of_neg_of_pos hneg
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:573:36: error: failed to prove positivity/nonnegativity/nonzeroness
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:645:60: error: linarith failed to find a contradiction
+β l P D x : ℝ
+hbl : β + l ≠ 0
+hx : 0 < x
+hP : 0 < P
+hD : 0 < D
+R : ℝ
+q : ℝ := P / x
+hq : 0 < q
+hqdef : q = P / x
+key : ∀ (e : ℝ), 2 * D < e → e < 2 * q → ∃ C ∈ Ioo 0 1, Aang P D x C = e
+Z : ℝ := Zc β l
+hZ : Z ≠ 0
+hZa : 0 < |Z|
+B : ℝ := |Z| * (R ^ 2 + 1) + 2
+hB : B = |Z| * (R ^ 2 + 1) + 2
+hBpos : 0 < B
+a✝ : -D ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:647:75: error: linarith failed to find a contradiction
+case refine_2
+β l P D x : ℝ
+hbl : β + l ≠ 0
+hx : 0 < x
+hP : 0 < P
+hD : 0 < D
+R : ℝ
+q : ℝ := P / x
+hq : 0 < q
+hqdef : q = P / x
+key : ∀ (e : ℝ), 2 * D < e → e < 2 * q → ∃ C ∈ Ioo 0 1, Aang P D x C = e
+Z : ℝ := Zc β l
+hZ : Z ≠ 0
+hZa : 0 < |Z|
+B : ℝ := |Z| * (R ^ 2 + 1) + 2
+hB : B = |Z| * (R ^ 2 + 1) + 2
+hBpos : 0 < B
+this : min (min q (-D)) (4 / B) ≤ -D
+a✝ : -(2 * D) ≤ min (min q (-D)) (4 / B)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:688:53: error: linarith failed to find a contradiction
+β l P D x : ℝ
+hbl : β + l ≠ 0
+hZ : 0 < Zc β l
+hD : 0 < D
+k : ℝ
+hk : 0 < k
+e : Aang P D x 1 = 2 * D
+a✝ : 2 * (2 - 2 * D) ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:688:67: error: linarith failed to find a contradiction
+β l P D x : ℝ
+hbl : β + l ≠ 0
+hZ : 0 < Zc β l
+hD : 0 < D
+k : ℝ
+hk : 0 < k
+e : Aang P D x 1 = 2 * D
+a✝ : 0 ≤ 2 * D
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:690:39: error: linarith failed to find a contradiction
+β l P D x : ℝ
+hbl : β + l ≠ 0
+hZ : 0 < Zc β l
+hD : 0 < D
+k : ℝ
+hk : 0 < k
+e : Aang P D x 1 = 2 * D
+hG : Gc (2 * D) / Zc β l < 0
+a✝ : 0 ≤ 2 * D
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:718:71: error: Application type mismatch: The argument
+  hZ
+has type
+  0 < Zc β l
+but is expected to have type
+  Zc β l < 0
+in the application
+  div_pos_of_neg_of_neg hG hZ
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:765:4: error: linarith failed to find a contradiction
+case right
+x C : ℝ
+hx : 0 < x
+hC : C ∈ Icc 0 1
+e1 : pull muAd x = x / (1 + x)
+e2 : deriv (pull muAd) x = 1 / (1 + x) ^ 2
+h1 : 0 < 1 + x
+e : Aang (pull muAd x) (deriv (pull muAd) x) x C = 2 * (1 + x * (1 - C)) / (1 + x) ^ 2
+hC1 : 0 ≤ 1 - C
+a✝ : 1 * (1 + x) ^ 2 ≤ 2 * (1 + x * (1 - C))
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:789:30: error: linarith failed to find a contradiction
+β l : ℝ
+hβ : 1 < β
+hs : 0 < (2 + β + 3 * l) / (β + l)
+hbl : β + l ≠ 0
+e : Zc β l = 2 * (1 - β) * ((2 + β + 3 * l) / (β + l))
+a✝ : 2 * (1 - β) ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:840:45: error: linarith failed to find a contradiction
+p p' : ℝ → ℝ
+x1 x2 : ℝ
+h12 : x1 < x2
+hd : ∀ x ∈ Icc x1 x2, HasDerivAt p (p' x) x
+h1 : 0 < p x1
+h2 : p x2 < p x1
+hc : ContinuousOn p (Icc x1 x2)
+L : ℝ := (p x1 + max (p x2) 0) / 2
+hL : L = (p x1 + max (p x2) 0) / 2
+hm : max (p x2) 0 < p x1
+hL0 : 0 < L
+hL1 : L < p x1
+hL2 : p x2 ≤ L
+hK : IsCompact (Icc x1 x2 ∩ p ⁻¹' Iic L)
+y : ℝ
+hymin : y ∈ lowerBounds (Icc x1 x2 ∩ p ⁻¹' Iic L)
+hyI : y ∈ Icc x1 x2
+hyL : y ∈ p ⁻¹' Iic L
+hyL' : p y ≤ L
+hy1 : x1 < y
+x : ℝ
+hx : x ∈ Ioo x1 y
+he : p' x = (p y - p x1) / (y - x1)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:840:59: error: linarith failed to find a contradiction
+p p' : ℝ → ℝ
+x1 x2 : ℝ
+h12 : x1 < x2
+hd : ∀ x ∈ Icc x1 x2, HasDerivAt p (p' x) x
+h1 : 0 < p x1
+h2 : p x2 < p x1
+hc : ContinuousOn p (Icc x1 x2)
+L : ℝ := (p x1 + max (p x2) 0) / 2
+hL : L = (p x1 + max (p x2) 0) / 2
+hm : max (p x2) 0 < p x1
+hL0 : 0 < L
+hL1 : L < p x1
+hL2 : p x2 ≤ L
+hK : IsCompact (Icc x1 x2 ∩ p ⁻¹' Iic L)
+y : ℝ
+hymin : y ∈ lowerBounds (Icc x1 x2 ∩ p ⁻¹' Iic L)
+hyI : y ∈ Icc x1 x2
+hyL : y ∈ p ⁻¹' Iic L
+hyL' : p y ≤ L
+hy1 : x1 < y
+x : ℝ
+hx : x ∈ Ioo x1 y
+he : p' x = (p y - p x1) / (y - x1)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:855:18: error: Application type mismatch: The argument
+  h
+has type
+  0 < p x ∧ p' x < 0
+but is expected to have type
+  0 < p x ∧ 0 < p' x
+in the application
+  ⟨hx.left, h⟩
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:951:24: error: Application type mismatch: The argument
+  Eq.symm h1
+has type
+  x = xr (sr x)
+but is expected to have type
+  x = sr x ^ 2 / (1 - Real.exp (sr x))
+in the application
+  ⟨?m.79, Eq.symm h1⟩
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1002:55: error: unsolved goals
+hpos : 0 < xr 2
+he : 1 < Real.exp 2
+he3 : 3 < Real.exp 2
+he4 : Real.exp 4 = Real.exp 2 ^ 2
+⊢ 0 < ?m.107
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1002:69: error: unsolved goals
+hpos : 0 < xr 2
+he : 1 < Real.exp 2
+he3 : 3 < Real.exp 2
+he4 : Real.exp 4 = Real.exp 2 ^ 2
+⊢ 2 < ?m.107
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1054:57: error: Type mismatch: After simplification, term
+  e
+ has type
+  Real.exp (2 * Ψ x) * Real.exp (-(2 * Ψ x)) = 1
+but is expected to have type
+  Real.exp (2 * Ψ x) * Real.exp (-(2 * Ψ x)) = 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1054:57: error: Type mismatch: After simplification, term
+  e
+ has type
+  Real.exp (2 * Ψ x) * Real.exp (-(2 * Ψ x)) = 1
+but is expected to have type
+  Real.exp (2 * Ψ x) * Real.exp (-(2 * Ψ x)) = 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1054:57: error: Type mismatch: After simplification, term
+  e
+ has type
+  Real.exp (2 * Ψ x) * Real.exp (-(2 * Ψ x)) = 1
+but is expected to have type
+  Real.exp (2 * Ψ x) * Real.exp (-(2 * Ψ x)) = 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1071:86: error: unsolved goals
+Ψ : X → ℝ
+x : X
+e : (Matrix.of fun i j => hm Ψ i j x).det = Real.exp (-3 * Ψ x) ^ 2
+⊢ Real.exp (-3 * Ψ x) = Real.exp (-2 * Ψ x)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1113:87: error: unsolved goals
+Ψ : X → ℝ
+x : X
+h : DifferentiableAt ℝ Ψ x
+i j k : Fin (2 + 1)
+e : Real.exp (2 * Ψ x) * Real.exp (-2 * Ψ x) = 1
+e1 :
+  ∀ (l : Fin (2 + 1)),
+    hiv Ψ i l x * (pdi (hm Ψ l j) k x + pdi (hm Ψ l k) j x - pdi (hm Ψ j k) l x) =
+      -2 * (dl i l * (dl l j * pdi Ψ k x + dl l k * pdi Ψ j x - dl j k * pdi Ψ l x))
+e2 :
+  ∑ l, dl i l * (dl l j * pdi Ψ k x + dl l k * pdi Ψ j x - dl j k * pdi Ψ l x) =
+    dl i j * pdi Ψ k x + dl i k * pdi Ψ j x - dl j k * pdi Ψ i x
+⊢ -(dl i j * pdi Ψ k x) - dl i k * pdi Ψ j x + dl j k * pdi Ψ i x =
+    -(dl i j * pdi Ψ k x) - dl i k * pdi Ψ j x - dl j k * pdi Ψ i x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1158:92: error: unsolved goals
+Ψ : X → ℝ
+h : ContDiff ℝ 2 Ψ
+x : X
+hd : DifferentiableAt ℝ Ψ x
+⊢ -(Real.exp (Ψ x * 2) * pdi Ψ 2 x ^ 2 * 2) - Real.exp (Ψ x * 2) * pdi Ψ 1 x ^ 2 * 2 -
+            Real.exp (Ψ x * 2) * pdi Ψ 0 x ^ 2 * 2 +
+          Real.exp (Ψ x * 2) * pdi (pdi Ψ 1) 1 x * 4 +
+        Real.exp (Ψ x * 2) * pdi (pdi Ψ 0) 0 x * 4 +
+      Real.exp (Ψ x * 2) * pdi (pdi Ψ 2) 2 x * 4 =
+    Real.exp (Ψ x * 2) * pdi Ψ 2 x ^ 2 * 2 + Real.exp (Ψ x * 2) * pdi Ψ 1 x ^ 2 * 2 +
+            Real.exp (Ψ x * 2) * pdi Ψ 0 x ^ 2 * 2 +
+          Real.exp (Ψ x * 2) * pdi (pdi Ψ 1) 1 x * 4 +
+        Real.exp (Ψ x * 2) * pdi (pdi Ψ 0) 0 x * 4 +
+      Real.exp (Ψ x * 2) * pdi (pdi Ψ 2) 2 x * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1195:92: error: unsolved goals
+Φ Ψ : X → ℝ
+hΦ : Differentiable ℝ Φ
+hΨ : ContDiff ℝ 2 Ψ
+x : X
+hd : Differentiable ℝ Ψ
+e1 :
+  ∀ (i : Fin (2 + 1)),
+    (fderiv ℝ (bflux Φ Ψ i) x) (Pi.single i 1) =
+      4 * Real.exp (Φ x - Ψ x) * pdi (pdi Ψ i) i x + 4 * Real.exp (Φ x - Ψ x) * (pdi Φ i x - pdi Ψ i x) * pdi Ψ i x
+e2 : Real.exp (Φ x) * Real.exp (-3 * Ψ x) * Real.exp (2 * Ψ x) = Real.exp (Φ x - Ψ x)
+⊢ Real.exp (Φ x - Ψ x) * pdi (pdi Ψ 0) 0 x * 4 + Real.exp (Φ x - Ψ x) * pdi (pdi Ψ (Fin.succ 0)) (Fin.succ 0) x * 4 +
+            Real.exp (Φ x - Ψ x) * pdi (pdi Ψ (Fin.succ 0).succ) (Fin.succ 0).succ x * 4 -
+          Real.exp (Φ x - Ψ x) * pdi Ψ 0 x ^ 2 * 2 -
+        Real.exp (Φ x - Ψ x) * pdi Ψ (Fin.succ 0) x ^ 2 * 2 -
+      Real.exp (Φ x - Ψ x) * pdi Ψ (Fin.succ 0).succ x ^ 2 * 2 =
+    Real.exp (Φ x - Ψ x) * pdi (pdi Ψ 0) 0 x * 4 + Real.exp (Φ x - Ψ x) * pdi (pdi Ψ (Fin.succ 0)) (Fin.succ 0) x * 4 +
+                  Real.exp (Φ x - Ψ x) * pdi (pdi Ψ (Fin.succ 0).succ) (Fin.succ 0).succ x * 4 +
+                Real.exp (Φ x - Ψ x) * pdi Ψ 0 x * pdi Φ 0 x * 8 -
+              Real.exp (Φ x - Ψ x) * pdi Ψ 0 x ^ 2 * 2 +
+            Real.exp (Φ x - Ψ x) * pdi Ψ (Fin.succ 0) x * pdi Φ (Fin.succ 0) x * 8 -
+          Real.exp (Φ x - Ψ x) * pdi Ψ (Fin.succ 0) x ^ 2 * 2 +
+        Real.exp (Φ x - Ψ x) * pdi Ψ (Fin.succ 0).succ x * pdi Φ (Fin.succ 0).succ x * 8 -
+      Real.exp (Φ x - Ψ x) * pdi Ψ (Fin.succ 0).succ x ^ 2 * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1307:2: error: ring failed, ring expressions not equal
+β l : ℝ
+J : ℝ → ℝ
+Φ Ψ : ℝ → X → ℝ
+S : ℝ → Fin (2 + 1) → X → ℝ
+t ψd : ℝ
+x : X
+hΦ : Differentiable ℝ (Φ t)
+hΨ : ContDiff ℝ 2 (Ψ t)
+ht : HasDerivAt (fun τ => Ψ τ x) ψd t
+hd : DifferentiableAt ℝ (Ψ t) x
+ha : ∀ (i : Fin (2 + 1)), acc (Φ t) i x = pdi (Φ t) i x
+hc :
+  Real.exp (Φ t x) * Real.exp (-3 * Ψ t x) * Rsc (Ψ t) x =
+    divV (bflux (Φ t) (Ψ t)) x +
+      Real.exp (Φ t x - Ψ t x) * (2 * ∑ i, pdi (Ψ t) i x ^ 2 - 4 * ∑ i, pdi (Φ t) i x * pdi (Ψ t) i x)
+e1 :
+  Real.exp (Φ t x) * Real.exp (-3 * Ψ t x) * (Real.exp (2 * Ψ t x) ^ 2 * Real.exp (-Φ t x) ^ 2) =
+    Real.exp (Ψ t x - Φ t x)
+e2 : Real.exp (Φ t x) * Real.exp (-3 * Ψ t x) = Real.exp (Φ t x - 3 * Ψ t x)
+hY : ∑ i, ∑ j, hiv (Ψ t) i j x * acc (Φ t) i x * acc (Φ t) j x = Real.exp (2 * Ψ t x) * ∑ i, pdi (Φ t) i x ^ 2
+Q : Fin (2 + 1) → Fin (2 + 1) → ℝ := ⋯
+hK :
+  ∑ i, ∑ j, ∑ m, ∑ n, hiv (Ψ t) i m x * hiv (Ψ t) j n x * -(Real.exp (-Φ t x) * Q i j) * -(Real.exp (-Φ t x) * Q m n) =
+    Real.exp (2 * Ψ t x) ^ 2 * Real.exp (-Φ t x) ^ 2 * ∑ i, ∑ j, Q i j ^ 2
+hT :
+  (∑ i, ∑ j, hiv (Ψ t) i j x * -(Real.exp (-Φ t x) * Q i j)) ^ 2 =
+    Real.exp (2 * Ψ t x) ^ 2 * Real.exp (-Φ t x) ^ 2 * (∑ i, Q i i) ^ 2
+⊢ divV (bflux (Φ t) (Ψ t)) x * 2 = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1356:9: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.325
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1643:29: error: linarith failed to find a contradiction
+case mp.h1
+J J1 : ℝ → ℝ
+G : ℝ
+ρ φ ψ : X → ℝ
+U : Set X
+hU : IsOpen U
+hUb : Bornology.IsBounded U
+hJ : ∀ (s : ℝ), HasDerivAt J (J1 s) s
+hJ1 : Continuous J1
+hρ : ContinuousOn ρ (closure U)
+hφ : ContDiff ℝ 2 φ
+hψ : ContDiff ℝ 2 ψ
+hfl : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (fun x => J1 (gsq φ x) * pdi φ i x) U
+hJc : Continuous J
+hc : ∀ {f : X → ℝ}, ContDiff ℝ 2 f → ∀ (i : Fin (2 + 1)), ContDiff ℝ 1 (pdi f i)
+hW1 : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (Wphi J1 φ ψ i) U
+hW2 : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (Wpsi φ ψ i) U
+hdc : ∀ {W : Fin (2 + 1) → X → ℝ}, (∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (W i) U) → ContinuousOn (divV W) U
+a1 :
+  (∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U (fun x => φ x + t * η x) ψ) 0 0) ↔
+    ∀ x ∈ U, -divV (Wphi J1 φ ψ) x - 16 * Real.pi * G * ρ x = 0
+a2 :
+  (∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U φ fun x => ψ x + t * η x) 0 0) ↔
+    ∀ x ∈ U, -divV (Wpsi φ ψ) x = 0
+hdf : ∀ x ∈ U, ∀ (i : Fin (2 + 1)), DifferentiableAt ℝ (fun x => J1 (gsq φ x) * pdi φ i x) x
+hp : ∀ {f : X → ℝ}, ContDiff ℝ 2 f → ∀ (x : Fin (2 + 1) → ℝ) (i : Fin (2 + 1)), DifferentiableAt ℝ (pdi f i) x
+b1 : ∀ x ∈ U, divV (Wphi J1 φ ψ) x = -4 * divV (fun i x => J1 (gsq φ x) * pdi φ i x) x + -4 * divV (pdi ψ) x
+b2 : ∀ (x : Fin (2 + 1) → ℝ), divV (Wpsi φ ψ) x = 4 * divV (pdi ψ) x + -4 * divV (pdi φ) x
+b3 :
+  ∀ x ∈ U,
+    divV (fun i y => (1 + J1 (gsq φ y)) * pdi φ i y) x = divV (pdi φ) x + divV (fun i x => J1 (gsq φ x) * pdi φ i x) x
+split :
+  StationaryBoth J G ρ U φ ψ ↔
+    (∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U (fun x => φ x + t * η x) ψ) 0 0) ∧
+      ∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U φ fun x => ψ x + t * η x) 0 0
+h1 : ∀ x ∈ U, -divV (Wphi J1 φ ψ) x - 16 * Real.pi * G * ρ x = 0
+h2 : ∀ x ∈ U, -divV (Wpsi φ ψ) x = 0
+h3 : ∀ x ∈ U, divV (pdi ψ) x = divV (pdi φ) x
+x : X
+hx : x ∈ U
+this : -(-4 * divV (fun i x => J1 (gsq φ x) * pdi φ i x) x + -4 * divV (pdi ψ) x) - 16 * Real.pi * G * ρ x = 0
+a✝ : divV (pdi ψ) x + divV (fun i x => J1 (gsq φ x) * pdi φ i x) x < 8 * Real.pi * G * ρ x
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1648:20: error: linarith failed to find a contradiction
+case mpr.refine_1.h1
+J J1 : ℝ → ℝ
+G : ℝ
+ρ φ ψ : X → ℝ
+U : Set X
+hU : IsOpen U
+hUb : Bornology.IsBounded U
+hJ : ∀ (s : ℝ), HasDerivAt J (J1 s) s
+hJ1 : Continuous J1
+hρ : ContinuousOn ρ (closure U)
+hφ : ContDiff ℝ 2 φ
+hψ : ContDiff ℝ 2 ψ
+hfl : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (fun x => J1 (gsq φ x) * pdi φ i x) U
+hJc : Continuous J
+hc : ∀ {f : X → ℝ}, ContDiff ℝ 2 f → ∀ (i : Fin (2 + 1)), ContDiff ℝ 1 (pdi f i)
+hW1 : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (Wphi J1 φ ψ i) U
+hW2 : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (Wpsi φ ψ i) U
+hdc : ∀ {W : Fin (2 + 1) → X → ℝ}, (∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (W i) U) → ContinuousOn (divV W) U
+a1 :
+  (∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U (fun x => φ x + t * η x) ψ) 0 0) ↔
+    ∀ x ∈ U, -divV (Wphi J1 φ ψ) x - 16 * Real.pi * G * ρ x = 0
+a2 :
+  (∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U φ fun x => ψ x + t * η x) 0 0) ↔
+    ∀ x ∈ U, -divV (Wpsi φ ψ) x = 0
+hdf : ∀ x ∈ U, ∀ (i : Fin (2 + 1)), DifferentiableAt ℝ (fun x => J1 (gsq φ x) * pdi φ i x) x
+hp : ∀ {f : X → ℝ}, ContDiff ℝ 2 f → ∀ (x : Fin (2 + 1) → ℝ) (i : Fin (2 + 1)), DifferentiableAt ℝ (pdi f i) x
+b1 : ∀ x ∈ U, divV (Wphi J1 φ ψ) x = -4 * divV (fun i x => J1 (gsq φ x) * pdi φ i x) x + -4 * divV (pdi ψ) x
+b2 : ∀ (x : Fin (2 + 1) → ℝ), divV (Wpsi φ ψ) x = 4 * divV (pdi ψ) x + -4 * divV (pdi φ) x
+b3 :
+  ∀ x ∈ U,
+    divV (fun i y => (1 + J1 (gsq φ y)) * pdi φ i y) x = divV (pdi φ) x + divV (fun i x => J1 (gsq φ x) * pdi φ i x) x
+split :
+  StationaryBoth J G ρ U φ ψ ↔
+    (∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U (fun x => φ x + t * η x) ψ) 0 0) ∧
+      ∀ (η : (Fin (2 + 1) → ℝ) → ℝ), IsTestU U η → HasDerivAt (fun t => Sst J G ρ U φ fun x => ψ x + t * η x) 0 0
+h3 : ∀ x ∈ U, divV (pdi ψ) x = divV (pdi φ) x
+h4 : ∀ x ∈ U, divV (fun i y => (1 + J1 (gsq φ y)) * pdi φ i y) x = 8 * Real.pi * G * ρ x
+x : X
+hx : x ∈ U
+this : divV (pdi ψ) x + divV (fun i x => J1 (gsq φ x) * pdi φ i x) x = 8 * Real.pi * G * ρ x
+a✝ : -(-4 * divV (fun i x => J1 (gsq φ x) * pdi φ i x) x + -4 * divV (pdi ψ) x) - 16 * Real.pi * G * ρ x < 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1693:2: error: Type mismatch
+  Tendsto.congr' ?m.732 h1
+has type
+  Tendsto ?m.729 (𝓝[≠] 0) (𝓝 (2 * ∑ i, dψ i ^ 2 - 4 * ∑ i, dφ i * dψ i - 2 * J (∑ i, dφ i ^ 2)))
+but is expected to have type
+  Tendsto
+    (fun ε =>
+      (red β l (fun Y => ε ^ 2 * J (Y / ε ^ 2)) (ε * φ) (ε * ψ) 0 (fun i => ε * dφ i) (fun i => ε * dψ i) (fun x => 0)
+          fun x x_1 => 0) /
+        ε ^ 2)
+    (𝓝[≠] 0) (𝓝 (2 * ∑ i, dψ i ^ 2 - 4 * ∑ i, dφ i * dψ i + 2 * J (∑ i, dφ i ^ 2)))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1781:4: error: Type mismatch
+  hasDerivAt_of_hasDerivAt_of_ne hne ?m.433 ?m.434
+has type
+  HasDerivAt (Jad Lam a) (-1 / (1 + √0 / a)) 0
+but is expected to have type
+  HasDerivAt (Jad Lam a) (1 / (1 + √0 / a)) 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1790:4: error: Type mismatch
+  hne Y hY
+has type
+  HasDerivAt (Jad Lam a) (-1 / (1 + √Y / a)) Y
+but is expected to have type
+  HasDerivAt (Jad Lam a) (1 / (1 + √Y / a)) Y
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:1833:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  4 * Real.pi * G * ρ x
+in the target expression
+  divV (fun i y => muAd (√(gsq φ y) / a) * pdi φ i y) x = 8 * Real.pi * G * ρ x
+
+Lam a G : ℝ
+ha : 0 < a
+ρ φ ψ : X → ℝ
+U : Set X
+hU : IsOpen U
+hUb : Bornology.IsBounded U
+hρ : ContinuousOn ρ (closure U)
+hφ : ContDiff ℝ 2 φ
+hψ : ContDiff ℝ 2 ψ
+hnull : ∀ x ∈ U, gsq φ x ≠ 0
+h : StationaryBoth (Jad Lam a) G ρ U φ ψ
+hpos : ∀ (s : ℝ), 0 < 1 + √s / a
+hc : ∀ (i : Fin (2 + 1)), ContDiff ℝ 1 (pdi φ i)
+hg : ContDiff ℝ 1 (gsq φ)
+hfl : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (fun x => -1 / (1 + √(gsq φ x) / a) * pdi φ i x) U
+this : ∀ x ∈ U, divV (fun i y => (1 + -1 / (1 + √(gsq φ y) / a)) * pdi φ i y) x = 4 * Real.pi * G * ρ x
+x : X
+hx : x ∈ U
+⊢ divV (fun i y => muAd (√(gsq φ y) / a) * pdi φ i y) x = 8 * Real.pi * G * ρ x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2115:2: error: unsolved goals
+case refine_2
+β l : ℝ
+J J1 : ℝ → ℝ
+j2 : ℝ
+g n : Fin (2 + 1) → ℝ
+hn : sq3 n = 1
+hJ : ∀ᶠ (s : ℝ) in 𝓝 (sq3 g), HasDerivAt J (J1 s) s
+hJ1 : HasDerivAt J1 j2 (sq3 g)
+z zd f b k c s : ℝ
+hn' : n 0 ^ 2 + (n 1 ^ 2 + n 2 ^ 2) = 1
+E3 : ∀ (q : Fin (2 + 1) → ℝ), ∑ i, q i = q 0 + (q 1 + q 2)
+hexp : ∀ (w : ℝ), Jet2 (fun ε => Real.exp (w * ε)) 1 w (w ^ 2)
+r : Fin (2 + 1) → Fin (2 + 1) → ℝ
+hr :
+  ∀ (i j : Fin (2 + 1)),
+    Jet2
+      (fun ε =>
+        Qx (ε * z * c) (ε * zd * c) (fun i => g i - ε * z * (k * n i) * s) (fun i => ε * (-(b * (k * n i)) * s))
+          (fun i j => -(ε * b * (k * n i) * (k * n j)) * c) i j)
+      0 (q1 g n zd b k c s i j) (r i j)
+hKK :
+  Jet2
+    (fun t =>
+      ∑ i,
+        ∑ i_1,
+          Qx (t * z * c) (t * zd * c) (fun i => g i - t * z * (k * n i) * s) (fun i => t * (-(b * (k * n i)) * s))
+              (fun i j => -(t * b * (k * n i) * (k * n j)) * c) i i_1 ^
+            2)
+    0 0 (∑ i, ∑ i_1, 2 * q1 g n zd b k c s i i_1 ^ 2)
+hTr :
+  Jet2
+    (fun t =>
+      ∑ i,
+        Qx (t * z * c) (t * zd * c) (fun i => g i - t * z * (k * n i) * s) (fun i => t * (-(b * (k * n i)) * s))
+          (fun i j => -(t * b * (k * n i) * (k * n j)) * c) i i)
+    0 (∑ i, q1 g n zd b k c s i i) (∑ i, r i i)
+hkin :
+  Jet2
+    (fun t =>
+      Real.exp ((z - f) * c * t) *
+        ((1 - β) *
+            ∑ i,
+              ∑ i_1,
+                Qx (t * z * c) (t * zd * c) (fun i => g i - t * z * (k * n i) * s) (fun i => t * (-(b * (k * n i)) * s))
+                    (fun i j => -(t * b * (k * n i) * (k * n j)) * c) i i_1 ^
+                  2 +
+          -(1 + l) *
+            (∑ i,
+                Qx (t * z * c) (t * zd * c) (fun i => g i - t * z * (k * n i) * s) (fun i => t * (-(b * (k * n i)) * s))
+                  (fun i j => -(t * b * (k * n i) * (k * n j)) * c) i i) ^
+              2))
+    (1 * ((1 - β) * 0 + -(1 + l) * 0))
+    ((z - f) * c * ((1 - β) * 0 + -(1 + l) * 0) + 1 * (0 * 0 + (1 - β) * 0 + (0 * 0 + -(1 + l) * 0)))
+    (((z - f) * c) ^ 2 * ((1 - β) * 0 + -(1 + l) * 0) +
+        2 * ((z - f) * c) * (0 * 0 + (1 - β) * 0 + (0 * 0 + -(1 + l) * 0)) +
+      1 *
+        (0 * 0 + 2 * 0 * 0 + (1 - β) * ∑ i, ∑ i_1, 2 * q1 g n zd b k c s i i_1 ^ 2 +
+          (0 * 0 + 2 * 0 * 0 + -(1 + l) * (2 * (∑ i, q1 g n zd b k c s i i) ^ 2))))
+hcurv :
+  Jet2
+    (fun t =>
+      Real.exp ((f - z) * c * t) *
+        (2 * ∑ i, (g i - t * z * (k * n i) * s) ^ 2 -
+          4 * ∑ i, (g i - t * f * (k * n i) * s) * (g i - t * z * (k * n i) * s)))
+    (1 * (-2 * sq3 g)) ((f - z) * c * (-2 * sq3 g) + 1 * (4 * f * k * s * dot3 g n))
+    (((f - z) * c) ^ 2 * (-2 * sq3 g) + 2 * ((f - z) * c) * (4 * f * k * s * dot3 g n) +
+      1 * (2 * ((2 * z ^ 2 - 4 * f * z) * k ^ 2 * s ^ 2 * sq3 n)))
+hY :
+  Jet2 (fun t => Real.exp (2 * z * c * t) * ∑ i, (g i - t * f * (k * n i) * s) ^ 2) (1 * sq3 g)
+    (2 * z * c * sq3 g + 1 * (-2 * f * k * s * dot3 g n))
+    ((2 * z * c) ^ 2 * sq3 g + 2 * (2 * z * c) * (-2 * f * k * s * dot3 g n) +
+      1 * (2 * (f ^ 2 * k ^ 2 * s ^ 2 * sq3 n)))
+hY' :
+  Jet2 (fun t => Real.exp (2 * z * c * t) * ∑ i, (g i - t * f * (k * n i) * s) ^ 2) (sq3 g)
+    (2 * z * c * sq3 g - 2 * f * k * s * dot3 g n)
+    ((2 * z * c) ^ 2 * sq3 g + 2 * (2 * z * c) * (-2 * f * k * s * dot3 g n) + 2 * f ^ 2 * k ^ 2 * s ^ 2)
+hJt :
+  Jet2
+    (fun t =>
+      -2 * (Real.exp ((f - 3 * z) * c * t) * J (Real.exp (2 * z * c * t) * ∑ i, (g i - t * f * (k * n i) * s) ^ 2)))
+    (-2 * (1 * J (sq3 g)))
+    (0 * (1 * J (sq3 g)) +
+      -2 * ((f - 3 * z) * c * J (sq3 g) + 1 * (J1 (sq3 g) * (2 * z * c * sq3 g - 2 * f * k * s * dot3 g n))))
+    (0 * (1 * J (sq3 g)) +
+        2 * 0 * ((f - 3 * z) * c * J (sq3 g) + 1 * (J1 (sq3 g) * (2 * z * c * sq3 g - 2 * f * k * s * dot3 g n))) +
+      -2 *
+        (((f - 3 * z) * c) ^ 2 * J (sq3 g) +
+            2 * ((f - 3 * z) * c) * (J1 (sq3 g) * (2 * z * c * sq3 g - 2 * f * k * s * dot3 g n)) +
+          1 *
+            (j2 * (2 * z * c * sq3 g - 2 * f * k * s * dot3 g n) ^ 2 +
+              J1 (sq3 g) *
+                ((2 * z * c) ^ 2 * sq3 g + 2 * (2 * z * c) * (-2 * f * k * s * dot3 g n) + 2 * f ^ 2 * k ^ 2 * s ^ 2))))
+⊢ z * f * c * sq3 g * k * s * dot3 g n * j2 * 16 - z * f * c * k * s * dot3 g n * 8 -
+                                            z * f * c * k * s * dot3 g n * J1 (sq3 g) * 8 +
+                                          z * f * c ^ 2 * sq3 g * 4 -
+                                        z * f * c ^ 2 * sq3 g * J1 (sq3 g) * 8 +
+                                      z * f * c ^ 2 * J (sq3 g) * 12 -
+                                    z * f * k ^ 2 * s ^ 2 * 8 -
+                                  z ^ 2 * c ^ 2 * sq3 g * 2 +
+                                z ^ 2 * c ^ 2 * sq3 g * J1 (sq3 g) * 16 -
+                              z ^ 2 * c ^ 2 * sq3 g ^ 2 * j2 * 8 -
+                            z ^ 2 * c ^ 2 * J (sq3 g) * 18 +
+                          z ^ 2 * k ^ 2 * s ^ 2 * 4 +
+                        f ^ 2 * c * k * s * dot3 g n * 8 +
+                      f ^ 2 * c * k * s * dot3 g n * J1 (sq3 g) * 8 -
+                    f ^ 2 * c ^ 2 * sq3 g * 2 -
+                  f ^ 2 * c ^ 2 * J (sq3 g) * 2 -
+                f ^ 2 * k ^ 2 * s ^ 2 * dot3 g n ^ 2 * j2 * 8 -
+              f ^ 2 * k ^ 2 * s ^ 2 * J1 (sq3 g) * 4 -
+            (β * ∑ x, ∑ x_1, q1 g n zd b k c s x x_1 ^ 2) * 2 -
+          l * (∑ i, q1 g n zd b k c s i i) ^ 2 * 2 +
+        (∑ x, ∑ x_1, q1 g n zd b k c s x x_1 ^ 2) * 2 -
+      (∑ i, q1 g n zd b k c s i i) ^ 2 * 2 =
+    z * f * c * sq3 g * k * s * dot3 g n * j2 * 32 - z * f * c * k * s * dot3 g n * 16 -
+                                            z * f * c * k * s * dot3 g n * J1 (sq3 g) * 16 +
+                                          z * f * c ^ 2 * sq3 g * 8 -
+                                        z * f * c ^ 2 * sq3 g * J1 (sq3 g) * 16 +
+                                      z * f * c ^ 2 * J (sq3 g) * 24 -
+                                    z * f * k ^ 2 * s ^ 2 * 16 -
+                                  z ^ 2 * c ^ 2 * sq3 g * 4 +
+                                z ^ 2 * c ^ 2 * sq3 g * J1 (sq3 g) * 32 -
+                              z ^ 2 * c ^ 2 * sq3 g ^ 2 * j2 * 16 -
+                            z ^ 2 * c ^ 2 * J (sq3 g) * 36 +
+                          z ^ 2 * k ^ 2 * s ^ 2 * 8 +
+                        f ^ 2 * c * k * s * dot3 g n * 16 +
+                      f ^ 2 * c * k * s * dot3 g n * J1 (sq3 g) * 16 -
+                    f ^ 2 * c ^ 2 * sq3 g * 4 -
+                  f ^ 2 * c ^ 2 * J (sq3 g) * 4 -
+                f ^ 2 * k ^ 2 * s ^ 2 * dot3 g n ^ 2 * j2 * 16 -
+              f ^ 2 * k ^ 2 * s ^ 2 * J1 (sq3 g) * 8 -
+            (β * ∑ x, ∑ x_1, q1 g n zd b k c s x x_1 ^ 2) * 4 -
+          l * (∑ i, q1 g n zd b k c s i i) ^ 2 * 4 +
+        (∑ x, ∑ x_1, q1 g n zd b k c s x x_1 ^ 2) * 4 -
+      (∑ i, q1 g n zd b k c s i i) ^ 2 * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2154:2: error: Type mismatch
+  Second.deriv_deriv (Jet2.second (Jet2.congr h fun ε => ?m.174))
+has type
+  deriv (deriv ?m.180) 0 =
+    D2 β l (J (sq3 fun i => pdi φ0 i x)) (J1 (sq3 fun i => pdi φ0 i x)) j2 (fun i => pdi φ0 i x) n (z t) zd (f t) (b t)
+      k (Real.cos (k * ∑ i, n i * x i + α)) (Real.sin (k * ∑ i, n i * x i + α))
+but is expected to have type
+  deriv (deriv (waveDens β l J φ0 n z f b k α t x)) 0 =
+    2 *
+      D2 β l (J (sq3 fun i => pdi φ0 i x)) (J1 (sq3 fun i => pdi φ0 i x)) j2 (fun i => pdi φ0 i x) n (z t) zd (f t)
+        (b t) k (Real.cos (k * ∑ i, n i * x i + α)) (Real.sin (k * ∑ i, n i * x i + α))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2198:68: error: unsolved goals
+σ A B C : ℝ
+hp : 0 < Real.pi
+H : ℝ → ℝ :=
+  fun α => (A + B) / 2 * α + (A - B) / 2 * (Real.sin (σ + α) * Real.cos (σ + α)) + C / 2 * Real.sin (σ + α) ^ 2
+hH : H = fun α => (A + B) / 2 * α + (A - B) / 2 * (Real.sin (σ + α) * Real.cos (σ + α)) + C / 2 * Real.sin (σ + α) ^ 2
+hd :
+  ∀ α ∈ uIcc 0 (2 * Real.pi),
+    HasDerivAt H (A * Real.cos (σ + α) ^ 2 + B * Real.sin (σ + α) ^ 2 + C * (Real.sin (σ + α) * Real.cos (σ + α))) α
+e1 : Real.sin (σ + 2 * Real.pi) = Real.sin σ
+e2 : Real.cos (σ + 2 * Real.pi) = Real.cos σ
+⊢ Real.pi * A * 6 + Real.pi * B * 6 = Real.pi * A * 4 + Real.pi * B * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2338:2: error: Type mismatch
+  Tendsto.congr' ?m.2345 hlim
+has type
+  Tendsto ?m.2342 atTop (𝓝 (Lsw β l (Adir J1 J2 g n) z v f c))
+but is expected to have type
+  Tendsto
+    (fun k =>
+      (phaseAvg fun α => D2 β l J0 J1 J2 g n z (k * v) f (c / k) k (Real.cos (σ k + α)) (Real.sin (σ k + α))) / k ^ 2)
+    atTop (𝓝 (Lsw β l (Adir J1 J2 g n) z v f (2 * c)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2375:116: error: unsolved goals
+J1 : ℝ → ℝ
+a0 j2 : ℝ
+ha : 0 < a0
+g : Fin (2 + 1) → ℝ
+hg : 0 < sq3 g
+h : HasDerivAt J1 j2 (sq3 g)
+n : Fin (2 + 1) → ℝ
+r : ℝ := √(sq3 g)
+hs : 0 < r
+hs2 : r ^ 2 = sq3 g
+e : (a0 * (r / a0)) ^ 2 = sq3 g
+h' : HasDerivAt J1 j2 ((a0 * (r / a0)) ^ 2)
+⊢ -(r ^ 2 * J1 (r ^ 2)) - r ^ 2 * j2 * dot3 g n ^ 2 * 2 = -(r ^ 2 * J1 (r ^ 2)) - r ^ 2 * j2 * dot3 g n ^ 2 * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2439:2: error: 'change' tactic failed, pattern
+  Tendsto ?m.433 ?m.434 (𝓝 (Lsw β l (Aang ?m.437 ?m.438 ?m.439 ?m.440) z v f c))
+is not definitionally equal to target
+  Tendsto
+    (fun k =>
+      (phaseAvg fun α =>
+          D2 β l (J (gsq φ0 x)) (J1 (gsq φ0 x)) (deriv J1 (gsq φ0 x)) (fun i => pdi φ0 i x) n z (k * v) f (c / k) k
+            (Real.cos (k * ∑ i, n i * x i + α)) (Real.sin (k * ∑ i, n i * x i + α))) /
+        k ^ 2)
+    atTop
+    (𝓝
+      (Lsw β l
+        (Aang (pull (muOf J1 a0) (√(gsq φ0 x) / a0)) (deriv (pull (muOf J1 a0)) (√(gsq φ0 x) / a0)) (√(gsq φ0 x) / a0)
+          (dot3 (fun i => pdi φ0 i x) n ^ 2 / gsq φ0 x))
+        z v f (2 * c)))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2519:2: error: unsolved goals
+case refine_2
+g : Fin (2 + 1) → ℝ
+hg : 0 < sq3 g
+C : ℝ
+hC : C ∈ Icc 0 1
+E3 : ∀ (q : Fin (2 + 1) → ℝ), ∑ i, q i = q 0 + (q 1 + q 2)
+c1 : √C ^ 2 = C
+c2 : √(1 - C) ^ 2 = 1 - C
+hG : sq3 g = g 0 ^ 2 + (g 1 ^ 2 + g 2 ^ 2)
+u : Fin (2 + 1) → ℝ
+hu : sq3 u = 1
+hgu : dot3 g u = 0
+r : ℝ := √(sq3 g)
+hs : 0 < r
+hs2 : r ^ 2 = sq3 g
+hu' : u 0 ^ 2 + (u 1 ^ 2 + u 2 ^ 2) = 1
+hgu' : g 0 * u 0 + (g 1 * u 1 + g 2 * u 2) = 0
+hG' : g 0 ^ 2 + (g 1 ^ 2 + g 2 ^ 2) = r ^ 2
+hd : (dot3 g fun i => √C / r * g i + √(1 - C) * u i) = √C * r
+⊢ C = C + 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2611:62: error: Application type mismatch: The argument
+  hD
+has type
+  deriv (pull (muOf J1 a0)) xa < 1
+but is expected to have type
+  ?m.345 < 0
+in the application
+  falling_pull_unstable hbl hZ hxa0 hP hD
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2684:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  4 * Real.pi * G * ρ y
+in the target expression
+  divV (fun i y => muOf J1 a0 (√(gsq φ0 y) / a0) * pdi φ0 i y) y = 8 * Real.pi * G * ρ y
+
+β l : ℝ
+J J1 : ℝ → ℝ
+a0 G : ℝ
+ha : 0 < a0
+hbl : β + l ≠ 0
+hZ : Zc β l ≠ 0
+hJ : ∀ (s : ℝ), HasDerivAt J (J1 s) s
+hJ1c : Continuous J1
+U : Set X
+hU : IsOpen U
+hUb : Bornology.IsBounded U
+ρ φ0 : X → ℝ
+hρ : ContinuousOn ρ (closure U)
+h0 : ContDiff ℝ 2 φ0
+hfl : ∀ (i : Fin (2 + 1)), ContDiffOn ℝ 1 (fun x => J1 (gsq φ0 x) * pdi φ0 i x) U
+hstat : StationaryBoth J G ρ U φ0 φ0
+x : X
+_hxU : x ∈ U
+hx : φ0 x = 0
+hg : 0 < gsq φ0 x
+hJ1 : DifferentiableAt ℝ J1 (gsq φ0 x)
+Lag : (Fin (2 + 1) → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ
+hLag : ShortWaveLagrangian β l J φ0 x Lag
+xa : ℝ
+hxa : xa = √(gsq φ0 x) / a0
+y : X
+hy : y ∈ U
+⊢ divV (fun i y => muOf J1 a0 (√(gsq φ0 y) / a0) * pdi φ0 i y) y = 8 * Real.pi * G * ρ y
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2706:22: error: Type mismatch
+  shortwave_limit β l ha h0 hx hg hJ hJ1 n hn z v f c
+has type
+  Tendsto
+    (fun k =>
+      (phaseAvg fun α =>
+          deriv (deriv (waveDens β l J φ0 n (fun τ => z + k * v * τ) (fun x => f) (fun x => c / k) k α 0 x)) 0) /
+        k ^ 2)
+    atTop
+    (𝓝
+      (Lsw β l
+        (Aang (pull (muOf J1 a0) (√(gsq φ0 x) / a0)) (deriv (pull (muOf J1 a0)) (√(gsq φ0 x) / a0)) (√(gsq φ0 x) / a0)
+          (dot3 (fun i => pdi φ0 i x) n ^ 2 / gsq φ0 x))
+        z v f c))
+but is expected to have type
+  Tendsto
+    (fun k =>
+      (phaseAvg fun α =>
+          deriv (deriv (waveDens β l J φ0 n (fun τ => z + k * v * τ) (fun x => f) (fun x => c / k) k α 0 x)) 0) /
+        k ^ 2)
+    atTop
+    (𝓝
+      ((fun n =>
+          Lsw β l
+            (Aang (pull (muOf J1 a0) (√(gsq φ0 x) / a0)) (deriv (pull (muOf J1 a0)) (√(gsq φ0 x) / a0))
+              (√(gsq φ0 x) / a0) (dot3 (fun i => pdi φ0 i x) n ^ 2 / gsq φ0 x * 2)))
+        n z v f c))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2756:30: error: Application type mismatch: The argument
+  hβ
+has type
+  1 < β
+but is expected to have type
+  β < 1
+in the application
+  adopted_healthy hβ
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2803:59: error: Application type mismatch: The argument
+  hend
+has type
+  Tendsto (pull (muOf J1 a0)) atTop (𝓝 1)
+but is expected to have type
+  Tendsto (pull (muOf J1 a0)) atTop (𝓝 0)
+in the application
+  ending_pull_falls hd hx1 hpos hend
+../../closure_2026_12_21/SHO_shutoff_swing/SHO18_certified_stability/SHO18_MUTATE.lean:2849:14: error: Application type mismatch: The argument
+  hxm
+has type
+  xa ∈ Ioo (xr 2) (xr 4)
+but is expected to have type
+  xa ∈ Ioo (xr 4) (xr 2)
+in the application
+  And.intro hxm
+exit 1
