@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """SYL2: can a catalogued cluster or dwarf make the Sylgr bend in form B's field?
 
-Criteria: FROZEN_CRITERIA.md (committed alone); departures D1 to D3 in DEPARTURES.md (each committed
-alone before this version ran). The source's code (Zenodo 10.5281/zenodo.25418494) is read as text
+Criteria: FROZEN_CRITERIA.md (committed alone); departures D1 to D4 in DEPARTURES.md (each committed
+alone before the version it governs ran). The source's code (Zenodo 10.5281/zenodo.25418494) is read as text
 and never executed; its sweep and flyby are re-implemented here. Machinery and fitted orbits come
 from SYL1 (syl1.py, syl1.json). Information only; kappa = 1/2 FITTED; footings never pooled.
 
@@ -13,6 +13,7 @@ import os, sys, json, math, time, io, contextlib, importlib.util
 import numpy as np
 from scipy import ndimage
 from scipy.interpolate import RegularGridInterpolator as RGI
+from scipy.optimize import least_squares
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -39,6 +40,8 @@ NODE_P1 = np.arange(-7.0, 24.01, 0.5)
 RECOIL = 3.0                                         # kpc, the recipe's disc scale length (departure D3)
 TD, TRMAX, TZMAX, NPAD = 0.05, 45.0, 35.0, 4
 KEYS = ("p2", "m1", "m2", "rv")
+T_NL, NL_EVERY = 150.0, 6                            # departure D4: nodes every 1.5 Myr over +-150 Myr
+NL_HALF = np.array([5.0, 2.0, 8.0, 8.0, 80.0]); NL_STEP = np.array([1e-4, 1e-4, 1e-4, 1e-4, 1e-3])
 
 
 def to_gc_vec(gc, ra, dec, d, pmra, pmdec, rv):
@@ -154,6 +157,52 @@ def respond(gc, Rf, F, tr, sw, mass, soft, boost, nstep, dt, sp1, point=False):
     return D, shift, rev, exits
 
 
+def loci(gc, Rf, F, pars, XPk, GMk, softk, boost):
+    """departure D4: the perturbed stream today for each parameter set: nodes on the smooth-field orbit, 1 Gyr back in the
+    smooth field, forward with one object's pull (same tide, recoil and bracket as `respond`)."""
+    O = np.concatenate([S1.orbit(gc, F.scalar, q, 0.25, tspan=T_NL)[::NL_EVERY] for q in pars]); n = len(O) // len(pars)
+    Pq, Vq = O[:, :3].copy(), O[:, 3:].copy(); h = -DT; A = F.vec(Pq)
+    for _ in range(NSTEP):
+        Vh = Vq + 0.5 * h * A * KK; Pq = Pq + h * Vh * KK; A = F.vec(Pq); Vq = Vh + 0.5 * h * A * KK
+
+    def acc(Pq, k):
+        A = F.vec(Pq); Xp = XPk[k][None, :]; tide = pull(Pq - Xp, GMk, softk) - pull(-Xp, GMk, RECOIL)
+        if boost:
+            tide = tide * (1.0 + F.a0 / np.sqrt((A * A).sum(1)))[:, None]
+        return A + tide
+    A = acc(Pq, NSTEP)
+    for s in range(NSTEP):
+        Vh = Vq + 0.5 * DT * A * KK; Pq = Pq + DT * Vh * KK; A = acc(Pq, NSTEP - s - 1); Vq = Vh + 0.5 * DT * A * KK
+    ra, dec, d, pmra, pmdec, rv = gc.to_icrs(Pq, Vq); p1, p2, m1, m2 = S1.to_stream(ra, dec, pmra, pmdec, Rf); out = []
+    for j in range(len(pars)):
+        sl = slice(j * n, (j + 1) * n); ok = (p1[sl] >= -12.0) & (p1[sl] <= 29.0) & (np.abs(p2[sl]) <= 18.0); o = np.argsort(p1[sl][ok])
+        out.append(dict(p1=p1[sl][ok][o], p2=p2[sl][ok][o], m1=m1[sl][ok][o], m2=m2[sl][ok][o], rv=rv[sl][ok][o]))
+    return out
+
+
+def nl_refit(gc, Rf, F, XPk, GMk, softk, boost, S0, sp1, wall, tail):
+    """departure D4: fit the orbit parameters so that the perturbed stream matches the unperturbed sample; what is left is the bend."""
+    n = len(sp1); lo = F.par - NL_HALF; hi = F.par + NL_HALF; lo[1] = max(lo[1], 0.5); cache = {}
+
+    def res_of(L):
+        if len(L["p1"]) < 10:
+            return np.full(4 * n, 100.0)
+        return np.concatenate([(np.interp(sp1, L["p1"], L[k]) - S0[k]) / S1.SCALES[j] for j, k in enumerate(KEYS)])
+
+    def fun(q):
+        r = res_of(loci(gc, Rf, F, [q], XPk, GMk, softk, boost)[0]); cache["x"], cache["r"] = q.copy(), r; return r
+
+    def jac(q):
+        r0 = cache["r"] if "x" in cache and np.array_equal(cache["x"], q) else fun(q); hs = np.where(q + NL_STEP <= hi, NL_STEP, -NL_STEP)
+        Ls = loci(gc, Rf, F, [q + np.eye(5)[k] * hs[k] for k in range(5)], XPk, GMk, softk, boost)
+        return np.stack([(res_of(L) - r0) / hs[k] for k, L in enumerate(Ls)], 1)
+    sol = least_squares(fun, F.par.copy(), jac=jac, bounds=(lo, hi), loss="soft_l1", max_nfev=60)
+    L = loci(gc, Rf, F, [sol.x], XPk, GMk, softk, boost)[0]; ok = len(L["p1"]) >= 10
+    dp = (np.interp(sp1, L["p1"], L["p2"]) - S0["p2"]) if ok else np.full(n, np.nan)
+    return dict(bend=float(np.median(dp[tail]) - np.median(dp[wall])), cost=float(2.0 * sol.cost), par=[float(v) for v in sol.x], nfev=int(sol.nfev),
+                on_bound=bool(np.any(sol.x - lo < 1e-6) or np.any(hi - sol.x < 1e-6)), cover=bool(ok and L["p1"][0] <= sp1.min() and L["p1"][-1] >= sp1.max()))
+
+
 def hern_I(B, a):
     x, w = np.polynomial.legendre.leggauss(64); th = 0.25 * math.pi * (x + 1.0); wt = 0.25 * math.pi * w; c = np.cos(th)
     return np.sum((c[None, :] / (np.maximum(1e-8, B)[:, None] + a * c[None, :]) ** 2) * wt[None, :], axis=1)
@@ -259,7 +308,23 @@ def main():
                 sc = min(1.0, 0.5 / max(1e-12, float(np.abs(D[i, 0]).max()))); S = dict(p1=sp1, **{k: S0[k] + sc * D[i, j] for j, k in enumerate(KEYS)})
                 par = S1.fit(gc, Rf, F.scalar, S, x0=F.par); rb = (S1.grade(gc, Rf, F.scalar, S, par)["bend"] - base) / sc
                 onb = bool(np.any(par - S1.B_LO < 1e-6) or np.any(S1.B_HI - par < 1e-6)); o["refit"][br][i] = dict(bend=float(rb), scale=sc, on_bound=onb); o["eff"][br][i] = rb
-        wb = o["bend"][o["wb"]]; order = np.argsort(-np.abs(wb)); o["order"] = order; rfw = o["refit"][o["wb"]]
+        o["nl"] = {br: {} for br in o["D"]}; o["nlset"] = []
+        if not quick:
+            big = o["shift"] > 1.0
+            for D in o["D"].values():
+                big = big | (np.abs(D[:, 0]).max(1) > 0.5)
+            o["nlset"] = [int(i) for i in np.flatnonzero(big)]; zero = nl_refit(gc, Rf, F, sw["XP"][:, 0], np.array(0.0), 1.0, False, S0, sp1, wall, tail); o["nl_null"] = zero
+
+            def nl(i, br, mfac=1.0):
+                r = nl_refit(gc, Rf, F, sw["XP"][:, i], np.array(G_PULL * mass[i] * MASS_X * mfac), soft[i], br == "U", S0, sp1, wall, tail); r["bend"] -= zero["bend"]; return r
+            for br in o["D"]:
+                for i in o["nlset"]:
+                    o["nl"][br][i] = nl(i, br); o["eff"][br][i] = o["nl"][br][i]["bend"]
+            W = o["wb"]; ic = int(np.argmax(np.where((kind == "GC") & ~big, np.abs(o["bend"][W]), -1.0)))
+            o["k8"] = dict(name=names[ic], nl=nl(ic, W)["bend"], lin=o["refit"][W][ic]["bend"], null=zero["bend"], null_cost=zero["cost"])
+            if fb:
+                o["lmc_light"] = nl(idx["LMC"], "U", mfac=3.0e9 / mass[idx["LMC"]])
+        wb = o["bend"][o["wb"]]; order = np.argsort(-np.abs(wb)); o["order"] = order; rfw = o["refit"][o["wb"]]; nlw = o["nl"][o["wb"]]
         P(f"\n--- {key}: observed bend {-F.obs:+.3f} deg; nodes return after 1 Gyr back and forward to {rev:.1e} kpc; node evaluations outside the table box: {exits}"
           + ("" if quick else f"; refit of the unperturbed sample leaves {base:+.5f} deg"))
         P(f"    closest cluster: {names[int(np.argmin(sw['b'][:ng]))]} at {sw['b'][:ng].min():.3f} kpc; largest cluster impulse 2GM/(bv): {dv_abs[:ng].max():.4f} km/s"
@@ -269,7 +334,15 @@ def main():
         for i in order[:10]:
             rf = rfw.get(int(i)); eff = abs(o["eff"][o["wb"]][i]) / F.obs
             P(f"    {names[i]:13s} {kind[i]:3s} {mass[i]:8.2e} b {sw['b'][i]:7.3f} t {sw['t'][i]:7.1f} v {sw['v'][i]:6.1f} dv {dv_abs[i]:8.4f} x{o['boost_enc'][i]:.2f} sh {o['shift'][i]:7.4f} | {o['bend']['N'][i]:+.5f} | "
-              + (f"{o['bend']['U'][i]:+.5f}" if fb else "   n/a  ") + " | " + (f"{rf['bend']:+.5f} (scale {rf['scale']:.3f}{', ON A BOUND' if rf['on_bound'] else ''})" if rf else "not refitted") + f" | {eff:.5f}")
+              + (f"{o['bend']['U'][i]:+.5f}" if fb else "   n/a  ") + " | " + (f"{nlw[int(i)]['bend']:+.5f} (non-linear refit)" if int(i) in nlw else (f"{rf['bend']:+.5f} (linearised{', ON A BOUND' if rf['on_bound'] else ''})" if rf else "not refitted")) + f" | {eff:.5f}")
+        if not quick:
+            P("    non-linear refits (D4): object, bracket, bend deg, cost left, evaluations, flags")
+            for br in o["nl"]:
+                for i, r in o["nl"][br].items():
+                    P(f"      {names[i]:13s} {'upper' if br == 'U' else 'Newtonian':9s} {r['bend']:+.5f}  cost {r['cost']:.3e}  nfev {r['nfev']:3d}" + ("  ON A BOUND" if r["on_bound"] else "") + ("" if r["cover"] else "  NODES DO NOT COVER THE MEMBERS"))
+            k8 = o["k8"]; P(f"    K8 pieces: zero-mass refit {k8['null']:+.6f} deg (cost {k8['null_cost']:.2e}); {k8['name']}: non-linear {k8['nl']:+.6f}, linearised {k8['lin']:+.6f} deg")
+            if fb:
+                r = o["lmc_light"]; P(f"    information: the LMC at 3e9 solar masses, upper bracket, non-linear refit: {r['bend']:+.5f} deg (cost {r['cost']:.2e}), share {abs(r['bend']) / F.obs:.5f}")
         P(f"    elapsed {time.time() - T0:.0f} s")
 
     # ---- K1 sweep reproduction (H0), K2 flyby (H0), K3
@@ -290,6 +363,10 @@ def main():
         P(f"   the same dark clump in {key} (information): no kick {a:+.4f}, kicked {b_:+.4f} deg, largest kick {dvb:.3f} km/s")
     CTRL["K3"] = all(OUT[k]["rev"] < 1e-6 for k in OUT) and all(OUT[k]["exits"] == 0 for k in OUT if k != "H0")
     P(f"K3 reversibility (largest {max(OUT[k]['rev'] for k in OUT):.1e} kpc) and nodes inside the table box -> {'PASS' if CTRL['K3'] else 'FAIL'}")
+
+    CTRL["K8"] = None if quick else all(abs(OUT[k]["k8"]["null"]) < 0.002 and abs(OUT[k]["k8"]["nl"] - OUT[k]["k8"]["lin"]) < 0.002 for k in OUT)
+    if not quick:
+        P(f"K8 non-linear refit: zero mass returns no bend and the linear-regime cluster agrees with the linearised refit, in every field -> {'PASS' if CTRL['K8'] else 'FAIL'}")
 
     def sub(key, F, ii, nstep, dt, mfac=1.0, boost=None, point=False):
         oo = OUT[key]; sw = sweep(F, oo["Pn"], oo["Vn"], Pp[ii], Vp[ii], nstep, dt)
@@ -338,7 +415,7 @@ def main():
             CTRL[k] = None
 
     # ---- words
-    P("\n--- F = largest share of the observed bend that any catalogued object reaches (after the refit where one was run; D1)")
+    P("\n--- F = largest share of the observed bend that any catalogued object reaches (after the refit where one was run; D1 and D4)")
     for key, F in FIELDS.items():
         oo = OUT[key]; W = oo["wb"]; fe = np.abs(oo["eff"][W]) / F.obs; iF = int(np.argmax(fe)); Fw = float(fe[iF]); fn = np.abs(oo["bend"][W]) / F.obs; iN = int(np.argmax(fn))
         Fmc = max((v_["p95"] / F.obs for v_ in oo.get("mc", {}).values()), default=0.0); FnewtE = float(np.abs(oo["eff"]["N"]).max() / F.obs); Fgc = float(fe[:ng].max()); Fgc_n = float(fn[:ng].max())
@@ -348,7 +425,7 @@ def main():
         rf = {br: {names[i]: v_ for i, v_ in d.items()} for br, d in oo["refit"].items()}
         RES["fields"][key] = dict(obs=F.obs, F=Fw, F_object=names[iF], F_bend=float(oo["eff"][W][iF]), F_norefit=float(fn[iN]), F_norefit_object=names[iN], F_norefit_bend=float(oo["bend"][W][iN]), F_mc=Fmc,
                                   F_newtonian=FnewtE, F_clusters=Fgc, F_clusters_norefit=Fgc_n, provisional=bool(Fmc >= 0.10), base=oo.get("base"), rev=oo["rev"], exits=oo["exits"], word=word,
-                                  closest_gc=float(oo["sw"]["b"][:ng].min()), closest_gc_name=names[int(np.argmin(oo["sw"]["b"][:ng]))], mc=oo.get("mc", {}), refit=rf,
+                                  closest_gc=float(oo["sw"]["b"][:ng].min()), closest_gc_name=names[int(np.argmin(oo["sw"]["b"][:ng]))], mc=oo.get("mc", {}), refit=rf, nl={br: {names[i]: v_ for i, v_ in d.items()} for br, d in oo["nl"].items()}, nl_null=oo.get("nl_null"), k8=oo.get("k8"), lmc_light=oo.get("lmc_light"),
                                   objects={names[i]: dict(kind=str(kind[i]), mass=float(mass[i]), b_min=float(oo["sw"]["b"][i]), t_enc=float(oo["sw"]["t"][i]), v_rel=float(oo["sw"]["v"][i]),
                                                           dv_abs=float(oo["dv_abs"][i]), dv_diff=float(oo["dv_diff"][i]), boost=float(oo["boost_enc"][i]), shift=float(oo["shift"][i]),
                                                           bend_newton=float(oo["bend"]["N"][i]), bend_upper=(float(oo["bend"]["U"][i]) if "U" in oo["bend"] else None)) for i in range(len(names))})
@@ -360,7 +437,7 @@ def main():
             ratio = RES["fields"][key]["F_norefit"] / Jg["fields"][key]["F_norefit"]; RES["fields"][key]["m1_ratio"] = ratio
             P(f"M1 (all masses x 10,000) {key}: F without refit is {ratio:.1f} times the graded value; bites if >= 100 -> {'BITES' if ratio >= 100 else 'DOES NOT BITE'}")
     P("\n--- controls")
-    for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7"):
+    for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8"):
         P(f"  {k}: {'PASS' if CTRL[k] else ('not run under mutation' if CTRL[k] is None else 'FAIL')}")
     ok = all(v_ for v_ in CTRL.values() if v_ is not None); RES["controls"] = CTRL
     if not MUT:
