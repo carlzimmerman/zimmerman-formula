@@ -1,0 +1,138 @@
+RHOC2 / G15 check
+scorer constants: K 3.0  NEWTON 1.0  ANCHOR {'canonical': 1.1614, 'alt': 1.1917}  GUARD 1.23  GATE {'canonical': 0.048, 'alt': 0.058}  SYS_A 0.02
+  [PASS] scorer loaded with its frozen constants
+
+[A] the filed DR4 label, reproduced by the record's own scorer function from stored inputs
+  canonical: gamma_hat 1.1375 sigma_fit 0.0475 sigma_sys(b) 0.04124999999999912 -> sigma_b 0.06291114766080752; LF edge 0.9726665570; SC edge 1.1887334430; z_N +2.185622; z_A +0.379901; label UNDECIDED; robustness {'a': 'UNDECIDED', 'e': 'UNDECIDED', 'g2': 'UNDECIDED'}
+     filed: label UNDECIDED, robustness {'a': 'UNDECIDED', 'e': 'UNDECIDED', 'g2': 'UNDECIDED'}; max|d| over 6 floats = 0.00e+00
+  [PASS] A canonical: filed label and floats reproduced exactly
+  alt: gamma_hat 1.1575 sigma_fit 0.0487 sigma_sys(b) 0.02999999999999936 -> sigma_b 0.05719868879616002; LF edge 1.0201039336; SC edge 1.1715960664; z_N +2.753560; z_A +0.597916; label UNDECIDED; robustness {'a': 'UNDECIDED', 'e': 'SCREENED_EXCLUDED', 'g2': 'UNDECIDED'}
+     filed: label UNDECIDED, robustness {'a': 'UNDECIDED', 'e': 'SCREENED_EXCLUDED', 'g2': 'UNDECIDED'}; max|d| over 6 floats = 0.00e+00
+  [PASS] A alt: filed label and floats reproduced exactly
+
+[B] algebra: a lone LAW_FIRST_EXCLUDED needs (gamma_hat - 1)/3 < sigma_b <= (A - gamma_hat)/3;
+    the interval is non-empty iff gamma_hat < (A + 1)/2; separately LF needs sigma_b <= (A - gamma_hat)/3, and the
+    frozen rule sigma_sys(b) = max(0.020, 1/2 spread) gives sigma_b >= 0.020 at any N (DP3 FROZEN_CRITERIA.md:15)
+  canonical: (g-1)/3 = 0.045833333333333316  (A-g)/3 = 0.007966666666666677  (A+1)/2 = 1.0807  gamma_hat = 1.1375  -> interval EMPTY; (A-g)/3 < 0.020: True; smallest sigma_b with DR4's sigma_fit at the floor = 0.051539
+  [PASS] B canonical: lone-LF interval empty at the filed gamma_hat (gamma_hat > (A+1)/2)
+  [PASS] B canonical: LF itself impossible for every sigma_b >= 0.020 ((A-g)/3 < 0.020)
+  alt: (g-1)/3 = 0.05249999999999999  (A-g)/3 = 0.011400000000000002  (A+1)/2 = 1.09585  gamma_hat = 1.1575  -> interval EMPTY; (A-g)/3 < 0.020: True; smallest sigma_b with DR4's sigma_fit at the floor = 0.052647
+  [PASS] B alt: lone-LF interval empty at the filed gamma_hat (gamma_hat > (A+1)/2)
+  [PASS] B alt: LF itself impossible for every sigma_b >= 0.020 ((A-g)/3 < 0.020)
+
+[B2] step 5 (robustness) at the filed gamma_hat: does any filed definition read the boost side whatever the anchor?
+  canonical (a): sigma 0.051539  z_N +2.667892  -> SC fires under (a) for every anchor: False
+  canonical (e): sigma 0.051248  z_N +2.683047  -> SC fires under (e) for every anchor: False
+  canonical (g2): sigma 0.052419  z_N +2.623093  -> SC fires under (g2) for every anchor: False
+  alt (a): sigma 0.052647  z_N +2.991632  -> SC fires under (a) for every anchor: False
+  alt (e): sigma 0.050622  z_N +3.111273  -> SC fires under (e) for every anchor: True
+  alt (g2): sigma 0.053413  z_N +2.948715  -> SC fires under (g2) for every anchor: False
+  [PASS] B2 alt: robustness (e) reads SC at the filed gamma_hat (z_N >= 3), so a (b)-row LF would become UNDECIDED_ROBUSTNESS for any anchor
+  [PASS] B2 canonical: no filed robustness definition reads SC at the filed gamma_hat
+
+[C] numerical scans with the record's own label function
+  canonical: 1-D sigma_b scan 1e-4..0.5 (49,991 points): LAW_FIRST_EXCLUDED at sigma_b >= 0.020: 0; anywhere: 0
+     label sequence as sigma_b falls: UNDECIDED from sigma_b 0.50000 down; SCREENED_EXCLUDED from sigma_b 0.04583 down; BOTH_EXCLUDED from sigma_b 0.00796 down
+     full frozen label (gate + robustness, all four definitions equal, sigma_fit -> 0), sigma_b >= 0.020: LF 0
+     2-D grid sigma_fit in [0, 0.0475] x sigma_sys(b) in [0.020, 0.048) x two robustness sets: 40602 labels, LF 0
+     one k for both rows: z_A +0.379901 < z_N +2.185622, so no k gives z_A >= k > z_N; k-scan 0.001..10 hits: 0
+  [PASS] C canonical: no sigma_b >= 0.020 gives LAW_FIRST_EXCLUDED (1-D, full label, 2-D)
+  [PASS] C canonical: no sigma_b at all gives LAW_FIRST_EXCLUDED (below the floor it goes to BOTH_EXCLUDED)
+  [PASS] C canonical: no single k gives LAW_FIRST_EXCLUDED at the filed sigma_b
+  alt: 1-D sigma_b scan 1e-4..0.5 (49,991 points): LAW_FIRST_EXCLUDED at sigma_b >= 0.020: 0; anywhere: 0
+     label sequence as sigma_b falls: UNDECIDED from sigma_b 0.50000 down; SCREENED_EXCLUDED from sigma_b 0.05249 down; BOTH_EXCLUDED from sigma_b 0.01140 down
+     full frozen label (gate + robustness, all four definitions equal, sigma_fit -> 0), sigma_b >= 0.020: LF 0
+     2-D grid sigma_fit in [0, 0.0487] x sigma_sys(b) in [0.020, 0.058) x two robustness sets: 40602 labels, LF 0
+     one k for both rows: z_A +0.597916 < z_N +2.753560, so no k gives z_A >= k > z_N; k-scan 0.001..10 hits: 0
+  [PASS] C alt: no sigma_b >= 0.020 gives LAW_FIRST_EXCLUDED (1-D, full label, 2-D)
+  [PASS] C alt: no sigma_b at all gives LAW_FIRST_EXCLUDED (below the floor it goes to BOTH_EXCLUDED)
+  [PASS] C alt: no single k gives LAW_FIRST_EXCLUDED at the filed sigma_b
+
+[D] every alternative reading on record, scored by the frozen rows (anchor A of the footing, k = 3)
+  canonical (anchor 1.1614):
+     robustness (a) sigma_sys 0.020000 [DP3 step 5: veto only]: gamma 1.1375, sigma 0.05154 -> UNDECIDED  [registered; cannot create a label]
+     robustness (e) sigma_sys 0.019237 [DP3 step 5: veto only]: gamma 1.1375, sigma 0.05125 -> UNDECIDED  [registered; cannot create a label]
+     robustness (g2) sigma_sys 0.022170 [DP3 step 5: veto only]: gamma 1.1375, sigma 0.05242 -> UNDECIDED  [registered; cannot create a label]
+     A3 AQUAL anchor 1.1667 at g_ext primary [information]: gamma 1.1375, sigma 0.06291 -> UNDECIDED  [registered information, no verdict weight]
+     A3 AQUAL anchor 1.1448 at g_ext alternative [information]: gamma 1.1375, sigma 0.06291 -> UNDECIDED  [registered information, no verdict weight]
+     PREREG 1.5 / Arm C: z_N = (g-1)/sigma_tot = +2.6679; consistent with Newton needs |z| < 2: gamma 1.1375, sigma 0.05154 -> NOT CONSISTENT  [G2's line; Arm C information for form B (Carl 11-15)]
+     ladder rung V0 base (N 7416) [feeds sigma_sys(b) only]: gamma 1.1400, sigma 0.06386 -> UNDECIDED  [not a label]
+     ladder rung V1 ladder: R_chance < 0.001 (N 6599) [feeds sigma_sys(b) only]: gamma 1.2225, sigma 0.07077 -> SCREENED_EXCLUDED  [not a label]
+     ladder rung V2 ladder: sep 3-20 kAU (N 4994) [feeds sigma_sys(b) only]: gamma 1.1675, sigma 0.07698 -> UNDECIDED  [not a label]
+     ladder rung V3 NSS-off probe (s < 30 kAU) (N 7909) [feeds sigma_sys(b) only]: gamma 1.1075, sigma 0.06197 -> UNDECIDED  [not a label]
+     NSS-off seed-mean entry (Carl 11-05c) [feeds sigma_sys(b) only]: gamma 1.1418, sigma 0.06291 -> UNDECIDED  [not a label]
+     proj-PARALLEL sub-fit (frame defect, NOTE 12-02); min sigma_b at floor 0.0620 vs (A-g)/3 0.0505: gamma 1.0100, sigma 0.07174 -> UNDECIDED  [anisotropy split, not a label]
+     DR4RVV2 Q2 RV-quiet list, 1,673 pairs (post hoc, NO WORD), sigma_sys at floor: gamma 1.0475, sigma 0.10198 -> UNDECIDED  [post hoc DR4 subset]
+     RAW2 raw-astrometry estimator, own sigma_b (post hoc, NOT ROBUST): gamma 1.0683, sigma 0.03390 -> UNDECIDED  [post hoc; D15 co-estimator under EC only]
+     DLC1: frozen estimator on Devine's Tier 1 in-domain pairs, filed sigma_sys(b): gamma 1.1700, sigma 0.06482 -> UNDECIDED  [post hoc DR4 sample]
+     Bayraktar E2 (Zenodo, DR4; S4 arithmetic, sigma_b 0.0775): gamma 1.0540, sigma 0.07750 -> UNDECIDED  [BLOCKED: not D15 (QW13 10.11 / 11.5)]
+     Devine T1 (Zenodo, DR4; S4 arithmetic, sigma_b 0.0221): gamma 1.0129, sigma 0.02210 -> LAW_FIRST_EXCLUDED  [BLOCKED: not D15 (QW13 10.11 / 11.5)]
+     Devine T3 (Zenodo, DR4; S4 arithmetic, sigma_b 0.0262): gamma 1.0217, sigma 0.02620 -> LAW_FIRST_EXCLUDED  [BLOCKED: not D15 (QW13 10.11 / 11.5)]
+  alt (anchor 1.1917):
+     robustness (a) sigma_sys 0.020000 [DP3 step 5: veto only]: gamma 1.1575, sigma 0.05265 -> UNDECIDED  [registered; cannot create a label]
+     robustness (e) sigma_sys 0.013818 [DP3 step 5: veto only]: gamma 1.1575, sigma 0.05062 -> SCREENED_EXCLUDED  [registered; cannot create a label]
+     robustness (g2) sigma_sys 0.021938 [DP3 step 5: veto only]: gamma 1.1575, sigma 0.05341 -> UNDECIDED  [registered; cannot create a label]
+     A3 AQUAL anchor 1.1986 at g_ext primary [information]: gamma 1.1575, sigma 0.05720 -> UNDECIDED  [registered information, no verdict weight]
+     A3 AQUAL anchor 1.1730 at g_ext alternative [information]: gamma 1.1575, sigma 0.05720 -> UNDECIDED  [registered information, no verdict weight]
+     PREREG 1.5 / Arm C: z_N = (g-1)/sigma_tot = +2.9916; consistent with Newton needs |z| < 2: gamma 1.1575, sigma 0.05265 -> NOT CONSISTENT  [G2's line; Arm C information for form B (Carl 11-15)]
+     ladder rung V0 base (N 7416) [feeds sigma_sys(b) only]: gamma 1.1525, sigma 0.05513 -> UNDECIDED  [not a label]
+     ladder rung V1 ladder: R_chance < 0.001 (N 6599) [feeds sigma_sys(b) only]: gamma 1.2125, sigma 0.06486 -> SCREENED_EXCLUDED  [not a label]
+     ladder rung V2 ladder: sep 3-20 kAU (N 4994) [feeds sigma_sys(b) only]: gamma 1.1850, sigma 0.07501 -> UNDECIDED  [not a label]
+     ladder rung V3 NSS-off probe (s < 30 kAU) (N 7909) [feeds sigma_sys(b) only]: gamma 1.1225, sigma 0.05202 -> UNDECIDED  [not a label]
+     NSS-off seed-mean entry (Carl 11-05c) [feeds sigma_sys(b) only]: gamma 1.1578, sigma 0.05720 -> UNDECIDED  [not a label]
+     proj-PARALLEL sub-fit (frame defect, NOTE 12-02); min sigma_b at floor 0.0692 vs (A-g)/3 0.0364: gamma 1.0825, sigma 0.07268 -> UNDECIDED  [anisotropy split, not a label]
+     DR4RVV2 Q2 RV-quiet list, 1,673 pairs (post hoc, NO WORD), sigma_sys at floor: gamma 1.0200, sigma 0.09708 -> UNDECIDED  [post hoc DR4 subset]
+     RAW2 raw-astrometry estimator, own sigma_b (post hoc, NOT ROBUST): gamma 1.0757, sigma 0.03330 -> LAW_FIRST_EXCLUDED  [post hoc; D15 co-estimator under EC only]
+     DLC1: frozen estimator on Devine's Tier 1 in-domain pairs, filed sigma_sys(b): gamma 1.1625, sigma 0.06047 -> UNDECIDED  [post hoc DR4 sample]
+     Bayraktar E2 (Zenodo, DR4; S4 arithmetic, sigma_b 0.0775): gamma 1.0540, sigma 0.07750 -> UNDECIDED  [BLOCKED: not D15 (QW13 10.11 / 11.5)]
+     Devine T1 (Zenodo, DR4; S4 arithmetic, sigma_b 0.0221): gamma 1.0129, sigma 0.02210 -> LAW_FIRST_EXCLUDED  [BLOCKED: not D15 (QW13 10.11 / 11.5)]
+     Devine T3 (Zenodo, DR4; S4 arithmetic, sigma_b 0.0262): gamma 1.0217, sigma 0.02620 -> LAW_FIRST_EXCLUDED  [BLOCKED: not D15 (QW13 10.11 / 11.5)]
+  [PASS] D canonical: no registered pre-release alternative (robustness, AQUAL anchors, ladder rungs, NSS-off entry, parallel sub-fit) reads LF
+  [PASS] D alt: no registered pre-release alternative (robustness, AQUAL anchors, ladder rungs, NSS-off entry, parallel sub-fit) reads LF
+  [PASS] D S4 sweep labels reproduced on the canonical anchor (information only)
+  [PASS] D RAW2 labels reproduced (RESULT.md:14 UNDECIDED / LAW_FIRST_EXCLUDED)
+
+[E] ARA3 FROZEN_CRITERIA.md:53 read literally: 'bare law survives this test' is the SCREENED_EXCLUDED line
+  canonical: filed label UNDECIDED (not SC); SC needs sigma_b <= 0.045833; with DR4's sigma_fit 0.0475 that is sigma_sys <= impossible (sigma_fit alone exceeds it) against the floor 0.020
+  [PASS] E canonical: no SC label with DR4 in hand at sigma_sys >= 0.020 (ARA3 literal reading)
+  alt: filed label UNDECIDED (not SC); SC needs sigma_b <= 0.052500; with DR4's sigma_fit 0.0487 that is sigma_sys <= 0.019610 against the floor 0.020
+  [PASS] E alt: no SC label with DR4 in hand at sigma_sys >= 0.020 (ARA3 literal reading)
+
+[F] distances per footing (filed sigma_b unless stated)
+  canonical: z_A +0.379901 (shortfall 2.620099 sigma_b); z_N +2.185622; margin to the SC (FAIL) edge 0.814378 sigma_b
+     gamma_hat a PASS needs: <= 0.972667 at the filed sigma_b; <= 1.006784 at DR4's sigma_fit with the floor; <= 1.101400 at sigma_fit -> 0 (0.760 sigma_fit below today)
+     anchor a PASS would need at the filed gamma_hat: A >= 1.326233 (filed sigma_b) / 1.292116 (floor, DR4 sigma_fit); guard 1.23; Arm A band top 1.1814
+     a datum on form B's sealed value (gamma - 1 = 8.161142e-06, L* = 24 pc) at the filed sigma_b: z_A +2.565393 -> UNDECIDED; Newton-truth threshold sigma_b <= (A-1)/3 = 0.053800
+  alt: z_A +0.597916 (shortfall 2.402084 sigma_b); z_N +2.753560; margin to the SC (FAIL) edge 0.246440 sigma_b
+     gamma_hat a PASS needs: <= 1.020104 at the filed sigma_b; <= 1.033759 at DR4's sigma_fit with the floor; <= 1.131700 at sigma_fit -> 0 (0.530 sigma_fit below today)
+     anchor a PASS would need at the filed gamma_hat: A >= 1.329096 (filed sigma_b) / 1.315441 (floor, DR4 sigma_fit); guard 1.23; Arm A band top 1.2267
+     a datum on form B's sealed value (gamma - 1 = 8.161142e-06, L* = 24 pc) at the filed sigma_b: z_A +3.351333 -> LAW_FIRST_EXCLUDED; Newton-truth threshold sigma_b <= (A-1)/3 = 0.063900
+
+[G] commit order (first commit of each file; read-only git)
+  d66d012f57 2026-11-05 18:31:59 -0500  DP3 frozen criteria (label semantics, floor)  (dr4_push_2026_11_05/DP3_release_day/FROZEN_CRITERIA.md)
+  7b3d933e3f 2026-11-05 18:51:05 -0500  scorer dr4_outcome_map.py  (dr4_push_2026_11_05/DP3_release_day/dr4_outcome_map.py)
+  2800e5d4ea 2026-11-15 08:45:32 -0500  Carl's decision 11-15: form B's DR4 headline = 11-05 rows  (prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-15_DR4_FORM_B_READING.md)
+  f099fe2f8c 2026-12-02 14:46:12 -0500  registered primary fit (gamma_hat on record)  (dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/pipeline_dr4.log)
+  3b1e61673c 2026-12-02 16:06:01 -0500  ARA3 frozen criteria (G15 row text)  (closure_2026_12_03/ARA3_action_search_all_gates/FROZEN_CRITERIA.md)
+  8dd8f50f84 2026-12-02 16:18:55 -0500  registered DR4 label (outcome map)  (dr4_push_2026_11_05/DP3_release_day/release_2026_12_02/outcome_map_dr4.out)
+  4c6fa28b97 2026-12-06 22:39:21 -0500  DR4RVV2 criteria (RV-quiet lists)  (closure_2026_12_07/DR4RVV2_revised_epoch_rv_veto_prereg/FROZEN_CRITERIA.md)
+  c80879dc2c 2026-12-08 12:57:18 -0500  PRX1 (G15 PASS cell for D15)  (closure_2026_12_08/PRX1_open_row_preregistration/PREREG_OPEN_ROWS.md)
+  09bcc0b94f 2026-12-08 21:18:41 -0500  Carl's decision 12-09b: PRX1 adopted  (closure_2026_12_08/CARLS_DECISION_2026-12-09b_PRX1_ADOPTED.md)
+  a9621ca71c 2026-12-09 10:25:46 -0500  RAW2 criteria  (closure_2026_12_09/RAW2_g2_raw_gaia/FROZEN_CRITERIA.md)
+  933eaaa7a8 2026-12-09 18:11:04 -0500  Carl's decision 12-09d: RAW2 co-registered for D15, rule EC  (closure_2026_12_08/CARLS_DECISION_2026-12-09d_PRX1_A2_ADOPTED_RULE_EC.md)
+  47d6f89882 2026-12-13 16:45:25 -0500  QW13 DR5 pre-registration  (qwen_4_push/AGENTS_2026_12_12/QW13_DR5_PREREG/FROZEN_CRITERIA.md)
+  [PASS] G pre-data texts (DP3 criteria, scorer, Carl's 11-15 decision) precede the registered fit
+  [PASS] G every post-release reading (DR4RVV2, PRX1, RAW2, 12-09d, QW13) follows the registered DR4 label
+  note: ARA3's row text follows the registered fit by 80 min and precedes the label commit by 13 min
+
+[H] pins (file:line contains the excerpt)
+  [PASS] H 52/52 pins found at their lines
+
+[W] words (RHOC2 FROZEN_CRITERIA section 3)
+  G15 canonical: card word NOT DECIDED (unchanged); RHOC2 word NEEDS DATA (D15: Gaia DR5 through the frozen builder; ESA: not before the end of 2030)
+  [PASS] W canonical: no PASS-AVAILABLE with DR4 in hand
+  G15 alt: card word NOT DECIDED (unchanged); RHOC2 word NEEDS DATA (D15: Gaia DR5 through the frozen builder; ESA: not before the end of 2030)
+  [PASS] W alt: no PASS-AVAILABLE with DR4 in hand
+
+CHECKS: 26 PASS / 0 FAIL
+Information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
