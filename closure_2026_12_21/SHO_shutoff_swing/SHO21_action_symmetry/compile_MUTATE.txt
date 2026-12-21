@@ -1,0 +1,288 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:544:44: error: Application type mismatch: The argument
+  hv
+has type
+  v = v
+but is expected to have type
+  ¬v = 0
+in the application
+  Or.resolve_left (mul_eq_zero.mp this) hv
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:547:44: error: Application type mismatch: The argument
+  hv
+has type
+  v = v
+but is expected to have type
+  ¬v = 0
+in the application
+  Or.resolve_left (mul_eq_zero.mp this) hv
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:553:44: error: Application type mismatch: The argument
+  hv
+has type
+  v = v
+but is expected to have type
+  ¬v = 0
+in the application
+  Or.resolve_left (mul_eq_zero.mp this) hv
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:564:44: error: Application type mismatch: The argument
+  hv
+has type
+  v = v
+but is expected to have type
+  ¬v = 0
+in the application
+  Or.resolve_left (mul_eq_zero.mp this) hv
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:604:4: error: linarith failed to find a contradiction
+case neg.h1
+W W' : ℝ → ℝ
+V e m β0 : ℝ
+hd : Deep W W' V
+h : ∀ x > 0, (e - m) * (x * W' x) + 3 * m * W x = β0
+ev : ∀ᶠ (x : ℝ) in 𝓝[>] 0, 0 < x
+l1 :
+  Tendsto (fun x => (e - m) * (W' x / x ^ 2 * x ^ 3) + 3 * m * ((W x - V) / x ^ 3 * x ^ 3 + V)) (𝓝[>] 0)
+    (𝓝 ((e - m) * (2 * 0) + 3 * m * (2 / 3 * 0 + V)))
+hb : β0 = 3 * m * V
+l2 :
+  Tendsto (fun x => (e - m) * (W' x / x ^ 2) + 3 * m * ((W x - V) / x ^ 3)) (𝓝[>] 0) (𝓝 ((e - m) * 2 + 3 * m * (2 / 3)))
+he : e = 0
+hm : ¬m = 0
+x : ℝ
+hx : x > 0
+this✝ : (0 - m) * (x * W' x) + 3 * m * W x = 3 * m * V
+h2 : m * (x * W' x - 3 * (W x - V)) = 0
+this : x * W' x - 3 * (W x - V) = 0
+a✝ : x * W' x < 2 * (W x - V)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:646:2: error: linarith failed to find a contradiction
+case h1
+W W' : ℝ → ℝ
+V a c β : ℝ
+hd : Deep W W' V
+h : ∀ x > 0, c * (W x - x * W' x) + a * (W' x / x) = β
+ev : ∀ᶠ (x : ℝ) in 𝓝[>] 0, 0 < x
+p1 : Tendsto (fun x => x ^ 1) (𝓝[>] 0) (𝓝 0)
+p2 : Tendsto (fun x => x ^ 2) (𝓝[>] 0) (𝓝 0)
+p3 : Tendsto (fun x => x ^ 3) (𝓝[>] 0) (𝓝 0)
+l1 :
+  Tendsto (fun x => c * ((W x - V) / x ^ 3 * x ^ 3 + V - W' x / x ^ 2 * x ^ 3) + a * (W' x / x ^ 2 * x ^ 1)) (𝓝[>] 0)
+    (𝓝 (c * (2 / 3 * 0 + V - 2 * 0) + a * (2 * 0)))
+hb : β = c * V
+l2 :
+  Tendsto (fun x => c * ((W x - V) / x ^ 3 * x ^ 2 - W' x / x ^ 2 * x ^ 2) + a * (W' x / x ^ 2)) (𝓝[>] 0)
+    (𝓝 (c * (2 / 3 * 0 - 2 * 0) + a * 2))
+ha : a = 0
+l3 : Tendsto (fun x => c * ((W x - V) / x ^ 3 - W' x / x ^ 2)) (𝓝[>] 0) (𝓝 (c * (2 / 3 - 2)))
+this✝ : Tendsto (fun x => 0) (𝓝[>] 0) (𝓝 (c * (2 / 3 - 2)))
+this : c * (2 / 3 - 2) = 0
+a✝ : c < 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:665:2: error: linarith failed to find a contradiction
+case h1
+W W' : ℝ → ℝ
+V e m β0 : ℝ
+a c β : Fin 3 → ℝ
+hd : Deep W W' V
+hN : Newton W W'
+h0 : ∀ x > 0, (e - m) * (x * W' x) + 3 * m * W x = β0
+h1 : ∀ (i : Fin 3), ∀ x > 0, c i * (W x - x * W' x) + a i * (W' x / x) = β i
+he : e = 0
+hb : β0 = 3 * m * V
+l : Tendsto (fun x => (e - m) * (W' x / x) + 3 * m * (W x / x ^ 2)) atTop (𝓝 ((e - m) * 2 + 3 * m * 1))
+l0 : Tendsto (fun x => β0 / x ^ 2) atTop (𝓝 0)
+this✝ : Tendsto (fun x => β0 / x ^ 2) atTop (𝓝 ((e - m) * 2 + 3 * m * 1))
+this : (0 - m) * 2 + 3 * m * 1 = 0
+a✝ : m < 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:709:2: error: linarith failed to find a contradiction
+case h1
+W W' : ℝ → ℝ
+V k c C : ℝ
+hk : 0 < k
+hd : Deep W W' V
+hN : Newton W W'
+h : ∀ x > 0, W (k * x) = c * W x + C
+hc : c = k ^ 2
+ev : ∀ᶠ (x : ℝ) in 𝓝[>] 0, 0 < x
+t : Tendsto (fun x => k * x) (𝓝[>] 0) (𝓝[>] 0)
+l1 : Tendsto (fun x => (W (k * x) - V) / (k * x) ^ 3 * k ^ 3) (𝓝[>] 0) (𝓝 (2 / 3 * k ^ 3))
+p3 : Tendsto (fun x => x ^ 3) (𝓝[>] 0) (𝓝 0)
+hC : C = V - c * V
+l2 : Tendsto (fun x => (W (k * x) - V) / (k * x) ^ 3 * k ^ 3) (𝓝[>] 0) (𝓝 (c * (2 / 3)))
+h3 : 2 / 3 * k ^ 3 = k ^ 2 * (2 / 3)
+this✝ : k ^ 2 * (k - 1) = 0
+this : k - 1 = 0
+a✝ : k < 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:722:2: error: linarith failed to find a contradiction
+case h1
+W F F' : ℝ → ℝ
+c : ℝ
+hc : 0 < c
+hV : W 0 ≠ 0
+h :
+  ∀ (U g : ℝ),
+    c ^ 2 * (Real.exp (-2 * F U) * W (Real.exp (F U) * (F' U * g / c))) = Real.exp (-2 * U) * W (Real.exp U * g)
+U : ℝ
+h1 : c ^ 2 * (Real.exp (-2 * F U) * W 0) = Real.exp (-2 * U) * W 0
+h2 : c ^ 2 * Real.exp (-2 * F U) = Real.exp (-2 * U)
+h3 : Real.exp (2 * Real.log c + -2 * F U) = Real.exp (-2 * U)
+this : 2 * Real.log c + -2 * F U = -2 * U
+a✝ : F U < U - Real.log c
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:747:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp (3 * 1) * W (Real.exp (-1) * g)
+in the target expression
+  Real.exp (-2 * 1) * W (Real.exp 1 * g) / g ^ 3 = Real.exp (2 * 1) * W (Real.exp (-1) * g) / g ^ 3
+
+W W' : ℝ → ℝ
+hd : Deep W W' 0
+h : ∀ (U g : ℝ), g > 0 → Real.exp (3 * U) * W (Real.exp (-U) * g) = Real.exp (-3 * U) * W (Real.exp U * g)
+ev : ∀ᶠ (x : ℝ) in 𝓝[>] 0, 0 < x
+sc : ∀ k > 0, Tendsto (fun g => W (k * g) / g ^ 3) (𝓝[>] 0) (𝓝 (2 / 3 * k ^ 3))
+l1 :
+  Tendsto (fun x => Real.exp (2 * 1) * (W (Real.exp (-1) * x) / x ^ 3)) (𝓝[>] 0)
+    (𝓝 (Real.exp (2 * 1) * (2 / 3 * Real.exp (-1) ^ 3)))
+l2 :
+  Tendsto (fun x => Real.exp (-2 * 1) * (W (Real.exp 1 * x) / x ^ 3)) (𝓝[>] 0)
+    (𝓝 (Real.exp (-2 * 1) * (2 / 3 * Real.exp 1 ^ 3)))
+g : ℝ
+hg : 0 < g
+this : Real.exp (3 * 1) * W (Real.exp (-1) * g) = Real.exp (-3 * 1) * W (Real.exp 1 * g)
+⊢ Real.exp (-2 * 1) * W (Real.exp 1 * g) / g ^ 3 = Real.exp (2 * 1) * W (Real.exp (-1) * g) / g ^ 3
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:778:2: error: linarith failed to find a contradiction
+F F' : ℝ → ℝ
+a X : ℝ
+hX : 0 < X
+h : ∀ (x : ℝ), 0 < x → x < X → F x - x * F' x + a * (F' x / x) = 0
+hF : ∀ (x : ℝ), 0 < x → x < X → 0 < F x
+hF' : ∀ (x : ℝ), 0 < x → x < X → 0 < F' x
+ha : a ≤ 0
+x : ℝ
+hx : 0 < x
+hxX : x < X
+h1 : F x - x * F' x + a * (F' x / x) = 0
+this : a * (F' x / x) ≤ 0
+a✝ : F x < 2 * (x * F' x)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:780:34: error: unsolved goals
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:782:85: error: unsolved goals
+X : ℝ
+hX : 0 ≤ X
+h0 : 1 + X ≠ 0
+hb : HasDerivAt (fun z => 1 + z) 1 X
+h1 : HasDerivAt (fun y => Real.log (1 + y)) (1 / (1 + X)) X
+h2 : HasDerivAt ((fun x => 2) / fun z => 1 + z) ((0 * (1 + X) - 2 * 1) / (1 + X) ^ 2) X
+h3 :
+  HasDerivAt ((fun x => 1) / fun y => 2 * ((fun z => 1 + z) ^ 2) y)
+    ((0 * (2 * ((fun z => 1 + z) ^ 2) X) - 1 * (2 * (↑2 * (1 + X) ^ (2 - 1) * 1))) / (2 * ((fun z => 1 + z) ^ 2) X) ^ 2)
+    X
+h4 :
+  HasDerivAt
+    (fun x =>
+      (((fun y => Real.log (1 + y)) + (fun x => 2) / fun z => 1 + z) -
+            (fun x => 1) / fun y => 2 * ((fun z => 1 + z) ^ 2) y)
+          x -
+        3 / 2)
+    (1 / (1 + X) + (0 * (1 + X) - 2 * 1) / (1 + X) ^ 2 -
+      (0 * (2 * ((fun z => 1 + z) ^ 2) X) - 1 * (2 * (↑2 * (1 + X) ^ (2 - 1) * 1))) /
+        (2 * ((fun z => 1 + z) ^ 2) X) ^ 2)
+    X
+e : (0 * (2 * (1 + X) ^ 2) - 1 * (2 * (↑2 * (1 + X) ^ (2 - 1) * 1))) / (2 * (1 + X) ^ 2) ^ 2 = -1 / (1 + X) ^ 3
+⊢ X ^ 2 = X ^ 2 + X ^ 3
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:816:2: error: linarith failed to find a contradiction
+case h1
+L g : ℝ → ℝ
+s dL dg : ℝ
+hs : 0 < s
+hL : HasDerivAt L dL s
+hg : HasDerivAt g dg s
+hg1 : g s = 1
+h : ∀ y > 0, L y = g y * L (s ^ 2 / y)
+hb : s ^ 2 / s = s
+h1 : HasDerivAt (fun y => s ^ 2 / y) (-1) s
+h2 : HasDerivAt (fun y => L (s ^ 2 / y)) (dL * -1) s
+h3 : HasDerivAt (g * fun y => L (s ^ 2 / y)) (dg * L (s ^ 2 / s) + g s * (dL * -1)) s
+h4 : HasDerivAt L (dg * L (s ^ 2 / s) + g s * (dL * -1)) s
+this : dL = dg * L s + 1 * (dL * -1)
+a✝ : dL < dg * L s
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:843:13: error: Type mismatch
+  h1
+has type
+  0 < H X
+but is expected to have type
+  0 < I X - X ^ 3 / ((1 + X) ^ 2 * (X + 2))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:893:2: error: linarith failed to find a contradiction
+X k : ℝ
+hX : 0 < X
+hk : 0 < k
+hc : sd X ^ 2 * (1 / (X * (X + 2))) = I X
+hkap : k ^ 2 = 8 * Real.pi / sd X ^ 2
+H : ℝ → ℝ := fun z => I z - z ^ 3 / ((1 + z) ^ 2 * (z + 2))
+hd : ∀ (z : ℝ), 0 ≤ z → HasDerivAt H (z ^ 2 * (z ^ 2 - 2) / ((1 + z) ^ 3 * (z + 2) ^ 2)) z
+hm : MonotoneOn H (Ici 3)
+hX3 : X < 3
+hs0 : 0 < sd X
+hs : sd X < 9 / 4
+hs2 : sd X ^ 2 < 81 / 16
+hp : 3.14 < Real.pi
+this : 4.84 < k ^ 2
+a✝ : k ≤ 3
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:910:2: error: linarith failed to find a contradiction
+case h1
+L m : ℝ → ℝ
+s t V : ℝ
+hs : 0 < s
+ht : 0 < t
+h : ∀ y > 0, L y = y ^ 2 / s ^ 2 * m (y / s) * L (s ^ 2 / y)
+h0 : Tendsto L (𝓝[>] 0) (𝓝 V)
+hm : Tendsto m atTop (𝓝 (1 / t))
+hN : Tendsto (fun y => L y / y ^ 2) atTop (𝓝 1)
+t1 : Tendsto (fun y => s ^ 2 / y) atTop (𝓝[>] 0)
+t2 : Tendsto (fun y => y / s) atTop atTop
+l1 : Tendsto (fun a => (m ∘ fun y => y / s) a * (L ∘ fun y => s ^ 2 / y) a / s ^ 2) atTop (𝓝 (1 / t * V / s ^ 2))
+l2 : Tendsto (fun y => L y / y ^ 2) atTop (𝓝 (1 / t * V / s ^ 2))
+this : t * s ^ 2 = V
+a✝ : V < s ^ 2 / t
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO21_action_symmetry/SHO21_MUTATE.lean:974:2: error: unsolved goals
+case refine_2
+k : ℝ
+hk : 0 < k
+V : ℝ := 8 * Real.pi / k ^ 2
+hVd : V = 8 * Real.pi / k ^ 2
+hV : 0 < V
+f : ℝ → ℝ := fun X => 2 * I X * (X * (X + 2)) - (sd X ^ 2 + V)
+hIle : ∀ (X : ℝ), 0 ≤ X → I X ≤ X
+x : ℝ
+x0 : 0 < x
+x1 : x ≤ 1
+hx : f x ≤ 0
+z : ℝ
+z1 : 1 ≤ z
+hz : 0 ≤ f z
+hc : ContinuousOn f (Icc x z)
+X : ℝ
+hXm : X ∈ Icc x z
+hX : f X = 0
+X0 : 0 < X
+s0 : 0 < sd X
+this : 0 < Real.pi
+⊢ 8 * Real.pi = k ^ 2 * sd X ^ 2 ∧ True
+exit 1

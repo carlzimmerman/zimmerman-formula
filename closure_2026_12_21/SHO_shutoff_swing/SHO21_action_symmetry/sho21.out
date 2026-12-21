@@ -1,0 +1,63 @@
+== 1. SHO20 checked. Adopted law, X = total pull at the self-dual point
+PASS closed form of Int y p' dy
+   X 2.502335157  s 1.787858944
+   N1: V 3.19644  kappa canonical 2.80406  alt 2.32026
+PASS N1 kappa = 2.804
+   N1b: V 0.6763976  kappa canonical 6.09563  alt 5.04393
+PASS N1b kappa = 6.096
+   level: integral 1.1115717  closed form 2X/(X+2) 1.1115721  (SHO20 printed 1.10969, cut at y = 1e5)
+PASS level = 2X/(X+2) = 1.1116
+PASS pull rises above s at 400 points up to 1e8 s
+PASS p' above s = (2 I - z^2 p')/b at z = b/y
+== 2. Classification checks (sympy)
+PASS double curl of Q Hess W contains only Hess Q x Hess W (three entries)
+PASS three dimensions: mixed cofactor zero forces Hess Q = 0
+PASS two dimensions: one condition for three unknowns, contact symmetries remain
+PASS sqrt(gamma) R = 2n + 2 q'^2/n - (4 q q'/n)'
+PASS keeping n fixes n -> c n; keeping q'^2/n then forces Omega = c, a constant
+   exchange U -> -U at U = 0.5, g = 0.3, ratio of the potential term: x^2 only 1; with x^3 0.84325 ; with V = 100 7.3678
+== 3. Round 2
+B1: F = -T sqrt(1 - f^2/l^2): V = -T < 0 for y = F'/2 > 0. WRONG-SIGN. F = +T sqrt(1 + f^2/l^2): V = T, y <= T/(2l), pull f without level
+   B2 at the largest allowed q = 0.1: V 0.0006203596  kappa canonical 201.279  alt 166.551
+   the window would need q > 7.8193 a0: no law below that pull
+PASS B2 misses the window on both footings
+B3: t, s, V, kappa canonical, alt, smallest slope up to 1e6 s, level
+   0.34 0.00039372 5.2705e-8 21837.0 18069.0 2.4705e-8 0.043193
+   0.4 0.03461 0.00047915 229.03 189.51 2.2397e-9 0.35089
+   0.6 0.40611 0.098954 15.937 13.187 4.3589e-10 0.83926
+   0.8 1.0135 0.82172 5.5304 4.5762 2.0694e-10 1.0249
+   1.0 1.7879 3.1964 2.8041 2.3203 1.2465e-10 1.1116
+   1.2 2.7125 8.8293 1.6872 1.3961 8.433e-11 1.1566
+   1.5 4.3836 28.824 0.93377 0.77266 5.3069e-11 1.1892
+   2.0 8.0108 128.35 0.44251 0.36616 2.9443e-11 1.2057
+   3.0 19.426 1132.1 0.149 0.12329 1.2605e-11 1.1985
+   5.0 72.978 26629.0 0.030722 0.025421 3.9019e-12 1.1617
+PASS B3: V runs through the whole window range, so nothing is selected
+PASS B3: pull rises and level finite in every case
+B4: a, s, V, kappa canonical, alt, rising?, level
+   0.05 0.07715 0.0002976 290.6 240.46 True 0.76957
+   0.2 0.34132 0.0233 32.843 27.177 True 0.81917
+   0.4 0.82037 0.2692 9.6623 7.9952 True 0.86139
+   0.6 1.6219 1.5783 3.9905 3.302 True 0.865
+   0.7 2.3133 3.7458 2.5903 2.1434 False 0.84269
+   0.8 3.5132 9.8739 1.5954 1.3202 False 0.79046
+   0.9 6.3861 36.704 0.82749 0.68472 False 0.67409
+   0.95 10.741 109.6 0.47886 0.39624 False 0.55119
+PASS B4: level formula (1/a - a)s/2
+PASS B4: V covers the window range, but the pull falls there
+== 4. Round 3
+C1: t 0.761753
+   C1: V 0.5944881  kappa canonical 6.50202  alt 5.3802
+C2: largest level in B4 0.86961 below 1: no solution
+PASS C2 has no solution
+C3: t 0.9520681  sign changes on 0.4 to 5.9: 1
+   C3: V 2.401913  kappa canonical 3.23475  alt 2.67665
+PASS C4: smoothness condition never met in B4 (99 values of a)
+PASS C1 and C3 miss the window on both footings
+C5: (L - y^2 - V)/sqrt y for the law x/(1+x) at y = 1e4, 1e8: 0.1542 0.003384 ; the exchange needs 1.192
+PASS C5: the scale rule at all x and the exchange exclude each other
+exit 0
+
+real	0m17.002s
+user	0m8.088s
+sys	0m0.404s
