@@ -1,0 +1,29 @@
+GDL1 mocks. Information; adopts nothing. Kinematic sample per slab of height [0.0, 0.25, 0.5, 1.0, 1.5, 2.0]: OUT [18157, 21604, 29706, 13667, 1253], INNER [60856, 38875, 20635, 595, 0]
+
+  cal: surface h -> true slab-averaged h, recovered before calibration
+     1.25 ->  1.25,  1.31   (slabs true [1.18, 1.22, 1.27, 1.36, 1.46], recovered [1.23, 1.27, 1.32, 1.42, 1.5])
+     1.50 ->  1.50,  1.54   (slabs true [1.4, 1.45, 1.53, 1.66, 1.81], recovered [1.45, 1.5, 1.56, 1.71, 1.81])
+     2.00 ->  2.00,  2.02   (slabs true [1.83, 1.91, 2.05, 2.29, 2.59], recovered [1.85, 1.94, 2.05, 2.3, 2.47])
+     2.50 ->  2.50,  2.48   (slabs true [2.23, 2.37, 2.58, 2.97, 3.49], recovered [2.24, 2.37, 2.53, 2.92, 3.17])
+     3.00 ->  3.01,  2.93   (slabs true [2.63, 2.81, 3.12, 3.7, 4.55], recovered [2.6, 2.79, 3.0, 3.57, 3.92])
+     4.00 ->  4.01,  3.82   (slabs true [3.36, 3.67, 4.22, 5.36, 7.33], recovered [3.27, 3.59, 3.93, 4.97, 5.61])
+     6.00 ->  6.02,  5.49   (slabs true [4.67, 5.29, 6.5, 9.67, 18.81], recovered [4.42, 5.04, 5.74, 8.21, 9.93])
+
+  inner: surface h -> true slab-averaged h, recovered before calibration
+     1.25 ->  1.21,  1.21   (slabs true [1.16, 1.23, 1.33, 1.52, 1.77], recovered [1.17, 1.28, 1.2, 1.23, nan])
+     1.50 ->  1.45,  1.43   (slabs true [1.38, 1.47, 1.62, 1.91, 2.31], recovered [1.38, 1.54, 1.42, 1.45, nan])
+     2.00 ->  1.90,  1.88   (slabs true [1.79, 1.95, 2.22, 2.79, 3.76], recovered [1.79, 2.06, 1.85, 1.9, nan])
+     2.50 ->  2.35,  2.31   (slabs true [2.18, 2.42, 2.85, 3.87, 6.02], recovered [2.17, 2.58, 2.26, 2.33, nan])
+     3.00 ->  2.79,  2.72   (slabs true [2.55, 2.88, 3.52, 5.22, 10.05], recovered [2.54, 3.12, 2.65, 2.74, nan])
+     4.00 ->  3.64,  3.51   (slabs true [3.23, 3.8, 4.99, 9.23, 61.74], recovered [3.21, 4.2, 3.39, 3.53, nan])
+     6.00 ->  5.22,  4.95   (slabs true [4.42, 5.56, 8.53, 39.91, -14.91], recovered [4.38, 6.46, 4.71, 4.94, nan])
+
+  check KA1 new seed, h 1.5: 1.508 for a true 1.502: PASS
+  check KA1 new seed, h 3.0: 3.038 for a true 3.005: PASS
+  check KA3 flat surface density: 1/h +0.018, true -0.000, difference +0.018 per kpc: PASS
+  M1: 1/h moves by +10.9 %, +14.4 %, +21.1 % at h 1.5, 2, 3
+  check M1 bites (> 15 %): PASS
+  M3: 1/h moves by -5.0 %, -6.5 %, -9.4 % at h 1.5, 2, 3
+  M3: bites (> 2 %)
+
+checks failed: 0; 8 s
