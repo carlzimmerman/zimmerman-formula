@@ -49,3 +49,18 @@ The false twin `CutoffCrossover_MUTATE.lean` fails to build (exit 1, four false 
 - **Quadrature.** Information check at Λ = 1 eV (η = 1.25, cos θ = ½): the graded trapezoid on the frozen k grid gives a band integral 2.476 times the dense 41-point value, on both footings. The graded loss is therefore overestimated in that band, and the graded edge is conservative. Taking the dense value would raise the edge to about √2.476 × 2.62 ≈ 4.1 eV. The graded word and edge stand as computed.
 - **Scope.** The result is conditional on a Hořava z = 3 UV at Λ_HL in this range (LVUV1: no obstruction found), at β = 1e-3, γ_F = γ_L, μ_K = 0, L★ = 24 pc, y = 1e8 (saturated self-field), and on the cosmic-ray benchmarks above.
 - **Prediction.** The range of about 0.07–39 μm (ħc/Λ_HL) is the reach of short-range gravity experiments. A Hořava scale above about 3 eV closes CONE1's subluminal window again.
+
+## Pointer added 2026-12-20: the lab floor was re-graded by CUT2
+
+Nothing above this line was changed. CUT1's word and its numbers stand as recorded.
+
+- **The lower end of the range moves from 5.11 meV to 12.2 meV.** Lane CUT2
+  ([result](../../closure_2026_12_20/CUT2_lab_floor_regrade/CUT2_RESULT.md), word CUT2-FLOOR-MOVES 7/7) computed the
+  torque response of LVUV1's own static kernel against the Lee et al. data. The 5.11 meV floor read the z = 3 correction
+  as a Yukawa term; the kernel has four complex poles and reaches about three times further.
+- **12.2 meV is a sensitivity marker, not a confidence bound** (Δχ² = +4 in a simplified likelihood; bracket 11.1 to
+  12.7 meV).
+- **The window as it now reads:** Λ_HL from 12.2 meV to an edge between 2.371 and 2.943 eV, or about 0.07 to 16 μm in
+  ħc/Λ_HL. It stays open. Survival at the new lower end follows from this lane's own entries at 0.0051121 eV and 1 eV
+  (all surviving, resolved and healthy) and the 1/Λ² scaling of the loss distance. No new loss run and no new health
+  test was made at 12.2 meV itself.
