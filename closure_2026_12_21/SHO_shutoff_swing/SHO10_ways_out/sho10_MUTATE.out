@@ -1,0 +1,99 @@
+SHO10 MUTATE
+
+== 1. Clock condition derived from the action ==
+  kinetic 2*(3*lam - 1)/(lam - 1) | potential 2*k**2*(a + 2)/a
+PASS kinetic coefficient 2(3 lam-1)/(lam-1), no ghost for lam > 1
+FAIL potential coefficient -2 k^2 (2-a)/a: stable iff 0 < a < 2
+PASS across stiffness = L'/x (= 2p/x), along = L'' (= 2p')
+
+== 2. M3: many-valued W ==
+PASS M3a stationary point: s = |A|, P = p(s), with G' = p
+PASS M3a the pair (P, s) is always a saddle (det Hessian = -1): neither a maximum nor a minimum
+PASS M3c d chi/d(x^2) = chi'^2/(2 Hessian) >= 0: 1 - mu rises, so not even the low-field law exists
+
+== 3. M4: protection by L* ==
+  P equation, short wave along the field: dp = d da/(1 + d L^2 k^2/2), d = p'(x); so 2/a(k) = 1/d + L^2 k^2/2 =: M, health is M > 1
+PASS 2/a = 1/d + L^2k^2/2
+  M4b cubic end, law kept to x1; w set by kappa = 1/2.  L* needed (pc) by mass, point mass:
+   x1=  5.0 w= 98.352 D/32pi=1.0000 L*/r_M=0.90532 (n=300: 0.90532) | 1e8: 349 1e9: 1.1e+03 1e10: 3.49e+03 1e11: 1.1e+04 1e12: 3.49e+04
+   x1= 28.0 w= 52.507 D/32pi=1.0000 L*/r_M=0.26269 (n=300: 0.26269) | 1e8: 101 1e9: 321 1e10: 1.01e+03 1e11: 3.21e+03 1e12: 1.01e+04
+   x1= 45.0 w= 18.550 D/32pi=1.0000 L*/r_M=0.04649 (n=300: 0.04649) | 1e8: 17.9 1e9: 56.7 1e10: 179 1e11: 567 1e12: 1.79e+03
+   x1= 53.0 w=  2.556 D/32pi=1.0000 L*/r_M=0.00352 (n=300: 0.00352) | 1e8: 1.36 1e9: 4.29 1e10: 13.6 1e11: 42.9 1e12: 136
+PASS M4b gradual end (law kept to 28 or less) needs L* above the 27 pc ceiling at 1e11 solar masses
+  M4b, steep ends: largest w that L* in the window protects
+   canonical M=1e+09: w <= 9.55 (L*=21.7) , 11.39 (L*=27.0) a0
+   canonical M=1e+10: w <= 3.64 (L*=21.7) , 4.41 (L*=27.0) a0
+   canonical M=1e+11: w <= 1.08 (L*=21.7) , 1.43 (L*=27.0) a0
+   canonical M=1e+12: w <= nan (L*=21.7) , 0.07 (L*=27.0) a0
+   alt       M=1e+09: w <= 10.77 (L*=22.9) , 11.41 (L*=24.6) a0
+   alt       M=1e+10: w <= 4.15 (L*=22.9) , 4.42 (L*=24.6) a0
+   alt       M=1e+11: w <= 1.31 (L*=22.9) , 1.43 (L*=24.6) a0
+   alt       M=1e+12: w <= 0.02 (L*=22.9) , 0.08 (L*=24.6) a0
+  M4a smooth end: L*/r_M needed with the last 30,10,5,3,2 % of the end left out: 0.125 0.144 0.721 58 3.61e+146
+PASS M4a: the needed L* runs away as the edge is included (no L* protects a smooth end)
+  M4a power tail p = 50 x^-1.5, cut at x = 1e2, 1e3, 1e4: L*/r_M needed 0.348 4.85 28.4
+PASS M4a: power tail likewise
+  M4c sharp end X = 54.278 with L* = 21.7 pc (canonical): lowest eigenvalue of M - 1, jump place held / released
+   M=1e+08: layer 8.6 pc at r=52 pc, p at jump 0.752, s jumps 3.03 -> 54.28; lowest: held 21.867 (finer grid 21.867), released -9.95 (-10.2)
+   M=1e+09: layer 12.8 pc at r=166 pc, p at jump 0.852, s jumps 5.76 -> 54.28; lowest: held 11.136 (finer grid 11.136), released -4.47 (-4.84)
+   M=1e+10: layer 19.2 pc at r=524 pc, p at jump 0.912, s jumps 10.35 -> 54.28; lowest: held 4.855 (finer grid 4.855), released -1.89 (-2.61)
+   M=1e+11: layer 29.3 pc at r=1657 pc, p at jump 0.947, s jumps 17.70 -> 54.28; lowest: held 1.613 (finer grid 1.616), released -1.01 (-0.569)
+   M=1e+12: layer 47.7 pc at r=5238 pc, p at jump 0.968, s jumps 30.39 -> 54.28; lowest: held 0.004 (finer grid 0.004), released -0.128 (-0.224)
+PASS M4c: profile exists and is stable with the jump place held, 1e9 to 1e11
+PASS M4d: the same profile is unstable once the jump place can respond
+PASS M4d: W(law branch) > W(end branch) at every shared p, so there is no balanced wall
+   at p = 0 the ended state lies below the law state by gap(X)/2 = 50.265: under P1 + P2 the law state is the higher one
+
+== 4. M5 and M6: carriers beside Newton ==
+   c=0.02: Delta numeric 98.0000, closed form 2(1/c-1) = 98.0000
+   c=0.1: Delta numeric 18.0000, closed form 2(1/c-1) = 18.0000
+   c=0.5: Delta numeric 2.0000, closed form 2(1/c-1) = 2.0000
+PASS M5d Delta = 2(1/c - 1)
+PASS M5d sector Lagrangian obeys dL = 2 p dx, x = y + p
+   c for kappa = 0.47, 0.5, 0.71: 0.0340 0.0383 0.0743
+FAIL M5d kappa(c) round trip at 1/2
+PASS M5d both carriers rise with gN, and total g rises with gN
+PASS M5d vector: positive electric (along, across) and magnetic coefficients for |E| < 1
+   canonical: at Saturn y = 6.9e+05, left-over pull 1.27e-20 m/s^2
+PASS M5d monopole pull at Saturn below 1e-15 m/s^2 (canonical)
+   alt: at Saturn y = 5.71e+05, left-over pull 3.10e-20 m/s^2
+PASS M5d monopole pull at Saturn below 1e-15 m/s^2 (alt)
+   canonical: baryon-number coupling gives eta(Ti,Pt) = 1.1e-14; MICROSCOPE error about 2.7e-15
+   alt: baryon-number coupling gives eta(Ti,Pt) = 1.3e-14; MICROSCOPE error about 2.7e-15
+PASS M5d baryon-number coupling is excluded by MICROSCOPE at 3 sigma or more (both footings)
+   M5e constant mass: vector energy/radiation, range 1 Mpc: today 3.8e-08, z=1100 4.6e-02, z=4e8 6.1e+09
+   M5e range allowed by 5 % of radiation at z = 4e8: 2.9 pc
+PASS M5e a constant mass fails: allowed range is far below a galaxy
+   M5f quartic, cosmic range 1 Mpc: vector/radiation at all z 1.7e-07; range inside a 1e11 galaxy at 10 kpc about 23.3 kpc
+   M5f quartic, cosmic range 10 Mpc: vector/radiation at all z 1.7e-05; range inside a 1e11 galaxy at 10 kpc about 1e+04 kpc
+   M5f quartic, cosmic range 100 Mpc: vector/radiation at all z 1.7e-03; range inside a 1e11 galaxy at 10 kpc about 1e+05 kpc
+PASS M5f quartic passes the 5 % radiation limit with galaxy range above 10 kpc for a cosmic range of 10 Mpc
+PASS M5f quartic term around a clock-like background: signs of a healthy massive vector (+ for dA0, - for dAi)
+   M5g RAR scalar level at p = 0.6476 from gN = 2.540; Delta = -0.4525 + 0.8388/c; kappa = 1/2 at c = 0.0165
+   largest change of g against the RAR kernel for gN 0.01 to 10: M5g 1.3 %, M5d 13.8 %
+PASS M5g stays within 5 % of the RAR kernel over the galaxy range
+   M5c depth scale of phi, sqrt(G M a0): Sun 1.11e+05, Galaxy 2.73e+10 m^2/s^2 (ratio 2.4e+05): the host sets phi at the Sun
+PASS M5c the Sun cannot switch its own pull off while the Galaxy's stays on
+   M6c c=0.02: Delta 98.00, kappa 0.358; mu > 1 for gN from 1.41e+07 up; lowest p -6.67e-13; pull lost at gN = 1: 1.1 %
+   M6c c=0.1: Delta 18.00, kappa 0.836; mu > 1 for gN from 2.25e+04 up; lowest p -1.04e-08; pull lost at gN = 1: 5.6 %
+   M6c c=0.5: Delta 2.00, kappa 2.507; mu > 1 for gN from 36.1 up; lowest p -0.000162; pull lost at gN = 1: 27.9 %
+   M6b bump A=0.0: Delta 15.248, smallest d(x mu)/dx 0.000, lowest p 0.000 (across stiffness 2p/x < 0 there)
+   M6b bump A=0.1: Delta 9.248, smallest d(x mu)/dx 0.000, lowest p -0.100 (across stiffness 2p/x < 0 there)
+   M6b bump A=0.2: Delta 3.248, smallest d(x mu)/dx 0.000, lowest p -0.200 (across stiffness 2p/x < 0 there)
+PASS M6b static health holds with mu > 1 and Delta moves freely
+
+== 5. M7: zero of energy at singled-out points of the adopted law ==
+   d) x = 1: X = 1.0000, Delta = 0.6137, kappa = 4.525
+   e) gN = 1: X = 1.6180, Delta = 1.3112, kappa = 3.096
+   f) sector = static energy: X = 1.6238, Delta = 1.3183, kappa = 3.087
+   g) stored = gap: no solution for x > 0
+   h) a_L = 1: X = 0.4142, Delta = 0.1353, kappa = 9.638
+   j) RAR peak: gN = 2.5396, Delta = 3.2563, kappa = 1.964
+   a) x = 0: Delta = 0, no dark energy, kappa undefined; b), c) x = infinity (p of the adopted law peaks only there): kappa = 0; i) x^2 = gap: no solution (gap < x^2); c1) c = 1: Delta = 0
+PASS M7 i) gap(x) < x^2 for all x > 0
+FAIL M7 kappa at X = 1 equals sqrt(4 pi/(1 - ln 2))
+PASS M7 no singled-out point lands in the window 0.47 to 0.71
+   valued trials in this lane: 10 M7 points + 1 (c1) = 11; window hits 0; chance of at least one by luck 1-(6/7)^11 = 0.82
+
+27 of 30 pass
+exit 1

@@ -1,0 +1,236 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:492:9: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+mu : ℝ → ℝ
+hmono : MonotoneOn (boost mu) (Ioi 0)
+hb : ∃ x0, 0 < x0 ∧ mu x0 < 1
+⊢ ∃ kappa, 0 < kappa ∧ P1P2 kappa mu
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:505:2: error: linarith failed to find a contradiction
+S : Type u_1
+E q : S → ℝ
+y1 y2 : ℝ
+s1 s2 : S
+hy : y1 < y2
+h1 : ∀ (t : S), E s1 - y1 * q s1 ≤ E t - y1 * q t
+h2 : ∀ (t : S), E s2 - y2 * q s2 ≤ E t - y2 * q t
+a : E s1 - y1 * q s1 ≤ E s2 - y1 * q s2
+b : E s2 - y2 * q s2 ≤ E s1 - y2 * q s1
+hc : q s1 < q s2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:521:9: error: Application type mismatch: The argument
+  hmono
+has type
+  MonotoneOn (boost mu) (Ioi 0)
+but is expected to have type
+  AntitoneOn (boost mu) (Ioi 0)
+in the application
+  And.intro hmono
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:536:18: error: linarith failed to find a contradiction
+w mu : ℝ → ℝ
+hw : StrictAntiOn w (Ici 0)
+hle : ∀ (x : ℝ), 0 < x → mu x ≤ 1
+hflux : ∀ (x : ℝ), 0 < x → w (boost mu x) = x * mu x
+hb : ∃ x0, 0 < x0 ∧ mu x0 < 1
+h0 : ∀ (x : ℝ), 0 < x → boost mu x ∈ Ici 0
+a : ℝ
+ha : a ∈ Ioi 0
+b : ℝ
+hb' : b ∈ Ioi 0
+hab : a ≤ b
+hc : boost mu b < boost mu a
+h : a - boost mu a < b - boost mu b
+e : ∀ (x : ℝ), x * mu x = x - boost mu x
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:547:55: error: linarith failed to find a contradiction
+S : Type u_1
+W q : S → ℝ
+mu : ℝ → ℝ
+s : ℝ → S
+hmax : ∀ (x : ℝ), 0 < x → ∀ (t : S), x * q (s x) - W (s x) ≤ x * q t - W t
+hpull : ∀ (x : ℝ), 0 < x → boost mu x = q (s x)
+hb : ∃ x0, 0 < x0 ∧ mu x0 < 1
+a : ℝ
+ha : a ∈ Ioi 0
+b : ℝ
+hb' : b ∈ Ioi 0
+hab : a ≤ b
+h : a < b
+t : S
+a✝ : W t - a * q t < W (s a) - a * q (s a)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:548:19: error: linarith failed to find a contradiction
+S : Type u_1
+W q : S → ℝ
+mu : ℝ → ℝ
+s : ℝ → S
+hmax : ∀ (x : ℝ), 0 < x → ∀ (t : S), x * q (s x) - W (s x) ≤ x * q t - W t
+hpull : ∀ (x : ℝ), 0 < x → boost mu x = q (s x)
+hb : ∃ x0, 0 < x0 ∧ mu x0 < 1
+a : ℝ
+ha : a ∈ Ioi 0
+b : ℝ
+hb' : b ∈ Ioi 0
+hab : a ≤ b
+h : a < b
+t : S
+a✝ : W t - b * q t < W (s b) - b * q (s b)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:566:10: error: Application type mismatch: The argument
+  hanti
+has type
+  AntitoneOn mu (Ioi 0)
+but is expected to have type
+  MonotoneOn mu (Ioi 0)
+in the application
+  And.intro hanti
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:585:37: error: linarith failed to find a contradiction
+case right.hf'_nonneg
+mu : ℝ → ℝ
+hdiff : DifferentiableOn ℝ (boost mu) (Ioi 0)
+hlong : ∀ (x : ℝ), 0 < x → 2 * deriv (boost mu) x ≤ 0
+hacross : ∀ (x : ℝ), 0 < x → 0 ≤ 2 * boost mu x / x
+hb : ∃ x0, 0 < x0 ∧ mu x0 < 1
+x : ℝ
+hx : x ∈ Ioi 0
+a✝ : deriv (boost mu) x < 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:602:19: error: linarith failed to find a contradiction
+case h1
+G p : ℝ → ℝ
+hG : ∀ (s : ℝ), HasDerivAt G (p s) s
+P s : ℝ
+e2 : -P + p s = 0
+h1 : HasDerivAt (fun P' => s * P' - s * P' + G s) (s - s) P
+h2 : HasDerivAt (fun s' => s * P - s' * P + G s') (-P + p s) s
+a : HasDerivAt (fun P' => s * P' - s * P' + G s) 0 P
+b : HasDerivAt (fun s' => s * P - s' * P + G s') 0 s
+e1 : s - s = 0
+a✝ : P < -p s
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:606:4: error: unsolved goals
+G p : ℝ → ℝ
+hG : ∀ (s : ℝ), HasDerivAt G (p s) s
+s : ℝ
+h1 : HasDerivAt (fun P' => s * P' - s * P' + G s) (s - s) (-p s)
+h2 : HasDerivAt (fun s' => s * -p s - s' * -p s + G s') (- -p s + p s) s
+⊢ 0 = p s * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:616:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 + 1 / -d < m
+in the target expression
+  0 < 2 * d / (1 + d * m) ∧ 2 * d / (1 + d * m) < 2 ↔ m < 1 + 1 / -d
+
+d L k : ℝ
+hd : d < 0
+m : ℝ := L ^ 2 * k ^ 2 / 2
+hne : 1 + d * m ≠ 0
+hm : m = L ^ 2 * k ^ 2 / 2
+e : 1 + 1 / -d < m ↔ 1 + d * m < d
+⊢ 0 < 2 * d / (1 + d * m) ∧ 2 * d / (1 + d * m) < 2 ↔ m < 1 + 1 / -d
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:651:2: error: linarith failed to find a contradiction
+C L eps : ℝ
+m : ℕ
+hC : 0 < C
+heps : 0 < eps
+hm : 0 < m
+r : ℝ
+hr : 0 < r
+hr0 : r < min 1 (2 * eps ^ 2 / (C * (L ^ 2 + 1)))
+h1 : r < 1
+h2 : r * (C * (L ^ 2 + 1)) < 2 * eps ^ 2
+h3 : r ^ (2 * m) ≤ r
+h4 : L ^ 2 * (C * r ^ (2 * m)) ≤ 2 * eps ^ 2
+h6 : L ^ 2 * (1 / (eps * r)) ^ 2 / 2 ≤ 1 / (C * r ^ (2 * m + 2))
+a✝ : L ^ 2 * (1 / (eps * r)) ^ 2 / 2 < 1 + 1 / (C * r ^ (2 * m + 2))
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:661:2: error: linarith failed to find a contradiction
+X q : ℝ
+hX : 0 < X
+hq1 : q < 1
+hq : q ≠ X / (1 + X)
+h1 : 0 < 1 + X
+h2 : 0 < 1 - q
+h3 : (1 + X) * (1 - q) ≠ 1
+h : Real.log (1 + X) + Real.log (1 - q) < (1 + X) * (1 - q) - 1
+a✝ : X * q - (X - Real.log (1 + X)) ≤ -q - Real.log (1 - q)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:665:74: error: unsolved goals
+c y : ℝ
+hc : 0 < c
+hy : 0 < y
+hpos : 0 < 1 + c ^ 2 * y ^ 2
+hi : HasDerivAt (fun y => 1 + c ^ 2 * y ^ 2) (c ^ 2 * (2 * y)) y
+hv : HasDerivAt (fun y => (√(1 + c ^ 2 * y ^ 2) - 1) / c) (pv c y) y
+hp : HasDerivAt (fun t => ps t - pv c t) (deriv ps y - c / √(1 + c ^ 2 * y ^ 2) ^ 3) y
+hx : HasDerivAt (id + fun t => ps t - pv c t) (1 + (deriv ps y - c / √(1 + c ^ 2 * y ^ 2) ^ 3)) y
+hx' : deriv (fun t => t + (ps t - pv c t)) y = 1 + (deriv ps y - c / √(1 + c ^ 2 * y ^ 2) ^ 3)
+h :
+  HasDerivAt (Lam c)
+    (2 * (ps y - pv c y) + ↑2 * (ps y - pv c y) ^ (2 - 1) * (deriv ps y - c / √(1 + c ^ 2 * y ^ 2) ^ 3)) y
+⊢ ps y * 2 + ps y * deriv ps y * 2 - ps y * c * (√(1 + c ^ 2 * y ^ 2))⁻¹ ^ 3 * 2 - pv c y * 2 -
+        pv c y * deriv ps y * 2 +
+      pv c y * c * (√(1 + c ^ 2 * y ^ 2))⁻¹ ^ 3 * 2 =
+    ps y * 4 + ps y * deriv ps y * 4 - ps y * c * (√(1 + c ^ 2 * y ^ 2))⁻¹ ^ 3 * 4 - pv c y * 4 -
+        pv c y * deriv ps y * 4 +
+      pv c y * c * (√(1 + c ^ 2 * y ^ 2))⁻¹ ^ 3 * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:692:9: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto
+    (fun x =>
+      2 * ((1 + x ^ (3 / 2)) ^ (2 / 3) - x - ((fun z => √(1 + z ^ 2) - z) ∘ fun y => c * y) x / c + (1 / c - 1)) +
+        (ps x - pv c x) ^ 2)
+    atTop (𝓝 (2 * (1 / c - 1)))
+but is expected to have type
+  Tendsto ?m.236 atTop (𝓝 (2 * (1 / c + 1)))
+in the application
+  Tendsto.congr (fun y => ?m.241) h
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:715:4: error: Tactic `assumption` failed
+
+case refine_3
+kappa : ℝ
+hk : 0 < kappa
+hpi : 0 < Real.pi
+c : ℝ := kappa ^ 2 / (4 * Real.pi + kappa ^ 2)
+hcdef : c = kappa ^ 2 / (4 * Real.pi + kappa ^ 2)
+hc : 0 < c
+hc1 : c < 1
+h : Tendsto (Lam c) atTop (𝓝 (8 * Real.pi / kappa ^ 2))
+e : 2 * (1 / c - 1) = 8 * Real.pi / kappa ^ 2
+⊢ Tendsto (Lam c) atTop (𝓝 (4 * Real.pi / kappa ^ 2))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:719:17: error: Type mismatch
+  h
+has type
+  Tendsto (Lam 1) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (Lam 1) atTop (𝓝 1)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO10_ways_out/SHO10_MUTATE.lean:727:36: error: unsolved goals
+case hab
+X kappa : ℝ
+hX : 0 < X
+hX' : X ≤ 24.9
+hk : 0 < kappa
+h : kappa ^ 2 * (2 * (X - Real.log (1 + X))) = 8 * Real.pi
+hl : 0 < Real.log (1 + X)
+hpi : 3.14 < Real.pi
+hc : 0.71 ≤ kappa
+⊢ kappa ≤ 0.71
+exit 1
