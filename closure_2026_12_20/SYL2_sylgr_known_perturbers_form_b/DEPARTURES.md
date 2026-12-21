@@ -132,3 +132,32 @@ within 0.002 degrees.
 
 **Information line, no word:** the same non-linear refit for the LMC at 3e9 solar masses (the
 order of its stars and gas; form B gives it no dark halo), upper bracket.
+
+## D5 (2026-12-20, committed alone, before the run it governs)
+
+**What the third run showed** (script 60b9b01240; stopped by hand after the canonical block,
+what it had printed is kept as `syl2_run3_stopped.out`; it wrote no result file). The
+non-linear refit of D4 was built wrongly in two ways, and its own control caught it:
+
+- **K8 failed.** The zero-mass refit returned +0.0051 degrees against the 0.002 limit. Cause:
+  the stream covers only about 6 Myr of its orbit (it moves 350 km/s across the sky at 3.6
+  kpc), so nodes every 1.5 Myr are 8 degrees apart and a straight line between them is not
+  the stream.
+- **The LMC fits did not converge** (cost left 3,700 to 12,000, parameters on a bound, nodes
+  not covering the members). Cause: D4 anchored the stream on its orbit *before* the object
+  arrived, so with the LMC the whole stream lands a kiloparsec away today and the fit has to
+  walk the orbit back across the bounds.
+
+No number of that run is used. **Changes, fixed now:**
+
+1. **Nodes every 0.05 Myr over plus and minus 8 Myr** (about 0.3 degrees apart).
+2. **The stream is anchored where it is seen today.** For orbit parameters p, the reference
+   point (the recipe's point at ra = 178.313 with p) is taken back 1 Gyr *with* the object's
+   pull; the stream then is the smooth-field orbit through where the reference point was;
+   all its nodes are brought forward to today with the pull. The stream today passes through
+   the reference point by construction, so the fit starts close and only has to absorb what
+   the object did differently along the stream. The family of streams is the same as in D4
+   (any smooth-field orbit 1 Gyr ago); only its labelling changed.
+
+Everything else of D4 stands: the fit, its bounds and loss, the bend as what no orbit absorbs,
+the zero-mass subtraction, which objects get it, control K8 with its limits, the word rule.
