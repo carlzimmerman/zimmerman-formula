@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (859 rows)
+## Totals (860 rows)
 
-- **562 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **563 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **141 produced a number.** 60 produced one determinate value; 81 are menus of several values from
+- **142 produced a number.** 60 produced one determinate value; 82 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -37,7 +37,7 @@ Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-1
 - The rate (about 33%) is what a random draw from the record-natural number set gives (27–28%; see
   `kappa_campaign_lee.out`). So the landings are no evidence that any route knows κ.
 
-**76 attempts output exactly ½, and every one was voided or left conditional.** That is about one attempt in seven.
+**77 attempts output exactly ½, and every one was voided or left conditional.** That is about one attempt in seven.
 The ½ got in by one of these routes:
 - inserted or written in (CFG43, CFG187, G031);
 - posited (the free-fall surface gravity c²/2R*, i.e. J = Gρr²/c² = 1);
@@ -142,7 +142,7 @@ fact.
 
 | family | rows | determinate | menu | no number | pending | observational |
 |---|---|---|---|---|---|---|
-| HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 56 | 13 | 14 | 29 | 0 | 0 |
+| HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 57 | 13 | 15 | 29 | 0 | 0 |
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
@@ -220,6 +220,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K553 | T008 | `qwen_38_experiment/KAPPA_LEDGER.md` | two-temperature interpolation | - | free | UNGRADED (script red) | b062ad4a2 |
 | K582 | K004 | `grok_push/K004_VERDICT.md` | horizon ball (4pi/3)(3/8pi)=1/2 moved onto s | - | free | VOID: EMPTY, c and H cancel | db1cdf41a |
 | K740 | W4-19/L3 | `why_4_puzzle/W4_19_literature_addendum` | van Putten 2017 (1707.01619): a0 = sqrt(1-q) H/2pi with Lambda = omega0^2 | {0.798, 0.688} | menu | MISS: (a) sqrt(2/pi), (b) LCDM q0 0.688; both pi-odd, out of window | 726716bac |
+| K860 | NXI1 | `closure_2026_12_21/NXI1_noise_excess_inertia/nxi1.py` | vacuum noise inside an inertia rule: g_N = </g+A/> - </A/>, A = three free unit-coupling fields at the de Sitter temperature; kappa = lambda/2, in general 12 pi lambda sqrt(alpha) | {0.5, 0.4607, 0.4082, 0.3761, 0.25, 0.2041, 1.7725, 3.1416, 10.883, 0.4969} | menu | MENU, 1/2 SPURIOUS: exact 1/2 (Lean) only with two choices, lambda = 1 and the flat subtraction; the covariant one gives a negative variance and no law; S3 NOT PASSED (four dimensions only), so void as a derivation; the mean is over imagined universes; 48 variants 0.204 to 10.88, options listed are a subset; SPARC line, canonical, the only footing covered: FAILS 0.1102 against 0.110 | 21a9973170 |
 
 ## HE: Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson)
 
