@@ -1,0 +1,138 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:171:2: error: linarith failed to find a contradiction
+case h1
+rho : ℝ → ℝ
+hc : ContinuousOn rho (Icc 0 1)
+hd : ∀ l ∈ Ioo 0 1, DifferentiableAt ℝ rho l
+hw : ∀ l ∈ Ioo 0 1, pressure rho l = -rho l
+c : ℝ
+hcm : c ∈ Ioo 0 1
+hce : 0 = (rho 1 - rho 0) / (1 - 0)
+h : c * deriv rho c - rho c = -rho c
+h0 : c * deriv rho c = 0
+h1 : deriv rho c = 0
+this : rho 1 - rho 0 = 0
+a✝ : rho 1 < rho 0 + 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:176:48: error: linarith failed to find a contradiction
+case refine_1.h1
+rho : ℝ → ℝ
+l : ℝ
+hw : l * deriv rho l - rho l = -rho l
+E0 cE : ℝ
+hE : 0 < E0
+hcE : 0 < cE
+a✝ : l * deriv rho l - (fun t => rho t + (E0 / cE - rho l)) l < -(rho l + (E0 / cE - rho l)) + 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:184:54: error: linarith failed to find a contradiction
+case inr.h1
+rho p T s mun : ℝ
+hG : rho + p = T * s + mun
+hw : p = -rho
+hT : 0 < T
+hs : 0 ≤ s
+hm : 0 ≤ mun
+h : T * s + mun = 0
+h1 : 0 ≤ T * s
+h2 : T * s = 0
+h3 : s = 0
+a✝ : s < 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:188:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+e n p : ℝ
+he : 0 < e
+hn : 0 < n
+hG : e * n + p = e * n
+this : 0 < e * n
+⊢ p = -(e * n)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:194:2: error: linarith failed to find a contradiction
+rho : ℝ → ℝ
+n : ℝ
+hn : 0 < n
+hconv : ConvexOn ℝ (Ici 0) rho
+h0 : rho 0 = 0
+hmu : HasDerivAt rho 0 n
+h : rho n - 0 ≤ 0 * (n - 0)
+a✝ : rho n ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:198:32: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:207:61: error: Application type mismatch: The argument
+  hm
+has type
+  0 ≤ dm2
+but is expected to have type
+  dm2 ≤ 0
+in the application
+  mul_nonpos_of_nonneg_of_nonpos hA hm
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:218:2: error: linarith failed to find a contradiction
+case h1
+sig C rho d Y k : ℝ
+hs : 0 < sig
+hr : 0 < rho
+hd : 0 < d
+hk : 0 < k
+hlaw : sig * (sig * d * k) ^ 2 = 8 * Real.pi * (C / rho) * d ^ 2
+hmu : sig * d = Y / k
+hY : Y = sig * d * k
+hd2 : d ^ 2 ≠ 0
+h : sig ^ 3 * k ^ 2 * rho = 8 * Real.pi * C
+a✝ : sig ^ 2 * k ^ 2 * rho < 8 * Real.pi * C
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:221:33: error: unsolved goals
+sig A k : ℝ
+hs : 0 < sig
+hA : 0 < A
+h : k ^ 2 = 8 * Real.pi * (3 * A) / (sig ^ 3 * A)
+⊢ 3 = 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:227:47: error: not a positivity goal
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:232:83: error: unsolved goals
+n : ℝ
+h : ∀ c ∈ uIcc 0 1, HasDerivAt (fun t => -(n ^ 3 * (1 - t) ^ 3 / 3)) (n ^ 3 * (1 - c) ^ 2) c
+⊢ n ^ 3 * (1 / 3) = n ^ 3 * (1 / 2)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:244:38: error: linarith failed to find a contradiction
+case h
+S0 S3 M M' : ℝ
+h0 : 0 < S0
+h3 : 0 < S3
+hM : 0 ≤ M
+hMM : M < M'
+a✝ : S0 + M ≤ S0 + M'
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:256:42: error: failed to synthesize
+  Zero ?m.313
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:256:58: error: linarith failed to find a contradiction
+NB NF cB cF : ℝ
+hF : 0 < NF
+hBF : NF < NB
+hB : 0 < cB
+hcF : 0 < cF
+h2 : NB * cB ^ 2 = NF * cF ^ 2
+hlt : cB < cF
+e : NB * cB ^ 3 - NF * cF ^ 3 = NF * cF ^ 2 * (cB - cF)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:259:61: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/SHO_shutoff_swing/SHO28_ensembles/SHO28_MUTATE.lean:264:67: error: not a positivity goal
+exit 1

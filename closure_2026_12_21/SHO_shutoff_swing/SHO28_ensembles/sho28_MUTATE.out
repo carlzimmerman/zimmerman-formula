@@ -1,0 +1,140 @@
+== Round 1 ==
+PASS KT5 reproduced: N = 1, n = 2, c_E = 1 gives 0.5
+A1 sheets: zero-point energy per site of a 2D lattice, units hbar c/a
+   e2 square 0.95809, triangular 1.11745 (spacing a), triangular with a = sqrt(site area) 0.90059
+   (e2(m) - e2(0) - b m^2/2)/m^3: [0.37498, 0.77687, 1.58056]  -1/(12 pi) = -0.02653  b = 0.32133
+FAIL A1 cubic term -m^3/(12 pi) is there once the m^2 term is removed
+  trial A1 square: kappa canonical 0.5108, alt 0.4228  IN WINDOW ['canonical']. c_E = 1.0437, sigma = 2
+  trial A1 triangular: kappa canonical 0.473, alt 0.3915  IN WINDOW ['canonical']. c_E = 0.8949, m0 a = 1, a = spacing
+  trial A1 triangular, area: kappa canonical 0.5269, alt 0.4361  IN WINDOW ['canonical']. a = sqrt(site area)
+A2 driven thermal cells
+   T/(hbar w) = 10: true w = +2.30; density held fixed by creation
+   T/(hbar w) = 1e+06: true w = +13.82; density held fixed by creation
+   w = -1 within 0.05 needs s T < 0.05 rho, that is ln(T/hbar w) between -1.05 and -0.95: T = 0.368 hbar w, not classical
+  trial A2: c_E = 1 by count, but gravity sees the true pressure > 0. old value 0.500, not a hit
+A3 several fields: signs s_i, slopes c_i; S0 = sum s, S2 = sum s c^2, S3 = sum s c^3
+   one field that feels the law, 0 that do not: c_E = 1.0000, kappa(sigma 2) = 0.5000
+   one field that feels the law, 1 that do not: c_E = 0.5000, kappa(sigma 2) = 0.3536
+   one field that feels the law, 3 that do not: c_E = 0.2500, kappa(sigma 2) = 0.2500
+   one field that feels the law, 10 that do not: c_E = 0.0909, kappa(sigma 2) = 0.1508
+  trial A3: kappa free. fields that do not feel the law change rho and not the law
+A4 critical point: V = -f T m^3, C = 3 f T m0^3, rho = T/a^3 by count, m0 a free
+  trial A4: kappa free. f replaces 1/(12 pi); the count and m0 a stay inputs
+A5 condensate
+   r 1.0, b 1.0: V(d)/d^3 = [-0.166667, -0.166667, -0.166667]  -r^3/(6 b^2) = -0.166667
+   r 3.0, b 0.5: V(d)/d^3 = [-18.0, -18.0, -18.0]  -r^3/(6 b^2) = -18.0
+PASS A5 V = -r^3 d^3/(6 b^2) exactly: the d^2 law without fluctuation, T or hbar
+  trial A5: kappa free. rho = V + constant, and the constant is not fixed
+  trial A6: kappa free. T is replaced by hbar times a cut-off frequency; without one the determinant is a delta(0)
+  trial A7: kappa free. the charge unit e stays (K144, K208, K303)
+
+== Round 2 ==
+B1 circular cut-off at k = m0
+  trial B1: kappa canonical 3.07, alt 2.541  outside. c_E = 37.699 = 12 pi: same number as KT5 loop reading
+B2 keep the m^2 term. Equation: sigma g^2/(8 pi G) = V'(chi) = -b m0^2 d + (m0^3/4 pi) d^2 (units of the cell)
+PASS B2 with the m^2 term kept no d in (0,1) solves the law
+FAIL law exists as KT5 states it
+   thermal lattice of KT6: m^2 term over m^3 term in V' = 4 pi G(0)/(m a) = 32 at m a = 0.1, 318 at 0.01
+   to keep the law within 10 per cent at g = 0.1 a0 a bare term must cancel it to 1.2e-03 (sheet), 1.6e-03 (KT6 lattice)
+   to keep the law within 10 per cent at g = 0.01 a0 a bare term must cancel it to 1.2e-04 (sheet), 1.6e-04 (KT6 lattice)
+  trial B2: no law. every state with mean square >= 0 has V' <= 0
+B3 zero energy on the Newtonian side: rho = -V(d = 1), so C = 3 rho
+   n = 2: Delta from the kernel 2.6666, n^3/3 = 2.6667, 8 pi/kappa^2 = 2.6667
+   n = 3: Delta from the kernel 8.9998, n^3/3 = 9.0000, 8 pi/kappa^2 = 9.0000
+   n = 6: Delta from the kernel 71.9982, n^3/3 = 72.0000, 8 pi/kappa^2 = 72.0000
+PASS B3 is the offset reading: Delta = 8 pi/kappa^2 = n^3/3
+  trial B3 sigma 2: kappa canonical 3.07, alt 2.541  outside. KT5/KT7 value at 2
+  trial B3 sigma 3: kappa canonical 1.671, alt 1.383  outside. 
+  trial B3 sigma 4: kappa canonical 1.085, alt 0.8983  outside. 
+  trial B3 sigma 5: kappa canonical 0.7767, alt 0.6428  IN WINDOW ['alt']. 
+  trial B3 sigma 6: kappa canonical 0.5908, alt 0.489  IN WINDOW ['canonical', 'alt']. 
+  trial B3 sigma 7: kappa canonical 0.4688, alt 0.388  outside. 
+   sigma for the window: 5.308 to 6.989; for 1/2: 6.706
+B4 viscous creation: rho (1 + w) = 3 zeta H, H^2 = 8 pi G rho/3 (G = 1)
+   zeta 0.1: rho = 0.4241
+   zeta 1.0: rho = 42.41
+   zeta 10.0: rho = 4241
+  trial B4: kappa free. rho goes as zeta^2: zeta takes the place of the constant
+B5 cells that appear freely, rho(n) = e n - b n^2/2 + c n^3/3
+   e -1.0 b 0.0 c 1.0: stationary (n, rho, curvature): [(1.0, -0.6667, 2.0)]
+   e 1.0 b 2.2 c 1.0: stationary (n, rho, curvature): [(0.642, 0.2768, -0.917), (1.558, 0.1485, 0.917)]
+   e 1.0 b 3.0 c 1.0: stationary (n, rho, curvature): [(0.382, 0.1817, -2.236), (2.618, -1.6817, 2.236)]
+PASS B5 convex case: rho < 0 at the free state
+PASS B5 non-convex case can have rho > 0 at a local minimum
+  trial B5: wrong sign. for a convex energy or a true minimum rho <= 0; see C1
+B6 field content with S2 = 0
+   bosons 1.200, 0.748, 0; fermions 1, 1: S0 1, S2 0.0e+00, S3 0.1471, kappa(sigma 2, square sheet) = 0.1959
+   bosons 1.414, 0.000, 0; fermions 1, 1: S0 1, S2 4.4e-16, S3 0.8284, kappa(sigma 2, square sheet) = 0.4649
+  trial B6: kappa free. S3/S0 runs continuously with the slopes at S2 = 0
+
+== Round 3 ==
+C1 false vacuum: rho at the local minimum in units e^1.5/c^0.5, B = b/sqrt(e c)
+   B 2.02: n 1.152, rho 0.3212
+   B 2.1: n 1.370, rho 0.2564
+   B 2.2: n 1.558, rho 0.1485
+   B 2.3: n 1.718, rho 0.0140
+   B 2.309: n 1.731, rho 0.0006
+  trial C1: kappa free. rho runs from 1/3 to 0 with the ratio b^2/(e c); m0 against the cell size is free too
+C2 P(d) = (1-d)/(1+s d), sigma = 1 + s, V = -rho d^3
+   s 1.0: sigma 2.0, Delta 2.6667, sigma^3/3 2.6667, x mu rising True, extra pull x(1-mu) falls True
+PASS C2 s 1.0: 8 pi/kappa^2 = Delta
+   s 4.4: sigma 5.4, Delta 52.4880, sigma^3/3 52.4880, x mu rising True, extra pull x(1-mu) falls True
+PASS C2 s 4.4: 8 pi/kappa^2 = Delta
+   s 5.0: sigma 6.0, Delta 72.0000, sigma^3/3 72.0000, x mu rising True, extra pull x(1-mu) falls True
+PASS C2 s 5.0: 8 pi/kappa^2 = Delta
+  trial C2 s 4.4: kappa canonical 0.692, alt 0.5727  IN WINDOW ['canonical', 'alt']. any value can be had: sigma is continuous
+C3 shape read off the SPARC files (KT5 cuts and mass-to-light 0.5, 0.7), kappa tied by 24 pi/n^3
+   155 galaxies, 2788 points; c sqrt(G rho): 1.872e-10, 2.262e-10 m/s^2
+   [canonical] best n = 6.25, tied kappa 0.556, rms 0.1684 dex
+      n 5: a0 1.45e-10, rms 0.1762, median -0.0180
+      n 6: a0 1.11e-10, rms 0.1685, median +0.0174
+      n 7: a0 8.78e-11, rms 0.1715, median +0.0486
+      adopted law, a0 free: rms 0.1688, median +0.0140 at a0 = 1.00e-10
+   [alt] best n = 7.00, tied kappa 0.469, rms 0.1684 dex
+      n 5: a0 1.76e-10, rms 0.1891, median -0.0490
+      n 6: a0 1.34e-10, rms 0.1728, median -0.0095
+      n 7: a0 1.06e-10, rms 0.1684, median +0.0211
+      adopted law, a0 free: rms 0.1688, median +0.0140 at a0 = 1.00e-10
+  (one number read off data; the alt fit is a separate trial)
+  trial C3 canonical fit: kappa canonical 0.5557, alt 0.4599  IN WINDOW ['canonical']. a fit, not a derivation
+  trial C3 alt fit: kappa alt 0.469. a fit, not a derivation
+   Cassini quadrupole without screen, line 5.2e-27 s^-2
+      [canonical] n 2, a0 9.362e-11: 2.04e-26 = 3.92 x line
+      [canonical] n 6, a0 1.106e-10: 3.32e-26 = 6.39 x line
+      [alt] n 2, a0 1.131e-10: 2.63e-26 = 5.06 x line
+      [alt] n 6, a0 1.337e-10: 3.67e-26 = 7.05 x line
+PASS C3 integral reproduces KT5 for n = 2 (3.92 x line, canonical) within 3 per cent
+PASS C3 n = 6 fails Cassini without a screen on both footings
+C4 same treatment for constant and m^2 term, square sheet, m0 a = 1
+  trial C4: kappa canonical 3.072, alt 2.543  outside. rho = 0.02649, c_E = 37.75 (12 pi = 37.70)
+C5 stress of the sheet lattice: energy per area ~ a^-3
+   carried along: a^2 ~ area, E ~ area^(-1/2), w in the sheet = +1/2; sheets fixed in number: stress (-1,-1,0) rho, average w = -2/3
+  trial C5: no w = -1. fixed cell size needs new cells, each costing positive energy (Lean: linear_count)
+
+== Round 4 ==
+D1 second coefficient of mu(x) for the kernel n: -(n-1)/n; adopted law -1
+   n 2: (mu - x)/x^2 = -0.5000, -(n-1)/n = -0.5000
+   n 6: (mu - x)/x^2 = -0.8329, -(n-1)/n = -0.8333
+   n 50: (mu - x)/x^2 = -0.9751, -(n-1)/n = -0.9800
+  trial D1: kappa canonical 0, alt 0  outside. needs n infinite, and then kappa = sqrt(24 pi/n^3) = 0
+D2 a pull x(1-mu) that never falls and is not zero makes Delta infinite (SHO2, clock_health_no_finite_delta)
+  trial D2: kappa canonical 0, alt 0  outside. MISS
+D3 E(V) = N eps(V/N), eps(v) = v^(-1/3) + v: minimum at v0 = 3^(-3/4)
+   volume x 1.0: w = -0.000
+   volume x 1.03: w = -0.010
+   volume x 1.3: w = -0.095
+PASS D3 at rest w = 0, not -1
+  trial D3: no w = -1. dust at rest; under tension w only reaches -1 when the energy per volume is the vacuum term itself
+D4 V = -N f T m^3: C = 3 N f T m0^3 and rho = N f T m0^3
+   N 1, f 0.0265: kappa(sigma 6) = 0.590818
+   N 3, f 0.0190: kappa(sigma 6) = 0.590818
+   N 40, f 0.2000: kappa(sigma 6) = 0.590818
+  trial D4: same as B3. number of fields and interaction drop out; no new value
+Law of B3: limits and size of the extra pull (x in a0)
+   n 5: g/sqrt(gN a0) = 1.00004 at x = 1e-4; g/gN - 1 = 1.7e-11 at 1e5; largest extra pull 0.527 a0 at x = 2.22; at 10 a0 0.313 (adopted 0.909)
+   n 6: g/sqrt(gN a0) = 1.00004 at x = 1e-4; g/gN - 1 = 6.9e-11 at 1e5; largest extra pull 0.553 a0 at x = 2.50; at 10 a0 0.371 (adopted 0.909)
+PASS B3 n = 6 has both limits
+   n 7: g/sqrt(gN a0) = 1.00004 at x = 1e-4; g/gN - 1 = 1.8e-10 at 1e5; largest extra pull 0.573 a0 at x = 2.73; at 10 a0 0.415 (adopted 0.909)
+
+trials: 30
+13 of 15 checks pass
