@@ -19,8 +19,8 @@ say("CEH1. Information; adopts nothing. kappa = 1/2, 5.41, L* FITTED; footings n
 C, z = X.load(*sys.argv[1:3])
 
 # ---------------------------------------------------------------- Cepheid table (OCR1's cuts), distances scaled by k = 1/b
-def cep_table(k=1.0, zp=0.0, clean=True):
-    i, d = X.gate_arrays(C, zp=zp); _, d0 = X.gate_arrays(C, "zero", zp); w = C["parallax"][i] - z[i]; near = d0 < 100
+def cep_table(k=1.0, zp=0.0, clean=True, far=True):
+    i, d = X.gate_arrays(C, zp=zp); _, d0 = X.gate_arrays(C, "zero", zp); w = C["parallax"][i] - z[i]; near = (d0 < 100) | (not far)      # far=True drops stars beyond 100 kpc (AMENDMENT A1)
     if clean: near &= np.abs(w - 1 / d) / np.sqrt(C["parallax_error"][i] ** 2 + (0.06 / d) ** 2) <= 5
     i, d, w = i[near], d[near] * k, w[near]; D = {q: v[i] for q, v in C.items()}; n, ea, no = O.basis(D["ra"], D["dec"]); pos = O.P0 + d[:, None] * n; R = np.hypot(pos[:, 0], pos[:, 1])
     kp = (D["ruwe"] < 1.4) & np.isfinite(D["pmra"] + D["pmdec"] + D["pmra_error"] + D["pmdec_error"]) & (d < 30) & ~O.masked(D["ra"], D["dec"], O.MASKS_CEP) & (abs(pos[:, 2]) < 3) & (R >= 4) & (R < 35)
@@ -54,7 +54,7 @@ def excess(rows, f="canonical"): return float(np.mean([r["V"] - fb(f, r["R"]) fo
 T = cep_table(); base = curve(T, nb=100); ob = base[4:]; E = excess(ob); Ealt = excess(ob, "alt")
 old = json.load(open(os.path.join(ROOT, "closure_2026_12_21/OCR1C_corrected_parallax_gate/ocr1c_clean5.json")))["rows"]
 if not MUT:
-    dv = max(abs(a["V"] - [x["V"] for x in old if x["lo"] == e[0]][0]) for a, e in zip(base, EDG)); check(f"KA2 the CLEAN rows of OCR1C reproduced (max {dv:.1e} km/s)", dv < 1e-6)
+    dv = max(abs(a["V"] - [x["V"] for x in old if x["lo"] == e[0]][0]) for a, e in zip(curve(cep_table(far=False)), EDG)); check(f"KA2 the CLEAN rows of OCR1C reproduced (max {dv:.1e} km/s)", dv < 1e-6)
 say("\n== the excess =="); [say(f"  R {r['R']:5.2f} N {r['N']:3d}: V {r['V']:6.1f} +- {r['e']:.1f} (vR {r['vR']:+5.1f}, vz {r['vz']:+4.1f}, s {r['s']:4.1f}); form B s = 1 canonical {fb('canonical', r['R']):.1f}, alt {fb('alt', r['R']):.1f}") for r in base]
 say(f"  E (12-18 kpc, s = 1): canonical {E:+.1f} km/s, alt {Ealt:+.1f}; inside 8-11 kpc: canonical {excess(base[:3]):+.1f}, alt {excess(base[:3], 'alt'):+.1f}"); OUT.update(E=E, Ealt=Ealt, base=base)
 
