@@ -1,0 +1,114 @@
+RHOC2 lane G16 check (G16_MUTATE=1: planted errors must be caught)
+Information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+== A. pins
+FAIL MUT_PIN: closure_2026_12_08/PRX1_open_row_preregistration/PREREG_OPEN_ROWS.md:269 excerpt not found
+FAIL A_pins: 87/88 excerpts found at their lines
+
+== B. PRX1 7(c) outcome table (PREREG_OPEN_ROWS.md:267-273)
+   row: | all three excluded | excluded | FAILS | SHARED FAIL |  -> G16 word 'FAILS'
+   row: | all three excluded | not excluded | FAILS | FORM B ONLY |  -> G16 word 'FAILS'
+   row: | at least one survives | excluded | NOT DECIDED | ONE SIDE NOT DECIDED |  -> G16 word 'NOT DECIDED'
+   row: | at least one survives | not excluded | NOT DECIDED | SHARED NOT DECIDED |  -> G16 word 'NOT DECIDED'
+   row: | no D16 (today) | | NOT DECIDED | SHARED NOT DECIDED |  -> G16 word 'NOT DECIDED'
+   row: | at least one survives | not excluded | PASSES | ONE SIDE PASSES |  -> G16 word 'PASSES'
+FAIL B_no_pass_row: G16 column values ['FAILS', 'NOT DECIDED', 'PASSES']; no PASS row
+
+== C0. the PASS word is unreachable on the frozen table, for every input
+PASS C0_codomain: words reachable with no equation of the record: ['FAILS, FORM B ONLY', 'FAILS, SHARED FAIL', 'NOT DECIDED', 'NOT DECIDED (no D16)', 'NOT DECIDED (survivor rule)']
+   flip path (information): equation on record + blind D16 grade + CONSISTENT -> PASSES
+PASS C0_flip_path: the only route to PASSES is G16-P's two preconditions together
+FAIL C0_today: today, with no equation of the record (pins D07n_52, QW9_14, FC544, DPSR33): best word 'PASSES'
+
+== C1. DPS1 word set, 24 pulsars (dps1_grade.out:5-16), p line 0.0027 (vector, every row)
+   canonical: max p 4.62e-01 | survivor rule (adopted): FAILS, SHARED FAIL | table as written: FAILS, SHARED FAIL
+FAIL C1_canonical: matches DPSR29/30 and decision 12-09's two printed rows
+   alt: max p 4.44e-46 | survivor rule (adopted): NOT DECIDED (survivor rule) | table as written: FAILS, SHARED FAIL
+PASS C1_alt: matches DPSR29/30 and decision 12-09's two printed rows
+
+== C2. J1518+4904 alone (dps1_grade.out:97-109), N = 1
+   canonical: p RMv 0.327, Newton 0.357 (largest) | word NOT DECIDED | RM-v alone CONSISTENT
+PASS C2_canonical: matches DPSG103 / DPSR46; no power (every model p > 0.18)
+   alt: p RMv 0.325, Newton 0.357 (largest) | word NOT DECIDED | RM-v alone CONSISTENT
+PASS C2_alt: matches DPSG103 / DPSR46; no power (every model p > 0.18)
+
+== C3. RKZ3, scalar K_z(R0, 1.1 kpc) (rkz3_stage2.out:6,15; RESULT.md:29-37); NOT D16 (PREREG:251-252)
+   P canonical: d RMv 0.60 RMphi 2.03 EF 2.19 halo 0.00 Newton 6.01 | EF alone not excluded | word if it were D16: NOT DECIDED
+PASS C3_P_canonical: bracket survives; one reading's exclusion is not 'all three excluded'
+   P alt: d RMv 3.30 RMphi 3.30 EF 4.15 halo 0.00 Newton 6.01 | EF alone EXCLUDED | word if it were D16: FAILS, FORM B ONLY
+FAIL C3_P_alt: bracket survives; one reading's exclusion is not 'all three excluded'
+   Pa canonical: d RMv 1.22 RMphi 2.75 EF 1.80 halo 0.00 Newton 7.05 | EF alone not excluded | word if it were D16: NOT DECIDED
+PASS C3_Pa_canonical: bracket survives; one reading's exclusion is not 'all three excluded'
+   Pa alt: d RMv 0.54 RMphi 2.12 EF 3.91 halo 0.00 Newton 7.05 | EF alone EXCLUDED | word if it were D16: NOT DECIDED
+PASS C3_Pa_alt: bracket survives; one reading's exclusion is not 'all three excluded'
+PASS C3_alt_EF_4.14: alt exact field alone d = 4.145 (RKZ3R60 prints 4.14)
+
+== C4. RKZ4, 43-row K_z(R, 1.1 kpc) profile (RESULT.md:31-35); barred from D16 (PREREG:256), information (PREREG:280)
+PASS C4_line: chi2 line for 43 rows at p = 0.0027: 73.30 (RKZ4S3 prints 73.3)
+   E1 canonical: as frozen (not D16): NOT DECIDED (no D16) | three-reading bracket if it were D16: NOT DECIDED | round-only bracket (rule change) if it were D16: FAILS, FORM B ONLY
+PASS C4_E1_canonical: re-derived from the pinned chi2 values
+   E1 alt: as frozen (not D16): NOT DECIDED (no D16) | three-reading bracket if it were D16: FAILS, FORM B ONLY | round-only bracket (rule change) if it were D16: FAILS, FORM B ONLY
+PASS C4_E1_alt: re-derived from the pinned chi2 values
+   E2 canonical: as frozen (not D16): NOT DECIDED (no D16) | three-reading bracket if it were D16: NOT DECIDED | round-only bracket (rule change) if it were D16: FAILS, FORM B ONLY
+PASS C4_E2_canonical: re-derived from the pinned chi2 values
+   E2 alt: as frozen (not D16): NOT DECIDED (no D16) | three-reading bracket if it were D16: NOT DECIDED | round-only bracket (rule change) if it were D16: NOT DECIDED
+PASS C4_E2_alt: re-derived from the pinned chi2 values
+
+== C5. Khoperskov et al. Sigma(|z|<1.1 kpc) at R0 (a single point, VALUES.md:49,53); not a profile, read before any G16 grade
+   envelope (decision, DR4LIT6) canonical: x 49.93 +- 4.5 | d RMphi 3.300 RMv 4.071 PD band 7.70 | word if it were D16: FAILS, FORM B ONLY
+FAIL C5_envelope_canonical: a round reading survives
+   envelope (decision, DR4LIT6) alt: x 66.00 +- 4.5 | d RMphi 0.013 RMv 0.813 PD band 5.16 | word if it were D16: NOT DECIDED
+PASS C5_envelope_alt: a round reading survives
+   slow (Table C.1) canonical: x 64.50 +- 2.75 | d RMphi 0.102 RMv 1.364 PD band 7.31 | word if it were D16: NOT DECIDED
+PASS C5_slow_canonical: a round reading survives
+   slow (Table C.1) alt: x 64.50 +- 2.75 | d RMphi 0.567 RMv 1.876 PD band 8.98 | word if it were D16: NOT DECIDED
+PASS C5_slow_alt: a round reading survives
+   fast (Table C.1) canonical: x 68.00 +- 2.55 | d RMphi 0.000 RMv 0.098 PD band 6.51 | word if it were D16: NOT DECIDED
+PASS C5_fast_canonical: a round reading survives
+   fast (Table C.1) alt: x 68.00 +- 2.55 | d RMphi 0.000 RMv 0.651 PD band 8.31 | word if it were D16: NOT DECIDED
+PASS C5_fast_alt: a round reading survives
+PASS C5_PDfit_canonical: DR4LIT6 PD-fit column 91.3 -> 5.62 sigma (L6R49 prints 5.6)
+PASS C5_PDfit_alt: DR4LIT6 PD-fit column 94.3 -> 6.29 sigma (L6R49 prints 6.3)
+PASS C5_P3_canonical: P3 local dark density (not K_z, not D16-type): 3.60 sigma above the round union (RR27/28)
+PASS C5_P3_alt: P3 local dark density (not K_z, not D16-type): 2.34 sigma above the round union (RR27/28)
+
+== C6. RHOC1's G16 pins, per footing
+PASS C6_canonical: R3 V_c miss -23.2778 km/s = 4.656x the 5 km/s; R1 q_rho 0.668248 < 0.70 by 0.031752
+PASS C6_alt: R3 V_c miss -24.3563 km/s = 4.871x the 5 km/s; R1 q_rho 0.664038 < 0.70 by 0.035962
+
+== D. commit order (first commit that adds each file)
+   PRX1 registration: c80879dc2c 2026-12-08 12:57:18 -0500  (closure_2026_12_08/PRX1_open_row_preregistration/PREREG_OPEN_ROWS.md)
+   DPS1 criteria: 3a2a0de2ec 2026-12-08 20:52:46 -0500  (closure_2026_12_08/DPS1_donlon2025_new_pulsars_g16/DPS1_CRITERIA.md)
+   DPS1 result: 839bb18b24 2026-12-08 21:00:43 -0500  (closure_2026_12_08/DPS1_donlon2025_new_pulsars_g16/RESULT.md)
+   survivor rule 12-09: 7180cb78b6 2026-12-08 21:08:42 -0500  (closure_2026_12_08/CARLS_DECISION_2026-12-09_G16_KILL_NEEDS_A_SURVIVOR.md)
+   PRX1 addendum A1: 9191ed2833 2026-12-08 21:15:35 -0500  (closure_2026_12_08/PRX1_open_row_preregistration/PRX1_ADDENDUM_A1_FRD1_AND_G16_RULE.md)
+   12-09b PRX1 adopted, G16-P: 09bcc0b94f 2026-12-08 21:18:41 -0500  (closure_2026_12_08/CARLS_DECISION_2026-12-09b_PRX1_ADOPTED.md)
+   RKZ3 result: 12813284cd 2026-12-07 18:13:14 -0500  (closure_2026_12_07/RKZ3_vertical_bracket_settled_census/RESULT.md)
+   decision 12-07n: a56187a250 2026-12-07 18:55:14 -0500  (closure_2026_12_07/OWNER_DECISION_2026-12-07n_G16_NOT_DECIDED_FOR_FORM_B.md)
+   DR4LIT6 charter (first file naming Khoperskov): e30b629e3f 2026-12-20 13:46:14 -0500  (closure_2026_12_20/DR4LIT6_scan_and_mwb1_score/FROZEN_CRITERIA.md)
+   DR4LIT7 values read: f5e4e238e1 2026-12-20 18:24:02 -0500  (deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score/VALUES.md)
+   DR4LIT6 audit result: 2a18e72627 2026-12-21 14:12:11 -0500  (closure_2026_12_20/DR4LIT6_scan_and_mwb1_score/RESULT.md)
+   round-reading decision 12-21: 65905cefaa 2026-12-21 14:14:45 -0500  (prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21_ROUND_READING.md)
+   RHOC2 frozen criteria: 394f129e73 2026-12-21 17:38:09 -0500  (closure_2026_12_21/RHOC2_all_rows_swing/FROZEN_CRITERIA.md)
+PASS D_PRX1 registr<DPS1 criteri: 'PRX1 registration' committed before 'DPS1 criteria'
+PASS D_DPS1 criteri<DPS1 result: 'DPS1 criteria' committed before 'DPS1 result'
+PASS D_DPS1 result<survivor rul: 'DPS1 result' committed before 'survivor rule 12-09'
+PASS D_survivor rul<PRX1 addendu: 'survivor rule 12-09' committed before 'PRX1 addendum A1'
+PASS D_PRX1 addendu<12-09b PRX1 : 'PRX1 addendum A1' committed before '12-09b PRX1 adopted, G16-P'
+PASS D_RKZ3 result<decision 12-: 'RKZ3 result' committed before 'decision 12-07n'
+PASS D_DR4LIT6 char<DR4LIT7 valu: 'DR4LIT6 charter (first file naming Khoperskov)' committed before 'DR4LIT7 values read'
+FAIL D_DR4LIT7 valu<round-readin: 'DR4LIT7 values read' committed before 'round-reading decision 12-21'
+FAIL D_DR4LIT6 audi<round-readin: 'DR4LIT6 audit result' committed before 'round-reading decision 12-21'
+
+   committed criteria files naming Khoperskov (2612.26826), and whether any grades G16:
+   closure_2026_12_20/DR4LIT6_scan_and_mwb1_score/FROZEN_CRITERIA.md: criteria file; G16 lines 0, of them other than the board tally 0
+   deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score/FROZEN_CRITERIA.md: criteria file; G16 lines 0, of them other than the board tally 0
+   deepseek_push/AGENTS_2026_12_21_DR4_SWING3/DR4LIT8_spherical_equivalent_p3/FROZEN_CRITERIA.md: criteria file; G16 lines 0, of them other than the board tally 0
+   deepseek_push/AGENTS_2026_12_21_DR4_SWING7/P3RC_p3_local_density_corrected/FROZEN_CRITERIA.md: criteria file; G16 lines 1, of them other than the board tally 0
+      | 2 NOT DECIDED (G15, G16)**, maximum reachable 14/17. κ = ½, the share 5.41 and L\* stay **FITTED**; footings
+PASS D_no_G16_grade_on_Khoperskov: no committed criteria file freezes a G16 statistic on Khoperskov et al. (PRX1 7(b)'s sealed look-up was never run)
+
+== summary
+checks failed: 9 -> ['MUT_PIN', 'A_pins', 'B_no_pass_row', 'C0_today', 'C1_canonical', 'C3_P_alt', 'C5_envelope_canonical', 'D_DR4LIT7 valu<round-readin', 'D_DR4LIT6 audi<round-readin']
+G16 word re-derived, both footings: NOT DECIDED (card word unchanged); PASS unreachable today on both footings.
+Information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
