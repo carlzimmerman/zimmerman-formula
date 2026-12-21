@@ -1,0 +1,95 @@
+MUTATE RUN (a0 scaled by s^2)
+U (m/s^2): canonical 1.872e-10  alt 2.262e-10  eps/kappa: canonical 0.3455  alt 0.4175  c H = 5.4185e-10
+PASS U matches SHO15 (1.8720e-10 / 2.2624e-10)
+
+== B2-B5: the weak-field sector under lengths s, masses s^3, a0 s, times fixed
+FAIL balance radius scales by s for every s, mass  | worst 8.9e+00
+FAIL mode rates unchanged by the scaling (both readings)  | worst 2.8e+05
+PASS comoving reading: slow mode never grows, any mass  | smallest omega^2/H^2 = 0.00562
+PASS static reading: slow mode grows near the balance radius, any mass  | omega^2/H^2 between -3 and -3; starts at 0.742 to 0.988 of (GM/H^2)^(1/3)
+PASS 0 < A < 2 on all profiles
+PASS B5 field part of the energy density >= 0 at every field
+   So changing kappa at fixed rho equals changing the mass at fixed kappa; asked for every mass, B2-B5 cannot see kappa.
+
+== B6, B7, B8, B16: G M a0 < c^4 (upper bounds on kappa, need a mass)
+   heaviest hole de Sitter allows, c^3/(sqrt27 G H): M = 2.16e+22 Msun; kappa < canonical 15.04  alt 12.44
+   matter inside the de Sitter horizon today: M = 2.59e+22 Msun; kappa < canonical 12.57  alt 10.4
+   baryons inside the de Sitter horizon today: M = 4.04e+21 Msun; kappa < canonical 80.4  alt 66.53
+   heaviest known clusters, 3e15 Msun: M = 3e+15 Msun; kappa < canonical 1.084e+08  alt 8.968e+07
+   order-one factors on G M a0/c^4: B6 1; B7 1 (M a0 R/2 against c^4 R/2G); B8 1/(2 ln(r_t/r))^2, with r = 1e-3 r_t: 0.00524
+PASS B7 energy identity: (4 pi/3) rho_DE c^2 (c/H)^3 = c^4 (c/H)/(2G)
+PASS kappa_max for the heaviest hole = sqrt27 sqrt(8 pi/3) = 15.04 (canonical)
+
+== B9: drift of the cold component (added law, CFG893; not in the adopted action)
+   local density 9.96 x mean matter, alpha = 1: kappa < RAR kernel: canonical 11.72  alt 9.7 ; simple: canonical 7.592  alt 6.282
+   local density 1 x mean matter, alpha = 1: kappa < RAR kernel: canonical 3.715  alt 3.074 ; simple: canonical 2.406  alt 1.991
+   local density f_b x mean matter, alpha = 1: kappa < RAR kernel: canonical 1.469  alt 1.215 ; simple: canonical 0.9512  alt 0.7871
+   local density 0.01 x mean matter, alpha = 1: kappa < RAR kernel: canonical 0.3715  alt 0.3074 ; simple: canonical 0.2406  alt 0.1991
+   kappa_max goes as 1/alpha and as sqrt(density): alpha free, density has an epoch and no lower end. No bound follows.
+
+== B10: subluminal window, kappa < sqrt(beta/(eta/gamma_L)) c^2/(L* U)
+PASS reproduces CONE1 beta > 7.4e-19 at L* = 24 pc  | 7.44e-19
+   canonical: kappa < 2.03e+07 (beta 1e-3, ratio 1.25) to 2.27e+08 (beta 0.1, ratio 1)
+   alt: kappa < 1.59e+07 (beta 1e-3, ratio 1.25) to 1.78e+08 (beta 0.1, ratio 1)
+   L* is free from above; a larger L* lowers this. L* is itself read from the Solar System at the fitted a0.
+
+== B11, B12: added premise with hbar
+   B11 lower: canonical 2.82e-61  alt 2.334e-61 | order-one factor on the action enters as its square root
+   B12 upper, Planck length: canonical 2.97e+61  alt 2.458e+61 ; 16.2 micrometres: canonical 2.964e+31  alt 2.452e+31
+
+== B13: mean field energy against the dark energy, static law on the web
+   kappa < {'canonical': [121.0, 805.0], 'alt': [100.0, 666.0]} (3 % with 600 km/s flows; 10 % with 300 km/s)
+
+== B14: baryons alone, region bound against the push (lower, uses mass and epoch)
+   M = 1e+11 Msun, z = 0: kappa > canonical 0.02258  alt 0.01868; canonical 0.04873  alt 0.04032   (vacuum push; whole Hubble rate)
+   M = 1e+11 Msun, z = 2: kappa > canonical 8.088e-06  alt 6.692e-06; canonical 0.04841  alt 0.04005   (vacuum push; whole Hubble rate)
+   M = 1e+14 Msun, z = 0: kappa > canonical 0.2258  alt 0.1868; canonical 0.4873  alt 0.4032   (vacuum push; whole Hubble rate)
+   M = 1e+14 Msun, z = 0.5: kappa > canonical 0.04065  alt 0.03363; canonical 0.2875  alt 0.2379   (vacuum push; whole Hubble rate)
+   Holds only without a cold component. The adopted theory has one, so no lower bound follows for it.
+
+== B15: static law on the linear web (SV5: floors nu(y_max)^2 at z 1 and z 0.25)
+   canonical: kappa < 0.0016 (z 1), 0.00092 (z 0.25)
+   alt: kappa < 0.0013 (z 1), 0.00076 (z 0.25)
+PASS B15 under this reading contradicts the measured kappa
+   Action's own linear theory (GRW1 T-A): a0 enters only through a factor within 1 % of 1. No bound.
+
+== B18: cluster ceiling, the law on the baryons may not exceed the measured pull at R500 (LCR1)
+   canonical: central values 1.20 to 2.45, median 1.48; lowest 2-sigma ceiling 1.41; with masses 20 % higher 2.09
+   alt: central values 0.99 to 2.02, median 1.22; lowest 2-sigma ceiling 1.17; with masses 20 % higher 1.73
+PASS both footings give the same a0 for each cluster  | worst 3.9e-10
+PASS ceiling lies above the measured range
+
+== Saturation, rounds 1 and 2
+   S1: kappa = canonical 15.04  alt 12.44
+   S1b: kappa = canonical 12.57  alt 10.4
+   S2a: kappa = canonical 12.15  alt 10.05
+   S2b, 600 km/s: kappa = canonical 4025  alt 3330
+   S2b, 300 km/s: kappa = canonical 8048  alt 6659
+PASS S2c: neither A = 0 nor A = 2 at a finite field
+
+== Saturation, round 3: heaviest body with its own halo (weak-field form, an estimate)
+   kappa:   0.0001  0.001  0.01  0.1  1  10  100  1e+03  1e+04
+   m_max:   0.1925  0.1924  0.1924  0.1923  0.1866  0.1197  0.0253  0.002853  0.000289
+PASS limit kappa -> 0 is 1/sqrt27  | 1.0000
+PASS S3a: m_max falls steadily, no extremum
+PASS S3b: m_max kappa rises steadily, no extremum  | largest G M a0/c^4 on the grid 0.999
+   S3c: kappa = canonical 2.894  alt 2.395 (repeat: a0 = c H)
+
+== Saturation, round 4: does evolution move towards equality?
+   S4a: G M a0/c^4 for 3e15 Msun at kappa = 1/2: canonical 4.614e-09  alt 5.576e-09
+PASS S4b: web pull D/a^2 falls at all times, so its ratio to the dark energy only falls  | pull at a = 20 is 0.0035 of today
+PASS S4a: linear growth still to come is below a factor 2  | 1.41
+
+== The band
+   canonical: true requirements of the adopted action: 0 < kappa < infinity
+      with an added quantum premise: 2.8e-61 to 3.0e+61 (122 powers of ten)
+      with observations, no rotation curve: 0 < kappa < 1.41 to 2.09 (clusters)
+      measured (SHO15, 95 %): 0.386 to 0.735
+   alt: true requirements of the adopted action: 0 < kappa < infinity
+      with an added quantum premise: 2.3e-61 to 2.5e+61 (122 powers of ten)
+      with observations, no rotation curve: 0 < kappa < 1.17 to 1.73 (clusters)
+      measured (SHO15, 95 %): 0.32 to 0.608
+PASS no saturated bound lands in the measured range  | 6 fixed values
+
+18 of 20 pass
+exit 1

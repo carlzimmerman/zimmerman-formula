@@ -1,0 +1,149 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:49:0: warning: automatically included section variable(s) unused in theorem `SHO32.dive_scale`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:163:92: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:163:107: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:212:61: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(scale s S).q t x‖ / (s * a)
+in the target expression
+  s • grad (S.phi t) (s⁻¹ • x) + (s * L) ^ 2 • s⁻¹ • grad (fun z => F (dive (S.q t) z)) (s⁻¹ • x) =
+    w (‖(scale s S).q t x‖ / (s ^ 2 * a)) • (scale s S).q t x
+
+case refine_2
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+w F : ℝ → ℝ
+k h a L s : ℝ
+hs : 0 < s
+S : State E
+H : Solves w F k h a L S
+hs0 : s ≠ 0
+hg : ∀ (t : ℝ), (fun y => grad ((scale s S).phi t) y) = fun y => s • grad (S.phi t) (s⁻¹ • y)
+hd : ∀ (t : ℝ) (y : E), dive ((scale s S).q t) y = dive (S.q t) (s⁻¹ • y)
+t : ℝ
+x : E
+e1 : (fun y => F (dive ((scale s S).q t) y)) = fun y => (fun z => F (dive (S.q t) z)) (s⁻¹ • y)
+e2 : grad ((scale s S).phi t) x = s • grad (S.phi t) (s⁻¹ • x)
+e3 : ‖(scale s S).q t x‖ / (s * a) = ‖S.q t (s⁻¹ • x)‖ / a
+⊢ s • grad (S.phi t) (s⁻¹ • x) + (s * L) ^ 2 • s⁻¹ • grad (fun z => F (dive (S.q t) z)) (s⁻¹ • x) =
+    w (‖(scale s S).q t x‖ / (s ^ 2 * a)) • (scale s S).q t x
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:239:23: error: Application type mismatch: The argument
+  solves_scale hs
+has type
+  Solves ?m.50 ?m.51 ?m.52 ?m.53 ?m.54 ?m.55 ?m.57 →
+    Solves ?m.50 ?m.51 ?m.52 ?m.53 (s * ?m.54) (s * ?m.55) (scale s ?m.57)
+but is expected to have type
+  Solves w F k h a L S → Solves w F k h (s ^ 2 * a) (s * L) (scale s S)
+in the application
+  { mp := fun H => ?m.44, mpr := solves_scale hs }
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:251:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (kappa' / kappa)⁻¹ * (kappa' / kappa * ?b)
+in the target expression
+  Solves w F k h (kappa * U) ((kappa' / kappa)⁻¹ * L) (scale (kappa' / kappa)⁻¹ S)
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+w F : ℝ → ℝ
+k h U : ℝ
+R : State E → Prop
+hR : Respects R
+L kappa kappa' : ℝ
+hk : 0 < kappa
+hk' : 0 < kappa'
+H : Meets w F k h U R L kappa
+S : State E
+hS : Solves w F k h (kappa' * U) L S
+hs : 0 < kappa' / kappa
+h1 : Solves w F k h (kappa * U) ((kappa' / kappa)⁻¹ * L) (scale (kappa' / kappa)⁻¹ S)
+e1 : (kappa' / kappa)⁻¹ * (kappa' * U) = kappa * U
+⊢ R S
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:263:47: error: Type mismatch
+  h.left
+has type
+  0 < k'
+but is expected to have type
+  k' ∈ Ioo 0 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:263:64: error: Application type mismatch: The argument
+  hk'
+has type
+  k' ∈ Ioo 0 1
+but is expected to have type
+  0 < k'
+in the application
+  And.intro hk'
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:264:32: error: Application type mismatch: The argument
+  hk'
+has type
+  k' ∈ Ioo 0 1
+but is expected to have type
+  0 < k'
+in the application
+  no_bound hR hk0 hk'
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:270:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dive ((scale s S).q t) x
+in the target expression
+  ‖(scale s S).v t x‖ < 1
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+s : ℝ
+hs : 0 < s
+S : State E
+H : ∀ (t : ℝ) (x : E), ‖S.v t x‖ < 1
+t : ℝ
+x : E
+this : dive ((scale s S).q t) x = dive (S.q t) (s⁻¹ • x)
+⊢ ‖(scale s S).v t x‖ < 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:274:103: error: unsolved goals
+case refine_1
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+w F : ℝ → ℝ
+k : ℝ
+hk : k ≠ 0
+h a L t : ℝ
+x : E
+⊢ h = 0 ∨ 2 - 1 = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:279:46: error: unsolved goals
+G U c kappa : ℝ
+hG : 0 < G
+hU : 0 < U
+hc : 0 < c
+hk : 0 < kappa
+⊢ c ^ 4 = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:286:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.96 < ?m.97 / ?m.98
+in the target expression
+  (∀ (M : ℝ), 0 < M → M ≤ M0 → G * M * (kappa * U) < c ^ 4) ↔ kappa > c ^ 4 / (G * M0 * U)
+
+G U c M0 kappa : ℝ
+hG : 0 < G
+hU : 0 < U
+hM0 : 0 < M0
+hk : 0 < kappa
+⊢ (∀ (M : ℝ), 0 < M → M ≤ M0 → G * M * (kappa * U) < c ^ 4) ↔ kappa > c ^ 4 / (G * M0 * U)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO32_two_sided_bounds/SHO32_MUTATE.lean:295:119: error: unsolved goals
+G H c : ℝ
+hG : 0 < G
+hH : 0 < H
+hc : 0 < c
+hp : 0 < Real.pi
+e : G * (3 * H ^ 2 / (8 * Real.pi * G)) = H ^ 2 * (8 * Real.pi / 3)⁻¹
+this : 0 < √(8 * Real.pi / 3)
+⊢ √27 = √26
+exit 1
