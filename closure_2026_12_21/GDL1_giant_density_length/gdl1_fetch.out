@@ -1,0 +1,2 @@
+SELECT FLOOR(phot_rp_mean_mag*4) AS rpq, FLOOR(l/20) AS lq, FLOOR(b/2.5) AS bq, COUNT(*) AS n_all, COUNT(radial_velocity) AS n_rv FROM gaiadr4.gaia_source WHERE b BETWEEN -15 AND 15 AND l BETWEEN 100 AND 260 AND phot_rp_mean_mag BETWEEN 9 AND 15.5 AND (phot_bp_mean_mag - phot_rp_mean_mag) >= 1.0 AND logg BETWEEN 0 AND 2.2 GROUP BY rpq, lq, bq
+2497 rows, 791215 giants, 756314 with RV, 54 s; sha256 6efe16241ff1c32bb13832aa7385bc1a5b1aaf64dccc740c0474b6973d1d9c21
