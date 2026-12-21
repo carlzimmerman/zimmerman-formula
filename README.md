@@ -24,7 +24,7 @@ sides; all are listed below with the numbers. The blocks further down are kept a
 | G13a | PASSES, FRAGILE | outer cluster shear on KiDS-Legacy, re-registered on 2026-12-16 and signed after the numbers were known (disclosed); a 1.1× rescaling of the X-ray effective area crosses the line by 0.001 |
 | G0b | FAILS, POSTULATED | the amount of cold dark energy a halo holds: the action's own flow does not deliver it and its symmetry fixes no amplitude |
 | G2 | FAILS, waits Gaia DR5 | wide binaries against the bare law's boost band (1.1614 to 1.1814 / 1.1917 to 1.2267): Gaia DR4 cannot separate the band from Newton at 3σ |
-| G10c | FAILS, NO-DATA | gas-rich ultra-diffuse galaxies: the row needs twelve resolved HI cubes and a measured distance for AGC 114905; ten strict (eleven permissive) exist, and the source programme's twelfth target has no recoverable image |
+| G10c | FAILS, NO-DATA | gas-rich ultra-diffuse galaxies: the row's datum is twelve resolved HI cubes (FRIDA II's eight graded objects may count toward the twelve, though they are not among the 105) and a measured distance for AGC 114905; ten strict (eleven permissive) exist, and the source programme's twelfth target has no recoverable image. That datum would only make the row readable, and on today's numbers it would read FAILS: the offset binds, not the count (corrected 21 December 2026, RHOC2, origin ca22c5adbe) |
 | G11a | FAILS, NO-GO | galaxy-galaxy lensing at 0.5 to 1.1 Mpc: closed by its frozen supply rule (0.780 available against 0.837 / 0.787 needed) |
 | G15 | NOT DECIDED | the registered Gaia DR4 wide-binary label: UNDECIDED on both footings; no error bar gives a pass at the measured value; waits Gaia DR5 |
 | G16 | NOT DECIDED | pulsar line-of-sight accelerations: every model graded is excluded, Newton included; waits a blind, independent sample |
@@ -147,8 +147,13 @@ that print the superseded readings (the final closure file, the PRX1 addenda, th
 - **Like for like.** ΛCDM was graded on the same rows from the record's own numbers on 5 December, when the card had sixteen rows
   ([`LCG1`](closure_2026_12_05/LCG1_lcdm_on_the_same_gates)): 7 passes, 5 fails, 1 not decided and 3 rows the record does not
   hold. It has not been re-run since G16 was added and G13a re-registered.
-- **What decides next.** Gaia DR5 for G2 and G15. A blind, independent pulsar sample for G16. A twelfth resolved HI cube and a
-  measured distance for AGC 114905 for G10c. For G11a a second deciding cell for spectroscopically isolated profiles was registered
+- **What decides next.** Gaia DR5 for G2 and G15. A blind, independent pulsar sample for G16. For G10c, a twelfth resolved HI
+  cube (or FRIDA II's eight graded objects) and a measured distance for AGC 114905 would only make the row readable; on today's
+  numbers it would still read FAILS (corrected 21 December 2026; [`RHOC2`](closure_2026_12_21/RHOC2_all_rows_swing/G10c/RESULT.md),
+  origin ca22c5adbe). The offset binds, not the count: a pass needs resolved HI for at least 13 / 16 more of the 105 reading far
+  above the line (or 21 / 25 landing on the law) and a measured inclination for AGC 114905 of at most 19.4° / 18.5° or a distance
+  of at most 32.7 / 29.9 Mpc, against 25° to 37.7° and a flow distance of 78.7 Mpc on record.
+  For G11a a second deciding cell for spectroscopically isolated profiles was registered
   on 2026-12-16; the profile of Li et al. cannot be its first grade because it was read before the registration. G0b moves only on
   a measured amplitude. None of these can be reached by a calculation.
 - κ = ½, the share 5.41 and L* are FITTED; the two footings (a₀ = 9.3603 × 10⁻¹¹ and 1.1312 × 10⁻¹⁰ m s⁻²) are never pooled; the
