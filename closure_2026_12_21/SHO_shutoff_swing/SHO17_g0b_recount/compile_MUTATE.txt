@@ -1,0 +1,130 @@
+SHO17_MUTATE.lean:24:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.38 ≤ ?m.39 / C
+in the target expression
+  C ≤ s * (5.41 / F) ↔ F ≤ 5.41 * C / s
+
+F s C : ℝ
+hF : 0 < F
+hC : 0 < C
+⊢ C ≤ s * (5.41 / F) ↔ F ≤ 5.41 * C / s
+SHO17_MUTATE.lean:29:96: error: unsolved goals
+case left.right
+⊢ False
+SHO17_MUTATE.lean:33:96: error: unsolved goals
+case left.right
+⊢ False
+SHO17_MUTATE.lean:39:88: error: unsolved goals
+case refine_1.left
+⊢ False
+SHO17_MUTATE.lean:45:22: error: linarith failed to find a contradiction
+C : ℝ
+hC : 5.41 > C
+Q : ℝ
+left✝ : C ≤ Q
+h : 1 ≤ 5.41 / C
+a✝ : C ≤ 0
+⊢ False
+failed
+SHO17_MUTATE.lean:46:2: error: linarith failed to find a contradiction
+C : ℝ
+hC : 5.41 > C
+Q : ℝ
+left✝ : C ≤ Q
+h : 1 * C ≤ 5.41
+⊢ False
+failed
+SHO17_MUTATE.lean:59:2: error: linarith failed to find a contradiction
+a0 gN y : ℝ
+hy : 0 < y
+hya : y < a0
+h : 0 < a0 - y
+e : clockPull a0 gN y = gN - y ^ 2 / (a0 - y)
+this : 0 < y ^ 2 / (a0 - y)
+a✝ : gN - y ^ 2 / (a0 - y) ≤ gN
+⊢ False
+failed
+SHO17_MUTATE.lean:71:6: error: linarith failed to find a contradiction
+case mp.inl.h1
+a0 gN y : ℝ
+hg : 0 < gN
+hy : 0 < y
+hya : y < a0
+h : a0 - y ≠ 0
+h2 : a0 + (gN + y) ≠ 0
+e : clockPull a0 gN y = (gN * (a0 - y) - y ^ 2) / (a0 - y)
+h1 : gN * (a0 - y) - y ^ 2 = 0
+a✝ : (gN + y) ^ 2 < 2 * gN * (a0 + (gN + y))
+⊢ False
+failed
+SHO17_MUTATE.lean:73:20: error: linarith failed to find a contradiction
+case mpr.h1
+a0 gN y : ℝ
+hg : 0 < gN
+hy : 0 < y
+hya : y < a0
+h : a0 - y ≠ 0
+h2 : a0 + (gN + y) ≠ 0
+e : clockPull a0 gN y = (gN * (a0 - y) - y ^ 2) / (a0 - y)
+h1 : (gN + y) ^ 2 = 2 * gN * (a0 + (gN + y))
+a✝ : gN * (a0 - y) - y ^ 2 < 0
+⊢ False
+failed
+SHO17_MUTATE.lean:77:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.38 / ?m.39 < ?m.37
+in the target expression
+  g < g ^ 2 / (a0 + g)
+
+a0 gN g : ℝ
+ha : 0 < a0
+hg : 0 < g
+hlaw : g ^ 2 / (a0 + g) = gN
+⊢ g < g ^ 2 / (a0 + g)
+SHO17_MUTATE.lean:86:86: error: unsolved goals
+V s : ℝ
+b r v : ℝ → ℝ
+t : ℝ
+hs : s ≠ 0
+hr : r t ≠ 0
+h1 : HasDerivAt r (v t) t
+h2 : HasDerivAt v (-(V ^ 2 / r t) + b t * r t) t
+⊢ -V ^ 2 + r t ^ 2 * b t = -(s * V ^ 3) + r t ^ 2 * b t
+SHO17_MUTATE.lean:99:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (s * V) ^ 2 * (s * R) / G
+in the target expression
+  s ^ 3 * (4 * Real.pi / 3 * rho * x ^ 3) / ((s * V) ^ 2 * (s ^ 2 * R) / G) =
+    4 * Real.pi / 3 * rho * x ^ 3 / (V ^ 2 * R / G)
+
+G rho x V R s : ℝ
+hs : s ≠ 0
+e1 : 4 * Real.pi / 3 * rho * (s * x) ^ 3 = s ^ 3 * (4 * Real.pi / 3 * rho * x ^ 3)
+e2 : (s * V) ^ 2 * (s * R) / G = s ^ 3 * (V ^ 2 * R / G)
+⊢ s ^ 3 * (4 * Real.pi / 3 * rho * x ^ 3) / ((s * V) ^ 2 * (s ^ 2 * R) / G) =
+    4 * Real.pi / 3 * rho * x ^ 3 / (V ^ 2 * R / G)
+SHO17_MUTATE.lean:107:2: error: unsolved goals
+case refine_1
+G rho x V R : ℝ
+hD : 0 < Dratio G rho x V R
+L : ℝ
+hL : 0 < L
+e : ∀ (l : ℝ), Dratio G (l * rho) x V R = l * Dratio G rho x V R
+⊢ 1 = -1
+SHO17_MUTATE.lean:110:32: error: Application type mismatch: The argument
+  h
+has type
+  l * Dratio G rho x V R = -L
+but is expected to have type
+  l * Dratio G rho x V R = L
+in the application
+  (eq_div_iff (LT.lt.ne' hD)).mpr h
+'SHO17M.need_met_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.record_count_canonical' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.record_count_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.corrected_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.a5_wording_blocks' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.clock_pull_lt_newton' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.clock_pull_zero_iff_law' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.matter_pull_gt_newton' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.shell_scales' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.D_same_for_every_mass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO17M.level_is_a_choice' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
