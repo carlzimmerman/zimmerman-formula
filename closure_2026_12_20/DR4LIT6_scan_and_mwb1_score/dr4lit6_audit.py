@@ -147,7 +147,8 @@ def readoff(best, fixed_base):
 
 
 def dists(r):
-    return {k: abs(r[k] - KH[k][0]) / KH[k][1] for k in KH}
+    key = {"rho": "rho_halo", "sig_disc": "sig_disc", "sig11": "sig11", "vc": "vc"}
+    return {k: abs(r[key[k]] - KH[k][0]) / KH[k][1] for k in KH}
 
 
 OUT = {"mutate": MUT}
