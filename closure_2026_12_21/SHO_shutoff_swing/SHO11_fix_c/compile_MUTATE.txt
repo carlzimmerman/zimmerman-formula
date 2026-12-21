@@ -1,0 +1,246 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:563:86: error: unsolved goals
+A c y : ℝ
+hA : 0 < A
+hc : 0 < c
+hy : 0 < y
+hz : 0 < y / A ^ 2
+hs : HasDerivAt (fun t => t / A ^ 2) (1 / A ^ 2) y
+hE1 : HasDerivAt (fun t => (1 + (t / A ^ 2) ^ (3 / 2)) ^ (2 / 3)) (ps (y / A ^ 2) * (1 / A ^ 2)) y
+hpos : 0 < 1 + (c * y / A) ^ 2
+hi : HasDerivAt (fun t => 1 + (c * t / A) ^ 2) (2 * (c * y / A) * (c / A)) y
+hE2 : HasDerivAt (fun t => √(1 + (c * t / A) ^ 2)) (c / A ^ 2 * pvL A c y) y
+hd1 : HasDerivAt (psL A) (A * (deriv ps (y / A ^ 2) * (1 / A ^ 2))) y
+hd2 : DifferentiableAt ℝ (pvL A c) y
+hp : HasDerivAt (psL A - pvL A c) (deriv (psL A) y - deriv (pvL A c) y) y
+hx : deriv (fun t => t + (psL A t - pvL A c t)) y = 1 + (deriv (psL A) y - deriv (pvL A c) y)
+h :
+  HasDerivAt (LamL A c)
+    (2 * (A ^ 3 * (ps (y / A ^ 2) * (1 / A ^ 2)) - A ^ 2 / c * (c / A ^ 2 * pvL A c y)) +
+      ↑2 * (psL A - pvL A c) y ^ (2 - 1) * (deriv (psL A) y - deriv (pvL A c) y))
+    y
+e : A ^ 3 * (ps (y / A ^ 2) * (1 / A ^ 2)) = psL A y
+e2 : A ^ 2 / c * (c / A ^ 2 * pvL A c y) = pvL A c y
+⊢ psL A y * 2 + psL A y * deriv (psL A) y * 2 - psL A y * deriv (pvL A c) y * 2 - pvL A c y * 2 -
+        pvL A c y * deriv (psL A) y * 2 +
+      pvL A c y * deriv (pvL A c) y * 2 =
+    psL A y * 3 + psL A y * deriv (psL A) y * 3 - psL A y * deriv (pvL A c) y * 3 - pvL A c y * 3 -
+        pvL A c y * deriv (psL A) y * 3 +
+      pvL A c y * deriv (pvL A c) y * 3
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:608:8: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto
+    (fun x =>
+      A ^ 3 * (Lam (c * A) ∘ fun y => y / A ^ 2) x +
+        (A ^ 2 - A ^ 3) * ((fun x => (ps x - pv (c * A) x) ^ 2) ∘ fun y => y / A ^ 2) x)
+    atTop (𝓝 (2 * (A ^ 2 / c - A ^ 3)))
+but is expected to have type
+  Tendsto (fun y => A ^ 3 * Lam (c * A) (y / A ^ 2) + (A ^ 2 - A ^ 3) * (ps (y / A ^ 2) - pv (c * A) (y / A ^ 2)) ^ 2)
+    atTop (𝓝 (2 * (A ^ 2 / c - A ^ 2)))
+in the application
+  Tendsto.congr (fun y => Eq.symm (LamL_eq hA hc y)) h
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:621:2: error: Type mismatch
+  Tendsto.congr' ?m.403 hz
+has type
+  Tendsto ?m.400 (𝓝[>] 0) (𝓝 1)
+but is expected to have type
+  Tendsto (fun y => psL A y / √y) (𝓝[>] 0) (𝓝 2)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:639:2: error: linarith failed to find a contradiction
+case h1
+A c kappa : ℝ
+hA : 0 < A
+hc : 0 < c
+hk : 0 < kappa
+hP : P1P2 kappa (LamL A c)
+h : 8 * Real.pi * c = kappa ^ 2 * 2 * A ^ 2 * (1 - A * c)
+a✝ : kappa ^ 2 * (A ^ 2 * (1 - c * A)) < 2 * Real.pi * c
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:644:83: error: mod_cast has type
+  (0 : ℚ) < k
+but is expected to have type
+  (0 : ℝ) < √(↑k * Real.pi)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:648:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(↑k * Real.pi) ^ 2 * (↑A ^ 2 * (1 - ↑c * ↑A))
+in the target expression
+  ↑k ^ 2 * (↑A ^ 2 * (1 - ↑c * ↑A)) / (4 * ↑c) = Real.pi
+
+A c k : ℚ
+hA : 0 < A
+hc : 0 < c
+hk : 0 < k
+hP : P1P2 (√(↑k * Real.pi)) (LamL ↑A ↑c)
+h : √(↑k * Real.pi) ^ 2 * (↑A ^ 2 * (1 - ↑c * ↑A)) = 4 * Real.pi * ↑c
+hc' : ↑c ≠ 0
+⊢ ↑k ^ 2 * (↑A ^ 2 * (1 - ↑c * ↑A)) / (4 * ↑c) = Real.pi
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:660:2: error: linarith failed to find a contradiction
+case h1
+c : ℚ
+kappa : ℝ
+h : (1 / 2) ^ 2 * (1 - ↑c) = 4 * ↑c
+hk : kappa = 1 / 2
+h1 : 1 - ↑c ≠ 0
+h2 : ↑c ≠ 0
+a✝ : 1 - ↑c < Real.pi * (16 * ↑c)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:668:56: error: linarith failed to find a contradiction
+case h1
+r : ℚ
+kappa : ℝ
+hk : kappa = 1 / 2
+hpi : 0 < Real.pi
+h : 1 - ↑r = 2 ^ 2 * ↑r * 4
+a✝ : (1 - 4 * ↑r) * (4 * Real.pi) < ↑r
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:682:18: error: Application type mismatch: The argument
+  hq
+has type
+  q = 16
+but is expected to have type
+  q = 15
+in the application
+  ⟨?m.124, hq⟩
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:693:2: error: unsolved goals
+case mpr
+⊢ Real.pi * (15 / 4) = Real.pi * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:708:2: error: Type mismatch
+  IsAlgebraic.mul
+    (IsAlgebraic.mul (IsAlgebraic.pow hka 2)
+      (IsAlgebraic.mul (IsAlgebraic.pow hAa 2) (IsAlgebraic.sub isAlgebraic_one (IsAlgebraic.mul hca hAa))))
+    (IsAlgebraic.inv (IsAlgebraic.mul h4 hca))
+has type
+  IsAlgebraic ℚ ((k ^ 2 / Real.pi) ^ 2 * (A ^ 2 * (1 - c * A)) * (4 * c)⁻¹)
+but is expected to have type
+  IsAlgebraic ℚ (k ^ 2 * (A ^ 2 * (1 - c * A)) * (4 * c)⁻¹)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:716:2: error: linarith failed to find a contradiction
+A c kappa : ℝ
+hA : 0 < A
+hc : 0 < c
+hk : 0 < kappa
+hP : P1P2 kappa (LamL A c)
+h : kappa ^ 2 * (A ^ 2 * (1 - c * A)) = 4 * Real.pi * c
+hb : (c * A) ^ 2 * (1 - c * A) ≤ 4 / 27
+e : kappa ^ 2 * ((c * A) ^ 2 * (1 - c * A)) = 4 * Real.pi * c ^ 3
+a✝ : kappa ^ 2 < 28 * Real.pi * c ^ 3
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:722:39: error: Type mismatch
+  pow_le_pow_left₀ ?m.79 hc 3
+has type
+  0.17 ^ 3 ≤ c ^ 3
+but is expected to have type
+  0.182 ^ 3 ≤ c ^ 3
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:736:51: error: linarith failed to find a contradiction
+case right
+c kappa : ℝ
+hc : 0 < c
+hk : 0 < kappa
+h : 26 * Real.pi * c ^ 3 ≤ kappa ^ 2
+hpi : 0 < Real.pi
+hcont : ContinuousOn (fun t => t ^ 2 * (1 - t)) (Icc 0 (2 / 3))
+a✝ : (2 / 3) ^ 2 * (1 - 2 / 3) * kappa ^ 2 < 4 * Real.pi * c ^ 3
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:762:2: error: linarith failed to find a contradiction
+case h1
+p_s p_v : ℝ → ℝ
+a b : ℝ
+hs : Tendsto p_s atTop (𝓝 a)
+hv : Tendsto p_v atTop (𝓝 b)
+hI : IntegrableOn (fun x => p_s x - p_v x) (Ioi 0) volume
+hAt : IntegrableAtFilter (fun x => p_s x - p_v x) atTop volume
+h0 : a - b = 0
+a✝ : a < 2 * b
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:778:2: error: Type mismatch
+  Tendsto.congr' ?m.270 h
+has type
+  Tendsto ?m.267 (𝓝[>] 0) (𝓝 0)
+but is expected to have type
+  Tendsto (fun y => p_s y / √y) (𝓝[>] 0) (𝓝 1)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:800:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.474 = ?m.472 / √(1 + (qv ^ 2 - qs ^ 2) * y ^ 2)
+in the target expression
+  qs * f - qv * v = (qs ^ 2 - qv ^ 2) * y / √(1 + (qs ^ 2 - qv ^ 2) * y ^ 2)
+
+qs qv y f v R : ℝ
+hR : 0 < R
+hR2 : R ^ 2 = 1 + f ^ 2 - v ^ 2
+hf : f = qs * y * R
+hv : v = qv * y * R
+h : R ^ 2 * (1 + (qv ^ 2 - qs ^ 2) * y ^ 2) = 1
+hpos : 0 < 1 + (qv ^ 2 - qs ^ 2) * y ^ 2
+hs : R * √(1 + (qv ^ 2 - qs ^ 2) * y ^ 2) = 1
+⊢ qs * f - qv * v = (qs ^ 2 - qv ^ 2) * y / √(1 + (qs ^ 2 - qv ^ 2) * y ^ 2)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:805:83: error: unsolved goals
+cs cv b : ℝ
+hs : 0 < cs
+hv : 0 < cv
+hb : 0 < b
+h : √cs * b = √cv * b
+y : ℝ
+h1 : √cs = √cv
+h2 : cs = cv
+⊢ 0 = 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:813:24: error: linarith failed to find a contradiction
+alpha c kappa : ℝ
+hk : 0 < kappa
+hnf : 1 - alpha ^ 2 - c = 0
+hP : P1P2 kappa (LamL 1 c)
+a✝ : c ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:815:28: error: linarith failed to find a contradiction
+alpha c kappa : ℝ
+hk : 0 < kappa
+hnf : 1 - alpha ^ 2 - c = 0
+hP : P1P2 kappa (LamL 1 c)
+hc : 0 < c
+h : kappa ^ 2 * (1 ^ 2 * (1 - c * 1)) = 4 * Real.pi * c
+a✝ : 0 < 1 - c
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:820:93: error: unsolved goals
+case left
+s : ℝ
+⊢ 4 / 3 + s ^ 2 * (-8 / 3) + s ^ 4 * (4 / 3) = 3 / 2 - s ^ 2 * 2 + s ^ 4 * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:830:2: error: linarith failed to find a contradiction
+case h1
+s : ℝ
+hs : s ^ 2 ≤ 1
+h : (1 + 2 * s ^ 2) ^ 2 / 3 = 4 * s ^ 2
+h3 : √3 ^ 2 = 3
+h0 : 0 < √3
+h1 : (2 * (1 - s ^ 2)) ^ 2 = √3 ^ 2
+h2 : 2 * (1 - s ^ 2) = √3
+a✝ : 4 * s ^ 2 < 4 - √3
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO11_fix_c/SHO11_MUTATE.lean:835:2: error: Type mismatch
+  strong_vector_misses hA ?m.107 hk hP
+has type
+  0.71 < kappa
+but is expected to have type
+  4 < kappa
+exit 1

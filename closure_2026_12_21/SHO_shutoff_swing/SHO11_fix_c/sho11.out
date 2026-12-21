@@ -1,0 +1,102 @@
+SHO11 main
+
+== 0. The formula, with the level A (in a0) kept visible ==
+PASS Delta(c=0.02, A=1) numeric 98.000000 = 2(A^2/c - A^3) = 98.000000
+PASS Delta(c=0.1, A=1) numeric 18.000000 = 2(A^2/c - A^3) = 18.000000
+PASS Delta(c=0.05, A=2) numeric 144.000000 = 2(A^2/c - A^3) = 144.000000
+PASS Delta(c=4.0, A=0.167) numeric 0.004630 = 2(A^2/c - A^3) = 0.004630
+PASS Delta(c=0.3, A=0.5) numeric 1.416667 = 2(A^2/c - A^3) = 1.416667
+PASS kappa = 1/2 at c = 1/(1+16 pi), A = 1
+PASS low-field law sqrt(y) holds for any level A
+
+== 1. Round 1 ==
+  TRIAL  1 C1 no force, c = 1 + alpha^2 (alpha^2 = 0 shown) c = 1            kappa = None
+PASS C1: c >= 1 for every alpha^2 >= 0, so Delta <= 0 at A = 1
+PASS C2: determinant gives R^2 = 1 + phi'^2 - V'^2
+PASS C2: phi' = q_s y R, V' = q_v y R solve it with R^2 = 1/(1 + (q_v^2-q_s^2) y^2)
+PASS C2: net pull is linear at low field, p/sqrt(y) -> 0
+     q_s < q_v: pure repulsion, level -sqrt(q_v^2-q_s^2). q_s > q_v: diverges at y = 1/sqrt(q_s^2-q_v^2). Equal: p = 0.
+  TRIAL  2 C2 one brane                                 c = q_v^2 free   kappa = undefined (Delta = 0 or infinite)
+PASS C3: longitudinal (scalar) part of the static exchange is 0; only the like-charge push remains
+  TRIAL  3 C3 massive vector, chi as scalar             c = free         kappa = undefined (no attraction)
+PASS C4: the minimum v^2 = mu^2/lam does not enter c; d c/d v = 0 and e stays free
+  TRIAL  4 C4 broken gauged symmetry                    c = e^2/4piGM^2 free kappa = free
+  TRIAL  5 C5 same turn-over strength, c = 1            c = 1            kappa = None
+  TRIAL  6 C6 unit charge per Planck mass, c = 1/(4 pi) c = 0.0795775    kappa = 1.042
+PASS C7: vector part (cross terms T_05) is 4 s^2
+PASS C7: n = 1 scalar part = (1 + 2 s^2)^2/3, a perfect square as one scalar requires
+PASS C7: n = 1 total = (4/3)(1 - s^2)^2, zero at s = 1
+PASS C7: neutral body, scalar pull n/(n+2)
+  TRIAL  7 C7a circle, s = 0                            c = 0            kappa = undefined (no vector)
+  TRIAL  8 C7b circle, s = 1                            c = 4            kappa = None
+  TRIAL  9 C8 supergravity N = 1, c = 4/N               c = 4            kappa = None
+  TRIAL 10 C8 supergravity N = 2, c = 4/N               c = 2            kappa = None
+  TRIAL 11 C8 supergravity N = 3, c = 4/N               c = 1.33333      kappa = None
+  TRIAL 12 C8 supergravity N = 4, c = 4/N               c = 1            kappa = None
+PASS C9: levels are sqrt(c_s) b and sqrt(c_v) b
+  TRIAL 13 C9 common critical field, equal level => c_s = c_v c = free         kappa = undefined (p = 0)
+
+== 2. Round 2 ==
+PASS M1: one circle, scalar = vector gives s^2 = 1 - sqrt(3)/2, c = 4 - 2 sqrt 3
+  TRIAL 14 M1 common tilt, 1 circle(s)                  c = 0.535898     kappa = 3.809
+  TRIAL 15 M1 common tilt, 2 circle(s)                  c = 0.734014     kappa = 5.889
+  TRIAL 16 M1 common tilt, 3 circle(s)                  c = 0.837722     kappa = 8.054
+  TRIAL 17 M1 common tilt, 4 circle(s)                  c = 0.901613     kappa = 10.73
+  TRIAL 18 M1 common tilt, 5 circle(s)                  c = 0.94495      kappa = 14.69
+  TRIAL 19 M1 common tilt, 6 circle(s)                  c = 0.976284     kappa = 22.74
+  TRIAL 20 M1 common tilt, 7 circle(s)                  c = 1            kappa = None
+  TRIAL 21 M2 quark-mass charge, N = 1                  c = 0.000367216  kappa = 0.06794
+  TRIAL 22 M2 quark-mass charge, N = 2                  c = 0.000183608  kappa = 0.04804
+  TRIAL 23 M2 quark-mass charge, N = 3                  c = 0.000122405  kappa = 0.03922
+  TRIAL 24 M2 quark-mass charge, N = 4                  c = 9.18041e-05  kappa = 0.03397
+     M2: charge per mass proton 0.00958, neutron 0.01224; Ti-Pt fall difference 1.7e-13 (error of the test about 2.7e-15)
+PASS M2: excluded by equal fall by more than a factor 10
+PASS M3: G_N/G - 1 = c14/(2 - c14) > 0 for 0 < c14 < 2: extra attraction, the wrong sign for a push
+  TRIAL 25 M3 unit time-like vector                     c = -c14/2-type < 0 kappa = undefined (attracts)
+  TRIAL 26 M4 half unit charge, c = 1/(16 pi)           c = 0.0198944    kappa = 0.505   <-- in window
+  TRIAL 27 M4b rescaled field, c = 1/(8 pi)             c = 0.0397887    kappa = 0.7216
+     M5: Delta up to y = 1e4, 1e6, 1e8 at c = 0.02: 90.153 85.796 81.193; step expected -ln(100) = -4.605
+PASS M5: the running Delta falls without limit (as -ln y)
+  TRIAL 28 M5 one function, scalar argument sqrt(y)     c = free         kappa = undefined (Delta = -infinity)
+
+== 3. Round 3: the level A is a second free number ==
+PASS M7: d Delta/dA = 0 at A = 2/(3c)
+PASS M7: it is a maximum of the vacuum energy, not a minimum
+PASS M6: floor kappa^2 = 8 pi/Delta_max = 27 pi c^3
+     so kappa = 1/2 needs c <= 0.1434; the window needs c <= 0.1811; below that every kappa above the floor is reached by some A
+     kappa = 1/2 with level A = 0.3 a0: c = 0.00179  (check kappa = 0.5000)
+     kappa = 1/2 with level A = 0.7 a0: c = 0.00968  (check kappa = 0.5000)
+     kappa = 1/2 with level A = 1.0 a0: c = 0.01951  (check kappa = 0.5000)
+     kappa = 1/2 with level A = 1.5 a0: c = 0.04195  (check kappa = 0.5000)
+     kappa = 1/2 with level A = 3.0 a0: c = 0.11648  (check kappa = 0.5000)
+  TRIAL 29 M6 level A free                              c = any c <= 0.143 kappa = free
+PASS M6: C1, C5, C7b, C8 and M1 lie above the bound for the window, whatever the level
+  TRIAL 30 M7 stationary vacuum energy, c = 1           c = 1            kappa = 9.21
+  TRIAL 31 M7 stationary vacuum energy, C6              c = 0.0795775    kappa = 0.2067
+  TRIAL 32 M7 stationary vacuum energy, C7b             c = 4            kappa = 73.68
+  TRIAL 33 M7 stationary vacuum energy, C8 N=2          c = 2            kappa = 26.05
+  TRIAL 34 M7 stationary vacuum energy, C8 N=3          c = 1.33333      kappa = 14.18
+  TRIAL 35 M7 stationary vacuum energy, M1 n=1          c = 0.535898     kappa = 3.613
+  TRIAL 36 M7 stationary vacuum energy, M2 N=1          c = 0.000367216  kappa = 6.481e-05
+  TRIAL 37 M7 stationary vacuum energy, M2 N=2          c = 0.000183608  kappa = 2.291e-05
+  TRIAL 38 M7 stationary vacuum energy, M2 N=3          c = 0.000122405  kappa = 1.247e-05
+  TRIAL 39 M7 stationary vacuum energy, M2 N=4          c = 9.18041e-05  kappa = 8.101e-06
+  TRIAL 40 M7 stationary vacuum energy, M4              c = 0.0198944    kappa = 0.02584
+     total pull rises with gN at the M7 point? c = 0.0796: True, c = 0.536: True, c = 1: True, c = 1.33: True, c = 2: True, c = 4: False
+
+== 4. Can kappa be exactly 1/2? ==
+     c, A rational: kappa^2 = 4 pi c/(A^2 (1 - cA)) is pi times a rational, so kappa is never rational (Lean).
+     c = r/(4 pi), r rational, A = 1: kappa = 1/2 needs pi = r/(4(1-4r)), rational: impossible (Lean).
+     c = 1/(r + q pi), r, q rational, A = 1: kappa = 1/2 only for r = 1, q = 16 (Lean).
+PASS r + q pi - 1 = 16 pi at (1, 16)
+
+== 5. Trials ==
+     prior 128, this lane 40, total 168; hits 1: [('M4 half unit charge, c = 1/(16 pi)', 0.505)]
+     chance of at least one hit in 168 random closed forms: 1 - (6/7)^168 = 1 - 5.7e-12; in this lane's 40 alone: 0.9979
+PASS trial count: 13 + 14 + 12 + M4b = 40
+PASS the only hit is M4
+     M4: kappa = 0.50505, not 1/2. Same charge rule with -F^2/4 and unit charge gives 1.042, with a rescaled field c = 1/(8 pi) gives 0.722 (M4b): the number follows the convention
+     M4: charge of a proton = 3.8e-20 units: fractional, so charge is not quantised for ordinary bodies
+     M4: gravity between about a0 and a0/c = 50 a0 is weaker by 1 - c, that is 1.99 per cent
+
+29 of 29 checks pass
