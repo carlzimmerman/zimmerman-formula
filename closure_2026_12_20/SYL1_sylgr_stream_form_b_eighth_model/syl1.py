@@ -507,6 +507,11 @@ def main():
         frag = (k != "H0" and L["kind"] == "formB" and any(q2w(r) != q2 for r in ("Hq07", "Hq14", "Hm06", "Hm16")))
         L["word"] = dict(q1=q1, q2=q2, fragile=bool(frag), bend=g["bend"], sigma_b=sb, d=d, sigma_d=sd, C=g["C"], D=D, sigma_D=sD)
         P(f"  {k:16s} bend {g['bend']:+.3f} +- {sb:.3f} | d {d:+.3f} +- {sd:.3f} | C {g['C']:8.2f} D {D:+8.2f} +- {sD:.2f} | {q1} / {q2}{' FRAGILE' if frag else ''}")
+        if L["kind"] == "formB":                   # print-only: the pairwise numbers behind the FRAGILE flag
+            L["word"]["pairs"] = {}
+            for r in ("H0", "Hq07", "Hq14", "Hm06", "Hm16"):
+                DD = g["C"] - LINES[r]["g"]["C"]; ss = float(np.nanstd(BC[k] - BC[r], ddof=1)); L["word"]["pairs"][r] = dict(D=DD, sigma_D=ss, word=q2w(r))
+            P("  " + " " * 16 + " cost against each halo line: " + "; ".join(f"{r} {v['D']:+.2f} +- {v['sigma_D']:.2f} ({v['word']})" for r, v in L["word"]["pairs"].items()))
     for ft in ("canonical", "alt"):
         ws = {nm: LINES[f"{nm}|{ft}"]["word"] for nm in ("FB-A", "FB-v", "FB-phi", "FB-PD") if f"{nm}|{ft}" in LINES}
         s1 = {w["q1"] for w in ws.values()}; s2 = {w["q2"] for w in ws.values()}
@@ -533,6 +538,10 @@ def main():
     wN = LINES["N0"]["word"]
     P(f"\n--- Q4 (information): N0 (same baryons, Newton, no halo): bend {wN['bend']:+.3f} +- {wN['sigma_b']:.3f}; D vs H0 {wN['D']:+.2f} +- {wN['sigma_D']:.2f}; "
       + "; ".join(f"C(N0) - C(FB-A {ft[:3]}) = {LINES['N0']['g']['C'] - LINES[f'FB-A|{ft}']['g']['C']:+.2f}" for ft in ("canonical", "alt")))
+    RES["q4"] = {}
+    for ft in ("canonical", "alt"):                # print-only: the paired scatter of that difference
+        dd = LINES["N0"]["g"]["C"] - LINES[f"FB-A|{ft}"]["g"]["C"]; ss = float(np.nanstd(BC["N0"] - BC[f"FB-A|{ft}"], ddof=1)); RES["q4"][ft] = dict(D=dd, sigma_D=ss)
+        P(f"    C(N0) - C(FB-A {ft}) = {dd:+.2f} +- {ss:.2f} (paired bootstrap)")
 
     # ---- Q5 membership (information)
     P("\n--- Q5 membership (information): re-selection from the 26,281-star strip with the source's cuts")
