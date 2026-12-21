@@ -1,0 +1,133 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:254:21: error: linarith failed to find a contradiction
+case h1
+p W : ℝ → ℝ
+a b : ℝ
+hp : p 0 = 0
+h : EnergyRule p W a b fun x => 0
+h0 : W 0 = a * W 0 + b * W 0 + (fun x => 0) 0
+this : W 0 * (1 - (a + b)) = 0
+h1 : 1 - (a + b) = 0
+a✝ : a + b < 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:260:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 * ?a
+in the target expression
+  C = 2 * C
+
+p W : ℝ → ℝ
+a b : ℝ
+g : ℝ → ℝ
+hab : a + b = 2
+h : EnergyRule p W a b g
+C x : ℝ
+hx : 0 ≤ x
+this : W (2 * x) = a * W x + b * W (p x) + g x
+⊢ C = 2 * C
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:268:2: error: linarith failed to find a contradiction
+case h1
+p W : ℝ → ℝ
+a b : ℝ
+g : ℝ → ℝ
+hp : p 0 = 0
+h : EnergyRule p W a b g
+h0 : W 0 = a * W 0 + b * W 0 + g 0
+a✝ : W 0 * (1 + (a + b)) < g 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:276:2: error: linarith failed to find a contradiction
+case h1
+p W : ℝ → ℝ
+a b : ℝ
+g : ℝ → ℝ
+h : EnergyRule p W a b g
+C x : ℝ
+hx : 0 ≤ x
+this : W (2 * x) = a * W x + b * W (p x) + g x
+a✝ : W (2 * x) + C < a * (W x + C) + b * (W (p x) + C) + (g x + (1 + (a + b)) * C)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:288:2: error: Type mismatch
+  HasSum.mul_right (g 0) (hasSum_geometric_of_abs_lt_one hs)
+has type
+  HasSum (fun i => s ^ i * g 0) ((1 - s)⁻¹ * g 0)
+but is expected to have type
+  HasSum (fun n => s ^ n * g 0) (2 * ((1 - s)⁻¹ * g 0))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:291:100: error: unsolved goals
+V x : ℝ
+hx : 0 ≤ x
+h1 : 0 < 1 + x
+h2 : 0 < 1 + simple x
+e : Real.log (1 + 2 * x) = Real.log (1 + x) + Real.log (1 + simple x)
+⊢ V - x * 4 + x ^ 2 * 4 + Real.log (1 + x) * 2 + Real.log (1 + simple x) * 2 =
+    V * 3 - x * 4 + x ^ 2 * 4 + Real.log (1 + x) * 2 + Real.log (1 + simple x) * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:320:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  Tendsto (fun x_1 => ↑x_1 * q^[x_1] (x / ↑x_1)) atTop (𝓝 (simple x))
+but is expected to have type
+  Tendsto (fun n => ↑n * q^[n] (x / ↑n)) atTop (𝓝 (simple (2 * x)))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:325:36: error: Application type mismatch: The argument
+  hc
+has type
+  ¬c = 1
+but is expected to have type
+  c ≠ 0
+in the application
+  abs_pos.mpr hc
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:352:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -flow x t ^ 2
+in the target expression
+  HasDerivAt (flow x) (flow x t ^ 2) t
+
+x t : ℝ
+hx : 0 ≤ x
+ht : 0 ≤ t
+h1 : 1 + t * x ≠ 0
+hd : HasDerivAt (fun t => 1 + t * x) x t
+h2 : HasDerivAt ((fun x_1 => x) / fun t => 1 + t * x) ((0 * (1 + t * x) - x * x) / (1 + t * x) ^ 2) t
+e : -flow x t ^ 2 = (0 * (1 + t * x) - x * x) / (1 + t * x) ^ 2
+⊢ HasDerivAt (flow x) (flow x t ^ 2) t
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:355:78: error: unsolved goals
+t : ℝ
+⊢ False
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:363:2: error: linarith failed to find a contradiction
+M : ℝ
+hM : 0 ≤ |M|
+h1 : 0 ≤ flow (|M| + 2) 1
+h2 : flow (|M| + 2) 1 ≤ 1
+a✝ : M ≤ (|M| + 2) ^ 2 - flow (|M| + 2) 1 ^ 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:368:22: error: not a positivity goal
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:375:16: error: linarith failed to find a contradiction
+case h2
+V d : ℝ
+hd : 0 < d
+hV : V = 3 * d ^ 2
+hVp : 0 < V
+hκ : 0 < 1 / 2
+hk : (1 / 2) ^ 2 * (3 * d ^ 2) = 8 * Real.pi
+a✝ : 16 * Real.pi / 3 < d ^ 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO22_scale_rule/SHO22_MUTATE.lean:380:49: error: linarith failed to find a contradiction
+case h2
+κ V d : ℝ
+hd : 0 < d
+hκ : 0 < κ
+hV : V = 3 * d ^ 2
+hk : κ ^ 2 * (3 * (16 * Real.pi / 3)) = 8 * Real.pi
+hVp : 0 < V
+h : d ^ 2 = 16 * Real.pi / 3
+hp : 0 < Real.pi
+a✝ : 0 < Real.pi * (κ ^ 2 - 1 / 4)
+⊢ False
+failed
+exit 1

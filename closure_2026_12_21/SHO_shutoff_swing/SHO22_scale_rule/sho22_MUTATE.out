@@ -1,0 +1,52 @@
+== A. the energy under the scale rule
+FAIL ln(1+2x) = ln(1+x) + ln(1+p(x))
+PASS W(2x) = W(x) + W(p(x)) + g, g = 3x^2 - 2x - p^2 + 2p - V, so g(0) = -V
+TRIAL  1 A1    free (total weight 1) or V = 0 (any other weight); Lean
+PASS A2 = 2 gamma
+TRIAL  2 A2    V 1.154431   kappa canonical 4.6659 alt 3.8609 
+TRIAL  3 A3    V 1.644934   kappa canonical 3.9088 alt 3.2344 
+PASS A4 = 2(1 - gamma)
+TRIAL  4 A4    V 0.8455687  kappa canonical 5.4519 alt 4.5112 
+TRIAL  5 A5    V 1.0        kappa canonical 5.0133 alt 4.1483 
+PASS A6 = 8(1 - ln 2) - 1
+TRIAL  6 A6    V 1.454823   kappa canonical 4.1564 alt 3.4393 
+TRIAL  7 A7    V = 0 in units a0 = 1; the ln x makes it depend on the unit: free
+PASS A2c = 4 ln 2 - 2
+TRIAL  8 A2c   V 0.7725887  kappa canonical 5.7036 alt 4.7195 
+PASS A3c root
+TRIAL  9 A3c   V 0.5065518  kappa canonical 7.0438 alt 5.8285 s=0.41091
+TRIAL 10 A5c   only V = 0
+TRIAL 11 A5d   V = V, free
+== B. the medium
+   layer x-x^2 largest relative error, N = 300, 3000: 0.481 0.477
+FAIL B2 thin layers of x-x^2 tend to x/(1+x)
+   layer x e^-x largest relative error, N = 300, 3000: 0.479 0.476
+FAIL B2 thin layers of x e^-x tend to x/(1+x)
+   layer (1-e^-2x)/2 largest relative error, N = 300, 3000: 1.31e+3 1.31e+4
+FAIL B2 thin layers of (1-e^-2x)/2 tend to x/(1+x)
+   layer x-x^2+5x^3 largest relative error, N = 300, 3000: 0.475 0.476
+FAIL B2 thin layers of x-x^2+5x^3 tend to x/(1+x)
+PASS B2v smooth vector layer v - |v|^2 v/2 gives x/sqrt(1+x^2), n = 2
+   n measured (SHO14, SPARC) 1.05 +- 0.09 +- 0.13; n = 2 is 6.01 sigma off
+   finite N: planets have x up to 1e8 or so; the expansion holds only for x/N << 1, so N must exceed x
+   B4 dead-time counters, input rate 2: one 0.6697 two in a chain 0.6697 rule wants 0.4
+PASS B4 one counter gives x/(1+x)
+PASS B4 second counter loses nothing: the rule fails
+PASS flow solves dx/dt = -x^2
+PASS loss in unit time is the Newtonian pull x mu
+PASS energy lost x^2 - p^2 is zero at zero field and grows without limit
+TRIAL 12 B6    V 3.0        kappa canonical 2.8944 alt 2.395 repeat of SHO19 M5
+TRIAL 13 B9b   V 1.100642   kappa canonical 4.7786 alt 3.9541 
+TRIAL 14 B6e   V 0.3333333  kappa canonical 8.6832 alt 7.1851 
+TRIAL 15 B6d   V = 3 d^2: free; 1/2 needs d = 5.78881, window d = 4.077 to 6.158
+TRIAL 16 B2N   V = N^2: free; window N = 8, 9, 10
+PASS dx/dt = h^2 - x^2 solved
+PASS value at zero field h tanh h, slope 1 - tanh^2 h
+   at kappa = 1/2: h 5.7888 pull at zero field 5.7887 a0
+TRIAL 17 B6i   only h = 0, V = 0
+TRIAL 18 B6j   only h = 0 (value at zero field -h tan h; at h = pi n the value is 0 but the flow has passed through infinity)
+PASS B6k needs 1 - tanh^2 h = 1
+TRIAL 19 B6k   only h = 0, V = 0
+PASS no trial with a fixed value in the window
+trials 19
+exit 1
