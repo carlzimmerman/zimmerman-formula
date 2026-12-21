@@ -1,0 +1,135 @@
+== Theorem T2: the law term on the expanding background ==
+   largest W/x^2 over a = 1e-3 to 1e3: 1.0000 (bound 1)
+PASS T2 law term never exceeds x^2, whatever the scale a
+   W(a,x)/x^2 at x = 0.001 for a = 0.1, 1, 10: [0.99338, 0.99933, 0.99993] (second order is also blind to a)
+
+== Round 1 ==
+D1 relaxing scalar, U = U0 + M^2 (phi-1)^2/2, a = m phi
+   M/H0 = 0.3: spread of a over starts 0.9 to 1.1: today 2.0e-01, end 1.5e-01; |d log10 a0/dz| up to 4.8e-04
+   M/H0 = 1: spread of a over starts 0.9 to 1.1: today 1.7e-01, end 5.6e-03; |d log10 a0/dz| up to 5.1e-03
+   M/H0 = 3: spread of a over starts 0.9 to 1.1: today 3.2e-02, end 1.4e-06; |d log10 a0/dz| up to 2.8e-02
+   M/H0 = 10: spread of a over starts 0.9 to 1.1: today 5.2e-05, end 1.9e-06; |d log10 a0/dz| up to 7.9e-03
+PASS D1 starting value is forgotten at the end for M >= H0 (3 % of its first spread)
+PASS D1 today too for M = 10 H0, drift far inside the limit
+  trial D1: kappa free. r = U0/(m p0)^2; start forgotten, coupling ratio kept
+D2 one exponential, a^2 = s^2 U
+   L = 0.1: w today -0.999, d log10 a0/dz +0.0005
+   L = 0.5: w today -0.963, d log10 a0/dz +0.0127
+   L = 1.0: w today -0.849, d log10 a0/dz +0.0535
+  trial D2: kappa free. r = 1/s^2 at every time and for every start; L sets the drift, s stays
+D3 a = alpha theta: mean d log10 a0/dz between z 0 and 1 = +0.253; allowed -0.657 to 0.206
+PASS D3 a0 following H is outside the allowed drift
+  trial D3 general: kappa free. r = 1/(3 alpha^2)
+  repeat D3 alpha = 1/3, a = cH: r 3, kappa canonical 2.894, alt 2.396  MISS. menu value put in by hand; K649 family, SHO29 H1
+  trial D3 alpha = 1, a = 3cH: r 0.3333, kappa canonical 8.683, alt 7.187  MISS. menu value put in by hand
+D4 stop at switch-on, Z = 1 + (a/theta)^8, U = V0 + lam phi^4/4, a = m phi
+   lam 100, m 1: r at the end for starts 0.2, 0.3, 0.5, 0.8, 1.2:  ['1.25e+03', '1.54e+03', '5.64e+03', '1.77e+03', '1.01e+03']
+   lam 100, m 5: r at the end for starts 0.2, 0.3, 0.5, 0.8, 1.2:  ['50.2', '61.4', '225', '70.6', '40.4']
+   lam 100, m 30: r at the end for starts 0.2, 0.3, 0.5, 0.8, 1.2:  ['0.0735', '0.031', '0.011', '0.00431', '0.00194']
+PASS D4 the end value depends on the start (more than 20 % spread) in every case
+  trial D4: none. the end value keeps the starting value
+D5 trapped by matter, then released
+   release at 1+z = 2.2 ; phi at the end for starts 0.01, 0.03, 0.1: [1.00135, 0.9999, 1.00018]  minimum 1.0
+PASS D5 phi ends at the minimum of the potential, whatever the start
+  trial D5: kappa free. the epoch of release drops out; r = U_min lam/(m^2 mu^2)
+  repeat D5 equality: r 1, kappa canonical 5.013, alt 4.149  MISS. a^2 = dark energy at the end, equality with unit weight: K738
+D6 charge thins out: P = -V0 + K (Q-1)^2, a^3 P_Q = n
+   charge 0.1: d log10 a0/dz +1.5e-05, a_end/a1 - 1 = 7.6e-14 (nu = 1)
+   charge 1: d log10 a0/dz +1.5e-04, a_end/a1 - 1 = 7.6e-13 (nu = 1)
+   charge 10: d log10 a0/dz +1.5e-03, a_end/a1 - 1 = 7.6e-12 (nu = 1)
+  trial D6: kappa free. charge forgotten, r = V0/a1^2; V0 and a1 are two couplings
+D7 a^2 = b^2 rho_cold: d log10 a0/dz between z 0 and 1 = +0.452
+PASS D7 excluded by its drift
+  trial D7: none. a0 falls with the cold charge; no constant end value
+D8 scanner that stops when theta falls to the law scale (a = 1)
+   B0/(g f) = 2, p = 4: r for starts U0 = 1.5, 3, 5: ['0.0100', '0.0100', '0.0100']  formula 0.3333; end speed 1e-01
+   B0/(g f) = 17, p = 4: r for starts U0 = 1.5, 3, 5: ['0.0100', '0.0100', '0.0100']  formula 1.3333; end speed 1e-01
+   B0/(g f) = 2, p = 12: r for starts U0 = 1.5, 3, 5: ['0.0100', '0.0100', '0.0100']  formula 0.3333; end speed 1e-01
+FAIL D8 the scanner stops and forgets its start (r within 5 % of (B0/(g f) - 1)^(2/p)/3)
+  trial D8 general: kappa free. kappa = 1/2 needs theta_stop = 17.37 a
+  trial D8 stop at theta = a: r 0.3333, kappa canonical 8.683, alt 7.187  MISS. steep switch, menu; same number as D3 alpha = 1
+  repeat D8 stop at H = a: r 3, kappa canonical 2.894, alt 2.396  MISS. steep switch, menu; same number as the K649 family
+D9 the law's own energy in real structure: r = average of h(u) = G2(u) - u^2/(1+u)
+   u = 0.01: h = 3.28e-07
+   u = 0.1: h = 0.000289
+   u = 1: h = 0.114
+   u = 10: h = 6.11
+   u = 100: h = 91.8
+   the window needs a typical u of at least 57 filling space; the mean cosmic field is of order 0.01 to 0.1
+PASS D9 the needed field is more than 100 times the cosmic one
+  trial D9: r 0.0002887, kappa canonical 295, alt 244.2  MISS. at u = 0.1; depends on the amount of structure and on epoch
+
+== Round 2 ==
+E1 potential from a logarithm, U = B phi^4 [ln(phi^2/p0^2) - 1/2]
+   minimum at phi/p0 = 1.0000, U_min = -0.5000 B p0^4, U(0) = 0
+PASS E1 the minimum lies below zero: wrong sign
+  trial E1: none. WRONG-SIGN: r = -B p0^2/(2 m^2) < 0; a constant added by hand returns D1
+  trial E3: r 1, kappa canonical 5.013, alt 4.149  MISS. a^2 = K_ij K^ij = 3H^2; menu (other norms give other values); drift as D3, +0.253
+E4 attractor first, then the constant: U = 3 OL + U1 e^(-L phi), a^2 = s^2 U1 e^(-L phi), L = 8
+   e-folds after today 0: s^2 r = ['47.11', '45.36', '46']  estimate L^2 N = 0
+   e-folds after today 3: s^2 r = ['292.6', '290.8', '288.3']  estimate L^2 N = 192
+   e-folds after today 10: s^2 r = ['762.7', '761', '758.6']  estimate L^2 N = 640
+   e-folds after today 30: s^2 r = ['2064', '2062', '2060']  estimate L^2 N = 1920
+   d log10 a0/dz: [0.345, 0.342, 0.32]
+PASS E4 start forgotten, but a0 never settles (r grows by more than 5 from 3 to 30 e-folds)
+  trial E4: none. a0 keeps falling, a0^2 like 1/(L^2 N); s free as well
+E6 one-scale charge: P = -tau a^2 sqrt(1-Q^2), so density^2 = tau^2 a^4 + n^2 (1+z)^6; end value r = tau for every charge
+  trial E6 general: kappa free. r = tau
+  trial E6 tau = 1: r 1, kappa canonical 5.013, alt 4.149  MISS. menu; this is a Chaplygin gas, K647, SHO27 A4
+E8 bumps from the law's own function, B = a^2/(1 + theta/a)
+   a^2/(g f) = 4: r for three starts ['0.010', '0.010', '0.010']  formula (4-1)^2/3 = 3
+FAIL E8 stops at r = (a^2/(g f) - 1)^2/3 within 5 %
+  trial E8: kappa free. kappa = 1/2 needs a^2/(g f) = 18.37
+E9 zero energy while the law was off, then the law comes on
+   example: phi from 0.01 to 1.000, energy from -0.0006 to -2.0000
+PASS E9 energy never rises under friction
+  trial E9: none. WRONG-SIGN: the dark energy left behind is zero or negative
+
+== Round 3 ==
+F1 the common factor from the size b of n extra dimensions
+   n = 1: Lambda_D/a_D^2 = 5 gives r = [5.0, 5.0, 5.0] for sizes 1, 3, 10
+   n = 2: Lambda_D/a_D^2 = 5 gives r = [5.0, 5.0, 5.0] for sizes 1, 3, 10
+   n = 6: Lambda_D/a_D^2 = 5 gives r = [5.0, 5.0, 5.0] for sizes 1, 3, 10
+  trial F1: kappa free. r = Lambda_D/a_D^2 is carried over from the parent
+F3 frozen average: dJ/da = 0 with potential v a^2 gives average h(g/a) = v
+   structure x 1: a = 0.3224 (field 0.05 x 1, v = 0.001)
+   structure x 2: a = 0.6448 (field 0.05 x 2, v = 0.001)
+PASS F3 a follows the amount of structure one to one
+  trial F3: none. not independent of initial data; v free as well
+F6 a follows theta with a delay (small field, background with a constant): x = a/(c theta_L)
+   M/H0 = 0.3: a today ['0.528', '1.022', '2.009', '3.985'], d log10 a0/dz ['-0.012', '-0.004', '+0.000', '+0.002'], end ['0.725', '1.017', '1.603', '2.774']
+   M/H0 = 1: a today ['0.791', '1.225', '2.092', '3.827'], d log10 a0/dz ['-0.087', '-0.034', '+0.003', '+0.025'], end ['1.000', '1.000', '1.001', '1.002']
+   M/H0 = 2: a today ['1.422', '1.689', '2.225', '3.295'], d log10 a0/dz ['-0.126', '-0.048', '+0.035', '+0.106'], end ['1.000', '1.000', '1.000', '1.000']
+   M/H0 = 3: a today ['1.868', '1.948', '2.108', '2.427'], d log10 a0/dz ['-0.046', '+0.027', '+0.131', '+0.259'], end ['1.000', '1.000', '1.000', '1.000']
+   M/H0 = 5: a today ['1.194', '1.108', '0.935', '0.589'], d log10 a0/dz ['+0.415', '+0.478', '+0.608', '+0.902'], end ['1.000', '1.000', '1.000', '1.000']
+   M/H0 = 10: a today ['1.886', '1.885', '1.884', '1.882'], d log10 a0/dz ['+0.247', '+0.235', '+0.210', '+0.156'], end ['1.000', '1.000', '1.000', '1.000']
+   start forgotten today within 10 % AND drift allowed, at M/H0 = none of these
+  trial F6: kappa free. end value x = 1 for every start: r = 1/(3 (m c)^2), coupling m c free
+  repeat F8: r 1.333, kappa canonical 4.342, alt 3.593  MISS. theta/2 = a, critical damping; menu value on record (K731)
+
+== Round 4 ==
+G1 the scanner after reheating (a = 1, B0/(g f) = 2, p = 4)
+   slope g = 0.03, width f = 0.0333: r before 0.333, after the hot phase 0.3242 (nan: not stopped again); motion/bump = 0.22
+   slope g = 0.1, width f = 0.1: r before 0.333, after the hot phase 0.2918 (nan: not stopped again); motion/bump = 0.25
+   slope g = 0.1, width f = 0.01: r before 0.333, after the hot phase nan (nan: not stopped again); motion/bump = 2.50
+PASS G1 the stop survives a hot phase for a small slope (r within 5 %)
+  trial G1: kappa free. healthy as history, r still (B0/(g f) - 1)^(2/p)/3
+G2 the scale itself is scanned: x = a/(y theta_L) falls at the rate sig (H0/H)^2 per e-fold while x > H/H_L
+   sig = 0.1: x today ['1.100', '1.472', '2.950', '5.945'] d log10 a0/dz ['+0.000', '+0.008', '+0.007', '+0.003'] end ['1.000', '1.000', '1.800', '4.796']
+   sig = 0.5: x today ['1.100', '1.362', '2.748', '5.726'] d log10 a0/dz ['+0.000', '+0.042', '+0.034', '+0.017'] end ['1.000', '1.000', '1.000', '1.000']
+   sig = 2: x today ['1.100', '1.208', '1.990', '4.903'] d log10 a0/dz ['+0.000', '+0.094', '+0.161', '+0.072'] end ['1.000', '1.000', '1.000', '1.000']
+   sig = 10: x today ['1.100', '1.208', '1.208', '1.208'] d log10 a0/dz ['+0.000', '+0.094', '+0.299', '+0.614'] end ['1.000', '1.000', '1.000', '1.000']
+PASS G2 no rate gives both a forgotten start today and an allowed drift
+  trial G2: kappa free. r = 1/(3 y^2), y put in by hand
+  repeat G3: kappa free. depth of the second well; same as SHO27 C1 and SHO28 C1
+
+== One constant for all galaxies? health ==
+   a = m phi, light field: change of phi inside a galaxy, relative, is about (a R/c^2)^2 h(u)/phi^2 = 1.1e-12 h(u)/phi^2 at 30 kpc (phi in Planck units)
+PASS fields with phi above 0.001 give the same a0 in every galaxy to 1e-4
+   scanner bumps, p = 4: curvature in theta at the stop +1.00 B0; adds +0.0030 to the 1 of the clock-rate term of gravity (positive = same sign as gravity)
+   scanner bumps, p = 12: curvature in theta at the stop +3.00 B0; adds +0.0090 to the 1 of the clock-rate term of gravity (positive = same sign as gravity)
+   D4: kinetic share of the energy is +0.92, -3.00, -6.92 times the normal one at (a/theta)^8 = 0.01, 1, 100: negative once stopped
+
+TRIALS: 23 new, 5 repeats
+15 of 17 checks pass
+exit 1
