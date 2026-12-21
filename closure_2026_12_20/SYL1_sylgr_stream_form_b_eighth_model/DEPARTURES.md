@@ -57,3 +57,15 @@ What changes, and what does not:
    When the file is back the same script runs complete and writes `syl1.out` / `syl1.json`.
 3. The partial run is disclosed as such wherever it is quoted: one reading of four (FB-A, the
    six-rule law solved as a field equation), with the halo lines and N0.
+
+## D2 closed (2026-12-20, committed alone, before the complete run)
+
+The missing CFG532 input was restored with Carl's approval: the arXiv source of
+arXiv:2608.10189, fetched again into the same place outside version control. Both recorded
+checksums match (archive 443,793 bytes, sha256 489db16c...53c9736; the review's tex file
+152,100 bytes, sha256 51cae3af...d730379; full values in CFG532's `FETCH_LOG.md`).
+
+`syl1.py` is run again unchanged (the committed version that produced the partial outputs). It
+now writes `syl1.out` / `syl1.json` with all four readings, and the mutation twins write
+`syl1_MUTATE_M<k>.out`. The partial outputs stay in the folder as the record of the first run;
+the complete run supersedes them. K3 is now judged for both FB-v and FB-A as frozen.
