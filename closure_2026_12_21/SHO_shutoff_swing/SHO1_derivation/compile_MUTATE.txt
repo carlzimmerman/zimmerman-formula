@@ -1,0 +1,403 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:71:57: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+G c : ℝ
+J : ℝ → ℝ
+J' : ℝ
+p q : E
+hG : G ≠ 0
+hc : c ≠ 0
+hJ : HasDerivAt J J' (‖p‖ ^ 2 / c ^ 4)
+hline : HasDerivAt (fun t => p + t • q) q 0
+hn : HasDerivAt (fun t => ‖p + t • q‖ ^ 2) (2 * inner ℝ p q) 0
+hY : HasDerivAt (fun t => ‖p + t • q‖ ^ 2 / c ^ 4) (2 * inner ℝ p q / c ^ 4) 0
+hJ0 : HasDerivAt J J' ((fun t => ‖p + t • q‖ ^ 2 / c ^ 4) 0)
+h :
+  HasDerivAt
+    (fun y =>
+      -(1 / (8 * π * G)) * ((fun t => ‖p + t • q‖ ^ 2) + fun y => c ^ 4 * (J ∘ fun t => ‖p + t • q‖ ^ 2 / c ^ 4) y) y)
+    (-(1 / (8 * π * G)) * (2 * inner ℝ p q + c ^ 4 * (J' * (2 * inner ℝ p q / c ^ 4)))) 0
+hπ : π ≠ 0
+⊢ -(inner ℝ p q * 2) - inner ℝ p q * J' * 2 = -inner ℝ p q - inner ℝ p q * J'
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:99:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun t => lag G c (fun Y => J Y + C) (p + t • q)) 0
+in the target expression
+  deriv (fun t => lag G c (fun Y => J Y + C * Y) (p + t • q)) 0 = -(1 / (4 * π * G)) * (1 + J') * inner ℝ p q
+
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+G c C : ℝ
+J : ℝ → ℝ
+J' : ℝ
+p q : E
+hG : G ≠ 0
+hc : c ≠ 0
+hJ : HasDerivAt J J' (‖p‖ ^ 2 / c ^ 4)
+⊢ deriv (fun t => lag G c (fun Y => J Y + C * Y) (p + t • q)) 0 = -(1 / (4 * π * G)) * (1 + J') * inner ℝ p q
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:118:2: error: linarith failed to find a contradiction
+R : (ℝ → ℝ) → ℝ
+h : ∀ (J : ℝ → ℝ), Differentiable ℝ J → R (deriv J) = J 1 - J 0
+h0 : (R fun x => 0) = 0 - 0
+h1 : (R fun x => 0) = 1 - 1
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:135:62: error: unsolved goals
+Λ a u : ℝ
+hu : 0 < 1 + u
+h1 : HasDerivAt (fun u => 1 + u) 1 u
+h2 : HasDerivAt (fun y => log (1 + y)) (1 / (1 + u)) u
+h3 : HasDerivAt (fun x => Λ - 2 * a ^ 2 * (id - fun y => log (1 + y)) x) (-(2 * a ^ 2 * (1 - 1 / (1 + u)))) u
+⊢ -(a ^ 2 * u) = a ^ 2 * u
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:159:69: error: unsolved goals
+Λ a Y : ℝ
+ha : 0 < a
+hY : 0 < Y
+hs : 0 < √Y
+hu : 0 < 1 + √Y / a
+⊢ -(1 - mu (√Y / a)) = 1 - mu (√Y / a)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:185:62: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+Λ G c a a0 : ℝ
+p q : E
+hG : G ≠ 0
+hc : 0 < c
+h0 : 0 < a0
+ha : a = a0 / c ^ 2
+hp : p ≠ 0
+hn : 0 < ‖p‖
+hapos : 0 < a
+hY : 0 < ‖p‖ ^ 2 / c ^ 4
+hu : √(‖p‖ ^ 2 / c ^ 4) / a = ‖p‖ / a0
+h : HasDerivAt (fun Y => Jlaw Λ a (√Y / a)) (-(1 - mu (‖p‖ / a0))) (‖p‖ ^ 2 / c ^ 4)
+⊢ π⁻¹ * G⁻¹ * mu (‖p‖ * a0⁻¹) * inner ℝ p q * (-1 / 4) = π⁻¹ * G⁻¹ * mu (‖p‖ * a0⁻¹) * inner ℝ p q * (-1 / 2)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:208:52: error: unsolved goals
+g gN a0 : ℝ
+hg : 0 < g
+h0 : 0 < a0
+h : mu (g / a0) * g = g ^ 2 / (g + a0)
+⊢ g ^ 2 = gN * (g + a0) ↔ g ^ 2 = gN * (g - a0)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:288:2: error: linarith failed to find a contradiction
+case h1
+m J : ℝ → ℝ
+a X : ℝ
+ha : 0 < a
+hX : 0 ≤ X
+hcont : ContinuousOn J (Icc 0 (a ^ 2 * X ^ 2))
+hfield : ∀ Y ∈ Ioo 0 (a ^ 2 * X ^ 2), HasDerivAt J (m (√Y / a) - 1) Y
+hint : IntervalIntegrable (fun x => x * (1 - m x)) volume 0 X
+hmaps : MapsTo (fun x => a ^ 2 * x ^ 2) (Icc 0 X) (Icc 0 (a ^ 2 * X ^ 2))
+hc : ContinuousOn (fun x => J (a ^ 2 * x ^ 2)) (Icc 0 X)
+hd : ∀ x ∈ Ioo 0 X, HasDerivAt (fun x => J (a ^ 2 * x ^ 2)) (-(2 * a ^ 2) * (x * (1 - m x))) x
+e : J (a ^ 2 * 0 ^ 2) = J 0
+key : -(2 * a ^ 2) * ∫ (x : ℝ) in 0..X, x * (1 - m x) = J (a ^ 2 * X ^ 2) - J 0
+a✝ : J 0 - J (a ^ 2 * X ^ 2) < 2 * a ^ 2 * (2 * ∫ (x : ℝ) in 0..X, x * (1 - m x))
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:320:37: error: unsolved goals
+m : ℝ → ℝ
+X Z : ℝ
+hX : 0 ≤ X
+hZ : X ≤ Z
+hint : IntervalIntegrable (fun x => x * (1 - m x)) volume 0 X
+e1 : EqOn (fun x => x * (1 - m x)) (fun x => x * (1 - cut m X x)) (Ioo 0 X)
+e2 : EqOn (fun x => 0) (fun x => x * (1 - cut m X x)) (uIcc X Z)
+ae1 : (fun x => x * (1 - m x)) =ᵐ[volume.restrict (uIoc 0 X)] fun x => x * (1 - cut m X x)
+i1 : IntervalIntegrable (fun x => x * (1 - cut m X x)) volume 0 X
+i2 : IntervalIntegrable (fun x => x * (1 - cut m X x)) volume X Z
+h2 : ∫ (x : ℝ) in X..Z, x * (1 - cut m X x) = 0
+h1 : ∫ (x : ℝ) in 0..X, x * (1 - cut m X x) = ∫ (x : ℝ) in 0..X, x * (1 - m x)
+⊢ 2 * ∫ (x : ℝ) in 0..X, x * (1 - m x) = 2 * ∫ (x : ℝ) in 0..Z, x * (1 - m x)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:358:2: error: linarith failed to find a contradiction
+m : ℝ → ℝ
+X : ℝ
+hX : 0 < X
+hm : ∀ x ∈ Ioo 0 X, m x < 1
+hint : IntervalIntegrable (fun x => x * (1 - m x)) volume 0 X
+this : 0 < ∫ (x : ℝ) in 0..X, x * (1 - m x)
+a✝ : 0 ≤ 2 * ∫ (x : ℝ) in 0..X, x * (1 - m x)
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:394:42: error: Application type mismatch: The argument
+  h2
+has type
+  κ ^ 2 * D * (G * ρ) = 8 * π * (G * ρ)
+but is expected to have type
+  κ ^ 2 * D * c = 4 * π * c
+in the application
+  mul_right_cancel₀ (ne_of_gt hc) h2
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:426:33: error: unsolved goals
+m J : ℝ → ℝ
+c G ρ a a0 κ X : ℝ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+hκ : 0 < κ
+hX : 0 ≤ X
+hcont : ContinuousOn J (Icc 0 (a ^ 2 * X ^ 2))
+hfield : ∀ Y ∈ Ioo 0 (a ^ 2 * X ^ 2), HasDerivAt J (m (√Y / a) - 1) Y
+hint : IntervalIntegrable (fun x => x * (1 - m x)) volume 0 X
+hP1 : J (a ^ 2 * X ^ 2) = 0
+hP2 : J 0 * c ^ 2 = 8 * π * G * ρ
+hK : a0 = κ * c * √(G * ρ)
+ha : a = a0 / c ^ 2
+hs : 0 < √(G * ρ)
+hapos : 0 < a
+hd : J 0 = a ^ 2 * Delta m X
+hb : κ ^ 2 * Delta m X = 8 * π
+hne : Delta m X ≠ 0
+⊢ 8 * π = 4 * π
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:480:25: error: unsolved goals
+m J : ℝ → ℝ
+c G ρ a a0 κ D : ℝ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+hκ : 0 < κ
+hcont : ContinuousOn J (Ici 0)
+hfield : ∀ (Y : ℝ), 0 < Y → HasDerivAt J (m (√Y / a) - 1) Y
+hint : ∀ (X : ℝ), 0 ≤ X → IntervalIntegrable (fun x => x * (1 - m x)) volume 0 X
+hD : Tendsto (Delta m) atTop (𝓝 D)
+hP1 : Tendsto J atTop (𝓝 0)
+hP2 : J 0 * c ^ 2 = 8 * π * G * ρ
+hK : a0 = κ * c * √(G * ρ)
+ha : a = a0 / c ^ 2
+hs : 0 < √(G * ρ)
+hapos : 0 < a
+hsq : Tendsto (fun X => a ^ 2 * X ^ 2) atTop atTop
+hl : Tendsto (fun X => J 0 - J (a ^ 2 * X ^ 2)) atTop (𝓝 (J 0 - 0))
+hr : Tendsto (fun X => a ^ 2 * Delta m X) atTop (𝓝 (a ^ 2 * D))
+heq : (fun X => J 0 - J (a ^ 2 * X ^ 2)) =ᶠ[atTop] fun X => a ^ 2 * Delta m X
+hd : J 0 = a ^ 2 * D
+hb : κ ^ 2 * D = 8 * π
+hne : D ≠ 0
+⊢ 8 * π = 4 * π
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:523:4: error: linarith failed to find a contradiction
+case mp.h1
+κ D : ℝ
+hκ : 0 < κ
+h : (1 / 2) ^ 2 * D = 8 * π
+hk : κ = 1 / 2
+a✝ : D < 16 * π
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:528:50: error: linarith failed to find a contradiction
+case h2
+κ D : ℝ
+hκ : 0 < κ
+h : κ ^ 2 * (16 * π) = 8 * π
+hD : D = 16 * π
+hπ : 0 < π
+a✝ : 0 < (κ ^ 2 - 1 / 4) * (32 * π)
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:569:2: error: linarith failed to find a contradiction
+case h1
+X : ℝ
+hX : 0 ≤ X
+hd : ∀ x ∈ uIcc 0 X, HasDerivAt (Jlaw 0 1) (-2 * 1 ^ 2 * (x * (1 - mu x))) x
+h : -2 * 1 ^ 2 * ∫ (x : ℝ) in 0..X, x * (1 - mu x) = 0 - 2 * 1 ^ 2 * (X - log (1 + X)) - (0 - 2 * 1 ^ 2 * (0 - 0))
+a✝ : 2 * ∫ (x : ℝ) in 0..X, x * (1 - mu x) < 2 * (X + log (1 + X))
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:605:2: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Ici 0
+y : ℝ
+hy : y ∈ Ici 0
+hxy : x < y
+hx0 : 0 ≤ x
+h1 : 0 < 1 + x
+h2 : 0 < 1 + y
+hne : (1 + y) / (1 + x) ≠ 1
+h : log (1 + y) - log (1 + x) < (1 + y) / (1 + x) - 1
+h3 : (1 + y) / (1 + x) - 1 ≤ y - x
+a✝ : x - log (1 + x) ≤ y - log (1 + y)
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:624:2: error: Type mismatch
+  tendsto_atTop_mono' atTop ?m.39 h1
+has type
+  Tendsto ?m.38 atTop atTop
+but is expected to have type
+  Tendsto (Delta mu) atTop atBot
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:644:9: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+Λ a : ℝ
+ha : 0 < a
+⊢ ∃ L, Tendsto (Jlaw Λ a) atTop (𝓝 L)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:711:14: error: Application type mismatch: The argument
+  hXpos
+has type
+  0 < X
+but is expected to have type
+  1 < X
+in the application
+  And.intro hXpos
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:713:52: error: Type mismatch
+  LT.lt.le hZ
+has type
+  1 ≤ Z
+but is expected to have type
+  Z ∈ Ici 0
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:714:14: error: Application type mismatch: The argument
+  LT.lt.le hZ
+has type
+  1 ≤ Z
+but is expected to have type
+  0 ≤ Z
+in the application
+  hiff Z (LT.lt.le hZ)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:782:2: error: unsolved goals
+case refine_4.calc.step
+κ c G ρ : ℝ
+hκ : 0 < κ
+hc : 0 < c
+hG : 0 < G
+hρ : 0 < ρ
+X : ℝ
+hX : 0 < X
+hk : κ ^ 2 * Delta mu X = 8 * π
+hs : 0 < √(G * ρ)
+hs2 : √(G * ρ) ^ 2 = G * ρ
+a : ℝ := κ * c * √(G * ρ) / c ^ 2
+ha : a = κ * c * √(G * ρ) / c ^ 2
+hapos : 0 < a
+hD : Delta mu X = 2 * (X - log (1 + X))
+hroot : √(a ^ 2 * X ^ 2) / a = X
+h0 : Jlaw (a ^ 2 * Delta mu X) a (√0 / a) = a ^ 2 * Delta mu X
+h2 : a ^ 2 * c ^ 2 = κ ^ 2 * (G * ρ)
+⊢ 8 * π * G * ρ = 4 * π * G * ρ
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:854:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  54.27 < X
+in the target expression
+  54.28 < X
+
+case left
+X : ℝ
+hX : 0 < X
+h : (1 / 2) ^ 2 * (2 * (X - log (1 + X))) = 8 * π
+hf : X - log (1 + X) = 16 * π
+hp1 : 3.141592 < π
+hp2 : π < 3.141593
+e4 : 2.7182818283 ^ 4 ≤ rexp ↑4 ∧ rexp ↑4 ≤ 2.7182818286 ^ 4
+L1 : 4.005 < log (1 + 54.27)
+L2 : log (1 + 54.29) < 4.024
+⊢ 54.28 < X
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:928:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  28 < X
+in the target expression
+  29 < X
+
+case left
+κ X : ℝ
+hX : 0 < X
+h1 : 0.47 ≤ κ
+h2 : κ ≤ 0.71
+h : κ ^ 2 * (2 * (X - log (1 + X))) = 8 * π
+hp1 : 3.141592 < π
+hp2 : π < 3.141593
+hf : κ ^ 2 * (X - log (1 + X)) = 4 * π
+k1 : 0.2209 ≤ κ ^ 2
+k2 : κ ^ 2 ≤ 0.5041
+hfpos : 0 < X - log (1 + X)
+F1 : 24.9 < X - log (1 + X)
+F2 : X - log (1 + X) < 56.9
+L1 : 3.2 < log (1 + 28)
+L2 : log (1 + 62) < 5
+key : 28 - log (1 + 28) < X - log (1 + X)
+⊢ 29 < X
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:951:98: error: unsolved goals
+X : ℝ
+hd : ∀ x ∈ uIcc 0 X, HasDerivAt (fun x => -((1 + x) * rexp (-x))) (x * (1 - (1 - rexp (-x)))) x
+h : ∫ (y : ℝ) in 0..X, y * (1 - (1 - rexp (-y))) = -((1 + X) * rexp (-X)) - -((1 + 0) * rexp (-0))
+⊢ 1 - X * rexp (-X) - rexp (-X) = 1 + X * rexp (-X) - rexp (-X)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:985:9: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto (fun X => 2 * (1 - (rexp (-X) + X ^ 1 * rexp (-X)))) atTop (𝓝 2)
+but is expected to have type
+  Tendsto ?m.223 atTop (𝓝 1)
+in the application
+  Tendsto.congr (fun X => ?m.228) h
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:998:13: error: linarith failed to find a contradiction
+case h2
+κ : ℝ
+hκ : 0 < κ
+h : κ ^ 2 = 8 * π / 2
+hp1 : 3.141592 < π
+a✝ : 2 * π < κ ^ 2
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:1094:81: error: unsolved goals
+s : ℝ
+hs : 0 < s
+h : Function.invFunOn xr (Ioi 0) (xr s) = s
+⊢ 1 - rexp (-s) = 1 - rexp (-2 * s)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:1164:83: error: unsolved goals
+hval : ∀ (n : ℕ), ∫ (s : ℝ) in Ioi 0, s ^ 4 * (↑n * rexp (-s) ^ n) = 24 * (1 / ↑n ^ 4)
+hnorm : ∀ (n : ℕ), ∫ (s : ℝ) in Ioi 0, ‖s ^ 4 * (↑n * rexp (-s) ^ n)‖ = 24 * (1 / ↑n ^ 4)
+hz : HasSum (fun i => 24 * (1 / ↑i ^ 4)) (24 * (π ^ 4 / 90))
+h : HasSum (fun x => 24 * (1 / ↑x ^ 4)) (∫ (a : ℝ) in Ioi 0, ∑' (i : ℕ), a ^ 4 * (↑i * rexp (-a) ^ i))
+h1 : ∫ (a : ℝ) in Ioi 0, ∑' (i : ℕ), a ^ 4 * (↑i * rexp (-a) ^ i) = 24 * (π ^ 4 / 90)
+h2 : ∫ (s : ℝ) in Ioi 0, xr s ^ 2 * rexp (-s) = ∫ (s : ℝ) in Ioi 0, ∑' (n : ℕ), s ^ 4 * (↑n * rexp (-s) ^ n)
+⊢ π ^ 4 * (4 / 15) = π ^ 4 * (2 / 15)
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:1350:2: error: linarith failed to find a contradiction
+case h1
+hd : ∀ s ∈ Ioi 0, HasDerivAt (fun s => xr s ^ 2 * rexp (-s)) (xr' s * (2 * xr s * rexp (-s)) - xr s ^ 2 * rexp (-s)) s
+hlow : Tendsto (fun s => xr s ^ 2 * rexp (-s)) (𝓝[>] 0) (𝓝 0)
+hhigh : Tendsto (fun s => xr s ^ 2 * rexp (-s)) atTop (𝓝 0)
+h0 : xr 0 ^ 2 * rexp (-0) = 0
+hc : ContinuousWithinAt (fun s => xr s ^ 2 * rexp (-s)) (Ici 0) 0
+h : (∫ (a : ℝ) in Ioi 0, xr' a * (2 * xr a * rexp (-a))) - 4 * π ^ 4 / 15 = 0 - 0
+a✝ : ∫ (s : ℝ) in Ioi 0, xr' s * (2 * xr s * rexp (-s)) < 2 * π ^ 4 / 15
+⊢ False
+failed
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:1392:2: error: Type mismatch
+  h
+has type
+  Tendsto (fun x => 2 * ∫ (x : ℝ) in 0..id x, x * (1 - muRAR x)) atTop (𝓝 (4 * π ^ 4 / 15))
+but is expected to have type
+  Tendsto (Delta muRAR) atTop (𝓝 (2 * π ^ 4 / 15))
+closure_2026_12_21/SHO_shutoff_swing/SHO1_derivation/SHO1_MUTATE.lean:1430:10: error: Application type mismatch: The argument
+  e
+has type
+  κ ^ 2 = 30 / π ^ 3
+but is expected to have type
+  κ ^ 2 = 15 / π ^ 3
+in the application
+  And.intro e
+exit 1

@@ -1,0 +1,42 @@
+SHO1 checks 
+
+A. Steps that Lean does not certify
+  [PASS] A1 sqrt(-g) R at second order: Phi equation is 4 lap(Psi)   (0)
+  [PASS] A2 the Psi equation is 4 lap(Phi) - 4 lap(Psi), so Psi = Phi
+  [PASS] A3 Y = |grad Phi|^2 at leading order
+  [PASS] A4 reduced action gives div[mu grad Phi] = 4 pi G rho with mu = u/(1+u), u = |grad Phi|/a   (max residual 1.3e-17)
+  [PASS] A5 eliminating Psi: (R part) = -2|grad Phi|^2, hence the reduced density -(1/8 pi G)|grad Phi|^2
+  [PASS] A6 a constant J0 in R - 2J gives H^2 = J0/3, positive for J0 > 0 (c = 1)   (H^2 = J0/3)
+  [PASS] A7 with Friedmann H^2 = 8 pi G rho/3: J0 = 8 pi G rho, the factor used below   (J0 = 8*pi*G*rho_v, used 8 pi G rho)
+  [PASS] A8 max over P of P.A - W = (a^2/K)[u - ln(1+u)] = -(J - Lambda)/(2K)
+
+B. Formulas certified in Lean, checked by other means
+  [PASS] B1 J_Y = -(1 - mu) at u = 0.2
+  [PASS] B1 J_Y = -(1 - mu) at u = 1
+  [PASS] B1 J_Y = -(1 - mu) at u = 7.5
+  [PASS] B2 first variation = -(1/4 pi G) mu(|p|/a0) <p,q>
+  [PASS] B3 g^2 = gN (g + a0) solves mu(g/a0) g = gN
+  [PASS] B4 J(0) - J(end) = a^2 Delta(X) for another shape (n = 3)   (Delta = 0.86684382)
+  [PASS] B5 a law cut at X = 9 has the same Delta at 9 and at 500
+  [PASS] B6 Delta(0.5) = 2(X - ln(1+X))
+  [PASS] B6 Delta(10) = 2(X - ln(1+X))
+  [PASS] B6 Delta(54.278) = 2(X - ln(1+X))
+  [PASS] B6 Delta(1000) = 2(X - ln(1+X))
+  [PASS] B7 Delta grows like 2X
+  [PASS] B8 kappa = 1/2 means Delta = 32 pi
+  [PASS] B9 kappa = 1/2 -> 54.27 < X < 54.29   (X = 54.27785483)
+  [PASS] B10 kappa 0.47 to 0.71 -> X inside (28, 62)   (X = 28.3061 to 61.0145)
+     the trade, one X for each kappa: kappa 0.1 -> X 1263.8, kappa 0.3 -> X 144.61, kappa 0.5 -> X 54.278, kappa 1 -> X 15.361, kappa 3 -> X 2.7063, kappa 10 -> X 0.58838
+  [PASS] B11 exponential shape: Delta = 2, kappa^2 = 4 pi   (kappa = 3.54491)
+  [PASS] B12 RAR kernel, integrated in x: Delta = 4 pi^4/15   (25.9757576091 against 25.9757576091)
+  [PASS] B13 RAR kernel: kappa^2 = 30/pi^3   (kappa = 0.983639)
+  [PASS] B14 SI round trip: J(0) c^2 = 8 pi G rho, and J vanishes at the end
+
+C. Lean files
+  [PASS] C1 SHO1.lean compiled: exit 0, no error, no warning
+  [PASS] C2 axioms printed for every theorem, only the three allowed   (51 theorems)
+  [PASS] C3 no sorry, native_decide or axiom in the code
+  [PASS] C4 every mutated twin fails, and nothing else fails   (30 of 30 twins fail)
+
+ALL PASS
+exit 0
