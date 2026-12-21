@@ -1,0 +1,72 @@
+MUTATE RUN (sign of dJ/dx flipped)
+
+== 1. Own derivation: stress of the J part ==
+FAIL 1a energy density of a uniform field = j + 2xp (j0 - 2P + 2xp)
+FAIL 1b same by brute variation of a lapse on a grid  | 1.84279 against 4.15721
+FAIL 1c pressure along the field = -(energy density)  | -1.84279
+
+== 2. What each zero gives, laws whose pull rises to a level ==
+PASS 2a law q=1.5: Int x p' = missing area D  | level 0.833, energy zero gives V = 4.167
+FAIL 2b law q=1.5: V = -2D makes the energy density vanish at strong field  | 3.33e+07
+      plain zero of j (no subtraction): V = +infinity; at x = 1e7 it would be 1.67e+07
+      j + 2xp - n p^2 at strong field: V = n A^2 - 2D = -4.167, -3.472, -2.778, -2.083 for n = 0, 1, 2, 3
+PASS 2a law q=2: Int x p' = missing area D  | level 0.750, energy zero gives V = 2.250
+FAIL 2b law q=2: V = -2D makes the energy density vanish at strong field  | 3.00e+07
+      plain zero of j (no subtraction): V = +infinity; at x = 1e7 it would be 1.5e+07
+      j + 2xp - n p^2 at strong field: V = n A^2 - 2D = -2.250, -1.688, -1.125, -0.562 for n = 0, 1, 2, 3
+PASS 2a law q=3: Int x p' = missing area D  | level 0.667, energy zero gives V = 1.333
+FAIL 2b law q=3: V = -2D makes the energy density vanish at strong field  | 2.67e+07
+      plain zero of j (no subtraction): V = +infinity; at x = 1e7 it would be 1.33e+07
+      j + 2xp - n p^2 at strong field: V = n A^2 - 2D = -1.333, -0.889, -0.444, 0.000 for n = 0, 1, 2, 3
+PASS 2c n = 2 can be positive: p = x - x^2 up to 1/2, then level 1/4  | V = 1/24, kappa = 24.6: far outside
+PASS 2d n = 2 needs a level above 6.3 a0 for kappa <= 0.63 (V <= A^2)  | level needed >= 7.96
+FAIL 2e excess energy over Newton at equal source, j + p^2, FALLS with field (-2p dy/dx)  | so its zero gives V = +2 Int p dy = +infinity, not a negative V
+
+== 3. The zero SHO13 does not list: rising pull, level, INFINITE missing area ==
+   law q < 1: level A = (q+1)/(2q), A - p falls as x^-q. Remove the level term and the pure power x^(1-q), as SHO13 removes the level term (and the log at q = 1).
+FAIL 3a q=0.25: pull rises, mu = x at low field, V = (q+1)^2/(2q(1-q)) > 0 makes the finite part vanish  | V = 4.167, kappa = 2.456, remainder 9.9e+08 then 1.0e+13
+FAIL 3a q=0.5: pull rises, mu = x at low field, V = (q+1)^2/(2q(1-q)) > 0 makes the finite part vanish  | V = 4.500, kappa = 2.363, remainder 6.0e+08 then 6.0e+12
+FAIL 3a q=0.75: pull rises, mu = x at low field, V = (q+1)^2/(2q(1-q)) > 0 makes the finite part vanish  | V = 8.167, kappa = 1.754, remainder 4.7e+08 then 4.7e+12
+FAIL 3a q=0.9: pull rises, mu = x at low field, V = (q+1)^2/(2q(1-q)) > 0 makes the finite part vanish  | V = 20.056, kappa = 1.119, remainder 4.2e+08 then 4.2e+12
+PASS 3b kappa stays free: every kappa below sqrt(2 pi) = 2.51 has a q; adopted law q = 1 sits on the pole  | q for kappa 0.45, 0.50, 0.63: 0.9839, 0.9801, 0.9684
+
+== 4. The mass density the uniform field leaves out ==
+   one solar mass, x = 1: 2 div p is up to about 1.1e+12 in the units of V (V = 100 for kappa = 1/2)
+   one solar mass, x = 54.3: 2 div p is up to about 2.2e+13 in the units of V (V = 100 for kappa = 1/2)
+   one solar mass, x = 10000: 2 div p is up to about 3.1e+14 in the units of V (V = 100 for kappa = 1/2)
+
+== 5. SHO19: closest candidate and the size condition ==
+PASS 5a M3a recomputed: s, kappa canonical, alt  | s = 6.633, 0.756 / 0.625
+   size: kappa 0.47 to 0.71 is V = 49.9 to 113.8 canonical, but 34.1 to 77.9 if the window is read on alt
+   hbar inside a logarithm: ln(Planck acceleration / a0) = 142.2; as V it gives kappa = 0.420. Order-one numbers from hbar are possible (example only, no mechanism)
+
+== 6. SHO19: random sample of the register ==
+   seed 20261221: K049 K695 K073 K699 K458 K575 K069 K240 K242 K135 K768 K056 K200 K272 K659 K674 K516 K535 K789 K223 K631 K110 K153 K835 K524 K446 K020 K641 K402 K522 K281 K192 K684 K075 K182 K441 K191 K686 K595 K417
+   WRONG K110 given M (wrong value); its kappa 0.557 is inside; it fell on a chosen radius and a menu (C)
+   WRONG K200 given B (no root); the report finds a definite boundary at 0 and that its "kappa" is not this kappa
+   WRONG K458 given M; the report builds it as Z(1/2)/sqrt 2, so 1/2 is put in (P)
+   DOUBTFUL K192 given N; it reports three failed constructions
+   DOUBTFUL K699 given N; closes a model by a wrong-sign kinetic term (U)
+   DOUBTFUL K768 given N; it is a zero-mode result (Z)
+   DOUBTFUL K789 given N; it is a no-selection result (F)
+   DOUBTFUL K240 given U; first reason in the report is that nothing selects the number (F)
+PASS 6a every judged row is in the sample
+   wrong 3 of 40 = 7.5%; with doubtful 8 of 40 = 20.0%; attempts in the sample 25
+   against the original report (10 rows): wrong 3, doubtful 1
+   rows of class audit (209) all go to N by rule; 37 of them say closure, obstruction or nonselection
+
+== 7. Old kills against the present value ==
+   SHO15 canonical 0.533 +- 0.087, 95 % 0.386 to 0.735; alt 95 % 0.320 to 0.608. Old campaign window 0.227 to 0.607
+   entropy count of the horizon, a = cH/4 (K134, K412)  kappa 0.724 alt 0.599  (+2.2 sigma)  95 % canonical in, alt in
+   van Putten today (K740)                              kappa 0.688 alt 0.569  (+1.8 sigma)  95 % canonical in, alt in
+   van Putten in pure de Sitter                         kappa 0.651 alt 0.539  (+1.4 sigma)  95 % canonical in, alt in
+   brane 5-d product (K603)                             kappa 0.691 alt 0.572  (+1.8 sigma)  95 % canonical in, alt in
+   static lattice cell count (K821)                     kappa 0.707 alt 0.585  (+2.0 sigma)  95 % canonical in, alt in
+   dark-energy elastic response (K354, K489)            kappa 0.482 alt 0.399  (-0.6 sigma)  95 % canonical in, alt in
+   vacuum integral of the RAR kernel (K205)             kappa 0.984 alt 0.814  (+5.2 sigma)  95 % canonical out, alt out
+   virial menu S4+C2+D2 (CFG264 R1)                     kappa 0.737 alt 0.610  (+2.3 sigma)  95 % canonical out, alt out
+PASS 7a K412 / K134 value is sqrt(8 pi/3)/4
+   van Putten: a0(z)/a0(0) = 1.31 at z = 1, 1.92 at z = 2
+   linear sum y + sqrt y against the adopted law (point mass, same a0): at most 0.097 dex, at y = 2.25; against the quadrature law CFG117 used: 0.151 dex
+
+9 of 20 checks pass

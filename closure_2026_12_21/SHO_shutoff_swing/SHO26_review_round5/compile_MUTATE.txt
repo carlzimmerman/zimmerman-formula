@@ -1,0 +1,59 @@
+SHO26_MUTATE.lean:155:25: error: Application type mismatch: The argument
+  h0
+has type
+  Tendsto (fun X => j X + 2 * X * p X) atTop (𝓝 0)
+but is expected to have type
+  Tendsto ?m.89 ?m.92 (𝓝 (j 0))
+in the application
+  ge_of_tendsto h0
+SHO26_MUTATE.lean:159:65: error: Application type mismatch: The argument
+  hj
+has type
+  0 ≤ j 0
+but is expected to have type
+  ?m.124 ≤ 0
+in the application
+  neg_nonneg.mpr hj
+SHO26_MUTATE.lean:178:2: error: linarith failed to find a contradiction
+p p' j : ℝ → ℝ
+h : ActionOf p j
+hp0 : p 0 = 0
+hpos : ∀ (x : ℝ), 0 ≤ x → 0 ≤ p x
+hd : ∀ (x : ℝ), 0 ≤ x → HasDerivAt p (p' x) x
+hle : ∀ (x : ℝ), 0 ≤ x → p' x ≤ 1
+X : ℝ
+hX : 0 ≤ X
+h0 : j X + p X ^ 2 = 0
+he : ∀ (t : ℝ), 0 ≤ t → HasDerivAt (fun t => j t + p t ^ 2) (-2 * p t + 2 * p t * p' t) t
+hm : AntitoneOn (fun t => j t + p t ^ 2) (Icc 0 X)
+this : j X + p X ^ 2 ≤ j 0 + 0 ^ 2
+a✝ : 0 < j 0
+⊢ False
+failed
+SHO26_MUTATE.lean:212:2: error: linarith failed to find a contradiction
+p j : ℝ → ℝ
+L n : ℝ
+h : ActionOf p j
+hp : MonotoneOn p (Ici 0)
+hpos : ∀ (x : ℝ), 0 ≤ x → 0 ≤ p x
+hmu : ∀ (x : ℝ), 0 ≤ x → p x ≤ x
+hL : Tendsto p atTop (𝓝 L)
+h0 : Tendsto (fun X => j X + 2 * X * p X - n * p X ^ 2) atTop (𝓝 0)
+h1 : Tendsto (fun x => j x + 2 * x * p x - n * p x ^ 2 + (n - 2) * p x ^ 2) atTop (𝓝 ((n - 2) * L ^ 2))
+X : ℝ
+hX : 0 ≤ X
+hP0 : 0 ≤ p X
+hPX : p X ≤ X
+hd1 : ∀ (t : ℝ), 0 ≤ t → HasDerivAt (fun t => j t + t ^ 2) (-2 * p t + 2 * t) t
+m1 : MonotoneOn (fun t => j t + t ^ 2) (Icc 0 (p X))
+hd2 : ∀ (t : ℝ), 0 ≤ t → HasDerivAt (fun t => j t + 2 * p X * t) (-2 * p t + 2 * p X * 1) t
+m2 : MonotoneOn (fun t => j t + 2 * p X * t) (Icc (p X) X)
+e1 : j 0 + 0 ^ 2 ≤ j (p X) + p X ^ 2
+e2 : j (p X) + 2 * p X * p X ≤ j X + 2 * p X * X
+a✝ : j X + 2 * X * p X - n * p X ^ 2 + (n - 2) * p X ^ 2 < j 0
+⊢ False
+failed
+SHO26_MUTATE.lean:237:2: error: unsolved goals
+case refine_4
+⊢ 9 / 2 = -(9 / 2)
+exit 1
