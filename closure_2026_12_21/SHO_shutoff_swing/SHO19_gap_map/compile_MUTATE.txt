@@ -1,0 +1,121 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:203:61: error: `field_simp` made no progress on the goal
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:212:2: error: linarith failed to find a contradiction
+T : Type u_1
+P : T → Prop
+kap : T → ℝ
+D : ℝ → T → T
+hk : ∀ l > 0, ∀ (t : T), kap (D l t) = kap t
+t0 : T
+h0 : P t0
+k : ℝ
+hk0 : 0 < k
+hsel : ∀ (t : T), P t → kap t = k
+h : ∀ l > 0, P (D l t0)
+h1 : k = k
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:217:46: error: Type mismatch
+  HasDerivAt.add_const ?m.113 (hW x)
+has type
+  HasDerivAt (fun x => W x + ?m.113) (W' x) x
+but is expected to have type
+  HasDerivAt (fun s => W s + (8 * Real.pi / k ^ 2 - W 0)) (W' x + (8 * Real.pi / k ^ 2 - W 0)) x
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:234:2: error: linarith failed to find a contradiction
+case h1
+q : ℚ
+k : ℝ
+h : (1 / 2) ^ 2 = 8 * ↑q
+hk : k = 1 / 2
+hq : ↑q ≠ 0
+a✝ : 1 < 32 * ↑q * Real.pi
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:240:41: error: Tactic `assumption` failed
+
+p : ℝ → ℝ
+w u : ℝ
+hw : 0 < w
+hu : 0 < u
+hmono : AntitoneOn p (Icc 0 u)
+⊢ MonotoneOn p (Icc 0 u)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:243:19: error: Type mismatch
+  hmono hs (right_mem_Icc.mpr (LT.lt.le hu)) hs.right
+has type
+  p u ≤ p s
+but is expected to have type
+  p s ≤ p u
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:263:25: error: linarith failed to find a contradiction
+p : ℝ → ℝ
+w u : ℝ
+hw : 0 < w
+hw1 : w ≤ 3
+hu : 0 < u
+hc : ContinuousOn p (Icc 0 u)
+hmono : StrictMonoOn (fun s => s - p s) (Icc 0 u)
+hcy : ContinuousOn (fun s => s - p s) (Icc 0 u)
+h1 : u ^ 2 / 2 - ∫ (x : ℝ) in 0..u, p x < u * (u - p u)
+hint : IntervalIntegrable p volume 0 u
+hid : ∫ (s : ℝ) in 0..u, s = u ^ 2 / 2
+a✝ : u ^ 2 < u ^ 2 * w
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:275:2: error: linarith failed to find a contradiction
+case h1
+W : ℝ → ℝ
+b V : ℝ
+hb : 0 < b
+hI : Inversion W b
+h0 : Tendsto W (𝓝[>] 0) (𝓝 V)
+hN : Tendsto (fun x => W x / x ^ 2) atTop (𝓝 1)
+h1 : Tendsto (fun x => W (b / x) / b) atTop (𝓝 (V / b))
+h2 : (fun x => W x / x ^ 2) =ᶠ[atTop] fun x => W (b / x) / b
+h3 : b = V
+a✝ : V < 2 * b
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:280:2: error: Type mismatch
+  Tendsto.congr' ?m.83 (Tendsto.comp h0 (tendsto_div_zero b hb))
+has type
+  Tendsto ?m.80 atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun x => (W x - x ^ 2) / x) atTop (𝓝 1)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:294:52: error: Application type mismatch: The argument
+  le_max_left ?m.165 ?m.166
+has type
+  ?m.165 ≤ max ?m.165 ?m.166
+but is expected to have type
+  x0 ≤ x1
+in the application
+  hmono (le_max_left ?m.165 ?m.166)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:321:2: error: linarith failed to find a contradiction
+s : ℝ
+hs : 0 < s
+h : s ^ 2 + (s ^ 2 - 2 * s + Real.log (1 + s)) = 2 * s ^ 2 * (s / (1 + s))
+h1 : 0 < 1 + s
+h2 : -Real.log (1 + s) < (1 + s)⁻¹ - 1
+h3 : 2 * s ^ 2 * (s / (1 + s)) = 2 * s ^ 2 - 2 * s + 2 * (1 - (1 + s)⁻¹)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:327:19: error: Type mismatch
+  LT.lt.le (hboost y hy)
+has type
+  x y ≤ y
+but is expected to have type
+  y ≤ x y
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:327:64: error: Application type mismatch: The argument
+  hboost s ⟨hs, le_refl s⟩
+has type
+  x s < s
+but is expected to have type
+  s < x s
+in the application
+  ⟨right_mem_Icc.mpr (LT.lt.le hs), hboost s ⟨hs, le_refl s⟩⟩
+../../closure_2026_12_21/SHO_shutoff_swing/SHO19_gap_map/SHO19_MUTATE.lean:335:11: error: Application type mismatch: The argument
+  Eq.trans (hout x) (Eq.symm (hout y))
+has type
+  f (R3 x) = f (R3 y)
+of sort `Prop` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  hf (Eq.trans (hout x) (Eq.symm (hout y)))
+exit 1

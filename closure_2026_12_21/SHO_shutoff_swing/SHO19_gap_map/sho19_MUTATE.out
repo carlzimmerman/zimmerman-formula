@@ -1,0 +1,97 @@
+== 0. The map ==
+   303  not an attempt at a derivation (audit, data, Lean bookkeeping, kappa-blind, pending)
+   136  free ratio: a coupling, normalisation or initial datum stays free
+    98  answer put in: posit, identity, circular, tuned insertion
+    70  fixed number, wrong value (mostly one odd power of pi, or a multiple of c H)
+    62  menu: several equally good readings, no rule to choose
+    46  unhealthy, wrong sign or wrong law
+    34  zero mode: the vacuum constant does not enter the law
+    29  only an inequality, or no stationary point / no root
+    20  traded for the shape, tail, cutoff or end of the law
+    16  excluded by data or by a second prediction
+    14  integers, indices, topology: fix Lambda or nothing, never a0
+    12  hbar does not cancel: wrong by tens of orders
+     8  set by surroundings, mass or epoch
+PASS every one of the 848 rows has one primary reason
+  Delta = 8 pi/kappa^2 window: 49.9 to 113.8
+== 1. Round 1 ==
+C1: 2 u^2 mu = F(u)
+FAIL C1 no expanding empty state (no root, difference > 0)
+  trial C1: no kappa. region A empty for this law
+C2: clock scalar, minisuperspace N[-6h^2 - 2J]: 6h^2 - 2J + 2 h J_h = 0, checked by finite difference
+PASS C2 even: time-time expression positive, no root
+  trial C2 even: no kappa. region A empty
+PASS C2 odd: time-time expression positive, no root
+  trial C2 odd: no kappa. region A empty
+FAIL C2 even equals twice C1
+C3: perfect square, W = (1+x^3)^(2/3)
+PASS C3 inversion W(x) = (x^2/b) W(b/x), b = 1 and 7
+  trial C3: kappa canonical 5.013, alt 4.149. MISS; the pull falls as 1/x^2
+C4: ln(1+s) = s/(1+s)
+PASS C4 reduces to 2[ln(1+s) - s/(1+s)] and is positive for s > 0
+  trial C4: no kappa. the smooth self-dual point does not exist
+C5: Int_0^s 2x dy - s^2
+PASS C5 no root: 2 Int x dy > s^2
+  trial C5: no kappa. the boost itself forbids it
+C6: kappa = sqrt(8 pi/3) v/c
+   v = 50 km/s: kappa = 4.83e-04
+   v = 200 km/s: kappa = 1.93e-03
+   v = 300 km/s: kappa = 2.90e-03
+  trial C6: kappa canonical 0.001931, alt 0.001598. v = 200 km/s; goes as M^(1/4)
+== 2. Round 2 ==
+PASS identity: C2 even / 2 = u^2 - 2 Int s p' ds at w = 1
+PASS no root for w = 0.5, 1
+PASS M1 exactly one root
+  trial M1: kappa canonical 10.68, alt 8.843. w = 2, u = 0.6636, cH/a0 = 0.2709
+PASS M2 exactly one root
+  trial M2: kappa canonical 7.121, alt 5.894. w = 3, u = 1.2193, cH/a0 = 0.4064
+  M3a: roots s = [6.6326]  residual sign at both ends True False
+  trial M3a: kappa canonical 0.7558, alt 0.6256. s = 6.6326, V = 43.992; above s the pull is the mirror image and falls
+    IN WINDOW on alt: chance of at least one such value in 178 trials = 1 - 1.2e-12
+  M3b: roots s = [1.5567]  residual sign at both ends True False
+  trial M3b: kappa canonical 3.221, alt 2.665. s = 1.5567, V = 2.423; above s the pull is the mirror image and falls
+  M4: mu <= 1 everywhere for b up to 6.345: kappa >= 1.990; mu max at b = 100: 2.33
+  trial M4: kappa free. a bound only; the bound lies above the window
+  trial M5: kappa canonical 2.894, alt 2.396. a0 = c H
+  trial D1: no kappa. R3 constant outside bodies, no deep law (Lean: lapse_linear_no_law)
+== 3. Round 3 ==
+  M6: kappa = 0.47: ln u = 57.89 (1 + 4 pi/kappa^2 = 57.89), log10 w = 48.2
+  M6: kappa = 0.5: ln u = 51.27 (1 + 4 pi/kappa^2 = 51.27), log10 w = 42.5
+  M6: kappa = 0.71: ln u = 25.93 (1 + 4 pi/kappa^2 = 25.93), log10 w = 20.8
+PASS M6 the window needs w above 1e19
+  trial M6: kappa free. w is a free coupling
+PASS M3a rebuilt through the a-family at a = 1 (two code paths)
+PASS M3a: Delta = 2 Int p dx equals V = s^2, so P1 comes out of the symmetry
+   Delta = 44.002, V = 43.992;  a0 = 1.41e-10 m/s^2 if kappa = 1/2 is 9.36e-11 (record value, not recomputed)
+   extra pull in a0: x, M3a, RAR kernel: [(3, 0.6471, 0.6471), (6.6, 0.5659, 0.5659), (10, 0.4623, 0.4553), (20, 0.2764, 0.2345), (44, 0.1185, 0.0582), (100, 0.0375, 0.0045), (1000, 0.0006, 0.0)]
+   left-over pull at Saturn b^2/(3x^2) = 4.2e-19 m/s^2
+   M7: levels of the two carriers 0.647, 0.648 a0; pull peaks at x = 3.19
+PASS M7: the pull falls, so one carrier is not enough; the two levels agree to 1 %
+  trial M7: kappa canonical 0.7558, alt 0.6256. same number as M3a; level scalar fails equal fall of Sun and planets (SHO12)
+    IN WINDOW on alt: chance of at least one such value in 184 trials = 1 - 4.8e-13
+   M8: a = 0.2: no self-dual point
+   M8: a = 0.3: no self-dual point
+   M8: a = 0.4: s = 36.282, kappa = 0.138, S'''/s = +0.0087
+   M8: a = 0.5: s = 23.807, kappa = 0.211, S'''/s = +0.0099
+   M8: a = 0.6: s = 16.929, kappa = 0.296, S'''/s = +0.0109
+   M8: a = 0.7: s = 12.722, kappa = 0.394, S'''/s = +0.0115
+   M8: a = 0.8: s = 9.953, kappa = 0.504, S'''/s = +0.0119
+   M8: a = 0.9: s = 8.028, kappa = 0.624, S'''/s = +0.0120
+   M8: a = 1.0: s = 6.633, kappa = 0.756, S'''/s = +0.0118
+   M8: a = 1.1: s = 5.587, kappa = 0.897, S'''/s = +0.0114
+   M8: a = 1.2: s = 4.781, kappa = 1.049, S'''/s = +0.0106
+   M8: a = 1.3: s = 4.146, kappa = 1.209, S'''/s = +0.0097
+   M8: a = 1.4: s = 3.637, kappa = 1.379, S'''/s = +0.0085
+   M8: a = 1.5: s = 3.221, kappa = 1.557, S'''/s = +0.0070
+   M8: a = 1.6: s = 2.876, kappa = 1.743, S'''/s = +0.0053
+   M8: a = 1.7: s = 2.587, kappa = 1.938, S'''/s = +0.0033
+   M8: a = 1.8: s = 2.343, kappa = 2.140, S'''/s = +0.0011
+   M8: a = 1.9: s = 2.133, kappa = 2.350, S'''/s = -0.0013
+   M8: a = 2.0: s = 1.953, kappa = 2.567, S'''/s = -0.0040
+  trial M8: kappa canonical 2.24, alt 1.854. a = 1.8482, s = 2.2378
+   scan values of the a-family inside the window: [(0.8, 0.504), (0.9, 0.624)]. The scan is one family; counted value by value the total would be 205: 1 - 1.9e-14
+  trial M9: kappa free. b free
+  trial M10: kappa free. no scale
+== trials here 19, total 187, chance figure 1 - 3.0e-13; for the 19 alone 0.947
+== checks 14 of 16
+exit 1
