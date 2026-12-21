@@ -161,3 +161,22 @@ No number of that run is used. **Changes, fixed now:**
 
 Everything else of D4 stands: the fit, its bounds and loss, the bend as what no orbit absorbs,
 the zero-mass subtraction, which objects get it, control K8 with its limits, the word rule.
+
+## D6 (2026-12-20, committed alone, before the run it governs)
+
+**What the fourth run showed** (script a0c050cb69, outputs kept as `syl2_run4_k8fail.out` /
+`.json`). Control K8 failed again and the run reads NOT EVALUABLE: the zero-mass refit left a
+cost of 116 and the flag "nodes do not cover the members" was printed for most refits. Cause:
+D5's node span (plus and minus 8 Myr about the reference point) is wrong for this stream. On
+the fitted orbit the members' range phi1 = -7 to 24 runs from 3 Myr *ahead* of the reference
+point to 25 Myr *behind* it, at 2.7 to 11 kpc from the Sun: the stream is seen nearly end-on.
+No non-linear refit number of that run is used. (Its clusters, linearised refits, error draws
+and controls K1 to K7 repeat the second run and stand.)
+
+**Change, fixed now:** the nodes cover 6 Myr ahead to 40 Myr behind the reference point, every
+0.05 Myr within 6 Myr of it and every 0.4 Myr beyond (the sky moves slowly there). Nothing
+else changes.
+
+**Information lines added, no word:** the LMC at half its catalogue mass in each field's word
+bracket (does the refit bend scale with the mass), and the sign of every refit bend is printed
+beside the observed bend's sign, because the frozen share F uses the size only.
