@@ -1,0 +1,95 @@
+data {'n_files': 175, 'sha256_rotmod_concatenated': '469f4f556dc813b2343187f525c120b66f36c696ac814a0426e12ce4c83aae3d', 'sha256_table': '5aa0501f6b0d881fa579030e315e7b5b6ef561a5bd3a07472f9929c7e5728243', 'n_gal': 149, 'n_pts': 2700, 'n_bulge': 31}
+kappa=1/2 gives a0 = {'canonical': 9.36e-11, 'alt': 1.131e-10}
+PASS footing densities
+PASS R1 right side equals sqrt(8 pi/Delta) by integration (worst 2.8e-12 dex)
+
+PRIMARY (mass-to-light 0.5, fitted floor f=0.046): a = 1.054 +- 0.191 (stat), log a0 = -9.9862 +- 0.0379, a0 = 1.032e-10; corr +0.42; edge [0.003, 0.0, 0.0]
+  naive curvature errors (points taken as independent): a 0.075, log a0 0.0135
+PASS direct optimiser agrees with the grid
+  ml06     a 1.336 log a0 -9.9749  -2lnL 15446.7
+  abs5     a 0.997 log a0 -10.0000  -2lnL 15268.4
+  none     a 0.960 log a0 -9.9974  -2lnL 21155.3
+  profile  a 1.059 log a0 -9.9872  -2lnL 14798.4
+  flow     a 1.078 log a0 -9.9991  -2lnL 15459.3
+  rin      a 1.025 log a0 -9.9910  -2lnL 14789.2
+
+F1: shape 1.054 +- 0.191 stat +- 0.297 sys (configs [1.054 1.336 0.997 0.96 ]); log a0 -9.9862 +- 0.0379 +- 0.0178; a0 1.032e-10; -2lnL 15452.4
+   canonical: kappa measured 0.551, from shape 1.065; T -0.286 stat 0.112 sys 0.151 (M/L 0.143, floor 0.050; 5 km/s alone 0.022) sigma_T 0.188 ratio 1.52; frozen rule R1-UNDECIDED; with the 0.05 restriction R1-UNDECIDED; T configs [-0.286 -0.429 -0.263 -0.236]; boot T>0 0.0095
+   alt: kappa measured 0.456, from shape 1.065; T -0.368 stat 0.112 sys 0.151 (M/L 0.143, floor 0.050; 5 km/s alone 0.022) sigma_T 0.188 ratio 1.96; frozen rule R1-UNDECIDED; with the 0.05 restriction R1-UNDECIDED; T configs [-0.368 -0.511 -0.346 -0.318]; boot T>0 0.0020
+
+F2: shape 1.047 +- 0.117 stat +- 0.197 sys (configs [1.047 1.226 1.012 0.965]); log a0 -9.9812 +- 0.0424 +- 0.0280; a0 1.044e-10; -2lnL 15451.4
+   canonical: kappa measured 0.558, from shape 1.145; T -0.312 stat 0.137 sys 0.203 (M/L 0.177, floor 0.099; 5 km/s alone 0.032) sigma_T 0.244 ratio 1.28; frozen rule R1-UNDECIDED; with the 0.05 restriction R1-UNDECIDED; T configs [-0.312 -0.489 -0.281 -0.214]; boot T>0 0.0195
+   alt: kappa measured 0.462, from shape 1.145; T -0.395 stat 0.137 sys 0.203 (M/L 0.177, floor 0.099; 5 km/s alone 0.032) sigma_T 0.244 ratio 1.61; frozen rule R1-UNDECIDED; with the 0.05 restriction R1-UNDECIDED; T configs [-0.395 -0.572 -0.363 -0.296]; boot T>0 0.0065
+
+F3: shape 1.102 +- 0.118 stat +- 0.245 sys (configs [1.102 1.302 1.044 0.96 ]); log a0 -9.9601 +- 0.0393 +- 0.0237; a0 1.096e-10; -2lnL 15465.7
+   canonical: kappa predicted 0, T=+inf; n=2 is 3.3 sigma above the fit; R1-FAILS
+   alt: kappa predicted 0, T=+inf; n=2 is 3.3 sigma above the fit; R1-FAILS
+
+F4: shape 5.324 +- 1.043 stat +- 1.288 sys (configs [5.324 4.509 5.267 4.327]); log a0 -10.0025 +- 0.0342 +- 0.0292; a0 9.942e-11; -2lnL 15428.3
+   canonical: kappa measured 0.531, from shape 2.022; T -0.581 stat 0.058 sys 0.103 (M/L 0.056, floor 0.086; 5 km/s alone 0.023) sigma_T 0.118 ratio 4.92; frozen rule R1-FAILS; with the 0.05 restriction R1-UNDECIDED; T configs [-0.581 -0.636 -0.604 -0.667]; boot T>0 0.0230
+   alt: kappa measured 0.439, from shape 2.022; T -0.663 stat 0.058 sys 0.103 (M/L 0.056, floor 0.086; 5 km/s alone 0.023) sigma_T 0.118 ratio 5.62; frozen rule R1-FAILS; with the 0.05 restriction R1-UNDECIDED; T configs [-0.663 -0.719 -0.686 -0.749]; boot T>0 0.0215
+
+VARIANTS (T canonical; subtract 0.082 for alt)
+  no_bulge        a 1.200 log a0 -10.0135 T -0.397
+  bulge_only      a 0.887 log a0 -9.8720 T -0.059
+  quality1        a 0.797 log a0 -9.9577 T -0.075
+  flow_distances  a 1.078 log a0 -9.9991 T -0.313
+  R_above_1kpc    a 1.025 log a0 -9.9910 T -0.273
+  profile         a 1.059 log a0 -9.9872 T -0.289
+  leave one galaxy out, five largest T shifts [('UGC06787', 0.045), ('F571-8', 0.038), ('UGC03580', 0.033), ('NGC5371', 0.031), ('UGC09133', -0.026)]
+
+FREE MASS-TO-LIGHT CENTRE: a 1.222+-0.255, log a0 -9.9788+-0.0358, centre 0.557+-0.046; corr(a,log a0) +0.39, corr(a,centre) +0.51, corr(log a0,centre) -0.08
+   canonical: T -0.375 +- 0.123 (stat)
+   alt: T -0.457 +- 0.123 (stat)
+   centre 0.30: a 0.050 log a0 -9.9714 d(-2lnL) 285.0 T(can) +1.715
+   centre 0.35: a 0.303 log a0 -9.9818 d(-2lnL) 176.9 T(can) +0.531
+   centre 0.40: a 0.638 log a0 -9.9870 d(-2lnL) 97.0 T(can) +0.041
+   centre 0.45: a 0.866 log a0 -9.9875 d(-2lnL) 42.1 T(can) -0.159
+   centre 0.50: a 1.050 log a0 -9.9847 d(-2lnL) 11.0 T(can) -0.282
+   centre 0.55: a 1.207 log a0 -9.9796 d(-2lnL) 0.0 T(can) -0.367
+   centre 0.60: a 1.344 log a0 -9.9730 d(-2lnL) 6.1 T(can) -0.431
+   centre 0.65: a 1.467 log a0 -9.9655 d(-2lnL) 26.8 T(can) -0.480
+   centre 0.70: a 1.577 log a0 -9.9576 d(-2lnL) 58.3 T(can) -0.519
+   centre 0.75: a 1.676 log a0 -9.9494 d(-2lnL) 99.4 T(can) -0.551
+   centre 0.80: a 1.767 log a0 -9.9411 d(-2lnL) 149.1 T(can) -0.577
+   centre 0.85: a 1.850 log a0 -9.9331 d(-2lnL) 204.9 T(can) -0.599
+   centre 0.90: a 1.924 log a0 -9.9251 d(-2lnL) 266.0 T(can) -0.617
+
+FAMILY QUALITY, -2lnL minus F1, with the galaxy-to-galaxy error
+  F2: -0.4 +- 2.2
+  F3: +13.4 +- 10.7
+  F4: -24.5 +- 17.3
+
+per-galaxy minimum minus scipy, worst 0.000; Laplace minus sampled integral: mean -0.007, worst 0.275 (in -2lnL)
+PASS nuisance minimum agrees with scipy within 0.1
+PASS Laplace within 0.3 of the sampled integral
+   floor mode f: worst per-galaxy gain from 20 random starts 0.001
+   floor mode abs5: worst per-galaxy gain from 20 random starts 0.001
+   floor mode none: worst per-galaxy gain from 20 random starts 0.001
+PASS every galaxy at its lowest minimum in all three floor modes (0.1)
+PASS bootstrap draws finite
+BINNED ROUTE: raw a 0.738 log a0 -9.9767; bias on 100 mocks [ 0.01  -0.009] (MC err [0.044 0.006]); corrected a 0.728 +- 0.220, log a0 -9.9675 +- 0.0431; T(can) -0.026
+PASS binned route agrees with the main fit within 2 combined sigma
+
+SHAPE-FREE BOUND
+  g_obs 3.98e-12-6.31e-12 (x to 0.06): 1-mu +0.444 +- 0.171 stat, 0.088 M/L; galaxies 2; not constrained
+  g_obs 6.31e-12-1.00e-11 (x to 0.10): 1-mu +0.711 +- 0.059 stat, 0.037 M/L; galaxies 7; constrained
+  g_obs 1.00e-11-1.58e-11 (x to 0.15): 1-mu +0.773 +- 0.023 stat, 0.016 M/L; galaxies 21; constrained
+  g_obs 1.58e-11-2.51e-11 (x to 0.24): 1-mu +0.744 +- 0.015 stat, 0.024 M/L; galaxies 58; constrained
+  g_obs 2.51e-11-3.98e-11 (x to 0.39): 1-mu +0.753 +- 0.012 stat, 0.033 M/L; galaxies 86; constrained
+  g_obs 3.98e-11-6.31e-11 (x to 0.61): 1-mu +0.684 +- 0.015 stat, 0.052 M/L; galaxies 91; constrained
+  g_obs 6.31e-11-1.00e-10 (x to 0.97): 1-mu +0.585 +- 0.022 stat, 0.076 M/L; galaxies 84; constrained
+  g_obs 1.00e-10-1.58e-10 (x to 1.54): 1-mu +0.456 +- 0.034 stat, 0.104 M/L; galaxies 63; constrained
+  g_obs 1.58e-10-2.51e-10 (x to 2.43): 1-mu +0.357 +- 0.041 stat, 0.127 M/L; galaxies 51; constrained
+  g_obs 2.51e-10-3.98e-10 (x to 3.86): 1-mu +0.262 +- 0.056 stat, 0.147 M/L; galaxies 40; not constrained
+  g_obs 3.98e-10-6.31e-10 (x to 6.11): 1-mu +0.148 +- 0.054 stat, 0.170 M/L; galaxies 27; not constrained
+  g_obs 6.31e-10-1.00e-09 (x to 9.69): 1-mu +0.037 +- 0.051 stat, 0.192 M/L; galaxies 18; not constrained
+  g_obs 1.00e-09-1.58e-09 (x to 15.35): 1-mu +0.038 +- 0.058 stat, 0.191 M/L; galaxies 13; not constrained
+  g_obs 1.58e-09-2.51e-09 (x to 24.33): 1-mu +0.018 +- 0.078 stat, 0.194 M/L; galaxies 9; not constrained
+  g_obs 2.51e-09-3.98e-09 (x to 38.56): 1-mu +0.045 +- 0.063 stat, 0.191 M/L; galaxies 6; not constrained
+  g_obs 3.98e-09-6.31e-09 (x to 61.12): 1-mu +0.014 +- 0.172 stat, 0.197 M/L; galaxies 5; not constrained
+  g_obs 6.31e-09-1.00e-08 (x to 96.86): 1-mu +0.407 +- 0.139 stat, 0.119 M/L; galaxies 2; not constrained
+  centre 0.5: x_max 2.43, Delta(x<x_max) 2.51 +- 0.20, kappa <= 3.16 (95 per cent: 3.39)
+  centre 0.6: x_max 2.43, Delta(x<x_max) 1.86 +- 0.23, kappa <= 3.68 (95 per cent: 4.14)
+failures: 0
+exit 0

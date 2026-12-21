@@ -1,0 +1,153 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:488:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  π ^ 4 / (15 * a ^ 4)
+in the target expression
+  ∫ (y : ℝ) in Ioi 0, y ^ 3 / (rexp (a * y) - 1) = π ^ 4 / (16 * a ^ 4)
+
+a : ℝ
+ha : 0 < a
+F : ℕ → ℝ → ℝ := fun n y => y ^ 3 * rexp (-((↑n + 1) * a) * y)
+hb : ∀ (n : ℕ), 0 < (↑n + 1) * a
+hint : ∀ (n : ℕ), Integrable (F n) (volume.restrict (Ioi 0))
+hnorm : ∀ (n : ℕ), ∫ (y : ℝ) in Ioi 0, ‖F n y‖ = 6 / ((↑n + 1) * a) ^ 4
+h1 : ∀ (n : ℕ), ∫ (y : ℝ) in Ioi 0, F n y = 6 / ((↑n + 1) * a) ^ 4
+hS : HasSum (fun x => 6 / ((↑x + 1) * a) ^ 4) (∫ (a : ℝ) in Ioi 0, ∑' (i : ℕ), F i a)
+⊢ ∫ (y : ℝ) in Ioi 0, y ^ 3 / (rexp (a * y) - 1) = π ^ 4 / (16 * a ^ 4)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:531:2: error: unsolved goals
+case right
+a : ℝ
+ha : 0 < a
+ha2 : a ≤ 2
+mu : ℝ → ℝ
+hmu : ∀ y > 0, mu (f a y) = y ^ 2 / f a y
+hinj : InjOn (f a) (Ioi 0)
+hd : ∀ y ∈ Ioi 0, HasDerivWithinAt (f a) (2 * y + hp a y) (Ioi 0) y
+hpt : EqOn (fun y => |2 * y + hp a y| • (f a y * (1 - mu (f a y)))) (fun y => 2 * (y * h a y) + h a y * hp a y) (Ioi 0)
+hi1 : IntegrableOn (fun y => 2 * (y * h a y)) (Ioi 0) volume
+hi2 : IntegrableOn (fun y => h a y * hp a y) (Ioi 0) volume
+e1 : ∫ (x : ℝ) in Ioi 0, x * (1 - mu x) = ∫ (x : ℝ) in f a '' Ioi 0, x * (1 - mu x)
+e2 : ∫ (y : ℝ) in Ioi 0, y * h a y = a * ∫ (y : ℝ) in Ioi 0, y ^ 3 / (rexp (a * y) - 1)
+⊢ π ^ 4 * 4 = π ^ 4 * a * 4
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:545:61: error: unsolved goals
+a : ℝ
+ha : 0 < a
+ha2 : a ≤ 2
+y : ℝ
+hy : y > 0
+hm : f a y ∈ f a '' Ioi 0
+h1 : Function.invFunOn (f a) (Ioi 0) (f a y) ∈ Ioi 0
+h2 : f a (Function.invFunOn (f a) (Ioi 0) (f a y)) = f a y
+h3 : Function.invFunOn (f a) (Ioi 0) (f a y) = y
+⊢ y ^ 2 / f a y = 2 * y ^ 2 / f a y
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:553:75: error: unsolved goals
+a s : ℝ
+hs : 0 < s
+⊢ s + s * a * (-1 + rexp (a * √s))⁻¹ = s + s * a * (-1 + rexp (a * √(s * 2)))⁻¹
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:557:59: error: unsolved goals
+a : ℝ
+ha : 0 < a
+hp : 0 < π
+h1 : 8 * π / (4 * π ^ 4 / (15 * a ^ 3)) = 30 / π ^ 3 * a ^ 3
+h2 : a ^ 3 = (a ^ (3 / 2)) ^ 2
+⊢ √(30 / π ^ 3) * a ^ (3 / 2) = 2 * (√(30 / π ^ 3) * a ^ (3 / 2))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:572:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  R1rhs a
+in the target expression
+  a0 / (c * √(G * rho)) = √(30 / π ^ 3) * a ^ (1 / 2)
+
+a a0 c G rho : ℝ
+ha : 0 < a
+ha2 : a ≤ 2
+h0 : 0 < a0
+hc : 0 < c
+hG : 0 < G
+hr : 0 < rho
+mu : ℝ → ℝ
+hmu : ∀ y > 0, mu (f a y) = y ^ 2 / f a y
+hread : rho * c ^ 2 = a0 ^ 2 * (4 * π ^ 4 / (15 * a ^ 3)) / (8 * π * G)
+hp : 0 < π
+⊢ a0 / (c * √(G * rho)) = √(30 / π ^ 3) * a ^ (1 / 2)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:591:55: error: Application type mismatch: The argument
+  ha
+has type
+  a ∈ Ioi 0
+but is expected to have type
+  0 < b
+in the application
+  le_of_lt ha
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:599:33: error: Application type mismatch: The argument
+  hb
+has type
+  0 < b
+but is expected to have type
+  2 * b ∈ Ioi 0
+in the application
+  StrictMonoOn.injOn R1_strictMono ha hb
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:599:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  R1rhs b
+in the target expression
+  a0 / (c * √(G * rho)) = R1rhs (2 * b)
+
+a b a0 b0 c G rho : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 < c
+hG : 0 < G
+hr : 0 < rho
+h1 : a0 / (c * √(G * rho)) = R1rhs a
+h2 : b0 / (c * √(G * rho)) = R1rhs b
+hs : 0 < √(G * rho)
+h : a0 = b0
+⊢ a0 / (c * √(G * rho)) = R1rhs (2 * b)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:601:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * b
+in the target expression
+  b0 / (c * √(G * rho)) = R1rhs b
+
+case mpr
+a b a0 b0 c G rho : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 < c
+hG : 0 < G
+hr : 0 < rho
+h1 : a0 / (c * √(G * rho)) = R1rhs a
+h2 : b0 / (c * √(G * rho)) = R1rhs b
+hs : 0 < √(G * rho)
+h : a = 2 * b
+⊢ a0 = b0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:605:95: error: unsolved goals
+a k : ℝ
+ha : 0 < a
+hk : k = R1rhs a
+hp : 0 < π
+h2 : (a ^ (3 / 2)) ^ 2 = a ^ 3
+⊢ 15 = 30
+../../closure_2026_12_21/SHO_shutoff_swing/SHO7_shape_test/SHO7_MUTATE.lean:626:2: error: Type mismatch
+  Tendsto.congr' ?m.266 h2
+has type
+  Tendsto ?m.263 (𝓝[>] 0) (𝓝 (1 - a / 2))
+but is expected to have type
+  Tendsto (fun s => nu a s - 1 / √s) (𝓝[>] 0) (𝓝 (1 - a))
+'SHO7.bose_integral_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.Delta_thermal_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.mu_exists_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.f_is_law_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.kappa_family_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.R1_from_reading_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.R1_strictMono_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.R1_one_to_one_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.R1_inverse_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO7.small_s_M' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
