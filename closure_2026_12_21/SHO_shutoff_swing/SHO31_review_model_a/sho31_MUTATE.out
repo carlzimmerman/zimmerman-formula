@@ -1,0 +1,80 @@
+SHO31_MUTATE. Information only; footings never pooled; kappa = 1/2 FITTED
+
+== 1. Controls of the own solver
+PASS linear_limit: strong-field limit equals the closed forms for pull and quadrupole
+PASS grid: doubling the grid changes nothing at 1e-6
+
+== 2. Sun and planets (part of each line; Q2 line 5.2e-27; Mars 1.40e-15, Saturn 6.9e-15 m/s^2)
+field read as the actual pull (record's convention, converted through the law) or as the Newtonian pull
+  [canonical] l 6.978 kAU, field 1.778 actual   : Q2 5.165e-27 = 0.993 | Earth 0.214 Mars 2.000 Saturn 2.553 | Saturn with the quadrupole added at its worst angle 2.910
+  [canonical] l 6.978 kAU, field 1.778 newtonian: Q2 3.808e-27 = 0.732 | Earth 0.152 Mars 1.423 Saturn 1.815 | Saturn with the quadrupole added at its worst angle 2.079
+  [canonical] l 6.978 kAU, field 1.900 actual   : Q2 4.840e-27 = 0.931 | Earth 0.199 Mars 1.865 Saturn 2.380 | Saturn with the quadrupole added at its worst angle 2.715
+  [canonical] l 6.978 kAU, field 1.900 newtonian: Q2 3.632e-27 = 0.698 | Earth 0.144 Mars 1.346 Saturn 1.718 | Saturn with the quadrupole added at its worst angle 1.969
+  [canonical] l 6.978 kAU, field 2.078 actual   : Q2 4.444e-27 = 0.855 | Earth 0.181 Mars 1.697 Saturn 2.165 | Saturn with the quadrupole added at its worst angle 2.473
+  [canonical] l 6.978 kAU, field 2.078 newtonian: Q2 3.406e-27 = 0.655 | Earth 0.133 Mars 1.249 Saturn 1.594 | Saturn with the quadrupole added at its worst angle 1.830
+  [canonical] l 6.978 kAU, field 2.320 actual   : Q2 4.011e-27 = 0.771 | Earth 0.161 Mars 1.511 Saturn 1.928 | Saturn with the quadrupole added at its worst angle 2.205
+  [canonical] l 6.978 kAU, field 2.320 newtonian: Q2 3.147e-27 = 0.605 | Earth 0.122 Mars 1.138 Saturn 1.452 | Saturn with the quadrupole added at its worst angle 1.670
+PASS G1_canonical: Q2 5.16e-27 at 1.778, 4.01e-27 at 2.32
+FAIL G3_canonical: Saturn 2.553 at 1.778, 1.928 at 2.32
+  [alt      ] l 7.234 kAU, field 1.778 actual   : Q2 5.423e-27 = 1.043 | Earth 0.234 Mars 2.192 Saturn 2.798 | Saturn with the quadrupole added at its worst angle 3.173
+  [alt      ] l 7.234 kAU, field 1.778 newtonian: Q2 3.853e-27 = 0.741 | Earth 0.159 Mars 1.491 Saturn 1.902 | Saturn with the quadrupole added at its worst angle 2.169
+  [alt      ] l 7.234 kAU, field 1.900 actual   : Q2 5.082e-27 = 0.977 | Earth 0.218 Mars 2.044 Saturn 2.609 | Saturn with the quadrupole added at its worst angle 2.961
+  [alt      ] l 7.234 kAU, field 1.900 newtonian: Q2 3.681e-27 = 0.708 | Earth 0.151 Mars 1.413 Saturn 1.802 | Saturn with the quadrupole added at its worst angle 2.057
+  [alt      ] l 7.234 kAU, field 2.078 actual   : Q2 4.667e-27 = 0.898 | Earth 0.199 Mars 1.860 Saturn 2.373 | Saturn with the quadrupole added at its worst angle 2.697
+  [alt      ] l 7.234 kAU, field 2.078 newtonian: Q2 3.460e-27 = 0.665 | Earth 0.140 Mars 1.313 Saturn 1.675 | Saturn with the quadrupole added at its worst angle 1.915
+  [alt      ] l 7.234 kAU, field 2.320 actual   : Q2 4.216e-27 = 0.811 | Earth 0.177 Mars 1.656 Saturn 2.113 | Saturn with the quadrupole added at its worst angle 2.405
+  [alt      ] l 7.234 kAU, field 2.320 newtonian: Q2 3.206e-27 = 0.617 | Earth 0.128 Mars 1.198 Saturn 1.529 | Saturn with the quadrupole added at its worst angle 1.751
+FAIL G1_alt: Q2 5.42e-27 at 1.778, 4.22e-27 at 2.32
+FAIL G3_alt: Saturn 2.798 at 1.778, 2.113 at 2.32
+
+== 4. Pal 4 through P4R1's likelihood, own filtered field
+  [canonical] key at Pal 4 X = 0.0078, length there 0.03 pc
+  [canonical] no filter: central Delta +16.53, p 0.000, sigma 2.17 (Newton 0.95, measured 0.88); corner Delta -0.69, p 0.275; cells rejecting 13 of 14
+PASS pal4_control_canonical: without a filter the law is rejected, as on record
+  [canonical] model A  : central Delta +16.53, p 0.000, sigma 2.17 (Newton 0.95, measured 0.88); corner Delta -0.69, p 0.275; cells rejecting 13 of 14
+FAIL G6_canonical: no justified cell rejects model A, central and corner p above 0.05
+  [alt] key at Pal 4 X = 0.0065, length there 0.04 pc
+  [alt] no filter: central Delta +18.82, p 0.000, sigma 2.26 (Newton 0.95, measured 0.88); corner Delta -0.33, p 0.203; cells rejecting 13 of 14
+PASS pal4_control_alt: without a filter the law is rejected, as on record
+  [alt] model A  : central Delta +18.82, p 0.000, sigma 2.26 (Newton 0.95, measured 0.88); corner Delta -0.33, p 0.203; cells rejecting 13 of 14
+FAIL G6_alt: no justified cell rejects model A, central and corner p above 0.05
+
+== 5. SPARC (G10a), 30 pc everywhere = worst case
+  [canonical] 2788 points: change rms 0.00000 dex, largest 0.0000; the record's scatter 0.05626 (carried) becomes at most 0.0563
+PASS G10a_canonical: under 0.0660 dex
+  [alt] 2788 points: change rms 0.00000 dex, largest 0.0000; the record's scatter 0.05583 (carried) becomes at most 0.0558
+PASS G10a_alt: under 0.0660 dex
+
+== 6. What was not used in choosing the numbers
+  [canonical] outer clusters other than Pal 4 (mass-to-light 1.6), 9 objects: median log10(measured/predicted) law -0.125, model A -0.125, Newton +0.165; chi2 law 43.4, model A 43.4, Newton 27.4
+      Pal 3 at 24"       size   20.2 pc, X 0.0087, length   0.0 pc: measured 1.70 +- 0.34; law 1.96, model A 1.96, Newton 0.75
+      Crater at 21"      size   19.6 pc, X 0.0040, length   0.0 pc: measured 1.96 +- 0.85; law 1.79, model A 1.79, Newton 0.62
+      Pyxis at 65"       size   17.1 pc, X 0.0516, length   0.0 pc: measured 1.24 +- 0.21; law 1.65, model A 1.65, Newton 0.81
+      Pyxis at 193"      size   17.1 pc, X 0.0516, length   0.0 pc: measured 0.87 +- 0.20; law 1.22, model A 1.22, Newton 0.60
+      NGC 2419 at 38"    size   19.8 pc, X 0.0091, length   0.0 pc: measured 5.51 +- 0.53; law 5.80, model A 5.80, Newton 4.38
+      NGC 2419 at 100"   size   19.8 pc, X 0.0091, length   0.0 pc: measured 2.63 +- 0.32; law 5.11, model A 5.11, Newton 3.23
+      NGC 2419 at 214"   size   19.8 pc, X 0.0091, length   0.0 pc: measured 1.64 +- 0.21; law 4.73, model A 4.73, Newton 2.29
+      Pal 14 at 77"      size   27.6 pc, X 0.0175, length   0.0 pc: measured 0.71 +- 0.16; law 1.41, model A 1.41, Newton 0.54
+      Pal 15 at 76"      size   20.0 pc, X 0.0551, length   0.0 pc: measured 1.32 +- 0.69; law 1.52, model A 1.52, Newton 0.76
+  [canonical]   the same without Pal 14 and Pal 15, 7 objects: median log10(measured/predicted) law -0.125, model A -0.125, Newton +0.165; chi2 law 37.6, model A 37.6, Newton 25.4
+  [canonical] Milky Way dwarfs fainter than M_V -8, half-light radius under 60 pc (mass-to-light 2), 11 objects: median log10(measured/predicted) law +0.923, model A +0.923, Newton +1.365; chi2 law 440.0, model A 440.0, Newton 772.8
+      Bootes II          size   38.2 pc, X 0.0495, length   0.0 pc: measured 1.92 +- 0.69; law 0.35, model A 0.35, Newton 0.17
+      Carina III         size   30.0 pc, X 0.0875, length   0.0 pc: measured 5.60 +- 3.20; law 0.27, model A 0.27, Newton 0.15
+      Horologium I       size   37.1 pc, X 0.0131, length   0.0 pc: measured 4.90 +- 1.85; law 0.59, model A 0.59, Newton 0.21
+      Hydrus I           size   59.3 pc, X 0.1086, length   0.0 pc: measured 2.70 +- 0.47; law 0.54, model A 0.54, Newton 0.31
+      Leo V              size   48.7 pc, X 0.0030, length   0.0 pc: measured 3.37 +- 1.38; law 1.15, model A 1.15, Newton 0.29
+      Pegasus IV         size   41.6 pc, X 0.0105, length   0.0 pc: measured 3.33 +- 1.02; law 0.87, model A 0.87, Newton 0.29
+      Pictor II          size   36.3 pc, X 0.0378, length   0.0 pc: measured 3.50 +- 1.00; law 0.33, model A 0.33, Newton 0.15
+      Reticulum II       size   57.7 pc, X 0.0690, length   0.0 pc: measured 3.60 +- 0.85; law 0.28, model A 0.28, Newton 0.15
+      Segue 1            size   23.9 pc, X 0.0944, length   0.0 pc: measured 3.97 +- 0.92; law 0.18, model A 0.18, Newton 0.10
+      Tucana V           size   33.0 pc, X 0.0297, length   0.0 pc: measured 1.20 +- 0.75; law 0.18, model A 0.18, Newton 0.08
+      Willman 1          size   27.4 pc, X 0.0427, length   0.0 pc: measured 4.70 +- 1.40; law 0.35, model A 0.35, Newton 0.16
+  [canonical]   the same with mass-to-light 4, 11 objects: median log10(measured/predicted) law +0.773, model A +0.773, Newton +1.214; chi2 law 319.6, model A 319.6, Newton 605.4
+  [canonical]   dwarfs over 60 pc, 20 objects: median log10(measured/predicted) law +0.765, model A +0.765, Newton +1.198; chi2 law 924.7, model A 924.7, Newton 2141.5
+  [alt] outer clusters other than Pal 4 (mass-to-light 1.6), 9 objects: median log10(measured/predicted) law -0.143, model A -0.143, Newton +0.165; chi2 law 48.4, model A 48.4, Newton 27.4
+  [alt]   the same without Pal 14 and Pal 15, 7 objects: median log10(measured/predicted) law -0.143, model A -0.143, Newton +0.165; chi2 law 41.7, model A 41.7, Newton 25.4
+  [alt] Milky Way dwarfs fainter than M_V -8, half-light radius under 60 pc (mass-to-light 2), 11 objects: median log10(measured/predicted) law +0.904, model A +0.904, Newton +1.365; chi2 law 424.7, model A 424.7, Newton 772.8
+  [alt]   the same with mass-to-light 4, 11 objects: median log10(measured/predicted) law +0.753, model A +0.753, Newton +1.214; chi2 law 306.8, model A 306.8, Newton 605.4
+  [alt]   dwarfs over 60 pc, 20 objects: median log10(measured/predicted) law +0.746, model A +0.746, Newton +1.198; chi2 law 886.5, model A 886.5, Newton 2141.5
+
+5 FAIL ['G3_canonical', 'G1_alt', 'G3_alt', 'G6_canonical', 'G6_alt']

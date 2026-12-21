@@ -1,0 +1,114 @@
+SHO31. Information only; footings never pooled; kappa = 1/2 FITTED
+
+== 1. Controls of the own solver
+PASS linear_limit: strong-field limit equals the closed forms for pull and quadrupole
+PASS grid: doubling the grid changes nothing at 1e-6
+
+== 2. Sun and planets (part of each line; Q2 line 5.2e-27; Mars 1.40e-15, Saturn 6.9e-15 m/s^2)
+field read as the actual pull (record's convention, converted through the law) or as the Newtonian pull
+  [canonical] l 6.978 kAU, field 1.778 actual   : Q2 1.690e-27 = 0.325 | Earth 0.075 Mars 0.707 Saturn 0.902 | Saturn with the quadrupole added at its worst angle 1.019
+  [canonical] l 6.978 kAU, field 1.778 newtonian: Q2 1.302e-27 = 0.250 | Earth 0.054 Mars 0.503 Saturn 0.642 | Saturn with the quadrupole added at its worst angle 0.732
+  [canonical] l 6.978 kAU, field 1.900 actual   : Q2 1.603e-27 = 0.308 | Earth 0.070 Mars 0.659 Saturn 0.841 | Saturn with the quadrupole added at its worst angle 0.952
+  [canonical] l 6.978 kAU, field 1.900 newtonian: Q2 1.247e-27 = 0.240 | Earth 0.051 Mars 0.476 Saturn 0.607 | Saturn with the quadrupole added at its worst angle 0.694
+  [canonical] l 6.978 kAU, field 2.078 actual   : Q2 1.492e-27 = 0.287 | Earth 0.064 Mars 0.600 Saturn 0.765 | Saturn with the quadrupole added at its worst angle 0.868
+  [canonical] l 6.978 kAU, field 2.078 newtonian: Q2 1.175e-27 = 0.226 | Earth 0.047 Mars 0.441 Saturn 0.563 | Saturn with the quadrupole added at its worst angle 0.645
+  [canonical] l 6.978 kAU, field 2.320 actual   : Q2 1.364e-27 = 0.262 | Earth 0.057 Mars 0.534 Saturn 0.681 | Saturn with the quadrupole added at its worst angle 0.776
+  [canonical] l 6.978 kAU, field 2.320 newtonian: Q2 1.091e-27 = 0.210 | Earth 0.043 Mars 0.402 Saturn 0.513 | Saturn with the quadrupole added at its worst angle 0.589
+PASS G1_canonical: Q2 1.69e-27 at 1.778, 1.36e-27 at 2.32
+PASS G3_canonical: Saturn 0.902 at 1.778, 0.681 at 2.32
+  [alt      ] l 7.234 kAU, field 1.778 actual   : Q2 1.775e-27 = 0.341 | Earth 0.083 Mars 0.774 Saturn 0.988 | Saturn with the quadrupole added at its worst angle 1.111
+  [alt      ] l 7.234 kAU, field 1.778 newtonian: Q2 1.323e-27 = 0.254 | Earth 0.056 Mars 0.527 Saturn 0.672 | Saturn with the quadrupole added at its worst angle 0.764
+  [alt      ] l 7.234 kAU, field 1.900 actual   : Q2 1.685e-27 = 0.324 | Earth 0.077 Mars 0.722 Saturn 0.921 | Saturn with the quadrupole added at its worst angle 1.038
+  [alt      ] l 7.234 kAU, field 1.900 newtonian: Q2 1.268e-27 = 0.244 | Earth 0.053 Mars 0.499 Saturn 0.637 | Saturn with the quadrupole added at its worst angle 0.725
+  [alt      ] l 7.234 kAU, field 2.078 actual   : Q2 1.569e-27 = 0.302 | Earth 0.070 Mars 0.657 Saturn 0.839 | Saturn with the quadrupole added at its worst angle 0.947
+  [alt      ] l 7.234 kAU, field 2.078 newtonian: Q2 1.197e-27 = 0.230 | Earth 0.050 Mars 0.464 Saturn 0.592 | Saturn with the quadrupole added at its worst angle 0.675
+  [alt      ] l 7.234 kAU, field 2.320 actual   : Q2 1.435e-27 = 0.276 | Earth 0.063 Mars 0.585 Saturn 0.747 | Saturn with the quadrupole added at its worst angle 0.846
+  [alt      ] l 7.234 kAU, field 2.320 newtonian: Q2 1.114e-27 = 0.214 | Earth 0.045 Mars 0.423 Saturn 0.540 | Saturn with the quadrupole added at its worst angle 0.618
+PASS G1_alt: Q2 1.78e-27 at 1.778, 1.44e-27 at 2.32
+PASS G3_alt: Saturn 0.988 at 1.778, 0.747 at 2.32
+
+== 3. Allowed near length against field and a0. Floor: Saturn. Ceiling and second floor: G2 band and bins, from this lane's own G2 runs
+  [canonical] a0 -1 sigma: shortest length Saturn allows (kAU), field 1.70 to 2.40 in steps of 0.05: 6.43 6.36 6.30 6.24 6.18 6.13 6.07 6.02 5.97 5.92 5.87 5.83 5.78 5.74 5.70
+  [canonical] a0 +0 sigma: shortest length Saturn allows (kAU), field 1.70 to 2.40 in steps of 0.05: 6.85 6.78 6.71 6.65 6.59 6.53 6.47 6.41 6.36 6.31 6.25 6.21 6.16 6.11 6.07
+  [canonical] a0 +1 sigma: shortest length Saturn allows (kAU), field 1.70 to 2.40 in steps of 0.05: 7.22 7.15 7.08 7.01 6.95 6.88 6.82 6.76 6.71 6.65 6.60 6.55 6.50 6.45 6.40
+  [canonical] length kept at 6.978: Saturn at the gate field for a0 -1, 0, +1 sigma: 0.746 0.902 1.058; largest a0 it survives: +10.3 per cent; smallest field: 1.611e-10
+  [alt] a0 -1 sigma: shortest length Saturn allows (kAU), field 1.70 to 2.40 in steps of 0.05: 6.87 6.80 6.74 6.67 6.61 6.55 6.49 6.44 6.38 6.33 6.28 6.23 6.18 6.13 6.09
+  [alt] a0 +0 sigma: shortest length Saturn allows (kAU), field 1.70 to 2.40 in steps of 0.05: 7.32 7.25 7.17 7.11 7.04 6.98 6.91 6.85 6.80 6.74 6.69 6.63 6.58 6.53 6.48
+  [alt] a0 +1 sigma: shortest length Saturn allows (kAU), field 1.70 to 2.40 in steps of 0.05: 7.72 7.64 7.57 7.49 7.43 7.36 7.29 7.23 7.17 7.11 7.05 7.00 6.94 6.89 6.84
+  [alt] length kept at 7.234: Saturn at the gate field for a0 -1, 0, +1 sigma: 0.818 0.988 1.159; largest a0 it survives: +1.1 per cent; smallest field: 1.758e-10
+  [canonical] smooth fits to the G2 runs, largest miss: S4 0.0031, EXT 0.0015, all 0.0007, chi2 0.0758
+  [canonical] record's two settings (S4 and EXT): allowed length (kAU) by field, one field used for Sun and binaries: 1.70: 7.20 to 7.95; 1.75: 6.99 to 7.71; 1.78: 6.86 to 7.57; 1.80: 6.78 to 7.48; 1.85: 6.65 to 7.27; 1.90: 6.59 to 7.06; 1.95: 6.53 to 6.86; 2.00: 6.47 to 6.67; 2.05: 6.42 to 6.49; 2.10: none; 2.20: none; 2.32: none
+      SHO25's length 6.978: allowed for fields 1.76 to 1.92
+  [canonical] mean of 52 populations: allowed length (kAU) by field, one field used for Sun and binaries: 1.70: 7.35 to 8.15; 1.75: 7.14 to 8.01; 1.78: 7.01 to 7.89; 1.80: 6.92 to 7.81; 1.85: 6.71 to 7.60; 1.90: 6.59 to 7.40; 1.95: 6.53 to 7.20; 2.00: 6.47 to 7.00; 2.05: 6.42 to 6.80; 2.10: 6.36 to 6.60; 2.20: none; 2.32: none
+      SHO25's length 6.978: allowed for fields 1.79 to 2.00
+  [canonical] SHO25's length at ONE field: 1.778: S4 1.1737, EXT 1.1794, all 1.1826, chi2 12.50; 1.9: S4 1.1631, EXT 1.1672, all 1.1711, chi2 12.41; 2.32: S4 1.1344, EXT 1.1352, all 1.1393, chi2 12.85
+      model A, record's field: a fresh draw of 4 populations lands in the band 0.67 of the time (scatter 0.0099), of 16 populations 0.95 (scatter 0.0050)
+      model A, field of G1 (1.778): a fresh draw of 4 populations lands in the band 0.38 of the time (scatter 0.0099), of 16 populations 0.29 (scatter 0.0050)
+      a0 -1 sigma, length refitted, field 1.9: none between 6 and 8.5 kAU (Saturn floor 6.18, G2 1.160 at 6 to 1.116 at 8.5, bins chi2 10.7 to 15.5)
+      a0 -1 sigma, length kept: S4 1.1350, all 1.1420, chi2 12.74 (band 1.1614 to 1.1814)
+      a0 +1 sigma, length refitted, field 1.9: 7.68 to 8.24 kAU (Saturn floor 6.95, G2 1.223 at 6 to 1.162 at 8.5, bins chi2 12.5 to 14.4)
+      a0 +1 sigma, length kept: S4 1.1912, all 1.1987, chi2 12.87 (band 1.1614 to 1.1814)
+  [alt] smooth fits to the G2 runs, largest miss: S4 0.0021, EXT 0.0013, all 0.0006, chi2 0.1151
+  [alt] record's two settings (S4 and EXT): allowed length (kAU) by field, one field used for Sun and binaries: 1.70: none; 1.75: none; 1.78: 7.53 to 7.87; 1.80: 7.42 to 7.85; 1.85: 7.17 to 7.65; 1.90: 7.04 to 7.44; 1.95: 6.98 to 7.24; 2.00: 6.92 to 7.04; 2.05: none; 2.10: none; 2.20: none; 2.32: none
+      SHO25's length 7.234: allowed for fields 1.84 to 1.95
+  [alt] mean of 52 populations: allowed length (kAU) by field, one field used for Sun and binaries: 1.70: none; 1.75: 7.25 to 7.62; 1.78: 7.21 to 7.87; 1.80: 7.18 to 7.98; 1.85: 7.11 to 7.86; 1.90: 7.04 to 7.65; 1.95: 6.98 to 7.44; 2.00: 6.92 to 7.24; 2.05: 6.86 to 7.04; 2.10: 6.80 to 6.84; 2.20: none; 2.32: none
+      SHO25's length 7.234: allowed for fields 1.77 to 2.00
+  [alt] SHO25's length at ONE field: 1.778: S4 1.2331, EXT 1.2102, all 1.2141, chi2 13.76; 1.9: S4 1.2194, EXT 1.1975, all 1.2009, chi2 13.29; 2.32: S4 1.1856, EXT 1.1606, all 1.1640, chi2 12.77
+      model A, record's field: a fresh draw of 4 populations lands in the band 0.81 of the time (scatter 0.0101), of 16 populations 0.96 (scatter 0.0051)
+      model A, field of G1 (1.778): a fresh draw of 4 populations lands in the band 0.89 of the time (scatter 0.0098), of 16 populations 1.00 (scatter 0.0050)
+      a0 -1 sigma, length refitted, field 1.9: none between 6 and 8.5 kAU (Saturn floor 6.61, G2 1.195 at 6 to 1.143 at 8.5, bins chi2 11.1 to 14.7)
+      a0 -1 sigma, length kept: S4 1.1887, all 1.1688, chi2 12.76 (band 1.1917 to 1.2267)
+      a0 +1 sigma, length refitted, field 1.9: none between 6 and 8.5 kAU (Saturn floor 7.43, G2 1.268 at 6 to 1.199 at 8.5, bins chi2 14.6 to 16.8)
+      a0 +1 sigma, length kept: S4 1.2506, all 1.2330, chi2 14.81 (band 1.1917 to 1.2267)
+
+== 4. Pal 4 through P4R1's likelihood, own filtered field
+  [canonical] key at Pal 4 X = 0.0078, length there 29.94 pc
+  [canonical] no filter: central Delta +16.53, p 0.000, sigma 2.17 (Newton 0.95, measured 0.88); corner Delta -0.69, p 0.275; cells rejecting 13 of 14
+PASS pal4_control_canonical: without a filter the law is rejected, as on record
+  [canonical] model A  : central Delta +1.42, p 0.092, sigma 1.19 (Newton 0.95, measured 0.88); corner Delta -0.36, p 0.851; cells rejecting 0 of 14
+PASS G6_canonical: no justified cell rejects model A, central and corner p above 0.05
+  [alt] key at Pal 4 X = 0.0065, length there 29.96 pc
+  [alt] no filter: central Delta +18.82, p 0.000, sigma 2.26 (Newton 0.95, measured 0.88); corner Delta -0.33, p 0.203; cells rejecting 13 of 14
+PASS pal4_control_alt: without a filter the law is rejected, as on record
+  [alt] model A  : central Delta +1.59, p 0.082, sigma 1.21 (Newton 0.95, measured 0.88); corner Delta -0.41, p 0.861; cells rejecting 0 of 14
+PASS G6_alt: no justified cell rejects model A, central and corner p above 0.05
+
+== 5. SPARC (G10a), 30 pc everywhere = worst case
+  [canonical] 2788 points: change rms 0.00047 dex, largest 0.0094; the record's scatter 0.05626 (carried) becomes at most 0.0567
+PASS G10a_canonical: under 0.0660 dex
+  [alt] 2788 points: change rms 0.00049 dex, largest 0.0097; the record's scatter 0.05583 (carried) becomes at most 0.0563
+PASS G10a_alt: under 0.0660 dex
+
+== 6. What was not used in choosing the numbers
+  [canonical] outer clusters other than Pal 4 (mass-to-light 1.6), 9 objects: median log10(measured/predicted) law -0.125, model A +0.056, Newton +0.165; chi2 law 43.4, model A 39.1, Newton 27.4
+      Pal 3 at 24"       size   20.2 pc, X 0.0087, length  29.9 pc: measured 1.70 +- 0.34; law 1.96, model A 0.97, Newton 0.75
+      Crater at 21"      size   19.6 pc, X 0.0040, length  30.0 pc: measured 1.96 +- 0.85; law 1.79, model A 0.92, Newton 0.62
+      Pyxis at 65"       size   17.1 pc, X 0.0516, length  27.3 pc: measured 1.24 +- 0.21; law 1.65, model A 0.91, Newton 0.81
+      Pyxis at 193"      size   17.1 pc, X 0.0516, length  27.3 pc: measured 0.87 +- 0.20; law 1.22, model A 0.84, Newton 0.60
+      NGC 2419 at 38"    size   19.8 pc, X 0.0091, length  29.9 pc: measured 5.51 +- 0.53; law 5.80, model A 4.84, Newton 4.38
+      NGC 2419 at 100"   size   19.8 pc, X 0.0091, length  29.9 pc: measured 2.63 +- 0.32; law 5.11, model A 4.47, Newton 3.23
+      NGC 2419 at 214"   size   19.8 pc, X 0.0091, length  29.9 pc: measured 1.64 +- 0.21; law 4.73, model A 4.55, Newton 2.29
+      Pal 14 at 77"      size   27.6 pc, X 0.0175, length  29.7 pc: measured 0.71 +- 0.16; law 1.41, model A 0.85, Newton 0.54
+      Pal 15 at 76"      size   20.0 pc, X 0.0551, length  27.0 pc: measured 1.32 +- 0.69; law 1.52, model A 0.90, Newton 0.76
+  [canonical]   the same without Pal 14 and Pal 15, 7 objects: median log10(measured/predicted) law -0.125, model A +0.056, Newton +0.165; chi2 law 37.6, model A 38.3, Newton 25.4
+  [canonical] Milky Way dwarfs fainter than M_V -8, half-light radius under 60 pc (mass-to-light 2), 11 objects: median log10(measured/predicted) law +0.923, model A +1.088, Newton +1.365; chi2 law 440.0, model A 548.4, Newton 772.8
+      Bootes II          size   38.2 pc, X 0.0495, length  27.6 pc: measured 1.92 +- 0.69; law 0.35, model A 0.26, Newton 0.17
+      Carina III         size   30.0 pc, X 0.0875, length  23.0 pc: measured 5.60 +- 3.20; law 0.27, model A 0.21, Newton 0.15
+      Horologium I       size   37.1 pc, X 0.0131, length  29.8 pc: measured 4.90 +- 1.85; law 0.59, model A 0.40, Newton 0.21
+      Hydrus I           size   59.3 pc, X 0.1086, length  19.9 pc: measured 2.70 +- 0.47; law 0.54, model A 0.49, Newton 0.31
+      Leo V              size   48.7 pc, X 0.0030, length  30.0 pc: measured 3.37 +- 1.38; law 1.15, model A 0.86, Newton 0.29
+      Pegasus IV         size   41.6 pc, X 0.0105, length  29.9 pc: measured 3.33 +- 1.02; law 0.87, model A 0.62, Newton 0.29
+      Pictor II          size   36.3 pc, X 0.0378, length  28.6 pc: measured 3.50 +- 1.00; law 0.33, model A 0.24, Newton 0.15
+      Reticulum II       size   57.7 pc, X 0.0690, length  25.4 pc: measured 3.60 +- 0.85; law 0.28, model A 0.25, Newton 0.15
+      Segue 1            size   23.9 pc, X 0.0944, length  22.0 pc: measured 3.97 +- 0.92; law 0.18, model A 0.13, Newton 0.10
+      Tucana V           size   33.0 pc, X 0.0297, length  29.1 pc: measured 1.20 +- 0.75; law 0.18, model A 0.12, Newton 0.08
+      Willman 1          size   27.4 pc, X 0.0427, length  28.2 pc: measured 4.70 +- 1.40; law 0.35, model A 0.23, Newton 0.16
+  [canonical]   the same with mass-to-light 4, 11 objects: median log10(measured/predicted) law +0.773, model A +0.937, Newton +1.214; chi2 law 319.6, model A 411.9, Newton 605.4
+  [canonical]   dwarfs over 60 pc, 20 objects: median log10(measured/predicted) law +0.765, model A +0.801, Newton +1.198; chi2 law 924.7, model A 991.0, Newton 2141.5
+  [alt] outer clusters other than Pal 4 (mass-to-light 1.6), 9 objects: median log10(measured/predicted) law -0.143, model A +0.051, Newton +0.165; chi2 law 48.4, model A 41.1, Newton 27.4
+  [alt]   the same without Pal 14 and Pal 15, 7 objects: median log10(measured/predicted) law -0.143, model A +0.051, Newton +0.165; chi2 law 41.7, model A 40.1, Newton 25.4
+  [alt] Milky Way dwarfs fainter than M_V -8, half-light radius under 60 pc (mass-to-light 2), 11 objects: median log10(measured/predicted) law +0.904, model A +1.072, Newton +1.365; chi2 law 424.7, model A 540.4, Newton 772.8
+  [alt]   the same with mass-to-light 4, 11 objects: median log10(measured/predicted) law +0.753, model A +0.921, Newton +1.214; chi2 law 306.8, model A 405.2, Newton 605.4
+  [alt]   dwarfs over 60 pc, 20 objects: median log10(measured/predicted) law +0.746, model A +0.784, Newton +1.198; chi2 law 886.5, model A 953.2, Newton 2141.5
+
+0 FAIL []
