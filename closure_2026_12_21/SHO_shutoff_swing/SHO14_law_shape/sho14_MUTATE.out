@@ -1,0 +1,66 @@
+== 1. derivations (sympy) ==
+[FAIL] simple law: deep expansion x - x^2  
+[FAIL] C2 filling = emptying: x(1-p) = p  
+[PASS] C2/C7d general constants w = c p/(A-p): D gives c = A = 1  
+[PASS] C4 W = -p - ln(1-p) has W' = p/(1-p)  
+[FAIL] C6c x p = y = x - p  
+[FAIL] C6a p(x)+p(1/x) = 1  
+[PASS] C7a p(p(x)) = (1/2) p(2x)  
+[PASS] C1 k-order kinetics: p'' (0) = -k/A, so D gives A = k/2  
+[PASS] C7c dp/dx = dF/dp2 at 0 = 1 - a p - b p^2, so D gives a = 2  
+[PASS] C11 p(p+N y) = y solves the quadratic, level 1/N  
+[PASS] C12 quadrature is C11 with N = 2  
+
+== 2. laws: health, deep law, level ==
+law                                health  deep    level  max |p-simple|  max |2p(p(x))/p(2x)-1|
+C1 k=1 (as stated)                 yes     yes     0.500          0.4967                  0.2642
+C1 k=2                             yes     NO      1.000          0.4975                  0.0000
+C1 k=3                             yes     yes     1.500          0.4284                  0.1399
+C2 Langmuir                        yes     NO      1.000          0.4975                  0.0000
+C3 mixing entropy (tanh)           yes     NO      1.000          0.3063                  0.5232
+C4 rods, 1 dim                     yes     NO      1.000          0.4975                  0.0000
+C4 discs (scaled particle)         yes     yes     2.000          0.8466                  0.2137
+C4 spheres (Carnahan-Starling)     yes     yes     4.000          1.9467                  0.3575
+C5 given mean                      yes     yes     0.500          0.4967                  0.2642
+C5 given mean square               yes     yes     0.318          0.6784                  0.3951
+C5 given mean ln, density index 3  yes     NO      1.000          0.4975                  0.0000
+C5 given mean ln, density index 4  yes     yes     0.750          0.2467                  0.1111
+C6a dual x->1/x, e=+0.5            yes     yes     1.000          0.0109                  0.0601
+C6a dual x->1/x, e=-0.5            yes     yes     1.000          0.0110                  0.0642
+C6a e=0                            yes     NO      1.000          0.4975                  0.0000
+C6b reversal, c=0                  yes     NO      1.000          0.4975                  0.0000
+C6b reversal, c=1                  yes     yes     0.469          0.5277                  0.3024
+C6c g <-> gN                       yes     NO      1.000          0.4975                  0.0000
+C7a self-applied, with D           yes     NO      1.000          0.4975                  0.0000
+C7c addition, b=-1                 yes     NO      1.000          0.4975                  0.0000
+C7c addition, b=0                  yes     yes     0.500          0.4967                  0.2642
+C7c addition, b=1                  yes     yes     0.414          0.5825                  0.3106
+C7d series                         yes     NO      1.000          0.4975                  0.0000
+C8 all coefficients 1              yes     NO      1.000          0.4975                  0.0000
+C8/C9 w = p+p^2                    yes     yes       inf         15.8310                  0.6475
+C10 mu = min(x,1)                  NO      yes     0.000          0.9967                     nan
+C10 p' stops at 0                  NO      yes     0.250          0.7467                  0.5000
+C11 level 1                        yes     NO      1.000          0.4975                  0.0000
+C11 level 2                        yes     yes     2.000          0.9772                  0.1715
+C12 = C11 level 1/2                yes     yes     0.500          0.4971                  0.1716
+segment t=1 (Lean `other`)         yes     yes     1.000          0.0404                  0.0172
+different laws in the table: 18
+rows equal to the adopted law: 0
+[FAIL] C3, C10 rejected; all others healthy with the deep law  
+[FAIL] levels match the last grid point  
+[FAIL] only the adopted law is self-composed (others off by > 1 per cent)  
+[PASS] C5 with index l equals C1 with k = (l-1)/(l-2): index 4, k = 3/2, level 3/4  
+
+== 3. SPARC: exponent n of p = x/(1+x^n)^(1/n), C7a without D ==
+[PASS] nu at n = 1 and N = 1 is the simple law  
+SPARC: 149 galaxies, 2700 points; sha256 469f4f556dc813b2
+control, SHO7 F3: n 1.100 +- 0.121 (SHO7 bootstrap: 1.10 +- 0.12)
+[PASS] control reproduces SHO7 F3  
+mock with n = 2: n 2.059 +- 0.058
+[PASS] the test can fail: n = 1 refused by > 3 sigma on an n = 2 mock  
+MUTATED DATA (n = 2 mock) n: 2.060 +- 0.058 (stat) +- 0.202 (sys); log10 a0 -9.951 +- 0.017; floor 0.050; M/L centre 0.4: 1.847, 0.6: 2.236; 5 km/s floor: 2.006; -2lnL 15808.5
+n = 2.06 +- 0.21 total; n = 1 off by 5.0 sigma, n = 2 by -0.3 sigma; implied mass-velocity slope 2(n+1) = 6.12 +- 0.42: FAIL
+[FAIL] section 3 test returns PASS  
+
+failures: ['simple law: deep expansion x - x^2', 'C2 filling = emptying: x(1-p) = p', 'C6c x p = y = x - p', 'C6a p(x)+p(1/x) = 1', 'C3, C10 rejected; all others healthy with the deep law', 'levels match the last grid point', 'only the adopted law is self-composed (others off by > 1 per cent)', 'section 3 test returns PASS']
+exit 1

@@ -1,0 +1,122 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:365:2: error: linarith failed to find a contradiction
+case h2
+p : ℝ → ℝ
+hb : PullBounds p
+hd : DeepLaw p
+s : ℝ
+hs : 0 < s
+h : ∀ (x : ℝ), 0 < x → p (p x) = s * p (x / s)
+hφ : Tendsto (phi p) (𝓝[>] 0) (𝓝 1)
+hl : Tendsto (fun x => phi p (p x) + phi p x) (𝓝[>] 0) (𝓝 (1 + 1))
+hsx : Tendsto (fun x => x / s) (𝓝[>] 0) (𝓝[>] 0)
+hr : Tendsto (fun x => phi p (x / s) / s) (𝓝[>] 0) (𝓝 (1 / s))
+he : (fun x => phi p (p x) + phi p x) =ᶠ[𝓝[>] 0] fun x => phi p (x / s) / s
+this : (1 + 1) * s = 1
+a✝ : 1 / 3 < s
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:410:2: error: Type mismatch: After simplification, term
+  h3
+ has type
+  p x = x / (1 + x)
+but is expected to have type
+  p x = x / (1 + 2 * x)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:421:2: error: Tactic `assumption` failed
+
+p w : ℝ → ℝ
+hb : PullBounds p
+hd : DeepLaw p
+hc : SelfComposed p
+hw : ∀ (x : ℝ), 0 < x → w (p x) = x
+q : ℝ
+h0 : 0 < q
+h1 : q < 1
+h2 : 0 < 1 - q
+hx : 0 < q / (1 - q)
+e : p (q / (1 - q)) = q
+this : w q = q / (1 - q)
+⊢ w q = q / (1 - q ^ 2)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:425:2: error: Type mismatch
+  Tendsto.congr' ?m.10 simple_level
+has type
+  Tendsto ?m.7 atTop (𝓝 1)
+but is expected to have type
+  Level p 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:441:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pn n (pn n x)
+in the target expression
+  (fun x => pn n x / 2) ((fun x => pn n x / 2) x) = 2 ^ (-(1 / n)) * (fun x => pn n x / 2) (x / 2 ^ (-(1 / n)))
+
+n : ℝ
+hn : 0 < n
+x : ℝ
+hx : 0 < x
+hs : 0 < 2 ^ (-(1 / n))
+hA : 0 < x ^ (-n)
+e1 : pn n x ^ (-n) = x ^ (-n) + 1
+e2 : (x / 2 ^ (-(1 / n))) ^ (-n) = x ^ (-n) / 2
+e3 : pn n (pn n x) = (x ^ (-n) + 1 + 1) ^ (-(1 / n))
+⊢ (fun x => pn n x / 2) ((fun x => pn n x / 2) x) = 2 ^ (-(1 / n)) * (fun x => pn n x / 2) (x / 2 ^ (-(1 / n)))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:452:22: error: Application type mismatch: The argument
+  h2
+has type
+  n⁻¹ = m⁻¹
+but is expected to have type
+  n⁻¹ = (2 * m)⁻¹
+in the application
+  inv_injective h2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:515:4: error: Type mismatch
+  h
+has type
+  Tendsto (fun x => (1 - t) * simple x + t * (1 - 64 / 7 / (4 + x) ^ 2 - 108 / 7 / (6 + 5 * x) ^ 2)) atTop (𝓝 1)
+but is expected to have type
+  Level (seg t) (1 / 2)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:521:2: error: linarith failed to find a contradiction
+case h1
+t u : ℝ
+h : (1 - t) * (1 / 2) + t * (1533 / 3025) = (1 - u) * (1 / 2) + u * (1533 / 3025)
+a✝ : t < u + 1
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:529:22: error: Application type mismatch: The argument
+  h.right.right
+has type
+  Level simple 1
+but is expected to have type
+  Level simple 2
+in the application
+  And.intro h.right.right
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:536:2: error: Type mismatch
+  seg_injective ?m.61
+has type
+  ?m.58 = 0
+but is expected to have type
+  t = 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:551:2: error: linarith failed to find a contradiction
+case h1
+p : ℝ → ℝ
+N A : ℝ
+hq : ∀ (x : ℝ), 0 < x → p x * (p x + N * (x - p x)) = x - p x
+hA : Level p A
+hz : Tendsto (fun x => p x / x) atTop (𝓝 0)
+hl : Tendsto (fun x => p x * (p x / x + N * (1 - p x / x))) atTop (𝓝 (A * (0 + N * (1 - 0))))
+hr : Tendsto (fun x => 1 - p x / x) atTop (𝓝 (1 - 0))
+he : (fun x => p x * (p x / x + N * (1 - p x / x))) =ᶠ[atTop] fun x => 1 - p x / x
+this : A * (0 + N * (1 - 0)) = 1 - 0
+a✝ : N * A < 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO14_law_shape/SHO14_MUTATE.lean:560:35: error: linarith failed to find a contradiction
+case h1
+p : ℝ → ℝ
+N : ℝ
+hq : ∀ (x : ℝ), 0 < x → p x * (p x + N * (x - p x)) = x - p x
+hA : Level p 1
+x : ℝ
+hx : 0 < x
+hN : N = 1
+this : p x * (p x + 1 * (x - p x)) = x - p x
+a✝ : p x * (2 + x) < x
+⊢ False
+failed
+exit 1
