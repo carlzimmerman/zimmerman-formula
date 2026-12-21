@@ -1,0 +1,246 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:395:16: error: linarith failed to find a contradiction
+case h2
+J s v : ℝ
+hs : 0 < s
+hv : v ≠ 0
+h : HasDerivAt (fun n => -6 * s * v ^ 2 / n - 2 * J * n * s ^ 3) 0 1
+h1 : HasDerivAt (fun n => -6 * s * v ^ 2 / n - 2 * J * n * s ^ 3) (6 * s * v ^ 2 - 2 * J * s ^ 3) 1
+e : 0 = 6 * s * v ^ 2 - 2 * J * s ^ 3
+e2 : 2 * s * (3 * v ^ 2 - J * s ^ 2) = 0
+e3 : 3 * v ^ 2 = J * s ^ 2
+hv2 : 0 < v ^ 2
+a✝ : s ^ 2 * J < v ^ 2 * 6
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:400:86: error: unsolved goals
+p : ℝ → ℝ
+V k n : ℝ
+hn : 0 < n
+hG : HasDerivAt (G p) (p (k / n)) (k / n)
+h1 : HasDerivAt (fun m => k / m) (-k / n ^ 2) n
+h2 :
+  HasDerivAt (id * fun x => 2 * (G p ∘ HDiv.hDiv k) x - V)
+    (1 * (2 * (G p ∘ HDiv.hDiv k) n - V) + id n * (2 * (p (k / n) * (-k / n ^ 2)))) n
+⊢ -(n * G p (k * n⁻¹) * 2) + n * V + k * p (k * n⁻¹) * 2 = n * G p (k * n⁻¹) * 2 + n * V - k * p (k * n⁻¹) * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:414:80: error: unsolved goals
+X : ℝ
+hX : 0 ≤ X
+hG : G (fun x => x / (1 + x)) X = X - Real.log (1 + X)
+h0 : 0 < 1 + X
+e : 1 - X / (1 + X) = (1 + X)⁻¹
+⊢ -X + X * Real.log (1 + X) + Real.log (1 + X) = -X - X * Real.log (1 + X) - Real.log (1 + X)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:437:12: error: linarith failed to find a contradiction
+p : ℝ → ℝ
+hp : Healthy p
+X : ℝ
+hX : 0 ≤ X
+this : G p X ≤ X * p X
+a✝ : 0 < X * p X - G p X
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:443:9: error: Application type mismatch: The argument
+  this
+has type
+  V ≤ 0
+but is expected to have type
+  0 ≤ V
+in the application
+  And.intro this
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:464:9: error: Application type mismatch: The argument
+  key
+has type
+  ∀ (x : ℝ), 0 ≤ x → V ≤ -2 * (x * (A - p x))
+but is expected to have type
+  ∀ (x : ℝ), 0 ≤ x → V ≥ -2 * (x * (A - p x))
+in the application
+  And.intro key
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:471:2: error: linarith failed to find a contradiction
+p : ℝ → ℝ
+hp : Healthy p
+A V x : ℝ
+hA : Tendsto p atTop (𝓝 A)
+h0 : Tendsto (fun X => V - 2 * G p X + 2 * A * X) atTop (𝓝 0)
+hx : 0 < x
+hlt : p x < A
+this : V ≤ -2 * (x * (A - p x))
+a✝ : V ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:476:52: error: unsolved goals
+p : ℝ → ℝ
+hp : Healthy p
+A V : ℝ
+hA : Tendsto p atTop (𝓝 A)
+h0 : Tendsto (fun X => V - 2 * G p X + 2 * A * X) atTop (𝓝 0)
+hhalf : Tendsto (fun X => X / 2) atTop atTop
+hd :
+  Tendsto (fun x => V - 2 * G p x + 2 * A * x - ((fun X => V - 2 * G p X + 2 * A * X) ∘ fun X => X / 2) x) atTop
+    (𝓝 (0 - 0))
+hsq : Tendsto (fun X => X * (A - p X)) atTop (𝓝 0)
+this : Tendsto (fun x => V - 2 * G p x + 2 * A * x - 2 * (x * (A - p x))) atTop (𝓝 0)
+X : ℝ
+⊢ V - G p X * 2 + X * p X * 2 = V + G p X * 2 - X * p X * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:514:15: error(lean.invalidField): Invalid field `le_level`: The environment does not contain `Real.le_level`, so it is not possible to project the field `le_level` from an expression
+  hp
+of type `ℝ`
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:526:9: error: Application type mismatch: The argument
+  hV
+has type
+  V ≤ 0
+but is expected to have type
+  0 ≤ V
+in the application
+  And.intro hV
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:532:2: error: Type mismatch
+  mul_eq_zero.mp this
+has type
+  X = 0 ∨ p X = 0
+but is expected to have type
+  X = 0 ∧ p X = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:546:11: error: linarith failed to find a contradiction
+p : ℝ → ℝ
+hp : Healthy p
+A X : ℝ
+hA : Tendsto p atTop (𝓝 A)
+hmu : ∀ (x : ℝ), 0 ≤ x → p x ≤ x
+hA0 : 0 ≤ A
+hX : A ≤ X
+h1 : G p A ≤ A ^ 2 / 2
+h2 : ∫ (y : ℝ) in A..X, p y ≤ (X - A) * A
+h3 : G p X = G p A + ∫ (y : ℝ) in A..X, p y
+a✝ : A * X - A ^ 2 < G p A + ∫ (y : ℝ) in A..X, p y
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:561:10: error: Application type mismatch: The argument
+  hV
+has type
+  V ≤ A ^ 2
+but is expected to have type
+  V ≤ 0
+in the application
+  And.intro hV
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:572:30: error: Type mismatch
+  pow_le_pow_left₀ hA0 hc 2
+has type
+  A ^ 2 ≤ 8 ^ 2
+but is expected to have type
+  A ^ 2 ≤ 7 ^ 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:589:9: error: Application type mismatch: The argument
+  hV
+has type
+  V ≤ 0
+but is expected to have type
+  0 ≤ V
+in the application
+  And.intro hV
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:609:13: error: linarith failed to find a contradiction
+case mp.h1
+V s : ℝ
+hs : 0 < s
+hlim :
+  Tendsto (fun X => V - 2 * G (fun x => x / (1 + x)) X + 2 * X - 2 * Real.log (X / s)) atTop (𝓝 (V + 2 * Real.log s))
+h : Tendsto (fun X => V - 2 * G (fun x => x / (1 + x)) X + 2 * X - 2 * Real.log (X / s)) atTop (𝓝 0)
+a✝ : V < 2 * Real.log s
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:610:31: error: Type mismatch: After simplification, term
+  hlim
+ has type
+  Tendsto (fun X => 2 * Real.log s - 2 * G (fun x => x / (1 + x)) X + 2 * X - 2 * Real.log (X / s)) atTop
+    (𝓝 (2 * Real.log s + 2 * Real.log s))
+but is expected to have type
+  Tendsto (fun X => 2 * Real.log s - 2 * G (fun x => x / (1 + x)) X + 2 * X - 2 * Real.log (X / s)) atTop (𝓝 0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:616:2: error: unsolved goals
+case refine_1
+kappa : ℝ
+hk : 0 < kappa
+⊢ -8 = 8
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:619:16: error: linarith failed to find a contradiction
+case refine_2.h1
+kappa : ℝ
+hk : 0 < kappa
+s : ℝ
+hs : 0 < s
+left✝ : 0 < kappa
+e : kappa ^ 2 * (2 * Real.log s) = 8 * Real.pi
+a✝ : Real.log s * kappa ^ 2 < -(4 * Real.pi)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:623:41: error: Application type mismatch: The argument
+  hs
+has type
+  s ≤ 1
+but is expected to have type
+  1 ≤ ?m.18
+in the application
+  Real.log_nonneg hs
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:630:37: error: linarith failed to find a contradiction
+case mp.h1
+s : ℝ
+hs : 0 < s
+left✝ : 0 < 1 / 2
+e : (1 / 2) ^ 2 * (-2 * Real.log s) = 8 * Real.pi
+a✝ : Real.log s < -(8 * Real.pi)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:631:2: error: unsolved goals
+case mpr
+s : ℝ
+hs : 0 < s
+h : s = Real.exp (-(8 * Real.pi))
+⊢ Real.pi * 4 = Real.pi * 8
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:665:15: error: linarith failed to find a contradiction
+case refine_2.mp.h1
+V : ℝ
+he : Tendsto (fun x => Real.exp (-2 * x)) atTop (𝓝 0)
+hG : ∀ (X : ℝ), G (fun x => (1 - Real.exp (-2 * x)) / 2) X = X / 2 + (Real.exp (-2 * X) - 1) / 4
+hlim : Tendsto (fun X => V - 2 * G (fun x => (1 - Real.exp (-2 * x)) / 2) X + 2 * (1 / 2) * X) atTop (𝓝 (V + 1 / 2))
+h : Tendsto (fun X => V - 2 * G (fun x => (1 - Real.exp (-2 * x)) / 2) X + 2 * (1 / 2) * X) atTop (𝓝 0)
+a✝ : V < 1 / 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO13_healthy_zero/SHO13_MUTATE.lean:668:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -1 / 2 + 1 / 2
+in the target expression
+  Tendsto (fun X => 1 / 2 - 2 * G (fun x => (1 - Real.exp (-2 * x)) / 2) X + 2 * (1 / 2) * X) atTop (𝓝 (1 / 2 + 1 / 2))
+
+case refine_2.mpr
+V : ℝ
+he : Tendsto (fun x => Real.exp (-2 * x)) atTop (𝓝 0)
+hG : ∀ (X : ℝ), G (fun x => (1 - Real.exp (-2 * x)) / 2) X = X / 2 + (Real.exp (-2 * X) - 1) / 4
+hlim :
+  Tendsto (fun X => 1 / 2 - 2 * G (fun x => (1 - Real.exp (-2 * x)) / 2) X + 2 * (1 / 2) * X) atTop (𝓝 (1 / 2 + 1 / 2))
+h : V = 1 / 2
+e : -1 / 2 + 1 / 2 = 0
+⊢ Tendsto (fun X => 1 / 2 - 2 * G (fun x => (1 - Real.exp (-2 * x)) / 2) X + 2 * (1 / 2) * X) atTop (𝓝 0)
+exit 1
