@@ -176,6 +176,24 @@ and their line widths sit near the gas-pressure floor, so they are a weak contro
 is to be quoted with its recipe, or as the range −0.17 to −0.63. No gate word moves
 ([`ZUD1`](closure_2026_12_18/ZUD1_zhou_udg_independent_sample/RESULT.md)).
 
+**12. The seventeen-row gate card: seven corrections to the record (entered 21 December 2026, Carl's decision).** Decision file
+[`CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md`](closure_2026_12_21/RHOC2_all_rows_swing/CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md);
+lanes [`RHOC1`](closure_2026_12_21/RHOC1_critical_density_regrade/RESULT.md) (origin 8ad4750bb0) and
+[`RHOC2`](closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md) (origin ca22c5adbe). No gate word moves: the README's card of
+18 December still reads 11 PASS / 4 FAILS / 2 NOT DECIDED on each footing, and on the critical-density footing alone every row
+keeps its word. The files that print the superseded readings (the final closure file, the PRX1 addenda, the flagship) are kept
+as the record of their dates. (1) G13a's +1.256 / +1.546 are its two h cells (h = 0.672 / 0.686) on the canonical footing, not
+canonical / alt; the alt cells are +1.256 / +1.545. (2) G11a's deciding numbers since Carl's erratum of 10 December are χ²
+199.1 / 195.8 against 73.68 and +0.185 / +0.181 dex at 0.5 to 1.1 Mpc, not χ² 319 / 317 and +0.142 / +0.139. (3) On the
+adopted rules the reachable maximum is 13/17 (the eleven passes, G15 on a Newton-side Gaia DR5, G16 with an equation of the
+record fixing one round shape and a blind, independent sample), not the printed 14/17, which counts G2; G2's adopted table has
+no PASS outcome. With the present theory, 12/17. (4) G16-P is adopted (decision 2026-12-09b), not open as PRX1 addendum A1
+says. (5) G10c's minimum count of twelve is settled by the decision of 2026-12-09b, not proposed; FRIDA II's eight graded
+objects may count, though they are not rows of the 105. (6) G15: form B passes on LAW_FIRST_EXCLUDED (the Newton side); the
+words "bare law survives this test" belong to SCREENED_EXCLUDED, which grades FAILS. (7) G8's criterion B is Carl's rule of
+26 September 2026 (9092fc0fd0), dated before any causality number of the frozen theory; only its application to this row after
+the criterion-A grade is post hoc.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
@@ -1449,6 +1467,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
 
 ## 6. Retractions and corrections in force
 
+- **2026-12-21:** seven corrections to the record of the seventeen-row gate card (the reachable maximum on the adopted rules
+  is 13/17, not 14/17; G13a, G11a, G16, G10c, G15 and G8 readings); Revision 13 block, item 12. No gate word moves.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.

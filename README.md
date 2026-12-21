@@ -33,6 +33,29 @@ The table and its sources are in Sec. 7 of the flagship paper below and in
 [`FINAL_CLOSURE_2026_12_12.md`](qwen_4_push/AGENTS_2026_12_12/FINAL_CLOSURE_2026_12_12.md). The gate-table paper of 10 December
 (v3.3, DOI [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690)) reads ten passes, five fails and two undecided; G13a moved on 16 December.
 
+**Corrections to the record, 21 December 2026** ([Carl's decision](closure_2026_12_21/RHOC2_all_rows_swing/CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md);
+lanes [`RHOC1`](closure_2026_12_21/RHOC1_critical_density_regrade/RESULT.md), origin 8ad4750bb0, and
+[`RHOC2`](closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md), origin ca22c5adbe). No gate word moves: the card above still reads
+11 PASS / 4 FAILS / 2 NOT DECIDED on each footing, and on the critical-density footing alone every row keeps its word. The files
+that print the superseded readings (the final closure file, the PRX1 addenda, the flagship) are kept as the record of their dates.
+1. G13a's +1.256 / +1.546 (final closure §50, PRX1 addendum A4, the flagship's gate table) are its two h cells (h = 0.672 / 0.686)
+   on the canonical footing, not canonical / alt; the alt cells are +1.256 / +1.545.
+2. G11a's deciding numbers since Carl's erratum of 10 December are χ² 199.1 / 195.8 against 73.68 and a shortfall of
+   +0.185 / +0.181 dex at 0.5 to 1.1 Mpc, not the χ² 319 / 317 and +0.142 / +0.139 of the earlier grade.
+3. On the adopted rules the reachable maximum is **13/17** (the eleven passes, G15 on a Newton-side Gaia DR5, and G16 with an
+   equation of the record that fixes one round shape and a blind, independent sample), not the 14/17 printed in the final closure
+   file (§50 to §52) and the flagship: that count includes G2, whose adopted table has no PASS outcome, as the same file's §10
+   says. With the present theory the maximum is 12/17.
+4. G16's pass route G16-P is adopted (Carl's decision 2026-12-09b), not open as PRX1 addendum A1, committed three minutes
+   earlier, still says: a pass needs an equation of the record fixing one round shape, graded blind. No such equation exists.
+5. G10c's minimum count of twelve is settled by Carl's decision 2026-12-09b, not proposed; by the same decision the eight
+   objects graded by FRIDA II may count, though they are not rows of the 105.
+6. G15: form B's pass label is LAW_FIRST_EXCLUDED (the Newton side). The words "bare law survives this test" belong to the
+   label SCREENED_EXCLUDED, which the pre-registration grades FAILS.
+7. G8's criterion B (one global time) is Carl's rule of 26 September 2026 (commit 9092fc0fd0), dated before any causality
+   number of the frozen theory; neither the memo of 3 December nor the decision of 4 December cites it, and only applying it
+   to this row after the criterion-A grade is post hoc.
+
 - **G0b, the amount is fitted.** A halo needs a set amount of cold dark energy. The action's own flow delivers a fraction 0.0095 to
   0.068 / 0.0086 to 0.062 of it (8 to 100 times short), and its shift symmetry selects no amplitude. By
   [Carl's decision of 2026-12-10](closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md) the share 5.41 is read as a
