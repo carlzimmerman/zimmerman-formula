@@ -812,6 +812,7 @@ Plain text on purpose, so that titles and DOIs are searchable. Versions of one r
 
 | date | DOI | title | version |
 |---|---|---|---|
+| 2026-12-20 | [10.5281/zenodo.25466771](https://doi.org/10.5281/zenodo.25466771) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.21 |
 | 2026-12-20 | [10.5281/zenodo.25462029](https://doi.org/10.5281/zenodo.25462029) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.19 |
 | 2026-12-20 | [10.5281/zenodo.25453208](https://doi.org/10.5281/zenodo.25453208) (concept 25331605) | The one-half in a₀ = ½ c √(G ρ_Λ): a thermal-vector derivation, uniqueness, robustness, and the failure map of the a₀ framework | v1.18 |
 | 2026-12-20 | [10.5281/zenodo.25452517](https://doi.org/10.5281/zenodo.25452517) (concept 21854914) | A local, generally covariant field theory of modified inertia | v8 (errata only: status notice, and credit to Blanchet & Skordis) |
