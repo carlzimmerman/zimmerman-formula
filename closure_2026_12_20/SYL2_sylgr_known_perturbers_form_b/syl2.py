@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SYL2: can a catalogued cluster or dwarf make the Sylgr bend in form B's field?
 
-Criteria: FROZEN_CRITERIA.md (committed alone); departures D1 to D4 in DEPARTURES.md (each committed
+Criteria: FROZEN_CRITERIA.md (committed alone); departures D1 to D5 in DEPARTURES.md (each committed
 alone before the version it governs ran). The source's code (Zenodo 10.5281/zenodo.25418494) is read as text
 and never executed; its sweep and flyby are re-implemented here. Machinery and fitted orbits come
 from SYL1 (syl1.py, syl1.json). Information only; kappa = 1/2 FITTED; footings never pooled.
@@ -40,7 +40,7 @@ NODE_P1 = np.arange(-7.0, 24.01, 0.5)
 RECOIL = 3.0                                         # kpc, the recipe's disc scale length (departure D3)
 TD, TRMAX, TZMAX, NPAD = 0.05, 45.0, 35.0, 4
 KEYS = ("p2", "m1", "m2", "rv")
-T_NL, NL_EVERY = 150.0, 6                            # departure D4: nodes every 1.5 Myr over +-150 Myr
+NL_DT, NL_N = 0.05, 160                              # departure D5: nodes every 0.05 Myr over +-8 Myr
 NL_HALF = np.array([5.0, 2.0, 8.0, 8.0, 80.0]); NL_STEP = np.array([1e-4, 1e-4, 1e-4, 1e-4, 1e-3])
 
 
@@ -158,23 +158,31 @@ def respond(gc, Rf, F, tr, sw, mass, soft, boost, nstep, dt, sp1, point=False):
 
 
 def loci(gc, Rf, F, pars, XPk, GMk, softk, boost):
-    """departure D4: the perturbed stream today for each parameter set: nodes on the smooth-field orbit, 1 Gyr back in the
-    smooth field, forward with one object's pull (same tide, recoil and bracket as `respond`)."""
-    O = np.concatenate([S1.orbit(gc, F.scalar, q, 0.25, tspan=T_NL)[::NL_EVERY] for q in pars]); n = len(O) // len(pars)
-    Pq, Vq = O[:, :3].copy(), O[:, 3:].copy(); h = -DT; A = F.vec(Pq)
-    for _ in range(NSTEP):
-        Vh = Vq + 0.5 * h * A * KK; Pq = Pq + h * Vh * KK; A = F.vec(Pq); Vq = Vh + 0.5 * h * A * KK
+    """departures D4 and D5: the perturbed stream today for each parameter set. The reference point (ra = RA0 with the
+    parameters) goes back 1 Gyr with one object's pull; the stream then is the smooth-field orbit through it, sampled every
+    NL_DT over +-NL_N steps; all nodes come forward with the pull (same tide, recoil and bracket as `respond`)."""
+    st = [gc.to_gc(S1.RA0, *q) for q in pars]; Pq = np.array([x[0] for x in st], float); Vq = np.array([x[1] for x in st], float); m = len(pars)
 
     def acc(Pq, k):
         A = F.vec(Pq); Xp = XPk[k][None, :]; tide = pull(Pq - Xp, GMk, softk) - pull(-Xp, GMk, RECOIL)
         if boost:
             tide = tide * (1.0 + F.a0 / np.sqrt((A * A).sum(1)))[:, None]
         return A + tide
+    h = -DT; A = acc(Pq, 0)
+    for s in range(1, NSTEP + 1):
+        Vh = Vq + 0.5 * h * A * KK; Pq = Pq + h * Vh * KK; A = acc(Pq, s); Vq = Vh + 0.5 * h * A * KK
+    seg = {}
+    for sg in (-1.0, 1.0):
+        Pa, Va = Pq.copy(), Vq.copy(); hh = sg * NL_DT; Aa = F.vec(Pa); seg[sg] = []
+        for _ in range(NL_N):
+            Vh = Va + 0.5 * hh * Aa * KK; Pa = Pa + hh * Vh * KK; Aa = F.vec(Pa); Va = Vh + 0.5 * hh * Aa * KK; seg[sg].append((Pa.copy(), Va.copy()))
+    Pq = np.stack([x[0] for x in seg[-1.0][::-1]] + [Pq] + [x[0] for x in seg[1.0]], 1).reshape(-1, 3)
+    Vq = np.stack([x[1] for x in seg[-1.0][::-1]] + [Vq] + [x[1] for x in seg[1.0]], 1).reshape(-1, 3); n = 2 * NL_N + 1
     A = acc(Pq, NSTEP)
     for s in range(NSTEP):
         Vh = Vq + 0.5 * DT * A * KK; Pq = Pq + DT * Vh * KK; A = acc(Pq, NSTEP - s - 1); Vq = Vh + 0.5 * DT * A * KK
     ra, dec, d, pmra, pmdec, rv = gc.to_icrs(Pq, Vq); p1, p2, m1, m2 = S1.to_stream(ra, dec, pmra, pmdec, Rf); out = []
-    for j in range(len(pars)):
+    for j in range(m):
         sl = slice(j * n, (j + 1) * n); ok = (p1[sl] >= -12.0) & (p1[sl] <= 29.0) & (np.abs(p2[sl]) <= 18.0); o = np.argsort(p1[sl][ok])
         out.append(dict(p1=p1[sl][ok][o], p2=p2[sl][ok][o], m1=m1[sl][ok][o], m2=m2[sl][ok][o], rv=rv[sl][ok][o]))
     return out
@@ -415,7 +423,7 @@ def main():
             CTRL[k] = None
 
     # ---- words
-    P("\n--- F = largest share of the observed bend that any catalogued object reaches (after the refit where one was run; D1 and D4)")
+    P("\n--- F = largest share of the observed bend that any catalogued object reaches (after the refit where one was run; D1, D4, D5)")
     for key, F in FIELDS.items():
         oo = OUT[key]; W = oo["wb"]; fe = np.abs(oo["eff"][W]) / F.obs; iF = int(np.argmax(fe)); Fw = float(fe[iF]); fn = np.abs(oo["bend"][W]) / F.obs; iN = int(np.argmax(fn))
         Fmc = max((v_["p95"] / F.obs for v_ in oo.get("mc", {}).values()), default=0.0); FnewtE = float(np.abs(oo["eff"]["N"]).max() / F.obs); Fgc = float(fe[:ng].max()); Fgc_n = float(fn[:ng].max())
