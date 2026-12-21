@@ -1,0 +1,195 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:28:87: error: unsolved goals
+w t x y z : ℝ
+hc : cos (w * t) ≠ 0
+h1 : HasDerivAt (fun s => w * s) w t
+ht : HasDerivAt (fun s => tan (w * s)) (1 / cos (w * t) ^ 2 * w) t
+hsq : ∀ (u : ℝ), HasDerivAt (fun s => s ^ 2) (2 * u) u
+h2 : 1 / cos (w * t) ^ 2 = 1 + tan (w * t) ^ 2
+⊢ -(w ^ 2 * x ^ 2) - w ^ 2 * y ^ 2 - w ^ 2 * z ^ 2 = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:47:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -(w * tan (w * t)) * (a * cos (w * t))
+in the target expression
+  HasDerivAt (fun s => a * cos (w * s)) (w * tan (w * t) * (a * cos (w * t))) t
+
+w t a : ℝ
+hc : cos (w * t) ≠ 0
+h1 : HasDerivAt (fun s => w * s) w t
+h : HasDerivAt (fun y => a * cos (w * y)) (a * (-sin (w * t) * w)) t
+e : -(w * tan (w * t)) * (a * cos (w * t)) = a * (-sin (w * t) * w)
+⊢ HasDerivAt (fun s => a * cos (w * s)) (w * tan (w * t) * (a * cos (w * t))) t
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (m * ?b) ^ ?n
+in the target expression
+  (x * cos (w * t)) ^ 2 + (y * cos (w * t)) ^ 2 + (z * cos (w * t)) ^ 2 / q ^ 2 = m ^ 2
+
+q w t x y z m : ℝ
+h : x ^ 2 + y ^ 2 + z ^ 2 / q ^ 2 = m ^ 2
+⊢ (x * cos (w * t)) ^ 2 + (y * cos (w * t)) ^ 2 + (z * cos (w * t)) ^ 2 / q ^ 2 = m ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:66:96: error: unsolved goals
+w n a c : ℝ
+x y z vx vy vz : ℝ → ℝ
+hx : ∀ (t : ℝ), HasDerivAt x (vx t) t
+hy : ∀ (t : ℝ), HasDerivAt y (vy t) t
+hz : ∀ (t : ℝ), HasDerivAt z (vz t) t
+hvx : ∀ (t : ℝ), HasDerivAt vx (-(w ^ 2 * x t)) t
+hvy : ∀ (t : ℝ), HasDerivAt vy (-(w ^ 2 * y t)) t
+hvz : ∀ (t : ℝ), HasDerivAt vz (-(w ^ 2 * z t)) t
+t s : ℝ
+h :
+  HasDerivAt
+    ((fun x_1 => ((fun y_1 => w ^ 2 * (x ^ 2 + y ^ 2) y_1) + vx ^ 2 + vy ^ 2) x_1 / a ^ 2) + fun x =>
+      ((fun y => n ^ 2 * (z ^ 2) y) + vz ^ 2) x / c ^ 2)
+    ((w ^ 2 * (↑2 * x s ^ (2 - 1) * vx s + ↑2 * y s ^ (2 - 1) * vy s) + ↑2 * vx s ^ (2 - 1) * -(w ^ 2 * x s) +
+          ↑2 * vy s ^ (2 - 1) * -(w ^ 2 * y s)) /
+        a ^ 2 +
+      (n ^ 2 * (↑2 * z s ^ (2 - 1) * vz s) + ↑2 * vz s ^ (2 - 1) * -(w ^ 2 * z s)) / c ^ 2)
+    s
+e :
+  ∀ (P : ℝ),
+    P = 0 →
+      HasDerivAt (fun s => I w n a c (x s) (y s) (z s) (vx s) (vy s) (vz s)) P s →
+        HasDerivAt (fun s => I w n a c (x s) (y s) (z s) (vx s) (vy s) (vz s)) 0 s
+⊢ -(w ^ 2 * z s * vz s * c⁻¹ ^ 2 * 2) + n ^ 2 * z s * vz s * c⁻¹ ^ 2 * 2 = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:80:80: error: unsolved goals
+k : ℝ
+hk : 0 < k
+h : ∫ (x : ℝ), rexp (-(1 / k ^ 2) * x ^ 2) = √(π / (1 / k ^ 2))
+e : (fun v => rexp (-(v ^ 2 / k ^ 2))) = fun v => rexp (-(1 / k ^ 2) * v ^ 2)
+⊢ k * √π = k * π
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:88:104: error: unsolved goals
+B w n a c x y z : ℝ
+ha : 0 < a
+hc : 0 < c
+e :
+  ∀ (vx vy vz : ℝ),
+    B * rexp (-I w n a c x y z vx vy vz) =
+      B * rexp (-(w ^ 2 * (x ^ 2 + y ^ 2) / a ^ 2 + n ^ 2 * z ^ 2 / c ^ 2)) * rexp (-(vx ^ 2 / a ^ 2)) *
+          rexp (-(vy ^ 2 / a ^ 2)) *
+        rexp (-(vz ^ 2 / c ^ 2))
+⊢ B * a ^ 2 * c * rexp (-(w ^ 2 * x ^ 2 * a⁻¹ ^ 2) - w ^ 2 * y ^ 2 * a⁻¹ ^ 2 - n ^ 2 * z ^ 2 * c⁻¹ ^ 2) * π ^ 3 =
+    B * a ^ 2 * c * rexp (-(w ^ 2 * x ^ 2 * a⁻¹ ^ 2) - w ^ 2 * y ^ 2 * a⁻¹ ^ 2 - n ^ 2 * z ^ 2 * c⁻¹ ^ 2) * √π ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:101:69: error: unsolved goals
+case e_a
+B w n a c R : ℝ
+ha : 0 < a
+hc : 0 < c
+hn : 0 < n
+⊢ -(c ^ 2 * n ^ 4 * R ^ 2 * w⁻¹ ^ 2) = -(c ^ 2 * w ^ 2 * R ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:110:72: error: unsolved goals
+B w n a c : ℝ
+ha : 0 < a
+hc : 0 < c
+hw : 0 < w
+hn : 0 < n
+hs : √π ^ 2 = π
+x y z : ℝ
+h :
+  rexp (-(w ^ 2 * (x ^ 2 + y ^ 2) / a ^ 2 + n ^ 2 * z ^ 2 / c ^ 2)) =
+    rexp (-(x ^ 2 / (a / w) ^ 2)) * rexp (-(y ^ 2 / (a / w) ^ 2)) * rexp (-(z ^ 2 / (c / n) ^ 2))
+⊢ B * a ^ 2 * √π ^ 2 * c * rexp (-(x ^ 2 * a⁻¹ ^ 2 * w⁻¹⁻¹ ^ 2)) * rexp (-(a⁻¹ ^ 2 * w⁻¹⁻¹ ^ 2 * y ^ 2)) *
+      rexp (-(z ^ 2 * c⁻¹ ^ 2 * n⁻¹⁻¹ ^ 2)) =
+    B * a ^ 2 * √π ^ 3 * c * rexp (-(x ^ 2 * a⁻¹ ^ 2 * w⁻¹⁻¹ ^ 2)) * rexp (-(a⁻¹ ^ 2 * w⁻¹⁻¹ ^ 2 * y ^ 2)) *
+      rexp (-(z ^ 2 * c⁻¹ ^ 2 * n⁻¹⁻¹ ^ 2))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:121:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B * π ^ 3 * a ^ 4 * c ^ 2 / (w ^ 2 * n)
+in the target expression
+  B * (a * √π) * (a * √π) * (c * √π) * (a / w * π) * (a / w * π) * (c / n * π) = B * π ^ 3 * a ^ 3 * c ^ 2 / (w ^ 2 * n)
+
+B w n a c : ℝ
+ha : 0 < a
+hc : 0 < c
+hw : 0 < w
+hn : 0 < n
+hs : √π ^ 2 = π
+e :
+  ∀ (x y z : ℝ),
+    rho B w n a c x y z =
+      B * (a * √π) * (a * √π) * (c * √π) * rexp (-(x ^ 2 / (a / w) ^ 2)) * rexp (-(y ^ 2 / (a / w) ^ 2)) *
+        rexp (-(z ^ 2 / (c / n) ^ 2))
+this :
+  B * (a * √π) * (a * √π) * (c * √π) * (a / w * √π) * (a / w * √π) * (c / n * √π) =
+    B * π ^ 3 * a ^ 4 * c ^ 2 / (w ^ 2 * n)
+⊢ B * (a * √π) * (a * √π) * (c * √π) * (a / w * π) * (a / w * π) * (c / n * π) = B * π ^ 3 * a ^ 3 * c ^ 2 / (w ^ 2 * n)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:133:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q * n / w * w / (1 * n)
+in the target expression
+  rho (M * (w ^ 2 * n) / (π ^ 3 * (q * n / w) ^ 2)) w n 1 (q * n / w) 0 0 (q * n / w * n / (1 * w) * R) =
+    rho (M * (w ^ 2 * n) / (π ^ 3 * (q * n / w) ^ 2)) w n 1 (q * n / w) R 0 0
+
+case refine_2
+M w n q : ℝ
+hw : 0 < w
+hn : 0 < n
+hq : 0 < q
+hc : 0 < q * n / w
+R : ℝ
+h :
+  rho (M * (w ^ 2 * n) / (π ^ 3 * (q * n / w) ^ 2)) w n 1 (q * n / w) 0 0 (q * n / w * n / (1 * w) * R) =
+    rho (M * (w ^ 2 * n) / (π ^ 3 * (q * n / w) ^ 2)) w n 1 (q * n / w) R 0 0
+e : q * n / w * w / (1 * n) = q
+⊢ rho (M * (w ^ 2 * n) / (π ^ 3 * (q * n / w) ^ 2)) w n 1 (q * n / w) 0 0 (2 * q * R) =
+    rho (M * (w ^ 2 * n) / (π ^ 3 * (q * n / w) ^ 2)) w n 1 (q * n / w) R 0 0 + 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:142:22: error(lean.invalidField): Invalid field `injective`: The environment does not contain `Function.injective`, so it is not possible to project the field `injective` from an expression
+  hh
+of type `∀ ⦃a b : ℝ⦄, a ≤ b → h a ≤ h b`
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:142:33: error: No goals to be solved
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:146:113: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (Phi p)
+in the target expression
+  ∫ (v : ℝ), 4 * π * v ^ 2 * F (v ^ 2 / 2 + Phi p) = ∫ (v : ℝ), 4 * π * v ^ 2 * F (v ^ 2 / 2 + Phi p')
+
+X : Type u_1
+F : ℝ → ℝ
+Phi : X → ℝ
+p p' : X
+e : F (Phi p) = F (Phi p')
+⊢ ∫ (v : ℝ), 4 * π * v ^ 2 * F (v ^ 2 / 2 + Phi p) = ∫ (v : ℝ), 4 * π * v ^ 2 * F (v ^ 2 / 2 + Phi p')
+../../closure_2026_12_21/SHO_shutoff_swing/SHO24_cold_shape/SHO24_MUTATE.lean:159:4: error: Type mismatch
+  h
+has type
+  g2 - g1 = 0
+but is expected to have type
+  g2 - g1 = 1
+'SHO24.clock_equation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.element_moves_with_clock' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.falling_keeps_shape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.invariant_steady' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.gauss' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.rho_closed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.steady_axis_ratio' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.total_charge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.every_axis_ratio' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.pressure_fixes_shape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.energy_only_fixes_shape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO24.standing_charge_in_the_disc' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
