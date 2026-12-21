@@ -1,3 +1,11 @@
+> **CORRECTED 2026-12-21 (SHO16, independent review: REFUTED as worded).** The title below is wrong. The Lean arithmetic is right, but two of
+> its inputs are not the gates' own clauses. (1) `0.90 F <= P` is a condition of the lane QW5, not gate G11a: the adopted text (PRX1
+> section 6, line 227) passes G11a on a new lensing profile that fits. (2) G15 passing on the Newton side is PRX1's column for form B; the first text
+> (ARA3, line 53) passes on the opposite label, and no adopted text settles it for a theory that predicts a boost. On the gate files the most is 16 for
+> any theory graded by form B's column, 17 is not excluded for a theory graded on its own prediction, and form B itself can reach 15 at most (14 with
+> the lane condition). The table's statement that only G0b can be moved by a theory is also wrong: G2, G10c, G11a and part of G16 depend on
+> the theory. See `../SHO16_review_gates/RESULT.md`. The text below is kept as first written.
+
 # SHO8: NO THEORY CAN SCORE 17 OF 17 UNDER THE CLAUSES AS WRITTEN; THE MOST IS 15
 
 Accounting only. No gate word moves, no rule changes, nothing is adopted. Certificate `SHO8.lean`: 9 theorems, exit 0,
