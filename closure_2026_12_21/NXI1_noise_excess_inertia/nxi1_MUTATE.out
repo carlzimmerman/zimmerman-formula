@@ -1,0 +1,80 @@
+1. THE CHAIN, SYMBOLS ONLY (c, G, rho, hbar, k_B, lambda free)
+  kappa(lambda) = sqrt(2)*lambda/4    at lambda = 1: sqrt(2)/4
+  FAIL  kappa = lambda/2 exactly: sqrt(2)*lambda/4
+  PASS  G, c, rho, hbar, k_B all cancel
+  PASS  root mean square in place of mean: lambda sqrt(2/(3 pi)): 0.460659
+  mutations, expected values fixed in the criteria:
+  PASS  8 pi G -> 4 pi G: 0.3536, expected 0.3536
+  PASS  T doubled: 1.0000, expected 1.0
+  PASS  T^2/12 -> T^2/6: 0.7071, expected 0.7071
+  PASS  two noise components: 0.4244, expected 0.4244
+  components 1, 2, 3, 4, 5: 0.3333, 0.4244, 0.5000, 0.5659, 0.6250
+
+2. THE LAW ITSELF
+  PASS  angle average by quadrature equals its formula: 5.3e-15
+  PASS  closed form equals the direct integral at five values: largest difference 4.4e-16
+  PASS  low-acceleration law g_N = g^2/a0: g_N a0/g^2 at 1e-3: 0.99999929; first correction -(9 pi/40)(g/a0)^2 = -0.7069
+  PASS  pull left at strong field is 4 a0/(3 pi) less sigma^2/g: 0.424413 a0
+  PASS  extra pull positive and never falling
+   g_N/a0   this law   adopted   usual relation   log10(this/adopted)
+     0.01     0.1004    0.1051       0.1051         -0.0202
+     0.10     0.3276    0.3702       0.3689         -0.0530
+     0.50     0.8402    1.0000       0.9863         -0.0756
+     1.00     1.3729    1.6180       1.5820         -0.0714
+     3.00     3.4036    3.7913       3.6449         -0.0468
+    10.00    10.4176   10.9161      10.4420         -0.0203
+   largest gap to the adopted law -0.0757 dex at g_N = 0.56 a0
+   Which noise gives the adopted law? Any radial density w gives Lap^2 <|g+A|> = -8 pi w. For g^2/(a0+g) that is w = 3 a0^3/(pi A (a0+A)^5):
+  PASS  that density is positive, has unit weight and returns g^2/(a0+g): weight 1.0000000000, difference 1.1e-16
+   Its mean size over its rms is 0.577; a Gaussian has 0.921. So it is not free-field noise, at any coupling. (Matching the mean square 3 a0^2 at unit coupling would give kappa = 0.133.)
+
+3. OPTION GRID (section 4 of the criteria)
+   mean S: 1/rest 0.5000  1/body 0.4969  sqrt4pi/rest 1.7725  sqrt4pi/body 1.6418  2pi/rest 3.1416  2pi/body 2.5133  4sqrt3pi/rest 10.8828  4sqrt3pi/body 2.7207
+   mean V: 1/rest 0.4082  1/body 0.4065  sqrt4pi/rest 1.4472  sqrt4pi/body 1.3743  2pi/rest 2.5651  2pi/body 2.1987  4sqrt3pi/rest 8.8858  4sqrt3pi/body 2.9619
+   rms  S: 1/rest 0.4607  1/body 0.4578  sqrt4pi/rest 1.6330  sqrt4pi/body 1.5126  2pi/rest 2.8944  2pi/body 2.3155  4sqrt3pi/rest 10.0265  4sqrt3pi/body 2.5066
+   rms  V: 1/rest 0.3761  1/body 0.3745  sqrt4pi/rest 1.3333  sqrt4pi/body 1.2662  2pi/rest 2.3633  2pi/body 2.0257  4sqrt3pi/rest 8.1866  4sqrt3pi/body 2.7289
+   cos  S: 1/rest 0.2500  1/body 0.2500  sqrt4pi/rest 0.8862  sqrt4pi/body 0.8862  2pi/rest 1.5708  2pi/body 1.5708  4sqrt3pi/rest 5.4414  4sqrt3pi/body 5.4414
+   cos  V: 1/rest 0.2041  1/body 0.2041  sqrt4pi/rest 0.7236  sqrt4pi/body 0.7236  2pi/rest 1.2825  2pi/body 1.2825  4sqrt3pi/rest 4.4429  4sqrt3pi/body 4.4429
+   48 options: 2 in 0.47 to 0.71 (4.2%), 1 equal to 1/2 (2.1%): [('mean', 'S', '1', 'rest')]
+   smallest 0.204, largest 10.883. The variants disagree, so by the campaign rules this is a MENU.
+  PASS  the registered option is the exact one
+
+4. STRESS TESTS OF THE PREMISES
+  S1 direct floor kept, <sqrt(|g+A|^2+H^2)> - rest: kappa = 5.8192 (floor alone 5.7888)
+  PASS  S1 kappa returns to about 5.8
+  S2 friction lambda^2 m c^2/(4 pi hbar): proton 1.13e+23 per s, electron 6.18e+19 per s
+  PASS  S2 field at the body is -(d x/dt)/(4 pi) beyond the static part
+  S3 48 pi^2 x variance in units of H0^2: exact de Sitter 1.00000000; matter + Lambda today 0.054100; at z = 1 -4.3601
+  PASS  S3 de Sitter returns 1, i.e. T^2/12
+  PASS  S3 formula Omega_L - 2 Omega_m (1+z)^3
+     so taken literally kappa today = 0.141 canonical, 0.116 alt, and beyond z = 0.028 the variance is negative, so P4 has no meaning there
+     a curvature term X(a''/a + H^2) that removes the matter part needs X = 4; the variance is then 9 H_L^2/(48 pi^2) and kappa = 3/2
+  PASS  S3 curvature-term reading gives 3/2
+  S4 noise along the accelerated path: kappa = 0.4969
+  S5 canonical: left-over pull 3.97e-11 m/s^2; backward perihelion shift, mas/century: Earth 868 (limit 2.0, 434x), Mars 1067 (limit 0.34, 3138x), Saturn 2666 (limit 1.45, 1838x)
+  S5 alt: left-over pull 4.80e-11 m/s^2; backward perihelion shift, mas/century: Earth 1049 (limit 2.0, 525x), Mars 1289 (limit 0.34, 3792x), Saturn 3221 (limit 1.45, 2222x)
+  PASS  S5 bare law excluded by the planets, more than 100 times
+  S6 left-over pull / a0 = <A><1/A>/3, never below 1/3:
+     Gaussian             0.4244
+  PASS  S6 Gaussian
+     exponential in A     0.5000
+  PASS  S6 exponential in A
+     adopted law's noise  1.0000
+  PASS  S6 adopted law's noise
+     narrow shell         0.3334
+  PASS  S6 narrow shell
+  S7 (added after the audit) how long the left-over noise stays the same along a resting worldline, excess two-point function at time x/H over its value at 0:
+     falls to one half after 4.161/H = 73 Gyr; still 0.970 after 13.8 Gyr. A body sees one fixed noise vector, never the mean of P1.
+  PASS  S7 the noise does not average out in the age of the universe
+
+5. IDENTITY CHECKS (KAPPA_CAMPAIGN_RULES section 6)
+  PASS  I1 none of the forbidden numbers appears in the derivation part of this script: []
+  PASS  I3 G -> l G, rho -> m rho, c -> n c gives a0 -> n sqrt(l m) a0
+  Stated, not tested, I4 to I7:
+  I4 rename test: the chain never reads the law's kappa; set to 0.4 the output is still 1/2
+  I5 P5 is load-bearing (4 pi G moves the output to 0.3536). I6 footings printed apart. I7 hbar cancels between P2 and P3.
+  PASS  I8 power of pi in kappa^2 is zero, class any: lambda**2/4
+  S3 (dimension): in D dimensions a canonical field has mass dimension (D - 2)/2 and is an acceleration only for D = 4. By the campaign rules the route is VOID as a derivation.
+
+1 checks failed: kappa = lambda/2 exactly
+exit 1

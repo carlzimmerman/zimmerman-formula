@@ -1,0 +1,302 @@
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1167:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  invSize w / 3
+in the target expression
+  Tendsto (fun t => ∫ (v : E), F t v) (𝓝[≠] 0) (𝓝 (invSize w / 2))
+
+w : ℝ → ℝ
+hw : IsNoise w
+e : E
+he : ‖e‖ = 1
+hI : Integrable (fun v => ‖v‖⁻¹ * w ‖v‖) volume
+F : ℝ → E → ℝ := fun t v => (‖v + t • e‖ + ‖v - t • e‖ - 2 * ‖v‖) / t ^ 2 / 2 * w ‖v‖
+f : E → ℝ := fun v => (‖v‖⁻¹ - inner ℝ e v ^ 2 * ‖v‖⁻¹ ^ 3) / 2 * w ‖v‖
+h1 : ∀ (t : ℝ), gN w (t • e) / t ^ 2 = ∫ (v : E), F t v
+hmw : AEStronglyMeasurable (fun v => w ‖v‖) volume
+h2 : Tendsto (fun t => ∫ (v : E), F t v) (𝓝[≠] 0) (𝓝 (∫ (v : E), f v))
+h3 : ∫ (v : E), f v = invSize w / 3
+⊢ Tendsto (fun t => ∫ (v : E), F t v) (𝓝[≠] 0) (𝓝 (invSize w / 2))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1183:4: error: Type mismatch
+  integral_mono ?m.189 (Integrable.const_mul hw.int0 ?m.197) fun v => ?m.199
+has type
+  ∫ (x : E), ?m.187 x ≤ ∫ (x : E), ?m.197 * w ‖x‖
+but is expected to have type
+  ∫ (v : E), (‖g + v‖ - ‖0 + v‖) * w ‖v‖ ≤ (∫ (v : E), ‖g‖ * w ‖v‖) / 2
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1209:13: error: linarith failed to find a contradiction
+w : ℝ → ℝ
+hw : IsNoise w
+e : E
+he : ‖e‖ = 1
+s t : ℝ
+hst : s ≤ t
+h : gN w (t • e) - gN w (s • e) = ∫ (v : E), (‖t • e + v‖ - ‖s • e + v‖) * w ‖v‖
+hr : ∫ (v : E), (t - s) * w ‖v‖ = t - s
+hle : gN w (t • e) - gN w (s • e) ≤ t - s
+a✝ : gN w (t • e) - t < gN w (s • e) - s
+⊢ False
+failed
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1274:2: error: Type mismatch: After simplification, term
+  Tendsto.sub tendsto_const_nhds hD
+ has type
+  Tendsto (fun x => ?m.1490 - ∫ (v : E), (‖x • e + v‖ - x) * w ‖v‖) atTop (𝓝 ?m.1490)
+but is expected to have type
+  Tendsto (fun t => meanSize w 0 - ∫ (v : E), (‖t • e + v‖ - t) * w ‖v‖) atTop (𝓝 (2 * meanSize w 0))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1282:2: error: Type mismatch
+  Tendsto.congr' ?m.116 h2
+has type
+  Tendsto ?m.113 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun t => gN w (t • e) / t) atTop (𝓝 2)
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1308:2: error: linarith failed to find a contradiction
+w : ℝ → ℝ
+hw : IsNoise w
+hq : ∀ (x : ℝ), 0 ≤ meanSize w 0 * (x * x) + -2 * x + invSize w
+hd : (-2) ^ 2 - 4 * meanSize w 0 * invSize w ≤ 0
+a✝ : meanSize w 0 * invSize w < 2
+⊢ False
+failed
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1310:82: error: unsolved goals
+Θ : ℝ
+hΘ : 0 < Θ
+h : ∫ (y : ℝ) in Ioi 0, y / (rexp (Θ⁻¹ * y) - 1) = π ^ 2 / (6 * Θ⁻¹ ^ 2)
+e : ∀ (k : ℝ), k / (rexp (k / Θ) - 1) = k / (rexp (Θ⁻¹ * k) - 1)
+this : 0 < π
+⊢ False
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1337:2: error: Type mismatch
+  Tendsto.congr' ?m.504 h
+has type
+  Tendsto ?m.501 (𝓝[≠] 0) (𝓝 ((H / (2 * π)) ^ 2 / 12))
+but is expected to have type
+  Tendsto (fun τ => -(H ^ 2 / (16 * π ^ 2)) / sinh (H * τ / 2) ^ 2 - -(1 / (4 * π ^ 2 * τ ^ 2))) (𝓝[≠] 0)
+    (𝓝 ((H / π) ^ 2 / 12))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1352:2: error: linarith failed to find a contradiction
+case h1
+σ : ℝ
+hσ : 0 < σ
+h2 : 0 < √2
+hp : 0 < √π
+e2 : √2 ^ 2 = 2
+ep : √π ^ 2 = π
+a✝ : π < √2 ^ 2 * √π ^ 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1355:123: error: unsolved goals
+σ : ℝ
+hσ : 0 < σ
+e : E
+he : ‖e‖ = 1
+⊢ σ ^ 2 = σ ^ 2 * 3
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1359:83: error: unsolved goals
+σ : ℝ
+hσ : 0 < σ
+h0 : meanSize (gauss σ) 0 = ∫ (v : E), (fun r => r * gauss σ r) ‖v‖
+h1 : ∀ (r : ℝ), r ^ 2 * (r * gauss σ r) = r ^ 3 * gauss σ r
+h2 : 0 < √2
+hp : 0 < √π
+e2 : √2 ^ 2 = 2
+ep : √π ^ 2 = π
+⊢ 4 * π * 2 = 4 * π
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1372:83: error: unsolved goals
+σ : ℝ
+hσ : 0 < σ
+h0 : invSize (gauss σ) = ∫ (v : E), (fun r => r⁻¹ * gauss σ r) ‖v‖
+h1 : ∫ (r : ℝ) in Ioi 0, r ^ 2 * (r⁻¹ * gauss σ r) = ∫ (r : ℝ) in Ioi 0, r ^ 1 * gauss σ r
+h2 : 0 < √2
+hp : 0 < √π
+e2 : √2 ^ 2 = 2
+ep : √π ^ 2 = π
+⊢ 4 * π = 4 * π * 2
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1388:10: error: Type mismatch
+  gauss_unit hσ
+has type
+  ∫ (v : E), gauss σ ‖v‖ = 1
+but is expected to have type
+  ∫ (v : E), 2 * gauss σ ‖v‖ = 1
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1389:10: error: Type mismatch
+  (radial_int (gauss σ)).mpr (gauss_int_pow hσ 2)
+has type
+  Integrable (fun v => gauss σ ‖v‖) volume
+but is expected to have type
+  Integrable (fun v => 2 * gauss σ ‖v‖) volume
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1391:4: error: Type mismatch
+  (radial_int fun r => r * gauss σ r).mpr
+    (Integrable.congr (gauss_int_pow hσ 3) (ae_of_all (volume.restrict (Ioi 0)) fun r => ?m.51))
+has type
+  Integrable (fun v => ‖v‖ * gauss σ ‖v‖) volume
+but is expected to have type
+  Integrable (fun v => ‖v‖ * (2 * gauss σ ‖v‖)) volume
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1394:4: error: Type mismatch
+  (radial_int fun r => r⁻¹ * gauss σ r).mpr ?m.62
+has type
+  Integrable (fun v => ‖v‖⁻¹ * gauss σ ‖v‖) volume
+but is expected to have type
+  Integrable (fun v => ‖v‖⁻¹ * (2 * gauss σ ‖v‖)) volume
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1408:2: error: Tactic `assumption` failed
+
+σ : ℝ
+hσ : 0 < σ
+e : E
+he : ‖e‖ = 1
+h : Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (3 * σ * √(π / 2))))
+e1 : √(2 / π) / σ / 3 = 1 / (3 * σ * √(π / 2))
+⊢ Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (2 * σ * √(π / 2))))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1420:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  4 / (3 * π) * (3 * σ * √(π / 2))
+in the target expression
+  Tendsto (fun t => t - gN (gauss σ) (t • e)) atTop (𝓝 (1 / π * (3 * σ * √(π / 2))))
+
+σ : ℝ
+hσ : 0 < σ
+e : E
+he : ‖e‖ = 1
+hm : meanSize (gauss σ) 0 = 4 / (3 * π) * (3 * σ * √(π / 2))
+⊢ Tendsto (fun t => t - gN (gauss σ) (t • e)) atTop (𝓝 (1 / π * (3 * σ * √(π / 2))))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1431:88: error: Application type mismatch: The argument
+  hl
+has type
+  0 < -lam
+but is expected to have type
+  0 < lam
+in the application
+  Premises.mk hG hρ hc hh hk hH0 hl
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1431:107: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1443:24: error: Application type mismatch: The argument
+  h3
+has type
+  a0⁻¹ = (lam / 2 * (c * √(G * ρ)))⁻¹
+but is expected to have type
+  a0⁻¹ = (lam * (c * √(G * ρ)))⁻¹
+in the application
+  inv_injective h3
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1444:23: error: Type mismatch
+  h
+has type
+  Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (lam / 2 * (c * √(G * ρ)))))
+but is expected to have type
+  Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (lam * (c * √(G * ρ)))))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1448:2: error: Type mismatch
+  kappa_lambda P he
+has type
+  Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / ?m.88)) ↔ ?m.88 = 1 / 2 * (c * √(G * ρ))
+but is expected to have type
+  Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / a0)) ↔ a0 = 1 / 3 * (c * √(G * ρ))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1456:49: error: linarith failed to find a contradiction
+case mp.h1
+G ρ c hbar kB H T lam σ : ℝ
+P : Premises G ρ c hbar kB H T lam σ
+e : E
+he : ‖e‖ = 1
+h1 : 0 < G
+h2 : 0 < ρ
+h3 : 0 < c
+hq : 0 < c * √(G * ρ)
+h : 1 / 2 * (c * √(G * ρ)) = lam / 2 * (c * √(G * ρ))
+this : 1 / 2 = lam / 2
+a✝ : lam < 2
+⊢ False
+failed
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1457:2: error: unsolved goals
+case mpr
+G ρ c hbar kB H T lam σ : ℝ
+P : Premises G ρ c hbar kB H T lam σ
+e : E
+he : ‖e‖ = 1
+h1 : 0 < G
+h2 : 0 < ρ
+h3 : 0 < c
+hq : 0 < c * √(G * ρ)
+h : lam = 2
+⊢ 1 / 2 * (c * √(G * ρ)) = 2 / 2 * (c * √(G * ρ))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1486:24: error: Application type mismatch: The argument
+  h7
+has type
+  a0⁻¹ = (lam * √(2 / (3 * π)) * (c * √(G * ρ)))⁻¹
+but is expected to have type
+  a0⁻¹ = (lam / 2 * (c * √(G * ρ)))⁻¹
+in the application
+  inv_injective h7
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1487:23: error: Type mismatch
+  h
+has type
+  Tendsto (fun t => (√(t ^ 2 + (√3 * σ) ^ 2) - √3 * σ) / t ^ 2) (𝓝[≠] 0)
+    (𝓝 (1 / (lam * √(2 / (3 * π)) * (c * √(G * ρ)))))
+but is expected to have type
+  Tendsto (fun t => (√(t ^ 2 + (√3 * σ) ^ 2) - √3 * σ) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (lam / 2 * (c * √(G * ρ)))))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1495:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 / (3 * (8 / 3))
+in the target expression
+  2 / (3 * π) = 1 / 4
+
+h : √(2 / (3 * (8 / 3))) = 1 / 2
+hp : 3 < π
+this : 2 / (3 * (8 / 3)) = (1 / 2) ^ 2
+⊢ 2 / (3 * π) = 1 / 4
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1515:24: error: Application type mismatch: The argument
+  h7
+has type
+  a0⁻¹ = (2 * √(8 * π / 3) * (c * √(G * ρ)))⁻¹
+but is expected to have type
+  a0⁻¹ = (1 / 2 * (c * √(G * ρ)))⁻¹
+in the application
+  inv_injective h7
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1516:23: error: Type mismatch
+  h
+has type
+  Tendsto (fun t => (√(t ^ 2 + (c * H) ^ 2) - c * H) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (2 * √(8 * π / 3) * (c * √(G * ρ)))))
+but is expected to have type
+  Tendsto (fun t => (√(t ^ 2 + (c * H) ^ 2) - c * H) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (1 / 2 * (c * √(G * ρ)))))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1522:2: error: linarith failed to find a contradiction
+hp : 3 < π
+this : 5 / 2 < √(8 * π / 3)
+a✝ : 2 * √(8 * π / 3) ≤ 6
+⊢ False
+failed
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1542:2: error: Type mismatch
+  Tendsto.congr' ?m.589 h
+has type
+  Tendsto ?m.586 (𝓝[≠] 0) (𝓝 (-(H ^ 2 / (24 * π ^ 2))))
+but is expected to have type
+  Tendsto
+    (fun τ =>
+      -(H ^ 2 / (16 * π ^ 2)) / sinh (H * τ / 2) ^ 2 - -(1 / (4 * π ^ 2 * τ ^ 2)) * (H * τ / sinh (H * τ)) ^ (3 / 2))
+    (𝓝[≠] 0) (𝓝 (H ^ 2 / (24 * π ^ 2)))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1570:24: error: Application type mismatch: The argument
+  h3
+has type
+  a0⁻¹ = (12 * π * √α * (c * √(G * ρ)))⁻¹
+but is expected to have type
+  a0⁻¹ = (6 * π * √α * (c * √(G * ρ)))⁻¹
+in the application
+  inv_injective h3
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1571:23: error: Type mismatch
+  h
+has type
+  Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (12 * π * √α * (c * √(G * ρ)))))
+but is expected to have type
+  Tendsto (fun t => gN (gauss σ) (t • e) / t ^ 2) (𝓝[≠] 0) (𝓝 (1 / (6 * π * √α * (c * √(G * ρ)))))
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1580:4: error: linarith failed to find a contradiction
+case mp.h1
+α : ℝ
+hα : 0 < α
+hp : 0 < π
+h : 12 * π * √α = 1 / 2
+h2 : 12 ^ 2 * π ^ 2 * α * 2 ^ 2 = 1
+a✝ : π ^ 2 * α * 288 < 1
+⊢ False
+failed
+../../closure_2026_12_21/NXI1_noise_excess_inertia/NXI1_MUTATE.lean:1583:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / (576 * π ^ 2)
+in the target expression
+  √(1 / (288 * π ^ 2)) = 1 / (24 * π)
+
+α : ℝ
+hα : 0 < α
+hp : 0 < π
+h : α = 1 / (288 * π ^ 2)
+⊢ √(1 / (288 * π ^ 2)) = 1 / (24 * π)
+exit 1
