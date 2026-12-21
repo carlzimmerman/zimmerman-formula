@@ -1,3 +1,5 @@
+**Adopted by Carl's decision of 2026-12-21 (b):** `prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21b_RMV_WORDING_ERRATUM.md`. The text below is the draft as written.
+
 # Draft erratum for the decision of 2026-11-24b, section 2 (not in force; for Carl to accept or not)
 
 To go in a new dated file. The decision file itself is not edited.
