@@ -1,0 +1,52 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO12_review_survivor/SHO12_MUTATE.lean:15:86: error: unsolved goals
+s lam v a : ℝ
+⊢ s * lam * a ^ 2 * v ^ 2 * (-1 / 2) + s * lam * a ^ 4 * (1 / 4) + s * lam * v ^ 4 * (1 / 4) =
+    -(s * lam * a ^ 2 * v ^ 2) + s * lam * a ^ 4 * (1 / 4) + s * lam * v ^ 4 * (1 / 4)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO12_review_survivor/SHO12_MUTATE.lean:27:23: error: linarith failed to find a contradiction
+s lam v : ℝ
+hl : 0 < lam
+hv : v ≠ 0
+h1 : s * lam * v ^ 2 < 0
+h2 : ∀ (a : ℝ), 0 ≤ spatialEnergy s lam a
+hv2 : 0 < v ^ 2
+h : ¬0 < s
+this : s * lam * v ^ 2 ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO12_review_survivor/SHO12_MUTATE.lean:39:48: error: unsolved goals
+lam A a : ℝ
+h : a ^ 2 = 2 * A ^ 2
+h1 : HasDerivAt (fun x => lam * (x ^ 3 - a ^ 2 * x)) (lam * (3 * A ^ 2 - a ^ 2 * 1)) A
+⊢ lam * A ^ 2 = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO12_review_survivor/SHO12_MUTATE.lean:53:2: error: Type mismatch
+  h3
+has type
+  HasDerivAt ((fun y => c * y) / fun y => √(1 + (c * y) ^ 2)) c 0
+but is expected to have type
+  HasDerivAt (pv c) (2 * c) 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO12_review_survivor/SHO12_MUTATE.lean:62:15: error: linarith failed to find a contradiction
+case h1
+C pe : ℝ
+h : 2 * C / 3 / 2 = pe
+e : ∫ (u : ℝ) in -1..1, (1 + C * u) * u = 2 * C / 3
+a✝ : C < 2 * pe
+⊢ False
+failed
+'SHO12.m1sq_is_coefficient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO12.no_good_sign' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO12.constraint_singular' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO12.pv_slope_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO12.flux_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

@@ -1,0 +1,110 @@
+== A1 vector modes on a background A = (v,0,0,0); L = -F^2/4 + s (lam/4)(A.A)^2, signature -+++
+  m0^2 = -3*lam*v**2   m1^2 = -lam*v**2
+  longitudinal kinetic coefficient 3*lam*v**2/(-k**2 + 3*lam*v**2) ; omega^2 = k**2/3 - lam*v**2
+FAIL A1 screening sign: no ghost and omega^2 > 0 on the matter-sourced background   (k=10: kinetic -0.031, omega^2 32.33)
+PASS A1 longitudinal speed^2 = 1/3 (slower than light)
+FAIL A1 homogeneous state has the same sign as the static repulsive field
+  Gauss constraint: lam (A0^3 - A_i^2 A0) = q rho - div E; d/dA0 = 3*A**2 - a**2 -> zero at A_i^2 = 3 A0^2
+PASS A1 constraint is singular on A_i^2 = 3 A0^2
+  energy for A0 = 0: -s (lam/4)|A_i|^4 -> unbounded below for the healthy (screening) sign; bounded for the other, which has a ghost
+
+== A2 scalar: radial and sideways sound speed around a static source
+  y=0.01   y=     0.01  (radial/sideways speed)^2 = 2.002   vector same ratio 1
+  y=1      y=        1  (radial/sideways speed)^2 = 4   vector same ratio 1
+  y=50     y=       50  (radial/sideways speed)^2 = 709.1   vector same ratio 1.951
+  Earth    y= 4.94e+07  (radial/sideways speed)^2 = 6.951e+11   vector same ratio 9.297e+11
+  Saturn   y= 5.39e+05  (radial/sideways speed)^2 = 7.905e+08   vector same ratio 1.104e+08
+PASS A2 no static ghost or gradient instability: y/p > 0 and dy/dp > 0 for both carriers
+PASS A2 scalar is never slower than 2 in speed^2 ratio and grows as 2(1+y^1.5)
+
+== A3 light against gravitational waves if matter alone feels the scalar and vector (metric built with a fixed time direction)
+  Milky Way alone, field cut at 100 kpc: arrival difference 58 days; GW170817 gave 1.7 s; ratio 3.0e+06
+  Milky Way alone, field cut at 300 kpc: arrival difference 215 days; GW170817 gave 1.7 s; ratio 1.1e+07
+PASS A3 the simplest coupling misses GW170817 by more than 1e5
+
+== B1 homogeneous background with the quartic term: V^3 = 4 pi G c (rho+3p)/lam
+  G seen by the expansion / G bare = 1 + b V: b(radiation) = -1.833, b(dust) = -2.250; no factor (1-c)
+  nucleosynthesis: 0.94 < G/G0 < 1.05 (2 sigma) -> V(0.8 MeV) < 0.033
+  -> lam > 3.44e-15 m^-2; vector range at local mass density 0.05 Msun/pc^3: 57 pc; at the mean density 2.7e-27: 6.1 kpc
+  -> field of a mass above 5.92e+05 Msun is cut by the quartic term (lam (c GM)^2 = 1)
+PASS B1 the Sun's vector pull is untouched out to 1000 AU
+  law kept for a 1e+09 Msun galaxy (lam (cGM)^2 = 0.1): V(0.8 MeV) = 10, 3.1e+02 times the limit
+  law kept for a 1e+11 Msun galaxy (lam (cGM)^2 = 0.1): V(0.8 MeV) = 216, 6.6e+03 times the limit
+PASS B1 the static law of M5f in a 1e11 Msun galaxy and nucleosynthesis cannot both hold
+  temperature at which V = 1 when the limit is just met: 10 MeV
+  10 Mpc range today, source baryons only: V today 2.2e-08, V(0.8 MeV) = 34
+  10 Mpc range today, source all mass-energy (rho+3p): V today 1.4e-07, V(0.8 MeV) = 8.8e+04
+  naive reading G_cosmo/G_lab = 1-c, against expansion-rate bounds (NOT what the model gives):
+    c=0.0173: CMB+BAO+BBN 1.011+-0.018: 1.59 sigma low;  BBN 0.99 -0.05(2s): 0.29 sigma low
+    c=0.0195: CMB+BAO+BBN 1.011+-0.018: 1.72 sigma low;  BBN 0.99 -0.05(2s): 0.38 sigma low
+    c=0.0386: CMB+BAO+BBN 1.011+-0.018: 2.78 sigma low;  BBN 0.99 -0.05(2s): 1.14 sigma low
+    one-sided 95 % naive limit c < 0.0182
+
+== B2 Solar System
+  Earth: left-over radial pull p_s - p_v = -4.21e-13 a0 (c=0.0195); c=0.0173: -2.75e-13
+  Saturn: left-over radial pull p_s - p_v = 3.69e-09 a0 (c=0.0195); c=0.0173: 4.92e-09
+  Mars: an unequal level-off by a fraction d turns the perihelion by 3237 d mas/century -> d < 1.1e-04
+  Saturn: an unequal level-off by a fraction d turns the perihelion by 8094 d mas/century -> d < 1.8e-04
+  solver test on x = y/2 + sqrt(y^2/4 + y) (one field):
+   Q2 at r/r_M = 0.10: 3.76e-26, at 0.2: 3.63e-26 s^-2; quasi-linear version 2.97e-26; 5 steps, residual 7e-11
+PASS B2 solver gives the published size for this law (upper end 2.1e-27 to 4.1e-26, arXiv 1402.6950)
+   uniform pull inside, from the solver 1.538 a0, Galaxy's pull far away 1.583 a0
+PASS B2 one field: Sun and planets fall alike (inside pull = Galaxy's pull to 3 %)
+  M5f. Sun as a point in the Galaxy's field, g_e = 2.32e-10 m/s^2
+  canonical c=0.0173 y_e=1.63: quasi-linear version Q2: scalar 4.01e-26, vector -1.38e-27, total 3.87e-26 s^-2 = 24 x central value, 20.6 sigma
+  canonical c=0.0195 y_e=1.63: quasi-linear version Q2: scalar 4.02e-26, vector -1.42e-27, total 3.87e-26 s^-2 = 24 x central value, 20.6 sigma
+    field-equation version, scalar: flux C1 = 2.638, momentum theorem 3 p_e = 2.633; Galaxy's pull reaching radius 3, 1, 0.3, 0.1, 0.04 r_M: 8.6e-01, 7.8e-01, 4.4e-01, 7.0e-02, 4.5e-03 a0 (outside 0.878); C2 -3.54; 48 steps, residual 5e-10
+PASS B2 canonical scalar: solver obeys the momentum theorem to 2 %
+PASS B2 canonical: scalar pull of the Galaxy is shut out at 0.04 r_M (< 1 % left)
+    field-equation version, vector: flux C1 = 0.096, momentum theorem 3 p_e = 0.095; Galaxy's pull reaching radius 3, 1, 0.3, 0.1, 0.04 r_M: 3.2e-02, 3.2e-02, 2.8e-02, 4.3e-03, 1.1e-04 a0 (outside 0.032); C2 -0.00; 8 steps, residual 7e-10
+PASS B2 canonical vector: solver obeys the momentum theorem to 2 %
+    Sun falls 7.92e-11 m/s^2 faster than Earth: perihelion 1.49e+05 mas/century, limit 2.00, ratio 7.5e+04
+    Sun falls 7.92e-11 m/s^2 faster than Mars: perihelion 1.21e+04 mas/century, limit 0.34, ratio 3.6e+04
+    Sun falls 7.92e-11 m/s^2 faster than Saturn: perihelion 1.48e+05 mas/century, limit 1.45, ratio 1.0e+05
+  canonical c=0.0386 y_e=1.66: quasi-linear version Q2: scalar 4.07e-26, vector -1.83e-27, total 3.89e-26 s^-2 = 24 x central value, 20.7 sigma
+  alt c=0.0173 y_e=1.24: quasi-linear version Q2: scalar 4.31e-26, vector -1.73e-27, total 4.14e-26 s^-2 = 26 x central value, 22.1 sigma
+  alt c=0.0195 y_e=1.24: quasi-linear version Q2: scalar 4.32e-26, vector -1.76e-27, total 4.15e-26 s^-2 = 26 x central value, 22.1 sigma
+    field-equation version, scalar: flux C1 = 2.507, momentum theorem 3 p_e = 2.502; Galaxy's pull reaching radius 3, 1, 0.3, 0.1, 0.04 r_M: 8.2e-01, 7.0e-01, 2.8e-01, 3.0e-02, 1.6e-03 a0 (outside 0.834); C2 -3.12; 44 steps, residual 4e-10
+PASS B2 alt scalar: solver obeys the momentum theorem to 2 %
+PASS B2 alt: scalar pull of the Galaxy is shut out at 0.04 r_M (< 1 % left)
+    field-equation version, vector: flux C1 = 0.073, momentum theorem 3 p_e = 0.073; Galaxy's pull reaching radius 3, 1, 0.3, 0.1, 0.04 r_M: 2.4e-02, 2.4e-02, 2.1e-02, 3.2e-03, 8.0e-05 a0 (outside 0.024); C2 -0.00; 8 steps, residual 9e-10
+PASS B2 alt vector: solver obeys the momentum theorem to 2 %
+    Sun falls 9.16e-11 m/s^2 faster than Earth: perihelion 1.73e+05 mas/century, limit 2.00, ratio 8.6e+04
+    Sun falls 9.16e-11 m/s^2 faster than Mars: perihelion 1.40e+04 mas/century, limit 0.34, ratio 4.1e+04
+    Sun falls 9.16e-11 m/s^2 faster than Saturn: perihelion 1.71e+05 mas/century, limit 1.45, ratio 1.2e+05
+  alt c=0.0386 y_e=1.26: quasi-linear version Q2: scalar 4.38e-26, vector -2.08e-27, total 4.17e-26 s^-2 = 26 x central value, 22.3 sigma
+  literature c=0.0173 y_e=1.13: quasi-linear version Q2: scalar 4.39e-26, vector -1.87e-27, total 4.21e-26 s^-2 = 26 x central value, 22.5 sigma
+  literature c=0.0195 y_e=1.14: quasi-linear version Q2: scalar 4.40e-26, vector -1.90e-27, total 4.21e-26 s^-2 = 26 x central value, 22.5 sigma
+    field-equation version, scalar: flux C1 = 2.459, momentum theorem 3 p_e = 2.455; Galaxy's pull reaching radius 3, 1, 0.3, 0.1, 0.04 r_M: 8.0e-01, 6.7e-01, 2.4e-01, 2.3e-02, 1.2e-03 a0 (outside 0.818); C2 -2.98; 44 steps, residual 4e-10
+PASS B2 literature scalar: solver obeys the momentum theorem to 2 %
+PASS B2 literature: scalar pull of the Galaxy is shut out at 0.04 r_M (< 1 % left)
+    field-equation version, vector: flux C1 = 0.067, momentum theorem 3 p_e = 0.067; Galaxy's pull reaching radius 3, 1, 0.3, 0.1, 0.04 r_M: 2.2e-02, 2.2e-02, 1.9e-02, 3.0e-03, 7.3e-05 a0 (outside 0.022); C2 -0.00; 8 steps, residual 9e-10
+PASS B2 literature vector: solver obeys the momentum theorem to 2 %
+    Sun falls 9.55e-11 m/s^2 faster than Earth: perihelion 1.80e+05 mas/century, limit 2.00, ratio 9.0e+04
+    Sun falls 9.55e-11 m/s^2 faster than Mars: perihelion 1.46e+04 mas/century, limit 0.34, ratio 4.3e+04
+    Sun falls 9.55e-11 m/s^2 faster than Saturn: perihelion 1.79e+05 mas/century, limit 1.45, ratio 1.2e+05
+  literature c=0.0386 y_e=1.16: quasi-linear version Q2: scalar 4.46e-26, vector -2.19e-27, total 4.24e-26 s^-2 = 27 x central value, 22.7 sigma
+PASS B2 field-equation M5f breaks equal fall of Sun and planets by more than 1e3 times the perihelion limits
+PASS B2 quasi-linear M5f is more than 5 sigma from Cassini at every c and footing
+
+== B3 is gravity ever weaker than Newton's?
+  c=0.0173: total excess (x-y)/y from 77.3 % at 1 a0 to 0.69 % at 50 a0; lowest anywhere 6.2e-19
+  c=0.0195: total excess (x-y)/y from 77.1 % at 1 a0 to 0.61 % at 50 a0; lowest anywhere 2.6e-19
+  c=0.0386: total excess (x-y)/y from 75.2 % at 1 a0 to 0.22 % at 50 a0; lowest anywhere -2.2e-17
+PASS B3 the total pull is never below Newton's by more than 1e-9
+  removing the vector changes x by at most 1.79 % (c=0.0195), 3.40 % (c=0.0386) on 1-50 a0
+
+== B4 rotation-curve shape
+  against x/(1+x) law: largest +0.055 dex at y=0.32, rms 0.034; best a0 rescale 0.74: rms 0.012, largest 0.039
+  against usual galaxy relation: largest +0.060 dex at y=0.39, rms 0.038; best a0 rescale 0.83: rms 0.013, largest 0.031
+  149 galaxies, 3152 points, 5 % added to velocity errors; mass-to-light priors 0.11 dex
+  canonical  chi2: M5f 3822, x/(1+x) 3782, usual 3763; M5f - x/(1+x) = +40 +- 49 (galaxy resampling)
+  alt        chi2: M5f 3856, x/(1+x) 3773, usual 3767; M5f - x/(1+x) = +82 +- 49 (galaxy resampling)
+  literature chi2: M5f 3871, x/(1+x) 3778, usual 3776; M5f - x/(1+x) = +93 +- 49 (galaxy resampling)
+  a0 free (shared), chi2 minimum on a grid:
+    M5f: 3815 at a0 = 8.0e-11
+    x/(1+x): 3772 at a0 = 1.1e-10
+    usual: 3760 at a0 = 1.0e-10
+
+FAILED 2
+exit 1
