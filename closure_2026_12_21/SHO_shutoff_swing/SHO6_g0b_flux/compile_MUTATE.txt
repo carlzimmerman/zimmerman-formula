@@ -1,0 +1,471 @@
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:22:100: error: unsolved goals
+L : ℝ → ℝ
+hSH : ∀ (x k : ℝ), L (x + k) = L x
+x : ℝ
+this : L = fun x => L 0
+⊢ False
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.63..?m.64, S x ∂?m.60 - ∫ (x : ℝ) in ?m.63..?m.64, F x ∂?m.60
+in the target expression
+  Q t1 - Q t0 = (∫ (t : ℝ) in t0..t1, S t) + ∫ (t : ℝ) in t0..t1, F t
+
+Q S F : ℝ → ℝ
+t0 t1 : ℝ
+hEL : ∀ (t : ℝ), HasDerivAt Q (S t - F t) t
+hS : Continuous S
+hF : Continuous F
+⊢ Q t1 - Q t0 = (∫ (t : ℝ) in t0..t1, S t) + ∫ (t : ℝ) in t0..t1, F t
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:48:16: error: not a positivity goal
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:55:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max 0 (tfall G R M)
+in the target expression
+  (9 * G * M / 2) ^ (1 / 3) * max (tfall G R M) 0 ^ (2 / 3) = 2 * R
+
+G R M : ℝ
+hG : 0 < G
+hR : 0 < R
+hM : 0 < M
+T : ℝ
+hp : tfall G R M < 0
+hK : 0 < 9 * G * M / 2
+⊢ (9 * G * M / 2) ^ (1 / 3) * max (tfall G R M) 0 ^ (2 / 3) = 2 * R
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:73:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max 0 (tfall G R M)
+in the target expression
+  (9 * G * M / 2) ^ (1 / 3) * max (tfall G R M) 0 ^ (2 / 3) = 2 * R
+
+G R M : ℝ
+hG : 0 < G
+hR : 0 < R
+hM : 0 < M
+T t : ℝ
+hp : tfall G R M < 0
+hK : 0 < (9 * G * M / 2) ^ (1 / 3)
+hc : (9 * G * M / 2) ^ (1 / 3) * max (tfall G R M) 0 ^ (2 / 3) = 2 * R
+⊢ shell G R M T t < R ↔ t < T
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:84:58: error: unsolved goals
+G R M T t : ℝ
+ht : t < T + tfall G R M
+hpos : 0 < tfall G R M - (t - T)
+hlin : HasDerivAt (fun s => tfall G R M - (s - T)) (-1) t
+h :
+  HasDerivAt (fun y => (9 * G * M / 2) ^ (1 / 3) * (tfall G R M - (y - T)) ^ (2 / 3))
+    ((9 * G * M / 2) ^ (1 / 3) * (-1 * (2 / 3) * (tfall G R M - (t - T)) ^ (2 / 3 - 1))) t
+hev : shell G R M T =ᶠ[𝓝 t] fun s => (9 * G * M / 2) ^ (1 / 3) * (tfall G R M - (s - T)) ^ (2 / 3)
+⊢ (G * M * (9 / 2)) ^ (1 / 3) * (tfall G R M - t + T) ^ (-1 / 3) * (-2 / 3) =
+    (G * M * (9 / 2)) ^ (1 / 3) * (tfall G R M - t + T) ^ (-1 / 3) * (2 / 3)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:122:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G * M
+in the target expression
+  -(2 / 3) * K ^ (1 / 3) * (-1 * -(1 / 3) * s ^ (-(1 / 3) - 1)) = -(2 * G * M / (K ^ (2 / 3) * s ^ (4 / 3)))
+
+G R M : ℝ
+hG : 0 < G
+hM : 0 < M
+T t : ℝ
+ht : t < T + tfall G R M
+hlin : HasDerivAt (fun s => tfall G R M - (s - T)) (-1) t
+s : ℝ := tfall G R M - (t - T)
+hpos : 0 < s
+hs : s = tfall G R M - (t - T)
+K : ℝ := 9 * G * M / 2
+hK : 0 < K
+h :
+  HasDerivAt (fun y => -(2 / 3) * K ^ (1 / 3) * (tfall G R M - (y - T)) ^ (-(1 / 3)))
+    (-(2 / 3) * K ^ (1 / 3) * (-1 * -(1 / 3) * s ^ (-(1 / 3) - 1))) t
+hKd : K = 9 * G * M / 2
+hGM : G * M = 2 / 9 * K
+e1 : (K ^ (1 / 3) * s ^ (2 / 3)) ^ 2 = K ^ (2 / 3) * s ^ (4 / 3)
+e2 : K = K ^ (1 / 3) * K ^ (2 / 3)
+e3 : s ^ (-(1 / 3) - 1) = (s ^ (4 / 3))⁻¹
+⊢ -(2 / 3) * K ^ (1 / 3) * (-1 * -(1 / 3) * s ^ (-(1 / 3) - 1)) = -(2 * G * M / (K ^ (2 / 3) * s ^ (4 / 3)))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:149:7: error: Application type mismatch: The argument
+  shell_hasDerivAt (t0 + (M - M0) / A) t ht
+has type
+  HasDerivAt (shell G R M (t0 + (M - M0) / A)) (-shellVel G R M (t0 + (M - M0) / A) t) t
+but is expected to have type
+  HasDerivAt ((fun M => shell G R M (t0 + (M - M0) / A)) M) ((fun M => shellVel G R M (t0 + (M - M0) / A)) M t) t
+in the application
+  And.intro (shell_hasDerivAt (t0 + (M - M0) / A) t ht)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:149:32: error: Application type mismatch: The argument
+  shell_obeys_gravity hG hMp (t0 + (M - M0) / A) t ht
+has type
+  HasDerivAt (shellVel G R M (t0 + (M - M0) / A)) (-(2 * G * M / shell G R M (t0 + (M - M0) / A) t ^ 2)) t
+but is expected to have type
+  HasDerivAt ((fun M => shellVel G R M (t0 + (M - M0) / A)) M)
+    (-(G * M / (fun M => shell G R M (t0 + (M - M0) / A)) M t ^ 2)) t
+in the application
+  And.intro (shell_obeys_gravity hG hMp (t0 + (M - M0) / A) t ht)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:148:44: error: linarith failed to find a contradiction
+G R M0 t0 A : ℝ
+hG : 0 < G
+hR : 0 < R
+hM0 : 0 < M0
+hA : 0 < A
+M : ℝ
+hM : M0 ≤ M
+hMp : 0 < M
+h0 : 0 ≤ (M - M0) / A
+this : tfall G R M < 0
+a✝ : (fun M => t0 + (M - M0) / A + tfall G R M) M ≤ t0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:159:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.352 + ?m.353 < ?m.354
+in the target expression
+  t < t0 + (M - M0) / A ↔ M < M0 + A * (t - t0)
+
+G R M0 t0 A : ℝ
+hG : 0 < G
+hR : 0 < R
+hM0 : 0 < M0
+hA : 0 < A
+t : ℝ
+a✝ : t0 ≤ t
+M : ℝ
+hM : M0 ≤ M
+⊢ t < t0 + (M - M0) / A ↔ M < M0 + A * (t - t0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:154:2: error: unsolved goals
+case refine_2
+G R M0 t0 A : ℝ
+hG : 0 < G
+hR : 0 < R
+hM0 : 0 < M0
+hA : 0 < A
+t : ℝ
+a✝ : t0 ≤ t
+this : {M | M0 ≤ M ∧ shell G R M (t0 + (M - M0) / A) t < R} = Ico M0 (M0 + A * (t - t0))
+⊢ A * t - A * t0 = A * t * 2 - A * t0 * 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:166:25: error: Type mismatch
+  h.left
+has type
+  0 < A
+but is expected to have type
+  A ∈ Ioi 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:166:40: error: Application type mismatch: The argument
+  h
+has type
+  A ∈ Ioi 1
+but is expected to have type
+  0 < A
+in the application
+  And.intro h
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:166:78: error: Application type mismatch: The argument
+  h
+has type
+  A ∈ Ioi 1
+but is expected to have type
+  0 < A
+in the application
+  every_amplitude_realised hG hR hM0 h
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:171:9: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+G R M0 t0 : ℝ
+hG : 0 < G
+hR : 0 < R
+hM0 : 0 < M0
+⊢ ∃ A0, ∀ (A : ℝ), 0 < A → Realised G R M0 t0 A → A = A0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:194:2: error: unsolved goals
+case refine_2
+f φ ψ : ℝ → ℝ → ℝ → ℝ
+e : ℝ → ℝ → ℝ
+R M0 t0 A : ℝ
+hA : 0 < A
+hφ :
+  ∀ (M T : ℝ), M0 ≤ M → T < e M T ∧ ∀ t < e M T, HasDerivAt (φ M T) (ψ M T t) t ∧ HasDerivAt (ψ M T) (f M t (φ M T t)) t
+hin : ∀ (M T t : ℝ), M0 ≤ M → (φ M T t < R ↔ T < t)
+t : ℝ
+a✝ : t0 ≤ t
+this : {M | M0 ≤ M ∧ φ M (t0 + (M - M0) / A) t < R} = Ico M0 (M0 + A * (t - t0))
+⊢ A * t - A * t0 = 1 + A * t - A * t0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:212:7: error: Application type mismatch: The argument
+  shell_hasDerivAt T t ht
+has type
+  HasDerivAt (shell G R M T) (-shellVel G R M T t) t
+but is expected to have type
+  HasDerivAt (shell G R M T) (shellVel G R M T t) t
+in the application
+  And.intro (shell_hasDerivAt T t ht)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:211:72: error: linarith failed to find a contradiction
+G R M0 t0 A : ℝ
+hG : 0 < G
+hR : 0 < R
+hM0 : 0 < M0
+hA : 0 < A
+M T : ℝ
+hM : M0 ≤ M
+this : tfall G R M < 0
+a✝ : T + tfall G R M ≤ T
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:221:2: error: unsolved goals
+case refine_1
+G M t : ℝ
+hG : 0 < G
+hM : 0 < M
+ht : 0 < t
+hpi : 0 < Real.pi
+hB : 0 < Real.pi * G * M / t
+⊢ -1 = 1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:228:30: error: linarith failed to find a contradiction
+case h1
+G M t : ℝ
+hG : 0 < G
+hM : 0 < M
+ht : 0 < t
+hpi : 0 < Real.pi
+hB : 0 < Real.pi * G * M / t
+e : ℝ
+he : 0 < e
+h : -Real.pi * G * M = t * (2 * e) ^ (3 / 2)
+this : 0 < (2 * e) ^ (3 / 2)
+a✝ : (2 * e) ^ (3 / 2) * t < Real.pi * G * M
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:237:51: error: unsolved goals
+s w Qt : ℝ
+hw : 0 < w
+hQ : s < Qt
+⊢ s * 2 - Qt = Qt
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:239:26: error: linarith failed to find a contradiction
+case h1
+s w Qt : ℝ
+hw : 0 < w
+hQ : s < Qt
+A : ℝ
+left✝ : 0 < A
+h : s - A * w = Qt
+a✝ : A * w < Qt - s
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:243:11: error: unsolved goals
+I Qt : ℝ
+hI : I = 0
+⊢ Qt * I / I = Qt
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:243:55: error: Application type mismatch: The argument
+  hI
+has type
+  I = 0
+but is expected to have type
+  ?m.27 ≠ 0
+in the application
+  eq_div_iff hI
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:243:37: error: unsolved goals
+I Qt : ℝ
+hI : I = 0
+ε : ℝ
+h : (fun ε => ε * I = Qt) ε
+⊢ ε = Qt / I
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:248:28: error: linarith failed to find a contradiction
+case h1
+J Jb : ℝ
+h : ∀ (d : ℝ), (J - Jb) * d = 0
+this : (J - Jb) * 1 = 0
+a✝ : J < 2 * Jb
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:248:49: error: unsolved goals
+J Jb : ℝ
+h : J = 2 * Jb
+d : ℝ
+⊢ Jb * d = 0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:254:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+GM r cs2 h : ℝ
+hc : 0 < cs2
+hh : 0 ≤ h
+hs : 2 * cs2 = GM / r
+⊢ cs2 / 2 + cs2 - GM / r = h
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:258:45: error: unsolved goals
+ρ M r : ℝ
+hρ : 0 < ρ
+hr : r ^ 3 = 3 * M / (8 * Real.pi * ρ)
+this : 0 < Real.pi
+⊢ M * 12 = M * 8
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:279:2: error: Type mismatch: After simplification, term
+  Tendsto.const_add Qe (Tendsto.const_mul (Q 0 - Qe) h1)
+ has type
+  Tendsto (fun x => Qe + (Q 0 - Qe) * Real.exp (-(Γ * x))) atTop (𝓝 Qe)
+but is expected to have type
+  Tendsto (fun t => Qe + (Q 0 - Qe) * Real.exp (-(Γ * t))) atTop (𝓝 (Q 0))
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:296:2: error: linarith failed to find a contradiction
+case h1
+gN a0 : ℝ
+hg : 0 < gN
+ha : 0 < a0
+s : ℝ := √(1 / 4 + 1 / (gN / a0))
+hs : s = √(1 / 4 + 1 / (gN / a0))
+h0 : 0 ≤ s
+h2 : s ^ 2 = 1 / 4 + a0 / gN
+hC : 1 + Claw (gN / a0) = s + 1 / 2
+h3 : s ^ 2 * gN = gN / 4 + a0
+a✝ : ((s + 1 / 2) * gN) ^ 2 < 2 * gN * (a0 + (s + 1 / 2) * gN)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:302:2: error: linarith failed to find a contradiction
+y1 y2 : ℝ
+h1 : 0 < y1
+h : y1 < y2
+this✝ : 1 / y2 < 1 / y1
+this : √(1 / 4 + 1 / y2) < √(1 / 4 + 1 / y1)
+a✝ : √(1 / 4 + 1 / y2) - 1 / 2 ≤ √(1 / 4 + 1 / y1) - 1 / 2
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:306:9: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+y1 y2 : ℝ
+h1 : 0 < y1
+h : y1 < y2
+⊢ ∃ k, Claw y1 = k ∧ Claw y2 = k
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:314:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 + ∫ (t : ℝ) in t0..t1, F t
+in the target expression
+  -∫ (t : ℝ) in t0..t1, F t = C t1 + C t0
+
+Q F C : ℝ → ℝ
+t0 t1 : ℝ
+hEL : ∀ (t : ℝ), HasDerivAt Q (0 - F t) t
+hF : Continuous F
+hTIE : ∀ (t : ℝ), Q t = C t
+this : Q t1 - Q t0 = 0 + ∫ (t : ℝ) in t0..t1, F t
+⊢ -∫ (t : ℝ) in t0..t1, F t = C t1 + C t0
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:313:45: warning: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [intervalIntegral.integral_zero] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:321:25: error: linarith failed to find a contradiction
+case h1
+Q F C : ℝ → ℝ
+t C' : ℝ
+hEL : HasDerivAt C (0 - F t) t
+hTIE : ∀ (t : ℝ), Q t = C t
+hC : HasDerivAt C C' t
+this✝ : Q = C
+this : 0 - F t = C'
+a✝ : F t < C'
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:325:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.16 / C = 1
+in the target expression
+  Q = C ↔ Q / C = 2
+
+Q C : ℝ
+hC : 0 < C
+⊢ Q = C ↔ Q / C = 2
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:336:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.117 / X ≤ ?m.116
+in the target expression
+  X * Mb / C ≤ B
+
+case mp
+X C Mb B : ℝ
+hX : 0 < X
+hC : 0 < C
+hMb : 0 < Mb
+hCM : 0 < C * Mb
+Q : ℝ
+left✝ : 0 ≤ Q
+h1 : Q ≤ X * B
+h2 : 1 * (C * Mb) ≤ Q
+⊢ X * Mb / C ≤ B
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:338:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.135 / X ≤ ?m.134
+in the target expression
+  X * Mb / C ≤ B
+
+case mpr
+X C Mb B : ℝ
+hX : 0 < X
+hC : 0 < C
+hMb : 0 < Mb
+hCM : 0 < C * Mb
+h : X * Mb / C ≤ B
+⊢ ∃ Q, 0 ≤ Q ∧ Q ≤ X * B ∧ 1 ≤ Q / (C * Mb)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:346:84: error: linarith failed to find a contradiction
+case left
+Mb : ℝ
+hMb : 0 < Mb
+h : 54100 / 89683 * Mb ≤ Mb
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:347:66: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case right
+Mb : ℝ
+hMb : 0 < Mb
+⊢ 5.41 / 9.8998 * Mb ≤ Mb
+../../closure_2026_12_21/SHO_shutoff_swing/SHO6_g0b_flux/SHO6_MUTATE.lean:354:42: error: linarith failed to find a contradiction
+Mb : ℝ
+hMb : 0 < Mb
+a✝ : 5.9486124 * Mb < 8.9683 * Mb
+⊢ False
+failed
+'SHO6.shift_gives_no_source' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.charge_balance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.tfall_pos' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.shell_at_crossing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.shell_inside_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.shell_hasDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.shell_obeys_gravity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.every_amplitude_realised' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.amplitude_set' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.no_selected_amplitude' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.any_force_any_amplitude' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.any_force_premises_hold' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.turnaround_time_is_initial_data' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.source_does_not_select' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.coefficient_is_a_fit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.edge_returns_its_datum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.no_sonic_point' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.vacuum_mass_is_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.relaxation_forgets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.Claw_solves_law' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.Claw_strictAnti' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.no_constant_ratio' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.tie_fixes_flux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.tie_fixes_rate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.tie_is_the_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.second_clause_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.closed_region_cannot' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SHO6.record_region_can' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
