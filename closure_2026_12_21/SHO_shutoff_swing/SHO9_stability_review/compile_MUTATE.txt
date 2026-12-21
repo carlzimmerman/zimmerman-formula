@@ -1,0 +1,131 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:20:26: error: unsolved goals
+mu : ℝ → ℝ
+m x : ℝ
+h : HasDerivAt mu m x
+this : HasDerivAt ((fun x => x) * fun x => 1 - mu x) (1 * (1 - mu x) + x * -m) x
+⊢ 1 - mu x - x * m = 1 - mu x + x * m
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:32:4: error: linarith failed to find a contradiction
+case right
+P D x : ℝ
+hx : 0 < x
+h : ∀ C ∈ Icc 0 1, 0 ≤ Aang P D x C
+h0 : 0 ≤ 2 * (P / x * (1 - 0) + D * 0)
+h1 : 0 ≤ 2 * (P / x * (1 - 1) + D * 1)
+a✝ : D - 1 < 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:39:2: error: Tactic `apply` failed: could not unify the conclusion of `monotoneOn_of_deriv_nonneg (convex_Ioi 0)`
+  MonotoneOn ?m.61 (Ioi 0)
+with the goal
+  AntitoneOn p (Ioi 0)
+
+Note: The full type of `monotoneOn_of_deriv_nonneg (convex_Ioi 0)` is
+  ContinuousOn ?m.61 (Ioi 0) →
+    DifferentiableOn ℝ ?m.61 (interior (Ioi 0)) → (∀ x ∈ interior (Ioi 0), 0 ≤ deriv ?m.61 x) → MonotoneOn ?m.61 (Ioi 0)
+
+p p' : ℝ → ℝ
+hd : ∀ (x : ℝ), 0 < x → HasDerivAt p (p' x) x
+h : ∀ (x : ℝ), 0 < x → ∀ C ∈ Icc 0 1, 0 ≤ Aang (p x) (p' x) x C
+⊢ AntitoneOn p (Ioi 0)
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:54:75: error: Application type mismatch: The argument
+  hp
+has type
+  0 ≤ p x0
+but is expected to have type
+  0 < p x0
+in the application
+  Tendsto.atTop_mul_const hp
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:74:66: error: Application type mismatch: The argument
+  hne
+has type
+  ¬p x0 = 1
+but is expected to have type
+  p x0 ≠ 0
+in the application
+  Ne.symm hne
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:75:66: error: Application type mismatch: The argument
+  hpos
+has type
+  0 < p x0
+but is expected to have type
+  0 ≤ ?m.96
+in the application
+  integral_diverges (health_gives_monotone ?m.98 ?m.100) hx0 hpos
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:87:28: error: linarith failed to find a contradiction
+P D x Z : ℝ
+hx : 0 < x
+hP : 0 < P
+hD : 0 < D
+hZ : Z ≠ 0
+M : ℝ
+q : ℝ := P / x
+hq : 0 < q
+hqdef : q = P / x
+a✝ : q - D ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:102:34: error: linarith failed to find a contradiction
+P D x Z : ℝ
+hx : 0 < x
+hP : 0 < P
+hD : 0 < D
+hZ : Z ≠ 0
+M : ℝ
+q : ℝ := P / x
+hq : 0 < q
+hqdef : q = P / x
+hs : 0 < q - D
+key : ∀ (e : ℝ), 2 * D < e → e < 2 * q → ∃ C ∈ Ioo 0 1, Aang P D x C = e
+B : ℝ := |Z| * (|M| + 1) + 2
+hB : B = |Z| * (|M| + 1) + 2
+hZa : 0 < |Z|
+hBpos : 0 < B
+a✝ : -D ≤ 0
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:104:75: error: linarith failed to find a contradiction
+case refine_3
+P D x Z : ℝ
+hx : 0 < x
+hP : 0 < P
+hD : 0 < D
+hZ : Z ≠ 0
+M : ℝ
+q : ℝ := P / x
+hq : 0 < q
+hqdef : q = P / x
+hs : 0 < q - D
+key : ∀ (e : ℝ), 2 * D < e → e < 2 * q → ∃ C ∈ Ioo 0 1, Aang P D x C = e
+B : ℝ := |Z| * (|M| + 1) + 2
+hB : B = |Z| * (|M| + 1) + 2
+hZa : 0 < |Z|
+hBpos : 0 < B
+this : min (min q (-D)) (4 / B) ≤ -D
+a✝ : -(2 * D) ≤ min (min q (-D)) (4 / B)
+⊢ False
+failed
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:129:54: error: failed to prove positivity/nonnegativity/nonzeroness
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:132:48: error: unsolved goals
+k r w g : ℝ
+hk : k < 0
+hr : 0 < r
+hw : 0 < w
+hg : 0 ≤ g
+f : ℝ → ℝ := fun Om => (k * Om + r) * (Om - w) + g * Om
+hc : ContinuousOn f (Icc (-((r + g) / k)) 0)
+hle : -((r + g) / k) ≤ 0
+h0 : f 0 < 0
+⊢ -(k / k) = -1
+../../closure_2026_12_21/SHO_shutoff_swing/SHO9_stability_review/SHO9_MUTATE.lean:151:2: error: Type mismatch
+  (StrictMonoOn.lt_iff_lt hm h1 h2).mp hg
+has type
+  f1 < f2
+but is expected to have type
+  f2 < f1
+exit 1
