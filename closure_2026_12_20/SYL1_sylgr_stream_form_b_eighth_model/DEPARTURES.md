@@ -32,3 +32,28 @@ No number of this lane exists yet.
    outside the tabulated box is printed per line; and Q5 also re-selects around H0's own
    best-fit orbit, so that a change of membership is not attributed to form B when it comes
    from replacing the seed orbit by a fitted one.
+
+## D2 (2026-12-20, committed alone, before any form B bend or cost exists)
+
+The first run of `syl1.py` (commit 9fe3e60d40) passed K0, K2, K1 (the five source lines are
+reproduced to four decimals with astropy's `latest` solar set) and K3 and K6 for FB-A on both
+footings, then stopped while building the three sealed DR4 readings (FB-v, FB-phi, FB-PD). No
+orbit had been fitted in any form B field, so no form B bend or cost exists.
+
+Cause: `cfg553_predict.py` executes the head of `cfg532_mw_curves.py`, which reads a
+literature file that is no longer on this machine (the arXiv source of the rotation-curve
+review used by CFG532, fetched on 2026-10-09 and kept outside version control;
+`cfg532_work/src/MW_RC_review_corrected_6_11.tex`, 152,100 bytes, sha256 recorded in CFG532's
+`FETCH_LOG.md`). The file feeds a rotation-curve compilation, not the field, but the head
+cannot run without it. Fetching it again is a download and needs Carl's approval; a restored
+copy is verified against the recorded sha256 before use.
+
+What changes, and what does not:
+1. The script is amended to catch the missing file, name it (base name only), and go on with
+   the readings it can build. A run in which a reading is missing writes its outputs under
+   `syl1_partial.out` / `syl1_partial.json`, prints each available reading's own Q1 / Q2
+   words, and **claims no lane word** (the criteria require all four readings).
+2. Nothing in the recipe, the lines, the word rules, the controls or the mutations changes.
+   When the file is back the same script runs complete and writes `syl1.out` / `syl1.json`.
+3. The partial run is disclosed as such wherever it is quoted: one reading of four (FB-A, the
+   six-rule law solved as a field equation), with the halo lines and N0.
