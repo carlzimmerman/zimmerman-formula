@@ -23,6 +23,7 @@ assert MUT in ("", "M1", "M2", "M3", "M4")
 TAG = "syl1" if not MUT else f"syl1_MUTATE_{MUT}"
 T0 = time.time()
 LOG = []
+STATE = {"partial": False, "missing": None}
 
 
 def P(*a):
@@ -366,18 +367,23 @@ def main():
     # FB-v, FB-phi, FB-PD: the sealed DR4 readings (CFG553), prefix of the script up to the end of class Pred
     cpth = os.path.join(ROOT, "campaign_fresh_gravity", "CFG553_sealed_gaia_dr4_predictions", "cfg553_predict.py")
     txt = open(cpth).read(); cut = txt.index("\ndef sigz2("); N5 = {"__file__": cpth, "__name__": "cfg553_prefix_for_syl1"}
-    cwd = os.getcwd(); os.chdir(os.path.dirname(cpth))
+    cwd = os.getcwd(); os.chdir(os.path.dirname(cpth)); PRED = {}
+    REC = {"RMv": {"canonical": 226.4, "alt": 231.7}, "RMphi": {"canonical": 212.2, "alt": 217.3}, "PD": {"canonical": 212.3, "alt": 217.7}}
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             exec(compile(txt[:cut], cpth, "exec"), N5)
             if MUT == "M3":
                 for ft in ("canonical", "alt"):
                     N5["A0"][ft] = N5["A0"][ft] * 10.0
-            REC = {"RMv": {"canonical": 226.4, "alt": 231.7}, "RMphi": {"canonical": 212.2, "alt": 217.3}, "PD": {"canonical": 212.3, "alt": 217.7}}
             PRED = {(kind, ft): N5["Pred"](kind, "B1_s1", ft) for kind in ("RMv", "RMphi", "PD") for ft in ("canonical", "alt")}
+    except FileNotFoundError as e:                  # departure D2: an input file of CFG532 is not on this machine
+        STATE["partial"] = True; STATE["missing"] = os.path.basename(str(e.filename))
     finally:
         os.chdir(cwd)
-    R0c = float(N5["R0"])
+    if STATE["partial"]:
+        P(f"*** PARTIAL RUN (D2): the sealed DR4 readings FB-v, FB-phi, FB-PD could not be built: missing input file '{STATE['missing']}' of CFG532.")
+        P("*** Only FB-A (the six-rule law solved as a field equation) is run. No lane word is claimed in this run.")
+    R0c = float(N5["R0"]) if PRED else float("nan")
     for (kind, ft), pr in PRED.items():
         v0 = float(np.atleast_1d(pr.vc(np.array([R0c])))[0]); ok3 = abs(v0 - REC[kind][ft]) < 0.5
         if kind == "RMv":
@@ -502,10 +508,13 @@ def main():
         L["word"] = dict(q1=q1, q2=q2, fragile=bool(frag), bend=g["bend"], sigma_b=sb, d=d, sigma_d=sd, C=g["C"], D=D, sigma_D=sD)
         P(f"  {k:16s} bend {g['bend']:+.3f} +- {sb:.3f} | d {d:+.3f} +- {sd:.3f} | C {g['C']:8.2f} D {D:+8.2f} +- {sD:.2f} | {q1} / {q2}{' FRAGILE' if frag else ''}")
     for ft in ("canonical", "alt"):
-        ws = {nm: LINES[f"{nm}|{ft}"]["word"] for nm in ("FB-A", "FB-v", "FB-phi", "FB-PD")}
+        ws = {nm: LINES[f"{nm}|{ft}"]["word"] for nm in ("FB-A", "FB-v", "FB-phi", "FB-PD") if f"{nm}|{ft}" in LINES}
         s1 = {w["q1"] for w in ws.values()}; s2 = {w["q2"] for w in ws.values()}
-        word = f"SYL1-{s1.pop()}/{s2.pop()}" if (len(s1) == 1 and len(s2) == 1) else "SYL1-SPLIT-BY-READING"
-        if word != "SYL1-SPLIT-BY-READING" and any(w["fragile"] for w in ws.values()):
+        if len(ws) < 4:
+            word = "NO LANE WORD (partial run, D2: %d of 4 readings)" % len(ws)
+        else:
+            word = f"SYL1-{s1.pop()}/{s2.pop()}" if (len(s1) == 1 and len(s2) == 1) else "SYL1-SPLIT-BY-READING"
+        if word.startswith("SYL1-") and word != "SYL1-SPLIT-BY-READING" and any(w["fragile"] for w in ws.values()):
             word += " (FRAGILE)"
         RES["words"][ft] = dict(word=word, readings={nm: f"{w['q1']} / {w['q2']}{' FRAGILE' if w['fragile'] else ''}" for nm, w in ws.items()})
         P(f"  LANE WORD [{ft}]: {word}   " + "; ".join(f"{nm}: {v}" for nm, v in RES["words"][ft]["readings"].items()))
@@ -557,11 +566,15 @@ def main():
 
 
 def finish(RES, ok):
+    tag = TAG + ("_partial" if STATE["partial"] else "")
+    RES["partial"] = STATE["partial"]; RES["missing_input"] = STATE["missing"]
+    if STATE["partial"]:
+        P("PARTIAL RUN (D2): one reading of four; controls are judged on what could be built; no lane word is claimed.")
     P(f"\nelapsed {time.time() - T0:.0f} s")
     P(f"EXIT {0 if ok else 1}")
-    with open(os.path.join(HERE, TAG + ".json"), "w") as f:
+    with open(os.path.join(HERE, tag + ".json"), "w") as f:
         json.dump(RES, f, indent=1, default=lambda o: bool(o) if isinstance(o, np.bool_) else float(o))
-    with open(os.path.join(HERE, TAG + ".out"), "w") as f:
+    with open(os.path.join(HERE, tag + ".out"), "w") as f:
         f.write("\n".join(LOG) + "\n")
     sys.exit(0 if ok else 1)
 
