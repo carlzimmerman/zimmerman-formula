@@ -1,0 +1,103 @@
+====================================================================================================
+SYL1 GRADED RUN: Sylgr stream bend, form B's Milky Way field as an eighth model
+information only; kappa = 1/2 FITTED; footings never pooled; the source's code is not executed
+====================================================================================================
+K0 data: size 10668588, md5 09cec0f47488c45179ca7e9a90ea0bb2, ledger rows 105, distinct DR4 ids 105 -> PASS
+K2 groups from this lane's own frame: Body 71 Wall 21 Tail 13 (expected 71/21/13); max |phi - ledger phi| 7.11e-15 deg -> PASS
+  solar set 'latest': Sun at [-8.122   0.      0.0208] kpc, v [ 12.9  245.6    7.78] km/s; H0 bend -2.7818 (source -2.7818), d0 3.6303 (source 3.6303)
+  solar parameter set used for every line: 'latest'
+K1 H0    bend -2.7818 vs source -2.7818 (diff -0.0000); d0 3.6303 vs 3.6303 (diff -0.0000); C 570.116 ok
+K1 Hq07  bend -2.8990 vs source -2.8990 (diff +0.0000); d0 3.6870 vs 3.6870 (diff +0.0000); C 557.509 ok
+K1 Hq14  bend -2.7346 vs source -2.7346 (diff -0.0000); d0 3.6046 vs 3.6046 (diff -0.0000); C 585.952 ok
+K1 Hm06  bend -2.8958 vs source -2.8958 (diff +0.0000); d0 3.6119 vs 3.6119 (diff -0.0000); C 598.668 ok
+K1 Hm16  bend -2.5239 vs source -2.5239 (diff -0.0000); d0 3.6516 vs 3.6516 (diff -0.0000); C 559.759 ok
+K1 reproduction of five source lines within 0.05 deg and 0.02 kpc -> PASS
+K3 FB-A  canonical Vc(R0=8.122) = 215.32 km/s (record 215.3) diff +0.02 ok; K6 rebuilt vs stored table max rel 0.00e+00 ok
+K3 FB-A  alt       Vc(R0=8.122) = 220.53 km/s (record 220.5) diff +0.03 ok; K6 rebuilt vs stored table max rel 0.00e+00 ok
+*** PARTIAL RUN (D2): the sealed DR4 readings FB-v, FB-phi, FB-PD could not be built: missing input file 'MW_RC_review_corrected_6_11.tex' of CFG532.
+*** Only FB-A (the six-rule law solved as a field equation) is run. No lane word is claimed in this run.
+K3 field (FB-v and FB-A reproduce the record's circular speed within 0.5 km/s) -> PASS
+K6 rebuilt FB-A table equals the stored PSR1 table within 1e-3 -> PASS
+  table interpolation, largest relative difference from its source at 400 random points: FB-A/can 7.2e-04, FB-A/alt 7.3e-04
+
+--- lines (best-fit orbit through ra = 178.313: dec, d, pmra, pmdec, RV | bend | cost C | on a bound?)
+  H0                     dec -2.449 d 3.630 pm (-14.727, -13.681) RV -186.68 | bend -2.782 deg | C   570.12 | bound no | table exits 0
+  Hq07                   dec -2.463 d 3.687 pm (-14.751, -13.708) RV -187.34 | bend -2.899 deg | C   557.51 | bound no | table exits 0
+  Hq14                   dec -2.442 d 3.605 pm (-14.717, -13.668) RV -186.30 | bend -2.735 deg | C   585.95 | bound no | table exits 0
+  Hm06                   dec -2.450 d 3.612 pm (-14.728, -13.708) RV -186.35 | bend -2.896 deg | C   598.67 | bound no | table exits 0
+  Hm16                   dec -2.451 d 3.652 pm (-14.725, -13.639) RV -187.24 | bend -2.524 deg | C   559.76 | bound no | table exits 0
+  FB-A|canonical         dec -2.455 d 3.653 pm (-14.736, -13.699) RV -186.87 | bend -2.873 deg | C   568.75 | bound no | table exits 0
+  FB-A|alt               dec -2.457 d 3.663 pm (-14.738, -13.693) RV -187.01 | bend -2.848 deg | C   561.44 | bound no | table exits 0
+  N0                     dec -2.455 d 3.593 pm (-14.741, -13.751) RV -185.85 | bend -3.550 deg | C   669.13 | bound no | table exits 0
+  FB-A|canonical|w       dec -2.455 d 3.653 pm (-14.736, -13.699) RV -186.87 | bend -2.873 deg | C   568.75 | bound no | table exits 0
+  FB-A|alt|w             dec -2.457 d 3.663 pm (-14.738, -13.693) RV -187.01 | bend -2.848 deg | C   561.44 | bound no | table exits 0
+
+--- residual medians per group (phi2 deg, mu1 mas/yr, mu2 mas/yr, RV km/s)
+  H0                     Body +0.00 +0.04 -0.01 -1.14 | Wall +0.94 -0.30 +0.09 +1.35 | Tail -1.84 -0.32 -0.18 +8.13
+  Hq07                   Body +0.01 +0.04 -0.04 -0.52 | Wall +0.88 -0.20 +0.12 +1.46 | Tail -2.01 -0.23 -0.16 +0.19
+  Hq14                   Body -0.03 +0.05 -0.01 -1.46 | Wall +0.96 -0.33 +0.07 +1.35 | Tail -1.77 -0.30 -0.17 +10.15
+  Hm06                   Body -0.02 +0.09 -0.04 -1.73 | Wall +0.92 -0.38 +0.17 +1.52 | Tail -1.97 -0.56 -0.05 +9.99
+  Hm16                   Body +0.00 -0.02 -0.01 -0.74 | Wall +0.97 -0.20 -0.04 +1.11 | Tail -1.56 +0.22 -0.38 +3.92
+  FB-A|canonical         Body +0.01 +0.06 -0.04 -1.00 | Wall +0.91 -0.29 +0.13 +1.13 | Tail -1.97 -0.40 -0.12 +5.19
+  FB-A|alt               Body +0.01 +0.03 -0.02 -0.91 | Wall +0.91 -0.26 +0.11 +1.06 | Tail -1.94 -0.28 -0.15 +4.13
+  N0                     Body -0.06 +0.08 -0.08 -1.89 | Wall +0.90 -0.47 +0.29 +1.75 | Tail -2.65 -0.88 +0.10 +11.64
+  FB-A|canonical|w       Body +0.01 +0.06 -0.04 -1.00 | Wall +0.91 -0.29 +0.13 +1.13 | Tail -1.97 -0.40 -0.12 +5.19
+  FB-A|alt|w             Body +0.01 +0.03 -0.02 -0.91 | Wall +0.91 -0.26 +0.11 +1.06 | Tail -1.94 -0.28 -0.15 +4.13
+
+K4 integrator: largest change of a bend on halving the step 9.86e-05 deg (< 0.01); forward-then-back return 6.36e-15 kpc (< 1e-6) -> PASS
+K5 mocks (200 each): null mean -0.0570 (noise-free +0.0001, se 0.0347, spread 0.491); injected -2.78: mean -2.7556 (noise-free -2.7566, se 0.0356); absorbed fraction 0.008 -> PASS
+   elapsed 20 s
+   bootstrap 50/300, elapsed 31 s
+   bootstrap 100/300, elapsed 44 s
+   bootstrap 150/300, elapsed 59 s
+   bootstrap 200/300, elapsed 73 s
+   bootstrap 250/300, elapsed 86 s
+   bootstrap 300/300, elapsed 99 s
+
+--- Q1 BEND and Q2 TRACK (paired bootstrap, B = 300; d and D are against H0)
+  H0               bend -2.782 +- 0.532 | d +0.000 +- 0.000 | C   570.12 D    +0.00 +- 0.00 | BEND REMAINS / -
+  Hq07             bend -2.899 +- 0.549 | d -0.117 +- 0.088 | C   557.51 D   -12.61 +- 6.01 | BEND REMAINS / FORM B CLOSER
+  Hq14             bend -2.735 +- 0.532 | d +0.047 +- 0.038 | C   585.95 D   +15.84 +- 4.95 | BEND REMAINS / HALO FIELD CLOSER
+  Hm06             bend -2.896 +- 0.564 | d -0.114 +- 0.114 | C   598.67 D   +28.55 +- 5.66 | BEND REMAINS / HALO FIELD CLOSER
+  Hm16             bend -2.524 +- 0.504 | d +0.258 +- 0.127 | C   559.76 D   -10.36 +- 5.78 | BEND CHANGED (SMALLER) / FORM B FITS THE TRACK AS WELL
+  FB-A|canonical   bend -2.873 +- 0.549 | d -0.091 +- 0.067 | C   568.75 D    -1.36 +- 2.94 | BEND REMAINS / FORM B FITS THE TRACK AS WELL FRAGILE
+                   cost against each halo line: H0 -1.36 +- 2.94 (FORM B FITS THE TRACK AS WELL); Hq07 +11.25 +- 4.20 (HALO FIELD CLOSER); Hq14 -17.20 +- 7.08 (FORM B CLOSER); Hm06 -29.91 +- 5.55 (FORM B CLOSER); Hm16 +9.00 +- 7.07 (FORM B FITS THE TRACK AS WELL)
+  FB-A|alt         bend -2.848 +- 0.542 | d -0.067 +- 0.047 | C   561.44 D    -8.67 +- 3.25 | BEND REMAINS / FORM B CLOSER FRAGILE
+                   cost against each halo line: H0 -8.67 +- 3.25 (FORM B CLOSER); Hq07 +3.93 +- 3.16 (FORM B FITS THE TRACK AS WELL); Hq14 -24.51 +- 7.82 (FORM B CLOSER); Hm06 -37.23 +- 7.16 (FORM B CLOSER); Hm16 +1.68 +- 5.82 (FORM B FITS THE TRACK AS WELL)
+  N0               bend -3.550 +- 0.645 | d -0.768 +- 0.326 | C   669.13 D   +99.01 +- 16.09 | BEND CHANGED (LARGER) / HALO FIELD CLOSER
+  LANE WORD [canonical]: NO LANE WORD (partial run, D2: 1 of 4 readings)   FB-A: BEND REMAINS / FORM B FITS THE TRACK AS WELL FRAGILE
+  LANE WORD [alt]: NO LANE WORD (partial run, D2: 1 of 4 readings)   FB-A: BEND REMAINS / FORM B CLOSER FRAGILE
+
+--- Q3 parallax (information): DR4 parallax minus 1/d of the fitted orbit, 105 stars, no zero-point correction
+  H0               weighted mean -0.0503 +- 0.0048 mas; chi2 240.2 / 105
+  Hq07             weighted mean -0.0451 +- 0.0048 mas; chi2 217.3 / 105
+  Hq14             weighted mean -0.0528 +- 0.0048 mas; chi2 252.0 / 105
+  Hm06             weighted mean -0.0518 +- 0.0048 mas; chi2 247.2 / 105
+  Hm16             weighted mean -0.0487 +- 0.0048 mas; chi2 232.7 / 105
+  FB-A|canonical   weighted mean -0.0481 +- 0.0048 mas; chi2 230.2 / 105
+  FB-A|alt         weighted mean -0.0472 +- 0.0048 mas; chi2 226.5 / 105
+  N0               weighted mean -0.0532 +- 0.0048 mas; chi2 254.0 / 105
+
+--- Q4 (information): N0 (same baryons, Newton, no halo): bend -3.550 +- 0.645; D vs H0 +99.01 +- 16.09; C(N0) - C(FB-A can) = +100.37; C(N0) - C(FB-A alt) = +107.69
+    C(N0) - C(FB-A canonical) = +100.37 +- 15.52 (paired bootstrap)
+    C(N0) - C(FB-A alt) = +107.69 +- 17.08 (paired bootstrap)
+
+--- Q5 membership (information): re-selection from the 26,281-star strip with the source's cuts
+  seed orbit in H0 (the source's selection): 105 stars; in common with the ledger's 105: 105
+  around H0              own best-fit orbit: 109 stars; of the seed set 105 stay, 0 leave, 4 enter; bend of that sample -2.779 deg (Body/Wall/Tail (73, 22, 14))
+  around FB-A|canonical  own best-fit orbit: 107 stars; of the seed set 104 stay, 1 leave, 3 enter; bend of that sample -3.019 deg (Body/Wall/Tail (73, 22, 12))
+  around FB-A|alt        own best-fit orbit: 109 stars; of the seed set 105 stay, 0 leave, 4 enter; bend of that sample -2.885 deg (Body/Wall/Tail (74, 22, 13))
+
+--- controls
+  K0: PASS
+  K1: PASS
+  K2: PASS
+  K3: PASS
+  K4: PASS
+  K5: PASS
+  K6: PASS
+  ALL CONTROLS PASS: the words above stand as frozen (with D1)
+PARTIAL RUN (D2): one reading of four; controls are judged on what could be built; no lane word is claimed.
+
+elapsed 99 s
+EXIT 0
