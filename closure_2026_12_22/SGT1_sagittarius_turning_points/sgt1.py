@@ -299,9 +299,139 @@ def cmd_train(tag, N=1400, seed=0, near=None, width=0.25):
     from scipy.stats import qmc
     m, kn, names, lo, hi = spec(tag); t0 = time.time(); u = qmc.Sobol(len(names), seed=77 + seed).random(int(2 ** math.ceil(math.log2(N))))[:N]; X = lo + u * (hi - lo)
     if near is not None: X = np.clip(near + (u - 0.5) * 2 * width * (hi - lo), lo, hi)
+    if near is None and seed > 0:   # later sets: dwarfs that do make a stream, and fields with a believable curve only
+        u = qmc.Sobol(len(names), seed=77 + seed).random(2 ** 15); X = lo + u * (hi - lo); j = [names.index(k) for k in ("lm", "la", "tb")]
+        for a, l_, h_ in zip(j, (8.6, -0.3, 2.2), (9.69897, 0.30103, 5.0)): X[:, a] = l_ + u[:, a] * (h_ - l_)
+        if m in ("NFW2", "TF"):
+            keep = []
+            for x in X:
+                q = dict(zip(names, x)); V = np.sqrt(np.interp([12.0, 20.0, 50.0, 100.0], RG, v2_model(m, nfw=(q["lM"], 10 ** q["lc"])) if m == "NFW2" else v2_model("TF", tf=(q["v0"], 10 ** q["lrs"], q["al"]))))
+                if 170 < V[0] < 260 and 160 < V[1] < 250 and 130 < V[2] < 240 and 90 < V[3] < 230: keep.append(x)
+                if len(keep) >= N: break
+            X = np.array(keep)
+        X = X[:N]; N = len(X)
     Y = np.full((N, 3), np.nan)
     for i in range(N): q = dict(zip(names, X[i])); Y[i] = run_one(make_field(m, kn, q), q, seed=1 + i % 7)
     fn = os.path.join(HERE, "runs", f"train_{tag.replace('+', '_')}_{seed}.npz"); np.savez_compressed(fn, X=X, Y=Y, names=np.array(names), lo=lo, hi=hi); print(f"{tag} set {seed}: {N} streams, {np.isfinite(Y).all(1).mean():.2f} with both turns, medians {np.nanmedian(Y, 0).round(1)}  [{time.time() - t0:.0f} s]", flush=True)
+
+# ---------------------------------------------------------------- the comparison: a smooth map of the three numbers over the free numbers, checked by direct runs
+class Map:
+    """Gaussian-process map of (r_L, r_T, psi) over the unit cube of the free numbers; hyperparameters from 500 streams, prediction from all"""
+    def __init__(s, X, Y, lo, hi):
+        from sklearn.gaussian_process import GaussianProcessRegressor as GPR
+        from sklearn.gaussian_process.kernels import RBF, WhiteKernel, ConstantKernel as CK
+        import warnings as W_
+        ok = np.isfinite(Y).all(1) & (Y[:, 0] > 15) & (Y[:, 0] < 110) & (Y[:, 1] > 35) & (Y[:, 1] < 260); s.lo, s.hi = lo, hi; U = (X[ok] - lo) / (hi - lo); s.U = U; from sklearn.ensemble import GradientBoostingClassifier as GB; s.gb = GB(n_estimators=150, max_depth=3, subsample=0.7, random_state=2).fit((X - lo) / (hi - lo), ok) if 0 < ok.mean() < 1 else None; s.n = int(ok.sum()); s.k = []; s.cv = []; nd = U.shape[1]; rng = np.random.default_rng(5); sub = rng.permutation(len(U))[:500]
+        for j in range(3):
+            y = Y[ok, j]; t = np.log(y) if j < 2 else y / 100.0; mu, sd = t.mean(), t.std(); z = (t - mu) / sd
+            with W_.catch_warnings():
+                W_.simplefilter("ignore"); g = GPR(CK(4.0, (0.1, 100)) * RBF(np.full(nd, 2.0), (0.1, 60.0)) + WhiteKernel(0.05, (1e-4, 1.0)), normalize_y=False, n_restarts_optimizer=0, random_state=1).fit(U[sub], z[sub])
+            th = g.kernel_; c = th.k1.k1.constant_value; l = np.atleast_1d(th.k1.k2.length_scale); w = th.k2.noise_level; A = U / l; K = c * np.exp(-0.5 * ((A[:, None] - A[None]) ** 2).sum(-1)) + w * np.eye(len(U)); iK = np.linalg.inv(K); al = iK @ z; loo = al / np.diag(iK); s.k.append((c, l, al, mu, sd)); s.cv.append(float(1.4826 * np.median(np.abs(loo)) * sd * (np.median(y) if j < 2 else 100.0)))
+    def seen(s, X):
+        """chance that both turns can be measured in a stream made here"""
+        return np.ones(len(X)) if s.gb is None else s.gb.predict_proba((np.atleast_2d(X) - s.lo) / (s.hi - s.lo))[:, 1]
+    def __call__(s, X):
+        U = (np.atleast_2d(X) - s.lo) / (s.hi - s.lo); o = np.zeros((len(U), 3))
+        for j, (c, l, al, mu, sd) in enumerate(s.k):
+            A, B = U / l, s.U / l; d2 = (A ** 2).sum(1)[:, None] + (B ** 2).sum(1)[None] - 2 * A @ B.T; t = (c * np.exp(-0.5 * np.maximum(d2, 0))) @ al * sd + mu; o[:, j] = np.exp(t) if j < 2 else t * 100.0
+        return o
+def sets(tag):
+    X, Y = [], []
+    for fn in sorted(glob.glob(os.path.join(HERE, "runs", f"train_{tag.replace('+', '_')}_[0-9]*.npz"))): q = np.load(fn); X.append(q["X"]); Y.append(q["Y"])
+    return np.vstack(X), np.vstack(Y)
+def obs_table():
+    """my three numbers when every stream distance is multiplied by s"""
+    q = json.load(open(os.path.join(HERE, "sgt1_data.json"))); S_ = np.arange(0.84, 1.1601, 0.02); T = []
+    for s in S_:
+        w = []
+        for arm in "LT":
+            rows, use = q[arm]["rows"], q[arm]["used"]; P_ = [plane((F.P0 + s * x.get("D", 60.0) * sky(x["lon"], 0.0)).reshape(1, 3)) for x in rows]; r = np.array([float(a[0]) if u else np.nan for (a, b), u in zip(P_, use)]); ph = np.degrees(np.unwrap(np.radians([float(b[0]) for a, b in P_]))); w.append(top(r, ph, np.array([x.get("er", 1.0) for x in rows]) + 0.3))
+        T.append([w[0][0], w[1][0], abs((w[1][1] - w[0][1] + 180) % 360 - 180)])
+    return S_, np.array(T), np.array(q["err"])
+VAR = dict(main={}, v1=dict(Ml=0.0), v2=dict(Ml=1.5), v3=dict(obs=((47.8, 102.5, 93.2), (0.5, 2.5, 3.5))), v4=dict(obs=((45.9, 98.4, 99.0), (0.5, 1.3, 1.3))), v5=dict(scale=0.95), v6b=dict(lmin=9.0), v8=dict(dfree=True))
+class Chi:
+    def __init__(s, names, lo, hi, var="main", acc=None):
+        s.names, s.lo, s.hi, s.v = names, lo, hi, VAR[var]; s.S_, s.T, e = obs_table(); s.acc = np.array(json.load(open(os.path.join(HERE, "sgt1_ka1c.json")))["accuracy"] if acc is None else acc); s.ix = {n: i for i, n in enumerate(names)}
+        if "obs" in s.v: r1 = s.T[np.argmin(np.abs(s.S_ - 1.0))]; s.T = s.T / r1 * np.array(s.v["obs"][0]); e = np.array(s.v["obs"][1])
+        s.err = np.hypot(e, s.acc)
+    def obs(s, sc): sc = np.atleast_1d(sc) * s.v.get("scale", 1.0); return np.stack([np.interp(sc, s.S_, s.T[:, j]) for j in range(3)], 1)
+    def clean(s, X):
+        X = np.clip(np.atleast_2d(X).copy(), np.append(s.lo, 0.90), np.append(s.hi, 1.10))
+        if "Ml" in s.v: X[:, s.ix["Ml"]] = s.v["Ml"]
+        if "lmin" in s.v: X[:, s.ix["lm"]] = np.maximum(X[:, s.ix["lm"]], s.v["lmin"])
+        return X
+    def prior(s, X):
+        p = ((X[:, -1] - 1) / 0.03) ** 2
+        for n, c, w in BASE:
+            if n == "d":
+                if not s.v.get("dfree"): p = p + ((X[:, s.ix[n]] - c * X[:, -1] * s.v.get("scale", 1.0)) / w) ** 2
+                else: p = p + 1e3 * (np.maximum(24.0 - X[:, s.ix[n]], 0) + np.maximum(X[:, s.ix[n]] - 29.0, 0)) ** 2
+            else: p = p + ((X[:, s.ix[n]] - c) / w) ** 2
+        return p
+    def __call__(s, X, Y): return (((Y - s.obs(X[:, -1])) / s.err) ** 2).sum(1) + s.prior(X)
+def search(gp, ch, seeds=3, rounds=45, n=1500):
+    """cross-entropy search on the map; returns the best point of each start (last column: distance scale)"""
+    out = []
+    for sd in range(seeds):
+        rng = np.random.default_rng(300 + sd); lo, hi = np.append(ch.lo, 0.94), np.append(ch.hi, 1.06); X = lo + rng.random((8 * n, len(lo))) * (hi - lo)
+        for nme, c, w in BASE: X[:, ch.ix[nme]] = rng.normal(c, w, len(X))
+        X = ch.clean(X); best = (1e9, None)
+        for r in range(rounds):
+            f = ch(X, gp(X[:, :-1])) + 40.0 * np.maximum(0.6 - gp.seen(X[:, :-1]), 0); o = np.argsort(f)[: max(40, len(X) // 12)]
+            if f[o[0]] < best[0]: best = (float(f[o[0]]), X[o[0]].copy())
+            m, C = X[o].mean(0), np.cov(X[o].T) + np.diag((1e-4 * (hi - lo)) ** 2); X = ch.clean(np.vstack([rng.multivariate_normal(m, 1.6 * C, n), best[1][None]]))
+        out.append(best)
+    return sorted(out, key=lambda b: b[0])
+def direct(tag, x, nseed=4, n=12000, skywin=False):
+    """the three numbers of one point from direct runs, averaged over draws; also with the longitude windows the sky allows"""
+    m, kn, names, lo, hi = spec(tag); q = dict(zip(names, x)); fl = make_field(m, kn, q); a, b = [], []
+    for sd in range(nseed): o = run_one(fl, q, n=n, dt=0.003, seed=20 + sd, raw=True); a.append(measure(o)); b.append(measure(o, wl=(30.0, 110.0), wt=(130.0, 185.0)))
+    a, b = np.array(a), np.array(b); return a, b
+def cmd_fit(tag, variants="main,v1,v2,v3,v4,v5,v6b,v8", rounds=2):
+    t0 = time.time(); m, kn, names, lo, hi = spec(tag); from scipy.stats import chi2
+    res = {}; X, Y = sets(tag); gp = Map(X, Y, lo, hi); print(f"{tag}: {gp.n} of {len(X)} streams usable; left-out errors of the map {np.round(gp.cv, 2)}  [{time.time() - t0:.0f} s]", flush=True)
+    for v in variants.split(","):
+        ch = Chi(names, lo, hi, v); best = None; X2, Y2, g2 = X, Y, gp
+        for rd in range(rounds):
+            ok_ = np.where(np.isfinite(Y2).all(1))[0]; Z_ = ch.clean(np.hstack([X2[ok_], np.ones((len(ok_), 1))])); same = np.abs(Z_[:, :-1] - X2[ok_]).max(1) < 1e-9; cz = np.where(same, ch(Z_, Y2[ok_]), 1e9); near_ = [(float(cz[j]), Z_[j]) for j in np.argsort(cz)[:2] if cz[j] < 1e8]   # also the two best streams actually made
+            for c0, x in search(g2, ch, seeds=2) + near_:
+                a, b = direct(tag, x[:-1]); k = np.isfinite(a).all(1)
+                if k.sum() < 3: continue
+                y = a[k].mean(0); c = float(ch(x[None], y[None])[0]); d = float((((y - ch.obs(x[-1])[0]) / ch.err) ** 2).sum())
+                if best is None or c < best["chi2"]: best = dict(chi2=c, chi2_data=d, chi2_prior=c - d, map=c0, x=x.tolist(), num=y.tolist(), num_err=(a[k].std(0) / math.sqrt(k.sum())).tolist(), num_skywin=np.nanmean(b, 0).tolist(), obs=ch.obs(x[-1])[0].tolist(), err=ch.err.tolist(), turns=int(k.sum()))
+            if rd < rounds - 1:   # streams in a cloud round the best point, then a new map
+                from scipy.stats import qmc
+                x = np.array(best["x"][:-1]) if best else search(g2, ch, seeds=1)[0][1][:-1]; u = qmc.Sobol(len(names), seed=9).random(128); Xn = ch.clean(np.hstack([np.clip(x + (u - 0.5) * 0.5 * (hi - lo), lo, hi), np.ones((128, 1))]))[:, :-1]; Yn = np.array([run_one(make_field(m, kn, dict(zip(names, q))), dict(zip(names, q)), seed=1 + i % 7) for i, q in enumerate(Xn)]); X2, Y2 = np.vstack([X2, Xn]), np.vstack([Y2, Yn]); g2 = Map(X2, Y2, lo, hi)
+        if best is None: res[v] = dict(chi2=None, word="NO TURN FOUND"); print(f"  {v}: no point with both turns", flush=True); continue
+        best["p"] = float(chi2.sf(best["chi2"], 3)); best["word"] = "PASSES" if best["p"] >= 0.05 else "LEANS AGAINST" if best["p"] >= 0.0027 else "FAILS"; best["names"] = names + ["scale"]; res[v] = best; q = dict(zip(best["names"], best["x"]))
+        print(f"  {v:5s} chi2 {best['chi2']:6.2f} (data {best['chi2_data']:.2f}, priors {best['chi2_prior']:.2f}) p {best['p']:.2g} {best['word']:13s} stream {np.round(best['num'], 1)} (sky windows {np.round(best['num_skywin'], 1)}) against {np.round(best['obs'], 1)} +- {np.round(best['err'], 1)} | " + ", ".join(f"{k} {w:.3g}" for k, w in q.items()) + f"  [{time.time() - t0:.0f} s]", flush=True)
+        json.dump(dict(tag=tag, cv=gp.cv, usable=gp.n, results=res), open(os.path.join(HERE, "runs", f"fit_{tag.replace('+', '_')}.json"), "w"), indent=1)
+
+# ---------------------------------------------------------------- what curve does the stream itself want? (free curve TF, and NFW2), without counting any star
+RV_ = np.array([15.0, 20.0, 30.0, 40.0, 50.0, 60.0, 75.0, 90.0, 100.0])
+def walkers(gp, ch, nw=300, steps=1500, seed=4, cloud=None):
+    """differential-evolution chains on the map: chi^2 of the data and the priors, flat in every other free number inside its range"""
+    rng = np.random.default_rng(seed); lo, hi = np.append(ch.lo, 0.90), np.append(ch.hi, 1.10); st = search(gp, ch, seeds=2, rounds=30); X = ch.clean(np.vstack([b[1] + rng.normal(0, 0.05, (nw // 2, len(lo))) * (hi - lo) for b in st])); nw = len(X)
+    ex = (lambda X: 0.0) if cloud is None else (lambda X: ((X[:, ch.ix["Ml"]] - cloud[0]) / cloud[1]) ** 2); pen = lambda X: 40.0 * np.maximum(0.6 - gp.seen(X[:, :-1]), 0); f = ch(X, gp(X[:, :-1])) + ex(X) + pen(X); keep = []; acc = 0; g0 = 2.38 / math.sqrt(2 * len(lo))
+    for t in range(steps):
+        a, b = rng.integers(0, nw, nw), rng.integers(0, nw, nw); g = 1.0 if t % 10 == 0 else g0; Z = X + g * (X[a] - X[b]) + rng.normal(0, 1e-4, X.shape) * (hi - lo); inside = ((Z >= lo) & (Z <= hi)).all(1); Z = ch.clean(Z); fz = np.where(inside, ch(Z, gp(Z[:, :-1])) + ex(Z) + pen(Z), 1e9); u = np.log(rng.random(nw)) < 0.5 * (f - fz); X = np.where(u[:, None], Z, X); f = np.where(u, fz, f); acc += u.mean()
+        if t >= steps // 3 and t % 10 == 0: keep.append(X.copy())
+    return np.vstack(keep), acc / steps
+def curves(m, names, C):
+    V = []
+    for x in C: q = dict(zip(names, x)); fl_ = v2_model(m, nfw=(q["lM"], 10 ** q["lc"])) if m == "NFW2" else v2_model("TF", tf=(q["v0"], 10 ** q["lrs"], q["al"])); V.append(np.sqrt(np.interp(RV_, RG, fl_)))
+    return np.array(V)
+def cmd_curve(tag):
+    say, R, t0 = Out(), {}, time.time(); m, kn, names, lo, hi = spec(tag); X, Y = sets(tag); gp = Map(X, Y, lo, hi); say(f"SGT1 the curve the stream wants, field family {tag}: {gp.n} streams, left-out errors of the map {np.round(gp.cv, 2)}"); fb = {f: [field(f).vc(r) for r in RV_] for f in ("B_canonical", "B_alt", "H")}
+    for nme, var, cl in (("no Cloud", "v1", None), ("Cloud 1.3 +- 0.3e11", "main", (1.3, 0.3)), ("Cloud free 0 to 2e11", "main", None)):
+        ch = Chi(names, lo, hi, var); C, ac = walkers(gp, ch, cloud=cl); C = C[np.random.default_rng(1).permutation(len(C))[:3000]]; V = curves(m, names, C); q = np.percentile(V, [16, 50, 84], 0); M = V ** 2 * RV_ / G / 1e11; qm = np.percentile(M, [16, 50, 84], 0); cor = np.corrcoef(np.log(V).T)
+        R[nme] = dict(r=RV_.tolist(), V=q.tolist(), M=qm.tolist(), cov_lnV=np.cov(np.log(V).T).tolist(), accept=ac, Ml=np.percentile(C[:, names.index("Ml")], [16, 50, 84]).tolist(), slope_30_90=np.percentile(np.log(V[:, 7] / V[:, 2]) / math.log(3.0), [2.5, 16, 50, 84, 97.5]).tolist(), above={f: [float(np.mean(V[:, j] > fb[f][j])) for j in range(len(RV_))] for f in fb})
+        say(f" {nme} (moves accepted {ac:.2f}; Cloud {np.round(R[nme]['Ml'], 2)}):"); say("    r      " + " ".join(f"{r:7.0f}" for r in RV_)); say("    V      " + " ".join(f"{v:7.1f}" for v in q[1])); say("    -/+    " + " ".join(f"{a:3.0f}/{b:<3.0f}" for a, b in zip(q[1] - q[0], q[2] - q[1])))
+        for f in fb: say(f"    {f:11s}" + " ".join(f"{v:7.1f}" for v in fb[f]) + "   share of the stream's curves above it: " + " ".join(f"{a:.2f}" for a in R[nme]["above"][f]))
+        say(f"    mass inside 50 / 100 kpc {qm[1][4]:.2f} (-{qm[1][4] - qm[0][4]:.2f} +{qm[2][4] - qm[1][4]:.2f}) / {qm[1][8]:.2f} (-{qm[1][8] - qm[0][8]:.2f} +{qm[2][8] - qm[1][8]:.2f}) e11; slope of ln V from 30 to 90 kpc {R[nme]['slope_30_90'][2]:.3f} [{R[nme]['slope_30_90'][1]:.3f}, {R[nme]['slope_30_90'][3]:.3f}] (form B canonical {math.log(fb['B_canonical'][7] / fb['B_canonical'][2]) / math.log(3):.3f}, alt {math.log(fb['B_alt'][7] / fb['B_alt'][2]) / math.log(3):.3f})")
+    if m == "TF":
+        a, b = R["no Cloud"]["M"], R["Cloud 1.3 +- 0.3e11"]["M"]; z1 = (a[1][8] - 4.1) / math.hypot(0.7, 0.5 * (a[2][8] - a[0][8])); z2 = (b[1][8] - 5.6) / math.hypot(0.4, 0.5 * (b[2][8] - b[0][8])); R["KA3"] = dict(z=[z1, z2], ok=bool(abs(z1) <= 2 and abs(z2) <= 2)); say(f" KA3: mass inside 100 kpc without the Cloud against 4.1 +- 0.7 (Gibbons): {z1:+.1f}; with it against 5.6 +- 0.4 (Vasiliev): {z2:+.1f} -> {'met' if R['KA3']['ok'] else 'MISSED'}")
+    say(f"[{time.time() - t0:.0f} s]"); save(R, say, f"sgt1_curve_{tag.replace('+', '_')}")
 
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "help"
@@ -310,5 +440,7 @@ if __name__ == "__main__":
     elif c == "ka1b": cmd_ka1b()
     elif c == "ka1c": cmd_ka1c()
     elif c == "data": cmd_data()
+    elif c == "curve": cmd_curve(sys.argv[2])
+    elif c == "fit": cmd_fit(sys.argv[2], *sys.argv[3:4])
     elif c == "train": cmd_train(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1400, int(sys.argv[4]) if len(sys.argv) > 4 else 0)
     else: print(__doc__)
