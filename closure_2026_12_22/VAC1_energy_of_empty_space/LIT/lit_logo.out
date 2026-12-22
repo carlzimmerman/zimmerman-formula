@@ -1,0 +1,41 @@
+L = ln(rho_P/rho_DE) = 283.09, B = 1/L = 3.532e-03, A = 1.856e-12 Pa
+
+-- 1. the halo: theta'' + 2 theta'/x = 1/theta, theta = rho_0/rho --
+xi_h = 5.8448 (paper 5.85), theta' = 0.6935 (0.693); pull at large radius / sqrt(2 pi G A) = 1.00000, largest anywhere 1.0121
+PASS xi_h and theta' are the paper's
+PASS the pull levels off at sqrt(2 pi G A)
+PASS mass by a second way (integral of the density)
+core column rho_0 r_h = 131.6 Msun/pc^2 (paper 133)
+PASS column 133
+
+-- 2. form B's extra pull --
+largest g - b over 14 decades = 0.99999999 a0; it rises all the way
+PASS sup of the extra pull is a0
+
+-- 3. kappa --
+C1 limit against limit, sqrt(2 pi/L)           a0 2.790e-11  canonical 0.1490 (LCK3 -5.8, SHO15 -4.4)  alt 0.1233 (LCK3 -5.8, SHO15 -4.4)
+C2 core column = a0/(2 pi G), xi sqrt(pi/L)    a0 1.153e-10  canonical 0.6157 (LCK3 +3.0, SHO15 +1.0)  alt 0.5096 (LCK3 +3.0, SHO15 +1.0)
+paper's own, star-and-gas mass share 0.17      a0 1.608e-10  canonical 0.8589 (LCK3 +7.6, SHO15 +3.7)  alt 0.7109 (LCK3 +7.6, SHO15 +3.7)
+  same with the record's 1/6.41                a0 1.753e-10  canonical 0.9359 (LCK3 +9.1, SHO15 +4.6)  alt 0.7746 (LCK3 +9.0, SHO15 +4.6)
+PASS closed forms
+C2 against the pull itself: 2 pi G rho_0 r_h is 4.08 times the largest pull anywhere in the halo
+
+-- 4. repair (i): another density in place of rho_P (C1) --
+kappa = 1/2 needs L = 8 pi = 25.13, a density 8.22e+10 times dark energy's, 4.8e-16 kg/m^3
+  QCD, 100 MeV, L = 98.1                       a0 4.739e-11  canonical 0.2531 (LCK3 -3.8, SHO15 -3.2)  alt 0.2095 (LCK3 -3.8, SHO15 -3.2)
+  weak scale, 246 GeV, L = 129.3               a0 4.127e-11  canonical 0.2204 (LCK3 -4.4, SHO15 -3.6)  alt 0.1824 (LCK3 -4.4, SHO15 -3.6)
+  GUT, 1e16 GeV, L = 254.7                     a0 2.941e-11  canonical 0.1571 (LCK3 -5.6, SHO15 -4.3)  alt 0.1300 (LCK3 -5.6, SHO15 -4.3)
+  electron mass, L = 77.0                      a0 5.350e-11  canonical 0.2857 (LCK3 -3.2, SHO15 -2.8)  alt 0.2365 (LCK3 -3.2, SHO15 -2.8)
+
+-- 5. the independent prediction: growth --
+paper's A                    sound speed at the mean density 0.088 c (cold part alone 0.095 c); nothing gathers below 3563 Mpc
+A for kappa 1/2 canonical    sound speed at the mean density 0.294 c (cold part alone 0.320 c); nothing gathers below 11959 Mpc
+A for kappa 0.456            sound speed at the mean density 0.268 c (cold part alone 0.292 c); nothing gathers below 10907 Mpc
+paper's A: growth / normal growth at k = 0.01, 0.05, 0.1 h/Mpc: 0.584 0.0548 -0.0363
+growth within 10 per cent at k = 1/8 h/Mpc: B < 4.8e-06, so kappa < 5.5e-03 canonical (published bound 6e-7: kappa < 1.9e-03)
+growth within 10 per cent at k = 2 pi/8 h/Mpc: B < 1.2e-07, so kappa < 8.8e-04 canonical (published bound 6e-7: kappa < 1.9e-03)
+PASS the paper's A stops structure on 8 Mpc/h
+PASS bound agrees with arXiv:1611.08403 within a factor 10
+PASS sound speed at 1/2 equals sqrt(kappa^2 rho_DE/(2 pi rho_m))
+
+kappa values tried: 8 by the script, 1 more by hand (0.146, the halo pull at r_h itself)
