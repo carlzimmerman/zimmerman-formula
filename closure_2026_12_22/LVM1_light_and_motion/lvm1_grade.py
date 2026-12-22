@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""LVM1 step 3 (FROZEN_CRITERIA.md, 91c33e47a7): f, the share of the extra pull that light feels. First python3 -W ignore -B lvm1_grade.py controls, then ... real -> lvm1_<mode>.out, .json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing."""
+import os, sys, json; sys.dont_write_bytecode = True; HERE_ = os.path.dirname(os.path.abspath(__file__)); REPO_ = os.path.dirname(os.path.dirname(HERE_)); C22 = os.path.join(REPO_, "closure_2026_12_22"); MODE = sys.argv[1] if len(sys.argv) > 1 else ""
+for d in ("RBS1_red_blue_satellite_speeds", "FSK1_crowding_on_fresh_sky"): sys.path.insert(0, os.path.join(C22, d))
+from fsk1_grade import Sky, rg, cov, je, NP, FT, A0, table, LMG, np, C2; X_ = os.path.join(REPO_, "_external_data", "lvm1"); LT = {k: v for k, v in np.load(os.path.join(X_, "light.npz")).items()}; MO = {k: v for k, v in np.load(os.path.join(X_, "motion.npz")).items()}; OUT = []
+def P(s=""): print(s, flush=True); OUT.append(s)
+class Light(Sky):
+    def __init__(s, src="", cal=True):
+        s.O, s.Or, s.patch, s.NR = LT["O" + src].copy(), LT["Or" + src].copy(), LT["patch"], int(LT["NR"]); s.z, s.mid, s.red = LT["z"], LT["lm"], LT["red"]; k = np.interp(s.z, LT["GR"], LT["cal" + src]) if cal else np.ones(len(s.z)); s.O[:, 0] *= k[:, None]; s.Or[:, 0] *= k[:, None]; s.RS = s.O[:, 4].sum(0) / s.O[:, 2].sum(0) * 1e3; s.TAB = {f: table(s.RS[:9], A0[f], 1000.) for f in FT}; s.WS, s.WR = rg(s.O[:, 2]), rg(s.Or[:, 2])
+    def weights(s, sel, smp="lone", col=True):
+        """light hosts weighted to the star masses (0.05 dex) of the motion side's hosts of that colour"""
+        b = lambda m: np.clip(((m - 10.9) / .05 + 1e-9).astype(int), 0, 7); k = MO[f"{smp}|red"] == col; hm = np.bincount(b(MO[f"{smp}|lm"][k]), MO[f"{smp}|w"][k], 8); hl = np.bincount(b(s.mid[sel]), minlength=8); return np.where(hl > 0, hm / np.maximum(hl, 1), 0.)[b(s.mid)] * len(k) / max(hm.sum(), 1)
+    def models(s, ft, sel, w, N, dm=0.):
+        """D0 (bare Newtonian mass N) and D1 (law), three rings, full sample"""
+        m = s.mid + dm; W_ = (s.WS[sel] * w[sel, None]).sum(0); d1 = (s.law(ft, m + np.log10(N))[sel] * w[sel, None]).sum(0) / W_; p = rg(s.O[:, 2, :9] * (N * 10 ** m[:, None] / (np.pi * s.RS[None, :9] ** 2) / 1e6)); return (p[sel] * w[sel, None]).sum(0) / W_, d1
+def share(s, ft, sel, w, N, rings=(0, 1, 2), comp=0, plant=None, dm=0.):
+    """f with its shear error, the error from the draws of N, and the ring values"""
+    r = list(rings); d, _ = s.meas(sel, w, s.law(ft, s.mid), comp, plant); C = cov(d[1:]); Ci = np.linalg.inv(C[np.ix_(r, r)]) if plant is None else np.eye(len(r)); g = lambda D, n: (lambda a, b: ((b - a)[r] @ Ci @ (D - a).T[r]) / ((b - a)[r] @ Ci @ (b - a)[r]))(*s.models(ft, sel, w, n, dm)); f = g(d, N[0]); eN = float(np.std([g(d[0], n) for n in N[1:]])) if len(N) > 1 else 0.; return float(f[0]), je(f[1:]), eN, d[0], np.sqrt(np.diag(C)), C
+def joint(a, b): e = [np.hypot(x[1], x[2]) for x in (a, b)]; w = 1 / np.array(e) ** 2; return float((a[0] * w[0] + b[0] * w[1]) / w.sum()), float(w.sum() ** -.5)
+def word(f, e): return "LIGHT FEELS LESS" if f + 2 * e < 1 else "LIGHT FEELS MORE" if f - 2 * e > 1 else "LIGHT FEELS IT TOO" if f - 2 * e > .5 else "CANNOT TELL"
+def both(s, ft, var="main", smp="lone", keep=None, **kw):
+    k = (LT["lone"] if smp == "lone" else np.ones(len(s.z), bool)) & (True if keep is None else keep); o = []
+    for q, c in (("red", True), ("blue", False)): sel = k & (s.red == c); o.append(share(s, ft, sel, s.weights(sel, smp, c), MO[f"{smp}|{var}|{q}"][:, FT.index(ft)], **kw))
+    return o, joint(*o)
+if __name__ == "__main__":
+    s = Light(); R = {}; P(f"LVM1 {MODE}. f = 1: light feels the whole extra pull; f = 0: only Newton's. Information only; kappa = 1/2, 5.41 and L* FITTED; footings never pooled")
+    if MODE == "controls":
+        k = LT["lone"]; pl = rg(LT["plant"]); v = [share(s, "canonical", k & (s.red == c), s.weights(k & (s.red == c), "lone", c), np.array([1.]), plant=pl)[0] for c in (True, False)]; R["KA1"] = bool(max(abs(x - 1) for x in v) < .01); P(f"KA1 the law's shear at N = 1 planted source by source: f red {v[0]:.4f}, blue {v[1]:.4f} -> {'PASS' if R['KA1'] else 'FAIL'}"); px = []
+        for c in (True, False): sel = k & (s.red == c); d, _ = s.meas(sel, s.weights(sel, "lone", c), s.law("canonical", s.mid), 1); px.append(float(C2.sf(d[0] @ np.linalg.inv(cov(d[1:])) @ d[0] * (NP - 5) / (NP - 1), 3)))
+        R["KA2"] = bool(min(px) > .001); P(f"KA2 cross shear p red {px[0]:.3f}, blue {px[1]:.3f} -> {'PASS' if R['KA2'] else 'FAIL'}")
+        import lvm1_motion as mo; c_, p_ = mo.load(), mo.table(); S = mo.sample(c_, p_, R=(30., 450.)); S["rg"] = mo.ED; CW = mo.cellw(S, mo.draws(S, 1, np.random.default_rng(11))[0]); nh = np.bincount(S["i"], minlength=len(S["ok"])); rk = np.clip(np.searchsorted(mo.ED, S["R"], side="right") - 1, 0, 9); df = []
+        for q, sel in (("red", S["red"][S["i"]]), ("blue", ~S["red"][S["i"]])):
+            i, Rr, dv, r = S["i"][sel], S["R"][sel], S["dv"][sel], rk[sel]; w = (CW[i] / nh[i])[None]; w = w * (len(i) / w.sum()); kk = Rr < 300; fN = []
+            for dm in (0., .15): V = mo.Vh(S["lm"][i] + dm, "canonical"); ss, _ = mo.fit(dv[kk] / V[kk], V[kk], 2000., w[:, kk], np.clip(np.searchsorted(mo.RG, Rr[kk], side="right") - 1, 0, 3), 4); n = np.array([w[0, r == t].sum() * (1 - mo.fit(dv[r == t] / V[r == t], V[r == t], 2000., w[:, r == t], np.zeros((r == t).sum(), int), 1)[1][0, 0]) for t in range(10)]); N = mo.one((ss[0] * mo.Vh(11. + dm, "canonical") / mo.Vh(11., "canonical"), n, Rr[kk], S["lm"][i][kk], w[0, kk], False, 0.))[0] / 10 ** dm; sl = k & (s.red == (q == "red")); fN.append(share(s, "canonical", sl, s.weights(sl, "lone", q == "red"), np.array([N]), dm=dm)[0])
+            df.append(fN[1] - fN[0])
+        R["KA3"] = bool(max(map(abs, df)) < .05); P(f"KA3 star masses +0.15 dex on both sides: f moves by {df[0]:+.4f} (red), {df[1]:+.4f} (blue) -> {'PASS' if R['KA3'] else 'FAIL'}"); rng = np.random.default_rng(4)
+        for ft in FT:
+            o, j = both(s, ft, comp=1); e = []; res = {}
+            for tr in (1., 0.):
+                x = []
+                for (q, c), a in zip((("red", True), ("blue", False)), o): sel = k & (s.red == c); w = s.weights(sel, "lone", c); N = MO[f"lone|main|{q}"][:, FT.index(ft)]; D0, D1 = s.models(ft, sel, w, N[0]); C = a[5]; Ci = np.linalg.inv(C); u = D1 - D0; es = float((u @ Ci @ u) ** -.5); g = lambda n: (lambda A, B: float((B - A) @ Ci @ (D0 + tr * u - A) / ((B - A) @ Ci @ (B - A))))(*s.models(ft, sel, w, n)); eN = float(np.std([g(n) for n in N[1:]])); x.append((tr + rng.normal(0, np.hypot(es, eN), 5000), es, eN))
+                w_ = [1 / (a[1] ** 2 + a[2] ** 2) for a in x]; F = (x[0][0] * w_[0] + x[1][0] * w_[1]) / sum(w_); E = sum(w_) ** -.5; W_ = [word(v, E) for v in F]; res[tr] = {n: float(np.mean([y == n for y in W_])) for n in ("LIGHT FEELS IT TOO", "LIGHT FEELS LESS", "LIGHT FEELS MORE", "CANNOT TELL")}; P(f"[{ft}] twin, truth f = {tr:.0f}: joint error {E:.2f} (red shear {x[0][1]:.2f}, speeds {x[0][2]:.2f}; blue {x[1][1]:.2f}, {x[1][2]:.2f}): " + ", ".join(f"{n} {v:.2f}" for n, v in res[tr].items()))
+            R[f"power {ft}"] = res; R[f"twins {ft}"] = bool(max(res[1.], key=res[1.].get) == "LIGHT FEELS IT TOO" and max(res[0.], key=res[0.].get) == "LIGHT FEELS LESS")
+        P(f"checks: { {a: b for a, b in R.items() if 'power' not in a} }")
+    if MODE == "real":
+        ct = json.load(open(os.path.join(HERE_, "lvm1_controls.json"))); good = all(v for a, v in ct.items() if "power" not in a); P(f"all checks passed beforehand: {good}"); s3, sc = Light("3"), Light(cal=False); lz = s.z < .16
+        for ft in FT:
+            o, j = both(s, ft); w0 = word(*j) if good else "NOT EVALUABLE"; r = R[ft] = dict(word=w0, f=j, red=o[0][:3], blue=o[1][:3]); P(f"\n[{ft}] f = {j[0]:.2f} +- {j[1]:.2f} -> WORD: {w0}"); st = r["stress"] = {}
+            for (q, c), a in zip((("red", True), ("blue", False)), o): sel = LT["lone"] & (s.red == c); w = s.weights(sel, "lone", c); N = MO[f"lone|main|{q}"][:, FT.index(ft)]; D0, D1 = s.models(ft, sel, w, N[0]); P(f"  {q}: n {sel.sum():,}, N from speeds {N[0]:.2f}; f {a[0]:.2f} +- {a[1]:.2f} (shear) +- {a[2]:.2f} (speeds); signal {np.round(a[3], 1).tolist()} +- {np.round(a[4], 1).tolist()} Msun/pc^2, law {np.round(D1, 1).tolist()}, bare mass {np.round(D0, 1).tolist()}"); fN = s.N(ft, sel, w); P(f"     N from light (factor 1 / 1.1 widening included) {fN[0]:.2f} [{fN[1]:.2f}, {fN[2]:.2f}]"); r[f"N light {q}"] = fN
+            for nm, y, kw in (("one number slope", s, dict(var="one number slope")), ("orbits beta -0.25", s, dict(var="beta -0.25")), ("orbits beta +0.25", s, dict(var="beta +0.25")), ("two-body force", s, dict(var="two-body force")), ("pairs weighted", s, dict(var="pairs weighted")), ("no calibration factor", sc, {}), ("sources behind z + 0.3", s3, {}), ("hosts below z 0.16", s, dict(keep=lz)), ("hosts with a companion", s, dict(keep=LT["comp"])), ("without 60-100 kpc", s, dict(rings=(1, 2))), ("without 100-160 kpc", s, dict(rings=(0, 2))), ("without 160-250 kpc", s, dict(rings=(0, 1)))): a, v = both(y, ft, **kw); st[nm] = [*v, word(*v)]; P(f"    {nm}: f {v[0]:.2f} +- {v[1]:.2f} (red {a[0][0]:.2f}, blue {a[1][0]:.2f}) -> {word(*v)}")
+            r["fragile"] = [a for a, v in st.items() if v[2] != w0]; P(f"  FRAGILE: {r['fragile'] or 'no'}"); P("  -- reported, no word")
+            for nm, kw in (("hosts only brightest within 1 Mpc", dict(smp="brightest")), ("old sky", dict(keep=~LT["fresh"])), ("fresh sky", dict(keep=LT["fresh"]))): a, v = both(s, ft, **kw); r[nm] = v; P(f"    {nm}: f {v[0]:.2f} +- {v[1]:.2f} (red {a[0][0]:.2f} +- {np.hypot(*a[0][1:3]):.2f}, blue {a[1][0]:.2f} +- {np.hypot(*a[1][1:3]):.2f})")
+        # halo reading: stars and the NFW halo that RBS1's addendum A1 fitted to the speeds; no footing
+        def nfw(m, M0, cf, Rk): M2 = M0 * (10 ** m / 1e11) ** 1.4; cc = 10 ** (.905 - .101 * np.log10(M2 * .7 / 1e12)) * cf; rh = 3 * (70 / 1e3) ** 2 / (8 * np.pi * 4.30091e-6); r2 = (3 * M2 / (800 * np.pi * rh)) ** (1 / 3); rs = r2 / cc; ds = 200 / 3 * cc ** 3 / (np.log(1 + cc) - cc / (1 + cc)) * rh; x = Rk / rs; a = np.where(x < 1, 2 / np.sqrt(np.abs(1 - x * x)) * np.arctanh(np.sqrt(np.abs((1 - x) / (1 + x)))), 2 / np.sqrt(np.abs(x * x - 1)) * np.arctan(np.sqrt(np.abs((x - 1) / (1 + x))))); sg = 2 * rs * ds / (x * x - 1) * (1 - a); mb = 4 * rs * ds / x ** 2 * (a + np.log(x / 2)); return (mb - sg) / 1e6
+        sh = json.load(open(os.path.join(C22, "RBS1_red_blue_satellite_speeds", "rbs1_shape.json"))); v = []
+        for q, c in (("red", True), ("blue", False)): t = sh[f"main|canonical|{q}"]; sel = LT["lone"] & (s.red == c); w = s.weights(sel, "lone", c); d, _ = s.meas(sel, w, s.law("canonical", s.mid)); W_ = (s.WS[sel] * w[sel, None]).sum(0); av = lambda F: (rg(s.O[:, 2, :9] * F)[sel] * w[sel, None]).sum(0) / W_; D0 = av(10 ** s.mid[:, None] / (np.pi * s.RS[None, :9] ** 2) / 1e6); gm = np.linspace(10.89, 11.31, 30); TT = np.array([nfw(m, t["M200"], t["cf"], s.RS[:9]) for m in gm]); H = av(np.array([np.interp(s.mid, gm, TT[:, i]) for i in range(9)]).T); Ci = np.linalg.inv(cov(d[1:])); f = (H @ Ci @ (d - D0).T) / (H @ Ci @ H); v.append((float(f[0]), je(f[1:]), 0.)); P(f"\nhalo reading, {q}: halo {t['M200']:.1e} from the speeds; light sees {f[0]:.2f} +- {je(f[1:]):.2f} of it (shear error only)")
+        R["halo"] = joint(*v); P(f"halo reading, both: {R['halo'][0]:.2f} +- {R['halo'][1]:.2f} (shear error only)")
+    json.dump(R, open(os.path.join(HERE_, f"lvm1_{MODE}.json"), "w"), indent=1, default=float); open(os.path.join(HERE_, f"lvm1_{MODE}.out"), "w").write("\n".join(OUT) + "\n")
