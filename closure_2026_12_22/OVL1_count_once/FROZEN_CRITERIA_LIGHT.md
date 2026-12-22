@@ -154,4 +154,28 @@ MUTATE: every galaxy alone (S = 1). The lens word must become KEPT, exit 1 if th
 
 Expected: shear CONSISTENT 0.85 / 0.8. Lenses KEPT 0.07, PARTLY 0.15, LOST 0.78.
 
+## 13. Repair of section 12 (2026-12-22, committed before any number of the repaired solver)
+
+**What was wrong.** Found while the first solves of section 12 were running (34 of 67 done).
+- **Long waves.** Waves longer than the box pulled on all matter (e), but the pull of the settled matter in them, about 0.0127 x 1.3 of e, was left out of what feeds the extra field. That errs against the law. It shows: at z 0.3 the law is open in 70 per cent of the 120 Mpc box and in 9 per cent of the 40 Mpc box.
+  Runs g1, g2, g4 of section 11 and all webs of the first and third version have the same gap. There it errs toward the theory, because more extra pull in the web only makes shear worse.
+- **P4 fails as written.** For one galaxy of 1e11 Msun in an outside pull of 0.01 a0 the formula lies above the solver by 0.1 to 0.4 of the rule's extra pull between 0.5 and 1 Mpc. It is too kind to the law. By the letter of section 12 the lens word would be NOT EVALUABLE.
+- **Mesh.** With cells as wide as the webs' the solver shows too little of the law inside 0.6 Mpc.
+
+**Known from the flawed runs:** with 12 of 16 lens solves, no more than 1 of 6 set-ups passes on either footing, by solver or by formula. A rough estimate with the settled matter put into the formula gives 1 of 6 too. Of shear only R is known, for part of the solves: at most 1.08 (120 Mpc box, z 0, canonical). No chi^2.
+
+**The repair.**
+- The extra field gets a uniform part. Its source is the settled matter's pull in the long waves: settled share x 1.3 (the bias measured on the placed webs, 1.2 to 1.4) x e. The range term costs it what it costs one wave of wave number k_eff = 0.05 (40 Mpc box) or 0.028 per Mpc (120 Mpc box), chosen so that the share of the response that is left equals the average over the long waves.
+- The formula takes two outside pulls, of all matter and of settled matter, each with its direction.
+- The 40 Mpc solves use 128^3 cells instead of 192^3, because the law is open in more places and the solver needs more steps. P6 checks that.
+- g1 is run again in the 120 Mpc box for z 0.5 and below.
+
+**Known answers now.** P1, P2, P3, P5 as before (P5 with the uniform part off). **P4':** one galaxy with its halo: solver against the rule within 5 per cent from 0.4 to 1 Mpc without outside pull; with 0.005 and 0.01 a0 the formula is nowhere more than 0.05 of the rule's extra pull below the solver, so it is an upper estimate. **P6':** as P6, with the repaired solver.
+**P8 (new):** the two boxes agree: S at 1 Mpc round centrals of 1.5e10 to 2e11 Msun, z 0.3, mean of two webs, within 0.05 of each other. The flawed runs miss that (0.01 against 0.09). A failed known answer makes the word NOT EVALUABLE.
+
+**Words, doors and sentences:** those of section 12. The lens word is given by the kindest of four lines (solver or formula, isolated galaxies or all centrals). It carries "after a repair, not blind".
+Beside the word: boxes of 10 Mpc with cells of 0.06 Mpc round 24 galaxies per footing, to see how kind the formula is.
+
+Expected: lenses LOST 0.92, PARTLY 0.07, KEPT 0.01. Shear CONSISTENT 0.75 / 0.6, else TENSION.
+
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
