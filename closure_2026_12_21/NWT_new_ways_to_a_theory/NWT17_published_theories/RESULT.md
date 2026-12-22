@@ -85,3 +85,14 @@ The fixed rule asks for a theory with no gate grade in this record and at least 
 - G11a and G10c were not recomputed for any theory. No theory passes G10c, G15 or G16 on today's data.
 - One paper can be missed: the search was arXiv first, in physics words, on one day.
 - Expected beforehand: AeST and khronon lead, both failing G1; a named ungraded theory 0.4. Outcome: MOG leads by one pass; none named.
+
+## 5. Note added after a second reading of four sources (2026-12-21, by the supervising session, not by the lane)
+
+The four papers behind the main claims (2605.20231, 2601.22937, 2611.05112, 1602.05961) were read again independently, two of them only in part.
+They exist and say what is reported above, with two softenings. No word changes.
+- **MOG's G14 pass is weaker than "weak".** The paper sets the vector field's density equal to that of cold dark matter by statement (its eq. 7),
+  also assumes the normal strength of gravity on those scales, prints no chi-square or likelihood, and lists putting its full perturbation
+  equations into a Boltzmann code as future work. Read as unknown, MOG's card is 6 / 5 / 6, level with the khronon theories. The best card is
+  then 6 of 17, and "best ungraded theory: NONE" stands.
+- **Refracted gravity is not ruled out without exception.** The authors find the late growth to be shared by the whole class of theories they
+  study, in the quasi-static approximation, and suggest that relaxing one assumption of the weak-field match might avoid it.
