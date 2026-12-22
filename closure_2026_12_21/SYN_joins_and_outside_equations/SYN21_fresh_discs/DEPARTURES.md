@@ -5,4 +5,4 @@
   (words there: V1 REPEATS, V2 REPEATS, canonical CANNOT TELL). Repaired: this law's own table for all three mass models. The simulated samples and the real run were done again; nothing else was changed, and the rules and lines are the committed ones.
   The real speeds have therefore been looked at twice with this law.
 - **D2.** The simulated samples do not compute the gain over the action (H); the rules ask for it on real speeds only.
-- **D3, decides nothing.** `syn21_after.py` (SHO41's other versions and splits, stars free separately in weak-pull and strong-pull galaxies, simulated samples with stars that differ between those halves) and `syn21_second.py` (SHO41's second, separately written fit with this law's tables).
+- **D3, decides nothing.** `syn21_after.py` (SHO41's other versions and splits, stars free separately in weak-pull and strong-pull galaxies, simulated samples with stars that differ between those halves) `syn21_second.py` (SHO41's second, separately written fit with this law's tables), and `syn21_own.py` (the law's pull split into its average shape and each galaxy's own part).

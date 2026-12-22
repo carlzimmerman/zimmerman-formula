@@ -17,7 +17,7 @@ Here is one that does. Blur the matter to every size, find the peaks, and let th
 
 **What fails:** the three outer star clusters move so slowly that the law must be off inside them up to a blur of 100 to 107 pc. The line was 90.
 
-**What was not expected:** the law's own pull in real discs fits SPARC better than the round relation does. No equation that comes from an action had done that (SHO39 tried about 440). It was looked at after the frozen rows, so it decides nothing here; SYN21 asks it of fresh galaxies.
+**What was not expected:** the law's own pull in real discs fits SPARC better than the round relation does. No equation that comes from an action had done that (SHO39 tried about 440). It was looked at after the frozen rows, so it decides nothing here. Asked of 616 fresh galaxies (SYN21) it repeats by the frozen words, fragile and weak.
 
 ## The law
 
@@ -66,6 +66,8 @@ SHO39's judge, SPARC, 2 ln L against the round relation, a0 free. "Size" = stren
 - Over the action's own field the gain is +153 = 3.1 errors (blind repeat +139 = 2.7).
 - The law is 1 to 3 per cent slower than the round relation inside half a disc length, about 1 per cent at one length, and 1 to 2 per cent beyond three. The settling rule of SHO39, with one fitted number and no action, gains the same (+63.6).
 - **Against reading too much into it:** these galaxies have been searched many times; the star and gas models are good to a few per cent, the size of the effect itself; the two programs differ by 14 in 2 ln L with the same law, from their gas and star models.
+- It is each galaxy's own predicted shape that fits, not an average shape: own part +1.15 +- 0.18, and +0.04 (spread 0.22) when dealt to the wrong galaxies (`syn20_own.out`). With SHO39's settling rule beside it, both sizes free, the fit takes +0.41 +- 0.36 of this law and +1.54 +- 0.57 of the settling rule (`syn20_rival.out`).
+- Fresh galaxies (SYN21): REPEATS [FRAGILE], weak.
 - Power 0 (every peak counts fully, D left out) loses by 174. So the weight D matters to the data.
 
 ## Limits
