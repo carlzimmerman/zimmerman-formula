@@ -2,6 +2,8 @@
 
 2026-12-22. Criteria: `FROZEN_CRITERIA.md`, committed alone before any script (2a62d030ce); addenda A1 to A3, each committed alone (c7cf590d90, 58736e8feb, 9e400aa03b). Departures: `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
 
+> **Correction, 2026-12-22, part B only.** Part B takes LVM1's data, and those had two faults, found by MSS1 (`../MSS1_one_mass_scale/RESULT.md`): star masses on two scales, and too few random points. `clf4_fall.py` was run again unedited on the repaired data, by MSS1 and once more here, with the same output byte for byte. **At mu_K 0 the word goes from ALLOWED to STRAINED on both footings** (weakest sample 4.4 and 4.2 errors, was 2.7 and 2.5). At 2 and 3.5 it stays ALLOWED, nothing reaches RULED OUT, L_fall stays 0, so the lane word REOPENED stands. The numbers below are the corrected ones; the old ones are in `clf4_fall.out`, the new in `corrected/`. Parts A and C do not use these data. The catalogue's red/blue label is on two scales as well and is not repaired, so these numbers may still move a little.
+
 ## In plain words
 
 Form B's equation, solved with everything held still, says a neighbour's pull should bow a disc. 3,968 real discs are not bowed (SYN15). CLF1 and CLF2, the two earlier lanes of this series, used that forecast to rule things out.
@@ -12,15 +14,15 @@ Form B's equation, solved with everything held still, says a neighbour's pull sh
 
 So straight discs are what the equation gives for most galaxies, and **the discs cannot tell**. The words that CLF1 and CLF2 drew from them are withdrawn.
 
-**The price.** The push does not vanish, it slows the fall. A galaxy with a halo m times its ordinary mass falls at only 1/(1 + m) of the pull inside a bigger galaxy's halo. In real companions m is about 2.6, so they would fall at about 0.3 of it. Companions of lone galaxies seem to fall as fast as light says they should. On the main sample even the mildest version (m = 1) is 7.7 errors off for the softest clock. One weaker sample does not confirm it (2.7 errors), and by the rules set beforehand the weakest sample counts. **So this is strained, not ruled out.**
+**The price.** The push does not vanish, it slows the fall. A galaxy with a halo m times its ordinary mass falls at only 1/(1 + m) of the pull inside a bigger galaxy's halo. In real companions m is about 2.6, so they would fall at about 0.3 of it. Companions of lone galaxies seem to fall as fast as light says they should. On the main sample even the mildest version (m = 1) is 8.8 errors off for the softest clock. The weakest sample has it 4.4 errors off (alt 4.2), and by the rules set beforehand the weakest sample counts; the line for ruled out is 5. **So this is strained, not ruled out.**
 
 This solves nothing yet, and it is not evidence for form B: standard cosmology also forecasts straight discs, and companions that fall as light says.
 
 | | Canonical | Alt |
 |---|---|---|
 | A. Do the discs rule out a soft clock for free galaxies? | **THE DISCS CANNOT TELL** | **THE DISCS CANNOT TELL** |
-| B. Fall of companions at mu_K 0, 2, 3.5 per Mpc (weakest sample votes) | ALLOWED, ALLOWED, ALLOWED | ALLOWED, ALLOWED, ALLOWED |
-| B on the main sample alone (does not vote) | RULED OUT, RULED OUT, STRAINED | RULED OUT, RULED OUT, STRAINED |
+| B. Fall of companions at mu_K 0, 2, 3.5 per Mpc (weakest sample votes) | **STRAINED**, ALLOWED, ALLOWED | **STRAINED**, ALLOWED, ALLOWED |
+| B on the main sample alone (does not vote) | RULED OUT, RULED OUT, RULED OUT | RULED OUT, RULED OUT, STRAINED |
 | C. Do companions keep their halos? | YES (29 galaxies) | same (no a0 in it) |
 | **Lane word** | **REOPENED** | **REOPENED** |
 
@@ -66,16 +68,16 @@ LVM1's lensing and speeds of the companions of lone galaxies, with one change: t
 
 | mu_K per Mpc | Canonical, main | Weakest sample | Alt, main | Weakest sample |
 |---|---|---|---|---|
-| no push | 0.96 +- 0.13 | 1.35 +- 0.23 | 0.97 +- 0.13 | 1.38 +- 0.24 |
-| 0 | 0.49 +- 0.07 (7.7 errors) | 0.68 +- 0.12 (2.7) | 0.50 +- 0.07 (7.5) | 0.70 +- 0.12 (2.5) |
-| 2 | 0.57 +- 0.08 (5.4) | 0.80 +- 0.14 (1.4) | 0.59 +- 0.08 (5.2) | 0.82 +- 0.14 (1.2) |
-| 3.5 | 0.64 +- 0.09 (4.2) | 0.89 +- 0.16 (0.7) | 0.65 +- 0.09 (3.9) | 0.92 +- 0.16 (0.5) |
-| 6.3 | 0.72 +- 0.10 (2.9) | 1.01 +- 0.18 | 0.73 +- 0.10 (2.7) | 1.04 +- 0.18 |
-| 10 | 0.77 +- 0.11 (2.2) | 1.09 +- 0.19 | 0.79 +- 0.11 (1.9) | 1.12 +- 0.20 |
+| no push | 0.88 +- 0.12 (1.0 errors) | 1.07 +- 0.20 | 0.89 +- 0.12 (0.9) | 1.09 +- 0.21 |
+| 0 | 0.46 +- 0.06 (8.8) | 0.55 +- 0.10 (4.4) | 0.46 +- 0.06 (8.6) | 0.56 +- 0.11 (4.2) |
+| 2 | 0.54 +- 0.07 (6.4) | 0.65 +- 0.12 (2.9) | 0.55 +- 0.07 (6.2) | 0.66 +- 0.13 (2.7) |
+| 3.5 | 0.59 +- 0.08 (5.1) | 0.71 +- 0.14 (2.1) | 0.60 +- 0.08 (4.9) | 0.73 +- 0.14 (1.9) |
+| 6.3 | 0.66 +- 0.09 (3.7) | 0.80 +- 0.15 (1.3) | 0.68 +- 0.09 (3.5) | 0.82 +- 0.16 (1.1) |
+| 10 | 0.71 +- 0.10 (3.0) | 0.86 +- 0.16 (0.8) | 0.73 +- 0.10 (2.7) | 0.88 +- 0.17 (0.7) |
 
-- **The weakest sample** is "hosts with a companion". It starts at 1.35 with no push at all, 1.5 errors high; that is why it stays allowed. Every other sample is 6.3 to 10 errors off at mu_K 0.
-- **A companion that holds all the halo it can** (reported, no vote): RULED OUT at mu_K 0 on every sample, both footings (6.0 and 6.4 errors at the weakest).
-- **Push outside the host's halo only:** main sample 4.0 (canonical) and 4.1 errors (alt) at mu_K 0, 2.1 at 3.5. Nothing is ruled out, so L_fall = 0.
+- **The weakest sample** is "hosts with a companion". Before the correction it started at 1.35 with no push at all, 1.5 errors high, and that kept the slow fall allowed. It now starts at 1.07 and no longer disagrees with the main sample. Every other sample is 7.4 to 11.6 errors off at mu_K 0.
+- **A companion that holds all the halo it can** (reported, no vote): RULED OUT at mu_K 0 on every sample, both footings (7.8 and 8.2 errors at the weakest).
+- **Push outside the host's halo only:** main sample 4.8 (canonical) and 4.9 errors (alt) at mu_K 0, 2.8 at 3.5; weakest sample 1.9 at 0. Nothing is ruled out, so L_fall = 0.
 - **A way out, not tested:** if a companion did not carry its halo along but had it remade out of the host's as it moves, it would fall at the full pull. The MBF lanes found no steady state of that kind at mu_K 0.
 
 **C.** 29 SPARC galaxies lie within 300 kpc of a much brighter one. Median m 2.61; 93 per cent are above 1.
@@ -84,7 +86,7 @@ LVM1's lensing and speeds of the companions of lone galaxies, with one change: t
 
 - **CLF1, parts B and C:** "the clock falls" and "k_max = 2" rested on the nailed-down forecast. **Withdrawn for free galaxies.** Its theorem (part A) stands.
 - **CLF2:** ONE STIFFNESS FAILS TODAY is **withdrawn**. Its ceiling stands: the action makes rule 6's halo only up to 3.52 (canonical) and 3.35 per Mpc (alt). The discs no longer give a floor.
-- **CTS1's late window** (0.912 to 1.00 and 0.759 to 0.765 per Mpc), which CLF2 called shut, is **not shut by the discs**. The main companion sample is 5 to 8 errors against it, the weakest allows it.
+- **CTS1's late window** (0.912 to 1.00 and 0.759 to 0.765 per Mpc), which CLF2 called shut, is **not shut by the discs**. The main companion sample is 6 to 9 errors against it, the weakest 2.7 to 4.4 (it lies between the rows for 0 and 2).
 - **SYN15's own number stands:** the static field is ruled out. What falls is the step from there to real galaxies. Its page belongs to another session and is not edited.
 - **Adopted form B** (P9, halos by rules 4 and 6) is untouched: there neither the bend nor the slow fall arises.
 
@@ -101,7 +103,7 @@ LVM1's lensing and speeds of the companions of lone galaxies, with one change: t
 - Nailed-down stars feel exactly g; the static answer returns SYN15's; half the step changes nothing; settled galaxies show no push.
 - Check (b), against MBF11's stored runs, **fails as worded** (0.71 against a line of 0.1). It agrees to 0.04 for the first 6 time units. Later the stored runs are smoothed by their grid (D2).
 - With no push LVM1's star masses come back to 0.0003. Forecasts turned by 90 degrees give nothing.
-- Sabotage: the push on the charge turned round fails check (b) from the first line; a planted full signal turns RULED OUT into NO POWER on both footings. **Step B's sabotage does not change its word** (D4): that word is already the kindest one.
+- Sabotage: the push on the charge turned round fails check (b) from the first line; a planted full signal turns RULED OUT into NO POWER on both footings. Step B's sabotage did not change its word on the first data (D4), because that word was already the kindest one. On the corrected data it does: STRAINED becomes ALLOWED at mu_K 0 on both footings (`corrected/clf4_fall_MUTATE.out`).
 - Calibration, cut (i) only: 0.55 planted 100 times at 0.5 Gyr (mu_K 0) and at 0.25 Gyr (mu_K 3.5) never comes back as low as the real discs, which lie 7.2 to 10.2 scatters below.
 - Lean, `CLF4.lean`: 14 theorems, exit 0, standard axioms only; all 14 false versions fail.
 

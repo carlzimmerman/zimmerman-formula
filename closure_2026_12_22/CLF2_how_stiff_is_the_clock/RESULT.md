@@ -3,7 +3,7 @@
 > **Correction, 2026-12-22 (CLF4, `../CLF4_moving_galaxy/RESULT.md`).** The disc forecast here holds each galaxy in place ("The disc's answer is a snapshot", below). A galaxy that falls together with its halo stays nearly flat under the same equation.
 > - **Withdrawn for free galaxies:** the word ONE STIFFNESS FAILS TODAY, every mu_K "the discs rule out", and the closing of CTS1's late window.
 > - **Stands:** the ceiling (step 1): the action itself makes rule 6's halo only up to 3.52 (canonical) and 3.35 per Mpc (alt).
-> - **New strain in its place:** with a soft clock, companions should fall too slowly. The main sample is 7.7 / 7.5 errors against mu_K = 0 and 4.2 / 3.9 against 3.5; the weakest sample allows both, and by CLF4's rules it decides.
+> - **New strain in its place:** with a soft clock, companions should fall too slowly. The main sample is 8.8 / 8.6 errors against mu_K = 0 and 5.1 / 4.9 against 3.5. The weakest sample, which decides by CLF4's rules, strains 0 (4.4 / 4.2) and allows 3.5. (Numbers corrected after MSS1; first published 7.7 / 7.5, 4.2 / 3.9, weakest sample allowing both.)
 >
 > The text below is unchanged.
 

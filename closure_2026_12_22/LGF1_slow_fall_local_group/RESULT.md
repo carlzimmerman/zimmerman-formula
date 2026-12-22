@@ -61,7 +61,7 @@ The reader also found an effect the other way: two halos of finite size push eac
 
 - One group; round shells; masses settled at all times; the pair treated as two points.
 - All charge counted as held and moving with its galaxy. The blind reader attacked exactly this; section above.
-- The companions of lone galaxies (CLF4) stay the sharper test: 7.5 to 7.7 standard errors on their main sample against mu_K 0, 2.5 to 2.7 on the weakest.
+- The companions of lone galaxies (CLF4) stay the sharper test: 8.6 to 8.8 standard errors on their main sample against mu_K 0, 4.2 to 4.4 on the weakest (corrected after MSS1; first 7.5 to 7.7 and 2.5 to 2.7).
 - **What would decide:** many pairs instead of one, or a firm sideways speed for Andromeda. No Gaia DR4 value was found on 2026-12-22.
 
 ## Checks

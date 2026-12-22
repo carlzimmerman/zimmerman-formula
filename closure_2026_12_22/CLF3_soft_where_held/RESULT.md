@@ -31,7 +31,7 @@ CLF2 found that no single stiffness of form B's clock does both jobs. This lane 
 
 **Discs, galaxies held in place.** Theta 0.8 at 6.3: RULED OUT on both footings. Theta 0.5 at 6.3: STRAINED (4.9 / 4.6 errors against a line of 5). From 16 per Mpc on mostly NO POWER.
 
-**With CLF4's test instead** (companions of lone galaxies must fall as light says, main sample): an outside stiffness of 6.3 per Mpc leaves 1.3 errors if only the space between galaxies counts and 2.9 if the host's halo counts too; 10 leaves 0.8 and 2.2. So the range 6.3 to 10 is open today, with two new numbers in the action.
+**With CLF4's test instead** (companions of lone galaxies must fall as light says, main sample): an outside stiffness of 6.3 per Mpc leaves 2.0 errors if only the space between galaxies counts and 3.7 if the host's halo counts too; 10 leaves 1.4 and 3.0. (Corrected after MSS1; first published 1.3 and 2.9, 0.8 and 2.2. Canonical.) So 6.3 is strained on the main sample if the host's halo counts, and allowed otherwise; the weakest sample, which decides in CLF4, allows the whole range 6.3 to 10 either way. It stays open today, with two new numbers in the action.
 
 ## What the blind reader found (`blind/`)
 
