@@ -1,0 +1,489 @@
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1185:72: error: unsolved goals
+E : Type u_1
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+inst✝¹ : FiniteDimensional ℝ E
+m : Measure E
+inst✝ : m.IsAddHaarMeasure
+U : E → ℝ
+τ s : ℝ
+N : ℕ
+hU : ∀ (r : ℝ) (u : E), U (r • u) = r ^ 2 * U u
+hN : finrank ℝ E = 2 * N
+hs : 0 < s
+h : ∫ (x : E), rexp (-(U (√s • x) / τ)) ∂m = |(√s ^ finrank ℝ E)⁻¹| • ∫ (x : E), rexp (-(U x / τ)) ∂m
+e : (fun u => rexp (-(s * U u / τ))) = fun u => rexp (-(U (√s • u) / τ))
+⊢ (s ^ N)⁻¹ * ∫ (x : E), rexp (-(U x / τ)) ∂m = (s ^ (2 * N))⁻¹ * ∫ (u : E), rexp (-(U u / τ)) ∂m
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1201:46: error: unsolved goals
+E : Type u_1
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : MeasurableSpace E
+inst✝² : BorelSpace E
+inst✝¹ : FiniteDimensional ℝ E
+m : Measure E
+inst✝ : m.IsAddHaarMeasure
+U : E → ℝ
+τ x : ℝ
+N : ℕ
+hU : ∀ (r : ℝ) (u : E), U (r • u) = r ^ 2 * U u
+hN : finrank ℝ E = 2 * N
+hZ : 0 < weights m U τ
+hx : 0 ≤ x
+⊢ -(↑N * τ * x) + ↑N * τ * log (1 + x) = -(↑N * τ * x * 2) + ↑N * τ * log (1 + x) * 2
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1217:2: error: Type mismatch
+  Tendsto.congr' ?m.364 h2
+has type
+  Tendsto ?m.361 (𝓝[>] 0) (𝓝 (1 / (8 * π * G) - A / (2 * a ^ 2)))
+but is expected to have type
+  Tendsto (fun g => energy G A a g / g ^ 2) (𝓝[>] 0) (𝓝 (1 / (8 * π * G) - A / a ^ 2))
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1225:41: error: linarith failed to find a contradiction
+case h1
+G A a : ℝ
+hG : 0 < G
+ha : 0 < a
+h : Tendsto (fun g => energy G A a g / g ^ 2) (𝓝[>] 0) (𝓝 0)
+hp : 0 < π
+this : 2 * a ^ 2 - 8 * π * G * A = 8 * π * G * 2 * a ^ 2 * 0
+a✝ : a ^ 2 < 8 * π * G * A
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1228:91: error: unsolved goals
+G a g : ℝ
+hG : 0 < G
+ha : 0 < a
+hg : 0 ≤ g
+hp : 0 < π
+h1 : 1 + g / a ≠ 0
+hd : HasDerivAt (fun g => g / a) (1 / a) g
+h :
+  HasDerivAt
+    ((fun x => x ^ 2 / (8 * π * G)) - fun y => a ^ 2 / (4 * π * G) * ((fun g => g / a) - fun y => log (1 + y / a)) y)
+    (↑2 * g ^ (2 - 1) / (8 * π * G) - a ^ 2 / (4 * π * G) * (1 / a - 1 / a / (1 + g / a))) g
+h3 : a + g ≠ 0
+⊢ g ^ 2 * a * 8 + g ^ 3 * 16 = g ^ 2 * a * 8 + g ^ 3 * 8
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1236:119: error: unsolved goals
+G c ħ k ρ H : ℝ
+hG : 0 < G
+hh : 0 < ħ
+hk : 0 < k
+hH : 0 < H
+hF : H ^ 2 = 8 * π * G * ρ / 3
+hp : 0 < π
+e : ρ = 3 * H ^ 2 / (8 * π * G)
+⊢ c ^ 5 * 8 = c ^ 5 * π * 12
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1243:24: error: linarith failed to find a contradiction
+case left
+B μ : ℝ
+hB : 0 < B
+hμ : 0 < μ
+h : 0 < B + μ
+a✝ : (B + μ) / 2 * (B + μ) < 4 * B * μ
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1252:2: error: linarith failed to find a contradiction
+B₁ B₂ μ : ℝ
+hB : 0 < B₁
+hμ : 0 < μ
+h : B₁ ≤ B₂
+h2 : 0 < B₂
+a✝ : 4 * B₁ * μ * (B₂ + μ) < 4 * B₂ * μ * (B₁ + μ)
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1259:30: error: Application type mismatch: The argument
+  h3
+has type
+  T * (16 * π * k) ≤ T * (s * b ^ 2)
+but is expected to have type
+  T * (32 * π * k) ≤ T * (s * b ^ 2)
+in the application
+  le_of_mul_le_mul_left h3
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1271:2: error: unsolved goals
+case refine_3
+Y ν b r θ : ℝ
+hr : 0 < r
+h1 : -1 < ν
+h2 : ν < 1
+a1 : 1 + ν ≠ 0
+a2 : 1 - ν ≠ 0
+a3 : 1 - ν ^ 2 ≠ 0
+hp : π ≠ 0
+hr' : r ≠ 0
+⊢ Y * b * cos θ * 2 = Y * b * 4 * cos θ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1275:105: error: unsolved goals
+case right
+Y ν b r θ : ℝ
+hr : 0 < r
+h1 : -1 < ν
+h2 : ν < 1
+hr' : r ≠ 0
+near : ∀ᶠ (s : ℝ) in 𝓝 r, 0 < s
+e1 : (fun s => srr Y ν b s θ) =ᶠ[𝓝 r] fun s => -(Y * b / (4 * π) * (sin θ / s))
+e2 : (fun s => srt Y ν b s θ) =ᶠ[𝓝 r] fun s => Y * b / (4 * π) * (cos θ / s)
+e3 : (fun t => srt Y ν b r t) = fun t => Y * b / (4 * π) * (cos t / r)
+e4 : (fun t => stt Y ν b r t) = fun t => -(Y * b / (4 * π) * (sin t / r))
+i1 : ∀ (q : ℝ), HasDerivAt (fun s => q / s) (-(q / r ^ 2)) r
+d1 : deriv (fun s => srr Y ν b s θ) r = -(Y * b / (4 * π) * -(sin θ / r ^ 2))
+d2 : deriv (fun s => srt Y ν b s θ) r = Y * b / (4 * π) * -(cos θ / r ^ 2)
+d3 : deriv (fun t => srt Y ν b r t) θ = Y * b / (4 * π) * (-sin θ / r)
+d4 : deriv (fun t => stt Y ν b r t) θ = -(Y * b / (4 * π) * (cos θ / r))
+s1 : srr Y ν b r θ = -(Y * b / (4 * π) * (sin θ / r))
+s2 : stt Y ν b r θ = -(Y * b / (4 * π) * (sin θ / r))
+s3 : srt Y ν b r θ = Y * b / (4 * π) * (cos θ / r)
+⊢ -(Y * b * cos θ) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1293:123: error: unsolved goals
+case left
+ν b r : ℝ
+hp : π ≠ 0
+⊢ b * π * 4 = b * π * 8
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1299:45: error: unsolved goals
+Y ν b a R : ℝ
+ha : 0 < a
+hR : a ≤ R
+h1 : -1 < ν
+h2 : ν < 1
+hp : π ≠ 0
+inner :
+  ∀ (r : ℝ),
+    0 < r →
+      (∫ (θ : ℝ) in 0..2 * π,
+            (srr Y ν b r θ * err ν b r θ + stt Y ν b r θ * ett ν b r θ + 2 * srt Y ν b r θ * ert ν b r θ) / 2) *
+          r =
+        Y * b ^ 2 / (8 * π) * r⁻¹
+⊢ Y * b ^ 2 / (8 * π) * log (R / a) = Y * b ^ 2 / (4 * π) * log (R / a)
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1330:75: error: linarith failed to find a contradiction
+Y b τ : ℝ
+hτ : 0 < τ
+hp : 0 < π
+e :
+  EqOn (fun r => r ^ 3 * rexp (-(2 * (Y * b ^ 2 / (8 * π)) * log r / τ))) (fun r => r ^ (3 - Y * b ^ 2 / (4 * π * τ)))
+    (Ioi 1)
+h4 : 0 < 4 * π * τ
+h : 8 * π * τ < Y * b ^ 2
+a✝ : Y * b ^ 2 ≤ 4 * (4 * π * τ)
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1349:2: error: linarith failed to find a contradiction
+u₁ u₂ v₁ v₂ : ℝ
+B : ℝ := u₁ ^ 2 + u₂ ^ 2
+hu : 0 < B
+hmin : ∀ (m n : ℤ), m ≠ 0 ∨ n ≠ 0 → B ≤ (↑m * u₁ + ↑n * v₁) ^ 2 + (↑m * u₂ + ↑n * v₂) ^ 2
+hB : B = u₁ ^ 2 + u₂ ^ 2
+d : ℝ := u₁ * v₁ + u₂ * v₂
+hd : d = u₁ * v₁ + u₂ * v₂
+n : ℤ := round (d / B)
+hn : n = round (d / B)
+h1 : |d / B - ↑n| ≤ 1 / 2
+h2 : (d - ↑n * B) ^ 2 ≤ B ^ 2 / 4
+h4 : B ≤ (-↑n * u₁ + 1 * v₁) ^ 2 + (-↑n * u₂ + 1 * v₂) ^ 2
+h5 : B * ((-↑n * u₁ + 1 * v₁) ^ 2 + (-↑n * u₂ + 1 * v₂) ^ 2) = (u₁ * v₂ - u₂ * v₁) ^ 2 + (d - ↑n * B) ^ 2
+h6 : B * B ≤ B * ((-↑n * u₁ + 1 * v₁) ^ 2 + (-↑n * u₂ + 1 * v₂) ^ 2)
+a✝ : 4 * (u₁ * v₂ - u₂ * v₁) ^ 2 < 4 * B ^ 2
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1370:4: error: linarith failed to find a contradiction
+case h2
+h3 : √3 ^ 2 = 3
+a✝ : 4 * (1 * (√3 / 2) - 0 * (1 / 2)) ^ 2 < 4 * (1 ^ 2 + 0 ^ 2) ^ 2
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1395:23: error: Application type mismatch: The argument
+  y5
+has type
+  a ^ 2 ≤ (top * (c * √(G * ρ))) ^ 2
+but is expected to have type
+  a ^ 2 ≤ (1 / 2 * (c * √(G * ρ))) ^ 2
+in the application
+  le_of_sq_le_sq y5
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1395:37: error: Tactic `unfold` failed to unfold `top` in
+  0 ≤ 1 / 2 * (c * √(G * ρ))
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1407:57: error: Application type mismatch: The argument
+  e
+has type
+  a ^ 2 = (√(f * g / 4) * (c * √(G * ρ))) ^ 2
+but is expected to have type
+  a ^ 2 = (√(f * g / 2) * (c * √(G * ρ))) ^ 2
+in the application
+  (pow_left_inj₀ ha ?m.317 two_ne_zero).mp e
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1414:82: error: unsolved goals
+w : Sheet
+G c ρ a : ℝ
+hG : 0 < G
+hc : 0 < c
+hρ : 0 < ρ
+ha : 0 ≤ a
+hw : w.Fits c ρ
+h : w.Scale G a
+hB : w.B₁ = w.μ
+hs : w.B₁ + w.μ = w.q
+hg : w.b ^ 2 = w.ac
+hm : 16 * π * w.τ = young w.B₁ w.μ * w.b ^ 2
+y : young w.B₁ w.μ = 1 * w.q
+⊢ 0 ≤ ?m.195
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1422:68: error: Tactic `unfold` failed to unfold `top` in
+  √(1 * (2 / √3) / 4) * (c * √(G * ρ)) = 1 / 2 * (c * √(G * ρ))
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1426:34: error: unsolved goals
+case e_a
+w : Sheet
+G c ρ a : ℝ
+hG : 0 < G
+hc : 0 < c
+hρ : 0 < ρ
+ha : 0 ≤ a
+hw : w.Fits c ρ
+h : w.Scale G a
+hB : w.B₁ = 2 * w.μ
+hs : w.B₁ + w.μ = w.q
+hg : √3 * w.b ^ 2 = 2 * w.ac
+hm : 16 * π * w.τ = young w.B₁ w.μ * w.b ^ 2
+h3 : √3 ≠ 0
+hμ : w.μ ≠ 0
+y : young w.B₁ w.μ = 8 / 9 * w.q
+g' : w.b ^ 2 = 2 / √3 * w.ac
+⊢ 2 * (4 / (3 * √√3 * 2)) = 1
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1437:38: error: linarith failed to find a contradiction
+case refine_1
+l : 1.73205 < √3
+u : √3 < 1.73206
+h3 : 0 < √3
+a✝ : 1 ≤ 0.5373 ^ 2 * (2 * √3)
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1450:56: error: Type mismatch
+  pow_le_pow_left₀ (LT.lt.le h0) h1 2
+has type
+  κ ^ 2 ≤ 1 ^ 2
+but is expected to have type
+  κ ^ 2 ≤ top ^ 2
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1461:11: error: Tactic `unfold` failed to unfold `Sheet.Solid` in
+  { N := 1, τ := κ ^ 2 * ρ * c ^ 2 / (4 * π), V := 1, B₁ := √3 * κ ^ 2 * ρ * c ^ 2, B₂ := √3 * κ ^ 2 * ρ * c ^ 2,
+      μ := √3 * κ ^ 2 * ρ * c ^ 2, b := √(2 / √3), ac := 1, q := ρ * c ^ 2 }.Sound
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1463:4: error: Type mismatch
+  mk_scale hG hρ
+has type
+  (?m.244 * (?m.246 * √(G * ρ))) ^ 2 = 4 * π * G * (1 * (?m.244 ^ 2 * ρ * ?m.246 ^ 2 / (4 * π)) / 1)
+but is expected to have type
+  { N := 1, τ := κ ^ 2 * ρ * c ^ 2 / (4 * π), V := 1, B₁ := √3 * κ ^ 2 * ρ * c ^ 2, B₂ := √3 * κ ^ 2 * ρ * c ^ 2,
+        μ := √3 * κ ^ 2 * ρ * c ^ 2, b := √(2 / √3), ac := 1, q := ρ * c ^ 2 }.Solid ∧
+    { N := 1, τ := κ ^ 2 * ρ * c ^ 2 / (4 * π), V := 1, B₁ := √3 * κ ^ 2 * ρ * c ^ 2, B₂ := √3 * κ ^ 2 * ρ * c ^ 2,
+          μ := √3 * κ ^ 2 * ρ * c ^ 2, b := √(2 / √3), ac := 1, q := ρ * c ^ 2 }.Scale
+      G (κ * (c * √(G * ρ)))
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1470:11: error: Tactic `unfold` failed to unfold `Sheet.Sound` in
+  { N := 1, τ := κ ^ 2 * ρ * c ^ 2 / (4 * π), V := 1, B₁ := ρ * c ^ 2 / 2, B₂ := ρ * c ^ 2 / 2, μ := ρ * c ^ 2 / 2,
+      b := √(2 / √3), ac := 1, q := ρ * c ^ 2 }.Solid
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1471:4: error: Type mismatch
+  mk_scale hG hρ
+has type
+  (?m.204 * (?m.206 * √(G * ρ))) ^ 2 = 4 * π * G * (1 * (?m.204 ^ 2 * ρ * ?m.206 ^ 2 / (4 * π)) / 1)
+but is expected to have type
+  { N := 1, τ := κ ^ 2 * ρ * c ^ 2 / (4 * π), V := 1, B₁ := ρ * c ^ 2 / 2, B₂ := ρ * c ^ 2 / 2, μ := ρ * c ^ 2 / 2,
+        b := √(2 / √3), ac := 1, q := ρ * c ^ 2 }.Sound ∧
+    { N := 1, τ := κ ^ 2 * ρ * c ^ 2 / (4 * π), V := 1, B₁ := ρ * c ^ 2 / 2, B₂ := ρ * c ^ 2 / 2, μ := ρ * c ^ 2 / 2,
+          b := √(2 / √3), ac := 1, q := ρ * c ^ 2 }.Scale
+      G (κ * (c * √(G * ρ)))
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1477:30: error: linarith failed to find a contradiction
+w : Sheet
+G c ρ a p : ℝ
+hG : 0 < G
+hc : 0 < c
+hρ : 0 < ρ
+hp : 0 < p
+hw : w.Fits c ρ
+hs : w.Sound
+hm : w.Solid
+h : a ^ 2 = 4 * π * G * (p * w.N * w.τ / w.V)
+hr : 0 < √p
+key : a ≤ top * (c * √(G * ρ)) * √p
+a✝ : top * (c * √(G * ρ)) < a
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1497:2: error: Type mismatch
+  chain_core hG hc hh hk hH ha hN hF hT ex (scale_fixed hG ha (Tendsto.congr' ?m.1051 weak)) cover hu short hB hμ iso
+    sound solid
+has type
+  a₀ ≤ top * (c * √(G * ρ)) ∧
+    ∀ (g : ℝ), 0 < g → HasDerivAt (fun g => g ^ 2 / (8 * π * G) + extra g) (g ^ 2 / (a₀ + g) / (4 * π * G)) g
+but is expected to have type
+  a₀ ≤ 1 / 10 * (c * √(G * ρ)) ∧
+    ∀ (g : ℝ), 0 < g → HasDerivAt (fun g => g ^ 2 / (8 * π * G) + extra g) (g ^ 2 / (a₀ + g) / (4 * π * G)) g
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1509:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.267 ≤ ?m.268 / √(1 + x)
+in the target expression
+  a ≤ top * (c * √(G * ρ)) / (1 + x)
+
+w : Sheet
+G c ρ a x : ℝ
+hG : 0 < G
+hc : 0 < c
+hρ : 0 < ρ
+hx : 0 ≤ x
+hw : w.Fits c ρ
+hs : (1 + x) * (w.B₂ + w.μ) ≤ w.q
+hm : w.Solid
+h : w.Scale G a
+hN : 0 < w.N
+hτ : 0 < w.τ
+hV : 0 < w.V
+hB : 0 < w.B₁
+hμ : 0 < w.μ
+hb : 0 < w.b
+hac : 0 < w.ac
+hx1 : 0 < 1 + x
+hr : 0 < √(1 + x)
+key : √(1 + x) * a ≤ top * (c * √(G * ρ))
+⊢ a ≤ top * (c * √(G * ρ)) / (1 + x)
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1519:16: error: linarith failed to find a contradiction
+w : Sheet
+G c ρ x : ℝ
+hG : 0 < G
+hc : 0 < c
+hρ : 0 < ρ
+hx : 0 ≤ x
+hw : w.Fits c ρ
+hs : (1 + x) * (w.B₂ + w.μ) ≤ w.q
+hm : w.Solid
+h : w.Scale G (1 / 2 * (c * √(G * ρ)))
+hq : 0 < c * √(G * ρ)
+h1 : 1 / 2 ≤ top / √(1 + x)
+hx1 : 0 < 1 + x
+h2 : (1 / 2) ^ 2 * (1 + x) ≤ 2 / √3 / 4
+e : 1 / (2 * √3) = 2 / √3 / 4
+a✝ : 1 / 10 < x
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1526:52: error: linarith failed to find a contradiction
+w : Sheet
+c ρ : ℝ
+hw : w.Fits c ρ
+hB : 0 < w.B₁
+hμ : 0 < w.μ
+h : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 / 10 → (1 + x) * (w.B₂ + w.μ) ≤ w.q
+hS : 0 < w.B₂ + w.μ
+h0 : 0 ≤ 1 / 10 → (1 + 0) * (w.B₂ + w.μ) ≤ w.q
+a✝ : w.q < 0
+⊢ False
+failed
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1528:16: error: linarith failed to find a contradiction
+w : Sheet
+c ρ : ℝ
+hw : w.Fits c ρ
+hB : 0 < w.B₁
+hμ : 0 < w.μ
+h : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 / 10 → (1 + x) * (w.B₂ + w.μ) ≤ w.q
+hS : 0 < w.B₂ + w.μ
+h0 : 0 ≤ 1 / 10 → (1 + 0) * (w.B₂ + w.μ) ≤ w.q
+h1 : w.q / (w.B₂ + w.μ) ≤ 1 / 10 → w.B₂ + w.μ + w.q ≤ w.q
+e : (1 + w.q / (w.B₂ + w.μ)) * (w.B₂ + w.μ) = w.B₂ + w.μ + w.q
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1531:155: error: unsolved goals
+N s τ a g : ℝ
+hs : 0 < s
+hτ : 0 < τ
+ha : 0 < a
+hg : 0 ≤ g
+h1 : HasDerivAt (fun t => N * s * τ * (log (a + t) - log τ) - N * τ * log (Gamma s)) (N * s * τ * (1 / (a + 0))) 0
+h2 : (fun t => grainEnergy N s τ (a + t)) =ᶠ[𝓝 0] fun t => N * s * τ * (log (a + t) - log τ) - N * τ * log (Gamma s)
+e : 1 + g / a = (a + g) / a
+⊢ -(N * s * τ * g * a⁻¹) + N * s * τ * log (a + g) - N * s * τ * log a =
+    -(N * s * τ * g * a⁻¹ * 2) + N * s * τ * log (a + g) * 2 - N * s * τ * log a * 2
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1542:135: error: unsolved goals
+s τ w : ℝ
+hs : 0 < s
+hτ : 0 < τ
+hw : 0 < w
+hg : 0 < Gamma s
+this : (1 / (w / τ)) ^ s ≠ 0
+⊢ 1 = 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1556:2: error: unsolved goals
+case left
+G n q : ℝ
+hG : 0 < G
+hn : 0 < n
+hq : 0 < q
+hp : 0 < π
+C : ℝ := 4 * π * G * (n * q)
+hC : C = 4 * π * G * (n * q)
+hC0 : 0 < C
+s2 : √C ^ 2 = C
+s0 : 0 < √C
+this✝ : 4 * π * G * (n * (q / √C)) = C / √C
+this : C / √C = √C
+⊢ √C = 0
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1566:33: error: Application type mismatch: The argument
+  h4
+has type
+  2 * √C * w ≤ B * w
+but is expected to have type
+  √C * w ≤ B * w
+in the application
+  le_of_mul_le_mul_right h4
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1580:10: error: Application type mismatch: The argument
+  hsq
+has type
+  (B / 2) ^ 2 = 4 * π * G * (n * q)
+but is expected to have type
+  B ^ 2 = 4 * π * G * (n * q)
+in the application
+  And.intro hsq
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1606:2: error: Type mismatch
+  chain_core hG hc hh hk hH ha hN hF hT (fun g hg => ?m.848) ?m.850 cover hu short hB hμ iso sound solid
+has type
+  a₀ ≤ top * (c * √(G * ρ)) ∧
+    ∀ (g : ℝ), 0 < g → HasDerivAt (fun g => g ^ 2 / (8 * π * G) + ?m.845 g) (g ^ 2 / (a₀ + g) / (4 * π * G)) g
+but is expected to have type
+  a₀ ≤ 1 / 10 * (c * √(G * ρ)) ∧
+    ∀ (g : ℝ), 0 < g → HasDerivAt (fun g => g ^ 2 / (8 * π * G) + extra g) (g ^ 2 / (a₀ + g) / (4 * π * G)) g
+../../closure_2026_12_21/HCM1_horizon_crystal_melting/HCM1_MUTATE.lean:1617:54: error: Application type mismatch: The argument
+  h1
+has type
+  g * (2 * a / ((a + g) * (4 * π * G * r))) * (r / 2) ≤ g * t ^ 2 * (r / 2)
+but is expected to have type
+  g * (4 * a / ((a + g) * (4 * π * G * r))) * G ≤ g * t ^ 2 * G
+in the application
+  le_of_mul_le_mul_right h1
+exit 1
