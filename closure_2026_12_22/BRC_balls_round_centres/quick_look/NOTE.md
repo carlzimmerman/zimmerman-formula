@@ -1,0 +1,57 @@
+# Quick look at "balls round the centre"
+2026-12-22. One program family, one author, not blind, not reviewed, no freeze. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED. Canonical / alt, never pooled.
+
+## The short version
+- An energy can hold "the stronger pull wins" at each radius and still know no pull from outside. Joined with counted halos it passes SPARC's scatter line on both footings. So do the same halos with no law (0.0589).
+- **A law on ordinary matter that reaches far enough for the lenses is ruled out by the straight discs. One that lets go early enough for the discs does nothing for the lenses.**
+- A second term, which far out reads 5 per cent of all matter and pulls all matter alike, gives the best lens scores of the search with halos in place. The main lens row still fails.
+
+## 1. Deciding per window size does not work (`ptp.py`)
+SYN20's one-term-per-peak law, with "stronger wins" decided at each blur size, misses the hand rule max(law, Newton of all) by up to +0.19 dex (6e10 Msun, 200 kpc, alt). Soft windows mix radii. Sharp balls do not: each radius is decided alone.
+
+## 2. Rotation curves (`ball.py`, `var.py`, `var2.py`; line 0.0660, tilt line 0.15)
+| | rms | tilt |
+|---|---|---|
+| T1 with halos, X = 100, lone-body law restored | **0.0624 / 0.0614** | **+0.28 +- 0.12 / +0.08 +- 0.11** |
+| T1 without halos, the same | 0.0671 / 0.0628 | +0.08 / -0.03 |
+| T1 without a centre factor, no halos | 0.0544 / 0.0520 | +0.05 / -0.03 |
+| hand rule, "stronger wins" | 0.0608 / 0.0601 | +0.04 / -0.02 |
+| the round law | 0.0541 / 0.0537 | +0.02 / -0.02 |
+
+- The centre factor costs about 0.01. The canonical tilt misses its line. Median U is 0.44 to 0.55 on alt; the grader also wants 0.50 to 0.80, which the round law misses there too.
+- Seen before the choice was made: det^1 and s = r^2/5 give 0.0638 / 0.0632 with halos and 0.0748 / 0.0713 without.
+
+## 3. The Sun (`sun.py`)
+Extra pull toward the disc at 1.1 kpc: 7.2 / 8.2 Msun/pc^2 alone, 1.4 / 2.2 beside a halo (det^1/2, s = r^2/3). The halo's own pull comes on top and is not computed here.
+
+## 4. The bind (`discs2.py`, `lens.py`)
+T1 lets go where the ordinary matter in its window falls to X times the cosmic mean. Lines: KRR 73.68, Li et al. 30.58.
+
+| X | KRR | Li et al. | 3,968 discs, kindest live halo: 0.55 is this many errors away |
+|---|---|---|---|
+| 1 | 201 / 175 | **25.2 / 19.4** | **7.0 / 7.9: ruled out** |
+| 10 | 326 / 307 | 62.4 / 54.8 | 3.7 / 4.1: strained |
+| 100 | 409 / 402 | 95.4 / 93.3 | 0.9 / 1.2: no power |
+| halos alone | 433 / 433 | 101.7 / 101.7 | no push |
+
+Stars feel the neighbour's extra pull and their own halo does not. That is what SYN14 rules out.
+
+## 5. A far law on all matter (`lens2.py`)
+Everything feels max(N, law(sigma N)), N = Newton's pull of all matter. Stars and halo then feel the same pull, so a neighbour does not shove the disc against its halo (argued, not computed). T1 at X = 100 stays on inside.
+
+| sigma | KRR | Li et al. |
+|---|---|---|
+| 0.03 | 201 / 172 | 30.1 / 24.0 |
+| **0.05** | **133 / 119** | **22.9 / 28.9** |
+| 0.08 | 166 / 271 | 65.5 / 120.5 |
+| 0.156, the cosmic share of ordinary matter | 1093 / 1711 | 479 / 739 |
+
+- NWT31's hand rule has 146 / 123 and 26.2 / 29.2.
+- **sigma is fitted here.** The cosmic share, the one value that would cost no new number, fails by far.
+- With T1 switched off the lenses hardly change (135 / 121 and 23.2 / 29.3). So on these rows the galaxy law itself is not what helps.
+- `lens2.py` takes the larger of the two extra pulls. The energy in `../FROZEN_CRITERIA.md` adds them.
+
+## Not done
+Two galaxies close together, peaks that merge, growth, star clusters, X-COP, groups, G13a, relativity. T2 makes matter fall faster onto halos from outside; whether the counted halos survive that is BRC5's question.
+
+`cache.py` first (writes `rings.pkl`, not committed), then the rest.
