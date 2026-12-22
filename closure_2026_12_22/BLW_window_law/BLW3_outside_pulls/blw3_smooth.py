@@ -43,7 +43,7 @@ for f, a0 in FOOT.items():
         for l in lR:
             R = math.exp(l); r1 = np.linspace(-6.5, 6.5, 71) + D / 2 / R; pp = (np.arange(36) + .5) / 36 * 6.5; Z, Pp = np.meshgrid(r1 * R, pp * R, indexing="ij"); dV = (r1[1] - r1[0]) * R * 6.5 * R / 36 * 2 * np.pi * Pp; w1 = np.exp(-(Z ** 2 + Pp ** 2) / 2 / R ** 2); w2 = mu * np.exp(-((Z - D) ** 2 + Pp ** 2) / 2 / R ** 2); F = lambda M: M * Hf(y * M / R ** 2); t += (y / np.pi ** 2 * R ** -7 * np.exp(-(Z ** 2 + (ro - Pp) ** 2) / 2 / R ** 2) * Z * ive(0, ro * Pp / R ** 2) * dV * R * h * (F(w1 + w2) - F(w1))).sum()
         return t
-    P("   DISC with a neighbour of its own mass, q 1: push at 4 R_d over the centre, neighbour at 20, 60, 300 R_d: " + " ".join(f"{push(4., D_, 1., 1.)/push(1e-3, D_, 1., 1.):.4f}" for D_ in (20., 60., 300.)) + " (sharp balls: 1.16 to 1.19 in blw3_disc.out)")
+    P("   DISC with a neighbour of its own mass, q 1: push at 4 R_d over the centre, neighbour at 20, 60, 300 R_d: " + " ".join(f"{push(4., D_, 1., 1.)/push(1e-3, D_, 1., 1.):.4f}" for D_ in (20., 60., 300.)) + " (sharp balls: blw3_extra.out, last line)")
 # clusters
 DD = REPO + "/doors_push_2026_10_22/D10_native_Lstar"; sys.path.insert(0, DD); src = open(DD + "/d10_native_lstar.py").read(); sys.argv = ["x"]; a, b, cc, d_ = (src.index(s) for s in ("# ------------------------------------------------------------------ K1 sympy", "# ------------------------------------------------------------------ production", "def prior_of(pk, name):", 'if not MUT:\n    P("\\n--- L*_95')); GG = {"__file__": DD + "/d10_native_lstar.py", "__name__": "d10"}
 with contextlib.redirect_stdout(io.StringIO()): exec(compile(src[:a], "head", "exec"), GG)
