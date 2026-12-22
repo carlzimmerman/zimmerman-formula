@@ -1,0 +1,153 @@
+== 0. The law on a window: balls (B) and heat windows (K)
+   balls, large u: H - 1 = 128*e**3 - 3840*e**4 + O(e**5)   (e = 1/u)
+   u   0.0001: balls H 50.503672, extra second derivative E +3.700e+01 | heat H 59.688214, E +2.910e+01
+   u     0.01: balls H 5.536467, extra second derivative E +3.268e+00 | heat H 6.430610, E +2.478e+00
+   u        1: balls H 1.238141, extra second derivative E +4.088e-02 | heat H 1.207775, E -3.357e-02
+   u        9: balls H 1.015667, extra second derivative E -1.696e-02 | heat H 1.025083, E -4.300e-02
+   u    56.25: balls H 0.999866, extra second derivative E -7.061e-04 | heat H 1.025619, E -1.867e-02
+   u      500: balls H 0.999979, extra second derivative E -1.874e-06 | heat H 1.011430, E -6.512e-03
+   heat windows: deep H sqrt(u) = 0.5919; large u: u(H-1) = sqrt(14.4547 ln u -62.4309); series value at u = 1500: -10.5013, fit 6.5787
+
+== R1. Static limit
+   W1: Phi/Phi_N = (S*k**4 - 3*S*k**2*omega**2 + 9*S*omega**4 + k**4 - 3*k**2*omega**2)/(k**2*(-3*S*omega**2 + k**2));  slip Phi - Psi = 3*omega**2*r/(2*k**4);  phi/phi_N = k**2/(-3*S*omega**2 + k**2)
+   W2: Phi/Phi_N = (S*k**4*lambda - 3*S*k**2*lambda*omega**2 - 2*S*k**2*omega**2 + 9*S*lambda*omega**4 + 6*S*omega**4 + k**4*lambda - 3*k**2*lambda*omega**2)/(k**2*(-3*S*lambda*omega**2 - 2*S*omega**2 + k**2*lambda));  slip Phi - Psi = 3*omega**2*r/(2*k**4);  phi/phi_N = k**2*lambda/(-3*S*lambda*omega**2 - 2*S*omega**2 + k**2*lambda)
+   W3: Phi/Phi_N = (S*k**2 + k**2 - 3*omega**2)/k**2;  slip Phi - Psi = 3*omega**2*r/(2*k**4);  phi/phi_N = 1
+PASS R1a: all three: static pull = (1 + S) Newton: matter sources phi alone (Lap phi = 4 pi G rho) and eta = -dE/dmu, so Phi = window law of rho, exactly at weak field
+   nonlinearly: every static term but E[phi] is bilinear, so d/dphi gives Lap eta/(4 pi G) = -Lap(dE/dmu)/(4 pi G): eta = dU_ex/drho, U_ex = -E, the frozen energy
+   W4 (post hoc, DEPARTURES D3: W3 with the cold component on lapse N e^-(eta - mean)): stars and light feel S*r + r + r_c, light's second potential S*r + r + r_c, cold feels r + r_c (times Newton's 1/k^2 factor); determinant -4096*k**12
+PASS R1c: W4: the windows read ordinary matter only, no slip with cold present, cold feels Newton's pull of everything, no wave
+   point mass, g_N/a0 =  0.0001: pull over the law - 1: balls -3.3e-01, heat -3.3e-01
+   point mass, g_N/a0 =    0.01: pull over the law - 1: balls -3.1e-01, heat -3.2e-01
+   point mass, g_N/a0 =     0.3: pull over the law - 1: balls -2.1e-01, heat -2.5e-01
+   point mass, g_N/a0 =       1: pull over the law - 1: balls -1.4e-01, heat -2.1e-01
+   point mass, g_N/a0 =      10: pull over the law - 1: balls -3.0e-02, heat -6.1e-02
+   point mass, g_N/a0 =     100: pull over the law - 1: balls -3.7e-03, heat +1.0e-02
+FAIL R1b_B: balls give g^2/(a0+g) = g_N around a point mass, worst 3.3e-01 (scale free, so both footings)
+FAIL R1b_K: heat windows give g^2/(a0+g) = g_N around a point mass, worst 3.3e-01 (scale free, so both footings)
+
+== R2. Slip
+PASS R2: Phi = Psi for a source at rest in every action, any S: light bends as mass pulls. Rest: the windows' own stress, of order Phi/c^2 (1e-6 for a galaxy)
+
+== R3. Gravity waves
+   sigma_ab appears in none of the actions: J = D.A + A^2 - n.K - K^2/3 (NWT8 A3); eta, phi, lambda and the constraint see only traces. So kinetic : gradient of the transverse part is GR's.
+   canonical: heat flow on a rippled slice changes at second order without derivatives of the ripple (h^2 d d m), a mass-like term of order (g/(k c^2))^2: for g = a0, 1e-9 Hz: 2e-21, 100 Hz: 2e-43
+   alt: heat flow on a rippled slice changes at second order without derivatives of the ripple (h^2 d d m), a mass-like term of order (g/(k c^2))^2: for g = a0, 1e-9 Hz: 4e-21, 100 Hz: 4e-43
+
+== R4. Waves of the clock
+   W1: determinant -512*k**10*lambda*(-3*S*omega**2 + k**2);  omega^2 = [k**2/(3*S)]
+   W2: determinant -512*k**10*(-3*S*lambda*omega**2 - 2*S*omega**2 + k**2*lambda);  omega^2 = [k**2*lambda/(S*(3*lambda + 2))]
+   W3: determinant -4096*k**12;  omega^2 = no wave: every equation is elliptic
+PASS R4a: one scalar in W1 (speed^2 = 1/(3S)) and W2 (lambda/(S(2+3 lambda))), none in W3. Kinetic terms 6 and 6 + 4/lambda positive; gradient term 2k^2/S: the sign of S decides
+   W1's clock: in the kinetic part K enters as -4(zeta' + eta')K - lambda K^2; around a halo -(8/3) eta_bar K^2 is added (from -n.K - K^2/3 by parts). With zeta + eta = sigma: +4 sigma'^2/(lambda + (8/3) eta_bar), eta_bar < 0
+   -> safe where lambda > (8/3)|eta_bar|; lambda = 0 leaves K undetermined in empty space (NWT8's worry). lambda is that price.
+   control (Newton, E = 1): balls 1.0000
+   uniform density, (4 pi/3) G rho/(k a0) =  0.001: S balls +9.4719e+00 | S heat +7.1806e+00
+   uniform density, (4 pi/3) G rho/(k a0) =   0.01: S balls +2.6747e+00 | S heat +1.9508e+00
+   uniform density, (4 pi/3) G rho/(k a0) =    0.1: S balls +5.7025e-01 | S heat +3.4369e-01
+   uniform density, (4 pi/3) G rho/(k a0) =    0.3: S balls +1.9941e-01 | S heat +7.1833e-02
+   uniform density, (4 pi/3) G rho/(k a0) =      1: S balls +2.3208e-02 | S heat -4.1395e-02
+   uniform density, (4 pi/3) G rho/(k a0) =      2: S balls -9.8868e-03 | S heat -5.2947e-02
+   uniform density, (4 pi/3) G rho/(k a0) =      3: S balls -1.5529e-02 | S heat -5.0431e-02
+   uniform density, (4 pi/3) G rho/(k a0) =      5: S balls -1.4786e-02 | S heat -4.3413e-02
+   uniform density, (4 pi/3) G rho/(k a0) =     10: S balls -8.8630e-03 | S heat -3.3125e-02
+   uniform density, (4 pi/3) G rho/(k a0) =    100: S balls -2.8672e-04 | S heat -1.1618e-02
+   balls, dense limit: S = -(4/9) I/q^2, I = Int u(H-1)du = 5.7711: at q = 100 -2.565e-04
+   E(u) = d[u(H-1)]/du over u = 1e-10 to 1e5: balls -2.595e-02 at least (negative beyond u = 1.59); 1 + E at least 0.974; heat -6.482e-02 at least
+   balls: S < 0 for (4 pi/3) G rho/(k a0) above 1.52, that is, for a body whose surface gravity is a few a0 or more
+   canonical: bulge, 1e10 Msun in 1 kpc, waves of 1/k = 0.5 kpc: q = 7.45, S = -1.18e-02: grows e-fold in 3.1e+02 yr (W1), 7.9e+03 yr (W2, lambda 1e-3); shorter waves faster
+   canonical: cluster of 1e6 Msun in 3 pc (P only): q = 82.75, S = -4.03e-04: grows e-fold in 1.7e-01 yr (W1), 4.4e+00 yr (W2, lambda 1e-3); shorter waves faster
+   alt: bulge, 1e10 Msun in 1 kpc, waves of 1/k = 0.5 kpc: q = 6.16, S = -1.35e-02: grows e-fold in 3.3e+02 yr (W1), 8.5e+03 yr (W2, lambda 1e-3); shorter waves faster
+   alt: cluster of 1e6 Msun in 3 pc (P only): q = 68.47, S = -5.62e-04: grows e-fold in 2.0e-01 yr (W1), 5.2e+00 yr (W2, lambda 1e-3); shorter waves faster
+   cosmic rays outrun the clock's wave where 3S > 1 and lose energy to it, about G E^2 k^2/c^3 (order of magnitude), k up to where S fades. At 3e20 eV: uncut (S grows with k) loss time 4e-21 s; cut at 24 pc 5e+69 s; needed about 1e14 s. So W1 and W2 need the cut; W3 and W4 have no wave to lose energy to.
+   canonical: W1's lambda: |eta| of a cluster of 1e14 Msun of ordinary matter, over a factor 20 in radius: 3.7e-05, so lambda above 9.9e-05; 3e-4 used
+   alt: W1's lambda: |eta| of a cluster of 1e14 Msun of ordinary matter, over a factor 20 in radius: 4.1e-05, so lambda above 1.1e-04; 3e-4 used
+   any background: S's quadratic form is the sum over windows of E(u)(delta M)^2, so E >= 0 everywhere gives S >= 0 (Lean). A cut at L* or T(D)'s switch keeps it: the switch adds a positive step to W'.
+   words of R4: W1/B FAILS, W1/K FAILS, W2/B FAILS, W2/K FAILS, W3/B ok, W3/K ok, W4/B ok, W4/K ok
+
+== R5. Energy
+   second variation of the static energy: -(1/2) Sum (Newton)(1 + E)(delta M)^2, the sign and size of Newton's (1 + E > 0): not a new kind of instability; pressure or random motions hold it as they hold Newton's
+   squeezing a Gaussian of rms sqrt(6b) (units r_M = 1): extra energy / G M^2: b 1: -3.0849, b 0.1: -3.4072, b 0.01: -3.4772, b 0.001: -3.5391, b 0.0001: -3.6536, b 0: -3.6245; Newton's -0.199, -0.631, -1.99, -6.31, -19.9
+PASS R5a: extra energy stays finite when matter is squeezed to a point: no runaway from small windows; only Newton's own term grows
+PASS R5b: still round gas ball (5/3) held by the law: breathing second variation positive at every size, smallest 0.46 of the binding slope (Newton alone 0.5)
+   canonical: extra energy of a body's own windows over m c^2, all windows / only beyond 24 pc: proton 1.1e-39 / 0.0e+00, 1 kg 2.4e-26 / 7.4e-27, Moon 3.6e-15 / 2.0e-15, Earth 3.0e-14 / 1.8e-14, Sun 1.4e-11 / 1.0e-11
+   alt: extra energy of a body's own windows over m c^2, all windows / only beyond 24 pc: proton 1.2e-39 / 0.0e+00, 1 kg 2.6e-26 / 8.1e-27, Moon 4.0e-15 / 2.2e-15, Earth 3.3e-14 / 2.0e-14, Sun 1.5e-11 / 1.1e-11
+PASS R5c: that is also the size of any change of a body's inertia (order one times it): under 1e-13 for atoms, laboratory bodies, Earth and Moon. It grows as m^(3/2), so it is not strictly universal
+   canonical: cold gas at 1e-21 kg/m^3 without the cut: S at 1/k = 100, 1, 0.01 pc: 2.81, 32.3, 328; with the cut at 24 pc: 2.7, 0.011, 1e-06
+   alt: cold gas at 1e-21 kg/m^3 without the cut: S at 1/k = 100, 1, 0.01 pc: 3.13, 35.6, 360; with the cut at 24 pc: 3, 0.012, 1.1e-06
+   Without the cut S grows as k^(1/2): clumping of pressureless matter has no fastest rate (every bare galaxy law shares this). Any pressure wins, k^2 against k^(1/2). With the cut the rate is bounded.
+
+== R6. Moving galaxy, 600 km/s
+   canonical W1/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.0e-04, 3.6e-04, 1.1e-03 | 2.4e-05, 1.1e-04, 3.4e-04 | 1.8e-05, 2.7e-05, 1.0e-04  -> kept
+   canonical W2/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 8.2e-02, 3.6e-01, 4.0e+00 | 2.2e-02, 8.7e-02, 3.3e-01 | 4.3e-03, 2.3e-02, 8.2e-02  -> NOT kept
+   canonical W3/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.4e-06, 4.0e-07, 1.3e-07 | 4.9e-06, 1.3e-06, 4.2e-07 | 2.4e-05, 4.6e-06, 1.4e-06  -> kept
+   canonical W4/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.4e-06, 4.0e-07, 1.3e-07 | 4.9e-06, 1.3e-06, 4.2e-07 | 2.4e-05, 4.6e-06, 1.4e-06  -> kept
+   canonical W1/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 8.0e-05, 2.9e-04, 8.7e-04 | 1.5e-05, 8.5e-05, 2.7e-04 | 3.6e-05, 1.7e-05, 8.0e-05  -> kept
+   canonical W2/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 6.3e-02, 2.6e-01, 1.7e+00 | 1.6e-02, 6.7e-02, 2.4e-01 | 2.6e-03, 1.7e-02, 6.3e-02  -> NOT kept
+   canonical W3/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.8e-06, 5.1e-07, 1.7e-07 | 6.6e-06, 1.7e-06, 5.3e-07 | 4.0e-05, 6.2e-06, 1.8e-06  -> kept
+   canonical W4/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.8e-06, 5.1e-07, 1.7e-07 | 6.6e-06, 1.7e-06, 5.3e-07 | 4.0e-05, 6.2e-06, 1.8e-06  -> kept
+   alt W1/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.1e-04, 4.0e-04, 1.2e-03 | 2.8e-05, 1.2e-04, 3.8e-04 | 1.4e-05, 3.1e-05, 1.1e-04  -> kept
+   alt W2/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 9.2e-02, 4.1e-01, 7.3e+00 | 2.4e-02, 9.7e-02, 3.8e-01 | 5.0e-03, 2.6e-02, 9.2e-02  -> NOT kept
+   alt W3/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.2e-06, 3.6e-07, 1.2e-07 | 4.4e-06, 1.2e-06, 3.8e-07 | 2.1e-05, 4.1e-06, 1.2e-06  -> kept
+   alt W4/B: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.2e-06, 3.6e-07, 1.2e-07 | 4.4e-06, 1.2e-06, 3.8e-07 | 2.1e-05, 4.1e-06, 1.2e-06  -> kept
+   alt W1/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 8.9e-05, 3.1e-04, 9.6e-04 | 1.9e-05, 9.4e-05, 3.0e-04 | 2.8e-05, 2.1e-05, 8.9e-05  -> kept
+   alt W2/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 7.0e-02, 3.0e-01, 2.3e+00 | 1.8e-02, 7.4e-02, 2.8e-01 | 3.2e-03, 1.9e-02, 7.0e-02  -> NOT kept
+   alt W3/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.6e-06, 4.6e-07, 1.5e-07 | 5.9e-06, 1.5e-06, 4.8e-07 | 3.3e-05, 5.5e-06, 1.6e-06  -> kept
+   alt W4/K: change of the law's extra pull, 1e9 | 1e10 | 1e11 Msun at 30, 100, 300 kpc: 1.6e-06, 4.6e-07, 1.5e-07 | 5.9e-06, 1.5e-06, 4.8e-07 | 3.3e-05, 5.5e-06, 1.6e-06  -> kept
+   W1, W3, W4: matter alone fixes phi at each moment, nothing is left behind and no charge is needed. W2: the clock's wave is slow, so light galaxies outrun it far out.
+
+== R7. Sun: frame numbers, pull and tide at Saturn, extra part only beyond 24 pc
+   canonical balls, Sun alone: extra pull at Saturn 7.4e-14 m/s^2 (OVER 6.9e-15) (constant in size, points at the Sun); alpha1 -9e-09, alpha2 -1e-09; W2 adds 3e-15 to alpha2
+   canonical balls, stars of 0.1 Msun/pc^3 in them: extra pull at Saturn 2.4e-16 m/s^2 (under 6.9e-15) (constant in size, points at the Sun); alpha1 -3e-11, alpha2 -4e-12; W2 adds 3e-20 to alpha2
+   canonical heat, Sun alone: extra pull at Saturn 1.6e-19 m/s^2 (under 6.9e-15), tide 1e-31 s^-2 (line 5.2e-27); alpha1 -2e-14, alpha2 -2e-15; W2 adds 1e-26 to alpha2
+   alt balls, Sun alone: extra pull at Saturn 8.2e-14 m/s^2 (OVER 6.9e-15) (constant in size, points at the Sun); alpha1 -1e-08, alpha2 -1e-09; W2 adds 3e-15 to alpha2
+   alt balls, stars of 0.1 Msun/pc^3 in them: extra pull at Saturn 2.7e-16 m/s^2 (under 6.9e-15) (constant in size, points at the Sun); alpha1 -3e-11, alpha2 -4e-12; W2 adds 4e-20 to alpha2
+   alt heat, Sun alone: extra pull at Saturn 1.8e-19 m/s^2 (under 6.9e-15), tide 1e-31 s^-2 (line 5.2e-27); alpha1 -2e-14, alpha2 -3e-15; W2 adds 2e-26 to alpha2
+   canonical WITHOUT the cut (P): extra pull 9.4e-11 m/s^2, alpha1 -1e-05, alpha2 -1e-06 (line 4e-7): FAILS
+   alt WITHOUT the cut (P): extra pull 1.1e-10 m/s^2, alpha1 -1e-05, alpha2 -2e-06 (line 4e-7): FAILS
+
+== R8. The even universe
+   lapse equation: 3*adot**2*(3*lambda + 2)/a**2 = 16 pi G rho: H^2 (1 + 3 lambda/2) = 8 pi G rho/3. A uniform world has phi = 0 (it is sourced by the contrast, the mean being balanced by H^2), so every window is empty: E = 0.
+   Added to the expansion law: only 3 lambda/2, a rescaling of G: zero in W3; 0.05 per cent in W1 (lambda 3e-4), 0.14 in W2 (9.2e-4). Condition: eta must have no uniform part (J's mean would force a'' = 0: NWT9's H7); W2 needs xi for it.
+   canonical: had the windows read the mean density itself, balls up to c/H0 would hold extra energy of (share of the critical density) ordinary matter 7.0e-04, all matter 8.8e-03, growing with the largest ball. Reading Lap phi avoids it.
+   alt: had the windows read the mean density itself, balls up to c/H0 would hold extra energy of (share of the critical density) ordinary matter 7.8e-04, all matter 1.0e-02, growing with the largest ball. Reading Lap phi avoids it.
+
+== R9. Cause
+   eta and phi adjust at once across a slice (elliptic; -Lap^-1 and e^(s Lap), falling off far away or mean removed). Signals can outrun light but always run forward in the one time: criterion B met, criterion A not, as NWT3's constructions and form B.
+
+== Words
+   canonical W1 balls uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R7 (frame numbers)
+   canonical W1 balls cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock)
+   canonical W1 heat  uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R7 (frame numbers)
+   canonical W1 heat  cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock)
+   canonical W2 balls uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy), R7 (frame numbers)
+   canonical W2 balls cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy)
+   canonical W2 heat  uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy), R7 (frame numbers)
+   canonical W2 heat  cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy)
+   canonical W3 balls uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   canonical W3 balls cut (L)  : FAILS AT R1 (static law)
+   canonical W3 heat  uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   canonical W3 heat  cut (L)  : FAILS AT R1 (static law)
+   canonical W4 balls uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   canonical W4 balls cut (L)  : FAILS AT R1 (static law)
+   canonical W4 heat  uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   canonical W4 heat  cut (L)  : FAILS AT R1 (static law)
+   LANE WORD canonical: FAILS AT R1 (static law)
+   alt       W1 balls uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R7 (frame numbers)
+   alt       W1 balls cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock)
+   alt       W1 heat  uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R7 (frame numbers)
+   alt       W1 heat  cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock)
+   alt       W2 balls uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy), R7 (frame numbers)
+   alt       W2 balls cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy)
+   alt       W2 heat  uncut (P): FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy), R7 (frame numbers)
+   alt       W2 heat  cut (L)  : FAILS AT R1 (static law), R4 (waves of the clock), R6 (moving galaxy)
+   alt       W3 balls uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   alt       W3 balls cut (L)  : FAILS AT R1 (static law)
+   alt       W3 heat  uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   alt       W3 heat  cut (L)  : FAILS AT R1 (static law)
+   alt       W4 balls uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   alt       W4 balls cut (L)  : FAILS AT R1 (static law)
+   alt       W4 heat  uncut (P): FAILS AT R1 (static law), R7 (frame numbers)
+   alt       W4 heat  cut (L)  : FAILS AT R1 (static law)
+   LANE WORD alt: FAILS AT R1 (static law)
+
+2 FAIL ['R1b_B', 'R1b_K']
