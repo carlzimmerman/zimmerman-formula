@@ -66,7 +66,7 @@ Found by reviewer A, confirmed here by a separate program (`ttg1_two.py`) and in
 |---|---|---|---|
 | C1, law's share at z 1100 (1e-6) | 1.8e-24 | 2.0e-24 | met |
 | C2, at standard numbers (0.5) | +9.35 | +12.55 | so six numbers are fitted again |
-| C2, fitted again (4) | +3.13 | +4.34 | met; on the line (a fresh run gives +3.95) |
+| C2, fitted again (4) | +3.13 | **+4.34** | met on canonical; narrowly **missed** on alt (a fresh run gives +3.95; the larger number counts) |
 | **C3, law's strength read at a pull 3 times weaker (4)** | **+12.35** | **+16.77** | **missed** |
 | C3, 3 times stronger; n = 10 (4) | +0.56; +1.63 | +0.84; +2.31 | met |
 | C4, growth (2 per cent; gas 5) | +0.87; +0.06 | +0.96; +0.07 | met |

@@ -3,9 +3,11 @@
 2026-12-22. Information only: adopts nothing, moves no gate word, edits no gate file. kappa = 1/2, 5.41 and L* are FITTED. Footings canonical / alt, never pooled. Cards read PASS / FAILS / NOT DECIDED.
 Criteria alone first (d30888f248), changes in `DEPARTURES.md`. Independent review: CONFIRMED WITH CORRECTIONS, all taken in (section 8). Form B's own card: 9 / 4 / 4 and 9 / 5 / 3.
 
-**Correction, 2026-12-22, from the follow-up lane TTG1 (`../TTG1_three_theory_gates/RESULT.md`).** Two things below are wrong; the text is left as it was.
+**Corrections, 2026-12-22, from the later lanes TTG1 (`../TTG1_three_theory_gates/RESULT.md`; 1 and 2) and SDA1 (3).** Three things below are wrong; the text is left as it was.
 1. *G2.* It was carried with the Galaxy's total pull as the outside field. This form reads ordinary matter only. With that pull G2 reads NOT DECIDED on canonical (1 of 5 Milky Way models in the band) and FAILS on alt (none). The card of section 4 is then **8 / 3 / 6** and **7 / 5 / 5**.
 2. *"Exactly the gap to 12"* (end of section 5). Once the amounts follow from equations they are normal full halos, not the hand-set ones, and G11 is lost. For the one theory written down so far G0b meets its line (needs Carl's sign-off), and G8 and G14 fail.
+3. *Edge-on discs* (one row of section 3; no gate reads it). The program run here is SYN14's. It takes the discs 1.4 to 1.8 times too large and allows for no chance errors (`../SDA1_straight_discs_aqual/RESULT.md`). It was not run again with the right sizes, so "STRAIN 3.2" on canonical carries no weight until it is.
+   The same page softens the reason the criteria give for the QUMOND form: the discs strain AQUAL with ordinary matter only, and rule it out for the standard curve, not for every curve.
 
 ## 1. In plain words
 
