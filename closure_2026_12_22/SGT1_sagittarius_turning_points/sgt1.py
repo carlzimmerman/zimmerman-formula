@@ -9,7 +9,8 @@ Information only. Adopts nothing; no gate word moves. kappa = 1/2 FITTED; not th
 import os
 for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ[_k] = "1"
 import sys, json, math, time, ctypes, subprocess, tempfile, hashlib, glob
-import numpy as np
+import numpy as np, warnings
+warnings.filterwarnings('ignore', message='.*encountered in matmul')   # known false alarms of the macOS linear algebra library
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(REPO, "closure_2026_12_22", "FHS1_far_halo_star_speeds")); sys.path.insert(0, os.path.join(REPO, "closure_2026_11_12", "RAW1_halo_stars_direct"))
 import fhs1 as F
