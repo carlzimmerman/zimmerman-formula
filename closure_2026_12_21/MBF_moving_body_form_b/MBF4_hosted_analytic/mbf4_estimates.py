@@ -449,6 +449,69 @@ for f in FOOTS:
     RES["dwarfs"][f]["SS"] = dict(median_sigma_dex=medN, record=base, word=wdN)
     P(f"  [{f}] SS (no own charge: Newton, KSD1's tie members): {medN:.3f} dex vs {base:.3f} -> {wdN} ({medN - base:+.3f})")
 
+# ------------------------------------------------------------------ solar-mass star at the Sun's place (H3 row 1)
+P("\n== Solar-mass star (1.0 Msun, point mass) at 1, 2, 5, 10, 20, 30 kAU: f_EFE per reading (graded and measured field)")
+star = Body("solar-mass star", 1.0, "point"); RES["star"] = {}
+for f in FOOTS:
+    a0 = A0[f]; RES["star"][f] = {}
+    for gk, gx in GEXT_SUN.items():
+        xe = gx / a0; RES["star"][f][gk] = {}
+        for scr in ("as adopted", "below 200 AU (bare law at kAU)"):
+            Ls = LSTAR[f] if scr == "as adopted" else None
+            rows = []
+            RAs = 2 * G * star.M / (229.8 * KMS) ** 2
+            Qs = max(Mph(dg_efe(star, RAs, a0, xe, Ls), RAs), 0)
+            for s in (1e3, 2e3, 5e3, 1e4, 2e4, 3e4):
+                r = s * AU; gn = star.gN(r); dge = dg_efe(star, r, a0, xe, Ls)
+                row = dict(s_kAU=s / 1e3, efe_over_N=dge / gn, big=bool(dge / gn > 0.1))
+                for start in ("S-EFE", "S-ISO"):
+                    for edge in ("r_t", "r_t,law"):
+                        h = hosted(star, r, a0, xe, gx, Ls, start, edge)
+                        row[f"MS|{start}|{edge}"] = dict(fE=h["fE"], fI=h["fI"], RD_kAU=h["RD"] / AU / 1e3)
+                row["SS"] = dict(fE=(G * Qs / r ** 2) / dge if dge > 0 else float("nan"))
+                rows.append(row)
+            RES["star"][f][gk][scr] = rows
+            P(f"  [{f}] {gk} {gx:.3e}, screen {scr}: " + "; ".join(
+                f"{q['s_kAU']:.0f} kAU extra/N {q['efe_over_N']:.2e} f_EFE MS S-EFE r_t {q['MS|S-EFE|r_t']['fE']:.3f} "
+                f"r_t,law {q['MS|S-EFE|r_t,law']['fE']:.3f} S-ISO r_t {q['MS|S-ISO|r_t']['fE']:.3f} r_t,law "
+                f"{q['MS|S-ISO|r_t,law']['fE']:.3f} SS {q['SS']['fE']:.1e}" for q in rows))
+
+# ------------------------------------------------------------------ word tally (H5 lines, applied to the printed shares)
+# KEPT: f_EFE >= 0.9 at every graded radius of every named system whose static extra pull exceeds 10 per cent of Newton;
+# STRIPPED: f_EFE < 0.5 there (applied at every graded radius, the stricter use); WEAKENED otherwise. Sun-place systems
+# use the graded field 1.778e-10; the measured 2.32e-10 is printed as a sensitivity. Fornax is optional (H3): words are
+# given with the eight required systems, and with Fornax added.
+P("\n== Word tally per footing and reading (H5 lines; graded field for the Sun-place systems)")
+REQ = ["Pal 3", "Pal 4", "Pal 14", "Crater", "Pyxis", "Draco", "Segue 1"]
+def cells_of(f, scr):
+    return {n: [c for c in RES["systems"][n][f]["cells"] if c["screen"] == scr] for n in RES["systems"]}
+def lane_word(per):
+    fs = [x for v in per.values() for x in v]
+    big = [b for v in per.values() for b in [True] * len(v)]
+    return word_of(fs, big) if fs else "LINES DO NOT APPLY"
+for f in FOOTS:
+    RES["words"][f] = {}
+    for scr, scr_wb in (("as adopted", "as adopted"), ("off", "below 200 AU (bare law at kAU)")):
+        cs = cells_of(f, scr)
+        variants = [("MS", st, ed) for st in ("S-EFE", "S-ISO") for ed in ("r_t", "r_t,law")] + [("SS", None, None)]
+        for rd, st, ed in variants:
+            key = f"{rd}|{st}|{ed}|screen {scr}" if rd == "MS" else f"SS|screen {scr}"
+            per = {}
+            for n, cl in cs.items():
+                per[n] = [(c["MS"][f"{st}|{ed}"]["fE_end"] if rd == "MS" else c["SS"]["fE"]) for c in cl if c["big"]]
+            for nm, rows in (("wide binary", RES["wb"][f]["graded"][scr_wb]), ("solar-mass star", RES["star"][f]["graded"][scr_wb])):
+                vals = []
+                for q in rows:
+                    big = (q["gamma_static_EFE"] - 1 > 0.1) if nm == "wide binary" else q["big"]
+                    if not big: continue
+                    vals.append(q[f"MS|{st}|{ed}"]["fE"] if rd == "MS" else q["SS"]["fE"])
+                per[nm] = vals
+            per_word = {n: (word_of(v, [True] * len(v)) if v else "LINES DO NOT APPLY") for n, v in per.items()}
+            req = {n: v for n, v in per.items() if n != "Fornax"}
+            w8, w9 = lane_word(req), lane_word(per)
+            RES["words"][f][key] = dict(per_system=per_word, word_required=w8, word_with_fornax=w9)
+            P(f"  [{f}] {key}: {w8} (with Fornax: {w9}); " + ", ".join(f"{n} {w}" for n, w in per_word.items()))
+
 # ------------------------------------------------------------------ mutation bite
 if MUT:
     check("M_fall_rate", False, "MUTATE: fall rate printed without the held charge (a/g = 1)")
