@@ -1,82 +1,86 @@
 # Wins since the last flagship, and what to publish
 
-2026-12-21, about 21:10. Covers everything after flagship v1.21 (2026-12-20). Information only: adopts nothing, moves no gate
-word, deposits nothing. kappa = 1/2, 5.41 and L* are FITTED. The two versions of a0 (canonical / alt) are never pooled.
+2026-12-21, rewritten late in the evening; five statements of the first version (21:10) were wrong and are listed in section 3.
+Covers everything after flagship v1.21 (2026-12-20). Information only: adopts nothing, moves no gate word, deposits nothing.
+kappa = 1/2, 5.41 and L* are FITTED. The two versions of a0 (canonical / alt) are never pooled.
 
-**No breakthrough.** kappa = 1/2 is still not derived, and no healthy complete theory was found. Several solid results are new
-and unpublished. Four live Zenodo records need a correction first.
+**No breakthrough.** kappa = 1/2 is still not derived, and no complete theory was found. One result is ready for a short note, one
+more star list is nearly ready, and corrected versions of four live records wait for Carl.
 
-## 1. Fix first: four live records
+## 1. First: four live records, corrected and ready
 
-| record | what is wrong | what it should say |
-|---|---|---|
-| 262 companion stars, 10.5281/zenodo.25397900 | Zimmerman 55, 70 and 170 were already in published wide-pair catalogues | 259 |
-| 98 companion stars, 10.5281/zenodo.25400156 | 11 were already catalogued; 97 of the 98 Gaia DR3 ids in `WBC16_new.csv` are rounded and unusable (the DR4 ids are exact) | 87, with exact ids |
-| Gaia DR4 first measurements, 10.5281/zenodo.24808043 | prints the Milky Way's speed at the Sun from Cepheids as 240.2 +- 7.2 km/s; 991 of the stars lie far outside the Milky Way, most in the Andromeda and Triangulum fields | about 227 to 228 km/s; its verdict labels do not change ([OCR1C](../OCR1C_corrected_parallax_gate/RESULT.md)) |
-| Flagship v1.21, 10.5281/zenodo.25466771 | see below | version 1.22 |
+Details, checks and the deposit steps are in [WIN2](../WIN2_corrected_records/README.md). Nothing is deposited.
 
-**Why the stars slipped through.** The novelty check compared DR4 ids with catalogues that use older Gaia ids. All 14 were found
-again in the original catalogues, 13 with the same partner star ([table](win1_duplicates_14.csv)). They are real companions,
-just not new. The journal draft and the e-mail draft to the Washington Double Star catalogue (neither sent) use the old 262 list.
+| record | live | ready | what the correction says |
+|---|---|---|---|
+| 262 companion stars, 10.5281/zenodo.25397900 | v1.1 | v1.2 | 133 had been listed before; **129** are in none of the 29 lists checked |
+| 98 companion stars, 10.5281/zenodo.25400156 | v1.0 | v1.1 | 54 had been listed before; **44** are in none |
+| Gaia DR4 first measurements, 10.5281/zenodo.24808043 | v1.0 | v1.1 | the Milky Way's speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2 |
+| Flagship, 10.5281/zenodo.25466771 | v1.21 | v1.22 | gate card 9 / 4 / 4, reachable maximum 12/17, four references, the lower edge of the cutoff range |
 
-**Flagship v1.21:**
-- Gate card: prints 11 pass / 4 fail / 2 undecided. It is 10 / 4 / 3 since Carl's decision of 2026-12-21 on the cluster row.
-- "Reachable maximum 14/17" should be 13/17 ([RHOC2](../RHOC2_all_rows_swing/RESULT.md)).
-- Four references are wrong. "Relativistic MOND theory and cosmology" (Blanchet and Skordis, PRD 106, 044041) is not at that page;
-  the likely intended paper is their JCAP 11 (2024) 040. Lelli 2017 has the wrong title and authors. McGaugh 2016 has a wrong
-  title and author initial. Elliott 2005 has wrong initials.
-- The lower end of the gravity cut-off range, 5 meV, is now 12.2 meV, a sensitivity marker and not a bound
-  ([CUT2](../../closure_2026_12_20/CUT2_lab_floor_regrade/CUT2_RESULT.md)).
+Also ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration
+([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)).
 
 ## 2. New and unpublished
 
 | result | what it says | state |
 |---|---|---|
-| **A limit on invisible media** ([NWT1](../NWT_new_ways_to_a_theory/NWT1_response_bound/RESULT.md)) | If the extra pull in galaxies is the weight of a passive medium that matter pulls into shape, the medium needs a minimum density to keep up with a moving galaxy. At the average cosmic density it is at least 2,900 times too thin to keep 90 % of the pull, and 1,600 times to keep half | Proved on paper, partly machine-checked, blind-reviewed. A web search found no gravity version. Optics has the same argument (Shim, Monticone and Miller 2021, arXiv:2103.15697), which needs credit. **Ready for a short note** |
-| **Moving galaxies keep the law** ([MBF1](../MBF_moving_body_form_b/MBF1_solution/RESULT.md)) | In form B an isolated galaxy moving at constant speed with its halo keeps at least 96.6 % of the extra pull (1 to 100 kpc, up to 600 km/s, 10 Gyr). It follows from an exact symmetry | Key step re-derived here, controls behave. Two independent computer checks are still running. Does not cover satellites or the Sun inside the Galaxy. **Flagship, once checked** |
-| **The action allows every kappa or none** ([SHO32](../SHO_shutoff_swing/SHO32_two_sided_bounds/RESULT.md)) | Changing kappa is the same as rescaling the masses, so the action's own slow, weak-field equations can never pick 1/2 | Machine-checked. **Flagship** |
-| **Up to 179 more companion stars** | 185 audited stars were never published; 179 pass the parallax rule of the published lists, and 64 of the 67 with velocities agree with their hosts | Still need the Pan-STARRS, SIMBAD, literature and decoy checks |
-| **Velocity test of the published companions** ([WBC17](../../closure_2026_12_20/WBC17_rv_3d_check/README.md)) | Without the 14, 48 of the 49 testable stars move with their hosts; Zimmerman 266 stays flagged | Goes into the corrected star records |
-| **Isolated-galaxy lensing** ([LIP1](../../closure_2026_12_16/LIP1_li_isolated_profile_test/RESULT.md), [LIP4](../../closure_2026_12_20/LIP4_li_isolated_profile_lcdm_second_mock/LIP4_RESULT.md)) | Form B, nothing fitted to these data, gives data / model 1.00 +- 0.09 at 0.5 to 1.1 Mpc. Two standard-model simulations predict 1.14 and 1.34 times the signal | Form B misses at 0.15 to 0.25 Mpc, the main KiDS lensing test still fails, and the two simulations disagree. **Wait for NWT12**, which compares the two lens samples |
-| **Wide star pairs, second search** ([PAIR2](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING10/PAIR2_independent_repairing_raw/RESULT.md)) | An independent search finds 7,410 of the 7,416 registered pairs again and, with the same cuts, the same excess: 1.125 / 1.140 against 1.1375 / 1.1575 | Not a sign of new gravity: the excess is 2 to 3 sigma, does not follow the law's shape and depends on two cuts and on data quality. An update to the December notes at most |
+| **A limit on invisible media** ([NWT1](../NWT_new_ways_to_a_theory/NWT1_response_bound/RESULT.md), [note](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/VERIFICATION.md)) | If the extra pull in galaxies is the weight of a passive medium at rest that matter pulls into shape, the medium needs a least density to keep up with a moving body. At the average cosmic density it is at least 2,900 times too thin to keep 90 % of the pull of a two-lobed disturbance at 100 km/s or faster, and 1,600 times to keep half (canonical; alt 3,200 and 1,790). A one-sided disturbance needs about a quarter as much | A five-page note is drafted and being finished. The method is known, in optics and for stars; only the density bound itself seems to be new. **The best candidate for a new record** |
+| **79 more companion stars** ([WBC18](../WBC18_remaining_companions/README.md)) | Of 185 stars that were never published, 79 pass every check that could be run: 71 bound under Newton, 8 only on the a0 line. Those 8 do not support that law: against the centre of mass of the host pair 7 are ordinary and 1 is bound under neither law | One step is open, because SIMBAD's position search was down. Then ready |
+| **The action allows every kappa or none** ([SHO32](../SHO_shutoff_swing/SHO32_two_sided_bounds/RESULT.md)) | Changing kappa is the same as rescaling the masses, so the action's own slow, weak-field equations can never pick 1/2 | Machine-checked. For the next flagship version that carries new results |
+| **A healthy action in which only ordinary matter feels the law** ([SYN11](../SYN_joins_and_outside_equations/SYNTHESIS.md)) | No extra wave, ordinary growth, and fast bodies keep the law. Two derivations that did not see each other agree. No earlier law of this kind on record does all three | **It fails on galaxies**, because its cold part gathers into full halos beside the law, and its Solar System screen is put in by hand. A building block, not a theory that passes |
+| **Velocity test of the companions** ([WBC17](../../closure_2026_12_20/WBC17_rv_3d_check/README.md)) | Every star that is still new and can be tested moves with its host: 19 of 19 and 5 of 5 | Already in the corrected star records |
+| **Wide star pairs, second search** ([PAIR2](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING10/PAIR2_independent_repairing_raw/RESULT.md)) | An independent search finds 7,410 of the 7,416 registered pairs again and, with the same cuts, the same excess: 1.125 / 1.140 against 1.1375 / 1.1575 | Not a sign of new gravity: 2 to 3 sigma, not the law's shape, and it depends on two cuts and on data quality. An update to the December notes at most |
 
 A near miss: [HBI1](../HBI1_horizon_bandwidth_inertia/RESULT.md) gives kappa 0.48 to 0.59 with nothing fitted and passes the galaxy
 data, but its mechanism fails on the universe's age, the Sun's motion and lensing.
 
-## 3. Against us since the last flagship
+## 3. What the first version of this page got wrong
 
-- **Outer Milky Way** ([GAX1](../GAX1_giant_distances/RESULT.md)): Cepheids and giants, with separate distances, both run faster than
-  form B at 12 to 17 kpc. Taken together +10.4 +- 1.8 km/s (canonical) and +8.7 +- 1.8 (alt), found after the fact.
-- **Clusters**: the outer-shear row went from a fragile pass to undecided. All cluster data together do not exclude form B, but the
-  test is weak ([JCF1](../JCF1_joint_cluster_fit/RESULT.md)).
+- **Stars.** It said 259 and 87 are still new. It is 129 and 44: most repeats are in lists that had not been searched.
+- **"Moving galaxies keep the law"** is not a win. The full check ([MBF](../MBF_moving_body_form_b/RESULT.md)) reads NO STEADY STATE:
+  the clock folds where it meets the halo that the galaxy carries, and what follows is not fixed by the equations. One reading keeps
+  the law, the other loses it. At the value of mu_K that form B adopted, the question cannot be evaluated.
+- **Isolated-galaxy lensing** does not fit at 1.00. On the right mass scale the ratio of data to form B is 1.20 / 1.19 +- 0.11
+  ([review](../NWT_new_ways_to_a_theory/NWT12R_blind_review/REVIEW.md)), and form B is not separated from the second standard
+  simulation ([SYN3](../SYN_joins_and_outside_equations/SYN3_corrected_numbers/RESULT.md)). Do not publish it as a success.
+- **The gate card** is 9 / 4 / 4, not 10 / 4 / 3. Gate G12, the Milky Way curve, went from pass to undecided later the same day.
+- **The reachable maximum** is 12/17 on the adopted rules and 11/17 with the present theory, not 13/17.
+
+## 4. Against us since the last flagship
+
+- **Milky Way, inside 50 kpc.** The first published vote on gate G12, Brooks et al. (arXiv:2612.27403), lies 4.7 to 5.5 sigma below form B
+  on alt, which counts against it, and 2.2 to 2.9 on canonical, which does not. The vote is fragile
+  ([SWP1](../SWP1_every_paper_since_gaia_dr4/RESULT.md)). **Whether the card moves is Carl's decision, still open.**
+- **Outer Milky Way** ([GAX1](../GAX1_giant_distances/RESULT.md)): Cepheids and giants, with separate distances, both run faster than form B
+  at 12 to 17 kpc. Taken together +10.4 +- 1.8 km/s (canonical) and +8.7 +- 1.8 (alt), found after the fact.
+- **Theory.** No healthy completion was found that keeps form B's passes ([HSX](../HSX_healthy_screen_model_a/SYNTHESIS.md)). Thirteen more
+  lanes found no complete theory; around a galaxy there is room for the law's pull or for a full cold halo, not for both
+  ([synthesis](../SYN_joins_and_outside_equations/SYNTHESIS.md)).
 - **kappa**: 37 lanes and 415 counted values gave no derivation ([summary](../SHO_shutoff_swing/SWING_SUMMARY.md)).
-- **Theory**: no healthy completion was found that keeps form B's passes ([HSX](../HSX_healthy_screen_model_a/SYNTHESIS.md)).
+- **Clusters**: the outer-shear row is undecided. All cluster data together do not exclude form B, but the test is weak
+  ([JCF1](../JCF1_joint_cluster_fit/RESULT.md)).
 - **Satellites**: at linear order form B loses the law for a small satellite moving fast through its host's halo (NWT1).
 
-## 4. Names that sound like wins and are not
+## 5. Names that sound like wins and are not
 
 - "Independent excess, 4.7 and 6.5 sigma" (PAIR2): carried by fast pairs that a looser cut lets in.
 - "Exact form found" for 5.41 (SHARE4): 44 equally simple formulas fit as well, which is chance level.
 - "One law, exponent kappa" (STATE4): not blind, and it needs an extra factor of one half.
 - "New decisive" (DR4LIT9): the follow-up on that paper, GSE1, read NEITHER.
+- "Bound only on the a0 line" (the star lists): most such stars with a resolved host pair are ordinary once the host star's own orbit is
+  taken out.
 
-## 5. Proposed order
+## 6. Proposed order. Every deposit needs Carl's yes
 
-1. Corrected versions of the four records.
-2. Flagship v1.22: the corrections, the every-kappa-or-none theorem, and the moving-galaxy result if its two checks agree.
-3. A short note on the limit for invisible media.
-4. The next companion list, after its checks.
-5. The lens note, after NWT12.
+1. The corrected versions of the four live records, and the one from 18 December.
+2. The note on invisible media, once it is finished and Carl has read it.
+3. The 79 stars, once SIMBAD answers.
+4. The next flagship version with new results: the every-kappa-or-none theorem.
 
-Hold the outer Milky Way and the clusters until the lanes now running on them finish. Every deposit needs Carl's yes.
+## 7. How this was checked
 
-## 6. How this was checked
-
-- Star counts: [win1_counts.py](win1_counts.py), no network. It returns the published verdict for all 304 stars of the first list, and
-  its mutated twin fails. Gaia values were fetched from the ESA archive on 2026-12-21.
-- The 14 stars: looked up one by one at the Harvard copy of VizieR. References: every journal reference in the flagship against
-  Crossref; arXiv numbers were not checked.
-- Live records: the versions and file checksums on Zenodo match the local files read here.
-- Not re-run here: the lanes' own numbers. The wide-pair overlap (7,410 of 7,416) was recounted from the raw pair list. The lanes
-  under `deepseek_push/` have had no separate review.
-- The audit behind section 1 (`closure_2026_12_18/WBC_VER1_independent_verification/`) is not in git yet and exists only locally.
+- Section 1: [WIN2](../WIN2_corrected_records/README.md) recounts every number with separate code, and the live versions on Zenodo were read again.
+- Sections 2 to 5 quote each lane's own result page. The numbers were looked up there again for this version, not rerun. The wide-pair overlap
+  (7,410 of 7,416) was recounted from the raw pair list. The lanes under `deepseek_push/` have had no separate review.
+- The `win1_*` files in this folder belong to the first version. Their 14 repeats are among the 187 that WIN2 found.
