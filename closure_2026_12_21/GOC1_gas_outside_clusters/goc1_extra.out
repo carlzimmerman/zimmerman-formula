@@ -1,0 +1,66 @@
+Written after goc1.out was read. Post hoc; changes no word.
+SUPERSEDED in part by goc1_edge.py: wherever the zero is taken from random places (2, 7, 8, 9) their profile is subtracted ring by ring, which adds noise as large as the stack's own and is not in the errors printed here. goc1_edge.py measures the zero as one number and cuts the faded map edges.
+1. Outer share against the X-ray gas inside R500 of the same clusters (assumes the X-ray gas is right)
+   light   X-ray inside 0.361, outer 0.787: difference +0.426 +- 0.123 (3.5 sigma); outer / X-ray inside 2.18
+   middle  X-ray inside 0.431, outer 0.787: difference +0.356 +- 0.092 (3.9 sigma); outer / X-ray inside 1.83
+   heavy   X-ray inside 0.577, outer 0.607: difference +0.030 +- 0.043 (0.7 sigma); outer / X-ray inside 1.05
+
+2. The free constant replaced by the mean of the same clusters at random places (the constant and the neighbours' term can trade places)
+  light                              N   680  s_in 0.373 +- 0.112   s_out +0.723 +- 0.116   s_far +0.71 +- 0.21   out - in +0.350 (+1.7 sigma)   chi2 8.3/8   neighbours 0.92 +- 0.17 meV/cm3
+  middle                             N   602  s_in 0.456 +- 0.080   s_out +0.741 +- 0.088   s_far +0.49 +- 0.19   out - in +0.285 (+2.1 sigma)   chi2 23.2/8   neighbours 0.84 +- 0.22 meV/cm3
+  heavy                              N   649  s_in 0.542 +- 0.035   s_out +0.592 +- 0.044   s_far +0.35 +- 0.06   out - in +0.050 (+0.9 sigma)   chi2 12.4/8   neighbours 1.27 +- 0.26 meV/cm3
+
+3. Fewer or more annuli (the outer limit of the fit), light and middle bins
+   light   out to x = 4: s_in 0.229, s_out 0.744 +- 0.163, out - in +0.516 (2.1 sigma)
+   light   out to x = 6: s_in 0.224, s_out 0.787 +- 0.136, out - in +0.563 (2.5 sigma)
+   light   out to x = 8: s_in 0.198, s_out 0.806 +- 0.122, out - in +0.608 (3.0 sigma)
+   middle  out to x = 4: s_in 0.338, s_out 0.818 +- 0.101, out - in +0.480 (3.2 sigma)
+   middle  out to x = 6: s_in 0.344, s_out 0.810 +- 0.098, out - in +0.466 (3.2 sigma)
+   middle  out to x = 8: s_in 0.358, s_out 0.784 +- 0.095, out - in +0.426 (2.9 sigma)
+
+4. Core left out (annuli inside 0.5 R500 dropped: radio sources in the central galaxies), light and middle bins, outer share only
+   light   share 0.3-1 R500 0.257 +- 0.073, 1-2 R500 0.806 +- 0.121, difference +0.549 (3.1 sigma)
+   middle  share 0.3-1 R500 0.410 +- 0.050, 1-2 R500 0.788 +- 0.094, difference +0.378 (3.1 sigma)
+
+5. Which clusters carry it: the light bin split at random into halves, 200 times: spread of the outer share against sqrt(2) x its error
+   halves: mean 0.771, difference of halves scatter 0.278 (expected about 0.246)
+
+6. Light and middle bins together (0.5 to 2.5e14)
+  0.5-2.5e14                         N  1282  s_in 0.325 +- 0.067   s_out +0.772 +- 0.079   s_far +0.47 +- 0.16   out - in +0.446 (+3.7 sigma)   chi2 12.2/8
+  0.5-2.5e14, dust-deprojected       N  1280  s_in 0.195 +- 0.079   s_out +0.808 +- 0.085   s_far +0.37 +- 0.20   out - in +0.613 (+4.5 sigma)   chi2 13.6/8
+  0.5-2.5e14, concentration x 0.7    N  1282  s_in 0.327 +- 0.079   s_out +0.627 +- 0.065   s_far +0.33 +- 0.11   out - in +0.300 (+2.5 sigma)   chi2 12.3/8
+
+7. The neighbours' amplitude held fixed instead of fitted (meV/cm3), zero level free (as frozen) or taken from random places
+   light   zero free   amplitude 0.3: s_in 0.205 +- 0.114, s_out 0.717 +- 0.113, s_far 0.88 +- 0.21, out - in +0.512 (2.6 sigma), chi2 10.0/9
+   light   zero free   amplitude 0.6: s_in 0.203 +- 0.114, s_out 0.735 +- 0.113, s_far 0.83 +- 0.21, out - in +0.531 (2.7 sigma), chi2 8.5/9
+   light   zero free   amplitude 1.0: s_in 0.202 +- 0.114, s_out 0.758 +- 0.113, s_far 0.77 +- 0.21, out - in +0.557 (2.8 sigma), chi2 7.0/9
+   light   zero free   amplitude 1.5: s_in 0.200 +- 0.114, s_out 0.788 +- 0.113, s_far 0.70 +- 0.21, out - in +0.588 (2.9 sigma), chi2 6.0/9
+   light   zero random amplitude 0.3: s_in 0.384 +- 0.113, s_out 0.689 +- 0.114, s_far 0.86 +- 0.21, out - in +0.305 (1.5 sigma), chi2 22.5/10
+   light   zero random amplitude 0.6: s_in 0.384 +- 0.113, s_out 0.703 +- 0.114, s_far 0.78 +- 0.21, out - in +0.319 (1.6 sigma), chi2 12.1/10
+   light   zero random amplitude 1.0: s_in 0.384 +- 0.113, s_out 0.721 +- 0.114, s_far 0.68 +- 0.21, out - in +0.337 (1.7 sigma), chi2 8.6/10
+   light   zero random amplitude 1.5: s_in 0.383 +- 0.113, s_out 0.743 +- 0.114, s_far 0.54 +- 0.21, out - in +0.360 (1.8 sigma), chi2 20.7/10
+   middle  zero free   amplitude 0.3: s_in 0.360 +- 0.083, s_out 0.740 +- 0.088, s_far 0.54 +- 0.19, out - in +0.381 (2.7 sigma), chi2 10.8/9
+   middle  zero free   amplitude 0.6: s_in 0.359 +- 0.083, s_out 0.756 +- 0.088, s_far 0.52 +- 0.19, out - in +0.397 (2.8 sigma), chi2 10.0/9
+   middle  zero free   amplitude 1.0: s_in 0.358 +- 0.083, s_out 0.777 +- 0.088, s_far 0.51 +- 0.19, out - in +0.418 (3.0 sigma), chi2 9.5/9
+   middle  zero free   amplitude 1.5: s_in 0.358 +- 0.083, s_out 0.803 +- 0.088, s_far 0.49 +- 0.19, out - in +0.445 (3.2 sigma), chi2 9.7/9
+   middle  zero random amplitude 0.3: s_in 0.454 +- 0.082, s_out 0.687 +- 0.088, s_far 0.57 +- 0.19, out - in +0.233 (1.7 sigma), chi2 28.7/10
+   middle  zero random amplitude 0.6: s_in 0.458 +- 0.082, s_out 0.707 +- 0.088, s_far 0.53 +- 0.19, out - in +0.249 (1.8 sigma), chi2 24.4/10
+   middle  zero random amplitude 1.0: s_in 0.463 +- 0.082, s_out 0.734 +- 0.088, s_far 0.48 +- 0.19, out - in +0.271 (1.9 sigma), chi2 24.1/10
+   middle  zero random amplitude 1.5: s_in 0.469 +- 0.082, s_out 0.768 +- 0.088, s_far 0.42 +- 0.19, out - in +0.299 (2.1 sigma), chi2 32.5/10
+
+8. Outer share against the X-ray gas inside R500 (as in 1), with the zero level from random places
+   light   X-ray inside 0.361, outer 0.723: difference +0.362 +- 0.115 (3.1 sigma)
+   middle  X-ray inside 0.431, outer 0.741: difference +0.310 +- 0.087 (3.6 sigma)
+   heavy   X-ray inside 0.577, outer 0.592: difference +0.015 +- 0.042 (0.4 sigma)
+
+9. The same choice for part 2 (Q: 1 = X-ray gas right, 1.38 = 0.14 dex too low in light clusters) and for light and middle bins together
+   zero free (as frozen)    weighed over X-ray gas: light 0.58 +- 0.31, middle 0.83 +- 0.19, heavy 0.93 +- 0.05; Q 0.62 +- 0.36: 2.1 sigma below 1.38, -1.1 from 1
+   zero from random places  weighed over X-ray gas: light 1.03 +- 0.31, middle 1.06 +- 0.19, heavy 0.94 +- 0.05; Q 1.10 +- 0.40: 0.7 sigma below 1.38, +0.3 from 1
+  0.5-2.5e14, zero from random places N  1282  s_in 0.439 +- 0.067   s_out +0.728 +- 0.074   s_far +0.53 +- 0.16   out - in +0.289 (+2.5 sigma)   chi2 24.2/8
+   0.5-2.5e14 against its X-ray gas inside: zero free +0.359 +- 0.078 (4.6 sigma), zero from random places +0.315 +- 0.073 (4.3 sigma)
+
+10. Budget of a light cluster, by hand (X-ray gas inside, the record's stars, weighed gas outside)
+   full share of M500 1.19e+14: 1.85e+13 M_sun; X-ray gas 0.36, stars 0.21; missing inside 0.43 of the full share = 8.0e+12 M_sun
+   if all of it sat between 1 and 2 R500, that shell would hold 1.50 of a full share in gas (stars outside 0.08)
+   if all of it sat between 1 and 4 R500, that shell would hold 1.18 of a full share in gas (stars outside 0.08)
+   if all of it sat between 1 and 8 R500, that shell would hold 1.08 of a full share in gas (stars outside 0.08)
