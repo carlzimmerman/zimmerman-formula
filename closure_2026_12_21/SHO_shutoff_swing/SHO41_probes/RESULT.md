@@ -70,7 +70,8 @@ A likely reason was looked at after the run, so it decides nothing: the fits gav
 
 ## 6. Limits
 - Everything hangs on the stars' mass profile at the level of a few per cent. The first fit pulls the colour slope to 1.41 (expected 1.0 +- 0.25) and the gradient to -0.056 dex per length (expected 0 +- 0.03): signs that the star model is strained.
-- Discs tilted by up to 57 degrees ask for half the a0 of the steeper ones (0.44 against 0.83e-10 m/s^2). Tilts that are several degrees too large there would do it. Not explained.
+- In the frozen fit with A left free, discs tilted by up to 57 degrees ask for half the a0 of the steeper ones (0.44 against 0.83e-10 m/s^2; under the round relation two thirds). With freer stars (section 8) the gap in a0 is as large as before but no longer significant (1.7 errors), and giving the two groups
+  their own numbers gains 12.5 in place of 42.7. The stars may be the cause; that is not shown.
 - a0 itself is not measured here: within one fit the distance scale alone moves it from 0.71 to 0.99 or from 0.91 to 1.20e-10, and it trades against the star scale.
 - Gas is measured in 270 of 616 galaxies and estimated in the others. The second fit did not check dust, tilts or gas masses. It used the first fit's solved fields, after repeating three of them on a finer grid and the star pulls of twenty galaxies with its own method (within about 4 per cent beyond one length, worse inside half a length).
 - Both fits were written by agents of the same model.
@@ -79,6 +80,24 @@ A likely reason was looked at after the run, so it decides nothing: the fits gav
 Discs whose mass is mostly gas, mapped by radio telescopes: there the laws differ most and the stars matter least. SPARC's are used up, and BIG-SPARC (https://arxiv.org/abs/2411.13329) was not public when last checked.
 SHO39's SPARC numbers use a fixed star gradient of 0.03 dex per length and ignore colours. In the galaxies tested here that rule gives A = -1.67, lower than the colours do, so it is not an obvious cause of SPARC's +0.88. Not tried on SPARC itself.
 
-Checked against the outputs by another agent before publication (`REVIEW.md`, about the version before this one; its points are worked in).
+## 8. Added later the same day: what changes when the star weight is set free
+Looked at after the run, decides nothing, moves no word (`s41_colour.py`, `s41_colour.out`). The rules held the light-to-mass scale of all stars at 0.50. Set free by 0.1 dex (a0 in 1e-10 m/s^2; "against round" is the change in -2 ln L when the law is taken at full strength, plus = worse than the round relation):
 
-Files: `p41_*.py` (sample, curves, fields, laws, fit, simulations, run, words), `SAMPLE.tsv`, `FETCH_LOG.md`, `parts/`, `s41_locked.out`, `s41_words.out`; after the run: `s41_after.py`, `s41_choices.py` and their outputs; `I1_independent/`; `DEPARTURES.md`. Not in git, rebuilt by the scripts: `raw/`, `cache/`, `I1_independent/i1_data.pkl`.
+| star weight | first fit: A; B | a0, scale | A / B against round | second fit: A; B | a0, scale (A run / B run) | A / B against round |
+|---|---|---|---|---|---|---|
+| held at 0.50 | -1.00 +- 0.34; -0.73 +- 0.55 | 0.81 +- 0.03, 0.50 | +35.5 / +11.0 | -0.37 +- 0.22; +0.28 +- 0.31 | 1.15 / 1.23, 0.50 | +40.0 / +4.9 |
+| free by 0.1 dex | -0.00 +- 0.26; +0.48 +- 0.36 | 1.55 +- 0.19, 0.33 | +21.5 / +0.9 | -0.19 +- 0.24; +0.53 +- 0.27 | 1.34, 0.46 / 1.62, 0.42 | +31.1 / -0.4 |
+| the same, and following colour | -0.66 +- 0.24; +0.35 +- 0.31 | 2.51 +- 0.33, 0.21 | +48.8 / +3.7 | not run | | |
+
+A fourth model, weight following star light as well, adds nothing (0.7 better; A -0.66, B +0.36).
+
+- **The action's own field at full strength loses every time,** by 21 to 49, in both fits. This is the firmest line of this section.
+- **With a free star weight the sizes A and B of the two fits agree,** so much of their disagreement in section 1 came from holding it. The stars agree less well (0.33 against 0.46 and 0.42), and 0.33 lies almost twice as far from 0.50 as the freedom allowed: the data push against that limit.
+- **The round relation is good enough in both fits in the middle row. That is not settled:** when the star weight may follow colour the first fit improves by another 89, and there the round relation is again 2.8 errors away (A = -0.66 +- 0.24). The settling rule is as good as the round relation in the middle row and 3.7 worse with colour.
+- **The stars are still not right.** With colour a0 comes out 2.7 times canonical (2.2 times alt) and the stars too light to believe. No a0 should be quoted from this sample.
+- **The tilt puzzle.** Speed over the round relation rises by 3.7 +- 0.6 per cent for every 10 degrees of tilt, by 3.2 with colour beside it, 3.0 with star light and disc length, and only with all three by 0.7 +- 0.6. The steeper discs here are redder, and dust in steep discs would redden them too;
+  these fits do not tell the two apart. The release's own tilts are 0.6 to 3.0 degrees below mine: 1.1 to 1.9 per cent in speed at every tilt, so no trend.
+
+Checked against the outputs by another agent before publication (`REVIEW.md`; section 8 and the tilt line in section 6 by another in `REVIEW_SECTION8.md`; the points of both are worked in).
+
+Files: `p41_*.py` (sample, curves, fields, laws, fit, simulations, run, words), `SAMPLE.tsv`, `FETCH_LOG.md`, `parts/`, `s41_locked.out`, `s41_words.out`; after the run: `s41_after.py`, `s41_choices.py`, `s41_colour.py` and their outputs; `I1_independent/`; `DEPARTURES.md`. Not in git, rebuilt by the scripts: `raw/`, `cache/`, `I1_independent/i1_data.pkl`.
