@@ -19,3 +19,11 @@ A disc is "held" by SYN14's rule (its pull less than half of the largest holding
 **Control.** keep = 1 must return SYN14's -0.008 +- 0.035 / -0.013 +- 0.036, and keep = 0.1 with its scaled shape its printed values. MUTATE: SYN14's planted full signal must change the word.
 
 **Hand estimate.** To have few cold pulls inside 10 kpc the kick must empty the centre to a few per cent. NWT33's quick look says discs want about none anyway. I give DISCS ALLOW or CANNOT TELL 60 per cent, if a kick survives at all.
+
+## Amendment 1, 2026-12-22, before NWT34 has a result (from a warning by SYN14's author)
+
+- The kept halo's own enclosed mass and density go into the bend program, not a rescaled halo of the paper's shape.
+- The live route divides by the slope of the potential and uses the slope of the density. Where the density rises outward (a hollow centre) its response can blow up or change sign. So a disc counts only if the printed ratio "pull of the lagging halo over what balance asks" is within 5 per cent of 1 (1.003 for the paper's halo). The share of discs lost this way is printed.
+- If more than a quarter of the held discs are lost, the live halo gives no word. The rigid halo alone then gives at most DISCS STRAIN, never DISCS REJECT, because it is the harsher case.
+- Which discs are held is judged anew with each kept halo, and so is every pull that a neighbour's cold lump makes, if one enters.
+- The word is this addendum's, not SYN14's.
