@@ -1,0 +1,319 @@
+MBF13 (a): G12 scorer re-run with form B's stellar curve scaled. Information only; kappa = 1/2, 5.41, L* FITTED; footings never pooled.  [MUTATE]
+  scorer copy sha256 53f43eb2c353085f = MGR1's; mgr1_core from MGR1 (read-only); lists L1 = ['Monari, one radius', 'Monari, curve', 'Dillamore', 'Khoperskov']; L2 = L1 + ['Brooks, cut 1', 'Brooks, cut 2', 'Brooks, cut 3']
+  PASS  K0 the bands' at_s run in MWB1's VAR order (P2_Vc_R0, P2_V20, P5_V50 and the 15-22 slope bands equal each s-curve's own sealed value)
+  PASS  K2 [B = 1 (control)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [B = 1 (control)] halos and fitted NFW untouched
+  FAIL  K2 [B_min literal: B = gamma_v, k = B^-1/2] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [B_min literal: B = gamma_v, k = B^-1/2] halos and fitted NFW untouched
+  FAIL  K2 [B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v] halos and fitted NFW untouched
+  FAIL  K2 [1 + Q_EFE/M_b, graded field at the Sun (carried to every radius)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [1 + Q_EFE/M_b, graded field at the Sun (carried to every radius)] halos and fitted NFW untouched
+  FAIL  K2 [1 + Q_EFE/M_b, measured field at the Sun (carried to every radius)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [1 + Q_EFE/M_b, measured field at the Sun (carried to every radius)] halos and fitted NFW untouched
+  FAIL  K2 [1/mu_e per radius (the sealed curve's own field)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [1/mu_e per radius (the sealed curve's own field)] halos and fitted NFW untouched
+  FAIL  K2 [1/mu_e, graded field at the Sun (constant)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [1/mu_e, graded field at the Sun (constant)] halos and fitted NFW untouched
+  FAIL  K2 [1/mu_e, measured field at the Sun (constant)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)
+  PASS  K3 [1/mu_e, measured field at the Sun (constant)] halos and fitted NFW untouched
+
+== control: B = 1 reproduces the record
+  PASS  K1 [canonical] L1 votes equal g12_rule.json, word NOT DECIDED = NOT DECIDED
+  PASS  K1 [canonical] L2 votes equal swp1_g12_rule.json (cut 1) and swp1.json T2 (cuts 1-3); word NOT DECIDED
+  PASS  K1 [alt] L1 votes equal g12_rule.json, word NOT DECIDED = NOT DECIDED
+  PASS  K1 [alt] L2 votes equal swp1_g12_rule.json (cut 1) and swp1.json T2 (cuts 1-3); word FAILS
+
+== B = 1 (control)
+  [canonical] B 1.0000; word L2 **NOT DECIDED** (L1 NOT DECIDED); rows against (L2): none
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 0.00..0.00; 15 kpc 0.00..0.00; 20 kpc 0.00..0.00; 22 kpc 0.00..0.00; 27.5 kpc 0.00..0.00; 30 kpc 0.00..0.00; 40 kpc 0.00..0.00; 50 kpc 0.00..0.00; 60 kpc 0.00..0.00
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    not against  NOT DIAGNOSTIC | LEVEL
+      P5_V50             Brooks, cut 2    not against  NOT DIAGNOSTIC | LEVEL
+      P5_V50             Brooks, cut 3    not against  NOT DIAGNOSTIC | LEVEL
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [217.6, 234.7] 0.00 inside; Monari, one radius P2_V20 217.9+-2.8 vs [193.9, 204.8] 4.67 above band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [217.6, 234.7] 0.00 inside; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [193.9, 204.8] 3.19 above band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [217.6, 234.7] 0.00 inside; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [193.9, 204.8] 3.24 above band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [217.6, 234.7] 0.00 inside; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [193.9, 204.8] 3.22 above band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [217.6, 234.7] 0.00 inside; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [193.9, 204.8] 3.20 above band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [217.6, 234.7] 0.00 inside; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [193.9, 204.8] 3.18 above band; Dillamore P2_V20 214.9+-3.5 vs [193.9, 204.8] 2.88 above band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [217.6, 234.7] 0.99 above band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [176.1, 184.5] 2.18 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [176.1, 184.5] 2.86 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [176.1, 184.5] 2.45 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -10.1 PREDICTED HALO PREFERRED; R0 8.122 gap -9.9 PREDICTED HALO PREFERRED; R0 8.178 gap -9.7 PREDICTED HALO PREFERRED; R0 8.275 gap -9.3 PREDICTED HALO PREFERRED; R0 8.34 gap -9.1 PREDICTED HALO PREFERRED
+  [alt] B 1.0000; word L2 **FAILS** (L1 NOT DECIDED); rows against (L2): ['P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 0.00..0.00; 15 kpc 0.00..0.00; 20 kpc 0.00..0.00; 22 kpc 0.00..0.00; 27.5 kpc 0.00..0.00; 30 kpc 0.00..0.00; 40 kpc 0.00..0.00; 50 kpc 0.00..0.00; 60 kpc 0.00..0.00
+      P2_V20             Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [222.9, 240.0] 0.00 inside; Monari, one radius P2_V20 217.9+-2.8 vs [200.9, 212.0] 2.10 above band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [222.9, 240.0] 0.00 inside; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [200.9, 212.0] 1.42 above band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [222.9, 240.0] 0.00 inside; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [200.9, 212.0] 1.46 above band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [222.9, 240.0] 0.00 inside; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [200.9, 212.0] 1.49 above band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [222.9, 240.0] 0.00 inside; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [200.9, 212.0] 1.55 above band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [222.9, 240.0] 0.00 inside; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [200.9, 212.0] 1.58 above band; Dillamore P2_V20 214.9+-3.5 vs [200.9, 212.0] 0.83 above band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [222.9, 240.0] 0.00 inside; Brooks, cut 1 P5_V50 169.5+-3.0 vs [183.8, 192.4] 4.70 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [183.8, 192.4] 5.46 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [183.8, 192.4] 4.76 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -1.8 LEVEL; R0 8.122 gap -1.8 LEVEL; R0 8.178 gap -1.8 LEVEL; R0 8.275 gap -1.7 LEVEL; R0 8.34 gap -1.7 LEVEL
+
+== B_min literal: B = gamma_v, k = B^-1/2
+  [canonical] B 1.0425; word L2 **FAILS** (L1 NOT DECIDED); rows against (L2): ['P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 4.48..4.83; 15 kpc 4.17..4.44; 20 kpc 3.99..4.22; 22 kpc 3.94..4.16; 27.5 kpc 3.84..4.03; 30 kpc 3.80..3.99; 40 kpc 3.70..3.87; 50 kpc 3.63..3.80; 60 kpc 3.58..3.75
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [222.2, 239.7] 0.00 inside; Monari, one radius P2_V20 217.9+-2.8 vs [198.0, 209.1] 3.13 above band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [222.2, 239.7] 0.00 inside; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [198.0, 209.1] 2.13 above band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [222.2, 239.7] 0.00 inside; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [198.0, 209.1] 2.17 above band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [222.2, 239.7] 0.00 inside; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [198.0, 209.1] 2.19 above band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [222.2, 239.7] 0.00 inside; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [198.0, 209.1] 2.21 above band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [222.2, 239.7] 0.00 inside; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [198.0, 209.1] 2.22 above band; Dillamore P2_V20 214.9+-3.5 vs [198.0, 209.1] 1.65 above band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [222.2, 239.7] 0.00 inside; Brooks, cut 1 P5_V50 169.5+-3.0 vs [179.8, 188.3] 3.40 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [179.8, 188.3] 4.12 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [179.8, 188.3] 3.57 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -6.8 LEVEL; R0 8.122 gap -6.7 LEVEL; R0 8.178 gap -6.6 LEVEL; R0 8.275 gap -6.4 LEVEL; R0 8.34 gap -6.3 LEVEL
+  [alt] B 1.0601; word L2 **FAILS** (L1 NOT DECIDED); rows against (L2): ['P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 6.41..6.90; 15 kpc 6.02..6.39; 20 kpc 5.78..6.10; 22 kpc 5.71..6.01; 27.5 kpc 5.57..5.85; 30 kpc 5.52..5.79; 40 kpc 5.38..5.63; 50 kpc 5.29..5.53; 60 kpc 5.22..5.47
+      P2_V20             Monari, one radius not against  FRAMEWORK-SUPPORTED | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [229.5, 247.1] 0.00 inside; Monari, one radius P2_V20 217.9+-2.8 vs [206.9, 218.3] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [229.5, 247.1] 0.00 inside; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [206.9, 218.3] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [229.5, 247.1] 0.00 inside; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [206.9, 218.3] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [229.5, 247.1] 0.00 inside; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [206.9, 218.3] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [229.5, 247.1] 0.00 inside; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [206.9, 218.3] 0.11 above band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [229.5, 247.1] 0.00 inside; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [206.9, 218.3] 0.19 above band; Dillamore P2_V20 214.9+-3.5 vs [206.9, 218.3] 0.00 inside; Khoperskov P2_Vc_R0 236.8+-2.1 vs [229.5, 247.1] 0.00 inside; Brooks, cut 1 P5_V50 169.5+-3.0 vs [189.2, 198.1] 6.49 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [189.2, 198.1] 7.31 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [189.2, 198.1] 6.40 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap +0.9 LEVEL; R0 8.122 gap +0.8 LEVEL; R0 8.178 gap +0.8 LEVEL; R0 8.275 gap +0.8 LEVEL; R0 8.34 gap +0.8 LEVEL
+
+== B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v
+  [canonical] B 1.0868; word L2 **FAILS** (L1 NOT DECIDED); rows against (L2): ['P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 8.87..9.57; 15 kpc 8.26..8.78; 20 kpc 7.91..8.35; 22 kpc 7.80..8.23; 27.5 kpc 7.60..7.99; 30 kpc 7.53..7.90; 40 kpc 7.31..7.66; 50 kpc 7.18..7.52; 60 kpc 7.09..7.42
+      P2_V20             Monari, one radius not against  FRAMEWORK-SUPPORTED | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [226.8, 244.7] 0.00 inside; Monari, one radius P2_V20 217.9+-2.8 vs [202.2, 213.5] 1.56 above band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [226.8, 244.7] 0.00 inside; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [202.2, 213.5] 1.04 above band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [226.8, 244.7] 0.00 inside; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [202.2, 213.5] 1.08 above band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [226.8, 244.7] 0.00 inside; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [202.2, 213.5] 1.13 above band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [226.8, 244.7] 0.00 inside; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [202.2, 213.5] 1.20 above band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [226.8, 244.7] 0.00 inside; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [202.2, 213.5] 1.25 above band; Dillamore P2_V20 214.9+-3.5 vs [202.2, 213.5] 0.39 above band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [226.8, 244.7] 0.00 inside; Brooks, cut 1 P5_V50 169.5+-3.0 vs [183.6, 192.3] 4.64 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [183.6, 192.3] 5.40 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [183.6, 192.3] 4.71 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -4.4 LEVEL; R0 8.122 gap -4.4 LEVEL; R0 8.178 gap -4.3 LEVEL; R0 8.275 gap -4.2 LEVEL; R0 8.34 gap -4.1 LEVEL
+  [alt] B 1.1238; word L2 **FAILS** (L1 NOT DECIDED); rows against (L2): ['P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 12.63..13.60; 15 kpc 11.86..12.60; 20 kpc 11.39..12.02; 22 kpc 11.25..11.85; 27.5 kpc 10.98..11.53; 30 kpc 10.89..11.42; 40 kpc 10.60..11.10; 50 kpc 10.42..10.91; 60 kpc 10.30..10.78
+      P2_V20             Monari, one radius not against  FRAMEWORK-SUPPORTED | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [236.3, 254.5] 4.96 below band; Monari, one radius P2_V20 217.9+-2.8 vs [213.0, 224.8] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [236.3, 254.5] 1.71 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [213.0, 224.8] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [236.3, 254.5] 1.76 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [213.0, 224.8] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [236.3, 254.5] 1.81 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [213.0, 224.8] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [236.3, 254.5] 1.91 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [213.0, 224.8] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [236.3, 254.5] 1.97 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [213.0, 224.8] 0.00 inside; Dillamore P2_V20 214.9+-3.5 vs [213.0, 224.8] 0.00 inside; Khoperskov P2_Vc_R0 236.8+-2.1 vs [236.3, 254.5] 0.00 inside; Brooks, cut 1 P5_V50 169.5+-3.0 vs [194.8, 204.0] 8.33 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [194.8, 204.0] 9.22 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [194.8, 204.0] 8.08 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap +3.2 LEVEL; R0 8.122 gap +3.1 LEVEL; R0 8.178 gap +3.0 LEVEL; R0 8.275 gap +2.9 LEVEL; R0 8.34 gap +2.8 LEVEL
+
+== 1 + Q_EFE/M_b, graded field at the Sun (carried to every radius)
+  [canonical] B 1.2700; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 24.50..26.43; 15 kpc 22.83..24.27; 20 kpc 21.85..23.07; 22 kpc 21.56..22.73; 27.5 kpc 21.00..22.06; 30 kpc 20.80..21.83; 40 kpc 20.21..21.18; 50 kpc 19.84..20.78; 60 kpc 19.59..20.51
+      P2_V20             Monari, one radius not against  FRAMEWORK-SUPPORTED | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [245.2, 264.5] 13.09 below band; Monari, one radius P2_V20 217.9+-2.8 vs [218.6, 230.8] 0.24 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [245.2, 264.5] 4.45 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [218.6, 230.8] 0.20 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [245.2, 264.5] 4.49 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [218.6, 230.8] 0.16 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [245.2, 264.5] 4.55 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [218.6, 230.8] 0.08 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [245.2, 264.5] 4.65 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [218.6, 230.8] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [245.2, 264.5] 4.71 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [218.6, 230.8] 0.00 inside; Dillamore P2_V20 214.9+-3.5 vs [218.6, 230.8] 1.05 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [245.2, 264.5] 4.00 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [198.5, 207.9] 9.53 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [198.5, 207.9] 10.46 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [198.5, 207.9] 9.18 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -2.3 LEVEL; R0 8.122 gap -2.5 LEVEL; R0 8.178 gap -2.8 LEVEL; R0 8.275 gap -3.2 LEVEL; R0 8.34 gap -3.5 LEVEL
+  [alt] B 1.3200; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 28.87..31.10; 15 kpc 27.12..28.80; 20 kpc 26.04..27.48; 22 kpc 25.73..27.10; 27.5 kpc 25.11..26.37; 30 kpc 24.89..26.11; 40 kpc 24.24..25.39; 50 kpc 23.82..24.94; 60 kpc 23.54..24.64
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL (R0 dependent)
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [256.0, 275.8] 22.95 below band; Monari, one radius P2_V20 217.9+-2.8 vs [230.8, 243.6] 4.62 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [256.0, 275.8] 7.77 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [230.8, 243.6] 3.24 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [256.0, 275.8] 7.81 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [230.8, 243.6] 3.21 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [256.0, 275.8] 7.87 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [230.8, 243.6] 3.04 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [256.0, 275.8] 7.97 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [230.8, 243.6] 2.77 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [256.0, 275.8] 8.03 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [230.8, 243.6] 2.60 below band; Dillamore P2_V20 214.9+-3.5 vs [230.8, 243.6] 4.55 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [256.0, 275.8] 9.16 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [211.2, 221.1] 13.70 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [211.2, 221.1] 14.76 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [211.2, 221.1] 12.99 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -20.3 PREDICTED HALO PREFERRED; R0 8.122 gap -20.8 PREDICTED HALO PREFERRED; R0 8.178 gap -21.3 PREDICTED HALO PREFERRED; R0 8.275 gap -22.3 PREDICTED HALO PREFERRED; R0 8.34 gap -23.0 PREDICTED HALO PREFERRED
+
+== 1 + Q_EFE/M_b, measured field at the Sun (carried to every radius)
+  [canonical] B 1.2200; word L2 **FAILS** (L1 NOT DECIDED); rows against (L2): ['P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 20.58..22.21; 15 kpc 19.18..20.39; 20 kpc 18.36..19.38; 22 kpc 18.12..19.10; 27.5 kpc 17.65..18.54; 30 kpc 17.48..18.35; 40 kpc 16.98..17.79; 50 kpc 16.67..17.46; 60 kpc 16.46..17.23
+      P2_V20             Monari, one radius not against  FRAMEWORK-SUPPORTED | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        not against  NOT DIAGNOSTIC | LEVEL
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    not against  NOT DIAGNOSTIC (R0 dependent) | LEVEL (R0 dependent)
+      P2_Vc_R0           Khoperskov       not against  NOT DIAGNOSTIC | LEVEL
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [240.3, 259.3] 8.66 below band; Monari, one radius P2_V20 217.9+-2.8 vs [214.2, 226.2] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [240.3, 259.3] 2.96 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [214.2, 226.2] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [240.3, 259.3] 3.00 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [214.2, 226.2] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [240.3, 259.3] 3.06 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [214.2, 226.2] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [240.3, 259.3] 3.15 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [214.2, 226.2] 0.00 inside; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [240.3, 259.3] 3.22 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [214.2, 226.2] 0.00 inside; Dillamore P2_V20 214.9+-3.5 vs [214.2, 226.2] 0.00 inside; Khoperskov P2_Vc_R0 236.8+-2.1 vs [240.3, 259.3] 1.68 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [194.5, 203.7] 8.24 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [194.5, 203.7] 9.12 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [194.5, 203.7] 7.99 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap +0.2 LEVEL; R0 8.122 gap +0.1 LEVEL; R0 8.178 gap -0.0 LEVEL; R0 8.275 gap -0.2 LEVEL; R0 8.34 gap -0.3 LEVEL
+  [alt] B 1.2600; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 24.31..26.19; 15 kpc 22.83..24.25; 20 kpc 21.93..23.14; 22 kpc 21.66..22.82; 27.5 kpc 21.14..22.20; 30 kpc 20.96..21.99; 40 kpc 20.41..21.37; 50 kpc 20.06..21.00; 60 kpc 19.82..20.74
+      P2_V20             Monari, one radius not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [250.2, 269.4] 17.60 below band; Monari, one radius P2_V20 217.9+-2.8 vs [225.5, 238.0] 2.73 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [250.2, 269.4] 5.97 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [225.5, 238.0] 1.93 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [250.2, 269.4] 6.01 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [225.5, 238.0] 1.89 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [250.2, 269.4] 6.07 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [225.5, 238.0] 1.76 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [250.2, 269.4] 6.17 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [225.5, 238.0] 1.55 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [250.2, 269.4] 6.23 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [225.5, 238.0] 1.42 below band; Dillamore P2_V20 214.9+-3.5 vs [225.5, 238.0] 3.04 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [250.2, 269.4] 6.36 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [206.3, 216.0] 12.10 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [206.3, 216.0] 13.11 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [206.3, 216.0] 11.53 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -7.9 LEVEL; R0 8.122 gap -8.3 LEVEL; R0 8.178 gap -8.7 LEVEL; R0 8.275 gap -9.4 PREDICTED HALO PREFERRED; R0 8.34 gap -9.9 PREDICTED HALO PREFERRED
+
+== 1/mu_e per radius (the sealed curve's own field)
+  [canonical] B per radius; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 38.15..39.67; 15 kpc 60.50..61.28; 20 kpc 71.97..72.15; 22 kpc 75.66..75.69; 27.5 kpc 83.57..84.09; 30 kpc 86.53..87.23; 40 kpc 95.67..97.01; 50 kpc 102.07..103.91; 60 kpc 106.87..109.11
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [266.1, 280.3] 32.10 below band; Monari, one radius P2_V20 217.9+-2.8 vs [308.8, 315.8] 32.48 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [266.1, 280.3] 10.85 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [308.8, 315.8] 22.52 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [266.1, 280.3] 10.90 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [308.8, 315.8] 22.54 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [266.1, 280.3] 10.95 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [308.8, 315.8] 21.81 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [266.1, 280.3] 11.05 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [308.8, 315.8] 20.65 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [266.1, 280.3] 11.12 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [308.8, 315.8] 19.93 below band; Dillamore P2_V20 214.9+-3.5 vs [308.8, 315.8] 26.84 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [266.1, 280.3] 13.96 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [418.9, 422.4] 82.00 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [418.9, 422.4] 85.33 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [418.9, 422.4] 75.48 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -362.7 PREDICTED HALO PREFERRED; R0 8.122 gap -359.8 PREDICTED HALO PREFERRED; R0 8.178 gap -356.4 PREDICTED HALO PREFERRED; R0 8.275 gap -350.7 PREDICTED HALO PREFERRED; R0 8.34 gap -347.0 PREDICTED HALO PREFERRED
+  [alt] B per radius; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 43.53..45.05; 15 kpc 67.40..68.04; 20 kpc 79.30..79.34; 22 kpc 82.91..83.15; 27.5 kpc 91.02..91.78; 30 kpc 94.03..94.99; 40 kpc 103.31..104.93; 50 kpc 109.78..111.92; 60 kpc 114.62..117.17
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [279.3, 293.2] 44.14 below band; Monari, one radius P2_V20 217.9+-2.8 vs [331.9, 338.8] 40.73 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [279.3, 293.2] 14.90 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [331.9, 338.8] 28.23 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [279.3, 293.2] 14.95 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [331.9, 338.8] 28.26 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [279.3, 293.2] 15.01 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [331.9, 338.8] 27.37 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [279.3, 293.2] 15.11 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [331.9, 338.8] 25.94 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [279.3, 293.2] 15.18 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [331.9, 338.8] 25.06 below band; Dillamore P2_V20 214.9+-3.5 vs [331.9, 338.8] 33.44 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [279.3, 293.2] 20.26 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [456.4, 459.9] 94.35 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [456.4, 459.9] 98.09 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [456.4, 459.9] 86.77 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -554.6 PREDICTED HALO PREFERRED; R0 8.122 gap -550.5 PREDICTED HALO PREFERRED; R0 8.178 gap -545.7 PREDICTED HALO PREFERRED; R0 8.275 gap -537.5 PREDICTED HALO PREFERRED; R0 8.34 gap -532.2 PREDICTED HALO PREFERRED
+
+== 1/mu_e, graded field at the Sun (constant)
+  [canonical] B 1.5265; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 41.46..44.73; 15 kpc 38.63..41.07; 20 kpc 36.97..39.04; 22 kpc 36.49..38.46; 27.5 kpc 35.54..37.34; 30 kpc 35.20..36.95; 40 kpc 34.20..35.84; 50 kpc 33.57..35.16; 60 kpc 33.15..34.70
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [268.8, 290.0] 34.56 below band; Monari, one radius P2_V20 217.9+-2.8 vs [239.6, 253.1] 7.76 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [268.8, 290.0] 11.68 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [239.6, 253.1] 5.41 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [268.8, 290.0] 11.72 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [239.6, 253.1] 5.38 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [268.8, 290.0] 11.78 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [239.6, 253.1] 5.15 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [268.8, 290.0] 11.88 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [239.6, 253.1] 4.78 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [268.8, 290.0] 11.95 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [239.6, 253.1] 4.55 below band; Dillamore P2_V20 214.9+-3.5 vs [239.6, 253.1] 7.06 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [268.8, 290.0] 15.25 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [217.6, 227.9] 15.82 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [217.6, 227.9] 16.95 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [217.6, 227.9] 14.93 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -57.4 PREDICTED HALO PREFERRED; R0 8.122 gap -58.1 PREDICTED HALO PREFERRED; R0 8.178 gap -59.1 PREDICTED HALO PREFERRED; R0 8.275 gap -60.6 PREDICTED HALO PREFERRED; R0 8.34 gap -61.6 PREDICTED HALO PREFERRED
+  [alt] B 1.6362; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 48.62..52.36; 15 kpc 45.65..48.49; 20 kpc 43.85..46.27; 22 kpc 43.32..45.63; 27.5 kpc 42.28..44.40; 30 kpc 41.91..43.97; 40 kpc 40.81..42.74; 50 kpc 40.11..41.99; 60 kpc 39.63..41.48
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [285.1, 307.0] 49.34 below band; Monari, one radius P2_V20 217.9+-2.8 vs [257.0, 271.2] 13.97 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [285.1, 307.0] 16.65 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [257.0, 271.2] 9.71 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [285.1, 307.0] 16.70 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [257.0, 271.2] 9.69 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [285.1, 307.0] 16.76 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [257.0, 271.2] 9.34 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [285.1, 307.0] 16.86 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [257.0, 271.2] 8.77 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [285.1, 307.0] 16.93 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [257.0, 271.2] 8.41 below band; Dillamore P2_V20 214.9+-3.5 vs [257.0, 271.2] 12.03 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [285.1, 307.0] 22.99 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [235.1, 246.1] 21.57 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [235.1, 246.1] 22.90 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [235.1, 246.1] 20.20 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -141.0 PREDICTED HALO PREFERRED; R0 8.122 gap -142.1 PREDICTED HALO PREFERRED; R0 8.178 gap -143.4 PREDICTED HALO PREFERRED; R0 8.275 gap -145.7 PREDICTED HALO PREFERRED; R0 8.34 gap -147.2 PREDICTED HALO PREFERRED
+
+== 1/mu_e, measured field at the Sun (constant)
+  [canonical] B 1.4035; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 33.91..36.58; 15 kpc 31.59..33.59; 20 kpc 30.23..31.93; 22 kpc 29.84..31.46; 27.5 kpc 29.06..30.54; 30 kpc 28.79..30.22; 40 kpc 27.97..29.31; 50 kpc 27.46..28.75; 60 kpc 27.11..28.38
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    not against  NOT DIAGNOSTIC | LEVEL
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [257.8, 278.1] 24.51 below band; Monari, one radius P2_V20 217.9+-2.8 vs [229.8, 242.6] 4.24 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [257.8, 278.1] 8.29 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [229.8, 242.6] 2.97 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [257.8, 278.1] 8.34 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [229.8, 242.6] 2.94 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [257.8, 278.1] 8.40 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [229.8, 242.6] 2.78 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [257.8, 278.1] 8.49 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [229.8, 242.6] 2.52 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [257.8, 278.1] 8.56 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [229.8, 242.6] 2.36 below band; Dillamore P2_V20 214.9+-3.5 vs [229.8, 242.6] 4.25 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [257.8, 278.1] 9.98 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [208.7, 218.5] 12.88 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [208.7, 218.5] 13.91 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [208.7, 218.5] 12.24 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -23.1 PREDICTED HALO PREFERRED; R0 8.122 gap -23.6 PREDICTED HALO PREFERRED; R0 8.178 gap -24.2 PREDICTED HALO PREFERRED; R0 8.275 gap -25.2 PREDICTED HALO PREFERRED; R0 8.34 gap -25.9 PREDICTED HALO PREFERRED
+  [alt] B 1.4876; word L2 **FAILS** (L1 FAILS); rows against (L2): ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+      drop V_RMv (1 - k), km/s (min..max over the five s-curves): 8.122 kpc 40.12..43.22; 15 kpc 37.68..40.02; 20 kpc 36.19..38.18; 22 kpc 35.75..37.66; 27.5 kpc 34.90..36.64; 30 kpc 34.59..36.29; 40 kpc 33.68..35.28; 50 kpc 33.10..34.65; 60 kpc 32.71..34.24
+      P2_V20             Monari, one radius against      BOTH EXCLUDED | PREDICTED HALO PREFERRED
+      P2_V20             Monari, curve    against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_V20             Dillamore        against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, one radius against      NOT DIAGNOSTIC | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Monari, curve    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_Vc_R0           Khoperskov       against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P2_slope_15_22     Monari, curve    no vote      slope of a curve whose correlations are not known
+      P2_slope_15_27.5   Monari, curve    no vote      slope of a curve whose correlations are not known
+      whole curve        Monari, curve    no vote      correlation between its points not known
+      P5_V50             Brooks, cut 1    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 2    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      P5_V50             Brooks, cut 3    against      FRAMEWORK-EXCLUDED | PREDICTED HALO PREFERRED
+      distances from the scaled form B band (sigma; line 3): Monari, one radius P2_Vc_R0 230.8+-1.1 vs [271.8, 292.8] 37.28 below band; Monari, one radius P2_V20 217.9+-2.8 vs [245.1, 258.6] 9.70 below band; Monari, curve P2_Vc_R0 R0 8.076 230.7+-3.3 vs [271.8, 292.8] 12.59 below band; Monari, curve P2_V20 R0 8.076 217.7+-4.0 vs [245.1, 258.6] 6.75 below band; Monari, curve P2_Vc_R0 R0 8.122 230.5+-3.3 vs [271.8, 292.8] 12.64 below band; Monari, curve P2_V20 R0 8.122 217.9+-4.0 vs [245.1, 258.6] 6.73 below band; Monari, curve P2_Vc_R0 R0 8.178 230.3+-3.3 vs [271.8, 292.8] 12.70 below band; Monari, curve P2_V20 R0 8.178 218.2+-4.2 vs [245.1, 258.6] 6.46 below band; Monari, curve P2_Vc_R0 R0 8.275 230.0+-3.3 vs [271.8, 292.8] 12.80 below band; Monari, curve P2_V20 R0 8.275 218.8+-4.4 vs [245.1, 258.6] 6.03 below band; Monari, curve P2_Vc_R0 R0 8.34 229.8+-3.3 vs [271.8, 292.8] 12.87 below band; Monari, curve P2_V20 R0 8.34 219.1+-4.5 vs [245.1, 258.6] 5.76 below band; Dillamore P2_V20 214.9+-3.5 vs [245.1, 258.6] 8.62 below band; Khoperskov P2_Vc_R0 236.8+-2.1 vs [271.8, 292.8] 16.67 below band; Brooks, cut 1 P5_V50 169.5+-3.0 vs [224.2, 234.7] 17.98 below band; Brooks, cut 2 P5_V50 167.7+-2.9 vs [224.2, 234.7] 19.18 below band; Brooks, cut 3 P5_V50 168.0+-3.3 vs [224.2, 234.7] 16.91 below band
+      Monari's whole curve, independent points (information line; no vote, correlations unpublished): R0 8.076 gap -74.1 PREDICTED HALO PREFERRED; R0 8.122 gap -75.0 PREDICTED HALO PREFERRED; R0 8.178 gap -76.0 PREDICTED HALO PREFERRED; R0 8.275 gap -77.6 PREDICTED HALO PREFERRED; R0 8.34 gap -78.7 PREDICTED HALO PREFERRED
+
+== door words (frozen in CANDIDATES.md): DOOR-SHUT-BY-SUM-RULE iff at B_min a row goes against form B on L2 that does not at B = 1 (or a voting whole curve at gap <= -9)
+  [canonical] B_min literal: B = gamma_v, k = B^-1/2: **NOT EVALUABLE**; rows newly against: ['P5_V50']; rows no longer against: none; new votes against: [('P5_V50', 'Brooks, cut 1'), ('P5_V50', 'Brooks, cut 2'), ('P5_V50', 'Brooks, cut 3')]; votes no longer against: [('P2_V20', 'Monari, curve')]; scorer word FAILS
+      Monari information gap by R0: 8.076 -6.8, 8.122 -6.7, 8.178 -6.6, 8.275 -6.4, 8.34 -6.3
+  [alt] B_min literal: B = gamma_v, k = B^-1/2: **NOT EVALUABLE**; rows newly against: none; rows no longer against: none; new votes against: none; votes no longer against: none; scorer word FAILS
+      Monari information gap by R0: 8.076 +0.9, 8.122 +0.8, 8.178 +0.8, 8.275 +0.8, 8.34 +0.8
+  [canonical] B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v: **NOT EVALUABLE**; rows newly against: ['P5_V50']; rows no longer against: none; new votes against: [('P5_V50', 'Brooks, cut 1'), ('P5_V50', 'Brooks, cut 2'), ('P5_V50', 'Brooks, cut 3')]; votes no longer against: [('P2_V20', 'Monari, curve'), ('P2_V20', 'Monari, one radius')]; scorer word FAILS
+      Monari information gap by R0: 8.076 -4.4, 8.122 -4.4, 8.178 -4.3, 8.275 -4.2, 8.34 -4.1
+  [alt] B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v: **NOT EVALUABLE**; rows newly against: none; rows no longer against: none; new votes against: [('P2_Vc_R0', 'Monari, one radius')]; votes no longer against: none; scorer word FAILS
+      Monari information gap by R0: 8.076 +3.2, 8.122 +3.1, 8.178 +3.0, 8.275 +2.9, 8.34 +2.8
+
+== is a larger B always worse? rows against on L2, by B
+  B = 1 (control)                                                        [canonical] NOT DECIDED: none  [alt] FAILS: ['P5_V50']
+  B_min literal: B = gamma_v, k = B^-1/2                                 [canonical] FAILS: ['P5_V50']  [alt] FAILS: ['P5_V50']
+  B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v      [canonical] FAILS: ['P5_V50']  [alt] FAILS: ['P5_V50']
+  1 + Q_EFE/M_b, graded field at the Sun (carried to every radius)       [canonical] FAILS: ['P2_Vc_R0', 'P5_V50']  [alt] FAILS: ['P2_Vc_R0', 'P5_V50']
+  1 + Q_EFE/M_b, measured field at the Sun (carried to every radius)     [canonical] FAILS: ['P5_V50']  [alt] FAILS: ['P2_Vc_R0', 'P5_V50']
+  1/mu_e per radius (the sealed curve's own field)                       [canonical] FAILS: ['P2_V20', 'P2_Vc_R0', 'P5_V50']  [alt] FAILS: ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+  1/mu_e, graded field at the Sun (constant)                             [canonical] FAILS: ['P2_V20', 'P2_Vc_R0', 'P5_V50']  [alt] FAILS: ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+  1/mu_e, measured field at the Sun (constant)                           [canonical] FAILS: ['P2_Vc_R0', 'P5_V50']  [alt] FAILS: ['P2_V20', 'P2_Vc_R0', 'P5_V50']
+
+failed checks: ['K2 [B_min literal: B = gamma_v, k = B^-1/2] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)', 'K2 [B_min corrected (erratum, POST HOC): B = gamma_v^2, k = 1/gamma_v] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)', 'K2 [1 + Q_EFE/M_b, graded field at the Sun (carried to every radius)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)', 'K2 [1 + Q_EFE/M_b, measured field at the Sun (carried to every radius)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)', "K2 [1/mu_e per radius (the sealed curve's own field)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)", 'K2 [1/mu_e, graded field at the Sun (constant)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)', 'K2 [1/mu_e, measured field at the Sun (constant)] the patched curve and bands equal the sealed ones times k (slopes shifted by dln k/dln R)']; 62 s

@@ -1,0 +1,75 @@
+MBF13 S1. Information only; mu_K = 0; kappa = 1/2, 5.41, L* FITTED; footings never pooled.
+
+== C1. Step 1, the fall rate from momentum
+  PASS  C1_fall_rate: (M_b + M_D) a = (external force on the unit) gives a = M_b*g/(M_D + M_b); the statement is g M_b/(M_b + M_D)
+
+== C2. The hold operator is a divergence of a stress tensor, for any Xi and any h(|grad Xi|^2)
+  PASS  C2_stress_identity: div(h grad Xi) d_i Xi = d_j [h d_iXi d_jXi - delta_ij H], H' = h/2: the Xi force on any region is a surface integral, with no split of a non-linear Xi into host and self parts
+
+== C3. Where the charge is held (grad Xi = grad phi), Newton's stress minus the Xi stress is the AQUAL stress
+  PASS  C3_aqual_stress: T^N - T^Xi = mu d_iphi d_jphi - delta_ij F with mu = 1 - h and F' = mu/2: the force on everything inside a surface in a held region is -(1/4 pi G) * (AQUAL stress flux), conserved through any source-free held shell
+
+== C4. The co-falling unit's AQUAL charge is M_b
+  PASS  C4_aqual_charge: at R+ (held: grad Xi = grad phi): AQUAL flux = Newton flux - (1 - mu) flux = 4 pi G (M_b + M_D) - 4 pi G M_D = 4 pi G M_b
+  PASS  C4_layer_jump: Poisson [d_r phi] = 4 pi G sigma and hold [(1 - mu) d_r Xi] = 4 pi G sigma give [mu d_r Xi] = -a cos(theta) across the layer
+  PASS  C4_layer_jump_closed: closed-surface integral of the jump -a cos(theta): 0: the AQUAL flux is the same just inside and just outside
+
+== C5. Linear stress on a far sphere: the force on the unit is (AQUAL charge) x g
+  PASS  C5_linear_stress: d/d eps of T^A_zj n_j at eps = 0 is G0 [mu_e grad dphi + mu'_e G0 d_z dphi z].n = G0 (mu-tilde grad dphi).n: its closed integral is G0 x (AQUAL flux) = G0 4 pi G q, so the force on the unit is -q G0 = q g (g = -G0); second order falls as S^-2
+  PASS  C5_force_general: force on everything inside the far sphere = M_b g + b M_tau, with b = -grad phi0 + grad Xi0 the host's push on free charge at the body: the held host (b = 0) gives M_b g for any enclosed charge
+
+== C6. Far field: dphi = -K / sqrt(x^2 + y^2 + z^2/(1 + L)) solves mu_e [lap + L d_z^2] dphi = 0 off the origin
+  PASS  C6_solves: the stretched potential is source-free off the origin
+    L 0.1000: Newton flux / 4 pi K = 1.015807 (asin(k)/k = 1.015807); AQUAL flux / (4 pi K mu_e) = 1.048809 (sqrt(1 + L) = 1.048809)
+    L 0.2000: Newton flux / 4 pi K = 1.030095 (asin(k)/k = 1.030095); AQUAL flux / (4 pi K mu_e) = 1.095445 (sqrt(1 + L) = 1.095445)
+    L 0.3449: Newton flux / 4 pi K = 1.048590 (asin(k)/k = 1.048590); AQUAL flux / (4 pi K mu_e) = 1.159698 (sqrt(1 + L) = 1.159698)
+    L 0.5000: Newton flux / 4 pi K = 1.066042 (asin(k)/k = 1.066042); AQUAL flux / (4 pi K mu_e) = 1.224745 (sqrt(1 + L) = 1.224745)
+    L 1.0000: Newton flux / 4 pi K = 1.110721 (asin(k)/k = 1.110721); AQUAL flux / (4 pi K mu_e) = 1.414214 (sqrt(1 + L) = 1.414214)
+  PASS  C6_aqual_flux: AQUAL flux through a sphere = 4 pi K mu_e sqrt(1 + L) (conserved), so K = G q/(mu_e sqrt(1 + L)) with q = M_b
+  PASS  C6_newton_flux: Newton flux through a sphere = 4 pi K asin(k)/k, k = sqrt(L/(1 + L)) (the same at every radius: degree -1)
+
+== C7. Step 2 just outside R: Gauss, the layer's mass and its dipole
+  PASS  C7_layer_mass: the CF5 layer sigma_1 cos(theta) has net mass 0, so Gauss gives the monopole G (M_b + M_D)/r^2 just outside R
+  PASS  C7_dipole_ratio: on the axis the layer's dipole pull over the monopole is 2*R*(1 - mu_e)/r at r_t,law: the near-zone pull is anisotropic at R
+
+== C8. The far zone (r >> R): pulls along and across the host field, and the left-behind charge
+  PASS  C8_along: G_eff/G along the field = 1/mu_e for ANY carried share (it depends on q = M_b only)
+  PASS  C8_across: G_eff/G across the field = 1/(mu_e*sqrt(L + 1))
+    sphere-averaged Newtonian apparent mass / M_b = asin(k)/(k mu_e sqrt(1 + L)); left-behind monopole = M_b [asin(k)/(k mu_e sqrt(1 + L)) - B]
+    so the far-zone product (G_eff/G)(A/g) is 1/(mu_e B) along the field and 1/(mu_e B sqrt(1 + L)) across it: 1 along it iff B = 1/mu_e
+
+== C9. Step 3, the product
+  PASS  C9_product: near-zone monopole: (G_eff/G)(A/g) = 1 for any carried M_D (rigid, steady)
+  PASS  C9_inside: inside the carried sphere at separation s: (G_eff(s)/G)(A/g) = (M_b + M_D(<s))/(M_b + M_D) <= 1, rising to 1 at s = R
+
+== C10. Step 4 at R = r_t,law with the isolated charge
+  PASS  C10_edge: (M_b + M_D)/M_b = (x_e + 1)/x_e = 1/mu(x_e), so A = mu_e g
+  PASS  C10_newtonian: mu(g/a0) g = g^2/(a0 + g) = g_N for a host obeying law S at the body's place: A = the host's Newtonian, baryons-only field
+
+== C11. Any R, or only r_t,law?
+  PASS  C11_monotone: x_iso rises with y = G M_b/(R^2 a0), so B(R) = 1/mu(x_iso(R)) rises with R: B(R) = 1/mu_e at one R only, r_t,law
+  PASS  C11_consistency: the CF5 layer pulls the baryons at mu_e g for any R; momentum asks g/B(R); they agree iff B(R) = 1/mu_e, i.e. R = r_t,law
+
+== C12. Rigid co-motion
+  PASS  C12_rigid: with baryons and interior charge at mu_e g, the layer's dipole must obey d^2p/dt^2 = g*(-M_D*mu_e - M_b*mu_e + M_b): zero (steady) only at M_D = M_b (1/mu_e - 1)
+
+== C13. Does the cancellation need a held host?
+  PASS  C13_held: a = (M_b g + b M_D)/(M_b + M_D): held host (b = 0) g M_b/(M_b + M_D); a host whose clock has no gradient at the body (b = g) gives a = g, and the product is B, not 1
+
+== (b) Two co-falling bodies at separation d (each in the other's held region, d beyond both carried spheres, no tides)
+  PASS  B_equal: equal B: relative acceleration G*(M_1 + M_2)/d**2: Newton with the baryons only
+  PASS  B_small_near_large: small near large: A = (G M_L/d^2) B_L/B_s, below Newton's baryons-only pull when B_s > B_L; a small body at its own r_t,law inside the large one's isolated region has B_s = 1/mu(x_L(d)) = B_L(d), so A = G M_L/d^2
+    far zone (d >> R): relative acceleration G (M_1 + M_2)/(d^2 mu_e B) along the field, / sqrt(1 + L) across it (equal B)
+
+== (c) A progenitor and the stars it sheds
+    differential acceleration of shed stars relative to the progenitor: g*(1/B_star - 1/B_prog) (toward the host's centre when B_star < B_prog)
+  PASS  C_drift: circular orbit at fixed R: angular drift Omega (B_star^-1/2 - B_prog^-1/2) = Omega/sqrt(B_star) - Omega/sqrt(B_prog); zero iff B_star = B_prog (both at their own r_t,law in the same field: 1/mu_e for both, mass-independent)
+
+== Numbers at the Sun's place (information; field 1.778e-10 graded, 2.32e-10 measured)
+  [canonical] graded 1.778e-10: x_e 1.8995, mu_e 0.6551, L 0.3449; B = 1/mu_e 1.5265, A/g 0.6551; far zone G_eff/G along 1.5265, across 1.3163, sphere average 1.3802; left-behind monopole -0.1462 M_b; far product across 0.8623; layer dipole / monopole on the axis at R 0.690
+  [canonical] measured 2.32e-10: x_e 2.4786, mu_e 0.7125, L 0.2875; B = 1/mu_e 1.4035, A/g 0.7125; far zone G_eff/G along 1.4035, across 1.2369, sphere average 1.2883; left-behind monopole -0.1152 M_b; far product across 0.8813; layer dipole / monopole on the axis at R 0.575
+  [alt] graded 1.778e-10: x_e 1.5718, mu_e 0.6112, L 0.3888; B = 1/mu_e 1.6362, A/g 0.6112; far zone G_eff/G along 1.6362, across 1.3884, sphere average 1.4630; left-behind monopole -0.1732 M_b; far product across 0.8485; layer dipole / monopole on the axis at R 0.778
+  [alt] measured 2.32e-10: x_e 2.0509, mu_e 0.6722, L 0.3278; B = 1/mu_e 1.4876, A/g 0.6722; far zone G_eff/G along 1.4876, across 1.2910, sphere average 1.3510; left-behind monopole -0.1365 M_b; far product across 0.8678; layer dipole / monopole on the axis at R 0.656
+
+failed checks: none
+word by the frozen rule (C1, C4, C5, C7, C9, C10): SUM-RULE-HOLDS
