@@ -1,0 +1,58 @@
+1. Linear field, linear source: the state drops out
+  BAD heat T=0.2: pull times w/2: 0.000000 against 1.000000
+  BAD heat T=1.0: pull times w/2: 0.000000 against 1.000000
+  BAD heat T=2.5: pull times w/2: -0.000000 against 1.000000
+  BAD not a heat state (levels 3 and 9): 0.000000 against 1.000000
+   one-way pair of modes: steady <a>,<b> per source = [ 1.267 +0.4525j -1.3594+0.6439j]; the noise (any n) has zero mean and does not enter
+  ok  open mode, bath n=0 and n=1: same steady <a>: 0.000000 against 0.000000
+2. Emitter kept in its upper state (fed): recoil = (momentum) x rate x (1+n). It works, the price is power = force x c
+   Earth in the Sun's pull: whole rest energy spent in c/g = 1.61e+03 years
+   Sun in the Galaxy: whole rest energy spent in c/g = 4.75e+10 years
+   weak pull: whole rest energy spent in c/g = 1.01e+11 years
+3. Pair source A = ab + b'a': one warm soft quantum (w=0.7), one cold heavy one (W=12)
+  BAD T=0.15: pull over cold pull, want 1+n+n_heavy: 0.000000 against 1.009493
+  BAD T=0.5: pull over cold pull, want 1+n+n_heavy: 0.000000 against 1.327311
+  BAD T=1.0: pull over cold pull, want 1+n+n_heavy: -0.000000 against 1.986440
+  BAD T=2.0: pull over cold pull, want 1+n+n_heavy: 0.000000 against 3.388735
+   second method: exact levels. H-JA has soft energy w_+ = -(W-w)/2+sqrt(((W+w)/2)^2-J^2); <A>=J/sqrt(((W+w)/2)^2-J^2)(1+n+N)
+  BAD finite source J=0.02, T=1, full heat state: 0.006257 against 0.000043
+  BAD finite source J=0.5, T=1, full heat state: 0.160043 against -0.002072
+4. Same with ordinary fields, A=(a+a')(b+b'): crossed process added
+  BAD T=0.5: -0.000000 against 1.695173
+  BAD T=1.0: -0.000000 against 3.095081
+  BAD T=2.0: 0.000000 against 6.068142
+   for W much above w the factor is 1+2n = coth(w/2T), not 1+n
+5. Two levels, upper one with weight rho_up=r: stiffness (p_low-p_up/r) = (1-q)/(1+rq), so g/b = 1+(1+r)n
+  ok  r=0.0: 1.986434 against 1.986434
+  ok  r=0.5: 2.479651 against 2.479651
+  ok  r=1.0: 2.972868 against 2.972868
+6. What two-quantum exchange between bodies at distance r really gives (massless pair, all fields at T=H/2pi):
+  ok  Hr/c=0.01: factor: 1.000033 against 1.000033
+  ok  Hr/c=0.3: factor: 1.029822 against 1.029822
+  ok  Hr/c=1.0: factor: 1.313035 against 1.313035
+  ok  Hr/c=3.0: factor: 3.014909 against 3.014909
+   the rate is c/r (a distance), not g/c. At 50 kpc, H from 67.4 km/s/Mpc: y=1.1e-05, factor-1=4e-11
+   With a heavy partner of mass M the force dies as exp(-M r): no 1/r^2 law at all.
+7. Size of the quantum: rate g/c means reduced wavelength c^2/g = 2 pi (c/H)(A/g): beyond the horizon for every g below 6.28 A
+
+Repair c, damped by the horizon
+  ok  sum against closed form, damping 1H: 0.833481 against 0.833480
+  ok  sum against closed form, damping 2H: 0.742687 against 0.742687
+  damping 1H canonical: rms 0.14992, minus B +0.01401, monotone True
+  damping 1H alt: rms 0.15239, minus B +0.01975, monotone True
+  damping 2H canonical: rms 0.15586, minus B +0.01995, monotone True
+  damping 2H alt: rms 0.15687, minus B +0.02423, monotone True
+kappa at the weak end: 1+n 0.4607, 1+2n 0.9213 (both horizons, each on its own footing)
+  ok  kappa from SI numbers: 0.460659 against 0.460659
+  canonical: 1+n off LCK3 by +0.1 errors, 1+2n by +8.8
+  alt: 1+n off LCK3 by +1.9 errors, 1+2n by +12.4
+
+L3. a0(z)/a0(0): vacuum horizon 1, 1 (power 0); whole expansion z=1: 1.79 z=2: 3.03 (power 1); allowed powers 0 to 1.82
+
+L4. Solar System: direct extra pull and the quadrupole from the Galaxy's field (QUMOND form, own integral)
+  test at a0=1.2e-10, g_e=1.9e-10: B |Q2|=2.79e-26 /s^2 (Blanchet-Novak, the other field equation: 3.8e-26)
+  test at a0=1.2e-10, g_e=1.9e-10: HOT |Q2|=2.55e-26 /s^2 (Blanchet-Novak, the other field equation: 3.0e-26)
+  canonical: HOT |Q2|=1.74e-26, B |Q2|=2.71e-26; direct extra at Saturn exp(-7.5e+05); at the Sun's orbit g/b: HOT 1.109, B 1.468
+  alt: HOT |Q2|=2.25e-26, B |Q2|=2.90e-26; direct extra at Saturn exp(-6.2e+05); at the Sun's orbit g/b: HOT 1.172, B 1.566
+  held-body temperature: constant extra at strong pull 1/(e^{2pi}-1) = 0.00187 (a change of G, not seen in orbits)
+CHECKS FAIL ['heat T=0.2: pull times w/2', 'heat T=1.0: pull times w/2', 'heat T=2.5: pull times w/2', 'not a heat state (levels 3 and 9)', 'T=0.15: pull over cold pull, want 1+n+n_heavy', 'T=0.5: pull over cold pull, want 1+n+n_heavy', 'T=1.0: pull over cold pull, want 1+n+n_heavy', 'T=2.0: pull over cold pull, want 1+n+n_heavy', 'finite source J=0.02, T=1, full heat state', 'finite source J=0.5, T=1, full heat state', 'T=0.5', 'T=1.0', 'T=2.0']
