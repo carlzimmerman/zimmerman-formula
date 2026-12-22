@@ -1,5 +1,11 @@
 # CLF1 result: a falling clock passes on no outside pull, and the discs say the clock falls; the action alone cannot do that and hold up the halos
 
+> **Correction, 2026-12-22 (CLF4, `../CLF4_moving_galaxy/RESULT.md`).** Parts B, C and D compare the discs with a forecast that holds each galaxy in place. A galaxy that falls together with its halo stays nearly flat under the same equation, so straight discs do not show that the clock falls.
+> - **Withdrawn for free galaxies:** B, THE CLOCK FALLS; C, k_max = 2; D, the ruled-out family.
+> - **Stands:** the theorem (part A), and the measurement itself: the discs show no bend of either sign.
+>
+> The text below is unchanged. Where it says "the discs agree" or "the discs rule out", read it with this note.
+
 2026-12-22. Criteria: `FROZEN_CRITERIA.md`, committed alone before any script (a326f0f294). Departures: `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
 
 ## In plain words

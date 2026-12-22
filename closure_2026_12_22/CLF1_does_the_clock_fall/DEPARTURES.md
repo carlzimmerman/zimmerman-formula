@@ -16,3 +16,7 @@ The word at k = 1 is NO POWER, from the mocks' own stated error: 0.55/error is 2
 **D5. The second program was changed in three places** (`second/cover.py`, `second/fitA.py`, both by SYN16's blind author): the output folder, the reading (own alone), and in the fit CLF1's two cuts on strong pulls, so that both programs answer the same question. Its pulls, depth draws, bends and likelihood are its author's.
 
 **D6. Scope of "no earlier lane".** The criteria already name the sources: the family's end at lam = 1 is the record's own khronon-QUMOND (C5 without its screen), and the static family is Milgrom's (arXiv:0911.5464).
+
+**D7. Added 2026-12-22, from the blind reader; missing here until now.** Section 7 of the criteria says that form B's own equation gives straight discs once the clock falls. The reader broke that (RESULT.md withdraws it). The criteria's list of ways it could break did not name this one, although MBF12, read before the freeze, already had the limit. And the comparison line for the reader's bend table (1 per cent) was written after both tables had been seen.
+
+**D8. Added 2026-12-22, from CLF4.** The bends of parts B, C and D are those of a galaxy held in place. For a galaxy that is free to fall they do not apply; see the note at the top of RESULT.md.

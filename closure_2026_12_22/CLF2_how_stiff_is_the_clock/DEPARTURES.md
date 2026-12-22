@@ -7,3 +7,4 @@
 - **D5. Calibration** at mu_K = 2, the largest grid value up to U, run per cut in separate files.
 - **D6. Three proofs of `CLF2.lean`** did not compile at first (function goals left by `convert`); rewritten, statements unchanged, both files compiled again.
 - **D7. Mocks** use thickness 0.2 and 40 repeats, as in CLF1 part C.
+- **D8. Added 2026-12-22, from CLF4.** The bend used in step 3 is that of a galaxy held in place. For a galaxy that is free to fall it does not apply; see the note at the top of RESULT.md.

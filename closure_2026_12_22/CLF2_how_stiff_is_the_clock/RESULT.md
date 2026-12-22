@@ -1,5 +1,12 @@
 # CLF2 result: today, in galaxies alone, one stiffness cannot hold up form B's halos and leave discs straight
 
+> **Correction, 2026-12-22 (CLF4, `../CLF4_moving_galaxy/RESULT.md`).** The disc forecast here holds each galaxy in place ("The disc's answer is a snapshot", below). A galaxy that falls together with its halo stays nearly flat under the same equation.
+> - **Withdrawn for free galaxies:** the word ONE STIFFNESS FAILS TODAY, every mu_K "the discs rule out", and the closing of CTS1's late window.
+> - **Stands:** the ceiling (step 1): the action itself makes rule 6's halo only up to 3.52 (canonical) and 3.35 per Mpc (alt).
+> - **New strain in its place:** with a soft clock, companions should fall too slowly. The main sample is 7.7 / 7.5 errors against mu_K = 0 and 4.2 / 3.9 against 3.5; the weakest sample allows both, and by CLF4's rules it decides.
+>
+> The text below is unchanged.
+
 2026-12-22. Criteria: `FROZEN_CRITERIA.md`, committed alone before any script (f54869b8dc). Departures: `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
 
 | | Canonical | Alt |
