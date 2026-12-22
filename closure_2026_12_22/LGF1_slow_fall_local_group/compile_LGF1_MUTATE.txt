@@ -1,0 +1,84 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:18:109: error: unsolved goals
+N h b1 Q1 b2 Q2 : ℝ
+⊢ Q1 * N * Q2 - Q1 * N * Q2 * h = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:21:65: error: unsolved goals
+N h M1 Q1 M2 Q2 a1 a2 : ℝ
+h1 : 0 < M1
+h2 : 0 < M2
+e1 : M1 * a1 = M1 * (N * M2) - Q1 * (N * h * Q2)
+e2 : M2 * a2 = M2 * (N * M1) - Q2 * (N * h * Q1)
+f1 : a1 = N * M2 - Q1 * (N * h * Q2) / M1
+f2 : a2 = N * M1 - Q2 * (N * h * Q1) / M2
+⊢ N * M2 * M1 ^ 2 - N * M2 * Q1 * h * Q2 + N * M2 ^ 2 * M1 - N * M1 * Q1 * h * Q2 =
+    N * M2 * M1 ^ 2 + N * M2 * Q1 * h * Q2 + N * M2 ^ 2 * M1 + N * M1 * Q1 * h * Q2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:29:141: error: unsolved goals
+b1 b2 m1 m2 : ℝ
+h1 : 0 < b1
+h2 : 0 < b2
+k1 : 0 ≤ m1
+k2 : 0 ≤ m2
+p1 : 1 + m1 ≠ 0
+p2 : 1 + m2 ≠ 0
+⊢ 1 + m1 + m2 = 1 + m1 + m1 * m2 + m2
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:37:2: error: linarith failed to find a contradiction
+b1 b2 m : ℝ
+h1 : 0 < b1
+h2 : 0 < b2
+k : 0 ≤ m
+this : m / (1 + m) < 1
+a✝ : 1 * (b1 + b2) ≤ b1 * (1 + m / (1 + m)) + b2 * (1 + m / (1 + m))
+⊢ False
+failed
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:41:2: error: linarith failed to find a contradiction
+m n : ℝ
+k : 0 ≤ m
+l : m < n
+this : m / (1 + m) < n / (1 + n)
+a✝ : 1 + m / (1 + m) ≤ 1 + n / (1 + n)
+⊢ False
+failed
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:43:63: error: unsolved goals
+case calc.step
+x : ℝ
+h : 1 + x ≤ rexp x
+⊢ 1 ≤ 1 / 2
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:51:7: error: invalid 'calc' step, left-hand side is
+  (1 + y) * rexp (-y) : ℝ
+but is expected to be
+  (1 + x) * rexp (-x) : ℝ
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:52:4: error: invalid 'calc' step, right-hand side is
+  (1 + x) * rexp (-x) : ℝ
+but is expected to be
+  (1 + y) * rexp (-y) : ℝ
+../../closure_2026_12_22/LGF1_slow_fall_local_group/LGF1_MUTATE.lean:57:2: error: linarith failed to find a contradiction
+h q s : ℝ
+h1 : h ≤ 1
+h0 : 0 ≤ h
+q0 : 0 ≤ q
+q1 : q < 1
+s0 : 0 ≤ s
+s1 : s ≤ 1
+a : h * q ≤ q
+b : h * q * s ≤ h * q
+a✝ : 1 - h * q * s ≤ 1 / 2
+⊢ False
+failed
+exit 1
