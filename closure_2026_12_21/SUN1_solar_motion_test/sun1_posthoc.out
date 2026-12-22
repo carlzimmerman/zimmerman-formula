@@ -1,0 +1,54 @@
+SUN1 POST HOC. Grades nothing. kappa = 1/2, 5.41, L* FITTED; footings never pooled.
+
+== P1 KA2: the offset stays with smaller distance errors, so distance scatter is not its cause (cause: sun1_ka2.py) ==
+  Sun planted at 230, distance errors 0%: returned -1.17 +- 0.09
+  Sun planted at 230, distance errors 3%: returned -1.18 +- 0.09
+  Sun planted at 230, distance errors 6%: returned -0.84 +- 0.09 (frozen run)
+  Sun planted at 255, distance errors 0%: returned -0.98 +- 0.08
+  Sun planted at 255, distance errors 3%: returned -0.99 +- 0.08
+  Sun planted at 255, distance errors 6%: returned -0.81 +- 0.09 (frozen run)
+
+== P2 the shape with an honest error: ten azimuth sectors left out in turn ==
+  [canonical] Cepheids D = +15.1 +- 3.5 (sectors) +- 0.1 (zero point): 4.3 sigma. By part: one side +8.6, other side +22.2, within 45 +12.0, within 30 +11.0
+      with the baryon scale from 0.895 to 1.105: Cepheids +13.5 +14.3 +15.1 +15.8 +16.6; giants +12.1 +12.9 +13.7 +14.4 +15.2
+  [alt] Cepheids D = +14.1 +- 3.5 (sectors) +- 0.1 (zero point): 4.1 sigma. By part: one side +7.7, other side +21.3, within 45 +11.1, within 30 +10.1
+      with the baryon scale from 0.895 to 1.105: Cepheids +12.6 +13.4 +14.1 +14.9 +15.6; giants +11.2 +12.0 +12.7 +13.5 +14.2
+  zero point pair, canonical, inside / outside: zp+ -8.2 / +6.8; zp- -0.3 / +14.8
+
+== P3 the needed speed with the error on the excess itself folded in ==
+  [canonical] s = 1: needs 224.4 +- 4.6 km/s. Pulls: GRAVITY 2021 +5.7, GRAVITY 2019 +5.1, Keck +3.4, masers +3.7
+  [alt] s = 1: needs 234.0 +- 4.6 km/s. Pulls: GRAVITY 2021 +3.7, GRAVITY 2019 +3.1, Keck +1.5, masers +2.1
+
+== P4 best case for form B again: Cepheids alone, and with the giants' density length free inside its error ==
+  Cepheids alone [canonical] Sun free: chi2 39.4 for 9 bins, s 0.895, Sun 225.9, Cepheid distances x 0.947
+  Cepheids alone [canonical] Sun held: chi2 49.7 for 9 bins, s 1.054, Sun 245.6, Cepheid distances x 0.917
+  Cepheids alone [alt] Sun free: chi2 33.8 for 9 bins, s 0.895, Sun 234.1, Cepheid distances x 0.957
+  Cepheids alone [alt] Sun held: chi2 38.8 for 9 bins, s 0.979, Sun 245.6, Cepheid distances x 0.934
+  both, giants' lengths free [canonical] Sun free: chi2 46.2 for 18 bins, s 0.895, Sun 229.3, Cepheid distances x 0.919
+  both, giants' lengths free [canonical] Sun held: chi2 55.8 for 18 bins, s 1.057, Sun 245.6, Cepheid distances x 0.920
+  both, giants' lengths free [alt] Sun free: chi2 38.7 for 18 bins, s 0.895, Sun 236.5, Cepheid distances x 0.937
+  both, giants' lengths free [alt] Sun held: chi2 43.2 for 18 bins, s 0.980, Sun 245.6, Cepheid distances x 0.934
+  [canonical] Cepheids alone, everything free: an acceptable fit (chi2 of 6 for 6) needs 8.5 km/s of streaming in every bin
+  [alt] Cepheids alone, everything free: an acceptable fit (chi2 of 6 for 6) needs 7.8 km/s of streaming in every bin
+
+== P5 the giants' own solar speed, by part of the sky (information) ==
+  within 60  247.6 +- 0.8, inward 13.7  (383 cells)
+  within 45  248.3 +- 0.5, inward 13.0  (306 cells)
+  within 30  249.6 +- 0.5, inward 13.9  (208 cells)
+  6-12 kpc   248.9 +- 1.3, inward 14.1  (240 cells)
+  12-18 kpc  243.7 +- 0.4, inward 12.5  (143 cells)
+
+== P6 what a slower Sun does inside (excess at 8-11 kpc, Cepheids / giants) ==
+  [canonical] now +0.3 / +1.5; with the Sun at the needed 224 km/s: -14.5 / -18.0
+  [alt] now -5.3 / -4.1; with the Sun at the needed 234 km/s: -13.4 / -14.8
+
+== P7 form B's own kernel, g^2/(a0 + g) = g_N, in place of the sealed curve's 1/(1 - exp(-sqrt y)) (Newtonian field read back from the sealed curve; approximate) ==
+  [canonical] curve rises by 2.8 inside and 1.2 outside; Cepheids outside +14.2, inside -2.5, D +16.6; giants outside +14.0, inside -1.3, D +15.2
+  [alt] curve rises by 2.4 inside and 1.2 outside; Cepheids outside +7.5, inside -7.8, D +15.3; giants outside +7.4, inside -6.6, D +13.9
+
+== P8 the extra mass that would do it (sphere-equivalent, rough; mean of the two tracers) ==
+  sealed model, surface density at 12 / 15 / 17 kpc: gas 6.7 / 4.7 / 3.6, stars 10.8 / 3.5 / 1.7 Msun/pc2
+  [canonical] extra mass inside R (1e10 Msun): 8.5 kpc +0.11, 9.5 kpc -0.09, 10.5 kpc +0.20, 11.5 kpc +0.52, 12.5 kpc +1.37, 13.5 kpc +1.85, 14.5 kpc +2.02, 15.6 kpc +1.81, 16.9 kpc +2.05; spread over 11 to 17 kpc that is 38 Msun/pc2 on top of the model
+  [alt] extra mass inside R (1e10 Msun): 8.5 kpc -0.34, 9.5 kpc -0.59, 10.5 kpc -0.36, 11.5 kpc -0.11, 12.5 kpc +0.66, 13.5 kpc +1.06, 14.5 kpc +1.18, 15.6 kpc +0.95, 16.9 kpc +1.13; spread over 11 to 17 kpc that is 30 Msun/pc2 on top of the model
+
+36 s
