@@ -35,6 +35,8 @@ Version 1.1 (10.5281/zenodo.25397900) said that its 262 companions were absent f
   [total], [262], [237], [25],
 )]
 
+*Left out by mistake.* Version 1.1 also leaves out ten companions because a look-up in Pan-STARRS had failed (Section 3). They are not in the present list either.
+
 *Named stars.* None of the four nicknamed companions is new. Bandit (HD 108973) is in Shariat et al. 2025 and Kervella et al. 2022, Smokey in Shariat et al. 2025, Crispy Chicken in SUPERWIDE's unvetted pairs, and Fried Okra in SUPERWIDE's unvetted pairs. They pass every other check, so every star keeps its informal name, but a name here is only a label of this search. It is not a claim of discovery, and it is not an IAU or WDS designation.
 
 #figure(table(columns: (2.6fr, 2.2fr, 0.7fr, 0.9fr), stroke: 0.4pt + gray, inset: 3.5pt, align: (left, left, right, right),
@@ -85,7 +87,7 @@ was added afterwards, and so was the catalogue recheck of version 1.2. Both can 
   [SIMBAD (CfA mirror), 3″ around C: double-star designation (`**`, WDS, CCDM)], [0 beyond those 18],
   [Gaia DR4 and DR3 id searched as exact strings in Zenodo, OpenAlex and Skydex (positive control: BD+17 3346 C found)], [1],
   [Own-field decoy screen: C recovered as bound in a fresh Gaia DR4 cone of its host], [3],
-  [Pan-STARRS DR2 within 3″: position consistent with the Gaia DR4 motion (residual < 200 mas)], [16 inconsistent, 12 not detected],
+  [Pan-STARRS DR2 within 3″: position consistent with the Gaia DR4 motion (residual < 200 mas)], [16 inconsistent, 12 not detected, ten of these by mistake (see below)],
   [Addendum B (v1.1), Gaia DR4 `gaia_source`: host ϖ/σ ≥ 10, host ϖ ≥ 4.5 mas, companion ϖ/σ ≥ 5, and |ϖ#sub[C] − ϖ#sub[host]| / (σ#sub[C]#super[2] + σ#sub[host]#super[2] + (0.05 mas)#super[2])#super[1/2] < 3], [42],
   [*version 1.1: pass every check above*], [*262*],
   [Catalogue recheck (version 1.2): listed before in at least one of the 29 lists], [134],
@@ -100,7 +102,7 @@ fields is about 4 × 10#super[−4]. An earlier run of the same 8 decoys on the 
 the previous campaign gave the same answer. The test establishes co-motion. It does not decide which gravity law binds the pairs.
 
 *Mismatches.* Most Pan-STARRS mismatches are bright stars (G < 12.6, saturated in PS1) or companions within
-5″ of a host. They are removed here, not judged false.
+5″ of a host. They are removed here, not judged false. Of the 12 companions removed as not detected, ten were removed by mistake, because the first look-ups had failed: asked again on 22 December 2026, the Pan-STARRS archive has them at the expected places (`win2_ps1_recheck.csv` in the archive). They stay out of this list, because the later checks were not made for them.
 
 *SIMBAD.* 92 of the 128 have no SIMBAD object within 3″; 36 have one, with no double-star designation.
 
@@ -129,7 +131,7 @@ The 128 companions have G = 6.8 to 20.5 and lie 4.1 to 160.1″ (431 to 27,753 A
 
 - Boundness is projected and two-dimensional, except where radial velocities are given above.
 - "Uncatalogued" means: in none of the 29 lists named here, not in the Washington Double Star Catalog as a companion of its host, as of 22 December 2026, and with no double-star entry in SIMBAD on 18 December 2026. Other lists may exist.
-- *Two lists were read only in part,* through the public merged list of Zavada & Píška, which leaves out some pairs. It has 9,504 of the 10,358 pairs of Sapozhnikov et al. 2020, but those lie within 100 pc and the 128 companions lie farther away. It has 898,877 of the 900,842 pairs of Zavada & Píška 2021, which reach up to 15″ at galactic latitudes above 25°; 25 of the 128 companions are in that range. The merged list leaves out a pair where another of its source lists gives one of the two stars a different partner. This fits all 1,749 pairs of 2020 that it leaves out, a list that we read in full. In the lists read in full, no such partner is known for these companions or their hosts, so we do not expect any of them among the missing pairs.
+- *Two lists were read only in part,* through the public merged list of Zavada & Píška, which leaves out some pairs. It has 9,504 of the 10,358 pairs of Sapozhnikov et al. 2020, but those lie within 100 pc and the 128 companions lie farther away. It has 898,877 of the 900,842 pairs of Zavada & Píška 2021, which reach up to 15″ at galactic latitudes above 25°; 25 of the 128 companions are in that range. The merged list seems to leave out a pair where another of its source lists gives one of the two stars a different partner. The pairs of 2020, which we read in full, support this: of the 1,749 that it leaves out, 1,141 have such a partner in the lists at hand, and the other 608 all lie in the range of the two lists read in part, against 59 % of the pairs that it keeps. For these companions and their hosts we know of no such partner, so we expect none of them among the missing pairs. That is an inference; only the full lists can show it.
 - For 91 of the 128, Gaia DR3 does not separate all three stars. Lists of triples made from DR3 could not contain these systems as triples.
 - *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In 3 of the 128 systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): CWNU 1015 (moving group); Melotte 20 (open cluster); NGC 2632 (open cluster). They are marked c in Appendix A.
 - The 9 companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.

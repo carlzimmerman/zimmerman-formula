@@ -64,7 +64,7 @@ multiple-star tables:
   [SIMBAD, 3″: double-star designation (`**`, WDS, CCDM)], [0 beyond the WDS 18],
   [Gaia DR4 and DR3 identifiers searched in Zenodo, OpenAlex and Skydex], [1],
   [Recovered in a fresh Gaia DR4 query of its own field], [3 not recovered],
-  [Pan-STARRS DR2 within 3″, position consistent with the Gaia motion], [28],
+  [Pan-STARRS DR2 within 3″, position consistent with the Gaia motion], [28 (ten of them by mistake, after a failed look-up)],
   [Parallax re-check (above)], [42],
   [Listed before as a member of a pair, triple or quadruple in at least one of 29 published lists, by Gaia DR4, DR3 and DR2 identifier or by position], [134],
   [*new companions*], [*128*],
