@@ -1,0 +1,111 @@
+WFI1, second program written from FROZEN_CRITERIA.md alone. Information only; adopts nothing; footings never pooled.
+NOTE ON BLINDNESS: the writer's session had shown, unasked, a commit message with the first program's result (the word on
+both footings, the range of the ratios, the one row that cannot tell). Nothing else of the lane was opened. Independent
+program, but not blind. Choices are listed in blind.py; all were fixed before any real speed was fitted.
+
+Stage 1: the simulated catalogue. From the real one only counts are read here.
+
+HOSTS WITH COMPANY 1, 2, 3+ (blue/red); criteria: near 664/1944 232/989 155/1113, far 1690/5109 408/1862 207/1340
+  near  real 664/1944 232/989 155/1113          simulated, three lines of sight 4659/13583 1748/6742 1071/7085; share of these hosts that are centrals: blue 0.954 red 0.922
+  far   real 1690/5109 408/1862 207/1340        simulated, three lines of sight 3477/10734 791/3730 332/2725; share of these hosts that are centrals: blue 0.925 red 0.898
+
+COMPANY PER HOST
+  real                                           near: hosts blue/red 2683/7695, company 0.633/1.179, ratio 0.54 raw 0.42 net  far: hosts blue/red 8379/20982, company 0.384/0.668, ratio 0.58 raw 0.46 net
+  simulated, colours by star formation           near: hosts blue/red 18115/51954, company 0.672/1.121, ratio 0.60 raw 0.51 net  far: hosts blue/red 19996/50073, company 0.310/0.577, ratio 0.54 raw 0.42 net
+
+THE LINES, ln(width of blue / width of red), weighted to the real blue hosts, errors from 300 draws of galaxies
+  line                       near 1          near 2          near 3+         far 1           far 2           far 3+       
+  IN                         +0.001 +- 0.029   -0.005 +- 0.031   -0.024 +- 0.036   +0.032 +- 0.031   +0.037 +- 0.056   +0.030 +- 0.065
+  KIND canonical N 2.00      -0.112 +- 0.027   -0.160 +- 0.027   -0.213 +- 0.036   -0.104 +- 0.029   -0.135 +- 0.053   -0.236 +- 0.061
+  KIND canonical N 1.15      -0.235 +- 0.028   -0.271 +- 0.027   -0.309 +- 0.039   -0.212 +- 0.030   -0.237 +- 0.056   -0.352 +- 0.060
+  KIND alt N 2.00            -0.075 +- 0.027   -0.121 +- 0.027   -0.180 +- 0.035   -0.073 +- 0.029   -0.103 +- 0.052   -0.194 +- 0.060
+  KIND alt N 1.15            -0.196 +- 0.027   -0.235 +- 0.027   -0.276 +- 0.038   -0.178 +- 0.029   -0.203 +- 0.055   -0.310 +- 0.060
+  widths km/s: red           156.7  185.8  240.7  168.3  209.2  260.7
+    blue IN                    156.8  184.9  235.1  173.8  217.0  268.7
+    blue KIND canonical N 2.00  140.1  158.4  194.5  151.6  182.7  205.9
+    blue KIND canonical N 1.15  123.8  141.8  176.7  136.1  165.0  183.3
+    blue KIND alt N 2.00       145.3  164.6  201.1  156.4  188.8  214.7
+    blue KIND alt N 1.15       128.8  147.0  182.7  140.8  170.8  191.1
+
+CHECK 1: planted widths on a 15 per cent floor, real pair numbers, 200 trials for each of the 12 stacks
+  pairs, blue then red in each comparison: [398, 1143, 225, 1199, 320, 2932, 934, 2946, 447, 2107, 380, 2743]
+  planted 120 km/s: returned +0.00 per cent on average, worst single stack +0.41 per cent
+  planted 200 km/s: returned +0.14 per cent on average, worst single stack +1.40 per cent
+  planted 350 km/s: returned +0.04 per cent on average, worst single stack +0.79 per cent
+  check 1: PASS
+
+CHECK 2: 60 twins of the real size for each world, each with 300 draws of its own
+  IN           canonical  own word 100 per cent, opposite   0; x +1.03, spread 0.16, stated error 0.21 (x' 0.12); {'FOLLOWS WHAT FELL IN': 60}
+  IN           alt        own word 100 per cent, opposite   0; x +1.04, spread 0.20, stated error 0.26 (x' 0.14); {'FOLLOWS WHAT FELL IN': 60}
+  KIND N 2.00  canonical  own word 100 per cent, opposite   0; x -0.00, spread 0.14, stated error 0.19 (x' 0.12); {'FOLLOWS THE KIND': 60}
+  KIND N 2.00  alt        own word 100 per cent, opposite   0; x -0.01, spread 0.18, stated error 0.24 (x' 0.13); {'FOLLOWS THE KIND': 60}
+  check 2: PASS
+
+stage 1 took 103 s; program text 3e639dfd6a9f8311
+
+====================================================================================================
+Stage 2: the real speeds. Program text unchanged since checks 1 and 2 passed.
+
+THE SIX RATIOS
+            blue km/s  red km/s  floor b  floor r   r = ln(b/r)       b/r      IN       KIND 2.0 can/alt KIND 1.15 can/alt
+  near 1        127.4     151.4    0.146    0.143   -0.173 +- 0.061   0.841    +0.001   -0.112 / -0.075  -0.235 / -0.196
+  near 2        151.8     173.0    0.163    0.133   -0.130 +- 0.095   0.878    -0.005   -0.160 / -0.121  -0.271 / -0.235
+  near 3+       184.9     237.9    0.271    0.114   -0.252 +- 0.127   0.777    -0.024   -0.213 / -0.180  -0.309 / -0.276
+  far 1         144.2     174.5    0.174    0.125   -0.190 +- 0.045   0.827    +0.032   -0.104 / -0.073  -0.212 / -0.178
+  far 2         181.6     198.8    0.168    0.139   -0.090 +- 0.077   0.914    +0.037   -0.135 / -0.103  -0.237 / -0.203
+  far 3+        219.6     252.0    0.189    0.143   -0.138 +- 0.111   0.871    +0.030   -0.236 / -0.194  -0.352 / -0.310
+
+THE SCALE (0 = KIND line, 1 = IN line; x with N 2.0, x' with N 1.15)
+  canonical  x = -0.146 +- 0.218 (real 0.179, simulated 0.125)   x' = +0.311 +- 0.127   chi2 3.9 for 5, chance 0.557   FOLLOWS THE KIND
+  alt        x = -0.435 +- 0.280 (real 0.228, simulated 0.162)   x' = +0.204 +- 0.147   chi2 4.9 for 5, chance 0.422   FOLLOWS THE KIND
+
+CHECK 3: real labels shuffled inside company and star mass, 100 draws (mean, error of the mean)
+  x scale, canonical   +0.0181 +- 0.0153   within 3
+  x scale, alt         +0.0255 +- 0.0190   within 3
+  plain mean of six    +0.0053 +- 0.0028   within 3
+  each comparison: mean -0.002 -0.007 +0.029 +0.001 +0.001 +0.010  error 0.006 0.009 0.008 0.004 0.007 0.007
+  check 3: PASS
+
+CHECK 4: pairs per host per 1000 km/s, fitted floor against speeds of 1500 to 3000 km/s (weighted as the fit)
+  near 1    blue floor 0.058 outside 0.052   red floor 0.056 outside 0.058   blue/red: floor 1.05 outside 0.90   (52 and 172 pairs outside)
+  near 2    blue floor 0.106 outside 0.106   red floor 0.107 outside 0.053   blue/red: floor 0.99 outside 2.02 MORE THAN A THIRD APART   (37 and 86 pairs outside)
+  near 3+   blue floor 0.373 outside 0.065   red floor 0.156 outside 0.055   blue/red: floor 2.39 outside 1.18 MORE THAN A THIRD APART   (15 and 107 pairs outside)
+  far 1     blue floor 0.064 outside 0.030   red floor 0.048 outside 0.030   blue/red: floor 1.33 outside 1.00 MORE THAN A THIRD APART   (76 and 235 pairs outside)
+  far 2     blue floor 0.122 outside 0.041   red floor 0.104 outside 0.029   blue/red: floor 1.18 outside 1.39 MORE THAN A THIRD APART   (25 and 82 pairs outside)
+  far 3+    blue floor 0.232 outside 0.068   red floor 0.175 outside 0.037   blue/red: floor 1.32 outside 1.83 MORE THAN A THIRD APART   (21 and 78 pairs outside)
+
+ROWS
+  margin 0                                                canonical  x = -0.014 +- 0.200 (real 0.166, simulated 0.111)   x' = +0.369 +- 0.121   chi2 4.9 for 5, chance 0.425   FOLLOWS THE KIND
+  margin 0                                                alt        x = -0.252 +- 0.250 (real 0.207, simulated 0.141)   x' = +0.273 +- 0.139   chi2 6.0 for 5, chance 0.310   FOLLOWS THE KIND
+      r -0.146 -0.103 -0.218 -0.156 -0.160 -0.131 | IN +0.021 -0.010 -0.052 +0.053 -0.023 +0.003
+  margin 0.3 dex                                          canonical  x = -0.070 +- 0.263 (real 0.217, simulated 0.149)   x' = +0.360 +- 0.149   chi2 6.8 for 5, chance 0.240   FOLLOWS THE KIND
+  margin 0.3 dex                                          alt        x = -0.340 +- 0.346 (real 0.280, simulated 0.203)   x' = +0.263 +- 0.173   chi2 8.2 for 5, chance 0.147   FOLLOWS THE KIND
+      r -0.202 -0.244 -0.236 -0.188 +0.029 -0.245 | IN -0.001 -0.049 -0.078 +0.011 +0.016 -0.087
+  simulated colour by halo mass, strength 0.4             canonical  x = +0.516 +- 0.232 (real 0.196, simulated 0.125)   x' = +0.717 +- 0.136   chi2 1.9 for 5, chance 0.865   BETWEEN THE TWO
+  simulated colour by halo mass, strength 0.4             alt        x = +0.392 +- 0.295 (real 0.249, simulated 0.159)   x' = +0.672 +- 0.158   chi2 1.9 for 5, chance 0.857   FOLLOWS THE KIND
+      r -0.173 -0.130 -0.252 -0.190 -0.090 -0.138 | IN -0.148 -0.114 -0.037 -0.108 -0.074 -0.014
+      simulated company with this colour         near: hosts blue/red 18115/51954, company 0.738/1.098, ratio 0.67 raw 0.59 net  far: hosts blue/red 19996/50073, company 0.352/0.560, ratio 0.63 raw 0.52 net
+  simulated colour by halo mass, strength 0.6             canonical  x = +0.803 +- 0.338 (real 0.273, simulated 0.200)   x' = +0.913 +- 0.177   chi2 2.4 for 5, chance 0.798   FOLLOWS WHAT FELL IN
+  simulated colour by halo mass, strength 0.6             alt        x = +0.712 +- 0.455 (real 0.368, simulated 0.268)   x' = +0.895 +- 0.209   chi2 2.3 for 5, chance 0.805   CANNOT TELL
+      r -0.173 -0.130 -0.252 -0.190 -0.090 -0.138 | IN -0.176 -0.169 -0.048 -0.165 -0.127 -0.125
+      simulated company with this colour         near: hosts blue/red 18115/51954, company 0.615/1.141, ratio 0.54 raw 0.43 net  far: hosts blue/red 19996/50073, company 0.297/0.582, ratio 0.51 raw 0.38 net
+  blue hosts with a red companion within 0.7 dex dropped  canonical  x = -0.864 +- 0.325 (real 0.243, simulated 0.215)   x' = +0.001 +- 0.167   chi2 4.9 for 5, chance 0.424   FOLLOWS THE KIND
+  blue hosts with a red companion within 0.7 dex dropped  alt        x = -1.533 +- 0.445 (real 0.327, simulated 0.302)   x' = -0.182 +- 0.198   chi2 4.5 for 5, chance 0.476   FOLLOWS THE KIND
+      r -0.186 -0.178 -0.296 -0.250 -0.255 -0.297 | IN +0.007 -0.007 -0.161 +0.089 +0.016 -0.035
+  near alone                                              canonical  x = -0.208 +- 0.361 (real 0.341, simulated 0.119)   x' = +0.329 +- 0.197   chi2 0.7 for 2, chance 0.701   FOLLOWS THE KIND
+  near alone                                              alt        x = -0.597 +- 0.487 (real 0.460, simulated 0.158)   x' = +0.214 +- 0.232   chi2 1.0 for 2, chance 0.599   FOLLOWS THE KIND
+  far alone                                               canonical  x = -0.114 +- 0.266 (real 0.221, simulated 0.148)   x' = +0.299 +- 0.160   chi2 3.2 for 2, chance 0.203   FOLLOWS THE KIND
+  far alone                                               alt        x = -0.363 +- 0.333 (real 0.276, simulated 0.187)   x' = +0.199 +- 0.184   chi2 3.8 for 2, chance 0.152   FOLLOWS THE KIND
+
+INFORMATION, not rows of the criteria: the other way round on two of the choices
+  simulated blue share per 0.1 dex of star mass (C3)      canonical  x = -0.108 +- 0.222 (real 0.186, simulated 0.121)   x' = +0.331 +- 0.130   chi2 4.7 for 5, chance 0.449   FOLLOWS THE KIND
+  simulated blue share per 0.1 dex of star mass (C3)      alt        x = -0.381 +- 0.285 (real 0.237, simulated 0.158)   x' = +0.227 +- 0.150   chi2 5.9 for 5, chance 0.319   FOLLOWS THE KIND
+  simulated mass without the host's stars (C8)            canonical  x = -0.277 +- 0.248 (real 0.202, simulated 0.144)   x' = +0.262 +- 0.137   chi2 4.7 for 5, chance 0.454   FOLLOWS THE KIND
+  simulated mass without the host's stars (C8)            alt        x = -0.614 +- 0.329 (real 0.265, simulated 0.195)   x' = +0.134 +- 0.161   chi2 6.8 for 5, chance 0.239   FOLLOWS THE KIND
+
+WORDS
+  canonical  FOLLOWS THE KIND [FRAGILE]; rows with the opposite word: ['simulated colour by halo mass, strength 0.6']; rows with another word: ['simulated colour by halo mass, strength 0.4']
+  alt        FOLLOWS THE KIND; rows with the opposite word: none; rows with another word: ['simulated colour by halo mass, strength 0.6']
+
+WFI1; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+stage 2 took 26 s; program text 3e639dfd6a9f8311
