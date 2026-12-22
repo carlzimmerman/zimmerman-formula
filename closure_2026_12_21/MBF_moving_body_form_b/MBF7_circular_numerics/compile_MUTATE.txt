@@ -1,0 +1,34 @@
+# cd fable_independent_2026/lean_2026 && nice -n 10 lake env lean ../../closure_2026_12_21/MBF_moving_body_form_b/MBF7_circular_numerics/MBF7_MUTATE.lean
+# toolchain: leanprover/lean4:v4.34.0-rc2
+MBF7_MUTATE.lean:13:108: error: unsolved goals
+g Om R0 : ℝ
+hOm : Om ≠ 0
+hg : g = Om ^ 2 * R0
+h2 : Om ^ 2 ≠ 0
+⊢ R0 = R0 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+MBF7_MUTATE.lean:29:23: error: unsolved goals
+θ : ℝ
+h1 : HasDerivAt (fun x => 1 - Real.cos x) (Real.sin θ) θ
+h2 : HasDerivAt (fun x => x - Real.sin x) (1 - Real.cos θ) θ
+h :
+  HasDerivAt
+    (((fun x => 1 - Real.cos x) * fun x => 1 - Real.cos x) + (fun x => x - Real.sin x) * fun x => x - Real.sin x)
+    (Real.sin θ * (1 - Real.cos θ) + (1 - Real.cos θ) * Real.sin θ +
+      ((1 - Real.cos θ) * (θ - Real.sin θ) + (θ - Real.sin θ) * (1 - Real.cos θ)))
+    θ
+e : s2 = ((fun x => 1 - Real.cos x) * fun x => 1 - Real.cos x) + (fun x => x - Real.sin x) * fun x => x - Real.sin x
+⊢ -(Real.cos θ * θ * 2) + θ * 2 = Real.cos θ * θ * 2 + θ * 2
+MBF7_MUTATE.lean:34:2: error: linarith failed to find a contradiction
+Om : ℝ
+h1 : 65469 / 10000000 ≤ Om
+h2 : Om ≤ 65470 / 10000000
+a✝ : 1 / 10 ≤ Om * 26
+⊢ False
+failed
+EXIT 1

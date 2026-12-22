@@ -1,0 +1,168 @@
+MBF7 circular numerics: aggregate of runs/*.json (information only; adopts nothing; moves no gate word;
+kappa = 1/2, 5.41 and L* FITTED; footings never pooled). Shares f_EFE are direction-averaged Q(<r)/Q_EFE(<r).
+
+== C-C3 held at rest (Omega 0, push off, stream off, nphi 8): line max|f_EFE - 1| <= 0.05 (REPRODUCES-STATIC)
+  WB canonical: t_end 10 t_M, stop tend, max|f_avg - 1| = 0.00e+00 (any direction 0.00e+00) -> REPRODUCES-STATIC
+  WB alt: t_end 10 t_M, stop tend, max|f_avg - 1| = 0.00e+00 (any direction 0.00e+00) -> REPRODUCES-STATIC
+  Pal4 canonical: t_end 40 t_M, stop tend, max|f_avg - 1| = 0.00e+00 (any direction 0.00e+00) -> REPRODUCES-STATIC
+  Pal4 alt: t_end 40 t_M, stop tend, max|f_avg - 1| = 0.00e+00 (any direction 0.00e+00) -> REPRODUCES-STATIC
+== Mutation twin (MBF7_MUTATE=1: +grad Xi dropped) must FAIL C-C3 (max|f - 1| > 0.05 or hold solve lost)
+  WB canonical MUTATE1: t_end 0, stop hold solve lost, max|f_avg - 1| = 0 (at t = 0.07541) -> FAILS C-C3 as required (mutation bites)
+  Pal4 canonical MUTATE1: t_end 2, stop hold solve lost, max|f_avg - 1| = 0.168 (at t = 2.5) -> FAILS C-C3 as required (mutation bites)
+
+== C-C1 rotation off: line f_EFE within 0.05 of MBF5's plunge at the graded radii (same time) and the same word
+  WB canonical MS nphi 1: compared at t = 30 t_M (MBF7 stop tend): f MBF7 ['0.4109', '0.2373', '0.2356'] MBF5 ['0.4108', '0.2373', '0.2356'] max|diff| 0.0001 (over the history 0.0007); word STRIPPED / STRIPPED -> PASS
+  WB canonical MS nphi 8: compared at t = 20 t_M (MBF7 stop tend): f MBF7 ['0.4106', '0.2371', '0.2355'] MBF5 ['0.4106', '0.2371', '0.2355'] max|diff| 0.0000 (over the history 0.0024); word STRIPPED / STRIPPED -> PASS
+  WB canonical SS nphi 1: compared at t = 0.7 t_M (MBF7 stop hold solve lost): f MBF7 ['-', '0.4153', '0.2709', '0.8975', '0.9791'] MBF5 ['-', '0.4153', '0.2709', '0.8974', '0.9788'] max|diff| 0.0002 (over the history 0.0003); word PARTIAL / PARTIAL -> PASS
+  Pal4 canonical MS nphi 1: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['-0.0001', '0.0003'] MBF5 ['-0.0001', '0.0003'] max|diff| 0.0000 (over the history 0.0023); word STRIPPED / STRIPPED -> PASS
+  Pal4 canonical MS nphi 8: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['-0.0001', '0.0003'] MBF5 ['-0.0001', '0.0003'] max|diff| 0.0000 (over the history 0.0038); word STRIPPED / STRIPPED -> PASS
+  Pal4 canonical SS nphi 1: compared at t = 12 t_M (MBF7 stop tend): f MBF7 ['-0.0001', '0.0002'] MBF5 ['-0.0001', '0.0002'] max|diff| 0.0000 (over the history 0.0008); word STRIPPED / STRIPPED -> PASS
+  Pal3 canonical MS nphi 1: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['0.0001', '0.0003'] MBF5 ['0.0001', '0.0003'] max|diff| 0.0000 (over the history 0.0022); word STRIPPED / STRIPPED -> PASS
+  Pal3 canonical SS nphi 1: compared at t = 12 t_M (MBF7 stop tend): f MBF7 ['0.0001', '0.0002'] MBF5 ['0.0001', '0.0002'] max|diff| 0.0000 (over the history 0.0010); word STRIPPED / STRIPPED -> PASS
+  Draco canonical MS nphi 1: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['0.0017'] MBF5 ['0.0018'] max|diff| 0.0000 (over the history 0.0019); word STRIPPED / STRIPPED -> PASS
+  Draco canonical SS nphi 1: compared at t = 12 t_M (MBF7 stop tend): f MBF7 ['0.0017'] MBF5 ['0.0017'] max|diff| 0.0000 (over the history 0.0005); word STRIPPED / STRIPPED -> PASS
+  WB alt MS nphi 1: compared at t = 30 t_M (MBF7 stop tend): f MBF7 ['0.3622', '0.2020', '0.1951'] MBF5 ['0.3622', '0.2020', '0.1950'] max|diff| 0.0001 (over the history 0.0006); word STRIPPED / STRIPPED -> PASS
+  WB alt SS nphi 1: compared at t = 0.7 t_M (MBF7 stop hold solve lost, MBF5 hold solve lost at 0.7418): f MBF7 ['-', '0.7164', '0.6586', '0.8347', '0.9608'] MBF5 ['-', '0.7166', '0.6586', '0.8346', '0.9607'] max|diff| 0.0002 (over the history 0.0003); word PARTIAL / PARTIAL -> PASS
+  Pal4 alt MS nphi 1: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['-0.0000', '0.0004'] MBF5 ['-0.0000', '0.0004'] max|diff| 0.0000 (over the history 0.0023); word STRIPPED / STRIPPED -> PASS
+  Pal4 alt SS nphi 1: compared at t = 12 t_M (MBF7 stop tend): f MBF7 ['-0.0001', '0.0002'] MBF5 ['-0.0001', '0.0002'] max|diff| 0.0000 (over the history 0.0006); word STRIPPED / STRIPPED -> PASS
+  Pal3 alt MS nphi 1: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['0.0002', '0.0004'] MBF5 ['0.0002', '0.0004'] max|diff| 0.0000 (over the history 0.0022); word STRIPPED / STRIPPED -> PASS
+  Pal3 alt SS nphi 1: compared at t = 12 t_M (MBF7 stop tend): f MBF7 ['0.0001', '0.0003'] MBF5 ['0.0001', '0.0003'] max|diff| 0.0000 (over the history 0.0008); word STRIPPED / STRIPPED -> PASS
+  Draco alt MS nphi 1: compared at t = 60 t_M (MBF7 stop tend): f MBF7 ['0.0019'] MBF5 ['0.0019'] max|diff| 0.0000 (over the history 0.0019); word STRIPPED / STRIPPED -> PASS
+  Draco alt SS nphi 1: compared at t = 12 t_M (MBF7 stop tend): f MBF7 ['0.0019'] MBF5 ['0.0019'] max|diff| 0.0000 (over the history 0.0006); word STRIPPED / STRIPPED -> PASS
+
+== Physical rate, effect (ii) (stream off; MS and SS are one computation here) and SS both effects (stream at w)
+  [ii] WB canonical: t_end 20 t_M (5 plunge t_f = 10; stop tend); r_s None; runtime 1609 s; word STRIPPED
+       5 kAU: f_EFE 0.4104 (front -0.179, back 0.574, +y 0.405, -y 0.405, z 0.405); f_iso 0.3851; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 2.0; plunge MBF5 0.4106 -> diff -0.0002; own rotation-off 0.4106 -> diff -0.0002; static extra/Newton 0.203
+      10 kAU: f_EFE 0.2370 (front 0.200, back 0.343, +y 0.220, -y 0.220, z 0.220); f_iso 0.1367; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 1.5; plunge MBF5 0.2371 -> diff -0.0001; own rotation-off 0.2371 -> diff -0.0001; static extra/Newton 0.370
+      20 kAU: f_EFE 0.2354 (front 0.279, back 0.085, +y 0.248, -y 0.248, z 0.248); f_iso 0.0560; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 2.0; plunge MBF5 0.2355 -> diff -0.0001; own rotation-off 0.2355 -> diff -0.0001; static extra/Newton 0.383
+    largest |f_circular - f_plunge| over the history: MBF5 0.0024 (at the times both runs printed) (t = 2, 5 kAU); own rotation-off 0.0002 (at the times both runs printed) (t = 20, 5 kAU); (Omega t_f,settle)^2 = 1.75e-04
+  [ii] Pal4 canonical: t_end 36 t_M (5 plunge t_f = 70; stop gone and settled); r_s None; runtime 289 s; word STRIPPED
+     15.9 pc: f_EFE 0.0004 (front -0.014, back 0.007, +y 0.002, -y 0.001, z 0.001); f_iso 0.0003; settled True (|df| over last plunge t_f 0.0072); t_f(C5) 11.0; plunge MBF5 0.0004 -> diff -0.0000; own rotation-off 0.0004 -> diff -0.0000; static extra/Newton 4.750
+     31.8 pc: f_EFE 0.0017 (front -0.026, back 0.010, +y 0.005, -y 0.004, z 0.005); f_iso 0.0015; settled True (|df| over last plunge t_f 0.0181); t_f(C5) 13.0; plunge MBF5 0.0017 -> diff -0.0000; own rotation-off 0.0017 -> diff -0.0000; static extra/Newton 6.469
+    largest |f_circular - f_plunge| over the history: MBF5 0.0038 (at the times both runs printed) (t = 10, 15.9 pc); own rotation-off 0.0001 (at the times both runs printed) (t = 13, 15.9 pc); (Omega t_f,settle)^2 = 2.04e-03
+  [ii] Pal3 canonical: t_end 37 t_M (5 plunge t_f = 70; stop gone and settled); r_s None; runtime 288 s; word STRIPPED
+     20.2 pc: f_EFE 0.0006 (front -0.010, back 0.005, +y 0.002, -y 0.001, z 0.002); f_iso 0.0005; settled True (|df| over last plunge t_f 0.0064); t_f(C5) 11.0; plunge MBF5 0.0006 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 5.343
+     40.4 pc: f_EFE 0.0017 (front -0.021, back 0.007, +y 0.005, -y 0.004, z 0.005); f_iso 0.0014; settled True (|df| over last plunge t_f 0.0176); t_f(C5) 13.0; plunge MBF5 0.0018 -> diff -0.0001; own rotation-off - -> diff -; static extra/Newton 6.889
+    largest |f_circular - f_plunge| over the history: MBF5 0.0033 (at the times both runs printed) (t = 10, 20.2 pc); (Omega t_f,settle)^2 = 3.01e-03
+  [ii] Draco canonical: t_end 39 t_M (5 plunge t_f = 70; stop gone and settled); r_s None; runtime 164 s; word STRIPPED
+      257 pc: f_EFE 0.0030 (front -0.005, back -0.004, +y 0.009, -y 0.003, z 0.006); f_iso 0.0014; settled True (|df| over last plunge t_f 0.0185); t_f(C5) 13.0; plunge MBF5 0.0033 -> diff -0.0003; own rotation-off - -> diff -; static extra/Newton 6.454
+    largest |f_circular - f_plunge| over the history: MBF5 0.0028 (at the times both runs printed) (t = 14, 257 pc); (Omega t_f,settle)^2 = 2.90e-02
+  [ii] WB alt: t_end 20 t_M (5 plunge t_f = 15; stop tend); r_s 182.383; runtime 1282 s; word STRIPPED
+       5 kAU: f_EFE 0.3619 (front 0.140, back 0.482, +y 0.357, -y 0.357, z 0.357); f_iso 0.3479; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 1.75; plunge MBF5 0.3620 -> diff -0.0001; own rotation-off - -> diff -; static extra/Newton 0.244
+      10 kAU: f_EFE 0.2019 (front 0.197, back 0.269, +y 0.189, -y 0.189, z 0.189); f_iso 0.1233; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 1.5; plunge MBF5 0.2019 -> diff -0.0001; own rotation-off - -> diff -; static extra/Newton 0.448
+      20 kAU: f_EFE 0.1949 (front 0.241, back 0.060, +y 0.204, -y 0.204, z 0.204); f_iso 0.0501; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 2.25; plunge MBF5 0.1950 -> diff -0.0001; own rotation-off - -> diff -; static extra/Newton 0.465
+    largest |f_circular - f_plunge| over the history: MBF5 0.0034 (at the times both runs printed) (t = 3, 5 kAU); (Omega t_f,settle)^2 = 1.32e-04
+  [ii] Pal4 alt: t_end 38 t_M (5 plunge t_f = 70; stop gone and settled); r_s None; runtime 261 s; word STRIPPED
+     15.9 pc: f_EFE 0.0006 (front -0.017, back 0.009, +y 0.002, -y 0.001, z 0.002); f_iso 0.0005; settled True (|df| over last plunge t_f 0.0073); t_f(C5) 12.0; plunge MBF5 0.0006 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 5.256
+     31.8 pc: f_EFE 0.0020 (front -0.032, back 0.012, +y 0.006, -y 0.005, z 0.006); f_iso 0.0018; settled True (|df| over last plunge t_f 0.0182); t_f(C5) 14.0; plunge MBF5 0.0021 -> diff -0.0001; own rotation-off - -> diff -; static extra/Newton 7.136
+    largest |f_circular - f_plunge| over the history: MBF5 0.0039 (at the times both runs printed) (t = 12, 15.9 pc); (Omega t_f,settle)^2 = 2.37e-03
+  [ii] Pal3 alt: t_end 39 t_M (5 plunge t_f = 70; stop gone and settled); r_s None; runtime 266 s; word STRIPPED
+     20.2 pc: f_EFE 0.0008 (front -0.014, back 0.007, +y 0.003, -y 0.001, z 0.002); f_iso 0.0007; settled True (|df| over last plunge t_f 0.0067); t_f(C5) 12.0; plunge MBF5 0.0008 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 5.912
+     40.4 pc: f_EFE 0.0022 (front -0.028, back 0.010, +y 0.007, -y 0.005, z 0.006); f_iso 0.0017; settled True (|df| over last plunge t_f 0.0184); t_f(C5) 14.0; plunge MBF5 0.0023 -> diff -0.0001; own rotation-off - -> diff -; static extra/Newton 7.613
+    largest |f_circular - f_plunge| over the history: MBF5 0.0034 (at the times both runs printed) (t = 12, 20.2 pc); (Omega t_f,settle)^2 = 2.91e-03
+  [ii] Draco alt: t_end 44 t_M (5 plunge t_f = 80; stop gone and settled); r_s None; runtime 152 s; word STRIPPED
+      257 pc: f_EFE 0.0028 (front -0.002, back -0.006, +y 0.008, -y 0.003, z 0.006); f_iso 0.0013; settled True (|df| over last plunge t_f 0.0170); t_f(C5) 15.0; plunge MBF5 0.0031 -> diff -0.0003; own rotation-off - -> diff -; static extra/Newton 7.136
+    largest |f_circular - f_plunge| over the history: MBF5 0.0027 (at the times both runs printed) (t = 16, 257 pc); (Omega t_f,settle)^2 = 2.77e-02
+  [both] WB canonical: t_end 0.85 t_M (5 plunge t_f = 10; stop hold solve lost; hold/Poisson solve failed: hold/AQUAL Newton did not converge (relative residual 3.88e-06)); r_s None; runtime 1638 s; word NOT EVALUABLE (hold solve lost at t = 0.8579 with f_EFE >= 0.5)
+       5 kAU: f_EFE 0.5793 (front 0.385, back 0.609, +y 0.510, -y 0.589, z 0.597); f_iso 0.5436; settled False (|df| over last plunge t_f 0.1985); t_f(C5) None; plunge MBF5 0.4104 -> diff +0.1689; own rotation-off - -> diff -; static extra/Newton 0.203
+      10 kAU: f_EFE 0.4931 (front 0.684, back 0.483, +y 0.411, -y 0.461, z 0.453); f_iso 0.2844; settled False (|df| over last plunge t_f 0.2251); t_f(C5) 0.8500000000000002; plunge MBF5 0.2370 -> diff +0.2561; own rotation-off - -> diff -; static extra/Newton 0.370
+      20 kAU: f_EFE 0.6606 (front 0.930, back 0.528, +y 0.634, -y 0.580, z 0.549); f_iso 0.1571; settled False (|df| over last plunge t_f 0.1583); t_f(C5) None; plunge MBF5 0.2354 -> diff +0.4252; own rotation-off - -> diff -; static extra/Newton 0.383
+    largest |f_circular - f_plunge| over the history: MBF5 0.4950 (at the times both runs printed) (t = 0.75, 20 kAU); (Omega t_f,settle)^2 = 1.75e-04
+  [both] Pal4 canonical: t_end 3.5 t_M (5 plunge t_f = 70; stop hold solve lost; hold/Poisson solve failed: hold/AQUAL Newton did not converge (relative residual 5.43e-06)); r_s None; runtime 208 s; word NOT EVALUABLE (hold solve lost at t = 3.874 with f_EFE >= 0.5)
+     15.9 pc: f_EFE 1.1949 (front 0.971, back 1.096, +y 1.359, -y 1.019, z 1.218); f_iso 1.1077; settled False (|df| over last plunge t_f 0.1951); t_f(C5) None; plunge MBF5 1.4242 -> diff -0.2293; own rotation-off - -> diff -; static extra/Newton 4.750
+     31.8 pc: f_EFE 1.0198 (front 1.222, back 1.054, +y 0.843, -y 0.957, z 1.063); f_iso 0.8926; settled False (|df| over last plunge t_f 0.0244); t_f(C5) None; plunge MBF5 1.1051 -> diff -0.0853; own rotation-off - -> diff -; static extra/Newton 6.469
+    largest |f_circular - f_plunge| over the history: MBF5 0.2293 (at the times both runs printed) (t = 3.5, 15.9 pc); (Omega t_f,settle)^2 = 2.04e-03
+  [both] Pal3 canonical: t_end 12 t_M (5 plunge t_f = 70; stop tend); r_s None; runtime 865 s; word STRIPPED
+     20.2 pc: f_EFE 0.0001 (front 0.008, back -0.006, +y 0.002, -y -0.002, z 0.000); f_iso 0.0001; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 4.0; plunge MBF5 0.0001 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 5.343
+     40.4 pc: f_EFE 0.0002 (front 0.011, back -0.007, +y 0.003, -y -0.003, z 0.000); f_iso 0.0002; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 4.5; plunge MBF5 0.0002 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 6.889
+    largest |f_circular - f_plunge| over the history: MBF5 0.3446 (at the times both runs printed) (t = 4, 40.4 pc); (Omega t_f,settle)^2 = 3.01e-03
+  [both] Draco canonical: t_end 12 t_M (5 plunge t_f = 70; stop tend); r_s None; runtime 203 s; word STRIPPED
+      257 pc: f_EFE 0.0015 (front 0.033, back -0.020, +y 0.028, -y -0.034, z 0.003); f_iso 0.0007; settled True (|df| over last plunge t_f 0.0002); t_f(C5) 5.0; plunge MBF5 0.0017 -> diff -0.0002; own rotation-off - -> diff -; static extra/Newton 6.454
+    largest |f_circular - f_plunge| over the history: MBF5 0.7187 (at the times both runs printed) (t = 4, 257 pc); (Omega t_f,settle)^2 = 2.90e-02
+  [both] WB alt: t_end 0.9 t_M (5 plunge t_f = 15; stop hold solve lost; hold/Poisson solve failed: hold/AQUAL Newton did not converge (relative residual 4.34e-06)); r_s None; runtime 1241 s; word NOT EVALUABLE (hold solve lost at t = 0.9005 with f_EFE >= 0.5)
+       5 kAU: f_EFE 0.5820 (front 0.805, back 0.526, +y 0.516, -y 0.610, z 0.602); f_iso 0.5595; settled False (|df| over last plunge t_f 0.2120); t_f(C5) None; plunge MBF5 0.7166 (MBF5 end t = 0.7) -> diff -0.1346; own rotation-off - -> diff -; static extra/Newton 0.244
+      10 kAU: f_EFE 0.4979 (front 0.766, back 0.396, +y 0.403, -y 0.489, z 0.465); f_iso 0.3041; settled False (|df| over last plunge t_f 0.2452); t_f(C5) 0.9000000000000002; plunge MBF5 0.6586 (MBF5 end t = 0.7) -> diff -0.1607; own rotation-off - -> diff -; static extra/Newton 0.448
+      20 kAU: f_EFE 0.6463 (front 0.983, back 0.478, +y 0.610, -y 0.563, z 0.526); f_iso 0.1661; settled False (|df| over last plunge t_f 0.1890); t_f(C5) None; plunge MBF5 0.8346 (MBF5 end t = 0.7) -> diff -0.1883; own rotation-off - -> diff -; static extra/Newton 0.465
+    largest |f_circular - f_plunge| over the history: MBF5 0.0482 (at the times both runs printed) (t = 0.7, 20 kAU); (Omega t_f,settle)^2 = 1.32e-04
+  [both] Pal4 alt: t_end 12 t_M (5 plunge t_f = 70; stop tend); r_s None; runtime 922 s; word STRIPPED
+     15.9 pc: f_EFE -0.0001 (front 0.006, back -0.005, +y 0.002, -y -0.003, z -0.000); f_iso -0.0001; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 5.0; plunge MBF5 -0.0001 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 5.256
+     31.8 pc: f_EFE 0.0002 (front 0.008, back -0.005, +y 0.004, -y -0.004, z 0.000); f_iso 0.0002; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 5.0; plunge MBF5 0.0002 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 7.136
+    largest |f_circular - f_plunge| over the history: MBF5 0.7747 (at the times both runs printed) (t = 4.5, 15.9 pc); (Omega t_f,settle)^2 = 2.37e-03
+  [both] Pal3 alt: t_end 12 t_M (5 plunge t_f = 70; stop tend); r_s None; runtime 872 s; word STRIPPED
+     20.2 pc: f_EFE 0.0001 (front 0.008, back -0.005, +y 0.003, -y -0.003, z 0.000); f_iso 0.0001; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 4.5; plunge MBF5 0.0001 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 5.912
+     40.4 pc: f_EFE 0.0003 (front 0.010, back -0.007, +y 0.004, -y -0.004, z 0.000); f_iso 0.0002; settled True (|df| over last plunge t_f 0.0000); t_f(C5) 5.0; plunge MBF5 0.0003 -> diff -0.0000; own rotation-off - -> diff -; static extra/Newton 7.613
+    largest |f_circular - f_plunge| over the history: MBF5 0.1899 (at the times both runs printed) (t = 3.5, 20.2 pc); (Omega t_f,settle)^2 = 2.91e-03
+  [both] Draco alt: t_end 12 t_M (5 plunge t_f = 80; stop tend); r_s None; runtime 189 s; word STRIPPED
+      257 pc: f_EFE 0.0017 (front 0.033, back -0.016, +y 0.035, -y -0.046, z 0.004); f_iso 0.0008; settled True (|df| over last plunge t_f 0.0003); t_f(C5) 5.5; plunge MBF5 0.0019 -> diff -0.0002; own rotation-off - -> diff -; static extra/Newton 7.136
+    largest |f_circular - f_plunge| over the history: MBF5 0.5713 (at the times both runs printed) (t = 5, 257 pc); (Omega t_f,settle)^2 = 2.77e-02
+
+== Lane words (C5), per reading and footing, over the systems whose static extra exceeds 10% of Newton
+  canonical MS: CIRCULAR-STRIPPED   per system (ii): WB STRIPPED; Pal4 STRIPPED; Pal3 STRIPPED; Draco STRIPPED
+  canonical SS: NOT EVALUABLE (WB: NOT EVALUABLE (hold solve lost at t = 0.8579 with f_EFE >= 0.5); Pal4: NOT EVALUABLE (hold solve lost at t = 3.874 with f_EFE >= 0.5))   per system (ii/both): WB STRIPPED/NOT EVALUABLE (hold solve lost at t = 0.8579 with f_EFE >= 0.5) (hold solve lost in both); Pal4 STRIPPED/NOT EVALUABLE (hold solve lost at t = 3.874 with f_EFE >= 0.5) (hold solve lost in both); Pal3 STRIPPED/STRIPPED; Draco STRIPPED/STRIPPED
+  canonical -> not SPLIT-BY-READING (MS CIRCULAR-STRIPPED, SS NOT EVALUABLE (WB: NOT EVALUABLE (hold solve lost at t = 0.8579 with f_EFE >= 0.5); Pal4: NOT EVALUABLE (hold solve lost at t = 3.874 with f_EFE >= 0.5)))
+  alt       MS: CIRCULAR-STRIPPED   per system (ii): WB STRIPPED; Pal4 STRIPPED; Pal3 STRIPPED; Draco STRIPPED
+  alt       SS: NOT EVALUABLE (WB: NOT EVALUABLE (hold solve lost at t = 0.9005 with f_EFE >= 0.5))   per system (ii/both): WB STRIPPED/NOT EVALUABLE (hold solve lost at t = 0.9005 with f_EFE >= 0.5) (hold solve lost in both); Pal4 STRIPPED/STRIPPED; Pal3 STRIPPED/STRIPPED; Draco STRIPPED/STRIPPED
+  alt       -> not SPLIT-BY-READING (MS CIRCULAR-STRIPPED, SS NOT EVALUABLE (WB: NOT EVALUABLE (hold solve lost at t = 0.9005 with f_EFE >= 0.5)))
+
+== Solver check of the lost hold solves (information): the same run with 200 hold iterations in place of 25
+  Pal4 canonical SS stream circ: hold_maxit 200: stop hold solve lost at t = 3.8735486284130975 (hold/Poisson solve failed: hold/AQUAL Newton did not converge (relative residual 5.43e-06)); graded run (25): stop hold solve lost at t = 3.8735486284130975; monopole flux needed 0.215 at r = 1.8 r_M, host share 0.084 (cap 1 = a0)
+
+== Solver check of the lost hold solves (information): where stages 1-3 fail, retry with MBF5's plain Newton
+   from the last step's solution (--retry 1; identical to the graded run until the first failure)
+  Pal4 canonical SS stream circ nphi 8: stop tend at t = 12 t_M (retries 1, recovered 1); graded run stop hold solve lost at t = 3.8735486284130975; largest |f diff| to it before its stop 0.0e+00
+     end f_EFE 3.33 r_M: -0.0002, 6.66 r_M: 0.0002; t_f (C5) 4.5, 4.5; settled True, True
+  WB alt SS stream circ nphi 8: stop hold solve lost at t = 0.9 t_M (retries 1, recovered 0); graded run stop hold solve lost at t = 0.9004511866690754; largest |f diff| to it before its stop 0.0e+00
+     end f_EFE 0.564 r_M: 0.5820, 1.13 r_M: 0.4979, 2.26 r_M: 0.6463; t_f (C5) None, 0.9000000000000002, None; settled False, False, False
+  WB canonical SS stream plunge nphi 1 CC1: stop tend at t = 1.5 t_M (retries 3, recovered 3); graded run stop hold solve lost at t = 0.7042463249409525; largest |f diff| to it before its stop 0.0e+00
+     end f_EFE 0.513 r_M: 0.4104, 1.03 r_M: 0.2370, 2.05 r_M: 0.2354, 3.08 r_M: 0.2244; t_f (C5) 0.7000000000000001, 0.7000000000000001, 0.7500000000000001, 0.7500000000000001; settled True, True, True, True
+     against MBF5's stored plunge (stream along the push): largest |f diff| over the history 0.0003 (124 comparisons, to t = 1.5 t_M)
+  WB canonical SS stream circ nphi 8: stop hold solve lost at t = 0.85 t_M (retries 1, recovered 0); graded run stop hold solve lost at t = 0.8579403293202961; largest |f diff| to it before its stop 0.0e+00
+     end f_EFE 0.513 r_M: 0.5793, 1.03 r_M: 0.4931, 2.05 r_M: 0.6606; t_f (C5) None, 0.8500000000000002, None; settled False, False, False
+
+== Runs stopped by hand (no JSON; printed history in stopped_logs/, information only)
+  Pal 4 canonical, SS with both effects, nphi 16 (solver/grid check): printed to t = 5 t_M
+     t = 3: f_EFE (graded radii) 1.0597 / 1.0090
+     t = 3.5: f_EFE (graded radii) 1.2800 / 0.9882
+     t = 4: f_EFE (graded radii) -0.0001 / 0.5472
+     t = 4.5: f_EFE (graded radii) -0.0001 / 0.0002
+     t = 5: f_EFE (graded radii) -0.0001 / 0.0002
+  wide binary canonical, boost N = 2 (Omega_b 1.571, P_b 4 t_M): printed to t = 5.5 t_M
+     t = 3: f_EFE (graded radii) 0.4097 / 0.2346 / 0.2352
+     t = 3.5: f_EFE (graded radii) 0.4096 / 0.2348 / 0.2262
+     t = 4: f_EFE (graded radii) 0.4086 / 0.2342 / 0.2274
+     t = 4.5: f_EFE (graded radii) 0.4061 / 0.2323 / 0.2348
+     t = 5: f_EFE (graded radii) 0.4042 / 0.2318 / 0.2423
+     t = 5.5: f_EFE (graded radii) 0.4104 / 0.2365 / 0.2408
+
+== MS with the host's charge streaming at w (wide binary, canonical): the stream's share
+  t_end 1 (stop tend): 5 kAU with stream 0.7068, effect (ii) 0.7017, diff +5.06e-03; 10 kAU with stream 0.6289, effect (ii) 0.6234, diff +5.43e-03; 20 kAU with stream 0.8662, effect (ii) 0.8639, diff +2.21e-03
+  largest |with stream - effect (ii)| at the times both printed: 0.0054 (t = 1.0, 10 kAU)
+
+== Boost scan (information only): P_b = N t_f,plunge, push g_ext, R0_b = g_ext / Omega_b^2, C and K on, T off
+  WB|N20: not run
+  WB|N6: Omega_b 0.5236, P_b 12, R0_b 6.929; ran 20.25 t_M = 1.69 P_b (stop wallcap; r_s 0.454945): 5 kAU f_EFE 0.4104 (plunge MBF5 0.4106), settled True, t_f(C5) 1.75, Omega_b/omega(r) 0.175; 10 kAU f_EFE 0.2370 (plunge MBF5 0.2371), settled True, t_f(C5) 1.5, Omega_b/omega(r) 0.465; 20 kAU f_EFE 0.2353 (plunge MBF5 0.2355), settled True, t_f(C5) 2.0, Omega_b/omega(r) 1.31
+  WB|N2: not run
+  Pal4|N20: Omega_b 0.02618, P_b 240, R0_b 134.2; ran 33 t_M = 0.14 P_b (stop gone and settled; r_s None): 15.9 pc f_EFE 0.0005 (plunge MBF5 0.0007), settled True, t_f(C5) 11.0, Omega_b/omega(r) 0.112; 31.8 pc f_EFE 0.0021 (plunge MBF5 0.0027), settled True, t_f(C5) 13.0, Omega_b/omega(r) 0.195
+  Pal4|N6: Omega_b 0.08727, P_b 72, R0_b 12.08; ran 32 t_M = 0.44 P_b (stop gone and settled; r_s None): 15.9 pc f_EFE -0.0000 (plunge MBF5 0.0009), settled True, t_f(C5) 11.0, Omega_b/omega(r) 0.372; 31.8 pc f_EFE 0.0005 (plunge MBF5 0.0031), settled True, t_f(C5) 13.0, Omega_b/omega(r) 0.649
+  Pal4|N2: Omega_b 0.2618, P_b 24, R0_b 1.342; ran 31 t_M = 1.29 P_b (stop wallcap; r_s None): 15.9 pc f_EFE 0.6435 (plunge MBF5 0.0011), settled False, t_f(C5) 13.0, Omega_b/omega(r) 1.12; 31.8 pc f_EFE 0.5080 (plunge MBF5 0.0037), settled False, t_f(C5) 17.0, Omega_b/omega(r) 1.95
+
+== C-C2 push off at the physical rate: line max|f_EFE - 1| <= 0.02
+  WB canonical: t_end 6 t_M (physical run length 20), stop tend, max|f_avg - 1| = 8.19e-04 -> PASS
+  Pal4 canonical: t_end 40 t_M (physical run length 36), stop tend, max|f_avg - 1| = 7.98e-04 -> PASS
+  Draco canonical: t_end 40 t_M (physical run length 39), stop tend, max|f_avg - 1| = 2.09e-03 -> PASS
+== C-C4 mirror Omega -> -Omega: line same f (direction average) to 1e-3 at equal times
+  physical: compared to t = 6 t_M: max|f(-Omega) - f(+Omega)| = 0.00e+00 -> PASS (mirror of the sides: max|f_-y(-Omega) - f_+y(+Omega)| = 0.00e+00)
+  boost N = 6: compared to t = 12 t_M: max|f(-Omega) - f(+Omega)| = 0.00e+00 -> PASS (mirror of the sides: max|f_-y(-Omega) - f_+y(+Omega)| = 0.00e+00)
+
+== Convergence (canonical, MS, physical rate): line |delta f| <= 0.03 against production at the compared radius
+  WB nphi 16 at t = 6 t_M: 5 kAU 0.4104 vs 0.4104 (delta +0.0000); 10 kAU 0.2371 vs 0.2371 (delta +0.0000); 20 kAU 0.2358 vs 0.2358 (delta +0.0000) -> compared radius |delta| 0.0000 PASS (largest over the history at the compared radius 0.0010, t = 1.75)
+  WB lo (dln r 0.08, 32 theta) at t = 6 t_M: 5 kAU 0.4168 vs 0.4104 (delta +0.0064); 10 kAU 0.2271 vs 0.2371 (delta -0.0100); 20 kAU 0.2266 vs 0.2358 (delta -0.0092) -> compared radius |delta| 0.0100 PASS (largest over the history at the compared radius 0.0159, t = 2.25)
+  WB box r_out 4000 at t = 6 t_M: 5 kAU 0.4113 vs 0.4104 (delta +0.0009); 10 kAU 0.2363 vs 0.2371 (delta -0.0007); 20 kAU 0.2354 vs 0.2358 (delta -0.0004) -> compared radius |delta| 0.0007 PASS (largest over the history at the compared radius 0.0008, t = 3.75)
+  Pal4 nphi 16 at t = 36 t_M: 15.9 pc 0.0004 vs 0.0004 (delta +0.0000); 31.8 pc 0.0017 vs 0.0017 (delta +0.0000) -> compared radius |delta| 0.0000 PASS (largest over the history at the compared radius 0.0008, t = 11.0)
+  Pal4 lo (dln r 0.08, 32 theta): not run
+
+== Core scan (information): wide binary, canonical, physical rate, against MBF5's plunge core scan
+  r_in 0.15: not run
+  r_in 0.1: not run
+
+F_TABLE.tsv: 121 rows
