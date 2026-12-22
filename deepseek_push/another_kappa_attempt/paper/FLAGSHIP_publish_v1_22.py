@@ -13,7 +13,7 @@ and the v1.22 receipt does not; the source says version 1.22; metadata is versio
 The archive holds the paper source and figures, the K14/K17/K18 review companion (source and PDF), every top-level lane file
 (scripts, outputs, frozen criteria, notes, Lean files and captures), the independent review folder and the TSC1/TCV1 lane
 folders; the internal review handoff is left out.
-Version 1.22 is corrections only: the gate card (9 PASS / 4 FAILS / 4 NOT DECIDED at 2026-12-21, reachable maximum 12/17), the lower edge of the z = 3 cutoff range (12.2 meV, CUT2) and four references. The CUT2 folder and the results and dated decisions behind the changed rows join the archive. The draft keeps no v1.21 file: PDF and archive are replaced.
+Version 1.22 is corrections only: the gate card (at 2026-12-22: canonical 9 PASS / 4 FAILS / 4 NOT DECIDED, alt 9 / 5 / 3, reachable maximum 11/17 on each), the lower edge of the z = 3 cutoff range (12.2 meV, CUT2) and four references. The CUT2 folder and the results and dated decisions behind the changed rows join the archive. The draft keeps no v1.21 file: PDF and archive are replaced.
 HTTP helpers and token() are those of DR4REC1_zenodo_publish.py, imported read-only. Information only; adopts nothing.
 """
 import glob, hashlib, importlib.util, json, os, subprocess, sys, zipfile
@@ -51,6 +51,7 @@ D21 = "closure_2026_12_21"
 CARD = [f"{D21}/RHOC2_all_rows_swing/RESULT.md", f"{D21}/RHOC2_all_rows_swing/CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md",
         f"{D21}/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md", f"{D21}/CLD_ten_cluster_doors/CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md",
         f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md", f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md",
+        f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md", f"{D21}/MGR1_milky_way_gate_rescore/g12_rule.out", f"{D21}/MGR1_milky_way_gate_rescore/g12_reach.out",
         f"{D21}/MGR1_milky_way_gate_rescore/RESULT.md", f"{D21}/MCC1_monari_cepheid_curve/RESULT.md", f"{D21}/SWP1_every_paper_since_gaia_dr4/RESULT.md",
         f"{D21}/GDC1_cluster_gas_decider/RESULT.md", f"{D21}/LSC1_one_lensing_scale/RESULT.md", f"{D21}/JCF1_joint_cluster_fit/RESULT.md", f"{D21}/CLD_ten_cluster_doors/RESULT.md"]
 LANEF = sorted(f for f in os.listdir(LANE) if os.path.isfile(os.path.join(LANE, f)) and not f.startswith("REVIEW_FOR_CLAUDE"))
@@ -77,14 +78,14 @@ def gates(argv):
     entries = [(os.path.join(HERE, f), f"kappa_half_flagship/paper/{f}") for f in PAPER] + \
               [(os.path.join(LANE, f), f"kappa_half_flagship/lane/{f}") for f in LANEF] + \
               [(os.path.join(d, f), f"kappa_half_flagship/{tag}/{f}") for d, tag in EXTRA for f in sorted(os.listdir(d)) if os.path.isfile(os.path.join(d, f)) and not f.endswith((".zip", ".log", ".pdf"))] + \
-              [(os.path.join(ROOT, f), "kappa_half_flagship/gate_card_2026_12_21/" + f.split("/", 1)[1]) for f in CARD]
+              [(os.path.join(ROOT, f), "kappa_half_flagship/gate_card_2026_12_22/" + f.split("/", 1)[1]) for f in CARD]
     for p, _ in entries + [(PDF, None), (META, None)]:
         if head(p) != open(p, "rb").read(): refuse(f"{os.path.relpath(p, ROOT)} is not committed at HEAD as on disk")
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         for p, arc in entries:
             bb = open(p, "rb").read()
             if b"/" + b"Users/" in bb or b"github" + b".com/" in bb: refuse(f"home path or repository URL in {arc}")
-            zi = zipfile.ZipInfo(arc, date_time=(2026, 12, 21, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; z.writestr(zi, bb)
+            zi = zipfile.ZipInfo(arc, date_time=(2026, 12, 22, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; z.writestr(zi, bb)
     meta = json.load(open(META))
     if meta["metadata"]["version"] != "1.22" or "NEW VERSION of deposition 25466771" not in meta["built_from"]["record"]: refuse("metadata is not v1.22 of 25466771")
     txt = subprocess.run(["pdftotext", PDF, "-"], capture_output=True, text=True).stdout

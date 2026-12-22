@@ -172,25 +172,32 @@ fig.savefig(os.path.join(FIG, "fig_robustness.pdf"), bbox_inches="tight")
 plt.close(fig)
 
 # ---------------------------------------------------------------- gate board
-fig, ax = plt.subplots(figsize=(9.2, 3.25))
-ax.set_xlim(0, 17); ax.set_ylim(0, 3.2); ax.axis("off")
+fig, ax = plt.subplots(figsize=(9.2, 3.55))
+ax.set_xlim(0, 17); ax.set_ylim(0, 3.5); ax.axis("off")
 gates = [("G1", "PASS"), ("G3", "PASS"), ("G4", "PASS"), ("G5", "PASS"), ("G6", "PASS"),
          ("G7", "PASS"), ("G8", "PASS"), ("G9", "PASS"), ("G14", "PASS"),
          ("G0b", "FAILS"), ("G2", "FAILS"), ("G10c", "FAILS"), ("G11a", "FAILS"),
-         ("G12", "ND"), ("G13a", "ND"), ("G15", "ND"), ("G16", "ND")]
-count = {w: sum(1 for _, s in gates if s == w) for w in ("PASS", "FAILS", "ND")}
-assert (len(gates), count["PASS"], count["FAILS"], count["ND"]) == (17, 9, 4, 4)
+         ("G12", "ND/FAILS"), ("G13a", "ND"), ("G15", "ND"), ("G16", "ND")]   # canonical/alt where the footings differ
+word = lambda s, foot: (s.split("/") * 2)[foot]
+for foot, want in ((0, (9, 4, 4)), (1, (9, 5, 3))):
+    assert len(gates) == 17 and tuple(sum(word(s, foot) == w for _, s in gates) for w in ("PASS", "FAILS", "ND")) == want
 colors = {"PASS": "#cfe8cf", "FAILS": "#f3c4c4", "ND": "#d9d9d9"}
 edge = {"PASS": "#2e6b34", "FAILS": "#8b1a1a", "ND": "#555555"}
 for i, (name, st) in enumerate(gates):
     x = 0.1 + i * 1.0
-    ax.add_patch(Rectangle((x, 1.25), 0.9, 0.95, fc=colors[st], ec=edge[st], lw=0.9))
+    if "/" in st:   # upper half canonical, lower half alt
+        for foot, y, y1 in ((1, 1.25, 1.25), (0, 1.725, 2.2)):   # no line between the halves: it would strike through the name
+            ax.add_patch(Rectangle((x, y), 0.9, 0.475, fc=colors[word(st, foot)], ec="none"))
+            ax.plot([x, x, x + 0.9, x + 0.9], [1.725, y1, y1, 1.725], color=edge[word(st, foot)], lw=0.9, solid_capstyle="butt", solid_joinstyle="miter")
+        ax.text(x + 0.45, 0.72, f"{word(st, 0)} (can.)\n{word(st, 1)} (alt)", ha="center", va="center", fontsize=6.6, linespacing=1.25)
+    else:
+        ax.add_patch(Rectangle((x, 1.25), 0.9, 0.95, fc=colors[st], ec=edge[st], lw=0.9))
+        ax.text(x + 0.45, 0.72, st, ha="center", va="center", fontsize=7.4, rotation=0)
     ax.text(x + 0.45, 1.73, name, ha="center", va="center", fontsize=9.0, weight="bold")
-    ax.text(x + 0.45, 0.68, st, ha="center", va="center", fontsize=7.4, rotation=0)
-ax.text(0.1, 2.75, "The 17-row gate card at 2026-12-21", fontsize=11, weight="bold")
-ax.text(0.1, 2.35, "9 PASS   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   4 NOT DECIDED (G12, G13a, G15, G16)",
-        fontsize=9.2)
-ax.text(0.1, 0.22, "ND = NOT DECIDED.  Every row carries a final word.  Reachable maximum 12/17 on the adopted rules; 17/17 unreachable in the frozen row set.",
+ax.text(0.1, 3.12, "The 17-row gate card at 2026-12-22", fontsize=11, weight="bold")
+ax.text(0.1, 2.75, "canonical:  9 PASS   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   4 NOT DECIDED (G12, G13a, G15, G16)", fontsize=9.2)
+ax.text(0.1, 2.42, "alt:  9 PASS   ·   5 FAILS (the same four and G12)   ·   3 NOT DECIDED (G13a, G15, G16)", fontsize=9.2)
+ax.text(0.1, 0.22, "ND = NOT DECIDED.  Every row carries a final word.  Reachable maximum 11/17 on each footing; 17/17 unreachable in the frozen row set.",
         fontsize=8.3, style="italic")
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(FIG, "fig_gateboard.pdf"), bbox_inches="tight")
