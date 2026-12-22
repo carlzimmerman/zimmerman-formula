@@ -1,0 +1,48 @@
+nwt22.py:149: RuntimeWarning: divide by zero encountered in matmul
+  e2 = np.einsum('ap,pq,aq->a', X, Gi, X); eb = X @ Gi @ dl
+nwt22.py:149: RuntimeWarning: overflow encountered in matmul
+  e2 = np.einsum('ap,pq,aq->a', X, Gi, X); eb = X @ Gi @ dl
+nwt22.py:149: RuntimeWarning: invalid value encountered in matmul
+  e2 = np.einsum('ap,pq,aq->a', X, Gi, X); eb = X @ Gi @ dl
+== controls
+  control Q vanishes on coordinate changes: PASS
+  control tau -> 0, resting surface: waves at c, the rest at zero: FAIL
+== test 1, E1: the symmetric surface. a^4 rho_t sqrt(rho_total) = C
+  radiation: rho_t ~ a^-2, w = -0.3333  (dust needs a^-3, w = 0)
+  matter: rho_t ~ a^-2.5, w = -0.1667  (dust needs a^-3, w = 0)
+  WORD E1: FAILS AT test 1 (not dust); rescue E2
+  control E1 radiation, general symbol = hand formula: PASS
+    omega/k = [-0.+0.5745j  0.-0.5745j]
+  control E1 matter, general symbol = hand formula: PASS
+    omega/k = [ 0.0288 -0.0288]
+== test 1, E2: crumpled surface; H l = 0.01; embedding share of matter 0.844
+  isotropic crumple: w = -2.4998e-05, -H^2 l^2/4 = -2.5000e-05; beta/eps = 0.1974; rate = 1.3783 k l H
+  |w|^(1/2) c <= 13 km/s at z = 3 needs l <= 84 kpc; any smaller l passes. Amount rho_t a^3 = a function of place: FREE START
+== test 2, E2: twelve roots of the full symbol
+  b_0i = 0.0 H, tide 0.0: 40 backgrounds, growth rate/k: min 7.43e-03 median 1.93e-02 max 3.85e-01
+  b_0i = 0.0 H, tide 0.3: 40 backgrounds, growth rate/k: min 6.01e-03 median 2.20e-02 max 2.93e-01
+  b_0i = 1.0 H, tide 0.0: 40 backgrounds, growth rate/k: min 7.01e-03 median 1.95e-02 max 1.71e-01
+  b_0i = 1.0 H, tide 0.3: 40 backgrounds, growth rate/k: min 6.95e-03 median 1.89e-02 max 7.55e-02
+  b_0i = 0.1 H, tide 0.3: 40 backgrounds, growth rate/k: min 7.25e-03 median 1.85e-02 max 9.95e-02
+  control Gauss and (RT) hold on every background: PASS
+  control full symbol = slow-pair formula at b_0i = 0 (H l = 0.01): FAIL
+    largest relative difference 0.08726755761098226
+  scaling with l:
+    H l = 0.03: rate/(k l H) = 1.3795
+    H l = 0.01: rate/(k l H) = 1.3784
+    H l = 0.003: rate/(k l H) = 1.3783
+  second derivation (published slow equations, by hand): Gamma^4 - (eps+2 beta)k^2 Gamma^2 + (beta^2 - eps beta)k^4 = 0, the same pair
+  k l = 10: 14 e-folds each time the universe grows by e; ordinary dust 1
+  k l = 100: 138 e-folds each time the universe grows by e; ordinary dust 1
+  k l = 1000: 1378 e-folds each time the universe grows by e; ordinary dust 1
+  stable backgrounds: 0 of 200. WORD E2: FAILS AT test 2
+== test 2, E3: several bulk times
+  six time-like normals, best (icosahedral) crumple, share 0.100: growth/k = 1.02e-05
+  six time-like normals, best (icosahedral) crumple, share 0.160: growth/k = 1.29e-05
+  six time-like normals, best (icosahedral) crumple, share 0.180: growth/k = 4.63e-04
+  six time-like normals, best (icosahedral) crumple, share 0.844: growth/k = 2.11e-03
+  19962 random crumples, any mix of normals: stable at the needed share 0.844: 0; least total/embedding by number of time-like normals: {6: 8.821, 5: inf, 4: 1.803, 3: inf} (theorem for six: 6)
+  six time-like normals: embedding share of the total at most 1/6 = 0.1667; needed 0.8440
+  WORD E3: FAILS AT test 2
+WORD canonical (a0 9.3603e-11): FAILS AT test 2 (motion: growth without limit at short wavelengths)
+WORD alt (a0 1.1312e-10): FAILS AT test 2 (motion: growth without limit at short wavelengths) (no a0 enters)

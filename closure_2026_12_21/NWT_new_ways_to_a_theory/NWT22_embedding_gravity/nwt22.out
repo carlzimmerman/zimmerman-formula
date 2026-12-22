@@ -1,0 +1,54 @@
+== controls
+  control Q vanishes on coordinate changes: PASS
+  control tau -> 0, resting surface: waves at c, the rest at zero: PASS
+    largest of the eight zeros (a fourfold root, so rounding to the power 1/4): 9.6e-05
+== test 1, E1: the symmetric surface. a^4 rho_t sqrt(rho_total) = C
+  radiation: rho_t ~ a^-2, w = -0.3333  (dust needs a^-3, w = 0)
+  matter: rho_t ~ a^-2.5, w = -0.1667  (dust needs a^-3, w = 0)
+  WORD E1: FAILS AT test 1 (not dust); rescue E2
+  control E1 radiation, general symbol = hand formula: PASS
+    omega/k = [-0.+0.5745j  0.-0.5745j]
+  control E1 matter, general symbol = hand formula: PASS
+    omega/k = [ 0.0288 -0.0288]
+== test 1, E2: crumpled surface; H l = 0.01; embedding share of matter 0.844
+  isotropic crumple: w = -2.4998e-05, -H^2 l^2/4 = -2.5000e-05; beta/eps = 0.1974; rate = 1.3783 k l H
+  |w|^(1/2) c <= 13 km/s at z = 3 needs l <= 84 kpc; any smaller l passes. Amount rho_t a^3 = a function of place: FREE START
+== test 2, E2: twelve roots of the full symbol
+  b_0i = 0.0 H, tide 0.0: 40 backgrounds, growth rate/k: min 7.43e-03 median 1.93e-02 max 3.85e-01
+  b_0i = 0.0 H, tide 0.3: 40 backgrounds, growth rate/k: min 6.01e-03 median 2.20e-02 max 2.93e-01
+  b_0i = 1.0 H, tide 0.0: 40 backgrounds, growth rate/k: min 7.01e-03 median 1.95e-02 max 1.71e-01
+  b_0i = 1.0 H, tide 0.3: 40 backgrounds, growth rate/k: min 6.95e-03 median 1.89e-02 max 7.55e-02
+  b_0i = 0.1 H, tide 0.3: 40 backgrounds, growth rate/k: min 7.25e-03 median 1.85e-02 max 9.95e-02
+  control Gauss and (RT) hold on every background: PASS
+    slow-pair formula against the full symbol at H l = 0.01, b_0i = 0: median difference 6.7e-04, largest 8.7e-02
+    the same at H l = 0.002: largest 1.2e-03
+  control the formula is the small-l limit of the full symbol: PASS
+  scaling with l:
+    H l = 0.03: rate/(k l H) = 1.3795
+    H l = 0.01: rate/(k l H) = 1.3784
+    H l = 0.003: rate/(k l H) = 1.3783
+  second derivation (published slow equations, by hand): Gamma^4 - (eps+2 beta)k^2 Gamma^2 + (beta^2 - eps beta)k^4 = 0, the same pair
+  k l = 10: 14 e-folds each time the universe grows by e; ordinary dust 1
+  k l = 100: 138 e-folds each time the universe grows by e; ordinary dust 1
+  k l = 1000: 1378 e-folds each time the universe grows by e; ordinary dust 1
+  stable backgrounds: 0 of 200. WORD E2: FAILS AT test 2
+== test 2, E3: several bulk times
+  six time-like normals, best (icosahedral) crumple, share 0.100: growth/k = 1.02e-05
+  six time-like normals, best (icosahedral) crumple, share 0.160: growth/k = 1.29e-05
+  six time-like normals, best (icosahedral) crumple, share 0.180: growth/k = 4.63e-04
+  six time-like normals, best (icosahedral) crumple, share 0.844: growth/k = 2.11e-03
+  six time-like normals: theorem, total >= 6 x embedding, share at most 0.1667; needed 0.8440: FAILS
+  three time-like and three space-like normals (bulk 6 space + 4 time), one chosen crumple, share 0.844
+    b_0i of size 0.0 H: stable in all 10 directions 12/12; largest growth/k 8.4e-05; fastest slow wave 1.5e-02 c
+    b_0i of size 0.03 H: stable in all 10 directions 8/12; largest growth/k 7.8e-04; fastest slow wave 1.5e-02 c
+    b_0i of size 0.1 H: stable in all 10 directions 1/12; largest growth/k 1.2e-03; fastest slow wave 1.5e-02 c
+    b_0i of size 0.3 H: stable in all 10 directions 0/12; largest growth/k 2.1e-03; fastest slow wave 1.6e-02 c
+    b_0i of size 1.0 H: stable in all 10 directions 0/12; largest growth/k 4.0e-03; fastest slow wave 2.0e-02 c
+    b_0i of size 3.0 H: stable in all 10 directions 0/12; largest growth/k 1.6e-02; fastest slow wave 3.7e-02 c
+    b_0i of size 10.0 H: stable in all 10 directions 0/12; largest growth/k 5.9e-02; fastest slow wave 1.0e-01 c
+    size b_0i grows to in one Hubble time, |b_00||b_ij|/3 (order of magnitude): 81.0 H;  pressure/energy -1.8e-03
+  WORD E3: NOT EVALUABLE: stable at an instant for chosen crumples; whether it can stay so everywhere and in time is not computed
+WORD canonical (a0 9.3603e-11): FAILS AT test 2 (motion: growth without limit at short wavelengths)
+WORD alt (a0 1.1312e-10): FAILS AT test 2 (motion: growth without limit at short wavelengths) (no a0 enters)
+  scope: one bulk time (E1, E2). E3, several bulk times: POCKET
+exit 0

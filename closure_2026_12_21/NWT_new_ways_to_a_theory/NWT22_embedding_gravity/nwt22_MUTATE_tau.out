@@ -1,0 +1,51 @@
+== controls
+  control Q vanishes on coordinate changes: PASS
+  control tau -> 0, resting surface: waves at c, the rest at zero: PASS
+    largest of the eight zeros (a fourfold root, so rounding to the power 1/4): 9.6e-05
+== test 1, E1: the symmetric surface. a^4 rho_t sqrt(rho_total) = C
+  radiation: rho_t ~ a^-2, w = -0.3333  (dust needs a^-3, w = 0)
+  matter: rho_t ~ a^-2.5, w = -0.1667  (dust needs a^-3, w = 0)
+  WORD E1: FAILS AT test 1 (not dust); rescue E2
+  control E1 radiation, general symbol = hand formula: FAIL
+    omega/k = [-0.+0.5745j  0.-0.5745j]
+  control E1 matter, general symbol = hand formula: FAIL
+    omega/k = [ 0.0288 -0.0288]
+== test 1, E2: crumpled surface; H l = 0.01; embedding share of matter 0.844
+  isotropic crumple: w = -2.4998e-05, -H^2 l^2/4 = -2.5000e-05; beta/eps = -0.1974; rate = 0.3410 k l H
+  |w|^(1/2) c <= 13 km/s at z = 3 needs l <= 84 kpc; any smaller l passes. Amount rho_t a^3 = a function of place: FREE START
+== test 2, E2: twelve roots of the full symbol
+  b_0i = 0.0 H, tide 0.0: 40 backgrounds, growth rate/k: min 5.05e-37 median 5.13e-03 max 1.41e-01
+  b_0i = 0.0 H, tide 0.3: 40 backgrounds, growth rate/k: min 3.42e-34 median 7.96e-03 max 7.30e-02
+  b_0i = 1.0 H, tide 0.0: 40 backgrounds, growth rate/k: min 4.29e-03 median 8.26e-03 max 1.06e-01
+  b_0i = 1.0 H, tide 0.3: 40 backgrounds, growth rate/k: min 2.24e-03 median 9.51e-03 max 4.41e-02
+  b_0i = 0.1 H, tide 0.3: 40 backgrounds, growth rate/k: min 5.63e-04 median 6.64e-03 max 3.72e-02
+  control Gauss and (RT) hold on every background: PASS
+  scaling with l:
+    H l = 0.03: rate/(k l H) = 0.3409
+    H l = 0.01: rate/(k l H) = 0.3410
+    H l = 0.003: rate/(k l H) = 0.3410
+  second derivation (published slow equations, by hand): Gamma^4 - (eps+2 beta)k^2 Gamma^2 + (beta^2 - eps beta)k^4 = 0, the same pair
+  k l = 10: 3 e-folds each time the universe grows by e; ordinary dust 1
+  k l = 100: 34 e-folds each time the universe grows by e; ordinary dust 1
+  k l = 1000: 341 e-folds each time the universe grows by e; ordinary dust 1
+  stable backgrounds: 12 of 200. WORD E2: FAILS AT test 2
+== test 2, E3: several bulk times
+  six time-like normals, best (icosahedral) crumple, share 0.100: growth/k = 1.53e-03
+  six time-like normals, best (icosahedral) crumple, share 0.160: growth/k = 1.91e-03
+  six time-like normals, best (icosahedral) crumple, share 0.180: growth/k = 2.02e-03
+  six time-like normals, best (icosahedral) crumple, share 0.844: growth/k = 4.08e-03
+  six time-like normals: theorem, total >= 6 x embedding, share at most 0.1667; needed 0.8440: FAILS
+  three time-like and three space-like normals (bulk 6 space + 4 time), one chosen crumple, share 0.844
+    b_0i of size 0.0 H: stable in all 10 directions 0/12; largest growth/k 5.4e-03; fastest slow wave 1.0e-02 c
+    b_0i of size 0.03 H: stable in all 10 directions 0/12; largest growth/k 5.4e-03; fastest slow wave 1.0e-02 c
+    b_0i of size 0.1 H: stable in all 10 directions 0/12; largest growth/k 5.4e-03; fastest slow wave 1.0e-02 c
+    b_0i of size 0.3 H: stable in all 10 directions 0/12; largest growth/k 6.0e-03; fastest slow wave 1.2e-02 c
+    b_0i of size 1.0 H: stable in all 10 directions 0/12; largest growth/k 7.0e-03; fastest slow wave 1.4e-02 c
+    b_0i of size 3.0 H: stable in all 10 directions 0/12; largest growth/k 2.3e-02; fastest slow wave 3.1e-02 c
+    b_0i of size 10.0 H: stable in all 10 directions 0/12; largest growth/k 4.7e-02; fastest slow wave 8.1e-02 c
+    size b_0i grows to in one Hubble time, |b_00||b_ij|/3 (order of magnitude): 41.6 H;  pressure/energy 9.7e-04
+  WORD E3: FAILS AT test 2
+WORD canonical (a0 9.3603e-11): FAILS AT test 2 (motion: growth without limit at short wavelengths)
+WORD alt (a0 1.1312e-10): FAILS AT test 2 (motion: growth without limit at short wavelengths) (no a0 enters)
+  scope: one bulk time (E1, E2). E3, several bulk times: FAILS AT test 2
+exit 1
