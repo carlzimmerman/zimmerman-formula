@@ -111,7 +111,8 @@ Written from the criteria alone, on the raw catalogues; it had seen one commit t
 | 3.5 | 4.1 / 3.4 | 4.1 / 3.5 | STRAINED |
 | no slow fall | 1.6 / 1.0 | 1.6 / 1.0 | ALLOWED |
 
-- **Its attacks, run again** (canonical, mu_K 0, main row, 4.2 Gyr, 6.1 unattacked): friction 5.8; friction and merged pairs taken out 6.5; both galaxies centres of their halos 5.8; pairs that strip each other's halos down to the weight of the stars 4.0. Only the last rescues a soft clock. Its attack on the simulation's star masses (by peak halo mass) was not run again.
+- **Its attacks, run again** (canonical, mu_K 0, main row, 4.2 Gyr, 6.1 unattacked): friction 5.8; friction and merged pairs taken out 6.5; both galaxies centres of their halos 5.8; pairs that strip each other's halos down to the weight of the stars 4.0. Only the last rescues a soft clock.
+- **Its attack on the simulation's star masses** (given by peak halo mass instead) now makes the result firmer: ratios 1.02, 1.06, 1.03, 0.94, no slow fall 1.1, mu_K 0 6.2 and 0.95 5.8 on the main row.
 - It did not reproduce the 1,593 pairs quoted in the criteria. That quick count used |dv| < 1500 and left out the rule on unmeasured targets.
 
 ## What is not shown
