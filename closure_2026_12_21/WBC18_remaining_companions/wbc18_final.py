@@ -23,8 +23,8 @@ def table(name):
 def main():
     V = {r["source_id"]: r for r in read_csv(HERE / "WBC18_gaia_dr4.csv")}
     PX, PL, WD, SI, SN, LI, DE, PS, RV, GR = (table(k) for k in ("parallax", "published_lists", "wds", "simbad", "simbad_by_name", "literature", "decoy", "ps1", "rv", "groups"))
-    H, ADD = {}, {}
-    for f, d in (("WBC18_catalogue_hits.csv", H), ("WBC18_catalogue_hits_addendum_A.csv", ADD)):
+    H, ADD, ADC = {}, {}, {}
+    for f, d in (("WBC18_catalogue_hits.csv", H), ("WBC18_catalogue_hits_addendum_A.csv", ADD), ("WBC18_catalogue_hits_addendum_C.csv", ADC)):
         for r in read_csv(HERE / f):
             if r["counts"] == "yes":
                 d.setdefault(r["third_sid"], []).append(r)
@@ -51,9 +51,9 @@ def main():
             own = [x for x in f if any(o in x for o in OWN)]
             why["ALREADY_PUBLIC"] = "; ".join(filter(None, [LI[s]["zenodo_works"], LI[s]["openalex_works"], "Skydex, this programme's own entry" if own else "",
                                                             "Skydex: " + ", ".join(x for x in f if x not in own) if len(own) < len(f) else ""]))
-        more = ADD.get(s, [])
-        if extra or more:
-            why["CATALOGUED_EXTRA"] = "; ".join(filter(None, [lab(extra), "addendum A: " + lab(more) if more else ""]))
+        more, eight = ADD.get(s, []), ADC.get(s, [])
+        if extra or more or eight:
+            why["CATALOGUED_EXTRA"] = "; ".join(filter(None, [lab(extra), "addendum A: " + lab(more) if more else "", "addendum C: " + lab(eight) if eight else ""]))
         if DE[s]["field"] == "missing":
             pend.append("FIELD")
         elif DE[s]["recovered"] != "yes":
@@ -71,7 +71,7 @@ def main():
         rest = {k for k in why if k != "CATALOGUED_EXTRA"}
         only78 = bool(five) and all(r["table"] == "superwide78" for r in five)
         g, v = GR[s], V[s]
-        weak = bool(extra) and not more and all(r["table"].startswith("kervella") and not (r["partners"].startswith("host") and "bound 1" in r["note"]) for r in extra)
+        weak = bool(extra) and not more and not eight and all(r["table"].startswith("kervella") and not (r["partners"].startswith("host") and "bound 1" in r["note"]) for r in extra)
         out.append(dict(
             third_sid=s, verdict=verdict, group=g["group"], reasons=" | ".join(f"{k}: {why[k]}" for k in ORDER if k in why),
             flag="; ".join(filter(None, ["velocity disagrees with the host (NOT_BOUND_3D)" if RV[s]["rv_class"] == "NOT_BOUND_3D" else "",
@@ -81,7 +81,7 @@ def main():
             parallax_error=f"{num(v['parallax_error']):.4f}", pmra=f"{num(v['pmra']):.4f}", pmdec=f"{num(v['pmdec']):.4f}", sep_AU=g["sep_AU"], sep_AB_AU=g["sep_AB_AU"],
             v_rel=g["v_rel"], v_rel_err=g["v_rel_err"], v_esc=g["v_esc"], v_esc_fw=g["v_esc_fw"], group_alt_a0=g["group_alt"], S1_group=g["S1_group"], S1_v_rel=g["S1_v_rel"], S1_v_esc=g["S1_v_esc"],
             S2_group_minus2s=g["S2_group_minus2s"], S2_group_plus2s=g["S2_group_plus2s"], S3_group=g["S3_group"], rv_class=RV[s]["rv_class"], simbad=SI[s]["status"], simbad_id=SI[s].get("main_id", ""), simbad_by_name=SN[s]["by_name"], other_names=SN[s]["names"],
-            panstarrs=PS[s]["status"], field=DE[s]["field"], passes_without_addendum_A="yes" if not pend and (not why or set(why) == {"CATALOGUED_EXTRA"} and not extra) else "no", passes_without_extra_catalogues="yes" if not rest and not pend else "no",
+            panstarrs=PS[s]["status"], field=DE[s]["field"], passes_without_addendum_A="yes" if not pend and (not why or set(why) == {"CATALOGUED_EXTRA"} and not extra and not eight) else "no", passes_without_extra_catalogues="yes" if not rest and not pend else "no",
             passes_without_superwide78_and_extra="yes" if not (rest - ({"CATALOGUED"} if only78 else set())) and not pend else "no"))
     bad = [r["third_sid"] for r in out if not all(is_id(r[k]) for k in ("third_sid", "sid_A", "sid_B"))]
     if bad or len(out) != 185 or len({r["third_sid"] for r in out}) != 185:

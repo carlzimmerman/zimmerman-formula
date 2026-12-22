@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """WBC18 step 4: Kervella+2022 table A3 (8.1 million rows) is looked up star by star instead of downloaded.
 
-  ids   every id of every companion's chain, 60 per request, against EDR3-Source and EDR3-Parent
+  ids   every id of every companion's chain, 60 per request, against EDR3-Source (the star is listed as somebody's neighbour)
+        and EDR3-Parent (the star is the survey's target and has neighbours of its own)
   pos   one 1.0" cone per companion at the catalogue epoch 2016.0
-  merge one table in the same layout as the other downloads, so that wbc18_catalogues.py reads it
-A known row of the table is looked up first; the run stops if the server does not return it.
-Usage: python3 -I wbc18_kervella3.py CATS_DIR ids | pos K N | merge
+  merge one table in the same layout as the other downloads, so that wbc18_catalogues.py reads it; refuses if a request is missing
+Every request with ids also holds a star that is known to be in the table in both roles; an answer without it is not used.
+Corrected 2026-12-21 23:21: the first run had stopped after 4 of 12 EDR3-Parent requests and the merge step did not notice.
+Usage: python3 -I wbc18_kervella3.py CATS_DIR ids EDR3-Source | ids EDR3-Parent | pos K N | merge
 """
 import sys
 import time
@@ -17,6 +19,8 @@ from wbc18_common import RULER, VIZIER, curl, move  # noqa: E402
 
 COLS = ["T", "HIP-Parent", "EDR3-Parent", "EDR3-Source", "RA_ICRS", "DE_ICRS", "Gmag", "TotSc", "Bnd"]
 KNOWN = ("6020087747064945920", 251.99847787124, -35.07178943796)
+BOTH = "2958510160822448128"  # one of the published 262: neighbour in one row, target in two
+STEP = 60
 
 
 def ask(extra, tries=6):
@@ -39,25 +43,30 @@ def ask(extra, tries=6):
 def main():
     d, mode = Path(sys.argv[1]) / "kervella3", sys.argv[2]
     d.mkdir(parents=True, exist_ok=True)
+    T = load_targets()
+    ids = sorted({i for t in T for i in t["ids"]})
     if mode == "merge":
+        need = [f"part_ids_{c}_{k // STEP:02d}.txt" for c in ("Source", "Parent") for k in range(0, len(ids), STEP)]
+        lost = [n for n in need if not (d / n).exists() or BOTH not in (d / n).read_text()]
+        seen = {x for f in d.glob("pos_*.done") for x in f.read_text().split()}
+        if lost or {t["sid"] for t in T} - seen:
+            sys.exit(f"incomplete: {len(lost)} of {len(need)} id requests and {len({t['sid'] for t in T} - seen)} positions have no answer {lost[:4]}")
         lines = {x for f in d.glob("part_*.txt") for x in f.read_text().split("\n") if x.strip()}
         (d / "table.tsv").write_text("\t".join(COLS) + "\n" + "\n".join("-" * 5 for _ in range(1)) + "\n" + "\n".join(sorted(lines)) + "\n")
-        done = sum(1 for f in d.glob("pos_*.done") for _ in f.read_text().split())
-        print(len(lines), "different rows;", done, "positions answered;", len(list(d.glob("part_ids_*.txt"))), "id batches answered")
+        print("PASS", len(lines), "different rows;", len(seen), "of", len(T), "positions answered;", len(need), "of", len(need), "id requests answered, the known star in each")
         return 0
-    T = load_targets()
     if not any(KNOWN[0] in x for x in ask([f"EDR3-Source={KNOWN[0]}"]) or []) or not any(KNOWN[0] in x for x in ask([f"-c={KNOWN[1]} {KNOWN[2]:+}", "-c.rs=1"]) or []):
         sys.exit("known row not returned; stopping")
     print("known row found by id and by position", flush=True)
     bad = 0
     if mode == "ids":
-        ids = sorted({i for t in T for i in t["ids"]})
-        for col in ("EDR3-Source", "EDR3-Parent"):
-            for k in range(0, len(ids), 60):
-                f = d / f"part_ids_{col[5:]}_{k // 60:02d}.txt"
-                if f.exists():
+        for col in sys.argv[3:]:
+            for k in range(0, len(ids), STEP):
+                f = d / f"part_ids_{col[5:]}_{k // STEP:02d}.txt"
+                if f.exists() and BOTH in f.read_text():
                     continue
-                r = ask([f"{col}={','.join(ids[k:k + 60])}"])
+                r = ask([f"{col}={','.join(ids[k:k + STEP] + [BOTH])}"])
+                r = r if r and any(BOTH in x for x in r) else None
                 bad += r is None
                 if r is not None:
                     f.write_text("\n".join(r))

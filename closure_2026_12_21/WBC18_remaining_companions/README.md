@@ -1,8 +1,8 @@
 # WBC18: the 185 audited companions that were never published
 
 Checked 2026-12-21 with the checks of the published lists (WBC14) and a wider search of older catalogues. The rules were committed
-first (`FROZEN_CRITERIA.md`, 71dbd513d0; two addenda, 09008edcba and ddc8a3e99f, each before its own numbers). Nothing here is
-published, and the published records were not touched.
+first (`FROZEN_CRITERIA.md`, 71dbd513d0; three addenda, 09008edcba, ddc8a3e99f and bafcaaec63, each before its own numbers). Nothing
+here is published, and the published records were not touched.
 
 ## Result
 
@@ -37,9 +37,11 @@ ordinary Newtonian companions and 1 (2165408058356361728, speed error 0.19 km/s)
 announced in the criteria; it moves no star between the groups above.
 
 **The published lists used a narrower search.** With the same five catalogues but without SUPERWIDE 7 and 8 and without the extra ones,
-170 stars would pass here; with SUPERWIDE 7 and 8, 147; with everything, 79. The same wider search finds 129 of the published 262 and
-52 of the published 98 in older lists (stars that Kervella+2022 only names as unrelated neighbours are not counted there). That is
-written up for the session that prepares the corrected records (`WBC18_published_side_check*.csv`).
+170 stars would pass here; with SUPERWIDE 7 and 8, 147; with everything, 79. The same wider search finds **130 of the published 262 and
+52 of the published 98** in older lists (stars that Kervella+2022 only names as unrelated neighbours are not counted there).
+`WBC18_published_lists_check.csv` has one row per published star, `WBC18_published_lists_hits.csv` one row per listing, counted or not,
+with the partner's id and the separation. Two of the 52, 3622911017048663936 and 972890704787531520, are in Nagarajan & El-Badry 2024
+only.
 
 ## The 6 parallax failures (not part of the 179)
 
@@ -69,6 +71,8 @@ Milliarcseconds; the sigma includes the rule's 0.05 mas floor.
 | Pan-STARRS | 12 passed and 19 rejected stars of WBC14 | 31 of 31 agree |
 | velocities | 261 published classes of WBC17 | 261 of 261 agree |
 | literature | known id found in Zenodo and OpenAlex | found |
+| eight more tables (addendum C) | 5 published stars that the session for the corrected records had found there | 5 of 5 found again; 0 with positions shifted by 60" |
+| published lists, listing by listing | that session's own tables, made with separate code | all 292 pairs of star and publication are the same |
 | SIMBAD by name | known doubles of WBC14 | 4 answered, all 4 come back as doubles; 6 without an answer, so the required 5 are not reached |
 
 Second look with separately written code: astropy positions against the big catalogues (0 of the 79 found, known repeats found
@@ -93,8 +97,14 @@ recomputed in SI units (184 of 185 agree; 569339597744890624 sits on the line), 
 - **One pair, two companions:** 5970999977423427840 and 5971001592334974848 share a host pair, so this may be a quadruple.
 - **Other people's lists of this month:** 50 small files from two GitHub projects and four Zenodo records on Gaia DR4 companions name
   none of the 185 stars or their hosts. This was a quick look, not a search of everything published since the data came out.
-- **Data routes:** 146 of the 184 fields come from GAVO's copy of DR4 because ESA answered slowly. Kervella's largest table was
-  looked up star by star. The 737 MB pair file of Zavada & Piska was not downloaded; their own short version was used.
+- **Eight more tables (addendum C), added after the result was known:** none of the 185 is in them with its host, so the count is 79
+  with and without them. Medan & Lepine 2023, a list of pairs closer than 2.5", puts 5 of the 79 next to another star, with
+  contamination factors of 1.2 to 2.6 against the authors' limit of 0.00193: chance neighbours by their own measure.
+- **A look-up that was incomplete, now repaired:** Kervella's largest table is asked star by star. The part in which a companion is the
+  survey's own target had stopped after 4 of 12 requests, and the script did not notice. Asked again in full (23:22): one row more, for
+  one published star, and no verdict changed. The script now refuses an incomplete set.
+- **Data routes:** 146 of the 184 fields come from GAVO's copy of DR4 because ESA answered slowly. The 737 MB pair file of Zavada &
+  Piska was not downloaded; their own short version was used.
 
 ## How firm the groups are (79 stars)
 
@@ -120,5 +130,6 @@ All 185 stars: columns `S1_group` to `S3_group` of `WBC18_verdicts.csv`. Speeds 
 Evidence per step: `WBC18_*.csv`. Scripts, in order: `wbc18_get_gaia.py`, `wbc18_get_catalogues.py`, `wbc18_extract_er21.py`,
 `wbc18_kervella3.py` (downloads); `wbc18_groups.py` (steps 0 and 9, groups), `wbc18_published.py` (1), `wbc18_catalogues.py` (2, 4),
 `wbc18_wds.py` (3), `wbc18_simbad.py` (5), `wbc18_literature.py` (6), `wbc18_fields.py` (7), `wbc18_ps1.py` (8), `wbc18_more.py`
-(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_ccdm.py` (information only), `wbc18_final.py` (verdicts, no network). Each
-script states its usage at the top. Raw downloads are not in the repository. Gaia ids are text in every file.
+(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_eight.py` (addendum C), `wbc18_ccdm.py` (information only), `wbc18_final.py`
+(verdicts, no network), `wbc18_published_check.py` (the published lists, information only). Each script states its usage at the top. Raw
+downloads are not in the repository. Gaia ids are text in every file.
