@@ -7,7 +7,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "closure_2026_12_07", "SPD1_sparc_primary_distances")); sys.path.insert(0, HERE)
 import spd1 as SP, disc as D, eofu as EU
-Q8 = SP.Q8; A = Q8.A; FOOT = SP.FOOT; NODES = Q8.NODES; MS = (3, 4, 0); SMOOTH = os.environ.get("PKW1_SMOOTH", "0") == "1"; PARTS = os.path.join(HERE, "parts" + ("_MUTATE" if EU.MUT else "_SMOOTH" if SMOOTH else ""))
+Q8 = SP.Q8; A = Q8.A; FOOT = SP.FOOT; NODES = Q8.NODES; MS = (3, 4, 0); SM = os.environ.get("PKW1_SMOOTH", "0"); SMOOTH = SM == "1"; FIX = os.environ.get("PKW1_FIX", "0") == "1"      # SM: 1 smooth gas for TWICE, 2 for all galaxies; FIX: doubled windows and nodes on unchanged matter
+PARTS = os.path.join(HERE, "parts" + ("_MUTATE" if EU.MUT else {"1": "_SMOOTH", "2": "_ALLSMOOTH"}.get(SM, "_FIX" if FIX else "")))
 JOBS = [(k, A.a0_kpc(FOOT[f]), f, m) for f in FOOT for m in MS for k in range(len(NODES))]
 
 
@@ -61,8 +62,10 @@ def solve_one(t):
     except NameError: ES = {m: EU.E(m) for m in MS}
     q = Q8.load_sparc()[gi]; t0 = time.time(); rec = {}; a0k = {f: A.a0_kpc(FOOT[f]) for f in FOOT}
     for f in ((1, 2) if ladder and not EU.MUT else (1,)):
-        g = Q8.grid_for(q, Q8.GRID if f == 1 else Q8.LADDER); comp, ed, Mg = gas_weights(q, g, Q8.Dep(g))
-        if q["name"] in (TWICE if SMOOTH else REFIT): comp, ed, Mg, _ = smooth_gas(q, g, Q8.Dep(g), comp)
+        g = Q8.grid_for(q, Q8.GRID if f == 1 or FIX else Q8.LADDER); comp, ed, Mg = gas_weights(q, g, Q8.Dep(g))
+        if (SM == "2" and len(q["R"]) >= 4 and np.any(comp["Mg"] > 0)) or q["name"] in (TWICE if SMOOTH else REFIT):
+            sm = smooth_gas(q, g, Q8.Dep(g), comp)
+            if SM != "2" or sm[3]["rms"] <= 0.10: comp, ed, Mg = sm[:3]                          # the smooth fit that misses the gas curve by more than 10 per cent (dense molecular gas) is not used in the all-galaxy run
         P, C, zd = matter(q, ed, Mg); v2 = comp["v2"]; R = q["R"]
         mix = [[{"g": 1., "d": U, "b": 1.4 * U}[c] for c in C] for U in NODES]; jobs = [(k, a, ("m", m, ES[m])) for k, a, _, m in JOBS]
         if f == 1 and not EU.MUT: mix += [[1. if c == x else 0. for c in C] for x in C]; jobs += [(len(NODES) + i, 1., ("N",)) for i in range(len(C))] + [(1, 1., ("C",))]
@@ -82,6 +85,7 @@ if __name__ == "__main__" and sys.argv[1] == "solve":
     from multiprocessing import Pool
     G = Q8.load_sparc(); sub = set(Q8.subset_idx(len(G))) | {109}; T = [(i, i in sub) for i in range(len(G))]; T.sort(key=lambda t: (-t[1], -len(G[t[0]]["R"])))
     if SMOOTH: T = [(i, False) for i, q in enumerate(G) if q["name"] in TWICE]
+    if FIX: T = [t for t in T if t[1]]
     if "--only" in sys.argv: T = [(int(x), int(x) in sub) for x in sys.argv[sys.argv.index("--only") + 1].split(",")]
     t0 = time.time()
     with Pool(int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 4) as p:
