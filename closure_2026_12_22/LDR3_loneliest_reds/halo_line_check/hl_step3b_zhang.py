@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""LDR3 halo-line check, step 3b: the row we derived ourselves from Zhang et al. 2022 (arXiv 2112.04777, Table 1), once more with the masses of their lensing column alone. python3 -W ignore -B hl_step3b_zhang.py -> hl_step3b_zhang.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
+from hl_step3_sources import *
+n, ns = np.array([48753, 105577, 106125, 14946.]), np.array([33826, 47759, 22099, 749.]); f = ns / n; T, F = 10 ** np.array([11.80, 12.20, 12.59, 13.37]), 10 ** np.array([11.57, 11.92, 12.03, 12.45]); y = np.log10((T - f * F) / (1 - f)); lm, mv, w = parents(); t = tilt(lm, mv, w["centrals"], at_bins(dict(x=np.array([10.15, 10.64, 11.09, 11.47]), y=tovir(y, "200m"))), "mean", None); O = [__doc__.split("python3")[0], "log mean mass of quiescent centrals, by subtraction: " + " ".join(f"{v:.2f}" for v in y)]
+for no in (0., .1): q = [fitline(turned(simx(nm, no), t), nm)[0] for nm in "BC"]; O.append(f"noise {no}: B level {np.exp(q[0][0]):.2f} b {q[0][1]:+.2f}; C level {np.exp(q[1][0]):.2f} b {q[1][1]:+.2f}; both b {.72 * q[0][1] + .28 * q[1][1]:+.2f}")
+print("\n".join(O)); open(os.path.join(HC, "hl_step3b_zhang.out"), "w").write("\n".join(O) + "\n")
