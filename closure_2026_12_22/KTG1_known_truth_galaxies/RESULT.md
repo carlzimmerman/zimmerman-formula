@@ -4,7 +4,7 @@
 kappa = 1/2, 5.41 and L* FITTED; footings canonical / alt never pooled. Data: star catalogues of arXiv:2612.13932 (ClearPotential Collaboration, CC BY 4.0), drawn from the simulated galaxies h277 (N-Body Shop) and m12i (FIRE-2), 10 random chunks each.
 **This tests the methods, not the law. It is no evidence for or against form B, and none for a halo.**
 
-**Addendum A, same day: h277 has now been measured against its true pull. It confirms the step's words and changes section 4: read section 7 before quoting any bar on 66.4.**
+**Addendum A, same day: h277 has now been measured against its true pull. It confirms the step's words and changes section 4: and section 8 (addendum B, the paper behind 66.4 read) replaces both on the bar: about 3.6 to 4.7 in the calm galaxy.**
 
 ## Frozen words (first run; h277 against its own average)
 
@@ -70,7 +70,28 @@ What was learned (after the fact, no word):
 - **Old stars do have an all-round false step:** +4.8 km/s (mock), +6.9 (own stars), +3.5 with a fixed 3 kpc density length. So the giants' +10.8 +- 2.7 is weaker evidence than section 5 said: about 1.9 errors with a fixed length (by hand). The even step rests on the Cepheids.
 - **The pull.** The frozen reading gives 71.9 against a true 53.8, 34 per cent high all round; the snapshot's own stars give the same (+30), so it is not the network. The 2.6 per cent of stars faster than 100 km/s up or down bend its two simple curves: leaving them out gives +2 per cent in h277 but -25 in m12i, so a speed cut is no cure. Curves that assume less (density and density times spread, each a parabola in the logarithm, all stars kept) come back within 4 per cent all round in both galaxies.
 - With those curves one place is off by 7.3 per cent (h277) and 9.7 (m12i), noise taken off: **the bar on 66.4 would be 5.3 to 6.8**. Distances then, h277 / m12i: SYN18 canonical 2.7 / 2.1, alt 3.7 / 2.9; BLW canonical 3.5 / 2.8, alt 4.7 / 3.7; form B's exact field canonical 0.8 / 0.6, alt 1.6 / 1.3. Chosen after seeing the truth; cubic curves are too noisy to say more (3.8 and 2.7, with 10 per cent of noise taken off).
-- Whether the published 66.4 shares any of this depends on how its authors treated fast stars and on their curves. Its source has still not been re-read; that comes before any use of these bars.
+- **[Answered by section 8: the paper does not share this fault.]** Whether 66.4 shares any of this depends on how its authors treated fast stars.
+
+## 8. Addendum B: the paper behind 66.4
+Criteria `ADDENDUM_B_THE_SOURCE_OF_66.md` (99a645683f, alone, before any run). Source: Bovy & Rix 2013, arXiv:1309.0809v3.
+- **66.4 +- 2.2 is not a published number.** It is this record's own fit to the paper's 43 rows (CFG514), refitted today to 66.39 +- 2.18. The paper says 67, formal error about 2.5 per cent. Only one of the 43 rows lies beyond 8 kpc.
+- **It does not share the fault of section 7.** Each population is fitted with its own spread plus a free share of fast, halo-like stars. The same way, simplified to the vertical motion, on h277's own stars: 54.2 against a true 53.8. On all stars as one population it reads 53 with the fast-star share and 82 without it.
+- **What the 2.2 leaves out:** the paper's own changes of assumption move 67 between 63 and 69, and an unsettled disc shifts all 43 populations together, because all are seen from one place. That second error is 4.3 per cent in h277.
+
+**Frozen words** (h277 only; BK2 fails, so the mixture reading M, and with it m12i, has no word)
+
+| | canonical | alt |
+|---|---|---|
+| B1 | **THE PAPER'S WAY READS TRUE** (+0.6 per cent) | the same |
+| B2, bar 3.6: SYN18's action | **STILL FAILS** (6.5 errors, now 4.0) | **STILL FAILS** (9.1, now 5.6) |
+| B2: BLW's plain windows | **STILL FAILS** (8.5, now 5.2) | **STILL FAILS** (11.4, now 7.0) |
+| B2: form B's exact field | did not fail before (2.0, now 1.2) | **NO LONGER FAILS** (3.9, now 2.4) |
+
+- With the paper's own range as a further +- 3 the bar is 4.7: SYN18 3.1 / 4.3, BLW 4.0 / 5.4, form B 0.9 / 1.8 (canonical / alt). No word.
+- m12i by M, no word: 67.8 against 71.1, one place off by 11 per cent, bar 7.8; there only BLW alt stays above 3. m12i is far more restless than the Milky Way in the plane (36 against 9 km/s), h277 is alike (9.8).
+- **These replace A3's words and section 7's bars wherever 66.4 is meant.** Those described my reading, not the paper's.
+- BK2 fails because its reference was bad: the control's 96.9 came from the curves section 7 found at fault. Freer curves give it 75 to 77 (cubic and quartic; 80 to 83 with parabolas), M gives 76.3. It also means the first run's check KA2 tested evenness, never the size of the pull.
+- Limits: a simplified copy of the paper's way (no in-plane motion, no survey selection, ages and metals in place of chemistry); one calm galaxy; split by age alone it reads 58, so the split matters by some 8 per cent; the paper's stars cover more of the disc than one 15-degree window, which may average part of the error away. No second reader, no Lean certificate.
 
 ## Files
-Addendum A: `ktg1_truth.py`, `ktg1_sum.c`, `ktg1_addA.py` (the words), `ktg1_addA_after.py DATA kz|step`, `ktg1_addA_bars.py`, `ktg1_addA_fixed.py`. First run: `ktg1_fetch.py` (reads columns over the web; stars kept outside git in `_external_data/ktg1_mocks`), `ktg1_core.py`, `ktg1_checks.py`, `ktg1.py DATA 1|2`, `ktg1_after.py`, `ktg1_redteam.py`, with `.out` and `.json`; `DEPARTURES.md`.
+Addendum B: `ktg1_addB.py DATA bk1|P|h277|m12i|agama|words`, `ktg1_addB_control.py`, `ktg1_addB_fault.py`. Addendum A: `ktg1_truth.py`, `ktg1_sum.c`, `ktg1_addA.py` (the words), `ktg1_addA_after.py DATA kz|step`, `ktg1_addA_bars.py`, `ktg1_addA_fixed.py`. First run: `ktg1_fetch.py` (reads columns over the web; stars kept outside git in `_external_data/ktg1_mocks`), `ktg1_core.py`, `ktg1_checks.py`, `ktg1.py DATA 1|2`, `ktg1_after.py`, `ktg1_redteam.py`, with `.out` and `.json`; `DEPARTURES.md`.
