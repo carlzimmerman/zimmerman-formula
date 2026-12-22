@@ -1,0 +1,80 @@
+"""GOC3: the tables. checks() reads no cluster; main() fits the clusters, gives the word, the variations and checks 5 to 7. Called by goc3.py. Adopts nothing; kappa = 1/2, 5.41 and L* FITTED."""
+import json
+from goc3_lib import *
+SIG = lambda a, e: f"{a / e:+.1f} sigma"
+def checks(m):
+    P, NAMES_ = m.P, NAMES
+    P("GOC3, checks on empty sky and mocks. No cluster has been read from any map."); P("Clusters left after the pixel cuts (concentration at the weighted mean mass and redshift)"); B = {}
+    for n in NAMES_:
+        a, b = m.pictures(n, True), m.pictures(n, False); i, j = a[0], b[0]; B[n] = a, b; P(f"  {n}: graded {len(i)} (light {(C['M5'][i] < 1.5e14).sum()}, medium {(C['M5'][i] >= 1.5e14).sum()}), median z {np.median(C['z'][i]):.2f}, theta500 {np.median(C['th'][i]):.1f}; heavy {len(j)}, median z {np.median(C['z'][j]):.2f}; c {m.CC[n, True][0]:.2f} / {m.CC[n, False][0]:.2f}; pixel scatter {np.median(a[2][:, :, 4 * NB]):.1f}e-6")
+    P("Check 2. Planted shares come back in every set (mocks; X-ray share inside, the shell outside as named)"); ok2 = True; W_ = {}
+    for t in m.TRUTH:
+        f = m.w3("mocks_" + t)
+        if not os.path.exists(f): continue
+        z = W_[t] = np.load(f); o = m.TRUTH[t][0]
+        for q, n in enumerate(NAMES_): g = z["G"][:, q]; xi = np.median(g[:, 6]); want = xi if o is None else o; d = (np.median(g[:, 0]) - xi, np.median(g[:, 1]) - want); ok2 &= max(map(abs, d)) < .05; P(f"  {t:6s} {n} graded: s_in {np.median(g[:, 0]):.3f} (planted {xi:.3f}), s_out {np.median(g[:, 1]):.3f} ({want:.3f}); scatter of s_out {g[:, 1].std():.3f}, quoted {np.median(g[:, 5]):.3f}; chi2 {g[:, 7].mean():.1f}/10")
+    z = W_["0.76"]
+    for q, n in enumerate(NAMES_): h = z["H"][:, q]; d = (np.median(h[:, 0]) - .57, np.median(h[:, 1]) - .56); ok2 &= max(map(abs, d)) < .05; P(f"         {n} heavy:  s_in {np.median(h[:, 0]):.3f} (0.570), s_out {np.median(h[:, 1]):.3f} (0.560); scatter of s_out {h[:, 1].std():.3f}, quoted {np.median(h[:, 5]):.3f}")
+    P(f"  within 0.05: {'PASS' if ok2 else 'FAIL'}"); P("Check 3. Small clusters, drawn in two dimensions, blurred, and planted into the map's own pixels"); z = np.load(m.w3("plant")); i = z["i"]; g_ = m.pictures("D", True); pos = {int(a): k for k, a in enumerate(g_[0])}; k = [pos[int(a)] for a in i]; X = np.array(z["X"], float); X[..., -2:] /= C["A"][i][:, None, None]; V = m.spread3(g_[2][k], i, X); w = (C["A"][i] * C["th"][i] / np.median(g_[2][k][:, :, 4 * NB], 1)) ** 2; ok3 = True
+    for lab, u in (("1.5 to 2.0 arcmin", C["th"][i] < 2), ("2.0 to 2.5 arcmin", C["th"][i] >= 2)): o = fit2(Data(i[u], z["T"][u], X[u], w[u], np.full(u.sum(), .43), g_[3], V[u]), n=50); ok3 &= abs(o["q"][0] - .43) < .05 and abs(o["q"][1] - .76) < .05; P(f"  theta500 {lab} ({u.sum()}): s_in {o['q'][0]:.3f} (0.430), s_out {o['q'][1]:.3f} (0.760), s_far {o['q'][2]:.2f} (0.50)")
+    P(f"  within 0.05: {'PASS' if ok3 else 'FAIL'}"); P("Check 4. Empty places"); big = 0; J = {}
+    for lab, g in (("graded", True), ("heavy", False)):
+        S_ = []
+        for n in NAMES_:
+            i, X, E, c5 = m.pictures(n, g); V = m.spread3(E, i, X); K = E.shape[1]; o = [fit2(Data(i, U * E[:, k, :NB] / C["A"][i][:, None], X, (C["A"][i] * C["th"][i] / E[:, k, 4 * NB]) ** 2, np.full(len(i), 1e-9), c5, V), n=300, seed=k) for k in range(K)]; q = np.array([x["q"] for x in o]); e = np.median([x["b"].std(0) for x in o], axis=0); S_.append(o); big = max(big, *(abs(q[:, c].mean()) / (e[c] / K ** .5) for c in (0, 1))); P(f"  {n} {lab}: mean of {K}: s_in {q[:, 0].mean():+.3f} +- {e[0] / K ** .5:.3f}, s_out {q[:, 1].mean():+.3f} +- {e[1] / K ** .5:.3f}, s_far {q[:, 2].mean():+.2f} +- {e[2] / K ** .5:.2f}; single s_out " + " ".join(f"{x:+.2f}" for x in q[:, 1]) + f", quoted {e[1]:.3f}")
+        o = [m.join([s[k] for s in S_]) for k in range(4)]; q = np.array([x["q"] for x in o]); e = np.median([x["b"].std(0) for x in o], axis=0); big = max(big, *(abs(q[:, c].mean()) / (e[c] / 2) for c in (0, 1))); P(f"  joined {lab}: s_in {q[:, 0].mean():+.3f} +- {e[0] / 2:.3f}, s_out {q[:, 1].mean():+.3f} +- {e[1] / 2:.3f}")
+    P(f"  largest {big:.1f} sigma: {'PASS' if big < 3 else 'FAIL'}"); P("Power and odds. GOC2's half stays as it was read; new clusters are mocks. Graded number = GOC2's South Pole sample, S, D and N joined")
+    for t, z in W_.items(): a, n_, w = z["all"], z["new"], z["w"]; f = lambda c: ", ".join(f"{k} {100 * (w[:, c] == v).mean():.0f} %" for v, k in enumerate(("SHORT ONLY INSIDE", "UNDECIDED", "SHORT OUTSIDE TOO"))); P(f"  truth {t:6s}: graded number S {a[:, 3].mean():+.3f} +- {a[:, 3].std():.3f} (quoted {np.median(a[:, 4]):.3f}), {(a[:, 3] / a[:, 4]).mean():.1f} sigma: {f(2)}. New clusters alone {n_[:, 3].mean():+.3f} +- {n_[:, 3].std():.3f} (quoted {np.median(n_[:, 4]):.3f}), {(n_[:, 3] / n_[:, 4]).mean():.1f} sigma: {f(3)}. ln odds for 0.76 over 'as inside': {np.median(w[:, 4]):+.1f} (middle 68 %: {np.percentile(w[:, 4], 16):+.1f} to {np.percentile(w[:, 4], 84):+.1f})")
+    z = W_["0.76"]["all"]; p = (z[:, 3] / z[:, 4]).mean(); P(f"NO POWER asked for less than 2.5 sigma at a truth of 0.76: {p:.1f} sigma, so the test {'counts' if p >= 2.5 else 'HAS NO POWER'}"); P(f"[{time.time() - m.T0:.0f} s]"); m.save("goc3_checks.out")
+def main(m, kind, stage):
+    if stage == "checks": return checks(m)
+    P = m.P; J = {}; GO, HO = {}, {}; reh = kind != "real"; h2 = lambda **k: m.goc2_half(kind=kind, **k)                                                                              # a rehearsal reads the moved places of GOC2 too
+    if reh: P("REHEARSAL on the moved places: no cluster is read")
+    def every(sub=None, five=False, flt=0, half=None, beam=None, **k):
+        """fits of GOC2's half and of the three new sets with one option: lists (graded, heavy)"""
+        G, H = [], []; a, b = h2(flt=flt, half=half, five=five, sel=None if sub is None else (lambda d: sub(d, None)), **k); G.append(a); H.append(b)
+        for n in NAMES:
+            for L, g in ((G, True), (H, False)):
+                D = m.stack(n, g, kind, flt, half, beam)
+                if sub is not None: D = D.take(sub(D, n))
+                if five and g: D = D.take(without5(D)[0])
+                L.append(fit2(D, seed=m.SEED[n], **k))
+        return G, H
+    G, H = every(); go, ho = m.join(G), m.join(H); gn, hn = m.join(G[1:]), m.join(H[1:]); W0 = word(go, ho); P("GOC3. Shares in units of 0.156 of all mass; thermal pressure only (a floor)"); P("The graded number: GOC2's South Pole sample as it stands, and the three sets of clusters that neither test had used"); tell("graded number", go, ho); tell("heavy, same data", ho); P("    weights of s_out, graded: " + ", ".join(f"{n} {100 * w:.0f} %" for n, w in zip(("GOC2",) + NAMES, go["w"]))); P(f"WORD BEFORE LABELS: {W0}"); P("Each part"); lab = ("GOC2, South Pole", "S, South Pole, small", "D, ACT south, small", "N, ACT north")
+    for a, b, n in zip(G, H, lab): tell(n + ", graded", a, b)
+    for b, n in zip(H, lab): tell(n + ", heavy", b)
+    tell("NEW clusters alone, graded", gn, hn); tell("NEW clusters alone, heavy", hn); P(f"    what the rule would say on the new clusters alone, for information: {word(gn, hn)}"); q = np.array([o["q"][1] for o in G]); e = np.array([m.eo(o) for o in G]); c2 = (((q - go["q"][1]) / e) ** 2).sum(); P(f"    the four parts agree with each other in s_out: chi2 {c2:.1f}/3; new less GOC2's half: {gn['q'][1] - G[0]['q'][1]:+.3f} +- {math.hypot(m.eo(gn), e[0]):.3f}"); P(f"  odds of gas lost from the inside (0.76) against never had it (as inside), from s_out: graded number {math.exp(m.lnodds(go)):.2g} to 1, new clusters alone {math.exp(m.lnodds(gn)):.2g} to 1; with 0.68 in place of 0.76: {math.exp(.5 * (((go['q'][1] - go['x']) / m.eo(go)) ** 2 - ((go['q'][1] - .68) / m.eo(go)) ** 2)):.2g} and {math.exp(.5 * (((gn['q'][1] - gn['x']) / m.eo(gn)) ** 2 - ((gn['q'][1] - .68) / m.eo(gn)) ** 2)):.2g} to 1")
+    P(f"  s_out of the graded number less 0.76 {SIG(go['q'][1] - .76, m.eo(go))}; less 0.68 {SIG(go['q'][1] - .68, m.eo(go))}; less the X-ray gas inside {SIG(go['S'], go['eS'])}; less 0.30 {SIG(go['q'][1] - .30, m.eo(go))}. New clusters alone: {SIG(gn['q'][1] - .76, m.eo(gn))}, {SIG(gn['q'][1] - .68, m.eo(gn))}, {SIG(gn['S'], gn['eS'])}, {SIG(gn['q'][1] - .30, m.eo(gn))}"); P(f"  S graded less S heavy: {go['S'] - ho['S']:+.3f} +- {math.hypot(go['eS'], ho['eS']):.3f}; new clusters alone {gn['S'] - hn['S']:+.3f} +- {math.hypot(gn['eS'], hn['eS']):.3f}")
+    P("Ring means x 1000 over P500 R500, graded, data +- error | model")
+    for o, n in zip(G[1:], NAMES): P(f"  {n} " + " ".join(f"{1e3 * a:+6.1f}" for a in o["d"])); P("    " + " ".join(f"{1e3 * a:6.1f}" for a in o["e"])); P("    " + " ".join(f"{1e3 * a:+6.1f}" for a in o["model"]))
+    P(); P("Variations of the graded number (the word may not change)"); V1 = {}
+    med = {(n, g): float(np.median(C["cts"][m.pictures(n, g)[0]])) for n in NAMES for g in (True, False)}; ctc = lambda d, n: C["cts"][d.i] > (50 if n is None else np.where(gm(d.i), med[n, True], med[n, False]))
+    for n, k in (("no share below zero", dict(nonneg=True)), ("rings inside 0.5 R500 left out", dict(r0=2)), ("filter from m 300 to 360", dict(flt=1)), *((s, dict(prof=s)) for s in ("c x 0.7", "c x 1.4", "mass 0.75", "mass 1.1", "turbulence")), ("neighbours all the way in", dict(rx=0)), ("last shell 2 to 6", dict(shells="last shell 2-6")), ("equal weights", dict(eq=True)), ("counts above 50 / the median", dict(sub=ctc)), ("PCONT below 0.02", dict(sub=lambda d, n: C["pc"][d.i] < .02)), ("more than 5 sigma off removed", dict(sub=lambda d, n: tame(d))), ("without the 5 that raise S most", dict(five=True)), ("beam 5 % wider", dict(beam=0)), ("beam 5 % narrower", dict(beam=1))):
+        a, b = every(**k); x, y = m.join(a), m.join(b); V1[n] = word(x, y); tell(f"{n} [{V1[n]}]"[:60], x, y); an = m.join(a[1:]); J[n] = dict(s_out=x["q"][1], e=m.eo(x), S=x["S"], eS=x["eS"], RR=rr(x, y)[0], eRR=rr(x, y)[1], word=V1[n], new_S=an["S"], new_eS=an["eS"])
+    FR = [k for k, x in V1.items() if x != W0]; P(f"Changes the word: {', '.join(FR) if FR else 'none'}"); P(); P("Printed, no word")
+    lt = lambda d, n: ~gm(d.i) | (C["M5"][d.i] < 1.5e14); md = lambda d, n: ~gm(d.i) | (C["M5"][d.i] >= 1.5e14); L_, _ = every(sub=lt); M_, _ = every(sub=md); lo, me = m.join(L_), m.join(M_); ln, mn = m.join(L_[1:]), m.join(M_[1:]); tell("light, graded number's data", lo, ho); tell("medium", me, ho); tell("light, new clusters", ln, hn); tell("medium, new clusters", mn, hn)
+    P("  medium clusters by distance (split at redshift 0.35)"); near, far = [], []
+    Dg = real(kind); near.append(fit2(Dg.take(gm(Dg.i) & (C["M5"][Dg.i] >= 1.5e14))))
+    for n in NAMES:
+        D = m.stack(n, True, kind); u = C["M5"][D.i] >= 1.5e14; z_ = C["z"][D.i] >= .35
+        for L, k in ((near, u & ~z_), (far, u & z_)):
+            if k.sum() > 25: L.append(fit2(D.take(k), seed=m.SEED[n]))
+    nr, fr = m.join(near), m.join(far); tell("medium, nearer than 0.35", nr); tell("medium, beyond", fr); r = lambda a, b, k: (a["q"][k] / b["q"][k], (a["b"][:, k] / b["b"][:, k]).std()); P(f"    beyond over nearer: X-ray gas {fr['x'] / nr['x']:.2f} +- {(fr['xb'] / nr['xb']).std():.2f}, weighed gas inside {r(fr, nr, 0)[0]:.2f} +- {r(fr, nr, 0)[1]:.2f}, gas outside {r(fr, nr, 1)[0]:.2f} +- {r(fr, nr, 1)[1]:.2f}")
+    if not reh:
+        import goc2_both; goc2.P = P; A_, _ = goc2_both.actdata(); A_ = A_.take(~np.isin(A_.i, Dg.i)); assert not np.isin(A_.i, IU).any(); bg, bh = fit2(A_.take(gm(A_.i)), seed=8), fit2(A_.take(~gm(A_.i)), seed=8); ag, ah = m.join(G + [bg]), m.join(H + [bh]); P("  all three tests together, no cluster twice (three parts did not give the idea, one did)"); tell("GOC1's map and clusters, not in GOC2", bg, bh); tell("all, graded", ag, ah); tell("all, heavy", ah); P(f"    what the rule would say, for information: {word(ag, ah)}; s_out less 0.76 {SIG(ag['q'][1] - .76, m.eo(ag))}; less 0.30 {SIG(ag['q'][1] - .3, m.eo(ag))}"); al, am = m.join(L_ + [fit2(A_.take(gm(A_.i) & (C['M5'][A_.i] < 1.5e14)), seed=8)]), m.join(M_ + [fit2(A_.take(gm(A_.i) & (C['M5'][A_.i] >= 1.5e14)), seed=8)]); tell("all, light", al, ah); tell("all, medium", am, ah)
+    else: ag, ah, al, am = go, ho, lo, me
+    m2 = nfwm(2.0, m.CC["D", True][0]); st = .012 / CB; f2 = lambda x, s, lab_: (x * (1 + FSTAR[lab_]) + (s + st) * (m2 - 1)) / m2
+    for n, o, l in (("light", lo, "light"), ("medium", me, "middle"), ("heavy", ho, "heavy"), ("light, all tests", al, "light"), ("medium, all tests", am, "middle"), ("heavy, all tests", ah, "heavy")): P(f"    baryons inside 2 R500 over a full share (a floor), {n}: {f2(o['x'], o['q'][1], l):.2f} +- {f2(o['xb'], o['b'][:, 1], l).std():.2f}")
+    P("  gas weighed inside R500 over X-ray gas: " + "; ".join(f"{n} graded {a['q'][0] / a['x']:.2f} +- {(a['b'][:, 0] / a['xb']).std():.2f}, heavy {b['q'][0] / b['x']:.2f} +- {(b['b'][:, 0] / b['xb']).std():.2f}" for n, a, b in zip(("GOC2",) + NAMES, G, H)))
+    if not reh and os.path.exists(m.w3("dust_D")):
+        D = m.stack("D", True); z = np.load(m.w3("dust_D")); at = {int(a): k for k, a in enumerate(z["i"])}; u = [at[int(a)] for a in D.i]; Du = Data(D.i, U * z["y"][u] / C["A"][D.i][:, None], D.X, D.w, D.x, D.c5, D.V); K = np.random.default_rng(9).integers(len(D.w), size=(1000, len(D.w))); a, b = fit2(D, boot=K), fit2(Du, boot=K); d = b["q"] - a["q"]; e = (b["b"] - a["b"]).std(0); tell("D graded, usual map", a); tell("D graded, dust-cleaned map", b); P(f"    dust-cleaned less usual: s_in {d[0]:+.3f} +- {e[0]:.3f}, s_out {d[1]:+.3f} +- {e[1]:.3f}, s_far {d[2]:+.2f} +- {e[2]:.2f} (pixel scatter {np.median(z['rms'][u]):.1f}e-6)")
+    P(); P("Checks"); gN, _ = every(half=0); gE, _ = every(half=1); w = gn["w"]; a, b = m.join(gN[1:], w), m.join(gE[1:], w); d, ed = a["q"][1] - b["q"][1], (a["b"][:, 1] - b["b"][:, 1]).std(); P(f"  5. new graded clusters, north-south halves {a['q'][1]:.3f} +- {m.eo(a):.3f}, east-west {b['q'][1]:.3f} +- {m.eo(b):.3f}: apart by {abs(d) / ed:.1f} sigma: {'PASS' if abs(d) < 2 * ed else 'FAIL'}; by set " + ", ".join(f"{n} {SIG(x['q'][1] - y['q'][1], (x['b'][:, 1] - y['b'][:, 1]).std())}" for n, x, y in zip(NAMES, gN[1:], gE[1:])))
+    if all(os.path.exists(m.w3("moved_" + n)) for n in NAMES):
+        ok = True
+        for lab_, g in (("graded", True), ("heavy", False)): o = m.join([fit2(m.stack(n, g, "moved"), seed=m.SEED[n]) for n in NAMES]); e = o["b"].std(0); ok &= abs(o["q"][0]) < 3 * e[0] and abs(o["q"][1]) < 3 * e[1]; P(f"  6. moved by 1 to 3 degrees, {lab_}: s_in {o['q'][0]:+.3f} +- {e[0]:.3f}, s_out {o['q'][1]:+.3f} +- {e[1]:.3f}")
+        P(f"     {'nothing, as it must: PASS' if ok else 'SOMETHING: FAIL'}")
+    def cut(D, o): X = design(D.X); T = D.T - .5 * (o["q"][1] * X[..., 2] + o["q"][2] * X[..., 3]); return Data(D.i, T, D.X, D.w, D.x, D.c5, D.V)
+    s = [fit2(cut(Dg.take(gm(Dg.i)), G[0]))] + [fit2(cut(m.stack(n, True, kind), o), seed=m.SEED[n]) for n, o in zip(NAMES, G[1:])]; x = m.join(s); wx = word(x, ho); P(f"  7. half of the fitted gas outside R500 taken out of the rings: s_out {x['q'][1]:.3f}, S {x['S']:+.3f} ({SIG(x['S'], x['eS'])}), chi2 {x['chi2']:.1f}/{x['dof']}: {wx}: {'bites' if wx != 'SHORT ONLY INSIDE' else 'DOES NOT BITE'}")
+    P(); P(f"WORD: {W0}{' [FRAGILE]' if FR else ''}   ([DISPUTED] is decided by the blind program)   [{time.time() - m.T0:.0f} s]")
+    f = lambda o, h=None: dict(N=o["N"], s_in=o["q"][0], e_in=o["b"][:, 0].std(), s_out=o["q"][1], e_out=m.eo(o), s_far=o["q"][2], e_far=o["b"][:, 2].std(), X=o["x"], S=o["S"], eS=o["eS"], R=o["R"], eR=o["Rb"].std(), chi2=o["chi2"], dof=o["dof"], **({} if h is None else dict(RR=rr(o, h)[0], eRR=rr(o, h)[1])))
+    json.dump(dict(word=W0, fragile=FR, graded=f(go, ho), heavy=f(ho), new_graded=f(gn, hn), new_heavy=f(hn), parts={n: dict(graded=f(a, b), heavy=f(b)) for n, a, b in zip(("GOC2",) + NAMES, G, H)}, all_graded=f(ag, ah), all_heavy=f(ah), light=f(lo, ho), medium=f(me, ho), variations=J), open(os.path.join(HERE, "goc3_rehearsal.json" if reh else "goc3.json"), "w"), indent=1, default=float); m.save("goc3_rehearsal.out" if reh else "goc3.out")
