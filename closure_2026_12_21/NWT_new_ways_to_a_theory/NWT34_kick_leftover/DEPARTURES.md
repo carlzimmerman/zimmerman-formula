@@ -1,0 +1,9 @@
+# NWT34 DEPARTURES
+
+1. **Growth of the no-kick lump (before any kick was run).** With each shell set to fall in exactly at the standard redshift, M200 came out at 0.5 to 0.6 of the standard mass: a spherical lump keeps much of its fallen-in mass outside R200. A factor q(z) (shell of mass q(z) M(z) falls in at z; 1.0 to 1.7, `cal34.json`) now makes M200(z) follow the standard history. It was set on the no-kick lump only, together with k0 and p.
+2. **Mass grid of the code** 800 instead of 400 nodes (energy error 1.0 to 0.35 per cent), set before any kick was run.
+3. **L388 as first run, nothing changed: 5 of 16 within 0.10, worst 0.17 (FAIL).** Kept at 575 km/s: 0.46, 0.61, 0.65, 0.74 against 0.34, 0.50, 0.68, 0.85. Two repairs were then named, both facts of L388's code that the mode had wrong, before their effect was seen:
+   - **Repair 1:** L388 takes forces by central differences, which smooths once more by d^2/3 per axis. Softening 0.50 instead of 0.35 Mpc/h comoving.
+   - **Repair 2:** L388's baryons are live and answer the loss. The mode now carries unkicked baryon shells instead of a fixed profile.
+   - **Seen (4 seeds):** repair 1 alone gives 16 of 16, worst 0.100, exactly on the line. Repairs 1 and 2 together give 13 of 16, worst 0.111; the three misses are at the heaviest bin, by up to 0.011. The seed scatter there is about 0.02.
+   - **Rule set at this point, before the deciding run:** both repairs were named together as facts of L388's code, so the mode with BOTH is the graded one. Picking repair 1 alone now, because it passes, would be choosing after the fact. The one thing still allowed is precision, not a third repair: 16 new seeds (5 to 20) and more masses around the bins, for both versions. If the version with both repairs has any of the 16 values off by more than 0.10, the word is NOT RELIABLE and the grid is not run, whatever repair 1 alone gives.
