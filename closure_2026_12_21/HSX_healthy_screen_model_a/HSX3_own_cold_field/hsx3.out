@@ -1,0 +1,159 @@
+HSX3. Information only; footings never pooled; kappa = 1/2, 5.41, L* FITTED
+
+== 1. The cold field's coupling to the clock, from P(mu, w) = mu^2 / (2 s(w)), w = |A|^2 (gamma = 2, S2's form)
+PASS density: n = dP/dmu = mu / s; sound speed c_s^2 = dP/dn = n s; dust where s = 0
+PASS key_sign: dP/dw at fixed mu = -(n^2/2) s'(w): a stiffness that rises with |A| LOWERS P, the wrong sign for the clock's A^2 term
+PASS schur: after eliminating mu: transverse -n^2 s', longitudinal -n^2 (s' + 2 w s''). In the clock's units (A^2 coefficient alpha/(16 pi G)) dalpha_T = -8 pi G n^2 s'
+PASS integral_identity: n^2 s' = -mu^2 d(1/s)/dw, so dalpha_T / (8 pi G mu^2) = -d(1/s)/dw: H1 caps how fast 1/s may fall with |A|^2
+PASS static_law: static field equation: [mu_law(g) + 4 pi G n^2 s'(g^2)] g = G M(<r)/r^2: the cold field polarises and screens the law where it is dense
+PASS alpha_law: the law's own clock coefficients (simple mu, x = |A|/a0): alpha_T = 2(1 - mu) = 2/(1+x) = SHO30's 2W/(1+W); alpha_L = 2/(1+x)^2
+PASS quartic_onset_FRW: quartic onset: s'(0) = 0: dalpha = 0 about A = 0, so FRW's linear action is unchanged (FMC2's L1)
+PASS quadratic_onset_FRW: quadratic onset (C-a2): s'(0) = s_inf/A_s**2 != 0: dalpha_FRW = -8 pi G nbar^2 s_inf/A_s^2
+PASS C-c_lemma: a keep-out potential constant inside a region gives the field there no force (-n grad U = 0: FMC5's hysteresis); a stiffness switched on in place does: grad P = n s grad n != 0 where n varies
+PASS epoch_map: C-b: the web's mean density rho0 (1+z)^3 equals any density rho >= rho0 at z = (rho/rho0)^(1/3) - 1: a density key cannot tell a galaxy today from the web then
+
+== 2. G10a, SPARC: QX8 / PD1 grader as DCS1 runs it (L-all, pooled weighted rms over Upsilon nodes, line 0.0660)
+PASS K0_sparc: law only 0.0541 / 0.0537 (RVL1 0.0541 / 0.0537)
+PASS S1_control_G10a: S1 dust (DCS1 halo P) in the law: 0.1051 / 0.1199 vs DCS1 0.1051 / 0.1199, line 0.0660: FAILS both, the double count reproduced
+
+== 3. C-a (stiffness keyed on |A|): health at the potential minima of clusters and galaxies, against the forest line R13
+   Premise (b): the clock stands inside r_ta and is geodesic on the linear web, so A = 0 there and the web's stiffness is s(0). R13: n(z=2) s(0) <= (13 km/s)^2 -> s(0) <= s_f = 2.773e+33 m^5 kg^-1 s^-2
+   H1 at a point with field A (w = A^2), chemical potential mu: 8 pi G mu^2 |d(1/s)/dw| <= alpha_T(A). So 1/s(w) >= 1/s(0) - Psi(w), Psi(w) = int_0^w phi, phi(w) = inf over points with A^2 = w of alpha_T/(8 pi G mu^2).
+   phi is bounded above (Psi too: a weaker bound, so conservative) by any set of real backgrounds: ZN4's clusters (hsx3_g13a.py PROF) and the SPARC galaxies. Baryon-only law fields: the cold field would deepen mu and raise A, lowering phi
+   -- variant: boundary 1.0 r_ta
+[canonical] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 1.87e+12 m^2/s^2; covered A 1.0e-14 to 2.6e-10 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 1.700e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 1.598e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 1.287e-38; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 6.987e-35; 1/s_f = 3.606e-34; so s(A) <= 3.440e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[canonical] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 5.97 (16-84 %: 1.10-19.34); G10a rms 0.3403 (line 0.0660)
+PASS CA_forced_fail_canonical|boundary 1.0 r_ta: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.3403 > 0.0660 => G10a FAILS
+[alt] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 2.04e+12 m^2/s^2; covered A 1.0e-14 to 2.7e-10 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 2.095e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 1.971e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 1.590e-38; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 9.577e-35; 1/s_f = 3.606e-34; so s(A) <= 3.776e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[alt] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 6.36 (16-84 %: 1.23-22.25); G10a rms 0.3609 (line 0.0660)
+PASS CA_forced_fail_alt|boundary 1.0 r_ta: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.3609 > 0.0660 => G10a FAILS
+   -- variant: boundary 1.0 r_ta, share cap 5.41 M_b
+[canonical] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 1.87e+12 m^2/s^2; covered A 1.0e-14 to 2.6e-10 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 1.700e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 1.598e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 1.287e-38; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 6.987e-35; 1/s_f = 3.606e-34; so s(A) <= 3.440e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[canonical] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 0.40 (16-84 %: 0.06-2.97); G10a rms 0.1471 (line 0.0660)
+PASS CA_forced_fail_canonical|boundary 1.0 r_ta, share cap 5.41 M_b: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.1471 > 0.0660 => G10a FAILS
+[alt] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 2.04e+12 m^2/s^2; covered A 1.0e-14 to 2.7e-10 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 2.095e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 1.971e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 1.590e-38; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 9.577e-35; 1/s_f = 3.606e-34; so s(A) <= 3.776e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[alt] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 0.44 (16-84 %: 0.07-3.25); G10a rms 0.1620 (line 0.0660)
+PASS CA_forced_fail_alt|boundary 1.0 r_ta, share cap 5.41 M_b: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.1620 > 0.0660 => G10a FAILS
+   -- variant: boundary 0.5 r_ta
+[canonical] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 1.31e+12 m^2/s^2; covered A 1.0e-14 to 6.2e-10 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 3.268e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 3.072e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 2.479e-38; 1/s_f = 3.606e-34; so s(A) <= 2.774e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 6.835e-35; 1/s_f = 3.606e-34; so s(A) <= 3.422e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = 5.386e-34; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[canonical] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 2.07 (16-84 %: 0.13-12.11); G10a rms 0.2913 (line 0.0660)
+PASS CA_forced_fail_canonical|boundary 0.5 r_ta: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.2913 > 0.0660 => G10a FAILS
+[alt] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 1.43e+12 m^2/s^2; covered A 1.0e-14 to 6.3e-10 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 4.046e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 3.808e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 3.077e-38; 1/s_f = 3.606e-34; so s(A) <= 2.774e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 9.493e-35; 1/s_f = 3.606e-34; so s(A) <= 3.764e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = 8.769e-34; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = inf; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[alt] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 2.39 (16-84 %: 0.15-12.45); G10a rms 0.3121 (line 0.0660)
+PASS CA_forced_fail_alt|boundary 0.5 r_ta: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.3121 > 0.0660 => G10a FAILS
+   -- variant: boundary 0.25 r_ta
+[canonical] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 8.54e+11 m^2/s^2; covered A 1.0e-14 to 1.6e-09 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 7.049e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 6.627e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 5.359e-38; 1/s_f = 3.606e-34; so s(A) <= 2.774e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 7.665e-35; 1/s_f = 3.606e-34; so s(A) <= 3.522e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = 4.864e-34; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = 7.457e-33; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[canonical] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 0.29 (16-84 %: 0.03-5.11); G10a rms 0.2440 (line 0.0660)
+PASS CA_forced_fail_canonical|boundary 0.25 r_ta: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.2440 > 0.0660 => G10a FAILS
+[alt] backgrounds: 326 ZN4 clusters (h0672) + 175 SPARC galaxies; cluster centre chemical potential median 9.32e+11 m^2/s^2; covered A 1.0e-14 to 1.6e-09 m/s^2, interior gaps 0
+      A =  0.01 a0: Psi = 8.767e-41; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.10 a0: Psi = 8.252e-39; 1/s_f = 3.606e-34; so s(A) <= 2.773e+33 (s_f = 2.773e+33)
+      A =  0.30 a0: Psi = 6.690e-38; 1/s_f = 3.606e-34; so s(A) <= 2.774e+33 (s_f = 2.773e+33)
+      A =  1.00 a0: Psi = 1.086e-34; 1/s_f = 3.606e-34; so s(A) <= 3.968e+33 (s_f = 2.773e+33)
+      A =  3.00 a0: Psi = 8.314e-34; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+      A = 10.00 a0: Psi = 1.368e-32; 1/s_f = 3.606e-34; so s(A) <= 1.000e+300 (s_f = 2.773e+33)  [bound inactive]
+[alt] least cold field H1 + R13 allow in SPARC: cold pull / baryon pull at R_last median 0.34 (16-84 %: 0.03-5.61); G10a rms 0.2612 (line 0.0660)
+PASS CA_forced_fail_alt|boundary 0.25 r_ta: every |A| key that is healthy (H1) at cluster and galaxy centres and meets R13 on the web leaves at least this much cold field in SPARC: rms 0.2612 > 0.0660 => G10a FAILS
+
+   C-a2 (quadratic onset) on FRW, premise-free (A = 0 there under (b); under (a) A is small on the web): dalpha = -8 pi G nbar^2 s_inf / A_s^2
+      v_s 500 km/s, A_s 0.001 a0: dalpha at z = 1100: 4.7e+17; today 2.6e-01 (law's alpha <= 2)
+      v_s 500 km/s, A_s 0.01 a0: dalpha at z = 1100: 4.7e+15; today 2.6e-03 (law's alpha <= 2)
+      v_s 500 km/s, A_s 0.1 a0: dalpha at z = 1100: 4.7e+13; today 2.6e-05 (law's alpha <= 2)
+      v_s 1400 km/s, A_s 0.001 a0: dalpha at z = 1100: 3.7e+18; today 2.1e+00 (law's alpha <= 2)
+      v_s 1400 km/s, A_s 0.01 a0: dalpha at z = 1100: 3.7e+16; today 2.1e-02 (law's alpha <= 2)
+      v_s 1400 km/s, A_s 0.1 a0: dalpha at z = 1100: 3.7e+14; today 2.1e-04 (law's alpha <= 2)
+      v_s 4000 km/s, A_s 0.001 a0: dalpha at z = 1100: 3.0e+19; today 1.7e+01 (law's alpha <= 2)
+      v_s 4000 km/s, A_s 0.01 a0: dalpha at z = 1100: 3.0e+17; today 1.7e-01 (law's alpha <= 2)
+      v_s 4000 km/s, A_s 0.1 a0: dalpha at z = 1100: 3.0e+15; today 1.7e-03 (law's alpha <= 2)
+PASS C-a2_ghost_FRW: C-a2 is ghost-signed on FRW at recombination for every listed setting (smallest 4.7e+13 > 2). FMC5 Part 1's R line, again
+   Premise (a): the clock stands on the web. To screen the law there by polarisation (mu_eff ~ 1) would need 4 pi G nbar^2 s' ~ 1 - mu_law:
+[canonical]   web field at z = 2 with the law on 0.215 a0 (SHO30's g_N 3.57e-12); s needed ~ 1.1e+38; web sound speed then 2557 km/s against R13's 13 km/s
+[alt]   web field at z = 2 with the law on 0.194 a0 (SHO30's g_N 3.57e-12); s needed ~ 1.3e+38; web sound speed then 2811 km/s against R13's 13 km/s
+PASS premise_a_web: under (a) a cold field cannot take the law off the web without breaking R13; SHO30's growth failure (4.4-6.5 times at z = 2) stays
+
+   C-a statics, INFORMATION ONLY (constant stiffness inside r_ta, key and health ignored, D2), G13a scan (hsx3_g13a.out):
+      v_s 500: canonical Z runaway/runaway fail; alt Z runaway/runaway fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 700: canonical Z runaway/runaway fail; alt Z runaway/runaway fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 1000: canonical Z runaway/runaway fail; alt Z runaway/runaway fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 1400: canonical Z runaway/runaway fail; alt Z runaway/runaway fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 2000: canonical Z runaway/runaway fail; alt Z runaway/runaway fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 2800: canonical Z runaway/runaway fail; alt Z runaway/runaway fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 4000: canonical Z runaway/-182.40 fail; alt Z runaway/-589.13 fail  (some clusters have no static equilibrium: the cold mass runs away)
+      v_s 5657: canonical Z +3.08/+2.67 fail; alt Z +1.82/+1.46 pass
+      v_s 8000: canonical Z +4.29/+3.81 fail; alt Z +3.40/+2.95 fail
+      v_s 11314: canonical Z +4.58/+4.09 fail; alt Z +3.77/+3.30 fail
+      SPARC at v_s 5657 km/s (constant stiffness): rms 0.0541 / 0.0537 (line 0.0660)
+
+== 4. C-b: stiffness rising with the field's own density (barotropic)
+[canonical] largest uniform cold density SPARC tolerates (line 0.0660): rho_S = 8.386e+04 Msun/kpc^3 = 665 rho_crit
+[alt] largest uniform cold density SPARC tolerates (line 0.0660): rho_S = 6.378e+04 Msun/kpc^3 = 506 rho_crit
+   mean cold density today 33.3 Msun/kpc^3; R13's density (z = 2) 900
+[canonical] well depth R_last -> r_ta (law, Upsilon 0.5): median 2.63e+10 m^2/s^2. Monotone c_s(rho): c_s^2(rho_S) >= dPhi / ln(rho_S / rho_out), rho_out = 0.2 x mean (generous): c_s(rho_S) >= 53 km/s for half the galaxies, 40 km/s for three quarters. The web had density rho_S at z = 12.6
+[alt] well depth R_last -> r_ta (law, Upsilon 0.5): median 2.88e+10 m^2/s^2. Monotone c_s(rho): c_s^2(rho_S) >= dPhi / ln(rho_S / rho_out), rho_out = 0.2 x mean (generous): c_s(rho_S) >= 56 km/s for half the galaxies, 42 km/s for three quarters. The web had density rho_S at z = 11.4
+[canonical] least monotone EOS (c_s = 40 km/s above rho_S, dust below): cold amplitude over dust's at z = 5.4: k 0.2 /Mpc 0.999, k 1.0 /Mpc 0.972, k 10.0 /Mpc -0.031
+PASS C-b_transfer_canonical: at 10 / Mpc the least stiffness that empties three quarters of SPARC leaves -0.031 of dust's amplitude (line >= 0.95): FAILS; the monotone class is closed
+[alt] least monotone EOS (c_s = 42 km/s above rho_S, dust below): cold amplitude over dust's at z = 5.4: k 0.2 /Mpc 0.999, k 1.0 /Mpc 0.965, k 10.0 /Mpc -0.036
+PASS C-b_transfer_alt: at 10 / Mpc the least stiffness that empties three quarters of SPARC leaves -0.036 of dust's amplitude (line >= 0.95): FAILS; the monotone class is closed
+   C-b2 (stiff only in a band of density at or below rho_S): the web crosses the band at z <= z_S; halos collapsed earlier keep soft dense cold field
+[canonical] collapsed fraction at z_S = 12.6 (Press-Schechter, own BBKS spectrum): M_min 1e-6 / 1 / 1e6 Msun: 0.481 / 0.279 / 0.035; SPARC with that fraction (0.279, M_min 1 Msun) of the share as DCS1's halo P in the law: rms 0.0612 (line 0.0660)
+[alt] collapsed fraction at z_S = 11.4 (Press-Schechter, own BBKS spectrum): M_min 1e-6 / 1 / 1e6 Msun: 0.520 / 0.323 / 0.055; SPARC with that fraction (0.323, M_min 1 Msun) of the share as DCS1's halo P in the law: rms 0.0705 (line 0.0660)
+   C-b2 inside a galaxy: below the wall's enthalpy the share is held at about the wall density rho_w, filling the SPARC radii; add the clumps kept from before the crossing
+[canonical] soft-phase smallest halo 1e-06 Msun: least SPARC rms over rho_w = rho_S x (1, 1/3, 1/10, 1/30, 1/100): 0.0861 at rho_w 2.80e+04 Msun/kpc^3 (z_w 8.4, kept fraction 0.625)
+[canonical] soft-phase smallest halo 1 Msun: least SPARC rms over rho_w = rho_S x (1, 1/3, 1/10, 1/30, 1/100): 0.0758 at rho_w 2.80e+04 Msun/kpc^3 (z_w 8.4, kept fraction 0.453)
+[canonical] soft-phase smallest halo 1e+06 Msun: least SPARC rms over rho_w = rho_S x (1, 1/3, 1/10, 1/30, 1/100): 0.0608 at rho_w 2.80e+04 Msun/kpc^3 (z_w 8.4, kept fraction 0.145)
+[alt] soft-phase smallest halo 1e-06 Msun: least SPARC rms over rho_w = rho_S x (1, 1/3, 1/10, 1/30, 1/100): 0.0978 at rho_w 6.38e+04 Msun/kpc^3 (z_w 11.4, kept fraction 0.520)
+[alt] soft-phase smallest halo 1 Msun: least SPARC rms over rho_w = rho_S x (1, 1/3, 1/10, 1/30, 1/100): 0.0846 at rho_w 6.38e+04 Msun/kpc^3 (z_w 11.4, kept fraction 0.323)
+[alt] soft-phase smallest halo 1e+06 Msun: least SPARC rms over rho_w = rho_S x (1, 1/3, 1/10, 1/30, 1/100): 0.0664 at rho_w 2.13e+04 Msun/kpc^3 (z_w 7.6, kept fraction 0.183)
+   C-b2: fails SPARC for every wall density at a smallest soft halo of 1e-6 Msun: True; of 1 Msun: True; of 1e6 Msun: False
+
+== 5. Words
+   C-a: NO-GO
+   C-a2: NO-GO
+   C-b: NO-GO
+   C-b2: NO-GO for a dust-like soft phase (smallest halo <= 1 Msun), open above (premises: Press-Schechter, kept clumps survive)
+   C-c: NO-GO (record: FMC5 hysteresis; FMC2 / FMC5 R line for the |A| step)
+   S1: control reproduced (FAILS G10a, G11a, G13a)
+
+0 FAIL []
