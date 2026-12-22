@@ -2,7 +2,7 @@
 """PAPER67 audit: each quoted number appears in the TeX and in the committed file named beside it; scorecard against FG1; naming rules; no local paths.
 Run: python3 PAPER67_audit.py (exit 0 only if all pass). --mutate changes one digit of each source literal; exit 0 only if every literal then fails.
 kappa = 1/2 FITTED; not theory closed; nothing here says the data favour the framework."""
-import os, re, sys
+import os, re, subprocess, sys
 MUT = "--mutate" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, "..", "..")); STEM = "PAPER67_galaxy_law_and_what_it_leaves_2026"
 TEX = open(os.path.join(HERE, STEM + ".tex"), encoding="utf-8").read()
@@ -256,8 +256,16 @@ COMMITS = [("93ab39c78a", Q + "HF1_hybrid_fermion"), ("086516fd25", Q + "VW1_vel
  ("f9fc20c54d", Q + "AN1_aest_nonlinear_dust"), ("a9db4ae6b2", Q + "AN2_aest_3d_fold"), ("f04da07be4", Q + "AN2_aest_3d_fold"), ("53d1be5347", Q + "LAM1_spin_lens_split"), ("430c890385", Q + "LAM9_imf_from_spectra"), ("de023a7ba7", P + "LCDM_FRIED_CHICKEN"), ("93e5f4e99c", Q + "WG1_cmb_lensing_web_gradient"), ("6856666719", Q + "WG2_bare_law_web_lensing"), ("d4d81be402", Q + "WG3_bound_only_web_rule"), ("5cd2df9f68", Q + "WG4_a0_tracks_de_web"), ("628285f8c2", Q + "WG6_screened_phantom_web"), ("eeb2f01037", Q + "BK2_dimensional_law_search"),
  ("17d7b7ecdc", Q + "V3W_v3s_weak_spots"), ("ee4210e959", Q + "V3X_v3s_close_undecided"), ("7064559430", Q + "FA1_fresh_action"), ("71258ff202", Q + "FA1_fresh_action/I2_vorticity"), ("9ffb1e2c94", Q + "FA1_fresh_action/I6_galileon"), ("9fd0447628", "finish_2026_11_04/FN6_powerlaw_screening"), ("7ab147288d", "finish_2026_11_04/FN6_powerlaw_screening"), ("7b2840d209", Q + "AT2_a0z_on_disk_samples"), ("7ac515f958", "finish_2026_11_04/FN1_action_call")]
 F = 0; n = 0; miss = 0; caught = 0
-def rd(f):
+# The kappa register grows with every new lane, so its count is read as it stood at this paper's v1.2 draft (public commit 5e2df43607, 2026-11-04), not live.
+# Without git the live file is read, and the check then fails loudly. The live count is printed at the end: update the TeX before any new deposit.
+LEE = C + "CFG894_kappa_campaign_ledger/kappa_campaign_lee.out"; PIN = {LEE: "5e2df43607"}; CACHE = {}
+def live(f):
     return open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()
+def rd(f):
+    if f not in PIN: return live(f)
+    if f not in CACHE:
+        r = subprocess.run(["git", "-C", ROOT, "show", f"{PIN[f]}:{f}"], capture_output=True, text=True, encoding="utf-8", errors="replace"); CACHE[f] = r.stdout if r.returncode == 0 else live(f)
+    return CACHE[f]
 def bump(t):
     for i in range(len(t) - 1, -1, -1):
         if t[i] in "0123456789": return t[:i] + str((int(t[i]) + 1) % 10) + t[i + 1:]
@@ -341,5 +349,6 @@ n += 1
 if "% pending" in body: F += 1; print("  FAIL pending marker")
 n += 1
 if re.search(r"cold dark matter", body) and "linear behaviour of cold dark matter" not in body: F += 1; print("  FAIL naming")
+now = re.search(r"derivation/selection attempts (\d+)", live(LEE)); print(f"note, not a check: the TeX's 550 attempts is the register's count at {PIN[LEE]} (2026-11-04); the register now reads {now.group(1) if now else 'unreadable'}. Update the sentence before any new deposit.")
 print(f"{n - F} of {n} checks pass"); print("kappa = 1/2 FITTED; not theory closed; nothing here says the data favour the framework.")
 sys.exit(1 if F else 0)
