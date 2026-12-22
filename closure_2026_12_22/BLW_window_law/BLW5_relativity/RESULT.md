@@ -66,7 +66,7 @@ size: below every free-fall test, but it grows as m^(3/2), so fall is not strict
 their energy to the clock's wave at once. The cut removes both.
 
 **Saturn with sharp balls.** A sharp edge at 24 pc leaves a constant pull towards the Sun: 1.1e-13 / 1.2e-13 m/s^2 for the Sun alone, over the 6.9e-15 line, and 2.4e-16 / 2.7e-16 with 0.1 Msun/pc^3 of stars
-in the balls. Heat windows leave 2e-19 either way. BLW3 grades this.
+in the balls. Heat windows leave 2.4e-19 / 2.7e-19 with the Sun alone (not run with neighbours). BLW3 grades this.
 
 ## The price, named
 
