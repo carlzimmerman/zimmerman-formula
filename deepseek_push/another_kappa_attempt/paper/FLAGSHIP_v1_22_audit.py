@@ -27,6 +27,7 @@ mgr, mcc = rd(D, "MGR1_milky_way_gate_rescore", "RESULT.md"), rd(D, "MCC1_monari
 gdc, lsc = rd(D, "GDC1_cluster_gas_decider", "RESULT.md"), rd(D, "LSC1_one_lensing_scale", "RESULT.md")
 g13 = rd(D, "JCF1_joint_cluster_fit", "CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md"); r5 = rd(D, "CLD_ten_cluster_doors", "CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md")
 readme, cut = rd("README.md"), rd("closure_2026_12_20", "CUT2_lab_floor_regrade", "CUT2_RESULT.md")
+swp = rd(D, "SWP1_every_paper_since_gaia_dr4", "RESULT.md")
 gap = lambda block, foot: one(rf"### {block}\n.*?\[{foot}\] vector:.*?Delta ([-+][\d.]+);", mcc)[0]
 E = []; add = lambda name, want: E.append((name, want))
 c = one(r"\*\*(\d+) PASS / (\d+) FAILS / (\d+) NOT DECIDED\*\*", readme); mx = one(r"\*\*(\d+)/17\*\* \(the ten passes, G15 and G16\), with the present theory from \d+/17 to \*\*(\d+)/17", r5)
@@ -41,6 +42,8 @@ x = one(r"χ² (7\.\d+) / (7\.\d+) against (7\.\d+)", readme); add("G12, release
 add("G12, power", f"pass at least {I(one(r'at least (\d+) times in 100', mgr)[0])} times in 100")
 add("G12, published curve, canonical", f"gap ${S(gap('curve_external', 'canonical'), 2)}$, or ${S(gap('curve_external_sys3', 'canonical'), 2)}$ with 3\\,km\\,s$^{{-1}}$ added")
 add("G12, published curve, alt", f"(alt ${S(gap('curve_external', 'alt'), 2)}$, ${S(gap('curve_external_sys3', 'alt'), 2)}$)")
+x = one(r"That is (\d+\.\d) \+- (\d\.\d),", swp); can, alt = ([float(q) for q in one(rf"form B {k} \| [^|]*\| (\d\.\d), (\d\.\d), (\d\.\d) sigma", swp)] for k in ("canonical", "alt"))
+add("G12, the 50 kpc mass", f"its ${F(x[0], 1)}\\pm{F(x[1], 1)}$\\,km\\,s$^{{-1}}$ lies ${F(min(can), 1)}$ to ${F(max(can), 1)}\\sigma$ below the theory on canonical, short of the $3\\sigma$ line, and ${F(min(alt), 1)}$ to ${F(max(alt), 1)}\\sigma$ below it on alt")
 x = one(r"\+(1\.25\d) / \+(1\.54\d) .*?\(h = (0\.\d+) / (0\.\d+)\)", readme); add("G13a, the withdrawn pass", f"$Z={S(x[0], 3)}/{{{S(x[1], 3)}}}$ ($h={F(x[2], 3)}/{F(x[3], 3)}$)")
 add("G13a, signed after", f"signed {F(one(r'signed (46\.\d) h', g13)[0], 1)} hours after its number")
 x = one(r"\+(0\.\d+) \+- (0\.\d+)\*\* \(median[^|]*\| (\d+) \|", gdc); add("G13a, gas offset", f"${F(x[0], 3)}\\pm{F(x[1], 3)}$\\,dex above Chandra/XMM gas on {I(x[2])} clusters")
@@ -53,6 +56,7 @@ X = [("the printed words give the card's counts", (len(re.findall(r"G\d+", one(r
      ("the old card is printed once, in the correction note", tex.count("11 PASS") == 1 and tex.count("14/17") == 1),
      ("no citation without its entry, no entry named twice", not ({k.strip() for g in re.findall(r"\\cite\{([^}]*)\}", tex) for k in g.split(",")} - set(re.findall(r"\\bibitem\{([^}]*)\}", tex))) and len(re.findall(r"\\bibitem\{", tex)) == len(set(re.findall(r"\\bibitem\{([^}]*)\}", tex)))),
      ("the wrong reference is gone", "Relativistic MOND theory and cosmology" not in tex and "044041" not in tex),
+     ("the vote against alt is said to be fragile and not yet counted", "The vote is fragile" in tex and "this card does not count it yet" in tex and "not yet scored" in tex),
      ("frozen v3s still says FITTED", "Frozen v3s stays FITTED" in tex)]
 out = [f"{'pass' if w in tex else 'FAIL'}  {n}: {w}" for n, w in E]; good = sum(w in tex for _, w in E); bad = [n for n, ok in X if not ok]
 if MUT: last = f"MUTATE: {len(E) - good} of {len(E)} entries fail (every one must)"; code = int(good != 0)
