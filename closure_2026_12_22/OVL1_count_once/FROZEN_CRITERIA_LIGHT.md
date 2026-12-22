@@ -199,3 +199,12 @@ F1 or F2 fails: NOT EVALUABLE again, and no further attempt in this lane. F3 fai
 
 **Beside the word:** the lines with q plus and minus its jackknife error over the 16 solves; the lines with the web's pulls times 0.9.
 Expected: canonical LOST 0.75, BETWEEN LOST AND PARTLY 0.15, PARTLY 0.03; alt BETWEEN 0.6, LOST 0.25, PARTLY 0.1.
+
+## 15. The same question for shear, Planck and the door (2026-12-22, committed while the grade was still running)
+
+By section 13 every word of the fourth version's grade is NOT EVALUABLE, shear and door included, and that stays the word of section 13. But P6' failed only in its part about single galaxies, and P8 is about single galaxies. Shear reads R(k), whose mesh part passed (0.009).
+**Known at this moment:** the shear line "spread evenly" on canonical (d +0.0, Planck +0.0). Not the line "in galaxies", and nothing on alt. From a masked trial on a mixture of old and new solves the words CONSISTENT, passes, OPEN on canonical.
+**Rule.** Section 12's words for shear, Planck and the door are read off the same grade, without any new fit, if four checks hold that bear on R: P1, P2, P3 and P5 as graded; the mesh part of P6' below 0.05; and new, **F4**: R of the 40 Mpc webs on 43^3 cells against the 120 Mpc webs on 128^3, z 0.3, rms long waves, mean of two seeds, k 0.3, 0.5 and 1 per Mpc, within 0.05, both footings.
+If one fails: NOT EVALUABLE again, and no further attempt in this lane. The word is printed beside that of section 13 and carries "after two failed checks, not blind".
+The door says nothing about the lenses; those have section 14.
+Expected: OPEN 0.75 / 0.65, else AJAR.
