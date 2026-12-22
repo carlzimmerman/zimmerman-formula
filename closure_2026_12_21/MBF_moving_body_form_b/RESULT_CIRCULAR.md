@@ -24,15 +24,18 @@ PARTIAL. The only charge kept anywhere is in a boost run far outside the physica
 geometries" does not yet apply. What is missing:
 - **Multi-stream:** both lanes say CIRCULAR-STRIPPED at every point. But at the wide binary's 10 kAU their shares differ
   by 0.069 (canonical) and 0.062 (alt), beyond the 0.05 line. The whole difference is the held core: each lane's wide
-  binary ends at its own core's charge, and the cores differ (section 2).
+  binary ends at its own core's charge, and the cores differ (section 2). **Added after the first version (POST HOC):**
+  MBF8 rerun with MBF7's 0.3 r_M core ends within 0.019 (canonical) and 0.021 (alt) of MBF7, with the same word
+  (`MBF8_matched_core_check/RESULT.md`). The gap was the core's radius. This item is resolved by that post hoc pair if
+  Carl adopts it as the comparison; until then the frozen word stands as stated.
 - **Single-stream with the host's charge streaming past:** MBF7 loses the hold solve for the wide binary on both
   footings (shares 0.49 to 0.50 at 10 kAU and falling). MBF8 steps through a lost hold solve with a fallback and strips.
   Different words, so NOT EVALUABLE (section 3).
 
 Said plainly: the circular orbit does not overturn HOSTED-LAW-STRIPPED anywhere it was evaluated, and nothing in either
 lane points to a kept charge. The hosted word covers the circular orbit in substance. It does not cover it by the frozen
-lines until the core term at the wide binary is read out of the f line and the single-stream wide binary with the
-stream is settled.
+lines until Carl adopts the matched-core pair (or reads the core term out of the f line) and the single-stream wide
+binary with the stream is settled.
 
 ## 1. Checks by the lead
 
@@ -67,8 +70,10 @@ stream is settled.
 - MBF7 states that its wide binary's share is "the rigid core's own held charge (MBF5 DEPARTURES 5), an upper bound".
 - MBF8 states that f cannot fall below its core's share, 0.168 (canonical) and 0.140 (alt), so f at that value means
   every mobile part of the charge has left; every one of its wide-binary runs ends there.
-- MBF5's core-size scan (`MBF5_hosted_numerics/mbf5_aggregate.out`, point mass, 10 kAU) shows the end share tracking
-  the core: 0.043 (0.1 r_M), 0.077 (0.15), 0.240 (0.3), 0.463 (0.45). MBF8's 0.168 at 0.25 r_M sits on that curve.
+- MBF5's core-size scan (`MBF5_hosted_numerics/mbf5_aggregate.out`, point mass) shows the end share tracking the core.
+  At 1.26 r_M (about 12 kAU) it is 0.043 (0.1 r_M), 0.077 (0.15), 0.240 (0.3), 0.463 (0.45). MBF8's 0.168 at 10 kAU with
+  0.25 r_M lies between the 0.15 and 0.3 values. (Corrected: the first version of this file gave these numbers as
+  10 kAU.)
   MBF8's own smaller core (0.15 r_M) moves its share by up to 0.11 while the charge leaves.
 - MBF6 ends higher than its own core's share (0.106 / 0.087 at 10 kAU, computed by the lead from its stored state) because mobile charge inside r_s = 4.9 /
   4.4 kAU was still leaving when its runs stopped at 10 T (its RESULT section 0).
@@ -77,6 +82,13 @@ So the lanes' difference at 10 kAU is a set-up choice that the frozen text left 
 its own core"). The r_s line already sets the core aside ("reported as set by the core"); the f line does not. Whether
 to read the core's own charge out of the f line is a reading for Carl. If it is read out, the multi-stream word is
 CIRCULAR-STRIPPED on both footings in both lanes. RESULT_HOSTED.md H5a already calls the same remnant a core artefact.
+
+**Matched-core check (added later, POST HOC; `MBF8_matched_core_check/`).** MBF8's solver, unchanged, was rerun with a
+0.3 r_M core, under lines committed alone first (60c40a5cf5). At 10 kAU it ends at 0.2184 (canonical) and 0.1813 (alt),
+its new core's own share, against MBF7's 0.2370 and 0.2019: within 0.05 on both footings, the same word, L1 and L2 MET.
+By an estimate from MBF5's stored static state, about 0.005 of the remaining 0.02 is the cores' own charge (a sphere
+against a staircase of cells). The rest is charge that MBF7's rigid core keeps outside its surface, where MBF8 removes
+charge that enters a core cell.
 
 ## 3. Single-stream with the host's charge streaming past
 
@@ -149,4 +161,5 @@ model. No row is graded; the hosted rows keep their static grading.
   single-stream runs with the stream; the wide-binary boost at N = 20; the host's tidal term T.
 - MBF8: Pal 3 and Draco; the boost at N = 20 and 2; switch T; the momentum-sticky bracket; S-ISO; a start with the
   stream already filling the box.
-- Neither lane matched the other's held core.
+- The lanes' held cores were matched later, POST HOC, in `MBF8_matched_core_check/` (MBF8 at 0.3 r_M). The rule at the
+  core's surface was not matched.
