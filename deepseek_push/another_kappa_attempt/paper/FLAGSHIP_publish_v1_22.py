@@ -53,6 +53,7 @@ CARD = [f"{D21}/RHOC2_all_rows_swing/RESULT.md", f"{D21}/RHOC2_all_rows_swing/CA
         f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md", f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md",
         f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md", f"{D21}/MGR1_milky_way_gate_rescore/g12_rule.out", f"{D21}/MGR1_milky_way_gate_rescore/g12_reach.out",
         f"{D21}/MGR1_milky_way_gate_rescore/RESULT.md", f"{D21}/MCC1_monari_cepheid_curve/RESULT.md", f"{D21}/SWP1_every_paper_since_gaia_dr4/RESULT.md",
+        f"{D21}/SWP1_every_paper_since_gaia_dr4/FROZEN_CRITERIA_ADDENDUM_A.md", f"{D21}/SWP1_every_paper_since_gaia_dr4/addendum_a/swp1a_fit.out", f"{D21}/SWP1_every_paper_since_gaia_dr4/addendum_a/blind/REPORT.md",
         f"{D21}/GDC1_cluster_gas_decider/RESULT.md", f"{D21}/LSC1_one_lensing_scale/RESULT.md", f"{D21}/JCF1_joint_cluster_fit/RESULT.md", f"{D21}/CLD_ten_cluster_doors/RESULT.md"]
 LANEF = sorted(f for f in os.listdir(LANE) if os.path.isfile(os.path.join(LANE, f)) and not f.startswith("REVIEW_FOR_CLAUDE"))
 MODES = ("--prepare", "--check", "--publish")
