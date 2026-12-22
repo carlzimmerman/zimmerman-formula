@@ -17,3 +17,5 @@ Written after the result:
 10. A3's first line of code recomputes the hosts kept by the library and asserts that they are the same.
 11. A4 was run once. Its rows use 120 redraws of the sky and the simulation's noise from the main run. After its numbers were read, two programs were added as information without a rule of their own: `wfi2_a4_escape.py` (more companions per blue halo) and `wfi2_a4_law.py` (the law through the same 18 numbers).
 12. `wfi2_red_need.py` is post hoc and was written after another lane's lensing number was known.
+13. `wfi2_red_share.py` is post hoc and has no rule of its own. It was written after the attack of the second program had pointed at the red galaxies. Its count with all targets has no speed cut and is too noisy in the light classes (some entries are not numbers); only the class above 11.2 is readable there, and it shows no extra loss inside 150 kpc from missed redshifts beyond the weights.
+14. The attack of the second program ran for about 15 minutes with more than the four workers it was allowed.
