@@ -12,3 +12,7 @@
 4. **Claim B** is stated in RESULT as a two-line argument; it has no script check.
 5. **Not done:** P2 to P8 variants with rotation of the host medium; the l = 1 push; velocity-dependent internal forces were
    argued (P3), not simulated.
+6. **After the blind review** (`../NWT1R_blind_review/REVIEW.md`, c33f14a3d3): all 12 corrections are folded into RESULT.md; none is
+   disputed. No number in the tables changed, so `nwt1.py` was not rerun. The comment on Lean's `combine` now says that its
+   either/or is assumed; the statement is unchanged and the file was recompiled. CANDIDATES' P4 listed stable and passive
+   together; passive is the part the proof uses.

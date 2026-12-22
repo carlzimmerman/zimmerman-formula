@@ -66,7 +66,8 @@ theorem least_density {rho nu1 k w eps G4 : ℝ} (hk : 0 < k) (hw : 0 < w) (hG :
 theorem one_mode {G4 rho O : ℝ} (hO : O ≠ 0) (hG : G4 ≠ 0) (hr : rho ≠ 0) : G4 * rho / (G4 * rho / O) = O := by
   field_simp
 
-/-- with NOGO1: a carrier at rest must be dense enough, a co-moving one must be supplied. If neither holds, none carries -/
+/-- LOGIC ONLY. `alt` (at rest or co-moving) is a hypothesis, not proved, and not exhaustive (partial streaming, hot media:
+NWT1R correction 9). `co` stands for NOGO1's supply leg under H1, H4, H6, H7 only. With NOGO1: a carrier at rest must be dense enough, a co-moving one must be supplied. If neither holds, none carries -/
 theorem combine {Carries AtRest CoMoves : Prop} {rho need demand supply : ℝ}
     (alt : Carries → AtRest ∨ CoMoves) (rest : Carries → AtRest → need ≤ rho) (co : Carries → CoMoves → demand ≤ supply)
     (thin : rho < need) (short : supply < demand) : ¬ Carries := fun c =>
