@@ -1,0 +1,59 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/PKW_peaked_windows/PKW3_outside_pulls/PKW3_MUTATE.lean:16:110: error: unsolved goals
+s r1 r2 q1 q2 : ℝ
+h1 : 0 < r1
+h2 : 0 < r2
+this : r1 + r2 ≠ 0
+⊢ -(s * q1 * r1 * r2) - s * q2 * r1 * r2 = -(s * q1 * r1) - s * q1 * r2 - s * q2 * r1 - s * q2 * r2
+../../closure_2026_12_22/PKW_peaked_windows/PKW3_outside_pulls/PKW3_MUTATE.lean:24:2: error: linarith failed to find a contradiction
+r1 r2 c1 c2 : ℝ
+h1 : 0 < r1
+h2 : 0 < r2
+hc1 : 0 < c1
+hc2 : c2 ≤ 0
+a✝ : r1 * c1 + r2 * c2 ≤ c1 * (r1 + r2)
+⊢ False
+failed
+../../closure_2026_12_22/PKW_peaked_windows/PKW3_outside_pulls/PKW3_MUTATE.lean:30:26: error: Type mismatch
+  zero_pow hm
+has type
+  0 ^ m = 0
+but is expected to have type
+  0 ^ m = 1
+../../closure_2026_12_22/PKW_peaked_windows/PKW3_outside_pulls/PKW3_MUTATE.lean:36:17: error: linarith failed to find a contradiction
+x : ℝ
+m : ℕ
+h0 : 0 < x
+h1 : x < 1
+this : 0 < (1 - x) ^ m
+a✝ : (1 - x) ^ m * (1 - x) ≤ (1 - x) ^ m
+⊢ False
+failed
+../../closure_2026_12_22/PKW_peaked_windows/PKW3_outside_pulls/PKW3_MUTATE.lean:42:18: error: linarith failed to find a contradiction
+x : ℝ
+m : ℕ
+h1 : x ≤ 1
+this : 1 + ↑m * -x ≤ (1 - x) ^ m
+e : (1 + -x) ^ m = (1 - x) ^ m
+a✝ : x < 1 - (1 - x) ^ m
+⊢ False
+failed
+../../closure_2026_12_22/PKW_peaked_windows/PKW3_outside_pulls/PKW3_MUTATE.lean:48:2: error: linarith failed to find a contradiction
+y : ℝ
+hy : 1 ≤ y
+this : y + 1 < √(y ^ 2 + 4 * y)
+a✝ : (y + √(y ^ 2 + 4 * y)) / 2 - y ≤ 1
+⊢ False
+failed
+'PKW3.pair_is_weighted_mean' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW3.tail_spoils' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW3.tail_switches_off' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW3.higher_power_loses_more' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW3.loss_at_most' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW3.no_cut_no_rest' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
