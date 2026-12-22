@@ -1,6 +1,9 @@
-# SKD1: our six Skydex pages, corrected and ready to send
+# SKD1: our six Skydex pages, corrected and sent
 
-2026-12-22. **Nothing has been sent. Sending needs Carl's yes.** Information only; no gate word moves; kappa = 1/2 is FITTED.
+2026-12-22. **Sent on Carl's yes, 13:56 UTC, as [change request 2965](https://github.com/macrogrants/skydex/pull/2965). Not live yet:** Skydex's
+own checker has failed at startup for every request since at least 06:14 UTC, not only ours
+([their issue 2946](https://github.com/macrogrants/skydex/issues/2946) names the cause). When it works again, ours will probably need its check
+restarted. Information only; no gate word moves; kappa = 1/2 is FITTED.
 
 The live pages say that no catalogue lists our companion stars. That is wrong for 134 of the 262 and for 56 of the 98, and for all four
 nicknamed stars. The Zenodo records were corrected on 22 December ([WIN2](../../closure_2026_12_21/WIN2_corrected_records/README.md)); these pages
@@ -20,6 +23,10 @@ All six get a dated entry under "Corrections"; the old entries stay. The star pi
 they should; the other six test things that were right before (`skd1_check.out`). A second count from the finished files agrees in all 23 places
 (`skd1_recount.out`). Skydex's own checker, run offline, finds no fault on any page; its one remark is that the 262 page is long.
 
-**To send.** Text of the change request: [PR_TEXT.md](PR_TEXT.md). Take a fresh copy of the public Skydex repository, compare the eight files with
-the live ones again, run `skd1_pages.py build` and `check` and Skydex's checker, and open the change request from the account that is named on the
-pages. The texts here leave that account name out.
+**How it was sent** (`skd1_send.py`, account given as an argument). The 14 live files were compared with the copies the correction was built from:
+all identical, so nothing of anyone else's was overwritten. The branch was compared with the live site: one commit, exactly the 14 prepared files.
+Skydex's checker was run again on the six final texts (no fault), and its ownership check too: it passes for our account and refuses the same change
+from a stranger. Text of the request: [PR_TEXT.md](PR_TEXT.md).
+
+**When it is merged:** run `skd1_readback.py`. It compares the 14 files on Skydex with the prepared ones. **If their checker is repaired and ours still
+waits:** restart its check by a new push to the same branch, or by closing and reopening the request.
