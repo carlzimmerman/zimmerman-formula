@@ -32,6 +32,10 @@ def ord_(v="10",thick=1.,rand=1.):
     def f(x):
         z=np.load(os.path.join(H,"cache","gas2_"+x["n"]+".npz")); d=z[key]; p=s*s*gradln(x,x["gas"]); return W.tabf(lambda x_,i,j:thick*sl(yb(x_,i,j)[0])*np.clip(d/yb(x_,i,j)[1],-.5,.5)+rand*np.log(np.clip(1+p/(nu(yb(x_,i,j)[0])*yb(x_,i,j)[1]*x_["R"]),.5,1.2)))(x)
     return f
+DONE=("CamB","NGC3741","NGC4068","NGC6789","NGC7793","UGC04483","UGCA442","DDO161","ESO444-G084","NGC3109","KK98-251")        # published curve already corrected for random motion (yes or probable), from the papers: D1_data_red_team/DRIFT_TABLE.tsv
+def ordfix(v="10",thick=1.,rand=1.):
+    """ord_ without the random-motion term where the published curve already contains that correction; used by the one-time tests"""
+    a,b=ord_(v,thick,rand),ord_(v,thick,0.); return lambda x:b(x) if x["n"] in DONE else a(x)
 CLEAN=lambda x:(x["R"]>=2*x["Rd"])|(np.degrees(x["inc"])<=65); LOW=lambda x:np.full(len(x["R"]),np.degrees(x["inc"])<=65)
 SAM={"clean":CLEAN,"clean inside":lambda x:LOW(x)&F.IN(x),"beyond":F.OUT,"beyond to 65":lambda x:LOW(x)&F.OUT(x),"to 65":LOW,"edge-on inside":lambda x:(~LOW(x))&F.IN(x)}
 if __name__=="__main__":

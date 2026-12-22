@@ -19,7 +19,7 @@ def spread(S,p):
     r=np.random.default_rng(3); n=len(a); b=[ml(r.integers(0,n,n))[0] for _ in range(400)]; m,sc=ml(np.arange(n)); return dict(mean=float(m),err=float(np.diff(np.percentile(b,[16,84]))[0]/2),scatter=float(sc),n=n)
 def size(g,z,gas,la,gam=.03,drop=(),share=False):
     """size of T on top of the round relation, with a0, the ripple factor q and the nuisances free; gas = 1 puts the thick gas layer and random gas motion in the prediction"""
-    S=F.build([n for n in g if n not in drop],tabs=[T,O.ord_("10")]+([W.VAR["gas share of pull"]] if share else []),cut={**CUT,**MORE}[z],gam=gam); o=[float(gas)]+[None]*bool(share); k=dict(q=None,la=la); r=F.fit(S,A=[None]+o,**k); a=F.fit(S,A=[0.]+o,**k); b=F.fit(S,A=[1.]+o,**k); i=r["keys"].index("A0")
+    S=F.build([n for n in g if n not in drop],tabs=[T,O.ordfix("10")]+([W.VAR["gas share of pull"]] if share else []),cut={**CUT,**MORE}[z],gam=gam); o=[float(gas)]+[None]*bool(share); k=dict(q=None,la=la); r=F.fit(S,A=[None]+o,**k); a=F.fit(S,A=[0.]+o,**k); b=F.fit(S,A=[1.]+o,**k); i=r["keys"].index("A0")
     pull=np.array([s.eval(r["p"],[1])[1][0] for s in S]); top=[r["names"][j] for j in np.argsort(-np.abs(pull))[:3]]
     return dict(A=r["val"][i],err=r["err"][i],action_minus_round=b["f"]-a["f"],n=r["n"],pts=r["pts"],a0=float(np.exp(r["p"]["la"])*1e10),q=float(r["p"]["q"][0]),top=top,own=spread(S,r["p"]),a0_round=float(np.exp(a["p"]["la"])*1e10))
 TASK=[(z,g,fn) for z in CUT for g in (1,0) for fn in ("free","can","alt")]+[(z,2,"free") for z in ("clean","beyond")]+[(z,1,"free") for z in MORE]+[(z,3,"free") for z in ("clean","beyond")]
