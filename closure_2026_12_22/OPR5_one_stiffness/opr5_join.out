@@ -1,0 +1,132 @@
+OPR5 join
+PASS contradictory pair gives an empty window
+PASS agreeing pair gives [1, 10]
+PASS sliver gives EDGE
+PASS interpolated crossing at 1
+PASS a count of 5.04 is on the line, not over it
+
+===== canonical =====
+WORD time: CANNOT TELL
+WORD place: NO CONSTANT, ONE SWITCH LEFT
+run 1 (R, T)
+   a        EMPTY
+   b_early  LEFT [8.89e+06, inf]
+   b_late   LEFT [0, 3.52]
+   c_fall   LEFT [8.89e+06, inf]
+   c_held   LEFT [0, 3.52]
+run 2 (R, T, S)
+   a        EMPTY
+   b_early  LEFT [8.89e+06, inf]
+   b_late   EMPTY
+   c_fall   LEFT [8.89e+06, inf]
+   c_held   LEFT [0, 1.951]
+-- what each row alone bans
+   run 1 BBN            allows  [8.89e+06, inf]
+   run 1 FOREST_FLUX    allows  [45.4, inf]
+   run 1 CMBLENS_SPLIT  allows  [17.02, inf]
+   run 1 PLANETS        allows  [0, 6220]
+   run 1 CEILING        allows  [0, 3.52]
+   run 1 MGP1           allows  [0, inf]
+   run 1 CLF4_WHOLE     allows  [0, inf]
+   run 1 CLF4_OUTSIDE   allows  [0, inf]
+   run 1 LGF1_LATE      allows  [0, inf]
+   run 1 LGF1_ALWAYS    allows  [0, inf]
+   run 1 KIDS_CAPPED    allows  [0, 9.757]
+   run 2 BBN            allows  [8.89e+06, inf]
+   run 2 FOREST_FLUX    allows  [45.4, inf]
+   run 2 CMBLENS_SPLIT  allows  [17.02, inf]
+   run 2 PLANETS        allows  [0, 6220]
+   run 2 CEILING        allows  [0, 3.52]
+   run 2 MGP1           allows  [4.136, inf]
+   run 2 CLF4_WHOLE     allows  [1.8, inf]
+   run 2 CLF4_OUTSIDE   allows  [0, inf]
+   run 2 LGF1_LATE      allows  [0, inf]
+   run 2 LGF1_ALWAYS    allows  [0.7376, inf]
+   run 2 KIDS_CAPPED    allows  [0, 1.951]
+-- variants: word time | word place | late value run 1 | late value run 2 | constant run 1
+   fragile cells dropped          CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EDGE [1.8, 1.951] | EMPTY
+   MGP1 without its widest ring   CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EDGE [1.8, 1.951] | EMPTY
+   ceiling at 5 per cent          CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 2.47] | EMPTY | EMPTY
+   ceiling at 20 per cent         CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 5] | EMPTY | EMPTY
+   without BBN                    CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without FOREST_FLUX            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without CMBLENS_SPLIT          CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without PLANETS                CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without CEILING                CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 9.757] | EMPTY | EMPTY
+   without MGP1                   CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EDGE [1.8, 1.951] | EMPTY
+   without CLF4_WHOLE             CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without CLF4_OUTSIDE           CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without LGF1_LATE              CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without LGF1_ALWAYS            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without KIDS_CAPPED            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+   without all EARLY rows         CANNOT TELL | CANNOT TELL | LEFT [0, 3.52] | EMPTY | LEFT [0, 3.52]
+   without MGP1 and CLF4          NO CONSTANT, ONE SWITCH LEFT | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.52] | LEFT [0, 1.951] | EMPTY
+   without CEILING and KIDS       NO CONSTANT, ONE SWITCH LEFT | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 6220] | LEFT [4.136, 6220] | EMPTY
+   with gates MK1                 CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | EDGE [0.912, 1] | EMPTY | EMPTY
+   with gates KR2                 NOTHING LEFT | NOTHING LEFT | EMPTY | EMPTY | EMPTY
+   with gates UNCAPPED            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 0.063] | EMPTY | EMPTY
+   with gates CLF3                CANNOT TELL | NOTHING LEFT | LEFT [0, 3.52] | EMPTY | EMPTY
+      falling value with CLF3's term: EMPTY
+
+===== alt =====
+WORD time: CANNOT TELL
+WORD place: NO CONSTANT, ONE SWITCH LEFT
+run 1 (R, T)
+   a        EMPTY
+   b_early  LEFT [8.889e+06, inf]
+   b_late   LEFT [0.63, 3.35]
+   c_fall   LEFT [8.889e+06, inf]
+   c_held   LEFT [0, 3.35]
+run 2 (R, T, S)
+   a        EMPTY
+   b_early  LEFT [8.889e+06, inf]
+   b_late   EMPTY
+   c_fall   LEFT [8.889e+06, inf]
+   c_held   LEFT [0, 2.023]
+-- what each row alone bans
+   run 1 BBN            allows  [8.889e+06, inf]
+   run 1 FOREST_FLUX    allows  [45.4, inf]
+   run 1 CMBLENS_SPLIT  allows  [17.02, inf]
+   run 1 PLANETS        allows  [0, 6220]
+   run 1 CEILING        allows  [0, 3.35]
+   run 1 MGP1           allows  [0.63, inf]
+   run 1 CLF4_WHOLE     allows  [0, inf]
+   run 1 CLF4_OUTSIDE   allows  [0, inf]
+   run 1 LGF1_LATE      allows  [0, inf]
+   run 1 LGF1_ALWAYS    allows  [0, inf]
+   run 1 KIDS_CAPPED    allows  [0, 9.711]
+   run 2 BBN            allows  [8.889e+06, inf]
+   run 2 FOREST_FLUX    allows  [45.4, inf]
+   run 2 CMBLENS_SPLIT  allows  [17.02, inf]
+   run 2 PLANETS        allows  [0, 6220]
+   run 2 CEILING        allows  [0, 3.35]
+   run 2 MGP1           allows  [4.317, inf]
+   run 2 CLF4_WHOLE     allows  [1.533, inf]
+   run 2 CLF4_OUTSIDE   allows  [0, inf]
+   run 2 LGF1_LATE      allows  [0, inf]
+   run 2 LGF1_ALWAYS    allows  [0.7376, inf]
+   run 2 KIDS_CAPPED    allows  [0, 2.023]
+-- variants: word time | word place | late value run 1 | late value run 2 | constant run 1
+   fragile cells dropped          NO CONSTANT, ONE SWITCH LEFT | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.5, 3.35] | LEFT [1.533, 2.023] | EMPTY
+   MGP1 without its widest ring   CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.35] | EDGE [1.842, 2.023] | EMPTY
+   ceiling at 5 per cent          CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 2.35] | EMPTY | EMPTY
+   ceiling at 20 per cent         CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 4.77] | EMPTY | EMPTY
+   without BBN                    CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without FOREST_FLUX            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without CMBLENS_SPLIT          CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without PLANETS                CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without CEILING                CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 9.711] | EMPTY | EMPTY
+   without MGP1                   NO CONSTANT, ONE SWITCH LEFT | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.35] | LEFT [1.533, 2.023] | EMPTY
+   without CLF4_WHOLE             CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without CLF4_OUTSIDE           CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without LGF1_LATE              CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without LGF1_ALWAYS            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without KIDS_CAPPED            CANNOT TELL | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+   without all EARLY rows         CANNOT TELL | CANNOT TELL | LEFT [0.63, 3.35] | EMPTY | LEFT [0.63, 3.35]
+   without MGP1 and CLF4          NO CONSTANT, ONE SWITCH LEFT | NO CONSTANT, ONE SWITCH LEFT | LEFT [0, 3.35] | LEFT [0, 2.023] | EMPTY
+   without CEILING and KIDS       NO CONSTANT, ONE SWITCH LEFT | NO CONSTANT, ONE SWITCH LEFT | LEFT [0.63, 6220] | LEFT [4.317, 6220] | EMPTY
+   with gates MK1                 CANNOT TELL | CANNOT TELL | EDGE [0.759, 0.765] | EMPTY | EMPTY
+   with gates KR2                 NOTHING LEFT | NOTHING LEFT | EMPTY | EMPTY | EMPTY
+   with gates UNCAPPED            NOTHING LEFT | NO CONSTANT, ONE SWITCH LEFT | EMPTY | EMPTY | EMPTY
+   with gates CLF3                CANNOT TELL | NOTHING LEFT | LEFT [0.63, 3.35] | EMPTY | EMPTY
+      falling value with CLF3's term: EMPTY

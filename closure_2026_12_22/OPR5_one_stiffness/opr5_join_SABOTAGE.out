@@ -1,0 +1,40 @@
+OPR5 join MUTATE: early rows removed
+PASS contradictory pair gives an empty window
+PASS agreeing pair gives [1, 10]
+PASS sliver gives EDGE
+PASS interpolated crossing at 1
+PASS a count of 5.04 is on the line, not over it
+
+===== canonical =====
+WORD time: CANNOT TELL
+WORD place: CANNOT TELL
+run 1 (R, T)
+   a        LEFT [0, 3.52]
+   b_early  LEFT [0, inf]
+   b_late   LEFT [0, 3.52]
+   c_fall   LEFT [0, inf]
+   c_held   LEFT [0, 3.52]
+run 2 (R, T, S)
+   a        EMPTY
+   b_early  LEFT [0, inf]
+   b_late   EMPTY
+   c_fall   LEFT [4.136, inf]
+   c_held   LEFT [0, 1.951]
+
+===== alt =====
+WORD time: CANNOT TELL
+WORD place: CANNOT TELL
+run 1 (R, T)
+   a        LEFT [0.63, 3.35]
+   b_early  LEFT [0, inf]
+   b_late   LEFT [0.63, 3.35]
+   c_fall   LEFT [0.63, inf]
+   c_held   LEFT [0, 3.35]
+run 2 (R, T, S)
+   a        EMPTY
+   b_early  LEFT [0, inf]
+   b_late   EMPTY
+   c_fall   LEFT [4.317, inf]
+   c_held   LEFT [0, 2.023]
+
+MUTATE bites: the constant changes
