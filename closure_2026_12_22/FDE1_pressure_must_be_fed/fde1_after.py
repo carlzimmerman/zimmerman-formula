@@ -40,29 +40,42 @@ for cn, (e, pi) in CASES.items():
     print(f"   {cn:31s}: largest change of H(z) since a = 0.01: {dev:.2e}; leftover slope today in terms of 1 + w: {-wdark[-2]/3/OL:.4f} (if the vacuum paid: {(e+pi)*p/OL:.4f})")
     check(f"the expansion does not notice: {cn}", abs(wdark[-2] / 3 / OL) < 2e-4 and dev < 1e-6)
 
-print("\n== 3. growth of structure with the smooth medium taken out of the cold part")
+print("\n== 3. growth of structure (corrected after the review: the first version left out the loss itself)")
 def grow(f0):
-    """delta'' + (2 + H'/H) delta' = 1.5 Om(a) (1 - f) delta, f = f0 a^3 the smooth share of matter"""
-    n = 4000; us = np.linspace(np.log(1e-3), 0, n + 1); h = us[1] - us[0]; y = np.array([1e-3, 1e-3])
+    """x = excess density / early matter, th = inflow. A loss that is even everywhere leaves the excess alone, but what still flows is
+    only the cold part that is left: x' = -(1 - f) th, th' = -(2 + H'/H) th - 1.5 Om(a) x, f = f0 a^3, f0 = share of matter spent."""
+    n = 4000; us = np.linspace(np.log(1e-3), 0, n + 1); h = us[1] - us[0]; y = np.array([1e-3, -1e-3])
     def F(u, y):
-        a3 = np.exp(3 * u); m = OM / a3; E = m + OL
-        return np.array([y[1], -(2 - 1.5 * m / E) * y[1] + 1.5 * m / E * (1 - f0 * a3) * y[0]])
-    out = [y.copy()]
+        m = OM * np.exp(-3 * u); E = m + OL
+        return np.array([-(1 - f0 * np.exp(3 * u)) * y[1], -(2 - 1.5 * m / E) * y[1] - 1.5 * m / E * y[0]])
     for u in us[:-1]:
         a = F(u, y); b = F(u + h / 2, y + h / 2 * a); c = F(u + h / 2, y + h / 2 * b); d = F(u + h, y + h * c)
-        y = y + h / 6 * (a + 2 * b + 2 * c + d); out.append(y.copy())
-    return us, np.array(out)
-us, g0 = grow(0.0)
+        y = y + h / 6 * (a + 2 * b + 2 * c + d)
+    return y[0]
+g0 = grow(0.0)
+print("   loss that follows the local expansion: cold density plus s P thins like matter at every place, so growth is unchanged (0 per cent)")
 for foot in KM:
     for cn, (e, pi) in CASES.items():
-        f = e * P(.5, foot) / OM; _, g = grow(f)
-        i = np.argmin(abs(us + np.log(1.5)))
-        print(f"   {foot:9s} kappa 1/2 {cn:31s}: smooth share {f*100:4.1f} per cent today; structure lower by {100*(1-g[-1,0]/g0[-1,0]):.2f} per cent today, {100*(1-g[i,0]/g0[i,0]):.2f} at z = 0.5")
-check("growth without the medium at a = 1 is the usual 0.79 of the matter-only case", abs(g0[-1, 0] - .79) < .01)
+        f = (e + pi) * P(.5, foot) / OM
+        print(f"   {foot:9s} kappa 1/2 {cn:31s}: spent {(e+pi)*P(.5,foot)/OC*100:4.1f} per cent of the cold part; loss even everywhere: structure lower by {100*(1-grow(f)/g0):.2f} per cent today")
+check("growth without the medium at a = 1 is the usual 0.79 of the matter-only case", abs(g0 / 1.0 - .79) < .01)
 
 print("\n== 4. empty regions: cold density must exceed what the medium needs where it is made")
 for foot in KM:
     for cn, (e, pi) in CASES.items():
         need = (e + pi) * P(.5, foot) / OC
         print(f"   {foot:9s} kappa 1/2 {cn:31s}: at least {need:.2f} of the mean cold density today")
+print("\n== 5. not fed at all (from the review): the medium thins, a0 = sqrt(4 pi G P) falls")
+E1 = np.sqrt(OM * 8 + OL)
+for cn, (e, pi) in CASES.items():
+    n = 1.5 * (e + pi) / e                                  # e P thins as 3 (e + pi) P per e-fold, heat per piece fixed
+    eta = n * np.log(2) / np.log(E1)
+    print(f"   {cn:31s}: a0 goes as a^-{n:.2f}; at z = 1 it was {2**n:.2f} times today's; eta {eta:.2f}, {'inside' if 0 <= eta <= 1.82 else 'outside'} the record's 0 to 1.82")
+
+print("\n== 6. constant w from DESI and supernovae WITHOUT the microwave background (from the review), vacuum pays")
+W = {"+Pantheon+": (-.914, .040), "+Union3": (-.866, .052), "+DES Y5": (-.872, .039)}
+for foot in KM:
+    for cn, (e, pi) in CASES.items():
+        x = (e + pi) * P(.5, foot) / OL
+        print(f"   {foot:9s} kappa 1/2 {cn:31s}: w >= {-1+x:.4f}; distances " + " ".join(f"{(-1+x-m)/q:+.2f}" for m, q in W.values()))
 print(f"\n{sum(ok)} of {len(ok)} checks pass"); sys.exit(0 if all(ok) else 1)
