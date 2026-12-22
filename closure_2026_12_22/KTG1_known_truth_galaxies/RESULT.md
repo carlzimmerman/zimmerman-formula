@@ -4,7 +4,9 @@
 kappa = 1/2, 5.41 and L* FITTED; footings canonical / alt never pooled. Data: star catalogues of arXiv:2612.13932 (ClearPotential Collaboration, CC BY 4.0), drawn from the simulated galaxies h277 (N-Body Shop) and m12i (FIRE-2), 10 random chunks each.
 **This tests the methods, not the law. It is no evidence for or against form B, and none for a halo.**
 
-## Frozen words
+**Addendum A, same day: h277 has now been measured against its true pull. It confirms the step's words and changes section 4: read section 7 before quoting any bar on 66.4.**
+
+## Frozen words (first run; h277 against its own average)
 
 | | canonical | alt |
 |---|---|---|
@@ -30,22 +32,45 @@ NCM1 subtracted the terms for a steadily turning pattern and found that they rem
 h277's disc is not a steady pattern. NCM1's T1 word therefore holds for steady patterns only; its kick test (T4) and GAX1's closing of it on canonical are not touched here.
 
 ## 4. The pull toward the disc
-- From place to place the usual reading scatters by 4.4 per cent in h277 and 9.7 in m12i. The bar on 66.4 becomes 3.7 or 6.8 instead of 2.2. Averaged round the whole ring, m12i reads 70.9 against a true 71.1: the method is right on average.
-- Laws that miss by 14 or more still miss in the calm galaxy. The row stays a real obstacle for SYN18 and for BLW's plain windows; it does not separate anything closer than about 11 Msun/pc^2 (3 errors, h277).
+- **[Corrected by section 7: the reading used here is 34 per cent high in h277 all the way round. Do not quote 3.7.]** From place to place the usual reading scatters by 4.4 per cent in h277 and 9.7 in m12i. The bar on 66.4 becomes 3.7 or 6.8 instead of 2.2. Averaged round the whole ring, m12i reads 70.9 against a true 71.1: the method is right on average there (not in h277).
+- Laws that miss by 14 or more still miss in the calm galaxy. The row stays a real obstacle for SYN18 and for BLW's plain windows; it does not separate anything closer than about 11 Msun/pc^2 (3 errors, h277; about 16 to 20 with section 7's bars).
 - The published 66.4 +- 2.2 itself was not re-read (nor was it by RKZ2), so it is not known whether its bar already holds some of this.
 
 ## 5. Checks
 - All pass (`ktg1_checks.out`): my own discs give back 230 km/s and 70 Msun/pc^2; the settled control galaxy shows steps of 0.6 km/s, all of it noise, and a pull even to 3.6 per cent, all noise; a planted +11 km/s comes back as +10.5; a planted 10 per cent in vertical speed as +20.9 per cent.
 - The checks caught three faults of mine before any result was seen: a biased solar velocity, a control made of stars that are not settled, and a fit reading 18 per cent low with few stars (DEPARTURES D2, D3, D5).
-- h277's false step is there in bare mean speeds (rms 6.6), with SB1's fixed density length (6.7) and in both halves of the data. **For the old stars most of it is the method:** 7.5 as frozen, 3.2 with SB1's fixed length, 2.7 in bare speeds. So the giants' step (+10.8 +- 2.7) is weakened less than the Cepheids': about 2.6 errors with a fixed length (by hand).
+- h277's false step is there in bare mean speeds (rms 6.6), with SB1's fixed density length (6.7) and in both halves of the data. **For the old stars most of it is the method:** 7.5 as frozen, 3.2 with SB1's fixed length, 2.7 in bare speeds. So the giants' step (+10.8 +- 2.7) is weakened less than the Cepheids': about 2.6 errors with a fixed length (by hand; 1.9 against the true pull, section 7).
 
 ## 6. Limits
 - Two galaxies. Twelve overlapping directions are about six independent ones, and h277's false step is one feature seen from several sides.
-- **h277's true pull was not used** (a 2.3 GB snapshot, not fetched): its steps are against its own average, so an all-round error is unseen and 8.1 is, if anything, too small. In m12i, where the truth is known, that part is +3.3 (young) and -1.0 (old).
+- In sections 1 to 4 h277 stands against its own average. Section 7 closes this gap. In m12i, where the truth is known, that part is +3.3 (young) and -1.0 (old).
 - m12i's pull table is coarse: dropping every second node moves the true step by 1.9 km/s and the pull by 3.8 per cent, an overestimate of its error.
 - No measuring errors, dust or crowding in the views used. The network that draws the stars may smooth fine arms.
 - Not reviewed by a second reader. No Lean certificate.
 - The authors call the files preliminary and ask to be spoken to before use in a paper or talk. Nothing here goes into a deposit or a post before that is done.
 
+## 7. Addendum A: h277 against its true pull
+Criteria `ADDENDUM_A_TRUE_PULL_OF_H277.md` (be1ff01ac3, alone, before the snapshot was opened). All 19.5 million particles within 600 kpc summed directly. True speeds 210 km/s at 8 kpc, 201.5 at 12, 196 at 16; true pull 53.8 Msun/pc^2.
+Checks: file checksum, exact formulas (0.2 per cent in V, 0.7 in the pull), star mass and top speed, half the particles (0.2 km/s): all PASS. **KB4 FAILS** (star counts thin out by 0.435 per kpc in the mock, 0.378 in the snapshot, line 10 per cent). It carries no word by the criteria. It was badly built: bright red stars against all star mass, and the slope runs from 0.28 to 0.60 with age. The frames do agree: false steps read from the snapshot's own stars follow the mock's direction by direction (correlation 0.98, young and old).
+
+**Frozen words**
+
+| | canonical | alt |
+|---|---|---|
+| A1, the step | **STRUCTURE CAN MAKE THE STEP** (1.3 errors; 0.3 m12i) | **STRUCTURE CAN MAKE THE STEP** (1.2; 0.3) |
+| A2, a false step as even as the Cepheids' | **NO EVEN FAKE IN h277** (0 of 36 directions; 4 are large enough) | the same |
+| A3, SYN18's action | NO LONGER FAILS (0.6 / 2.1) | NO LONGER FAILS (0.8 / 2.9) |
+| A3, BLW's plain windows | NO LONGER FAILS (0.8 / 2.7) | DEPENDS ON THE GALAXY (1.1 / 3.7) |
+| A3, form B's exact field | did not fail before | NO LONGER FAILS (0.4 / 1.3) |
+
+**A3's words stand on file but must not be quoted as relief for any law.** They come from a fault of my reading, not from the Milky Way's value (below).
+
+What was learned (after the fact, no word):
+- **The step.** Against the truth h277's young stars still read false steps with an rms of 8.1 km/s. Real local differences of the pull are only 1.5 km/s, so nearly all of it is the method. The all-round error, the one that could imitate the Milky Way's evenness, is small for young stars: -1.0 km/s (mock), -1.4 (snapshot's own stars).
+- **Old stars do have an all-round false step:** +4.8 km/s (mock), +6.9 (own stars), +3.5 with a fixed 3 kpc density length. So the giants' +10.8 +- 2.7 is weaker evidence than section 5 said: about 1.9 errors with a fixed length (by hand). The even step rests on the Cepheids.
+- **The pull.** The frozen reading gives 71.9 against a true 53.8, 34 per cent high all round; the snapshot's own stars give the same (+30), so it is not the network. The 2.6 per cent of stars faster than 100 km/s up or down bend its two simple curves: leaving them out gives +2 per cent in h277 but -25 in m12i, so a speed cut is no cure. Curves that assume less (density and density times spread, each a parabola in the logarithm, all stars kept) come back within 4 per cent all round in both galaxies.
+- With those curves one place is off by 7.3 per cent (h277) and 9.7 (m12i), noise taken off: **the bar on 66.4 would be 5.3 to 6.8**. Distances then, h277 / m12i: SYN18 canonical 2.7 / 2.1, alt 3.7 / 2.9; BLW canonical 3.5 / 2.8, alt 4.7 / 3.7; form B's exact field canonical 0.8 / 0.6, alt 1.6 / 1.3. Chosen after seeing the truth; cubic curves are too noisy to say more (3.8 and 2.7, with 10 per cent of noise taken off).
+- Whether the published 66.4 shares any of this depends on how its authors treated fast stars and on their curves. Its source has still not been re-read; that comes before any use of these bars.
+
 ## Files
-`ktg1_fetch.py` (reads columns over the web; stars kept outside git in `_external_data/ktg1_mocks`), `ktg1_core.py`, `ktg1_checks.py`, `ktg1.py DATA 1|2`, `ktg1_after.py`, `ktg1_redteam.py`, with `.out` and `.json`; `DEPARTURES.md`.
+Addendum A: `ktg1_truth.py`, `ktg1_sum.c`, `ktg1_addA.py` (the words), `ktg1_addA_after.py DATA kz|step`, `ktg1_addA_bars.py`, `ktg1_addA_fixed.py`. First run: `ktg1_fetch.py` (reads columns over the web; stars kept outside git in `_external_data/ktg1_mocks`), `ktg1_core.py`, `ktg1_checks.py`, `ktg1.py DATA 1|2`, `ktg1_after.py`, `ktg1_redteam.py`, with `.out` and `.json`; `DEPARTURES.md`.
