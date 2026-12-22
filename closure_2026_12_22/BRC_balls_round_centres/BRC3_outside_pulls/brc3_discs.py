@@ -31,18 +31,17 @@ if MODE == "control":
             r = [line(ft, f"quick look, T1 at X = {X_}, slope {g}", Q[:, f, j, :, 0] * BN[f"{ft}|{g}|live"][:, None]) for g in SL]; d = min(q["dist"] for q in r); ck(abs(d - near[ft, j]) < .4, f"quick look comes back at X = {X_}: 0.55 is {d:.1f} errors away on the kinder slope, on record {near[ft, j]}")
         r = line(ft, "turned by 90 degrees, T1 at X = 1, slope 0.5", Q[:, f, 0, :, 1] * BN[f"{ft}|0.5|live"][:, None]); ck(abs(r["A"]) < 3 * r["E"], "a forecast turned by 90 degrees finds nothing")
     json.dump(RES, open(os.path.join(HERE, "brc3_discs_control.json"), "w"), indent=1); end()
+if MODE == "weight":
+    W = np.zeros(n)
+    for f in range(2):
+        s2 = np.nanpercentile(np.abs(w - np.nanmedian(w)), 68) ** 2 + e ** 2
+        for j, X_ in enumerate((1, 10, 100)): D = Q[:, f, j, :, 0] * BN[f"{FEET[f]}|0.5|live"][:, None]; v = D.mean(1) ** 2 / (s2 + D.var(1)); v = np.where(np.isfinite(v) & HELD[FEET[f]], v, 0); o = np.argsort(-v); m = [int(np.searchsorted(np.cumsum(v[o]) / v.sum(), q)) + 1 for q in (.5, .9)]; W[o[:m[1]]] += 1; P(f"[{FEET[f]}] T1 at X = {X_}: half of the vector sum's weight is in {m[0]} discs, 90 per cent in {m[1]}")
+    h = np.where(W > 0)[0]; r = np.random.default_rng(3).choice(n, 300, replace=False); np.save(os.path.join(B.SC, "heavy.npy"), np.union1d(h, r)); P(f"in any of these lists: {len(h)}; with 300 at random {len(np.union1d(h, r))} (heavy.npy)"); end()
 C = np.load(os.path.join(B.SC, "bend3.npz"))["C"]; Z = np.load(os.path.join(B.SC, "pull.npz")); A1, A2, ok = Z["A1"], Z["A2"], Z["done"]                                                             # pulls [disc, draw, foot, case, 1 + 7, 3]
 from brc3_bend import Mb
 LAY = np.stack([B.gauss(m)[0] for m in Mb]); LAY = LAY / LAY.sum(1, keepdims=True)                                       # share of each layer in the cold halo
 def lay(a, f, g, kind): return np.einsum("idk,ik->id", a[:, :, f, :, 0], C[f, g, kind])            # layered: a [disc, draw, foot, 1 + 7, 3]
 def harsh(a, f, g, ax=0): return (a[:, :, f, 0, ax] - np.einsum("idk,ik->id", a[:, :, f, 1:, ax], LAY)) * BN[f"{FEET[f]}|{SL[g]}|live"][:, None]
-if MODE == "weight":
-    W = np.zeros(n)
-    for f in range(2):
-        s2 = (np.nanpercentile(np.abs(w - np.nanmedian(w)), 68)) ** 2 + e ** 2
-        for D in [Q[:, f, j, :, 0] * BN[f"{FEET[f]}|0.5|live"][:, None] for j in range(3)] + [np.where(ok, lay(A1[:, :, :, j], f, 0, 0), 0) * 24 / ok.sum(1)[:, None] for j in range(3)] + [np.where(ok, lay(A2[:, :, :, 0], f, 0, 1), 0) * 24 / ok.sum(1)[:, None], np.where(ok, harsh(A2[:, :, :, 0], f, 0), 0) * 24 / ok.sum(1)[:, None]]:
-            v = D.mean(1) ** 2 / (s2 + D.var(1)); v = np.where(np.isfinite(v) & HELD[FEET[f]], v, 0); o = np.argsort(-v); m = int(np.searchsorted(np.cumsum(v[o]) / v.sum(), .9)) + 1; W[o[:m]] += 1; P(f"[{FEET[f]}] discs that carry 90 per cent of the weight: {m}; 50 per cent: {int(np.searchsorted(np.cumsum(v[o])/v.sum(), .5))+1}")
-    h = np.where(W > 0)[0]; r = np.random.default_rng(3).choice(n, 300, replace=False); np.save(os.path.join(B.SC, "heavy.npy"), np.union1d(h, r)); P(f"heavy in any row: {len(h)}; with 300 at random {len(np.union1d(h, r))}"); end()
 MUT = MODE == "mutate"
 if MUT: A2 = A2.copy(); A2[:, :, :, :, 1:] = 0; P("MUTATE: T2 pulls stars and gas only, its pull on cold layers set to zero")
 P(f"draws per disc: {dict(zip(*[v.tolist() for v in np.unique(ok.sum(1), return_counts=True)]))}; failed peak searches {int(Z['bad'].sum())}; mean bodies per draw {Z['nb'][ok].mean():.0f}"); W_ = {}

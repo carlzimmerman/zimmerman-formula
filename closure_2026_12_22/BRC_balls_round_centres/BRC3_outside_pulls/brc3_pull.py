@@ -50,7 +50,7 @@ def quick(i, X, J):
     return o
 KEYS = ("A1", "A2", "Q", "nb", "bad")
 if __name__ == "__main__":
-    # quick: the vector sum for all discs. <part> <parts>: real balls in three blocks: draws 0, 1 of all discs, draws 2 to 5 of all, draws 6 to 23 of the discs in heavy.npy. join: one file.
+    # quick: the vector sum for all discs. <part> <parts>: real balls in three blocks: draws 0 to 7 of the discs in heavy.npy (brc3_discs.py weight), draws 0, 1 of all discs, draws 8 to 23 of the heavy ones. join: one file.
     fq = os.path.join(B.SC, "quick.npz"); ND = 24
     if sys.argv[1] == "quick":
         Q = np.zeros((n, 2, 3, ND, 3), np.float32)
@@ -64,16 +64,15 @@ if __name__ == "__main__":
     if os.path.exists(fn): D = {q: v for q, v in np.load(fn).items()}; assert (D["idx"] == idx).all()
     def save(): np.savez(fn + ".tmp.npz", **D); os.replace(fn + ".tmp.npz", fn)
     t0 = t1 = time.time(); c0 = time.process_time(); wk = 0
-    for bl, (d0, d1) in enumerate(((0, 2), (2, 6), (6, 24))):
-        if bl == 2:
-            if not os.path.exists(os.path.join(B.SC, "heavy.npy")): save(); print("no list of heavy discs yet; stopped after six draws of all"); break
-            hv = np.load(os.path.join(B.SC, "heavy.npy"))
+    hv = np.load(os.path.join(B.SC, "heavy.npy"))
+    for bl, (d0, d1) in enumerate(((0, 8), (0, 2), (8, 24))):
         for a, i in enumerate(idx):
-            if D["done"][a, d0:d1].all() or (bl == 2 and i not in hv): continue
+            if D["done"][a, d0:d1].all() or (bl != 1 and i not in hv): continue
             X, J = neighbours(i)
             for d in range(d0, d1):
+                if D["done"][a, d]: continue
                 w = np.linalg.norm(X[:, d], axis=1) < RMAX if len(J) else np.zeros(0, bool)
                 if w.any(): D["A1"][a, d], D["A2"][a, d], b, D["nb"][a, d] = real(i, X[w, d] * 1e3, J[w], h=H_); D["bad"][a] += b; wk += 1
                 D["done"][a, d] = True
-            if time.time() - t1 > 180: save(); t1 = time.time(); print(f"part {k}, block {bl}: {D['done'][:, d0:d1].all(1).sum()} of {m}, {t1-t0:.0f} s, {(time.process_time()-c0)/max(wk,1):.3f} s of work per draw, failed searches {D['bad'].sum()}", flush=True)
+            if time.time() - t1 > 180: save(); t1 = time.time(); print(f"part {k}, block {bl}: {D['done'][:, d0:d1].all(1).sum()} of {np.isin(idx, hv).sum() if bl != 1 else m}, {t1-t0:.0f} s, {(time.process_time()-c0)/max(wk,1):.3f} s of work per draw, failed searches {D['bad'].sum()}", flush=True)
         save(); print(f"part {k}: block {bl} done, {time.time()-t0:.0f} s", flush=True)

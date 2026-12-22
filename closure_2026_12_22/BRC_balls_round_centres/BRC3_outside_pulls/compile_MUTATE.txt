@@ -1,0 +1,60 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/BRC_balls_round_centres/BRC3_outside_pulls/BRC3_MUTATE.lean:12:35: error: unsolved goals
+ι : Type u_1
+s : Finset ι
+w a : ι → ℝ
+ab : ℝ
+hw : ∑ i ∈ s, w i = 1
+ha : ∀ i ∈ s, a i = ab
+h : ∑ i ∈ s, w i * a i = ab
+⊢ ab * 2 = 0
+../../closure_2026_12_22/BRC_balls_round_centres/BRC3_outside_pulls/BRC3_MUTATE.lean:20:41: error: unsolved goals
+case calc.step
+ι : Type u_1
+s : Finset ι
+w a : ι → ℝ
+ab δ : ℝ
+hp : ∀ i ∈ s, 0 ≤ w i
+hw : ∑ i ∈ s, w i = 1
+ha : ∀ i ∈ s, |ab - a i| ≤ δ
+h : ab - ∑ i ∈ s, w i * a i = ∑ i ∈ s, w i * (ab - a i)
+⊢ δ ≤ δ / 2
+../../closure_2026_12_22/BRC_balls_round_centres/BRC3_outside_pulls/BRC3_MUTATE.lean:32:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (d / 2) ^ 2 / (d ^ 2 / 3)
+in the target expression
+  (d / 2) ^ 2 / (d ^ 2 / 5) - 1 < 0
+
+d : ℝ
+hd : 0 < d
+h : (d / 2) ^ 2 / (d ^ 2 / 3) = 3 / 4
+⊢ (d / 2) ^ 2 / (d ^ 2 / 5) - 1 < 0
+../../closure_2026_12_22/BRC_balls_round_centres/BRC3_outside_pulls/BRC3_MUTATE.lean:36:2: error: linarith failed to find a contradiction
+d r : ℝ
+hd : 0 < d
+hr : 0 < r
+h : (d / 2) ^ 2 = r ^ 2 / 5
+a✝ : d ≤ r
+⊢ False
+failed
+../../closure_2026_12_22/BRC_balls_round_centres/BRC3_outside_pulls/BRC3_MUTATE.lean:42:18: error: linarith failed to find a contradiction
+case left
+h1 : 1.41421 < √2
+h2 : √2 < 1.41422
+a✝ : 2 / 3 * (2 * √2 - 2) ≤ 0.553
+⊢ False
+failed
+../../closure_2026_12_22/BRC_balls_round_centres/BRC3_outside_pulls/BRC3_MUTATE.lean:46:34: error: linarith failed to find a contradiction
+N l t ε : ℝ
+hN : 0 < N
+hl : 0 ≤ l
+hd : l - t ≤ ε * N
+hε : 0 ≤ ε
+a✝ : N + t < (1 - ε / 2) * (N + l)
+⊢ False
+failed
+exit 1
