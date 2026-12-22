@@ -1,0 +1,32 @@
+HSX1 MUTATE (growth bound replaced by 1e-2). Information only; footings never pooled; kappa = 1/2 FITTED
+
+== 1. The four rows SHO30's healthy version fails (values pinned to the record's output files)
+row                      line    canonical          alt   ratio to line (can / alt)   form B's card word
+G10a         rms <= 0.066 dex       0.1051       0.1199   1.59 / 1.82               card row G10c FAILS; G10a met by the law alone (0.0541 / 0.0537)
+G11a            chi2 <= 73.68       1831.8       2514.4   24.9 / 34.1                 FAILS (199.1 / 195.8); same grader without dust 127.0 / 95.1
+G13a      |Z| <= 2 both cells       -19.90       -22.37   9.9 / 11.2                 PASS (FRAGILE), worst cell +1.5456 / +1.5450
+           X-COP pull at R500         1.96         2.08   times the measured pull; clusters want 1.26 / 0.99 x baryons, not 5.41
+G14     growth z=2 within 2 %  4.36-5.77    4.85-6.51    times standard, lambda 4e-3 to 4e-2               PASS (5.41 fitted to the CMB)
+PASS pins_consistent: pinned numbers equal those quoted in SHO30's RESULT (0.1051, 2514.45, -19.898, 5.4e-6)
+PASS dust_raises_every_row: on one grader, adding the separate cold component raises G10a's scatter and G11a's chi2 on both footings (DCS1's theorem, mechanism D)
+
+== 2. Mechanism R and the moving-body line: both are set by the one constant lambda
+   lambda needed (SHO30's formula): 600 km/s in 0.01 a0: 9.20e-04; 3000 km/s in 0.1 a0: 8.05e-03
+PASS reproduce_SHO30_bounds: SHO30 prints 9.2e-4 and 8.1e-3; recomputed 9.196e-04 and 8.050e-03
+   [canonical] at the growth bound lambda = 1.0e-02: clock wave speed in the web's field (0.010 a0, W = 9.51) 6822 km/s; in 0.01 a0 6822 km/s; fastest body keeping the law to 10 per cent there 1965 km/s (galaxies move at 300-600, cluster members up to 3000)
+   [alt] at the growth bound lambda = 1.0e-02: clock wave speed in the web's field (0.008 a0, W = 10.69) 6435 km/s; in 0.01 a0 6822 km/s; fastest body keeping the law to 10 per cent there 1965 km/s (galaxies move at 300-600, cluster members up to 3000)
+FAIL no_common_lambda: growth allows lambda <= 1.0e-02 / 1.0e-02 (law on in the web) and 1.3e-03 (lambda alone, law off); moving galaxies need >= 9.2e-04 (600 km/s) and 8.1e-03 (3000 km/s): factors 0 and 1
+FAIL slow_clock: a clock slow enough to stay free on the web (6822 km/s) is slower than the galaxies that move through it
+
+== 3. Why the carrier left the clock (mechanism D's origin)
+   clock-borne cold dark energy: long waves grow at mu_K c sqrt(lambda/(2+3 lambda)) = 8.69e-09 /s at lambda = 1.6e-06 (e-fold time 3.6 yr), 4.0e+09 times H0; the record's bound lambda <= 2 (H/mu_K)^2 = 1.0e-25
+PASS clock_borne_dead_for_any_constant_lambda: every constant lambda large enough for static energy makes a clock-borne cold component grow far faster than H0
+
+== 4. Answer to Q1
+   Rows: G10a, G11a, G13a fail by mechanism D (double count); G14 fails by mechanism R (the law switches on in the web).
+   Both trace to the constant lambda: R directly; D because a constant lambda forbids a clock-borne cold component,
+   so the cold dark energy becomes metric-coupled dust that sits inside galaxies and clusters.
+   Health (SFR1's H2) asks only that growth be bounded at k ell >= 1. Nothing on record shows it needs a term that acts at
+   k -> 0. So the failure is forced by the cure and the carrier it requires, not shown to be forced by health.
+
+DONE. 2 check(s) failed: ['no_common_lambda', 'slow_clock']
