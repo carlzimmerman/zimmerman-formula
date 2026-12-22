@@ -17,6 +17,7 @@ rules agree with the discs, and following them costs no gate. What is missing is
 | 98 companion stars | v1.1, [10.5281/zenodo.25525251](https://doi.org/10.5281/zenodo.25525251) | 56 had been listed before; **42** are in none |
 | Gaia DR4 first measurements | v1.1, [10.5281/zenodo.25525269](https://doi.org/10.5281/zenodo.25525269) | the Milky Way's speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2 |
 | Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
+| Gaia DR4 results note | v2.1, [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872) | says that the registered wide-binary values use uncorrected parallaxes; with Gaia's correction for each star they read 1.110 / 1.145 instead of 1.1375 / 1.1575; registered values and labels stand |
 
 Each was read back from Zenodo's public side and is as prepared. Details and checks: [WIN2](../WIN2_corrected_records/README.md).
 The six Skydex pages with the same stars are rewritten to match and were sent on 22 December. They are not live yet, because Skydex's own checker

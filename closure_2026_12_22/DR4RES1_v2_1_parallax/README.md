@@ -1,6 +1,6 @@
 # DR4RES1 version 2.1: the Gaia DR4 results note says which parallaxes it used
 
-**Prepared, not published.** It waits for Carl's reading and decision. It would be a new version of the live record "Gaia DR4 Scored as Registered" (version 2.0, 10.5281/zenodo.24763220).
+**Published on 22 December 2026: [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872)**, a new version of "Gaia DR4 Scored as Registered" (version 2.0, 10.5281/zenodo.24763220). Read back from the public side: files, version, title, description, author, licence and related records are as prepared; the permanent DOI 10.5281/zenodo.24760340 opens the new version. Receipt: `zenodo_record.json`.
 
 **Read this:** [the note](DR4RES1_gaia_dr4_results_2026.pdf). Only the box on page one is new.
 

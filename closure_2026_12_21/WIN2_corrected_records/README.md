@@ -1,4 +1,4 @@
-# WIN2: corrected versions of four live Zenodo records
+# WIN2: corrected versions of five live Zenodo records
 
 **Published on 22 December 2026**, each as a new version of the live record. Corrections only: no new result, no gate word moves,
 nothing is adopted. kappa = 1/2, 5.41 and L* are FITTED. Not peer reviewed.
@@ -9,6 +9,7 @@ nothing is adopted. kappa = 1/2, 5.41 and L* are FITTED. Not peer reviewed.
 | Companion stars, 98 list | **v1.1**, [10.5281/zenodo.25525251](https://doi.org/10.5281/zenodo.25525251) | v1.0, 25400156 | 56 of the 98 had been listed before; 42 are in none | [WBC16_v1_1](WBC16_v1_1/NOTE.pdf) |
 | First measurements with Gaia DR4 | **v1.1**, [10.5281/zenodo.25525269](https://doi.org/10.5281/zenodo.25525269) | v1.0, 24808043 | The Milky Way's speed at the Sun from Cepheids: 240.2 ± 7.2 km/s is withdrawn, 227.4 ± 6.9 is right. No label changes | [DR4FIRST1_v1_1](DR4FIRST1_v1_1/DR4FIRST1_gaia_dr4_first_measurements_2026.pdf) |
 | Flagship | **v1.22**, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | v1.21, 25466771 | Gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, with a maximum of 11/17 on each (decisions of 21 and 22 December); four references; the lower edge of the cutoff range | [paper folder](../../deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.pdf) |
+| Gaia DR4 results note (added later the same day) | **v2.1**, [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872) | v2.0, 24763220 | Says that the registered wide-binary values use uncorrected parallaxes, and gives them with Gaia's correction: 1.110 / 1.145. Registered values and labels stand | [DR4RES1_v2_1_parallax](../../closure_2026_12_22/DR4RES1_v2_1_parallax/README.md) |
 
 After each deposit the record was read back from Zenodo's public side. Files, version, title, description, author, licence and related
 records are as prepared, the permanent DOI is the same as before, and the old version now leads to the new one. Receipts:

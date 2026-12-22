@@ -5,7 +5,7 @@
   python3 -B win2_publish.py RECORD --public-check               reads the public record without a token: is it still the latest version, with our files?
   python3 -B win2_publish.py RECORD --decision <file> --check    every gate
   python3 -B win2_publish.py RECORD --decision <file> --publish  only on Carl's explicit go
-RECORD is DR4FIRST1, WBC14, WBC16 or DR4RES1 (version 2.1, prepared 22 December, not deposited).
+RECORD is DR4FIRST1, WBC14, WBC16 or DR4RES1 (version 2.1).
 
 Gates: the receipt of the live version names the deposition; no receipt of this version exists; every file to deposit is
 committed as it is on disk; the audit passes and its mutated twin fails, and both outputs are the committed ones; the PDF

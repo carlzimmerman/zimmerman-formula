@@ -18,7 +18,7 @@
 
 **Not new in kind.** DR4PZ1 (3 December) already moved all parallaxes by up to +0.048 mas and found -0.020 / -0.0075. New here is only the correction Gaia gives for each star.
 
-**Published notes.** The result notes that quote 1.1375 / 1.1575 do not say that the parallaxes were uncorrected. A line belongs in the next version of the DR4 results note. Nothing was published here.
+**Published notes.** The result notes that quote 1.1375 / 1.1575 do not say that the parallaxes were uncorrected. The DR4 results note says so since its version 2.1 (22 December 2026, [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872)).
 
 Run: `python3 pza1_fetch.py pza1_bias.csv` (Gaia archive, anonymous), `python3 -B pza1.py RUNDIR`.
 
