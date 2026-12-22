@@ -11,12 +11,14 @@
 2026-12-22. Information only; adopts nothing; moves no gate word. Rules `../FROZEN_CRITERIA_SYN15.md` (29d5fec12c, alone, first); programs, forecasts and mocks committed before the real fit (6dd5d79398); `DEPARTURES.md` (six). kappa = 1/2, 5.41 and L* FITTED. Footings graded apart, never pooled.
 Data: SYN14's (Desmond and Ferreira 2026, arXiv:2610.24618, Zenodo 23343105, CC BY 4.0). No new download.
 
+**CORRECTED 2026-12-22 (after SYN16 and SYN17).** This page first said that form B itself uses the AQUAL form with outside pulls. Only its ACTION does. The adopted RULES of form B say "There is no external field effect" (PAPER72; also EFR1 and EFH1), and its dwarf rows are graded that way. So the discs rule out the action's static field, not form B's rules. The numbers and words of this page are unchanged. The three places are marked below.
+
 ## In plain words
 
 The galaxy law can be written as a field equation in two well-known ways. They give almost the same rotation curves. They differ in what a neighbour's pull does inside a galaxy.
 In the first (AQUAL), a steady pull from outside acts about 20 to 30 per cent more than average on the middle of a disc and about 25 per cent less on its rim. The disc falls as one body, so the rim lags and the disc curves **away** from its neighbours, like a very shallow bowl. In the second (QUMOND) the pull is nearly even, and for the typical disc the bowl is 30 times shallower.
 We know the neighbours of 3,968 real edge-on discs and how curved each disc is. **The bowls of the first kind are not there.** So the first form is wrong for real galaxies, unless outside pulls somehow do not enter.
-Form B, our main theory, uses the first form. Its way out: the cold dark energy around a galaxy has to fall along with the galaxy (two routes, below).
+(Corrected.) The action behind form B, our main theory, gives the first form when it is solved as a static field. Form B's rules leave outside pulls out. So rules and action disagree here, and the discs side with the rules. Two ways to bring the action into line are below; SYN16 and SYN17 test them.
 
 **This corrects SYN14.** Its page said that form B, any law that pulls everything alike, and a law with little cold halo forecast no bend. That was never derived, and for the AQUAL form it is false.
 
@@ -24,12 +26,12 @@ Form B, our main theory, uses the first form. Its way out: the cold dark energy 
 
 - **Falls: the AQUAL form acting on discs with outside pulls included,** with no cold halo or with one of any size. The two bends have opposite signs, so a thin halo could have cancelled the law's. It does not: from 0.003 to 1 times the disc paper's halo, rigid or live, slope 0.5 or 1, every case stays at least 11.5 / 12.8 errors away, 8.9 / 9.7 with the strongest 1 per cent of forecasts out (post hoc).
   **SYN14's way out, a halo thinned to a third or less, is closed for this form.** It stays open for the QUMOND form, for which SYN14 was computed.
-- **Form B, read as its rows are graded** (a body at rest in its surroundings, outside field included, the static equation div[mu grad phi]): this is the AQUAL form, so real discs do not behave that way.
+- **Form B's action, solved for a body at rest in its surroundings** (outside field included, the static equation div[mu grad phi]): this is the AQUAL form, so real discs do not behave that way. (Corrected: form B's rows are NOT graded so. Its rules have no external field effect.)
 - **Form B in motion: its charge must feel no outside push relative to the galaxy.** MBF12 (`../../MBF_moving_body_form_b/MBF12_isolated_blind/RESULT.md`, derived blind to this lane, not rechecked here; **provisional**: its open twin MBF11 has not reported, and neither is pushed yet) shows two things for the version it treats (mu_K = 0). While a galaxy's held charge stays with its surroundings and does not fall with the galaxy, the field is exactly the AQUAL form with the outside field in it.
   And the outside field in the law is the same vector that pushes the charge away from the galaxy: no push, no outside field. The discs see neither. **So in form B a galaxy's cold dark energy must fall along with the galaxy.** There are two routes (the second pointed out by the MBF session after this page was first pushed):
   (a) MBF4's state: inside some radius the charge falls with the galaxy, the field there is the isolated one and the disc stays flat. Whether a galaxy can reach it and keep it is being tested by that lane now (MBF9, MBF10).
   (b) The outside sources give no gradient of the clock field at the galaxy at all. Then there is no outside field in the law anywhere, and the record's uses of it (the Milky Way's 1.19e-12 m/s^2, Pal 4, Pal 14) would go too.
-  **If neither holds, the real discs rule out this version of form B.** If the falling part is small (MBF found half to one times sqrt(G M_b/g_out) for other bodies; for these discs that length is 7 disc lengths at the median), its edge would sit at the rim of many real discs; that case is not computed.
+  **If neither holds, the real discs rule out this action** (corrected: not form B's rules, which would then need another action)**.** If the falling part is small (MBF found half to one times sqrt(G M_b/g_out) for other bodies; for these discs that length is 7 disc lengths at the median), its edge would sit at the rim of many real discs. Computed in SYN16: that size is too small; the whole standing halo (R_3) is enough.
 - **Not touched:** the QUMOND form; laws in which outside pulls do not enter; standard cosmology, which forecasts no such bend either. The null is no evidence for any of them.
 - An independent hint in the same direction: SHO41's 616 rotation curves disfavour the action's own (AQUAL) disc field in the plane.
 
