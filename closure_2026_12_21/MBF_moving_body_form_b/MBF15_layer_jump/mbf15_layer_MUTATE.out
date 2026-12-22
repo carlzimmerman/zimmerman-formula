@@ -1,0 +1,67 @@
+CHECK step1 jump identity, sign(E_in)=+1 sign(E_out)=+1: FAIL residual E_in - E_out
+CHECK step1 jump identity, sign(E_in)=+1 sign(E_out)=-1: FAIL residual E_in - E_out
+CHECK step1 jump identity, sign(E_in)=-1 sign(E_out)=+1: FAIL residual E_in - E_out
+CHECK step1 jump identity, sign(E_in)=-1 sign(E_out)=-1: FAIL residual E_in - E_out
+CHECK split E = F + G (E>0): PASS 
+dF/dE = a0**2/(E + a0)**2    dG/dE = E*(E + 2*a0)/(E**2 + 2*E*a0 + a0**2)
+CHECK F strictly increasing (E>0; odd): PASS 
+CHECK G strictly increasing (E>0; odd, slope 0 only at E=0): PASS 
+CHECK step2 general shape: dF_n/dE_n > 0 at fixed E_t != 0: PASS 
+CHECK step2 general shape: dG_n/dE_n > 0 at fixed E_t != 0: PASS 
+dF_n/dE_n = E_t**2*a0/(sqrt(E_n**2 + E_t**2)*(a0 + sqrt(E_n**2 + E_t**2))**2) + a0**2/(a0 + sqrt(E_n**2 + E_t**2))**2 
+dG_n/dE_n = (-E_n**2*sqrt(E_n**2 + E_t**2) + E_n**2*(a0 + sqrt(E_n**2 + E_t**2)) + (E_n**2 + E_t**2)*(a0 + sqrt(E_n**2 + E_t**2)))/(sqrt(E_n**2 + E_t**2)*(a0 + sqrt(E_n**2 + E_t**2))**2)
+CHECK layer potential harmonic inside and outside: PASS 
+CHECK phi continuous at R: PASS 
+CHECK [d_r phi] = 4 pi G sigma0 cos(theta): PASS 
+CHECK sigma0 needed = -3 (1 - mu_e) g / (4 pi G): PASS 3*g*(mu_e - 1)/(4*pi*G_N)
+
+step 6 and the jump size, a0 = 1 units; c = cos(theta) toward the host; layer at R = r_t,law (x_i = x_e)
+system|footing  x_e   far-side share  host-side share  total unsourceable  parent symmetric form | [a_n]/g at c = -1, -0.5, 0, +0.5, +1 (nan = not sourceable; the jump diverges toward the bound)
+CHECK WB|canonical x_e=1.8995 share brute force = analytic: PASS 0.4912 vs 0.4912
+CHECK WB|canonical x_e=1.8995 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+WB|canonical     1.8995  0.412  0.079  0.491  0.825 | +nan  +nan  -0.000  -0.739  +nan
+CHECK WB|canonical x_e=2.4786 share brute force = analytic: PASS 0.5322 vs 0.5322
+CHECK WB|canonical x_e=2.4786 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+WB|canonical     2.4786  0.433  0.099  0.532  0.866 | +nan  +nan  +0.000  -0.792  +nan
+CHECK WB|alt x_e=1.5718 share brute force = analytic: PASS 0.4546 vs 0.4546
+CHECK WB|alt x_e=1.5718 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+WB|alt           1.5718  0.394  0.061  0.455  0.788 | +nan  +nan  +0.000  -0.697  +nan
+CHECK WB|alt x_e=2.0509 share brute force = analytic: PASS 0.5042 vs 0.5041
+CHECK WB|alt x_e=2.0509 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+WB|alt           2.0509  0.419  0.085  0.504  0.837 | +nan  +nan  +0.000  -0.755  +nan
+CHECK Pal4|canonical x_e=0.0920 share brute force = analytic: PASS 0.0000 vs 0.0000
+CHECK Pal4|canonical x_e=0.0920 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+Pal4|canonical   0.0920  0.000  0.000  0.000  0.000 | +1.778  +0.527  +0.000  -0.104  -0.455
+CHECK Pal4|alt x_e=0.0840 share brute force = analytic: PASS 0.0000 vs 0.0000
+CHECK Pal4|alt x_e=0.0840 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+Pal4|alt         0.0840  0.000  0.000  0.000  0.000 | +1.580  +0.477  +0.000  -0.096  -0.416
+CHECK Pal3|canonical x_e=0.0979 share brute force = analytic: PASS 0.0000 vs 0.0000
+CHECK Pal3|canonical x_e=0.0979 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+Pal3|canonical   0.0979  0.000  0.000  0.000  0.000 | +1.930  +0.564  +0.000  -0.110  -0.484
+CHECK Pal3|alt x_e=0.0887 share brute force = analytic: PASS 0.0000 vs 0.0000
+CHECK Pal3|alt x_e=0.0887 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+Pal3|alt         0.0887  0.000  0.000  0.000  0.000 | +1.694  +0.506  +0.000  -0.101  -0.439
+CHECK Draco|canonical x_e=0.1176 share brute force = analytic: PASS 0.0000 vs 0.0000
+CHECK Draco|canonical x_e=0.1176 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+Draco|canonical  0.1176  0.000  0.000  0.000  0.000 | +2.495  +0.693  +0.000  -0.130  -0.582
+CHECK Draco|alt x_e=0.1064 share brute force = analytic: PASS 0.0000 vs 0.0000
+CHECK Draco|alt x_e=0.1064 sign([a_n]) = sign(sigma) on sourceable surface: PASS 
+Draco|alt        0.1064  0.000  0.000  0.000  0.000 | +2.164  +0.619  +0.000  -0.119  -0.527
+
+step 4: thick one-signed layer (sin^2 profile), mass-weighted acceleration as a fraction of the way from a_in to a_out
+CHECK step4 Pal4|canonical c=-1.0: interior strictly between, monotone: PASS fraction 0.500
+  Pal4|canonical c=-1.0: [a_n]/g = -2.747, mass-weighted fraction 0.500
+CHECK step4 Pal4|canonical c=-0.5: interior strictly between, monotone: PASS fraction 0.500
+  Pal4|canonical c=-0.5: [a_n]/g = -1.374, mass-weighted fraction 0.500
+CHECK step4 Pal4|canonical c=+0.5: interior strictly between, monotone: PASS fraction 0.500
+  Pal4|canonical c=+0.5: [a_n]/g = +1.374, mass-weighted fraction 0.500
+CHECK step4 Pal4|canonical c=+1.0: interior strictly between, monotone: PASS fraction 0.500
+  Pal4|canonical c=+1.0: [a_n]/g = +2.747, mass-weighted fraction 0.500
+  WB|canonical c=-1.0: not sourceable
+  WB|canonical c=-0.5: not sourceable
+CHECK step4 WB|canonical c=+0.5: interior strictly between, monotone: PASS fraction 0.500
+  WB|canonical c=+0.5: [a_n]/g = +0.517, mass-weighted fraction 0.500
+  WB|canonical c=+1.0: not sourceable
+CHECK step5 deep-limit gap: Cauchy data A.x + C fix Xi - phi = A.x + C (modes l = 0..3): PASS 
+
+39 checks, 4 FAIL
