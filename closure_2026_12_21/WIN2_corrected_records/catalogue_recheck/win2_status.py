@@ -12,7 +12,7 @@
   new        neither. Not counted as a listing, but written to the `other` column: a row without a partner, a Kervella+2022 neighbour with score 0.000,
              and membership of a loose co-moving group (Oh+2017, Jimenez-Esteban+2019) with stars parsecs away.
   python3 -B win2_status.py            writes win2_status.csv (one row per star), win2_listings.csv (one row per star and publication) and win2_status.out
-  python3 -B win2_status.py --compare  also compares with lane WBC18's independent side check (its own code; 28 of the 29 lists, the pairs of 2020 only in the merged form)
+  python3 -B win2_status.py --compare  also compares with lane WBC18's independent side check (its own code; 28 of the 29 lists)
 """
 import csv, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(HERE, "..", "..", "..", "closure_2026_12_18"); X = os.path.join(HERE, "..", "..", "WBC18_remaining_companions")
@@ -78,7 +78,7 @@ for tag, _ in LISTS:
     P.append(f"{tag}: by publication, stars (vetted + candidate only): " + ", ".join(f"{k} {len(v)} ({sum('known' in s for s in v.values())} + {sum('known' not in s for s in v.values())})" for k, v in sorted(c.items(), key=lambda q: -len(q[1]))))
 P.append("named stars: " + "; ".join(f"{r['name']} {r['status']}" for r in rows if r["name"] and not r["name"].startswith("Zimmerman")))
 if "--compare" in sys.argv:
-    o = [x for x in rd(os.path.join(X, "WBC18_published_side_check.csv")) if x["counts"] == "yes"] + [x for x in rd(os.path.join(X, "WBC18_published_side_check_addendum_A.csv")) if x["counts"] == "yes" or x["table"].startswith("zavada")] + [x for x in rd(os.path.join(X, "WBC18_published_side_check_addendum_C.csv")) if x["counts"] == "yes"]
+    o = [x for x in rd(os.path.join(X, "WBC18_published_side_check.csv")) if x["counts"] == "yes"] + [x for x in rd(os.path.join(X, "WBC18_published_side_check_addendum_A.csv")) if x["counts"] == "yes" or x["table"].startswith("zavada")] + [x for x in rd(os.path.join(X, "WBC18_published_side_check_addendum_C.csv")) if x["counts"] == "yes"] + [x for x in rd(os.path.join(X, "WBC18_published_side_check_addendum_F.csv")) if x["counts"] == "yes" or x["table"].startswith("zavada")]
     keep = lambda x: (not x["table"].startswith("kervella") or "bound 1" in x["note"] or float((re.search(r"score ([\d.]+)", x["note"]) or [0, "0"])[1]) > 0) and (x["table"] != "medan" or float(re.search(r"factor ([\d.eE+-]+)", x["note"])[1]) < 0.00193)
     for tag, k in (("262 list", "list262"), ("98 list", "list98")):
         a = {r["dr4_source_id"] for r in rows if r["list"] == tag and r["status"] != "new"}; b = {x["third_sid"] for x in o if k in x["sets"] and keep(x)}

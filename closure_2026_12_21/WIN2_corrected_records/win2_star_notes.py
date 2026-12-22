@@ -52,7 +52,7 @@ PUB = {
     "Mugrauer & Michel 2020": ("Mugrauer & Michel 2020, AN 341, 996", "companions of TESS planet candidates, DR2"),
     "Mugrauer & Michel 2021": ("Mugrauer & Michel 2021, AN 342, 840", "companions of TESS planet candidates, EDR3"),
 }
-SECOND = set(PUB) - {"CCDM"}   # searched by the second code (lane WBC18) too; the pairs of Zavada & Piska 2020 only in the merged form
+SECOND = set(PUB) - {"CCDM"}   # searched by the second code (lane WBC18) too, the full pair list of 2020 included (its addendum F)
 CFG = {
     "WBC14": dict(tag="262 list", dir="WBC14_v1_2", v="1.2", vf="v1_2", old="1.1", olddoi="10.5281/zenodo.25397900", oldid=25397900, src=os.path.join(W14, "WBC14_new_v1_1.csv"), masses=os.path.join(W14, "WBC14_masses.csv"),
                   final=os.path.join(W14, "WBC14_final.csv"), oldnote=os.path.join(W14, "note/NOTE.typ"), oldzip=os.path.join(W14, "note/WBC14_archive_v1_1.zip"), oldmeta=os.path.join(W14, "note/WBC14_zenodo_v1_1.json"), prefix="version_1_1/"),
@@ -141,11 +141,11 @@ def main(REC):
     wds = [r for r in rd(os.path.join(RE, "win2_wds.csv")) if r["list"] == c["tag"]]; assert not wds, wds   # no catalogue entry fits in either direction
     wctl = re.search(r"control: (\d+) candidates.*?'host-C': (\d+).*?'C-host': (\d+)", open(os.path.join(RE, "win2_wds_CONTROL.out")).read(), re.S).groups(); assert len(set(wctl)) == 1, wctl
     keepw = lambda x: (not x["table"].startswith("kervella") or "bound 1" in x["note"] or float((re.search(r"score ([\d.]+)", x["note"]) or [0, "0"])[1]) > 0) and (x["table"] != "medan" or float(re.search(r"factor ([\d.eE+-]+)", x["note"])[1]) < 0.00193)
-    theirs = {x["third_sid"] for fn in ("WBC18_published_side_check.csv", "WBC18_published_side_check_addendum_A.csv", "WBC18_published_side_check_addendum_C.csv") for x in rd(os.path.join(W18, fn)) if (x["counts"] == "yes" or x["table"].startswith("zavada")) and ("list262" if two else "list98") in x["sets"] and keepw(x)}
-    ours, first = {}, {r["dr4_source_id"] for r in rd(os.path.join(RE, "win2_more_hits.csv")) if r["same_star"] == "yes" and r["table"] == "merged pairs" and "Zavada & Piska 2020" in r["catalogue"]}   # first: in the pairs of 2020 as the second code read them
+    theirs = {x["third_sid"] for fn in ("WBC18_published_side_check.csv", "WBC18_published_side_check_addendum_A.csv", "WBC18_published_side_check_addendum_C.csv", "WBC18_published_side_check_addendum_F.csv") for x in rd(os.path.join(W18, fn)) if (x["counts"] == "yes" or x["table"].startswith("zavada")) and ("list262" if two else "list98") in x["sets"] and keepw(x)}
+    ours = {}
     for x in LI:
-        if x["grade"] != "other": ours.setdefault(x["dr4_source_id"], set()).add(x["publication"] if x["publication"] != "Zavada & Piska 2020" or x["dr4_source_id"] in first else "full list of 2020")
-    late = {s for s, v in ours.items() if v == {"full list of 2020"}}; assert theirs == set(ours) - late and not any(v & {"CCDM"} for v in ours.values()), set(ours) ^ theirs
+        if x["grade"] != "other": ours.setdefault(x["dr4_source_id"], set()).add(x["publication"])
+    assert theirs == set(ours) and not any(v & {"CCDM"} for v in ours.values()), set(ours) ^ theirs
     def row(r, extra):
         s = S[r["third_sid"]]; d = {}
         for k in keep:
@@ -222,7 +222,7 @@ def main(REC):
 
 *What was done.* Every companion was looked up again in {nl} lists (Table 1), in two ways that do not depend on each other: by all of its Gaia identifiers (DR4, and the DR3 and DR2 identifiers that Gaia's own cross-match tables give), and by its position, moved to each list's epoch, within 1″ (2″ to 5″ for lists with older positions) and with a matching magnitude where the list gives one. The pairs of Zavada & Píška 2021 and of Sapozhnikov et al. 2020 were read from a merged list that has identifiers only. A companion counts as listed if any list has it as a member of a pair, triple or quadruple, vetted or not, with our host or with another star. The older identifiers of the {lit[2]} companions of both our records whose identifier changed were also searched in Zenodo and OpenAlex, with no hit.
 
-*Controls.* With all positions moved by 60″ and all identifiers altered, the search finds nothing. With DR4 identifiers alone it finds none of the {nrep} repeats that brought this fault to light. A second code, written separately, searched {len(SECOND)} of the {nl} lists. It finds {len(theirs)} of the same {m} stars and no others; the {'one' if len(late) == 1 else words(len(late))} it misses {'is' if len(late) == 1 else 'are'} only in the full pair list of Zavada & Píška 2020, which it read in the shorter merged form.
+*Controls.* With all positions moved by 60″ and all identifiers altered, the search finds nothing. With DR4 identifiers alone it finds none of the {nrep} repeats that brought this fault to light. A second code, written separately, searched {len(SECOND)} of the {nl} lists and finds the same {m} stars and no others.
 
 *Washington Double Star Catalog.* It was searched again too. The published check compared its angles only with the direction from the host to the companion, but the catalogue normally measures from the brighter star, and {sum(map(bright, P))} of the {tot} companions are brighter than their hosts. Searched in both directions, with the first and the last measurement of each pair, the VizieR edition of October 2026 has no entry that fits any of the {tot}. As a control, the same code recovers the {wctl[0]} pairs that our two published checks had removed, also with host and companion swapped.
 
