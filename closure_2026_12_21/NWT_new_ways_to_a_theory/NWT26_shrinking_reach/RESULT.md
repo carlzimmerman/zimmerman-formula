@@ -90,10 +90,10 @@ row, lambda window) and NWT9R (0.6 per cent left for the law, reach 0.36 / 0.34 
 - **Background:** eta exp(eta) = Omega_c/(3 xi E^(n-2)) has a solution for every xi > 0 (Lean). Its effect is about 1e-3 per cent at the lens edges.
 - **Health, uniform background:** varying K in the new term gives n(n-1)/2, 2n, 1 for its three coefficients. The form in dK and deta is positive exactly
   when lambda > n(n+1)/2 e eta^2, e = xi E^(n-2) (Lean, sharp). The kinetic form of the waves is positive in every case (NWT26R): losing the bound means a
-  negative mass term, a possible long-wave runaway, not a ghost. That asks xi > 186 to 667 for n = 4 to 12, far below the edges. In 30 cases per pair nothing grew faster
+  negative mass term, a possible long-wave runaway, not a ghost. The bound asks xi > 186 to 667 for n = 4 to 12, far below the edges. In 30 cases per pair nothing grew faster
   than clumping (0.998).
 - **Deep wells: computed in NWT26R for still, round wells, and no growing wave fits; collapse and moving members open.** My flat estimate broke the bound by
-  factors 22 / 25 (cluster, z = 1, n = 10) and 7 / 8 (galaxy, z = 2.5; the review's galaxy, 6e10 Msun). It assumed K = 3H. With K free the well pulls K down and
+  factors 25 / 29 (cluster, z = 1, n = 10) and 9 / 11 (1e11 Msun galaxy, z = 2.5); the review's own flat values are 22 / 25 and 7 / 8 (6e10 Msun). Both assume K = 3H. With K free the well pulls K down and
   the factors fall to 3.1 / 3.2 and 1.9 / 2.1. The zone with the wrong sign is then too small for a wave to grow in. Tried: galaxy, group, cluster; l = 0, 1, 2; lambda
   1.3e-3; 3e14 Msun of baryons; a deepening well. Limits: matter held still, linear, no filter or key.
 - **"K = 3H inside galaxies" is weaker here.** NWT9's 1.2 / 1.4 per cent holds at lambda 8.1e-3. At 9.2e-4 the same galaxy gives 10 / 13 per cent, and deep wells lower K by 15 to
