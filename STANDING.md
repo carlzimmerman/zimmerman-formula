@@ -243,6 +243,14 @@ Dillamore et al. (arXiv:2612.25297) do not, at 2.9 sigma against a line of 3; no
 its covariance and sits at the line: its gap on canonical is −10.1 with independent points and −8.7 to −7.7 with neighbours correlated over 2 to 8 kpc, where −9
 decides; on alt −1.6 to −1.8. The rule was written with these numbers known, and before any further search for curves.
 
+**17. The first new vote on gate G12 (entered 21 December 2026, after item 16; the card has not moved).** Lane [SWP1](closure_2026_12_21/SWP1_every_paper_since_gaia_dr4/RESULT.md) went
+through 295 arXiv papers of 2 to 19 December. One casts a new vote: Brooks et al. (arXiv:2612.27403) weigh the Milky Way inside 50 kpc with halo stars and Gaia DR4
+motions, which is 169.5 ± 3.0 km/s (167.7 and 168.0 for two other cuts of the Sagittarius stream). Form B's sealed band lies 2.2 to 2.9 sigma above that on canonical, no vote
+against, and 4.7 to 5.5 sigma above it on alt, against. Under the rule of item 16 the gate now reads **NOT DECIDED on canonical and FAILS on alt**, so item 16's "nobody
+reads against alt" ends here. The vote is fragile: the paper's formula for the star counts is shallower at 35 to 50 kpc than the counts it cites, and with those counts its own method gives 176 to 181 km/s,
+which would take the vote away (our check, made after the vote was seen; information only). DESI's older-motion mass, 197 ± 6 km/s, disagrees with it by 4.2 sigma. The card,
+9 / 4 / 4, moves only by Carl's decision, which is open.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
@@ -1526,6 +1534,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   9 PASS / 4 FAILS / 4 NOT DECIDED; the reachable maximum keeps its value; Revision 13 block, item 15.
 - **2026-12-21, later again (b):** gate G12 is decided by published DR4 measurements; the self-built curve no longer votes; differing votes read NOT DECIDED;
   no word moves; Revision 13 block, item 16.
+- **2026-12-21, later again (c):** by that rule a new paper (arXiv:2612.27403, mass inside 50 kpc) makes G12 read FAILS on alt, NOT DECIDED on canonical; the card
+  waits for Carl's decision; Revision 13 block, item 17.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.
