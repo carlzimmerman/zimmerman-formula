@@ -11,3 +11,5 @@ for a,b,a2,b2 in (("round","tipped","round","tipped"),("settle","tipped","settli
     print("   second fit lower by most:",", ".join(f"{both[j]} {x[j]:+.1f} / {y[j]:+.1f}" for j in i[:6])); print("   second fit higher by most:",", ".join(f"{both[j]} {x[j]:+.1f} / {y[j]:+.1f}" for j in i[::-1][:4]))
     print(f"   without the three largest of either sign ({', '.join(both[j] for j in k)}): main {x[keep].sum():+.1f}, second {y[keep].sum():+.1f}")
     if "NGC5585" in both: j=both.index("NGC5585"); print(f"   NGC5585 alone: {x[j]:+.1f} / {y[j]:+.1f}; without it: main {x.sum()-x[j]:+.1f}, second {y.sum()-y[j]:+.1f}")
+x=C.F.NM["NGC5585"]
+if SETS=="B": k=C.F.C.used(x); t=C.tab("tipped")(x)[2,2][k][:5]; print("NGC5585, pull of the tipped cloud over the round relation's, inner points (central mass-to-light and a0): "+", ".join(f"{r:.2f} kpc {100*np.exp(v):.0f} %" for r,v in zip(x["R"][k],t)))
