@@ -95,3 +95,10 @@ Cassini solver; a second reader. See DEPARTURES.md.
 
 `CANDIDATES.md` (f5a004bb35, alone, before any number). `nwt25_exact.py`, `nwt25_num.py` (exit 0; every check passes); their `MUTATE` runs exit 1 and turn (a) and (c)
 into ONE FOUND. `NWT25.lean` (7 theorems, standard axioms, exit 0), `NWT25_MUTATE.lean` (4 planted false claims, exit 1), `compile.sh`.
+
+## Note added after a rerun (2026-12-21, by the supervising session, not by the lane)
+
+Row N1 of section 4 joins two things that do not hold together on canonical. The version closest to the law (free number b = 112, 0.175 dex away)
+passes both planet lines on alt (tide 0.18 of the line) but fails on canonical (tide 2.87 times the line, so the range printed as "0.01 to 2.6"
+runs to 2.9). On canonical N1 passes the tide only for b up to about 0.25, and is then at least 0.26 dex from the law. No word changes: N1 is
+closed by health on both footings. A3's 0.013 dex was recomputed separately and holds (3.1 per cent, at g_N = 1.5 a0).
