@@ -88,7 +88,7 @@ The miss needs the real, non-linear clumping of matter. Laid on linear clumping 
 
 \* Needs Carl's sign-off. Without it: 7 / 7 / 3 and 7 / 8 / 2.
 FRAGILE: G3 on both footings, and G2 on alt. Both hang on the mass of the Galaxy's disc, in opposite directions.
-For comparison: ALL17's hand-set form 9 / 3 / 5 and 8 / 4 / 5; form B, Carl's current theory, 9 / 4 / 4 and 9 / 5 / 3. This theory does worse than either.
+For comparison: form B, Carl's current theory, 9 / 4 / 4 and 9 / 5 / 3; ALL17's hand-set form 9 / 3 / 5 and 8 / 4 / 5 as printed, 8 / 3 / 6 and 7 / 5 / 5 with G2 as found here. This theory does worse than form B on both footings.
 
 ## 5. What rules it out
 
