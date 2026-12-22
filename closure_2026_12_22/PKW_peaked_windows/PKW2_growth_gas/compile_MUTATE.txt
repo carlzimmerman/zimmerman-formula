@@ -1,0 +1,80 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:39:13: error: unsolved goals
+m : ℕ
+r e K a b B ε : ℝ
+he : 0 ≤ e
+hK : e ≤ K
+ha : |ε * a| ≤ 1 / 2
+hb : |b| ≤ B
+h1 : -(1 / 2) ≤ ε * a
+h2 : ε * a ≤ 1 / 2
+hp : 0 < 1 + ε * a
+hB : 0 ≤ B
+hc0 : 0 ≤ max (ε * b / (1 + ε * a)) 0
+hc : max (ε * b / (1 + ε * a)) 0 ≤ 2 * B * |ε|
+hcm : max (ε * b / (1 + ε * a)) 0 ^ m ≤ (2 * B * |ε|) ^ m
+hW : 0 ≤ W m r e a b ε
+hr : (r * (1 + ε * a)) ^ 2 ≤ 9 / 4 * r ^ 2
+⊢ r ^ 2 * K * B ^ m * |ε| ^ m * 2 ^ m * (9 / 4) = r ^ 2 * K * B ^ m * |ε| * |ε| ^ m * 2 ^ m * (9 / 4)
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:52:61: error: Type mismatch
+  window_bound m ?m.338 (e i ε) (K i) (a i) (b i) B ε (he i ε) (hK i ε) (hsmall i) (hb i)
+has type
+  |W m ?m.338 (e i ε) (a i) (b i) ε| ≤ 9 / 4 * (2 * B) ^ m * (?m.338 ^ 2 * K i) * |ε| ^ (m + 1)
+but is expected to have type
+  |W m (r i) (e i ε) (a i) (b i) ε| ≤ 9 / 4 * (2 * B) ^ m * (r i ^ 2 * K i) * |ε| ^ m
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:63:4: error: Type mismatch: After simplification, term
+  h ε this
+ has type
+  |U ε| ≤ C * ε ^ 2
+but is expected to have type
+  |U ε| ≤ C * |ε| ^ 3
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:67:83: error: unsolved goals
+m : ℕ
+ε : ℝ
+h : 0 < ε
+⊢ ε ^ m = ε ^ (m + 1)
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:77:2: error: linarith failed to find a contradiction
+h : (fun ε => W 3 1 1 0 1 ε) =o[𝓝 0] fun ε => ε ^ 2
+h2 : ∀ᶠ (x : ℝ) in 𝓝[>] 0, ‖W 3 1 1 0 1 x‖ ≤ 1 / 2 * ‖x ^ 2‖
+x : ℝ
+hx : |W 3 1 1 0 1 x| ≤ 1 / 2 * |x ^ 2|
+hp : 0 < x
+hp' : 0 < x
+this : 0 < |x ^ 2|
+⊢ False
+failed
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:75:13: warning: This simp argument is unused:
+  order_exactly 2 x hp'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.norm_eq_abs] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../../closure_2026_12_22/PKW_peaked_windows/PKW2_growth_gas/PKW2_MUTATE.lean:86:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y ^ 2 * e (β * y) * (p / y) ^ 3
+in the target expression
+  y ^ 2 * e (β * y) * (p / y) ^ 1 < x ^ 2 * e (β * x) * (p / x) ^ 1
+
+e : ℝ → ℝ
+β p x y : ℝ
+hβ : 0 < β
+hp : 0 < p
+hx : 0 < x
+hxy : x < y
+hpos : ∀ (u : ℝ), 0 < u → 0 < e u
+hanti : ∀ (u v : ℝ), 0 < u → u ≤ v → e v ≤ e u
+hy : 0 < y
+e1 : ∀ (z : ℝ), 0 < z → z ^ 2 * e (β * z) * (p / z) ^ 3 = p ^ 3 * (e (β * z) / z)
+⊢ y ^ 2 * e (β * y) * (p / y) ^ 1 < x ^ 2 * e (β * x) * (p / x) ^ 1
+'PKW2.window_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW2.total_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW2.silent_at_second_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW2.order_exactly' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW2.two_is_not_enough' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PKW2.more_background_less_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
