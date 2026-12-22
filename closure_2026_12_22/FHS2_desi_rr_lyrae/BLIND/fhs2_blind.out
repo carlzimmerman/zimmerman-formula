@@ -1,0 +1,382 @@
+FHS2 blind repeat: numbers written before any forbidden file was opened. Information only.
+
+Bias factor from 600 made-up catalogues: 0.9836 (scatter 0.0585, interval holds the truth in 69 per cent)
+Stars: BHB 25 (north 19); KG 10 (north 5); DR 18 (north 17); RL 30 (north 21); motion only 144 (north 61)
+
+pull         part         f    stat   slope   total       z  word           beta  drift U, v_r0, v_phi
+B_canonical  all      0.866   0.058   0.044   0.073   -1.82  PASSES        -0.19  [11, 15, 17] -5 9
+B_canonical  north    0.599   0.051   0.048   0.070   -5.71  FAILS COLD     0.70  [31, 24, 31] -17 -15
+B_canonical  south    1.160   0.106   0.053   0.119   +1.35  PASSES        -0.48  [-19, -44, 49] 55 38
+             north minus south -0.562 = -4.8 joint statistical errors; SPLIT True
+             FRAGILE: True (v7 without the BHB; v8 without the K giants; v10 window 80 to 100 kpc; v12a distances of PM x 1.05; v19 no motion for radial-speed stars)
+             CONTESTED: False ()
+B_alt        all      0.833   0.058   0.042   0.072   -2.32  LEANS COLD    -0.19  [11, 15, 17] -5 9
+B_alt        north    0.578   0.050   0.046   0.067   -6.28  FAILS COLD     0.70  [31, 24, 31] -17 -15
+B_alt        south    1.116   0.103   0.051   0.114   +1.01  PASSES        -0.48  [-19, -44, 49] 55 38
+             north minus south -0.538 = -4.7 joint statistical errors; SPLIT True
+             FRAGILE: True (v6 counts steepen to 7.5 beyond 103 kpc; v8 without the K giants; v9 without RR Lyrae radial speeds; v14 without DR; v15 DR with a PS1 score above 0.9; v19 no motion for radial-speed stars; v21 without the Keck list)
+             CONTESTED: True (K giants; H3+ giants)
+H            all      0.865   0.058   0.042   0.072   -1.88  PASSES        -0.17  [11, 15, 17] -5 9
+H            north    0.608   0.052   0.044   0.068   -5.74  FAILS COLD     0.71  [31, 24, 31] -17 -15
+H            south    1.158   0.110   0.050   0.121   +1.31  PASSES        -0.45  [-19, -43, 49] 54 37
+             north minus south -0.550 = -4.5 joint statistical errors; SPLIT True
+             FRAGILE: True (v7 without the BHB; v8 without the K giants; v10 window 80 to 100 kpc; v12a distances of PM x 1.05; v19 no motion for radial-speed stars)
+             CONTESTED: False ()
+
+Second method (variances, balance equation by hand):
+B_canonical  all variance      f 0.761 +- 0.057 (total 0.077) z -3.10  sigma_r 68.9 sigma_t 56.1
+B_canonical  all percentile    f 0.818 +- 0.087 (total 0.099) z -1.85  sigma_r 68.8 sigma_t 68.2
+B_canonical  north variance    f 0.605 +- 0.077 (total 0.092) z -4.32  sigma_r 60.7 sigma_t 34.1
+B_canonical  north percentile  f 0.601 +- 0.093 (total 0.104) z -3.84  sigma_r 58.3 sigma_t 38.7
+B_canonical  south variance    f 1.028 +- 0.102 (total 0.120) z +0.24  sigma_r 88.8 sigma_t 81.7
+B_canonical  south percentile  f 1.147 +- 0.187 (total 0.197) z +0.75  sigma_r 92.3 sigma_t 100.5
+B_alt        all variance      f 0.728 +- 0.055 (total 0.074) z -3.69  sigma_r 68.9 sigma_t 56.1
+B_alt        all percentile    f 0.782 +- 0.083 (total 0.094) z -2.31  sigma_r 68.8 sigma_t 68.2
+B_alt        north variance    f 0.578 +- 0.073 (total 0.088) z -4.82  sigma_r 60.7 sigma_t 34.1
+B_alt        north percentile  f 0.575 +- 0.089 (total 0.099) z -4.28  sigma_r 58.3 sigma_t 38.7
+B_alt        south variance    f 0.984 +- 0.097 (total 0.114) z -0.14  sigma_r 88.8 sigma_t 81.7
+B_alt        south percentile  f 1.097 +- 0.179 (total 0.188) z +0.52  sigma_r 92.3 sigma_t 100.5
+H            all variance      f 0.736 +- 0.056 (total 0.075) z -3.54  sigma_r 68.9 sigma_t 56.1
+H            all percentile    f 0.792 +- 0.084 (total 0.096) z -2.18  sigma_r 68.8 sigma_t 68.2
+H            north variance    f 0.585 +- 0.074 (total 0.089) z -4.69  sigma_r 60.7 sigma_t 34.1
+H            north percentile  f 0.581 +- 0.090 (total 0.100) z -4.17  sigma_r 58.3 sigma_t 38.7
+H            south variance    f 0.995 +- 0.099 (total 0.116) z -0.04  sigma_r 88.8 sigma_t 81.7
+H            south percentile  f 1.112 +- 0.181 (total 0.190) z +0.59  sigma_r 92.3 sigma_t 100.5
+
+What the attacks found (one text file per attack; f canonical unless said):
+
+--- known
+B_canonical  ordinary mass inside 60, 80, 99.3 kpc from g^2/(a0+g): 6.646 6.657 6.662 e10 Msun; circular speed 80, 90, 100, 120 kpc: 174.9 174.3 174.0 175.6
+B_alt        ordinary mass inside 60, 80, 99.3 kpc from g^2/(a0+g): 6.648 6.658 6.663 e10 Msun; circular speed 80, 90, 100, 120 kpc: 182.9 182.3 181.9 181.9
+BHB 55 to 80 kpc: 125 stars, spread 95.3 km/s, mean -21.6 (record: 125 stars, 95.3 +- 0.5)
+systems named in DESI's RR Lyrae table: {'NGC_2419': 1, 'NGC_4147': 1, 'NGC_5024_M_53': 3, 'NGC_5053': 2, 'NGC_5466': 3, 'NGC_5634': 1, 'NGC_5904_M_5': 4, 'NGC_6341_M_92': 2, 'Pal_5': 5, 'Sgr': 600, 'bootes_3': 1, 'draco_1': 59, 'sextans_1': 2, 'ursa_major_2': 2}
+Draco (errors as printed): 59 stars, mean speed -290.06 +- 0.62, chi2 915.7, minus (-291): +0.94
+Draco (plus 9 km/s of Draco's own spread): 59 stars, mean speed -289.53 +- 1.40, chi2 192.9, minus (-291): +1.47
+   median of the plain speeds -288.7; median distance by rule 1 nan kpc (36 of 59 with a PS1 distance)
+globular clusters: 22 stars, differences from the standard speeds: NGC_2419 -2 NGC_4147 -4 NGC_5024_M_53 +0 NGC_5024_M_53 +5 NGC_5024_M_53 -5 NGC_5053 +1 NGC_5053 +1 NGC_5466 -1 NGC_5466 +26 NGC_5466 +5 NGC_5634 +24 NGC_5904_M_5 +13 NGC_5904_M_5 -0 NGC_5904_M_5 -4 NGC_5904_M_5 -2 NGC_6341_M_92 +4 NGC_6341_M_92 -4 Pal_5 +1 Pal_5 -4 Pal_5 +1 Pal_5 +1 Pal_5 +7
+   all: 22 stars, weighted mean +2.1 +- 1.3, median +1.1
+   within 40 km/s: 22 stars, weighted mean +2.1 +- 1.3, median +1.1
+Keck minus DESI, the same 11 stars: weighted mean -44.0 +- 5.9, chi2 15.8 for 10; plain mean -46.3 +- 6.8; median -47.3
+   l  152.0 b  37.8  Keck dist  59.2, DESI dist  60.3, difference  -44.2 +- 20.5, Keck quality 1.0
+   l  219.3 b  41.8  Keck dist  60.2, DESI dist  61.4, difference  -53.0 +- 20.3, Keck quality 1.0
+   l  280.1 b  58.1  Keck dist  83.4, DESI dist  83.6, difference  -60.9 +- 24.6, Keck quality 1.0
+   l   59.3 b  62.5  Keck dist  68.6, DESI dist  70.1, difference   -7.1 +- 16.6, Keck quality 1.0
+   l   58.5 b  57.1  Keck dist  78.2, DESI dist  77.6, difference  -47.3 +- 21.5, Keck quality 1.0
+   l   60.1 b  56.2  Keck dist  66.6, DESI dist  67.9, difference  -54.8 +- 18.9, Keck quality 1.0
+   l   53.2 b  48.9  Keck dist  93.9, DESI dist  89.9, difference  -76.0 +- 22.3, Keck quality 1.0
+   l   52.0 b  43.1  Keck dist  91.4, DESI dist  83.9, difference   -7.7 +- 17.3, Keck quality 1.0
+   l   57.7 b  33.9  Keck dist  53.6, DESI dist  54.5, difference  -43.5 +- 21.7, Keck quality 1.0
+   l   50.4 b -37.0  Keck dist  56.1, DESI dist  54.7, difference  -74.0 +- 16.4, Keck quality 1.0
+   l   83.3 b -45.7  Keck dist  76.8, DESI dist  75.9, difference  -41.1 +- 21.7, Keck quality 2.0
+   the 8 inside 80 kpc: -45.4 +- 6.8
+   constant only                chi2 15.8 with 1 numbers; values [-44.0] errors [5.9]
+   solar motion change only     chi2 40.8 with 3 numbers; values [8.1, -52.6, -18.9] errors [19.0, 15.2, 8.4]
+   constant plus rotation speed chi2 15.5 with 2 numbers; values [-47.2, 8.3] errors [8.5, 15.9]
+DESI RR Lyrae minus DESI BHB list, same stars: 5, plain mean 4.9 +- 4.2, median 1.9
+
+--- chi
+error scale from 376 stars (0 left out by the 4-sigma rule) in 5 systems: chi = 1.046 +- 0.028; counting the fitted means: 1.053
+   Draco       chi 1.052 +- 0.041, 174 stars, median G 20.06
+   Sculptor    chi 1.044 +- 0.053, 101 stars, median G 20.11
+   Ursa Minor  chi 1.043 +- 0.095, 35 stars, median G 19.63
+   Sextans     chi 1.057 +- 0.071, 56 stars, median G 20.26
+   NGC 2419    chi 0.879 +- 0.143, 10 stars, median G 20.21
+   G 0.0 to 20.0: chi 1.047 +- 0.064 (76 stars); counting the means 1.068
+   G 20.0 to 20.3: chi 1.047 +- 0.031 (294 stars); counting the means 1.054
+   G 20.3 to 21.5: chi 0.777 +- 0.161 (6 stars); counting the means 0.851
+
+--- onestar
+l 150.9 b -17.2, distance 78.2 kpc, modulus error 0.42 mag, chance of being a clear giant 0.96, [Fe/H] -0.96, G 19.46, parallax 0.309 +- 0.240 mas (at that distance: 0.013)
+motion 1.332, 1.078 mas/yr; sideways 640 +- 36 km/s in the Galactic frame; 5 per cent of the distance adds 32
+   above 533 km/s by 2.94 errors (errors as printed)
+   above 533 km/s by 2.81 errors (errors times chi)
+   above 533 km/s by 2.16 errors (with the distance error too)
+   above 533 km/s by 3.99 errors (smaller component error only)
+   above 533 km/s by 2.27 errors (larger component error only)
+   above 533 km/s by 2.79 errors (root mean square of the two)
+   if it were at    1 kpc: sideways 8 km/s as seen from the Sun, 223 in the Galactic frame
+   if it were at    3 kpc: sideways 24 km/s as seen from the Sun, 222 in the Galactic frame
+   if it were at   10 kpc: sideways 81 km/s as seen from the Sun, 226 in the Galactic frame
+   if it were at   40 kpc: sideways 325 km/s as seen from the Sun, 365 in the Galactic frame
+   if it were at   60 kpc: sideways 488 km/s as seen from the Sun, 504 in the Galactic frame
+   if it were at   78 kpc: sideways 635 km/s as seen from the Sun, 640 in the Galactic frame
+   chi squared of its motion against a halo with 70 km/s sideways: 66 for 2
+as frozen                          B_canonical all   f 0.866 stat 0.058 (fit 0.048) slope 0.044 total 0.073 z -1.82 PASSES      beta -0.19 drift [11.0, 15.0, 17.0] -5 9 lnL -3289.28
+as frozen                          B_canonical north f 0.599 stat 0.051 (fit 0.051) slope 0.048 total 0.070 z -5.71 FAILS COLD  beta 0.70 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.47
+as frozen                          B_canonical south f 1.160 stat 0.106 (fit 0.106) slope 0.053 total 0.119 z +1.35 PASSES      beta -0.48 drift [-19.0, -44.0, 49.0] 55 38 lnL -1486.45
+as frozen                          B_canonical north minus south -0.562, -4.8 joint errors
+as frozen                          B_alt       all   f 0.833 stat 0.058 (fit 0.047) slope 0.042 total 0.072 z -2.32 LEANS COLD  beta -0.19 drift [11.0, 15.0, 17.0] -5 9 lnL -3289.29
+as frozen                          B_alt       north f 0.578 stat 0.050 (fit 0.050) slope 0.046 total 0.067 z -6.28 FAILS COLD  beta 0.70 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.45
+as frozen                          B_alt       south f 1.116 stat 0.103 (fit 0.103) slope 0.051 total 0.114 z +1.01 PASSES      beta -0.48 drift [-19.0, -44.0, 49.0] 55 38 lnL -1486.46
+as frozen                          B_alt       north minus south -0.538, -4.7 joint errors
+as frozen                          H           all   f 0.865 stat 0.058 (fit 0.049) slope 0.042 total 0.072 z -1.88 PASSES      beta -0.17 drift [11.0, 15.0, 17.0] -5 9 lnL -3289.30
+as frozen                          H           north f 0.608 stat 0.052 (fit 0.052) slope 0.044 total 0.068 z -5.74 FAILS COLD  beta 0.71 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.38
+as frozen                          H           south f 1.158 stat 0.110 (fit 0.110) slope 0.050 total 0.121 z +1.31 PASSES      beta -0.45 drift [-19.0, -43.0, 49.0] 54 37 lnL -1486.49
+as frozen                          H           north minus south -0.550, -4.5 joint errors
+without the K giant                B_canonical all   f 0.749 stat 0.058 (fit 0.049) slope 0.050 total 0.077 z -3.27 FAILS COLD  beta 0.37 drift [14.0, 11.0, 13.0] -4 5 lnL -3241.31
+without the K giant                B_canonical north f 0.599 stat 0.051 (fit 0.051) slope 0.048 total 0.070 z -5.71 FAILS COLD  beta 0.70 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.47
+without the K giant                B_canonical south f 0.986 stat 0.118 (fit 0.118) slope 0.062 total 0.133 z -0.11 PASSES      beta 0.26 drift [-13.0, -35.0, 22.0] 27 33 lnL -1451.99
+without the K giant                B_canonical north minus south -0.387, -3.0 joint errors
+without the K giant                B_alt       all   f 0.722 stat 0.058 (fit 0.048) slope 0.047 total 0.075 z -3.70 FAILS COLD  beta 0.37 drift [14.0, 11.0, 13.0] -4 5 lnL -3241.34
+without the K giant                B_alt       north f 0.578 stat 0.050 (fit 0.050) slope 0.046 total 0.067 z -6.28 FAILS COLD  beta 0.70 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.45
+without the K giant                B_alt       south f 0.950 stat 0.114 (fit 0.114) slope 0.059 total 0.129 z -0.39 PASSES      beta 0.26 drift [-13.0, -35.0, 22.0] 27 33 lnL -1452.01
+without the K giant                B_alt       north minus south -0.373, -3.0 joint errors
+without the K giant                H           all   f 0.756 stat 0.058 (fit 0.050) slope 0.046 total 0.075 z -3.27 FAILS COLD  beta 0.38 drift [14.0, 11.0, 13.0] -4 5 lnL -3241.44
+without the K giant                H           north f 0.608 stat 0.052 (fit 0.052) slope 0.044 total 0.068 z -5.74 FAILS COLD  beta 0.71 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.38
+without the K giant                H           south f 0.997 stat 0.122 (fit 0.122) slope 0.058 total 0.135 z -0.02 PASSES      beta 0.28 drift [-13.0, -35.0, 22.0] 26 33 lnL -1452.10
+without the K giant                H           north minus south -0.389, -2.9 joint errors
+K giant with its radial speed only B_canonical all   f 0.756 stat 0.058 (fit 0.049) slope 0.050 total 0.077 z -3.16 FAILS COLD  beta 0.39 drift [13.0, 11.0, 12.0] -2 6 lnL -3247.90
+K giant with its radial speed only B_canonical north f 0.599 stat 0.051 (fit 0.051) slope 0.048 total 0.070 z -5.71 FAILS COLD  beta 0.70 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.47
+K giant with its radial speed only B_canonical south f 0.982 stat 0.116 (fit 0.116) slope 0.061 total 0.131 z -0.14 PASSES      beta 0.26 drift [-16.0, -38.0, 25.0] 35 35 lnL -1457.82
+K giant with its radial speed only B_canonical north minus south -0.383, -3.0 joint errors
+K giant with its radial speed only B_alt       all   f 0.728 stat 0.058 (fit 0.048) slope 0.048 total 0.076 z -3.59 FAILS COLD  beta 0.39 drift [13.0, 11.0, 12.0] -2 6 lnL -3247.93
+K giant with its radial speed only B_alt       north f 0.578 stat 0.050 (fit 0.050) slope 0.046 total 0.067 z -6.28 FAILS COLD  beta 0.70 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.45
+K giant with its radial speed only B_alt       south f 0.946 stat 0.112 (fit 0.112) slope 0.058 total 0.127 z -0.42 PASSES      beta 0.26 drift [-16.0, -38.0, 25.0] 34 35 lnL -1457.85
+K giant with its radial speed only B_alt       north minus south -0.369, -3.0 joint errors
+K giant with its radial speed only H           all   f 0.763 stat 0.058 (fit 0.050) slope 0.047 total 0.075 z -3.16 FAILS COLD  beta 0.39 drift [13.0, 11.0, 12.0] -2 6 lnL -3248.03
+K giant with its radial speed only H           north f 0.608 stat 0.052 (fit 0.052) slope 0.044 total 0.068 z -5.74 FAILS COLD  beta 0.71 drift [31.0, 24.0, 31.0] -17 -15 lnL -1769.38
+K giant with its radial speed only H           south f 0.993 stat 0.120 (fit 0.120) slope 0.058 total 0.133 z -0.06 PASSES      beta 0.28 drift [-16.0, -37.0, 25.0] 34 35 lnL -1457.94
+K giant with its radial speed only H           north minus south -0.385, -2.9 joint errors
+
+--- wrongstars
+  giant in  contaminant term for all stars             B_canonical all   f 0.739 +- 0.058 (slope 0.049) z -3.43 FAILS COLD beta +0.36 eps_b 0.015; called wrong: [('KG', 47.51, 1.0)]
+  giant in  contaminant term for all stars             B_canonical north f 0.599 +- 0.062 (slope 0.048) z -5.10 FAILS COLD beta +0.70 eps_b 0.000; called wrong: []
+  giant in  contaminant term for all stars             B_canonical south f 0.976 +- 0.119 (slope 0.062) z -0.18 PASSES     beta +0.28 eps_b 0.028; called wrong: [('KG', 47.51, 1.0)]
+  giant in  contaminant term for all stars             B_alt       all   f 0.712 +- 0.058 (slope 0.046) z -3.86 FAILS COLD beta +0.36 eps_b 0.015; called wrong: [('KG', 47.51, 1.0)]
+  giant in  contaminant term for all stars             H           all   f 0.744 +- 0.058 (slope 0.045) z -3.46 FAILS COLD beta +0.36 eps_b 0.015; called wrong: [('KG', 47.51, 1.0)]
+  giant in  K giants with their own distance errors    B_canonical all   f 0.772 +- 0.058 (slope 0.049) z -2.99 LEANS COLD beta +0.29 eps_b 0.000; called wrong: []
+  giant in  K giants with their own distance errors    B_canonical north f 0.589 +- 0.052 (slope 0.049) z -5.77 FAILS COLD beta +0.75 eps_b 0.000; called wrong: []
+  giant in  K giants with their own distance errors    B_canonical south f 1.049 +- 0.112 (slope 0.058) z +0.38 PASSES     beta -0.01 eps_b 0.000; called wrong: []
+  giant in  K giants with their own distance errors    B_alt       all   f 0.743 +- 0.058 (slope 0.047) z -3.43 FAILS COLD beta +0.29 eps_b 0.000; called wrong: []
+  giant in  K giants with their own distance errors    H           all   f 0.777 +- 0.058 (slope 0.046) z -3.00 LEANS COLD beta +0.30 eps_b 0.000; called wrong: []
+  giant in  both                                       B_canonical all   f 0.718 +- 0.058 (slope 0.050) z -3.68 FAILS COLD beta +0.45 eps_b 0.015; called wrong: [('KG', 47.51, 1.0)]
+  giant in  both                                       B_canonical north f 0.589 +- 0.067 (slope 0.049) z -4.98 FAILS COLD beta +0.75 eps_b 0.000; called wrong: []
+  giant in  both                                       B_canonical south f 0.968 +- 0.122 (slope 0.062) z -0.23 PASSES     beta +0.31 eps_b 0.028; called wrong: [('KG', 47.51, 0.97)]
+  giant in  both                                       B_alt       all   f 0.692 +- 0.058 (slope 0.047) z -4.10 FAILS COLD beta +0.45 eps_b 0.015; called wrong: [('KG', 47.51, 1.0)]
+  giant in  both                                       H           all   f 0.724 +- 0.058 (slope 0.046) z -3.70 FAILS COLD beta +0.46 eps_b 0.016; called wrong: [('KG', 47.51, 1.0)]
+  giant out contaminant term for all stars             B_canonical all   f 0.749 +- 0.058 (slope 0.050) z -3.27 FAILS COLD beta +0.37 eps_b 0.000; called wrong: []
+  giant out contaminant term for all stars             B_canonical north f 0.599 +- 0.062 (slope 0.048) z -5.10 FAILS COLD beta +0.70 eps_b 0.000; called wrong: []
+  giant out contaminant term for all stars             B_canonical south f 0.986 +- 0.118 (slope 0.062) z -0.11 PASSES     beta +0.26 eps_b 0.000; called wrong: []
+  giant out contaminant term for all stars             B_alt       all   f 0.722 +- 0.058 (slope 0.047) z -3.70 FAILS COLD beta +0.37 eps_b 0.000; called wrong: []
+  giant out contaminant term for all stars             H           all   f 0.756 +- 0.058 (slope 0.046) z -3.27 FAILS COLD beta +0.38 eps_b 0.000; called wrong: []
+  giant out K giants with their own distance errors    B_canonical all   f 0.728 +- 0.058 (slope 0.051) z -3.51 FAILS COLD beta +0.47 eps_b 0.000; called wrong: []
+  giant out K giants with their own distance errors    B_canonical north f 0.589 +- 0.052 (slope 0.049) z -5.77 FAILS COLD beta +0.75 eps_b 0.000; called wrong: []
+  giant out K giants with their own distance errors    B_canonical south f 0.976 +- 0.120 (slope 0.062) z -0.18 PASSES     beta +0.30 eps_b 0.000; called wrong: []
+  giant out K giants with their own distance errors    B_alt       all   f 0.702 +- 0.058 (slope 0.048) z -3.93 FAILS COLD beta +0.47 eps_b 0.000; called wrong: []
+  giant out K giants with their own distance errors    H           all   f 0.737 +- 0.058 (slope 0.047) z -3.50 FAILS COLD beta +0.48 eps_b 0.001; called wrong: []
+  giant out both                                       B_canonical all   f 0.729 +- 0.058 (slope 0.051) z -3.50 FAILS COLD beta +0.47 eps_b 0.000; called wrong: []
+  giant out both                                       B_canonical north f 0.589 +- 0.067 (slope 0.049) z -4.98 FAILS COLD beta +0.75 eps_b 0.000; called wrong: []
+  giant out both                                       B_canonical south f 0.976 +- 0.120 (slope 0.062) z -0.18 PASSES     beta +0.30 eps_b 0.000; called wrong: []
+  giant out both                                       B_alt       all   f 0.702 +- 0.058 (slope 0.048) z -3.93 FAILS COLD beta +0.47 eps_b 0.000; called wrong: []
+  giant out both                                       H           all   f 0.737 +- 0.058 (slope 0.047) z -3.50 FAILS COLD beta +0.48 eps_b 0.000; called wrong: []
+
+--- influence
+all stars: f 0.866 +- 0.048 beta -0.19
+the 16 stars that move f most when left out:
+  -0.117  RV KG  #29  l 150.9 b -17.2 dist  78.2 r  85.1 G 19.46 radial    104 sideways   640 +-  36  beta then 0.37
+  -0.026  RV BHB #17  l 249.0 b +49.1 dist  94.9 r  97.1 G 20.74 radial    211 sideways   219 +- 190  beta then -0.35
+  -0.022  RV BHB #11  l  86.6 b -39.9 dist 103.2 r 103.1 G 20.94 radial   -203 sideways   216 +- 239  beta then -0.34
+  -0.017  RV KG  #26  l  86.9 b -58.2 dist  81.8 r  82.0 G 18.68 radial    119 sideways   147 +-  21  beta then -0.20
+  -0.010  RV BHB #2   l  52.0 b +66.6 dist  84.2 r  82.6 G 20.34 radial    172 sideways   119 +-  69  beta then -0.26
+  +0.008  RV KG  #34  l  53.7 b +63.7 dist  92.6 r  90.8 G 17.15 radial     29 sideways    15 +-   8  beta then -0.20
+  -0.008  RV BHB #5   l  64.4 b -53.5 dist  88.0 r  86.3 G 20.38 radial   -156 sideways   485 +- 124  beta then -0.20
+  -0.007  PM     #114 l 323.7 b -59.7 dist  85.1 r  82.1 G 20.19 radial    nan sideways   285 +-  59  beta then -0.16
+  +0.007  RV KG  #27  l  81.7 b +44.8 dist  90.7 r  90.3 G 18.96 radial     14 sideways    53 +-  34  beta then -0.20
+  +0.005  RV RL  #68  l  72.7 b +65.2 dist  89.9 r  89.3 G 20.12 radial     31 sideways    62 +-  54  beta then -0.19
+  +0.005  RV KG  #33  l  24.6 b +84.2 dist  91.0 r  90.6 G 17.09 radial    -18 sideways    59 +-   9  beta then -0.20
+  -0.005  PM     #93  l  71.9 b -42.5 dist  87.5 r  86.0 G 20.68 radial    nan sideways   387 +- 166  beta then -0.17
+  -0.005  RV RL  #78  l  78.6 b -30.5 dist  89.7 r  88.7 G 20.27 radial   -111 sideways   189 +-  86  beta then -0.23
+  -0.005  RV RL  #73  l  45.6 b +36.5 dist  89.2 r  84.9 G 20.35 radial    127 sideways   160 +-  62  beta then -0.20
+  +0.005  RV RL  #62  l  72.5 b +72.7 dist 100.7 r 100.3 G 20.38 radial     33 sideways    84 +-  58  beta then -0.19
+  +0.004  RV RL  #63  l  76.9 b +70.9 dist  97.6 r  97.4 G 20.43 radial      5 sideways    66 +-  94  beta then -0.19
+scatter of all the others (rms of single-star shifts) 0.0033; jackknife error 0.127, without the first star 0.050
+
+--- split
+north minus south: real -0.387; made-up skies (one halo, f 0.749, beta 0.37): mean +0.025 scatter 0.117; as far from the middle in 0 of 400; -3.5 scatters
+
+--- lists
+radial speeds in the Galactic frame (the fast K giant left out): mean and spread with the errors taken out
+  all    BHB   25 stars: mean   -7.5 +- 17.6, spread  86.0 +- 13.0, median error 14.1, median radius  86.3
+  all    KG     9 stars: mean   +5.6 +- 23.5, spread  70.3 +- 17.7, median error  3.8, median radius  90.3
+  all    DR    18 stars: mean   +0.5 +- 12.3, spread  51.1 +-  9.1, median error  9.3, median radius  86.2
+  all    RL    30 stars: mean  +16.4 +- 12.6, spread  66.5 +-  9.4, median error 18.2, median radius  87.4
+  all    any   82 stars: mean   +4.6 +-  7.9, spread  69.5 +-  5.7, median error 13.4, median radius  87.5
+  north  BHB   19 stars: mean   +1.0 +- 19.0, spread  81.8 +- 14.0, median error 13.9, median radius  85.5
+  north  KG     5 stars: mean  -11.3 +- 19.4, spread  43.2 +- 15.4, median error  3.8, median radius  90.3
+  north  DR    17 stars: mean   -1.1 +- 12.9, spread  52.3 +-  9.6, median error  9.3, median radius  85.2
+  north  RL    21 stars: mean  +29.2 +- 13.1, spread  57.5 +-  9.9, median error 18.2, median radius  87.3
+  north  any   62 stars: mean   +8.7 +-  8.3, spread  63.9 +-  6.1, median error 13.4, median radius  87.2
+  south  BHB    6 stars: mean  -37.2 +- 44.0, spread 103.5 +- 35.5, median error 17.5, median radius  88.6
+  south  KG     4 stars: mean  +26.7 +- 49.2, spread  98.3 +- 40.2, median error  4.2, median radius  92.8
+  south  DR   only 1
+  south  RL     9 stars: mean  -13.6 +- 27.4, spread  80.0 +- 21.1, median error 18.4, median radius  87.4
+  south  any   20 stars: mean   -9.6 +- 19.9, spread  86.6 +- 14.9, median error 17.9, median radius  88.1
+f (canonical), fast K giant out:
+  all                                                  all    82 + 144 stars: f 0.749 +- 0.049 beta +0.37
+  all                                                  north  62 +  61 stars: f 0.599 +- 0.051 beta +0.70
+  all                                                  south  20 +  83 stars: f 0.986 +- 0.118 beta +0.26
+  only BHB radial speeds + motions                     all    25 + 144 stars: f 0.841 +- 0.105 beta +0.63
+  only BHB radial speeds + motions                     north  19 +  61 stars: f 0.682 +- 0.112 beta +0.95
+  only BHB radial speeds + motions                     south   6 +  83 stars: f 1.021 +- 0.240 beta +0.42
+  only KG radial speeds + motions                      all     9 + 144 stars: f 0.772 +- 0.136 beta +0.39
+  only KG radial speeds + motions                      north   5 +  61 stars: f 0.263 +- 0.092 beta +0.95
+  only KG radial speeds + motions                      south   4 +  83 stars: f 0.976 +- 0.259 beta +0.37
+  only DR radial speeds + motions                      all    18 + 144 stars: f 0.584 +- 0.072 beta -0.62
+  only DR radial speeds + motions                      north  17 +  61 stars: f 0.475 +- 0.087 beta +0.64
+  only RL radial speeds + motions                      all    30 + 144 stars: f 0.672 +- 0.077 beta +0.46
+  only RL radial speeds + motions                      north  21 +  61 stars: f 0.523 +- 0.088 beta +0.87
+  only RL radial speeds + motions                      south   9 +  83 stars: f 0.907 +- 0.154 beta +0.10
+  radial-speed stars alone (no motion-only stars)      all    82 +   0 stars: f 0.727 +- 0.052 beta +0.46
+  radial-speed stars alone (no motion-only stars)      north  62 +   0 stars: f 0.602 +- 0.053 beta +0.69
+  radial-speed stars alone (no motion-only stars)      south  20 +   0 stars: f 1.017 +- 0.149 beta +0.15
+  motion-only stars alone, beta held at 0.3            all     0 + 144 stars: f 0.682 +- 0.140 beta +0.30
+  motion-only stars alone, beta held at 0.3            north   0 +  61 stars: f 0.051 +- 0.192 beta +0.30
+  motion-only stars alone, beta held at 0.3            south   0 +  83 stars: f 0.947 +- 0.194 beta +0.30
+
+--- leftout
+f (canonical), fast K giant out
+  without nothing                                            all 0.749 +- 0.049 (b +0.37, 82+144) | north 0.599 +- 0.051 (b +0.70, 62+61) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  without BHB                                                all 0.697 +- 0.051 (b +0.18, 57+144) | north 0.534 +- 0.053 (b +0.57, 43+61) | south 0.944 +- 0.127 (b +0.17, 14+83)
+  without KG                                                 all 0.703 +- 0.058 (b +0.54, 73+144) | north 0.579 +- 0.061 (b +0.87, 57+61) | south 0.956 +- 0.131 (b +0.20, 16+83)
+  without DR                                                 all 0.788 +- 0.057 (b +0.49, 67+149) | north 0.625 +- 0.062 (b +0.81, 48+65) | south 1.002 +- 0.123 (b +0.29, 19+84)
+  without RL                                                 all 0.767 +- 0.060 (b +0.38, 52+167) | north 0.619 +- 0.062 (b +0.68, 41+78) | south 1.010 +- 0.168 (b +0.40, 11+89)
+  without DR and RL                                          all 0.837 +- 0.083 (b +0.56, 34+174) | north 0.652 +- 0.090 (b +0.82, 24+84) | south 1.045 +- 0.184 (b +0.45, 10+90)
+  without BHB and KG                                         all 0.630 +- 0.061 (b +0.35, 48+144) | north 0.500 +- 0.066 (b +0.80, 38+61) | south 0.886 +- 0.141 (b +0.03, 10+83)
+
+--- clumps
+pairs of radial-speed stars closer than 15 deg and 15 kpc with speeds within 30 km/s, against shuffled speeds
+   all    369 near pairs, 101 with close speeds; shuffled 83.0 +- 8.4, chance 0.0253; spread inside near pairs 64 km/s, of all 72 km/s
+   north  305 near pairs, 81 with close speeds; shuffled 75.6 +- 8.0, chance 0.2460; spread inside near pairs 58 km/s, of all 65 km/s
+   south  64 near pairs, 20 with close speeds; shuffled 12.4 +- 2.7, chance 0.0135; spread inside near pairs 88 km/s, of all 90 km/s
+f (canonical, over the bias factor), fast K giant out:
+  nothing more taken out                                     all 0.749 +- 0.049 (b +0.37, 82+144) | north 0.599 +- 0.051 (b +0.70, 62+61) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  without cold northern group (17 deg round l 231 b +33)     all 0.766 +- 0.055 (b +0.48, 70+130) | north 0.622 +- 0.060 (b +0.82, 50+47) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  without Outer Virgo (10 deg round RA 207 Dec -7)           all 0.750 +- 0.050 (b +0.37, 81+144) | north 0.598 +- 0.052 (b +0.71, 61+61) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  without Outer Virgo and round it (RA 175-215, Dec -15 to 0) all 0.754 +- 0.051 (b +0.35, 78+140) | north 0.591 +- 0.054 (b +0.70, 58+57) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  without Pisces (15 deg round RA 355 Dec 0)                 all 0.678 +- 0.053 (b +0.55, 71+106) | north 0.599 +- 0.051 (b +0.70, 62+61) | south 0.988 +- 0.199 (b +0.50, 9+45)
+  without Pisces and the cold northern group                 all 0.704 +- 0.059 (b +0.66, 59+92) | north 0.622 +- 0.060 (b +0.82, 50+47) | south 0.988 +- 0.199 (b +0.50, 9+45)
+  without all three                                          all 0.707 +- 0.062 (b +0.64, 55+88) | north 0.602 +- 0.063 (b +0.84, 46+43) | south 0.988 +- 0.199 (b +0.50, 9+45)
+  Sagittarius band 20 deg                                    all 0.667 +- 0.062 (b +0.73, 65+107) | north 0.585 +- 0.065 (b +0.87, 52+47) | south 0.930 +- 0.154 (b +0.45, 13+60)
+  Sagittarius band 25 deg                                    all 0.567 +- 0.057 (b +0.95, 55+72) | north 0.488 +- 0.054 (b +0.95, 45+34) | south 0.998 +- 0.186 (b +0.46, 10+38)
+  Sagittarius band 30 deg                                    all 0.591 +- 0.067 (b +0.95, 43+50) | north 0.499 +- 0.062 (b +0.95, 36+25) | south 1.115 +- 0.259 (b +0.44, 7+25)
+
+--- patches
+whole sky f 0.749 +- 0.049; 15-degree circles taken out:
+   -0.103  circle at l  82.6 b -46.6 (11 radial speeds, 42 motions) beta then 0.49
+   -0.091  circle at l  95.4 b -50.7 (11 radial speeds, 35 motions) beta then 0.49
+   -0.085  circle at l  64.4 b -53.5 (7 radial speeds, 39 motions) beta then 0.61
+   -0.072  circle at l 101.2 b -60.0 (9 radial speeds, 27 motions) beta then 0.58
+   +0.071  circle at l  68.6 b +71.2 (22 radial speeds, 8 motions) beta then 0.15
+   +0.071  circle at l  76.9 b +70.9 (22 radial speeds, 8 motions) beta then 0.15
+   +0.074  circle at l  54.6 b +77.5 (21 radial speeds, 8 motions) beta then 0.19
+   +0.077  circle at l  58.7 b +75.2 (23 radial speeds, 8 motions) beta then 0.16
+   +0.080  circle at l  79.0 b +75.7 (24 radial speeds, 7 motions) beta then 0.17
+   +0.080  circle at l  72.5 b +72.7 (24 radial speeds, 8 motions) beta then 0.14
+
+--- motions
+sideways spread per component, squared, errors taken out (error scale 1.046); root in km/s; the scale the errors would need for a true 70 km/s
+  motion-only            all   144 stars, typical error   88: spread^2   +3443 +-  1270  (root   +59); scale needed for 70 km/s: 0.951
+  motion-only            north  61 stars, typical error   81: spread^2    +869 +-  1192  (root   +29); scale needed for 70 km/s: 0.691
+  motion-only            south  83 stars, typical error   96: spread^2   +6265 +-  2166  (root   +79); scale needed for 70 km/s: 1.114
+  radial-speed stars     all    78 stars, typical error   60: spread^2   +2766 +-   778  (root   +53); scale needed for 70 km/s: 0.707
+  radial-speed stars     north  58 stars, typical error   60: spread^2   +1253 +-   641  (root   +35); scale needed for 70 km/s: 0.284
+  radial-speed stars     south  20 stars, typical error   60: spread^2   +7306 +-  1880  (root   +85); scale needed for 70 km/s: 1.330
+     of these K giants   all     9 stars, typical error   23: spread^2   +2604 +-   658  (root   +51); scale needed for 70 km/s: 0.000
+     of these K giants   north   5 stars, typical error   20: spread^2    +380 +-   430  (root   +19); scale needed for 70 km/s: 0.000
+     of these K giants   south   4 stars, typical error   26: spread^2   +3318 +-  2184  (root   +58); scale needed for 70 km/s: 0.000
+     of these BHB        all    24 stars, typical error   95: spread^2   +5370 +-  3768  (root   +73); scale needed for 70 km/s: 1.070
+     of these BHB        north  18 stars, typical error   90: spread^2   +3086 +-  2634  (root   +56); scale needed for 70 km/s: 0.932
+     of these BHB        south   6 stars, typical error  131: spread^2  +32659 +- 19092  (root  +181); scale needed for 70 km/s: 1.645
+     of these RR Lyrae   all    45 stars, typical error   69: spread^2    +939 +-   926  (root   +31); scale needed for 70 km/s: 0.522
+     of these RR Lyrae   north  35 stars, typical error   65: spread^2     +48 +-   842  (root    +7); scale needed for 70 km/s: 0.000
+     of these RR Lyrae   south  10 stars, typical error  101: spread^2   +9455 +-  2994  (root   +97); scale needed for 70 km/s: 1.242
+
+--- errors
+f (canonical), fast K giant out; the error model of the proper motions
+  as frozen (chi prior 1.046 +- 0.041)                       all 0.749 +- 0.049 (b +0.37, 82+144) | north 0.599 +- 0.051 (b +0.70, 62+61) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  chi held at 0.95                                           all 0.783 +- 0.049 (b +0.19, 82+144) | north 0.614 +- 0.051 (b +0.61, 62+61) | south 1.031 +- 0.116 (b +0.08, 20+83)
+  chi held at 1.00                                           all 0.768 +- 0.049 (b +0.27, 82+144) | north 0.604 +- 0.051 (b +0.68, 62+61) | south 1.011 +- 0.117 (b +0.16, 20+83)
+  chi held at 1.05                                           all 0.754 +- 0.049 (b +0.35, 82+144) | north 0.595 +- 0.051 (b +0.72, 62+61) | south 0.990 +- 0.117 (b +0.24, 20+83)
+  chi held at 1.10                                           all 0.739 +- 0.048 (b +0.42, 82+144) | north 0.589 +- 0.051 (b +0.76, 62+61) | south 0.970 +- 0.118 (b +0.32, 20+83)
+  chi held at 1.15                                           all 0.725 +- 0.048 (b +0.49, 82+144) | north 0.583 +- 0.051 (b +0.79, 62+61) | south 0.950 +- 0.118 (b +0.39, 20+83)
+  chi held at 1.20                                           all 0.714 +- 0.049 (b +0.54, 82+144) | north 0.579 +- 0.051 (b +0.81, 62+61) | south 0.932 +- 0.119 (b +0.46, 20+83)
+  chi free, no prior                                         all 0.737 +- 0.051 (b +0.43, 82+144) | north 0.608 +- 0.053 (b +0.65, 62+61) | south 0.955 +- 0.123 (b +0.38, 20+83)
+  extra 0.02 mas/yr on every motion                          all 0.746 +- 0.050 (b +0.39, 82+144) | north 0.595 +- 0.052 (b +0.72, 62+61) | south 0.983 +- 0.119 (b +0.27, 20+83)
+  extra 0.04 mas/yr on every motion                          all 0.736 +- 0.050 (b +0.44, 82+144) | north 0.584 +- 0.053 (b +0.78, 62+61) | south 0.975 +- 0.120 (b +0.30, 20+83)
+  extra 0.06 mas/yr on every motion                          all 0.719 +- 0.052 (b +0.52, 82+144) | north 0.567 +- 0.055 (b +0.87, 62+61) | south 0.961 +- 0.121 (b +0.35, 20+83)
+  no motion of stars fainter than G = 20.5                   all 0.746 +- 0.049 (b +0.38, 82+100) | north 0.598 +- 0.051 (b +0.71, 62+52) | south 0.972 +- 0.118 (b +0.34, 20+48)
+  no motion of stars fainter than G = 20.3                   all 0.748 +- 0.051 (b +0.39, 82+46) | north 0.598 +- 0.053 (b +0.73, 62+24) | south 0.961 +- 0.122 (b +0.37, 20+22)
+
+--- shape
+f (canonical), fast K giant out
+  as frozen                                                  all 0.749 +- 0.049 (b +0.37, 82+144) | north 0.599 +- 0.051 (b +0.70, 62+61) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  every distance x 0.90, same stars                          all 0.717 +- 0.048 (b +0.50, 82+144) | north 0.580 +- 0.051 (b +0.78, 62+61) | south 0.954 +- 0.118 (b +0.41, 20+83)
+  every distance x 0.95, same stars                          all 0.732 +- 0.049 (b +0.43, 82+144) | north 0.588 +- 0.051 (b +0.75, 62+61) | south 0.969 +- 0.118 (b +0.34, 20+83)
+  every distance x 1.05, same stars                          all 0.768 +- 0.050 (b +0.31, 82+144) | north 0.611 +- 0.052 (b +0.66, 62+61) | south 1.003 +- 0.119 (b +0.17, 20+83)
+  every distance x 1.10, same stars                          all 0.789 +- 0.052 (b +0.25, 82+144) | north 0.626 +- 0.053 (b +0.61, 62+61) | south 1.022 +- 0.119 (b +0.09, 20+83)
+  distances of the BHB x 0.85, same stars                    all 0.749 +- 0.049 (b +0.36, 82+144) | north 0.604 +- 0.051 (b +0.67, 62+61) | south 0.988 +- 0.118 (b +0.26, 20+83)
+  distances of the BHB x 1.15, same stars                    all 0.750 +- 0.050 (b +0.37, 82+144) | north 0.596 +- 0.052 (b +0.72, 62+61) | south 0.985 +- 0.118 (b +0.26, 20+83)
+  distances of the KG x 0.85, same stars                     all 0.709 +- 0.050 (b +0.56, 82+144) | north 0.545 +- 0.050 (b +0.95, 62+61) | south 0.962 +- 0.120 (b +0.36, 20+83)
+  distances of the KG x 1.15, same stars                     all 0.790 +- 0.049 (b +0.17, 82+144) | north 0.645 +- 0.050 (b +0.45, 62+61) | south 1.016 +- 0.116 (b +0.13, 20+83)
+  star-count slope 3.4                                       all 0.641 +- 0.043 (b +0.37, 82+144) | north 0.492 +- 0.045 (b +0.70, 62+61) | south 0.852 +- 0.097 (b +0.26, 20+83)
+  star-count slope 3.9                                       all 0.697 +- 0.046 (b +0.37, 82+144) | north 0.548 +- 0.048 (b +0.70, 62+61) | south 0.921 +- 0.107 (b +0.26, 20+83)
+  star-count slope 4.9                                       all 0.798 +- 0.053 (b +0.37, 82+144) | north 0.646 +- 0.055 (b +0.70, 62+61) | south 1.047 +- 0.129 (b +0.26, 20+83)
+  star-count slope 5.4                                       all 0.844 +- 0.056 (b +0.37, 82+144) | north 0.690 +- 0.059 (b +0.70, 62+61) | south 1.104 +- 0.140 (b +0.26, 20+83)
+  slope 4.4, then 7.5 beyond 103 kpc                         all 0.887 +- 0.061 (b +0.42, 82+144) | north 0.727 +- 0.063 (b +0.72, 62+61) | south 1.179 +- 0.160 (b +0.34, 20+83)
+  no drift at all                                            all 0.761 +- 0.051 (b +0.44, 82+144) | north 0.651 +- 0.054 (b +0.68, 62+61) | south 1.013 +- 0.118 (b +0.17, 20+83)
+  constant drift only (no v_r0, no v_phi)                    all 0.748 +- 0.050 (b +0.38, 82+144) | north 0.612 +- 0.051 (b +0.64, 62+61) | south 1.007 +- 0.117 (b +0.19, 20+83)
+  beta held at -0.5                                          all 0.772 +- 0.043 (b -0.50, 82+144) | north 0.658 +- 0.044 (b -0.50, 62+61) | south 0.961 +- 0.092 (b -0.50, 20+83)
+  beta held at 0.0                                           all 0.755 +- 0.045 (b +0.00, 82+144) | north 0.631 +- 0.045 (b +0.00, 62+61) | south 0.968 +- 0.102 (b +0.00, 20+83)
+  beta held at 0.3                                           all 0.749 +- 0.048 (b +0.30, 82+144) | north 0.615 +- 0.046 (b +0.30, 62+61) | south 0.991 +- 0.113 (b +0.30, 20+83)
+  beta held at 0.5                                           all 0.751 +- 0.052 (b +0.50, 82+144) | north 0.606 +- 0.048 (b +0.50, 62+61) | south 1.028 +- 0.125 (b +0.50, 20+83)
+  beta held at 0.8                                           all 0.768 +- 0.064 (b +0.80, 82+144) | north 0.595 +- 0.053 (b +0.80, 62+61) | south 1.201 +- 0.181 (b +0.80, 20+83)
+  RR Lyrae radial speeds: 15 km/s more error                 all 0.746 +- 0.050 (b +0.36, 82+144) | north 0.592 +- 0.052 (b +0.70, 62+61) | south 0.984 +- 0.119 (b +0.25, 20+83)
+  RR Lyrae radial speeds: 25 km/s more error                 all 0.741 +- 0.051 (b +0.35, 82+144) | north 0.584 +- 0.053 (b +0.69, 62+61) | south 0.980 +- 0.120 (b +0.24, 20+83)
+
+--- pieces
+f (canonical), other windows
+  window 80 to 90 kpc                                        all 0.761 +- 0.061 (b +0.33, 50+81) | north 0.621 +- 0.065 (b +0.68, 38+38) | south 0.899 +- 0.131 (b -0.16, 12+43)
+  window 90 to 120 kpc                                       all 0.686 +- 0.081 (b +0.64, 33+66) | north 0.526 +- 0.087 (b +0.67, 25+24) | south 0.999 +- 0.218 (b +0.68, 8+42)
+  window 80 to 100 kpc                                       all 0.729 +- 0.051 (b +0.29, 73+118) | north 0.615 +- 0.055 (b +0.73, 55+53) | south 0.868 +- 0.108 (b -0.04, 18+65)
+  window 85 to 125 kpc                                       all 0.717 +- 0.063 (b +0.49, 55+102) | north 0.561 +- 0.064 (b +0.68, 39+40) | south 0.984 +- 0.141 (b +0.32, 16+62)
+  window 70 to 120 kpc                                       all 0.860 +- 0.042 (b +0.54, 144+246) | north 0.751 +- 0.045 (b +0.70, 109+113) | south 1.028 +- 0.096 (b +0.51, 35+133)
+  window 60 to 80 kpc                                        all 1.029 +- 0.044 (b +0.56, 178+296) | north 0.914 +- 0.050 (b +0.71, 116+143) | south 1.125 +- 0.075 (b +0.53, 62+153)
+pieces of the sky
+  north, l < 180       f 0.538 +- 0.059 beta +0.84 (44 + 33 stars)
+  north, l > 180       f 0.625 +- 0.118 beta +0.89 (18 + 28 stars)
+  south, l < 180       f 1.002 +- 0.130 beta +0.33 (20 + 60 stars)
+  south, l > 180       only 0 radial speeds, 23 motions
+  |b| > 50             f 0.668 +- 0.060 beta +0.39 (44 + 71 stars)
+  |b| < 50             f 0.766 +- 0.083 beta +0.46 (38 + 73 stars)
+Keck shift, fast K giant out
+  Keck shift +0 km/s                                         all 0.760 +- 0.051 (b +0.42, 82+144) | north 0.605 +- 0.053 (b +0.73, 62+61) | south 1.012 +- 0.123 (b +0.33, 20+83)
+  Keck shift +24 km/s                                        all 0.749 +- 0.050 (b +0.38, 82+144) | north 0.595 +- 0.052 (b +0.71, 62+61) | south 0.993 +- 0.120 (b +0.28, 20+83)
+  Keck shift +44 km/s                                        all 0.749 +- 0.049 (b +0.37, 82+144) | north 0.599 +- 0.051 (b +0.70, 62+61) | south 0.986 +- 0.118 (b +0.26, 20+83)
+  Keck shift +64 km/s                                        all 0.759 +- 0.050 (b +0.39, 82+144) | north 0.612 +- 0.052 (b +0.71, 62+61) | south 0.987 +- 0.118 (b +0.25, 20+83)
+
+--- mass
+  fast giant in  window 60 to 80 kpc (median radius 67): f 1.029 +- 0.044, circular speed 181 km/s, mass inside 5.09 e11 Msun; slope 3.9: 4.32, slope 4.9: 5.86
+  fast giant in  window 80 to 120 kpc (median radius 88): f 0.866 +- 0.048, circular speed 151 km/s, mass inside 4.67 e11 Msun; slope 3.9: 4.19, slope 4.9: 5.16
+  fast giant out window 60 to 80 kpc (median radius 67): f 1.029 +- 0.044, circular speed 181 km/s, mass inside 5.09 e11 Msun; slope 3.9: 4.32, slope 4.9: 5.86
+  fast giant out window 80 to 120 kpc (median radius 88): f 0.749 +- 0.049, circular speed 131 km/s, mass inside 3.50 e11 Msun; slope 3.9: 3.03, slope 4.9: 3.97
+  smallest f at 80 to 120 kpc that keeps the enclosed mass from falling, if the inner window is right and the slope is the same: 0.904; found 0.749, 2.5 joint errors below
+
+--- shift
+   50 to 120 kpc all  : Keck zero point against the other lists  -37.1 +- 11.8 km/s (80 Keck stars, 414 others)
+   50 to 120 kpc north: Keck zero point against the other lists   -8.2 +- 15.2 km/s (40 Keck stars, 308 others)
+   50 to 120 kpc south: Keck zero point against the other lists  -63.8 +- 21.3 km/s (40 Keck stars, 106 others)
+   50 to  80 kpc all  : Keck zero point against the other lists  -38.3 +- 15.2 km/s (50 Keck stars, 362 others)
+   50 to  80 kpc north: Keck zero point against the other lists   +3.6 +- 22.0 km/s (19 Keck stars, 267 others)
+   50 to  80 kpc south: Keck zero point against the other lists  -69.0 +- 23.6 km/s (31 Keck stars, 95 others)
+   80 to 120 kpc all  : Keck zero point against the other lists  -40.4 +- 18.5 km/s (30 Keck stars, 52 others)
+   80 to 120 kpc north: Keck zero point against the other lists  -27.5 +- 20.0 km/s (21 Keck stars, 41 others)
+   80 to 120 kpc south: Keck zero point against the other lists   +0.8 +- 88.2 km/s (9 Keck stars, 11 others)
+
+--- moduli
+  60 to 80 kpc, rule 1    minus PS1: 37 stars, mean +0.023, median +0.023, rms 0.076, robust scatter 0.048 mag
+  60 to 80 kpc, the paper minus PS1: 37 stars, mean +0.088, median +0.037, rms 0.178, robust scatter 0.183 mag
+  80 to 120 kpc, rule 1    minus PS1: 28 stars, mean -0.016, median -0.016, rms 0.070, robust scatter 0.082 mag
+  80 to 120 kpc, the paper minus PS1: 28 stars, mean +0.077, median +0.077, rms 0.157, robust scatter 0.189 mag
+
+--- wrongway
+as it is f 0.866 lnL -3289.3 | Sun flipped f 2.275 lnL -3395.6 | components swapped f 1.443 lnL -3475.8 | DESI RR Lyrae speeds flipped f 1.291 lnL -3338.2

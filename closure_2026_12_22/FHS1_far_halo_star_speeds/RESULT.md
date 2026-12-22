@@ -4,6 +4,8 @@
 committed before any star was opened (`3ddbbfbd6a`); a blind repeat with its own code (`BLIND/`). kappa = 1/2, 5.41 and L* are FITTED. The two
 footings are never pooled.
 
+**Superseded on 22 December 2026 by [FHS2](../FHS2_desi_rr_lyrae/RESULT.md)** (DESI's speeds added, list cleaned by rule). The Keck speeds used below are 44 km/s too low; corrected, no word here moves (item 11 of [DEPARTURES.md](DEPARTURES.md)).
+
 ## Answer
 
 f = speed of the stars / speed form B needs, 80 to 120 kpc. Quote both lines or neither.
