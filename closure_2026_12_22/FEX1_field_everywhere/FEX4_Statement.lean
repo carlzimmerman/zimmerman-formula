@@ -13,11 +13,11 @@ open FEX2 (Isolated)
 C^1 version whose gradient is the field. On paper: Lieberman, Comm. PDE 16 (1991) 311, Thm 1.7, with the local boundedness of weak solutions. Not read at equation level. -/
 def InteriorC1 (K : SOB1.Coef) : Prop := ∀ (f : Space → ℝ) (u : Space → ℝ) (g : Space → Space), Continuous f → HasCompactSupport f →
   Potential u g → Solves K f g → ∀ R : ℝ, 0 < R → ∃ φ : Space → ℝ, ContDiffOn ℝ 1 φ (ball 0 R) ∧
-    ∀ᵐ x ∂volume, x ∈ ball (0 : Space) R → φ x = u x ∧ gradient φ x = g x
+    ∀ᵐ x : Space ∂volume, x ∈ ball (0 : Space) R → φ x = u x ∧ gradient (𝕜 := ℝ) φ x = g x
 
 /-- the classical picture: exactly one CONTINUOUS field, the gradient at every point of a C^1 potential; "exactly one" now at every point -/
 def OneSmoothField (K : SOB1.Coef) : Prop := ∀ f : Space → ℝ, Continuous f → HasCompactSupport f → (∀ x, 0 ≤ f x) →
-  ∃ g, Isolated K f g ∧ Continuous g ∧ (∃ u, ContDiff ℝ 1 u ∧ ∀ x, gradient u x = g x) ∧ ∀ g', Isolated K f g' → Continuous g' → g' = g
+  ∃ g, Isolated K f g ∧ Continuous g ∧ (∃ u, ContDiff ℝ 1 u ∧ ∀ x, gradient (𝕜 := ℝ) u x = g x) ∧ ∀ g', Isolated K f g' → Continuous g' → g' = g
 
 /-- target 1: the one named theorem closes the rest -/
 def SmoothFromOneTheorem (K : SOB1.Coef) : Prop := InteriorC1 K → OneSmoothField K
