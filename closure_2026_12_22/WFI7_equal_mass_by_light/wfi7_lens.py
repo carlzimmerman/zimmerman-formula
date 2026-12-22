@@ -1,0 +1,17 @@
+"""WFI7 step 2: the lone lenses on KiDS-Legacy north, and which of them earlier lanes have read. Positions, redshifts, star masses, labels only; no shape is opened. python3 -W ignore -B wfi7_lens.py -> STORE/lens_kids.npz, wfi7_lens.out"""
+from wfi7_lib import *; OUT = []
+def P_(s): print(s, flush=True); OUT.append(s)
+def within(c, k, ra, de, z):
+    """rows k of the catalogue that are in a list of positions (1 arcsec, 0.001 in redshift)"""
+    d, i = cKDTree(uv(ra, de)).query(uv(c["ra"][k], c["de"][k])); return (d * 206265 < 1) & (np.abs(z[i] - c["z"][k]) < .001)
+def chance(c, k):
+    """share of targets like this one that have a measured redshift: 0.5 magnitudes in r, and as many other targets within 3 arcmin (cut at the edges of eight equal shares)"""
+    s = np.flatnonzero((np.abs(c["de"]) < 9) & (c["ra"] > 118) & (c["ra"] < 247)); u = uv(c["ra"][s], c["de"][s]); n = cKDTree(u).query_ball_point(u, np.radians(.05), return_length=True, workers=3) - 1; q = np.quantile(n, np.linspace(0, 1, 9)[1:-1]); b = np.searchsorted(q, n, "right") + 8 * np.clip(((c["ap"][s] - 15) / .5).astype(int), 0, 9); ms = (c["fl"][s] == 0) | (c["fl"][s] == -1); p = np.bincount(b, ms, 80) / np.maximum(np.bincount(b, minlength=80), 1); f = np.full(len(c["z"]), np.nan); f[s] = p[b]; return f[k]
+if __name__ == "__main__":
+    c = cat(); S = np.load(os.path.join(EXT, "fsk1", "sky.npz")); F, H = S["FRESH"], S["FRESH"] | S["OLD"]; i, j = np.floor((c["ra"] - 120) / .1).astype(int), np.floor((c["de"] + 7) / .1).astype(int); on = (i >= 0) & (i < 1250) & (j >= 0) & (j < 140); fr = np.zeros(len(i), bool); fr[on] = F[i[on], j[on]]; on[on] = H[i[on], j[on]]
+    ms = (c["fl"] == 0) | (c["fl"] == -1); h = np.flatnonzero(on & ms & (klass(c["z"], c["lm"]) >= 0)); ok = lone(c, h); st = lone(c, h, .5); k = h[ok]; z, lm, red, fresh = c["z"][k], c["lm"][k], c["q"][k] == 1, fr[k]; kl = klass(z, lm)
+    L = np.load(os.path.join(EXT, "fsk1", "lens.npz")); a = (L["mid"] > 10.85) & (L["mid"] < 11.35); inF = within(c, k, L["ra"][a], L["dec"][a], L["z"][a]); V = np.load(os.path.join(EXT, "lvm1", "light.npz")); inV = np.isin(k, V["h"]); W = np.load(os.path.join(EXT, "wgh1", "pairs.npz")); inW = np.zeros(len(k), bool)
+    for g in ("near", "mid", "far"): inW |= within(c, k, W[g + "_ra"].T.ravel(), W[g + "_de"].T.ravel(), np.tile(W[g + "_z"], 2))
+    un = fresh & ~inF & ~inV & ~inW; P_(f"lone lenses on 623 square degrees of KiDS-Legacy north: {len(k):,} of {len(h):,} in the classes; on the 182 not used before 22 December {fresh.sum():,}; of these in the lists of FSK1 {(fresh & inF).sum():,}, LVM1 {(fresh & inV).sum():,}, WGH1 {(fresh & inW).sum():,}; in none of the three {un.sum():,}")
+    for x in range(NC): y = kl == x; P_(f"class {x}, log star mass {EB[x]} to {EB[x + 1]}, z {ZC[x][0]} to {ZC[x][1]}: red {(y & red).sum():,}, blue {(y & ~red).sum():,}; fresh sky {(y & red & fresh).sum():,}, {(y & ~red & fresh).sum():,}; read by no lane {(y & red & un).sum():,}, {(y & ~red & un).sum():,}; median z {np.median(z[y]):.3f}; mean log star mass red {lm[y & red].mean():.3f}, blue {lm[y & ~red].mean():.3f}; lone share {np.mean(ok[klass(c['z'][h], c['lm'][h]) == x]):.2f}")
+    np.savez(os.path.join(STORE, "lens_kids.npz"), k=k, ra=c["ra"][k], de=c["de"][k], z=z, lm=lm, red=red, fresh=fresh, unread=un, kl=kl, fl=c["fl"][k], strict=st[ok], ch=chance(c, k), gr=c["gr"][k]); open(os.path.join(HERE, "wfi7_lens.out"), "w").write("\n".join(OUT) + "\n")
