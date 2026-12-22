@@ -54,7 +54,10 @@ Criteria `655e7c6639` (before any lane), addendum A1 `6d00157106` (before the co
 3. DES masses for the same clusters by a second route.
 4. HSC over KiDS on the same lens galaxies: Zenodo 22914838, `lwb_DESI_dr1.tar.gz`, 46.2 MB, not downloaded.
 
-## Left for Carl to decide
+## Decided by Carl the same day: yes
+[Decision](CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md). Checked afterwards on the corrected rows (`cld_floor.py`, 30 s): the rule can now fail only from below, and no row or sample does. Joint p 0.77 / 0.88, lowest row X-COP at -1.1 / -0.9 sigma; heavy clusters allow at most 4 / 8 % of their baryons lost (95 %). A share 25 % too high would be caught, one 10 % too high would not. Standard cosmology: 0.80 / 0.90.
+
+## The question as it was put
 Whether cluster predictions use rule 5 as written. It is what the rule's text says and it fits the leftover trend. It also makes the cluster test one-sided, and G13a could then never read as a pass.
 
 Run: `python3 -I cld_combine.py` (3 s), writes `cld_combine.out` and `cld_combine.json`. Each lane's own RESULT.md has its checks and weak points.

@@ -187,7 +187,7 @@ canonical / alt; the alt cells are +1.256 / +1.545. (2) G11a's deciding numbers 
 199.1 / 195.8 against 73.68 and +0.185 / +0.181 dex at 0.5 to 1.1 Mpc, not χ² 319 / 317 and +0.142 / +0.139. (3) On the
 adopted rules the reachable maximum is 13/17 (the eleven passes, G15 on a Newton-side Gaia DR5, G16 with an equation of the
 record fixing one round shape and a blind, independent sample), not the printed 14/17, which counts G2; G2's adopted table has
-no PASS outcome. With the present theory, 12/17. (4) G16-P is adopted (decision 2026-12-09b), not open as PRX1 addendum A1
+no PASS outcome. With the present theory, 12/17 (both numbers fall by one in item 14). (4) G16-P is adopted (decision 2026-12-09b), not open as PRX1 addendum A1
 says. (5) G10c's minimum count of twelve is settled by the decision of 2026-12-09b, not proposed; FRIDA II's eight graded
 objects may count, though they are not rows of the 105. (6) G15: form B passes on LAW_FIRST_EXCLUDED (the Newton side); the
 words "bare law survives this test" belong to SCREENED_EXCLUDED, which grades FAILS. (7) G8's criterion B is Carl's rule of
@@ -208,8 +208,20 @@ p 0.39 / 0.51; the motions of the galaxies, without any lensing, also put the su
 fragile ([`CLD`](closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md)). Sample by sample
 the clusters are not closed: HSC's clusters and the eFEDS groups still miss, and no function of the retained baryons passes every
 sample ([`CFF1`](closure_2026_12_21/CFF1_any_baryon_function/RESULT.md)). ΛCDM beside, from the same baryons with a fixed
-10 % loss: p 0.09 / 0.14 (first printed as 0.04 / 0.07, which held an error), and 0.69 / 0.73 with the ten lanes. The reachable maximum on the adopted rules stays 13/17 (the ten passes, G13a, G15 and G16); with the present
-theory 12/17.
+10 % loss: p 0.09 / 0.14 (first printed as 0.04 / 0.07, which held an error), and 0.69 / 0.73 with the ten lanes. This decision left the reachable maximum
+at 13/17 on the adopted rules and 12/17 with the present theory; item 14 lowers both.
+
+**14. Cluster predictions use rule 5 as it is written (entered 21 December 2026, Carl's decision, later the same day than item 13).**
+Decision file [`CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md`](closure_2026_12_21/CLD_ten_cluster_doors/CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md).
+A hot system holds 5.41 times the baryons that **fell in**. The record's cluster path had put in the baryons still **held**; that is
+now the floor, not the prediction. Cluster comparisons are one-sided: a row can read FAILS or NOT FALSIFIED (ONE-SIDED), never PASS, and
+earlier "passes" on LoCuSS, CCCP, CLASH, SPT, X-COP and groups mean that the floor holds. On the corrected rows it does: joint p 0.77 / 0.88,
+lowest row X-COP at −1.1 / −0.9σ, power for a share 25 % too high and none for 10 % ([`cld_floor.out`](closure_2026_12_21/CLD_ten_cluster_doors/cld_floor.out)).
+Rule 5 as written gives clusters the same masses as ΛCDM within what the data can separate ([`CLD`](closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md)),
+so clusters count neither for form B nor against it. Taken after the results were known: a weaker claim, not a better fit. G13a stays NOT DECIDED
+and on its present reading cannot become a PASS; the card stays 10 / 4 / 3. The reachable maximum is **12/17** on the adopted rules (the ten passes,
+G15 and G16) and **11/17** with the present theory (the ten passes and G15). A measurement of the baryons between R500 and turnaround, without a
+total mass, would make the row two-sided again.
 
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
@@ -1488,6 +1500,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   is 13/17, not 14/17; G13a, G11a, G16, G10c, G15 and G8 readings); Revision 13 block, item 12. No gate word moves.
 - **2026-12-21, later:** G13a (outer cluster shear) reads NOT DECIDED instead of PASSES, FRAGILE, by Carl's decision; the card is
   10 PASS / 4 FAILS / 3 NOT DECIDED; Revision 13 block, item 13.
+- **2026-12-21, later still:** cluster predictions use rule 5 as written (baryons that fell in), by Carl's decision; "passes" on cluster samples
+  now mean "the floor holds"; the reachable maximum is 12/17 on the adopted rules, 11/17 with the present theory; Revision 13 block, item 14.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.

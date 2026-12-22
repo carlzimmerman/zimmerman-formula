@@ -21,7 +21,7 @@ sides; all are listed below with the numbers. The blocks further down are kept a
 | row | word | what it tests, and the deciding fact |
 |---|---|---|
 | G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 | PASS | Cassini; PPN; the speed of gravitational waves; lensing slip; the L* floor; no particle; health; preferred-frame parameters α₁ = α₂ = 0; the Gaia DR4 Milky Way rotation curve (level with the halo predicted in advance, χ² 7.72 / 7.01 against 7.24, on a self-built curve); the CMB likelihood |
-| G13a | NOT DECIDED | outer cluster shear on KiDS-Legacy (word changed 21 December 2026, below): its pass of 16 December needs a gas correction that reads 0.13 dex high on clusters with independent X-ray gas; with the survey's own calibration the row reads +1.89 / +2.03 against 2, and the miss with measured stars and gas (+2.41 / +2.42) is inside the errors once those of the inputs are counted; waits a cluster profile from a survey team |
+| G13a | NOT DECIDED | outer cluster shear on KiDS-Legacy (word changed 21 December 2026, below): its pass of 16 December needs a gas correction that reads 0.13 dex high on clusters with independent X-ray gas; with the survey's own calibration the row reads +1.89 / +2.03 against 2, and the miss with measured stars and gas (+2.41 / +2.42) is inside the errors once those of the inputs are counted; waits a cluster profile from a survey team; with rule 5 read as written (Carl's decision, 21 December 2026, below) the row can only fail from below, and cannot become a pass until the gas around clusters is measured |
 | G0b | FAILS, POSTULATED | the amount of cold dark energy a halo holds: the action's own flow does not deliver it and its symmetry fixes no amplitude |
 | G2 | FAILS, waits Gaia DR5 | wide binaries against the bare law's boost band (1.1614 to 1.1814 / 1.1917 to 1.2267): Gaia DR4 cannot separate the band from Newton at 3σ |
 | G10c | FAILS, NO-DATA | gas-rich ultra-diffuse galaxies: the row's datum is twelve resolved HI cubes (FRIDA II's eight graded objects may count toward the twelve, though they are not among the 105) and a measured distance for AGC 114905; ten strict (eleven permissive) exist, and the source programme's twelfth target has no recoverable image. That datum would only make the row readable, and on today's numbers it would read FAILS: the offset binds, not the count (corrected 21 December 2026, RHOC2, origin ca22c5adbe) |
@@ -45,7 +45,7 @@ that print the superseded readings (the final closure file, the PRX1 addenda, th
 3. On the adopted rules the reachable maximum is **13/17** (the eleven passes, G15 on a Newton-side Gaia DR5, and G16 with an
    equation of the record that fixes one round shape and a blind, independent sample), not the 14/17 printed in the final closure
    file (§50 to §52) and the flagship: that count includes G2, whose adopted table has no PASS outcome, as the same file's §10
-   says. With the present theory the maximum is 12/17.
+   says. With the present theory the maximum is 12/17. Since Carl's rule-5 decision of 21 December the two numbers are 12/17 and 11/17 (below).
 4. G16's pass route G16-P is adopted (Carl's decision 2026-12-09b), not open as PRX1 addendum A1, committed three minutes
    earlier, still says: a pass needs an equation of the record fixing one round shape, graded blind. No such equation exists.
 5. G10c's minimum count of twelve is settled by Carl's decision 2026-12-09b, not proposed; by the same decision the eight
@@ -69,7 +69,17 @@ any lensing, also put the survey clusters above the rule's mass, by 0.19 ± 0.08
 ([`CLD`](closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md)). Sample by sample, HSC's clusters and the light eFEDS groups
 still miss, and no rule that sets the cold share from the baryons a cluster holds passes every sample
 ([`CFF1`](closure_2026_12_21/CFF1_any_baryon_function/RESULT.md)). ΛCDM beside, from the same baryons with a fixed 10 % loss:
-p 0.09 / 0.14 (first printed as 0.04 / 0.07, which held an error), and 0.69 / 0.73 with the ten lanes. The reachable maximum on the adopted rules stays 13/17, now the ten passes, G13a, G15 and G16; with the present theory 12/17.
+p 0.09 / 0.14 (first printed as 0.04 / 0.07, which held an error), and 0.69 / 0.73 with the ten lanes. That decision left the reachable maximum at 13/17 on the adopted rules and 12/17 with the present theory; the next one lowers both.
+
+**Cluster predictions use rule 5 as it is written, from 21 December 2026** ([Carl's decision](closure_2026_12_21/CLD_ten_cluster_doors/CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md)).
+Rule 5 gives a cluster cold dark energy equal to 5.41 times the baryons that **fell in**. The record had put in the baryons a cluster
+**still holds**. That is now the floor, the least mass the rule allows: lensing above it agrees with the rule, lensing below it counts against
+it. A cluster row can therefore read FAILS or NOT FALSIFIED (ONE-SIDED), never PASS. All cluster samples together hold the floor, p 0.77 / 0.88,
+the lowest row (X-COP) at −1.1 / −0.9σ; the test would catch a share 25 % too high, not one 10 % too high ([`cld_floor.out`](closure_2026_12_21/CLD_ten_cluster_doors/cld_floor.out)).
+As written, the rule gives clusters the same masses as ΛCDM within what the data can separate. Clusters therefore count neither for form B nor
+against it, and earlier lines saying that form B "passes" a cluster sample mean only that the floor holds. The decision was taken after the
+results were known: it is a weaker claim, not a better fit. G13a stays NOT DECIDED. **The reachable maximum is 12/17 on the adopted rules**
+(the ten passes, G15 and G16) **and 11/17 with the present theory.**
 
 - **G0b, the amount is fitted.** A halo needs a set amount of cold dark energy. The action's own flow delivers a fraction 0.0095 to
   0.068 / 0.0086 to 0.062 of it (8 to 100 times short), and its shift symmetry selects no amplitude. By
