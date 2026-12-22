@@ -1,0 +1,64 @@
+== controls on the stress routine
+PASS free scalar: T^t_t = -X/2, T^r_r = +X/2
+PASS free scalar: divergence = (its equation) sigma'
+
+== step 1: is the cubic term forced by the scale symmetry
+PASS sqrt(g) phi^4 F(|D phi|/phi^2) is unchanged for EVERY function F
+so the cubic power is PUT IN. Free functions: F (kinetic), h (switch). Numbers: a1, alpha, beta, lambda, two edges of h, two edges of the outer cut-off;
+a given vector A with a discrete choice (index up, down, or varied). Of beta and a1 only beta/a1 counts. alpha = -4 is chosen to remove the ordinary term.
+
+== step 2a: who sources sigma
+PASS V1: sigma equation = d/dr[ e^(a-b) R^2 ((alpha+4) sigma' + (beta/a1) e^-b sigma'^2) ], matter absent
+PASS V2: sigma equation = d/dr[ e^(a-b) R^2 ((alpha+4) sigma' + (beta/a1) e^-b sigma'^2) ], matter absent
+PASS V3: sigma equation = d/dr[ e^(a-b) R^2 ((alpha+4) sigma' + (beta/a1) e^-b sigma'^2) ], matter absent
+matter[g] in Einstein gauge does not contain sigma: baryon charge 0. The flux is then one constant C at every radius; at the centre of a real body it is 0, so sigma' = 0.
+
+== step 2b: stress of the second-derivative term, and the Bianchi identity
+PASS V1 minus V3 is pressureless with energy density +2 (Box sigma + X)
+PASS V2 minus V3 is pressureless with energy density -2 (Box sigma + X)
+PASS V3: no second derivatives at all (order X only): no halo mass
+PASS V1: divergence of the whole scalar stress = (sigma equation) sigma' + 2 (Box sigma + X) a'
+PASS V2: the same with -2 (Box sigma + X) a'
+so on the scalar's equation the total is conserved only if (Box sigma + X) times the pull a' is zero: a static halo may not sit where there is gravity.
+paper's eq. 21a on sigma = c ln r, flat space: (T^t_t, T^r_r, T^th_th) = [-c/r**2, 3*c/r**2, -c/r**2]  divergence = 2*c/r**3  (first order in c, so not a small correction)
+PASS the paper's stress is not conserved at first order
+PASS general flat space: divergence_j of eq. 21a = -d_j(Laplacian sigma)
+
+== step 3: light
+PASS paper's eq. 67 solved in cartesian components: h_ij = -2 sigma delta_ij + 4 d_i d_j chi
+the second piece is d_i xi_j + d_j xi_i with xi = 2 grad chi: a change of coordinates. Light then sees Psi = Phi = sigma, ratio 1, NOT the factor 2 of the paper's eq. 70.
+  M_lens/M_dyn at g_N/a0 = 0.1, 0.03, 0.01  P, metric of eq. 67            1.000 1.000 1.000
+  M_lens/M_dyn at g_N/a0 = 0.1, 0.03, 0.01  P, as printed (eq. 70)         1.760 1.852 1.909
+  M_lens/M_dyn at g_N/a0 = 0.1, 0.03, 0.01  R, paper shape                 0.240 0.148 0.091
+  M_lens/M_dyn at g_N/a0 = 0.1, 0.03, 0.01  R, F chosen to give the law    0.270 0.159 0.095
+  R: the factor exp(2 q sigma) cancels from light; the scalar's own stress adds only about (v/c)^2 = 4.5e-07 of the missing part at 200 km/s
+
+== step 2c: shape (not graded)
+  no switch: largest gap 0.097 dex at g_N/a0 = 2.25
+  paper's switch 0.1 to 3: -0.113 dex at 2.50, 0.082 dex at 0.60
+
+== step 4: planets (information)
+  canonical: without a switch the extra pull is 4.89e-07 at Mars (3.5e+08 times the line), 7.77e-08 at Saturn (1.1e+07 times)
+  alt: without a switch the extra pull is 5.38e-07 at Mars (3.8e+08 times the line), 8.55e-08 at Saturn (1.2e+07 times)
+  switch 0.32 to 1.75 inside the action: the flux never exceeds 0.352 (at x = 0.69), so the sourced equation has no solution for g_N above 0.35 a0;
+  its smallest slope is -2.43 (negative: the static equation stops being elliptic). The switch must be laid on the solution by hand, as the paper says it does.
+PASS control: scalar kinetic -3 M^2 X left by the Weyl curvature, charge q: gamma = (1-q^2/3)/(1+q^2/3), Brans-Dicke w=0 at q=1
+  with h = 0 the term -3 M^2 X of the Weyl curvature stays: q = 1 gives gamma = 0.5; |gamma-1| <= 2.3e-5 needs q <= 5.9e-03
+
+== step 5: expansion (information)
+  paper: for a gradient in time eps = 0, all scalar terms are off except the constant lambda phi^4: energy constant, w = -1. No part falls as a^-3.
+  V1 with eps forced to 1, matter era a ~ t^(2/3): a^3 (Box sigma + X) = k*(-k - 1)
+  V1 with eps forced to 1, radiation era a ~ t^(1/2): a^3 (Box sigma + X) = -k**2 - 3*k/(4*t**(1/4))
+  the Bianchi identity wants that constant. It is constant in the matter era only, so in the radiation era sigma must stand still and its energy is zero.
+  left-over -3 M^2 X alone: energy falls as a^-6. No cold component in any version.
+
+== step 6: Coma (information; paper's masses, 1e13 Msun, r500 = 1.278 Mpc)
+PASS control: with one a0 the paper's case A (42.0) and case B (50.6) both come back within 3 per cent
+  that a0 is 1.55e-10 m/s^2; the paper quotes 1.8e-10 and also H0 c/6 = 1.13e-10
+  canonical: case A 42.4 (2.9 sigma short), case B 50.0 (2.0), form of the law 37.9 (3.5); measured 65.5 +- 7.9
+  alt: case A 45.6 (2.5 sigma short), case B 54.0 (1.5), form of the law 41.1 (3.1); measured 65.5 +- 7.9
+
+== words
+  canonical: action (V1, V2, V3) SURVIVES to step 4; rescue R FAILS AT light; the paper's recipe P SURVIVES to step 4
+  alt: action (V1, V2, V3) SURVIVES to step 4; rescue R FAILS AT light; the paper's recipe P SURVIVES to step 4
+WORD CHANGED
