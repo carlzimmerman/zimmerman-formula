@@ -9,3 +9,6 @@
 - **D3. The rival's own responses to gas and stars** are used (computed for HSC, KiDS and eFEDS; -1 / (1 + f*) for the mass rows) instead of form B's -1.15.
 - **D4. First pass stopped** at the cells where GLC3 has no stored row (see N3). The one finished cell read p 0.17, as now. No rule was changed after it.
 - **D5. Added after the fact, marked so in the output:** the pulls, the survey-against-pointed contrast, the table of what would decide, the logarithm check, the own-R500 variant of the rival, KA3.
+- **D6. The frozen gas scale was not the best one on record.** The criteria took GDC1's (-0.017 +- 0.032, 9 clusters); GS4 (`rebuild_2026_10_22/GS4_pointed_gas_offset`) had +0.005 +- 0.017 from 45. The graded word keeps the frozen value; GS4's is in
+  `jcf1_after.py`. It lowers p from 0.17 to 0.13 and changes no word.
+- **D7. Added after the fact:** DES against KiDS from arXiv 2402.08456, read after the graded number was known.

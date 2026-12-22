@@ -51,10 +51,15 @@ Halo mass = baryons inside R500 / (0.90 x 0.157), NFW, same errors plus 0.024 de
 - Counting the baryons inside the halo's own R500 (printed only) lowers it to p 0.018 to 0.031.
 - This is standard cosmology with a **fixed** 10 % baryon loss. The usual version lets light clusters lose much more, as form B's "fell in" reading does. So this is not evidence against standard cosmology, and it is not evidence that form B beats it.
 
-## What would decide it (after the fact)
+## After the fact: two better inputs, and what would decide it (`jcf1_after.out`)
 
-- **eRASS1's gas scale to 0.01 dex.** At the measured centre (-0.017) p falls to 0.017, TENSION; at +0.03 it is 0.24; at +0.057, 0.49. So gas alone cannot reach INCONSISTENT.
-- **Which of HSC and KiDS has the right shear scale.** Both together are needed.
+- **A tighter gas scale was already on record, and I missed it when freezing.** GS4 compared 45 clusters with pointed gas: +0.005 +- 0.017. The frozen value (GDC1) rests on 9. With GS4's, p is 0.13 / 0.19: **still CONSISTENT**. The strain on the
+  gas falls to 1.7 sigma and the strain on HSC's shear grows to 1.6. Standard cosmology: 0.049 / 0.083.
+- **A third survey.** On shared eRASS1 clusters DES reads 0.117 +- 0.066 below KiDS, and HSC 0.212 +- 0.082 above it (arXiv 2402.08456 v1, Sec. 4.1; 125 and 48 clusters). On direct shear KiDS sits in the middle and HSC is the outlier. With both differences
+  used as data p is 0.19 to 0.33 at the frozen size of scale error, and 0.10 to 0.35 for sizes from 0.03 to 0.12 dex. **This does not settle it:** the same paper's fitted mass scales pair the surveys the other way (DES and HSC 0.23 sigma apart,
+  KiDS and DES 2.7).
+- **What decides it is the shear scale, more than the gas.** With GS4's gas, p is 0.19 if KiDS's scale is right and 0.003 if HSC's is.
+- Gas alone, known to 0.01 dex: p 0.017 at -0.017, 0.056 at 0, 0.24 at +0.03, 0.49 at +0.057. It cannot reach INCONSISTENT by itself.
 
 ## Checks
 
