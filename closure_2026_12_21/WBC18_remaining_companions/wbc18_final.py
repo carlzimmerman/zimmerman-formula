@@ -23,6 +23,7 @@ def table(name):
 def main():
     V = {r["source_id"]: r for r in read_csv(HERE / "WBC18_gaia_dr4.csv")}
     PX, PL, WD, SI, SN, LI, DE, PS, RV, GR = (table(k) for k in ("parallax", "published_lists", "wds", "simbad", "simbad_by_name", "literature", "decoy", "ps1", "rv", "groups"))
+    YG = table("young_groups") if (HERE / "WBC18_young_groups.csv").exists() else {}  # addendum E, a warning only
     H, ADD, ADC = {}, {}, {}
     for f, d in (("WBC18_catalogue_hits.csv", H), ("WBC18_catalogue_hits_addendum_A.csv", ADD), ("WBC18_catalogue_hits_addendum_C.csv", ADC)):
         for r in read_csv(HERE / f):
@@ -76,6 +77,7 @@ def main():
             third_sid=s, verdict=verdict, group=g["group"], reasons=" | ".join(f"{k}: {why[k]}" for k in ORDER if k in why),
             flag="; ".join(filter(None, ["velocity disagrees with the host (NOT_BOUND_3D)" if RV[s]["rv_class"] == "NOT_BOUND_3D" else "",
                                          "not bound to the centre of mass of the host pair (S1)" if g["S1_group"] == "not_bound" else "",
+                                         f"may be another member of the same star group (addendum E, share at risk {YG[s]['share_at_risk']})" if "AT_RISK" in YG.get(s, {}).get("word", "") else "",
                                          "only listed as an unrelated neighbour in Kervella+2022" if weak and set(why) == {"CATALOGUED_EXTRA"} else ""])),
             sid_A=c["sid_A"], sid_B=c["sid_B"], lane=c["lane"], ra=v["ra"], dec=v["dec"], G=f"{num(v['phot_g_mean_mag']):.3f}", parallax=f"{num(v['parallax']):.4f}",
             parallax_error=f"{num(v['parallax_error']):.4f}", pmra=f"{num(v['pmra']):.4f}", pmdec=f"{num(v['pmdec']):.4f}", sep_AU=g["sep_AU"], sep_AB_AU=g["sep_AB_AU"],
