@@ -14,9 +14,9 @@ published, and the published records were not touched.
 | bound only under the framework's law, as the published method measures it | **8** |
 
 **One check is still open for all 79.** SIMBAD's position search failed on all three of its servers, so the verdict reads
-`PASS_SIMBAD_PENDING`, not `NEW`. Its name service answered for 13 of the 79 before it stalled too: 10 have no entry, 3 have one
-without a double-star name. A big change is unlikely: in the published run every double that SIMBAD knew was also in the Washington catalogue, which lists none of
-the 79.
+`PASS_SIMBAD_PENDING`, not `NEW`. I expect little change. The check looks for double-star names, and SIMBAD takes those from two
+catalogues, the Washington one and CCDM; none of the 79 is in either (`WBC18_wds.csv`, `WBC18_ccdm.csv`). SIMBAD's name service
+answered for 13 of the 79 before it stalled too: 10 have no entry, 3 have one without a double-star name.
 
 | outcome of the 185 | stars |
 |---|---|
@@ -37,8 +37,8 @@ announced in the criteria; it moves no star between the groups above.
 
 **The published lists used a narrower search.** With the same five catalogues but without SUPERWIDE 7 and 8 and without the extra ones,
 170 stars would pass here; with SUPERWIDE 7 and 8, 147; with everything, 79. The same wider search finds 129 of the published 262 and
-50 of the published 98 in older lists. That is written up for the session that prepares the corrected records
-(`WBC18_published_side_check*.csv`).
+52 of the published 98 in older lists (stars that Kervella+2022 only names as unrelated neighbours are not counted there). That is
+written up for the session that prepares the corrected records (`WBC18_published_side_check*.csv`).
 
 ## The 6 parallax failures (not part of the 179)
 
@@ -62,7 +62,7 @@ Milliarcseconds; the sigma includes the rule's 0.05 mas floor.
 | same, chain cut after the DR4 id (the old error) | must miss them | 0 of 14 found |
 | same, positions shifted by 60" | must find nothing | 0 matches |
 | parallax rule | the 304 stars of version 1.0 | 304 of 304 verdicts agree |
-| Washington Double Star catalogue | 18 and 7 stars rejected by WBC14 and WBC16 | all 25 flagged, 0 of 430 others |
+| Washington Double Star catalogue | 18 and 7 stars rejected by WBC14 and WBC16 | all 25 flagged, 0 of 430 others (published rule) |
 | decoys in the star's own field | 8 shifted motions, 184 fields | 0 chance companions; all 185 real ones recovered |
 | ESA and GAVO copies of DR4 | same result needed in 10 fields | same in 38 of 38 |
 | Pan-STARRS | 12 passed and 19 rejected stars of WBC14 | 31 of 31 agree |
@@ -71,8 +71,9 @@ Milliarcseconds; the sigma includes the rule's 0.05 mas floor.
 | SIMBAD by name | known doubles of WBC14 | 4 answered, all 4 come back as doubles; 6 without an answer, so the required 5 are not reached |
 
 Second look with separately written code: astropy positions against the big catalogues (0 of the 79 found, known repeats found
-again), 10 random stars of the clean list and 4 known repeats asked directly at the catalogue server (as expected), the DR2 ids of all
-185 confirmed by position (within 0.004"), groups recomputed in SI units (184 of 185 agree; 569339597744890624 sits on the line).
+again; only 3 of the 79 have a Washington system nearby, each time the host pair itself), 10 random stars of the clean list and 4 known
+repeats asked directly at the catalogue server (as expected), the DR2 ids of all 185 confirmed by position (within 0.004"), groups
+recomputed in SI units (184 of 185 agree; 569339597744890624 sits on the line), and the count of 79 redone from the evidence tables.
 
 ## Things to know
 
@@ -118,5 +119,5 @@ All 185 stars: columns `S1_group` to `S3_group` of `WBC18_verdicts.csv`. Speeds 
 Evidence per step: `WBC18_*.csv`. Scripts, in order: `wbc18_get_gaia.py`, `wbc18_get_catalogues.py`, `wbc18_extract_er21.py`,
 `wbc18_kervella3.py` (downloads); `wbc18_groups.py` (steps 0 and 9, groups), `wbc18_published.py` (1), `wbc18_catalogues.py` (2, 4),
 `wbc18_wds.py` (3), `wbc18_simbad.py` (5), `wbc18_literature.py` (6), `wbc18_fields.py` (7), `wbc18_ps1.py` (8), `wbc18_more.py`
-(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_final.py` (verdicts, no network). Each script states its usage at the top.
+(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_ccdm.py` (information only), `wbc18_final.py` (verdicts, no network). Each script states its usage at the top.
 Raw downloads are not in the repository. Gaia ids are text in every file.
