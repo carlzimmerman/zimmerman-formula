@@ -9,3 +9,7 @@ All five were made while running the checks on my own disc and on the settled mo
   For the young stars the known answer is a cold disc of my own (KA1b): twelve windows with as many stars as h277 has, V within 2 km/s, step rms at most 2 km/s after noise.
 - **D4 (more stars).** Two thousand stars per place left 13 per cent of noise in the pull. Now 10 chunks per galaxy instead of 3 or 4, and for test 2 all settled stars (logTe < 3.88, M_G < 4.5, complete at that ring) instead of red ones only.
 - **D5 (bias of the fits).** Fitting the logarithm of binned counts reads the pull 18 per cent low when bins hold few stars (40 random subsets of agama's ring against the whole ring). Densities are now fitted by maximum likelihood without bins, same shapes and ranges as frozen; the spread sigma_z^2 by a straight line through the single stars; the radial spread by its own likelihood.
+
+Later:
+- **D6 (running).** The first main run was cut off by a two-minute limit inside test 2, after test 1's words were on the screen. `ktg1.py` was then split so the two tests run apart; nothing else changed, and test 1 came back the same. `ktg1_after.py` and `ktg1_redteam.py` were written after test 1's words were read and carry no frozen word.
+- **D7 (red team).** The first patterns chosen to test the streaming terms were useless (two gave no step to correct, one sat on a resonance). They were replaced by three away from resonances; both choices are named in the file.
