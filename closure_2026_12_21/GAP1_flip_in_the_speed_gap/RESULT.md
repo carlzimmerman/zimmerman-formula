@@ -59,6 +59,9 @@ DESI finds brighter carry 2.2 times the signal of the rest, so star mass from on
 - MASS_MED is blank for 27 % of the r < 20 galaxies used here: 24 % at log 10 to 10.5, 44 % at 11 to 11.5, 79 % above. MASS_BEST exists for them and agrees to 0.01 dex where both exist.
 - **It reaches the record.** `lr_lenses.npz`, the 181,477 "isolated" lenses, was isolated against a neighbour pool that drops these galaxies. With them back, **42,859 lenses (24 %) have a neighbour that breaks the record's own isolation rule**
   (`gap1_blank_masses.py`, counts only). At least 20 lanes read that file or sums made from it, among them the 0.5 to 1.1 Mpc row G11a, where KSY1 already suspected isolation leakage. **No word is changed here**; whether any changes needs its own lane.
+- **Correction, same evening (`gap1_blank_control.py`, prompted by lane SYN13's session): the 24 % is a count, not a share of falsely isolated lenses.** Windows of the same depth 100 to 110 and 150 to 160 Mpc in front of or behind the
+  lens, where no real neighbour can sit, give 23.7 and 24.1 %, against 23.9 +- 0.4 % in the rule's own window. Most of it is chance alignment: a 10 Mpc window in photometric redshift hardly selects real neighbours at all. The graded row G11a
+  uses Brouwer et al.'s published stack and is reached by this only through its model's neighbour term. Lane SYN13 has the re-grade.
 
 ## What it means for the switches on file
 - None is excluded. 668.5 / 807.9 (rule 6) and 792 / 957 km/s (capacity limit) put every galaxy here on the law's side, and need the red ones to hold group-like gas while blue ones of the same mass hold none.
