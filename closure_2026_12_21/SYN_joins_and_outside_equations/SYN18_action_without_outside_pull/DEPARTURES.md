@@ -26,3 +26,7 @@ counted whole instead of half (control 1.1 per cent high): repaired, every row r
 Sun would have to be), the sibling law's sheet value, and the blind repeat of R5's number on a plain disc, asked for once R5 had decided the word.
 
 **D6.** R6 and R7 were not run with the second filter (the round solver has the first only). The Galaxy's share in R8 is an upper bound, not a solution.
+
+**D7 (2026-12-22, later the same day).** Lane PKW found that QX8's gas ring fit for UGC02953 runs away (about 5e7 times too much gas). In R4 that switched this law off in that galaxy. With its gas repaired the grades read
+0.0610 / 0.0618 (printed: 0.0615 / 0.0621), second filter 0.0622 / 0.0637 (0.0626 / 0.0638): still PASS, still FRAGILE, no word moves. Without that galaxy they are 0.0658 / 0.0673, second filter 0.0670 / 0.0692: on alt, and on both
+footings with the second filter, that is over the line. So the pass leans on one galaxy. (`../SYN20_peaks/syn20_gate.out`.)

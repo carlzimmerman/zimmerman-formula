@@ -19,8 +19,9 @@ def disc(Sig,brk,smax,kind,h,s,n=3000):
 def ball(rr,rho,s):
     e=np.concatenate([[0.],rr])[:,None]; x=e**2/2/s; m=np.diff(gammainc(1.5,x),axis=0); k=np.diff(4*np.pi/3*e**3*np.exp(-x),axis=0)*(2*np.pi*s)**-1.5; v=np.asarray(rho)[:,None]; a,b=(v*m).sum(0),(v*k).sum(0); return np.array([a,b,b])
 def sgrid(R,d=.06): return np.exp(np.arange(np.log(R.min()**2/150),np.log(3e6*R.max()**2),d))
+LCUT={}
 def pull(T,w,R,s,G,a0,p):
-    c=np.tensordot(np.asarray(w,float),T,axes=1); r=np.maximum(c[0],1e-300); return one_peak(R,0.,s,r,c[1]/r,c[2]/r,G,a0,p)[0]
+    c=np.tensordot(np.asarray(w,float),T,axes=1); r=np.maximum(c[0],1e-300); return one_peak(R,0.,s,r,c[1]/r,c[2]/r,G,a0,p,LCUT.get("L",0.))[0]
 ratio=lambda gN,x,a0:(lambda ok:(np.where(ok,np.log10(np.where(ok,gN+x,1)/np.where(ok,a0*law(np.maximum(gN,1e-12)/a0),1)),0.),ok))((gN>0)&(gN+x>0))
 if __name__=="__main__" and arg[0]=="test":
     O=open(HERE+"/syn20_disc_test.out","w"); BAD=0
@@ -60,11 +61,11 @@ if __name__=="__main__" and arg[0]=="build":
         s,T=tables(R,ed,sg,None,Q.ZG,M.star(R,np.asarray(q["SBd"],float)*1e6,Rd,6),c["zd"],np.asarray(q["Vbul"],float)**2)
         for p in (1,0):
             for ft,av in Q.FOOT.items():
-                a0=Q.A.a0_kpc(av); E=[]
+                a0=Q.A.a0_kpc(av); E=[]; LCUT["L"]=float(os.environ.get("CUT_"+ft,"0"))/1e3
                 for U in Q.NODES: gN=(vg+U*c["v2"]["disk"]+1.4*U*c["v2"]["bul"])/R; e,ok=ratio(gN,pull(T,[1,U,1.4*U],R,s,G,a0,p),a0); E.append(e); share.append((~ok).sum())
                 out[f"{i:03d}|{p}|{ft}"]=np.array(E)
         out[f"{i:03d}|name"]=q["name"]
-    np.savez(SC+"/gate.npz",**out); print("gate",len(gal),"galaxies; points without a value",int(np.sum(share)),f"{time.time()-t0:.0f} s",flush=True)
+    np.savez(SC+"/gate.npz",**out); LCUT["L"]=0.; print("gate",len(gal),"galaxies; points without a value",int(np.sum(share)),f"{time.time()-t0:.0f} s",flush=True)
     sys.path.insert(0,SHO+"/SHO23_disc_field_kappa"); import sho23_field as F; G=F.S.G; u=F.used(F.rows()); out={}
     for x in u:
         R=x["R"]; z=np.load(F.TD+"/"+x["name"]+".npz"); ed=np.concatenate([[0],np.sqrt(R[1:]*R[:-1]),[R[-1]]]); h=.5*x["h"]; s,T=tables(R,ed,np.asarray(z["sig"])*1e6,h,.3,M.star(R,np.asarray(x["sb"],float)*1e6,x["Rd"],8),.196*x["Rd"]**.633,np.asarray(x["b"],float))
@@ -76,7 +77,7 @@ if __name__=="__main__" and arg[0]=="build":
             out[f"{x['name']}|{p}"]=E
     np.savez(SC+"/like.npz",**out); print("like",len(u),"galaxies",f"{time.time()-t0:.0f} s",flush=True)
 if __name__=="__main__" and arg[0]=="gate":
-    sys.path.insert(0,REPO+"/closure_2026_12_05/FCG1_frame_convention_sparc_group_members"); import pd1_lib as L; Q=L.Q8; O=open(HERE+"/syn20_gate.out","w"); bad=0
+    sys.path.insert(0,REPO+"/closure_2026_12_05/FCG1_frame_convention_sparc_group_members"); import pd1_lib as L; Q=L.Q8; O=open(HERE+"/syn20_gate"+os.environ.get("SYN20_TAG","")+".out","w"); bad=0
     def P(*x): print(*x,flush=True); print(*x,file=O,flush=True)
     LINE=dict(canonical=(.06605,.04751),alt=(.06583,.04260)); lU,lN=np.log(Q.UPS),np.log(Q.NODES); keep,ALL=L.PRE,L.GALS; n=len(ALL); bi=[i for i,q in enumerate(ALL) if q["name"]=="UGC02953"][0]; Z=np.load(SC+"/gate.npz"); assert all(str(Z[f"{i:03d}|name"])==ALL[i]["name"] for i in range(n))
     up=lambda get:{ft:[np.array([np.interp(lU,lN,get(i,ft)[:,j]) for j in range(get(i,ft).shape[1])]) for i in range(n)] for ft in L.FOOTS}; sets={"power 1, THIS LAW":up(lambda i,ft:Z[f"{i:03d}|1|{ft}"]),"power 0, every peak counts fully":up(lambda i,ft:Z[f"{i:03d}|0|{ft}"])}; zero={ft:[0*t for t in sets["power 1, THIS LAW"][ft]] for ft in L.FOOTS}
