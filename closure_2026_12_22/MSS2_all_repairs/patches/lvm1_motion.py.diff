@@ -1,0 +1,12 @@
+--- LVM1_light_and_motion/lvm1_motion.py
++++ MSS2/lvm1_motion.py
+@@ -19 +19 @@
+-    for smp, a in (("lone", {}), ("brightest", dict(lone=False))):
++    for smp, a in (("lone", {}), ("brightest", dict(lone=False)), ("oldrule", dict(by="mag")), ("index", dict(col="qi")), ("flag0", dict(f0=True)), ("catlabel", dict(col="qc")), ("dex1", dict(dex=1.))):
+@@ -25,3 +25,3 @@
+-                w = CW[:, i] / (1 if pw else nh[i]); w = w * (len(i) / w.sum(1, keepdims=True)); s, _ = fit(dv[k] / V[k], V[k], 2000., w[:, k], np.clip(np.searchsorted(RG, R[k], side="right") - 1, 0, 3), 4); n = np.zeros((nb + 1, 10))
+-                for t in range(10): u = r == t; _, f = fit(dv[u] / V[u], V[u], 2000., w[:, u], np.zeros(u.sum(), int), 1); n[:, t] = w[:, u].sum(1) * (1 - f[:, 0])
+-                s = s / np.sqrt(twobody(qm)) if tb else s; N = np.array(pool.map(one, [(s[b], n[b], R[k], lm[k], w[0, k], single, beta) for b in range(nb + 1)], chunksize=5)); out[f"{smp}|{var}|{q}"] = N; g = lambda v: f"{v[0]:.2f} [{np.percentile(v[1:], 2.5):.2f}, {np.percentile(v[1:], 97.5):.2f}]"; Q(f"{smp}, {q}, {var}: N {g(N[:, 0])} / {g(N[:, 1])}")
++                w = CW[:, i] / (1 if pw else nh[i]); w = w * (len(i) / w.sum(1, keepdims=True)); s, _ = fit(dv[k] / V[k], V[k], 2000., w[:, k], np.clip(np.searchsorted(RG, R[k], side="right") - 1, 0, 3), 4); n = np.zeros((nb + 1, 10)); F = np.zeros((nb + 1, 10))
++                for t in range(10): u = r == t; _, f = fit(dv[u] / V[u], V[u], 2000., w[:, u], np.zeros(u.sum(), int), 1); n[:, t] = w[:, u].sum(1) * (1 - f[:, 0]); F[:, t] = f[:, 0]
++                s = s / np.sqrt(twobody(qm)) if tb else s; N = np.array(pool.map(one, [(s[b], n[b], R[k], lm[k], w[0, k] * np.maximum(1 - F[b, r[k]], .02), single, beta) for b in range(nb + 1)], chunksize=5)); out[f"{smp}|{var}|{q}"] = N; g = lambda v: f"{v[0]:.2f} [{np.percentile(v[1:], 2.5):.2f}, {np.percentile(v[1:], 97.5):.2f}]"; Q(f"{smp}, {q}, {var}: N {g(N[:, 0])} / {g(N[:, 1])}")

@@ -1,0 +1,14 @@
+--- KND1_what_kind/knd1_core.py
++++ MSS2/knd1_core.py
+@@ -9 +9 @@
+-def take(c, p, S_, keep=None, lmw=False, col="q", lone=True, R=(30., 450.), zr=(.02, .16)):
++def take(c, p, S_, keep=None, lmw=False, col="q", lone=True, R=(30., 450.), zr=(.02, .16), **kw):
+@@ -13 +13 @@
+-    s = sample(c, p, R=R, lone=lone, keep=k, col=col, zr=zr); s["rg"] = ED; s["S"] = S_; return s
++    s = sample(c, p, R=R, lone=lone, keep=k, col=col, zr=zr, **kw); s["rg"] = ED; s["S"] = S_; return s
+@@ -32 +32 @@
+-        k = (S["red"][S["i"]] == c) & (w[S["i"]] > 0); i = S["i"][k]; ww = w[i] / nh[i]; ww = (ww * len(i) / ww.sum())[None]; V = Vh(S["lm"][i], "canonical"); r = np.clip(np.searchsorted(ED, S["R"][k], side="right") - 1, 0, 9); dv = S["dv"][k]; o[q] = np.array([ww[0, r == t].sum() * (1 - fit(dv[r == t] / V[r == t], V[r == t], 2000., ww[:, r == t], np.zeros((r == t).sum(), int), 1)[1][0, 0]) for t in range(10)])
++        k = (S["red"][S["i"]] == c) & (w[S["i"]] > 0); i = S["i"][k]; ww = w[i] / nh[i]; ww = (ww * len(i) / ww.sum())[None]; V = Vh(S["lm"][i], "canonical"); r = np.clip(np.searchsorted(ED, S["R"][k], side="right") - 1, 0, 9); dv = S["dv"][k]; F = np.array([fit(dv[r == t] / V[r == t], V[r == t], 2000., ww[:, r == t], np.zeros((r == t).sum(), int), 1)[1][0, 0] for t in range(10)]); o[q] = np.array([ww[0, r == t].sum() for t in range(10)]) * (1 - F); o["F" + q] = F
+@@ -47 +47 @@
+-    for q, c, b in (("red", True, beta[0]), ("blue", False, beta[1])): k = (S["red"][S["i"]] == c) & (S["R"] < rmax) & (S["R"] >= rmin) & (w[S["i"]] > 0); i = S["i"][k]; o[q] = lawtab((n[q], S["R"][k], S["lm"][i], w[i] / nh[i], b))
++    for q, c, b in (("red", True, beta[0]), ("blue", False, beta[1])): k = (S["red"][S["i"]] == c) & (S["R"] < rmax) & (S["R"] >= rmin) & (w[S["i"]] > 0); i = S["i"][k]; o[q] = lawtab((n[q], S["R"][k], S["lm"][i], w[i] / nh[i] * np.maximum(1 - n["F" + q][np.clip(np.searchsorted(ED, S["R"][k], side="right") - 1, 0, 9)], .02), b))

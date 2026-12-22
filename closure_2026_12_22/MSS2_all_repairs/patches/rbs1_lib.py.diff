@@ -1,0 +1,17 @@
+--- RBS1_red_blue_satellite_speeds/rbs1_lib.py
++++ MSS2/rbs1_lib.py
+@@ -12 +12 @@
+-    return dict(z=z, lm=lm, q=q, meas=(fl == 0) | (fl == -1), M=M, ap=ap, gr=gr, DA=DA, u=u)
++    return dict(z=z, lm=lm, q=q, meas=(fl == 0) | (fl == -1), M=M, ap=ap, gr=gr, DA=DA, u=u, **{k: v.astype(float) for k, v in np.load(os.path.join(W_, "extra.npz")).items()})
+@@ -21 +21 @@
+-def sample(c, p, iso=1., by="mag", lone=True, R=(30., 300.), mass=(10.9, 11.3), zr=(.02, .16), W=2000., col="q", keep=None, pb=None):
++def sample(c, p, iso=1., by="mass", lone=True, R=(30., 300.), mass=(10.9, 11.3), zr=(.02, .16), W=2000., col="q", keep=None, pb=None, dex=.5, f0=False):
+@@ -23,4 +23,4 @@
+-    b = p if pb is None else pb; d, lim = (b["dm"], iso) if by == "mag" else (-b["dl"], .5); h = p["h"]; near = np.zeros(len(h), bool); near[b["i"][(np.abs(b["dv"]) < 1500) & (d < (lim if lone else 0.))]] = True
+-    ok = ~near & (p["miss"] > (iso if lone else 0.)) & (c["lm"][h] >= mass[0]) & (c["lm"][h] < mass[1]) & (c["z"][h] > zr[0]) & (c["z"][h] < zr[1]); ok = ok if keep is None else ok & keep
+-    dd = p["dm"] if by == "mag" else -p["dl"]; k = np.flatnonzero(ok[p["i"]] & (dd >= lim) & (np.abs(p["dv"]) < W) & (p["R"] < R[1])); o = k[np.argsort(p["R"][k], kind="stable")]; _, f = np.unique(p["j"][o], return_index=True); k = o[np.sort(f)]; k = k[p["R"][k] >= R[0]]
+-    red = (c["q"][h] == 1) if col == "q" else (c["gr"][h] > .85)
++    b = p if pb is None else pb; d, lim = (b["dm"], iso) if by == "mag" else (-b["dl"], dex); h = p["h"]; near = np.zeros(len(h), bool); near[b["i"][(np.abs(b["dv"]) < 1500) & (d < (lim if lone else 0.))]] = True
++    ok = ~near & (p["miss"] > (iso if lone else 0.)) & (c["lm"][h] >= mass[0]) & (c["lm"][h] < mass[1]) & (c["z"][h] > zr[0]) & (c["z"][h] < zr[1]); ok = ok if keep is None else ok & keep; ok = ok & (c["f0"][h] == 1) if f0 else ok; ok = ok & np.isfinite(c["qi"][h]) if col == "qi" else ok
++    dd = p["dm"] if by == "mag" else -p["dl"]; k = np.flatnonzero(ok[p["i"]] & (dd >= (iso if by == "mag" else .5)) & (np.abs(p["dv"]) < W) & (p["R"] < R[1])); o = k[np.argsort(p["R"][k], kind="stable")]; _, f = np.unique(p["j"][o], return_index=True); k = o[np.sort(f)]; k = k[p["R"][k] >= R[0]]
++    red = (c["gr"][h] > .85) if col == "gr" else (c[col][h] == 1)

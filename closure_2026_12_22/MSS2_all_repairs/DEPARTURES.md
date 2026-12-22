@@ -1,0 +1,3 @@
+# MSS2 departures (criteria 5ed266638f)
+Written before any speed or shear of the repaired sample was read.
+- **D1. R3 gets a constant.** With the two straight lines as frozen, MB3 failed in one cell of twelve: brightness of blue galaxies of 10.9 to 11.1, flag -1 less flag 0 +0.022 magnitudes where 0.02 was allowed; the other cells lay +0.010 to +0.019 on the same side. The lines are clipped means, the check reads medians, and the two kinds have differently skewed tails. So after the lines the median of what is left, flag -1 less flag 0, is taken off, one number per colour and quantity. R3 only enters side rows.

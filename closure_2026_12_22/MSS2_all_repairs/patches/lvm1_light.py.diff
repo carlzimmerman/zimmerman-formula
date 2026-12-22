@@ -1,0 +1,15 @@
+--- LVM1_light_and_motion/lvm1_light.py
++++ MSS2/lvm1_light.py
+@@ -10 +10 @@
+-h = np.flatnonzero(on & ms & (z > .05) & (z < .25) & (lm >= 10.9) & (lm < 11.3) & (ap < 18.5)); sp = np.flatnonzero(ms & (z > .03) & (z < .27) & (np.abs(de) < 9)); un = np.flatnonzero(~ms & (np.abs(de) < 9)); T, TU = cKDTree(u[sp]), cKDTree(u[un]); lone, cen = np.ones(len(h), bool), np.ones(len(h), bool)
++h = np.flatnonzero(on & ms & (z > .05) & (z < .25) & (lm >= 10.9) & (lm < 11.3) & (ap < 18.5)); sp = np.flatnonzero(ms & (z > .03) & (z < .27) & (np.abs(de) < 9)); un = np.flatnonzero(~ms & (np.abs(de) < 9)); T, TU = cKDTree(u[sp]), cKDTree(u[un]); lone, cen, lonem, lone1 = (np.ones(len(h), bool) for _ in range(4))
+@@ -12 +12 @@
+-    n = sp[np.array(v, int)]; n = n[(n != k) & (np.abs(299792.458 * (z[n] - z[k]) / (1 + z[k])) < 1500)]; d = M[n] - M[k]; b = ap[un[np.array(y, int)]] - ap[k] if len(y) else np.array([99.]); lone[t] = not np.any(d < 1) and b.min() > 1; cen[t] = not np.any(d < 0) and b.min() > 0
++    n = sp[np.array(v, int)]; n = n[(n != k) & (np.abs(299792.458 * (z[n] - z[k]) / (1 + z[k])) < 1500)]; d = M[n] - M[k]; dl = lm[n] - lm[k]; b = ap[un[np.array(y, int)]] - ap[k] if len(y) else np.array([99.]); lone[t] = not np.any(dl > -.5) and b.min() > 1; cen[t] = not np.any(dl > 0) and b.min() > 0; lonem[t] = not np.any(d < 1) and b.min() > 1; lone1[t] = not np.any(dl > -1.) and b.min() > 1
+@@ -14,3 +14,3 @@
+-k = cen; h, lone, comp = h[k], lone[k], comp[k]; Q(f"hosts on KiDS-Legacy north, z 0.05 to 0.25, r < 18.5: lone red {(lone & red[h]).sum():,}, blue {(lone & ~red[h]).sum():,}; brightest within 1 Mpc red {red[h].sum():,}, blue {(~red[h]).sum():,}; lone with a companion (z below 0.16) red {(comp & lone & red[h]).sum():,}, blue {(comp & lone & ~red[h]).sum():,}; median z {np.median(z[h][lone]):.3f}")
+-G_ = legacy(); out = dict(h=h, lone=lone, comp=comp, red=red[h], z=z[h], lm=lm[h], fresh=fr[h], NR=5)
+-for tag, L in (("", lib(.2)), ("3", lib(.3))): O, Or, patch = stage(L, G_, ra[h], de[h], z[h], H, S, NR=5, seed=2); out.update({"O" + tag: O, "Or" + tag: Or, "patch": patch})
++k = cen | lonem; h, lone, comp, cen, lonem, lone1 = (x[k] for x in (h, lone, comp, cen, lonem, lone1)); Q(f"hosts on KiDS-Legacy north, z 0.05 to 0.25, r < 18.5: lone red {(lone & red[h]).sum():,}, blue {(lone & ~red[h]).sum():,}; heaviest within 1 Mpc red {(cen & red[h]).sum():,}, blue {(cen & ~red[h]).sum():,}; old rule {lonem.sum():,}, none within 1.0 dex {lone1.sum():,}; lone with a companion (z below 0.16) red {(comp & lone & red[h]).sum():,}, blue {(comp & lone & ~red[h]).sum():,}; median z {np.median(z[h][lone]):.3f}")
++G_ = legacy(); out = dict(h=h, lone=lone, comp=comp, red=red[h], z=z[h], lm=lm[h], fresh=fr[h], NR=60, cen=cen, lonem=lonem, lone1=lone1, qi=c["qi"][h], qc=c["qc"][h], f0=c["f0"][h] == 1)
++for tag, L in (("", lib(.2)), ("3", lib(.3))): O, Or, patch = stage(L, G_, ra[h], de[h], z[h], H, S, NR=60, seed=2); out.update({"O" + tag: O, "Or" + tag: Or, "patch": patch})
