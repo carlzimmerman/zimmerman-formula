@@ -20,3 +20,10 @@
   The harder version solves the bend in OVL1's own field: rings of the median disc free to move, stiffness from the second derivative of the field energy at the solution with the outside pull on, halo rigid or live (its density follows its own potential, as in SYN14), inner slope 0.5 or 1; the ring basis and the image filter are SYN14's.
   Control: the same finite elements with SYN14's own theory must return SYN14's bend for that disc within 20 per cent. Each disc's forecast is SYN14's table times (bend here / bend in SYN14's model, both for the median disc, at the disc's own c / p). **Words as in D3 of this list. The harder word is the one reported; the
   first one stays on record beside it.**
+- **D6, the harder disc test (D5 above), changes made before any of its words was computed.** The first run of `ovl1_bend.py` used SYN14's halo table, which packs 15 per cent more cold mass into the disc than the counted halo; it was run again with the counted
+  halo's own shape. The control with SYN14's theory first used a flux form of its law (102 per cent off); with the exact form (the curl-free part) it returns SYN14's bends within 7 per cent. The line for the common fall is 2 per cent with a rigid halo and 10 per cent
+  with a live one (found: 0.2 and 8.6).
+- **D7, MUTATE of `ovl1_discs.py`.** The first one set the push to zero, which can only pass. It now takes the shield away; both words must then read RULED OUT (they do, by 16 errors or more).
+- **D8, shell test (attack D4).** Two integrator faults showed up in the Newton twin before any number of the theory was graded: the mass inside a shell was held fixed during a step (-60 per cent inside 5 kpc), then the table of pulls was renewed only every tenth
+  step (+50 per cent). Now a leapfrog in each shell's plane with the table renewed at every step; the twin is steady within 3.2 per cent.
+- **D9, two star clusters added (`ovl1_clusters.py`), information only, no word.** The review of NWT31 asked what a field equation says about Pal 4 and Pal 3, because the bare rule does not say whether a small system compares its own pulls or the total. The equation reads the total fluxes.

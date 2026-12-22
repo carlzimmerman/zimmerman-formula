@@ -1,0 +1,34 @@
+OVL1 part B, round systems. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED
+
+== 1. Control: with SYN11A's own law and no cold matter this code returns SYN11A's numbers (canonical, n 8: T5 1.000 / 0.995 / 0.980 at z 0.2; T8 0.990; its cluster 1e14, z 2.5: 0.0687)
+PASS SYN11A_returned: 1.000 / 0.995 / 0.980; 0.990; 0.0687
+
+[canonical] n = 8
+   T5, z 0.2: 1e11 Msun in 3.9e+12 (cut at 0.312 Mpc; locked 15 to 405 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.990
+   T5, z 0.0: 1e11 Msun in 3.9e+12 (cut at 0.334 Mpc; locked 17 to 405 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.995
+   T8: 1e10 Msun, z 2.5, 10 kpc: extra pull of the law alone 0.978 of full; total pull with the counted halo 1.000
+   T9: n(n+1)/2 e eta^2 (limit 0.667), no cold / with cold: galaxy 1e11, z 0: 0.0000 / 0.0000; galaxy 1e11, z 2.5: 0.0101 / 0.0000; cluster 1e14, z 1: 0.0591 / 0.0000; cluster 1e14, z 2.5: 0.4989 / 0.0000
+PASS T5_T8_T9 canonical n 8: met
+
+[canonical] n = 10
+   T5, z 0.2: 1e11 Msun in 3.9e+12 (cut at 0.312 Mpc; locked 15 to 405 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.990
+   T5, z 0.0: 1e11 Msun in 3.9e+12 (cut at 0.334 Mpc; locked 17 to 405 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.995
+   T8: 1e10 Msun, z 2.5, 10 kpc: extra pull of the law alone 0.855 of full; total pull with the counted halo 1.000
+   T9: n(n+1)/2 e eta^2 (limit 0.667), no cold / with cold: galaxy 1e11, z 0: 0.0000 / 0.0000; galaxy 1e11, z 2.5: 0.1140 / 0.0000; cluster 1e14, z 1: 0.1763 / 0.0000; cluster 1e14, z 2.5: 0.9397 / 0.0000
+FAIL T5_T8_T9 canonical n 10: missed: T8, T9
+
+[alt] n = 8
+   T5, z 0.2: 1e11 Msun in 3.9e+12 (cut at 0.312 Mpc; locked 22 to 371 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.989
+   T5, z 0.0: 1e11 Msun in 3.9e+12 (cut at 0.334 Mpc; locked 24 to 371 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.994
+   T8: 1e10 Msun, z 2.5, 10 kpc: extra pull of the law alone 0.979 of full; total pull with the counted halo 1.000
+   T9: n(n+1)/2 e eta^2 (limit 0.667), no cold / with cold: galaxy 1e11, z 0: 0.0000 / 0.0000; galaxy 1e11, z 2.5: 0.0100 / 0.0000; cluster 1e14, z 1: 0.0588 / 0.0000; cluster 1e14, z 2.5: 0.5194 / 0.0000
+PASS T5_T8_T9 alt n 8: met
+
+[alt] n = 10
+   T5, z 0.2: 1e11 Msun in 3.9e+12 (cut at 0.312 Mpc; locked 22 to 371 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.989
+   T5, z 0.0: 1e11 Msun in 3.9e+12 (cut at 0.334 Mpc; locked 24 to 371 kpc): total pull over the same without range term at 0.03 / 0.1 / 0.2 / 0.3 / 0.5 Mpc: 1.000 / 1.000 / 1.000 / 1.000 / 0.995
+   T8: 1e10 Msun, z 2.5, 10 kpc: extra pull of the law alone 0.862 of full; total pull with the counted halo 1.000
+   T9: n(n+1)/2 e eta^2 (limit 0.667), no cold / with cold: galaxy 1e11, z 0: 0.0000 / 0.0000; galaxy 1e11, z 2.5: 0.1113 / 0.0000; cluster 1e14, z 1: 0.1750 / 0.0000; cluster 1e14, z 2.5: 1.0243 / 0.0000
+FAIL T5_T8_T9 alt n 10: missed: T8, T9
+
+checks failed: ['T5_T8_T9 canonical n 10', 'T5_T8_T9 alt n 10']

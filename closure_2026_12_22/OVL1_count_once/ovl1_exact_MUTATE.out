@@ -1,0 +1,34 @@
+OVL1 exact statements MUTATE (lock removed). Units a0 = 1. Information only; kappa = 1/2 FITTED
+
+== 1. The two energies
+   F = -a*x + x**2/2 + log((a + x)**(a**2)/a**(a**2));  Fc = a*(x + log(a**a/(a + x)**a))
+PASS sum_is_Newton: F + Fc = x^2/2
+PASS law_inverts: F'(law(b)) = b, law(b) = b/2 + sqrt(b^2/4 + a0 b)
+PASS cold_inverts: Fc'(a0 c/(a0 - c)) = c
+PASS boundary: at c = law(b) - b the law-zone pull of the cold part equals law(b) and b + c: the two zones meet, no gap and no overlap
+PASS pressure_continuous: the stress b g - F + c g - Fc equals Newton's g^2/2 there, so forces between bodies add to zero across the switch
+
+== 2. A1: static weak field of the action (sympy, two dimensions, U kept general)
+PASS GR_part: sqrt(-g) R to second order = 2|D Psi|^2 - 4 D Phi.D Psi, up to a divergence
+PASS Psi_equals_Phi: variation of Psi: lap Psi = lap Phi, so light and matter feel one potential
+FAIL two_equations: div(U_y y/|y|) = 4 pi G (rho_b + rho_c) and div(U_u u/|u|) = 4 pi G rho_b + (m^2/2) eta: largest residual 9e+00 at random points of arbitrary fields
+
+== 3. A2: parallel pulls, solved as a minimisation with no zones put in
+FAIL max_rule: ordinary matter feels max(law(b), b + c) in 60 random cases: largest difference 1e+00
+FAIL cold_pull: cold feels b + c when locked, a0 c/(a0 - c) in the law zone: largest difference 1e+308
+
+== 4. A3: the rule fixes the energy (parallel pulls)
+   W(g_b, g_c), W_1 = b, W_2 = c. Law zone: g_b = law(b) whatever c is, so W_1 = F'(g_b) and W = F(g_b) + H(g_c). Locked: g_b = g_c = g with b + c = g, so W(g, g) = g^2/2. Continuity on the diagonal: H = g^2/2 - F = Fc. Lean: `energy_forced`.
+
+== 5. A4: convexity in all directions
+PASS convex: midpoint test on 400000 random pairs in three dimensions: smallest gap 2.1e-04 of the energy (reason: |y| and |u| are convex, F and Fc convex and rising)
+   Why: F' = x^2/(a0 + x) and Fc' = a0 x/(a0 + x) are positive and rising; |y| and |y| + |u| are convex; so U is convex, and strictly: Fc pins y, then F pins u. The range term adds (m^2/4) eta^2. So a static arrangement has at most one solution.
+
+== 6. A5: sign in the lapse equation
+PASS h_F: x F'/2 - F = Fc - x Fc'/2 = h(x) = Int_0^x a0 t^2 / (2 (a0 + t)^2) dt, positive and rising
+   The new part of Z is 4 [ (|y| U_y + |u| U_u)/2 - U ] = 4 [ h(|y| + |u|) - h(|y|) ] >= 0, and the flux of the lapse equation is N U_y y/|y|, which rises with y. Same sign as SYN11A: one lapse. Checked on the lattice in ovl1_count.py.
+
+== 7. What a wave of matter feels on an even background (T1, sign)
+PASS growth_real: growth^2 over 4 pi G rho is real, not negative and the same at every wave number: from 2.9e-06 to 24 over 20000 backgrounds (large values are the law's own weak-field pull, W about sqrt(a0/b))
+
+checks failed: ['two_equations', 'max_rule', 'cold_pull']
