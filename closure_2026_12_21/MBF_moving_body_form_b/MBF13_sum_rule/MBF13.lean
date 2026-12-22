@@ -71,6 +71,13 @@ theorem steady_only_at_edge (g mue B : ℝ) (hg : 0 < g) (hmue : 0 < mue) (hB : 
 theorem rigid_at_edge (Mb MD g mue : ℝ) (hE : (Mb + MD) * mue = Mb) : Mb * g - (Mb + MD) * mue * g = 0 := by
   rw [hE]; ring
 
+/-- C5 as a ring identity: the first-order AQUAL stress on a far sphere, T_zj n_j linearised in dphi = (p1, p2, p3) about
+the uniform field G0 (mu_e = mu(G0), mu'_e = mup, F' = mu/2), is G0 [mu_e grad dphi.n + mu'_e G0 p3 n3]: the AQUAL flux
+of dphi times G0, so the force is (AQUAL charge) x g. The linearisation itself is checked in mbf13_sumrule.py (C5). -/
+theorem linear_stress (mue mup G0 p1 p2 p3 n1 n2 n3 : ℝ) :
+    mue * (G0 * (p1 * n1 + p2 * n2 + p3 * n3) + G0 * p3 * n3) + mup * p3 * G0 * G0 * n3 - (mue / 2) * (2 * G0 * p3) * n3
+      = G0 * (mue * (p1 * n1 + p2 * n2 + p3 * n3) + mup * G0 * p3 * n3) := by ring
+
 /-- C8: far zone along the host field, product (1/mu_e)(1/B) = 1 iff B = 1/mu_e -/
 theorem far_along (mue B : ℝ) (hmue : 0 < mue) (hB : 0 < B) : (1 / mue) * (1 / B) = 1 ↔ B = 1 / mue := by
   rw [div_mul_div_comm, one_mul, div_eq_one_iff_eq (mul_pos hmue hB).ne', eq_div_iff hmue.ne']
@@ -162,6 +169,7 @@ end MBF13
 #print axioms MBF13.edge_newtonian
 #print axioms MBF13.steady_only_at_edge
 #print axioms MBF13.rigid_at_edge
+#print axioms MBF13.linear_stress
 #print axioms MBF13.far_along
 #print axioms MBF13.unheld_host
 #print axioms MBF13.pair_equal

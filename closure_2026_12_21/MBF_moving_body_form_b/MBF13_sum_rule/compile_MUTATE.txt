@@ -1,11 +1,11 @@
 cd fable_independent_2026/lean_2026 && nice -n 10 lake env lean ../../closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean
-closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:14:65: error: Type mismatch
+closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:17:65: error: Type mismatch
   hmom
 has type
   (Mb + MD) * A = (Mb + MD) * g
 but is expected to have type
   (Mb + MD) * A = Mb * g
-closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:19:34: error: linarith failed to find a contradiction
+closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:22:34: error: linarith failed to find a contradiction
 k : ℝ
 hk : 0 < k
 hkk : k ^ 2 * 1.0601 = 1
@@ -13,9 +13,43 @@ this : k < 0.9715
 a✝ : 183.79421927874995 * k - 169.499 < 3 * 3.041
 ⊢ False
 failed
-closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:21:78: error: unsolved goals
+closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:24:78: error: unsolved goals
 ⊢ False
+closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:28:70: error: linarith failed to find a contradiction
+case h1
+Mb MD g A : ℝ
+hMb : 0 < Mb
+hMD : 0 < MD
+hg : 0 < g
+hmom : (Mb + MD) * A = Mb * g
+a✝ : (Mb + MD) * A * Mb < (Mb + MD) * (Mb * g)
+⊢ False
+failed
+closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:32:2: error: linarith failed to find a contradiction
+case h1
+Mb MD g A : ℝ
+hMb : 0 < Mb
+hMD : 0 < MD
+hg : 0 < g
+hmom : (Mb + MD) * A = Mb * g
+a✝ : A < g
+⊢ False
+failed
+closure_2026_12_21/MBF_moving_body_form_b/MBF13_sum_rule/MBF13_MUTATE.lean:38:2: error: linarith failed to find a contradiction
+Mb MD MDs g A : ℝ
+hMb : 0 < Mb
+hs0 : 0 ≤ MDs
+hs : MDs < MD
+hg : 0 < g
+hmom : (Mb + MD) * A = Mb * g
+hApos : 0 < A
+a✝ : (Mb + MDs) * A ≤ Mb * g
+⊢ False
+failed
 'MBF13_MUTATE.sum_rule_mut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'MBF13_MUTATE.brooks_alt_literal_mut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'MBF13_MUTATE.dill_canonical_B1_mut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF13_MUTATE.product_B_mut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF13_MUTATE.A_eq_g_mut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF13_MUTATE.inside_reversed_mut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 EXIT 1
