@@ -23,7 +23,7 @@ PDF = os.path.join(HERE, "kappa_half_flagship_2026.pdf"); ZIP = os.path.join(HER
 META = os.path.join(HERE, "FLAGSHIP_v1_22.zenodo.json"); RECEIPT0 = os.path.join(HERE, "FLAGSHIP_record_v1_21.json")
 RECEIPT = os.path.join(HERE, "FLAGSHIP_record_v1_22.json"); OLD_ID = 25466771
 HELP = os.path.join(ROOT, "closure_2026_11_15", "DR4REC1_gaia_dr4_predata_record", "DR4REC1_zenodo_publish.py")
-PAPER = ["kappa_half_flagship_2026.tex", "make_figures.py", "README.md", "FLAGSHIP_publish_v1_22.py", "FLAGSHIP_v1_22.zenodo.json", "kappa_logic_closure_2026.tex", "kappa_logic_closure_2026.pdf"] + \
+PAPER = ["kappa_half_flagship_2026.tex", "make_figures.py", "README.md", "FLAGSHIP_publish_v1_22.py", "FLAGSHIP_v1_22.zenodo.json", "FLAGSHIP_v1_22_audit.py", "FLAGSHIP_v1_22_audit.out", "FLAGSHIP_v1_22_audit_MUTATE.out", "kappa_logic_closure_2026.tex", "kappa_logic_closure_2026.pdf"] + \
         [os.path.relpath(p, HERE) for p in sorted(glob.glob(os.path.join(HERE, "figures", "*")))]
 EXTRA = [(os.path.join(LANE, "claude_review_2026_12_17"), "independent_review"),
          (os.path.join(ROOT, "closure_2026_12_17", "TSC1_tvp_a0_scatter"), "TSC1_tvp_a0_scatter"),
@@ -50,7 +50,8 @@ EXTRA = [(os.path.join(LANE, "claude_review_2026_12_17"), "independent_review"),
 D21 = "closure_2026_12_21"
 CARD = [f"{D21}/RHOC2_all_rows_swing/RESULT.md", f"{D21}/RHOC2_all_rows_swing/CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md",
         f"{D21}/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md", f"{D21}/CLD_ten_cluster_doors/CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md",
-        f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md", f"{D21}/MGR1_milky_way_gate_rescore/RESULT.md",
+        f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md", f"{D21}/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md",
+        f"{D21}/MGR1_milky_way_gate_rescore/RESULT.md", f"{D21}/MCC1_monari_cepheid_curve/RESULT.md",
         f"{D21}/GDC1_cluster_gas_decider/RESULT.md", f"{D21}/LSC1_one_lensing_scale/RESULT.md", f"{D21}/JCF1_joint_cluster_fit/RESULT.md", f"{D21}/CLD_ten_cluster_doors/RESULT.md"]
 LANEF = sorted(f for f in os.listdir(LANE) if os.path.isfile(os.path.join(LANE, f)) and not f.startswith("REVIEW_FOR_CLAUDE"))
 MODES = ("--prepare", "--check", "--publish")
