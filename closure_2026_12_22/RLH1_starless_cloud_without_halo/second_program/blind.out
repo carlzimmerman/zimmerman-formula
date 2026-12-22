@@ -1,0 +1,276 @@
+RLH1 blind second program
+temperature curve: quartic smoothing spline of log T on log n; rows moved by at most 0.0078 dex, rms 0.0029 (rounding alone gives 0.0029)
+
+== K1, the authors' halo 7.49e9 Msun, c 5.72, 3.6 Mpc, exactly as written
+printed: M_HI 4e+05  N0 3.29e+19  VLA 1.48e+19  FAST 3.43e+18  width 27.3  R(1e19) 0.66  R(1e18) 1.5
+fit A: M_HI 1.38e+10*  N0 7.39e+23*  VLA 3.46e+23*  FAST 9.71e+22*  width 19.4*  R(1e19) 8.21*  R(1e18) 9.34*  | n0 330  M_HI in r200 1.41e+10  -> FAIL
+fit B: M_HI 1.37e+10*  N0 7.38e+23*  VLA 3.46e+23*  FAST 9.69e+22*  width 19.4*  R(1e19) 7.52*  R(1e18) 8.42*  | n0 330  M_HI in r200 1.4e+10  -> FAIL
+fit C: M_HI 1.38e+10*  N0 7.39e+23*  VLA 3.46e+23*  FAST 9.71e+22*  width 19.5*  R(1e19) 8.65*  R(1e18) 9.84*  | n0 330  M_HI in r200 1.42e+10  -> FAIL
+(* = off by more than 25 per cent.)  Depth of the potential phi(0) = 4240 (km/s)^2
+-- what would make K1 pass?  one number moved until the worst of the seven is least
+   potential times f      fit A: 0.722  worst miss 14 per cent passes ratios [1.11 0.86 1.03 1.08 0.92 1.14 1.04] n0 0.0119 | K2 then [1.23 0.14 0.48]
+   potential times f      fit B: 0.732  worst miss 15 per cent passes ratios [0.96 1.08 1.14 0.99 0.89 1.09 0.85] n0 0.0163 | K2 then [1.27 0.18 0.41]
+   potential times f      fit C: 0.713  worst miss 20 per cent passes ratios [1.2  0.8  1.03 1.15 0.93 1.2  1.09] n0 0.00948 | K2 then [1.2  0.13 0.51]
+   cosmic mean at X r200  fit A: 1.497  worst miss 14 per cent passes ratios [0.93 1.14 1.13 0.97 0.9  1.08 0.86] n0 0.0184 | K2 then [0.72 5.33 1.13]
+   cosmic mean at X r200  fit B: 1.567  worst miss 29 per cent FAILS  ratios [0.78 1.29 1.13 0.84 0.88 0.99 0.71] n0 0.0228 | K2 then [0.78 6.25 1.02]
+   cosmic mean at X r200  fit C: 1.430  worst miss 11 per cent passes ratios [0.96 1.03 1.09 0.99 0.91 1.11 0.89] n0 0.0148 | K2 then [0.66 4.52 1.18]
+   gas hotter by tau      fit A: 1.351  worst miss 18 per cent passes ratios [1.18 0.83 0.95 1.09 1.05 1.08 1.18] n0 0.0207 | K2 then [1.31 0.14 0.53]
+   gas hotter by tau      fit B: 1.345  worst miss  8 per cent passes ratios [0.99 0.92 1.   0.99 1.03 1.08 0.96] n0 0.0228 | K2 then [1.32 0.15 0.45]
+   gas hotter by tau      fit C: 1.355  worst miss 24 per cent passes ratios [1.21 0.76 0.89 1.08 1.06 1.04 1.24] n0 0.0194 | K2 then [1.3  0.13 0.54]
+   halo mass times m      fit A: 0.620  worst miss  9 per cent passes ratios [0.94 0.92 1.   0.95 0.91 1.07 0.93] n0 0.0139 | K2 then [nan nan nan]
+   halo mass times m      fit B: 0.634  worst miss 21 per cent passes ratios [0.91 1.2  1.17 0.96 0.89 1.06 0.79] n0 0.0193 | K2 then [nan nan nan]
+   halo mass times m      fit C: 0.611  worst miss 13 per cent passes ratios [1.04 0.87 1.02 1.04 0.92 1.13 0.99] n0 0.0113 | K2 then [nan nan nan]
+   halo ends at r200, tau fit A: 1.162  worst miss  6 per cent passes ratios [0.95 0.96 1.01 0.96 0.97 1.06 0.94] n0 0.0165 | K2 then [1.06 1.52 0.96]
+   halo ends at r200, tau fit B: 1.149  worst miss 21 per cent passes ratios [0.88 1.2  1.15 0.94 0.94 1.05 0.79] n0 0.0211 | K2 then [1.1  1.99 0.88]
+   halo ends at r200, tau fit C: 1.169  worst miss 10 per cent passes ratios [1.04 0.91 1.01 1.03 0.99 1.1  1.02] n0 0.0145 | K2 then [1.04 1.34 1.01]
+largest miss over the five repairs: {'A': '18 per cent', 'B': '29 per cent', 'C': '24 per cent'} -> main line: shielding fit A (B is carried beside it)
+halo that comes closest to the printed numbers in this program, fit A: 4.72e+09 Msun, c 5.48, ratios [1.   0.91 1.02 1.   0.91 1.1  0.97]
+halo that comes closest to the printed numbers in this program, fit B: 5.3e+09 Msun, c 4.04, ratios [1.03 0.9  1.05 1.01 0.9  1.1  0.95]
+halo that comes closest to the printed numbers in this program, fit C: 4.41e+09 Msun, c 6.28, ratios [0.95 0.92 1.01 0.97 0.92 1.09 0.93]
+the printed width 27.3 km/s means hydrogen at 1.63e+04 K; on the given curve that is n = 0.00086 per cm^3; at n = 5e-3, 1e-2, 2e-2 the curve gives 1.28e+04, 1.2e+04, 1.13e+04 K
+
+== K2, halo 5e9 Msun, c 11.4 (wanted: gas 3e7, N0 1e20, 1e18 at 1.25 kpc, factor 2)
+fit A: gas in r200 1.92e+09  N0 3.79e+23  R(1e18) 3.96 kpc  N(1.25 kpc) 3.57e+21  n0 386  phi(0) 4255 -> FAIL
+fit B: gas in r200 1.92e+09  N0 3.79e+23  R(1e18) 3.58 kpc  N(1.25 kpc) 3.52e+21  n0 386  phi(0) 4255 -> FAIL
+fit C: gas in r200 1.92e+09  N0 3.79e+23  R(1e18) 4.18 kpc  N(1.25 kpc) 3.61e+21  n0 386  phi(0) 4255 -> FAIL
+K1 and K2 haloes have the same depth (4240 and 4255): with the mean reached at infinity they must have the same central density whatever the temperature curve is
+
+== K3, one temperature (1.6e4 K)
+very weak pull (a0 x 1000), n0 0.01    mass / (81 sigma^4/4 G a0) = 0.9997, largest density miss 0.0005 -> PASS
+canonical a0, n0 1e-6                  mass / (81 sigma^4/4 G a0) = 0.9984, largest density miss 0.0021 -> PASS
+canonical a0, n0 1e-4                  mass / (81 sigma^4/4 G a0) = 0.9932, largest density miss 0.0096 -> PASS
+canonical a0, n0 0.01                  mass / (81 sigma^4/4 G a0) = 0.9706, largest density miss 0.0479 -> outside 2 per cent
+
+== K4, stability program
+Newton, one temperature: unstable above density contrast 14.039 (14.04) -> PASS
+law, one temperature, weak pull (a0 x 1000)  n0 1e-02: s^2 R^2/sigma^2 at contrast ['2e+00', '1e+01', '1e+02', '1e+03', '1e+04', '1e+05', '1e+06'] = ['-8.30', '-5.31', '-3.59', '-2.45', '-1.80', '-1.41', '-1.17']
+law, one temperature, canonical a0           n0 1e-04: s^2 R^2/sigma^2 at contrast ['2e+00', '1e+01', '1e+02', '1e+03', '1e+04', '1e+05', '1e+06'] = ['-8.30', '-5.29', '-3.56', '-2.39', '-1.71', '-1.24', '-0.85']
+law, one temperature, canonical a0           n0 1e-02: s^2 R^2/sigma^2 at contrast ['2e+00', '1e+01', '1e+02', '1e+03', '1e+04', '1e+05', '1e+06'] = ['-8.28', '-5.20', '-3.42', '-2.17', '-1.33', '-0.56', '0.51']
+law, one temperature, canonical a0           n0 1e-01: s^2 R^2/sigma^2 at contrast ['2e+00', '1e+01', '1e+02', '1e+03', '1e+04', '1e+05', '1e+06'] = ['-8.24', '-5.08', '-3.21', '-1.84', '-0.75', '0.58', '3.06']
+law, one temperature, canonical a0, edge at the cosmic mean, n0 3e-03: s^2 R^2/sigma^2 = -1.26 (no growing mode)
+law, one temperature, canonical a0, edge at the cosmic mean, n0 5e-03: s^2 R^2/sigma^2 = -1.06 (no growing mode)
+law, one temperature, canonical a0, edge at the cosmic mean, n0 1e-02: s^2 R^2/sigma^2 = -0.73 (no growing mode)
+law, one temperature, canonical a0, edge at the cosmic mean, n0 1e-01: s^2 R^2/sigma^2 = 2.14 (GROWS, 2 Gyr)
+time so far 10 s
+
+== The law, canonical, HM01, shielding fit A (rings at 3.6 Mpc)
+   n0      Mgas    edge   M_HI    M_HI<5   N0       patch  T_HI   width  VLA      FAST
+1.00e-04 1.99e+08  77.1 4.29e+03 1.95e+02 9.92e+14 14.59  30773  37.5 9.81e+14 9.15e+14
+1.78e-04 2.04e+08  75.9 5.80e+03 5.65e+02 2.63e+15  9.51  30054  37.1 2.57e+15 2.25e+15
+3.16e-04 2.05e+08  74.7 8.36e+03 1.72e+03 7.99e+15  6.88  28017  35.8 7.69e+15 6.27e+15
+5.62e-04 2.02e+08  73.5 1.34e+04 4.97e+03 2.79e+16  4.83  24995  33.8 2.60e+16 1.86e+16
+1.00e-03 1.97e+08  72.5 2.58e+04 1.54e+04 1.31e+17  3.22  21367  31.3 1.14e+17 6.65e+16
+1.78e-03 1.92e+08  71.5 7.06e+04 5.86e+04 8.77e+17  2.27  17712  28.5 6.96e+17 3.14e+17
+3.16e-03 1.86e+08  70.7 2.70e+05 2.57e+05 5.68e+18  1.98  15235  26.4 4.31e+18 1.64e+18
+5.62e-03 1.79e+08  69.9 9.04e+05 8.91e+05 2.08e+19  2.06  14011  25.3 1.62e+19 6.08e+18
+1.00e-02 1.73e+08  69.3 2.10e+06 2.08e+06 4.83e+19  2.11  13326  24.7 3.78e+19 1.44e+19
+1.78e-02 1.67e+08  68.9 3.67e+06 3.66e+06 9.05e+19  2.01  12835  24.2 6.88e+19 2.57e+19
+3.16e-02 1.62e+08  68.5 5.40e+06 5.39e+06 1.52e+20  1.81  12430  23.8 1.10e+20 3.87e+19
+5.62e-02 1.57e+08  68.3 7.08e+06 7.08e+06 2.42e+20  1.57  12075  23.5 1.61e+20 5.25e+19
+1.00e-01 1.53e+08  68.1 8.60e+06 8.60e+06 3.71e+20  1.33  11755  23.2 2.23e+20 6.61e+19
+1.78e-01 1.49e+08  68.1 9.88e+06 9.87e+06 5.54e+20  1.11  11463  22.9 2.94e+20 7.87e+19
+3.16e-01 1.46e+08  68.1 1.09e+07 1.09e+07 8.14e+20  0.92  11192  22.6 3.70e+20 8.97e+19
+5.62e-01 1.44e+08  68.3 1.16e+07 1.16e+07 1.18e+21  0.75  10938  22.4 4.48e+20 9.86e+19
+1.00e+00 1.42e+08  68.5 1.21e+07 1.21e+07 1.72e+21  0.60  10696  22.1 5.26e+20 1.05e+20
+
+== The law, alt, HM01, shielding fit A (rings at 3.6 Mpc)
+   n0      Mgas    edge   M_HI    M_HI<5   N0       patch  T_HI   width  VLA      FAST
+1.00e-04 1.65e+08  72.4 3.56e+03 1.87e+02 9.31e+14 13.71  30773  37.5 9.20e+14 8.52e+14
+1.78e-04 1.69e+08  71.3 4.80e+03 5.29e+02 2.47e+15  8.93  30055  37.1 2.40e+15 2.08e+15
+3.16e-04 1.7e+08  70.1 6.93e+03 1.57e+03 7.50e+15  6.46  28017  35.8 7.19e+15 5.75e+15
+5.62e-04 1.67e+08  69.0 1.11e+04 4.44e+03 2.62e+16  4.54  24996  33.8 2.42e+16 1.69e+16
+1.00e-03 1.64e+08  68.1 2.14e+04 1.34e+04 1.23e+17  3.02  21368  31.3 1.06e+17 5.93e+16
+1.78e-03 1.59e+08  67.2 5.86e+04 4.95e+04 8.24e+17  2.13  17713  28.5 6.39e+17 2.75e+17
+3.16e-03 1.54e+08  66.4 2.24e+05 2.14e+05 5.34e+18  1.86  15235  26.4 3.93e+18 1.42e+18
+5.62e-03 1.49e+08  65.7 7.51e+05 7.42e+05 1.96e+19  1.94  14011  25.3 1.48e+19 5.24e+18
+1.00e-02 1.44e+08  65.1 1.74e+06 1.73e+06 4.54e+19  1.98  13326  24.7 3.46e+19 1.24e+19
+1.78e-02 1.39e+08  64.6 3.05e+06 3.05e+06 8.51e+19  1.89  12835  24.2 6.29e+19 2.21e+19
+3.16e-02 1.34e+08  64.3 4.49e+06 4.49e+06 1.43e+20  1.70  12430  23.8 1.00e+20 3.34e+19
+5.62e-02 1.3e+08  64.1 5.91e+06 5.90e+06 2.28e+20  1.48  12075  23.5 1.47e+20 4.52e+19
+1.00e-01 1.27e+08  63.9 7.18e+06 7.18e+06 3.49e+20  1.25  11755  23.2 2.02e+20 5.68e+19
+1.78e-01 1.24e+08  63.9 8.26e+06 8.26e+06 5.22e+20  1.05  11462  22.9 2.64e+20 6.74e+19
+3.16e-01 1.21e+08  63.9 9.11e+06 9.10e+06 7.67e+20  0.86  11191  22.6 3.31e+20 7.67e+19
+5.62e-01 1.19e+08  64.0 9.73e+06 9.72e+06 1.12e+21  0.70  10936  22.4 3.99e+20 8.42e+19
+1.00e+00 1.18e+08  64.2 1.01e+07 1.01e+07 1.62e+21  0.57  10692  22.1 4.66e+20 9.00e+19
+
+== Word H (K1 failed, so by the rules no word may be given; these are what it would be)
+---- shielding fit A
+canonical: n0 0.00488, D 4.22 Mpc, chi^2 7.37 (tables 7.37), p 0.061 -> HOLDS
+   VLA 1.14e+19, FAST ring 3.67e+18, flux 0.163, width 25.5 | misses in sigma [-1.66  0.35  0.18 -1.92  0.89]
+   gas 1.81e+08 Msun, edge 70.1 kpc, patch 2.03 kpc, true central column 1.59e+19, M_HI 6.94e+05 (6.85e+05 in the aperture), T_HI 14241, flat speed 38.7
+   second measurement                          chi^2 5.48 p 0.140 HOLDS    n0 0.00493 D 4.43 | 1.13e+19 3.48e+18 0.151 25.5
+   HM12                                        chi^2 11.28 p 0.010 STRAINED n0 0.00229 D 4.72 | 8.38e+18 3.37e+18 0.171 27.2
+   FG09                                        chi^2 8.89 p 0.031 STRAINED n0 0.00327 D 4.48 | 9.8e+18 3.53e+18 0.167 26.3
+   (extra) width from the flux aperture only   chi^2 7.58 p 0.056 HOLDS    n0 0.00489 D 4.24 | 1.15e+19 3.67e+18 0.163 25.4
+   (extra) flux from a seen-through cylinder   chi^2 7.39 p 0.060 HOLDS    n0 0.00488 D 4.23 | 1.14e+19 3.66e+18 0.163 25.5
+   FRAGILE: yes
+alt: n0 0.00521, D 4.12 Mpc, chi^2 6.83 (tables 6.83), p 0.077 -> HOLDS
+   VLA 1.19e+19, FAST ring 3.71e+18, flux 0.161, width 25.4 | misses in sigma [-1.5   0.45  0.07 -1.95  0.75]
+   gas 1.49e+08 Msun, edge 65.8 kpc, patch 1.92 kpc, true central column 1.7e+19, M_HI 6.52e+05 (6.46e+05 in the aperture), T_HI 14131, flat speed 38.7
+   second measurement                          chi^2 4.65 p 0.199 HOLDS    n0 0.00527 D 4.32 | 1.19e+19 3.54e+18 0.15 25.4
+   HM12                                        chi^2 10.04 p 0.018 STRAINED n0 0.00246 D 4.62 | 8.9e+18 3.44e+18 0.17 27
+   FG09                                        chi^2 8.01 p 0.046 STRAINED n0 0.0035 D 4.38 | 1.03e+19 3.59e+18 0.165 26.2
+   (extra) width from the flux aperture only   chi^2 7.01 p 0.072 HOLDS    n0 0.00522 D 4.14 | 1.2e+19 3.72e+18 0.161 25.3
+   (extra) flux from a seen-through cylinder   chi^2 6.84 p 0.077 HOLDS    n0 0.00521 D 4.13 | 1.19e+19 3.71e+18 0.161 25.4
+   FRAGILE: yes
+---- shielding fit B (its densities moved with the shielding density for HM12 and FG09)
+canonical: n0 0.00774, D 3.74 Mpc, chi^2 6.03 (tables 6.03), p 0.110 -> HOLDS
+   VLA 1.41e+19, FAST ring 3.78e+18, flux 0.156, width 24.8 | misses in sigma [-0.88  0.61 -0.25 -2.19  0.2 ]
+   gas 1.76e+08 Msun, edge 69.6 kpc, patch 1.52 kpc, true central column 2.18e+19, M_HI 5.27e+05 (5.17e+05 in the aperture), T_HI 13441, flat speed 38.4
+   second measurement                          chi^2 3.05 p 0.384 HOLDS    n0 0.00785 D 3.92 | 1.41e+19 3.63e+18 0.148 24.8
+   HM12                                        chi^2 7.05 p 0.070 HOLDS    n0 0.00354 D 4.28 | 1.08e+19 3.6e+18 0.165 26.3
+   FG09                                        chi^2 6.04 p 0.110 HOLDS    n0 0.00523 D 4.03 | 1.25e+19 3.7e+18 0.161 25.5
+   (extra) width from the flux aperture only   chi^2 6.37 p 0.095 HOLDS    n0 0.00779 D 3.77 | 1.42e+19 3.79e+18 0.156 24.6
+   (extra) flux from a seen-through cylinder   chi^2 6.00 p 0.112 HOLDS    n0 0.00774 D 3.75 | 1.41e+19 3.77e+18 0.157 24.8
+   FRAGILE: no
+alt: n0 0.00814, D 3.64 Mpc, chi^2 6.04 (tables 6.04), p 0.110 -> HOLDS
+   VLA 1.46e+19, FAST ring 3.81e+18, flux 0.155, width 24.7 | misses in sigma [-0.74  0.67 -0.35 -2.22  0.06]
+   gas 1.45e+08 Msun, edge 65.3 kpc, patch 1.45 kpc, true central column 2.28e+19, M_HI 4.91e+05 (4.84e+05 in the aperture), T_HI 13348, flat speed 38.4
+   second measurement                          chi^2 2.87 p 0.413 HOLDS    n0 0.00826 D 3.81 | 1.46e+19 3.67e+18 0.147 24.7
+   HM12                                        chi^2 6.47 p 0.091 HOLDS    n0 0.00376 D 4.18 | 1.13e+19 3.65e+18 0.163 26.1
+   FG09                                        chi^2 5.75 p 0.124 HOLDS    n0 0.00552 D 3.93 | 1.3e+19 3.74e+18 0.159 25.4
+   (extra) width from the flux aperture only   chi^2 6.34 p 0.096 HOLDS    n0 0.00819 D 3.67 | 1.47e+19 3.81e+18 0.155 24.5
+   (extra) flux from a seen-through cylinder   chi^2 6.01 p 0.111 HOLDS    n0 0.00814 D 3.64 | 1.46e+19 3.8e+18 0.155 24.7
+   FRAGILE: no
+---- shielding fit C (its densities moved with the shielding density for HM12 and FG09)
+canonical: n0 0.00348, D 4.37 Mpc, chi^2 8.16 (tables 8.16), p 0.043 -> STRAINED
+   VLA 1.04e+19, FAST ring 3.59e+18, flux 0.165, width 26 | misses in sigma [-1.95  0.17  0.35 -1.72  1.1 ]
+   gas 1.85e+08 Msun, edge 70.5 kpc, patch 2.29 kpc, true central column 1.39e+19, M_HI 7.56e+05 (7.46e+05 in the aperture), T_HI 14828, flat speed 38.9
+   second measurement                          chi^2 6.91 p 0.075 HOLDS    n0 0.0035 D 4.59 | 1.03e+19 3.4e+18 0.152 26
+   HM12                                        chi^2 13.34 p 0.004 STRAINED n0 0.00177 D 4.86 | 7.52e+18 3.24e+18 0.174 27.8
+   FG09                                        chi^2 10.32 p 0.016 STRAINED n0 0.0024 D 4.63 | 8.82e+18 3.43e+18 0.17 26.9
+   (extra) width from the flux aperture only   chi^2 8.34 p 0.040 STRAINED n0 0.00349 D 4.39 | 1.04e+19 3.6e+18 0.165 25.9
+   (extra) flux from a seen-through cylinder   chi^2 8.20 p 0.042 STRAINED n0 0.00348 D 4.39 | 1.04e+19 3.59e+18 0.165 26
+   FRAGILE: yes
+alt: n0 0.00371, D 4.28 Mpc, chi^2 7.43 (tables 7.44), p 0.059 -> HOLDS
+   VLA 1.09e+19, FAST ring 3.64e+18, flux 0.164, width 25.9 | misses in sigma [-1.8   0.29  0.24 -1.76  0.97]
+   gas 1.52e+08 Msun, edge 66.2 kpc, patch 2.17 kpc, true central column 1.48e+19, M_HI 7.14e+05 (7.06e+05 in the aperture), T_HI 14710, flat speed 38.9
+   second measurement                          chi^2 5.86 p 0.119 HOLDS    n0 0.00375 D 4.49 | 1.08e+19 3.46e+18 0.151 25.9
+   HM12                                        chi^2 11.86 p 0.008 STRAINED n0 0.00191 D 4.77 | 8.02e+18 3.33e+18 0.172 27.6
+   FG09                                        chi^2 9.23 p 0.026 STRAINED n0 0.00257 D 4.53 | 9.33e+18 3.49e+18 0.168 26.8
+   (extra) width from the flux aperture only   chi^2 7.59 p 0.055 HOLDS    n0 0.00372 D 4.29 | 1.09e+19 3.65e+18 0.164 25.8
+   (extra) flux from a seen-through cylinder   chi^2 7.45 p 0.059 HOLDS    n0 0.00371 D 4.29 | 1.09e+19 3.64e+18 0.164 25.9
+   FRAGILE: yes
+-- extra: other temperature curves
+   through every row          canonical fit A HM01 chi^2 7.45 p 0.059 HOLDS    n0 0.00483 D 4.22 gas 1.81e+08 width 25.5
+   through every row          canonical fit B HM01 chi^2 6.04 p 0.109 HOLDS    n0 0.00772 D 3.76 gas 1.76e+08 width 24.8
+   through every row          alt       fit A HM01 chi^2 6.92 p 0.074 HOLDS    n0 0.00515 D 4.12 gas 1.49e+08 width 25.4
+   through every row          alt       fit B HM01 chi^2 6.04 p 0.110 HOLDS    n0 0.00812 D 3.65 gas 1.45e+08 width 24.7
+   smoothed three times more  canonical fit A HM01 chi^2 7.44 p 0.059 HOLDS    n0 0.00486 D 4.23 gas 1.81e+08 width 25.5
+   smoothed three times more  canonical fit B HM01 chi^2 6.00 p 0.112 HOLDS    n0 0.00773 D 3.75 gas 1.75e+08 width 24.8
+   smoothed three times more  alt       fit A HM01 chi^2 6.89 p 0.076 HOLDS    n0 0.00519 D 4.13 gas 1.49e+08 width 25.4
+   smoothed three times more  alt       fit B HM01 chi^2 6.00 p 0.112 HOLDS    n0 0.00813 D 3.65 gas 1.45e+08 width 24.7
+   1.16 times hotter          canonical fit A HM01 chi^2 6.58 p 0.087 HOLDS    n0 0.0051 D 4.41 gas 2.43e+08 width 27.5
+   1.16 times hotter          canonical fit B HM01 chi^2 3.93 p 0.269 HOLDS    n0 0.00775 D 3.93 gas 2.36e+08 width 26.7
+   1.16 times hotter          canonical fit A HM12 chi^2 12.38 p 0.006 STRAINED n0 0.00298 D 4.93 gas 2.5e+08 width 28.9
+   1.16 times hotter          canonical fit A FG09 chi^2 9.21 p 0.027 STRAINED n0 0.00372 D 4.69 gas 2.47e+08 width 28.2
+   1.16 times hotter          alt       fit A HM01 chi^2 5.76 p 0.124 HOLDS    n0 0.00546 D 4.31 gas 2e+08 width 27.4
+   1.16 times hotter          alt       fit B HM01 chi^2 3.73 p 0.292 HOLDS    n0 0.00816 D 3.83 gas 1.95e+08 width 26.6
+   1.16 times hotter          alt       fit A HM12 chi^2 10.71 p 0.013 STRAINED n0 0.00326 D 4.84 gas 2.07e+08 width 28.7
+   1.16 times hotter          alt       fit A FG09 chi^2 7.97 p 0.047 STRAINED n0 0.00402 D 4.59 gas 2.04e+08 width 28.1
+   1.35 times hotter          canonical fit A HM01 chi^2 7.85 p 0.049 STRAINED n0 0.00709 D 4.69 gas 3.22e+08 width 29.3
+   1.35 times hotter          canonical fit B HM01 chi^2 3.98 p 0.264 HOLDS    n0 0.00921 D 4.23 gas 3.17e+08 width 28.7
+   1.35 times hotter          alt       fit A HM01 chi^2 6.56 p 0.087 HOLDS    n0 0.00777 D 4.58 gas 2.65e+08 width 29.2
+   1.35 times hotter          alt       fit B HM01 chi^2 3.41 p 0.333 HOLDS    n0 0.00988 D 4.13 gas 2.61e+08 width 28.6
+time so far 20 s
+
+== Cold halo, same data (mass, concentration and distance free, 2 degrees of freedom)
+fit A: chi^2 5.33 (tables 5.33), p 0.069; M200 5.18e+09, c 4.03, n0 0.00934, D 3.7 | 1.41e+19 3.79e+18 0.156 25.3
+        concentrations tried within 1 of the best chi^2: 2.87 to 5.52
+        the authors' own halo in this program: best chi^2 1.18e+10
+fit B: chi^2 5.15 (tables 5.15), p 0.076; M200 5.61e+09, c 2.92, n0 0.00979, D 3.71 | 1.42e+19 3.71e+18 0.158 25.2
+        concentrations tried within 1 of the best chi^2: 2.87 to 3.09
+
+== The law fed by neutral gas alone (1.33 x hydrogen mass)
+canonical: best chi^2 30.1 (p 1.3e-06; 30.9 with the width from the aperture), n0 0.00231, D 5.2 | 4.24e+18 2.56e+18 0.191 34.3 | edge 2.85e+03 kpc
+alt: best chi^2 24.9 (p 1.6e-05; 26.0 with the width from the aperture), n0 0.00336, D 5.98 | 7.79e+18 3.23e+18 0.189 34.3 | edge 2.7e+03 kpc
+time so far 23 s
+
+== Word T: gas thinner than n1 does not feed the pull
+canonical, fit A
+   n1 | T over all the hydrogen: chi^2, width, edge kpc | over the flux aperture: chi^2, width, edge kpc, source Msun   (edge above 1e8: never reached)
+   1.00e-06 |    7.37  25.5     70.3 |    7.58  25.4     70.3 1.75e+08
+   1.00e-05 |    7.37  25.5     85.3 |    7.58  25.4     85.3 9.62e+07
+   5.40e-05 |    7.29  25.6      185 |    7.58  25.4      185 4.19e+07
+   1.50e-04 |    6.99  25.8      392 |    7.58  25.4      391 2.66e+07
+   3.98e-04 |    6.39  26.3 1.31e+03 |    7.58  25.4 1.32e+03 1.59e+07
+   4.00e-04 |    6.38  26.3 1.32e+03 |    7.58  25.4 1.33e+03 1.59e+07
+   4.47e-04 |    6.57  26.1  1.6e+03 |    7.58  25.4 1.63e+03 1.48e+07
+   5.01e-04 |    6.94  25.8 1.99e+03 |    7.58  25.4 2.05e+03 1.37e+07
+   5.62e-04 |    7.51  25.5 2.51e+03 |    7.58  25.4 2.65e+03 1.26e+07
+   6.31e-04 |    8.19  25.0 3.28e+03 |    7.58  25.4 3.53e+03 1.16e+07
+   6.60e-04 |    8.50  24.8 3.68e+03 |    7.58  25.4 3.99e+03 1.12e+07
+   7.08e-04 |    9.00  24.6 4.42e+03 |    7.58  25.4 4.88e+03 1.06e+07
+   7.94e-04 |    9.99  24.0 6.15e+03 |    7.58  25.4 7.04e+03 9.58e+06
+   8.91e-04 |   11.05  23.5 8.95e+03 |    7.59  25.4 1.07e+04 8.61e+06
+   1.00e-03 |   12.25  22.9 1.41e+04 |    7.59  25.4 1.73e+04 7.67e+06
+   1.12e-03 |   13.57  22.4 2.31e+04 |    7.61  25.4 3.05e+04 6.76e+06
+   1.26e-03 |   14.99  21.8 4.17e+04 |    7.63  25.4 5.95e+04 5.89e+06
+   1.41e-03 |   16.52  21.3 8.19e+04 |    7.69  25.5 1.33e+05 5.05e+06
+   1.58e-03 |   18.44  20.6 1.89e+05 |    7.80  25.5 3.55e+05 4.26e+06
+   1.78e-03 |   18.07  30.5 9.48e+08 |    8.03  25.6 1.22e+06 3.51e+06
+   2.00e-03 |   10.20  30.7 9.03e+08 |    8.54  25.6 6.03e+06 2.78e+06
+   2.24e-03 |    9.29  30.3 8.52e+08 |    9.71  25.8 5.97e+07 2.14e+06
+   2.51e-03 |   14.26  28.9 8.07e+08 |   13.03  25.8 2.17e+08 1.82e+06
+   densest cut still held, T over all the hydrogen:              0.000592 (p = 0.05; the edge is then at 2.83e+03 kpc)
+   densest cut still held, T over hydrogen in the flux aperture: 0.0016 (p = 0.05; the edge is then at 3.85e+05 kpc)
+canonical, fit B
+   n1 | T over all the hydrogen: chi^2, width, edge kpc | over the flux aperture: chi^2, width, edge kpc, source Msun   (edge above 1e8: never reached)
+   5.40e-05 |    5.91  24.9      175 |    6.37  24.6      175 4.28e+07
+   4.00e-04 |    4.26  26.0      875 |    6.37  24.6      866 1.87e+07
+   6.60e-04 |    4.46  25.8 1.86e+03 |    6.37  24.6  1.9e+03 1.42e+07
+   densest cut still held, T over all the hydrogen:              0.00117 (p = 0.05; the edge is then at 7.38e+03 kpc)
+   densest cut still held, T over hydrogen in the flux aperture: 0.00316 (beyond it there is no edge; the edge is then at 1.29e+07 kpc)
+alt, fit A
+   n1 | T over all the hydrogen: chi^2, width, edge kpc | over the flux aperture: chi^2, width, edge kpc, source Msun   (edge above 1e8: never reached)
+   1.00e-06 |    6.83  25.4     65.9 |    7.01  25.3     65.9 1.44e+08
+   1.00e-05 |    6.83  25.4       80 |    7.01  25.3       80 7.95e+07
+   5.40e-05 |    6.76  25.5      171 |    7.01  25.3      171 3.49e+07
+   1.50e-04 |    6.49  25.7      357 |    7.01  25.3      356 2.24e+07
+   3.98e-04 |    5.76  26.2 1.15e+03 |    7.01  25.3 1.15e+03 1.36e+07
+   4.00e-04 |    5.77  26.2 1.15e+03 |    7.01  25.3 1.16e+03 1.36e+07
+   4.47e-04 |    5.85  26.1 1.38e+03 |    7.01  25.3  1.4e+03 1.27e+07
+   5.01e-04 |    6.13  25.9  1.7e+03 |    7.01  25.3 1.75e+03 1.18e+07
+   5.62e-04 |    6.51  25.7 2.12e+03 |    7.01  25.3 2.23e+03 1.09e+07
+   6.31e-04 |    7.17  25.2  2.7e+03 |    7.01  25.3 2.92e+03 9.99e+06
+   6.60e-04 |    7.47  25.0    3e+03 |    7.01  25.3 3.28e+03 9.66e+06
+   7.08e-04 |    7.92  24.8 3.56e+03 |    7.01  25.3 3.96e+03 9.15e+06
+   7.94e-04 |    8.81  24.3 4.82e+03 |    7.01  25.3 5.58e+03 8.32e+06
+   8.91e-04 |    9.79  23.8 6.95e+03 |    7.00  25.3 8.26e+03 7.51e+06
+   1.00e-03 |   10.84  23.3 1.03e+04 |    7.00  25.3 1.29e+04 6.73e+06
+   1.12e-03 |   12.05  22.7 1.62e+04 |    7.01  25.3 2.18e+04 5.97e+06
+   1.26e-03 |   13.39  22.2 2.74e+04 |    7.01  25.4 4.03e+04 5.24e+06
+   1.41e-03 |   14.97  21.6 4.92e+04 |    7.04  25.4 8.36e+04 4.54e+06
+   1.58e-03 |   16.56  21.0 1.04e+05 |    7.09  25.4 2.03e+05 3.86e+06
+   1.78e-03 |   18.46  20.5 2.28e+05 |    7.22  25.5 6.08e+05 3.23e+06
+   2.00e-03 |   11.43  30.9 8.49e+08 |    7.52  25.5 2.39e+06 2.64e+06
+   2.24e-03 |    8.75  30.7 8.02e+08 |    8.24  25.6 1.36e+07 2.06e+06
+   2.51e-03 |   11.01  29.5  7.6e+08 |   10.15  25.8 9.45e+07 1.66e+06
+   densest cut still held, T over all the hydrogen:              0.000697 (p = 0.05; the edge is then at 3.42e+03 kpc)
+   densest cut still held, T over hydrogen in the flux aperture: 0.00209 (p = 0.05; the edge is then at 4.86e+06 kpc)
+alt, fit B
+   n1 | T over all the hydrogen: chi^2, width, edge kpc | over the flux aperture: chi^2, width, edge kpc, source Msun   (edge above 1e8: never reached)
+   5.40e-05 |    5.93  24.8      163 |    6.33  24.5      163 3.56e+07
+   4.00e-04 |    4.37  25.9      787 |    6.34  24.5      778 1.58e+07
+   6.60e-04 |    4.25  25.9 1.64e+03 |    6.34  24.5 1.66e+03 1.2e+07
+   densest cut still held, T over all the hydrogen:              0.00126 (p = 0.05; the edge is then at 7.39e+03 kpc)
+   densest cut still held, T over hydrogen in the flux aperture: 0.00355 (beyond it there is no edge; the edge is then at 4.05e+07 kpc)
+time so far 38 s
+
+== Word S: fastest radial mode at the best fit
+(extra) canonical, best fit of shielding fit B, n0 0.00774: 7.49 Gyr with the rule -> FADES; 0.76 Gyr on the curve -> SHORT-LIVED
+(extra) alt, best fit of shielding fit B, n0 0.00814: 7.29 Gyr with the rule -> FADES; 0.708 Gyr on the curve -> SHORT-LIVED
+canonical: n0 0.00488: growth time 10.6 Gyr with the quick/slow rule -> FADES; 0.848 Gyr always on the curve -> SHORT-LIVED
+   rule time with 3.9 eV of heat 13.5, with one electron per helium 11, curve through every row 10.5 (on the curve 0.845); mean-density term left out 10.7 (on the curve 0.851)
+   heating time: 0.0369 Gyr at 0.1 kpc, 0.0721 Gyr at 3 kpc, 2.85 Gyr at 10 kpc, 8.5 Gyr at 15 kpc, 29.4 Gyr at 30 kpc, 43 Gyr at 60 kpc
+alt: n0 0.00521: growth time 10.2 Gyr with the quick/slow rule -> FADES; 0.787 Gyr always on the curve -> SHORT-LIVED
+   rule time with 3.9 eV of heat 13, with one electron per helium 10.6, curve through every row 10.1 (on the curve 0.785); mean-density term left out 10.3 (on the curve 0.79)
+   heating time: 0.0378 Gyr at 0.1 kpc, 0.0797 Gyr at 3 kpc, 3.45 Gyr at 10 kpc, 10.1 Gyr at 15 kpc, 31.2 Gyr at 30 kpc, 44.1 Gyr at 60 kpc
+canonical, other central densities (rule, on the curve; Gyr): 3e-04: 272, 3.2; 1e-03: 37.5, 1.34; 3e-03: 15.1, 0.955; 1e-02: 6.26, 0.715; 3e-02: 2.92, 0.545; 1e-01: 1.77, 0.391
+alt, other central densities (rule, on the curve; Gyr): 3e-04: 276, 3.03; 1e-03: 37.7, 1.26; 3e-03: 15.2, 0.9; 1e-02: 6.34, 0.675; 3e-02: 2.97, 0.516; 1e-01: 1.8, 0.372
+
+== MUTATE: a0 times 4
+canonical: gas mass at the same n0 falls 3.97 times; best chi^2 6.04 (was 7.37)
+alt: gas mass at the same n0 falls 3.97 times; best chi^2 6.28 (was 6.83)
+
+run time 49 s wall, 9 s processor

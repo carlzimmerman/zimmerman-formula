@@ -65,7 +65,7 @@ def grow(r, rho, P, gr, kap, Gam):                                              
     n = len(r); d = np.diff(r); mid = lambda q: (q[1:] + q[:-1]) / 2; k = mid(Gam * P / r ** 2) / d; K = np.zeros((n, n)); i = np.arange(n - 1); K[i, i] += k; K[i + 1, i + 1] += k; K[i, i + 1] -= k; K[i + 1, i] -= k
     w = np.zeros(n); w[:-1] += d / 2; w[1:] += d / 2; m = rho / r ** 2 * w; A = np.diag((2 + kap) * rho * gr / r ** 3 * w) - K; q = 1 / np.sqrt(m[1:]); return float(eigh(A[1:, 1:] * q[:, None] * q[None], eigvals_only=True, subset_by_index=[n - 2, n - 2])[0])
 GYR = .977792
-say = print; say("RLH1", "MUTATED (a0 times 4)" if MUT else "", f"| temperature curve smoothed, rms {rms:.4f} dex")
+say = print; "rlh1" in sys.argv[0] and say("RLH1", "MUTATED (a0 times 4)" if MUT else "", f"| temperature curve smoothed, rms {rms:.4f} dex")
 # ---- K1, K2: the authors' halo
 say("\nK1 authors' halo (7.49e9 Msun, c 5.72, 3.6 Mpc); printed: mass 4.00e5 (3.38-5.07), N0 3.29e19 (1.98-5.50), VLA 1.48e19 (1.16-1.79), FAST 3.43e18 (2.97-3.79), width 27.3, 1e19 at 0.66, 1e18 at 1.5 kpc")
 lim = [(4.00e5, 3.38e5, 5.07e5), (3.29e19, 1.98e19, 5.5e19), (1.48e19, 1.16e19, 1.79e19), (3.43e18, 2.97e18, 3.79e18), (27.3, 27.3, 27.3), (.66, .66, .66), (1.5, 1.5, 1.5)]; r, y, r2 = nfw(7.49e9, 5.72); K1 = {}
