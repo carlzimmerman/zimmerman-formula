@@ -11,6 +11,8 @@
 4. Reported, no word: sizes 0.8 times again; the disc's own mass x 2; every pull x 0.7 and x 0.5; size 0.8, own mass 2 and pull 0.7 at once; a fit that does not know the sign of any disc; the share of the weight in the strongest tenth.
 5. Mocks (0 and 1, all at once, 100 each) before the real fit; MUTATE after it.
 
+6. **Added after the first mocks failed, before any corrected real fit was opened.** With the first noise model straight made-up discs scattered 1.3 times more than the likelihood said, and a bend of 1 came back as 1.05. Cause: the 40 discs with the strongest forecasts are 1.4 times more irregular than the rest, while the model let the noise vary only with angular size (fitted widths 1.27 to 1.36, so no use). The four widths now go by the strength of the forecast (lower 75 per cent, to 95, to 99, top 1 per cent). No sign enters this choice. The error of A stays the larger of likelihood and sign flips.
+
 The first numbers stay on record as "sizes as first used". SYN14 and SYN15 carry the same error; their words are not regraded here.
 
 Expected: RULED OUT without chance errors 0.95; with them 0.75, STRAINED 0.2.
