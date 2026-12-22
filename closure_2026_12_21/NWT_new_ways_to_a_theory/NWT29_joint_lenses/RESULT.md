@@ -7,6 +7,11 @@
 **The two KiDS stacks do not agree with each other by more than the noise they share allows, so neither line (73.68, 68.71) can be trusted at the level of these misses.** The misses are 2 to 10 in chi-square;
 swapping one stack's data for the other's moves the same chi-squares by 37 to 72. The words above are the frozen words on lines that are themselves in doubt.
 
+> **Added after NWT30** (NWT30_two_stacks/RESULT.md, unreviewed; no word here changes). The sentence above, "neither line can be trusted", goes too far. NWT30 finds that the published error bars equal the noise of their own
+> pair weights, and that RAW11's are 1.44 times too large because it used one random point per lens. With the lens list, the critical density and the random points matched, the rebuilt levels agree with the published ones to
+> 1 to 5 per cent. So KRR (73.68) is the better of the two rows, and a pass on RAW11 (68.71) is weak evidence. One point stays open: random points show a small signal beyond about 1 Mpc; if it must be
+> subtracted, the published profile is 5 to 16 per cent too high (NWT32).
+
 UNREVIEWED. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled; pairs are canonical / alt. A profile found here is a **fitted target, not a theory**.
 
 **In plain words.** Suppose the galaxy law acts on ordinary matter only, and cold dark energy just adds its own weight. We asked whether any smooth
