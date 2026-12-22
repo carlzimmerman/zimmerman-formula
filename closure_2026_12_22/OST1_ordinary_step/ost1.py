@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(LANES, "RNG1_is_there_a_ring")); sys.path.insert
 import omw1 as O, rng1 as X
 FT = ("canonical", "alt"); A0 = O.A0; LN10 = math.log(10.0); SOFT = 0.04; XMW = 11.5; RD_MW = XMW / 4.5
 SI, SO = (0.72, 0.93), (1.07, 1.52)
+def save(R, say, name): json.dump(R, open(os.path.join(HERE, name + ".json"), "w"), indent=1, default=float); open(os.path.join(HERE, name + ".out"), "w").write("\n".join(say.L) + "\nAdopts nothing. kappa = 1/2 FITTED; not theory closed.\n")
 def law(V2, R, a0): return V2 * O.nu(V2 / R / a0)          # V^2 of the law from the ordinary matter's V^2
 
 def table():
@@ -123,7 +124,7 @@ def known():
         Q = [(np.linalg.cholesky(N + 0.05 ** 2 * np.exp(-D / 0.5) + 1e-8 * np.eye(len(y0))) @ rng.normal(size=len(y0)), D, N) for y0, D, N in P]; a, b, ea, eb = gp_fit(Q); Z.append((math.log(a / 0.05) / ea, math.log(b / 0.5) / eb, a, b))
     Z = np.array(Z); R["K4"] = dict(galaxies=len(P), pull=[float(Z[:, 0].mean()), float(Z[:, 1].mean())], middle=[float(np.median(Z[:, 2])), float(np.median(Z[:, 3]))], ok=bool(np.all(np.abs(Z[:, :2].mean(0)) <= 2))); say(f"  K4 {'PASS' if R['K4']['ok'] else 'FAIL'}: planted size 0.05 and length 0.5, found (middle of 30) {np.median(Z[:, 2]):.3f} and {np.median(Z[:, 3]):.2f}; mean miss {Z[:, 0].mean():+.2f} and {Z[:, 1].mean():+.2f} errors; {len(P)} galaxies")
     for ft in FT: g = milky(); i = np.argsort(g["r"]); q = np.array([8.5, 11.5, 17.4]); v = [np.interp(q, g["r"][i], np.exp(lnmod(h, 1.0, A0[ft]))[i]).round(1) for h in (g, milky(ft))]; say(f"  the law's curve for the Milky Way [{ft}] at 8.5, 11.5, 17.4 kpc: {v[0]} km/s, with RM-v {v[1]}")
-    O.save(R, say, "ost1_known")
+    save(R, say, "ost1_known")
 
 def anywhere(g, a0):
     lo, b = 2.5 * g["Rd"], None
@@ -162,7 +163,7 @@ def run():
         finally: globals().update(SI=(0.72, 0.93), SO=(1.07, 1.52))
         g3 = grade(so, fl[0]); r["M3"] = dict(S=fl[0][0], p=g3["p"], bites=bool(fl[0][0] * m[0] < 0 and abs(g3["p"] - g["p"]) < 0.02)); say(f"  mistakes: M1 a0 x 4 moves the middle to {g4['mu']:+.3f} ({'BITES' if r['M1']['bites'] else 'does not bite'}); M2 planted step of 0.15 reads {g2['word']}, p {g2['p']:.4f} ({'BITES' if r['M2']['bites'] else 'does not bite'}); M3 windows exchanged S {fl[0][0]:+.4f}, p {g3['p']:.3f} ({'as it should' if r['M3']['bites'] else 'WRONG'})")
     n = [(h["name"],) + q for h in G for q in [nfw_step(h)] if q]; q = json.load(open(os.path.join(LANES, "OMW1_one_field_for_the_milky_way", "omw1_fit.json")))["NFW2"]; e = np.log(mw["V"]) - 0.5 * np.log(O.plane(O.nfw_sph(q["s"], q["lM"], q["lc"]), mw["r"], q["s"])); x = mw["r"] / XMW; v = ((x >= SO[0]) & (x <= SO[1])) * 1.0; u = ((x >= SI[0]) & (x <= SI[1])) * 1.0; v = v / v.sum() - u / u.sum()
-    g = grade(n, (float(v @ e), math.sqrt(v @ mw["Cl"] @ v), q["s"])); R["halo"] = g; say(f"\nagainst an ordinary halo with two free numbers per galaxy (printed only): {line(g)}"); O.save(R, say, "ost1")
+    g = grade(n, (float(v @ e), math.sqrt(v @ mw["Cl"] @ v), q["s"])); R["halo"] = g; say(f"\nagainst an ordinary halo with two free numbers per galaxy (printed only): {line(g)}"); save(R, say, "ost1")
 def step_swapped(g, a0, X0):
     lo, hi = SO[0], SI[1]; x = g["r"] / X0; q = None; a, b = SI, SO; globals().update(SI=(0.72, 0.93), SO=(1.07, 1.52))
     try: q = step(g, a0, X0)
@@ -182,5 +183,5 @@ def refit():
         names = {t[0] for t in sample(G, A0[ft])}; w = gp_fit(gp_parts(G, A0[ft])); P = gp_parts([h for h in G if h["name"] in names], A0[ft]); sg, la, es, el = gp_fit(P); R.setdefault("wider", {})[ft] = w; say(f"\n[{ft}] (all galaxies of the same cuts with four points out there: size {w[0]:.4f}, length {w[1]:.2f}; printed only)"); say(f"[{ft}] misfits along other galaxies' curves beyond 2.5 disc lengths ({len(P)} galaxies): size {sg:.4f} (+- {100 * es:.0f} per cent), length {la:.2f} in ln r (+- {100 * el:.0f} per cent)"); R[ft] = dict(size=sg, length=la, e_size=es, e_length=el, galaxies=len(P))
         for lab, a, b in (("as found", sg, la), ("size one error smaller", sg * math.exp(-es), la), ("half the size", 0.5 * sg, la)):
             use(a, b); nq, nc = O.fit_nfw(tau)[:2]; g = O.grade(ft, tau, rival=nc); R[ft][lab] = dict(g, rival_chi2=nc); say(f"  {lab:22s} {g['word']}: chi^2 {g['chi2']:.1f} for {g['n']} (p {g['p']:.2g}, {g['overall']}), star mass x{g['star']:.2f}; level {100 * (math.exp(g['A']) - 1):+.1f} per cent, {g['zA']:+.1f} errors {g['level']}; shape {g['b']:+.3f}, {g['zb']:+.1f} errors {g['shape']}; ordinary halo {nc:.1f}, form B {g['rival']} ({g['against_rival']:+.1f})")
-    O.rows = old; O.save(R, say, "ost1_refit")
+    O.rows = old; save(R, say, "ost1_refit")
 if __name__ == "__main__": dict(known=known, run=run, refit=refit)[sys.argv[1]]()
