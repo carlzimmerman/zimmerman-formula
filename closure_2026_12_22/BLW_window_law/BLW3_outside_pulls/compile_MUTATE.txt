@@ -1,0 +1,70 @@
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:25:42: error: Type mismatch
+  h3
+has type
+  (U' fun x => 1) = 0
+but is expected to have type
+  (U' fun x => 1) = 1
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √?m.32 < ?m.33
+in the target expression
+  √p + √m < √(p + m)
+
+p m : ℝ
+hp : 0 < p
+hm : 0 < m
+h1 : 0 < √p
+h2 : 0 < √m
+⊢ √p + √m < √(p + m)
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:35:53: error: linarith failed to find a contradiction
+p m : ℝ
+hp : 0 ≤ p
+this : √m ≤ √(p + m)
+a✝ : √p / 4 < √p + √m - √(p + m)
+⊢ False
+failed
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:51:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:57:37: error: Application type mismatch: The argument
+  h
+has type
+  √(q + m) - √q ≤ √(p + m) - √p
+but is expected to have type
+  √(p + m) - √p ≤ √(q + m) - √q
+in the application
+  mul_le_mul_of_nonneg_right h
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:70:28: error: linarith failed to find a contradiction
+f : ℝ → ℝ
+k : ℝ
+hk : 0 < k
+h : ∀ (d : ℝ), 0 < d → d < 1 → k * d ≤ f d
+c : ℝ
+hc : ∀ (d : ℝ), 0 < d → d < 1 → f d ≤ c * d
+d : ℝ := k / (2 * (|c| + k))
+hpos : 0 < d
+hlt : d < 1
+hd : d = k / (2 * (|c| + k))
+h1 : k * d ≤ c * d
+a✝ : c * d < k
+⊢ False
+failed
+../../closure_2026_12_22/BLW_window_law/BLW3_outside_pulls/BLW3_MUTATE.lean:76:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.59 / b ≤ ?m.58
+in the target expression
+  3 / 4 * v ≤ b * L ↔ L ≤ 3 / 4 * v / b
+
+v L b : ℝ
+hL : 0 < L
+hb : 0 < b
+⊢ 3 / 4 * v ≤ b * L ↔ L ≤ 3 / 4 * v / b
+'BLW3.no_force_on_the_whole' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW3.shared_ball_gives_less' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW3.loss_bounded' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW3.less_disc_more_push' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW3.first_order_is_no_tide' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW3.sun_alone' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
