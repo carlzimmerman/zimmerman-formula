@@ -1,0 +1,53 @@
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gq / (1 - gq / a0)
+in the target expression
+  -gN - gq + gq / (1 + gq / a0) = 0 ↔ (gN + gq) ^ 2 / (a0 + (gN + gq)) = gN
+
+gN gq a0 : ℝ
+ha : 0 < a0
+hq : 0 ≤ gq
+hlt : gq < a0
+hN : 0 < gN
+h1 : a0 - gq ≠ 0
+h2 : a0 + (gN + gq) ≠ 0
+h3 : gq / (1 - gq / a0) = gq * a0 / (a0 - gq)
+⊢ -gN - gq + gq / (1 + gq / a0) = 0 ↔ (gN + gq) ^ 2 / (a0 + (gN + gq)) = gN
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:39:2: error: linarith failed to find a contradiction
+v : ℝ → ℝ
+g : ℝ
+hg : 0 ≤ g
+hrest : ∀ (t : ℝ), v t = 0
+h : ∀ (t : ℝ), HasDerivAt v (-g) t
+hv : v = fun x => 0
+h0 : HasDerivAt (fun x => 0) (-g) 0
+this : -g = 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:47:23: error: unsolved goals
+a vg vc g H : ℝ → ℝ
+ha : ∀ (t : ℝ), HasDerivAt a (H t * a t) t
+hg : ∀ (t : ℝ), HasDerivAt vg (g t - H t * vg t) t
+hc : ∀ (t : ℝ), HasDerivAt vc (2 * g t - H t * vc t) t
+t : ℝ
+h :
+  HasDerivAt (fun s => a s * (vg s - vc s))
+    (H t * a t * (vg t - vc t) + a t * (g t - H t * vg t - (2 * g t - H t * vc t))) t
+⊢ -(a t * g t) = 0
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:50:87: error: unsolved goals
+GM w r : ℝ
+hw : 0 < w
+⊢ w ^ 2 * r ≤ 2 * GM ↔ w ^ 2 * r ≤ GM
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:54:88: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:57:87: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT2_moving_galaxy/NWT2_MUTATE.lean:65:81: error: unsolved goals
+w : Word
+⊢ w = Word.notEvaluable
+exit 1
