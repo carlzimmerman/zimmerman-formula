@@ -99,4 +99,17 @@ T5 asks for the law half a megaparsec from a galaxy of 1e11 Msun. The pulls of t
 - The answer is a bound on the reach, information only. It is not a candidate theory and cannot make the door of section 8 OPEN.
 - To make room, x 10 and x 1000 are solved on 64^3 instead of 128^3. They fail T8 and T9 in any case.
 
+## 10. Where do the lenses want the law, and how far does shear let it reach? (2026-12-22, committed before any number of it)
+
+One question for any theory in which a galaxy keeps its counted halo: the law acts on light out to a radius R_end and not beyond. Two sides, both information only. Seen before writing: the runs K50 to K200 (section 9), the short-reach lens fits (1 of 6 set-ups pass for r4 and r6).
+
+**A. Lenses (`ovl1_where.py`).** Pull on light max(law(b), b + c) out to R_end = 50, 75, 100, 150, 200, 300, 500, 700, 1000, 1500, 3000 kpc; beyond it (i) back to b + c, (ii) the extra mass inside R_end stays (the extra pull falls as 1/r^2). Isolated lenses in the six set-ups of `ovl1_lens.py` (line 30.58), row G11a in its own set-up (line 73.68). Asked: the smallest R_end from which on all six set-ups pass (what the first equation does), and from which on at least three do.
+
+**B. Shear for any theory at all, local or not (`ovl1_anytheory.py`).** Not the web's solves but a count of haloes: every central galaxy with 3e9 to 1e11 Msun of ordinary matter gets the extra mass r^2 (max(law(b), b + c) - b - c) / G out to R_end, reading (i), and nothing is added anywhere else: no extra between galaxies, none round satellites, none in groups. Tinker 2008 haloes (200 times critical), the lane's halo relation and concentrations, one-halo terms only (extra with its own halo, extra with itself). The extra power over HMcode's gives R; same data, same robust set, same word rule as section 3.
+- Kind variation: only one galaxy in four has the law (a theory that knows whether a galaxy is isolated).
+- Known answers: H1, halo model power within 35 per cent of HMcode without feedback for k 0.2 to 5 at z 0.3; H2, centrals above 1e10 Msun of ordinary matter within a factor 1.5 of the counted galaxies (Baldry et al. 2012); H3, R_end = 0 gives d = 0 exactly.
+
+**Reading, fixed now.** CONFLICT if the smallest R_end that keeps the lens advantage (all six set-ups; kinder of (i), (ii)) is larger than the largest R_end that shear leaves CONSISTENT; OVERLAP otherwise. Printed for: local theories (K runs), any theory with the law round every such galaxy (B), any theory with the law round one in four (B). OVERLAP would name a window worth building for; it would not be a theory.
+Expected: CONFLICT for local theories 0.95, for any theory 0.7, for one galaxy in four 0.4.
+
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
