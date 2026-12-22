@@ -6,7 +6,7 @@ G = {"MOND/a0": r"\bMOND\b|Milgrom|\bRAR\b|radial acceleration relation|1\.2 ?(Ã
      "gravity tests": r"general relativity|equivalence principle|fifth force|PPN|gravitational constant|G-?dot|light (bending|deflection)|Shapiro|speed of gravity|graviton",
      "clusters/lensing": r"weak[- ]lensing|galaxy cluster|excess surface density|tangential shear|hot gas|intracluster|\bSZ\b",
      "galaxy motion": r"rotation curve|velocity dispersion|satellite galax|circular velocity|escape speed|stellar stream"}
-R = {k: re.compile(v, re.I) for k, v in G.items()}; own = re.compile(sys.argv[3] if len(sys.argv) > 3 else "(?!)", re.I)   # third argument: our own finder name, left out; tab = []
+R = {k: re.compile(v, re.I) for k, v in G.items()}; own = re.compile(sys.argv[2] if len(sys.argv) > 2 else "(?!)", re.I); tab = []
 for r in rows:
     t = " ".join(one(r[k]) for k in ("name", "short_description", "claim", "title", "summary")) + " " + r["body"]; c = {k: len(x.findall(t)) for k, x in R.items()}
     tab.append((r, c))
