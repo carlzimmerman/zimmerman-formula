@@ -8,4 +8,8 @@
 5. The roundness and the extra mass of the central light and a second gradient of mass-to-light were made free numbers after the simulations showed that Q2 leans on them.
 
 ## After
-None so far.
+Nothing was changed in the scripts or the rules after 8784d2619e, and the locked group was fitted for the result once (`parts/opened.txt`). What the rules did not say, or what was added later:
+1. **Not in the rules:** `p41_fit.py` moves the published flow distances (CosmicFlows-3, Hubble constant about 75) to 67.4, which raises those galaxies' predicted speeds by 5.5 per cent. The script was committed before the run, but the rules should have said so. Found by the second fit. Without it A = -0.67 +- 0.31 (its word would be LIKE THE ROUND RELATION) and B = -0.40 +- 0.52.
+2. **Badly named in the rules:** the "ripple factor" also bends smooth inner curves by 2 to 3 per cent. It is a freedom of the inner shape, not only of narrow features.
+3. Looks at the opened galaxies that decide nothing: `s41_after.py` (leftovers by radius; own star numbers for groups by pull; simulated samples with such differences) and `s41_choices.py` (the frozen fit without the two steps above and with a shorter noise length, one by one and together; all five splits with own numbers; crossed splits). The idea that groups of galaxies need different star numbers came from the opened galaxies themselves.
+4. The second agent was given a second task after its first result was written down (`I1_independent/RESULT_FIRST.md`): to test that idea with its own code (`I1_halves.out`).

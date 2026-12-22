@@ -95,6 +95,7 @@ After the fact, deciding nothing:
 ## 7. What would decide it
 Two-dimensional velocity fields and star maps of unbarred discs of similar length whose inner orbits take well under and well over 290 million years. The settling rule puts the deficit only in the fast ones; an ordinary dip follows the disc length in both.
 By numbers: a larger sample outside SPARC. PROBES-I (3163 rotation curves, Zenodo 10.5281/zenodo.10456320) is public and not used here; BIG-SPARC (arXiv:2411.13329) was not public.
+**Done on 2026-12-22 with PROBES-I (SHO41):** the lean of the sharp curves toward the action's field did not show again (word NEITHER). The settling rule's word is DOES NOT REPEAT, but simulated curves show that these galaxies cannot measure it. Both words are FRAGILE and NOT REPEATED by a second fit. See `../SHO41_probes/RESULT.md`.
 
 ## Limits
 Set A's results are search results. Set B is spent for this family of rules. The noise model is one of several, and real curves scatter more than it does. The second person, the red team and the checker are other agents of the same model. The Milky Way numbers were known beforehand.
