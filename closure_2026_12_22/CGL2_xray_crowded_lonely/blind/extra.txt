@@ -1,0 +1,33 @@
+Q4=CROWDED weight share inside R500 of a catalogued cluster at same z 0.0069 at any z 0.0210 with a heavier catalogue galaxy within 500 kpc and similar z 0.0001
+  fine rings 0-125,125-250,...  all [0.2492 0.2745 0.4447 0.4136 0.7434] +- [0.0224 0.0359 0.0986 0.2018 0.5924]
+  fine rings 0-125,125-250,...  unflagged (zero = all empties, biased low) [0.1634 0.1341 0.2237 0.1349 0.5796] +- [0.0159 0.0226 0.0643 0.1757 0.5838]
+LONELY Q1+2 weight share inside R500 of a catalogued cluster at same z 0.0003 at any z 0.0116 with a heavier catalogue galaxy within 500 kpc and similar z 0.0000
+  fine rings 0-125,125-250,...  all [ 0.0346 -0.0169 -0.2006 -0.5582 -0.8855] +- [0.0072 0.0203 0.0454 0.1598 0.4051]
+  fine rings 0-125,125-250,...  unflagged (zero = all empties, biased low) [-3.000e-04 -9.010e-02 -2.560e-01 -5.919e-01 -9.265e-01] +- [0.0051 0.014  0.0442 0.1594 0.4092]
+baseline                                   Q4=CROWDED R250 Z.3 n 10286 (a) 0.5237+-0.0520 f   6.98 [ 6.39,  7.49] | (b) rest 0.4164+-0.0323 f   6.42 [ 6.00,  6.79] phi 0.0098 comb   6.56 [ 6.15,  6.93]
+baseline                                   Q4=CROWDED R700 Z.3 n 10286 (a) 0.5237+-0.0520 f   3.98 [ 3.64,  4.30] | (b) rest 0.4164+-0.0323 f   3.65 [ 3.40,  3.87] phi 0.0098 comb   3.76 [ 3.52,  3.98]
+baseline                                   LONELY Q1+2 R250 Z.3 n 20774 (a) 0.0177+-0.0241 f   2.06 [ 0.00,  3.49] | (b) rest 0.0327+-0.0111 f   2.65 [ 1.67,  3.25] phi 0.0045 comb   2.75 [ 1.77,  3.35]
+baseline                                   LONELY Q1+2 R700 Z.3 n 20774 (a) 0.0177+-0.0241 f   1.12 [ 0.00,  1.88] | (b) rest 0.0327+-0.0111 f   1.43 [ 0.92,  1.75] phi 0.0045 comb   1.50 [ 0.99,  1.82]
+not inside a catalogued cluster (same z)   Q4=CROWDED R250 Z.3 n 10197 (a) 0.3985+-0.0357 f   6.29 [ 5.82,  6.72] | (b) rest 0.4012+-0.0303 f   6.33 [ 5.93,  6.69] phi 0.0067 comb   6.43 [ 6.03,  6.79]
+not inside a catalogued cluster (same z)   LONELY Q1+2 R250 Z.3 n 20769 (a) 0.0172+-0.0241 f   2.04 [ 0.00,  3.48] | (b) rest 0.0322+-0.0110 f   2.64 [ 1.64,  3.24] phi 0.0045 comb   2.73 [ 1.75,  3.34]
+not inside a catalogued cluster (any z)    Q4=CROWDED R250 Z.3 n 10058 (a) 0.3643+-0.0351 f   6.07 [ 5.58,  6.51] | (b) rest 0.3923+-0.0302 f   6.27 [ 5.87,  6.64] phi 0.0051 comb   6.35 [ 5.95,  6.71]
+not inside a catalogued cluster (any z)    LONELY Q1+2 R250 Z.3 n 20528 (a) -0.0088+-0.0212 f   0.00 [ 0.00,  2.68] | (b) rest 0.0204+-0.0108 f   2.19 [ 0.00,  2.93] phi 0.0038 comb   2.27 [ 0.09,  3.01]
+no heavier neighbour within 500 kpc        Q4=CROWDED R250 Z.3 n 10285 (a) 0.5239+-0.0520 f   6.98 [ 6.39,  7.49] | (b) rest 0.4166+-0.0322 f   6.42 [ 6.00,  6.79] phi 0.0098 comb   6.56 [ 6.15,  6.93]
+no heavier neighbour within 500 kpc        LONELY Q1+2 R250 Z.3 n 20773 (a) 0.0177+-0.0241 f   2.06 [ 0.00,  3.49] | (b) rest 0.0327+-0.0110 f   2.65 [ 1.67,  3.25] phi 0.0045 comb   2.75 [ 1.77,  3.35]
+Traceback (most recent call last):
+  File "SCRATCH/blind_x/extra.py", line 40, in <module>
+    rep('heavier neighbour within 500 kpc',setup(1,mask=lambda g:big))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/blind_x/extra.py", line 35, in rep
+    d=o[nm]; r=fits(d,get(cfg,comp,A1)[0]); print('%-42s'%lab,nm,cfg,'n',len(d['w']),'(a) %.4f+-%.4f f %s | (b) rest %.4f+-%.4f f %s phi %.4f comb %s'%(r['ma'],r['sa'],fmt(r['a']),r['mr'],r['sr'],fmt(r['r']),r['phi'],fmt(r['c'])),flush=True)
+               ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/blind_x/fit.py", line 25, in fits
+    ma,sa=me(Xa,W); mr,sr=me(Xr,Wr)
+          ~~^^^^^^
+  File "SCRATCH/blind_x/fit.py", line 24, in me
+    def me(X,Wt): m=X.sum()/Wt.sum(); return m,J((X.sum()-X)/(Wt.sum()-Wt))
+                                               ~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/blind_x/fit.py", line 19, in <lambda>
+    U=np.unique(d['p']); n=len(U); J=lambda v:np.sqrt((n-1)/n*((v-v.mean(0))**2).sum(0))
+                                                      ~~~~~^~
+ZeroDivisionError: division by zero

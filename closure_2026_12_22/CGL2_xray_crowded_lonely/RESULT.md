@@ -42,12 +42,32 @@ The criteria gave 75 per cent odds to a SHORT word for the crowded quarter. That
 - It does not rule the needed gas out. CGL1's finding (pressure map) stands: gas running on to 700 kpc is short on the canonical footing, and on that footing the light now agrees to within its ends (3.93 against a least need of 3.72 and a central need of 6.05).
 - The lonely half can hardly be decided with these tiles: with the needed gas planted it still read CANNOT TELL 17 times of 20.
 - All light was given to gas. Black holes and the stars' own X-ray sources are in it, so the upper ends are safe and the lower ends are not.
-- Reported light 0.5 to 2 keV inside 250 kpc: 1.88e42 +- 0.11e42 erg/s crowded, all sources, 0.08e42 +- 0.05e42 lonely.
+- Mean light, 0.5 to 2 keV inside 250 kpc, all sources: crowded 1.88e42 +- 0.11e42 erg/s if the gas is at 0.25 keV, 1.07e42 +- 0.09e42 (repeat) if at 0.7 keV; lonely 0.08e42 +- 0.05e42 and 0.04e42 +- 0.05e42.
 
 ## Checks
 KA1 light of a planted gas ball 4.676e40 against 4.691e40; KA2 known clusters seen over expected 1.17 (n 261; passes under D3's wider line, set after it was seen); KA3 empty places as galaxies +0.05 +- 1.17 per cent; KA4 1.0000; KA5 X-ray hosts 58 sigma. Twins: needed gas and too little gas each read right 20 of 20 in the crowded quarter.
 Colour: known clusters' shares by band within 0.01 of those expected from their catalogue temperatures (n 110); planted needed gas read right 20 of 20, planted black-hole light 20 of 20, both footings.
 
+## The independent repeat (`blind/`, separate agent, own code, own empty places, saw no CGL number)
+| star masses inside 250 kpc | first run | repeat |
+|---|---|---|
+| crowded, edge 250, 0.3 solar, canonical | 6.50 [5.95, 6.80] | 6.56 [6.15, 6.93] |
+| the same, alt | 6.13 [5.60, 6.42] | 6.18 [5.79, 6.54] |
+| crowded, edge 700, canonical / alt | 3.75 / 3.60 | 3.76 / 3.61 |
+| crowded, light at 0-250 / 250-500 kpc, counts per galaxy | 0.416 +- 0.025 / 0.361 +- 0.043 (per 135 s) | 0.416 +- 0.032 / 0.424 +- 0.041 |
+| crowded, share of the light above 1.0 keV | 0.387 | 0.379 +- 0.028 |
+| crowded, all light as gas of 1.0 keV, canonical | 3.59 | 3.83 (all sources, one part) |
+| lonely, edge 250, canonical | 2.17 [-1.22, 2.99] | 2.75 [1.77, 3.35] |
+
+**They agree on the crowded quarter, amount and colour.** The repeat found the colour problem and the light beyond 250 kpc by itself. It also found:
+- The crowded quarter's redshift halves disagree (6.31 [5.85, 6.71] below 0.33, 8.56 [7.87, 9.18] above; here 5.51 and 7.24 about 0.2). The model gas is too cool, so its light fades too fast with distance. That is the colour problem again.
+- The lonely half: with bright places apart it sees a 3 sigma excess, 0.033 +- 0.011 counts, which lies within 125 kpc, so a nucleus or the stars' own sources could make it. Not decided.
+- Known clusters give 1.23 to 1.29 times the expected counts in its code, 1.17 here. With that area every amount falls by about 7 per cent.
+- Setting bright places apart adds about 0.1 star masses of false gas, from chance bright sources.
+- Lonely galaxies sit in slightly darker sky than random places, so the zero level can hide some of their light.
+- A stack of light gives a brightness-weighted amount, above the true mean if galaxies differ.
+Both runs use the same tiles and galaxies, so they are not independent data.
+
 ## Found on the way: RAW13's camera area
 RAW13 and RAW13b (9 December) took 1237 cm2 as the on-axis area. It is the average over the field of view, and the exposure maps already carry the loss off axis, so it was counted twice (D1). The survey's own conversion gives an area 1.49 times larger, which lowers a gas mass from light by 0.09 dex; its cluster catalogue would give 0.12.
-GDC1 (21 December) had measured the raw route to read 0.130 +- 0.014 dex high without finding why. This is probably the cause. G13a is NOT DECIDED since 21 December for that excess, so no word changes. Not re-run here.
+GDC1 (21 December) had measured the raw route to read 0.130 +- 0.014 dex high without finding why. This is probably most of the cause. G13a is NOT DECIDED since 21 December for that excess, so no word changes. Not re-run here.

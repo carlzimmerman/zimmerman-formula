@@ -1,0 +1,31 @@
+all 136890 nan lam 0 lam range -8.659567868463036 61.23207254833956 z 0.1000166014 0.4999980628 mid 10.600095570704651 11.82529591140747 ur nan 0
+slice 0 red 1737 blue 21 edges [-0.5   0.8   2.56] red per quarter [435 434 434 434] blue [6 6 4 5]
+slice 1 red 3145 blue 436 edges [-0.54  0.79  2.75] red per quarter [787 786 786 786] blue [145 135 102  54]
+slice 2 red 5627 blue 1160 edges [-0.73  0.8   2.89] red per quarter [1407 1407 1406 1407] blue [392 310 297 161]
+slice 3 red 8665 blue 1827 edges [-0.89  0.76  2.92] red per quarter [2167 2166 2166 2166] blue [551 536 462 278]
+slice 4 red 9884 blue 2950 edges [-1.    0.69  2.95] red per quarter [2471 2471 2471 2471] blue [906 833 758 453]
+slice 5 red 13597 blue 6245 edges [-1.09  0.79  3.23] red per quarter [3400 3399 3399 3399] blue [2061 1796 1551  837]
+slice 6 red 10134 blue 5877 edges [-0.91  1.15  3.7 ] red per quarter [2534 2533 2533 2534] blue [2062 1717 1322  776]
+slice 7 red 3696 blue 2995 edges [-0.3   2.09  5.14] red per quarter [924 924 924 924] blue [1190  867  619  319]
+Q4=CROWDED weight share inside R500 of a catalogued cluster at same z 0.0069 at any z 0.0210 with a heavier catalogue galaxy within 500 kpc and similar z 0.0001
+  fine rings 0-125,125-250,...  all [0.2492 0.2745 0.4447 0.4136 0.7434] +- [0.0224 0.0359 0.0986 0.2018 0.5924]
+  fine rings 0-125,125-250,...  unflagged (zero = all empties, biased low) [0.1634 0.1341 0.2237 0.1349 0.5796] +- [0.0159 0.0226 0.0643 0.1757 0.5838]
+LONELY Q1+2 weight share inside R500 of a catalogued cluster at same z 0.0003 at any z 0.0116 with a heavier catalogue galaxy within 500 kpc and similar z 0.0000
+  fine rings 0-125,125-250,...  all [ 0.0346 -0.0169 -0.2006 -0.5582 -0.8855] +- [0.0072 0.0203 0.0454 0.1598 0.4051]
+  fine rings 0-125,125-250,...  unflagged (zero = all empties, biased low) [-3.000e-04 -9.010e-02 -2.560e-01 -5.919e-01 -9.265e-01] +- [0.0051 0.014  0.0442 0.1594 0.4092]
+nearest catalogue galaxy, arcmin: empties 50/90/99 pct [ 2.68 25.11 80.28] galaxies (next one) [2.56 4.31 5.93] share of empties beyond 8 arcmin 0.17961772515802157 gal 0.0005753037778281411
+kept empties 0.8203822748419785 galaxies with >=20 34388
+empties within 8 arcmin of a catalogue galaxy Q4=CROWDED R250 Z.3 n 9692 (a) 0.5082+-0.0581 f   6.89 [ 6.22,  7.47] | (b) rest 0.4142+-0.0333 f   6.40 [ 5.97,  6.79] phi 0.0095 comb   6.54 [ 6.11,  6.92]
+empties within 8 arcmin of a catalogue galaxy LONELY Q1+2 R250 Z.3 n 19611 (a) 0.0247+-0.0257 f   2.37 [ 0.00,  3.69] | (b) rest 0.0337+-0.0127 f   2.69 [ 1.51,  3.35] phi 0.0043 comb   2.78 [ 1.61,  3.44]
+   rings (a) Q4=CROWDED [0.5082 0.4257 0.4665 1.1291] (b rest) [0.4142 0.419  0.4417 0.4723]
+   rings (a) LONELY Q1+2 [ 0.0247 -0.1861 -0.5181 -0.7302] (b rest) [ 0.0337 -0.0707 -0.2448 -0.0894]
+kept empties 0.7746290544576688 galaxies with >=20 29195
+empties within 5 arcmin of a catalogue galaxy Q4=CROWDED R250 Z.3 n 9433 (a) 0.5058+-0.0593 f   6.89 [ 6.20,  7.48] | (b) rest 0.4171+-0.0334 f   6.43 [ 6.00,  6.81] phi 0.0093 comb   6.56 [ 6.14,  6.95]
+empties within 5 arcmin of a catalogue galaxy LONELY Q1+2 R250 Z.3 n 19068 (a) 0.0293+-0.0263 f   2.53 [ 0.00,  3.80] | (b) rest 0.0340+-0.0130 f   2.69 [ 1.49,  3.37] phi 0.0043 comb   2.79 [ 1.59,  3.46]
+   rings (a) Q4=CROWDED [0.5058 0.4253 0.44   1.3336] (b rest) [0.4171 0.4167 0.4339 0.455 ]
+   rings (a) LONELY Q1+2 [ 0.0293 -0.1375 -0.4339 -0.575 ] (b rest) [ 0.034  -0.0664 -0.257  -0.0714]
+Traceback (most recent call last):
+  File "SCRATCH/blind_x/extra2.py", line 55, in <module>
+    cumr=np.array([sum(d['w']*d['t']*np.exp([0]) for _ in[0])*0+ (rates(T[q],d['m'],d['z'])*d['t'][:,None]*d['w'][:,None]).sum(0)/d['w'].sum() for q in range(4)])
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (10286,) (73,) 
