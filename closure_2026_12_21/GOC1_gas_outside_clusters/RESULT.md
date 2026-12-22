@@ -1,5 +1,7 @@
 # GOC1 result: UNDECIDED by its own rule, leaning to gas that light clusters lost from their insides
 
+**Followed up on 2026-12-22 by `closure_2026_12_22/GOC2_deeper_pressure_map/RESULT.md`:** on a second telescope's map the rise just outside is weaker (1.4 sigma; word SHORT OUTSIDE TOO [FRAGILE]); both telescopes together give 0.68 +- 0.06 of a full share outside against 0.42 inside (4.5 sigma, after the fact). Read the two together.
+
 **Graded word, light clusters: UNDECIDED [FRAGILE].** The gas share just outside is higher than the weighed share inside by 2.8 sigma; the frozen line was 3. With a fault of the map removed (below) it is 2.5, and 2.0 in the blind second program. Part 2 (X-ray gas read too low?): **X-RAY GAS SOUND [FRAGILE]**, NO POWER once that fault is removed.
 Criteria `1b57d9dba0`, amendment A1 `1d012208cc` (before any cluster was read). Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. No number here uses a0, so both footings read the same. Clusters still count neither for nor against form B: standard cosmology predicts the same gas.
 
