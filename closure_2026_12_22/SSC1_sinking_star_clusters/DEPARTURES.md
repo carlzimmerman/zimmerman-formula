@@ -23,3 +23,9 @@
   The brightest bin holds only two clusters.
 - **D12. Post hoc, no word:** (a) the same grade without the two brightest clusters; (b) every cluster by itself instead of bins; (c) how much sinking the galaxy
   needs: S with its friction multiplied by 2, 3, 5, 8 and 12, and L by 2 and 3; (d) heavy clusters born closer in.
+- **D13. Later simulations (13 more runs, after the data).** The frozen K4 line (25 per cent) was passed by the first batch and is missed by three of the later runs: L 1e6 Msun
+  from 1.5 kpc with another random start (ratio 0.67), L 3e5 Msun (1.28), L alt from 2.5 kpc (1.40). Two L runs that differ only in the random start already differ
+  by 29 per cent (2.05 and 2.64 Gyr), so the line was finer than the simulations' own scatter. Inside 1 kpc the halo world sinks faster than the fast model says
+  (0.19 against 0.53 kpc). The settings in use were not changed; with all runs they would be C = 0.67 (L) and 1.20 (H).
+- **D14. Two more post hoc checks, no word:** (e) start sizes below 1 for S, whose best value sits at the edge of the frozen range; (f) all distances of L and H stretched by 1.1 to
+  1.35, because the direct simulation of the whole system leaves clusters farther out than the fast model.
