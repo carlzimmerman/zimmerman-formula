@@ -1,0 +1,125 @@
+== 1. Claim A: the constant ==
+  [PASS] kernel outside the band equals 2(W-sqrt(W^2-1))/W 
+  [PASS] kernel inside the band equals 2(z-sqrt(z^2-1))/z at shift 0.02 
+  [PASS] that closed form tends to 2 on the axis, from below 
+  [PASS] Re kernel <= 2 at every shift tried 
+  [PASS] kernel is negative for a growing mode (W^2 < 0) 
+  [PASS] K4 extremal spectrum equals 1-z/sqrt(z^2-1) at shift 0.005 
+  [PASS] K4 extremal spectrum: chi flat = 1 with S = 1/2, so 2 is sharp [0.995 0.994 0.99  0.94 ]
+  linear program, least S for chi >= 1 (exact limit 0.5): {0.1: 0.756, 0.05: 0.6319, 0.025: 0.5694}
+  [PASS] linear program tends to 1/2 from its own shift 
+== 2. Known media ==
+  K1 cold gas, sound mode w^2 = 1 - 0.4 (Jeans): chi0/S = 1.667, static kept to W0 = 0.775, bound ratio 0.4500
+  K1b self-gravitating Maxwellian (Vlasov): chi0/S = 1.667, static kept to W0 = 0.178, bound ratio 0.0237
+  K2 electron plasma, k*lD = 0.5 (Vlasov): chi0/S = 0.200, static kept to W0 = 2.622, bound ratio 0.6185
+  K3 ideal gas at rest (Vlasov): chi0/S = 1.000, static kept to W0 = 0.322, bound ratio 0.0466
+  [PASS] K1 to K3 obey the bound 
+  [PASS] f-sum = S for K1b 1.0000
+  [PASS] f-sum = S for K2  1.0000
+  [PASS] f-sum = S for K3  1.0000
+  [PASS] K1 static boost = 4 pi G rho/omega_k^2 (lead's formula, equality) 
+  [PASS] K2 static screening 1/eps = 1/(1+1/(k lD)^2) 
+== 3. Counterexample hunt ==
+  [PASS] 10000 random passive spectra: band average of chi never above 2 S/W0^2 largest/limit = 0.990
+  P7 dropped (one isolated speed): chi W0^2/(2S) = 5000, so the bound needs every speed up to w
+  P2 dropped (charge/inertia = q): S -> q^2 S, needed inertial density falls as 1/q^2
+  P5/P8 dropped (hot atmosphere, c_s = v/sqrt2 > w, piles up r^-2 from the mean): allowed; reaches out to v/sqrt(4 pi G rho_mean) = 4.7 Mpc at 200 km/s and needs 32 Gyr of sound crossing
+== 4. The law's static response and the least density ==
+  cosmic mean 2.276e-27 kg/m^3. l = 2, eps = 0.1. short = needed uniform density / mean; B = factor by which the law's own halo is too thin
+  canonical logM  9.40 r    10 w  100 nu_l   4.33 rho_req 7.61e-22 rho_halo 7.02e-23 short 3.35e+05 B 9.93 w_max 32
+  canonical logM  9.40 r    10 w  200 nu_l   4.33 rho_req 3.05e-21 rho_halo 7.02e-23 short 1.34e+06 B 39.7 w_max 32
+  canonical logM  9.40 r    10 w  600 nu_l   4.33 rho_req 2.74e-20 rho_halo 7.02e-23 short 1.20e+07 B 358 w_max 32
+  canonical logM  9.40 r    30 w  100 nu_l  11.84 rho_req 2.76e-22 rho_halo 7.70e-24 short 1.21e+05 B 32.6 w_max 18
+  canonical logM  9.40 r    30 w  200 nu_l  11.84 rho_req 1.10e-21 rho_halo 7.70e-24 short 4.84e+05 B 131 w_max 18
+  canonical logM  9.40 r    30 w  600 nu_l  11.84 rho_req 9.92e-21 rho_halo 7.70e-24 short 4.36e+06 B 1.18e+03 w_max 18
+  canonical logM  9.40 r   100 w  100 nu_l  37.70 rho_req 8.40e-23 rho_halo 7.07e-25 short 3.69e+04 B 108 w_max 10
+  canonical logM  9.40 r   100 w  200 nu_l  37.70 rho_req 3.36e-22 rho_halo 7.07e-25 short 1.48e+05 B 433 w_max 10
+  canonical logM  9.40 r   100 w  600 nu_l  37.70 rho_req 3.02e-21 rho_halo 7.07e-25 short 1.33e+06 B 3.9e+03 w_max 10
+  canonical logM 10.45 r    10 w  100 nu_l   1.77 rho_req 1.76e-22 rho_halo 2.25e-22 short 7.73e+04 B 0.736 w_max 117
+  canonical logM 10.45 r    10 w  200 nu_l   1.77 rho_req 7.03e-22 rho_halo 2.25e-22 short 3.09e+05 B 2.94 w_max 117
+  canonical logM 10.45 r    10 w  600 nu_l   1.77 rho_req 6.33e-21 rho_halo 2.25e-22 short 2.78e+06 B 26.5 w_max 117
+  canonical logM 10.45 r    30 w  100 nu_l   3.97 rho_req 7.55e-23 rho_halo 2.57e-23 short 3.32e+04 B 2.7 w_max 61
+  canonical logM 10.45 r    30 w  200 nu_l   3.97 rho_req 3.02e-22 rho_halo 2.57e-23 short 1.33e+05 B 10.8 w_max 61
+  canonical logM 10.45 r    30 w  600 nu_l   3.97 rho_req 2.72e-21 rho_halo 2.57e-23 short 1.19e+06 B 97.1 w_max 61
+  canonical logM 10.45 r   100 w  100 nu_l  11.68 rho_req 2.44e-23 rho_halo 2.37e-24 short 1.07e+04 B 9.41 w_max 33
+  canonical logM 10.45 r   100 w  200 nu_l  11.68 rho_req 9.77e-23 rho_halo 2.37e-24 short 4.29e+04 B 37.6 w_max 33
+  canonical logM 10.45 r   100 w  600 nu_l  11.68 rho_req 8.80e-22 rho_halo 2.37e-24 short 3.86e+05 B 339 w_max 33
+  canonical logM 11.50 r    10 w  100 nu_l   1.11 rho_req 2.58e-23 rho_halo 5.35e-22 short 1.13e+04 B 0.0479 w_max 457
+  canonical logM 11.50 r    10 w  200 nu_l   1.11 rho_req 1.03e-22 rho_halo 5.35e-22 short 4.53e+04 B 0.192 w_max 457
+  canonical logM 11.50 r    10 w  600 nu_l   1.11 rho_req 9.28e-22 rho_halo 5.35e-22 short 4.08e+05 B 1.72 w_max 457
+  canonical logM 11.50 r    30 w  100 nu_l   1.67 rho_req 1.70e-23 rho_halo 8.14e-23 short 7.46e+03 B 0.197 w_max 225
+  canonical logM 11.50 r    30 w  200 nu_l   1.67 rho_req 6.80e-23 rho_halo 8.14e-23 short 2.99e+04 B 0.789 w_max 225
+  canonical logM 11.50 r    30 w  600 nu_l   1.67 rho_req 6.12e-22 rho_halo 8.14e-23 short 2.69e+05 B 7.1 w_max 225
+  canonical logM 11.50 r   100 w  100 nu_l   3.92 rho_req 6.68e-24 rho_halo 7.89e-24 short 2.94e+03 B 0.777 w_max 113
+  canonical logM 11.50 r   100 w  200 nu_l   3.92 rho_req 2.67e-23 rho_halo 7.89e-24 short 1.17e+04 B 3.11 w_max 113
+  canonical logM 11.50 r   100 w  600 nu_l   3.92 rho_req 2.41e-22 rho_halo 7.89e-24 short 1.06e+05 B 28 w_max 113
+  alt       logM  9.40 r    10 w  100 nu_l   4.69 rho_req 8.45e-22 rho_halo 7.72e-23 short 3.71e+05 B 10 w_max 32
+  alt       logM  9.40 r    10 w  200 nu_l   4.69 rho_req 3.38e-21 rho_halo 7.72e-23 short 1.49e+06 B 40.1 w_max 32
+  alt       logM  9.40 r    10 w  600 nu_l   4.69 rho_req 3.04e-20 rho_halo 7.72e-23 short 1.34e+07 B 361 w_max 32
+  alt       logM  9.40 r    30 w  100 nu_l  12.96 rho_req 3.04e-22 rho_halo 8.47e-24 short 1.34e+05 B 32.8 w_max 17
+  alt       logM  9.40 r    30 w  200 nu_l  12.96 rho_req 1.22e-21 rho_halo 8.47e-24 short 5.34e+05 B 131 w_max 17
+  alt       logM  9.40 r    30 w  600 nu_l  12.96 rho_req 1.09e-20 rho_halo 8.47e-24 short 4.81e+06 B 1.18e+03 w_max 17
+  alt       logM  9.40 r   100 w  100 nu_l  41.39 rho_req 9.24e-23 rho_halo 7.78e-25 short 4.06e+04 B 108 w_max 10
+  alt       logM  9.40 r   100 w  200 nu_l  41.39 rho_req 3.70e-22 rho_halo 7.78e-25 short 1.62e+05 B 434 w_max 10
+  alt       logM  9.40 r   100 w  600 nu_l  41.39 rho_req 3.33e-21 rho_halo 7.78e-25 short 1.46e+06 B 3.9e+03 w_max 10
+  alt       logM 10.45 r    10 w  100 nu_l   1.87 rho_req 2.00e-22 rho_halo 2.49e-22 short 8.77e+04 B 0.751 w_max 115
+  alt       logM 10.45 r    10 w  200 nu_l   1.87 rho_req 7.99e-22 rho_halo 2.49e-22 short 3.51e+05 B 3 w_max 115
+  alt       logM 10.45 r    10 w  600 nu_l   1.87 rho_req 7.19e-21 rho_halo 2.49e-22 short 3.16e+06 B 27 w_max 115
+  alt       logM 10.45 r    30 w  100 nu_l   4.30 rho_req 8.39e-23 rho_halo 2.82e-23 short 3.69e+04 B 2.72 w_max 61
+  alt       logM 10.45 r    30 w  200 nu_l   4.30 rho_req 3.36e-22 rho_halo 2.82e-23 short 1.47e+05 B 10.9 w_max 61
+  alt       logM 10.45 r    30 w  600 nu_l   4.30 rho_req 3.02e-21 rho_halo 2.82e-23 short 1.33e+06 B 98 w_max 61
+  alt       logM 10.45 r   100 w  100 nu_l  12.78 rho_req 2.70e-23 rho_halo 2.60e-24 short 1.18e+04 B 9.44 w_max 33
+  alt       logM 10.45 r   100 w  200 nu_l  12.78 rho_req 1.08e-22 rho_halo 2.60e-24 short 4.74e+04 B 37.8 w_max 33
+  alt       logM 10.45 r   100 w  600 nu_l  12.78 rho_req 9.70e-22 rho_halo 2.60e-24 short 4.26e+05 B 340 w_max 33
+  alt       logM 11.50 r    10 w  100 nu_l   1.13 rho_req 3.06e-23 rho_halo 6.18e-22 short 1.34e+04 B 0.0491 w_max 451
+  alt       logM 11.50 r    10 w  200 nu_l   1.13 rho_req 1.22e-22 rho_halo 6.18e-22 short 5.38e+04 B 0.196 w_max 451
+  alt       logM 11.50 r    10 w  600 nu_l   1.13 rho_req 1.10e-21 rho_halo 6.18e-22 short 4.84e+05 B 1.77 w_max 451
+  alt       logM 11.50 r    30 w  100 nu_l   1.76 rho_req 1.94e-23 rho_halo 9.03e-23 short 8.50e+03 B 0.201 w_max 223
+  alt       logM 11.50 r    30 w  200 nu_l   1.76 rho_req 7.74e-23 rho_halo 9.03e-23 short 3.40e+04 B 0.806 w_max 223
+  alt       logM 11.50 r    30 w  600 nu_l   1.76 rho_req 6.97e-22 rho_halo 9.03e-23 short 3.06e+05 B 7.25 w_max 223
+  alt       logM 11.50 r   100 w  100 nu_l   4.25 rho_req 7.43e-24 rho_halo 8.68e-24 short 3.26e+03 B 0.784 w_max 113
+  alt       logM 11.50 r   100 w  200 nu_l   4.25 rho_req 2.97e-23 rho_halo 8.68e-24 short 1.31e+04 B 3.14 w_max 113
+  alt       logM 11.50 r   100 w  600 nu_l   4.25 rho_req 2.68e-22 rho_halo 8.68e-24 short 1.18e+05 B 28.2 w_max 113
+  w_max of the law's own halo / sqrt(G M_b/r), l = 2: 0.92 to 1.24
+  higher l (log M 11.5, 30 kpc, w 200): can l=2: short 2.99e+04, B 0.789; can l=3: short 6.50e+04, B 1.77; can l=5: short 1.78e+05, B 4.93; can l=10: short 7.26e+05, B 20.2; alt l=2: short 3.40e+04, B 0.806; alt l=3: short 7.42e+04, B 1.81; alt l=5: short 2.04e+05, B 5.07; alt l=10: short 8.30e+05, B 20.8
+  [PASS] Newton probe solver: f(R) = -R/(2l+1)/R -0.9957
+  [PASS] halo density integrates to the law's phantom mass 1.0006
+== 5. Form B's clock charge in a host: direct solution with the frequency kept ==
+  [PASS] form B at w -> 0 returns the static law 1.0000
+  canonical logM  9.40 r   10: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.735  -0.230  -0.048  -0.012  -0.001
+  canonical logM  9.40 r   30: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.293  -0.060  -0.014  -0.003  -0.000
+  canonical logM  9.40 r  100: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.073  -0.017  -0.004  -0.001  -0.000
+  canonical logM 10.45 r   10: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.151   1.269  -0.560  -0.192  -0.018
+  canonical logM 10.45 r   30: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.381  -1.631  -0.208  -0.044  -0.005
+  canonical logM 10.45 r  100: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.677  -0.244  -0.051  -0.012  -0.001
+  canonical logM 11.50 r   10: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.025   1.071   1.139   0.978  -0.369
+  canonical logM 11.50 r   30: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.057   1.157   1.245  -0.790  -0.070
+  canonical logM 11.50 r  100: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.156   1.407  -1.563  -0.176  -0.017
+  alt       logM  9.40 r   10: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.958  -0.228  -0.048  -0.011  -0.001
+  alt       logM  9.40 r   30: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.291  -0.059  -0.014  -0.003  -0.000
+  alt       logM  9.40 r  100: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.073  -0.017  -0.004  -0.001  -0.000
+  alt       logM 10.45 r   10: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.153   1.285  -0.870  -0.186  -0.017
+  alt       logM 10.45 r   30: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.388  -1.748  -0.206  -0.044  -0.005
+  alt       logM 10.45 r  100: share of the extra pull kept at w = 25, 50, 100, 200, 600:  -0.763  -0.243  -0.051  -0.012  -0.001
+  alt       logM 11.50 r   10: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.025   1.071   1.143   0.991  -0.343
+  alt       logM 11.50 r   30: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.057   1.160   1.263  -1.140  -0.068
+  alt       logM 11.50 r  100: share of the extra pull kept at w = 25, 50, 100, 200, 600:   1.158   1.416  -1.511  -0.173  -0.016
+  [PASS] form B: speed-averaged share at 200 km/s is below Claim A's limit 1.020 <= 1.141
+== 6. Satellites (information): size 1 kpc, host log M 11.5, w 200 km/s, plane-wave formula ==
+  canonical r   30 radial     nu 1.32: needs 7.27e-21 kg/m^3 = 8.94e+01 x the host halo there
+  canonical r   30 transverse nu 1.98: needs 2.20e-20 kg/m^3 = 2.70e+02 x the host halo there
+  canonical r  100 radial     nu 2.83: needs 4.13e-20 kg/m^3 = 5.23e+03 x the host halo there
+  canonical r  100 transverse nu 5.11: needs 9.26e-20 kg/m^3 = 1.17e+04 x the host halo there
+  alt       r   30 radial     nu 1.38: needs 8.58e-21 kg/m^3 = 9.50e+01 x the host halo there
+  alt       r   30 transverse nu 2.11: needs 2.49e-20 kg/m^3 = 2.76e+02 x the host halo there
+  alt       r  100 radial     nu 3.06: needs 4.63e-20 kg/m^3 = 5.34e+03 x the host halo there
+  alt       r  100 transverse nu 5.56: needs 1.03e-19 kg/m^3 = 1.18e+04 x the host halo there
+== 7. Polarisation at the mean density ==
+  canonical: displacement needed at 30 kpc 804 Mpc = 2.7e+04 r
+  alt: displacement needed at 30 kpc 912 Mpc = 3.0e+04 r
+  rate sqrt(4 pi G rho_mean) = 1/(23 Gyr)
+== 8. Superfluid (P1 broken): wave speed instead of density. BK 2015 eqs 30, 44, fiducials m 0.6 eV, Lambda 0.2 meV, PROVISIONAL ==
+  centre of a 1e12 Msun condensate: c_s 345 km/s (the paper quotes 220 as typical); static law kept only for w below c_s; largest change 1/(1-w^2/c_s^2) at 220: w 100: 1.26, w 200: 5.76, w 600: -0.16
+  canonical: smallest shortfall at 30 kpc (eps 0.5) = 4.15e+03 -> BOUND HOLDS
+  alt: smallest shortfall at 30 kpc (eps 0.5) = 4.72e+03 -> BOUND HOLDS
+checks 19/19; word {'canonical': 'BOUND HOLDS', 'alt': 'BOUND HOLDS'}
