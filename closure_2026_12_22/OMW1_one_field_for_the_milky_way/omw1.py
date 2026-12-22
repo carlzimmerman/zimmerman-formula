@@ -47,7 +47,9 @@ _pd = {ft: np.array([sealed(ft, "PD", "B1_s1") ** 2 / sealed(ft, "RMv", "B1_s1")
 
 # ---- the rows
 RING = json.load(open(os.path.join(REPO, "closure_2026_12_21", "MGR1_milky_way_gate_rescore", "mgr1.json")))["rings"]; LM = lambda M, r: 0.5 * math.log(G * M / r); L10 = math.log(10.0)
-D1 = dict(R=np.array(RING["R"]), V=np.array(RING["V"]), iC=np.linalg.inv(np.array(RING["C"])), C=np.array(RING["C"])); DISC = dict(D2=(20.0, 217.9, math.hypot(2.8, 3.0), math.hypot(2.8, 3.0)), D3=(20.0, 214.9, math.hypot(3.6, 3.0), math.hypot(3.4, 3.0)))   # R, V, error below, error above
+D1 = dict(R=np.array(RING["R"]), V=np.array(RING["V"]), iC=np.linalg.inv(np.array(RING["C"])), C=np.array(RING["C"]), C0=np.array(RING["C"]));
+def set_eps(e): D1["C"] = D1["C0"] + np.eye(17) * e * e; D1["iC"] = np.linalg.inv(D1["C"])   # A1: streaming, km/s, each ring by itself
+ DISC = dict(D2=(20.0, 217.9, math.hypot(2.8, 3.0), math.hypot(2.8, 3.0)), D3=(20.0, 214.9, math.hypot(3.6, 3.0), math.hypot(3.4, 3.0)))   # R, V, error below, error above
 HALO = dict(H1=(32.4, LM(2.85e11, 32.4), 0.5 * 0.10 / 2.85, 0.5 * 0.10 / 2.85), H3=(50.0, math.log(169.5), 3.0 / 169.5, 3.0 / 169.5), H4=(50.0, LM(4.59e11, 50.0), 0.5 * 0.37 / 4.59, 0.5 * 0.48 / 4.59), H6=(90.0, math.log(151.0), 14 / 151, 14 / 151), H7=(221.6, LM(12.4e11, 221.6), 0.5 * 1.6 / 12.4, 0.5 * 1.6 / 12.4))
 _r2 = np.array([30.0, 50.0, 80.0]); _s2 = 0.5 * L10 * np.array([0.0261, 0.0390, 0.0565]); H2 = dict(r=_r2, y=np.array([LM(10 ** a, r) for a, r in zip((11.4095, 11.6537, 11.8032), _r2)]), C=np.outer(_s2, _s2) * np.array([[1, 0.05, 0.19], [0.05, 1, 0.47], [0.19, 0.47, 1]]))
 NAMES = dict(D1="17 disc rings, 8 to 17 kpc", D2="Cepheids, 20 kpc", D3="bar resonances, 20 kpc", H1="Orphan stream, 32 kpc", H2="DESI halo stars, 30/50/80", H3="halo stars DR4, 50 kpc", H4="NGC 5466 stream, 50 kpc", H5="Sagittarius stream, 15 to 100", H6="FHS2 star speeds, 90 kpc", H7="48 satellites, 222 kpc")
@@ -58,7 +60,7 @@ def sag_load():
     global SAG
     q = json.load(open(os.path.join(HERE, "omw1_sag.json"))); U = np.array(q["U"]); c, l, w = q["gp"]; al = np.array(q["alpha"]); mu = q["mean"]; lo, hi = np.array(q["lo"]), np.array(q["hi"])
     def f(u):
-        x = np.clip(u, lo, hi); d = ((x - U) / np.array(l)) ** 2; k = c * np.exp(-0.5 * d.sum(1)); return max(0.0, float(k @ al + mu)) + 400.0 * float(((u - x) ** 2).sum()) * 25
+        x = np.clip(u, lo, hi); d = ((x - U) / np.array(l)) ** 2; k = c * np.exp(-0.5 * d.sum(1)); return max(0.0, math.exp(float(k @ al + mu)) - 1.0) + 1e4 * float(((u - x) ** 2).sum())
     SAG = f
 RT = np.geomspace(15.0, 100.0, 24)
 _LR = np.linspace(math.log(2.0), math.log(100.0), 60); _Z = 0.5 * (_LR[:, None] - 0.5 * np.log(np.exp(2 * _LR)[:, None] + RT[None] ** 2)); _Zm = _Z.mean(1); _Zc = _Z - _Zm[:, None]; _ZZ = (_Zc ** 2).sum(1); _Z3 = 0.5 * (_LR[:, None] - 0.5 * np.log(np.exp(2 * _LR)[:, None] + np.array([20.0, 45.0, 100.0])[None] ** 2))
@@ -97,12 +99,14 @@ KN = np.log([10.0, 20.0, 35.0, 60.0, 100.0, 220.0])
 def free_V2(p): return np.exp(2 * CubicSpline(KN, p, bc_type="natural")(np.clip(lnR, KN[0] - 0.5, KN[-1] + 0.2)))
 def fit_free(tau, use=ALL, over={}):
     x0 = 0.5 * np.log(np.interp(KN, lnR, law_sph("alt"))); f = lambda p: rows(free_V2(p), 1.0, use, tau, over=over); return mini(f, [x0], np.full(6, 0.04))
-def find_tau(use=ALL, over={}):
-    dof = sum(NDAT[k] for k in use) - 6; g = lambda t: fit_free(t, use, over).fun - dof; a = g(0.0)
-    if a <= 0: return 0.0, a + dof, dof
-    lo, hi = 0.0, 0.05
-    while g(hi) > 0 and hi < 0.4: lo, hi = hi, 2 * hi
-    return float(brentq(g, lo, hi, xtol=5e-4)), a + dof, dof
+HROWS = ("H1", "H2", "H3", "H4", "H5", "H6", "H7")
+def find_errors():
+    """A1: eps (rings, km/s) and tau (halo methods, share of the speed) from the free curve alone"""
+    def part(e, t): set_eps(e); q = fit_free(t); c, P = rows(free_V2(q.x), 1.0, ALL, t, parts=True); return P["D1"] - 15.0, sum(P[k] for k in HROWS) - 7.0
+    e, t = 0.0, 0.05; first = part(0.0, 0.0)
+    for _ in range(4):
+        g = lambda x: part(x, t)[0]; e = 0.0 if g(0.0) <= 0 else float(brentq(g, 0.0, 25.0, xtol=0.02)); h = lambda x: part(e, x)[1]; t = 0.0 if h(0.0) <= 0 else float(brentq(h, 0.0, 0.5, xtol=3e-4))
+    set_eps(e); return e, t, first[0] + 15.0, first[1] + 7.0
 def fit_B(ft, tau, use=ALL, over={}, pd=False, free=(), shape=False, a_mult=1.0):
     """best star mass (and the knobs named in free); with shape also A and b"""
     KNOB = dict(e=(0.02, 0.01), lrend=(math.log(90.0), 0.3), a=(1.0, 0.1), hot=(0.3, 0.2)); names = ["s"] + [k for k in free if k != "sfree"] + (["A", "b"] if shape else []); x0 = [1.0] + [KNOB[k][0] for k in free if k != "sfree"] + ([0.0, 0.0] if shape else []); st = [0.05] + [KNOB[k][1] for k in free if k != "sfree"] + ([0.02, 0.02] if shape else [])

@@ -23,10 +23,11 @@ def join():
     for fn in sorted(glob.glob(os.path.join(TMP, "sag_*.json"))):
         q = json.load(open(fn))
         for i, v, x in q["rows"]: c[i] = v; W[i] = x
-    ok = np.isfinite(c); y = np.minimum(c[ok], 60.0); U = U[ok]; g = GPR(CK(100.0, (1, 1e5)) * RBF([0.2, 0.2, 0.2], (0.02, 5.0)) + WhiteKernel(0.3, (1e-3, 20.0)), normalize_y=False, n_restarts_optimizer=2, random_state=1).fit(U, y - y.mean()); th = g.kernel_; a = float(th.k1.k1.constant_value); l = np.atleast_1d(th.k1.k2.length_scale).tolist(); w = float(th.k2.noise_level)
-    A = U / np.array(l); K = a * np.exp(-0.5 * ((A[:, None] - A[None]) ** 2).sum(-1)) + w * np.eye(len(U)); iK = np.linalg.inv(K); al = iK @ (y - y.mean()); loo = al / np.diag(iK); low = y < 15
-    json.dump(dict(U=U.tolist(), chi2=y.tolist(), P=P[ok].tolist(), best=[W[i] for i in np.where(ok)[0]], gp=[a, l, w], alpha=al.tolist(), mean=float(y.mean()), lo=U.min(0).tolist(), hi=U.max(0).tolist(), loo=float(np.sqrt((loo[low] ** 2).mean()))), open(os.path.join(HERE, "omw1_sag.json"), "w"))
-    s = f"OMW1 Sagittarius row: {ok.sum()} curves, chi^2 from {y.min():.2f} to {y.max():.0f}; {low.sum()} below 15; left-out error of the smooth map there {np.sqrt((loo[low] ** 2).mean()):.2f}; scales in ln V {np.round(l, 3)}, noise {w:.2f}\n"
+    ok = np.isfinite(c); c = c[ok]; U = U[ok]; y = np.log(np.minimum(c, 60.0) + 1.0)   # the map is made in ln(chi^2 + 1), the smoothest of four forms tried on left-out curves
+    g = GPR(CK(float(y.var()), (1e-2, 1e5)) * RBF([0.2, 0.2, 0.2], (0.02, 5.0)) + WhiteKernel(0.05, (1e-4, 20.0)), normalize_y=False, n_restarts_optimizer=2, random_state=1).fit(U, y - y.mean()); th = g.kernel_; a = float(th.k1.k1.constant_value); l = np.atleast_1d(th.k1.k2.length_scale).tolist(); w = float(th.k2.noise_level)
+    A = U / np.array(l); K = a * np.exp(-0.5 * ((A[:, None] - A[None]) ** 2).sum(-1)) + w * np.eye(len(U)); iK = np.linalg.inv(K); al = iK @ (y - y.mean()); loo = al / np.diag(iK); low = c < 6; ps = np.maximum(np.exp(y - loo) - 1, 0); e = float(np.sqrt(np.mean((ps[low] - c[low]) ** 2)))
+    json.dump(dict(U=U.tolist(), chi2=c.tolist(), P=P[ok].tolist(), best=[W[i] for i in np.where(ok)[0]], gp=[a, l, w], alpha=al.tolist(), mean=float(y.mean()), lo=U.min(0).tolist(), hi=U.max(0).tolist(), loo=e), open(os.path.join(HERE, "omw1_sag.json"), "w")); y = c
+    s = f"OMW1 Sagittarius row: {ok.sum()} curves, chi^2 from {y.min():.2f} to {y.max():.0f}; {low.sum()} below 6; left-out error of the smooth map there {e:.2f} (middle value {np.median(np.abs(ps[low] - c[low])):.2f}); scales in ln V {np.round(l, 3)}, noise {w:.2f}\n"
     o = np.argsort(y)[:12]; s += "  best curves, V at 20 / 45 / 100 kpc and chi^2: " + "; ".join(f"{'/'.join(f'{v:.0f}' for v in np.exp(U[i]))} {y[i]:.1f}" for i in o) + "\n"; print(s); open(os.path.join(HERE, "omw1_sag.out"), "w").write(s)
 if __name__ == "__main__":
     if sys.argv[1] == "part": part(int(sys.argv[2]), int(sys.argv[3]))
