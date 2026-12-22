@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""GAX1: why do the outer giants run too fast beyond 30 degrees, and what do they say once that is repaired? (FROZEN_CRITERIA.md, c76b6f6ae3)
+  python3 -B gax1.py CEH1_GIANTS.npz GAX1_KIN_DR4.npz        inputs outside the repository; needs gax1_density_data.json (T2) and gax1_sim_main.json, gax1_sim_side.json (corrections)
+theta = azimuth in the direction of rotation. kappa = 1/2, 5.41, L* FITTED; footings never pooled; adopts nothing."""
+import importlib.util, json, math, os, sys, time
+from multiprocessing import get_context
+import numpy as np
+import gax1_core as C
+P = lambda *a: os.path.join(C.HERE, "..", *a); sys.path.insert(0, P("NCM1_streaming_test")); import ncm1_core as Q
+_s = importlib.util.spec_from_file_location("mwd1_run", P("..", "closure_2026_12_03/MWD1_milky_way_decision_design/run/mwd1_run.py")); M = importlib.util.module_from_spec(_s); _s.loader.exec_module(M)
+J = lambda p: json.load(open(p)); A = lambda x: np.array(x, float)
+NC, T2, SM, SS = J(P("NCM1_streaming_test", "ncm1.json")), J(P(C.HERE, "gax1_density_data.json")), J(P(C.HERE, "gax1_sim_main.json")), J(P(C.HERE, "gax1_sim_side.json")); SG = {k: A(SM[k]) for k in ("d", "z", "s", "o", "i")}; IO, SO, II, SI, IOLD = T2["inv"], T2["total"], C.IIN, .0964, .6700355748961055; FT = ("canonical", "alt"); KEEP = 10.
+# ------------------------------------------------ real giants
+def real(path, snr=5., logg="logg", ruwe=99., ih=IO, old=False):
+    """MWD1's cuts, frame and 50-draw noise on one table; cells of gax1_core."""
+    Z = np.load(path); n = len(Z["ra"]); k = np.ones(n, bool) if old else (Z["plx"] >= snr * Z["eplx"]) & (Z[logg] >= 0) & (Z[logg] <= 2.2) & (Z["ruwe"] < ruwe); G = {q: Z[q][k] for q in ("ra", "dec", "plx", "eplx", "pmra", "pmdec", "rv", "epmra", "epmdec", "rho", "erv", "chem")}
+    cf = dict(M.CFG, r0=C.R0, zsun=C.ZS, vsun=tuple(C.VS), wedge=60.); fr = M.frame(cf["r0"], cf["zsun"], cf["vsun"]); R, phi, z, vR, vp, vz = M.to_cyl(G["ra"], G["dec"], G["plx"], G["pmra"], G["pmdec"], G["rv"], fr); m, _ = M.cut_masks(G, R, phi, z, vz, cf); m &= (R < 19) & (R > 7); K = M.mc_cov({q: v[m] for q, v in G.items()}, fr, np.random.default_rng(61211), 50)
+    o = dict(R=R[m], th=-np.degrees(np.angle(np.exp(1j * (phi - math.pi))))[m], z=z[m], vR=vR[m], vp=vp[m], vz=vz[m], CRR=K["CRR"], Cpp=K["Cpp"], Czz=K["Czz"], W=np.ones(int(m.sum())), d=1 / G["plx"][m]); return o, C.cells(o, ih, .3325635162887981 if old else II, nmin=100)
+def rjob(a):
+    nm, kw = a; o, c = real(FILES[1 if kw.get("old") else 2], **kw); r = dict(c=c, N=len(o["R"]))
+    if nm == "base": r["plant"] = C.cells(dict(o, vp=o["vp"] + 10. * (np.abs(o["th"]) >= 30)), IO, II, nmin=100)
+    return nm, r
+# ------------------------------------------------ small fits on the grid (rings x azimuth)
+def lsq(X, y, w, pr=None): F = X.T @ (w[:, None] * X) + (0 if pr is None else np.diag(pr)); b = np.linalg.solve(F, X.T @ (w * y)); c2 = float(np.sum(w * (y - X @ b) ** 2)); return b, np.linalg.inv(F), c2
+def ringfit(ys, cols, vs, k, prior=0.):
+    """one constant per ring and per quantity + one amplitude common to all quantities; prior = 1 / sigma^2 of the amplitude."""
+    X, y, w = [], [], []; nr = k.shape[0]; ri = np.repeat(np.arange(nr), k.shape[1])[k.ravel()]
+    for j, (a, b, v) in enumerate(zip(ys, cols, vs)): one = np.zeros((len(ri), nr * len(ys))); one[np.arange(len(ri)), ri + nr * j] = 1; X.append(np.column_stack([one, b[k]])); y.append(a[k]); w.append(1 / (v[k] + 9))
+    X, y, w = np.concatenate(X), np.concatenate(y), np.concatenate(w); u = np.abs(X).sum(0) > 0; b, S, c2 = lsq(X[:, u], y, w, np.r_[np.zeros(int(u.sum()) - 1), prior]); dof = len(y) - int(u.sum()); return float(b[-1]), float(math.sqrt(S[-1, -1] * max(1, c2 / max(dof, 1)))), c2, dof
+def jump(E, v, k):
+    r = []
+    for i in np.where(C.OUTR)[0]:
+        b, a = k[i] & (C.MID > 30), k[i] & (C.MID < 30)
+        if b.any() and a.any(): r.append(np.average(E[i][b], weights=1 / (v[i][b] + 9)) - np.average(E[i][a], weights=1 / (v[i][a] + 9)))
+    return float(np.mean(r)) if r else np.nan
+def sectors(t): return np.clip(((np.degrees(t) + 60) // 12), 0, 9)
+def jk(f, s): v = np.array([f(s != q) for q in range(10)]); v = v[np.isfinite(v)]; return float(math.sqrt((len(v) - 1) / len(v) * np.sum((v - v.mean()) ** 2)))
+def t1b(c, d, sg=SG, zr=1.):
+    """corrected cells, zero point (per 10 microarcsec) and the jump left; zr = 1 / prior^2."""
+    k = np.isfinite(c["V"]) & (np.abs(d[0]) <= KEEP) & (np.abs(d[1]) <= KEEP) & C.OUTR[:, None]; E, u = c["V"] - d[0] - C.fb("canonical", c["R"]), c["u"] - d[1]; s = sectors(c["t"]); fz = lambda q, both=("E", "u"), p=zr: ringfit([x for x, n in ((E, "E"), (u, "u")) if n in both], [sg["z"][j] for j, n in enumerate("Eu") if n in both], [c["vV" if n == "E" else "vu"] for n in "Eu" if n in both], k & q, p); all_ = np.ones(k.shape, bool); z = fz(all_)
+    f = lambda q: jump(E - fz(q)[0] * sg["z"][0], c["vV"], k & q); return dict(z=z, zE=fz(all_, ("E",), 0.), zu=fz(all_, ("u",), 0.), J=f(all_), eJ=jk(f, s), raw=jump(E, c["vV"], k), none=jump(c["V"] - C.fb("canonical", c["R"]), c["vV"], k), k=k, E=E, u=u, cells=int(k.sum()))
+# ------------------------------------------------ NCM1's fit with the repaired giants
+def cells_in(f, c, d, sg=SG, so=None, hw=60., keep=KEEP):
+    """Cepheid cells of NCM1 as stored + giant cells corrected by d; knobs as frozen."""
+    n = NC[f"cells {f}"]; ic = np.array(n["ceph"]); X0 = np.array(n["ex"])[:, :, ic]; k = np.isfinite(c["V"]) & (np.abs(d[0]) <= keep) & (np.abs(d[1]) <= keep) & (C.MID[None, :] < hw); g = {q: c[q][k] for q in C.COL}; out = g["R"] >= 12; E, u = g["V"] - d[0][k] - C.fb(f, g["R"]), g["u"] - d[1][k]; o_ = lambda q, j: sg[q][j][k]; Z = np.zeros(int(k.sum())); t = g["t"]
+    X1 = [(np.sin(t), np.cos(t)), (-np.cos(t), np.sin(t)), (Z, Z), (o_("z", 1), o_("z", 0)), (-o_("o", 1), g["slope"] * out - o_("o", 0)), (-o_("i", 1), g["slope"] * ~out - o_("i", 0)), (Z, (C.fb(f, g["R"], 3) - C.fb(f, g["R"], 1)) / .105), (-o_("s", 1), -o_("s", 0))]
+    X0 = np.concatenate([X0[:3], 0 * X0[:1], 0 * X0[:2], X0[6:7], 0 * X0[:1]]); bg = Q.background(lambda R: C.fb(f, R)); cat = lambda a, b: np.concatenate([a, b]); cv = np.array([[[a, x], [x, b]] for a, b, x in zip(g["vu"], g["vV"], g["cov"])]); C0 = np.array(n["C"])[ic]
+    r = dict(R=cat(A(n["R"])[ic], g["R"]), th=cat(A(n["th"])[ic], t), u=cat(A(n["u"])[ic], u), E=cat(A(n["E"])[ic], E), C=np.concatenate([np.array([[[a, x], [x, b]] for a, b, x in C0]), cv]), a=cat(A(n["a"])[ic], g["sR"] / bg[1](g["R"]))); return r, [(cat(X0[j][0], X1[j][0]), cat(X0[j][1], X1[j][1])) for j in range(8)], [5., 2., .07, 1., SO if so is None else so, SI, .06, 1.], bg, cat(np.ones(int(ic.sum()), bool), np.zeros(int(k.sum()), bool))
+def nokick(c, ex, pr, bg, k):
+    f = Q.kick_fit(c, None, bg, ex, pr, keep=k, kick=False); s = sectors(c["th"]); e = jk(lambda q: Q.kick_fit(c, None, bg, ex, pr, keep=k & q, kick=False)["off"], s); sf = f["se"] * math.sqrt(max(1, f["chi2"] / max(f["n"] - 1 - len(pr), 1))); return dict(off=f["off"], e=max(e, sf), jk=e, formal=sf, chi2=f["chi2"], n=f["n"], par=f["par"][1:].tolist())
+AGES = np.arange(.01, 1.001, .01)
+def kick(a):
+    nm, f, c, d, kw, sel = a; q, ex, pr, bg, ic = cells_in(f, c, d, **kw); k = np.ones(len(ic), bool) if sel is None else (ic if sel == "ceph" else ~ic); q = {x: v[k] for x, v in q.items()}; ex = [(x[k], y[k]) for x, y in ex]; D_ = NC[f"T4 {f}"]["D"]; sc = Q.scan_ages(q, bg, ex, pr, AGES, D_); w, hid = Q.kick_word(sc); old = [x for x in sc if x["T"] > .1 + 1e-9]; lo = min(old, key=lambda x: x["off"]); best = min(sc, key=lambda x: x["chi2"])
+    bf = Q.kick_fit(q, lo["T"], bg, ex, pr); return nm, f, dict(word=w, hides=hid, D=D_, lowest=dict(T=lo["T"], off=lo["off"], e=max(lo["jk"], lo["formal"]), jk=lo["jk"], formal=lo["formal"], chi2=lo["chi2"], knobs=bf["par"][1:9].tolist()), best=dict(T=best["T"], off=best["off"], chi2=best["chi2"], n=best["n"]), scan=[[x["T"], x["off"], x["jk"], x["formal"], x["chi2"], x["word"]] for x in sc], nokick=nokick(q, ex, pr, bg, np.ones(len(q["R"]), bool)), cells=[int((ic & k).sum()), int((~ic & k).sum())])
+if __name__ == "__main__":
+    t0 = time.time(); FILES = [None, sys.argv[1], sys.argv[2]]; LOG, BAD, O = [], [], {}
+    def say(s=""): print(s, flush=True); LOG.append(s)
+    def check(n, ok): say(f"  check {n}: {'PASS' if ok else 'FAIL'}"); BAD.extend([] if ok else [n])
+    with get_context("fork").Pool(5) as p: R_ = dict(p.imap_unordered(rjob, [("old", dict(old=True, ih=IOLD)), ("base", {}), ("snr8", dict(snr=8.)), ("zlogg", dict(logg="z_logg")), ("ruwe", dict(ruwe=1.4))], chunksize=1))
+    say(f"GAX1. Information; adopts nothing. kappa = 1/2, 5.41, L* FITTED; footings never pooled. Outer 1/h {IO:.3f} +- {SO:.3f} (T2), inner {II} +- {SI}\n  giants with DR4 distances: {R_['base']['N']}; with spectral distances: {R_['old']['N']}   ({time.time() - t0:.0f} s)")
+    old, b = R_["old"]["c"], R_["base"]["c"]; row = lambda x, k=None: " ".join("     ." if not np.isfinite(v) or (k is not None and not k[j]) else f"{v:+6.1f}" for j, v in enumerate(x)); lab = "        " + " ".join(f"{int(a):+6d}" for a in np.arange(12) * 10 - 55)
+    # ---- KA1
+    n = NC["cells canonical"]; ig = ~np.array(n["ceph"]); key = {(int(r), int(np.floor((math.degrees(t) + 60) / 10))): (u, e) for r, t, u, e in zip(A(n["R"])[ig], A(n["th"])[ig], A(n["u"])[ig], A(n["E"])[ig])}; dv = []
+    for (r, a), (u, e) in key.items(): i = list(C.RG).index(r); dv.append((old["u"][i, a] - u, old["V"][i, a] - C.fb("canonical", old["R"][i, a]) - e))
+    dv = np.abs(np.array(dv)).max(0); say("\n== checks on known answers =="); check(f"KA1 spectral cells against NCM1's stored {len(dv) and len(key)} cells: largest difference {dv[0]:.4f} (u), {dv[1]:.4f} km/s (excess), within 0.02", dv.max() < .02 and int(np.isfinite(old["V"]).sum()) == len(key))
+    ko, K = {k: A(v) for k, v in SS["ka obs"].items()}, {k: A(v) for k, v in SS["ka"].items()}; r = t1b(ko, K["d"], K, 0.); kk = r["k"]; E8 = ko["V"] - K["d"][0] - C.fb("canonical", ko["R"]); q, ex, pr, bg, ic = cells_in("canonical", ko, K["d"], K, so=.05); g = nokick(q, ex, pr, bg, ~ic)
+    check(f"KA2 simulated stars taken as real (planted excess 8, zero point +10): excess {g['off']:.2f} +- {g['e']:.2f}; zero point {10 * r['zE'][0]:.1f} +- {10 * r['zE'][1]:.1f} from the speeds, {10 * r['zu'][0]:.1f} +- {10 * r['zu'][1]:.1f} from the in-out motion", abs(g["off"] - 8) < 1.5 and abs(r["zE"][0] - 1) < .3 and abs(r["zu"][0] - 1) < .3); O["KA2"] = dict(excess=g, zE=r["zE"], zu=r["zu"])
+    # ---- T1a
+    sp = A(SS["spec"]); k = np.isfinite(old["V"]) & C.OUTR[:, None]; Eo = old["V"] - C.fb("canonical", old["R"]); aE, au = ringfit([Eo], [sp[0]], [old["vV"]], k), ringfit([old["u"]], [sp[1]], [old["vu"]], k); mr = ringfit([old["u"]], [sp[1][:, ::-1]], [old["vu"]], k); ok = lambda a: .5 <= a[0] <= 1.5 and a[0] >= 3 * a[1]; w1a = "MATCHES" if ok(aE) and ok(au) else "NO MATCH"; O["T1a"] = dict(aE=aE, au=au, mirrored=mr, word=w1a, jump_old=jump(Eo, old["vV"], k), jump_sim=jump(sp[0], old["vV"], k), jump_left=jump(Eo - aE[0] * sp[0], old["vV"], k), jump_left_1=jump(Eo - sp[0], old["vV"], k))
+    say(f"\n== T1a the old cells against the pattern that spectral distance errors make (no free number) ==\n  amplitude {aE[0]:.2f} +- {aE[1]:.2f} in the speeds, {au[0]:.2f} +- {au[1]:.2f} in the in-out motion (1 = exactly as simulated)\n  jump beyond 30 degrees: seen {O['T1a']['jump_old']:+.1f}, simulated {O['T1a']['jump_sim']:+.1f}, left {O['T1a']['jump_left_1']:+.1f} km/s\n  forward scatter left after noise removal, 12-18 kpc: seen {np.nanmean(old['sphi'][C.OUTR][:, C.MID < 30]):.1f} within and {np.nanmean(old['sphi'][C.OUTR][:, C.MID > 30]):.1f} beyond; simulated {np.nanmean(sp[2][C.OUTR][:, C.MID < 30]):.1f} and {np.nanmean(sp[2][C.OUTR][:, C.MID > 30]):.1f}\n  T1a: {w1a}")
+    # ---- T1b
+    r = t1b(b, SG["d"]); w1b = "JUMP GONE" if abs(r["J"]) < 5 and abs(r["J"]) < 2 * r["eJ"] else ("JUMP STAYS" if r["J"] >= 5 and r["J"] >= 2 * r["eJ"] else "UNCLEAR"); say(f"\n== T1b giants placed by Gaia, 12-18 kpc ==\n  V_c minus form B canonical, corrected (dots: not kept)\n{lab}")
+    for i in np.where(C.OUTR)[0]: say(f"  R {C.RG[i]}  " + row(r["E"][i], r["k"][i]))
+    say(f"  mean outward speed, corrected\n{lab}"); [say(f"  R {C.RG[i]}  " + row(r["u"][i], r["k"][i])) for i in np.where(C.OUTR)[0]]; say(f"  forward scatter left after noise removal: {np.nanmean(b['sphi'][C.OUTR][:, C.MID < 30]):.1f} within 30, {np.nanmean(b['sphi'][C.OUTR][:, (C.MID > 30) & (C.MID < 50)]):.1f} at 30-50 degrees; simulated {np.nanmean(SG['d'][2][C.OUTR][:, C.MID < 30]):.1f} and {np.nanmean(SG['d'][2][C.OUTR][:, (C.MID > 30) & (C.MID < 50)]):.1f}")
+    say(f"  zero point {10 * r['z'][0]:+.1f} +- {10 * r['z'][1]:.1f} microarcsec with the prior; alone: {10 * r['zE'][0]:+.1f} +- {10 * r['zE'][1]:.1f} from the speeds, {10 * r['zu'][0]:+.1f} +- {10 * r['zu'][1]:.1f} from the in-out motion\n  jump beyond 30 degrees: {r['none']:+.1f} uncorrected, {r['raw']:+.1f} corrected, {r['J']:+.1f} +- {r['eJ']:.1f} with the zero point removed; {r['cells']} cells\n  T1b: {w1b}"); O["T1b"] = {k: v for k, v in r.items() if k in ("z", "zE", "zu", "J", "eJ", "raw", "none", "cells")} | dict(word=w1b, E=r["E"], u=r["u"], k=r["k"]); O["cells"] = {k: v for k, v in b.items()}
+    k0 = r["k"]; rn = t1b(dict(b, V=np.where(k0, b["V"], np.nan)), np.zeros_like(SG["d"])); M1 = rn["J"] - r["J"]; M1h = jump(b["V"] - C.fb("canonical", b["R"]) - r["z"][0] * SG["z"][0], b["vV"], k0) - r["J"]; rp = t1b(R_["base"]["plant"], SG["d"]); say("\n== mutations =="); check(f"M1 without the correction the jump, read as defined (with its own fitted zero point), grows by {M1:+.1f} km/s (>= 5)", M1 >= 5); say(f"      the zero point soaks the correction up ({10 * rn['z'][0]:+.1f} instead of {10 * r['z'][0]:+.1f} microarcsec, jump {rn['J']:+.1f} +- {rn['eJ']:.1f}); with the zero point held the jump grows by {M1h:+.1f}")
+    pw = rp["J"] - r["J"] >= 5; say(f"  M2 power: +10 km/s planted beyond 30 degrees raises the jump by {rp['J'] - r['J']:+.1f} km/s: {'PASS' if pw else 'below 5, so the word of T1b is information only'}"); check(f"M3 mirrored pattern: amplitude in the in-out motion {mr[0]:+.2f} (negative)", mr[0] < 0); O["M"] = dict(M1=M1, M1_held=M1h, M1_J=rn["J"], M1_eJ=rn["eJ"], M1_z=rn["z"][0], M2=rp["J"] - r["J"], M3=mr[0], T1b_counts=pw)
+    a_, b_ = w1a == "MATCHES", w1b == "JUMP GONE" and pw; O["T1"] = "DISTANCE ERRORS ARE THE CAUSE" if a_ and b_ else ("PART OF THE CAUSE" if a_ or b_ else "NOT THE CAUSE"); say(f"\n  T1: {O['T1']}" + ("" if pw else "   (T1b does not count: M2 is below its power line)"))
+    # ---- T3, T4
+    Z0 = np.zeros_like(SG["d"]); s8, zl = A(SS["snr8"]), A(SS["zlogg"]); JB = [(nm, f, c, d, kw, sel) for f in FT for nm, c, d, kw, sel in (("frozen", b, SG["d"], {}, None), ("giants only", b, SG["d"], {}, "giants"), ("giants within 30", b, SG["d"], dict(hw=30.), None), ("giants only within 30", b, SG["d"], dict(hw=30.), "giants"), ("Cepheids only", b, SG["d"], {}, "ceph"), ("no correction", b, Z0, {}, None), ("S/N >= 8", R_["snr8"]["c"], s8, {}, None), ("spectral logg", R_["zlogg"]["c"], zl, {}, None), ("RUWE < 1.4", R_["ruwe"]["c"], SG["d"], {}, None), ("1/h held", b, SG["d"], dict(so=.03), None))]
+    with get_context("fork").Pool(5) as p: X = {(nm, f): v for nm, f, v in p.imap_unordered(kick, JB, chunksize=1)}
+    say("\n== T3 the repaired giants, no kick: excess beyond 12 kpc over form B =="); O["T3"] = {}
+    for f in FT:
+        g, g3 = X["giants only", f]["nokick"], X["giants only within 30", f]["nokick"]; w = "STILL ABOVE" if g["off"] >= 2 * g["e"] else "NOT ABOVE"; w3 = "STILL ABOVE" if g3["off"] >= 2 * g3["e"] else "NOT ABOVE"; O["T3"][f] = dict(all=g, in30=g3, word=w, word30=w3); say(f"  [{f}] all kept cells {g['off']:+.1f} +- {g['e']:.1f} (chi2 {g['chi2']:.0f} for {g['n']}): {w}; within 30 degrees {g3['off']:+.1f} +- {g3['e']:.1f} (chi2 {g3['chi2']:.0f} for {g3['n']}): {w3}; Cepheids {X['Cepheids only', f]['nokick']['off']:+.1f} +- {X['Cepheids only', f]['nokick']['e']:.1f}\n      knobs in units of their priors (Sun fwd, Sun in, -, zero point, 1/h out, 1/h in, baryons, error scale): " + " ".join(f"{v / q:+.1f}" for v, q in zip(g["par"], (5., 2., .07, 1., SO, SI, .06, 1.))))
+    say("\n== T4 one past kick, 10 to 1000 Myr ago ==")
+    for f in FT:
+        x = X["frozen", f]; cnt = {w: sum(s[5] == w for s in x["scan"]) for w in ("EXCLUDED", "UNDECIDED", "HIDES IT")}; lw = "LOOPHOLE CLOSED" if x["word"] in ("NO KICK FOUND", "ONLY A FRESH KICK") else "LOOPHOLE OPEN"; O[f"word {f}"] = lw
+        say(f"  [{f}] {x['cells'][0]} Cepheid + {x['cells'][1]} giant cells; without a kick {x['nokick']['off']:+.1f} +- {x['nokick']['e']:.1f}; ages excluded / undecided / hiding it {cnt['EXCLUDED']} / {cnt['UNDECIDED']} / {cnt['HIDES IT']}; T4: {x['word']}" + (f" ({1000 * min(x['hides']):.0f} to {1000 * max(x['hides']):.0f} Myr)" if x["hides"] else "") + f"\n      lowest offset still needed (kick older than 100 Myr) {x['lowest']['off']:+.1f} +- {x['lowest']['e']:.1f} at {1000 * x['lowest']['T']:.0f} Myr, knobs " + " ".join(f"{v / q:+.1f}" for v, q in zip(x["lowest"]["knobs"], (5., 2., .07, 1., SO, SI, .06, 1.))) + f"; D / 3 = {x['D'] / 3:.1f}\n      LANE WORD: {lw}")
+    say("\n== information: the same with other choices (lowest offset still needed by a kick older than 100 Myr; word) ==")
+    for nm in ("frozen", "giants only", "giants within 30", "giants only within 30", "Cepheids only", "no correction", "S/N >= 8", "spectral logg", "RUWE < 1.4", "1/h held"): say(f"  {nm:<24}" + "   ".join(f"[{f}] no kick {X[nm, f]['nokick']['off']:+5.1f} +- {X[nm, f]['nokick']['e']:.1f}; lowest {X[nm, f]['lowest']['off']:+5.1f} +- {X[nm, f]['lowest']['e']:.1f}, {X[nm, f]['word']}" for f in FT))
+    O["T4"] = {f"{nm} {f}": v for (nm, f), v in X.items()}; say(f"\nchecks failed: {len(BAD)}{': ' + '; '.join(BAD) if BAD else ''}; {time.time() - t0:.0f} s"); json.dump(O, open(os.path.join(C.HERE, "gax1.json"), "w"), default=lambda x: ((x.tolist() if np.asarray(x).dtype == bool else np.round(x, 5).tolist()) if hasattr(x, "tolist") else str(x))); open(os.path.join(C.HERE, "gax1.out"), "w").write("\n".join(LOG) + "\n"); sys.exit(1 if BAD else 0)

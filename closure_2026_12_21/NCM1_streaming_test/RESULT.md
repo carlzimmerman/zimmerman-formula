@@ -33,7 +33,8 @@ Lowest offset still needed beyond 12 kpc for any kick older than 100 Myr, km/s:
 | giants only within 30 degrees, as the excess itself | +6.1 +- 2.4 | +4.5 +- 2.4 | no / only at 370-380 Myr |
 | a freer kick (1, R, R2, R3) | +1.3 +- 2.8 | -0.4 +- 2.8 | yes / yes |
 
-- In the hiding solutions the kick supplies 4 to 7 km/s of the outer-minus-inner difference of about 14. The rest comes from the knobs, above all the giants' density length beyond 12 kpc: about 1.05 kpc instead of the measured 1.49 (1.5 to 1.7 sigma).
+- In the hiding solutions the kick supplies 4 to 7 km/s of the outer-minus-inner difference of about 14. The rest comes from the knobs, above all the giants' density length beyond 12 kpc: 2.3 to 2.7 kpc instead of the measured 1.49 (1.5 to 1.7 sigma).
+  (Corrected 2026-12-21 by GAX1: this line first said 1.05 kpc, a sign slip. See `CORRECTION_2026-12-21_GAX1.md`.)
   For the giants alone the knobs do it with no kick at all (offset -3.4 +- 2.3 / -6.4 +- 2.2).
 - The hiding ages describe the motions worse than the best age, 80 Myr, by 28 / 27 in scaled chi2, and at 80 Myr +8.3 +- 1.2 / +7.0 +- 1.2 is still needed.
 - The test can say no: a simulated set of the same cells, noise and knobs with a real excess and no streaming gave NO KICK FOUND in 30 of 30 cases on each footing.
