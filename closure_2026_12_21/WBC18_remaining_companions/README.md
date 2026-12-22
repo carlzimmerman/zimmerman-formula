@@ -1,8 +1,8 @@
 # WBC18: the 185 audited companions that were never published
 
 Checked 2026-12-21 and 22 with the checks of the published lists (WBC14) and a wider search of older catalogues. The rules were
-committed first (`FROZEN_CRITERIA.md`, 71dbd513d0; six addenda, 09008edcba, ddc8a3e99f, bafcaaec63, e78803c678, 8fd6d27529 and
-487547d3c3, each before its own numbers; the last was not blind). Nothing here is published, and the published records were not touched.
+committed first (`FROZEN_CRITERIA.md`, 71dbd513d0; seven addenda, 09008edcba, ddc8a3e99f, bafcaaec63, e78803c678, 8fd6d27529,
+487547d3c3 and 66d7c1f9e9, each before its own numbers; the last two not blind, or only in part). Nothing here is published, and the published records were not touched.
 
 ## Result
 
@@ -50,8 +50,14 @@ The share at risk weighs the expected chance members against the 5 per cent of h
 all. The last column, added afterwards, counts only stars slower than the companion's own speed limit. The first and the third star
 share a host pair, 0.8 degrees from the centre of the young moving group V1062 Scorpii (Roeser et al. 2018, arXiv:1712.10143, 175 pc;
 the pair is at 176 pc). None of the three has a radial velocity that could settle it. For the other 75 the share is 6 per cent or less.
-**Without the three the list has 75 stars, 69 Newtonian and 6 framework-only**; I would leave them out of anything public. The
-published lists have not been checked for this.
+**Without the three the list has 75 stars, 69 Newtonian and 6 framework-only**; I would leave them out of anything public.
+
+**A published member list agrees** (addendum G; Hunt & Reffert 2024). All three are listed members of a known group:
+6050024218869443072 together with its hosts in HSC 2907, the other two in UPK 640, without their hosts (two stars that share a single
+entry in Gaia DR3). So the groups are real. Whether these three companions are bound stays open. Two more of the 78 touch a listed
+group, HSC 2986: 6735217875085023872 as the companion, 6736271134195442304 through its hosts. For both the share at risk is about 2 per
+cent. The other 73 are not listed. The same query on the published lists gives what the session for the corrected records had found
+before: 6 of the 262 systems and 20 of the 98 have a listed member. The neighbour count of addendum E has not been run on those lists.
 
 **The published lists used a narrower search.** With the same five catalogues but without SUPERWIDE 7 and 8 and without the extra ones,
 170 stars would pass here; with SUPERWIDE 7 and 8, 147; with everything, 78. The same wider search finds **131 of the published 262 and
@@ -94,6 +100,7 @@ Milliarcseconds; the sigma includes the rule's 0.05 mas floor.
 | SIMBAD by name (addendum B) | the 10 known doubles of WBC14 | 10 of 10 come back as doubles |
 | star groups (addendum E) | the Pleiades; the companion itself must be in each reply | 382 stars found, 100 required; 78 of 78 |
 | same, motions shifted by 10 km/s | must not look like a group | **failed**: 7 of 312 do (see below) |
+| member list of clusters (addendum G) | the 26 published systems found by the other session; ids with an altered last digit | the same 26, same groups, same side; 0 found |
 | full pair list of 2020 (addendum F) | file and row count as named; 3 published stars that session had found only there | complete; 3 of 3 found again; 0 with positions shifted by 60" |
 
 Second look with separately written code, while 79 stars still passed: astropy positions against the big catalogues (0 of the 79 found,
@@ -167,8 +174,8 @@ All 185 stars: columns `S1_group` to `S3_group` of `WBC18_verdicts.csv`. Speeds 
    removed nothing that the Washington catalogue had not removed already.
 2. WBC14 dropped 13 stars for "no Pan-STARRS detection". Asked again, 11 are there and fit: those look-ups had failed. They would need
    the wider catalogue search first (`WBC18_ps1_control.csv`).
-3. The 360 published companions have not been checked for star groups. The same count would do; it is information for the corrected
-   records, not part of this lane.
+3. The neighbour count of addendum E has not been run on the 360 published companions. The comparison with a member list has, by the
+   other session and again here.
 
 ## Files
 
@@ -176,6 +183,7 @@ Evidence per step: `WBC18_*.csv`. Scripts, in order: `wbc18_get_gaia.py`, `wbc18
 `wbc18_kervella3.py` (downloads); `wbc18_groups.py` (steps 0 and 9, groups), `wbc18_published.py` (1), `wbc18_catalogues.py` (2, 4),
 `wbc18_wds.py` (3), `wbc18_simbad.py` (5), `wbc18_literature.py` (6), `wbc18_fields.py` (7), `wbc18_ps1.py` (8), `wbc18_more.py`
 (addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_eight.py` (addendum C), `wbc18_toi.py` (addendum D), `wbc18_young.py`
-(addendum E), `wbc18_zavada20.py` (addendum F), `wbc18_ccdm.py` (information only), `wbc18_final.py` (verdicts, no network),
-`wbc18_published_check.py` (the published lists, information only). Each script states its usage at the top. Raw downloads are not in the repository. Gaia ids are text in every
-file. In `WBC18_simbad_by_name.csv`, `NO_ANSWER` stands for 61 stars that fail anyway and were not asked by every name.
+(addendum E), `wbc18_zavada20.py` (addendum F), `wbc18_members.py` (addendum G), `wbc18_ccdm.py` (information only), `wbc18_final.py`
+(verdicts, no network), `wbc18_published_check.py` (the published lists, information only). Each script states its usage at the top.
+Raw downloads are not in the repository. Gaia ids are text in every file. In `WBC18_simbad_by_name.csv`, `NO_ANSWER` stands for 61
+stars that fail anyway and were not asked by every name.
