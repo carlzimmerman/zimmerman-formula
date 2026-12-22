@@ -17,3 +17,12 @@ Both words are printed in RESULT.md: the frozen one, and the one with R2b and R9
 beside it. The frozen text did not say which. With it left in the largest change at D = 10 r is 6.0 per cent and the line is missed as well.
 
 **D3.** R3b's "small correction from m itself" is taken as (2/3) sqrt(m/M) of the extra pull, the two-body formula's own; m/M = 0.0001 is run beside it.
+
+**D4 (2026-12-22, after R5).** Two faults in `syn18_mw.py`, both shown by its own control (law switched off must return Newton). The first run of the
+second filter used kernels written for the first filter (control 9.3 instead of 55.1): thrown away, repaired, run again. The cell at the mid-plane was
+counted whole instead of half (control 1.1 per cent high): repaired, every row run again. R5 moved from 80.9 / 86.6 to 80.8 / 86.4; no word moved.
+
+**D5, after the fact, no votes.** `syn18_sheet.py` (is the strong vertical pull a matter of the filter?), `syn18_column.out` (how light the matter near the
+Sun would have to be), the sibling law's sheet value, and the blind repeat of R5's number on a plain disc, asked for once R5 had decided the word.
+
+**D6.** R6 and R7 were not run with the second filter (the round solver has the first only). The Galaxy's share in R8 is an upper bound, not a solution.

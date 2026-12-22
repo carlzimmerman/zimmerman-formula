@@ -1,0 +1,76 @@
+=== nu
+NU: H(0)=1.41421359  H(1/2)=1.29716687 ; tail of integrand |M/H| at w=5,10,15,19.9: 6.6e-06 4.2e-10 4.8e-14 8.4e-18
+deep limit E/sqrt(x)=0.770911  strong limit E=0.707107
+ln x              -8        -6        -4        -2         0         2         4         6
+E/simple    0.768822  0.765273  0.755876  0.731955  0.676016  0.584649  0.571597  0.595446
+E increasing on 1e-6..1e6: True
+real-space check du=0.06: max |residual| of extra 2.82e-07, of total a 1.60e-09
+real-space check du=0.03: max |residual| of extra 9.08e-09, of total a 1.60e-09
+=== mu
+MU du=0.05 knots 0.7: iterations 7; smallest S/Smax for u<5: 2.4e-05
+  max residual, g 1e-4..1e4: 1.18e-06 of the smaller of (extra, g_N); 7.30e-07 of total a
+  ln x              -8         -6         -4         -2          0          2          4          6
+  mu          0.000559   0.004117   0.029643   0.184035   0.623002   0.928136   0.989719   0.998527
+  mu(1+x)/x   1.667269   1.664931   1.648075   1.543882   1.246004   1.053745   1.007847   1.001002
+  1-mu        0.999441   0.995883   0.970357   0.815965   0.376998   0.071864   0.010281   0.001473
+  x mu strictly increasing: True; d ln(x mu)/d ln x between 1.0000 and 2.0004
+MU du=0.04 knots 0.7: iterations 6; smallest S/Smax for u<5: 2.4e-05
+  max residual, g 1e-4..1e4: 8.34e-07 of the smaller of (extra, g_N); 5.16e-07 of total a
+  ln x              -8         -6         -4         -2          0          2          4          6
+  mu          0.000559   0.004117   0.029643   0.184035   0.623002   0.928136   0.989720   0.998527
+  mu(1+x)/x   1.667269   1.664931   1.648075   1.543882   1.246003   1.053746   1.007847   1.001002
+  1-mu        0.999441   0.995883   0.970357   0.815965   0.376998   0.071864   0.010280   0.001473
+  x mu strictly increasing: True; d ln(x mu)/d ln x between 1.0000 and 2.0004
+MU du=0.04 knots 0.5: iterations 7; smallest S/Smax for u<5: 2.4e-05
+  max residual, g 1e-4..1e4: 2.19e-08 of the smaller of (extra, g_N); 1.35e-08 of total a
+  ln x              -8         -6         -4         -2          0          2          4          6
+  mu          0.000559   0.004117   0.029643   0.184035   0.623004   0.928145   0.989726   0.998526
+  mu(1+x)/x   1.667269   1.664931   1.648076   1.543879   1.246008   1.053756   1.007853   1.001001
+  1-mu        0.999441   0.995883   0.970357   0.815965   0.376996   0.071855   0.010274   0.001474
+  x mu strictly increasing: True; d ln(x mu)/d ln x between 1.0000 and 2.0000
+=== check
+CHECK one ball (softening 0.02) g_N=0.01: extra/wanted-1 = 5.66e-05
+CHECK one ball (softening 0.02) g_N=1: extra/wanted-1 = 2.46e-04
+CHECK one ball (softening 0.02) g_N=100: extra/wanted-1 = 3.42e-04
+=== check fine
+CHECK one ball (softening 0.02) g_N=0.01: extra/wanted-1 = 5.66e-05
+CHECK one ball (softening 0.02) g_N=1: extra/wanted-1 = 2.46e-04
+CHECK one ball (softening 0.02) g_N=100: extra/wanted-1 = 3.41e-04
+=== disc
+DISC gN R^2/M : 0.051944 0.232239 0.696699 1.011217 1.169402 1.094424
+check, E(x)=x returns g_N to: -3.4e-04 -1.8e-04 -9.0e-05 -5.1e-05 -1.7e-05 -2.3e-06
+y0= 0.1 R/Rd 0.5 1 2 3 5 8 : log10 v ratio -0.06971 -0.04348 -0.01864 -0.00422 +0.01108 +0.01367
+y0=   1 R/Rd 0.5 1 2 3 5 8 : log10 v ratio -0.05606 -0.03509 -0.01564 -0.00360 +0.01036 +0.01312
+y0=  10 R/Rd 0.5 1 2 3 5 8 : log10 v ratio -0.02756 -0.01787 -0.00937 -0.00253 +0.00826 +0.01158
+=== disc fine
+DISC gN R^2/M : 0.051944 0.232239 0.696699 1.011217 1.169402 1.094424
+check, E(x)=x returns g_N to: -3.4e-04 -1.8e-04 -8.8e-05 -5.0e-05 -1.6e-05 -2.2e-06
+y0= 0.1 R/Rd 0.5 1 2 3 5 8 : log10 v ratio -0.06971 -0.04348 -0.01863 -0.00422 +0.01108 +0.01367
+y0=   1 R/Rd 0.5 1 2 3 5 8 : log10 v ratio -0.05606 -0.03509 -0.01564 -0.00360 +0.01036 +0.01312
+y0=  10 R/Rd 0.5 1 2 3 5 8 : log10 v ratio -0.02756 -0.01787 -0.00937 -0.00253 +0.00826 +0.01158
+=== balls
+BALLS (per cent change of the body's own averaged extra pull at r=1)
+y= 0.01 H=  1 D=  10 : own extra 0.095160 (point 0.095125)  change -3.2630 per cent
+y= 0.01 H= 10 D=  30 : own extra 0.095160 (point 0.095125)  change -0.7569 per cent
+y= 1.00 H=  1 D=  10 : own extra 0.618975 (point 0.618034)  change -4.8582 per cent
+y= 1.00 H= 10 D=  10 : own extra 0.618975 (point 0.618034)  change -7.1952 per cent
+y= 1.00 H= 10 D=  30 : own extra 0.618975 (point 0.618034)  change -1.1415 per cent
+y= 1.00 H= 10 D= 100 : own extra 0.618975 (point 0.618034)  change -0.1339 per cent
+=== balls fine
+BALLS (per cent change of the body's own averaged extra pull at r=1)
+y= 0.01 H=  1 D=  10 : own extra 0.095160 (point 0.095125)  change -3.2629 per cent
+y= 0.01 H= 10 D=  30 : own extra 0.095160 (point 0.095125)  change -0.7562 per cent
+y= 1.00 H=  1 D=  10 : own extra 0.618975 (point 0.618034)  change -4.8581 per cent
+y= 1.00 H= 10 D=  10 : own extra 0.618975 (point 0.618034)  change -7.1945 per cent
+y= 1.00 H= 10 D=  30 : own extra 0.618975 (point 0.618034)  change -1.1405 per cent
+y= 1.00 H= 10 D= 100 : own extra 0.618975 (point 0.618034)  change -0.1341 per cent
+=== force
+FORCE
+m/M= 1.00 : force on m / formula = 1.00012 ; on M / formula = 1.00012 ; sum/force = -1.8e-16 ; Newton share 1.8e-04
+m/M= 0.10 : force on m / formula = 1.00006 ; on M / formula = 0.99974 ; sum/force = +3.1e-04 ; Newton share 1.2e-04
+m/M= 0.01 : force on m / formula = 0.99979 ; on M / formula = 0.99985 ; sum/force = -6.0e-05 ; Newton share 1.1e-04
+=== force fine
+FORCE
+m/M= 1.00 : force on m / formula = 1.00013 ; on M / formula = 1.00013 ; sum/force = +0.0e+00 ; Newton share 1.8e-04
+m/M= 0.10 : force on m / formula = 0.99997 ; on M / formula = 1.00000 ; sum/force = -3.5e-05 ; Newton share 1.2e-04
+m/M= 0.01 : force on m / formula = 0.99984 ; on M / formula = 0.99983 ; sum/force = +1.5e-05 ; Newton share 1.1e-04
