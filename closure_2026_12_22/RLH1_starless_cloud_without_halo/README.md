@@ -23,6 +23,8 @@
 
 **The size on the VLA map (a look, added after A1).** Put through the real beam and noise, the law's cloud is wide and faint: a peak as bright as the one measured comes up in 4 to 5 per cent of simulated maps. Given such a peak, its size is ordinary. With the map counted in, minus two log likelihood is 10.4 / 9.2 for the law, 8.4 for the best free halo, 11.1 for a halo drawn to the cosmic concentration. The map in hand does not decide.
 
+**Correction (later the same day, RLH2).** The widths below separate the law from a halo of the *usual* concentration. They do not prove the law: a halo of freely chosen, low concentration gives the same patch. A sharp map of one cloud can rule the law's cloud out, not in. RLH2 also tried the published ring averages: CANNOT TELL.
+
 **What would decide (written down before such a map exists).** Full width of the neutral patch at half its true centre column:
 
 | cloud | law, canonical / alt | halo, usual concentration (13) | halo, concentration 9 | halo, very diffuse (3.8) |
