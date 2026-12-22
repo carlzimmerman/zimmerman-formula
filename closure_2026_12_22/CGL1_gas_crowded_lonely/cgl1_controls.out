@@ -1,0 +1,23 @@
+KA1 pressure integral against a third of weight times radius: worst 0.0001: True
+KA2 planted beam-sized source, rings 1 to 3 (the fourth holds 2e-06 of the first): [ 0.0022 -0.0019  0.    ]: True
+     model smoothing against the closed form, rings 1 to 3: [ 0.0002 -0.0038 -0.0101]
+KA3 empty places as crowded lenses: [-0.6  3.2  3.9 -1.6] +- [6.  4.3 3.6 2.4]e-8, p 0.23
+KA3 empty places as lonely lenses: [0.2 4.  2.4 2.3] +- [3.5 3.2 2.3 1.3]e-8, p 0.38
+KA4 X-ray hosts (n 226): signal over error in the inner ring 8.7: True
+[canonical] twin E, crowded: needed 6.05 to 700 kpc planted: C, 700 kpc 5.85 [4.70, 6.85] -> ENOUGH PRESSURE; twin S, 0.5 to 400 kpc planted: U, 400 kpc -2.65 [-6.45, 3.35] (line 3.72) -> SHORT
+      expected, f = 6.05, edge 400, U: 2-sigma range [3.10, 8.40]
+      expected, f = 6.05, edge 700, U: 2-sigma range [5.20, 6.80]
+      expected, f = 6.05, edge 700, C: 2-sigma range [5.20, 6.80]
+[canonical] twin E, lonely: needed 1.75 to 700 kpc planted: C, 700 kpc 1.60 [-0.65, 2.80] -> CANNOT TELL; twin S, 0.5 to 400 kpc planted: U, 400 kpc -0.40 [-4.00, 3.70] (line 0.81) -> CANNOT TELL
+      expected, f = 1.75, edge 400, U: 2-sigma range [-2.80, 4.70]
+      expected, f = 1.75, edge 700, U: 2-sigma range [-0.10, 2.85]
+      expected, f = 1.75, edge 700, C: 2-sigma range [-0.10, 2.85]
+[alt] twin E, crowded: needed 5.03 to 700 kpc planted: C, 700 kpc 4.80 [3.65, 5.85] -> ENOUGH PRESSURE; twin S, 0.5 to 400 kpc planted: U, 400 kpc -2.45 [-6.05, 3.15] (line 2.99) -> SHORT UNLESS IT STOPS EARLY
+      expected, f = 5.03, edge 400, U: 2-sigma range [1.95, 7.35]
+      expected, f = 5.03, edge 700, U: 2-sigma range [4.15, 5.85]
+      expected, f = 5.03, edge 700, C: 2-sigma range [4.15, 5.85]
+[alt] twin E, lonely: needed 1.4 to 700 kpc planted: C, 700 kpc 1.20 [-0.95, 2.45] -> CANNOT TELL; twin S, 0.5 to 400 kpc planted: U, 400 kpc -0.35 [-3.70, 3.50] (line 0.54) -> CANNOT TELL
+      expected, f = 1.4, edge 400, U: 2-sigma range [-2.80, 4.25]
+      expected, f = 1.4, edge 700, U: 2-sigma range [-0.55, 2.50]
+      expected, f = 1.4, edge 700, C: 2-sigma range [-0.55, 2.50]
+checks {'KA1': True, 'KA2': True, 'KA3': True, 'KA4': True, 'twins canonical': True, 'twins alt': True}; lonely half can read SHORT: {'lonely S bites canonical': False, 'lonely S bites alt': False}
