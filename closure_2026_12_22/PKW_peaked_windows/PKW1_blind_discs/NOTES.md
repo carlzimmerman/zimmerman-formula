@@ -22,3 +22,10 @@
 9. m = 3 is the main member, m = 4 and m = 0 are beside it, all with their own e(u).
 
 Order: this file alone; then e(u) and known answers; then the 175 galaxies; then the Sun and the curve.
+
+## Added during the work (after the known answers for e(u), before any galaxy)
+A further folder was put off limits: `closure_2026_12_21/SYN_joins_and_outside_equations/SYN19_blind_repeat_of_PKW/`, its commits, and the git log of its parent folder. Nothing there had been opened or seen, and it stays closed.
+
+## Leak, recorded when it happened
+While the galaxy solves were running, and before this lane had looked at any grade or any number at the Sun, a project index loaded into this session by itself. It showed one SYN18 number: 80.8 / 86.4 Msun/pc^2 (canonical / alt) for the pull toward the disc at the Sun, for an action that is described there as the law on each size separately. It also said in words that plain windows fail the Sun and the lenses and that the peaked form with m = 3 passes G10a in a quick look. No number for m = 3 or m = 4 was shown. By then e(u), its checks, `disc.py`, `sparc.py`, `mw.py`, `grade.py` and all lines were written, and the solves had started; any later change to them is listed in DEPARTURES.md. The number may correspond to this lane's m = 0 row, so that row is not blind at the Sun.
+The whole folder `closure_2026_12_21/SYN_joins_and_outside_equations/` is now off limits; nothing in it was opened.
