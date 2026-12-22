@@ -1,0 +1,9 @@
+# SYN12 departures from CANDIDATES.md
+
+- **D1.** The damped iteration for the finite reach ran away in the first control run (the law's weight nu - 1 is unbounded where the field is weak). Replaced by a convex solve of the same equations (frozen weight, conjugate gradients, weight renewed). No target number had been computed.
+- **D2.** The action and reaction control was first written with a 2 per cent line; the grid gives 1 and 3 per cent. Line now 5 per cent, well inside the stated grid error of 0.05 dex.
+- **D3.** `nwt28_budget.out` was uncommitted when I started; NWT28 has since reported. Its RESULT gives the same numbers (30, 29, 36). Its upper 1 sigma edge (48, 48, 74) was added as an attack, on the lead's word.
+- **D4.** Two controls missed their line in the first full run. (a) Disc reduction with Newton's stiffness, 0.45 against at most 0.39: I had used an NFW-like halo with 0.16 M_star inside R_e; the paper uses a bare power law with 0.09. With its halo: 0.35, and 0.25 after its own projection and image factor. Rewritten that way, passes.
+  (b) The 99th percentile of the paper's own model: 25 times too low for lone discs, because the paper's tail is discs inside groups and clusters. With members it is 0.4 of the paper's value. That is still outside the factor 2 and is printed as MISS. Adding lighter discs makes it 0.26. Not tuned further.
+- **D5.** Seeing (b), and because the paper does not select lone discs, section 3b was added **after the word was known**: the same grade for all discs, members included, on a 256 grid. The template keeps the host group for members. It cannot change the frozen word and is reported beside it.
+- **D6.** The frozen word is SURVIVES, which a weaker pull cannot change. MUTATE is therefore judged on the words of the 24 cases, where 8 read BENT TOO MUCH IF ALIGNED.

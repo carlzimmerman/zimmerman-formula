@@ -1,0 +1,109 @@
+SYN12. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
+
+== 0. Controls
+PASS w1 of |x|^0.5: 5.9528e-02, closed form 5.9427e-02
+PASS w1 of |x|^1.0: 1.6670e-01, closed form 1.6667e-01
+PASS equal fall (form B, everything falls alike): w1 = 0, offset 0
+   cold mass inside R_e over M_star at lg M* 10.2: slope 0.5 0.16, slope 1 0.40 (paper: 0.09 median)
+   reduction of w1, slope 0.5, budget: projection alone 1.00 (paper about 0.58); with Newton's disc stiffness 0.58 0.53 0.45 0.41 0.39; with the law's 0.28 0.27 0.25 0.24 0.24 (lg M* 9.2 to 11)
+   reduction of w1, slope 0.5, fair: projection alone 1.08 (paper about 0.58); with Newton's disc stiffness 0.44 0.40 0.35 0.32 0.30; with the law's 0.18 0.18 0.17 0.17 0.17 (lg M* 9.2 to 11)
+   reduction of w1, slope 1.0, budget: projection alone 1.07 (paper about 0.58); with Newton's disc stiffness 0.75 0.70 0.64 0.60 0.60; with the law's 0.42 0.41 0.39 0.39 0.42 (lg M* 9.2 to 11)
+   reduction of w1, slope 1.0, fair: projection alone 1.13 (paper about 0.58); with Newton's disc stiffness 0.54 0.51 0.47 0.43 0.41; with the law's 0.24 0.24 0.24 0.24 0.25 (lg M* 9.2 to 11)
+PASS the paper's halo (power law 0.5, 0.09 M_star inside R_e), Newton's stiffness: 0.35; its projection and image step give 0.58 where the bare projection here gives 0.82, so like for like 0.25 (paper 0.27, range 0.05 to 0.39); the law's stiffness 0.19
+   the paper's model, lone discs only: field at 8 Mpc range, median 3.2e-13, 99 per cent 4.8e-12 m/s^2; 99th percentile of w1 at 1.7e-3: 6.7e-06
+   the paper's model, lone and member discs: field at 8 Mpc range, median 7.1e-13, 99 per cent 8.3e-11 m/s^2; 99th percentile of w1 at 1.7e-3: 1.3e-04
+   the paper's model, the same and lone discs of 1e9 to 1e10, nearer to the paper's M_r < -17.7: field at 8 Mpc range, median 3.4e-13, 99 per cent 5.8e-11 m/s^2; 99th percentile of w1 at 1.7e-3: 8.3e-05
+MISS the paper's model, lone and member discs: 1.3e-04 against its 3.2e-4, ratio 0.40 (line: factor 2; see RESULT.md)
+
+== 1. Extra pull and bend, by case (173 lone discs, 200 random axes each)
+
+[canonical]  halo    slope reach     | median w1 (16 to 84 per cent)      99 per cent | offset kpc  lost | rms clipped  corr   sigma || times 0.55: median   lost  corr  sigma  word
+             fair    0.5  no limit  | 6.61e-04 (2.1e-04 to 1.3e-03)  2.4e-03 | 0.067  0.00 | 9.19e-04  0.66   27.3 || 3.60e-04  0.00  0.65   14.7  BENT TOO MUCH IF ALIGNED
+             fair    0.5  n = 8     | 1.11e-04 (2.0e-05 to 4.4e-04)  1.4e-03 | 0.011  0.00 | 2.62e-04  0.41    4.9 || 6.16e-05  0.00  0.40    2.6  SURVIVES
+             fair    0.5  n = 10    | 1.22e-04 (2.3e-05 to 4.7e-04)  1.5e-03 | 0.012  0.00 | 2.85e-04  0.43    5.6 || 6.62e-05  0.00  0.43    3.0  SURVIVES
+             fair    1.0  no limit  | 7.01e-04 (2.1e-04 to 1.3e-03)  2.5e-03 | 0.030  0.00 | 9.70e-04  0.66   28.7 || 3.83e-04  0.00  0.66   15.8  BENT TOO MUCH IF ALIGNED
+             fair    1.0  n = 8     | 1.18e-04 (2.1e-05 to 4.6e-04)  1.5e-03 | 0.005  0.00 | 2.75e-04  0.40    5.0 || 6.47e-05  0.00  0.41    2.8  SURVIVES
+             fair    1.0  n = 10    | 1.30e-04 (2.4e-05 to 4.9e-04)  1.5e-03 | 0.006  0.00 | 3.01e-04  0.43    5.8 || 7.09e-05  0.00  0.43    3.1  SURVIVES
+             budget  0.5  no limit  | 5.96e-04 (1.8e-04 to 1.2e-03)  2.2e-03 | 0.063  0.00 | 8.30e-04  0.66   24.6 || 3.30e-04  0.00  0.66   13.5  BENT TOO MUCH IF ALIGNED
+             budget  0.5  n = 8     | 1.00e-04 (1.8e-05 to 3.9e-04)  1.3e-03 | 0.011  0.00 | 2.35e-04  0.41    4.3 || 5.65e-05  0.00  0.40    2.4  SURVIVES
+             budget  0.5  n = 10    | 1.12e-04 (2.1e-05 to 4.2e-04)  1.3e-03 | 0.012  0.00 | 2.59e-04  0.43    5.0 || 6.07e-05  0.00  0.43    2.7  SURVIVES
+             budget  1.0  no limit  | 6.17e-04 (1.9e-04 to 1.2e-03)  2.2e-03 | 0.024  0.00 | 8.55e-04  0.65   25.1 || 3.42e-04  0.00  0.66   14.0  BENT TOO MUCH IF ALIGNED
+             budget  1.0  n = 8     | 1.04e-04 (1.9e-05 to 4.1e-04)  1.3e-03 | 0.004  0.00 | 2.45e-04  0.41    4.5 || 5.78e-05  0.00  0.41    2.5  SURVIVES
+             budget  1.0  n = 10    | 1.14e-04 (2.1e-05 to 4.3e-04)  1.3e-03 | 0.004  0.00 | 2.65e-04  0.42    5.0 || 6.26e-05  0.00  0.43    2.8  SURVIVES
+
+[alt]  halo    slope reach     | median w1 (16 to 84 per cent)      99 per cent | offset kpc  lost | rms clipped  corr   sigma || times 0.55: median   lost  corr  sigma  word
+             fair    0.5  no limit  | 6.80e-04 (2.1e-04 to 1.3e-03)  2.5e-03 | 0.072  0.00 | 9.42e-04  0.65   27.7 || 3.78e-04  0.00  0.66   15.3  BENT TOO MUCH IF ALIGNED
+             fair    0.5  n = 8     | 1.17e-04 (2.1e-05 to 4.5e-04)  1.4e-03 | 0.012  0.00 | 2.72e-04  0.40    5.0 || 6.34e-05  0.00  0.41    2.7  SURVIVES
+             fair    0.5  n = 10    | 1.26e-04 (2.3e-05 to 4.8e-04)  1.5e-03 | 0.013  0.00 | 2.93e-04  0.43    5.6 || 6.96e-05  0.00  0.44    3.2  SURVIVES
+             fair    1.0  no limit  | 7.28e-04 (2.2e-04 to 1.4e-03)  2.6e-03 | 0.033  0.00 | 1.01e-03  0.65   29.4 || 4.02e-04  0.00  0.66   16.5  BENT TOO MUCH IF ALIGNED
+             fair    1.0  n = 8     | 1.22e-04 (2.1e-05 to 4.8e-04)  1.5e-03 | 0.005  0.00 | 2.88e-04  0.41    5.3 || 6.78e-05  0.00  0.41    2.9  SURVIVES
+             fair    1.0  n = 10    | 1.34e-04 (2.6e-05 to 5.1e-04)  1.6e-03 | 0.006  0.00 | 3.11e-04  0.43    6.0 || 7.39e-05  0.00  0.43    3.3  SURVIVES
+             budget  0.5  no limit  | 6.19e-04 (1.9e-04 to 1.2e-03)  2.3e-03 | 0.069  0.00 | 8.63e-04  0.65   25.4 || 3.42e-04  0.00  0.65   14.0  BENT TOO MUCH IF ALIGNED
+             budget  0.5  n = 8     | 1.05e-04 (1.9e-05 to 4.1e-04)  1.3e-03 | 0.012  0.00 | 2.48e-04  0.40    4.5 || 5.77e-05  0.00  0.41    2.5  SURVIVES
+             budget  0.5  n = 10    | 1.16e-04 (2.2e-05 to 4.4e-04)  1.4e-03 | 0.013  0.00 | 2.68e-04  0.43    5.2 || 6.35e-05  0.00  0.43    2.9  SURVIVES
+             budget  1.0  no limit  | 6.48e-04 (2.0e-04 to 1.2e-03)  2.4e-03 | 0.026  0.00 | 8.96e-04  0.66   26.5 || 3.56e-04  0.00  0.66   14.7  BENT TOO MUCH IF ALIGNED
+             budget  1.0  n = 8     | 1.11e-04 (2.0e-05 to 4.3e-04)  1.4e-03 | 0.004  0.00 | 2.60e-04  0.41    4.8 || 6.10e-05  0.00  0.40    2.6  SURVIVES
+             budget  1.0  n = 10    | 1.19e-04 (2.3e-05 to 4.6e-04)  1.4e-03 | 0.005  0.00 | 2.78e-04  0.43    5.4 || 6.60e-05  0.00  0.44    3.0  SURVIVES
+
+== 2. Words
+[canonical] SURVIVES.  Most favourable case ('budget', 0.5, 8): median 5.65e-05 against 0.0014, 2.4 sigma if aligned.  Cases that survive: [('fair', 0.5, 8), ('fair', 0.5, 10), ('fair', 1.0, 8), ('fair', 1.0, 10), ('budget', 0.5, 8), ('budget', 0.5, 10), ('budget', 1.0, 8), ('budget', 1.0, 10)];  without the lowering: [('fair', 0.5, 8), ('fair', 1.0, 8), ('budget', 0.5, 8), ('budget', 0.5, 10), ('budget', 1.0, 8), ('budget', 1.0, 10)]
+[alt] SURVIVES.  Most favourable case ('budget', 0.5, 8): median 5.77e-05 against 0.0014, 2.5 sigma if aligned.  Cases that survive: [('fair', 0.5, 8), ('fair', 0.5, 10), ('fair', 1.0, 8), ('fair', 1.0, 10), ('budget', 0.5, 8), ('budget', 0.5, 10), ('budget', 1.0, 8), ('budget', 1.0, 10)];  without the lowering: [('fair', 0.5, 8), ('budget', 0.5, 8), ('budget', 1.0, 8)]
+
+== 3. Attacks (median w1, sigma if aligned; field not lowered)
+[canonical] budget, slope 1, no limit                                      6.23e-04    25.3  corr 0.65 / 0.73
+[canonical]    grid 384 instead of 192                                     6.23e-04    24.9  corr 0.63 / 0.71
+[canonical]    2.5 Mpc more scatter in distance                            6.18e-04    26.4  corr 0.69 / 0.75
+[canonical]    discs of 1e9 to 1e10 Msun                                   9.25e-04    37.6  corr 0.62 / 0.68
+[canonical]    discs that are group members                                9.15e-04    32.5  corr 0.45 / 0.44
+[canonical]    template with 2 Mpc range                                   6.14e-04    15.7  corr 0.41 / 0.45
+[canonical] budget, slope 1, n = 10                                        1.14e-04     5.1  corr 0.45 / 0.43
+[canonical]    template with 2 Mpc range                                   1.15e-04     5.2  corr 0.44 / 0.46
+[canonical]    n = 10, disc size x 0.75                                    8.42e-05     3.8  corr 0.46 / 0.43
+[canonical]    n = 10, disc size x 1.33                                    1.53e-04     6.8  corr 0.45 / 0.43
+[canonical]    n = 10, NWT28 budget at its upper 1 sigma edge              1.04e-04     4.6  corr 0.44 / 0.42
+[canonical]    n = 10, halo twice as heavy                                 1.02e-04     4.5  corr 0.45 / 0.43
+[canonical]    n = 10, Newton's stiffness                                  1.84e-04     8.4  corr 0.46 / 0.44
+[canonical] fair share, slope 0.5, n = 10, Newton's stiffness              2.43e-04    10.8  corr 0.45 / 0.42
+[canonical] largest halo pull on the whole disc (lg M* 10.2) over the median extra pull: fair 0.5: 18, fair 1.0: 29, budget 0.5: 26, budget 1.0: 46
+[alt] budget, slope 1, no limit                                      6.50e-04    26.5  corr 0.65 / 0.72
+[alt]    grid 384 instead of 192                                     6.55e-04    26.5  corr 0.64 / 0.72
+[alt]    2.5 Mpc more scatter in distance                            6.50e-04    27.7  corr 0.69 / 0.75
+[alt]    discs of 1e9 to 1e10 Msun                                   9.63e-04    38.9  corr 0.62 / 0.68
+[alt]    discs that are group members                                9.65e-04    34.3  corr 0.44 / 0.44
+[alt]    template with 2 Mpc range                                   6.54e-04    17.3  corr 0.43 / 0.47
+[alt] budget, slope 1, n = 10                                        1.20e-04     5.4  corr 0.45 / 0.43
+[alt]    template with 2 Mpc range                                   1.23e-04     5.6  corr 0.44 / 0.46
+[alt]    n = 10, disc size x 0.75                                    8.87e-05     3.9  corr 0.45 / 0.43
+[alt]    n = 10, disc size x 1.33                                    1.61e-04     7.3  corr 0.46 / 0.43
+[alt]    n = 10, NWT28 budget at its upper 1 sigma edge              1.10e-04     5.0  corr 0.45 / 0.43
+[alt]    n = 10, halo twice as heavy                                 1.08e-04     4.9  corr 0.46 / 0.43
+[alt]    n = 10, Newton's stiffness                                  2.01e-04     8.9  corr 0.45 / 0.42
+[alt] fair share, slope 0.5, n = 10, Newton's stiffness              2.69e-04    12.1  corr 0.46 / 0.43
+[alt] largest halo pull on the whole disc (lg M* 10.2) over the median extra pull: fair 0.5: 16, fair 1.0: 27, budget 0.5: 23, budget 1.0: 42
+
+== 3b. The paper's sample is not made of lone discs only. All discs of 1e10 to 5e10 Msun, members of groups included (38 per cent), and members alone; field times 0.55 (after the result, no word)
+[canonical] no limit  all               dA 9.91e-13 | fair 1.0: median 4.33e-04, rms clipped 7.17e-04, corr 0.44, sigma 14.1 | budget 0.5: median 3.71e-04, rms clipped 6.17e-04, corr 0.45, sigma 12.4
+[canonical] no limit  members           dA 1.29e-12 | fair 1.0: median 5.66e-04, rms clipped 1.01e-03, corr 0.45, sigma 20.3 | budget 0.5: median 4.92e-04, rms clipped 8.81e-04, corr 0.45, sigma 17.8
+[canonical] no limit  lone 1e9 to 1e10  dA 8.47e-13 | fair 1.0: median 5.96e-04, rms clipped 8.66e-04, corr 0.62, sigma 24.3 | budget 0.5: median 5.03e-04, rms clipped 7.30e-04, corr 0.63, sigma 20.5
+[canonical] n = 8     all               dA 3.68e-13 | fair 1.0: median 1.22e-04, rms clipped 2.98e-04, corr 0.51, sigma 6.9 | budget 0.5: median 1.05e-04, rms clipped 2.55e-04, corr 0.52, sigma 5.9
+[canonical] n = 8     members           dA 7.50e-13 | fair 1.0: median 3.34e-04, rms clipped 7.14e-04, corr 0.51, sigma 16.3 | budget 0.5: median 2.85e-04, rms clipped 6.14e-04, corr 0.51, sigma 14.2
+[canonical] n = 8     lone 1e9 to 1e10  dA 2.04e-13 | fair 1.0: median 1.19e-04, rms clipped 2.76e-04, corr 0.43, sigma 5.3 | budget 0.5: median 1.01e-04, rms clipped 2.33e-04, corr 0.43, sigma 4.5
+[canonical] n = 10    all               dA 3.83e-13 | fair 1.0: median 1.30e-04, rms clipped 3.15e-04, corr 0.52, sigma 7.3 | budget 0.5: median 1.11e-04, rms clipped 2.68e-04, corr 0.52, sigma 6.2
+[canonical] n = 10    members           dA 7.89e-13 | fair 1.0: median 3.42e-04, rms clipped 7.26e-04, corr 0.51, sigma 16.6 | budget 0.5: median 2.93e-04, rms clipped 6.25e-04, corr 0.51, sigma 14.4
+[canonical] n = 10    lone 1e9 to 1e10  dA 2.29e-13 | fair 1.0: median 1.31e-04, rms clipped 3.00e-04, corr 0.44, sigma 6.0 | budget 0.5: median 1.12e-04, rms clipped 2.55e-04, corr 0.44, sigma 5.1
+[alt] no limit  all               dA 1.09e-12 | fair 1.0: median 4.48e-04, rms clipped 7.43e-04, corr 0.44, sigma 14.7 | budget 0.5: median 3.90e-04, rms clipped 6.45e-04, corr 0.44, sigma 12.8
+[alt] no limit  members           dA 1.42e-12 | fair 1.0: median 5.93e-04, rms clipped 1.06e-03, corr 0.44, sigma 20.9 | budget 0.5: median 5.13e-04, rms clipped 9.13e-04, corr 0.44, sigma 18.0
+[alt] no limit  lone 1e9 to 1e10  dA 9.31e-13 | fair 1.0: median 6.17e-04, rms clipped 8.93e-04, corr 0.63, sigma 25.1 | budget 0.5: median 5.25e-04, rms clipped 7.59e-04, corr 0.62, sigma 21.2
+[alt] n = 8     all               dA 4.05e-13 | fair 1.0: median 1.28e-04, rms clipped 3.12e-04, corr 0.51, sigma 7.2 | budget 0.5: median 1.09e-04, rms clipped 2.66e-04, corr 0.51, sigma 6.1
+[alt] n = 8     members           dA 8.26e-13 | fair 1.0: median 3.51e-04, rms clipped 7.46e-04, corr 0.51, sigma 17.0 | budget 0.5: median 3.01e-04, rms clipped 6.44e-04, corr 0.51, sigma 14.7
+[alt] n = 8     lone 1e9 to 1e10  dA 2.25e-13 | fair 1.0: median 1.23e-04, rms clipped 2.86e-04, corr 0.43, sigma 5.5 | budget 0.5: median 1.04e-04, rms clipped 2.41e-04, corr 0.42, sigma 4.6
+[alt] n = 10    all               dA 4.21e-13 | fair 1.0: median 1.34e-04, rms clipped 3.24e-04, corr 0.51, sigma 7.4 | budget 0.5: median 1.16e-04, rms clipped 2.79e-04, corr 0.52, sigma 6.5
+[alt] n = 10    members           dA 8.71e-13 | fair 1.0: median 3.56e-04, rms clipped 7.58e-04, corr 0.50, sigma 17.2 | budget 0.5: median 3.08e-04, rms clipped 6.55e-04, corr 0.50, sigma 14.7
+[alt] n = 10    lone 1e9 to 1e10  dA 2.52e-13 | fair 1.0: median 1.37e-04, rms clipped 3.12e-04, corr 0.45, sigma 6.3 | budget 0.5: median 1.17e-04, rms clipped 2.65e-04, corr 0.45, sigma 5.3
+   grid check, canonical members n = 10: median dA 7.89e-13 / 1.18e-12; lone n = 10: 1.61e-13 / 1.74e-13 / 1.62e-13
+
+== 4. A satellite like Fornax at 147 kpc (no word)
+[canonical] Newton pull of the Milky Way's baryons 4.5e-13, extra pull on the stars 6.3e-12 (two-body deep form 5.9e-12) m/s^2; largest pull of a 1e9 Msun cold halo on stars of 0.7 kpc: slope 1 7.4e-12, slope 0.5 4.7e-12
+[alt] Newton pull of the Milky Way's baryons 4.5e-13, extra pull on the stars 6.9e-12 (two-body deep form 6.6e-12) m/s^2; largest pull of a 1e9 Msun cold halo on stars of 0.7 kpc: slope 1 7.4e-12, slope 0.5 4.7e-12
+words of the 24 cases, lowered field: BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES BENT_TOO_MUCH_IF_ALIGNED SURVIVES SURVIVES
+controls: ALL PASS
