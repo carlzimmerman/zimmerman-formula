@@ -1,0 +1,52 @@
+NWT3 gates MUTATE (law off in the web by hand). Information only; footings never pooled; kappa = 1/2 FITTED
+h = 0.674, Omega_m = 0.315 (SHO30's)
+
+== 1. Solar System, screened by l = L* = 25 pc (all constructions carry a screen; E1 carries SHO30's rows)
+   leaf scalar inside l: constant pull GM/(2 l^2) = 1.1e-16 m/s^2 (line 6.9e-15); quadrupole at most 3GM/l^3 + tide of the Galactic part = 7.1e-31 s^-2 (line 5.2e-27)
+PASS G1_G3: E2 to E5 meet G1 and G3 on both footings (no a0 enters inside l)
+   1 AU: W = 1.9e-14, alpha1 = -1.5e-13 (line 1e-4), alpha2 = -1.9e-14 (line 4e-7)
+   Saturn: W = 1.7e-12, alpha1 = -1.4e-11 (line 1e-4), alpha2 = -1.7e-12 (line 4e-7)
+   without a screen: W at 1 AU = 1.6e-08 / 1.9e-08, alpha1 -1.5e-07, alpha2 -1.9e-08: G9 would pass, G1 and G3 would not
+PASS G9: alpha1 = -8W/(1+W), alpha2 = -W/(1+W) (nwt3_count.py), within the lines
+
+== 2. G4: light and matter on their own metric (E2, E3) against tensor waves on g
+[canonical] Milky Way part alone, law cut at 1 Mpc: mean (c_light - c_tensor)/c over 40 Mpc = 1.4e-08, arrival shift 677 days (seen: 1.7 s; window 7e-16 to 3e-15)
+PASS G4_two_metrics_fail_canonical: E2 and E3 FAIL G4, by a factor 5e+06
+[alt] Milky Way part alone, law cut at 1 Mpc: mean (c_light - c_tensor)/c over 40 Mpc = 1.6e-08, arrival shift 745 days (seen: 1.7 s; window 7e-16 to 3e-15)
+PASS G4_two_metrics_fail_alt: E2 and E3 FAIL G4, by a factor 5e+06
+   One metric (E1, E4, E5): the constraint and the law hold no traceless K_ij and no spatial curvature, so c_T = c exactly. But then the law sits on the lapse and reads ALL mass.
+   So 'baryons only' and G4 exclude each other in this class, unless light also stays on g; then lensing carries no law (G5).
+
+== 3. G14: growth
+   web field today 9.52e-13 m/s^2 (SHO30: 9.52e-13)
+PASS control_SHO30: finite lambda 4e-3, k 0.05, z = 2 / today: canonical 4.36 / 8.53 (SHO30 4.36 / 8.53); alt 4.85 / 9.74 (SHO30 4.85 / 9.74): SHO30's loss of G14 returns
+PASS E1_known_answers: E1 with the law off grows as standard (1.013 / 1.014); with a constant W = 1 deep in matter era the growth power is 1.500, ordinary clumping with G(1+W): 1.500
+[canonical] growth over the standard one, z = 2 / today: E1 k 0.05 1.01 / 1.01, k 0.2 1.01 / 1.01; E2a and E4 (law on all mass, on everywhere) 1.00 / 1.00; E2b (law reads baryons only) 1.00 / 1.00
+FAIL G14_E1_canonical_fails: E1 FAILS G14 (line 1.02)
+FAIL G14_E2a_E4_canonical_fails: E2a_E4 FAILS G14 (line 1.02)
+FAIL G14_E2b_canonical_fails: E2b FAILS G14 (line 1.02)
+[alt] growth over the standard one, z = 2 / today: E1 k 0.05 1.01 / 1.01, k 0.2 1.01 / 1.01; E2a and E4 (law on all mass, on everywhere) 1.00 / 1.00; E2b (law reads baryons only) 1.00 / 1.00
+FAIL G14_E1_alt_fails: E1 FAILS G14 (line 1.02)
+FAIL G14_E2a_E4_alt_fails: E2a_E4 FAILS G14 (line 1.02)
+FAIL G14_E2b_alt_fails: E2b FAILS G14 (line 1.02)
+
+   E5: the key at the web's expansion, x = 3H/theta_*
+[canonical] growth z = 2 / today: L eta 0.3: 1.000/1.000; L eta 0.5: 1.000/1.000; L eta 0.7: 1.000/1.000; L eta 0.9: 1.000/1.000; K eta 0.3: 1.000/1.000; K eta 0.5: 1.000/1.000; K eta 0.7: 1.000/1.000; K eta 0.9: 1.000/1.000
+[alt] growth z = 2 / today: L eta 0.3: 1.000/1.000; L eta 0.5: 1.000/1.000; L eta 0.7: 1.000/1.000; L eta 0.9: 1.000/1.000; K eta 0.3: 1.000/1.000; K eta 0.5: 1.000/1.000; K eta 0.7: 1.000/1.000; K eta 0.9: 1.000/1.000
+   density contrast needed to switch the law on in a linear patch today (f = 0.52): eta 0.5: 3.4, against an rms of 0.94 for k < 0.2 per Mpc; the scatter was not integrated beyond this
+
+== 4. Static force from a key that changes with time (E5-K): a = -d/dt(1/theta_*) grad [G_s * (e/rho_s)]
+[canonical] 6e10 Msun at 30 kpc, today, eta 0.7: extra static pull over the law's own, smoothing 30 / 100 / 300 kpc: 0.042 / 0.12 / 0.025 (line 0.1)
+   under the line at 30, 300 kpc: the hand estimate (unit-free key far over the line) was WRONG; E5-K is not stopped here. For eta 0.3 multiply by 2.3
+[alt] 6e10 Msun at 30 kpc, today, eta 0.7: extra static pull over the law's own, smoothing 30 / 100 / 300 kpc: 0.048 / 0.12 / 0.026 (line 0.1)
+   under the line at 30, 300 kpc: the hand estimate (unit-free key far over the line) was WRONG; E5-K is not stopped here. For eta 0.3 multiply by 2.3
+
+== 5. Is the law state reached? Top-hat, matter with the key; GR turnaround at z = 2
+   The frozen line is hard: even a patch with no law at all misses it (3.38 Gyr against under 1). A fairer test, added after these numbers (DEPARTURES D4):
+   (a) turnaround no later than 1.2 x the law-free one; (b) a galaxy standing alone today has the law at 90 per cent or more, x = 3H (mean/rho_s)/theta_* giving s >= 0.9. Baryons 1e7 to 1e11 Msun (SPARC's range), one setting for all
+
+== 6. Health of the keyed law after the constraints are solved: matter's Lagrangian gains + s(theta/theta_*) e
+[canonical] key flat at rest (S5), at x = 1/4: s'' = -5.62, inertia rho + s'' e k^2/theta_*^2 turns negative for waves shorter than 8350 kpc: GHOST. Convex keys: s'' >= 0, inertia positive for every k
+[alt] key flat at rest (S5), at x = 1/4: s'' = -5.62, inertia rho + s'' e k^2/theta_*^2 turns negative for waves shorter than 8884 kpc: GHOST. Convex keys: s'' >= 0, inertia positive for every k
+
+6 FAIL ['G14_E1_canonical_fails', 'G14_E2a_E4_canonical_fails', 'G14_E2b_canonical_fails', 'G14_E1_alt_fails', 'G14_E2a_E4_alt_fails', 'G14_E2b_alt_fails']

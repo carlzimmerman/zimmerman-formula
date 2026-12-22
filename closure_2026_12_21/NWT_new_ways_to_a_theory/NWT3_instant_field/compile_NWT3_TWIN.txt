@@ -1,0 +1,68 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NWT3_TWIN.lean:12:69: error: unsolved goals
+W : ℝ
+h : 0 < W
+this : 1 + W ≠ 0
+⊢ 2 = 3
+NWT3_TWIN.lean:25:2: error: linarith failed to find a contradiction
+case h1
+W r f : ℝ
+h : 0 < W
+h1 : 1 + W ≠ 0
+curv : f + -f = 0
+lapse : 2 * f * (W + -(1 + W)) = (1 + W) * r
+a✝ : f < (1 + 2 * W) * (-r / 2)
+⊢ False
+failed
+NWT3_TWIN.lean:30:71: error: linarith failed to find a contradiction
+case left
+W : ℝ
+h0 : 0 ≤ W
+h1 : W ≤ 1 / 1000
+a✝ : 1 / 10000 * (1 + W) ≤ 8 * W
+⊢ False
+failed
+NWT3_TWIN.lean:30:71: error: linarith failed to find a contradiction
+case right
+W : ℝ
+h0 : 0 ≤ W
+h1 : W ≤ 1 / 1000
+a✝ : 1 / 2500000 * (1 + W) ≤ W
+⊢ False
+failed
+NWT3_TWIN.lean:38:2: error: Tactic `apply` failed: could not unify the conclusion of `@max_le`
+  max ?a ?b ≤ ?c
+with the goal
+  min (1 - (a * x + b * y)) 0 ≤ a * min (1 - x) 0 + b * min (1 - y) 0
+
+Note: The full type of `@max_le` is
+  ∀ {α : Type ?u.51} [inst : LinearOrder α] {a b c : α}, a ≤ c → b ≤ c → max a b ≤ c
+
+x : ℝ
+a✝¹ : x ∈ Set.univ
+y : ℝ
+a✝ : y ∈ Set.univ
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+⊢ min (1 - (a * x + b * y)) 0 ≤ a * min (1 - x) 0 + b * min (1 - y) 0
+NWT3_TWIN.lean:47:44: error: failed to prove positivity/nonnegativity/nonzeroness
+NWT3_TWIN.lean:55:2: error: linarith failed to find a contradiction
+s : ℝ → ℝ
+d : ℝ
+hd : 0 < d
+hd1 : d < 1
+h0 : s 0 = 1
+hf : s d = 1
+h1 : s 1 ≤ 1
+hc : ConvexOn ℝ Set.univ s
+h : 1 ≤ 1 - d + d * s 1
+⊢ False
+failed
+exit 1
