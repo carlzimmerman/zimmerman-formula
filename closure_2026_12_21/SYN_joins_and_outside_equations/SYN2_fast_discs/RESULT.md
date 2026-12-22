@@ -69,7 +69,7 @@ The four fast HI discs keep the same small excess at every radius: canonical +0.
    super spirals, depending on the noise and the mass function, so their true D would be higher by about half that. Only the first is in a variant. The two do not cancel in any controlled way.
 4. Speeds: Ogle's come from slit spectra. Di Teodoro+2021 re-fitted them with the resolution included and finds two clearly lower (OGC 0441 444 to 384, J1123 436 to 386 km/s). Using them lowers the canonical mean by only 0.013 dex.
 5. NGC 1961 has had a collision, and an inclination of 65 degrees instead of 42.6 has been argued for; its speed would be 254 km/s and its D about -0.16 / -0.19.
-6. NGC 2713 sits on the 240 km/s line on canonical (240.01, D +0.05); without it the mean is +0.163.
+6. NGC 2713 sits on the 240 km/s line on canonical (240.003, D +0.05); without it the mean is +0.163.
 7. UGC 12591: HI barely detected; published star masses run from 1.6e11 to 5.9e11 (5.0e11 here). A lower mass raises D and takes it out of the sample.
 
 ## Known answers and twin
