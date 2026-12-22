@@ -8,7 +8,7 @@ def read(lane, foot):
     for l in open(f):
         p = l.rstrip("\n").split(" || "); c = p[0].split(" | ")
         if len(c) > 1 and c[1].startswith("CLOSED"): d[c[0]] = dict(w=("CLOSED", "CLOSED"), t="closed: planted bend did not come back"); continue
-        if len(p) < 4 or len(c) < 7 or c[0] == "case": continue
+        if len(p) < 3 or len(c) < 7 or c[0] == "case": continue
         a, b = c[1:7], p[1].split(" | "); w = (a[5], b[5]); x = re.findall(r": ([A-Z ]+) \((-?[0-9.]+)\), ([A-Z ]+) \((-?[0-9.]+)\)", p[2]); fr = [any(y[j] != w[k] for y in x) for k, j in ((0, 0), (1, 2))]
         d[c[0]] = dict(w=w, d=(float(a[4]), float(b[4])), p=(float(a[3]), float(b[3])), A=(float(a[0]), float(b[0])), E=(float(a[1]), float(b[1])), fr=fr, x=x, t=f"A {a[0]} +- {a[1]} (height {a[2]}): {a[4]} errors {w[0]}{' [FRAGILE]' if fr[0] else ''} / {b[4]} errors {w[1]}{' [FRAGILE]' if fr[1] else ''}")
     return d
