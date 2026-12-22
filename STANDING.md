@@ -231,7 +231,7 @@ self-built curve. With the outer speeds repaired (the giants thin out faster bey
 +2.02 against the line of −9 (before −0.48 / +0.23). Cepheids and Gaia-placed giants with measured errors read LEVEL too, −4.6 / −1.0. Both tracers step
 up by about 11 km/s near 12 kpc, which form B and every allowed halo miss ([`MGR1`](closure_2026_12_21/MGR1_milky_way_gate_rescore/RESULT.md)).
 Taken after the results were known; it takes a pass away. The reachable maximum keeps its value: **12/17** on the adopted rules (the nine passes, G12,
-G15 and G16) and **11/17** with the present theory (the nine passes, G12 and G15). A published DR4 curve with its covariance, 3 % or less per bin out to
+G15 and G16) and **11/17** with the present theory (the nine passes, G12 and G15); both fall by one in item 18. A published DR4 curve with its covariance, 3 % or less per bin out to
 27 kpc and a common speed error near 1 % could decide it.
 
 **16. Who decides gate G12 (entered 21 December 2026, Carl's decision (b), later the same day than item 15).** Decision file
@@ -249,7 +249,19 @@ motions, which is 169.5 ± 3.0 km/s (167.7 and 168.0 for two other cuts of the S
 against, and 4.7 to 5.5 sigma above it on alt, against. Under the rule of item 16 the gate now reads **NOT DECIDED on canonical and FAILS on alt**, so item 16's "nobody
 reads against alt" ends here. The vote is fragile: the paper's formula for the star counts is shallower at 35 to 50 kpc than the counts it cites, and with those counts its own method gives 176 to 181 km/s,
 which would take the vote away (our check, made after the vote was seen; information only). DESI's older-motion mass, 197 ± 6 km/s, disagrees with it by 4.2 sigma. The card,
-9 / 4 / 4, moves only by Carl's decision, which is open.
+9 / 4 / 4, moves only by Carl's decision, which is open (taken on 22 December: item 18).
+
+**18. Gate G12 reads FAILS on the alt footing (entered 22 December 2026, Carl's decision).** Decision file
+[`CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md`](closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md). The two footings no longer have the same card:
+canonical **9 PASS / 4 FAILS / 4 NOT DECIDED**, unchanged; alt **9 PASS / 5 FAILS / 3 NOT DECIDED**, where G12 joins G0b, G2, G10c and G11a. The reason is the vote of item 17: the published
+mass inside 50 kpc means 167.7 to 169.5 km/s, 4.7 to 5.5 sigma below form B's sealed alt band, against a line of 3. On canonical it is 2.2 to 2.9 sigma, so the gate stays open there. The vote is weaker than its sigmas.
+This was checked again on 22 December, by a second AI agent that did not know our numbers and by simulated halos under frozen criteria ([SWP1, addendum A](closure_2026_12_21/SWP1_every_paper_since_gaia_dr4/RESULT.md)): the paper's star-count
+formula is shallower than the counts it cites, its own printed predictions follow from that formula, and with the cited counts the same star speeds mean 175 to 189 km/s, where the vote needs 174.7 or less. So the vote would probably go. That is not certain, and it
+does not move the word.
+**The reachable maximum is now 11/17** on the adopted rules (the nine passes, G15 and G16) **and 10/17** with the present theory (the nine passes and G15), on each footing: by the rule of item 16 a published vote against
+form B excludes a pass for as long as it stands, and there is one on each, Brooks et al. at 50 kpc on alt and Monari et al. at 20 kpc on canonical ([`g12_reach.py`](closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_reach.py)). On canonical
+that was already so when the rule was adopted on 21 December, and it was missed then. Another published DR4 value at 50 kpc that does not go against form B would turn the alt word back into NOT DECIDED. `README.md` still
+shows the card of 21 December.
 
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
@@ -1536,6 +1548,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   no word moves; Revision 13 block, item 16.
 - **2026-12-21, later again (c):** by that rule a new paper (arXiv:2612.27403, mass inside 50 kpc) makes G12 read FAILS on alt, NOT DECIDED on canonical; the card
   waits for Carl's decision; Revision 13 block, item 17.
+- **2026-12-22:** G12 reads FAILS on the alt footing, by Carl's decision; the card is 9 PASS / 4 FAILS / 4 NOT DECIDED on canonical and 9 / 5 / 3 on alt; the reachable
+  maximum is 11/17 on the adopted rules and 10/17 with the present theory on each footing (12/17 and 11/17 were too high by one since item 16); Revision 13 block, item 18.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.
