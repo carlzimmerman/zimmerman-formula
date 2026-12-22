@@ -1,0 +1,96 @@
+== exact statements (sympy) ==
+T4  dE/dn = (M + n)/M = Q ; fixed point of dn/dt = -gamma dE/dn: n = -M
+T1  linear drag, memory dC_end/dC_start after one unit of N: exp(-D) ; pure source: 1
+T5  after the ramp n = M (Q - 1) = (-B*epsilon + p)/a**3
+
+== ties: how the amount left depends on the switch-off, and the slip allowed by |S| <= 9e-6 ==
+baryons (n_eq ~ a^-3)        dlnC/dln a_off = +0 ; allowed slip of the switch against the plasma: any
+photon number (a^-3)         dlnC/dln a_off = +0 ; allowed slip of the switch against the plasma: any
+radiation or Hubble (a^-4)   dlnC/dln a_off = -1 ; allowed slip of the switch against the plasma: 9.0e-06
+dark energy (a^0)            dlnC/dln a_off = +3 ; allowed slip of the switch against the plasma: 3.0e-06
+
+================ canonical: a0 9.3603e-11, omega_b 0.02236 ================
+-- T3: share f of radiation at switch-off needed for the amount on record is computed after the forms --
+-- forms without a new number: predicted ratio, BEFORE any comparison --
+   Z1 one baryon rest energy per baryon                           R = 1
+   Z2 radiation tie, off at H = c mu_K, mu_K 198                  R = 17.93
+   Z2 radiation tie, off at H = c mu_K, mu_K 2.512e4              R = 201.9
+   Z2 radiation tie, off at H = c mu_K, mu_K 8.887e6              R = 3798
+   Z3 dark-energy tie, off at z 1e5                               R = 1.391e-14
+   Z4 mass per photon = dark-energy scale (2.240 meV)             R = 0.003905
+   Z5 mass per photon = hbar c mu_K, mu_K 198                     R = 2.207e-27
+   Z5 mass per photon = hbar c mu_K, mu_K 2.512e4                 R = 2.8e-25
+   Z5 mass per photon = hbar c mu_K, mu_K 8.887e6                 R = 9.908e-23
+   Z6 mass per photon = hbar a0/c                                 R = 3.583e-34
+   Z7 passive drag alone                                          R < 0 (n = -M)
+-- comparison with 5.41: hits 0 of 11; nearest: Z2 radiation tie, off at H = c mu_K, mu_K 198 at 3.313 of it; chance of a hit somewhere 0.31 % if spread over the list's own span, 5.7 % if all lay within two decades
+   T3: share of radiation needed at z 1e+05: 2.89e-02
+   T3: share of radiation needed at z 1e+07: 2.89e-04
+   T3: share of radiation needed at z 1e+09: 2.89e-06
+-- K1: drag (g0 = 5 per e-fold) from the sphaleron freeze z 1.69e+15 to z_d 1e12, ramp at z 1e7, width 0.2; input |Delta eps| = 5.070 GeV per baryon --
+   start -1000.000 x baryons -> amount -994.590000 x baryons
+   start    -5.410 x baryons -> amount 0.000000 x baryons
+   start     0.000 x baryons -> amount 5.410000 x baryons
+   start     5.410 x baryons -> amount 10.820000 x baryons
+   start  1000.000 x baryons -> amount 1005.410000 x baryons
+   drag integral D = 0.0; needed for 1 % from a start of 1e3: 9.8
+   P1 worst |dR/R| over starts 1.85e+02 ; P2 left-over separate ripple for an order-one start ripple 1.8e+02 (line 9e-6)
+   P3 clock energy / radiation at 1 MeV 1.9e-21 ; P4 energy taken at the ramp 3.26e-04 of the radiation, 99 % done by z 6.32e+06
+   P6 w at z 3400 5.0e-12
+   ramp window at mu_K 8.887e6: z 2.00e+06 to 1.64e+08; at 2.512e4: none; smallest mu_K with a window 1.17e+05 per Mpc
+   drag must be off (1 % remainder) above z 7.31e+07
+   P7 |dR/R| per e-fold of eps         9.97e-01  TUNED
+   P7 |dR/R| per e-fold of z_d         0.00e+00
+   P7 |dR/R| per e-fold of drag rate   0.00e+00
+   P7 |dR/R| per e-fold of z_r         0.00e+00
+   P7 |dR/R| per e-fold of ramp width  0.00e+00
+   P7 |dR/R| per e-fold of mu_K        0.00e+00
+   P7 |dR/R| per e-fold of start       2.00e+00  TUNED
+   order check: drag kept on after the ramp (to z 1e5) leaves 5.410 x baryons: the drag must stop first
+   post hoc: largest start whose stiff energy is <= 0.067 of radiation at 1 MeV: 0.386 x baryons (energy equal to radiation at z 1e12: 8.90e-03)
+   tests {'P1': False, 'P2': False, 'P3': True, 'P4': True, 'P5': True, 'P6': True}; tuned ['eps', 'start']
+WORD canonical: NO SELECTION
+
+================ alt: a0 1.1312e-10, omega_b 0.02234 ================
+-- T3: share f of radiation at switch-off needed for the amount on record is computed after the forms --
+-- forms without a new number: predicted ratio, BEFORE any comparison --
+   Z1 one baryon rest energy per baryon                           R = 1
+   Z2 radiation tie, off at H = c mu_K, mu_K 198                  R = 17.94
+   Z2 radiation tie, off at H = c mu_K, mu_K 2.512e4              R = 202.1
+   Z2 radiation tie, off at H = c mu_K, mu_K 8.887e6              R = 3801
+   Z3 dark-energy tie, off at z 1e5                               R = 2.033e-14
+   Z4 mass per photon = dark-energy scale (2.463 meV)             R = 0.004297
+   Z5 mass per photon = hbar c mu_K, mu_K 198                     R = 2.209e-27
+   Z5 mass per photon = hbar c mu_K, mu_K 2.512e4                 R = 2.803e-25
+   Z5 mass per photon = hbar c mu_K, mu_K 8.887e6                 R = 9.917e-23
+   Z6 mass per photon = hbar a0/c                                 R = 4.334e-34
+   Z7 passive drag alone                                          R < 0 (n = -M)
+-- comparison with 5.412: hits 0 of 11; nearest: Z2 radiation tie, off at H = c mu_K, mu_K 198 at 3.315 of it; chance of a hit somewhere 0.31 % if spread over the list's own span, 5.7 % if all lay within two decades
+   T3: share of radiation needed at z 1e+05: 2.89e-02
+   T3: share of radiation needed at z 1e+07: 2.89e-04
+   T3: share of radiation needed at z 1e+09: 2.89e-06
+-- K1: drag (g0 = 5 per e-fold) from the sphaleron freeze z 1.69e+15 to z_d 1e12, ramp at z 1e7, width 0.2; input |Delta eps| = 5.072 GeV per baryon --
+   start -1000.000 x baryons -> amount -994.588000 x baryons
+   start    -5.412 x baryons -> amount 0.000000 x baryons
+   start     0.000 x baryons -> amount 5.412000 x baryons
+   start     5.412 x baryons -> amount 10.824000 x baryons
+   start  1000.000 x baryons -> amount 1005.412000 x baryons
+   drag integral D = 0.0; needed for 1 % from a start of 1e3: 9.8
+   P1 worst |dR/R| over starts 1.85e+02 ; P2 left-over separate ripple for an order-one start ripple 1.8e+02 (line 9e-6)
+   P3 clock energy / radiation at 1 MeV 1.9e-21 ; P4 energy taken at the ramp 3.26e-04 of the radiation, 99 % done by z 6.32e+06
+   P6 w at z 3400 5.0e-12
+   ramp window at mu_K 8.887e6: z 2.00e+06 to 1.64e+08; at 2.512e4: none; smallest mu_K with a window 1.17e+05 per Mpc
+   drag must be off (1 % remainder) above z 7.31e+07
+   P7 |dR/R| per e-fold of eps         9.97e-01  TUNED
+   P7 |dR/R| per e-fold of z_d         0.00e+00
+   P7 |dR/R| per e-fold of drag rate   0.00e+00
+   P7 |dR/R| per e-fold of z_r         0.00e+00
+   P7 |dR/R| per e-fold of ramp width  0.00e+00
+   P7 |dR/R| per e-fold of mu_K        0.00e+00
+   P7 |dR/R| per e-fold of start       2.00e+00  TUNED
+   order check: drag kept on after the ramp (to z 1e5) leaves 5.412 x baryons: the drag must stop first
+   post hoc: largest start whose stiff energy is <= 0.067 of radiation at 1 MeV: 0.386 x baryons (energy equal to radiation at z 1e12: 8.91e-03)
+   tests {'P1': False, 'P2': False, 'P3': True, 'P4': True, 'P5': True, 'P6': True}; tuned ['eps', 'start']
+WORD alt: NO SELECTION
+
+exit 1
