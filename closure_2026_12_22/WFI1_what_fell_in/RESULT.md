@@ -25,4 +25,6 @@ Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* a
 
 **Not new:** red galaxies are known to have more and faster satellites than blue ones of equal star mass. We found no paper that compares speeds at the same company; that is not a claim that none exists.
 
+**Read with WFI2's addendum A8.** WFI1 compares red and blue galaxies at equal number of companions. The sky's red galaxies have fewer companions than the simulation's, so at equal number they look too strong. At equal star mass red and blue together pull as ordinary halos do, within about 10 per cent, and blue ones sit in lighter halos. The words above stay what they are, words about equal company. WFI1 does not use the sky area.
+
 Termination line: WFI1; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

@@ -4,11 +4,20 @@
 
 ## Answer
 
-**By the frozen rule: SIMBA DOES AS THE FIRST SIMULATION DID. By our own reading: FRAGILE, and it says less than the word does.** Simba's own blue galaxies do not show the sky's mix of slow and close-in companions. The box is too small to say it firmly.
+**NOT SETTLED any more.** The first word was SIMBA DOES AS THE FIRST SIMULATION DID. At the right sky area (WFI2's `ADDENDUM_A6.md`: 2720 square degrees, not 3833) the first program keeps it, the second does not, and its word changes with the random draw. By our own reading Simba cannot be used for or against anything here: the box is too small.
 
 This is not evidence for the law. The law was not tested here.
 
-## Numbers
+| x (0 the sky, 1 the first simulation) | first program | second program |
+|---|---|---|
+| g - r (main), 2720, median of six draws | 0.79 +- 0.17, the old word in all six | **0.51 +- 0.24, BETWEEN; FITS THE SKY 2, BETWEEN 3, old word 1: HANGS ON THE DRAW** |
+| star formation, 2720 | 0.73 +- 0.18, the old word in all six | **0.47 +- 0.23, BETWEEN 4, old word 2: HANGS ON THE DRAW** |
+| g - r at 2600 / 3000 | 0.79 / **0.55 +- 0.17, BETWEEN: HANGS ON THE AREA** | not run |
+| star formation at 2600 / 3000 | 0.77 / 0.67, the old word | not run |
+
+The unconverted distance scale (WFI2, weak point 1) makes 3000 the row closest to the truth.
+
+## Numbers as first published (area 3833)
 
 Scale: 0 is the sky, 1 the first simulation's light halos.
 

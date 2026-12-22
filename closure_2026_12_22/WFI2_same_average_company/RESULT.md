@@ -4,16 +4,58 @@
 
 ## Answer
 
-**Probably, by about 9 per cent, and they do sit closer in. That does not decide between the law and halos.** (Corrected the same day, see the next section: the speeds are at 2.8 errors in one program and 4 in the other, which our own rule calls WEAKENED.)
+**At equal star mass, galaxies pull on their companions as hard as ordinary simulated halos do, within about 10 per cent on the average.** That is red and blue together, with no colour and no count of companions entering. Our two programs read 0.96 to 1.09 over the sky areas allowed; we give the error as 0.06, not the 0.02 of one setting.
 
-At one point the law led every halo world tried by 29 to 33 in chi-square. **That lead is withdrawn as evidence for the law.** It came from the companions' places, and there the simulation used as the yardstick is wrong about the red galaxies that serve as the reference.
+**The old puzzle, "red galaxies need extra pull and blue ones do not", came in good part from how we compared.** All our tests set galaxies side by side at equal **number of companions**. The sky's red galaxies have fewer companions than the simulation's, so at equal number they were set beside lighter halos and looked too strong (1.15 to 1.22). At equal star mass that excess is gone (1.00 to 1.08). What is left is on the blue side: **blue galaxies sit in lighter halos**, by a factor of 2 to 3.
 
-| Galaxies | What fits | What stays open |
+| at equal star mass, pull over what fell in | first program | second program (blind) |
 |---|---|---|
-| Red | the speeds of halos that hold what fell in (0.95 of the simulated pull, defensible 0.85 to 1.05) | the law on plain stars and gas falls short by about 2 |
-| Blue | the law fed by 2 to 3 star masses, **or** late halos, **or** halos with about 0.6 of the mass | which of the three |
+| all galaxies, area 2720 | **1.02 +- 0.02** | **1.06 +- 0.02** |
+| all, area 2600 / 3000 | 1.04 / 0.96 | 1.09 / 1.00 |
+| all, distance scale repaired (see weak points) | close to its 3000 row, 0.96 | 1.00; with hosts weighted too 1.04 |
+| word (A8) at 2720 / 2600 / 3000 | THE PULL IS ORDINARY at all three | ORDINARY / CANNOT TELL / ORDINARY: **HANGS ON THE AREA** |
+| light / middle / heavy star masses, 2720 | 1.12 / 1.05 / 0.87 | 1.22 / 1.09 / 0.88 |
+| red, colours tied to halo mass as the company ratio asks | 1.05 +- 0.02 | 1.08 +- 0.02 |
+| blue, the same | 0.79 +- 0.04 | 0.84 +- 0.04 |
+| halo mass blue over red that the speeds ask for | -0.46 dex [-0.49, -0.42], a poor fit (67 for 17) | not run |
+| the same from published light bending | -0.35 +- 0.07 dex | |
 
-## Corrected for the two scales of the catalogue (addendum A5)
+- **Blue below red at equal star mass is the firm part:** 0.70 +- 0.03, at every area, and no strength of the colour link brings it to 1 (second program). Speeds and light bending agree on the ratio within 1.6 errors. Most of it sits in blue galaxies above log star mass 11.2 (0.50 +- 0.07).
+- **It is an average, not a match class by class** (chi-square 33 and 48 for 8). The trend with star mass is 6.5 errors. Extra scatter of 0.2 dex in star mass, matched by number again, flattens it (-0.53 +- 0.08 to -0.26 +- 0.09; with the other repairs to -0.07 +- 0.09), so noisier star masses on the sky are the likeliest cause; nobody has measured that here.
+- **Why red galaxies have fewer companions is not known:** swallowed, stripped below the cut, or never there. The simulation may simply make too many.
+- **The law on plain stars does not do this.** At equal star mass all galaxies together ask for about 7 star masses (chi-square 50 for 8, a bad fit), red ones for 7 to 9. Blue ones alone are fitted with 1.6 to 2.0 (chi-square 10 for 8), and with 2.5 to 3.0 at equal company, weighed on their own.
+- Halos that hold what fell in are also what the framework's cold field (cold dark energy, never a particle) is meant to give. These numbers do not choose between that and standard cosmology.
+- **The law's lead stays withdrawn**, now with a reason: it was measured from a red curve on which sky and simulation disagree. With red galaxies put right it is +1 if blue ones lost no companions, 10 or 30 if they lost half as many or as many.
+
+## Corrected for the sky area (addenda A6 to A8)
+
+The lane took 3833 square degrees; the catalogue fills about **2720** (its own VMAX, one value at every redshift; bracket 2600 to 3000; `wfi2_a6_area.py`). Lane ENV1 noted it first. The number of galaxies per volume was 29 per cent too low, so simulated star masses were matched 0.03 to 0.3 dex too high and every galaxy was compared with too heavy a halo. The main program also loaded too few light simulated galaxies for the right area; that was found when a run stopped, and repaired before any number was read (`AMENDMENT_A6.md`).
+
+Controls: the sky's own numbers are unchanged to the last digit; the new floors at the old area give the old words, x within 0.23 errors; all checks pass.
+
+| | A5, area 3833 | **area 2720** | note |
+|---|---|---|---|
+| "slower at equal company" (ln) | -0.092 +- 0.033 | -0.094 +- 0.032 (2.9 errors) | WEAKENED, as before; second program 4 errors |
+| "closer in" (ln) | +0.173 +- 0.039 | +0.174 +- 0.038 | STANDS |
+| word, canonical | FOLLOWS THE KIND, by a hair | **FOLLOWS THE KIND**, x 0.12 +- 0.20 | six draws, three areas, three repairs and the second program agree |
+| word, alt | FOLLOWS THE KIND | **FOLLOWS THE KIND**, x 0.03 +- 0.23 | the same |
+| A4, speeds and places | NO HALO WORLD TRIED FITS | the same, median 44.3 for 18 (chance 5e-4), **HANGS ON THE DRAW** | first draw 33.4: NOT SETTLED |
+| red galaxies at equal company, as observed (A3) | 0.99 +- 0.05 | **1.22 +- 0.07** | missing companions, see above: not to be carried as extra pull |
+| UniverseMachine agrees with the sky on red places | 2 of 9 classes | 2 of 9 | |
+
+**FOLLOWS THE KIND is not a win for the law.** The word says that blue companions are slower than red ones at equal company by what the law with 2 star masses would give. A8 shows that much of it comes from the red side of the comparison. A7 shows the same from the blue side: set beside simulated red galaxies of the same company, blue galaxies on the sky are nearly ordinary (pull 0.88 +- 0.05; with a mild late link 0.95 +- 0.06, chi-square 5.5 for 9).
+
+**The random draw matters more than was said.** With nothing changed but the simulation's random numbers A4's best chi-square runs from 33 to 48. Earlier A4 numbers of one draw carry that spread.
+
+**Weak points of A8.** Post hoc, one sky, one simulation (tuned to counts and clustering of galaxies, not to speeds). Most of what follows was found by the second program (`second_program_a8/`).
+
+1. **Distance scale.** The sky's volumes use H0 70, the simulation's box 67.8, and numbers per volume were matched without converting. That is 10 per cent in number: 2720 acts like 2990. The fault is in the main program as well (checked: `C / 70` and `250 / .678`), and in all of WFI2 and WFI3. WFI2's words are the same at 3000.
+2. **Hosts in crowded places lose their redshift more often** and are not weighted. Weighting them raises the second program's number to 1.10; with the distance scale repaired too and redshift errors added it is 1.04.
+3. **The check covers one case only.** Simulated companions removed at random near red hosts leave the speeds alone (0.4 per cent). If those stripped most go first, the pull moves by 4 to 7 per cent.
+4. **Inside and outside differ:** 1.15 +- 0.03 from 30 to 150 kpc, 0.95 +- 0.03 from 150 to 300. Not explained.
+5. A true pull of 1.2 would read 1.15.
+
+## Corrected for the two scales of the catalogue (addendum A5; area still 3833, so the section above holds where they differ)
 
 Lane MSS1 found that star masses and red/blue labels of the DESI catalogue are on two scales. The programs were run again unedited on four copies of the catalogue (`ADDENDUM_A5.md` c75b27031f, committed before; `wfi2_a5.out`, `a5_corrected/`). The untouched copy gives the published numbers back exactly. The copy with masses **and** labels repaired gives the words.
 
@@ -35,7 +77,7 @@ Lane MSS1 found that star masses and red/blue labels of the DESI catalogue are o
 - **The law's lead stays withdrawn.** UniverseMachine still puts too many companions close to red galaxies (ln share, sky against simulation: -0.90 / -0.73, -0.90 / -0.76, -0.91 / -0.74 in the lightest class of the three samples). Put right, ordinary halos reach a chance of 0.11 to 0.15 (before 0.25 to 0.27).
 - G_R of SDSS-redshift galaxies is not repaired, so the row "purer colours" still mixes scales.
 
-The sections below are as first written; where a number differs, this table holds.
+The sections below are as first written; where a number differs, the tables above hold.
 
 ## The frozen test (speeds only)
 
@@ -78,7 +120,7 @@ Star masses the law must be fed: all red 2.75 [1.69, 4.18], blue 1.20 [0.47, 2.3
 ## What costs the framework
 
 - Rule 6, which sorts by speed, does not hold for red galaxies: they are slower than v* and still need the extra mass.
-- Nothing in the law says why red galaxies would hold what fell in and blue ones not.
+- At equal star mass red and blue galaxies together need about 7 times their stars under the law (A8). The law has no reason for the difference between them; halos have one, blue galaxies sit in lighter ones.
 
 ## What would decide
 
@@ -92,4 +134,4 @@ Star masses the law must be fed: all red 2.75 [1.69, 4.18], blue 1.20 [0.47, 2.3
 - Red galaxies' need "6 to 8 star masses" is a rise with star mass: canonical about 3.5 to 5.5 at 4e10, 5 to 6 at 1e11, 7 to 9 and more above 2e11.
 - A3's share for the deep blue hosts is noise.
 
-Files: criteria, amendment, addenda A2 to A4, `DEPARTURES.md`, outputs `wfi2*.out`, second program and attack in `second_program/`. The second simulation is WFI3: by its rule Simba does not give the sky's slow, close companions either, moderately and FRAGILE.
+Files: criteria, amendments, addenda A2 to A8, `a6_area/` (outputs at every area and draw), `second_program_a8/` (blind), `DEPARTURES.md`, outputs `wfi2*.out`, second program and attack in `second_program/`. The second simulation is WFI3: by its rule Simba does not give the sky's slow, close companions either, moderately and FRAGILE.
