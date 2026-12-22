@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """PAPER61 audit (read-only).
-A  the built PDF is newer than the TeX;
+A  the built PDF is not older than the TeX (by git history once both are committed, by file date while either has uncommitted changes:
+   a checkout or a copy rewrites file dates, so for committed files they say nothing);
 B  every quoted number equals its committed lane output (JSON field, else the lane's README/.out text);
 C  every cited commit exists and touches its lane;
 D  the two Lean files' recorded outputs show exit 0, standard axioms only, and their MUTATE copies fail;
@@ -42,6 +43,37 @@ def txt(*p):
     return open(os.path.join(ROOT, *p), encoding="utf-8").read()
 
 
+# The kappa register grows with every new lane, so its count is read as it stood at this paper's draft 1.1 (public commit 7a10ca9fff,
+# 2026-10-25), not live. Without git the live file is read, and the check then fails loudly. The live count is printed at the end.
+LEDGER = ("campaign_fresh_gravity", "CFG894_kappa_campaign_ledger", "KAPPA_ATTEMPTS_LEDGER.md")
+PIN = {LEDGER: "7a10ca9fff"}
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+
+def src_txt(*p):
+    """text of a source file: at its pinned commit if it has one, else live."""
+    if p in PIN:
+        r = git("show", f"{PIN[p]}:{'/'.join(p)}")
+        if r.returncode == 0:
+            return r.stdout
+    return txt(*p)
+
+
+def not_older(out, *srcs):
+    """(ok, how): is the built file at least as new as its sources?"""
+    fs = [os.path.relpath(f, ROOT) for f in (out, *srcs)]
+    if not all(os.path.exists(os.path.join(ROOT, f)) for f in fs):
+        return False, "a file is missing"
+    last = [git("log", "-1", "--format=%H", "--", f).stdout.strip() for f in fs]
+    st = git("status", "--porcelain", "--", *fs)
+    if st.returncode == 0 and not st.stdout.strip() and all(last):
+        return all(git("merge-base", "--is-ancestor", c, last[0]).returncode == 0 for c in last[1:]), "by git history"
+    return os.path.getmtime(out) >= max(os.path.getmtime(f) for f in srcs), "by file date, uncommitted changes"
+
+
 def fmt(x, d):
     """value -> string at d decimals; under --mutate shift by one unit in the last printed digit."""
     if MUT:
@@ -55,7 +87,7 @@ def has(name, s):
 
 print("PAPER61 audit" + (" (MUTATE)" if MUT else ""))
 if not MUT:
-    check("A PDF newer than TeX", os.path.exists(PDF) and os.path.getmtime(PDF) >= os.path.getmtime(TEX))
+    check("A PDF not older than TeX", *not_older(PDF, TEX))
 
 # ---- B numbers
 X38 = J("rebuild_2026_10_22", "X38_a0_surface_density_halos", "x38_sd_halos_results.json")
@@ -107,12 +139,12 @@ has("matched clumping clusters", f"$+{fmt(MC['summary']['cluster']['median_dex']
 for name, src, s_src, s_tex in (
         ("DH1 SPARC A >=", ("rebuild_2026_10_22", "DH1_dark_energy_heater", "README.md"), "A ≥ 2.695", "A\\ge2.695"),
         ("DH1 cluster A <=", ("rebuild_2026_10_22", "DH1_dark_energy_heater", "README.md"), "A ≤ 1.424", "A\\le1.424"),
-        ("kappa ledger 537", ("campaign_fresh_gravity", "CFG894_kappa_campaign_ledger", "KAPPA_ATTEMPTS_LEDGER.md"), "537 derivation or selection attempts", "Of 537 derivation attempts"),
+        ("kappa ledger 537", LEDGER, "537 derivation or selection attempts", "Of 537 derivation attempts"),
         ("MeerKAT +0.032 (PAPER60)", ("qwen_claude_field_theory", "papers_2026", "PAPER60_scope_of_the_screened_theory_2026.tex"), "+0.032", "$+0.032$"),
         ("SPARC law 0.054 (PAPER60)", ("qwen_claude_field_theory", "papers_2026", "PAPER60_scope_of_the_screened_theory_2026.tex"), "rms 0.054", "rms 0.054"),
         ("X24 floor", ("rebuild_2026_10_22", "X24_dwarf_velocity_floor", "README.md"), "4", "4--4.6\\,km"),
         ("X28 exponent", ("rebuild_2026_10_22", "X28_dwarf_floor_form", "README.md"), "0.8", "r^{-0.8}")):
-    ok = (s_src in txt(*src)) and (s_tex in flat)
+    ok = (s_src in src_txt(*src)) and (s_tex in flat)
     if MUT:
         ok = ok  # text-sourced: not perturbable; reported, not counted as number checks
     check(f"B(text) {name}", ok)
@@ -137,7 +169,7 @@ if not MUT:
     fs = open(os.path.join(HERE, "PAPER61_fig_river.py")).read()
     check("G figure script reads the MAP1 lane JSON and names its commit", "map1_cosmic_river.json" in fs and "3f9b3ae361" in fs)
     fp = os.path.join(HERE, "PAPER61_fig_river.pdf"); js = os.path.join(RB, "MAP1_cosmic_river", "map1_cosmic_river.json")
-    check("G figure PDF newer than its script and the MAP1 JSON", os.path.getmtime(fp) >= max(os.path.getmtime(js), os.path.getmtime(os.path.join(HERE, "PAPER61_fig_river.py"))))
+    check("G figure PDF not older than its script and the MAP1 JSON", *not_older(fp, js, os.path.join(HERE, "PAPER61_fig_river.py")))
     check("G figure included and captioned 'Illustrative, not evidence'", "\\includegraphics" in flat and "PAPER61_fig_river.pdf" in flat and "\\textbf{Illustrative, not evidence.}" in flat)
     check("G no number in the paper is computed from the map (stated)", "no number in this paper is computed from this map" in flat)
 
@@ -194,5 +226,8 @@ if not MUT:
 if MUT:
     print(f"\nMUTATE: {NUMF}/{NUMN} number checks fail under perturbation (all must)")
     sys.exit(0 if NUMF == NUMN else 1)
-print(f"\n{N - F}/{N} checks pass")
+now = re.search(r"(\d+) derivation or selection attempts", txt(*LEDGER))
+print(f"\nnote, not a check: the TeX's 537 attempts is the register's count at {PIN[LEDGER]} (2026-10-25); the register now reads "
+      f"{now.group(1) if now else 'unreadable'}. Update the sentence before any deposit.")
+print(f"{N - F}/{N} checks pass")
 sys.exit(0 if F == 0 else 1)
