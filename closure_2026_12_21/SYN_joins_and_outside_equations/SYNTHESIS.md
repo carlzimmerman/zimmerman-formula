@@ -1,0 +1,85 @@
+# SYNTHESIS of the SYN lanes: no complete theory; the pieces that fail all fail for one shared reason
+
+2026-12-21. Information only; adopts nothing; moves no gate word. The card stays 9 PASS / 4 FAILS / 4 NOT DECIDED. kappa = 1/2, 5.41 and L* are FITTED. Footings canonical / alt, never pooled. Cold dark energy is a gravitating field component, never a particle.
+
+## In plain words
+
+We looked for something the record had missed, or had never put together, and for equations from outside physics. **There is no breakthrough and no complete theory.** Three things are new and worth keeping:
+
+1. **There is room around a galaxy for the law's pull or for a full cold halo, not for both.** The extra pull, read as mass, is about as heavy as the halo that counting gives (up to about 5e10 Msun of baryons). Theories that carry both count one thing twice. That is what sinks the best joined theory.
+2. **That joined theory is healthy as a set of equations.** Two derivations that did not see each other agree. It has no extra wave, grows structure normally and keeps the law for fast bodies; we found no earlier baryon-only law on record that does all three. It still does not match galaxies.
+3. **None of 58 equations from mathematics, materials, life, information and control explains the law.** They fail in the same few ways, which gives a list of what a mechanism must do.
+
+## The lanes
+
+| lane | question | word (canonical / alt) | checked by the lead |
+|---|---|---|---|
+| SYN1 | the bare law on clean lenses | LAW ALONE WORSE than form B on Li et al. (chi2 74.0 against 49.5 / 58.7 against 38.7); NO BETTER on KiDS with the photo-z leak. Form B fits neither | law on Li recomputed: 74.0 / 58.8 |
+| SYN2 | do the fastest discs keep the law? | DISCS LEAVE IT TOO (+0.158 +- 0.032 dex) / UNDECIDED (+0.078 +- 0.031). Both UNDECIDED once a shared star-mass error is included | recomputed |
+| SYN3 | which printed words used a number corrected later? | five lane words change (below); no gate word | firm rows recomputed |
+| SYN4 | which working parts fit together? | one join nobody had computed; at most 8 gates of 17 by its own count, fewer after NWT28 | done in SYN11 |
+| SYN5 | does one variable order all misfits? (42 kinds of system) | NONE DOES / NONE DOES (best p 9e-16 / 2e-15) | own code: 2.8e-15 |
+| SYN6 | new physics papers | no complete theory. One new test (warps). Two "new" leads were already in the record | corrected |
+| SYN7, 8, 9 | 58 equations from outside physics | no lead: 19 rename the law, 38 fail, 1 passed between lanes | the main statement of SYN7 and of SYN8; SYN9 by hand in part |
+| SYN10 | the leads face the gates | not opened: no lead | |
+| SYN11 | the join of SYN4, worked out twice | HEALTHY EXCEPT HAND (T7) / the same. Not a theory that passes | the two codes agree to 0.2 per cent on wells |
+| SYN12 | do lone discs bend if only ordinary matter feels the law? | SURVIVES / SURVIVES with a limited reach; with group members in, 5.9 to 7.4 sigma (post hoc) | size of the bend, factor 2 |
+| SYN13 | does the blank star-mass fault in KiDS change the outer lensing row? | LEAK DOES NOT MATTER and WORD HOLDS / the same. Clean minus sham +0.018 +- 0.022 and +0.014 +- 0.017 dex on two catalogues; form B 199.1 to 200.9 / 195.8 to 197.9 against 73.68 | repeated on a third stack: +0.014 / +0.015 +- 0.021 |
+
+## 1. One thing counted twice
+
+NWT28 (another swing of the same evening, reviewed blind as NWT28R) counted the cold lumps that normal growth gives: about 25 M_b of cold around a 6e10 Msun galaxy. With the law on top, rotation (G10a) and outer lensing (G11a) miss widely. `synthesis_check/one_halo.py` puts the two side by side,
+total mass inside the radius of mean density 200 critical, over the baryons:
+
+| lg M_b | the law's own pull, canonical / alt | counted (NWT28, 1 sigma) | counted (NWT28R) |
+|---|---|---|---|
+| 10.0 | 41 / 48 | 30 (19 to 48) | 43 |
+| 10.5 | 31 / 36 | | 33 |
+| 10.75 | 27 / 31 | 29 (18 to 48) | |
+| 11.0 | 24 / 27 | | 48 |
+| 11.3 | 20 / 23 | 36 (18 to 74) | |
+
+- In the deep form the law's number is a0 / (10 H V). Up to about lg M_b 10.75 the two agree. Above it the law falls and the count rises.
+- **This is a consistency, not evidence for the law.** Standard halos have a similar known match to galaxy rotation. It says where the trouble lies: a theory may have the law or a separate normal halo, or a cold part that is arranged by the law, as in form B.
+- **What follows.** The baryon-only law escapes the growth problem only by letting the cold part grow normally, and normal growth then brings the full halo. The all-mass law avoids the double halo and grows structure five times too fast. Both horns are now computed. The ways left are a law of short reach (NWT31, running
+  elsewhere), a cold part kept out of galaxies for a stated reason, or one component that does both jobs once.
+
+## 2. What a mechanism would have to do
+
+Read off the failures of SYN7 to SYN9 and of the lanes above. Examples, not theorems.
+
+1. Act at every point at once. Grains, cracks and cells spread through space leave a pull below which nothing passes (0.22 to 0.33 a0).
+2. Be empty at zero field because of a constraint that holds at rest. A process that keeps running (order books, avalanches, self-tuning) refills it, and the law turns back into Newton's.
+3. Switch between galaxies and groups on something other than the local pull: both have the same pull. Law speed does not order the misfits either (SYN5), and GAP1 finds red and blue galaxies of equal speed apart (2.8 sigma as frozen, 5.1 post hoc).
+4. Switch on something the thin early universe lacks. A critical mass or temperature acts there as it does in galaxies.
+5. Do its work once, not beside a normal halo (section 1).
+
+The nearest misses: thresholds side by side with one chosen spread give the law exactly, but the spread is put in by hand (SYN7); a self-gathering critical mass gives the right scaling and wipes out early growth (SYN8); the square-root law of market impact has the right curve for a moment only (SYN9).
+
+## 3. Printed words that inherit an old number (SYN3)
+
+| lane | printed | with the corrected number |
+|---|---|---|
+| LIP4 | form B closer than the second simulation | NOT SEPARATED, both footings (firm, rechecked) |
+| NWT15 | best card any theory can hold today 13 of 17 | 12 of 17 (firm, rechecked) |
+| CLD02, standard cosmology | TENSION, curve HURTS | CONSISTENT, NO CHANGE |
+| CSW, alt, clean rows | NO CHANGE | NO VERDICT (first order) |
+| CFF1 | no function of the baryons passes | a zigzag one does (1.69 / 1.56, line 2); a physical one still fails (2.36 / 2.30) (first order) |
+
+LIP3 becomes fragile. MWA0's a0 error is 0.104 and not 0.0104. The full list with file and line is `SYN3_corrected_numbers/syn3_lines.tsv`. None of those files was edited.
+
+## 4. What this swing got wrong on the way
+
+- Three claims of "not in the record" were false because only the dated folders were searched: fast spirals (CFG40, CFG41), the baryon heat exchange (CFG643, closed) and the seventeen early types. **Search every tracked folder, `campaign_fresh_gravity`, `real_research` and the `*_push` folders included.**
+- The lead expected the bare law to do better on the clean lenses. It does worse.
+- SYN11's spec gave a cluster's mass and not its shape, so the two runs' numbers differed until each was given the other's cluster.
+
+## 5. Open, in order of worth
+
+1. **NWT31** (running elsewhere): a law that ends within tens of kpc, and whether the law is then needed at all.
+2. **SYN12 against the released discs** of arXiv:2610.24618, group members apart. It needs a download, so it needs Carl's yes.
+3. **Red against blue at equal star mass** (GAP1): the only sign so far of what the switch might read.
+4. **HFG1 and KLG1** on a refilled list. They use the 40,667 "host-free" lenses, and about one in six of those has a real heavier neighbour the blank masses hid (SYN13).
+5. The direct graders on CFF1, CSW and LSC1 with the corrected cluster rows.
+
+Termination line: SYN; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
