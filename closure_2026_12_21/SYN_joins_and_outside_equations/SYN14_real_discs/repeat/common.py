@@ -5,9 +5,10 @@ DATA=os.path.join(ROOT,"_external_data","syn14_warps")
 G=6.6743e-11; MSUN=1.98892e30; MPC=3.0856776e22
 GM=G*MSUN/MPC**2                       # Newton pull of 1 Msun at 1 Mpc, m/s^2
 A0={"canonical":9.3603e-11,"alt":1.1312e-10}
-XI={"canonical":1.29e4,"alt":1.17e4}
+NREACH=int(os.environ.get("SYN14R_N","8"))        # reach exponent
+XI={8:{"canonical":1.29e4,"alt":1.17e4},10:{"canonical":1.05e4,"alt":9.5e3}}[NREACH]
 OM,h100,Z=0.315,0.674,0.03             # cosmology of the parent action (NWT26)
-def cscreen(foot): return 4.5*XI[foot]*(h100/2997.92458)**2*(OM*(1+Z)**3+1-OM)**4
+def cscreen(foot): return 4.5*XI[foot]*(h100/2997.92458)**2*(OM*(1+Z)**3+1-OM)**(NREACH/2)
 def W(y): return np.sqrt(0.25+1/y)-0.5
 def lone(M,a0,c):
     """k(r)=g/g_Newton for one mass: q'=-c r^2 E/GM, E'=-W(g/a0) g, g=GM q/r^2, E->0 and q->0 together

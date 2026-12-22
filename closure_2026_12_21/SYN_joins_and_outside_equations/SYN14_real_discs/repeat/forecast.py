@@ -50,6 +50,6 @@ for a,i in enumerate(idx):
         ge=(GM*M[1:,None]*q[1:]/((q[1:]**2).sum(1)[:,None]+4e-6)**1.5).sum(0); R1=np.sqrt(GM*M[0]/np.linalg.norm(ge))
         res[a,k]=law.h(q,M,Ml,rng,np.clip(0.04*R1,5e-4,0.02),8.,dl=0.1)
     if a%100==0: print(a,len(idx),"%.0f s"%(time.time()-t0),flush=True)
-np.savez(OUT+"/dA_%s_%d.npz"%(foot,part),idx=idx,h=res,nn=nn)     # columns: along u (major axis), along v, line of sight
+np.savez(OUT+"/dA%s_%s_%d.npz"%("" if NREACH==8 else "_n%d"%NREACH,foot,part),idx=idx,h=res,nn=nn)     # columns: along u (major axis), along v, line of sight
 print("done %.0f s"%(time.time()-t0))
 assert np.isfinite(res).all()

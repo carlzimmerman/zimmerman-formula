@@ -24,7 +24,7 @@ We looked for something the record had missed, or had never put together, and fo
 | SYN10 | the leads face the gates | not opened: no lead | |
 | SYN11 | the join of SYN4, worked out twice | HEALTHY EXCEPT HAND (T7) / the same. Not a theory that passes | the two codes agree to 0.2 per cent on wells |
 | SYN12 | do lone discs bend if only ordinary matter feels the law? | SURVIVES / SURVIVES with a limited reach; with group members in, 5.9 to 7.4 sigma (post hoc) | size of the bend, factor 2 |
-| SYN14 (22 December) | do 3,968 real discs bend toward their neighbours? | RULED OUT BY THE DISCS / the same: bend found over forecast -0.008 +- 0.035 / -0.013 +- 0.036, at least 0.55 needed. Any law that pulls ordinary matter and leaves its cold halo out | repeated blind (rigid halo) |
+| SYN14 (22 December) | do 3,968 real discs bend toward their neighbours? | RULED OUT BY THE DISCS / the same: bend found over forecast -0.008 +- 0.035 / -0.013 +- 0.036, at least 0.55 needed. Any law that pulls ordinary matter and leaves its cold halo out | repeated blind (rigid and live halo) |
 | SYN13 | does the blank star-mass fault in KiDS change the outer lensing row? | LEAK DOES NOT MATTER and WORD HOLDS / the same. Clean minus sham +0.018 +- 0.022 and +0.014 +- 0.017 dex on two catalogues; form B 199.1 to 200.9 / 195.8 to 197.9 against 73.68 | repeated on a third stack: +0.014 / +0.015 +- 0.021 |
 
 ## 1. One thing counted twice
