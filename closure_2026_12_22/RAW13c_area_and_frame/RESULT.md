@@ -42,6 +42,7 @@ The light and middle thirds read 1.12 +- 0.25 and 1.57 +- 0.22. Gas that thins s
 ## What it changes in the record
 - PRX1 addendum A4 (16 December) rests on the raw gas reading 0.094 dex above the catalogue in the heavy third. Corrected, it reads 0.012 above. A4's gas correction, and the pass built on it, have no support left. The files are not edited here.
 - G13a was already NOT DECIDED since 21 December, partly because A4's gas looked 0.13 dex too high. That suspicion is confirmed and its main cause found. Whether G13a should now read FAILS is Carl's decision; JCF1's reason against FAILS (gas, star and calibration errors are not in the row) does not depend on A4.
+- JCF1's joint fit wanted eRASS1's gas 0.057 dex above the catalogue and noted that A4 pointed that way. That support shrinks to 0.012 in the heavy third (0.034 and 0.076 in the other two).
 - GDC1's calibrated gas, used by MIC1 and LSC1, moves by at most 0.005 dex, because the area drops out of it. Those lanes need no rerun.
 - CGL2 (22 December) used the right area and counted only places inside the maps. It is not affected.
 
