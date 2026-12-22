@@ -1,7 +1,7 @@
 # HFL3 RESULT: halo shapes with the faint outer light as flat as it is measured
 
 **The theory's present field falls short of Euclid's halo shapes on both footings: 0.047 on canonical and 0.051 on alt against 0.146 +- 0.015 for all red galaxies, 6.7 and 6.5 errors too little, 4.5 and 4.0 at the top of its range. The round reading does worst (0.008). An independent program, given the same outer-light factors, agrees.**
-**The window law with sharp balls comes out on the number at the middle of the inputs, 0.140 / 0.154, but its range is wide (0.090 to 0.217 / 0.098 to 0.237), so this is weak support.** WINDOWS_STATUS
+**The window law with sharp balls comes out on the number at the middle of the inputs, 0.140 / 0.154, but its range is wide (0.090 to 0.217 / 0.098 to 0.237), so this is weak support.** The independent program agrees (0.146 / 0.161). By mass the fit is poor: too little stretch for the lightest galaxies and too much for the heaviest, which average out.
 SHORT means that the galaxy's own light does not make the measured stretch in that field. Either something stretched and unseen sits there too, or the field equation is another one. More mass is needed around these galaxies in any case.
 
 2026-12-22. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are fitted. Footings canonical and alt, never pooled. Not blind: the measured numbers, and HFL1's and HFL2's answers, were known before the rules were frozen (38cf631a47).
@@ -81,7 +81,18 @@ The numbers 1.36 / 1.22, 3 to 10 per cent, 0.158 / 0.171 and 69 / 45 / 14 are th
 **Present field and round reading: AGREES.** The same factors were used, so this repeats the calculation, not the factors. Another agent, with the program it wrote for the repeat of HFL1, got 0.045 [0.029, 0.081] / 0.050 [0.032, 0.088] for all red, SHORT on both footings (4.4 and 3.9 errors at the top edge), the same word as here in every column on both footings, and the round reading SHORT everywhere (`blind/RESULT_FLAT.md`).
 It was not fully blind: the title of an earlier commit had shown it the all-red pair of the present field. The column values and the round reading were not seen. Several points in the section above are its criticisms.
 
-BLIND_WINDOWS
+**Window law: AGREES for all red; one column word differs.** The agent that had repeated HFL2 ran its own program with these factors, without seeing a number of this page (`blind/RESULT_WINDOWS.md`; its outputs, there called `out/`, are in `blind/outputs/`).
+
+| P, canonical / alt | here | repeat | word here | word there |
+|---|---|---|---|---|
+| red, log M* 10 to 10.5 | 0.073 / 0.080 | 0.078 / 0.086 | SHORT (FRAGILE) / within | the same |
+| red, 10.5 to 11 | 0.114 / 0.125 | 0.119 / 0.131 | ON / ON | the same |
+| red, 11 to 11.5 | 0.188 / 0.206 | 0.195 / 0.214 | ON / ON | ON / **within** |
+| **all red** | 0.140 / 0.154 | 0.146 / 0.161 | **ON / ON** | **the same** |
+
+- Range for all red there: 0.091 to 0.215 / 0.099 to 0.236, with the frozen mass bracket. (It first took a wider one, because the brief it got left the size open; that gives 0.069 to 0.261 / 0.076 to 0.285 and the same words for all red.) S-gauss 0.114 / 0.125, S-poisson 0.069 / 0.076 (here 0.075 / 0.082).
+- The frozen meaning of a success asked for P ON THE NUMBER for all red **and in at least two columns**. Both programs give that on canonical. On alt this one gives it and the repeat does not (0.214 against 0.163 +- 0.022 is 2.3 errors). So the statement stands on canonical and is NOT SETTLED on alt.
+- Its criticism: the all-red match is an average of a miss below and a miss above. With the measurement's errors alone the three columns give chi^2 12.0 / 14.5 there and 12.1 / 13.8 here, for three columns: a poor fit. The input ranges are wide enough to cover most of it. And the choice of window moves all red from 0.069 to 0.146.
 
 ## Checks
 

@@ -90,7 +90,7 @@ Another agent wrote its own program from the law, the galaxy lists and the estim
 | the same, repeat | 0.180, 0.143, 0.100, 0.057 | 0.175, 0.131, 0.080, 0.036 | 0.149, 0.094, 0.043, 0.012 |
 
 - Red rows agree within 2 per cent for P and S-gauss; S-poisson is 7 per cent lower in the repeat, which puts its own grid error there at 2 to 3 per cent. Blue rows are 5 to 14 per cent lower in the repeat; it treats thin discs more roughly and says so.
-- With the repeat's middle values and this page's ranges, scaled along, all 36 rows (three windows, six samples, two footings) keep their word. The repeat gives no word of its own: it was asked for only four of the seven ranges. Those four agree with the ones here (P: outer light x 1.5 gives 1.49, x 0.7 gives 0.70).
+- With the repeat's middle values and this page's ranges, scaled along, all 36 rows (three windows, six samples, two footings) keep their word. The repeat gives no word of its own: it was asked for only four of the seven ranges. Those four agree with the ones here (P: outer light x 1.5 gives 1.49, x 0.7 gives 0.70), although it let the outer light change in a step at 2 half-light radii and not in a ramp.
 - Three of its checks were not finished (a finer run of P's full test galaxy, a finer Newton check and a tilted disc for S-poisson).
 - Its criticisms: a verdict from P alone is a verdict on sharp ball edges, since the window moves the answer by a factor of 2.2; the answer is nearly all about faint outer starlight; the galaxy is alone and the lenses are not. All three are in this page.
 

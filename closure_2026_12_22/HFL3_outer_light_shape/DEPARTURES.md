@@ -6,4 +6,5 @@
 3. **Ranges for the light profile, the seen light and the outer light are taken as ratios at a factor of 1.** No tables exist for those cases with a rounder outer light. The criteria did not say this.
 4. **The agent that set the factors read one source through a web summary** (the two-part shape fits, arXiv:1108.6086) and chose some widths itself; it says so in `shape/NOTE.md`. It also found the misprinted curve.
 5. `hfl3_rest.py` and `hfl3_turn.py` were written after the numbers were known. They decide nothing. A first version of `hfl3_rest.py` gave the round reading only its visible round signal; it was corrected before anything was written from it.
-6. The adopted meaning of P ON THE NUMBER in the criteria ("makes the measured stretch from visible matter alone. That is one test passed") is kept to the letter; the lightest column, SHORT (FRAGILE) on canonical and within on alt, does not count for it.
+6. The meaning of P ON THE NUMBER in the criteria ("makes the measured stretch from visible matter alone. That is one test passed") asks for two columns as well. On alt the two programs differ there, so on alt it is NOT SETTLED.
+7. The brief for the repeat gave the bracket for the mass inside a bin as "half the bin"; the frozen one is 0.1 dex (HFL1). The repeat gives both.

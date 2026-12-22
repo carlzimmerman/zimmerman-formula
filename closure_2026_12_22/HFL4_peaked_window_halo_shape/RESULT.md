@@ -1,6 +1,6 @@
 # HFL4 RESULT: halo shapes of red galaxies under the peaked window law
 
-**SHORT on both footings, by more than any other law tried except the round reading: 0.024 on canonical and 0.026 on alt against Euclid's 0.146 +- 0.015 for all red galaxies, 8.3 and 8.2 errors too little, 7.1 and 6.9 at the top of its range.** PEAK_STATUS
+**SHORT on both footings, by more than any other law tried except the round reading: 0.024 on canonical and 0.026 on alt against Euclid's 0.146 +- 0.015 for all red galaxies, 8.3 and 8.2 errors too little, 7.1 and 6.9 at the top of its range. An independent program agrees (0.023 / 0.025).**
 It is SHORT in every mass column, and for all red galaxies even if the faint outer light were as flat as the body of the galaxy (0.035 / 0.038).
 **The same weight that brings the window law's pull at the Sun down also rounds its halos**, though for a different reason (below).
 
@@ -54,7 +54,17 @@ Round hot gas alone would not do that, with these stars and these outer-light fa
 
 ## Independent repeat
 
-BLIND_PEAK
+**AGREES.** Another agent wrote its own program from the law as written, without seeing a shape number of this page or of the law's own lane (`blind/RESULT_PEAK.md`; its outputs, there called `out/`, are in `blind/outputs/`). It used the same outer-light factors.
+
+| m = 3 | here | repeat |
+|---|---|---|
+| test galaxy (half-light radius 0.4 r_M, axis ratio 0.6), shape over round signal at 3, 6, 12, 25 r_M | 0.066, 0.031, 0.0125, 0.0040 | 0.066, 0.031, 0.0126, 0.0041 |
+| red, three columns, canonical | 0.008, 0.017, 0.036 | 0.007, 0.016, 0.035 |
+| red, three columns, alt | 0.009, 0.019, 0.038 | 0.008, 0.017, 0.037 |
+| **all red, canonical / alt** | **0.024 / 0.026** | **0.023 / 0.025** |
+| all red with the outer light as flat as the body | 0.035 / 0.038 | 0.035 / 0.037 |
+
+It gives no frozen word, because it was asked for one range only; with any of its numbers and the ranges here the word is SHORT. On its own it names the same likely reason for the roundness as the review did: the weight goes to windows centred on the galaxy.
 
 ## Certified (HFL4.lean, exit 0, standard axioms only; the false twin fails 3 of 3)
 
