@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""LDR3 the rival: loneliest quenched galaxies of UniverseMachine (Bolshoi-Planck) chosen like samples A, B, C; star masses by number per volume at the right sky area. A measured neighbour within 1.0 dex inside 1 Mpc and 1500 km/s rules a host out; an unmeasured one only as in the real rule (within 1 mag, about 0.4 dex, inside 300 kpc, DESI samples). Redshifts, depth and measured share are the real sample's; each galaxy is placed KD times (redshift, measured or not) and counts by the share of placings in which it has a seen companion. python3 -W ignore -B ldr3_sim.py <A|B|C> <axis> <noise dex> [area] [cut] -> tmp/sim_*.npz. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
+from ldr3_core import *; import wfi2_lib as W2, ldr1_a4 as A4; KD = 10
+def simname(nm, ax, no=0., area=AREA3, cut=-11.): return os.path.join(T3, f"sim_{nm}_{ax}_{no:g}_{area}_{cut:g}{SUF}.npz")
+if __name__ == "__main__":
+    nm, ax, no = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); area = sys.argv[4] if len(sys.argv) > 4 else AREA3; cut = float(sys.argv[5]) if len(sys.argv) > 5 else -11.
+    c, p, h = data(); zc, lim = limits(c, h); lim = lim + (DEEP if nm == "C" else 0.); S = real(nm); meas = .90 if nm == "C" else W2.MEAS; raw = W2.cat(); raw[3] = h["lmD"]; W2.cat = lambda: raw; W2.AREA = float(area); A4.lower(W2, area); g = W2.simcat(); g["obs_sm"] = g["obs_sm"] * 10 ** (no * np.random.default_rng(7).standard_normal(len(g))).astype(np.float32); sc = W2.scales(g)["far"]; lm = W2.remap(np.log10(g["obs_sm"].astype(float)), sc)
+    hh, a, Om, BOX = .678, .842842, .307, 250.; VH = 100 * np.sqrt(Om / a ** 3 + 1 - Om) * a; kpc = 1e3 * a / hh; ss = np.log10(np.maximum(g["obs_sfr"], 1e-6)) - np.log10(g["obs_sm"].astype(float)); rng = np.random.default_rng(1000 + ax + 10 * "ABC".index(nm)); o = [i for i in range(3) if i != ax]; X = g["pos"][:, o] % BOX; s = (g["pos"][:, ax] + g["pos"][:, 3 + ax] / VH) % BOX
+    H = np.flatnonzero((lm >= EB[0]) & (lm < EB[-1]) & (ss < cut)); e = np.arange(EB[0], EB[-1] + .001, .1); u = S["lm"]; pool = [S["z"][(u >= x) & (u < y)] for x, y in zip(e[:-1], e[1:])]; tb = np.clip(((lm[H] - EB[0]) / .1).astype(int), 0, len(pool) - 1)
+    q = 1000. / kpc; f = q / (2000. / VH); Q = np.c_[np.minimum(X, BOX * (1 - 1e-6)), np.minimum(s * f, BOX * f * (1 - 1e-6))]; J_ = np.flatnonzero(lm > 9.2); T = cKDTree(Q[J_], boxsize=[BOX, BOX, BOX * f]); I, J = [], []
+    for i0 in range(0, len(H), 4000): nb = T.query_ball_point(Q[H[i0:i0 + 4000]], q * 2 ** .5 * 1.0001, workers=2); n = np.array([len(x) for x in nb]); I.append(np.repeat(np.arange(i0, i0 + len(n)), n)); J.append(J_[np.concatenate([np.array(x, int) for x in nb])])
+    I, J = np.concatenate(I), np.concatenate(J); w = lambda x: x - BOX * np.round(x / BOX); R = np.sqrt((w(X[J] - X[H[I]]) ** 2).sum(1)) * kpc; dv = w(s[J] - s[H[I]]) * VH; k = (J != H[I]) & (R < 1000) & (np.abs(dv) < 2000); I, J, R, dv = I[k], J[k], R[k], dv[k]; d = lm[J] - lm[H[I]]; many = np.bincount(I[(d > -ISO) & (np.abs(dv) < 1500)], minlength=len(H)) > 6; k = ~many[I]; I, J, R, dv, d = I[k], J[k], R[k], dv[k], d[k]      # with more than six near equals no placing leaves a host alone
+    K, ent, ln = [], np.zeros(len(H)), np.zeros(len(H))
+    for t in range(KD):
+        ms = rng.random(len(lm)) < meas; z = np.zeros(len(H))
+        for b in range(len(pool)): u = tb == b; z[u] = rng.choice(pool[b], u.sum())
+        fl = np.interp(z, zc, lim); out = ~ms[H] | many; out[I[ms[J] & (d > -ISO) & (np.abs(dv) < 1500)]] = True
+        if nm != "C": out[I[~ms[J] & (d > -.4) & (R < 300)]] = True
+        k = np.flatnonzero(~out[I] & ms[J] & (d <= -ISO) & (lm[J] > fl[I]) & (R >= 30) & (R < 450)); K.append(k); ln += ~out; ent[np.unique(I[k])] += 1
+    k = np.concatenate(K); np.savez(simname(nm, ax, no, area, cut), lm=lm[H], ok=ent > 0, hw=ent / KD, lone=ln / KD, i=I[k], R=R[k], dv=dv[k] * .985, dl=d[k], mv=np.log10(g["m"][H] / hh)); print(nm, ax, no, area, cut, "hosts", len(H), "lone per placing", int(ln.sum() / KD), "pairs per placing", len(k) // KD, "different pairs", len(np.unique(k)), flush=True)
