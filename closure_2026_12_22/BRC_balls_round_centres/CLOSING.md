@@ -34,7 +34,7 @@ T2 is what breaks it. It reaches far enough to help the lenses only when nothing
 2. **A pull that reaches far enough to help lone lenses also acts between galaxies.** Neighbours, growth, gas and the Local Group all say so. Another session's OVL1 met the same wall from a different side: a local law fed by all ordinary matter bends light in the cosmic web too much.
 3. **sigma 0.02 to 0.03 would ease growth and gas, but not the star clusters or the Milky Way.** So a new sigma does not save the energy, and moving it now would be one more fit.
 4. **The centre factor's own push matters.** Left out, the lens numbers look much better than they are. My quick look made that mistake, then a second one; both are corrected in `quick_look/NOTE.md`.
-5. **Once halos are there, SPARC's scatter does not ask for the law; the tilt does** (halos alone +0.64, line 0.15).
+5. **Once halos are there, SPARC's scatter does not ask for the law.** Its tilt does with the halo recipe used here (halos alone +0.64, line 0.15), but not with every recipe: LFX1's ordinary halos read -0.080 and pass (`../../closure_2026_12_08/LFX1_like_for_like_fail_ledger/RESULT.md`). *Corrected the same day; the first version said without qualification that the tilt asks for the law.*
 6. **The heavier KRR lenses are too light inside 0.4 Mpc for the halos we give them, before any law is added.** No law that only adds pull can mend that.
 
 ## What would reopen it
