@@ -107,8 +107,15 @@ differently.
 
 ## 4. Rows (frozen section 5)
 
-The card as it stands: 10 PASS / 4 FAILS / 3 NOT DECIDED on each footing. G13a reads NOT DECIDED after Carl's decision
-of 2026-12-21 (3119a0be6b), which came after this lane's frozen file.
+**Correction, 2026-12-22.** This paragraph first said "10 PASS / 4 FAILS / 3 NOT DECIDED on each footing". That was
+out of date when written. On 2026-12-21 the card was 9 PASS / 4 FAILS / 4 NOT DECIDED on each footing
+(`../MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md` line 22): G12 had become NOT DECIDED
+there, and G13a NOT DECIDED by Carl's decision 3119a0be6b. Carl's decision of 2026-12-22
+(`../MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md` lines 7-8) then made it:
+- canonical: 9 / 4 / 4;
+- alt: 9 / 5 / 3, with G12 FAILS on alt.
+
+The rows table below is unchanged by this correction.
 
 | row | does its pass use a static held solution of a system moving relative to its clock? | interpenetrating streams | one clock, after the front arrives |
 |---|---|---|---|
