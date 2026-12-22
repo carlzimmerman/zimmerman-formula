@@ -41,14 +41,14 @@ def shells(body,n,Ls):
     old=W.LM_; W.LM_=Ls
     try: return W.shells(body,n)
     finally: W.LM_=old
-def solve(body,ms=(3,4),f=1.6,xmax=2500.,xim=30.,x0=.1,lmax=None,zc=None):
-    """extra density (l = 0, 2, 4) at radii x for each m"""
+def solve(body,ms=(3,4),f=1.6,xmax=2500.,xim=30.,x0=.1,lmax=None,zc=None,blind=False):
+    """extra density (l = 0, 2, 4) at radii x for each m; blind=True is a probe, not a law: c is read off the round part of the smoothed matter only"""
     Ls=tuple(range(0,(lmax or LMAX)+1,2)); nl=len(Ls); zc=zc or ZC; PT=np.array(W.leg(W.CT,max(Ls)))[list(Ls)]; y,a,g,mm=shells(body,int(300*f),Ls); MB=W.Balls(y,a); h=.08/f; re=body.re; j0=int(np.floor(np.log(1e-3*re)/h)); lam=np.arange(j0,int(np.ceil(np.log(400*xmax)/h))); r=np.exp(lam*h); ny=int(np.searchsorted(r,MB.end))+1; d=MB.dens(lam[:ny]*h)*h; aL=np.array([d*(np.interp(lam[:ny]*h,MB.t,MB.q[i]) if i else 1.) for i in range(nl)]); aL*=.5/aL[0].sum()
     i0=int(np.searchsorted(r,.1*x0*re)); nR=len(r)-i0; de=.2/f; ze=np.arange(0,int((xim+8)/de)+1)*de; key=(round(h,6),round(de,6),xim,Ls); dmax=int(np.log(xim+8)/h); dmin=-int(np.log(1e7)/h)
     if key not in KC: q=np.exp(np.arange(dmin,dmax+1)*h); KC[key]=(kern(q,ze,Ls,0),kern(q,ze,Ls,1),kern(q,ze,W.LH,1),kern(q,ze,W.LH,2))
     k0,k1,kL,kLL=KC[key]; VA=np.zeros((len(ms),3,nR,len(ze))); VB=np.zeros_like(VA); z_=np.sqrt(2*np.pi)**3
     for n in range(nR):
-        k=i0+n; q=np.arange(ny)-k; ok=q<=dmax; j=np.maximum(q[ok],dmin)-dmin; mu,ml=[np.einsum("lz,lt->zt",np.array([2*(aL[i][ok][None]@K[i][j])[0] for i in range(nl)]),PT) for K in (k0,k1)]; good=mu>1e-25; mu=np.where(good,mu,0); c=np.where(good&(ze[:,None]<=zc),np.minimum(-ml/(3*np.maximum(mu,1e-300)),1.),0.)
+        k=i0+n; q=np.arange(ny)-k; ok=q<=dmax; j=np.maximum(q[ok],dmin)-dmin; mu,ml=[np.einsum("lz,lt->zt",np.array([2*(aL[i][ok][None]@K[i][j])[0] for i in range(nl)]),PT) for K in (k0,k1)]; mr,nr=[2*(aL[0][ok][None]@K[0][j])[0][:,None] for K in (k0,k1)] if blind else (mu,ml); good=mu>1e-25; mu=np.where(good,mu,0); c=np.where(good&(ze[:,None]<=zc),np.minimum(-nr/(3*np.maximum(mr,1e-300)),1.),0.)
         for im,m in enumerate(ms):
             e,ue=strength(m,mu/(z_*r[k]**2)); e=np.where(good,e,0); ue=np.where(good,ue,0); cp=np.maximum(c,0); w,w1=(cp**m,m*cp**(m-1)) if m else (np.ones_like(c),0*c)
             A=mu*((2*e+ue)*w-e*c*w1); Bb=mu*e*w1*(0 if MUT=="nolap" else 1)
