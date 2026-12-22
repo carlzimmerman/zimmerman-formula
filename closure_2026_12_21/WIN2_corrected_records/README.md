@@ -1,40 +1,45 @@
 # WIN2: corrected versions of four live Zenodo records
 
-2026-12-21. **Prepared, not deposited.** Each is a new version of a live record and waits for Carl's yes. Corrections only: no new
+2026-12-22. **Prepared, not deposited.** Each is a new version of a live record and waits for Carl's yes. Corrections only: no new
 result, no gate word moves, nothing is adopted. kappa = 1/2, 5.41 and L* are FITTED. Not peer reviewed.
 
 | record | live now | prepared | what changes | where |
 |---|---|---|---|---|
-| Companion stars, 262 list | [10.5281/zenodo.25397900](https://doi.org/10.5281/zenodo.25397900), v1.1 | v1.2 | 133 of the 262 had been listed before; 129 are in none of the 29 lists checked | [WBC14_v1_2](WBC14_v1_2/NOTE.pdf) |
-| Companion stars, 98 list | [10.5281/zenodo.25400156](https://doi.org/10.5281/zenodo.25400156), v1.0 | v1.1 | 54 of the 98 had been listed before; 44 are in none | [WBC16_v1_1](WBC16_v1_1/NOTE.pdf) |
+| Companion stars, 262 list | [10.5281/zenodo.25397900](https://doi.org/10.5281/zenodo.25397900), v1.1 | v1.2 | 134 of the 262 had been listed before; 128 are in none of the 29 lists checked | [WBC14_v1_2](WBC14_v1_2/NOTE.pdf) |
+| Companion stars, 98 list | [10.5281/zenodo.25400156](https://doi.org/10.5281/zenodo.25400156), v1.0 | v1.1 | 56 of the 98 had been listed before; 42 are in none | [WBC16_v1_1](WBC16_v1_1/NOTE.pdf) |
 | First measurements with Gaia DR4 | [10.5281/zenodo.24808043](https://doi.org/10.5281/zenodo.24808043), v1.0 | v1.1 | The Milky Way's speed at the Sun from Cepheids: 240.2 ± 7.2 km/s is withdrawn, 227.4 ± 6.9 is right. No label changes | [DR4FIRST1_v1_1](DR4FIRST1_v1_1/DR4FIRST1_gaia_dr4_first_measurements_2026.pdf) |
-| Flagship | [10.5281/zenodo.25466771](https://doi.org/10.5281/zenodo.25466771), v1.21 | v1.22 | Gate card 9 / 4 / 4 with a maximum of 12/17, four references, the lower edge of the cutoff range, and the first published vote on the Milky Way gate, which goes against alt and is not yet scored | [paper folder](../../deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.pdf) |
+| Flagship | [10.5281/zenodo.25466771](https://doi.org/10.5281/zenodo.25466771), v1.21 | v1.22 | Gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, with a maximum of 11/17 on each (decisions of 21 and 22 December); four references; the lower edge of the cutoff range | [paper folder](../../deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.pdf) |
 
 ## The two star lists
 
 Both live records call all their companions uncatalogued. That is wrong, for two reasons, both ours. The comparison used Gaia DR4
 identifiers against catalogues that carry older ones, which hid 3 and 11 stars. And several lists had not been searched at all, which
-hid the other 130 and 43. The largest of these is the resolved triples of Shariat et al. 2025, with 90 and 14 of our stars.
+hid the other 131 and 45. The largest of these is the resolved triples of Shariat et al. 2025, with 90 and 14 of our stars.
 
 | | 262 list | 98 list |
 |---|---|---|
 | listed before in a catalogue that vetted the system | 82 | 23 |
-| listed before only in unvetted or candidate lists | 51 | 31 |
-| **in none of the 29 lists** | **129** | **44** |
-| of these, bound under Newton / only on the a0 line | 119 / 10 | 38 / 6 |
-| of these, in a listed star cluster or moving group | 3 | 13 |
+| listed before only in unvetted or candidate lists | 52 | 33 |
+| **in none of the 29 lists** | **128** | **42** |
+| of these, bound under Newton / only on the a0 line | 119 / 9 | 37 / 5 |
+| of these, in a listed star cluster or moving group | 3 | 11 |
 
 - **None of the four nicknamed stars is new** (Bandit, Smokey, Crispy Chicken, Fried Okra). Every star keeps its name, as a label only.
 - **The group "a0 line only" is no evidence for that law.** The speeds are measured against a host star that itself moves around its
-  partner. Against the centre of mass of the host pair, 6 of the 10 are ordinary Newtonian companions and 2 exceed both limits. In
+  partner. Against the centre of mass of the host pair, 5 of the 9 are ordinary Newtonian companions and 2 exceed both limits. In
   the 98 list the hosts' own velocities changed by far more than the excess that defines the group.
 - The repeats are real companions. The search found them without those lists, so they test it. They are not discoveries.
 
-**One known gap.** Of the pair list of Zavada & Píška 2020 we could read 78,811 of 80,560 pairs, those in the authors' public merged
-list. 35 of our 360 stars are among those. The 1,749 missing pairs are the ones the authors call ambiguous, and our stars sit in
-triples, so one or two more of our stars may be there. The full file is on
-[their page](https://www.fzu.cz/~piska/Catalogue/) (`Catalogue3D-Zavada-ver03-binaries.zip`, 69,351,798 bytes) and was not
-downloaded. Both notes state the gap.
+**The full 2020 list.** The complete pair list of Zavada & Píška 2020 (80,560 pairs, from
+[their page](https://www.fzu.cz/~piska/Catalogue/)) was read on 22 December. It holds 49 of the 360 stars. Three of them had still
+been called new: Zimmerman 162 (3604769865464477824) in the 262 list, 441519137638296576 and 5585278928890699264 in the 98 list.
+
+**What is still read only in part.** Two of the 29 lists are at hand only through the authors' public merged list: 898,877 of 900,842
+pairs of their 2021 list, and 9,504 of the 10,358 pairs of Sapozhnikov et al. 2020. As far as the lists at hand can show, the merged
+list leaves a pair out where another of its sources gives one of the two stars a different partner
+(`catalogue_recheck/win2_merged_gap.out`). Of the stars still called new, 25 and 2 lie within reach of the 2021 list. None of them or
+of their hosts has such a rival partner, so none is expected among the unread pairs. The other list ends at 100 pc, and all of them are
+farther away; the three nearest to that limit have no rival partner either. Both notes describe this gap.
 
 ## Files
 
@@ -44,7 +49,7 @@ downloaded. Both notes state the gap.
 - `win2_star_audit.py`: recounts every number from the raw matching rows with separate code. Run by the small audit script in each
   record's folder; with `--mutate` every entry must fail.
 - `win2_publish.py`: the deposit kit for the three records of this folder. The flagship has its own, `FLAGSHIP_publish_v1_22.py`.
-- `drafts/`: the journal draft with the 129 stars, never submitted. It replaces the one in
+- `drafts/`: the journal draft with the 128 stars, never submitted. It replaces the one in
   `closure_2026_12_18/WBC14_wbc13_verification/jdso/`, which is marked superseded.
 
 `closure_2026_12_03/DR4FIRST1_first_measurements_kit/DR4FIRST1_spec.py` still builds version 1.0, with the withdrawn 240.2 km/s. Use
@@ -54,13 +59,17 @@ downloaded. Both notes state the gap.
 
 | record | audit | mutated twin | deposit gates without the decision | live record still the one replaced |
 |---|---|---|---|---|
-| 262 list v1.2 | 48 of 48, extra 25 of 25 | fails 48 of 48 | pass | yes |
-| 98 list v1.1 | 46 of 46, extra 24 of 24 | fails 46 of 46 | pass | yes |
+| 262 list v1.2 | 53 of 53, extra 25 of 25 | fails 53 of 53 | pass | yes |
+| 98 list v1.1 | 51 of 51, extra 24 of 24 | fails 51 of 51 | pass | yes |
 | Gaia first measurements v1.1 | 9 of 9, extra 9 of 9 | fails 9 of 9 | pass | yes |
-| Flagship v1.22 | 17 of 17, extra 6 of 6 | fails 17 of 17 | pass | yes |
+| Flagship v1.22 | 22 of 22, extra 9 of 9 | fails 22 of 22 | pass | yes |
 
-A second session found the same earlier listings for all 360 stars with its own code (`closure_2026_12_21/WBC18_remaining_companions/`).
-It counts 130 and 52 as listed before; the five others are listings that only the stricter rule here counts.
+A second session searched 28 of the 29 lists with its own code (`closure_2026_12_21/WBC18_remaining_companions/`). It finds 133 of
+the 134 and 54 of the 56; the three it lacks are only in the full 2020 list. Its own page counts 130 and 52, because five of those
+listings count only under the stricter rule used here.
+
+The flagship quotes the decision of 22 December on gate G12. A blind second calculation of the vote behind it is running. If it
+changes the word, or the weakness described in Section 7.2, the paper needs one more pass before a deposit.
 
 ## To deposit, only on Carl's explicit yes
 
