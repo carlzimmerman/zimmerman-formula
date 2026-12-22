@@ -4,6 +4,11 @@ import warnings; warnings.filterwarnings("ignore", message=".*encountered in mat
 RE = np.array([.3, .5, .7, 1., 1.5, 2., 3., 4., 5.]); NR = len(RE) - 1; LBIN = np.array([10., 10.5, 11., 11.5]); HALF = np.log10(.5); W1, W2 = 1000., 2000.; IN_, OUT_ = np.arange(0, 3), np.arange(3, 6)
 Z = np.load(os.path.join(CA, "prep.npz")) if os.path.exists(os.path.join(CA, "prep.npz")) else None
 if "MUTATE" in sys.argv[1:]: HB, LB = 1., 250.                                                                                              # control 5: the box's Mpc/h read as Mpc
+_RT = {}
+def rof(lm, z, rng):
+    """r magnitude of a real measured galaxy of like star mass and redshift (one of the eight nearest)"""
+    if not _RT: q = np.flatnonzero(Z["ms"] & (Z["z"] > .01) & (Z["z"] < .5) & (Z["lm"] > 7.5)); _RT.update(t=cKDTree(np.c_[Z["lm"][q] / .1, np.log(Z["z"][q]) / .05]), r=Z["r"][q])
+    return _RT["r"][_RT["t"].query(np.c_[lm / .1, np.log(z) / .05], k=8)[1][np.arange(len(lm)), rng.integers(0, 8, len(lm))]]
 DAf = lambda z: chi(z) / (1 + z)
 WTAB = lambda f: (lambda m: Z["W" + f][1][np.clip(np.searchsorted(Z["W" + f][0], m, "right") - 1, 0, None)] / 1e12)                        # mean halo mass by star mass, 1e12 suns
 def hrand(i, j, s=0):
@@ -73,7 +78,7 @@ class Side:
             if not thin: s.ms.append(c); continue
             k = np.flatnonzero(c); g = AN[-1] / 206264.8 * chi(z) * mpc; sc_ = g / 20.; t = cKDTree(np.c_[s.X[k], s.red[k] * sc_ * (1 - 1e-7)], boxsize=[LB, LB, LB * sc_]); p = t.query_pairs(g * 1.42, output_type="ndarray"); d = s.X[k[p[:, 0]]] - s.X[k[p[:, 1]]]; d -= LB * np.round(d / LB); R = np.sqrt((d ** 2).sum(1)) / (chi(z) * mpc) * 206264.8; dl = s.red[k[p[:, 0]]] - s.red[k[p[:, 1]]]; dl -= LB * np.round(dl / LB); q = (R < AN[-1]) & (np.abs(dl) < 20); p, R = p[q], np.searchsorted(AN, R[q], "right"); n = np.zeros(len(k) * 6)
             for e in (0, 1): n += np.bincount(p[:, e] * 6 + R, minlength=len(n))
-            m = np.zeros(len(G), bool); m[k] = h2[k] < pmeas(n.reshape(-1, 6) + bg[k], Z["pb"]); s.ms.append(m)
+            m = np.zeros(len(G), bool); m[k] = h2[k] < pmeas(n.reshape(-1, 6) + bg[k], Z["pb"], rof(s.lm[k], np.full(len(k), z), r)); s.ms.append(m)
 class Box:
     """the count in the box. cz, cl: redshifts and star masses of the sky's candidates (each box lens takes the redshift of one of its mass); lent: how redshifts lent to unmeasured galaxies enter LIP1's clause (table from made skies), None: no clause"""
     def __init__(s, S, cz, cl, rule=True, W=W1, allow=True, zfix=None, lent=None, edge=True):
@@ -146,7 +151,7 @@ def mocksky(seed, zmax=.35):
                 k = np.array([a, b, c]) * LB; h = k + LB / 2 - o
                 if np.linalg.norm(h) - LB * .87 > Rm: continue
                 x = P + k - o; d2 = (x ** 2).sum(1); q = np.flatnonzero((d2 < Rm ** 2) & (d2 > 100 ** 2)); d = np.sqrt(d2[q]); zc = zof(d); q2 = r.random(len(q)) < F[im[q], np.clip(np.searchsorted(ZG, zc, "right") - 1, 0, len(ZG) - 2)]; q, d, zc = q[q2], d[q2], zc[q2]; e = x[q] / d[:, None]; y = e @ Q; ra = np.degrees(np.arctan2(y[:, 1], y[:, 0])) % 360; de = np.degrees(np.arcsin(np.clip(y[:, 2], -1, 1))); t = inmask(Z["mask"], ra, de); vl = (G[q, 3:6] * e).sum(1); O.append(np.c_[ra, de, (1 + zc) * (1 + vl / C) - 1, lm[q]][t])
-    O = np.concatenate(O); N = int(Z["IN"].sum()); nb = max(N - len(O), 0); R = randoms(Z["mask"], max(nb, 1), r)[:nb]; O = np.r_[O, np.c_[R, r.uniform(.37, .47, nb), np.full(nb, 11.)]]; u = unit(O[:, 0], O[:, 1]); ms = r.random(len(O)) < pmeas(around(u), Z["pb"]); z = O[:, 2].copy(); m = np.flatnonzero(ms); un = np.flatnonzero(~ms); nn = cKDTree(u[m]).query(u[un], k=8)[1]; k = r.choice(9, len(un), p=Z["fq"] / Z["fq"].sum()); don = np.where(k == 0, r.choice(m, len(un)), m[nn[np.arange(len(un)), np.maximum(k - 1, 0)]]); z[un] = O[don, 2]; l = O[:, 3].copy(); l[un] += 2 * np.log10(chi(z[un]) * (1 + z[un]) / (chi(O[un, 2]) * (1 + O[un, 2])))
+    O = np.concatenate(O); N = int(Z["IN"].sum()); nb = max(N - len(O), 0); R = randoms(Z["mask"], max(nb, 1), r)[:nb]; O = np.r_[O, np.c_[R, r.uniform(.37, .47, nb), np.full(nb, 11.)]]; u = unit(O[:, 0], O[:, 1]); rm = rof(O[:, 3], O[:, 2], r); ms = r.random(len(O)) < pmeas(around(u), Z["pb"], rm); z = O[:, 2].copy(); m = np.flatnonzero(ms); un = np.flatnonzero(~ms); nn = cKDTree(u[m]).query(u[un], k=8)[1]; k = r.choice(9, len(un), p=Z["fq"] / Z["fq"].sum()); don = np.where(k == 0, r.choice(m, len(un)), m[nn[np.arange(len(un)), np.maximum(k - 1, 0)]]); z[un] = O[don, 2]; l = O[:, 3].copy(); l[un] += 2 * np.log10(chi(z[un]) * (1 + z[un]) / (chi(O[un, 2]) * (1 + O[un, 2])))
     assert np.isfinite(z).all() and np.isfinite(l).all()
-    return dict(ra=O[:, 0], de=O[:, 1], z=z, lm=l, ms=ms, ztrue=O[:, 2], nreal=len(O) - nb)
+    return dict(r=rm, ra=O[:, 0], de=O[:, 1], z=z, lm=l, ms=ms, ztrue=O[:, 2], nreal=len(O) - nb)
 def real(): return dict(wt=1 / np.clip(Z["pt"], .1, 1), ra=Z["ra"], de=Z["de"], z=Z["z"], lm=Z["lm"], ms=Z["ms"], fl=Z["fl"], red=Z["red"], north=Z["north"] & Z["ngc"], ngc=Z["ngc"])

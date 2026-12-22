@@ -1,0 +1,9 @@
+# ENV1 addendum A1 (post hoc): bright galaxies keep their redshifts in crowds, and the first run did not know it
+
+Written after the first words were read (commit e388689feb: A_in 0.96 +- 0.03, A_out 1.22 +- 0.07, both STANDS [FRAGILE]) and before any number with this correction. The frozen file asks for "the sky's share of measured redshifts as a function of separation"; brightness is an addition.
+
+**What was found.** `env1_after.py` split A_out. The excess over the even background is the same on the sky and in the box (0.97 to 0.99). All of the 22 per cent sits in the even background itself: the sky has more measured heavy neighbours per volume than the thinned box, 1.0 times at log star mass 10.0 to 10.4, 1.1 at 10.8 to 11.1, 1.2 at 11.1 to 11.4, 1.6 above 11.4. Both sides were matched in number before the thinning, so the thinning is at fault. It is: targets brighter than r about 17.5 (SDSS's old limit) with 8 or more targets within 100 arcsec have a redshift in 64 per cent of cases, fainter ones in 40, and the first run gave all of them 40. Heavy galaxies in groups are bright and crowded, so the box lost too many of them. The controls could not see it, because the made skies shared the fault.
+
+**What is changed.** The chance of a redshift is fitted apart for r below and above 17.45. Box and made-sky galaxies take the r of a real galaxy of like star mass and redshift. Nothing else changes: same seeds, same rows, same lines, same word rule. Controls 1 to 3 and the unit fault are run again first; if control 1 or 2 fails, no corrected word is given.
+
+**What it can do.** It must lower A_out and, less, A_in. The corrected numbers are the ones to use; the first ones stay on the page as the frozen run. Section 8 is run with both. A new check is printed: numbers per volume of measured neighbours, sky over box, by star mass; it should be within 5 per cent of 1.

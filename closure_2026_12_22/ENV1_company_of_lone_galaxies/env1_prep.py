@@ -9,7 +9,7 @@ from astropy.io import fits
 from scipy.spatial import cKDTree
 from scipy.ndimage import binary_dilation
 from scipy.cluster.vq import kmeans2
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); CA = os.path.join(HERE, "cache"); C = 299792.458
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); CA = os.path.join(HERE, "cache" if os.environ.get("ENV1_FIRST") else "cache_A1"); C = 299792.458
 SHADOW = os.path.join(REPO, "_external_data", "mss1", "shadow", "repo", "_external_data", "desi_dr1_bgs_groups_v1.0", "bgs-groups-dr1-v1.0.fits")   # MSS1's repaired copy: only LOGMSTAR of flag -1 differs
 UM = os.path.join(REPO, "closure_2026_12_21", "NWT_new_ways_to_a_theory", "NWT31R_blind_review", "cache", "um_gal.npz")
 HB, AB = .678, .842842; ZB = 1 / AB - 1; LB = 250 / HB                                                                                 # box: comoving Mpc
@@ -36,14 +36,16 @@ def share(u, ms, rng, n=60000):
 AN = np.array([20, 40, 65, 100, 160, 300.])                                                                                             # arcsec
 def around(u, at=None): T = cKDTree(u); n = np.array([T.query_ball_point(u if at is None else at, a / 206264.8, return_length=True) for a in AN]).T - (at is None); return np.c_[n[:, 0], np.diff(n, axis=1)].astype(float)
 def feat(n): return np.c_[np.ones(len(n)), n, np.sqrt(n)]
-def pmeas(n, b): return 1 / (1 + np.exp(-np.einsum("ij,j->i", feat(n), b)))                                                           # chance of a measured redshift from the numbers of targets in six rings around
+RB = 17.45
+def pmeas(n, b, r=None): return 1 / (1 + np.exp(-np.einsum("ij,j->i", feat(n), b))) if r is None else np.where(r < RB, pmeas(n, b[1]), pmeas(n, b[0]))      # b[0] faint, b[1] bright (ADDENDUM_A1)
+#                                                         # chance of a measured redshift from the numbers of targets in six rings around
 def pfit(n, ms):
     F = feat(n); b = np.zeros(F.shape[1])
     for _ in range(15): p = pmeas(n, b); W = p * (1 - p); b += np.linalg.solve(np.einsum("ij,i,ik->jk", F, W, F), np.einsum("ij,i->j", F, ms - p))
     return b
 def crowd(u): return np.clip(cKDTree(u).query_ball_point(u, np.radians(100 / 3600), return_length=True) - 1, 0, 14)
 if __name__ == "__main__":
-    os.makedirs(CA, exist_ok=True); t0 = time.time(); out = []; P = lambda s: (print(s, flush=True), out.append(str(s))); rng = np.random.default_rng(20261222)
+    assert not os.environ.get('ENV1_FIRST'); os.makedirs(CA, exist_ok=True); t0 = time.time(); out = []; P = lambda s: (print(s, flush=True), out.append(str(s))); rng = np.random.default_rng(20261222)
     D = fits.open(SHADOW, memmap=True)[1].data; ra, de, z, lm, r = (np.array(D[k], float) for k in ("RA", "DEC", "Z", "LOGMSTAR", "APP_MAG_R")); fl = np.array(D["Z_ASSIGNED_FLAG"]).astype(int); red = np.array(D["QUIESCENT"]).astype(bool); ms = (fl == 0) | (fl == -1); u = unit(ra, de); MEAS = ms.mean()
     P(f"ENV1 preparation. targets {len(z):,}, with a measured redshift {ms.sum():,} (share {MEAS:.3f}), of them SDSS {(fl == -1).sum():,}")
     nd, nr = int(180 / PX), int(360 / PX); dd, rr = np.meshgrid(-90 + PX * (np.arange(nd) + .5), PX * (np.arange(nr) + .5), indexing="ij"); near = np.zeros((nd, nr), bool); near[((de + 90) / PX).astype(int), (ra / PX).astype(int)] = True
@@ -54,7 +56,8 @@ if __name__ == "__main__":
     m = (nn[6] >= 13) & (nn[3] >= 1); P(f"taken: 13 within 6 arcmin (half of the mean inside) and 1 within 3: {area(m):.0f} square degrees, {len(z) * m[((de + 90) / PX).astype(int) * nr + (ra / PX).astype(int)].mean() / area(m):.0f} targets each")
     m = m.reshape(nd, nr); AR = area(m.ravel()); IN = inmask(m, ra, de); ms0 = ms; ms = ms & IN; P(f'targets counted below: only the {IN.sum():,} inside'); R = randoms(m, 600000, rng); uR = unit(R[:, 0], R[:, 1]); cen, _ = kmeans2(uR[:40000], 80, iter=40, minit="++", seed=5); cen /= np.linalg.norm(cen, axis=1)[:, None]; pR = cKDTree(cen).query(uR)[1]; k = np.bincount(pR, minlength=80); P(f"80 patches, share of random places in each {k.min() / len(R):.4f} to {k.max() / len(R):.4f}")
     cr = crowd(u); cc = np.bincount(cr, ms0, 15) / np.bincount(cr, minlength=15); ct = share(u, ms0, rng); P("share with a redshift against separation, arcsec: " + "  ".join(f"{a:.0f}-{b:.0f}: {x:.3f}" for a, b, x in zip(TE[:-1], TE[1:], ct))); P("share against number of targets within 100 arcsec (0, 1, ..): " + " ".join(f"{x:.2f}" for x in cc))
-    na = around(u); pb = pfit(na, ms0); pt = pmeas(na, pb); fake = rng.random(len(pt)) < pt; P("chance of a redshift from the numbers of targets within 20, 40, 65, 100, 160, 300 arcsec (a fit). Shares it gives against separation: " + " ".join(f"{x:.3f}" for x in share(u, fake, rng)) + "; against number within 100 arcsec: " + " ".join(f"{x:.2f}" for x in np.bincount(cr, fake, 15) / np.bincount(cr, minlength=15)))
+    na = around(u); pb = np.array([pfit(na[k], ms0[k]) for k in (r >= RB, r < RB)]); pt = pmeas(na, pb, r); fake = rng.random(len(pt)) < pt; P("chance of a redshift from the numbers of targets within 20, 40, 65, 100, 160, 300 arcsec (a fit). Shares it gives against separation: " + " ".join(f"{x:.3f}" for x in share(u, fake, rng)) + "; against number within 100 arcsec: " + " ".join(f"{x:.2f}" for x in np.bincount(cr, fake, 15) / np.bincount(cr, minlength=15)))
+    P("the same by brightness and number within 100 arcsec (0, 1, 2, 3-4, 5-7, 8 and more), real / fit: " + "; ".join(f"r {a}-{b}: " + " ".join(f"{ms0[q].mean():.2f}/{pt[q].mean():.2f}" for q in ((r >= a) & (r < b) & (cr >= x) & (cr < y) for x, y in ((0, 1), (1, 2), (2, 3), (3, 5), (5, 8), (8, 99)))) for a, b in ((12, 16.5), (16.5, 17.45), (17.45, 18.5), (18.5, 19.6))))
     bg = around(u, unit(*randoms(m, 200000, rng).T))
     fq = np.bincount(np.clip(fl[~ms0], 0, 8), minlength=9) / (~ms0).sum(); P(f"targets without redshift: share with the redshift of a far galaxy {fq[0]:.2f}, of the nth nearest measured one (n 1 to 8) " + " ".join(f"{x:.2f}" for x in fq[1:]))
     V = lambda a, b: AR / 41252.96 * 4 * np.pi / 3 * (chi(b) ** 3 - chi(a) ** 3)
@@ -70,4 +73,4 @@ if __name__ == "__main__":
         P("   share of galaxies in the catalogue by star mass, at z " + " ".join(f"{(a + b) / 2:.2f}" for a, b in zip(ZG[:-1:2], ZG[1::2])));
         for i in range(4, 20, 2): P(f"     {MB[i]:.1f}: " + " ".join(f"{x:.2f}" for x in F[i, ::2]))
         mh = np.log10(G[:, 7] / HB); wb = np.r_[np.arange(9.6, 11.81, .1), 13.]; ib = np.searchsorted(wb, l, "right") - 1; wt = np.array([np.mean(10 ** mh[ib == i]) for i in range(len(wb) - 1)]); S["W" + f] = np.array([wb[:-1], wt]); P("   mean halo mass (own halo, 1e12 suns) by star mass: " + "  ".join(f"{a:.1f}: {x / 1e12:.2f}" for a, x in zip(wb[::2], wt[::2])))
-    np.savez(os.path.join(CA, "prep.npz"), ra=ra, de=de, z=z, lm=lm, fl=fl, ms=ms0, IN=IN, red=red, mask=m, R=R, cen=cen, cc=cc, ct=ct, pb=pb, pt=pt, bg=bg, fq=fq, MEAS=MEAS, AR=AR, north=(de > 32.375), ngc=(ra > 80) & (ra < 300), **S); P(f"\n[{time.time() - t0:.0f} s]"); open(os.path.join(HERE, "env1_prep.out"), "w").write("\n".join(out) + "\n")
+    np.savez(os.path.join(CA, "prep.npz"), ra=ra, de=de, z=z, lm=lm, fl=fl, ms=ms0, IN=IN, red=red, mask=m, R=R, cen=cen, cc=cc, ct=ct, pb=pb, pt=pt, r=r, bg=bg, fq=fq, MEAS=MEAS, AR=AR, north=(de > 32.375), ngc=(ra > 80) & (ra < 300), **S); P(f"\n[{time.time() - t0:.0f} s]"); open(os.path.join(HERE, "env1_prep_A1.out"), "w").write("\n".join(out) + "\n")

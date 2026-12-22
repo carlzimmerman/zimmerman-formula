@@ -10,7 +10,7 @@ def with_places(d, c, n, rng):
     """the same catalogue with n random places in it that carry redshifts and masses of the candidates c and are nobody's neighbour"""
     R = randoms(Z["mask"], n, rng); k = rng.choice(c, n); e = dict(ra=np.r_[d["ra"], R[:, 0]], de=np.r_[d["de"], R[:, 1]], z=np.r_[d["z"], d["z"][k]], lm=np.r_[d["lm"], d["lm"][k]], ms=np.r_[d["ms"], np.zeros(n, bool)]); return e, np.arange(len(d["z"]), len(d["z"]) + n)
 def made(s):
-    d = mocksky(s); np.savez(os.path.join(CA, f"mock_{s}.npz"), **{k: d[k] for k in ("ra", "de", "z", "lm", "ms")}); o = dict(ct=share(unit(d["ra"], d["de"]), d["ms"], np.random.default_rng(3)), n=len(d["z"]), nreal=d["nreal"], ms=d["ms"].mean())
+    d = mocksky(s); np.savez(os.path.join(CA, f"mock_{s}.npz"), **{k: d[k] for k in ("ra", "de", "z", "lm", "ms", "r")}); o = dict(ct=share(unit(d["ra"], d["de"]), d["ms"], np.random.default_rng(3)), n=len(d["z"]), nreal=d["nreal"], ms=d["ms"].mean())
     if s in TEACH: o["lent"] = {f: lentz(d, skycat(d, f)[1]) for f in ("10.0", "10.4", "9.6")}
     else:
         for f in FL:
@@ -47,5 +47,5 @@ def join():
         d = real(); e, L = with_places(d, skycat(d, f)[1], 200000, np.random.default_rng(99)); S = Sky(e, f, lenses=L, allow=False, nr=3)
         for rn, r in RNG: x = S.E()[0][:, r].sum(1); y = S.draws()[:, 0][:, :, r].sum(2).std(0); ok = (np.abs(x) < 2 * y).all(); bad += [] if ok else [(f, "random real", rn)]; P(f"   control 3, random places in the real sky, {rn}: excess {np.round(x, 3).tolist()} +- {np.round(y, 3).tolist()} {'PASS' if ok else 'FAIL'}")
         P("   share of each ring inside the footprint, made sky / box: " + " ".join(f"{x:.3f}/{y:.3f}" for x, y in zip((M[11][f]["S"].DR.sum(2) / M[11][f]["S"].nR.sum(1)[None, :, None] / M[11][f]["S"].X)[1, 1], B[0].cov[1])))
-    P(f"\nfailed: {bad}   [{time.time() - t0:.0f} s]"); open(os.path.join(HERE, f"env1_controls{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(out) + "\n"); sys.exit(1 if bad else 0)
+    P(f"\nfailed: {bad}   [{time.time() - t0:.0f} s]"); open(os.path.join(HERE, f"env1_controls_A1{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(out) + "\n"); sys.exit(1 if bad else 0)
 if __name__ == "__main__": {"made": lambda: made(int(sys.argv[2])), "half": lambda: half(int(sys.argv[2])), "rand": lambda: rand(int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 0), "join": join}[sys.argv[1]]()
