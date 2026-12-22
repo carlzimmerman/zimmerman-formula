@@ -12,7 +12,7 @@
 ]
 
 #v(6pt)
-#block(inset: 8pt, stroke: 0.5pt + gray, radius: 3pt)[*Abstract.* We searched Gaia DR4 for co-moving companions of the 60,261 stars at parallax 5–10 mas whose DR4 astrometry needs an acceleration (or jerk) solution, the signature of an unseen close companion. 98 co-moving companions pass our checks of parallax, motion, imaging and chance alignment. Version 1.0 called all 98 uncatalogued. *That was wrong: 54 of the 98 had been listed before.* 23 are in a catalogue that vetted the system, and 31 more are only in lists of unvetted or candidate systems. *44 companions are in none of the 29 lists we have now checked:* 38 are bound in projection by the Newtonian escape speed, and 6 only by the higher escape speed of the a#sub[0] line (Section 2). In 13 of the 44 systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other 54 pass the same checks. The search found them without those lists, so they test it, but they are not new. Because each host already has an unseen close companion, each system is a candidate hierarchical triple.]
+#block(inset: 8pt, stroke: 0.5pt + gray, radius: 3pt)[*Abstract.* We searched Gaia DR4 for co-moving companions of the 60,261 stars at parallax 5–10 mas whose DR4 astrometry needs an acceleration (or jerk) solution, the signature of an unseen close companion. 98 co-moving companions pass our checks of parallax, motion, imaging and chance alignment. Version 1.0 called all 98 uncatalogued. *That was wrong: 54 of the 98 had been listed before.* 23 are in a catalogue that vetted the system, and 31 more are only in lists of unvetted or candidate systems. *44 companions are in none of the 29 lists we have now checked:* 38 are bound in projection by the Newtonian escape speed, and 6 only by the higher escape speed of the a#sub[0] line (Section 2), which is no evidence for that law (Section 5). In 13 of the 44 systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other 54 pass the same checks. The search found them without those lists, so they test it, but they are not new. Because each host already has an unseen close companion, each system is a candidate hierarchical triple.]
 
 = Correction to version 1.0
 
@@ -98,13 +98,13 @@ was recovered in its own fresh field. The test establishes co-motion; it does no
 
 The 44 companions have G = 9.7 to 20.5 and lie 1.8 to 212.7″ (277 to 28,478 AU in projection) from their hosts, at 112 to 202 pc. Four of the 28 that are Newtonian-bound and not in a listed cluster or moving group:
 
-#table(columns: 7, stroke: 0.4pt + gray, inset: 3.5pt, align: (left, right, right, right, right, right, right),
+#block(breakable: false)[#table(columns: 7, stroke: 0.4pt + gray, inset: 3.5pt, align: (left, right, right, right, right, right, right),
   [*of these, the*], [*Gaia DR4*], [*G*], [*d (pc)*], [*θ (″)*], [*s (AU)*], [*v/v#sub[esc]*],
   [brightest], [6072334679887915904], [12.12], [178], [4.80], [865], [0.959],
   [nearest], [5849893066595895552], [18.57], [112], [7.12], [800], [0.648],
   [widest], [6050634482180904704], [19.49], [134], [212.74], [26,445], [0.338],
   [most tightly bound], [3027216336046660736], [19.07], [176], [11.13], [2,045], [0.025],
-)
+)]
 
 #grid(columns: 2, gutter: 6pt,
   image("wbc16-gaia-dr4-6072334679887915904.jpg"), image("wbc16-gaia-dr4-5849893066595895552.jpg"), image("wbc16-gaia-dr4-6050634482180904704.jpg"), image("wbc16-gaia-dr4-3027216336046660736.jpg"))
@@ -118,6 +118,7 @@ The 44 companions have G = 9.7 to 20.5 and lie 1.8 to 212.7″ (277 to 28,478 AU
 - The unseen inner companion adds mass, so the true escape speeds are higher than those used here.
 - *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In 13 of the 44 systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): CWNU 1129 (moving group); HSC 2907 (open cluster); HSC 2919 (open cluster); IC 2602 (open cluster); Melotte 20 (open cluster); NGC 2451A (open cluster); NGC 2632 (open cluster); OC 0666 (moving group); OCSN 100 (open cluster); OCSN 91 (moving group); OCSN 98 (moving group); UPK 640 (open cluster). They are marked c in Appendix A.
 - The 6 companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.
+- *The host stars move too.* Each host circles an unseen partner, and the groups do not allow for it. By Gaia's own acceleration solutions the velocity of the 95 hosts on the sky changed by 0.06 to 8.6 km/s (median 1.0) in the 5.5 years of DR4. The 6 companions of the a#sub[0] group exceed the Newtonian limit by at most 0.06 km/s, while the velocities of their hosts changed by 0.4 to 5.2 km/s. That group is therefore no evidence for that law. The star lists give this change for each host.
 - No names are proposed here.
 
 = Data and reproducibility

@@ -12,7 +12,7 @@
 ]
 
 #v(6pt)
-#block(inset: 8pt, stroke: 0.5pt + gray, radius: 3pt)[*Abstract.* We searched the Gaia DR4 all-source astrometry around 191,477 resolved binaries of the Gaia DR4 `nss_resolved_pair` table (parallax 5–10 mas, separations 20–5,000 AU) for co-moving third stars. In 46 of its 192 sky chunks, 262 companions pass our checks of parallax, motion, imaging and chance alignment. Version 1.1 called all 262 uncatalogued. *That was wrong: 133 of the 262 had been listed before.* 82 are in a catalogue that vetted the system, most of them among the resolved triples of Shariat et al. 2025, and 51 more are only in lists of unvetted or candidate systems. *129 companions are in none of the 29 lists we have now checked:* 119 are bound in projection by the Newtonian escape speed, and 10 only by the higher escape speed of the a#sub[0] line (Section 2). In 3 of the 129 systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other 133 pass the same checks. The search found them without those lists, so they test it, but they are not new.]
+#block(inset: 8pt, stroke: 0.5pt + gray, radius: 3pt)[*Abstract.* We searched the Gaia DR4 all-source astrometry around 191,477 resolved binaries of the Gaia DR4 `nss_resolved_pair` table (parallax 5–10 mas, separations 20–5,000 AU) for co-moving third stars. In 46 of its 192 sky chunks, 262 companions pass our checks of parallax, motion, imaging and chance alignment. Version 1.1 called all 262 uncatalogued. *That was wrong: 133 of the 262 had been listed before.* 82 are in a catalogue that vetted the system, most of them among the resolved triples of Shariat et al. 2025, and 51 more are only in lists of unvetted or candidate systems. *129 companions are in none of the 29 lists we have now checked:* 119 are bound in projection by the Newtonian escape speed, and 10 only by the higher escape speed of the a#sub[0] line (Section 2), which is no evidence for that law (Section 5). In 3 of the 129 systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other 133 pass the same checks. The search found them without those lists, so they test it, but they are not new.]
 
 = Correction to version 1.1
 
@@ -113,13 +113,13 @@ the previous campaign gave the same answer. The test establishes co-motion. It d
 
 The 129 companions have G = 6.8 to 20.5 and lie 4.1 to 160.1″ (431 to 27,753 AU in projection) from their hosts, at 103 to 214 pc. Four of the 117 that are Newtonian-bound and not in a listed cluster or moving group:
 
-#table(columns: 8, stroke: 0.4pt + gray, inset: 3.5pt, align: (left, left, right, right, right, right, right, right),
+#block(breakable: false)[#table(columns: 8, stroke: 0.4pt + gray, inset: 3.5pt, align: (left, left, right, right, right, right, right, right),
   [*of these, the*], [*name*], [*Gaia DR4*], [*G*], [*d (pc)*], [*θ (″)*], [*s (AU)*], [*v/v#sub[esc]*],
   [brightest], [Zimmerman 297], [2743594086137804672], [6.79], [175], [8.57], [1,496], [0.730],
   [nearest], [Zimmerman 139], [3768948774220203648], [7.50], [103], [4.68], [483], [0.285],
   [widest], [Zimmerman 237], [2055218030984967936], [15.01], [171], [160.14], [27,398], [0.938],
   [most tightly bound], [Zimmerman 193], [1368892255756001280], [16.79], [123], [4.53], [556], [0.098],
-)
+)]
 
 #grid(columns: 2, gutter: 6pt,
   image("zimmerman-297-gaia-dr4-2743594086137804672.jpg"), image("zimmerman-139-gaia-dr4-3768948774220203648.jpg"), image("zimmerman-237-gaia-dr4-2055218030984967936.jpg"), image("zimmerman-193-gaia-dr4-1368892255756001280.jpg"))
@@ -133,6 +133,7 @@ The 129 companions have G = 6.8 to 20.5 and lie 4.1 to 160.1″ (431 to 27,753 A
 - For 91 of the 129, Gaia DR3 does not separate all three stars. Lists of triples made from DR3 could not contain these systems as triples.
 - *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In 3 of the 129 systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): CWNU 1015 (moving group); Melotte 20 (open cluster); NGC 2632 (open cluster). They are marked c in Appendix A.
 - The 10 companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.
+- *The host stars move too.* The groups compare a companion with the nearer host star, which itself circles its partner. Compared with the centre of mass of the host pair instead (masses estimated from brightness), 6 of the 10 companions of the a#sub[0] group are ordinary Newtonian companions, 2 stay between the two limits and 2 exceed both. Of the 119 in the Newtonian group, 107 stay below the limit, 3 fall between the two and 9 exceed both. The a#sub[0] group is therefore no evidence for that law. The star lists give both readings.
 - Parts of the search that finished after 18 December 2026 are not included.
 
 = Data and reproducibility

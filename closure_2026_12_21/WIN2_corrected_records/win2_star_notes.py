@@ -135,6 +135,7 @@ def main(REC):
     keep = [k for k in P[0] if k not in ("dr3_source_id", "tier", "name_v1_0")]
     CL = {r["dr4_source_id"]: r for r in rd(os.path.join(RE, "win2_clusters.csv")) if r["list"] == c["tag"]}
     group = lambda r: (lambda k: f"{k['group'].replace('_', ' ')} ({k['kind']})" if k else "")(CL.get(r["third_sid"]))
+    HM = {r["dr4_source_id"]: r for r in rd(os.path.join(RE, "win2_host_motion.csv")) if r["list"] == c["tag"]}; assert set(HM) == set(S) and all(HM[r["third_sid"]]["group"] == N_TIER[r["tier"]] for r in P)
     def bright(r):   # the companion is brighter than every host star with a known magnitude
         h = [V[i]["G"] for i in {r["sid_A"], r["sid_B"]} if not math.isnan(V[i]["G"])]; return bool(h) and V[r["third_sid"]]["G"] < min(h)
     wds = [r for r in rd(os.path.join(RE, "win2_wds.csv")) if r["list"] == c["tag"]]; assert not wds, wds   # no catalogue entry fits in either direction
@@ -148,7 +149,8 @@ def main(REC):
             d[k] = r[k]
             if k == "third_sid": d["dr3_source_id"], d["dr2_source_id"] = near[r["third_sid"]][:2]; d["tier"] = N_TIER[r["tier"]]
         if not two: d["sid_B"] = ""
-        d["radial_velocity_check"] = rvtxt.get(RV[r["third_sid"]], "not testable"); d.update(extra(s)); return d
+        d["radial_velocity_check"] = rvtxt.get(RV[r["third_sid"]], "not testable"); h = HM[r["third_sid"]]
+        d.update({k: h[k] for k in ("v_rel_centre_of_mass", "v_esc_centre_of_mass", "group_centre_of_mass")} if two else dict(host_velocity_change_5_5yr=h["host_velocity_change"])); d.update(extra(s)); return d
     write_csv(f(f"{REC}_new_{c['vf']}.csv"), [row(r, lambda s: dict(cluster_or_moving_group=group(r), all_stars_separate_in_dr3=s["separate_in_dr3"], not_counted=s["other"])) for r in new])
     write_csv(f(f"{REC}_listed_before_{c['vf']}.csv"), [row(r, lambda s: dict(status="vetted" if s["status"] == "known" else "candidate", listed_in=s["listed_in"], listed_with=s["listed_with"], cluster_or_moving_group=group(r), not_counted=s["other"])) for r in sorted(listed, key=lambda r: (S[r["third_sid"]]["status"] != "known", float(r["ra"])))])
 
@@ -204,7 +206,7 @@ def main(REC):
     big = hit[0]; also = "most of them" if len(sid(big) & {r["third_sid"] for r in known}) * 2 > len(known) else "many of them"
     abstract = (f"{where_from} {tot} {'companions pass' if two else 'co-moving companions pass'} our checks of parallax, motion, imaging and chance alignment. {live[0].upper() + live[1:]} called all {tot} uncatalogued. *That was wrong: {m} of the {tot} had been listed before.* "
                 f"{len(known)} are in a catalogue that vetted the system" + (f", {also} among the resolved triples of Shariat et al. 2025" if two else "") + f", and {len(cand)} more are only in lists of unvetted or candidate systems. "
-                f"*{n} companions are in none of the {nl} lists we have now checked:* {nN} are bound in projection by the Newtonian escape speed, and {nF} only by the higher escape speed of the a#sub[0] line (Section 2). In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other {m} pass the same checks. The search found them without those lists, so they test it, but they are not new."
+                f"*{n} companions are in none of the {nl} lists we have now checked:* {nN} are bound in projection by the Newtonian escape speed, and {nF} only by the higher escape speed of the a#sub[0] line (Section 2), which is no evidence for that law (Section 5). In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other {m} pass the same checks. The search found them without those lists, so they test it, but they are not new."
                 + ("" if two else " Because each host already has an unseen close companion, each system is a candidate hierarchical triple."))
     why = f"""= Correction to {live}
 
@@ -267,15 +269,20 @@ None of the {tot} is counted from the other {len(none)}: {none_txt}. {"Oh et al.
 
 The {n} companions have G = {rng(new, 'G', '{:.1f}')} and lie {rng(new, 'th_min', '{:.1f}')}″ ({com(min(fnum(r, 'sep_AU') for r in new))} to {com(max(fnum(r, 'sep_AU') for r in new))} AU in projection) from their hosts, at {com(1000 / max(fnum(r, 'plx') for r in new))} to {com(1000 / min(fnum(r, 'plx') for r in new))} pc. Four of the {len(free)} that are Newtonian-bound and not in a listed cluster or moving group:
 
-#table(columns: {8 if two else 7}, stroke: 0.4pt + gray, inset: 3.5pt, align: (left,{' left,' if two else ''} right, right, right, right, right, right),
+#block(breakable: false)[#table(columns: {8 if two else 7}, stroke: 0.4pt + gray, inset: 3.5pt, align: (left,{' left,' if two else ''} right, right, right, right, right, right),
   [*of these, the*], {head}[*Gaia DR4*], [*G*], [*d (pc)*], [*θ (″)*], [*s (AU)*], [*v/v#sub[esc]*],
   {exrows},
-)
+)]
 
 #grid(columns: 2, gutter: 6pt,
   {', '.join(f'image("{slug(r)}")' for _, r in ex)})
 #text(size: 8.5pt)[*Figure 2.* The four examples in the order of the table. Left of each pair: the system on the sky, with Gaia DR4 proper motions as arrows. Right: relative speed against projected separation, with the escape speeds for the system's mass; grey dots are the other companions listed as new. The archive holds this figure for all {n}.]
 """
+    hc = lambda g, k: sum(HM[r["third_sid"]]["group_centre_of_mass"] == k for r in new if N_TIER[r["tier"]] == g); ch = lambda g: sorted({r["sid_A"]: float(HM[r["third_sid"]]["host_velocity_change"]) for r in g}.values()); a0g = [r for r in new if r["tier"] == "framework_only"]
+    if two: moves = (f"- *The host stars move too.* The groups compare a companion with the nearer host star, which itself circles its partner. Compared with the centre of mass of the host pair instead (masses estimated from brightness), {hc('a0_line_only', 'newtonian_bound')} of the {nF} companions of the a#sub[0] group are ordinary Newtonian companions, {hc('a0_line_only', 'a0_line_only')} stay between the two limits and {hc('a0_line_only', 'neither')} exceed both. "
+                     f"Of the {nN} in the Newtonian group, {hc('newtonian_bound', 'newtonian_bound')} stay below the limit, {hc('newtonian_bound', 'a0_line_only')} fall between the two and {hc('newtonian_bound', 'neither')} exceed both. The a#sub[0] group is therefore no evidence for that law. The star lists give both readings.\n")
+    else: moves = (f"- *The host stars move too.* Each host circles an unseen partner, and the groups do not allow for it. By Gaia's own acceleration solutions the velocity of the {len(ch(P))} hosts on the sky changed by {ch(P)[0]:.2f} to {ch(P)[-1]:.1f} km/s (median {np.median(ch(P)):.1f}) in the 5.5 years of DR4. The {nF} companions of the a#sub[0] group exceed the Newtonian limit by at most {max(fnum(r, 'v_rel') - fnum(r, 'v_esc') for r in a0g):.2f} km/s, "
+                   f"while the velocities of their hosts changed by {ch(a0g)[0]:.1f} to {ch(a0g)[-1]:.1f} km/s. That group is therefore no evidence for that law. The star lists give this change for each host.\n")
     limits = f"""
 = Limits
 
@@ -286,6 +293,7 @@ The {n} companions have G = {rng(new, 'G', '{:.1f}')} and lie {rng(new, 'th_min'
         "") + f"""- *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): {'; '.join(sorted({group(r) for r in inc}))}. They are marked c in Appendix A.
 - The {nF} companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.
 """ + ("- Parts of the search that finished after 18 December 2026 are not included.\n" if two else "- No names are proposed here.\n")
+    limits = limits.replace("They are listed as co-moving companions first.\n", "They are listed as co-moving companions first.\n" + moves); assert limits.count("The host stars move too") == 1
     data = f"""
 = Data and reproducibility
 
@@ -352,7 +360,7 @@ N: Newtonian-bound; a0: bound only on the a#sub[0] line; c: companion or host is
             f"Every companion has now been looked up in {nl} lists by its DR4, DR3 and DR2 identifiers and by position. {len(known)} are in a catalogue that vetted the system, {len(cand)} only in lists of unvetted or candidate systems, and <b>{n} are in none of them</b> ({nN} Newtonian-bound in projection, {nF} only on the a0 line). "
             f"The {m} pass the same checks and were found without those lists, but they are not new.</p><p>{plain(abstract)}</p>"
             + ("<p>None of the four nicknamed stars (Bandit = HD 108973, Smokey, Crispy Chicken, Fried Okra) is new. Every star keeps its informal name as a label of this search; no name is an IAU or WDS designation.</p>" if two else "")
-            + f"<p>Limits: boundness is projected and two-dimensional, except for the {len(rvn)} of the {n} whose radial velocities could be compared ({len(rvng)} agree). \"Uncatalogued\" means in none of the lists named in the note, as of {DATE}; the pairs of Zavada &amp; Píška were read in their public merged form. In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group.</p>"
+            + f"<p>Limits: boundness is projected and two-dimensional, except for the {len(rvn)} of the {n} whose radial velocities could be compared ({len(rvng)} agree). \"Uncatalogued\" means in none of the lists named in the note, as of {DATE}; the pairs of Zavada &amp; Píška were read in their public merged form. In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group. The speeds include the host star's own orbit around its partner, so the group bound only on the a0 line is no evidence for that law.</p>"
             f"<p>Files: the note (PDF); {REC}_new_{c['vf']}.csv (the {n}); {REC}_listed_before_{c['vf']}.csv (the {m}, with every list that has them); and an archive with the recheck, the radial velocities, the note source, a figure for each of the {n}, and the files of version {c['old']}. Data: ESA Gaia DR4, DR3 and DR2, the lists named in the note, Washington Double Star Catalog, Pan-STARRS DR2, SIMBAD. Analysis by the author with AI coding assistants (Anthropic Claude, DeepSeek).</p>")
     md = dict(om); md.update(title=title, version=c["v"], description=desc, keywords=[k for k in om["keywords"] if k not in ("HD 108973", "correction", "discovery")] + ["correction"])
     json.dump(dict(metadata=md, built_from=dict(record=f"NEW VERSION of deposition {c['oldid']} ({c['olddoi']})", tables="closure_2026_12_21/WIN2_corrected_records/catalogue_recheck", deposited=False)), open(f("zenodo.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
