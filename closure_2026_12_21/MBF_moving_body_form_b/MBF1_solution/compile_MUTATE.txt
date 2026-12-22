@@ -1,0 +1,132 @@
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:29:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 - q - s
+in the target expression
+  q / (1 - s - q) / (q / (1 - 0 - q)) = (1 - q) / (1 - q + s)
+
+q s : ℝ
+hq : 0 < q
+hq1 : q < 1
+hp : 1 - q - s ≠ 0
+h1 : 1 - q ≠ 0
+h2 : 1 - 0 - q ≠ 0
+h3 : 1 - s - q ≠ 0
+hq0 : q ≠ 0
+e1 : 1 - s - (1 - s - q) = q
+e2 : 1 - 0 - (1 - 0 - q) = q
+e3 : 1 - q - s = 1 - s - q
+⊢ q / (1 - s - q) / (q / (1 - 0 - q)) = (1 - q) / (1 - q + s)
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:39:25: error: linarith failed to find a contradiction
+case right
+q s : ℝ
+_hq : 0 < q
+hq1 : q < 1
+hs : 0 ≤ s
+hs1 : s ≤ (1 - q) / 10
+hd : 0 < 1 - q - s
+a✝ : 1 * (1 - q - s) < 1 - q
+⊢ False
+failed
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:46:2: error: linarith failed to find a contradiction
+q s : ℝ
+_hq : 0 < q
+hq1 : q < 1
+hs : 2 * (1 - q) ≤ s
+hd : 1 - q - s < 0
+a✝ : 1 / 10 * -(1 - q - s) < 1 - q
+⊢ False
+failed
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:54:32: error: linarith failed to find a contradiction
+case mp.h1
+q J Om : ℝ
+hq : 0 < q
+hJ : 0 < J
+hq0 : q ≠ 0
+hJ0 : J ≠ 0
+h : (1 - q) * J - q * Om = J * 0
+a✝ : q * Om < J * (1 + q)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:55:2: error: unsolved goals
+case mpr
+q J Om : ℝ
+hq : 0 < q
+hJ : 0 < J
+hq0 : q ≠ 0
+hJ0 : J ≠ 0
+h : Om = J * (1 / q + 1)
+⊢ -(q * 2) = 0
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:65:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.95 / (1 - s - q) - 1
+in the target expression
+  |(1 - s) / (1 - s - q)| ≤ ε
+
+q : ℝ
+hq : 0 < q
+_hq1 : q < 1
+ε : ℝ
+hε : ε > 0
+s : ℝ
+hs : s ≥ 1 + q / ε
+hqe : 0 < q / ε
+hd : 1 - s - q < 0
+⊢ |(1 - s) / (1 - s - q)| ≤ ε
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:76:30: error: linarith failed to find a contradiction
+case mp.h1
+phi St g1 g2 g3 w1 w2 w3 b : ℝ
+h :
+  phi - (St - (w1 * g1 + w2 * g2 + w3 * g3) + b) + ((g1 - w1) ^ 2 + (g2 - w2) ^ 2 + (g3 - w3) ^ 2) / 2 =
+    phi - St + (g1 ^ 2 + g2 ^ 2 + g3 ^ 2) / 2
+a✝ : b < 0
+⊢ False
+failed
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:76:30: error: linarith failed to find a contradiction
+case mpr.h1
+phi St g1 g2 g3 w1 w2 w3 b : ℝ
+h : b = 0
+a✝ :
+  phi - (St - (w1 * g1 + w2 * g2 + w3 * g3) + b) + ((g1 - w1) ^ 2 + (g2 - w2) ^ 2 + (g3 - w3) ^ 2) / 2 <
+    phi - St + (g1 ^ 2 + g2 ^ 2 + g3 ^ 2) / 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:80:91: error: unsolved goals
+mu w G : ℝ
+hG : 0 < G
+this : Real.pi ≠ 0
+hG0 : G ≠ 0
+⊢ mu ^ 2 * w ^ 2 = mu ^ 2 * w ^ 2 * 2
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:89:2: error: unsolved goals
+case mp
+x b : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+h : x * (x / (1 + x)) = b
+⊢ 1 + x = x
+../../closure_2026_12_21/MBF_moving_body_form_b/MBF1_solution/MBF1_MUTATE.lean:90:25: error: linarith failed to find a contradiction
+case mpr.h1
+x b : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+h : x ^ 2 = b * x
+a✝ : x ^ 2 < (1 + x) * b
+⊢ False
+failed
+'MBF1_MUTATE.share_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.subsonic_carried' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.supersonic_lost' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.pole_is_dispersion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.bare_G_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.galilean_xi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.bernoulli_offset' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MBF1_MUTATE.static_law_S' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+== A. The weak-field system (V3_FULL_PICTURE lines 53-56), v_tau = -grad sigma
+[PASS] A1_euler_is_bernoulli: D v_tau/Dt = -grad phi + grad Xi is identically grad of Xi's definition (v_tau = -grad sigma): the dust Euler equation is not an extra equation
+   So the system is: continuity d_t rho + div(rho v) = 0 (the khronon equation at beta = 0, X15 S3: d_t rho + div(rho v) + (B/K) lap^2 sigma = 0),
+   the hold equation 4 pi G rho = div[(1 - mu(|grad Xi|/a0)) grad Xi] - mu_K^2 Xi (+ stiffness: rho = D.P with P's constitutive
+   relation grad Xi = 4 pi G [P/(1 - mu)] - gamma_L grad (D.P)_+ ), Poisson lap phi = 4 pi G (rho_b + rho), and Bernoulli
+   sigma_t = phi - Xi + |grad sigma|^2/2. Xi is fixed by rho alone (elliptic, strictly convex: XC2/XC5); phi by rho_b + rho.
+   gamma_L enters only through the hold relation (P's constitutive law), P only as the hold flux whose divergence is the charge.
+
+-- C4: Galilean check. x' = x - w t, sigma(x,t) = S(x - w t, t) + a.x + b t, v' = v - w
+   v' = v - w requires a = [-w1, -w2, -w3] (a = -w)
+   Xi_lab - Xi_body = -b + w1**2/2 + w2**2/2 + w3**2/2; invariant iff b = w1**2/2 + w2**2/2 + w3**2/2
+[PASS] C4_xi_invariant: Xi is a Galilean scalar iff sigma -> sigma + w.x' ... with the Bernoulli constant b = |w|^2/2 (sigma_lab = S(x - w t, t) - w.x + |w|^2 t/2)
+[PASS] C4_continuity_invariant: d_t rho + div(rho v) is the same expression in the body frame (rho a scalar, v' = v - w)
+   The hold equation and Poisson contain only Xi, grad Xi, rho, D.P (stiffness), phi and rho_b, all Galilean scalars, and
+   spatial derivatives at fixed time: invariant. mu_K^2 Xi is invariant BECAUSE Xi is (with b = w^2/2).
+   => the static held solution boosted together with its whole clock (charge and far clock moving at w) is an exact solution.
+   It is NOT the physical case when the far clock (or ambient charge) is at rest: then the breakers are (1) ambient charge
+   streaming through, (2) the Bernoulli constant (below), (3) acceleration by a held host (not constant velocity).
+
+-- Static held limit (control C1 analytic): Xi = phi + C, sigma_t = -C, grad sigma = 0
+[PASS] C1_law_S: Xi = phi + C in hold + Poisson gives div[mu grad phi] + mu_K^2 (phi + C) = 4 pi G rho_b (line 47); spherical, mu_K = 0: g^2/(a0 + g) = g_N (law S)
+
+-- The Bernoulli offset of a carried halo (the mu_K^2 Xi term)
+[PASS] A4_bernoulli_offset: with one sigma (single stream) Xi - phi inside a carried halo sits w^2/2 below the ambient value; the hold's -mu_K^2 Xi term turns that into an extra uniform charge mu_K^2 w^2/(8 pi G)
+
+== B. Linear response to a source moving at w (omega = k.w), background charge rho_bar at rest in the clock frame
+[PASS] B1_response: G_eff/G = (1 - s)/(1 - s - q), q = 4 pi G chi/k^2 = 1/(M + gamma_L k^2/(4 pi G)) + mu_K^2/k^2, s = q omega^2/(4 pi G rhobar)
+[PASS] B2_pole_is_H4: the pole 1 - s - q = 0 sits exactly on H4's dispersion omega^2 = rho(k^2/chi - 4 pi G): Cherenkov resonance at k.w = omega_H4(k)
+[PASS] B3_static: omega = 0: G_eff/G = 1/(1 - q); at mu_K = gamma_L = 0, M = 1 + x (transverse) this is (1 + x)/x = 1/mu(x): the law's linear response
+[PASS] B4_share: share of the static extra pull carried at frequency omega: f_lin = (1 - q)/(1 - q - s); f_lin -> 1 for s -> 0, -> 0 for s -> infinity
+[PASS] B5_X15_case_i: (i) rhobar -> 0 (X15's setting, clock at rest, no charge): G_eff/G -> 1, the bare G, for every omega = k.w != 0 (control C3: X15 reproduced)
+[PASS] C3_X15_hedgehog: static, screened (M = 1, gamma_L = K L*^2/2 with K = 4 pi G): G_eff/G = (L*^2 k^2 + 2)/(L*^2 k^2), X15's U_N = K M (L*^2 k^2 + 2)/(L*^2 k^4)
+   Why (i) is bare G: at rhobar = 0 the linear continuity reads d_t drho = 0. The charge is frozen in the clock frame at first
+   order; a source that moves relative to the clock cannot gather or carry charge at O(M). The carried halo has v - v_clock = w,
+   which is O(M^0) inside the halo, so linear theory about a clock at rest cannot contain it: X15 is right as a linear statement
+   and describes the UNHELD start; it does not describe a halo assembled with the body (C4 makes that one exact).
+   threshold speed (pole) w_t(k)^2 = omega_H4^2/k^2 = rhobar*(4*pi*G_p*M - 4*pi*G_p + gamma_L*k**2)/k**2  (mu_K = 0)
+[PASS] B6_threshold_muK0: at mu_K = 0: w_t^2 = 4 pi G rho (M - 1 + gamma_L k^2/(4 pi G))/k^2: set by the local charge, the law's slope M - 1 and the stiffness
+
+-- X15 S3's flow through a phantom rho ~ r^-2 (beta = 0): div(rho grad s) = 0 with s = r^p cos(theta)
+[PASS] C3_X15_indicial: indicial polynomial (p - 2)*(p + 1): regular branch p = 2, relative flow ~ w r/R_h inside the halo (X15 S3-1 reproduced at beta = 0)
+
+-- H5's r_cap (control C3)
+[PASS] C3_H5_rcap: r_cap = 2 G M/V^2 is where a test element of the ambient stream is bound by the body's NEWTONIAN pull (unheld body, Xi ~ ambient)
+   Correction to the reading of H5/O1: inside a HELD halo Xi - phi is constant, so every charge element, ambient ones included,
+   is force-free there; r_cap does not apply to a held halo. For an unheld body r_cap is a focusing radius, not capture:
+   the PN dust has no dissipation, a stream passing a fixed potential is not captured (only deflected).
+
+== C. Control C2: SHO30 / HSX2's moving source (their two linear equations, read-only copy of the system)
+[PASS] C2_SHO30_reproduced: SHO30: G_eff/G = (1 + W)/(1 - W r), r = (2 + 3 lambda) v^2/lambda; lambda -> 0+: G_eff -> 0 (HSX2's G_eff -> 0 recovered)
+[PASS] C2_numerator: form B's linear response at the same static pull (q = W/(1+W)): (1 + W)(1 - s)/(1 - (1 + W) s) -> 1 (bare G) as s -> infinity; SHO30's -> 0. The numerator (1 - s) is the frozen charge: the baryons keep their bare pull; SHO30's lambda K^2 kinetic term (absent in form B) also freezes the curvature on the slices and removes it
