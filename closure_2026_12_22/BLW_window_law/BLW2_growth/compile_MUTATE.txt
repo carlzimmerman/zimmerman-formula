@@ -1,0 +1,50 @@
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:31:20: warning: This simp argument is unused:
+  iteratedDeriv_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:43:64: error: Application type mismatch: The argument
+  he
+has type
+  |ε| ≤ D / (B + 1)
+but is expected to have type
+  |ε| ≤ (D - 1) / (B + 1)
+in the application
+  mul_le_mul he
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:57:51: error: `simp` made no progress
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:57:95: error: unsolved goals
+s : ℝ → ℝ
+hs : Continuous s
+Md : ℝ
+h : HasDerivAt (fun x => ∫ (m : ℝ) in Md..x, s m) (s Md) Md
+⊢ ?m.119 Md = 0
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:57:104: warning: This simp argument is unused:
+  E
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:68:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_12_22/BLW_window_law/BLW2_growth/BLW2_MUTATE.lean:76:6: error: linarith failed to find a contradiction
+case inr
+x : ℝ
+hx : 1 ≤ x
+h : 0.9 ≤ 1 - 3 / (2 * x) + 1 / (2 * x ^ 3)
+hc : x < 15.1
+hx0 : 0 < x
+e : 1 - 3 / (2 * x) + 1 / (2 * x ^ 3) - 0.9 = (0.2 * x ^ 3 - 3 * x ^ 2 + 1) / (2 * x ^ 3)
+this : 0.2 * x ^ 3 - 3 * x ^ 2 + 1 = x ^ 2 * (0.2 * x - 3) + 1
+h1 : 10 < x
+a✝ : 0 ≤ x ^ 2 * (0.2 * x - 3) + 1
+⊢ False
+failed
+exit 1
