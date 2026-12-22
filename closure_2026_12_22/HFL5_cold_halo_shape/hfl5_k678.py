@@ -23,7 +23,8 @@ for lab,u in (("N_canonical",""),("B_canonical",""),("U_canonical","noreact_")):
     for o in ("dt0.5","eps0.5","n160"): r=H.av(H.ratio([L(f"{lab}_{k}_{u}{o}") for k in three],D2 if o=="n160" else D0)); bad+=abs(r-b)>=.05; P(f"K7 {lab}{'_noreact' if u else ''} {o:6s} R {b:.3f} -> {r:.3f} ({r-b:+.3f})")
 ok.append(bad==0); P("K7","PASS" if bad==0 else "FAIL",f"{bad} of 9 changes reach 0.05")
 for lab,e in (("N_canonical",""),("B_canonical",""),("B_alt",""),("U_canonical","_noreact"),("U_alt","_noreact"),("U_canonical","")):
-    X=[(k,np.load(f)["off"]) for k in acc if os.path.exists(f:=f"{C}/{lab}_{k}{e}.npz")]; n=sum(x.max()<=5 for _,x in X); P("K8",f"{lab+e:20s}",("PASS" if n>=14 else "FAIL") if len(X)==16 else "(not all run)",f"{n} of {len(X)} halos within 5 kpc at all three times; largest {max(x.max() for _,x in X):.1f} kpc")
+    X=[(k,np.load(f)["off"]) for k in acc if os.path.exists(f:=f"{C}/{lab}_{k}{e}.npz")]; n=sum(x.max()<=5 and x.min()>0 for _,x in X)   # off = 0 exactly means that the program found no cold matter near the galaxy and gave its own place back: a miss
+    P("K8",f"{lab+e:20s}",("PASS" if n>=14 else "FAIL") if len(X)==16 else "(not all run)",f"{n} of {len(X)} halos within 5 kpc at all three times; largest {max(x.max() for _,x in X):.1f} kpc")
 # after the fact (K6 was missed): does R depend on how stretched the halo was to begin with?
 o=np.argsort(S); fl,ro=o[:8],o[8:]; P(f"after the fact: the 8 rounder halos have mean axis ratio {np.mean(np.array(S)[ro]):.3f} (inside K6's line), the 8 flatter ones {np.mean(np.array(S)[fl]):.3f}")
 for lab,e in (("N_canonical",""),("LIT_canonical",""),("LIT_alt",""),("B_canonical",""),("B_alt",""),("U_canonical","_noreact"),("U_alt","_noreact")):

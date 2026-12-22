@@ -1,6 +1,6 @@
 # HFL5: what was done differently from the frozen criteria, or decided after them
 
-Written while the runs were going; items 1 to 6 before any ratio R was seen.
+Written while the runs were going; items 1 to 8 before any ratio R was seen, item 9 after the check it reports, items 10 and 11 after the review.
 
 1. **"The central halo" was not defined.** The first program took the clump that holds most of the points which started within 1 Mpc of the peak; that is often a small clump beside the main halo, and it dropped four seeds of five. Now it is the heaviest halo within 1 Mpc of those points at z 0.5; the two reasons for dropping a seed are unchanged. Decided before any shape was measured.
 2. **A fault in the starting field** (waves at the grid's own frequency got the power of the largest waves) was found because no galaxy-sized halo formed. Mended before any halo was used.
@@ -15,3 +15,6 @@ Written while the runs were going; items 1 to 6 before any ratio R was seen.
    So the theory with no edge and a cold component of its own is row W: the law's halo without an edge plus a cold rest whose shape comes from run N. Its words are not among the frozen ones and count as information. The Lean statements 6 and 7 of `HFL5.lean` are NWT9's result again, for two bodies.
 9. **Check K6 is missed, and the redshift was not named in the criteria.** Mean minor to major axis at 0.3 of the virial radius: 0.393 +- 0.022 at z 0.7, 0.433 +- 0.018 at z 0.5, 0.453 +- 0.018 at z 0.3, line 0.45. The value of z 0.5 was computed first and is the one that counts: FAIL. The estimator returns a known 1 : 0.8 : 0.6 body and reads 0.93 for a round one, so
    the halos themselves are more stretched than the ordinary simulated average that Allgood et al. give (0.55 to 0.6, today). By the frozen rule no official word can be given; the numbers and the words they would get are printed as such.
+10. **Check K8 for U as frozen printed a false zero.** In halo 4 the thrown-out galaxy has fewer than 60 cold points near it, and `centre()` then gives back the place it started from, so the distance was saved as exactly 0 and the halo counted as passed: 1 of 6. A distance of exactly zero now counts as a miss (`hfl5_k678.py`): 0 of 6.
+    The same false zero is in `U_alt_4`. No N, B or `noreact` run has one. Item 7's "6 to 60 kpc" is therefore wrong for halo 4; the saved distances that can be trusted run from 5 to 40 kpc.
+11. **The direction of D kept, promised beside R in the criteria, was printed in `hfl5_shape.out` but missing from the first draft of RESULT.md.** It is in section 3 now, and it is a weakness: the forecast takes the turning angle of an ordinary halo.
