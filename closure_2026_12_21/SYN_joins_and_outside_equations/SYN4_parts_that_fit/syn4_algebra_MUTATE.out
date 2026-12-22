@@ -1,0 +1,31 @@
+SYN4 algebra MUTATE (no range term). Information only.
+
+== 1. Deep wells: the range term with a free clock (LAM) and with the leaf condition on the momentum (PIC)
+   mass term of eta after K is eliminated, stiffness c K^2: -2*K**2*e*(e*eta**2*n**2 + e*eta**2*n - 2*lambda)/(e*eta**2*n**2 - e*eta**2*n + 2*lambda); it is positive while n(n+1)/2 e eta^2 < lambda
+PASS same_as_NWT26: with c = lambda this is NWT26's condition
+   With PIC the momentum's trace is fixed on the leaf, so K keeps general relativity's own stiffness c = 2/3 and the bound is 2/3 in place of lambda = 9.2e-4.
+   If the range term is written with the fixed momentum itself (a function of leaf time only), K cannot answer at all and the condition disappears.
+   cluster 1e14, z 1, n = 10 (nwt26.out): 2.3e-02 / 2.7e-02: over the LAM line by 25 / 29, under the PIC line by 29 / 25
+   galaxy 1e11, z 2.5, n = 10 (nwt26.out): 8.4e-03 / 9.9e-03: over the LAM line by 9 / 11, under the PIC line by 79 / 67
+   cluster 1e14, z 2.5, n = 10 (nwt26.out): 2.0e-01 / 2.4e-01: over the LAM line by 217 / 261, under the PIC line by 3 / 3
+
+== 2. Growth
+   xi at NWT26's lens edge. LAM adds lambda's own 0.56 to 0.74 per cent (provisional); PIC adds nothing. Line 2 per cent; gas line 5 per cent (NWT9's own).
+   [canonical] n  6: law on baryons +41.95 (gas +92.47); with LAM +42.51 to +42.69 | law on ALL mass +822.89 (gas +359.90), FAILS
+   [alt] n  6: law on baryons +47.61 (gas +104.47); with LAM +48.17 to +48.35 | law on ALL mass +968.43 (gas +421.19), FAILS
+   [canonical] n  8: law on baryons +41.95 (gas +92.47); with LAM +42.51 to +42.69 | law on ALL mass +822.89 (gas +359.90), FAILS
+   [alt] n  8: law on baryons +47.61 (gas +104.47); with LAM +48.17 to +48.35 | law on ALL mass +968.43 (gas +421.19), FAILS
+   [canonical] n 10: law on baryons +41.95 (gas +92.47); with LAM +42.51 to +42.69 | law on ALL mass +822.89 (gas +359.90), FAILS
+   [alt] n 10: law on baryons +47.61 (gas +104.47); with LAM +48.17 to +48.35 | law on ALL mass +968.43 (gas +421.19), FAILS
+FAIL stored_growth: law on baryons returns nwt26.out's 0.84, 0.93, 0.64, 0.71
+PASS E4: no range term, law on all mass: 4.76 / 5.40 times at z 2; NWT3's E4 has 4.76 / 5.40
+
+   How far must xi rise for a law on all mass (n = 10)? Reach falls with it (NWT26: 0.5 Mpc allows xi 8.51e4 / 7.72e4).
+   [canonical] xi 8.51e+04 (reach 0.5 Mpc): growth +822.89 per cent, gas +359.90
+   [alt] xi 7.72e+04 (reach 0.5 Mpc): growth +968.43 per cent, gas +421.19
+
+== 3. A wall before the smooth cosmos drops below it
+   wall 60 rho_crit: the smooth cold part is denser than it before z = 5.1. No conflict with A9 or PIC as such; the wall must appear later, or be a change of phase (LIQ)
+   wall 70 rho_crit: the smooth cold part is denser than it before z = 5.4. No conflict with A9 or PIC as such; the wall must appear later, or be a change of phase (LIQ)
+
+checks failed: ['stored_growth']
