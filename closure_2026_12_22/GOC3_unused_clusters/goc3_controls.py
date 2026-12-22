@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GOC3, controls added while the blind program ran (after the word, not in A2's plan; they change no word). (1) the neighbours' signal held at fixed levels instead of fitted;
 (2) light and medium clusters against heavy ones of the same apparent size, the direct control on blur; (3) near clusters with few and with many X-ray counts, in GOC1's clusters too;
-(4) how many near clusters the cuts keep that change the word; (5) a common mass error. Reads only what goc3.py, goc2.py and goc2_both.py saved. Adopts nothing; kappa = 1/2, 5.41 and L* FITTED."""
+(4) how many near clusters the cuts keep that change the word; (5) a common mass error; (6) faded holes of the ACT map; (7) the innermost shell. Reads only what goc3.py, goc2.py and goc2_both.py saved. Adopts nothing; kappa = 1/2, 5.41 and L* FITTED."""
 import sys; sys.argv = [sys.argv[0], "none"]
 import goc3 as m; from goc3 import *; import goc2_both; from goc2 import design, solve2, COMBO
 from colossus.lss import bias
@@ -37,5 +37,9 @@ def main():
     say("5. Weighed gas over X-ray gas inside R500 if every true mass were 0.75 or 1.1 times the catalogue's (a mass error moves both alike)")
     for lab, L, f in (("graded near", gr, NEAR), ("graded far", gr, lambda i: ~NEAR(i)), ("heavy near", hv, NEAR), ("heavy far", hv, lambda i: ~NEAR(i))):
         r = [join([fit2(d, seed=s, prof=q) for d, s in pick(L, f)]) for q in ("base", "mass 0.75", "mass 1.1")]; say(f"  {lab}: " + "; ".join(f"{q} {o['q'][0] / o['x']:.2f} +- {(o['b'][:, 0] / o['xb']).std():.2f}" for q, o in zip(("as catalogued", "x 0.75", "x 1.1"), r)))
+    say("6. The ACT map fades out in eight round holes (warning of the blind program's agent); a cluster in one would take far too much weight. Pixel scatter (1e-6) at clusters and empty places, and the largest weight of one cluster")
+    for (d, _), (h, _), n in zip(gr[1:], hv[1:], NAMES): say(f"  {n}: " + "; ".join(f"{lab} {(C['A'][D.i] * C['th'][D.i] / np.sqrt(D.w)).min():.1f} at least, median {np.median(C['A'][D.i] * C['th'][D.i] / np.sqrt(D.w)):.1f}, largest weight {100 * (D.w / D.w.sum()).max():.1f} %" for lab, D in (("graded", d), ("heavy", h))) + "; empty places " + ", ".join(f"{np.nanmin(e) / np.nanmedian(e):.2f}" for e in (m.pictures(n, g)[2][:, :, 4 * NB] for g in (True, False))) + " of the median at least")
+    say("7. The innermost gas shell (0 to 0.3 R500), which cannot be negative")
+    for (d, s), n in zip(gr, ("GOC2",) + NAMES): w = d.w / d.w.sum(); K = np.random.default_rng(s).integers(len(w), size=(600, len(w))); W = np.array([np.bincount(k, minlength=len(w)) for k in K]) * d.w; W /= W.sum(1)[:, None]; X = design(d.X); Ci = weigh(d.V, d.w); say(f"  {n} graded: {solve2(w @ d.T, Ci, np.tensordot(w, X, 1))[0]:+.2f} +- {solve2(W @ d.T, Ci, np.tensordot(W, X, 1))[:, 0].std():.2f}")
     say(f"[{time.time() - T0:.0f} s]"); open(os.path.join(HERE, "goc3_controls.out"), "w").write("\n".join(OUT_) + "\n")
 if __name__ == "__main__": main()

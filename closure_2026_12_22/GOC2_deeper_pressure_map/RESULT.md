@@ -1,5 +1,7 @@
 # GOC2 result: SHORT OUTSIDE TOO [FRAGILE]. The second telescope alone does not bear out the strong rise
 
+**Followed up the same day by `closure_2026_12_22/GOC3_unused_clusters/RESULT.md`:** 912 light and medium clusters that neither lane had read, joined with this sample as it stands, give SHORT ONLY INSIDE [FRAGILE]: 0.707 +- 0.055 of a full share outside against 0.431 of X-ray gas inside (5.0 sigma, 4.3 with the clusters' single mass errors taken off), strong in distant clusters and weak in near ones, which are what this sample holds. The word below stands for this sample alone; 0.025 of its S comes from the mass errors.
+
 **Word: SHORT OUTSIDE TOO [FRAGILE]. The blind second program gives the same word, so it is not disputed.** On the South Pole Telescope map, light and medium clusters (M500 0.5 to 2.5e14, "graded") hold 0.557 +- 0.095 of a full gas share from R500 to 2 R500, against 0.423 of X-ray gas inside R500: S = +0.134 +- 0.095, **1.4 sigma**. I had guessed +0.33 +- 0.10; gas lost as GOC1 read it (0.76) would have given 3.7 sigma. My guess was wrong.
 
 Criteria `03c58b4b94`, amendment A1 `efbbea3ed6` (before any cluster was read), A2 `61bec9d458` (the second telescope, after the word), numbers `267c085b43` (before the blind program was read). Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. No number here uses a0, so both footings read the same and are not pooled. Clusters still count neither for nor against form B: standard cosmology expects the same missing gas.
