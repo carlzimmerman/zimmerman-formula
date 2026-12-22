@@ -17,7 +17,7 @@ L = [
  ("$-0.016\\pm0.061$", HS1, "**−0.016**"), ("$-0.016\\pm0.061$", HS1, "**±0.061"), ("$-0.023\\pm0.063$", HS1, "−0.023 | ±0.063"), ("$-0.17$ to $-0.29$", HS1, "−0.173"), ("$-0.17$ to $-0.29$", HS1, "−0.288"),
  ("+0.032\\,dex (line 0.15)", P + "PAPER60_scope_of_the_screened_theory_2026.tex", "+0.032$\\,dex (line 0.15)"),
  ("289 match, 6 close, 0 disagree", LED, "289 MATCH, 6 CLOSE, 0 DISAGREE"),
- ("572 derivation or selection attempts", C + "CFG894_kappa_campaign_ledger/kappa_campaign_lee.out", "derivation/selection attempts 572"),
+ ("576 derivation or selection attempts", C + "CFG894_kappa_campaign_ledger/kappa_campaign_lee.out", "derivation/selection attempts 576"),
  ("0.91 [0.76, 1.03]", C689, "0.91 [0.76, 1.03]"), ("0.94 [0.71, 1.12]", C689, "0.94 [0.71, 1.12]"), ("0.91 [0.33, 1.21]", C689, "0.91 [0.33, 1.21]"), ("1.76, 2.35 and 3.49", C689, "| 1.76 |"), ("1.76, 2.35 and 3.49", C689, "| 2.35 |"), ("1.76, 2.35 and 3.49", C689, "| 3.49 |"), ("1.97$\\sigma$", C689, "1.97σ"),
  ("0.055\\,dex at $z=1$ and 0.084\\,dex", C689, "0.055 / 0.072 / 0.074 / 0.084 dex"), ("0.4--0.5\\,dex", C689, "best 0.4–0.5 dex"), ("about 0.10\\,dex", C689, "≈ 0.10 dex"), ("$\\rho_m(z)=\\omega_m(1+z)^3$", C689, "ω_m(1+z)³"), ("positivity alone", C689, "positivity only): K4 FAIL"),
  ("7 of 175 cells pass", X5, "7 of 175 cells"), ("(alt 4)", X5, "4 of 175 cells"), ("76.7--80.9", X5, "76.7–80.9 against 66.4 ± 2.2 (+4.7 to +6.6σ)"), ("$Z$ $-3.88$", X5, "Z −3.88"),
@@ -256,9 +256,9 @@ COMMITS = [("93ab39c78a", Q + "HF1_hybrid_fermion"), ("086516fd25", Q + "VW1_vel
  ("f9fc20c54d", Q + "AN1_aest_nonlinear_dust"), ("a9db4ae6b2", Q + "AN2_aest_3d_fold"), ("f04da07be4", Q + "AN2_aest_3d_fold"), ("53d1be5347", Q + "LAM1_spin_lens_split"), ("430c890385", Q + "LAM9_imf_from_spectra"), ("de023a7ba7", P + "LCDM_FRIED_CHICKEN"), ("93e5f4e99c", Q + "WG1_cmb_lensing_web_gradient"), ("6856666719", Q + "WG2_bare_law_web_lensing"), ("d4d81be402", Q + "WG3_bound_only_web_rule"), ("5cd2df9f68", Q + "WG4_a0_tracks_de_web"), ("628285f8c2", Q + "WG6_screened_phantom_web"), ("eeb2f01037", Q + "BK2_dimensional_law_search"),
  ("17d7b7ecdc", Q + "V3W_v3s_weak_spots"), ("ee4210e959", Q + "V3X_v3s_close_undecided"), ("7064559430", Q + "FA1_fresh_action"), ("71258ff202", Q + "FA1_fresh_action/I2_vorticity"), ("9ffb1e2c94", Q + "FA1_fresh_action/I6_galileon"), ("9fd0447628", "finish_2026_11_04/FN6_powerlaw_screening"), ("7ab147288d", "finish_2026_11_04/FN6_powerlaw_screening"), ("7b2840d209", Q + "AT2_a0z_on_disk_samples"), ("7ac515f958", "finish_2026_11_04/FN1_action_call")]
 F = 0; n = 0; miss = 0; caught = 0
-# The kappa register grows with every new lane, so its count is read as it stood when the TeX's sentence was last updated (public commit ca5dc5c3b4, 2026-12-22), not live.
+# The kappa register grows with every new lane, so its count is read as it stood when the TeX's sentence was last updated (public commit 6dbae60f83, 2026-12-22), not live.
 # Without git the live file is read, and the check then fails loudly. The live count is printed at the end: update the TeX before any new deposit.
-LEE = C + "CFG894_kappa_campaign_ledger/kappa_campaign_lee.out"; PIN = {LEE: "ca5dc5c3b4"}; CACHE = {}
+LEE = C + "CFG894_kappa_campaign_ledger/kappa_campaign_lee.out"; PIN = {LEE: "6dbae60f83"}; CACHE = {}
 def live(f):
     return open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()
 def rd(f):
@@ -349,6 +349,6 @@ n += 1
 if "% pending" in body: F += 1; print("  FAIL pending marker")
 n += 1
 if re.search(r"cold dark matter", body) and "linear behaviour of cold dark matter" not in body: F += 1; print("  FAIL naming")
-now = re.search(r"derivation/selection attempts (\d+)", live(LEE)); print(f"note, not a check: the TeX's 572 attempts is the register's count at {PIN[LEE]} (2026-12-22); the register now reads {now.group(1) if now else 'unreadable'}. Update the sentence before any new deposit.")
+now = re.search(r"derivation/selection attempts (\d+)", live(LEE)); print(f"note, not a check: the TeX's 576 attempts is the register's count at {PIN[LEE]} (2026-12-22); the register now reads {now.group(1) if now else 'unreadable'}. Update the sentence before any new deposit.")
 print(f"{n - F} of {n} checks pass"); print("kappa = 1/2 FITTED; not theory closed; nothing here says the data favour the framework.")
 sys.exit(1 if F else 0)

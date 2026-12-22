@@ -44,9 +44,9 @@ def txt(*p):
 
 
 # The kappa register grows with every new lane, so its count is read as it stood when the TeX's sentence was last updated
-# (public commit ca5dc5c3b4, 2026-12-22), not live. Without git the live file is read, and the check then fails loudly. The live count is printed at the end.
+# (public commit 6dbae60f83, 2026-12-22), not live. Without git the live file is read, and the check then fails loudly. The live count is printed at the end.
 LEDGER = ("campaign_fresh_gravity", "CFG894_kappa_campaign_ledger", "KAPPA_ATTEMPTS_LEDGER.md")
-PIN = {LEDGER: "ca5dc5c3b4"}
+PIN = {LEDGER: "6dbae60f83"}
 
 
 def git(*a):
@@ -139,7 +139,7 @@ has("matched clumping clusters", f"$+{fmt(MC['summary']['cluster']['median_dex']
 for name, src, s_src, s_tex in (
         ("DH1 SPARC A >=", ("rebuild_2026_10_22", "DH1_dark_energy_heater", "README.md"), "A ≥ 2.695", "A\\ge2.695"),
         ("DH1 cluster A <=", ("rebuild_2026_10_22", "DH1_dark_energy_heater", "README.md"), "A ≤ 1.424", "A\\le1.424"),
-        ("kappa ledger 572", LEDGER, "572 derivation or selection attempts", "Of 572 derivation or selection attempts on the record (counted 2026-12-22)"),
+        ("kappa ledger 576", LEDGER, "576 derivation or selection attempts", "Of 576 derivation or selection attempts on the record (counted 2026-12-22)"),
         ("MeerKAT +0.032 (PAPER60)", ("qwen_claude_field_theory", "papers_2026", "PAPER60_scope_of_the_screened_theory_2026.tex"), "+0.032", "$+0.032$"),
         ("SPARC law 0.054 (PAPER60)", ("qwen_claude_field_theory", "papers_2026", "PAPER60_scope_of_the_screened_theory_2026.tex"), "rms 0.054", "rms 0.054"),
         ("X24 floor", ("rebuild_2026_10_22", "X24_dwarf_velocity_floor", "README.md"), "4", "4--4.6\\,km"),
@@ -227,7 +227,7 @@ if MUT:
     print(f"\nMUTATE: {NUMF}/{NUMN} number checks fail under perturbation (all must)")
     sys.exit(0 if NUMF == NUMN else 1)
 now = re.search(r"(\d+) derivation or selection attempts", txt(*LEDGER))
-print(f"\nnote, not a check: the TeX's 572 attempts is the register's count at {PIN[LEDGER]} (2026-12-22); the register now reads "
+print(f"\nnote, not a check: the TeX's 576 attempts is the register's count at {PIN[LEDGER]} (2026-12-22); the register now reads "
       f"{now.group(1) if now else 'unreadable'}. Update the sentence before any deposit.")
 print(f"{N - F}/{N} checks pass")
 sys.exit(0 if F == 0 else 1)
