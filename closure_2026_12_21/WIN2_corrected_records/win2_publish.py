@@ -25,9 +25,9 @@ REC = {
                       files=["DR4FIRST1_gaia_dr4_first_measurements_2026.pdf", f"/{KIT}/DR4FIRST1_archive_2026.zip", "OCR1C_lane_2026.zip"],
                       says=["version 1.1, 21 December 2026", "one number corrected", "227.4"]),
     "WBC14": dict(dir="WBC14_v1_2", version="1.2", old=25397900, receipt=f"{W14}/note/WBC14_zenodo_record_v1_1.json", audit="wbc14_v1_2_audit.py",
-                  files=["NOTE.pdf", "WBC14_new_v1_2.csv", "WBC14_withdrawn_v1_2.csv", "WBC14_v1_2_archive.zip"], says=["Correction to version 1.1"]),
+                  files=["NOTE.pdf", "WBC14_new_v1_2.csv", "WBC14_listed_before_v1_2.csv", "WBC14_v1_2_archive.zip"], says=["Correction to version 1.1"], also=["../win2_star_audit.py", "../win2_star_notes.py", "NOTE.typ"]),
     "WBC16": dict(dir="WBC16_v1_1", version="1.1", old=25400156, receipt=f"{W16}/note/WBC16_zenodo_record.json", audit="wbc16_v1_1_audit.py",
-                  files=["NOTE.pdf", "WBC16_new_v1_1.csv", "WBC16_withdrawn_v1_1.csv", "WBC16_v1_1_archive.zip"], says=["Correction to version 1.0"]),
+                  files=["NOTE.pdf", "WBC16_new_v1_1.csv", "WBC16_listed_before_v1_1.csv", "WBC16_v1_1_archive.zip"], says=["Correction to version 1.0"], also=["../win2_star_audit.py", "../win2_star_notes.py", "NOTE.typ"]),
 }
 BADS = (b"/" + b"Users/", b"github" + b".com/carl")
 
@@ -69,7 +69,7 @@ def gates(name, argv, decide):
     if a.returncode: refuse("the audit does not pass:\n" + (a.stdout + a.stderr)[-600:])
     m = subprocess.run([sys.executable, "-B", audit, "--mutate"], capture_output=True, text=True, cwd=D)
     if m.returncode: refuse("the audit's mutated twin does not bite:\n" + (m.stdout + m.stderr)[-300:])
-    for p in [audit, meta_p, os.path.abspath(__file__)] + outs:
+    for p in [audit, meta_p, os.path.abspath(__file__)] + outs + [os.path.normpath(os.path.join(D, x)) for x in c.get("also", [])]:
         if not committed(p): refuse(f"{os.path.basename(p)} is not committed at HEAD as on disk")
         clean(os.path.basename(p), rd(p) if p != os.path.abspath(__file__) else b""); n += 1
     txt = subprocess.run(["pdftotext", path(c["files"][0]), "-"], capture_output=True, text=True).stdout; flat = " ".join(txt.split())

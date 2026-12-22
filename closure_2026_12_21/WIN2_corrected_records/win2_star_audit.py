@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""WIN2 audit of the two corrected star notes. Every number is counted again from the raw matching rows, with code that shares nothing with the builder
+(win2_star_notes.py) or with the status table (win2_status.py), and then looked for in the note, the record description and the star lists.
+
+Run through the record's own file (wbc14_v1_2_audit.py, wbc16_v1_1_audit.py), which writes its .out; with --mutate every counted number is shifted first, and
+then every entry must fail.
+"""
+import csv, hashlib, io, json, math, os, re, subprocess, sys, zipfile
+from collections import defaultdict
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); RE = os.path.join(HERE, "catalogue_recheck")
+W = os.path.join(ROOT, "closure_2026_12_18"); RV = os.path.join(ROOT, "closure_2026_12_20", "WBC17_rv_3d_check", "WBC17_rv.csv")
+C = {"WBC14": dict(tag="262 list", dir="WBC14_v1_2", new="WBC14_new_v1_2.csv", old="WBC14_listed_before_v1_2.csv", zip="WBC14_v1_2_archive.zip", v="1.2", was="1.1", total=262, dep=25397900,
+                   src="WBC14_wbc13_verification/WBC14_new_v1_1.csv", note="WBC14_wbc13_verification/note/NOTE.typ", ozip="WBC14_wbc13_verification/note/WBC14_archive_v1_1.zip", pre="version_1_1/", final="WBC14_wbc13_verification/WBC14_final.csv"),
+     "WBC16": dict(tag="98 list", dir="WBC16_v1_1", new="WBC16_new_v1_1.csv", old="WBC16_listed_before_v1_1.csv", zip="WBC16_v1_1_archive.zip", v="1.1", was="1.0", total=98, dep=25400156,
+                   src="WBC16_wbc15_verification/WBC16_new.csv", note="WBC16_wbc15_verification/note/NOTE.typ", ozip="WBC16_wbc15_verification/note/WBC16_archive.zip", pre="version_1_0/", final="WBC16_wbc15_verification/WBC16_final.csv")}
+rows = lambda p: list(csv.DictReader(open(p, newline="", encoding="utf-8"))); raw = lambda p: open(p, "rb").read()
+
+
+def verdicts(tag):
+    """star -> publication -> 'V' (vetted) or 'C' (candidate only); rows that do not count are left out. Written from the rule in the note, not from win2_status.py."""
+    out = defaultdict(lambda: defaultdict(set)); num = lambda pat, s: float(re.search(pat + r"=([-+.\deE]+)", s).group(1))
+    for r in rows(os.path.join(RE, "win2_triples_hits.csv")):
+        if r["list"] != tag or r["counts"] != "yes": continue
+        if "all_r_chance" in r["file"]:
+            if float(r["score"]) >= 0.1: out[r["dr4_source_id"]]["Shariat"].add("C")
+        else: out[r["dr4_source_id"]]["Shariat"].add("V")
+    for r in rows(os.path.join(RE, "win2_more_hits.csv")):
+        if r["list"] != tag or r["same_star"] != "yes": continue
+        for name in r["catalogue"].split(" + "): out[r["dr4_source_id"]]["Nagarajan" if name.startswith("Nagarajan") else name.replace(" et al.", "")].add(("V" if num(r"\bR", r["extra"]) < 0.1 else "C") if name.startswith("Nagarajan") else "C")
+    for r in rows(os.path.join(RE, "win2_catalogue_hits.csv")):
+        if r["list"] != tag or r["same_star"] != "yes" or r["partner"].startswith("none"): continue
+        c, x, s = r["catalogue"], r["extra"], r["dr4_source_id"]
+        if c[:2] == "Oh" or c.startswith("Jimenez"): continue
+        if c.startswith("Kervella"):
+            if num("Bnd", x) == 1: out[s]["Kervella"].add("V")
+            elif num("TotSc", x) > 0: out[s]["Kervella"].add("C")
+        elif c.startswith("Medan"):
+            if num(r"\bC", x) < 0.00193: out[s]["Medan"].add("C")
+        elif c.startswith("SUPERWIDE"): out[s]["SUPERWIDE"].add("C" if "unvetted" in c else "V")
+        elif c.startswith("SLoWPoKES-II"): out[s]["SLoWPoKES-II"].add("C")
+        elif c.startswith("El-Badry et al. 2021"): out[s]["El-Badry 2021"].add("V" if num(r"\bR", x) < 0.1 else "C")
+        elif c.startswith("Andrews"): out[s]["Andrews"].add("V" if num(r"P\(powerlaw\)", x) > 0.9 else "C")
+        else: out[s][c].add("V")
+    return out
+
+
+CITE = {"Shariat": "Shariat, El-Badry & Naoz 2025", "SUPERWIDE": "SUPERWIDE:", "Zavada & Piska 2021": "Zavada & Píška 2021", "Zavada & Piska 2020": "Zavada & Píška 2020", "Kervella": "Kervella, Arenou", "Andrews": "Andrews, Chanamé", "El-Badry 2021": "El-Badry, Rix & Heintz 2021",
+        "SLoWPoKES-II": "SLoWPoKES-II:", "Nagarajan": "Nagarajan & El-Badry 2024", "Medan": "Medan & Lépine 2023", "Tian et al. 2020": "Tian et al. 2020", "El-Badry & Rix 2018": "El-Badry & Rix 2018", "Multiple Star Catalog, Tokovinin (Dec 2023)": "Multiple Star Catalog:"}
+
+
+def run(REC):
+    MUT = "--mutate" in sys.argv; c = C[REC]; D = os.path.join(HERE, c["dir"]); p = lambda f: os.path.join(D, f); N = lambda x: x + (1 if MUT else 0); two = REC == "WBC14"
+    note = open(p("NOTE.typ"), encoding="utf-8").read(); flat = " ".join(note.split()); meta = json.load(open(p("zenodo.json"), encoding="utf-8")); desc = " ".join(meta["metadata"]["description"].split()); title = meta["metadata"]["title"]
+    pub = rows(os.path.join(W, c["src"])); byid = {r["third_sid"]: r for r in pub}; new, old = rows(p(c["new"])), rows(p(c["old"])); V = verdicts(c["tag"]); newt = lambda s: byid[s]["tier"] != "framework_only"
+    listed = {s for s in byid if V.get(s)}; vet = {s for s in listed if any("V" in g for g in V[s].values())}; can = listed - vet; free = set(byid) - listed
+    k = lambda S: (len(S), sum(map(newt, S)), len(S) - sum(map(newt, S)))
+    # clusters, straight from the membership rows; velocities; SIMBAD; identifiers; brightness
+    clu = {r["dr4_source_id"] for r in rows(os.path.join(RE, "win2_clusters.csv")) if r["list"] == c["tag"] and "yes" in (r["companion_is_member"], r["host_is_member"])} & free
+    rv = {r["third_sid"]: r["cls"] for r in rows(RV)}; tested = {s for s in byid if rv[s] in ("COMOVING_3D", "BOUND_3D_N", "NOT_BOUND_3D")}; good = {s for s in tested if rv[s] != "NOT_BOUND_3D"}
+    chain = defaultdict(list)
+    for r in rows(os.path.join(RE, "win2_id_chain.csv")):
+        if r["dr3_source_id"]: chain[r["dr4_source_id"]].append((float(r["d43_mas"]), float(r["d32_mas"] or 9e9), r["dr3_source_id"], r["dr2_source_id"]))
+    first = {s: min(chain[s], key=lambda q: q[0]) for s in byid}; d3 = sum(first[s][2] != s for s in byid); d2 = sum(first[s][3] not in ("", s) for s in byid)
+    star = {r["source_id"]: r for r in rows(os.path.join(RE, "win2_star_values.csv"))}; G = lambda s: float(star[s]["G"] or "nan")
+    def bright(r):
+        h = [x for x in (G(r["sid_A"]), G(r["sid_B"] or r["sid_A"])) if x == x]; return bool(h) and G(r["third_sid"]) < min(h)
+    looked = {s for s in listed if any(q in V[s] for q in ("Tian et al. 2020", "El-Badry & Rix 2018", "El-Badry 2021", "Moschella et al. 2022")) or "V" in V[s].get("SUPERWIDE", ())}   # in a catalogue the earlier version had searched
+    sep3 = {r["dr4_source_id"]: r["separate_in_dr3"] for r in rows(os.path.join(RE, "win2_status.csv"))}; F = [byid[s] for s in free]; f = lambda r, q: float(r[q]); nl = len(re.search(r"None of the \d+ is counted from the other \d+: (.*?)\. Oh et al\.", flat).group(1).split("; ")) + note.split("table.header([*list*]")[1].split("), caption:")[0].count("\n  [")
+    small = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]; w = lambda x: small[x] if x < 10 else str(x); com = lambda x: f"{x:,.0f}"; rng = lambda q, fm: f"{fm.format(min(f(r, q) for r in F) + (3 if MUT else 0))} to {fm.format(max(f(r, q) for r in F) + (3 if MUT else 0))}"
+    (n, nN, nF), (m, _, _), (v, vN, vF), (u, uN, uF) = k(free), k(listed), k(vet), k(can); tot, tN, tF = k(set(byid))
+    E = [("title", f"{N(n)} uncatalogued co-moving companions", title), ("title in the note", f"[{N(n)} uncatalogued co-moving companions", flat), ("abstract: listed before", f"{N(m)} of the {tot} had been listed before", flat), ("abstract: vetted", f"{N(v)} are in a catalogue that vetted the system", flat),
+         ("abstract: candidates", f"and {N(u)} more are only in lists of unvetted or candidate systems", flat), ("abstract: new", f"*{N(n)} companions are in none of the {nl} lists", flat), ("abstract: tiers", f"{N(nN)} are bound in projection by the Newtonian escape speed, and {N(nF)} only by the higher escape speed", flat),
+         ("abstract: clusters", f"In {N(len(clu))} of the {n} systems the companion or its host is a listed member of a star cluster", flat), ("table: new", f"[*{N(n)}*], [*{N(nN)}*], [*{N(nF)}*]", flat), ("table: candidate", f"[{N(u)}], [{N(uN)}], [{N(uF)}]", flat), ("table: vetted", f"[{N(v)}], [{N(vN)}], [{N(vF)}]", flat),
+         ("table: total", f"[total], [{N(tot)}], [{N(tN)}], [{N(tF)}]", flat), ("identifiers", f"{N(d2)} of the {tot} companions have another identifier in DR2, and {N(d3)} in DR3. This hid {w(N(len(looked)))} repeats", flat), ("lists not searched", f"The other {N(m - len(looked))} repeats are only in lists that we had not searched", flat),
+         ("brighter than their hosts", f"{N(sum(map(bright, pub)))} of the {tot} companions are brighter than their hosts", flat), ("checks: listed before", f"listed before in at least one of the {nl} lists], [{N(m)}]", flat), ("checks: left", f"[*in none of them*], [*{N(n)}*]", flat),
+         ("SIMBAD", f"{N(sum(not byid[s]['simbad_id'] for s in free))} of the {n} have no SIMBAD object within 3″; {N(sum(bool(byid[s]['simbad_id']) for s in free))} have one", flat), ("velocities: all", f"in {N(len(tested))} of the {tot} systems, and the two agree in " + ("all of these" if len(good) == len(tested) else f"{N(len(good))} of these"), flat),
+         ("velocities: new", f"Among the {n} new companions it is {N(len(good & free))} of {N(len(tested & free))}.", flat), ("range of G", "have G = " + rng("G", "{:.1f}"), flat), ("range of separation", f"lie {rng('th_min', '{:.1f}')}″ (" + com(min(f(r, "sep_AU") for r in F) + (3 if MUT else 0)), flat),
+         ("cluster limit", f"In {N(len(clu))} of the {n} systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024", flat), ("a0 limit", f"The {N(nF)} companions bound only on the a#sub[0] line depend", flat), ("appendix A", f"Appendix A: the {N(n)} companions in none of the lists checked", flat), ("appendix B", f"Appendix B: the {N(m)} companions listed before", flat),
+         ("description: listed", f"{N(m)} of them had been listed before", desc), ("description: new", f"<b>{N(n)} are in none of them</b> ({N(nN)} Newtonian-bound in projection, {N(nF)} only on the a0 line)", desc), ("description: vetted", f"{N(v)} are in a catalogue that vetted the system, {N(u)} only in lists", desc)]
+    if two: E += [("not separate in DR3", f"For {N(sum(sep3[s] == 'no' for s in free))} of the {n}, Gaia DR3 does not separate all three stars", flat)]
+    by = defaultdict(lambda: [0, 0])
+    for s in listed:
+        for q, g in V[s].items(): by[q]["V" not in g] += 1
+    for q, (a, b) in sorted(by.items()): line = next((x for x in note.split("\n") if x.strip().startswith("[" + CITE[q])), ""); E.append((f"table 1: {q}", f"[{N(a)}], [{N(b)}]", line))
+    # the four examples, sorted again from the published values
+    ex = sorted((r for r in F if newt(r["third_sid"]) and r["third_sid"] not in clu), key=lambda r: r["third_sid"]); pick, used = [], set()
+    for lab, key in (("brightest", lambda r: f(r, "G")), ("nearest", lambda r: 1 / f(r, "plx")), ("widest", lambda r: -f(r, "sep_AU")), ("most tightly bound", lambda r: f(r, "v_rel") / f(r, "v_esc"))): r = min((r for r in ex if r["third_sid"] not in used), key=key); used.add(r["third_sid"]); pick.append((lab, r))
+    E += [(f"example: {lab}", f"[{lab}], " + (f"[{r['name']}], " if two else "") + f"[{r['third_sid']}], [{f(r, 'G') + (1 if MUT else 0):.2f}], [{1000 / f(r, 'plx') + (1 if MUT else 0):.0f}], [{f(r, 'th_min'):.2f}], [{com(f(r, 'sep_AU'))}], [{f(r, 'v_rel') / f(r, 'v_esc'):.3f}]", flat) for lab, r in pick]
+    E += [("examples drawn from", f"Four of the {N(len(ex))} that are Newtonian-bound and not in a listed cluster", flat)]
+    # ---- further checks (not numbers of the text)
+    onote = open(os.path.join(W, c["note"]), encoding="utf-8").read(); part = lambda t, a, b: " ".join(t[t.index("\n= " + a):t.index("\n= " + b)].split()); z = zipfile.ZipFile(io.BytesIO(raw(p(c["zip"])))); oz = zipfile.ZipFile(io.BytesIO(raw(os.path.join(W, c["ozip"])))); names = z.namelist()
+    dig = lambda s: s == "" or s.isdigit(); tab = list(csv.reader(open(p("table_new.csv"), encoding="utf-8"))); o = 1 if two else 0; idcol = [r[o] for r in tab]; fin = {r["third_sid"] for r in rows(os.path.join(W, c["final"]))}
+    def same(r):
+        q = byid[r["third_sid"]]; return all(r[a] == q[a] for a in r if a in q and a not in ("tier", "dr3_source_id", "sid_B")) and r["sid_B"] in (q["sid_B"], "") and (r["tier"] == "newtonian_bound") == newt(r["third_sid"]) and r["dr3_source_id"] == first[r["third_sid"]][2] and r["dr2_source_id"] == first[r["third_sid"]][3]
+    def line(r):
+        q = byid[r[o]]; return r[-9:-1] == [q["sid_A"], f"{f(q, 'ra'):.5f}", f"{f(q, 'dec'):.5f}", f"{f(q, 'G'):.2f}", f"{f(q, 'plx'):.3f}", f"{f(q, 'th_min'):.2f}", f"{f(q, 'sep_AU'):.0f}", f"{f(q, 'v_ratio'):.2f}"] and r[-1] == ("N" if newt(r[o]) else "a0") + (" c" if r[o] in clu else "") and (not two or r[0] == q["name"])
+    tv, tc = (list(csv.reader(open(p(x), encoding="utf-8"))) for x in ("table_vetted.csv", "table_candidate.csv")); decoy = lambda t: " ".join(t[t.index("*Decoy control.*"):t.index("*SIMBAD.*")].split()); figs = [x for x in names if x.startswith("figures/")]
+    text = "".join(z.read(x).decode("utf-8", "replace") for x in names if x.endswith((".py", ".csv", ".out", ".md", ".typ", ".txt", ".json"))); pdf = subprocess.run(["pdftotext", "-layout", p("NOTE.pdf"), "-"], capture_output=True, text=True).stdout; pflat = " ".join(pdf.split()); mine = note + desc + title
+    ratio = max(abs(f(r, "v_rel") / f(r, "v_esc") - f(r, "v_ratio")) for r in pub)
+    X = [(f"the published list has {c['total']} stars, each once, and the two new lists split it without overlap", len(pub) == len(byid) == c["total"] and {r["third_sid"] for r in new} == free and {r["third_sid"] for r in old} == listed and len(new) + len(old) == c["total"]),
+         ("vetted and candidate as counted here", all((r["status"] == "vetted") == (r["third_sid"] in vet) for r in old)), ("every value of both lists is the published one, and the DR3 and DR2 identifiers are those of the chain", all(map(same, new + old))),
+         ("all identifiers are whole numbers written as text", all(dig(r[q]) for r in new + old for q in ("third_sid", "sid_A", "sid_B", "dr3_source_id", "dr2_source_id"))), ("the tier follows from the speeds", all((f(r, "v_rel") < f(r, "v_esc")) == newt(r["third_sid"]) for r in pub) and ratio < 1e-6),
+         ("appendix A: every row again from the published values, sorted by right ascension", set(idcol) == free and len(idcol) == n and all(map(line, tab)) and [float(r[o + 2]) for r in tab] == sorted(float(r[o + 2]) for r in tab)), ("appendix B: the right stars in both parts", {r[o] for r in tv} == vet and {r[o] for r in tc} == can and len(tv) == v and len(tc) == u),
+         ("appendix B names every publication that counts", all(all(CITE[q].split(",")[0].split(":")[0].split(" 20")[0].split(" & ")[0] in r[-1] for q in V[r[o]]) for r in tv + tc)), ("the section on the search is word for word that of the earlier version", part(note, "Search", "Checks") == part(onote, "Search", "Checks")),
+         ("the decoy paragraph too", decoy(note).startswith(decoy(onote)[:400]) and decoy(note) == decoy(onote)), ("both lists and the note in the archive are the files beside it", all(z.read(x) == raw(p(x)) for x in (c["new"], c["old"])) and z.read("note/NOTE.typ") == raw(p("NOTE.typ"))),
+         ("one figure in the archive for each new star and none else", len(figs) == n and {re.search(r"gaia-dr4-(\d+)\.jpg", x).group(1) for x in figs} == free), ("the archive holds every file of the earlier archive except its star figures, unchanged", all(z.read(c["pre"] + x) == oz.read(x) for x in oz.namelist() if not x.startswith("figures/"))),
+         ("the archive holds the recheck as it is on disk", all(z.read("catalogue_recheck/" + x) == raw(os.path.join(RE, x)) for x in os.listdir(RE) if x.endswith((".py", ".csv", ".out")))), ("the four example figures belong to the four examples", all(sum(r["third_sid"] in x for x in os.listdir(D)) == 1 for _, r in pick) and sum(x.endswith(".jpg") for x in os.listdir(D)) == 4),
+         ("the controls came out as the note says", "found again 14\n" in open(os.path.join(RE, "win2_catalogues.out")).read() and "found again 0;" in open(os.path.join(RE, "win2_catalogues_DR4ONLY.out")).read() and all(" 0 in any of these" in x for q in ("win2_catalogues", "win2_more") for x in open(os.path.join(RE, q + "_SHIFT60.out")).read().split("\n") if "in any of these" in x)),
+         ("no entry of the Washington catalogue fits, and its control recovers 25 of 25 both ways", len(rows(os.path.join(RE, "win2_wds.csv"))) == 0 and re.search(r"control: 25 candidates.*'host-C': 25.*'C-host': 25", open(os.path.join(RE, "win2_wds_CONTROL.out")).read(), re.S) is not None and "recovers the 25 pairs" in flat),
+         ("every companion passed the earlier version's checks", set(byid) <= fin), ("the PDF is this note", all(x in pflat for x in (f"{n} uncatalogued", f"Correction to version {c['was']}", f"version {c['v']}", f"Appendix A: the {n} companions"))), ("metadata: version, deposition, licence, no older claim", meta["metadata"]["version"] == c["v"] and f"NEW VERSION of deposition {c['dep']}" in meta["built_from"]["record"] and meta["metadata"]["license"] == "cc-by-4.0" and meta["built_from"]["deposited"] is False and "discovery" not in meta["metadata"]["keywords"]),
+         ("no home path, repository URL, scratch path or address in the text files", not any(q in text + mine + pdf for q in ("/" + "Users/", "/private" + "/tmp", "github" + ".com/carl", "@" + "gmail"))), ("the note never says discovered, first or proven, and no retired word", not re.search(r"\b(discover(ed|y of)|first (ever|known)|prove[ns]?|" + "own" + "er)\\b", mine))]
+    if two: names4 = {r["name"]: r["third_sid"] for r in pub if not r["name"].startswith("Zimmerman")}; X.append(("none of the four nicknamed stars is in the new list, and the note says so", len(names4) == 4 and not set(names4.values()) & free and "None of the four nicknamed companions is new" in flat))
+    out = [f"{'pass' if q in t else 'FAIL'}  {a}: {q}" for a, q, t in E]; ok = sum(q in t for _, q, t in E); bad = [a for a, g in X if not g]
+    if MUT: last = f"MUTATE: {len(E) - ok} of {len(E)} entries fail (every one must)"; code = int(ok != 0)
+    else: out += [f"{'pass' if g else 'FAIL'}  extra: {a}" for a, g in X]; last = f"AUDIT: {ok} of {len(E)} entries pass; extra checks failed: {len(bad)} of {len(X)}"; code = int(ok != len(E) or bool(bad))
+    stem = {"WBC14": "wbc14_v1_2_audit", "WBC16": "wbc16_v1_1_audit"}[REC]
+    print("\n".join(out + [last])); open(p(stem + ("_MUTATE" if MUT else "") + ".out"), "w", encoding="utf-8").write("\n".join(out + [last]) + "\n"); sys.exit(code)
