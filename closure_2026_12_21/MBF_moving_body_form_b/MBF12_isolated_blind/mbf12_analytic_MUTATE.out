@@ -1,0 +1,41 @@
+MBF12 B-1 analytic step  [MUTATE: grad Xi_ext dropped from the charge's force law]
+====================================================================================================
+Step 0  identity div(mu grad Xi) = 4 pi G rho_b + lap(Xi - phi)  (generic phi, Xi, mu): HOLDS
+Step 2  relative push P = grad Xi_ext + tidal(phi_ext);  EFE vector E = grad Xi - grad phi_int = grad Xi_ext
+        identity  P - tidal - E = 0 : FAILS, residual = [-Derivative(Xi_ext(x, y, z), x), -Derivative(Xi_ext(x, y, z), y), -Derivative(Xi_ext(x, y, z), z)]
+Step 4a held source (Xi_ext = phi_ext + C'):  P = [0, 0, 0]   E = [-g_x, -g_y, -g_z]   identity: FAILS
+        absolute acceleration of the galaxy's charge = [g_x, g_y, g_z] (the charge falls with its baryons)
+        remainder lap(Xi - phi) = 0 -> exact AQUAL with external field E inside mu
+Step 4b unheld source (Xi_ext = -e.r, e != g):  P = [0, 0, 0]   E = [-e_x, -e_y, -e_z]   identity: FAILS
+        what differs from the held case is P versus the free fall, by [g_x, g_y, g_z] = grad(Xi_ext - phi_ext): the source's own unheld charge; the field identity gains lap(Xi_ext - phi_ext), the ambient unheld charge density (zero for a uniform field)
+Step 4d held source with tides: P - tidal - E = [g_x - k_xx*x - k_xy*y, g_y - k_xy*x - k_yy*y, g_z + z*(k_xx + k_yy)]  identity: FAILS (the tidal term acts on baryons and charge alike)
+Step 4c deep limit: hold -> lap Xi_ext = 4 pi G rho_tau,ext (Xi_ext = Newtonian potential of the distant charge);
+        held distant source in the deep regime: |grad phi_ext| = sqrt(g_N a0), and nu(y) y = sqrt(y) + ...  so the push = nu(e_N) e_N a0 -> sqrt(e_N) a0; the distant charge's own Newtonian pull is |grad phi_ext| - g_N (fraction 1 - 1/nu of the push).
+MUTATE: the charge's force law lacks grad Xi_ext; P_held = [0, 0, 0] ; E_held = [-g_x, -g_y, -g_z]
+----------------------------------------------------------------------------------------------------
+Step 5  rigid shift d of a held charge: force per unit charge f(r) = g_N,b(r) - g_N,b(r - d)  (derived)
+        symbolic check f = g_b(r) - g_b(r - d): HOLDS
+  C6 shell R=1.0, |d|=0.2 (encloses baryons: True): net force on the shell = -1.983e-17  (g_b(R) = 1.000; a shell that does not enclose them feels -GM/d^2 = -25.000)
+  C6 shell R=1.0, |d|=0.5 (encloses baryons: True): net force on the shell = -2.082e-17  (g_b(R) = 1.000; a shell that does not enclose them feels -GM/d^2 = -4.000)
+  C6 shell R=1.0, |d|=0.9 (encloses baryons: True): net force on the shell = -8.327e-17  (g_b(R) = 1.000; a shell that does not enclose them feels -GM/d^2 = -1.235)
+  C6 shell R=2.0, |d|=0.5 (encloses baryons: True): net force on the shell = +2.493e-18  (g_b(R) = 0.250; a shell that does not enclose them feels -GM/d^2 = -4.000)
+  C6 shell R=1.0, |d|=1.5 (encloses baryons: False): net force on the shell = -4.444e-01  (g_b(R) = 1.000; a shell that does not enclose them feels -GM/d^2 = -0.444)
+  C6 (net force on an enclosing shell vanishes): PASS
+  local force per unit shift at r=1: radial shift -> [2.003, 0.0, 0.0] (+2 g_b/r along the shift: anti-restoring); transverse shift -> [-0.001, -1.0, 0.0] (-1 g_b/r: restoring)
+  max inward restoring force on the downstream element at r, over |d| < 0.25 r: 0.3595 g_b(r)
+  max inward restoring force on the downstream element at r, over |d| < 0.5 r: 0.5552 g_b(r)
+  max inward restoring force on the downstream element at r, over |d| < 0.75 r: 0.6729 g_b(r)
+  max inward restoring force on the downstream element at r, over |d| < 0.99 r: 0.7473 g_b(r)
+  bound (inward restoring force < g_b(r) for every |d| < r): HOLDS ; for a point mass the supremum over |d| < r is g_b(r) (1 - 1/4) = 0.75 g_b(r), reached as d -> -r rhat
+  proof: inward component of g_b(r) - g_b(r - d) at r = r rhat is g_b(r) - [component of -g_b(r-d) outward]...
+         for |d| < r, (r - d).rhat > 0, so g_b(r - d) has a negative rhat-component and -g_b(r-d) adds an outward
+         piece: inward force = g_b(r) - GM (r-d).rhat/|r-d|^3 < g_b(r).  So a push g_X > g_b(r) on the side where
+         it points away from the baryons cannot be balanced by any rigid shift smaller than r: the charge there
+         drains.  This is the r_t edge of B2 (g_bar(r_t) = g_X), as a necessary condition; it does not cover a
+         non-rigid rearrangement of the charge (outside this rigid analysis).
+----------------------------------------------------------------------------------------------------
+Concrete: held source, g_ext = 1.191e-12 m/s^2 along +x:  P = [0.0, 0.0, 0.0]  E = [-1.191e-12, 0.0, 0.0]
+  push vanishes: True
+====================================================================================================
+Analytic word: PUSH-DIFFERS
+MUTATION EXPECTATION: push vanishes and the identity check fails -> MET
