@@ -43,9 +43,19 @@ T = {  # name: (table, epoch, printed name, stars, further id columns {star: col
     "gp1": ("J/A+A/670/A102/tableb1", 2000.0, "Gonzalez-Payo et al. 2023", S("- _RAJ2000 _DEJ2000 Gmag"), {}, "Name", 0),
     "gp2": ("J/A+A/670/A102/tableb2", 2000.0, "Gonzalez-Payo et al. 2023", S("- _RAJ2000 _DEJ2000 Gmag"), {}, "WDS Star", 0),
     "gp4": ("J/A+A/670/A102/tableb4", 2000.0, "Gonzalez-Payo et al. 2023", S("- _RAJ2000 _DEJ2000 Gmag"), {}, "Star", 0),
+    "slw2": ("J/AJ/150/57/table3", 2004.0, "SLoWPoKES-II, Dhital et al. 2015", S("- RAJ2000 DEJ2000 -", "- RA2deg DE2deg -"), {}, "Sep", 1),
+    "slw1": ("J/AJ/139/2566/table3", 2004.0, "SLoWPoKES, Dhital et al. 2010", S("- RAJ2000 DEJ2000 -", "- RA2deg DE2deg -"), {}, "SLW", 0),
+    "gambles": ("J/AJ/153/259/binaries", 2015.0, "GAMBLES, Oelkers et al. 2017", S("- RA1 DE1 -", "- RA2 DE2 -"), {}, "GAMBLES", 0),
+    "deacon": ("J/ApJ/792/119/table2", 2000.0, "Deacon et al. 2014", S("- RAJ2000 DEJ2000 -"), {}, "ID", 0),
+    "tokovinin22": ("J/ApJ/926/1/table1", 2000.0, "Tokovinin 2022", S("Gaia _RA _DE Gmag"), {}, "N", 0),
+    "medan": ("J/AJ/166/218/table1", 2016.0, "Medan & Lepine 2023", S("Source1 RAICRS DEICRS Gmag1", "Source2 - - Gmag2"), {}, "AngSep C Bin t2", 1),
+    "ccdm": ("I/274/ccdm", 2000.0, "CCDM, Dommanget & Nys 2002", S("- _RAJ2000 _DEJ2000 -"), {}, "CCDM Comp rho Vmag", 1),
+    "mug19": ("J/MNRAS/490/5088/table4", 2015.5, "Mugrauer 2019", S("- RA_ICRS DE_ICRS -"), {}, "Name", 0),
+    "mug20": ("J/AN/341/996/table3", 2015.5, "Mugrauer & Michel 2020", S("- RA_ICRS DE_ICRS -"), {}, "Name", 0),
+    "mug21": ("J/AN/342/840/table3", 2015.5, "Mugrauer & Michel 2021", S("- RA_ICRS DE_ICRS -"), {}, "Name", 0),
 }
-RADIUS = {"msc": 3.0, "gp1": 3.0, "gp2": 3.0, "gp4": 3.0}   # J2000 positions of mixed origin
-GROUP = {"jimenez": "GroupID", "oh": "Group", "msc": "ID"}   # these tables list members of a system, not pairs
+RADIUS = {"msc": 3.0, "gp1": 3.0, "gp2": 3.0, "gp4": 3.0, "slw2": 2.0, "slw1": 2.0, "gambles": 3.0, "deacon": 3.0, "ccdm": 5.0}   # positions of mixed origin; SLoWPoKES: SDSS images of about 2004
+GROUP = {"jimenez": "GroupID", "oh": "Group", "msc": "ID", "tokovinin22": "N", "ccdm": "CCDM"}   # these tables list members of a system, not pairs
 TWIN = {"superwide4": ("superwide5", "J/ApJS/247/66/table6"), "superwide5": ("superwide4", "J/ApJS/247/66/table6"), "superwide7": ("superwide8", "J/ApJS/247/66/table9"), "superwide8": ("superwide7", "J/ApJS/247/66/table9")}
 if DR4ONLY: T = {k: v for k, v in T.items() if k not in ("superwide7", "superwide8") + tuple(RADIUS)}
 
@@ -54,6 +64,9 @@ def rd(p): return list(csv.DictReader(open(p, newline="", encoding="utf-8")))
 def fl(x):
     try: return float(x)
     except (TypeError, ValueError): return math.nan
+def at(r, c):   # a position column in degrees, also from sexagesimal text ("hh mm ss.s" for right ascension)
+    x = r.get(c, "") if c != "-" else ""; p = x.replace("+", "").split()
+    return fl(x) if len(p) < 3 else (-1 if x.strip().startswith("-") else 1) * (abs(float(p[0])) + float(p[1]) / 60 + float(p[2]) / 3600) * (15 if c.startswith("RA") else 1)
 def sep(a, b, c, d):  # arcsec
     if any(math.isnan(x) for x in (a, b, c, d)): return math.nan
     return math.hypot(((a - c + 180) % 360 - 180) * math.cos(math.radians((b + d) / 2)), b - d) * 3600
@@ -84,8 +97,9 @@ def scan(name, ids, cones):
         rows = post(table, cols, []); m = re.search(r"nrows=(\d+)", subprocess.run(["curl", "-s", "-m", "55", "-G", V, "--data-urlencode", "-source=" + table, "--data-urlencode", "-meta.all"], capture_output=True, text=True).stdout)
         if not m or len(rows) != int(m.group(1)): raise SystemExit(f"{table}: {len(rows)} rows received, server says {m and m.group(1)}")
         return name, {r["recno"]: (r, {"id", "position"}) for r in rows}, len(rows)
-    ctl = post(table, ["recno", "_RAJ2000", "_DEJ2000"] + [s[0] for s in stars] + list(also.values()), ["recno=2,3,4,5,6,7,8,9"]); ctl = next(c for c in ctl if all(c.get(x) for x in [s[0] for s in stars] + list(also.values())))
-    for c in [s[0] for s in stars] + list(also.values()):
+    idc = [s[0] for s in stars if s[0] != "-"] + list(also.values())
+    ctl = post(table, ["recno", "_RAJ2000", "_DEJ2000"] + idc, ["recno=2,3,4,5,6,7,8,9"]); ctl = next(c for c in ctl if all(c.get(x) for x in idc))
+    for c in idc:
         for i in range(0, len(ids), 180):
             for r in post(table, cols, [f"{c}=" + ",".join(ids[i:i + 180] + [ctl[c]])], ("recno", ctl["recno"])):
                 if r["recno"] != ctl["recno"]: found.setdefault(r["recno"], (r, set()))[1].add("id")
@@ -96,6 +110,19 @@ def scan(name, ids, cones):
     return name, found, -1
 
 
+def own_ids(R):   # DR4 id -> the ids that are that star itself: at each step of the chain the nearest neighbour, or any within 0.5"
+    near3, near2, own = {}, {}, {}
+    for r in R:
+        if r["dr3_source_id"]: k = r["dr4_source_id"]; near3[k] = min(near3.get(k, 1e9), fl(r["d43_mas"]))
+        if r["dr2_source_id"]: k = (r["dr4_source_id"], r["dr3_source_id"]); near2[k] = min(near2.get(k, 1e9), fl(r["d32_mas"]))
+    for r in R:
+        s = own.setdefault(r["dr4_source_id"], {r["dr4_source_id"]})
+        if not r["dr3_source_id"] or fl(r["d43_mas"]) > max(500, near3[r["dr4_source_id"]]): continue
+        s.add(r["dr3_source_id"])
+        if r["dr2_source_id"] and fl(r["d32_mas"]) <= max(500, near2[(r["dr4_source_id"], r["dr3_source_id"])]): s.add(r["dr2_source_id"])
+    return own
+
+
 def main():
     t0 = time.time(); chain, full, near, C = {}, {}, {}, []
     for r in rd(os.path.join(HERE, "win2_id_chain.csv")):
@@ -103,10 +130,11 @@ def main():
         for k, w in (("dr3_source_id", "DR3"), ("dr2_source_id", "DR2")):
             if r[k]: f.add(r[k]); DR4ONLY or s.setdefault(bad(r[k]), w)
         if r["dr3_source_id"] and fl(r["d43_mas"]) < fl(near.get(r["dr4_source_id"], ("", "1e9"))[1]): near[r["dr4_source_id"]] = (r["dr3_source_id"], r["d43_mas"])
+    own = own_ids(rd(os.path.join(HERE, "win2_id_chain.csv")))
     d3 = {r["dr3_source_id"]: r for r in rd(os.path.join(HERE, "win2_gaia_dr3_values.csv"))}
     for tag, p in LISTS:
         for r in rd(p):
-            x = dict(tag=tag, id=r["third_sid"], name=r.get("name", ""), ra=fl(r["ra"]), dec=fl(r["dec"]), pa=fl(r["pmra"]), pd=fl(r["pmdec"]), G=fl(r["G"]), hosts=[r["sid_A"], r["sid_B"]], hp=[])
+            x = dict(tag=tag, id=r["third_sid"], name=r.get("name", ""), ra=fl(r["ra"]), dec=fl(r["dec"]), pa=fl(r["pmra"]), pd=fl(r["pmdec"]), G=fl(r["G"]), hosts=[r["sid_A"], r["sid_B"]], hp=[], th=fl(r["th_min"]))
             mine = near.get(x["id"], ("",))[0]
             for h in {r["sid_A"], r["sid_B"]}:   # the host stars' DR3 positions (nearest DR3 source, unless that is the companion itself)
                 i = near.get(h, ("",))[0]
@@ -128,7 +156,7 @@ def main():
         import bisect
         for rec, (r, how) in found.items():
             for k, s in enumerate(stars):
-                rid = r.get(s[0], "") if s[0] != "-" else ""; rid2 = r.get(also.get(k, "-"), ""); ra, dec, G = (fl(r.get(c, "")) if c != "-" else math.nan for c in s[1:]); cand = {}
+                rid = r.get(s[0], "") if s[0] != "-" else ""; rid2 = r.get(also.get(k, "-"), ""); ra, dec, G = at(r, s[1]), at(r, s[2]), fl(r.get(s[3], "")); cand = {}
                 for i in {rid, rid2} - {""}:
                     for x in byid.get(i, []): cand[x["id"]] = (x, True)
                 if not math.isnan(dec) and not DR4ONLY:
@@ -137,10 +165,10 @@ def main():
                 for x, idhit in cand.values():
                     d = sep(ra, dec, *move(x["ra"], x["dec"], x["pa"], x["pd"], 2017.5, ep)); dh = min([sep(ra, dec, *move(*h, 2016.0, ep)) for h in x["hp"]] or [math.nan]); dG = abs(G - x["G"])
                     good = (math.isnan(d) or (d <= rad and not dh < d)) and (math.isnan(dG) or dG <= 0.5)
-                    others = [(r.get(t[0], ""), fl(r.get(t[1], "")), fl(r.get(t[2], ""))) for j, t in enumerate(stars) if j != k]
+                    others = [(r.get(t[0], ""), at(r, t[1]), at(r, t[2])) for j, t in enumerate(stars) if j != k]
                     if n.startswith("kervella") and r["EDR3-Source"] == r["EDR3-Parent"]: others = []   # a survey target's own row, no partner in it
                     if n.startswith("kervella") and k == 1 and not others: continue
-                    if n in GROUP: others += [(q.get(stars[0][0], ""), fl(q[stars[0][1]]), fl(q[stars[0][2]])) for m, (q, _) in found.items() if m != rec and r.get(GROUP[n]) and q.get(GROUP[n]) == r[GROUP[n]]]
+                    if n in GROUP: others += [(q.get(stars[0][0], ""), at(q, stars[0][1]), at(q, stars[0][2])) for m, (q, _) in found.items() if m != rec and r.get(GROUP[n]) and q.get(GROUP[n]) == r[GROUP[n]]]
                     out.append(dict(list=x["tag"], name=x["name"], dr4_source_id=x["id"], catalogue=label, table=table, recno=rec, matched_id=rid, by_id="yes" if idhit else "no", by_position="yes" if d <= rad else "no", offset_arcsec="" if math.isnan(d) else f"{d:.3f}",
                                     dG="" if math.isnan(dG) else f"{dG:.3f}", same_star="yes" if good else "no", partner_ids="", extra="; ".join(f"{c}={r.get(c, '')}" for c in extra.split()), _n=n, _x=x, _r=r, _p=(ra, dec), _o=others))
     for n, (tw, tp) in TWIN.items():   # SUPERWIDE keeps the two stars of a pair, and the pair, in three tables with the same row number
@@ -152,10 +180,10 @@ def main():
             q, s = a[o["recno"]], b[o["recno"]]; th = sep(*o["_p"], fl(q["RA_ICRS"]), fl(q["DE_ICRS"]))
             if abs(th - fl(s["ASep"])) > 0.15 + 0.002 * th: raise SystemExit(f"SUPERWIDE rows do not line up: {n} {o['recno']} {th:.2f} {s['ASep']}")
             o["_o"] = [(q["Gaia"], fl(q["RA_ICRS"]), fl(q["DE_ICRS"]))]; o["extra"] = f"sep={s['ASep']}; first-pass probability={s['First']} %" + (f"; second-pass={s['Second']} %" if "Second" in s else "")
-    for o in out:   # is the listed partner our host pair? by its id, or by its position (3" of host star A or B; an unresolved host pair has one blended position)
+    for o in out:   # is the listed partner our host pair? by its id, or by its position (3" of host star A or B, or 0.4 of the separation if that is less; an unresolved host pair has one blended position)
         x = o["_x"]; ep = T[o["_n"]][1]; o["partner_ids"] = " ".join(sorted({q[0] for q in o["_o"] if q[0]})[:6])
-        d = min([sep(q[1], q[2], *move(*h, 2016.0, ep)) for q in o["_o"] for h in x["hp"] if not math.isnan(q[1])] or [math.nan]); idh = any(q[0] in full.get(h, ()) for q in o["_o"] for h in x["hosts"] if q[0])
-        o["partner_to_host_arcsec"] = "" if math.isnan(d) else f"{d:.2f}"; o["partner"] = "our host" if idh or d <= 3.0 else "another star" if any(q[0] or not math.isnan(q[1]) for q in o["_o"]) else "none (listed alone)"
+        d = min([sep(q[1], q[2], *move(*h, 2016.0, ep)) for q in o["_o"] for h in x["hp"] if not math.isnan(q[1])] or [math.nan]); idh = any(q[0] in own.get(h, ()) for q in o["_o"] for h in x["hosts"] if q[0])
+        o["partner_to_host_arcsec"] = "" if math.isnan(d) else f"{d:.2f}"; o["partner"] = "our host" if idh or d <= min(3.0, 0.4 * x["th"]) else "another star" if any(q[0] or not math.isnan(q[1]) for q in o["_o"]) else "none (listed alone)"
     out.sort(key=lambda o: (o["list"], o["dr4_source_id"], o["table"], int(o["recno"]))); mode = "DR4 ids only, SUPERWIDE tables 4 and 5 only (the published check's blind spot)" if DR4ONLY else "shifted positions and altered ids (must find nothing)" if SHIFT else "full id chains and positions"
     L = [f"{len(C)} companions, {len(ids)} ids, {len(cones)} cones, {len(T)} tables; {mode}; {time.strftime('%Y-%m-%d')}"]
     for tag, _ in LISTS:
