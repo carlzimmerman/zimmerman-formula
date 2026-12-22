@@ -44,7 +44,8 @@ theorem red_neg (T rb rc k2 s : ℝ) (hT : 0 ≤ T) (hb : 0 ≤ rb) (hc : 0 ≤ 
   exact ⟨main, by linarith⟩
 
 /-- H2b, second half: whatever negative amount -m the law's own second variation reaches, the matter term 8 k^4 / T makes the sum positive
-as soon as m T < 8 k^4 (at real sizes the left side is smaller by more than 10^8) -/
+as soon as m T < 8 k^4. TODAY, at real sizes, the left side is smaller by more than 10^8. T grows as E(z)^n, so in dense, clumpy galaxies
+at early times the condition can fail, and it does (ttg1_early.py, ttg1_two.py: two static answers). The statement is a condition, not a clean bill of health. -/
 theorem full_operator_pos (T q m k4 : ℝ) (hT : 0 < T) (hq : -m ≤ q) (h : m * T < 8 * k4) : 0 < 8 * k4 / T + q := by
   have : m < 8 * k4 / T := by rwa [lt_div_iff₀ hT]
   linarith

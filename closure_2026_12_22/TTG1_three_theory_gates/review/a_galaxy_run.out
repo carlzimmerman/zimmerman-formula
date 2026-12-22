@@ -1,0 +1,79 @@
+table 10 s
+a_galaxy.py:35: RuntimeWarning: divide by zero encountered in matmul
+  X=s.K@u; Xk={"live":X,"on":0*X+1e-9,"off":0*X+10.}[mode]; e,eu,eX,euu,eXX,euX=s.tab.all(np.abs(u),np.abs(Xk)); sg=np.sign(u); sX=np.sign(Xk) if mode=="live" else 0*X; y=np.maximum(np.abs(u),1e-12)
+a_galaxy.py:35: RuntimeWarning: overflow encountered in matmul
+  X=s.K@u; Xk={"live":X,"on":0*X+1e-9,"off":0*X+10.}[mode]; e,eu,eX,euu,eXX,euX=s.tab.all(np.abs(u),np.abs(Xk)); sg=np.sign(u); sX=np.sign(Xk) if mode=="live" else 0*X; y=np.maximum(np.abs(u),1e-12)
+a_galaxy.py:35: RuntimeWarning: invalid value encountered in matmul
+  X=s.K@u; Xk={"live":X,"on":0*X+1e-9,"off":0*X+10.}[mode]; e,eu,eX,euu,eXX,euX=s.tab.all(np.abs(u),np.abs(Xk)); sg=np.sign(u); sX=np.sign(Xk) if mode=="live" else 0*X; y=np.maximum(np.abs(u),1e-12)
+a_galaxy.py:36: RuntimeWarning: divide by zero encountered in matmul
+  d=s.Div@u-s.s; E=np.sum(s.Vc*4*d*d/s.V)+np.sum(s.Vf*(2*W(y)+s.n*e))
+a_galaxy.py:36: RuntimeWarning: overflow encountered in matmul
+  d=s.Div@u-s.s; E=np.sum(s.Vc*4*d*d/s.V)+np.sum(s.Vf*(2*W(y)+s.n*e))
+a_galaxy.py:36: RuntimeWarning: invalid value encountered in matmul
+  d=s.Div@u-s.s; E=np.sum(s.Vc*4*d*d/s.V)+np.sum(s.Vf*(2*W(y)+s.n*e))
+a_galaxy.py:37: RuntimeWarning: divide by zero encountered in matmul
+  gr=s.Div.T@(8*s.Vc*d/s.V)+s.Vf*(2*Wp(y)+s.n*eu)*sg+s.K.T@(s.Vf*s.n*eX*sX)
+a_galaxy.py:37: RuntimeWarning: overflow encountered in matmul
+  gr=s.Div.T@(8*s.Vc*d/s.V)+s.Vf*(2*Wp(y)+s.n*eu)*sg+s.K.T@(s.Vf*s.n*eX*sX)
+a_galaxy.py:37: RuntimeWarning: invalid value encountered in matmul
+  gr=s.Div.T@(8*s.Vc*d/s.V)+s.Vf*(2*Wp(y)+s.n*eu)*sg+s.K.T@(s.Vf*s.n*eX*sX)
+a_galaxy.py:39: RuntimeWarning: divide by zero encountered in matmul
+  Hs=s.Div.T@((8*s.Vc/s.V)[:,None]*s.Div)+np.diag(s.Vf*(2*Wpp(y)+s.n*euu))+A+A.T+s.K.T@((s.Vf*s.n*eXX*(sX!=0))[:,None]*s.K)
+a_galaxy.py:39: RuntimeWarning: overflow encountered in matmul
+  Hs=s.Div.T@((8*s.Vc/s.V)[:,None]*s.Div)+np.diag(s.Vf*(2*Wpp(y)+s.n*euu))+A+A.T+s.K.T@((s.Vf*s.n*eXX*(sX!=0))[:,None]*s.K)
+a_galaxy.py:39: RuntimeWarning: invalid value encountered in matmul
+  Hs=s.Div.T@((8*s.Vc/s.V)[:,None]*s.Div)+np.diag(s.Vf*(2*Wpp(y)+s.n*euu))+A+A.T+s.K.T@((s.Vf*s.n*eXX*(sX!=0))[:,None]*s.K)
+a_galaxy.py:44: RuntimeWarning: divide by zero encountered in matmul
+  Hh=Hs/D[:,None]/D[None]; w,Q=np.linalg.eigh(0.5*(Hh+Hh.T)); w=np.maximum(np.abs(w),1e-9*w.max()+1e-6); st=-(Q@((Q.T@(g/D))/w))/D; t=1.
+a_galaxy.py:44: RuntimeWarning: overflow encountered in matmul
+  Hh=Hs/D[:,None]/D[None]; w,Q=np.linalg.eigh(0.5*(Hh+Hh.T)); w=np.maximum(np.abs(w),1e-9*w.max()+1e-6); st=-(Q@((Q.T@(g/D))/w))/D; t=1.
+a_galaxy.py:44: RuntimeWarning: invalid value encountered in matmul
+  Hh=Hs/D[:,None]/D[None]; w,Q=np.linalg.eigh(0.5*(Hh+Hh.T)); w=np.maximum(np.abs(w),1e-9*w.max()+1e-6); st=-(Q@((Q.T@(g/D))/w))/D; t=1.
+n 8 Mb 3e+09 h 1.0 kpc clumps 0.3 z   0: V 5.9e-15 | pull of phi at h 0.359 (Newton 0.359), X max 0.243 | lowest (lambda + 2k2/V) +23253147.9913 | answers differ by 5.8e-16 | steps [1, 0, 0, 2] | 11 s
+n 8 Mb 3e+09 h 1.0 kpc clumps 0.3 z   2: V 4.2e-11 | pull of phi at h 0.359 (Newton 0.359), X max 0.243 | lowest (lambda + 2k2/V) +3252.3477 | answers differ by 4.1e-11 | steps [1, 1, 1, 2] | 11 s
+n 8 Mb 3e+09 h 1.0 kpc clumps 0.3 z   4: V 1.5e-08 | pull of phi at h 0.352 (Newton 0.359), X max 0.230 | lowest (lambda + 2k2/V) +11.2662 | answers differ by 6.3e-10 | steps [3, 1, 1, 4] | 11 s
+n 8 Mb 3e+09 h 1.0 kpc clumps 0.3 z   5: V 1.3e-07 | pull of phi at h 0.316 (Newton 0.359), X max 0.178 | lowest (lambda + 2k2/V) +5.6269 | answers differ by 5.0e-06 | steps [25, 5, 4, 14] | 15 s
+n 8 Mb 3e+09 h 1.0 kpc clumps 0.3 z   6: V 8.3e-07 | pull of phi at h 0.218 (Newton 0.359), X max 0.084 | lowest (lambda + 2k2/V) +3.5474 | answers differ by 5.1e-03 | steps [86, 3, 5, 29] | 22 s
+n 8 Mb 3e+09 h 1.0 kpc clumps 0.3 z   8: V 1.7e-05 | pull of phi at h 0.018 (Newton 0.359), X max 0.004 | lowest (lambda + 2k2/V) +5.4710 | answers differ by 8.5e-01 | steps [12, 0, 1, 58] | 25 s
+n 8 Mb 1e+10 h 1.5 kpc clumps 0.3 z   0: V 5.9e-15 | pull of phi at h 0.532 (Newton 0.532), X max 0.443 | lowest (lambda + 2k2/V) +10334733.0055 | answers differ by 3.9e-16 | steps [1, 0, 0, 2] | 25 s
+n 8 Mb 1e+10 h 1.5 kpc clumps 0.3 z   2: V 4.2e-11 | pull of phi at h 0.532 (Newton 0.532), X max 0.443 | lowest (lambda + 2k2/V) +1446.0542 | answers differ by 7.9e-16 | steps [1, 1, 1, 2] | 25 s
+n 8 Mb 1e+10 h 1.5 kpc clumps 0.3 z   4: V 1.5e-08 | pull of phi at h 0.513 (Newton 0.532), X max 0.413 | lowest (lambda + 2k2/V) +6.3223 | answers differ by 4.3e-10 | steps [3, 1, 1, 4] | 25 s
+n 8 Mb 1e+10 h 1.5 kpc clumps 0.3 z   5: V 1.3e-07 | pull of phi at h 0.436 (Newton 0.532), X max 0.310 | lowest (lambda + 2k2/V) +3.7036 | answers differ by 1.3e-06 | steps [58, 3, 4, 24] | 30 s
+n 8 Mb 1e+10 h 1.5 kpc clumps 0.3 z   6: V 8.3e-07 | pull of phi at h 0.248 (Newton 0.532), X max 0.132 | lowest (lambda + 2k2/V) +2.6400 | answers differ by 7.2e-03 | steps [25, 2, 6, 52] | 33 s
+n 8 Mb 1e+10 h 1.5 kpc clumps 0.3 z   8: V 1.7e-05 | pull of phi at h -0.013 (Newton 0.532), X max 0.006 | lowest (lambda + 2k2/V) +5.6025 | answers differ by 1.4e+00 | steps [21, 1, 4, 23] | 34 s
+n 8 Mb 3e+10 h 2.5 kpc clumps 0.3 z   0: V 5.9e-15 | pull of phi at h 0.575 (Newton 0.575), X max 0.551 | lowest (lambda + 2k2/V) +3720504.6592 | answers differ by 5.5e-16 | steps [1, 0, 0, 2] | 34 s
+n 8 Mb 3e+10 h 2.5 kpc clumps 0.3 z   2: V 4.2e-11 | pull of phi at h 0.575 (Newton 0.575), X max 0.551 | lowest (lambda + 2k2/V) +521.3612 | answers differ by 7.3e-16 | steps [1, 1, 1, 3] | 35 s
+n 8 Mb 3e+10 h 2.5 kpc clumps 0.3 z   4: V 1.5e-08 | pull of phi at h 0.531 (Newton 0.575), X max 0.488 | lowest (lambda + 2k2/V) +5.1895 | answers differ by 9.7e-09 | steps [8, 1, 1, 5] | 35 s
+n 8 Mb 3e+10 h 2.5 kpc clumps 0.3 z   5: V 1.3e-07 | pull of phi at h 0.381 (Newton 0.575), X max 0.313 | lowest (lambda + 2k2/V) +2.7379 | answers differ by 3.0e-06 | steps [27, 1, 2, 55] | 38 s
+n 8 Mb 3e+10 h 2.5 kpc clumps 0.3 z   6: V 8.3e-07 | pull of phi at h 0.131 (Newton 0.575), X max 0.095 | lowest (lambda + 2k2/V) +2.6856 | answers differ by 7.7e-02 | steps [38, 2, 5, 24] | 40 s
+n 8 Mb 3e+10 h 2.5 kpc clumps 0.3 z   8: V 1.7e-05 | pull of phi at h 0.019 (Newton 0.575), X max 0.012 | lowest (lambda + 2k2/V) +7.4235 | answers differ by 2.1e+00 | steps [13, 4, 1, 23] | 42 s
+n 8 Mb 1e+11 h 4.0 kpc clumps 0.3 z   0: V 5.9e-15 | pull of phi at h 0.748 (Newton 0.748), X max 0.760 | lowest (lambda + 2k2/V) +1453322.6932 | answers differ by 5.6e-16 | steps [1, 0, 0, 2] | 42 s
+n 8 Mb 1e+11 h 4.0 kpc clumps 0.3 z   2: V 4.2e-11 | pull of phi at h 0.748 (Newton 0.748), X max 0.759 | lowest (lambda + 2k2/V) +204.2252 | answers differ by 3.0e-15 | steps [1, 1, 1, 3] | 42 s
+n 8 Mb 1e+11 h 4.0 kpc clumps 0.3 z   4: V 1.5e-08 | pull of phi at h 0.647 (Newton 0.748), X max 0.627 | lowest (lambda + 2k2/V) +3.4192 | answers differ by 5.6e-07 | steps [47, 1, 1, 29] | 45 s
+n 8 Mb 1e+11 h 4.0 kpc clumps 0.3 z   5: V 1.3e-07 | pull of phi at h 0.364 (Newton 0.748), X max 0.327 | lowest (lambda + 2k2/V) +2.0568 | answers differ by 6.1e-03 | steps [103, 10, 3, 28] | 50 s
+n 8 Mb 1e+11 h 4.0 kpc clumps 0.3 z   6: V 8.3e-07 | pull of phi at h 0.069 (Newton 0.748), X max 0.071 | lowest (lambda + 2k2/V) +2.9084 | answers differ by 5.5e-02 | steps [11, 4, 2, 11] | 52 s
+n 8 Mb 1e+11 h 4.0 kpc clumps 0.3 z   8: V 1.7e-05 | pull of phi at h 0.012 (Newton 0.748), X max 0.007 | lowest (lambda + 2k2/V) +8.3428 | answers differ by 1.9e+00 | steps [16, 0, 1, 14] | 54 s
+n 10 Mb 3e+09 h 1.0 kpc clumps 0.3 z   0: V 4.8e-15 | pull of phi at h 0.359 (Newton 0.359), X max 0.243 | lowest (lambda + 2k2/V) +28565524.8326 | answers differ by 4.4e-16 | steps [1, 0, 0, 2] | 54 s
+n 10 Mb 3e+09 h 1.0 kpc clumps 0.3 z   2: V 3.1e-10 | pull of phi at h 0.359 (Newton 0.359), X max 0.243 | lowest (lambda + 2k2/V) +435.9122 | answers differ by 5.4e-15 | steps [1, 1, 1, 3] | 54 s
+n 10 Mb 3e+09 h 1.0 kpc clumps 0.3 z   4: V 5.0e-07 | pull of phi at h 0.253 (Newton 0.359), X max 0.113 | lowest (lambda + 2k2/V) +3.8915 | answers differ by 4.9e-06 | steps [47, 2, 4, 28] | 58 s
+n 10 Mb 3e+09 h 1.0 kpc clumps 0.3 z   5: V 7.4e-06 | pull of phi at h 0.058 (Newton 0.359), X max 0.008 | lowest (lambda + 2k2/V) +4.2209 | answers differ by 3.1e-01 | steps [11, 0, 3, 49] | 60 s
+n 10 Mb 3e+09 h 1.0 kpc clumps 0.3 z   6: V 7.3e-05 | pull of phi at h -0.020 (Newton 0.359), X max 0.006 | lowest (lambda + 2k2/V) +7.0785 | answers differ by 1.6e+00 | steps [15, 0, 0, 94] | 63 s
+n 10 Mb 3e+09 h 1.0 kpc clumps 0.3 z   8: V 3.1e-03 | pull of phi at h -0.021 (Newton 0.359), X max 0.003 | lowest (lambda + 2k2/V) +6.8113 | answers differ by 1.7e+00 | steps [16, 0, 0, 48] | 65 s
+n 10 Mb 1e+10 h 1.5 kpc clumps 0.3 z   0: V 4.8e-15 | pull of phi at h 0.532 (Newton 0.532), X max 0.443 | lowest (lambda + 2k2/V) +12695789.3794 | answers differ by 5.9e-16 | steps [1, 0, 0, 2] | 65 s
+n 10 Mb 1e+10 h 1.5 kpc clumps 0.3 z   2: V 3.1e-10 | pull of phi at h 0.532 (Newton 0.532), X max 0.443 | lowest (lambda + 2k2/V) +194.3142 | answers differ by 1.1e-14 | steps [2, 1, 1, 3] | 65 s
+n 10 Mb 1e+10 h 1.5 kpc clumps 0.3 z   4: V 5.0e-07 | pull of phi at h 0.312 (Newton 0.532), X max 0.183 | lowest (lambda + 2k2/V) +2.7414 | answers differ by 1.5e-02 | steps [133, 2, 8, 42] | 71 s
+n 10 Mb 1e+10 h 1.5 kpc clumps 0.3 z   5: V 7.4e-06 | pull of phi at h 0.039 (Newton 0.532), X max 0.010 | lowest (lambda + 2k2/V) +4.2128 | answers differ by 6.1e-01 | steps [26, 4, 3, 25] | 74 s
+n 10 Mb 1e+10 h 1.5 kpc clumps 0.3 z   6: V 7.3e-05 | pull of phi at h 0.021 (Newton 0.532), X max 0.002 | lowest (lambda + 2k2/V) +6.9836 | answers differ by 2.0e+00 | steps [22, 1, 0, 23] | 76 s
+n 10 Mb 1e+10 h 1.5 kpc clumps 0.3 z   8: V 3.1e-03 | pull of phi at h -0.022 (Newton 0.532), X max 0.006 | lowest (lambda + 2k2/V) +6.7094 | answers differ by 1.8e+00 | steps [17, 1, 4, 24] | 79 s
+n 10 Mb 3e+10 h 2.5 kpc clumps 0.3 z   0: V 4.8e-15 | pull of phi at h 0.575 (Newton 0.575), X max 0.551 | lowest (lambda + 2k2/V) +4570484.9538 | answers differ by 5.5e-16 | steps [1, 0, 0, 2] | 79 s
+n 10 Mb 3e+10 h 2.5 kpc clumps 0.3 z   2: V 3.1e-10 | pull of phi at h 0.573 (Newton 0.575), X max 0.549 | lowest (lambda + 2k2/V) +70.7641 | answers differ by 1.4e-11 | steps [2, 1, 1, 3] | 79 s
+n 10 Mb 3e+10 h 2.5 kpc clumps 0.3 z   4: V 5.0e-07 | pull of phi at h 0.198 (Newton 0.575), X max 0.147 | lowest (lambda + 2k2/V) +2.4946 | answers differ by 2.9e-02 | steps [41, 2, 6, 26] | 83 s
+n 10 Mb 3e+10 h 2.5 kpc clumps 0.3 z   5: V 7.4e-06 | pull of phi at h 0.022 (Newton 0.575), X max 0.007 | lowest (lambda + 2k2/V) +6.1338 | answers differ by 1.5e+00 | steps [38, 1, 0, 22] | 86 s
+n 10 Mb 3e+10 h 2.5 kpc clumps 0.3 z   6: V 7.3e-05 | pull of phi at h -0.016 (Newton 0.575), X max 0.004 | lowest (lambda + 2k2/V) +8.1943 | answers differ by 2.1e+00 | steps [16, 3, 1, 23] | 89 s
+n 10 Mb 3e+10 h 2.5 kpc clumps 0.3 z   8: V 3.1e-03 | pull of phi at h -0.017 (Newton 0.575), X max 0.006 | lowest (lambda + 2k2/V) +7.7150 | answers differ by 1.8e+00 | steps [17, 4, 2, 23] | 92 s
+n 10 Mb 1e+11 h 4.0 kpc clumps 0.3 z   0: V 4.8e-15 | pull of phi at h 0.748 (Newton 0.748), X max 0.760 | lowest (lambda + 2k2/V) +1785346.2458 | answers differ by 5.6e-16 | steps [1, 0, 0, 2] | 93 s
+n 10 Mb 1e+11 h 4.0 kpc clumps 0.3 z   2: V 3.1e-10 | pull of phi at h 0.745 (Newton 0.748), X max 0.755 | lowest (lambda + 2k2/V) +28.2641 | answers differ by 4.3e-11 | steps [2, 1, 1, 3] | 93 s
+n 10 Mb 1e+11 h 4.0 kpc clumps 0.3 z   4: V 5.0e-07 | pull of phi at h 0.125 (Newton 0.748), X max 0.118 | lowest (lambda + 2k2/V) +2.4134 | answers differ by 4.9e-02 | steps [21, 3, 3, 11] | 95 s
+n 10 Mb 1e+11 h 4.0 kpc clumps 0.3 z   5: V 7.4e-06 | pull of phi at h -0.008 (Newton 0.748), X max 0.014 | lowest (lambda + 2k2/V) +7.4110 | answers differ by 1.7e+00 | steps [15, 0, 3, 14] | 98 s
+n 10 Mb 1e+11 h 4.0 kpc clumps 0.3 z   6: V 7.3e-05 | pull of phi at h -0.014 (Newton 0.748), X max 0.009 | lowest (lambda + 2k2/V) +8.7234 | answers differ by 2.1e+00 | steps [16, 1, 2, 14] | 100 s
+n 10 Mb 1e+11 h 4.0 kpc clumps 0.3 z   8: V 3.1e-03 | pull of phi at h -0.015 (Newton 0.748), X max 0.009 | lowest (lambda + 2k2/V) +8.1992 | answers differ by 1.9e+00 | steps [15, 0, 3, 16] | 102 s

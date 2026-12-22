@@ -26,17 +26,23 @@ r = cam([ZI * 1.02, ZI, ZI / 1.02, 0.0], lens=False); T = r.get_matter_transfer_
 tb, tc = [[T.transfer_data[j, :, i] * kh ** 2 for i in iz] for j in (2, 1)]                      # CAMB columns: 1 = cold, 2 = baryons (index from 0: k/h, cdm, b)
 dx = math.log((1 + ZI / 1.02) / (1 + ZI * 1.02)); y0 = np.array([tb[1], (tb[2] - tb[0]) / -dx, tc[1], (tc[2] - tc[0]) / -dx])      # contrasts and their slopes in ln a at z = 40
 k0 = np.geomspace(1e-4, 50, 160); Y0 = np.array([np.interp(np.log(k0), np.log(kh), q) for q in y0]); E2 = lambda a: Om / a ** 3 + Or / a ** 4 + 1 - Om - Or
-r0 = r.get_matter_power_spectrum(minkh=1e-5, maxkh=85, npoints=3000); GW = web((r0[0] * h, r0[2][0] / h ** 3), Om, h)
+r0 = r.get_matter_power_spectrum(minkh=1e-5, maxkh=85, npoints=3000); PR = np.interp(np.log(k0), np.log(r0[0] * h), r0[2][0] / h ** 3) / np.interp(np.log(k0), np.log(kh), fb * tb[3] + (1 - fb) * tc[3]) ** 2      # power per squared contrast, today
 def grow(foot=None, n=8, w=1.0, off_range=False):
     """contrasts on (ln a, k); u over the standard pull per unit"""
-    xs = np.linspace(-math.log(1 + ZI), 0, 241)
-    def extra(a):
+    xs = np.linspace(-math.log(1 + ZI), 0, 241); last = [1.0]
+    def extra(a, yb):
+        """law's share for every wave; the slope is read at |grad phi| of ordinary matter's own waves yb (range term's weakening included), found here by its own loop"""
         if foot is None: return 0 * k0
-        y = w * fb * GW * growth(Om, a) / a ** 2 / A0[foot]; W = WM(y); return W / (1 + W * T4(h / 0.674 * math.sqrt(E2(a)), foot, n) * (0 if off_range else 1) * a ** 2 / k0 ** 2)
+        t = T4(h / 0.674 * math.sqrt(E2(a)), foot, n) * (0 if off_range else 1) * a ** 2; c = w * 1.5 * (h * 1e5 / MPC) ** 2 * ob / h ** 2 * MPC / a ** 2 / A0[foot] / math.sqrt(2 * math.pi ** 2); W = last[0]
+        for _ in range(200):
+            q = PR * yb ** 2 / (1 + t * W / k0 ** 2) ** 2; Wn = float(WM(max(c * math.sqrt(float(np.sum(0.5 * (q[1:] + q[:-1]) * np.diff(k0)))), 1e-30)))
+            if abs(Wn / W - 1) < 1e-7: break
+            W = math.sqrt(W * Wn)
+        last[0] = W; return W / (1 + W * t / k0 ** 2)
     def f(x, y):
         a = math.exp(x); y = y.reshape(4, -1); e = E2(a); dl = -(3 * Om / a ** 3 + 4 * Or / a ** 4) / (2 * e); src = 1.5 * Om / a ** 3 / e; all_ = src * (fb * y[0] + (1 - fb) * y[2]); fr = 2 + dl
-        return np.concatenate([y[1], -fr * y[1] + all_ + src * fb * y[0] * extra(a), y[3], -fr * y[3] + all_])
-    s = solve_ivp(f, (xs[0], 0), Y0.ravel(), t_eval=xs, method="DOP853", rtol=1e-7, atol=1e-12 * np.abs(Y0).max()); y = s.y.reshape(4, len(k0), len(xs)); ex = np.array([extra(math.exp(x)) for x in xs]).T
+        return np.concatenate([y[1], -fr * y[1] + all_ + src * fb * y[0] * extra(a, y[0]), y[3], -fr * y[3] + all_])
+    s = solve_ivp(f, (xs[0], 0), Y0.ravel(), t_eval=xs, method="DOP853", rtol=1e-7, atol=1e-12 * np.abs(Y0).max()); y = s.y.reshape(4, len(k0), len(xs)); ex = np.array([extra(math.exp(x), y[0][:, i]) for i, x in enumerate(xs)]).T
     return xs, y, fb * y[0] * (1 + ex) + (1 - fb) * y[2]
 xs, S, pS = grow(); dm = lambda y: fb * y[0] + (1 - fb) * y[2]; tm0 = np.interp(np.log(k0), np.log(kh), fb * tb[3] + (1 - fb) * tc[3]); q = dm(S)[:, -1] / tm0; m = (k0 > 5e-3) & (k0 < 20); check("own growth, law off", abs(q[m] - 1).max() < 0.01, f"against CAMB today, k 0.005 to 20 per Mpc: within {100 * abs(q[m] - 1).max():.2f} per cent")
 R = cam(np.concatenate([[0], np.geomspace(0.02, 30, 60)])); PK = R.get_matter_power_interpolator(nonlinear=False, hubble_units=False, k_hunit=False, var1="Weyl", var2="Weyl"); chis = np.linspace(0, R.conformal_time(0) - R.tau_maxvis, 2500); zs = R.redshift_at_comoving_radial_distance(chis); dc = chis[1] - chis[0]; cs, chis, zs = chis[-1], chis[1:-1], zs[1:-1]; ok = zs < 29.9

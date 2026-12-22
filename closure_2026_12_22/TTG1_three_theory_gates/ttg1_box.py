@@ -3,7 +3,7 @@
     TTG1_SCRATCH=... python3 -B ttg1_box.py run <off|canonical|alt> <L Mpc> <particles per side> <mesh per side> <seed> [xi=<factor>] [ext=0]   -> box_*.npz in scratch
     TTG1_SCRATCH=... python3 -B ttg1_box.py point                                                                                      -> known answer: one lump at rest feels the law
 Comoving Mpc, time in 1/H0.   lap Psi = 1.5 Om delta/a (all matter);   lap phi = 1.5 Ob delta_b/a + a^2 (T/4) u;   lap u = div[ W(|grad phi|/(a a0)) grad phi ];
-ordinary matter falls in Psi + u, cold dark energy in Psi.  No gas pressure, no cooling. Waves longer than the box enter the law as a steady pull of their linear size (ext=0 switches it off).
+ordinary matter falls in Psi + u, cold dark energy in Psi.  No gas pressure, no cooling. Waves longer than the box enter the law as a steady pull of their linear size, weakened by the range term as the action weakens it (ext=0 switches it off).
 Information only; footings never pooled. kappa = 1/2, 5.41 and L* FITTED."""
 import os, sys, math, json, time, ctypes, subprocess
 sys.dont_write_bytecode = True
@@ -67,9 +67,9 @@ def start(L, N, seed, ai):
             ph = np.exp(1j * off * L / N * (K[0] + K[1] + K[2]) * (abs(K[0]) < math.pi * N / L * 0.999)); a_ = np.fft.irfftn(1j * K[i] * ny[i] * fk(nm) * ph, s=(N,) * 3); b_ = np.fft.irfftn(1j * K[i] * ny[i] * fk("d" + nm) * ph, s=(N,) * 3); G_ = np.meshgrid(g, g, g, indexing="ij")[i] + off * L / N; x.append((G_ + a_).ravel()); v.append((ai ** 2 * E(ai) * b_).ravel())
         out.append((np.stack(x, 1).astype(np.float32), np.stack(v, 1).astype(np.float32)))
     return out
-def missing(L, a):
-    """linear rms pull of ordinary matter from waves longer than the box, m/s^2 along one axis x sqrt 3"""
-    lin = linear(49.0); k, T = lin["k"], FB * lin["b0"] + (1 - FB) * lin["c0"]; m = k < 2 * math.pi / L; P = lin["P0"] * T ** 2; return web((k[m], P[m]), Om, hh) * FB * growth(Om, a) / a ** 2
+def missing(L, a, foot, n=8, xi=1.0):
+    """linear rms pull of ordinary matter from waves longer than the box, in a0 along one axis x sqrt 3, weakened by the range term as the action weakens it (the first version, before the review, added it as Newton's pull)"""
+    lin = linear(49.0); k, T = lin["k"], FB * lin["b0"] + (1 - FB) * lin["c0"]; return float(web_pull((k, lin["P0"] * T ** 2), Om, hh, foot, n, a, 1.0, FB, xi, below=2 * math.pi / L)[0])
 def run(foot, L, N, M, seed, xi=1.0, ext=1, n=8):
     tag = f"{foot}_L{L:g}_N{N}_M{M}_s{seed}" + ("" if xi == 1 else f"_xi{xi:g}") + ("" if ext else "_noext") + ("" if n == 8 else f"_n{n}"); f = os.path.join(SCR, "box_" + tag + ".npz")
     if os.path.exists(f): return f
@@ -78,7 +78,7 @@ def run(foot, L, N, M, seed, xi=1.0, ext=1, n=8):
     out = [0.4, 0.5, 1 / 1.5, 0.8, 1.0]; steps = sorted(set([q for q in steps if min(abs(q - o) for o in out) > 0.002] + out)); I_ = lambda f_, a1, a2: sum(w_ * f_(a1 + (a2 - a1) * x_) for x_, w_ in ((0.5 - math.sqrt(0.15), 5 / 18), (0.5, 8 / 18), (0.5 + math.sqrt(0.15), 5 / 18))) * (a2 - a1); dt = lambda q: 1 / (q * E(q)); dx = lambda q: 1 / (q ** 3 * E(q)); info = {}
     a0 = None if foot == "off" else A0[foot] / UA
     def acc(a, snap=False):
-        db, dc = B.dens(xb), B.dens(xc); bk, ck = B.F(db) * B.sm, B.F(dc) * B.sm; tk = FB * bk + (1 - FB) * ck; psi = -1.5 * Om / a * tk * B.ik2; on = foot != "off" and a > 0.16; uk = B.law(bk, a, a0, T4(E(a), foot, n) * xi, missing(L, a) / A0[foot] if ext else 0.0, 3 if a < 0.999 else 8) if on else None
+        db, dc = B.dens(xb), B.dens(xc); bk, ck = B.F(db) * B.sm, B.F(dc) * B.sm; tk = FB * bk + (1 - FB) * ck; psi = -1.5 * Om / a * tk * B.ik2; on = foot != "off" and a > 0.16; uk = B.law(bk, a, a0, T4(E(a), foot, n) * xi, missing(L, a, foot, n, xi) if ext else 0.0, 3 if a < 0.999 else 8) if on else None
         if snap:
             k_, p1, n_ = B.power(tk / B.sm); _, p2, _ = B.power(bk / B.sm); q = {"k": k_, "pm": p1, "pb": p2, "n": n_, "pc": B.power(ck / B.sm)[1]}
             if on: q["pphi"] = B.power((tk - uk * B.k2 * a / (1.5 * Om)) / B.sm)[1]; q["err"] = B.err       # what light feels, as an equivalent contrast

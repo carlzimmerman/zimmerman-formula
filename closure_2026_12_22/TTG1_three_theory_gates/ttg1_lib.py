@@ -20,3 +20,12 @@ def growth(Om, a):
 def web(pk, Om, h):
     """root mean square pull of the linear web today, all matter, m/s^2 : (3/2) H0^2 Om x displacement; pk = (k in 1/Mpc, P in Mpc^3)"""
     k, P = pk; return 1.5 * (h * 1e5 / MPC) ** 2 * Om * math.sqrt(float(np.sum(0.5 * (P[1:] + P[:-1]) * np.diff(k))) / (2 * math.pi ** 2)) * MPC
+def web_pull(pk, Om, h, foot, n, a, w=1.0, fb=FB, xi=1.0, below=None, steps=60):
+    """the pull at which the action reads the slope, in a0: |grad phi| of the linear web of ordinary matter, where lap phi = 4 pi G rho_b + (T/4) eta, so the range term weakens every wave by 1 + a^2 W T/(4 k^2),
+    W being the slope at that same pull (one answer: the right side rises slower than the pull). a = array of scale factors; pk = (k, P today, standard growth) or (k, [P of ordinary matter at each a]); w multiplies the pull before W is read;
+    below = only waves longer than this k, W still from all of them. Found by reviewer B: the first version read the slope at Newton's pull (range term left out)."""
+    k, P = pk; a = np.atleast_1d(np.asarray(a, float)); P = np.asarray(P); own = P.ndim == 2; P = np.atleast_2d(P); j = np.unique(np.linspace(0, len(k) - 1, 500).astype(int)); q = np.concatenate([np.zeros((len(P), 1)), np.cumsum(0.5 * (P[:, 1:] + P[:, :-1]) * np.diff(k), 1)], 1); dq = np.diff(q[:, j], axis=1); km = np.sqrt(k[j][1:] * k[j][:-1]); Or = 4.18e-5 / h ** 2
+    E = h / 0.674 * np.sqrt(Om / a ** 3 + Or / a ** 4 + 1 - Om - Or); t = a ** 2 * T4(E, foot, n) * xi; c = w * fb * 1.5 * (h * 1e5 / MPC) ** 2 * Om * MPC / math.sqrt(2 * math.pi ** 2) / a ** 2 / A0[foot] * (1 if own else np.maximum(growth(Om, np.minimum(a, 1.0)), 1e-9))
+    y = c * np.sqrt(dq.sum(1)); sup = lambda y: (1 + (t * WM(y))[:, None] / km[None] ** 2) ** -2 * dq
+    for _ in range(steps): y = np.maximum(np.sqrt(y * c * np.sqrt(sup(y).sum(1))), 1e-40)      # floor: far back the range term leaves nothing
+    return y if below is None else c * np.sqrt(sup(y)[:, km < below].sum(1))

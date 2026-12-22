@@ -88,7 +88,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["check"]:
             print(f"{'PASS' if ok else 'FAIL'} case {case}, k {k}: second variation by formula " + ", ".join(f"{m:.6f}" for m in mine) + " | automatic " + ", ".join(f"{q:.6f}" for q in auto) + f" | key frozen " + ", ".join(f"{q:.6f}" for q in froz) + f"; worst difference {err:.1e}", flush=True)
     sys.exit(1 if bad else 0)
 # ---- real sizes
-BOX = 6000.0; KK = (0.0, 2 * math.pi / 3000, 2 * math.pi / 1000); TMIN = {f: 4 * T4(1.0, f, 8) * 1e-12 for f in FOOT}      # T_eta_eta today, 1/pc^2 (it only grows with the expansion rate)
+BOX = 6000.0; KK = (0.0, 2 * math.pi / 3000, 2 * math.pi / 1000); TMIN = {f: 4 * T4(1.0, f, 8) * 1e-12 for f in FOOT}      # T_eta_eta today, 1/pc^2. It grows with the expansion rate, so today is the BEST case for the full operator: every 'full operator' line of this program speaks of today only (DEPARTURES.md D19; every epoch: ttg1_early.py, ttg1_two.py)
 def field(kind, X, N):
     """pull of ordinary matter on the grid; kind = ('wave', A, m) | ('clump', size, pull) | ('mix', count, pull, seed): sizes 10 to 300 pc, equal odds in the logarithm"""
     x = np.arange(N) * BOX / N; per = lambda c: (x - c + BOX / 2) % BOX - BOX / 2

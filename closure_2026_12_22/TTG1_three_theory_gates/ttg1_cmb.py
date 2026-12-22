@@ -18,13 +18,31 @@ def web_today(p):
     if key not in _W:
         import camb
         q = camb.CAMBparams(); q.set_cosmology(H0=100 * p["h"], ombh2=p["ob"], omch2=p["oc"], tau=p["tau"], mnu=0.0, num_massive_neutrinos=0, nnu=3.046, TCMB=TC); q.InitPower.set_params(As=math.exp(p["lnA"]) * 1e-10, ns=p["ns"]); q.set_matter_power(redshifts=[0.0], kmax=100.0); q.NonLinear = camb.model.NonLinear_none
-        r = camb.get_results(q); k, z, P = r.get_matter_power_spectrum(minkh=1e-5, maxkh=140, npoints=3000); h = p["h"]; Om = (p["ob"] + p["oc"]) / h ** 2; _W[key] = (web((k * h, P[0] / h ** 3), Om, h), float(r.get_sigma8()[0]))
+        r = camb.get_results(q); k, z, P = r.get_matter_power_spectrum(minkh=1e-5, maxkh=140, npoints=3000); h = p["h"]; Om = (p["ob"] + p["oc"]) / h ** 2; _W[key] = (web((k * h, P[0] / h ** 3), Om, h), float(r.get_sigma8()[0]), (k * h, P[0] / h ** 3))
     return _W[key]
+ZW = [0, 0.15, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6]
+def web_own(root, p):
+    """power of ordinary matter at the redshifts ZW from a growth run of the patched code itself"""
+    o = {}
+    for f in __import__("glob").glob(root + "_z*_tk.dat"): L_ = open(f).readlines(); hd = [q.split(":")[1].strip() for q in [l for l in L_ if l.startswith("#")][-1].lstrip("# ").split("  ") if ":" in q]; d = np.loadtxt(f); o[round(float(L_[0].split("redshift z=")[1]), 2)] = (d[:, 0] * p["h"], d[:, hd.index("d_b")])
+    k = o[0.0][0]; pr = 2 * math.pi ** 2 / k ** 3 * math.exp(p["lnA"]) * 1e-10 * (k / 0.05) ** (p["ns"] - 1); return k, np.array([pr * np.interp(np.log(k), np.log(o[z][0]), o[z][1]) ** 2 for z in ZW])
 def table(tag):
-    """tag = <pars>_<foot>_n<8|10>_w<web factor>[_x0]   -> file of ln a, W, T/4"""
-    t = tag.split("_"); p = pars(tag); foot, n, w = t[1], int(t[2][1:]), float(t[3][1:]); Om = (p["ob"] + p["oc"]) / p["h"] ** 2; fb = p["ob"] / (p["ob"] + p["oc"]); Or = 4.18e-5 / p["h"] ** 2
-    x = np.linspace(-16, 0.01, 4000); a = np.exp(x); E = p["h"] / 0.674 * np.sqrt(Om / a ** 3 + Or / a ** 4 + 1 - Om - Or); y = w * fb * web_today(p)[0] * np.maximum(growth(Om, np.minimum(a, 1.0)), 1e-9) / a ** 2 / A0[foot]
-    W = WM(y); T = T4(E, foot, n) * (1e-12 if "x0" in t else 1); f = os.path.join(SCR, "tab_" + tag + ".txt"); open(f, "w").write(f"{len(x)} 1e-5\n" + "".join(f"{q:.8f} {u:.8e} {v:.8e}\n" for q, u, v in zip(x, W, T))); return f
+    """tag = <pars>_<foot>_n<8|10>_w<web factor>[_x0|_N|_s]   -> file of ln a, W, T/4.
+    The slope is read at the pull the action names, |grad phi|, from ordinary matter's own waves as this code grows them (iterated to 0.5 per cent). _x0 = range term off (MUTATE) and _N = slope read at Newton's pull of standard growth
+    (the first version, before the review); _s = the factor put on the finished pull instead of before the slope is read"""
+    f = os.path.join(SCR, "tab_" + tag + ".txt"); t = tag.split("_"); p = pars(tag); foot, n, w = t[1], int(t[2][1:]), float(t[3][1:]); Om = (p["ob"] + p["oc"]) / p["h"] ** 2; fb = p["ob"] / (p["ob"] + p["oc"]); Or = 4.18e-5 / p["h"] ** 2
+    if os.path.exists(f): return f
+    x = np.linspace(-16, 0.01, 4000); a = np.exp(x); E = p["h"] / 0.674 * np.sqrt(Om / a ** 3 + Or / a ** 4 + 1 - Om - Or); x0 = 1e-12 if "x0" in t else 1.0; W0 = web_today(p); T = T4(E, foot, n) * x0
+    def write(y, g=f): open(g, "w").write(f"{len(x)} 1e-5\n" + "".join(f"{q:.8f} {u:.8e} {v:.8e}\n" for q, u, v in zip(x, WM(y), T))); return g
+    if "x0" in t or "N" in t: return write(w * fb * W0[0] * np.maximum(growth(Om, np.minimum(a, 1.0)), 1e-9) / a ** 2 / A0[foot])
+    if "s" in t: b = np.loadtxt(table("_".join(t[:3]) + "_w1"), skiprows=1); g_ = np.logspace(-14, 4, 4000); return write(w * np.interp(-np.log(b[:, 1]), -np.log(WM(g_)), g_))
+    std = web_pull(W0[2], Om, p["h"], foot, n, a, w, fb); xw = -np.log1p(np.array(ZW, float)); base = web_pull(W0[2], Om, p["h"], foot, n, np.exp(xw), w, fb); y, r, log = std, np.ones(len(ZW)), []
+    for it in range(8):
+        root = os.path.join(SCR, f"wb_{tag}_{it}"); d = dict(ini(tag, True), root=root, z_pk=",".join(map(str, ZW))); d["P_k_max_1/Mpc"] = 40.0; open(root + ".ini", "w").write("".join(f"{k} = {v}\n" for k, v in d.items())); q = subprocess.run(["nice", "-n", "10", os.path.join(SCR, "cls/class"), root + ".ini"], capture_output=True, text=True, env=dict(os.environ, TTG1_TAB=write(y, root + ".tab")))
+        if q.returncode: raise RuntimeError(tag + (q.stdout + q.stderr)[-500:])
+        r2 = web_pull(web_own(root, p), Om, p["h"], foot, n, np.exp(xw), w, fb) / base; ch = float(abs(np.log(r2 / r)).max()); r = r2; o = np.argsort(xw); y = std * np.exp(np.interp(x, xw[o], np.log(r)[o])); log.append(ch); [os.remove(g) for g in __import__("glob").glob(root + "*")]
+        if ch < 0.005: break
+    json.dump(dict(z=ZW, pull=(base * r).tolist(), slope=WM(base * r).tolist(), newton=(w * fb * W0[0] * growth(Om, np.exp(xw)) / np.exp(2 * xw) / A0[foot]).tolist(), steps=log), open(f[:-4] + ".json", "w")); return write(y)
 def ini(tag, growth_run):
     p = pars(tag); d = {"h": p["h"], "omega_b": p["ob"], "omega_cdm": p["oc"], "A_s": math.exp(p["lnA"]) * 1e-10, "n_s": p["ns"], "tau_reio": p["tau"], "N_ur": 3.046, "T_cmb": TC, "gauge": "newtonian", "overwrite_root": "yes", "write_parameters": "no", "headers": "yes", "format": "class", "tight_coupling_trigger_tau_c_over_tau_h": 0.003, "tight_coupling_trigger_tau_c_over_tau_k": 0.002}
     if growth_run: d.update({"output": "mPk,dTk", "z_pk": "0,0.25,0.5,1,2,3", "P_k_max_1/Mpc": 5.0, "gauge": "newtonian"})
@@ -116,11 +134,12 @@ def words(MUT):
         zz = np.concatenate([[0], np.geomspace(0.02, 1e6, 200)]); dv = {}
         for n in (8, 10): dv[n] = max(abs(g["back"](1 / (1 + q), XI[f, n], n, rad=True)["K"] / 3 / (g["H0"] * math.sqrt(g["Om"] * (1 + q) ** 3 + g["Or"] * (1 + q) ** 4 + 1 - g["Om"] - g["Or"])) - 1) for q in zz)
         c1 = check(f"C1_{f}", share < 1e-6 and max(dv.values()) < 1e-4, f"law's share of the pull at z 1100 at most {share:.1e} of Newton's, k up to 50 per Mpc (line 1e-6); H(z) moves by at most {max(dv.values()):.1e} for z 0 to 1e6, so the sound horizon by no more (line 1e-4)")
+        if not MUT: j_ = json.load(open(table(f"L6P_{f}_n8_w1")[:-4] + ".json")); P(f"   the pull at which the slope is read (range term's weakening included), a0: " + ", ".join(f"z {a:g} {b:.2e}" for a, b in zip(j_["z"], j_["pull"]) if a in (0, 0.5, 1, 2, 3)) + "; Newton's pull of the same matter, where the first version read it: " + ", ".join(f"{b:.2e}" for a, b in zip(j_["z"], j_["newton"]) if a in (0, 0.5, 1, 2, 3)) + "; slope " + ", ".join(f"{b:.0f}" for a, b in zip(j_["z"], j_["slope"]) if a in (0, 0.5, 1, 2, 3)))
         d = score(cls(f"L6P_{f}_n8_w1{x0}")) - base; P(f"   C2 at the standard numbers, nuisances fitted again: change {d:+.3f} (line 0.5) -> {'met' if abs(d) <= 0.5 else 'more, so the six numbers are fitted again, line 4'}")
         if MUT: ex = on_(cls(f"L6P_{f}_n8_w1{x0}"), off, {k_: 0 * off[k_] for k_ in off}); p, a, b = refit(ex); c2 = check(f"C2_{f}", b - 3732.755 <= 4, f"six numbers fitted again: {b:.3f}, change {b - 3732.755:+.3f} (line 4); lnA {p['lnA']:.3f}, tau {p['tau']:.3f}"); c3 = c4b = True
         else:
             q = RF[f"L6P_{f}_n8_w1"]; D = theo(q["pars"]); fresh = F.PA(on_(cls(f"R_{f}_n8_w1"), cls(f"R_{f}_n8_w1_off"), D), nu)["PA"]; c2 = check(f"C2_{f}", max(q["best"], fresh) - 3732.755 <= 4, f"six numbers fitted again: {q['best']:.3f}, change {q['best'] - 3732.755:+.3f}; a fresh run of the code at those numbers {fresh:.3f}, change {fresh - 3732.755:+.3f} (line 4). lnA {q['pars']['lnA']:.3f}, tau {q['pars']['tau']:.3f}, h {q['pars']['h']:.4f}")
-            v = {nm: RF[f"L6P_{f}_{tg}"]["best"] - 3732.755 for nm, tg in (("web pull x 1/3", "n8_w0.3333"), ("x 3", "n8_w3"), ("n = 10", "n10_w1"))}; q = RF[f"L6P_{f}_n8_w0.3333"]; fr = F.PA(on_(cls(f"R_{f}_n8_w0.3333"), cls(f"R_{f}_n8_w0.3333_off"), theo(q["pars"])), nu)["PA"] - 3732.755; c3 = check(f"C3_{f}", max(list(v.values()) + [fr]) <= 4, "after the refit: " + ", ".join(f"{a} {b:+.3f}" for a, b in v.items()) + f" (fresh run at x 1/3: {fr:+.3f}; line 4)")
+            v = {nm: RF[f"L6P_{f}_{tg}"]["best"] - 3732.755 for nm, tg in (("web pull x 1/3", "n8_w0.3333"), ("x 3", "n8_w3"), ("n = 10", "n10_w1"))}; q = RF[f"L6P_{f}_n8_w0.3333"]; fr = F.PA(on_(cls(f"R_{f}_n8_w0.3333"), cls(f"R_{f}_n8_w0.3333_off"), theo(q["pars"])), nu)["PA"] - 3732.755; c3 = check(f"C3_{f}", max(list(v.values()) + [fr]) <= 4, "after the refit: " + ", ".join(f"{a} {b:+.3f}" for a, b in v.items()) + f" (fresh run at x 1/3: {fr:+.3f}; line 4)"); P(f"   beside, the factor 1/3 put on the finished pull instead of before the slope is read: {RF[f'L6P_{f}_n8_w0.3333_s']['best'] - 3732.755:+.3f}")
             s2 = []
             for tg, kk in (("n8_w1", "n8_w1"), ("n8_w0.3333", "n8_w0.3333"), ("n8_w3", "n8_w3"), ("n10_w1", "n10_w1")): a, b = score(cls(f"L6P_{f}_{tg}")) - base, LN[f"{f}_{kk}"]["dchi2"]; s2.append((tg, a, b))
             c4b = check(f"C4_second_calculation_{f}", all(abs(a - b) <= max(0.3 * abs(a), 0.05) for _, a, b in s2), "change at the standard numbers, Boltzmann code against the separate calculation: " + "; ".join(f"{t_} {a:+.3f} / {b:+.3f}" for t_, a, b in s2))
