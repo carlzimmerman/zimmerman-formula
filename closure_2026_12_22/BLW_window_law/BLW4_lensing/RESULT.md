@@ -56,7 +56,7 @@ Same star mass (log M* 10.9 to 11.3), four quarters by neighbours within 500 kpc
 - Only D of 200 and more turns level or harder at 200 kpc (1.03 to 1.07), and those members have lost nearly all lensing there.
 
 ## Limits, the largest first
-1. **Where the neighbours are comes from a simulated sky** (positions and star masses only), with more neighbour baryons than the harness counts round real lenses (1.2 to 2.6 times inside 1 Mpc, 2.5 to 5 times inside 3 Mpc; bins 2 to 4). KRR for P with neighbours therefore has no firm value: 285 to 1772, depending on the bookkeeping. The direction and the failure do not depend on it.
+1. **Where the neighbours are comes from a simulated sky** (positions and star masses only), with more neighbour baryons than the harness counts round real lenses (1.2 to 2.6 times inside 1 Mpc, bins 2 to 4; 2.5 to 5 times inside 3 Mpc, bins 3 and 4; in bins 1 and 2 the counts there are below average). KRR for P with neighbours therefore has no firm value: 285 to 1772, depending on the bookkeeping. The direction and the failure do not depend on it.
 2. **The unseen baryons are an even sea.** In truth they gather round galaxies. That would add ordinary mass to the lens, which the times 1.9 and 4 rows test only outside the balls.
 3. P's number also depends on balls of 8 to 15 Mpc (KRR 341 to 287, 285 to 237). T(D) does not.
 4. The mock quarters are all galaxies, not red ones, and RGX1's climb is itself post hoc.
