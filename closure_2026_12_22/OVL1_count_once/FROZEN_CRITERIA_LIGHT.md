@@ -91,4 +91,12 @@ Each xi is the largest on a grid of 1e5 that still meets T5: the shortest reach 
 
 Expected, written now: OPEN canonical 0.40, alt 0.30; AJAR 0.35 / 0.35.
 
+## 9. How short must the reach be? (2026-12-22, committed before any shear number of r4, r6, s4, t4)
+
+A trial of the repaired tool on the runs finished so far (seen: K1 to K3 pass; L1 to L3 +151 or more; x 100 with n 8 TENSION, +13 / +23; the least any local theory must do with the law only out to 50 kpc 0, 75 kpc +2 / +8, 100 kpc +24 / +47, 150 kpc +109 / +168) makes it likely that r4 and r6 are not CONSISTENT.
+T5 asks for the law half a megaparsec from a galaxy of 1e11 Msun. The pulls of that galaxy are locked out to 0.4 Mpc, so T5 protects the use of the bare rule in the lens rows, not the rotation curves. So two more runs with n 4, xi 4e6 (s4) and 1.2e7 (t4), both footings, T5 missed on purpose, T3, T4, T8, T9 as before.
+- Asked: at which of r4, s4, t4 is the shear word CONSISTENT, and how far does the law then carry round 1e10 Msun (the radius where the total pull falls to 0.90 of the rule)? The lens rows are printed with the range in.
+- The answer is a bound on the reach, information only. It is not a candidate theory and cannot make the door of section 8 OPEN.
+- To make room, x 10 and x 1000 are solved on 64^3 instead of 128^3. They fail T8 and T9 in any case.
+
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
