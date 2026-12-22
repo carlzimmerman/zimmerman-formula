@@ -1,0 +1,109 @@
+HSX2 MUTATE (best candidate with its stabiliser dropped). Information only; footings never pooled; kappa = 1/2, 5.41, L* FITTED
+
+== 1. The frozen working model (sympy)
+PASS 1a_decoupling: law plus unfiltered mixing, chi eliminated: acceleration coefficient alpha_F = 2*F**2*w/(F**2*w + 1) (alpha_unf = 2w/(1+w) at F = 1)
+PASS 1b_dispersion: a A W^2 + (a K2 - b A - 2 K2^2) W - b K2 = 0, W = omega^2, K2 = (ck)^2 (Euler-Lagrange with exp(-i omega t))
+PASS 1c_SFR1_limit: lambda -> 0 with charge b = -|Pi| K2: one root -> -|Pi|/alpha_F = b/a (SFR1's pencil, unbounded as alpha_F -> 0); roots [-Pi/alpha, 0]
+PASS 1c_SHO25: b = 0: W = lam (2 - alpha) K2/(alpha (2 + 3 lam)), SHO25's formula
+PASS 1c_SHO30_clock: clock-borne K(Q) charge (a = 2 K2 + 2 mu^2, b = 0): W = -lam mu^2 K2/((2 + 3 lam)(K2 + mu^2)), SHO30's control
+PASS 1d_lambda_cure: constant lambda, filter fully on (a -> 0): W = K2*Pi*lambda/(2*K2*lambda - 3*Pi*lambda - 2*Pi): STABLE (-> +|Pi|/2) once 2 lam K2 > |Pi|(2 + 3 lam); below that the other root runs to -infinity (SFR1). Cure threshold lam K2 ~ |Pi|
+PASS 1e_static: static (v = 0): G_eff/G = 2/(2 - alpha(k)), alpha(k) = a(k)/K2. Moving: G_eff/G = -2*K2/(-2*K2 + a*r + a)
+PASS 1f_identity: lambda = beta = 0, any addition to a(k): rate^2 = |Pi|/alpha(k) = |Pi| (1 + W(k))/(2 W(k)), where W(k) is the static extra pull at that k. A screen (W -> 0) forces the rate up, whatever the term
+   first-order lapse N1 = Phi(t, x) - Derivative(pi(t, x), t); acceleration A_x = d_x N1 = Derivative(Phi(t, x), x) - Derivative(pi(t, x), t, x); trace K1 = -Derivative(Psi(t, x), t) - Derivative(pi(t, x), (x, 2))
+   second-order lapse N2 = -Phi(t, x)**2/2 - Phi(t, x)*Derivative(pi(t, x), t) + Derivative(pi(t, x), t)**2 + Derivative(pi(t, x), x)**2/2
+PASS 1g_operator_content: N and A_i carry the khronon only through pi' at first order; K carries its static tilt (-Derivative(q(x), (x, 2))); N's second order carries |grad pi|^2 (Derivative(q(x), x)**2/2). So at lambda = beta = 0 a term without K reaches the tilt sector b only through f'(N) |grad pi|^2, i.e. through a background charge (a source density), never as +k^4 pi^2
+
+== 2. Backgrounds and the record's class rate (P2: SFR1's B2 charges; P4: rho_local)
+   B2 charges: Sun from SFR1 A1 at 6.978 kAU (both footings; alt read at 6.978, the nearest on record to 7.234), binaries from SFR1 at 6.49 / 7.50 kAU; the filter length used here is model A's l_lo (6.978 / 7.234 kAU). w from SFR1's band
+   ordinary clumping at the Sun's band, rho 0.1 Msun/pc^3: rate^2 5.68e-30 s^-2, e-fold 13.3 Myr
+   [canonical] Sun 2.32e-10: |Pi| = 3.963e-28 s^-2 (normalised so the unfiltered rate is SFR1's sqrt(|rho~|/w)), class rate e-fold 1.09 Myr, l = 6978 AU
+   [canonical] binary 1.9e-10: |Pi| = 5.051e-28 s^-2 (normalised so the unfiltered rate is SFR1's sqrt(|rho~|/w)), class rate e-fold 1.03 Myr, l = 6978 AU
+   [alt] Sun 2.32e-10: |Pi| = 4.299e-28 s^-2 (normalised so the unfiltered rate is SFR1's sqrt(|rho~|/w)), class rate e-fold 1.11 Myr, l = 7234 AU
+   [alt] binary 1.9e-10: |Pi| = 3.501e-28 s^-2 (normalised so the unfiltered rate is SFR1's sqrt(|rho~|/w)), class rate e-fold 1.30 Myr, l = 7234 AU
+
+== 3. Controls
+PASS C1_SFR1: lambda = 0, model A's filter (GA) in B2 (canonical, Sun): rate/class 1.001 at k l = 0.05, 85.1 at 3, 7.21e+21 at 10: UNSTABLE (unbounded)
+PASS C0_clock_charge: constant lambda 1e-06, clock-borne charge at form B's mu_K: rate 2.22e+09 H0 at k = mu_K (bound mu c sqrt(lam/(2+3 lam))): UNSTABLE, as SHO30
+   [canonical] Sun 2.32e-10: C2 (constant lambda, separate dust): rate <= class needs lambda >= 3.67e-15 (|Pi| l^2/c^2 = 4.8e-15); at 2x that the largest rate is 0.999 of class, at k l = 0.05; short waves stable (0.0e+00)
+   [canonical] binary 1.9e-10: C2 (constant lambda, separate dust): rate <= class needs lambda >= 4.49e-15 (|Pi| l^2/c^2 = 6.1e-15); at 2x that the largest rate is 0.999 of class, at k l = 0.05; short waves stable (0.0e+00)
+   [alt] Sun 2.32e-10: C2 (constant lambda, separate dust): rate <= class needs lambda >= 4.12e-15 (|Pi| l^2/c^2 = 5.6e-15); at 2x that the largest rate is 0.999 of class, at k l = 0.05; short waves stable (0.0e+00)
+   [alt] binary 1.9e-10: C2 (constant lambda, separate dust): rate <= class needs lambda >= 3.21e-15 (|Pi| l^2/c^2 = 4.6e-15); at 2x that the largest rate is 0.999 of class, at k l = 0.05; short waves stable (0.0e+00)
+PASS C2_bounded: a constant lambda bounds the B2 rate on both footings and both fields (SHO25's cure works there); its smallest value is the scale every lambda-type stabiliser must reach
+
+== 4. S-a: lambda = beta = 0, stabilisers in the acceleration sector (P5: khronometric PPN alpha1 = -4 alpha at lambda = beta = 0, BPS 2010)
+   [canonical] Sun 2.32e-10: G9 caps alpha at Solar-System k at 2.5e-05; in B2 a mode at k = 1/AU then grows at >= 137 x the class rate, e-fold <= 7.96e+03 yr (ordinary clumping 13 Myr)
+   [canonical] binary 1.9e-10: G9 caps alpha at Solar-System k at 2.5e-05; in B2 a mode at k = 1/AU then grows at >= 146 x the class rate, e-fold <= 7.05e+03 yr (ordinary clumping 13 Myr)
+   [canonical] S-a3 filter floor f_inf: Saturn (g 6.46e-05, W 1.45e-06) keeps its extra pull under 6.9e-15 only if f_inf^2 <= 7.37e-05; B2 short-wave rate is then 102 x class
+   [alt] Sun 2.32e-10: G9 caps alpha at Solar-System k at 2.5e-05; in B2 a mode at k = 1/AU then grows at >= 145 x the class rate, e-fold <= 7.64e+03 yr (ordinary clumping 13 Myr)
+   [alt] binary 1.9e-10: G9 caps alpha at Solar-System k at 2.5e-05; in B2 a mode at k = 1/AU then grows at >= 154 x the class rate, e-fold <= 8.47e+03 yr (ordinary clumping 13 Myr)
+   [alt] S-a3 filter floor f_inf: Saturn (g 6.46e-05, W 1.75e-06) keeps its extra pull under 6.9e-15 only if f_inf^2 <= 6.10e-05; B2 short-wave rate is then 110 x class
+PASS Sa_nogo: S-a (any addition to a(k) at lambda = beta = 0: sigma l^2 (D.A)^2, filter on A, filter floor, polynomial filter with an a-type stabiliser): the rate in B2 is >= 100 x the class rate on every footing and field. NO-GO
+   S-a1: alpha(k) = alpha_F + 2 sigma (l_s k)^2: sigma > 0 reaches alpha = 2 at finite k (pole of G_eff = 2/(2 - alpha): static response diverges, then reverses); sigma < 0 makes a < 0 at large k (ghost)
+PASS Sa1_pole_or_ghost: for sigma in {1e-6, 1e-3, 1} a pole exists; for sigma in {-1e-6, -1e-3, -1} a ghost exists (x = (l_s k)^2 up to 1e9, w = 0.3)
+   [canonical] S-a2 beta K_ij K^ij as the stabiliser (enters the scalar as beta + lambda): G4 allows |beta| <= 1.4e-15; B2 needs >= 3.7e-15 (x 2.6)
+   [alt] S-a2 beta K_ij K^ij as the stabiliser (enters the scalar as beta + lambda): G4 allows |beta| <= 1.4e-15; B2 needs >= 3.2e-15 (x 2.3)
+   Moving bodies at lambda = 0 (this model): r = (2 + 3 lam) v^2/lam -> infinity, G_eff/G = (1 + W)/(1 - W r) -> 0 for any W > 0: no S-a candidate meets the moving-body line where the law acts
+
+== 5. S-b: scale-dependent lambda(k); clock-borne charge (P3: a += 2 (c mu_K)^2)
+   [canonical] Sun 2.32e-10, form B's mu_K 1e9/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 70.21, FRW last limits it at k l = 33.47 (mu_K l = 33.83): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 5.9 (a near step)
+   [canonical] Sun 2.32e-10, form B's mu_K 1e9/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 211.71, FRW last limits it at k l = 33.47 (mu_K l = 33.83): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.1 (a near step)
+   [canonical] Sun 2.32e-10, floor 8.89e6/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 0.9, FRW last limits it at k l = 0.3 (mu_K l = 0.30): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 3.8 (a near step)
+   [canonical] Sun 2.32e-10, floor 8.89e6/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 2.06, FRW last limits it at k l = 0.3 (mu_K l = 0.30): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.1 (a near step)
+   [canonical] binary 1.9e-10, form B's mu_K 1e9/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 66.24, FRW last limits it at k l = 33.47 (mu_K l = 33.83): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 6.5 (a near step)
+   [canonical] binary 1.9e-10, form B's mu_K 1e9/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 196.88, FRW last limits it at k l = 33.47 (mu_K l = 33.83): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.3 (a near step)
+   [canonical] binary 1.9e-10, floor 8.89e6/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 0.87, FRW last limits it at k l = 0.3 (mu_K l = 0.30): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 4.0 (a near step)
+   [canonical] binary 1.9e-10, floor 8.89e6/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 2.0, FRW last limits it at k l = 0.3 (mu_K l = 0.30): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.2 (a near step)
+   [alt] Sun 2.32e-10, form B's mu_K 1e9/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 69.19, FRW last limits it at k l = 34.96 (mu_K l = 35.07): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 6.3 (a near step)
+   [alt] Sun 2.32e-10, form B's mu_K 1e9/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 205.65, FRW last limits it at k l = 34.96 (mu_K l = 35.07): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.2 (a near step)
+   [alt] Sun 2.32e-10, floor 8.89e6/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 0.89, FRW last limits it at k l = 0.31 (mu_K l = 0.31): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 4.0 (a near step)
+   [alt] Sun 2.32e-10, floor 8.89e6/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 2.06, FRW last limits it at k l = 0.31 (mu_K l = 0.31): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.1 (a near step)
+   [alt] binary 1.9e-10, form B's mu_K 1e9/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 65.29, FRW last limits it at k l = 34.96 (mu_K l = 35.07): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 6.8 (a near step)
+   [alt] binary 1.9e-10, form B's mu_K 1e9/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 194.04, FRW last limits it at k l = 34.96 (mu_K l = 35.07): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.2 (a near step)
+   [alt] binary 1.9e-10, floor 8.89e6/Mpc, B2 line 1 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 0.87, FRW last limits it at k l = 0.31 (mu_K l = 0.31): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 4.0 (a near step)
+   [alt] binary 1.9e-10, floor 8.89e6/Mpc, B2 line 3 x class: need > allow at 0 of 600 k; B2 first needs lambda at k l = 2.0, FRW last limits it at k l = 0.31 (mu_K l = 0.31): a lambda(k) exists pointwise; a power law lam (k l)^(2n) through both needs n >= 2.1 (a near step)
+PASS Sb1_pointwise: S-b1 clock-borne: the CANDIDATES expectation (NO-GO for every lambda(k)) does NOT hold. Form B's own K(Q) mass caps the B2 rate below k ~ mu_K, and above mu_K (law filtered on the web) the FRW clock mode is stable, so a high-pass lambda(k) (zero below ~mu_K, on above) meets B2 and FRW pointwise. It must be a near step (see n above). A constant lambda (the control) is the n = 0 case and fails
+   [canonical] Sun 2.32e-10, S-b2 (lambda keyed off on the web), form B's mu_K: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.485 x class (bounded; the charge mode's own small-k rate)
+   [canonical] Sun 2.32e-10, S-b2 (lambda keyed off on the web), floor: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.485 x class (bounded; the charge mode's own small-k rate)
+   [canonical] binary 1.9e-10, S-b2 (lambda keyed off on the web), form B's mu_K: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.515 x class (bounded; the charge mode's own small-k rate)
+   [canonical] binary 1.9e-10, S-b2 (lambda keyed off on the web), floor: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.516 x class (bounded; the charge mode's own small-k rate)
+   [alt] Sun 2.32e-10, S-b2 (lambda keyed off on the web), form B's mu_K: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.514 x class (bounded; the charge mode's own small-k rate)
+   [alt] Sun 2.32e-10, S-b2 (lambda keyed off on the web), floor: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.514 x class (bounded; the charge mode's own small-k rate)
+   [alt] binary 1.9e-10, S-b2 (lambda keyed off on the web), form B's mu_K: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.544 x class (bounded; the charge mode's own small-k rate)
+   [alt] binary 1.9e-10, S-b2 (lambda keyed off on the web), floor: best B2 rate over power laws n in (-1, 0, 1, 2, 4) and lam_g: 0.544 x class (bounded; the charge mode's own small-k rate)
+
+== 6. S-b3: lambda(k) with the cold component as separate dust (SHO30's S1). New reduction with the (D_i K)^2 family (sympy)
+PASS 6a_constraint: the multiplier fixes the lapse perturbation to pi' (dust constraint), as in SHO30
+PASS 6b_reproduces_SHO30: at ls = 0 the new reduction has SHO30's field equations (residual [0, 0])
+   The (D_i K)^2 term enters only as ls (k/a)^2 (delta K)^2 per mode (background K uniform), with no time derivative of ls, so ls may be any function of t per mode: lambda_eff(k, a) = lam_g (k/(a k_g))^(2n) is exact for (D^n K)^2-type terms at this order (n >= 2 by the same per-mode algebra)
+PASS 6c_no_cross_velocity: no S' pi' cross term: the momenta invert directly
+   typical Newtonian field of the web today (SHO30's BBKS spectrum, sigma8 0.81): 9.52e-13 m/s^2 = 0.0102 / 0.0084 a0
+PASS 6d_control_SHO30: new reduction, constant lambda: law off 1e-7 -> 1.000 at z = 2 (SHO30 1.000); law on 1e-4 at k = 0.05 -> 1.35 (SHO30 1.35)
+   G14 line (growth at z = 2 within 2 per cent at k = 0.05 and 0.2 per Mpc, both footings): n = 1 False, n = 2 False, n = 3 False
+PASS 6e_FRW_health: nowhere faster than ordinary growth with G(1+W); largest ratio 0.000
+   [canonical] Sun 2.32e-10: S-b3 n = 2 in B2, k l from 1 to 100: largest rate inf x class; lambda at k = 1/l 0.0e+00
+   [canonical] binary 1.9e-10: S-b3 n = 2 in B2, k l from 1 to 100: largest rate inf x class; lambda at k = 1/l 0.0e+00
+   [alt] Sun 2.32e-10: S-b3 n = 2 in B2, k l from 1 to 100: largest rate inf x class; lambda at k = 1/l 0.0e+00
+   [alt] binary 1.9e-10: S-b3 n = 2 in B2, k l from 1 to 100: largest rate inf x class; lambda at k = 1/l 0.0e+00
+FAIL 6f_B2: S-b3 (n = 2) bounded in B2 at or below the class rate on both footings and both fields
+   moving body: Sun 370 km/s (G3), field 1.778e-10, k = 1/(10 AU): lambda needed 4.3e-05, lambda(k) 0.0e+00: MISSES the 10 per cent line
+   moving body: galaxy 600 km/s, 0.01 a0, k = 10/Mpc: lambda needed 9.2e-04, lambda(k) 0.0e+00: MISSES the 10 per cent line
+   moving body: cluster member 3000 km/s, 0.1 a0, k = 10/Mpc: lambda needed 8.1e-03, lambda(k) 0.0e+00: MISSES the 10 per cent line
+FAIL 6g_moving: S-b3 meets the moving-body line for the Sun, 600 km/s in 0.01 a0 and 3000 km/s in 0.1 a0
+   breaking our own pass: lambda(k) falls as k^4 toward larger radii; with lam_g = 0 the 600 km/s / 0.01 a0 line is lost for the pull at r > 0 kpc; holding it to 1 Mpc needs lam_g >= 9.2e+00 (no upper limit on lam_g from health; a larger lam_g only raises the web growth)
+   G14 for S-b3: (D^n K)^2 is in physical k, so at fixed comoving k lambda grows as (1+z)^(2n): the clock relaxes early and the law switches on in the web before z = 2. Every n tried (0 = SHO30, 1, 2, 3) fails the 2 per cent line on both footings
+   Static limit: (D^n K)^2 vanishes for a clock at rest, so model A's static numbers are unchanged (carried: G1 1.69e-27 / 1.78e-27, G2 1.163-1.167 / 1.197-1.219, G3 0.902 / 0.988, G6 consistent, G10a SPARC part 0.0567 / 0.0563, SHO25/SHO31). Tensor speed: only the trace K enters, c_T = c (G4). Background: lambda(k = 0) = 0, so no change of the cosmic G and no element-formation limit
+   Double count with separate dust (carried from SHO30/DCS1, independent of lambda): G10a 0.105 / 0.120 (line 0.066), G11a 1832 / 2515 (line 73.7), G13 Z -19.9 / -22.4: FAIL
+
+== 7. Words
+   C0 control: UNSTABLE (as required)
+   C1 control: UNSTABLE (as required)
+   S-a (lambda = beta = 0, acceleration sector, filter floor, filter on A, polynomial filter + a-term): NO-GO
+   S-a2 beta K_ij K^ij: NO-GO (G4)
+   S-b1 lambda(k), clock-borne: NOT EVALUABLE (passes B2 and FRW in this model with a near-step high-pass lambda(k); moving bodies and the static limit of a clock-borne carrier are not computable in the frozen model)
+   S-b2 lambda keyed on X, clock-borne: NOT EVALUABLE (moving bodies and static limit of a clock-borne carrier not computable here)
+   S-c1 filter on the charge: carried: CHANGES THE LAW (SFR1 A2); at lambda = 0 inside S-a
+   S-b3 lambda(k), separate dust: NOT HEALTHY (stabiliser absent: B2 unbounded, moving bodies fail)
+LANE WORD: NOT HEALTHY (stabiliser absent: B2 unbounded, moving bodies fail)
+PASS MUTATE_word_changes: with the stabiliser dropped the best candidate is no longer healthy (B2 unbounded, moving bodies fail)
+
+3 FAIL ['6f_B2', '6g_moving', 'MUTATE: stabiliser dropped']
