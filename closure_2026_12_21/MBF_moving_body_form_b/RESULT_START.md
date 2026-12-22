@@ -146,9 +146,14 @@ COFALLING-ERODES on about the stripping time; DISAGREES if part A keeps the stat
 
 ## 6. Phase 2
 
-Not run. The plan gave phase 2 (S-COF on circular orbits, p3, p4) to MBF9 and MBF10 after MBF7 and MBF8 commit. Whether
-it is worth running is decided when they report: the wide binary has no co-falling state to put on an orbit, and
-Pal 4's exact-law record ends before one plunge time.
+Not run; the lead's decision after MBF7 and MBF8 reported (`RESULT_CIRCULAR.md`). The plan gave phase 2 (S-COF on
+circular orbits, p3, p4) to MBF9 and MBF10. It cannot change a part A word:
+- the wide binary has no co-falling state to put on an orbit (section 2);
+- Pal 4's exact-law record ends at 33 to 43 Myr, over which its orbit turns the push by about 0.07 rad; both circular
+  lanes find the share even in Omega and equal to the plunge's to (Omega t_f)^2, so the change would be about 5e-3,
+  below every line;
+- p3 (the push turned by 30 degrees within 0.1 t_f) and p4 test a state that does not persist in the plunge.
+It can be run later if Carl asks for it; nothing here depends on it.
 
 ## 7. Not run, and open
 
