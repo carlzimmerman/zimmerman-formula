@@ -21,3 +21,14 @@
    kept apart); AQUAL then returns every band floor to four digits. The member was not changed. In the second run (`first_run/nwt6_canonical_second.out`)
    it also met step 2 at all three canonical fields. The scan was not rerun: its gamma_v values carry that base-seed noise (up to about 0.01).
 10. **Short list script** (`nwt6_seeds.py`) removed: it was stopped after the first field and is superseded by the graded run; its output is kept.
+
+## Added after the review (`../NWT6R_blind_review/REVIEW.md`)
+
+No script was rerun and no printed output changed; RESULT.md was corrected. All corrections were accepted. The first RESULT.md had left these unsaid or unclear:
+
+11. The step-2 pass uses the total-mass composition (fixed in CANDIDATES before any number), and the word did not say so. Item 6 gave the invalid factor as the reason for not
+    grading the two-body reading. The reviewer computed a valid one, and the member is still above the band.
+12. HSX5's S4 values below the canonical floor (all three fields) and EXT below it at 2.32 were in the output files but not reported.
+13. The exponential law's two-body reading was not computed or mentioned, although the record's factor is valid there. It is above the band.
+14. QUMOND's Q2 was printed without its sign (negative here), which hid that the pass is a cancellation. The width of C was not given.
+15. The second wrong-signed gradient that sigma = +1 brings was not stated.
