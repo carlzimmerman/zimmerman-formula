@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (870 rows)
+## Totals (874 rows)
 
-- **572 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **576 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **148 produced a number.** 61 produced one determinate value; 87 are menus of several values from
+- **149 produced a number.** 61 produced one determinate value; 88 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -152,7 +152,7 @@ fact.
 | QG Quantum-gravity programmes (asymptotic safety, DSSYK, RG improvement) | 29 | 6 | 1 | 22 | 0 | 0 |
 | KS Kinetic / settling / collective / cold-energy dynamics | 37 | 2 | 2 | 33 | 0 | 0 |
 | CC Cosmological consistency (horizons, epochs, H0, unimodular, sequestering) | 51 | 2 | 4 | 40 | 0 | 0 |
-| NU Numerology and grammar searches (flagged) | 32 | 1 | 4 | 9 | 0 | 0 |
+| NU Numerology and grammar searches (flagged) | 36 | 1 | 5 | 12 | 0 | 0 |
 | OB Observational determinations of kappa (NOT derivations) | 58 | 0 | 0 | 0 | 0 | 48 |
 | AU Audits, controls, meta-analyses | 180 | 0 | 0 | 0 | 1 | 0 |
 | LN Logic / Lean formalisations | 16 | 0 | 0 | 0 | 1 | 0 |
@@ -807,6 +807,10 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K743 | W4-19/L6 | `why_4_puzzle/W4_19_literature_addendum` | Funkhouser 2006 (physics/0502049): large-number scaling a0 ~ c Lambda^(1/2), factor b free | - | free | FREE: order statement; a0 = c H_Lambda reading gives sqrt(8pi/3) 2.894 pi-odd | 726716bac |
 | K864 | HCM1-hand | `closure_2026_12_21/HCM1_horizon_crystal_melting/RESULT.md` | 29 values tried by hand in the same sitting, none taken further: particle shares, e-fold shares, same modes, P-field fluctuations, defect pairs, a matrix model, baryon share, Jeans length, largest black hole, Eyring viscosity, near-horizon quanta, grain at its quantum size, averages of the horizon's pull | {0.485, 0.479, 0.462, 0.456, 0.331, 0.34, 0.423, 0.299, 1.77, 2.31, 0.342, 1.0, 0.5, 5.01, 2.89, 0.4515, 0.430, 0.564, 0.399, 0.557, 1.67, 0.399, 0.450, 0.577, 0.461, 0.482, 1.447, 0.543, 1.085} | menu | NUMEROLOGY, hand trials only, listed so that the count of tries stays honest: 13 of 29 between 0.40 and 0.56, no route taken further; 21 of them are in the frozen criteria, section 4, the rest in RESULT.md, section 8 | 77cbbf07fb |
 | K868 | PGL1-hand | `closure_2026_12_22/PGL1_planck_grain_lattice/FROZEN_CRITERIA.md` | about 50 values tried by hand in the same sittings, none taken further: section 7 of the criteria and the last section of RESULT.md (horizon pulls, pure numbers, halo hearts, moving dark energy, strength of solids, compactness, other laws) | {0.4614, 0.4824, 0.5427, 0.5016, 0.5642, 0.5774, 0.5908, 0.3257, 0.651, 0.428, 0.4214, 0.328, 0.551, 0.456, 0.296, 0.458, 0.713, 0.508, 0.5117, 0.418, 0.399, 0.691, 0.133, 0.244} | menu | NUMEROLOGY, hand trials only, listed so that the count of tries stays honest: about half land between 0.40 and 0.60; one pair energy per cell gives 1/2 only with the pull at half strength | f3c416da3a |
+| K871 | MGE1 | `closure_2026_12_22/MGE1_medium_at_the_edge/mge1.py` | thin medium held by a constant force and jostled, on the edge of collapse (4 pi G n kT = a0^2): free energy -n kT [x - ln(1+x)] gives form B exactly; a0 = s sqrt(4 pi G rho_m) | - | free | SHAPE ONLY: kappa = sqrt(4 pi)(s/c) sqrt(rho_m/rho), two free numbers; as thin as dark energy it settles in 14.3 / 11.8 Gyr; quick means as dense as a halo and then c and rho drop out; nothing holds it at the edge (Lean, 14 theorems; no independent review yet) | 810e754567 |
+| K872 | MGE1-charge | `closure_2026_12_22/MGE1_medium_at_the_edge/RESULT.md` | the medium of K871 with a charge q in place of weight: q and the mass drop out, a0^2 = 4 pi G P, P = n kT its heat pressure; settles q/m times faster | - | free | ONE RATIO LEFT, NOT FIXED: kappa^2 = 4 pi P/(rho c^2), 1/2 exactly at P = rho c^2/(16 pi) (Lean); no reason for that value; edge of collapse and one-sided floor stay premises; this part not reviewed. Corrects K871: least time 20.2 / 16.8 Gyr (14.3 / 11.8 is only the shortest scale), and K871 is now reviewed (CONFIRMED WITH CORRECTIONS) | 810e754567 |
+| K873 | FDE1 | `closure_2026_12_22/FDE1_pressure_must_be_fed/fde1.py` | the heat pressure K872 left open must be kept up while space grows, so something must pay: if dark energy pays, 1 + w >= s kappa^2/(4 pi), s = energy plus pressure per piece in k T (2 bead, 14/3 three directions) | - | free | PRICE, NOT FIXED: at 1/2 canonical w >= -0.960 (bead, ALLOWED) or -0.907 (three directions, EXCLUDED, fragile) against DESI DR2 with the microwave background; alt -0.942 STRAINED, -0.864 EXCLUDED. If the cold part pays, the expansion shows nothing (after the criteria; hard in voids); unfed, a0 goes as a^-3/2. None sets P. Review CONFIRMED WITH CORRECTIONS | be015a39bb |
+| K874 | FDE1-feed | `closure_2026_12_22/FDE1_pressure_must_be_fed/fde1.py` | dark energy feeds the medium of K872 at the rate a0/c (posit, CFG360 C4) while space thins it: a0 = c H/(2 s) in empty space, less today | {0.384, 0.256, 0.175, 0.153} | menu | FAIL: pure numbers (canonical; alt 0.318 to 0.127), at most 0.384; a0 at z = 1 half of today (power of H -1.28); depends on the dark share today, so no constant | be015a39bb |
 
 ## OB: Observational determinations of kappa (NOT derivations)
 
