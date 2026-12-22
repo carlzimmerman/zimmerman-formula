@@ -112,4 +112,23 @@ One question for any theory in which a galaxy keeps its counted halo: the law ac
 **Reading, fixed now.** CONFLICT if the smallest R_end that keeps the lens advantage (all six set-ups; kinder of (i), (ii)) is larger than the largest R_end that shear leaves CONSISTENT; OVERLAP otherwise. Printed for: local theories (K runs), any theory with the law round every such galaxy (B), any theory with the law round one in four (B). OVERLAP would name a window worth building for; it would not be a theory.
 Expected: CONFLICT for local theories 0.95, for any theory 0.7, for one galaxy in four 0.4.
 
+## 11. The one local way out: thin gas does not feed the law (fourth version; 2026-12-22, committed before any number of it)
+
+**Why.** The general argument (`light_in_mix`) needs the web to hold at least as large a share of law-feeding ordinary matter as a galaxy's outskirts. It does if all ordinary matter counts: 0.156 against 0.04 to 0.08. But about nine tenths of the ordinary matter is thin gas between galaxies, and no galaxy row counts it.
+If only ordinary matter settled in galaxies (stars and cold gas) feeds and feels the law, the web's share is f_s = 0.0035 / 0.315 = 0.011 (Fukugita and Peebles 2004: stars 0.0027, atomic and molecular gas 0.0008).
+In well mixed matter of share f the law is closed wherever Newton's pull N is at least f a0 / (1 - f): for 0.156 that is 0.185 a0, never reached in today's web; for 0.011 it is 0.011 a0, near the web's typical pull. Outskirts of share p stay open up to p a0 / (1 - p). Between the two the same equation leaves the web to Newton and gives the outskirts the law. This window is to be proved in Lean.
+
+**The version.** The first field energy, unchanged. The extra field is fed by settled matter alone; thin gas is counted with cold dark energy and feels y; light feels y + u as before. Range term n 2, xi 1000 (the second equation's; any xi above about 36 passes T3). By hand: the rule that thin gas does not count. No mechanism is offered, and thin gas and light then fall differently.
+Credit: NWT9 met the same thin gas as its obstacle, in growth at forest scales.
+
+**Tests.** `ovl1_settled.py`: T3, T4 (share f_s; the gas line is read for settled matter and for everything else), T5, T8, T9 with n 2, xi 1000, old lines. `ovl1_light.py`: run g1 (share 0.011), words as in section 3. Sensitivity: share doubled and times four (g2, g4). MUTATE: all ordinary matter counts (0.156); T4 must fail, exit 1.
+Rows: galaxies and lenses already count settled matter only. Clusters and groups then read their haloes alone, because their hot gas no longer feeds the law. Word 2 is therefore read from numbers on record: FAILS (G11a, groups R2500).
+
+**Door**, as in section 8: OPEN if T3, T4, T5, T8, T9 are met, the shear word is CONSISTENT and Planck passes; AJAR if TENSION; else CLOSED.
+**What OPEN allows to be said:** a galaxy can hold both in a healthy field equation that passes growth, raw shear and Planck, with no number tuned for growth, if thin gas between galaxies does not feed the law. Not "solved": the rule about gas has no mechanism, rows G11a and groups R2500 stay failed, T6 and T7 are carried, discs stay strained.
+
+**The outside pull, information.** The lens rows treat a galaxy as alone in the world. Where the web pulls on it with e, the law closes once law(b) falls below e. The isolated lenses are printed with reading (i) of section 10, the law ending where law(b) = e, for e = 0.004, 0.008 and 0.016 a0. (The web's typical pull is 0.008 a0 from long waves and 0.016 a0 on the meshes.)
+
+Expected: OPEN 0.7 / 0.65. Lens advantage kept (all six set-ups) at e = 0.008: 0.15.
+
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
