@@ -1,0 +1,76 @@
+NWT8; h 0.674, Omega_m 0.315
+
+== (i) and (ii): the galaxy, member T2 (T3 below)
+PASS KA_solver: reach operator on a small ball against the Yukawa form at 100, 300, 1000 kpc: 0.9988, 1.0000, 1.0003
+PASS KA_law_returned: reach 3000 Mpc returns the law at 10, 100, 1000 kpc: 1.0000, 1.0000, 1.0000, 1.0000, 1.0000, 1.0000
+   z = 0.0: size of the other terms in J, 6 (H r/c)^2: 10 kpc 3.0e-11, 30 kpc 2.7e-10, 100 kpc 3.0e-09; clock tilt term (600 km/s) 3 Om_m H^2 v^2/c^2 over 4 pi G rho_mean: 8e-6 at most
+     1e+09 Msun: cosmic mean mass inside 100 kpc / M_b = 0.166; extra pull at 100 kpc if the galaxy sat in an otherwise EMPTY sphere: 0.91 of the law (every contrast-sourced law shares this)
+     6e+10 Msun: cosmic mean mass inside 100 kpc / M_b = 0.003; extra pull at 100 kpc if the galaxy sat in an otherwise EMPTY sphere: 1.00 of the law (every contrast-sourced law shares this)
+   z = 0.5: size of the other terms in J, 6 (H r/c)^2: 10 kpc 5.3e-11, 30 kpc 4.8e-10, 100 kpc 5.3e-09; clock tilt term (600 km/s) 3 Om_m H^2 v^2/c^2 over 4 pi G rho_mean: 8e-6 at most
+     1e+09 Msun: cosmic mean mass inside 100 kpc / M_b = 0.561; extra pull at 100 kpc if the galaxy sat in an otherwise EMPTY sphere: 0.66 of the law (every contrast-sourced law shares this)
+     6e+10 Msun: cosmic mean mass inside 100 kpc / M_b = 0.009; extra pull at 100 kpc if the galaxy sat in an otherwise EMPTY sphere: 1.00 of the law (every contrast-sourced law shares this)
+PASS ii_canonical: T2 keeps the law at 10, 30, 100 kpc, z = 0 and 0.5; largest other term 8.0e-06 (line 0.1)
+PASS ii_alt: T2 keeps the law at 10, 30, 100 kpc, z = 0 and 0.5; largest other term 8.0e-06 (line 0.1)
+
+== (iii) growth
+   web field today 9.515e-13 m/s^2 (NWT3 9.52e-13)
+[canonical] with the cold component, T2: growth over standard, z = 2 / today: 4.76 / 9.23 (no scale dependence below the horizon; NWT3 E4 (4.76, 9.23))
+PASS KA_NWT3_canonical: NWT3's E4 returned within 2 per cent
+[canonical] baryons alone, contrast over standard at z = 2 / today, by starting contrast: 0.001: 1.72/2.12; 0.003: 1.76/2.15; 0.01: 1.81/2.21; 0.03: 1.89/2.28; 0.1: 2.04/2.41; 0.3: 2.25/2.59
+     no starting contrast in 1e-4 to 10 matches z = 2
+[alt] with the cold component, T2: growth over standard, z = 2 / today: 5.40 / 10.69 (no scale dependence below the horizon; NWT3 E4 (5.4, 10.69))
+PASS KA_NWT3_alt: NWT3's E4 returned within 2 per cent
+[alt] baryons alone, contrast over standard at z = 2 / today, by starting contrast: 0.001: 2.07/2.56; 0.003: 2.11/2.60; 0.01: 2.18/2.65; 0.03: 2.27/2.74; 0.1: 2.43/2.88; 0.3: 2.67/3.09
+     no starting contrast in 1e-4 to 10 matches z = 2
+
+== Rescue T3: reach 1/m
+   reach following the expansion (m ~ H)
+   [canonical] 0.3 Mpc: law share 1e9 0.99/0.91/0.17/0.00/0.00  6e10 1.00/0.98/0.74/0.02/0.01 (10/30/100/300/1000 kpc; last change 5e-14); growth z=2 k .05/.2 1.000/1.000; z=3 k 1/3 1.00/1.04; law LOST, growth ok, forest scales ok
+   [canonical] 0.5 Mpc: law share 1e9 1.00/0.96/0.49/0.00/0.00  6e10 1.00/0.99/0.87/0.12/0.01 (10/30/100/300/1000 kpc; last change 4e-11); growth z=2 k .05/.2 1.000/1.000; z=3 k 1/3 1.00/1.18; law LOST, growth ok, forest scales FAIL
+   [canonical] 1 Mpc: law share 1e9 1.00/0.99/0.78/0.00/0.00  6e10 1.00/1.00/0.95/0.53/0.01 (10/30/100/300/1000 kpc; last change 6e-10); growth z=2 k .05/.2 1.000/1.000; z=3 k 1/3 1.05/2.15; law LOST, growth ok, forest scales FAIL
+   [canonical] 1.5 Mpc: law share 1e9 1.00/0.99/0.88/0.14/0.00  6e10 1.00/1.00/0.98/0.71/0.01 (10/30/100/300/1000 kpc; last change 6e-15); growth z=2 k .05/.2 1.000/1.001; z=3 k 1/3 1.17/3.88; law LOST, growth ok, forest scales FAIL
+   [canonical] 2 Mpc: law share 1e9 1.00/1.00/0.92/0.32/0.00  6e10 1.00/1.00/0.98/0.80/0.01 (10/30/100/300/1000 kpc; last change 1e-09); growth z=2 k .05/.2 1.000/1.003; z=3 k 1/3 1.37/5.73; law ok, growth ok, forest scales FAIL
+   [canonical] 3 Mpc: law share 1e9 1.00/1.00/0.96/0.56/0.00  6e10 1.00/1.00/0.99/0.89/0.09 (10/30/100/300/1000 kpc; last change 1e-09); growth z=2 k .05/.2 1.000/1.014; z=3 k 1/3 1.98/8.28; law ok, growth ok, forest scales FAIL
+   [canonical] 5 Mpc: law share 1e9 1.00/1.00/0.98/0.77/0.00  6e10 1.00/1.00/1.00/0.95/0.41 (10/30/100/300/1000 kpc; last change 2e-09); growth z=2 k .05/.2 1.001/1.071; z=3 k 1/3 3.58/9.83; law ok, growth FAILS, forest scales FAIL
+   [alt] 0.3 Mpc: law share 1e9 0.99/0.90/0.14/0.00/0.00  6e10 1.00/0.98/0.72/0.02/0.01 (10/30/100/300/1000 kpc; last change 4e-11); growth z=2 k .05/.2 1.000/1.000; z=3 k 1/3 1.00/1.04; law LOST, growth ok, forest scales ok
+   [alt] 0.5 Mpc: law share 1e9 1.00/0.95/0.46/0.00/0.00  6e10 1.00/0.99/0.86/0.09/0.01 (10/30/100/300/1000 kpc; last change 6e-11); growth z=2 k .05/.2 1.000/1.000; z=3 k 1/3 1.00/1.18; law LOST, growth ok, forest scales FAIL
+   [alt] 1 Mpc: law share 1e9 1.00/0.99/0.77/0.00/0.00  6e10 1.00/1.00/0.95/0.50/0.01 (10/30/100/300/1000 kpc; last change 1e-10); growth z=2 k .05/.2 1.000/1.000; z=3 k 1/3 1.05/2.19; law LOST, growth ok, forest scales FAIL
+   [alt] 1.5 Mpc: law share 1e9 1.00/0.99/0.87/0.11/0.00  6e10 1.00/1.00/0.97/0.69/0.01 (10/30/100/300/1000 kpc; last change 2e-09); growth z=2 k .05/.2 1.000/1.001; z=3 k 1/3 1.17/4.07; law LOST, growth ok, forest scales FAIL
+   [alt] 2 Mpc: law share 1e9 1.00/1.00/0.91/0.29/0.00  6e10 1.00/1.00/0.98/0.79/0.01 (10/30/100/300/1000 kpc; last change 5e-10); growth z=2 k .05/.2 1.000/1.003; z=3 k 1/3 1.38/6.17; law ok, growth ok, forest scales FAIL
+   [alt] 3 Mpc: law share 1e9 1.00/1.00/0.95/0.54/0.00  6e10 1.00/1.00/0.99/0.88/0.07 (10/30/100/300/1000 kpc; last change 3e-11); growth z=2 k .05/.2 1.000/1.014; z=3 k 1/3 2.02/9.20; law ok, growth ok, forest scales FAIL
+   [alt] 5 Mpc: law share 1e9 1.00/1.00/0.98/0.75/0.00  6e10 1.00/1.00/1.00/0.94/0.38 (10/30/100/300/1000 kpc; last change 3e-09); growth z=2 k .05/.2 1.001/1.073; z=3 k 1/3 3.80/11.18; law ok, growth FAILS, forest scales FAIL
+   reach constant in proper length
+   [canonical] 0.3 Mpc: law share 1e9 0.99/0.91/0.17/0.00/0.00  6e10 1.00/0.98/0.74/0.02/0.01 (10/30/100/300/1000 kpc; last change 5e-14); growth z=2 k .05/.2 1.273/2.026; z=3 k 1/3 4.99/7.53; law LOST, growth FAILS, forest scales FAIL
+   [canonical] 0.5 Mpc: law share 1e9 1.00/0.96/0.49/0.00/0.00  6e10 1.00/0.99/0.87/0.12/0.01 (10/30/100/300/1000 kpc; last change 4e-11); growth z=2 k .05/.2 1.418/2.472; z=3 k 1/3 5.47/6.75; law LOST, growth FAILS, forest scales FAIL
+   [canonical] 1 Mpc: law share 1e9 1.00/0.99/0.78/0.00/0.00  6e10 1.00/1.00/0.95/0.53/0.01 (10/30/100/300/1000 kpc; last change 6e-10); growth z=2 k .05/.2 1.721/3.315; z=3 k 1/3 5.36/5.70; law LOST, growth FAILS, forest scales FAIL
+   [canonical] 1.5 Mpc: law share 1e9 1.00/0.99/0.88/0.14/0.00  6e10 1.00/1.00/0.98/0.71/0.01 (10/30/100/300/1000 kpc; last change 6e-15); growth z=2 k .05/.2 1.977/3.892; z=3 k 1/3 5.09/5.22; law LOST, growth FAILS, forest scales FAIL
+   [canonical] 2 Mpc: law share 1e9 1.00/1.00/0.92/0.32/0.00  6e10 1.00/1.00/0.98/0.80/0.01 (10/30/100/300/1000 kpc; last change 1e-09); growth z=2 k .05/.2 2.205/4.283; z=3 k 1/3 4.89/4.96; law ok, growth FAILS, forest scales FAIL
+   [canonical] 3 Mpc: law share 1e9 1.00/1.00/0.96/0.56/0.00  6e10 1.00/1.00/0.99/0.89/0.09 (10/30/100/300/1000 kpc; last change 1e-09); growth z=2 k .05/.2 2.600/4.717; z=3 k 1/3 4.63/4.66; law ok, growth FAILS, forest scales FAIL
+   [canonical] 5 Mpc: law share 1e9 1.00/1.00/0.98/0.77/0.00  6e10 1.00/1.00/1.00/0.95/0.41 (10/30/100/300/1000 kpc; last change 2e-09); growth z=2 k .05/.2 3.205/4.985; z=3 k 1/3 4.38/4.39; law ok, growth FAILS, forest scales FAIL
+   [alt] 0.3 Mpc: law share 1e9 0.99/0.90/0.14/0.00/0.00  6e10 1.00/0.98/0.72/0.02/0.01 (10/30/100/300/1000 kpc; last change 4e-11); growth z=2 k .05/.2 1.315/2.171; z=3 k 1/3 5.60/8.62; law LOST, growth FAILS, forest scales FAIL
+   [alt] 0.5 Mpc: law share 1e9 1.00/0.95/0.46/0.00/0.00  6e10 1.00/0.99/0.86/0.09/0.01 (10/30/100/300/1000 kpc; last change 6e-11); growth z=2 k .05/.2 1.481/2.683; z=3 k 1/3 6.18/7.72; law LOST, growth FAILS, forest scales FAIL
+   [alt] 1 Mpc: law share 1e9 1.00/0.99/0.77/0.00/0.00  6e10 1.00/1.00/0.95/0.50/0.01 (10/30/100/300/1000 kpc; last change 1e-10); growth z=2 k .05/.2 1.827/3.660; z=3 k 1/3 6.09/6.49; law LOST, growth FAILS, forest scales FAIL
+   [alt] 1.5 Mpc: law share 1e9 1.00/0.99/0.87/0.11/0.00  6e10 1.00/1.00/0.97/0.69/0.01 (10/30/100/300/1000 kpc; last change 2e-09); growth z=2 k .05/.2 2.121/4.336; z=3 k 1/3 5.77/5.94; law LOST, growth FAILS, forest scales FAIL
+   [alt] 2 Mpc: law share 1e9 1.00/1.00/0.91/0.29/0.00  6e10 1.00/1.00/0.98/0.79/0.01 (10/30/100/300/1000 kpc; last change 5e-10); growth z=2 k .05/.2 2.384/4.798; z=3 k 1/3 5.54/5.62; law ok, growth FAILS, forest scales FAIL
+   [alt] 3 Mpc: law share 1e9 1.00/1.00/0.95/0.54/0.00  6e10 1.00/1.00/0.99/0.88/0.07 (10/30/100/300/1000 kpc; last change 3e-11); growth z=2 k .05/.2 2.840/5.318; z=3 k 1/3 5.24/5.27; law ok, growth FAILS, forest scales FAIL
+   [alt] 5 Mpc: law share 1e9 1.00/1.00/0.98/0.75/0.00  6e10 1.00/1.00/1.00/0.94/0.38 (10/30/100/300/1000 kpc; last change 3e-09); growth z=2 k .05/.2 3.545/5.648; z=3 k 1/3 4.96/4.97; law ok, growth FAILS, forest scales FAIL
+[canonical] reaches that keep the galaxy law and meet the growth line: [2, 3] Mpc; the forest scales too: none
+[alt] reaches that keep the galaxy law and meet the growth line: [2, 3] Mpc; the forest scales too: none
+[canonical] T3 at 2 and 3 Mpc WITHOUT a cold component: contrast at z = 2 over standard, k 0.05 and 0.2, start 0.01 and 0.1: 0.0017 to 0.0171 (line 0.98 to 1.02)
+[alt] T3 at 2 and 3 Mpc WITHOUT a cold component: contrast at z = 2 over standard, k 0.05 and 0.2, start 0.01 and 0.1: 0.0017 to 0.0171 (line 0.98 to 1.02)
+
+== The cold component falls in: G10a with the law on all mass (DCS1, read)
+[canonical] rms 0.1051 dex against 0.066: FAILS; T3 does not help, its law is whole inside 100 kpc
+[alt] rms 0.1199 dex against 0.066: FAILS; T3 does not help, its law is whole inside 100 kpc
+
+== (iv), (v): information
+[canonical] T1: waves ahead of light by 1.4e-08 on GW170817's path, Milky Way part only = 677 days (seen 1.7 s): T1 FAILS. T2, T3: exactly c
+[alt] T1: waves ahead of light by 1.6e-08 on GW170817's path, Milky Way part only = 745 days (seen 1.7 s): T1 FAILS. T2, T3: exactly c
+   Cassini, unscreened (stored, CQ2X1): Q2 3.114e-26 / 3.480e-26 s^-2 against 5.2e-27: T2 fails too without a screen of L* = 25 pc, a further FITTED length
+   alpha1 = -8W/(1+W), alpha2 = -W/(1+W) (NWT3 E1/E4 form, not rederived here): at 1 AU unscreened -1.3e-07, -1.6e-08 / -1.5e-07, -1.9e-08; lines 1e-4, 4e-7
+
+== Word
+[canonical] FAILS AT (iii); rescue T3 meets the growth line at [2, 3] Mpc but not the G10a clause
+[alt] FAILS AT (iii); rescue T3 meets the growth line at [2, 3] Mpc but not the G10a clause
+
+0 FAIL []
