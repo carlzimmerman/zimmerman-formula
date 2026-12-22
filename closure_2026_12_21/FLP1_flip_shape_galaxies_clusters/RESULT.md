@@ -54,6 +54,7 @@ decision of 2026-11-09 lists groups as failing the law and every share rule trie
 below v*, with no exception for groups. Its re-read of the group row (RNP1 row 17) looked only at R500, outside R_3, and found no power. At R2500 there is power and the rule misses.
 - The code behind that row is not the bare law: it adds a cold part in the reference shape (17 to 42 per cent of the share). The blind check rebuilt that layout and still finds the groups
   1.57 / 1.52 times too heavy. The wording and the code disagree, and which one rule 6 means is Carl's to say.
+  (Added 2026-12-21, later: settled for the written wording, `../CARLS_DECISION_2026-12-21_RULE_6_WORDING.md`; row 17 re-read in `../R6W1_rule6_wording_row17/`, word unchanged.)
 
 ## Where the flip is
 
