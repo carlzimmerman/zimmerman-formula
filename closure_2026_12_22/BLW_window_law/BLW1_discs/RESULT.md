@@ -56,7 +56,7 @@ T = log10 of the pull over the algebraic law, at U 0.6, canonical, slow | fast g
 
 | ball | gauss | poisson | AQUAL | measured, as quoted by lane SYN18 |
 |---|---|---|---|---|
-| 85 to 115; 91 to 122 | 86 to 116; 93 to 123 | 81 to 108; 86 to 115 | 72 to 92; 75 to 97 | 66.4 +- 2.2 (not re-read here) |
+| 85 to 115; 91 to 122 | 86 to 116; 93 to 123 | 81 to 108; 86 to 115 | 72 to 92; 75 to 97 | 66.4 +- 2.2 (this record's fit to the 43 rows of Bovy & Rix 2013, who print 67; read in KTG1) |
 
 **Pulsars, graded as PSR1 graded AQUAL:** HALO PREFERRED on both footings for every window. chi2 halo minus chi2 window is -130 to -89 / -132 to -87 for the ball, against -100 to -65 / -96 to -57 for AQUAL. No model describes these data well (chi2 per pulsar 30 to 40).
 **Curve (G12, MGR1's rule):** FAILS on both footings for every window, because of the mass inside 50 kpc (Brooks et al.; all three cuts vote against). Speed at 50 kpc with the census stars: ball 193 / 202, gauss 188 / 196, poisson 184 / 192 km/s, against 168 to 170 +- 3 measured.

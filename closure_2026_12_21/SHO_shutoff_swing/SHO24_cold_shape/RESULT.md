@@ -64,9 +64,9 @@ momentum. A round start ends at 0.87-0.99, so "round" can be had, by starting ro
 | round, by hand | 1 | 43.9-64.3 | 44.8-65.7 | 17.2-19.7 | 19.4-21.7 |
 | C1 (section 5) | 0.72-0.82 | 47.2-67.1 | 48.2-68.7 | 19.1-20.8 | 21.5-23.0 |
 
-**Not blind, moves no gate word.** Distance of each range from the published value, in its errors:
+**Not blind, moves no gate word.** Distance of each range from the measured value, in its errors (66.4 +- 2.2 is this record's fit to the 43 rows of Bovy & Rix 2013, who print 67; citation corrected 2026-12-22, KTG1):
 
-| published | A1 can / alt | round can / alt | C1 can / alt | A2/A3 |
+| measured | A1 can / alt | round can / alt | C1 can / alt | A2/A3 |
 |---|---|---|---|---|
 | 66.4 +- 2.2 | 2.0 / 3.9 | 0.9 / 0.3 | 0 / 0 | 0, because the range is wide |
 | 66.0 +- 4.5 | 1.1 / 2.0 | 0.4 / 0.1 | 0 / 0 | 0, same reason |

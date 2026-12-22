@@ -69,7 +69,7 @@ The last line: the two zones ask for different things, so undoing T by a fixed m
 | action + NFW 5.41 M_b | 101.6 / 106.6 | +14 % | +7 to +9 % | 1.35, 1.05 |
 | RM-phi, capped or not | **73.4 / 74.6** | -1 % | -5 to -6 % | 1.00, 1.00 |
 
-Published: 66.4 +- 2.2 (SHO24). Any addition to the action's field pushes the vertical pull further off; a round cloud brings it close. Same direction as the outer discs, but baryon-dependent.
+Measured: 66.4 +- 2.2 (SHO24; this record's fit to the 43 rows of Bovy & Rix 2013, who print 67; citation corrected 2026-12-22, KTG1). Any addition to the action's field pushes the vertical pull further off; a round cloud brings it close. Same direction as the outer discs, but baryon-dependent.
 Solar System: the capped cloud gives below 1e-14 m/s^2 at 0.1 pc, so nothing there and Newton for wide binaries; uncapped, the cloud needs form B's screen like the law itself.
 ## 5. What would change the verdict
 An equation that makes the cold dark energy round and fixes its amount, tested first beyond two lengths (RM-s has no constant and leaves T at -0.11 +- 0.25). Lane E7 (round medium) is the same question; compare before counting twice.

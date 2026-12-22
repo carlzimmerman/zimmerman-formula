@@ -30,7 +30,7 @@ Picture: orbits keep their size and energy; only their planes tip toward the dis
 ## Outside rotation curves (nothing fitted, not blind)
 - **Milky Way, pull toward the plane, 43 radii** (Bovy and Rix; nine baryon variants, best one quoted): chi2 41.4 / 40.2. Settling rule 57 / 58, action 71 / 79, round relation 97 / 86, best halo of the record 70; above 73.3 is excluded. The best of everything tried on these rows here, on ordinary baryon weights.
 - Milky Way speeds: +3.6, +2.5, +1.5 km/s over the round relation at 8, 12, 16 kpc (alt +3.9, +2.8, +1.8). The settling rule lowers them by 8 to 15.
-- Pull at the Sun, 1.1 kpc up: 50 to 79 / 52 to 84 Msun/pc^2 over the baryon models, published 66.4 +- 2.2. The two middle rows bracket it (60, 70 / 63, 74).
+- Pull at the Sun, 1.1 kpc up: 50 to 79 / 52 to 84 Msun/pc^2 over the baryon models, measured 66.4 +- 2.2 (this record's fit to the 43 rows of Bovy & Rix 2013, who print 67; citation corrected 2026-12-22, KTG1). The two middle rows bracket it (60, 70 / 63, 74).
 - DiskMass (vertical star speeds, 30 discs), predicted over measured at 1.5 / 2.2 lengths: 1.40 / 1.37 (alt 1.38 / 1.34). Action 1.55, settling 1.45, round cloud 1.3. Every law reads too high; decides nothing.
 - Gas thickness, five edge-on galaxies, 43 rings, three readings of the line width: chi2 83 / 53 / 35 (alt 75 / 50 / 37), between the action (42 / 46 / 56) and the round cloud (117 / 68 / 32). The answer hangs on the line width.
 

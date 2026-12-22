@@ -14,7 +14,7 @@ and it fails other data:
   Licquia & Newman 2016 (2.64 ± 0.13) put it 2.8σ or more out. No cell passes with R_d inside that range.
 - **Needs the lightest local column.** Every passing cell has Σ_b = 40.3–43.7 M☉ pc⁻², McKee+15's −2σ to −1σ. The passing
   cells sit on the box edge.
-- **Misses Bovy & Rix's summary numbers.** Every passing cell has K_z(R₀) = 76.7–80.9 against 66.4 ± 2.2 (+4.7 to +6.6σ).
+- **Misses the summary of Bovy & Rix's rows** (this record's own fit; they print 67 and 2.7 kpc; citation corrected 2026-12-22, KTG1). Every passing cell has K_z(R₀) = 76.7–80.9 against 66.4 ± 2.2 (+4.7 to +6.6σ).
   Its K_z scale length h = 3.0–3.5 kpc is +2.1 to +5.3σ above 2.72 ± 0.15. The frozen χ² line, an absolute goodness of fit
   over 43 MAPs with σ ⊕ 5 %, does not catch an amplitude offset of this size (A1 D1–D2). No cell of the box with v_c(R₀)
   in the line reaches K_z(R₀) below 76.66 / 76.91 (A2 D5).
@@ -85,7 +85,7 @@ still passes. D3-ref passes: B1 through P4's solver gives S3's AQ_iso law slopes
 **D5 (AMENDMENT A2; `A1_diagnostics.<foot>.D5`).** Of the 26 / 30 cells whose v_c(R₀) is inside the line, the lowest
 K_z(R₀) is **76.66 / 76.91** (+4.7 / +4.8σ above 66.4 ± 2.2). The lowest K_z(R₀) anywhere in the box is 69.21 / 73.18
 (+1.3 / +3.1σ), at Σ_b 40.3 and R_d 3.6, where v_c(R₀) is only 180.8 / 185.9 km/s. So no cell of the box gets both
-Bovy & Rix's summary K_z(R₀) and v_c(R₀). Scored that way, K + V would be AQUAL-structural in this box. That reading is
+the fitted K_z(R₀) and v_c(R₀). Scored that way, K + V would be AQUAL-structural in this box. That reading is
 post-result and carries no verdict weight.
 
 ## (ii) S3 Part A under S2 (FROZEN_CRITERIA §3; `ii.<foot>`, `S2_data`)
@@ -138,7 +138,7 @@ central cell gives χ²_Kz 119.3 / 97.5 and v_c 188.6 / 192.8 (`x5_mw_joint_bary
 - **FEASIBLE is not a fit, and it does not say the Milky Way has these baryons.**
   - The passing cells sit at the box's light-column edge and at short R_d. They contradict Licquia & Newman 2016's
     scale length.
-  - Bovy & Rix's fitted K_z(R₀) and h are still missed by ≥ 4.7σ and ≥ 2.1σ.
+  - K_z(R₀) and h as fitted to Bovy & Rix's rows are still missed by ≥ 4.7σ and ≥ 2.1σ.
   - The Eilers curve is not fitted beyond R₀.
   - A frozen line that tested BR13's summary K_z(R₀) instead of the per-MAP χ² would have given AQUAL-STRUCTURAL (D5: no
     v_c-passing cell has K_z(R₀) below 76.66 / 76.91). This reading is post-result and has no verdict weight.

@@ -43,10 +43,10 @@ curve together under the flagship?
 - **The Milky Way miss is a baryon-scale question, not a halo failure.** With a short disc, about 1.9 kpc, the flagship
   passes all four lines on both footings with no parameter changed.
   - It has the Sun's orbital speed.
-  - It has the local vertical pull: both the 43-MAP χ² and Bovy & Rix's summary 66.4 ± 2.2.
+  - It has the local vertical pull: both the 43-MAP χ² and 66.4 ± 2.2, this record's fit to those Bovy & Rix rows (they print 67; citation corrected 2026-12-22, KTG1).
   - It has Ou+24's curve to 27 kpc.
 - **The law does worse on the same box (X5, context).** The law (v3 AQUAL) also needs the short disc. Its passing cells
-  miss Bovy & Rix's summary K_z by +4.7 to +6.6σ (K_z(R₀) 76.7–80.9). Route E's passing cells sit at 65–71 on that
+  miss that fitted K_z by +4.7 to +6.6σ (K_z(R₀) 76.7–80.9). Route E's passing cells sit at 65–71 on that
   summary. So this is the first model in the record to clear V_c(R₀), both K_z tests and the Ou+24 curve together. It
   does so only with a disc shorter than Licquia & Newman allow.
 - **The OS1 scaling is load-bearing.** The MUTATE run uses q = 0 (X38 core). It reaches **V+K ONLY** on both footings: 8
