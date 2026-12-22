@@ -2,6 +2,11 @@
 
 Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Frozen criteria f2ea2ef6c9, candidates 9b24131bdc.
 
+> **Correction by the coordinating session (12-22, after the lane closed; `nwt31_add_range.py`, `.out`).** Step 3 says "No range serves both rows" and point 3 below says the winner fails growth. Step 3 tried ranges up to 2 Mpc and then no end at all.
+> In between there is room. With a range that shrinks going back in time (NWT26's form), the yielding rule at the best setting passes both growth lines and keeps the rows it had: power 4 of the expansion rate, 21 / 15 Mpc today: matter +0.4 / +0.0 per cent, gas +5.0, Li et al. 23.7 / 21.6 (line 30.6), KRR 150 / 135;
+> power 6, 44 / 40 Mpc: matter +1.3, gas +1.3 / +1.6, Li 25.5 / 27.8, KRR 146 / 121 (canonical / alt). With the assumed web field three times weaker, powers 6 to 10 still pass both; power 4 passes growth, and Li et al. only on alt with the lump cut at R200, on both footings with the long lump. A length that does not shrink does not work, and power 2 loses Li et al. with the lump cut at R200.
+> So growth does not kill this rule; it costs two more chosen numbers, the range today and its power. The words above are unchanged: G11a still fails. Post hoc, linear growth only, sets no word.
+
 | footing | word one | word two |
 |---|---|---|
 | **canonical** | **PARTLY (G11a fails)** | **LAW NEEDED** |
