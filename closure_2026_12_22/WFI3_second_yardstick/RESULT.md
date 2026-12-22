@@ -1,0 +1,40 @@
+# WFI3 result: a second simulation, with gas, stars and black holes
+
+2026-12-22. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. "Cold" means cold dark energy, never a particle.
+
+## Answer
+
+**By the frozen rule: SIMBA DOES AS THE FIRST SIMULATION DID. By our own reading: FRAGILE, and it says less than the word does.** Simba's own blue galaxies do not show the sky's mix of slow and close-in companions. The box is too small to say it firmly.
+
+This is not evidence for the law. The law was not tested here.
+
+## Numbers
+
+Scale: 0 is the sky, 1 the first simulation's light halos.
+
+| | first program (fault corrected) | second program (blind) |
+|---|---|---|
+| x, bluest in g - r (main) | **0.80 +- 0.19** | **0.81 +- 0.19** |
+| x, highest star formation | 0.92 +- 0.21 | 0.68 +- 0.22 |
+| chi-square against the sky, 18 numbers, g - r / star formation | 29.2 / 30.3 | 36.7 / 20.8 |
+| check with random colours | pass | pass (chance 0.87) |
+
+The first output read 0.90 +- 0.20; it counted 114 galaxies without light as blue (DEPARTURES 6).
+
+## What the attack leaves
+
+- **The scale does not measure "light halos".** Random colours land at about 0.64 to 0.78 as well. The word means "not like the sky" and no more. "Simba confirms the first simulation's light halos" is false: at equal halo mass its blue galaxies have more companions than red ones, not equally many.
+- **Plain means are weaker.** Mean speed offset: sky -0.107, Simba -0.019 (g - r) or +0.031 (star formation), box scatter 0.052: 1.5 and 2.4 errors from the sky. Mean place: 1.9 and 1.7 errors.
+- **The error is somewhat small.** Other recipes give 0.22 to 0.26 and mostly remove the bad chi-square.
+- **Rows that lose the word:** Simba's own division by star formation 0.48 +- 0.22 and by colour 0.51 +- 0.21, isolation margin 0 (0.62 and 0.58), star-mass scatter of 0.15 dex (0.62): BETWEEN. Nothing inside 120 kpc, g - r, 0.46 +- 0.25: FITS THE SKY, but not by star formation (0.72). Youngest stars 0.26 +- 0.18, also FITS THE SKY, but with a bad fit (chance 0.009).
+- **A false rescue:** star mass within 30 kpc gives FITS THE SKY only because tiny satellites borrow the stars of their big neighbour.
+- Unchanged by depth, centrals only, rank within centrals, companions' mass, each line of sight alone.
+
+## By-products (post hoc)
+
+- **Red galaxies' companions.** Simba places them as the sky does; the first simulation puts too many close in (WFI2, `wfi2_red_share.out`). This is why WFI2 withdraws the lead of the law.
+- **Published lensing** (Mandelbaum et al. 2016, arXiv 1509.06762, Table 3; ratios worked out here): blue over red halo mass at equal star mass, joined, -0.351 +- 0.067 dex. Simulations with their own colours give -0.16 to -0.25, with links that match the sky's company -0.18 to -0.29 (`wfi3_lensing_ratio.out`). The sky's blue galaxies look somewhat lighter still, by 1 to 3 errors; star masses and error sharing were not matched. It leans the same way as the speeds and decides nothing.
+
+## What it would take
+
+A gas simulation with a box several times larger, and star masses with the survey's errors in it.

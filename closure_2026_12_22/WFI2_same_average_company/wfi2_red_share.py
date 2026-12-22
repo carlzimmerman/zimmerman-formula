@@ -25,7 +25,7 @@ def alltargets(T, P, s, nb=60):
         x = tr.query_ball_point(u[H[a:a + 3000]], 1. / DA[H[a:a + 3000]], workers=6); n = np.array([len(v) for v in x]); i = np.repeat(np.arange(a, a + len(n)), n); j = np.concatenate([np.array(v, int) for v in x]); k = j != H[i]; i, j = i[k], j[k]; R = np.sqrt(((u[i * 0 + H[i]] - u[j]) ** 2).sum(1)) * DA[H[i]] * 1e3; m = lm[j] + 2 * (DL[H[i]] - DL[j]) > L.LC[s]; i, j, R = i[m], j[m], R[m]; b = np.searchsorted(ED, R, "right") - 1; ok = (b >= 0) & (b < 5); np.add.at(C, (i[ok], b[ok]), 1.); G += np.bincount(i[R > 700], minlength=len(H))
     return boot(C - (G / (1000. ** 2 - 700. ** 2))[:, None] * AR, P["ib"], P["blue"], nb, 3)
 if __name__ == "__main__":
-    os.chdir(HERE); t0 = time.time(); np.seterr(all="ignore"); T = L.cached("data", L.data); w = L.cached("a4w", A.weights)["w"]; MK, sc = L.cached("mock", L.mock); gr = L.cached("a4g", A.growth); U, S = L.cached("w3um", W.um), L.cached("w3simba", W.simba); f = lambda v: " ".join(f"{x:+.2f}" for x in v)
+    os.chdir(HERE); t0 = time.time(); np.seterr(all="ignore"); T = L.cached("data", L.data); w = L.cached("a4w", A.weights)["w"]; MK, sc = L.cached("mock", L.mock); gr = L.cached("a4g", A.growth); U, S = L.cached("w3um", W.um), W.nolight(L.cached("w3simba", W.simba)); f = lambda v: " ".join(f"{x:+.2f}" for x in v)
     say("annuli in kpc: 30-60, 60-100, 100-150, 150-250, 250-500; red hosts, three star-mass classes (10.6-10.9, 10.9-11.2, 11.2-11.7)")
     for s in SM:
         P = A.prep(T, s, {}, None, w); sh = np.array([P["blue"][P["ir"] == i].mean() for i in range(L.NR)]); sky = prof(T, P, s, None, w, P["blue"]); raw = prof(T, P, s, None, None, P["blue"], 2); al = alltargets(T, P, s)

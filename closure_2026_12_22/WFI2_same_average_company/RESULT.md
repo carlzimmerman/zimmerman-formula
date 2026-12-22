@@ -34,11 +34,11 @@ Nine offsets of blue classes from the red curve of speed against company; weight
 
 | sample | sky | UniverseMachine | Simba |
 |---|---|---|---|
-| near | -0.90 -0.97 -1.15 | -0.71 -0.92 -1.15 | -0.96 -0.94 -1.15 |
-| far | -0.92 -1.01 -1.18 | -0.76 -0.88 -1.11 | -0.92 -0.96 -1.17 |
-| deep | -0.91 -1.02 -1.19 | -0.74 -0.89 -1.08 | -0.85 -1.10 -1.27 |
+| near | -0.90 -0.97 -1.15 | -0.71 -0.92 -1.15 | -0.97 -0.94 -1.15 |
+| far | -0.92 -1.01 -1.18 | -0.76 -0.88 -1.11 | -0.95 -0.98 -1.14 |
+| deep | -0.91 -1.02 -1.19 | -0.74 -0.89 -1.08 | -0.92 -1.09 -1.25 |
 
-  Errors 0.02 to 0.05 (sky), 0.01 to 0.03 (UniverseMachine), 0.03 to 0.09 (Simba). UniverseMachine holds too many, mostly inside 100 kpc. Simba, with gas and black holes, agrees with the sky, though its group finder may lose galaxies near centres, so the agreement could be partly luck.
+  Errors 0.02 to 0.05 (sky), 0.01 to 0.03 (UniverseMachine), 0.04 to 0.12 (Simba). UniverseMachine holds too many, mostly inside 100 kpc. Simba, with gas and black holes, agrees with the sky, though its group finder may lose galaxies near centres, so the agreement could be partly luck.
 - **With the red galaxies put right**, halos with a mild late link fit: chi-square 21.2 to 21.7 for 18, chance 0.25 to 0.27. The law's lead falls to about 6. This needs blue hosts to have lost no inner companions; if they lost half as much as red ones, halos reach a chance of only 0.011 and the lead is 15; if as much, 30.
 - **Blue star masses 0.1 dex too high** also cut the lead, to 14; with a share of 0.3 lost near red hosts it is -4 to -5.
 - **Lighter blue halos** (0.61 of the mass, 0.56 to 0.66) fit better than the law, 20.6 against 25.4. Gas loss alone should not remove that much (recalled, not looked up).
@@ -68,4 +68,4 @@ Star masses the law must be fed: all red 2.75 [1.69, 4.18], blue 1.20 [0.47, 2.3
 - Red galaxies' need "6 to 8 star masses" is a rise with star mass: canonical about 3.5 to 5.5 at 4e10, 5 to 6 at 1e11, 7 to 9 and more above 2e11.
 - A3's share for the deep blue hosts is noise.
 
-Files: criteria, amendment, addenda A2 to A4, `DEPARTURES.md`, outputs `wfi2*.out`, second program and attack in `second_program/`. The second simulation is WFI3.
+Files: criteria, amendment, addenda A2 to A4, `DEPARTURES.md`, outputs `wfi2*.out`, second program and attack in `second_program/`. The second simulation is WFI3: by its rule Simba does not give the sky's slow, close companions either, moderately and FRAGILE.

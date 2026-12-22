@@ -4,7 +4,7 @@ import wfi3 as W
 L, A, SM = W.L, W.A, W.SM
 RED = [(12.14, .13), (12.50, .045), (12.89, .04), (13.25, .03)]; BLU = [(11.73, .15), (12.15, .09), (12.61, .105), (12.69, .22)]; BIN = [(10.4, 10.7), (10.7, 11.0), (11.0, 11.2), (11.2, 11.4)]
 if __name__ == "__main__":
-    os.chdir(W.HERE); np.seterr(all="ignore"); out = []; say = lambda t: (print(t), out.append(t)); U, S = L.cached("w3um", W.um), L.cached("w3simba", W.simba); T = L.cached("data", L.data); w = L.cached("a4w", A.weights)["w"]; r = np.array([b[0] - a[0] for a, b in zip(RED, BLU)]); e = np.array([np.hypot(a[1], b[1]) for a, b in zip(RED, BLU)]); say("lensing, log blue / red: " + " ".join(f"{x:+.2f} +- {y:.2f}" for x, y in zip(r, e)) + f"; joined {(r / e ** 2).sum() / (1 / e ** 2).sum():+.3f} +- {(1 / e ** 2).sum() ** -.5:.3f}")
+    os.chdir(W.HERE); np.seterr(all="ignore"); out = []; say = lambda t: (print(t), out.append(t)); U, S = L.cached("w3um", W.um), W.nolight(L.cached("w3simba", W.simba)); T = L.cached("data", L.data); w = L.cached("a4w", A.weights)["w"]; r = np.array([b[0] - a[0] for a, b in zip(RED, BLU)]); e = np.array([np.hypot(a[1], b[1]) for a, b in zip(RED, BLU)]); say("lensing, log blue / red: " + " ".join(f"{x:+.2f} +- {y:.2f}" for x, y in zip(r, e)) + f"; joined {(r / e ** 2).sum() / (1 / e ** 2).sum():+.3f} +- {(1 / e ** 2).sum() ** -.5:.3f}")
     for s in SM:
         K = A.prep(T, s, {}, None, w); sh = np.array([K["blue"][K["ir"] == i].mean() for i in range(L.NR)]); qs = A.meas([K], [K["blue"]], [np.ones(K["N"])])[1]
         for nm, C in (("UniverseMachine", U), ("Simba", S)):

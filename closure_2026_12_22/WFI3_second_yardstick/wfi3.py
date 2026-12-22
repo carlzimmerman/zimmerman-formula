@@ -5,7 +5,7 @@ import wfi2_lib as L, wfi2_a4 as A
 import h5py, numpy as np
 from scipy.spatial import cKDTree
 from scipy.stats import chi2 as CH
-SM, NB, NR = L.SM, L.NB, L.NR; OUT = []
+SM, NB, NR = L.SM, L.NB, L.NR; OUT = []; TAG = "_fixed" if "fixed" in sys.argv else ""
 def say(t): print(t, flush=True); OUT.append(t)
 def scales(lm, Vs):
     _, _, z, l, _, fl, _, _ = L.cat(); ms = (fl == 0) | (fl == -1); a = np.sort(lm)[::-1]; out = {}
@@ -24,6 +24,12 @@ def um():
 def simba():
     h = h5py.File(os.path.join(L.REPO, "_external_data", "simba_m100n1024_s50_caesar", "m100n1024_140.hdf5"), "r"); g = h["galaxy_data"]; at = h["simulation_attributes"].attrs; a = at["scale_factor"]; lm = np.log10(g["dicts/masses.stellar"][:]); p = g["parent_halo_index"][:]; hd = h["halo_data"]; q = lambda n: hd["dicts/virial_quantities." + n][:][p]; col = g["dicts/absmag.sdss_g"][:] - g["dicts/absmag.sdss_r"][:]
     return parts(g["pos"][:] * a, g["vel"][:], 147058.82 * a, 68 * at["E_z"] / 1e3, lm, dict(Mv=np.maximum(q("m200c"), 1e9), Rv=np.maximum(q("r200c"), 1.), Vm=np.maximum(q("circular_velocity"), 1.), cen=g["central"][:].astype(bool), ss=-col, sf=np.log10(np.maximum(g["sfr"][:], 1e-5)) - lm - 1e-3 * col, rk=np.zeros(len(lm))), 10.0), scales(lm, 147.05882 ** 3)
+def nolight(S, fix=True):
+    """Simba galaxies without any light in the catalogue (g = r = 100, so g - r = 0) are not blue: put them last (DEPARTURES 6)"""
+    n = [int((x["ss"] == 0).sum()) for x in S[0]]; print("hosts without light:", n[0], "of", len(S[0][0]["ss"]), "; counted as red" if fix else "; ranked bluest, as in the first run")
+    if fix:
+        for x in S[0]: x["sf"] = np.where(x["ss"] == 0, -99., x["sf"]); x["ss"] = np.where(x["ss"] == 0, -9., x["ss"])
+    return S
 def top(v, P, sh):
     b = np.zeros(P["N"], bool)
     for i in range(NR): k = np.flatnonzero(P["ir"] == i); b[k[v[k] > np.quantile(v[k], 1 - sh[i])]] = True if len(k) else False
@@ -37,7 +43,7 @@ def redraw(C, PS, lab, n): return np.array([stats(C, PS, lab, np.bincount(np.ran
 def rnd(d): return lambda x, P, sh: np.random.default_rng([d, 5]).random(400000 if x["gid"].max() < 400000 else x["gid"].max() + 1)[x["gid"][P["host"]]] < sh[P["ir"]]
 def cv(B): B = B[np.isfinite(B).all(1)]; return np.cov(B.T)
 if __name__ == "__main__":
-    os.chdir(HERE); st = sys.argv[1]; t0 = time.time(); np.seterr(all="ignore"); U, S = L.cached("w3um", um), L.cached("w3simba", simba); T = L.cached("data", L.data); w = L.cached("a4w", A.weights)["w"]; SKY = {s: A.prep(T, s, {}, None, w) for s in SM}; SH = {s: np.array([SKY[s]["blue"][SKY[s]["ir"] == i].mean() for i in range(NR)]) for s in SM}; pr = lambda C: {s: [A.prep(x, s, {}, C[1], np.full(len(x["I"]), L.MEAS), x["rk"]) for x in C[0]] for s in SM}; PU, PS = pr(U), pr(S)
+    os.chdir(HERE); st = sys.argv[1]; t0 = time.time(); np.seterr(all="ignore"); U, S = L.cached("w3um", um), nolight(L.cached("w3simba", simba), "fixed" in sys.argv); T = L.cached("data", L.data); w = L.cached("a4w", A.weights)["w"]; SKY = {s: A.prep(T, s, {}, None, w) for s in SM}; SH = {s: np.array([SKY[s]["blue"][SKY[s]["ir"] == i].mean() for i in range(NR)]) for s in SM}; pr = lambda C: {s: [A.prep(x, s, {}, C[1], np.full(len(x["I"]), L.MEAS), x["rk"]) for x in C[0]] for s in SM}; PU, PS = pr(U), pr(S)
     if st == "check":
         a = np.mean([stats(U, PU, rnd(d))[0] for d in range(6)], 0); b = np.array([stats(S, PS, rnd(100 + d))[0] for d in range(20)]); C = cv(redraw(S, PS, rnd(7), 200)) + cv(b) / 20 - 0; m = np.nanmean(b, 0) - a; c = float(m @ np.linalg.solve(C, m)); g = CH.sf(c, 18) > .01; say("random colours, Simba less UniverseMachine: speeds " + " ".join(f"{x:+.3f}" for x in m[:9]) + " | places " + " ".join(f"{x:+.3f}" for x in m[9:])); say(f"check 1: chi-square {c:.1f} for 18, chance {CH.sf(c, 18):.3f}: {'PASS' if g else 'FAIL'}"); json.dump(dict(ok=bool(g)), open("wfi3_check.json", "w"))
     else:
@@ -60,5 +66,5 @@ if __name__ == "__main__":
                 x, P = C[0][0], P_[s][0]; b = top(P["ss"], P, SH[s]); lmj = L.remap(x["lmjs"], C[1][s]); n3 = np.bincount(x["I"][(lmj > L.LC[s]) & (x["r3"] < x["Rv"][x["I"]])], minlength=len(x["lms"]))[P["host"]]; M_ = x["Mv"][P["host"]]
                 for i in range(NB): k = (P["ib"] == i) & P["cen"]; r = lambda z: (M_[z].mean(), n3[z].mean()); (mb, nb_), (mr, nr_) = r(k & b), r(k & ~b); t.append(f"{mb / mr:.2f}/{nb_ / max(nr_, 1e-9):.2f}")
             say(f"{nm}, centrals: blue over red, mean halo mass / companions inside R200: " + "  ".join(t))
-        json.dump(J, open("wfi3.json", "w"), indent=0)
-    say(f"{time.time() - t0:.0f} s"); open(f"wfi3_{st}.out", "w").write("\n".join(OUT) + "\n")
+        json.dump(J, open(f"wfi3{TAG}.json", "w"), indent=0)
+    say(f"{time.time() - t0:.0f} s"); open(f"wfi3_{st}{TAG}.out", "w").write("\n".join(OUT) + "\n")
