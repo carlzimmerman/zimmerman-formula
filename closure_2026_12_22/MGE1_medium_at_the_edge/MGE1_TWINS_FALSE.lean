@@ -115,6 +115,59 @@ theorem halo_never_opens_F : ¬ ∀ G s r : ℝ, 0 < G → 0 < s → 0 < r → (
   norm_num at this
   nlinarith
 
+/-- without the count from the undisturbed height -/
+theorem free_energy_F : ¬ ∀ r x T : ℝ, 0 < r → 0 < 1 + x → -T * log ((∫ z in Ioi (0:ℝ), exp (-(r * (1 + x) * z))) / ∫ z in Ioi (0:ℝ), exp (-(r * z))) = -T * (x - log (1 + x)) := by
+  intro h
+  have h1 := h 1 1 1 one_pos (by norm_num)
+  have pa : ∀ r : ℝ, 0 < r → ∫ z in Ioi (0:ℝ), exp (-(r * z)) = 1 / r := by
+    intro r hr; have h := integral_rpow_mul_exp_neg_mul_Ioi (a := 1) one_pos hr; simpa using h
+  rw [pa (1 * (1 + 1)) (by norm_num), pa 1 one_pos] at h1
+  have e : (1:ℝ) / (1 * (1 + 1)) / (1 / 1) = 2⁻¹ := by norm_num
+  have e2 : (1:ℝ) + 1 = 2 := by norm_num
+  rw [e, log_inv, e2] at h1; linarith
+
+/-- with `8 pi G` in `L` -/
+theorem total_energy_F : ¬ ∀ G a n T x : ℝ, 0 < G → 0 < a → (a * x) ^ 2 / (8 * π * G) + n * (-T * (x - log (1 + x))) = a ^ 2 / (8 * π * G) * (x ^ 2 - 2 * (8 * π * G * (n * T) / a ^ 2) * (x - log (1 + x))) := by
+  intro h
+  have h1 := h 1 1 1 1 1 one_pos one_pos
+  have p := pi_pos
+  have l : log ((1:ℝ) + 1) < 1 := by
+    have := log_lt_sub_one_of_pos (show (0:ℝ) < 1 + 1 by norm_num) (by norm_num); linarith
+  have e : (1:ℝ) ^ 2 / (8 * π * 1) * (1 ^ 2 - 2 * (8 * π * 1 * (1 * 1) / 1 ^ 2) * (1 - log (1 + 1))) = (1 * 1) ^ 2 / (8 * π * 1) - 2 * (1 - log (1 + 1)) := by field_simp
+  rw [e] at h1
+  generalize log ((1:ℝ) + 1) = y at h1 l
+  generalize ((1:ℝ) * 1) ^ 2 / (8 * π * 1) = w at h1
+  linarith
+
+/-- the least time without the 2 turned round -/
+theorem least_time_F : ¬ ∀ G m n q g t : ℝ, 0 < G → 0 < m → 0 < n → 0 < q → 0 < g → g / (4 * π * G * q * n) ≤ q / m * g * t ^ 2 / 2 → 4 / ((q / m) ^ 2 * (4 * π * G * (m * n))) ≤ t ^ 2 := by
+  intro h
+  have p := pi_pos
+  have s2 : sqrt (1 / (2 * π)) ^ 2 = 1 / (2 * π) := sq_sqrt (by positivity)
+  have h1 := h 1 1 1 1 1 (sqrt (1 / (2 * π))) one_pos one_pos one_pos one_pos one_pos (by rw [s2]; apply le_of_eq; field_simp; norm_num)
+  rw [s2] at h1
+  rw [div_le_div_iff₀ (by positivity) (by positivity)] at h1
+  nlinarith
+
+theorem pressure_sets_scale_F : ¬ ∀ G n T f q : ℝ, 0 < f → 0 < q → 4 * π * G * (n * T) * q ^ 2 / f ^ 2 = 1 → (f / q) ^ 2 = 4 * π * G * (n * T) * q ^ 2 := by
+  intro h
+  have := h (1 / (4 * π)) 1 (1 / 4) 1 2 one_pos two_pos (by have := pi_pos; field_simp; try norm_num)
+  have p := pi_pos
+  field_simp at this; norm_num at this
+theorem kappa_pressure_F : ¬ ∀ G P a c ρ : ℝ, 0 < G → 0 < c → 0 < ρ → a ^ 2 = 4 * π * G * P → (a / (c * sqrt (G * ρ))) ^ 2 = P / (ρ * c ^ 2) := by
+  intro h
+  have p := pi_gt_three
+  have := h 1 1 (sqrt (4 * π)) 1 1 one_pos one_pos one_pos (by rw [sq_sqrt (by positivity)]; ring)
+  rw [mul_one, sqrt_one, mul_one, div_one, sq_sqrt (by positivity)] at this
+  norm_num at this; linarith
+theorem half_needs_F : ¬ ∀ k w : ℝ, 0 < k → k ^ 2 = 4 * π * w → (k = 1 / 2 ↔ w = 1 / (4 * π)) := by
+  intro h
+  have p := pi_pos
+  have := (h (1 / 2) (1 / (16 * π)) (by norm_num) (by field_simp; norm_num)).1 rfl
+  field_simp at this; norm_num at this
+theorem faster_by_F : ¬ ∀ m s f q : ℝ, 0 < m → 0 < f → 0 < q → s / (f / m) = s / (f / q) * (q / m) := by
+  intro h; have := h 1 1 1 2 one_pos one_pos two_pos; norm_num at this
+
 end MGE1F
 #print axioms MGE1F.partition_F
 #print axioms MGE1F.mean_height_F
@@ -130,3 +183,10 @@ end MGE1F
 #print axioms MGE1F.beyond_edge_F
 #print axioms MGE1F.short_of_edge_F
 #print axioms MGE1F.halo_never_opens_F
+#print axioms MGE1F.free_energy_F
+#print axioms MGE1F.total_energy_F
+#print axioms MGE1F.least_time_F
+#print axioms MGE1F.pressure_sets_scale_F
+#print axioms MGE1F.kappa_pressure_F
+#print axioms MGE1F.half_needs_F
+#print axioms MGE1F.faster_by_F
