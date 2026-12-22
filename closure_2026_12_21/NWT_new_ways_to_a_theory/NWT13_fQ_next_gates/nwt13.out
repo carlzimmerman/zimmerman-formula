@@ -1,0 +1,42 @@
+=== GATE 1a: static spherical, Cartesian coincident frame, h = diag(2a, 2b radial, 2c angular), a b c free
+Q at second order = -4*a1*c1 + 4*a1*d - 4*b1*d + 2*c1**2
+   check b + c equations = total derivative of r^2 F (q_b + q_c): PASS
+regular centre: q_b + q_c = 0 -> c' = Derivative(a(r), r) + D(r)/r
+the b equation is then 4*r*D(r)*Derivative(F(r), r) = 0
+   check b equation = const * r * F' * (b - c): isotropic wherever F' != 0; free (a coordinate choice) where F' = 0, as in GR: PASS
+so c' = a' (equal potentials). a equation: (r^2 F * -4*a1 )' = source ; Q on the solution = -2*a1**2
+   check a equation is the law's operator (r^2 F Phi')', Q = -2 Phi'^2: PASS
+=== GATE 1b: no symmetry (two bodies), generic Phi and generic F: connection equation d_m d_n (F P^mn_l) = 0
+nonzero P^{jk}_l for h = -2 Phi delta (static, so only d_j d_k acts): {}
+   check connection equation holds identically for generic Phi and F at leading order: PASS
+   check control: unequal potentials (Psi = Phi/2) break it: PASS
+=== GATE 2a: X^0 = T(t,r), X^i = R(t,r) n^i arbitrary; metric variation h_tt, h_tr, h_rr, h_ang about the local static metric (leading order flat)
+   E_tt: dF/dr multiplies (G001*r**2 - G100*r**2 - G122 - G133 + G212*r**2 + G313*r**2 - 4*r)/2
+   E_tr: dF/dr multiplies -r**2*(G000 - G101 + G202 + G303)
+   E_rr: dF/dr multiplies (G001*r**2 - G100*r**2 + G122 + G133 + G212*r**2 + G313*r**2)/2
+   E_ang: dF/dr multiplies -r*(G001*r + G100*r + G212*r + G313*r - 2)
+   check control: constant F, the four equations hold for EVERY T, R (f(Q) = GR there): PASS
+=== GATE 2b: solve them (Gamma^a_mn written Gamn; 0 = t, 1 = r, 2 = theta)
+   with b = R'/R, v = Rdot/R: {'G000': G101 - 2*v, 'G001': -2*b + 2/r, 'G100': 0, 'G122': -r}
+   check result: G^r_thth = -r, G^r_tt = 0, G^t_tr = 2/r - 2b, G^t_tt = G^r_tr - 2v: PASS
+   identity G^r_thth R' + G^t_thth Rdot = -R gives b = (1 + v G^t_thth)/r = 1/r up to (Hr/c)^2, so R = r exp(w(t)):
+   the rate v = dw/dt is the SAME at every radius where dF/dr is not zero, and T_tt/T_t = -v. A non-zero rate IS allowed.
+   Q of this connection: -6*Derivative(w(t), t)**2
+   check Q_connection = -6 v^2 (control: FRW's -6 H^2 for v = -H): PASS
+   change of Q at first order in a radial re-slicing T -> T + s S(r): r*(-2*r*Derivative(S(r), (r, 2))*Derivative(w(t), t)**2 - r*Derivative(S(r), (r, 2))*Derivative(w(t), (t, 2)) - 7*Derivative(S(r), r)*Derivative(w(t), t)**2 - 2*Derivative(S(r), r)*Derivative(w(t), (t, 2)))*Derivative(w(t), t)/Derivative(tau(t), t)
+   first-order cross term of Q with the galaxy's Phi: 4*r*(2*Derivative(w(t), t)**2 + Derivative(w(t), (t, 2)))*Derivative(Phi(r), r) + 12*Phi(r)*Derivative(w(t), t)**2 (each term carries v^2 Phi or v times a slicing: negligible, Phi/c^2 ~ 1e-6)
+   leftovers of the four conditions on R = r e^w, T_tt = -v T_t: {'tt': r**3*(-Derivative(w(t), t)**2 - Derivative(w(t), (t, 2))/2), 'tr': 0, 'rr': r**3*(-Derivative(w(t), t)**2 - Derivative(w(t), (t, 2))/2), 'ang': r**3*(-2*Derivative(w(t), t)**2 - Derivative(w(t), (t, 2)))}
+   check leftovers are second order in the rate only: PASS
+   same with cosmic time kept as T = t: E_tr leftover -r**2*Derivative(w(t), t) (first order in v: not allowed where dF/dr is not zero)
+   what the metric could absorb instead: a mass change in time. Size: (dM/dt)/(H M) = (v/H) (dlnF/dln r) / (r_s/r); r_s/r = 1.9e-07 at 50 kpc for 1e11 Msun, so 5e+06 masses per Hubble time
+=== GATE 2: the joined solution, per footing
+   where dF/dr is not zero: Q = -(6 v^2 + 2 g^2/c^4), v uniform; it must run continuously into the exterior Q = -6 H^2/c^2.
+   F never rises outward: in a zone with dF/dr not zero (any v) x mu(sqrt(u_v^2 + x^2)) = y fixes it; elsewhere it is constant.
+   isolated galaxy: F g r^2 = GM with x mu increasing, so g falls outward; |Q| falls outward; so F(inside) >= F(FRW) everywhere, for every v.
+[canonical] H0 67.4: u_F 12.117; ceiling 1/F_FRW = 1.0825; law zone ends where g = 12.1 a0 at the latest (v = 0); y 0.01: best nu_eff 1.0825 vs nu 10.5125 (-0.987 dex); y 0.1: best nu_eff 1.0825 vs nu 3.7016 (-0.534 dex); y 1.0: best nu_eff 1.0825 vs nu 1.6180 (-0.175 dex)
+[canonical] H0 73.0: u_F 13.124; ceiling 1/F_FRW = 1.0762; law zone ends where g = 13.1 a0 at the latest (v = 0); y 0.01: best nu_eff 1.0762 vs nu 10.5125 (-0.990 dex); y 0.1: best nu_eff 1.0762 vs nu 3.7016 (-0.536 dex); y 1.0: best nu_eff 1.0762 vs nu 1.6180 (-0.177 dex)
+[alt] H0 67.4: u_F 10.027; ceiling 1/F_FRW = 1.0997; law zone ends where g = 10.0 a0 at the latest (v = 0); y 0.01: best nu_eff 1.0997 vs nu 10.5125 (-0.980 dex); y 0.1: best nu_eff 1.0997 vs nu 3.7016 (-0.527 dex); y 1.0: best nu_eff 1.0997 vs nu 1.6180 (-0.168 dex)
+[alt] H0 73.0: u_F 10.860; ceiling 1/F_FRW = 1.0921; law zone ends where g = 10.9 a0 at the latest (v = 0); y 0.01: best nu_eff 1.0921 vs nu 10.5125 (-0.983 dex); y 0.1: best nu_eff 1.0921 vs nu 3.7016 (-0.530 dex); y 1.0: best nu_eff 1.0921 vs nu 1.6180 (-0.171 dex)
+checks 9/9
+WORD [canonical]: gate 1 PASSES (leading weak-field order); gate 2 LAW LOST -> FAILS AT 2 (expansion)
+WORD [alt]: gate 1 PASSES (leading weak-field order); gate 2 LAW LOST -> FAILS AT 2 (expansion)
