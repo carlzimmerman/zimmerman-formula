@@ -1,5 +1,7 @@
 # CGL2: crowded red galaxies shine about as brightly in X-rays as the gas the law needs would, but the light is too hot to be mostly that gas
 
+**Note added 2026-12-22, after FSK1 (`closure_2026_12_22/FSK1_crowding_on_fresh_sky/`): read this page with a smaller need in mind.** The gas need used here for the crowded quarter, 6.05 [3.72, 8.61] / 5.03 [2.99, 7.47] star masses, comes from RGX1's split on one patch of sky. On 182 square degrees that RGX1 did not have, the climb with crowding does not repeat at its old size, and the most crowded quarter needs 3.89 [1.81, 6.78] star masses in all (canonical; blind program 2.83). Less its own stars and 0.89 of companions, as counted here, that is about **2.0 [-0.1, 4.9] of gas**, a third of the old figure; on alt about 1.5. FSK1 counts neighbours in another way and has brighter, nearer lenses, so this is a rough translation, not a new word. The light has more than enough room for that, also as gas of its own colour's temperature (4.17 [3.71, 4.41]). The words, the colour and the clash with smooth 1.4 keV gas do not depend on the need and are unchanged.
+
 2026-12-22. eROSITA eRASS1 public tiles (148), 55,531 KiDS galaxies with exposure, 20 empty places each.
 Criteria `FROZEN_CRITERIA.md` (ab824b6115), `ADDENDUM_A1.md` with departures D1 to D3 (a1be8cab38), `ADDENDUM_A2.md` (4e62555164); each committed alone. A2 was written after the main run had been read, before any photon energy was.
 kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing, moves no gate word.

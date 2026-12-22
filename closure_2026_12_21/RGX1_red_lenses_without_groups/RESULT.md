@@ -1,5 +1,7 @@
 # RGX1 RESULT: the extra lensing of red galaxies does not come from a few heavy groups; it climbs steadily with crowding
 
+**Note added 2026-12-22, after FSK1 (`closure_2026_12_22/FSK1_crowding_on_fresh_sky/`): the climb with crowding below does not repeat at its old size on fresh sky.** It was found post hoc here. On 182 square degrees this lane did not have, the climb in A per quarter is +0.20 +- 0.12 (canonical; the same program gives +0.50 +- 0.10 on the old sky), and a blind second program finds -0.02 +- 0.13: word NO CLIMB on both footings, FRAGILE. A smaller climb is not ruled out. The most crowded quarter needs 3.89 [1.81, 6.78] star masses there, so 7.94 should not be quoted as the need of crowded red galaxies. The gap between red and blue does repeat. This lane's frozen word (NOT SETTLED) is unchanged.
+
 2026-12-22. Criteria 2c57798e7b (alone, first), flags and controls 3bc743db76 (before any subset's lensing was read), departures D1 to D3 in `DEPARTURES.md`. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
 | | canonical | alt |
