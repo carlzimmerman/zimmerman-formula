@@ -71,4 +71,24 @@ no range term EXCLUDED, L1 +134 / +215, L2 +195 / +313, L3 +208 / +339, all EXCL
 - K4: mock made with the first equation's R at the tied values (sigma8 0.811, log T 7.8, alignment 0.5, redshift shifts at the prior mean). Newton's web must be worse by at least 9, with the amplitude tied and with it free.
 - Data, robust set, word rule, MUTATE and section 6 are unchanged. If a known answer fails again, NOT EVALUABLE stands. Words of the second run carry the note "after a repair, not blind".
 
+## 8. A shorter reach: third version (2026-12-22, committed before any shear or Planck number of these runs)
+
+**Why.** The one escape the general argument leaves open without new matter or a clock is a range. With n = 8 a shorter range breaks T8 and T9 from xi x 10 on (`ovl1_range.py`, seen), so x 30 to x 1000 are no way out whatever the shear says. A gentler power does not have that fault. Theory tests alone (seen) give, for the same field energy:
+
+| | n | xi | T5 (0.90 at 0.5 Mpc) | T8 (0.90) | T9 (< 0.667) | T4, total k 0.2 today; gas k 3 z 3 |
+|---|---|---|---|---|---|---|
+| canonical | 4 | 1.3e6 | 0.901 | 0.987 | 0.145 | meets |
+| canonical | 6 | 1.0e6 | 0.902 | 0.913 | 0.463 | meets |
+| alt | 4 | 7e5 | 0.904 | 0.992 | 0.117 | meets |
+| alt | 6 | 6e5 | 0.902 | 0.941 | 0.478 | meets |
+
+Each xi is the largest on a grid of 1e5 that still meets T5: the shortest reach the first criteria allow, and so the kindest case for the web. n and xi are set by hand. No shear number was used. (Of the n 8 runs the first, uncounted light run is known: x 10 fails, x 100 passes with the large box alone.)
+
+**Test.** Runs r4 and r6, same webs, same data, same robust set and word rule as sections 3 and 7. T3, T4, T5, T8, T9 are printed by `ovl1_reach.py` with their old lines.
+- **Door OPEN** on a footing if for n 4 or n 6 all five theory tests are met, the shear word is CONSISTENT and Planck passes. **AJAR** if the best shear word is TENSION. Else **CLOSED**.
+- If OPEN or AJAR, three things are printed with the range in, information only: the isolated lenses in the six set-ups of `ovl1_lens.py`, row G11a in its own set-up, and the push from neighbours in the disc test.
+- What OPEN allows to be said: the law and a full halo can share a galaxy in a healthy field equation that passes raw cosmic shear, if the law's reach ends near half a megaparsec. Not "solved": rows G11a and groups R2500 stay failed (without the law the same halos fail them too), T6 and T7 stay carried, and two numbers are set by hand.
+
+Expected, written now: OPEN canonical 0.40, alt 0.30; AJAR 0.35 / 0.35.
+
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
