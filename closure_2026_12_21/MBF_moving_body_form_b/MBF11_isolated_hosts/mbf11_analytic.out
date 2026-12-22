@@ -1,0 +1,26 @@
+MBF11 B-1: the push on a galaxy's charge from distant structure
+premises: V3_FULL_PICTURE lines 47, 53-56; centre of mass of the baryons at release falls at -grad phi_ext (U1 T3)
+
+A1  relative acceleration of a charge element against a baryon at the same point
+  [PASS] A1_point_identity: a_tau - a_b - grad Xi = [0, 0, 0]
+A2  push on the galaxy's charge relative to the baryons' centre of mass, internal part held (grad(Xi_int - phi_int) = 0)
+      push (general) = [-gPhiI_x + gXiE_x + gXiI_x, -gPhiI_y + gXiE_y + gXiI_y, -gPhiI_z + gXiE_z + gXiI_z]
+      push (internal part held) = [gXiE_x, gXiE_y, gXiE_z]
+  [PASS] A2_push_is_grad_Xi_ext: push - grad Xi_ext = [0, 0, 0]
+A3  distant source whose charge is held at the galaxy's place: Xi_ext = phi_ext + C
+  [PASS] A3_held_source: push = grad phi_ext = grad Xi_ext: [gPhiE_x, gPhiE_y, gPhiE_z]; external force on the charge itself (grad Xi_ext - grad phi_ext) = [0, 0, 0], on the baryons [-gPhiE_x, -gPhiE_y, -gPhiE_z]
+A4  distant source whose charge is NOT held at the galaxy's place: Xi_ext = phi_ext + s.x + C
+  [PASS] A4_unheld_source: push = grad phi_ext + s = grad Xi_ext: [gPhiE_x + s_x, gPhiE_y + s_y, gPhiE_z + s_z]; it differs from the reverse of the baryons' external acceleration (grad phi_ext) by s = grad(Xi_ext - phi_ext), and equals the field in |grad Xi|
+A5  the external field that enters the law: c(|grad Xi|) far from the galaxy's own sources
+  [PASS] A5_field_in_law_equals_push: c(|grad Xi|) -> c(|grad Xi_ext|) as Xi_int's gradient -> 0; |push| - |grad Xi_ext| = 0
+A6  every regime of the hold equation: the push holds no c and no a0
+  [PASS] A6_regime_independent: free symbols of the push: ['gXiE_x', 'gXiE_y', 'gXiE_z']; the kernel enters only through how Xi_ext follows from its sources (readings (i) and (ii)), checked for ['exact c = 1/(1 + x)', 'deep c = 1 - x', 'Newtonian c = 1/x']
+      the static held state Xi = phi + C turns hold + Poisson into div[(1 - c) grad phi] = 4 pi G rho_b (the law),
+  [PASS] A6b_held_state_gives_the_law: lap phi - div(c grad phi) - div((1 - c) grad phi) = 0 for any c, so Poisson minus hold is the law with mu = 1 - c; this is where the regime acts, not in the push
+
+Terms outside the identity (reported, not graded):
+  - tides: the push varies across the galaxy as the gradient of grad Xi_ext (order r / D of distant structure);
+  - back-reaction: a lagging charge pulls the baryons back, changing their fall rate after release (B-3 measures it);
+  - mu_K != 0 and P9 are not evaluated here.
+
+ANALYTIC WORD: PUSH-EQUALS-EFE

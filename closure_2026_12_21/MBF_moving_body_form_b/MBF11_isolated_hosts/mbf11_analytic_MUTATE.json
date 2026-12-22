@@ -1,0 +1,39 @@
+{
+ "mutate": true,
+ "checks": {
+  "A1_point_identity": {
+   "ok": false,
+   "detail": "a_tau - a_b - grad Xi = [-gXiE_x, -gXiE_y, -gXiE_z]"
+  },
+  "A2_push_is_grad_Xi_ext": {
+   "ok": false,
+   "detail": "push - grad Xi_ext = [-gXiE_x, -gXiE_y, -gXiE_z]"
+  },
+  "A3_held_source": {
+   "ok": false,
+   "detail": "push = grad phi_ext = grad Xi_ext: [0, 0, 0]; external force on the charge itself (grad Xi_ext - grad phi_ext) = [-gPhiE_x, -gPhiE_y, -gPhiE_z], on the baryons [-gPhiE_x, -gPhiE_y, -gPhiE_z]"
+  },
+  "A4_unheld_source": {
+   "ok": false,
+   "detail": "push = grad phi_ext + s = grad Xi_ext: [0, 0, 0]; it differs from the reverse of the baryons' external acceleration (grad phi_ext) by s = grad(Xi_ext - phi_ext), and equals the field in |grad Xi|"
+  },
+  "A5_field_in_law_equals_push": {
+   "ok": false,
+   "detail": "c(|grad Xi|) -> c(|grad Xi_ext|) as Xi_int's gradient -> 0; |push| - |grad Xi_ext| = -sqrt(gXiE_x**2 + gXiE_y**2 + gXiE_z**2)"
+  },
+  "A6_regime_independent": {
+   "ok": true,
+   "detail": "free symbols of the push: []; the kernel enters only through how Xi_ext follows from its sources (readings (i) and (ii)), checked for ['exact c = 1/(1 + x)', 'deep c = 1 - x', 'Newtonian c = 1/x']"
+  },
+  "A6b_held_state_gives_the_law": {
+   "ok": true,
+   "detail": "lap phi - div(c grad phi) - div((1 - c) grad phi) = 0 for any c, so Poisson minus hold is the law with mu = 1 - c; this is where the regime acts, not in the push"
+  }
+ },
+ "word": "PUSH-DIFFERS",
+ "push_held_internal": [
+  "0",
+  "0",
+  "0"
+ ]
+}
