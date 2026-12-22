@@ -55,3 +55,36 @@ Everything feels max(N, law(sigma N)), N = Newton's pull of all matter. Stars an
 Two galaxies close together, peaks that merge, growth, star clusters, X-COP, groups, G13a, relativity. T2 makes matter fall faster onto halos from outside; whether the counted halos survive that is BRC5's question.
 
 `cache.py` first (writes `rings.pkl`, not committed), then the rest.
+
+# Added the same afternoon: two rows no lane covers
+Same standing as above: one author, unreviewed, not blind.
+
+## 6. Halo shapes of red galaxies (`shape.py`)
+Euclid: the matter is stretched by 0.146 +- 0.015 of the starlight's stretch. The window laws fell short here.
+- T1 and T2 pull toward the centre, so their share of the signal is round. The counted halo carries the stretch: 0.195 for simulated halos matched to real red galaxies (0.285 raw).
+- **Result: 0.172 of the measured signal on both footings, 1.7 errors too much.** With 1.7 times the stars 0.239, 6 errors too much. With the raw 0.285, 0.251.
+- **The same halos with no law give the same numbers.** At 43 and 100 kpc/h the halo makes 0.85 and 0.94 of the matter signal, T2 about nothing. The row does not count against the energy, nor for it.
+- Left out: the stars' own stretch and the push that comes from D.
+
+## 7. The Local Group's edge (`edge.py`, `edge2.py`, `reach.py`)
+Galaxies about 0.93 +- 0.12 Mpc away stand still between infall and expansion (record: CFG1 A08; 0.05 dex method error beside it). T2 acts there.
+
+| mass of Milky Way plus Andromeda, Msun | Newton | T2, sigma 0.05, X = 1 |
+|---|---|---|
+| 2e12 | 0.99 Mpc | 1.36 / 1.38 |
+| 3e12 | 1.13 | 1.54 / 1.56 |
+| 6.2e12, the halo count these lanes use | 1.44 | 1.91 / 1.95 |
+
+- **At X = 1 T2 is strained:** 3.6 / 3.8 errors for 2e12, 2.7 / 2.8 with the method error added. Two errors allow at most 1.5e12 / 1.4e12.
+- **The counted halos are strained here without any law** (4.3 errors, 3.1 with the method error). CFG23 had found the same for standard halos beside KiDS.
+- **Letting go sooner helps.** sigma 0.05, canonical / alt:
+
+| T2 lets go at | KRR (73.68) | Li et al. (30.58) | edge for 2e12 |
+|---|---|---|---|
+| 1 times the mean | 133 / 119 | 22.9 / 28.9 | 1.36 / 1.38 |
+| 3 | 154 / 134 | 18.8 / 18.9 | 1.25 / 1.27 |
+| **10** | 212 / 188 | **27.5 / 21.8** | **1.13 / 1.14** |
+| 30 | 280 / 256 | 49.3 / 42.1 | 1.05 / 1.05 |
+
+So X = 10 serves Li et al. and the Local Group together, 1.7 errors from its edge, and gives up most of the gain on KRR. **X = 10 is not adopted:** the frozen X = 1 stays the lanes' setting, and this table was made after the freeze.
+- Treated as one lump with all its mass inside; the real pair is not that. Known answer: Newton with 1.9e12 gives 0.971 here, 0.96 in print.
