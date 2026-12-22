@@ -1,0 +1,163 @@
+FHS1 BLIND REPEAT (own code from FROZEN_CRITERIA.md). Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
+
+KNOWN ANSWERS
+  [PASS] frame against astropy (Barnard's star, LMC, SMC, two made-up far stars): largest difference 1.4e-04 kpc, 6.5e-04 km/s; LMC speed 323.1 km/s
+  [PASS] l, b against astropy (tolerance 1 arcsec): largest difference 1.3e-05 deg
+  [PASS] Sagittarius core at the origin of its band: Lambda 0.09, B 1.55
+  [PASS] K1 Jeans integral against the closed form: largest error 6.9e-10
+  [PASS] K1b the same integral by adaptive quadrature on form B's own pull (also with the break of v6): largest difference 4.2e-05
+  [PASS] K2 circular speeds of section 2: largest difference 0.029 per cent; canonical at 90 kpc 174.35, alt 182.31
+  [PASS] K2 comparator H and RAW1's masses at 80 kpc: H 0.025 per cent; masses 5.692 / 6.220 e11
+  [PASS] predicted (sigma_r, sigma_t) of section 2: 75.1, 92.0; 83.2, 83.2; 89.4, 74.8; 94.5, 66.8; 103.8, 46.4
+  [PASS] K3 RAW1's BHB stars at 55 to 80 kpc: 125 stars, 95.3 km/s
+COUNTS after all cuts (no speed used beyond the 400 km/s cut)
+  80 to 120 kpc: {'BHB': 25, 'KG': 10, 'RL': 38}; BHB with DR4 proper motion 24; PM 174 (PS1 148, DES 26; north 84); median error 100 km/s per component
+  without the satellite circles, 80 to 140 kpc: {'BHB': 28, 'KG': 10, 'RL': 39} (the rules' section 2 counts are 28, 10, 39)
+ERROR SCALE chi from 376 RR Lyrae in five satellites: 1.053 +- 0.028 (plain maximum likelihood 1.046); clipped 0; prior width 0.041; allowed range 0.9 to 1.3: inside
+    Draco       n 174  chi 1.055 +- 0.041  median G 20.06  distance 74.5 kpc
+    Sculptor    n 101  chi 1.049 +- 0.054  median G 20.11  distance 79.4 kpc
+    Ursa Minor  n  35  chi 1.060 +- 0.098  median G 19.63  distance 68.2 kpc
+    Sextans     n  56  chi 1.067 +- 0.073  median G 20.26  distance 82.4 kpc
+    NGC 2419    n  10  chi 0.928 +- 0.161  median G 20.21  distance 79.6 kpc
+MOCKS (200, f = 1): mean f 0.985 +- 0.005 (the bias factor), scatter 0.067, mean half width 0.068, 68 per cent interval holds the truth in 65.5 per cent; three starting points agree to 4e-11 in ln L
+  [PASS] K4
+  power: the word leaves PASSES in 80 per cent of mocks at f = 0.75, 20 per cent of mocks at f = 0.85, 20 per cent of mocks at f = 1.15, 70 per cent of mocks at f = 1.25
+
+RESULT BY THE RULES
+ CANONICAL: PASSES, CONTESTED (H3+ giants 77 +- 4.5; Keck RR Lyrae 70.0 +- 7.0)
+    stars: 49 radial only + 24 BHB with all three + 174 PM
+    f = 0.876 (raw 0.863), sigma_stat 0.069, sigma_alpha 0.072, sigma_f 0.099, z = -1.25; circular speed at 90 kpc 153 +- 17 against the model's 174.3 km/s
+    best fit: beta 0.74, sigma_r 87.8, sigma_t 44.7 at 90 kpc, chi 1.087, U (6, 11, 9), v_r0 -15, v_phi -20, eps_q 0.000, eps_b 0.000
+    sampler (median, half of the 68 per cent interval): f raw 0.874 +- 0.072, beta 0.73 +- 0.11, sigma_r 88.6 +- 7.5, sigma_t 45.8 +- 9.4, chi 1.074 +- 0.034
+    v1 chi = 1                                         f 0.911 z -0.89 PASSES     beta +0.61 sr  87.8 st 54.5 n [49, 24, 174] 
+    v2 no contamination parts                          f 0.876 z -1.25 PASSES     beta +0.74 sr  87.8 st 44.7 n [49, 24, 174] 
+    v3 radial velocities clipped at 3 sigma            f 0.876 z -1.25 PASSES     beta +0.74 sr  87.8 st 44.7 n [49, 24, 174] 0 dropped
+    v4 Sagittarius band 20 deg                         f 0.851 z -1.50 PASSES     beta +0.77 sr  86.1 st 41.3 n [41, 16, 135] 
+    v5 the law at every radius (no Rule 6)             f 0.879 z -1.21 PASSES     beta +0.74 sr  87.8 st 44.6 n [49, 24, 174] 
+    v6 counts steepen to r^-7.5 beyond 103 kpc         f 1.094 z +0.94 PASSES     beta +0.77 sr  89.4 st 42.7 n [49, 24, 174] 
+    v7 without the BHB                                 f 0.895 z -1.06 PASSES     beta +0.74 sr  89.7 st 45.5 n [48, 0, 174] 
+    v8 without the K giants                            f 0.890 z -1.11 PASSES     beta +0.75 sr  89.6 st 44.4 n [39, 24, 174] 
+    v9 without the RR Lyrae radial velocities          f 0.809 z -1.92 PASSES     beta +0.69 sr  79.7 st 44.5 n [11, 24, 174] 
+    v10 window 80 to 100 kpc                           f 0.839 z -1.61 PASSES     beta +0.70 sr  83.2 st 45.2 n [43, 21, 145] 
+    v11 PS1 stars only in PM                           f 0.865 z -1.36 PASSES     beta +0.79 sr  88.2 st 40.1 n [49, 24, 148] 
+    v12a PM distances x 1.05                           f 0.871 z -1.29 PASSES     beta +0.75 sr  87.5 st 44.1 n [49, 24, 230] 
+    v12b PM distances x 0.95                           f 0.852 z -1.49 PASSES     beta +0.84 sr  88.2 st 35.8 n [49, 24, 128] 
+    v13 RR Lyrae speeds, solar rotation +20 km/s       f 0.872 z -1.28 PASSES     beta +0.74 sr  87.4 st 44.7 n [49, 24, 174] 
+    v13 RR Lyrae speeds, solar rotation -20 km/s       f 0.883 z -1.18 PASSES     beta +0.75 sr  88.7 st 44.6 n [49, 24, 174] 
+    replaced by K giants 101.4 +- 6.1 at 92 kpc        f 0.988 z -0.12 PASSES     beta +0.81 sr 101.3 st 44.5 n [0, 24, 174] 
+    replaced by H3+ giants 77 +- 4.5 at 100 kpc        f 0.787 z -2.14 LEANS COLD beta +0.66 sr  77.0 st 44.6 n [0, 24, 174] 
+    replaced by Keck RR Lyrae 70.0 +- 7.0 at 100 kpc   f 0.731 z -2.70 LEANS COLD beta +0.59 sr  69.9 st 44.6 n [0, 24, 174] 
+ ALT: PASSES, FRAGILE (v9), CONTESTED (H3+ giants 77 +- 4.5; Keck RR Lyrae 70.0 +- 7.0)
+    stars: 49 radial only + 24 BHB with all three + 174 PM
+    f = 0.846 (raw 0.833), sigma_stat 0.067, sigma_alpha 0.068, sigma_f 0.096, z = -1.61; circular speed at 90 kpc 154 +- 17 against the model's 182.3 km/s
+    best fit: beta 0.74, sigma_r 87.9, sigma_t 44.6 at 90 kpc, chi 1.087, U (6, 11, 9), v_r0 -15, v_phi -20, eps_q 0.000, eps_b 0.000
+    sampler (median, half of the 68 per cent interval): f raw 0.844 +- 0.068, beta 0.74 +- 0.11, sigma_r 88.5 +- 7.8, sigma_t 45.6 +- 8.6, chi 1.073 +- 0.035
+    v1 chi = 1                                         f 0.879 z -1.26 PASSES     beta +0.62 sr  87.8 st 54.3 n [49, 24, 174] 
+    v2 no contamination parts                          f 0.846 z -1.61 PASSES     beta +0.74 sr  87.9 st 44.6 n [49, 24, 174] 
+    v3 radial velocities clipped at 3 sigma            f 0.846 z -1.61 PASSES     beta +0.74 sr  87.9 st 44.6 n [49, 24, 174] 0 dropped
+    v4 Sagittarius band 20 deg                         f 0.822 z -1.85 PASSES     beta +0.77 sr  86.2 st 41.3 n [41, 16, 135] 
+    v5 the law at every radius (no Rule 6)             f 0.841 z -1.66 PASSES     beta +0.74 sr  87.8 st 44.6 n [49, 24, 174] 
+    v6 counts steepen to r^-7.5 beyond 103 kpc         f 1.052 z +0.54 PASSES     beta +0.77 sr  89.5 st 42.7 n [49, 24, 174] 
+    v7 without the BHB                                 f 0.864 z -1.42 PASSES     beta +0.74 sr  89.8 st 45.4 n [48, 0, 174] 
+    v8 without the K giants                            f 0.860 z -1.46 PASSES     beta +0.76 sr  89.7 st 44.3 n [39, 24, 174] 
+    v9 without the RR Lyrae radial velocities          f 0.781 z -2.29 LEANS COLD beta +0.69 sr  79.8 st 44.4 n [11, 24, 174] 
+    v10 window 80 to 100 kpc                           f 0.810 z -1.99 PASSES     beta +0.71 sr  83.1 st 45.1 n [43, 21, 145] 
+    v11 PS1 stars only in PM                           f 0.835 z -1.72 PASSES     beta +0.79 sr  88.3 st 40.0 n [49, 24, 148] 
+    v12a PM distances x 1.05                           f 0.841 z -1.66 PASSES     beta +0.75 sr  87.5 st 44.1 n [49, 24, 230] 
+    v12b PM distances x 0.95                           f 0.823 z -1.85 PASSES     beta +0.84 sr  88.3 st 35.7 n [49, 24, 128] 
+    v13 RR Lyrae speeds, solar rotation +20 km/s       f 0.843 z -1.64 PASSES     beta +0.74 sr  87.4 st 44.6 n [49, 24, 174] 
+    v13 RR Lyrae speeds, solar rotation -20 km/s       f 0.852 z -1.54 PASSES     beta +0.75 sr  88.7 st 44.6 n [49, 24, 174] 
+    replaced by K giants 101.4 +- 6.1 at 92 kpc        f 0.955 z -0.47 PASSES     beta +0.81 sr 101.4 st 44.4 n [0, 24, 174] 
+    replaced by H3+ giants 77 +- 4.5 at 100 kpc        f 0.762 z -2.49 LEANS COLD beta +0.67 sr  77.3 st 44.5 n [0, 24, 174] 
+    replaced by Keck RR Lyrae 70.0 +- 7.0 at 100 kpc   f 0.707 z -3.06 FAILS COLD beta +0.60 sr  70.2 st 44.5 n [0, 24, 174] 
+ comparator H (not graded): f 0.895, sigma_f 0.097, z -1.09
+ comparator N (not graded): f 3.129, sigma_f 0.317, z +6.72
+
+A CRITICAL LOOK (apart from the word). z uses the nominal sigma_f unless 'own error' is said; the words here are what the same rule would say, not results
+ The Keck RR Lyrae against the PS1 and Gaia DR4 RR Lyrae catalogues (the rules ask this of the PM stars, not of the Keck stars)
+    whole list without Sagittarius members: 112 stars, 12 not in PS1, 11 not in Gaia, 8 in neither; independent misses would give 1.2 in neither
+    whole list: spread of the 8 in neither 149 +- 39 km/s, of the other 104 89 +- 6
+      in neither, in the window: RA 120.408 Dec +11.033, r 86 kpc, v +224 km/s (rank 1 of 38 by speed), flag 2; nearest PS1 entry 556 arcsec, nearest Gaia RRab 5799 arcsec
+      in neither, in the window: RA 3.776 Dec +28.376, r 112 kpc, v +213 km/s (rank 2 of 38 by speed), flag 2; nearest PS1 entry 1301 arcsec, nearest Gaia RRab 4271 arcsec
+      in neither, in the window: RA 242.538 Dec +21.511, r 83 kpc, v -190 km/s (rank 3 of 38 by speed), flag 3; nearest PS1 entry 1084 arcsec, nearest Gaia RRab 2665 arcsec
+      in neither, in the window: RA 355.486 Dec +18.875, r 103 kpc, v +101 km/s (rank 11 of 38 by speed), flag 2; nearest PS1 entry 1038 arcsec, nearest Gaia RRab 1038 arcsec
+      in neither, in the window: RA 226.804 Dec +25.506, r 104 kpc, v +90 km/s (rank 12 of 38 by speed), flag 3; nearest PS1 entry 1406 arcsec, nearest Gaia RRab 1406 arcsec
+  without the 5 Keck stars in neither catalogue        canonical f 0.779 z -2.22 LEANS COLD | alt f 0.752 z -2.59 LEANS COLD | sr  76.1 st  44.4 beta +0.66 n [44, 24, 174]
+  the same, own error                                  canonical f 0.779 z -2.50 LEANS COLD | alt f 0.752 z -2.94 LEANS COLD | sr  76.1 st  44.4 beta +0.66 n [44, 24, 174]
+  only Keck stars that pass the PM rule (both, S3ab > 0.9) canonical f 0.782 z -2.19 LEANS COLD | alt f 0.755 z -2.56 LEANS COLD | sr  76.4 st  44.5 beta +0.66 n [40, 24, 174]
+  only Keck stars with quality flag 1                  canonical f 0.793 z -2.08 LEANS COLD | alt f 0.766 z -2.45 LEANS COLD | sr  77.8 st  44.4 beta +0.67 n [40, 24, 174]
+  without those 5, north, own error                    canonical f 0.629 z -4.04 FAILS COLD | alt f 0.608 z -4.46 FAILS COLD | sr  67.4 st  18.3 beta +0.93 n [30, 18, 84]
+  without those 5, south, own error                    canonical f 1.005 z +0.04 PASSES     | alt f 0.969 z -0.22 PASSES     | sr  90.5 st  71.1 beta +0.38 n [14, 6, 90]
+    dropping 5 Keck stars at random instead (100 times, canonical): f 0.870 +- 0.022, smallest 0.790
+ Hemisphere (Galactic latitude), each half fitted alone, own error (own statistical part and own alpha part)
+  north, own error                                     canonical f 0.756 z -2.30 LEANS COLD | alt f 0.730 z -2.66 LEANS COLD | sr  81.6 st  18.4 beta +0.95 n [33, 18, 84]
+  south, own error                                     canonical f 1.090 z +0.57 NO VERDICT | alt f 1.053 z +0.35 NO VERDICT | sr 101.7 st  71.3 beta +0.51 n [16, 6, 90]
+ The same split in shells, canonical, statistical errors only: is it there where proper-motion errors are small?
+     40 to  50 kpc: north f 0.949 +- 0.036 (sr 94 st 50), south 1.095 +- 0.068 (sr 109 st 59), south - north +0.145 +- 0.077; median proper-motion error 13 / 16 km/s
+     50 to  60 kpc: north f 0.944 +- 0.045 (sr 91 st 57), south 1.193 +- 0.072 (sr 108 st 83), south - north +0.249 +- 0.085; median proper-motion error 22 / 26 km/s
+     60 to  70 kpc: north f 1.011 +- 0.061 (sr 87 st 78), south 1.146 +- 0.084 (sr 102 st 83), south - north +0.135 +- 0.104; median proper-motion error 35 / 42 km/s
+     70 to  80 kpc: north f 0.885 +- 0.093 (sr 86 st 52), south 1.138 +- 0.170 (sr 111 st 65), south - north +0.253 +- 0.194; median proper-motion error 56 / 62 km/s
+     80 to  90 kpc: north f 0.826 +- 0.105 (sr 89 st 20), south 0.992 +- 0.151 (sr 84 st 78), south - north +0.166 +- 0.184; median proper-motion error 75 / 105 km/s
+     90 to 120 kpc: north f 0.578 +- 0.099 (sr 62 st 14), south 1.039 +- 0.225 (sr 112 st 25), south - north +0.461 +- 0.246; median proper-motion error 116 / 160 km/s
+    40 to 80 kpc together (stars outside the graded window): south - north +0.183 +- 0.048
+  200 mocks of one common halo: gain in ln L from fitting the halves apart 13.0, mocks mean 3.5, largest 9.1, as large in 0.000; sigma_t south - north 53 km/s, mocks -3 +- 16, as large in 0.000; f south - north 0.330, as large in 0.025
+  the bias factor measured at the best fit (beta 0.74) instead of the rules' mock (beta 0.3): 0.970 +- 0.006; it would make f 0.889
+ Error scale checked with the parallaxes of the same kind of star (independent of the proper motions)
+    sample north                               1.075 +- 0.083 (n 84)
+    sample south                               1.043 +- 0.078 (n 90)
+    all confirmed RRab 60 to 140 kpc, north    1.050 +- 0.023 (n 1046)
+    all confirmed RRab 60 to 140 kpc, south    1.061 +- 0.032 (n 537)
+ Direct spreads, no model of the pull
+    radial all radial velocities    n  73 mean   -7.4 spread  87.2 +- 7.5
+    radial BHB                      n  25 mean   -7.5 spread  84.2 +- 12.7
+    radial K giants                 n  10 mean  +15.4 spread  69.4 +- 16.1
+    radial RR Lyrae                 n  38 mean  -13.5 spread  92.4 +- 11.1
+    radial north                    n  51 mean   -6.6 spread  79.4 +- 8.2
+    radial south                    n  22 mean   -9.5 spread 103.7 +- 16.5
+    sideways all                    n 174 spread  51.5 (44 to 59), median error 102
+    sideways north                  n  84 spread  22.4 (-7 to 34), median error 80
+    sideways south                  n  90 spread  79.1 (67 to 91), median error 129
+    sideways PS1                    n 148 spread  45.3 (37 to 53), median error 97
+    sideways DES                    n  26 spread  74.2 (51 to 100), median error 129
+    by hand, sqrt(2.4 sr^2 + 2 st^2) / V_c: canonical 0.880, alt 0.842
+ Known structures taken out
+  without the Pisces Overdensity box                   canonical f 0.852 z -1.49 PASSES     | alt f 0.824 z -1.84 PASSES     | sr  88.2 st  35.9 beta +0.83 n [45, 20, 144]
+      in the box: 8 radial velocities, 30 proper-motion stars
+  without members of small satellites not in the rules canonical f 0.862 z -1.39 PASSES     | alt f 0.833 z -1.75 PASSES     | sr  87.8 st  40.3 beta +0.79 n [49, 24, 172]
+      they are: Phoenix II (0.04 deg, 85 kpc); Grus I (0.03 deg, 117 kpc)
+  without the Magellanic Stream strip, 10 deg          canonical f 0.835 z -1.66 PASSES     | alt f 0.807 z -2.02 LEANS COLD | sr  85.4 st  38.2 beta +0.80 n [43, 19, 134]
+  without the Magellanic Stream strip, 15 deg          canonical f 0.812 z -1.89 PASSES     | alt f 0.785 z -2.24 LEANS COLD | sr  86.3 st  26.6 beta +0.90 n [38, 18, 117]
+  without the Magellanic Stream strip, 20 deg          canonical f 0.770 z -2.31 LEANS COLD | alt f 0.743 z -2.68 LEANS COLD | sr  81.6 st  25.8 beta +0.90 n [36, 18, 106]
+      57 proper-motion stars in the 15 deg strip move along the Stream at +14 +- 19 km/s (the LMC itself: about +316)
+      the 20 deg strip holds 19 of 22 southern radial and 68 of 90 southern PM stars; dropping as many southern stars at random gives f 0.783 +- 0.023
+  LMC circle 30 deg, SMC circle 20 deg                 canonical f 0.859 z -1.42 PASSES     | alt f 0.830 z -1.78 PASSES     | sr  88.0 st  38.8 beta +0.81 n [49, 24, 164]
+  Sagittarius band 12 deg                              canonical f 0.866 z -1.35 PASSES     | alt f 0.836 z -1.71 PASSES     | sr  86.5 st  45.0 beta +0.73 n [54, 27, 203]
+  Sagittarius band 18 deg                              canonical f 0.907 z -0.94 PASSES     | alt f 0.876 z -1.29 PASSES     | sr  92.0 st  43.6 beta +0.78 n [45, 20, 154]
+  Sagittarius band 25 deg                              canonical f 0.821 z -1.80 PASSES     | alt f 0.794 z -2.15 LEANS COLD | sr  84.3 st  36.7 beta +0.81 n [37, 12, 97]
+  Sagittarius band 30 deg                              canonical f 0.844 z -1.57 PASSES     | alt f 0.816 z -1.92 PASSES     | sr  85.7 st  40.4 beta +0.78 n [28, 10, 68]
+ Single stars
+    without RL at RA 120.41 Dec +11.03, r 86 kpc, v +224 km/s: f -0.035
+    without BHB at RA 160.91 Dec +0.07, r 97 kpc, v +211 km/s: f -0.031
+    without RL at RA 3.78 Dec +28.38, r 112 kpc, v +213 km/s: f -0.028
+    without BHB at RA 344.81 Dec +14.98, r 103 kpc, v -203 km/s: f -0.021
+    without RL at RA 242.54 Dec +21.51, r 83 kpc, v -190 km/s: f -0.020
+    without PM at RA 354.93 Dec -54.42, r 82 kpc: f -0.013
+  without the 1 fastest radial speeds (one-sided cut)  canonical f 0.840 z -1.60 PASSES     | alt f 0.812 z -1.97 PASSES     | sr  83.5 st  44.7 beta +0.71 n [48, 24, 174]
+  without the 3 fastest radial speeds (one-sided cut)  canonical f 0.772 z -2.30 LEANS COLD | alt f 0.744 z -2.67 LEANS COLD | sr  75.1 st  44.4 beta +0.65 n [47, 23, 174]
+    errors of f: jackknife 0.078, bootstrap 0.075 (profile likelihood 0.069)
+ Other subsets
+  without the PM sample (own error)                    canonical f 0.893 z -0.70 NO VERDICT | alt f 0.862 z -0.96 PASSES     | sr  87.5 st  50.2 beta +0.67 n [49, 24, 0]
+  r 80 to 87 kpc, own error                            canonical f 0.950 z -0.37 PASSES     | alt f 0.916 z -0.65 PASSES     | sr  95.6 st  47.8 beta +0.75 n [18, 13, 79]
+  r 87 to 95 kpc, own error                            canonical f 0.615 z -3.48 FAILS COLD | alt f 0.594 z -3.83 FAILS COLD | sr  61.4 st  31.9 beta +0.73 n [22, 5, 50]
+  r 95 to 120 kpc, own error                           canonical f 0.994 z -0.03 NO VERDICT | alt f 0.965 z -0.17 NO VERDICT | sr 107.3 st  24.0 beta +0.95 n [9, 6, 45]
+  60 to 80 kpc (section 8), own error                  canonical f 1.076 z +0.92 PASSES     | alt f 1.032 z +0.41 PASSES     | sr  95.5 st  78.2 beta +0.33 n [82, 69, 338]
+  all distances x 1.05 (every list)                    canonical f 0.896 z -1.05 PASSES     | alt f 0.866 z -1.40 PASSES     | sr  90.6 st  43.7 beta +0.77 n [57, 27, 230]
+  all distances x 0.95 (every list)                    canonical f 0.853 z -1.47 PASSES     | alt f 0.824 z -1.83 PASSES     | sr  87.5 st  38.3 beta +0.81 n [38, 15, 128]
+ Other readings of the rules
+  satellite circles not applied to the RV lists        canonical f 0.885 z -1.15 PASSES     | alt f 0.855 z -1.51 PASSES     | sr  89.1 st  44.3 beta +0.75 n [50, 27, 174]
+  BHB motions only where REF_ID equals SOURCE_ID       canonical f 0.876 z -1.24 PASSES     | alt f 0.846 z -1.60 PASSES     | sr  87.8 st  44.7 beta +0.74 n [70, 3, 174]
+  chi prior centred on plain maximum likelihood        canonical f 0.878 z -1.23 PASSES     | alt f 0.848 z -1.59 PASSES     | sr  87.8 st  45.3 beta +0.73 n [49, 24, 174]
+  5 per cent distance error on each component alone    canonical f 0.877 z -1.23 PASSES     | alt f 0.847 z -1.59 PASSES     | sr  87.8 st  45.1 beta +0.74 n [49, 24, 174]
+  best-fitting contamination is zero; ln L falls by 2 at a quasar fraction of 0.093 and a 400 km/s fraction of 0.036
+
+seconds 349
