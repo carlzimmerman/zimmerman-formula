@@ -50,4 +50,4 @@ int main(int c,char**v){ H0=100*h_/1e3; nf9=mm(9); tables(); L=250000/h_; for(in
   for(long i=0;i<n;i++)for(int k=0;k<3;k++)p[i].v[k]+=.5*hh*(a*acc[i][k]+lam*p[i].x[k]);
   if(merge){for(long i=0;i<n;i++)for(int k=0;k<3;k++)p[i].v[k]/=a; gone+=mergers(a); for(long i=0;i<n;i++)for(int k=0;k<3;k++)p[i].v[k]*=a;} }
  if(!iso)for(long i=0;i<n;i++)for(int k=0;k<3;k++)p[i].v[k]/=a;
- f=fopen(v[2],"wb");fwrite(&n,8,1,f);fwrite(p,sizeof(P),n,f);fclose(f); printf("a %.6f steps %ld gone %ld\n",a,ns,gone); return 0; }
+ f=fopen(v[2],"wb");fwrite(&n,8,1,f);fwrite(p,sizeof(P),n,f);fclose(f); printf("a %.17g steps %ld gone %ld\n",a,ns,gone); return 0; }

@@ -8,6 +8,9 @@ _base = ML.simbase
 def rows(g):
     """the simulated galaxies as the C program's table (held halo put in per footing)"""
     b = 1.3 * 10 ** g["lm"].astype(float); n = len(b); return np.c_[(g["P"].astype(float) % 250) * 1e3 / .678, g["V"].astype(float), g["M"], g["Rv"], b, np.zeros(n), np.ones(n), np.arange(n)]
+def kick(A, v, seed=11):
+    """amendment A1: the same small random kick, v km/s per axis, for every forward run"""
+    A = A.copy(); A[:, 3:6] += np.random.default_rng(seed).normal(0, v, (len(A), 3)); return A
 def move(A, tag, foot="canonical", **k):
     A = A.copy(); A[:, 9] = ML.m6(A[:, 8], foot); fi, fo = f"{X}/{tag}.in", f"{X}/{tag}.out"
     with open(fi, "wb") as f: np.array([len(A)], "i8").tofile(f); A.tofile(f)

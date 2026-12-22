@@ -3,12 +3,13 @@ Output per job: _external_data/ktp1/out/<job>.npz with s (10 seeds x 4 rings), p
 from ktp1_lib import *; import time
 O = X + "/out"; os.makedirs(O, exist_ok=True); DT = .02; NS = 10
 BACK = {"b": {}, "bgrow": dict(grow=1), "breach": dict(reach=8000), "bhalf": dict(dt=DT / 2)}
-ROW = {"main": ("b", {}), "R1": ("b", dict(held=3)), "R2": ("b", dict(lag=.5)), "R3": ("bgrow", dict(grow=1)), "R4": ("b", dict(merge=1)), "R5": (None, {}), "R6": ("breach", dict(reach=8000)), "half": ("bhalf", dict(dt=DT / 2)), "mut": ("b", dict(sign=-1))}
+ROW = {"main": ("b", {}), "R1": ("b", dict(held=3)), "R2": ("b", dict(lag=.5)), "R3": ("bgrow", dict(grow=1)), "R4": ("b", dict(merge=1)), "R5": (None, {}), "R6": ("breach", dict(reach=8000)), "half": ("bhalf", dict(dt=DT / 2)), "mut": ("b", dict(sign=-1)), "exact": ("b", {}), "kick10": ("b", {})}
+KICK = {"exact": 0., "kick10": 10.}                                  # amendment A1: all others 1 km/s per axis
 SHARED = ("R1", "R2", "mut")                                       # their run without slow fall is the main one
 def jobs():
-    J = [("back", k, None, None) for k in BACK] + [("main", "canonical", None, None)] + [("main", f, m, None) for f in FT for m in MUS(f)] + [("half", "canonical", m, None) for m in (None, 0, 2)] + [("main", "canonical", 1000, None)]
-    for r in ("R1", "R2", "R4", "R5", "R3", "R6"): J += ([] if r in SHARED else [(r, "canonical", None, None)]) + [(r, f, m, None) for m in (0, 2, .95, 3.5, 6.3) for f in FT for m in [WIN[f] if m == .95 else m]]
-    return J + [("mut", f, 0, None) for f in FT]
+    V = lambda f: (0, 2, WIN[f]); J = [("back", k, None, None) for k in BACK if k != "breach"] + [(r, "canonical", None, None) for r in ("exact", "main")] + [("main", f, m, None) for i in range(3) for f in FT for m in [V(f)[i]]] + [(r, "canonical", m, None) for r in ("half", "kick10") for m in (None, 0, 2)] + [("main", "canonical", 1000, None)] + [("mut", f, 0, None) for f in FT]
+    J += [(r, "canonical", None, None) for r in ("R5", "R4", "R3")] + [(r, f, m, None) for i in range(3) for r in ("R5", "R1", "R4", "R3", "R2") for f in FT for m in [V(f)[i]]] + [(r, f, m, None) for m in (3.5, 6.3) for r in ("main", "R5", "R1", "R4", "R3", "R2") for f in FT]
+    return J + [("back", "breach", None, None), ("R6", "canonical", None, None)] + [("R6", f, m, None) for f in FT for m in MUS(f)]
 name = lambda j: f"{j[0]}_{j[1]}" + ("" if j[0] == "back" else "_none" if j[2] is None else f"_{j[2]}")
 def desi_shape():
     p = X + "/desi.npz"
@@ -20,7 +21,7 @@ def do(j, tag):
     bk, kw = ROW[r]; kw = dict(dict(dt=DT), **kw); a0 = A1
     if bk: A = np.load(f"{O}/back_{bk}.npy"); a0 = float(np.load(f"{O}/back_{bk}.npz")["a"])
     if m is not None: kw["mu"] = m
-    B, s = move(A, tag, f, T=T8, astart=a0, **kw); a = A1 if bk else float(s.split()[1]); D = desi_shape(); S = []; keep = {}
+    A = kick(A, KICK.get(r, 1.)) if KICK.get(r, 1.) else A; B, s = move(A, tag, f, T=T8, astart=repr(a0), **kw); a = A1 if bk else float(s.split()[1]); D = desi_shape(); S = []; keep = {}
     for k in range(1, NS + 1):
         q = sky(B, a, seed=k); S.append(ML.widths(q, ML.weights(q, D))[0][0])
         if k < 3: x = B[B[:, 10] > .5, 0]; keep.update({f"{c}{k}": q[c] for c in ("R", "dv", "l1", "l2", "d")}); keep[f"half{k}"] = x[q["a"]] % LBOX > LBOX / 2
