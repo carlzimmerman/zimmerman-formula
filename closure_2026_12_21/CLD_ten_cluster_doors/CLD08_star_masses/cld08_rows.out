@@ -1,0 +1,68 @@
+CLD08: star mass in the clusters against the record's share S1, dex (positive = more stars than S1)
+  (a) count, same Chabrier scale                -0.223 +- 0.075   STARS OVERCOUNTED
+  (b) scale, fixed in PLAN.md                   +0.180 +- 0.080   STARS UNDERCOUNTED
+  (c) light between galaxies, fixed in PLAN.md  +0.042 +- 0.037   HOLDS
+  sum                                           -0.001 +- 0.099   HOLDS
+  slope of (a) with lg M_gas -0.124 +- 0.055: used for the rows, clamped to 12.5-13.6
+
+KA1 SBC1's median star shares returned: KiDS 0.323 (0.577 / 0.318 / 0.222) against 0.323 (0.577 / 0.318 / 0.222); HSC 0.231 against 0.231: PASS
+curve through the stored cells, checked at stars x 1.78: off by at most 0.0050 dex
+
+row                        change of lg star mass   lg star share before   change of lg(data / prediction), h 0.672 / 0.686: form B            standard cosmology
+  KiDS inner, all            -0.010                  -0.50                  +0.0005 / +0.0005                           +0.0013 / +0.0013
+  KiDS middle band, cool     +0.010                  -0.41                  -0.0015 / -0.0015                           -0.0020 / -0.0020
+  KiDS middle band, mid      -0.006                  -0.47                  +0.0007 / +0.0008                           +0.0009 / +0.0009
+  KiDS middle band, hot      -0.045                  -0.58                  +0.0037 / +0.0037                           +0.0058 / +0.0058
+  KiDS outer, light          +0.058                  -0.24                  -0.0175 / -0.0173                           -0.0175 / -0.0175
+  KiDS outer, middle         -0.010                  -0.50                  +0.0019 / +0.0019                           +0.0019 / +0.0019
+  KiDS outer, heavy          -0.060                  -0.66                  +0.0063 / +0.0063                           +0.0074 / +0.0074
+  HSC outer                  -0.075                  -0.64                  +0.0150 / +0.0149                           +0.0098 / +0.0098
+  HSC 0.5-1.4 Mpc            -0.075                  -0.64                  +0.0129 / +0.0128                           +0.0087 / +0.0087
+  eFEDS 2e14                 -0.021                  -0.43                  +0.0070 / +0.0070                           +0.0042 / +0.0042
+  eFEDS 5e13                 +0.061                  -0.23                  -0.0338 / -0.0336                           -0.0193 / -0.0194
+  XXL                        -0.017                  -0.42                  +0.0047 / +0.0047                           +0.0043 / +0.0043
+  LoCuSS                     +0.222                  -0.89                  -0.0306 / -0.0306                           -0.0287 / -0.0287
+  CCCP                       -0.076                  -0.86                  +0.0077 / +0.0077                           +0.0077 / +0.0077
+  CLASH                      -0.076                  -0.85                  +0.0060 / +0.0060                           +0.0079 / +0.0079
+  SPT                        +0.222                  -1.05                  -0.0279 / -0.0278                           -0.0209 / -0.0209
+  X-COP                      +0.009                  -0.92                  -0.0007 / -0.0007                           -0.0009 / -0.0009
+
+joint fit (cld_joint.py): chi-square (p) at h 0.672 / 0.686; largest score on lensing error alone
+  before                                                             form B 22.30 (0.173) / 20.42 (0.253)   standard cosmology 28.15 (0.043) / 26.10 (0.073)
+  THE LANE: (a) + (b) + (c)                                          form B 25.48 (0.084) / 23.17 (0.144)   standard cosmology 29.21 (0.033) / 26.80 (0.061)
+  (a) count alone                                                    form B 24.84 (0.098) / 23.15 (0.144)   standard cosmology 29.76 (0.028) / 27.94 (0.046)
+  (b) scale alone                                                    form B 22.59 (0.163) / 20.21 (0.264)   standard cosmology 28.07 (0.044) / 25.48 (0.084)
+  (c) light between galaxies alone                                   form B 22.18 (0.178) / 20.19 (0.265)   standard cosmology 27.95 (0.045) / 25.78 (0.079)
+  (b) + (c), no count                                                form B 23.05 (0.148) / 20.53 (0.248)   standard cosmology 28.44 (0.040) / 25.68 (0.081)
+  (a) on eRASS1 rows only                                            form B 34.48 (0.007) / 31.67 (0.017)   standard cosmology 33.42 (0.010) / 30.58 (0.022)
+  the lane, star error left at JCF1's 0.10                           form B 25.48 (0.084) / 23.17 (0.144)   standard cosmology 29.21 (0.033) / 26.80 (0.061)
+  after the numbers (DEPARTURES.md): the known answer's miss, mean of 11 clusters, -0.176 dex
+  the lane, star error with that miss added                          form B 25.48 (0.084) / 23.16 (0.144)   standard cosmology 29.18 (0.033) / 26.69 (0.063)
+  count raised by that miss, then (a) + (b) + (c)                    form B 23.94 (0.121) / 21.54 (0.203)   standard cosmology 27.08 (0.057) / 24.42 (0.108)
+  form B by footing, before    : canonical 22.30 (0.173) / 20.42 (0.253); alt 22.30 (0.174) / 20.42 (0.253)
+  form B by footing, THE LANE  : canonical 25.48 (0.084) / 23.17 (0.144); alt 25.48 (0.084) / 23.17 (0.144)
+  form B by footing, (b) + (c) : canonical 23.05 (0.148) / 20.53 (0.248); alt 23.04 (0.148) / 20.52 (0.248)
+  (b) + (c) alone, change of each row, form B h 0.672: KiDS inner, all -0.012, KiDS middle band, cool -0.038, KiDS middle band, mid -0.032, KiDS middle band, hot -0.022, KiDS outer, light -0.046, KiDS outer, middle -0.044, KiDS outer, heavy -0.028, HSC outer -0.059, HSC 0.5-1.4 Mpc -0.051, eFEDS 2e14 -0.089, eFEDS 5e13 -0.138, XXL -0.073, LoCuSS -0.031, CCCP -0.031, CLASH -0.024, SPT -0.028, X-COP -0.018
+  pointed rows, data / form B on lensing error alone, before -> after: XXL -0.7 -> -0.6, LoCuSS -1.7 -> -3.8, CCCP -1.5 -> -1.1, CLASH -1.9 -> -1.7, SPT -0.4 -> -0.8, X-COP -0.6 -> -0.6
+  survey rows, dex, before -> after: KiDS inner, all -0.052 -> -0.051, KiDS middle band, cool +0.183 -> +0.180, KiDS middle band, mid -0.036 -> -0.035, KiDS middle band, hot +0.028 -> +0.032, KiDS outer, light +0.180 -> +0.156, KiDS outer, middle +0.161 -> +0.164, KiDS outer, heavy +0.090 -> +0.098, HSC outer +0.141 -> +0.156, HSC 0.5-1.4 Mpc +0.124 -> +0.137, eFEDS 2e14 +0.273 -> +0.280, eFEDS 5e13 +0.389 -> +0.355
+  shares asked for: before 0.91, after 0.90; pulls after: HSC shear scale +1.5, LoCuSS lensing scale -1.1, pointed gas scale +1.0, eRASS1 gas scale -2.5
+
+KiDS keys, LSC1's calibrated shear, score of data minus form B (h 0.672 / 0.686); footings agree to 0.002
+  key           share    as stored        the lane         scale alone (+0.18)   x 1.5            x 1.78
+  G-IN-all     0.333   -1.09 / -1.61     -1.08 / -1.60     -1.16 / -1.71     -1.16 / -1.71     -1.19 / -1.75
+  G-MID-T1     0.392   +1.37 / +1.51     +1.36 / +1.50     +1.16 / +1.30     +1.16 / +1.30     +1.06 / +1.19
+  G-MID-T2     0.336   -0.27 / +0.13     -0.27 / +0.14     -0.55 / -0.13     -0.54 / -0.12     -0.67 / -0.25
+  G-MID-T3     0.266   +0.57 / +0.68     +0.63 / +0.73     +0.27 / +0.41     +0.28 / +0.41     +0.14 / +0.28
+  G-MID-b      0.333   +0.20 / +0.47     +0.20 / +0.48     +0.18 / +0.46     +0.18 / +0.46     +0.17 / +0.45
+  G-OUT-all    0.333   -0.03 / +0.10     +0.01 / +0.14     -0.50 / -0.34     -0.49 / -0.33     -0.73 / -0.54
+  G-OUT-T1     0.392   -0.49 / -0.64     -0.50 / -0.64     -0.68 / -0.83     -0.68 / -0.82     -0.78 / -0.92
+  G-OUT-T2     0.336   -0.60 / -0.11     -0.59 / -0.11     -0.87 / -0.36     -0.86 / -0.35     -0.99 / -0.47
+  G-OUT-T3     0.266   +0.86 / +0.75     +0.92 / +0.80     +0.56 / +0.47     +0.57 / +0.48     +0.42 / +0.35
+  G-OUT-b      0.333   +0.95 / +0.92     +0.95 / +0.92     +0.88 / +0.85     +0.88 / +0.85     +0.84 / +0.81
+  G-OUT-Mall   0.319   +1.50 / +1.92     +1.52 / +1.94     +1.17 / +1.55     +1.17 / +1.56     +1.00 / +1.37
+  G-OUT-M1     0.570   +0.53 / +0.82     +0.49 / +0.76     +0.41 / +0.67     +0.41 / +0.67     +0.41 / +0.67
+  G-OUT-M2     0.315   +1.24 / +1.12     +1.25 / +1.13     +1.00 / +0.90     +1.01 / +0.91     +0.89 / +0.80
+  G-OUT-M3     0.219   +2.41 / +2.42     +2.56 / +2.54     +1.87 / +2.01     +1.89 / +2.02     +1.61 / +1.81
+  G-IN-Mall    0.319   -0.80 / -0.45     -0.80 / -0.44     -0.98 / -0.60     -0.97 / -0.60     -1.05 / -0.67
+  new breaks (over 2 now, not before): lane: none; scale: none; x1.5: none; x1.78: none
+  keys over 2: stored: G-OUT-M3; lane: G-OUT-M3; scale: G-OUT-M3; x1.5: G-OUT-M3; x1.78: none
