@@ -36,4 +36,11 @@ Split by the speed of the stars in the centre, the shortfall is not spread evenl
 - KND1's and LVM1's code also counts background pairs in the law's average, so their needs read about 5 per cent high.
 - This does not support the law for large red galaxies, and it is not a failure of ordinary halos.
 
-Second program: `blind_repeat/`. Termination line: LDR1; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+## Second program, blind (`blind_repeat/REPORT.md`)
+Written from the criteria only.
+- **Agrees** on word 2 (NEED OUTRUNS on both footings, slope 1.38 +- 0.12 and 1.39 +- 0.12) and on word 3 (ORDINARY HALOS' LADDER canonical, CANNOT TELL alt). Needs, canonical: 3.7, 2.7, 2.8, 4.0, 5.0, 8.8, all within one error of the table above.
+- **Differs** on word 1: COVERED UP TO 11.5 (canonical) and COVERED ALL THE WAY (alt) where this lane has CANNOT TELL on both. Its errors are smaller and its need at 11.3 to 11.5 is lower (5.0 against 6.7).
+- **With the lone rule by star mass** it reads IN STEP and LAW'S LADDER (slope 1.18 +- 0.12). This lane has slope 1.30 +- 0.12, NEED OUTRUNS and LAW'S LADDER on that row.
+- **Why the rule matters:** about a fifth of the hosts that are lone by magnitude have a neighbour within 0.5 dex of star mass. At 11.3 to 11.5 those need 13 +- 4 star masses and the rest 3.8 +- 0.7. They look like centres of groups. So the climb of the need is in good part a matter of company.
+
+Termination line: LDR1; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

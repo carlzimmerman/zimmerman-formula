@@ -1,0 +1,8 @@
+"""Step 10: the star-mass rule with W and C of its own hosts (the row in b8 borrows those of the magnitude rule)"""
+from b5_weigh import *; from b_words import *
+out = []; d = dict(np.load(os.path.join(CACHE, "b1.npz"))); B = sample(d, lone="lone_m"); m = manga(); hh = [(np.log10(d["wv"][np.unique(t["h"])]), d["lm"][np.unique(t["h"])]) for t in B]; s = 10 ** scalecorr(m, d, B)[:, 0]; C = companions(d, B, lone="lone_m"); J = lambda x: " ".join(f"{v:.2f}" for v in x); esc = 1.25 * .13 / np.sqrt(np.array([102, 163, 116, 112, 94, 17]))
+for f in FEET:
+    o = np.load(os.path.join(CACHE, f"real_{f}_lone_starmass.npz")); u = np.load(os.path.join(CACHE, f"um_{f}_A.npz")); rng = np.random.default_rng(6); W = Wbins(m, A0[f], hh)[0] * s; D = np.array([Wbins(m, A0[f], hh, rng)[0] for _ in range(200)]) * s; eC = np.hypot(C[:, 1], .25 * C[:, 0]); sW = np.hypot(D.std(0), W * esc * np.log(10)); H = W + C[:, 0] + .9; N = np.exp(o["lnN"]); sN = o["dN"].std(0)
+    dN = np.stack([o["dN"][rng.integers(0, len(o["dN"]), 4000), b] for b in range(NB)], 1); dH = heldraws(D, C[:, 0], eC, 4000, rng, esc=esc)[2]; w1 = word1(N, N * sN, W, sW, C[:, 0], eC); w2 = word2(o["lnN"], dN, H, dH, o["lm"] * np.log(10), f); w3 = word3(o["lnN"], sN, H, np.sqrt(sW ** 2 + eC ** 2 + .09), u["lnN"], u["dN"].std(0))
+    t = f"{f}: N {J(N)} +- {J(N*sN)} | W {J(W)} | C {J(C[:,0])} | H {J(H)} | word 1 {w1[0]} ({', '.join(w1[1])}) | word 2 {w2[0]} b {w2[3]:.2f} +- {w2[4]:.2f}, a {w2[1]:+.2f} +- {w2[2]:.2f} | word 3 {w3[0]} D {w3[5]:+.1f}"; print(t); out.append(t)
+open(os.path.join(CACHE, "b11_ownmix.txt"), "w").write("\n".join(out) + "\n")
