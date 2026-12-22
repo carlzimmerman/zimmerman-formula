@@ -1,5 +1,7 @@
 # SYN12 RESULT: lone discs SURVIVE the bending test, canonical and alt, but only because the pull's reach is limited
 
+> **Superseded 2026-12-22 by `../SYN14_real_discs/RESULT.md`:** set against the measured discs one by one, the bend is not there. RULED OUT BY THE DISCS on both footings, lone discs included. This page's pulls for group members were too small by about 2 to 3 (coarse grid).
+
 | | canonical | alt |
 |---|---|---|
 | **Frozen word (lone discs)** | **SURVIVES** | **SURVIVES** |

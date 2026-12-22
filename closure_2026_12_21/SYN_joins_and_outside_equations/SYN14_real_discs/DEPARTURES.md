@@ -10,3 +10,11 @@ Written before the real fit was opened (mocks only). Later additions are dated b
 5. **The paper's outlier list** is applied throughout (its seven rows are not in the 3,968). It is not a separate run.
 6. **Close neighbour on the sky**: any listed galaxy within 60 arcsec or 6 half-light radii.
 7. Added, not in the rules, for information only: the same likelihood with the draws summed one by one in place of a Gaussian spread.
+
+---
+Added 2026-12-22, after the real fit was opened; none of these changes the word.
+
+8. **The first real run stopped after the eight word fits** on a slip in how the control lines were called (an argument out of place). Mended, rerun; the word fits are the same.
+9. **Sign-flip error.** In the sabotage run it blew up (errors of 4 to 110): the search for each flip's best A ran off its range. The range is now wider and the last step bounded. On the real data the numbers moved in the last digit only.
+10. **The frozen rule could not have said SEEN.** With a signal of A = 1 in the data, a sign-flipped forecast can still soak it up through the A^2 x spread term, so the flip error grows to 0.3 to 0.7 and, being the larger one, it counts. The sabotage run therefore reads A = 1.09 with a likelihood error of 0.04 but the word NO POWER. The word from the likelihood error alone is now printed beside it. This flaw works against the theory only if a signal is there; on the real data the two errors agree (0.0335 and 0.0351), so it had no part in the result.
+11. **Added after the word, information only** (`syn14_extra.py`): row order and disc directions against outside tables, r against i band, a fit that does not know the sign, halo masses from 0.03 to 3 times the paper's.

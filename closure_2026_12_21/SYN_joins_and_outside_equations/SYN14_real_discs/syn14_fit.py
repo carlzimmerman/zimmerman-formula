@@ -34,8 +34,8 @@ def fit(w, e, F, s, k=None, flips=0, rng=None):
         if done: break
     ef = cen = float("nan"); null = None
     if flips:
-        U = np.linspace(-8, 8, 161) * er; Lp = np.array([g(a) for a in U]); Lm = np.array([like(np.concatenate([[a], p[1:]]), w, e2, -F, s2, bn) for a in U]); sg_ = rng.random((flips, len(w))) < 0.5; T = sg_ @ (Lp - Lm).T + Lm.sum(1)          # [flip, A]
-        j = np.clip(np.argmax(T, 1), 1, len(U) - 2); r = np.arange(flips); a, b_, c = T[r, j - 1], T[r, j], T[r, j + 1]; null = U[j] + 0.5 * (a - c) / (a - 2 * b_ + c) * (U[1] - U[0]); ef, cen = float(null.std()), float(null.mean())
+        U = np.linspace(-20, 20, 401) * er; Lp = np.array([g(a) for a in U]); Lm = np.array([like(np.concatenate([[a], p[1:]]), w, e2, -F, s2, bn) for a in U]); sg_ = rng.random((flips, len(w))) < 0.5; T = sg_ @ (Lp - Lm).T + Lm.sum(1)          # [flip, A]
+        j = np.clip(np.argmax(T, 1), 1, len(U) - 2); r = np.arange(flips); a, b_, c = T[r, j - 1], T[r, j], T[r, j + 1]; null = U[j] + np.clip(np.nan_to_num(0.5 * (a - c) / (a - 2 * b_ + c)), -0.5, 0.5) * (U[1] - U[0]); ef, cen = float(null.std()), float(null.mean())
     return p[0], er, ef, cen, p
 def fc(run, n, g, md, col=0): a = dA(run, n)[:, :, col] * Bn[f"{foot}|{g}|{md}"][:, None]; return a.mean(1), a.std(1), a
 rng = np.random.default_rng(14); w, e = data("r")
@@ -53,22 +53,24 @@ if mode == "mock":
                 R = np.array(R); mA, sA, er = R[:, 0].mean(), R[:, 0].std(ddof=1), np.median(R[:, 1]); ck(abs(mA - At) < max(er, 3 * sA / NM ** 0.5) and 0.8 < sA / er < 1.2, f"   A put in {At:.0f}: back {mA:+.3f}, scatter {sA:.4f}, stated error {er:.4f} (ratio {sA/er:.2f}); 0.55/error {0.55/er:.1f} [{time.time()-t0:.0f} s]")
     P("ALL PASS: the real fit may be opened" if not BAD else f"{BAD} FAIL: mend before the real fit"); sys.exit(1 if BAD else 0)
 if mode == "mutate": D = fc("main", 8, 0.5, "live")[2]; w = w + D[np.arange(len(w)), rng.integers(0, D.shape[1], len(w))]; P("MUTATE: signal A = 1 (n 8, slope 0.5, live) added to the measured warps")
-Z = {}
+Z, ZL = {}, {}
 def line(tag, w_, e_, run, n, g, md, k, col=0, flips=1000):
     F, s, _ = fc(run, n, g, md, col); A, er, ef, cen, p = fit(w_, e_, F, s, k, flips, rng); E = max(er, ef) if flips else er
-    P(f"   {tag:42s} n {n:2d} slope {g} {md:5s}: A = {A:+.4f} +- {E:.4f} (likelihood {er:.4f}, sign flips {ef:.4f} about {cen:+.4f}); A/error {A/E:+.1f}; (0.55 - A)/error {(0.55-A)/E:.1f}; {int((k & np.isfinite(w_)).sum())} discs"); return A, E, p
+    P(f"   {tag:42s} n {n:2d} slope {g} {md:5s}: A = {A:+.4f} +- {E:.4f} (likelihood {er:.4f}, sign flips {ef:.4f} about {cen:+.4f}); A/error {A/E:+.1f}; (0.55 - A)/error {(0.55-A)/E:.1f}; {int((k & np.isfinite(w_)).sum())} discs"); 
+    if tag == "all": ZL[n, g, md] = (A, er)
+    return A, E, p
 P("WORD FITS, r band, all held discs")
 for n in (8, 10):
     for g, md in GEO: A, E, p = line("all", w, e, "main", n, g, md, held); Z[n, g, md] = (A, E)
 P(f"   noise of the last fit: core widths by angular size {np.exp(p[4:8]).round(6)}, outliers {1/(1+math.exp(-p[2])):.3f} of width {math.exp(p[3]):.4f}, b {p[1]*1e-4:+.2e}")
-def word(sub):
-    k = {n: min(sub, key=lambda q: (0.55 - Z[(n,) + q][0]) / Z[(n,) + q][1]) for n in (8, 10)}; z = [(0.55 - Z[(n,) + k[n]][0]) / Z[(n,) + k[n]][1] for n in (8, 10)]; pw = min(0.55 / Z[(n,) + k[n]][1] for n in (8, 10)); seen = all(Z[(n,) + k[n]][0] / Z[(n,) + k[n]][1] >= 5 and 0.55 <= Z[(n,) + k[n]][0] <= 1.8 for n in (8, 10))
+def word(sub, Z_):
+    Z = Z_; k = {n: min(sub, key=lambda q: (0.55 - Z[(n,) + q][0]) / Z[(n,) + q][1]) for n in (8, 10)}; z = [(0.55 - Z[(n,) + k[n]][0]) / Z[(n,) + k[n]][1] for n in (8, 10)]; pw = min(0.55 / Z[(n,) + k[n]][1] for n in (8, 10)); seen = all(Z[(n,) + k[n]][0] / Z[(n,) + k[n]][1] >= 5 and 0.55 <= Z[(n,) + k[n]][0] <= 1.8 for n in (8, 10))
     W_ = "SEEN" if seen else "NO POWER" if pw < 3 else "RULED OUT BY THE DISCS" if min(z) >= 5 else "STRAINED" if min(z) >= 3 else "NOT DECIDED"; return W_, k, z
-W_, k, z = word(GEO); Wr, Wl = word([q for q in GEO if q[1] == "rigid"])[0], word([q for q in GEO if q[1] == "live"])[0]
+W_, k, z = word(GEO, Z); Wr, Wl = word([q for q in GEO if q[1] == "rigid"], Z)[0], word([q for q in GEO if q[1] == "live"], Z)[0]
 P(f"WORD {foot}: {W_}  (kindest case n 8 {k[8]}, n 10 {k[10]}; z {z[0]:.1f}, {z[1]:.1f}); rigid halo alone: {Wr}; live halo alone: {Wl}" + ("" if Wr == Wl else "  <- DEPENDS ON RIGID OR LIVE")); anyA = max(abs(a / b) for a, b in Z.values()); P(f"largest |A|/error in the eight fits {anyA:.1f}" + ("; something bends discs along the forecast" if anyA >= 3 else "; no sign of a bend along the forecast"))
-g, md = k[8]; P(f"SUBSETS AND CONTROLS, kindest case for n 8 (slope {g}, {md}), then the rigid one")
+P(f"the word if only the likelihood error counted (information): {word(GEO, ZL)[0]}"); g, md = k[8]; P(f"SUBSETS AND CONTROLS, kindest case for n 8 (slope {g}, {md}), then the rigid one")
 for g_, m_ in dict.fromkeys([(g, md), (0.5, "rigid")]):
-    a = lambda *q, **r: line(*q[:4], g_, m_, *q[4:], **r)
+    a = lambda *q, **r: line(*q[:5], g_, m_, *q[5:], **r)
     a("alone", w, e, "main", 8, held & (cnt == 1)); a("pairs to 4", w, e, "main", 8, held & (cnt > 1) & (cnt < 5)); a("groups of 5 or more", w, e, "main", 8, held & (cnt >= 5))
     wi, ei = data("i"); oki = N["ok_i"][I]; a("i band", wi, ei, "main", 8, held & oki); a("no close neighbour on the sky", w, e, "main", 8, held & ~close); F = fc("main", 8, g_, m_)[0]; a("top 1 per cent of forecasts out", w, e, "main", 8, held & (np.abs(F) < np.percentile(np.abs(F[held]), 99))); a("also the discs not held", w, e, "main", 8, np.ones(len(w), bool))
     a("galaxies without a magnitude left out", w, e, "bright", 8, held); a("NO REACH LIMIT (no word)", w, e, "far", 0, held)
