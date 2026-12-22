@@ -1,0 +1,149 @@
+OVL1 light, fourth version with settled matter where the galaxies are. Solver repaired (FROZEN_CRITERIA_LIGHT.md section 13): after a repair, not blind. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED; the rule about thin gas is by hand
+
+== 1. Known answers
+PASS P1: kept particles against the cached 120 Mpc web, z 0.3: rms difference 3.9e-07 of the rms contrast
+PASS P2: haloes found over Tinker et al., 40 Mpc, z 0.3, mean of four webs, above 1e11, 3e11, 1e12, 3e12 Msun: 0.77, 0.93, 1.04, 1.04
+PASS P3: settled matter placed: 0.0126 of all matter (counted 0.0111)
+PASS P4': one galaxy with its halo, 0.4 to 1 Mpc: solver against the rule within 0.022; with an outside pull of 0.005 and 0.01 a0 the formula lies -0.00 to +0.26 of the rule's extra pull above the solver: an upper estimate
+     the same on a mesh as coarse as the webs' (cell 0.17 Mpc): solver against the rule within 0.24; formula -0.01 to +0.52 above the solver
+PASS P5: evenly spread settled matter through this code, uniform part off, against run g1: R differs by at most 0.0000
+FAIL P6': mesh 128^3 against 192^3: R below k 5 within 0.009, S within 0.200
+FAIL P8: canonical, z 0.3, long waves at their rms, centrals of 1.5e10 to 2e11 Msun: S at 1 Mpc 0.013 in the 40 Mpc boxes, 0.094 in the 120 Mpc boxes
+
+== 2. How much of the law's extra pull is left round real galaxies (z 0.3, 40 Mpc, four webs, eight strengths of the long waves)
+[canonical] no neighbour above half its mass within 1 Mpc (3578 galaxies in eight solves): the web pulls on them with 0.0136 a0 (16 to 84 per cent: 0.0080 to 0.0203); its settled matter with 2.1e-4 a0, whose law's pull is 0.0145 a0
+      law's pull there, a0:       0.0021 0.0030 0.0042 0.0060 0.0084 0.0119 0.0167 0.0235 0.0331 0.0467 0.0658 0.0927
+      radius round 1e10 Msun, kpc:  1808   1284    912    648    460    327    233    166    118     85     61     44
+      left, field equation          0.04   0.04   0.04   0.05   0.07   0.10   0.13   0.14   0.17   0.00   0.00   0.00
+      error (webs)                  0.02   0.02   0.02   0.03   0.03   0.03   0.03   0.03   0.05   0.00   0.00   0.00
+      left, formula                 0.03   0.04   0.05   0.08   0.12   0.19   0.32   0.50   0.78   0.00   0.00   0.00
+      3e9 to 2e10 Msun              0.03   0.03   0.04   0.05   0.08   0.12   0.17   0.00   0.00   0.00   0.00   0.00
+      2e10 to 2e11 Msun             0.05   0.05   0.05   0.05   0.07   0.09   0.13   0.14   0.17   0.00   0.00   0.00
+[canonical] every central galaxy (6960 galaxies in eight solves): the web pulls on them with 0.0141 a0 (16 to 84 per cent: 0.0084 to 0.0228); its settled matter with 2.3e-4 a0, whose law's pull is 0.0152 a0
+      law's pull there, a0:       0.0021 0.0030 0.0042 0.0060 0.0084 0.0119 0.0167 0.0235 0.0331 0.0467 0.0658 0.0927
+      radius round 1e10 Msun, kpc:  1808   1284    912    648    460    327    233    166    118     85     61     44
+      left, field equation          0.06   0.05   0.05   0.06   0.07   0.10   0.12   0.13   0.15   0.00   0.00   0.00
+      error (webs)                  0.03   0.03   0.02   0.03   0.03   0.03   0.03   0.03   0.04   0.00   0.00   0.00
+      left, formula                 0.02   0.03   0.05   0.07   0.11   0.17   0.28   0.44   0.72   0.00   0.00   0.00
+      3e9 to 2e10 Msun              0.06   0.05   0.05   0.06   0.08   0.11   0.16   0.00   0.00   0.00   0.00   0.00
+      2e10 to 2e11 Msun             0.07   0.06   0.06   0.06   0.07   0.09   0.12   0.13   0.15   0.00   0.00   0.00
+[alt] no neighbour above half its mass within 1 Mpc (3578 galaxies in eight solves): the web pulls on them with 0.0112 a0 (16 to 84 per cent: 0.0066 to 0.0168); its settled matter with 1.6e-4 a0, whose law's pull is 0.0127 a0
+      law's pull there, a0:       0.0021 0.0030 0.0042 0.0060 0.0084 0.0119 0.0167 0.0235 0.0331 0.0467 0.0658 0.0927
+      radius round 1e10 Msun, kpc:  1645   1168    830    589    419    298    212    151    108     77     55     40
+      left, field equation          0.06   0.06   0.06   0.08   0.12   0.16   0.20   0.22   0.24   0.00   0.00   0.00
+      error (webs)                  0.03   0.03   0.03   0.03   0.04   0.04   0.04   0.04   0.07   0.00   0.00   0.00
+      left, formula                 0.04   0.05   0.08   0.11   0.17   0.26   0.42   0.59   1.03   0.00   0.00   0.00
+      3e9 to 2e10 Msun              0.05   0.04   0.06   0.08   0.12   0.19   0.23   0.00   0.00   0.00   0.00   0.00
+      2e10 to 2e11 Msun             0.09   0.08   0.08   0.09   0.11   0.15   0.20   0.22   0.24   0.00   0.00   0.00
+[alt] every central galaxy (6960 galaxies in eight solves): the web pulls on them with 0.0117 a0 (16 to 84 per cent: 0.0069 to 0.0188); its settled matter with 1.7e-4 a0, whose law's pull is 0.0133 a0
+      law's pull there, a0:       0.0021 0.0030 0.0042 0.0060 0.0084 0.0119 0.0167 0.0235 0.0331 0.0467 0.0658 0.0927
+      radius round 1e10 Msun, kpc:  1645   1168    830    589    419    298    212    151    108     77     55     40
+      left, field equation          0.09   0.08   0.08   0.09   0.12   0.15   0.18   0.20   0.25   0.00   0.00   0.00
+      error (webs)                  0.04   0.03   0.03   0.03   0.04   0.04   0.03   0.03   0.06   0.00   0.00   0.00
+      left, formula                 0.03   0.05   0.07   0.10   0.16   0.24   0.38   0.54   0.99   0.00   0.00   0.00
+      3e9 to 2e10 Msun              0.09   0.08   0.08   0.09   0.12   0.17   0.23   0.00   0.00   0.00   0.00   0.00
+      2e10 to 2e11 Msun             0.11   0.09   0.09   0.09   0.11   0.14   0.18   0.20   0.25   0.00   0.00   0.00
+
+== 2b. Fine boxes (cells of 0.06 Mpc) round isolated galaxies of the same solves: extra pull, sum over the galaxies, over the sum of the same galaxies alone
+[canonical] 24 galaxies, web's pull 0.0118 a0; r, Mpc                  0.20  0.25  0.30  0.35  0.42  0.50  0.60  0.70  0.85  1.00  1.20  1.40  1.70  2.00  2.40  2.80
+      fine box                                           0.39  0.18  0.21  0.15  0.15  0.12  0.10  0.10  0.10  0.10  0.09  0.09  0.10  0.10  0.10  0.09
+      formula                                            0.48  0.43  0.37  0.33  0.27  0.24  0.22  0.20  0.16  0.13  0.10  0.08  0.06  0.05  0.04  0.04
+      web's own mesh                                     0.22  0.24  0.22  0.19  0.15  0.11  0.08  0.08  0.07  0.05  0.05  0.05  0.04  0.04  0.04  0.04
+[alt] 24 galaxies, web's pull 0.0098 a0; r, Mpc                  0.20  0.25  0.30  0.35  0.42  0.50  0.60  0.70  0.85  1.00  1.20  1.40  1.70  2.00  2.40  2.80
+      fine box                                           0.50  0.25  0.28  0.20  0.20  0.16  0.15  0.14  0.14  0.13  0.13  0.12  0.12  0.12  0.12  0.11
+      formula                                            0.56  0.49  0.43  0.38  0.33  0.30  0.27  0.24  0.19  0.16  0.13  0.10  0.08  0.07  0.06  0.05
+      web's own mesh                                     0.29  0.30  0.28  0.25  0.20  0.15  0.12  0.12  0.11  0.09  0.09  0.08  0.07  0.06  0.06  0.06
+
+== 3. The isolated lenses (line 30.58, six halo set-ups) and row G11a (line 73.68) with what is left
+[canonical] the same halos without the law: 96.2, 33.7, 56.2, 73.5, 44.4, 65.7; G11a 429. Every galaxy alone (S = 1): 25.2, 22.6, 23.3, 22.1, 18.4, 17.8 (6 of 6 pass); G11a 172
+[canonical] with the web's pull, isolated galaxies, share left by the solver: 83.2, 30.3, 48.7, 64.1, 50.8, 59.1 (1 of 6 pass); G11a 383
+[canonical] with the web's pull, isolated galaxies, share left by the formula: 57.0, 26.2, 38.3, 51.4, 32.6, 44.9 (1 of 6 pass); G11a 332
+[canonical] with the web's pull, all centrals, share left by the solver: 83.9, 30.4, 49.1, 64.5, 50.9, 59.3 (1 of 6 pass); G11a 385
+[canonical] with the web's pull, all centrals, share left by the formula: 59.2, 26.6, 39.5, 52.8, 33.4, 45.9 (1 of 6 pass); G11a 338
+[canonical] lens advantage, the kindest of the four lines: NOT EVALUABLE
+[alt] the same halos without the law: 96.2, 33.7, 56.2, 73.5, 44.4, 65.7; G11a 429. Every galaxy alone (S = 1): 27.5, 26.1, 26.6, 22.0, 24.4, 17.0 (6 of 6 pass); G11a 148
+[alt] with the web's pull, isolated galaxies, share left by the solver: 73.9, 27.9, 43.8, 57.8, 51.6, 55.2 (1 of 6 pass); G11a 353
+[alt] with the web's pull, isolated galaxies, share left by the formula: 45.8, 22.4, 31.6, 42.9, 31.2, 39.4 (1 of 6 pass); G11a 300
+[alt] with the web's pull, all centrals, share left by the solver: 74.6, 28.0, 44.1, 58.3, 51.3, 55.2 (1 of 6 pass); G11a 356
+[alt] with the web's pull, all centrals, share left by the formula: 48.7, 23.0, 33.1, 44.8, 32.2, 40.8 (1 of 6 pass); G11a 307
+[alt] lens advantage, the kindest of the four lines: NOT EVALUABLE
+[canonical] information: both pulls of the web times 0.7 (median 0.0095 a0), formula: 41.2, 22.7, 29.7, 39.7, 25.4, 35.8 (3 of 6 pass); G11a 285
+[canonical] information: both pulls of the web times 0.5 (median 0.0068 a0), formula: 30.6, 20.5, 23.9, 31.0, 20.5, 28.6 (5 of 6 pass); G11a 246
+[canonical] information: both pulls of the web times 0.35 (median 0.0047 a0), formula: 24.6, 19.4, 20.7, 25.2, 17.7, 23.2 (6 of 6 pass); G11a 215
+[canonical] information: both pulls of the web times 0.25 (median 0.0034 a0), formula: 22.5, 19.4, 19.9, 22.4, 16.8, 20.2 (6 of 6 pass); G11a 196
+[alt] information: both pulls of the web times 0.7 (median 0.0079 a0), formula: 30.4, 19.0, 23.1, 30.8, 24.2, 29.5 (5 of 6 pass); G11a 248
+[alt] information: both pulls of the web times 0.5 (median 0.0056 a0), formula: 22.3, 17.7, 18.9, 23.3, 20.5, 22.7 (6 of 6 pass); G11a 210
+[alt] information: both pulls of the web times 0.35 (median 0.0039 a0), formula: 19.2, 18.1, 17.9, 19.4, 19.2, 18.4 (6 of 6 pass); G11a 182
+[alt] information: both pulls of the web times 0.25 (median 0.0028 a0), formula: 19.5, 19.4, 18.9, 18.3, 19.6, 16.3 (6 of 6 pass); G11a 166
+
+== 4. Raw cosmic shear and Planck, settled matter in its galaxies and spread evenly
+[canonical] spread evenly: R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.009 / 1.008 / 1.006 / 1.005 / 1.002 / 1.002 / 1.002
+[canonical] spread evenly: R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.003 / 1.002 / 1.002 / 1.001 / 1.001 / 1.001 / 1.001
+[canonical] spread evenly: R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.001 / 1.002 / 1.000 / 1.001 / 1.000 / 1.000
+[canonical] spread evenly: R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.001 / 1.001 / 1.000 / 1.000 / 1.000 / 1.000
+[canonical] spread evenly: R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.000 / 1.000 / 1.001 / 1.000 / 1.000 / 1.000 / 1.000
+[canonical] spread evenly: R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000
+[canonical] spread evenly, shear: d +0.0; robust free -0.0, wide +0.0, noIA +0.0, large +0.0, half +0.0, cov +0.0 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.0 per cent (line 4.8): passes
+[canonical] in galaxies: R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.096 / 1.089 / 1.064 / 1.093 / 1.044 / 1.030 / 1.096
+[canonical] in galaxies: R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.042 / 1.036 / 1.022 / 1.021 / 1.009 / 1.013 / 1.062
+[canonical] in galaxies: R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.018 / 1.017 / 1.009 / 1.007 / 1.006 / 1.011 / 1.044
+[canonical] in galaxies: R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.004 / 1.003 / 1.001 / 1.000 / 1.000 / 1.005 / 1.020
+[canonical] in galaxies: R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.001 / 1.000 / 1.000 / 1.000 / 1.002 / 1.010
+[canonical] in galaxies: R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.001 / 1.002
+[canonical] in galaxies, shear: d +1.1; robust free +1.0, wide +1.1, noIA +1.8, large +0.3, half +0.6, cov +1.1 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.1 per cent (line 4.8): passes
+[canonical] FOURTH VERSION: door NOT EVALUABLE, lens advantage NOT EVALUABLE
+[canonical] in galaxies, web 11 alone (beside the rule): R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.091 / 1.084 / 1.016 / 1.111 / 1.059 / 1.036 / 1.095
+[canonical] in galaxies, web 11 alone (beside the rule): R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.037 / 1.034 / 1.010 / 1.021 / 1.007 / 1.013 / 1.067
+[canonical] in galaxies, web 11 alone (beside the rule): R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.015 / 1.018 / 1.009 / 1.000 / 1.008 / 1.013 / 1.045
+[canonical] in galaxies, web 11 alone (beside the rule): R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.002 / 1.005 / 1.001 / 1.000 / 1.000 / 1.004 / 1.021
+[canonical] in galaxies, web 11 alone (beside the rule): R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.002 / 1.000 / 1.000 / 1.000 / 1.002 / 1.010
+[canonical] in galaxies, web 11 alone (beside the rule): R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.001 / 1.004
+[canonical] in galaxies, web 11 alone (beside the rule), shear: d +1.1; robust free +1.0, wide +1.0, noIA +1.8, large +0.1, half +0.5, cov +1.1 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.1 per cent (line 4.8): passes
+[canonical] in galaxies, web 12 alone (beside the rule): R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.102 / 1.095 / 1.115 / 1.076 / 1.029 / 1.024 / 1.097
+[canonical] in galaxies, web 12 alone (beside the rule): R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.047 / 1.038 / 1.035 / 1.020 / 1.011 / 1.014 / 1.057
+[canonical] in galaxies, web 12 alone (beside the rule): R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.020 / 1.016 / 1.009 / 1.013 / 1.005 / 1.009 / 1.042
+[canonical] in galaxies, web 12 alone (beside the rule): R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.007 / 1.002 / 1.001 / 1.001 / 1.001 / 1.005 / 1.020
+[canonical] in galaxies, web 12 alone (beside the rule): R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.002 / 1.000 / 1.000 / 1.000 / 1.000 / 1.002 / 1.009
+[canonical] in galaxies, web 12 alone (beside the rule): R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.000 / 1.001
+[canonical] in galaxies, web 12 alone (beside the rule), shear: d +1.2; robust free +1.1, wide +1.1, noIA +1.9, large +0.4, half +0.6, cov +1.2 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.2 per cent (line 4.8): passes
+[alt] spread evenly: R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.028 / 1.025 / 1.015 / 1.014 / 1.006 / 1.006 / 1.006
+[alt] spread evenly: R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.010 / 1.008 / 1.007 / 1.005 / 1.003 / 1.003 / 1.003
+[alt] spread evenly: R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.004 / 1.002 / 1.004 / 1.002 / 1.001 / 1.001 / 1.001
+[alt] spread evenly: R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.002 / 1.001 / 1.002 / 1.001 / 1.001 / 1.001 / 1.001
+[alt] spread evenly: R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.001 / 1.002 / 1.001 / 1.000 / 1.000 / 1.000
+[alt] spread evenly: R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.000 / 1.000 / 1.001 / 1.000 / 1.000 / 1.000 / 1.000
+[alt] spread evenly, shear: d +0.1; robust free +0.0, wide +0.0, noIA +0.2, large +0.0, half +0.0, cov +0.1 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.0 per cent (line 4.8): passes
+[alt] in galaxies: R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.190 / 1.199 / 1.174 / 1.201 / 1.077 / 1.055 / 1.162
+[alt] in galaxies: R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.110 / 1.099 / 1.089 / 1.072 / 1.022 / 1.030 / 1.111
+[alt] in galaxies: R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.053 / 1.052 / 1.051 / 1.029 / 1.017 / 1.024 / 1.085
+[alt] in galaxies: R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.018 / 1.017 / 1.006 / 1.010 / 1.004 / 1.014 / 1.057
+[alt] in galaxies: R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.004 / 1.003 / 1.001 / 1.000 / 1.001 / 1.006 / 1.029
+[alt] in galaxies: R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.001 / 1.000 / 1.000 / 1.000 / 1.002 / 1.011
+[alt] in galaxies, shear: d +2.8; robust free +2.3, wide +2.6, noIA +4.6, large +1.1, half +1.2, cov +2.7 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.5 per cent (line 4.8): passes
+[alt] FOURTH VERSION: door NOT EVALUABLE, lens advantage NOT EVALUABLE
+[alt] in galaxies, web 11 alone (beside the rule): R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.182 / 1.190 / 1.097 / 1.206 / 1.094 / 1.055 / 1.161
+[alt] in galaxies, web 11 alone (beside the rule): R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.098 / 1.093 / 1.060 / 1.075 / 1.017 / 1.031 / 1.114
+[alt] in galaxies, web 11 alone (beside the rule): R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.051 / 1.058 / 1.050 / 1.031 / 1.020 / 1.027 / 1.086
+[alt] in galaxies, web 11 alone (beside the rule): R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.014 / 1.017 / 1.000 / 1.003 / 1.004 / 1.014 / 1.054
+[alt] in galaxies, web 11 alone (beside the rule): R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.002 / 1.005 / 1.002 / 1.000 / 1.002 / 1.007 / 1.029
+[alt] in galaxies, web 11 alone (beside the rule): R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.001 / 1.000 / 1.000 / 1.000 / 1.003 / 1.015
+[alt] in galaxies, web 11 alone (beside the rule), shear: d +2.6; robust free +2.1, wide +2.4, noIA +4.4, large +0.8, half +1.2, cov +2.5 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.4 per cent (line 4.8): passes
+[alt] in galaxies, web 12 alone (beside the rule): R at z 0, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.197 / 1.209 / 1.257 / 1.197 / 1.061 / 1.055 / 1.162
+[alt] in galaxies, web 12 alone (beside the rule): R at z 0.15, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.123 / 1.105 / 1.119 / 1.069 / 1.028 / 1.030 / 1.108
+[alt] in galaxies, web 12 alone (beside the rule): R at z 0.3, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.055 / 1.046 / 1.052 / 1.028 / 1.014 / 1.021 / 1.085
+[alt] in galaxies, web 12 alone (beside the rule): R at z 0.5, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.022 / 1.016 / 1.012 / 1.017 / 1.003 / 1.014 / 1.061
+[alt] in galaxies, web 12 alone (beside the rule): R at z 0.75, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.006 / 1.002 / 1.001 / 1.000 / 1.001 / 1.006 / 1.029
+[alt] in galaxies, web 12 alone (beside the rule): R at z 1.1, k 0.1 / 0.2 / 0.31 / 0.5 / 1 / 3 / 6: 1.001 / 1.000 / 1.000 / 1.000 / 1.000 / 1.002 / 1.008
+[alt] in galaxies, web 12 alone (beside the rule), shear: d +3.0; robust free +2.5, wide +2.9, noIA +4.9, large +1.4, half +1.3, cov +2.8 -> NOT EVALUABLE; Planck lensing: amplitude moved by +0.5 per cent (line 4.8): passes
+
+== 5. Information, added after the words were fixed: the stronger pull wins, with thinner halos (the web's pulls unchanged, formula)
+[canonical] halo 1.00 of the counted one: galaxy alone 25.2, 22.6, 23.3, 22.1, 18.4, 17.8 (6 of 6 pass); G11a 172; with the web's pull 57.0, 26.2, 38.3, 51.4, 32.6, 44.9 (1 of 6 pass); G11a 332
+[canonical] halo 0.33 of the counted one: galaxy alone 74.0, 74.0, 74.0, 73.3, 71.7, 105.4 (0 of 6 pass); G11a 127; with the web's pull 121.6, 108.4, 114.8, 136.3, 126.7, 178.3 (0 of 6 pass); G11a 401
+[canonical] halo 0.20 of the counted one: galaxy alone 74.0, 74.0, 74.0, 73.3, 73.1, 106.9 (0 of 6 pass); G11a 127; with the web's pull 132.9, 123.9, 128.3, 151.5, 146.1, 198.2 (0 of 6 pass); G11a 436
+[canonical] halo 0.00 of the counted one: galaxy alone 74.0, 74.0, 74.0, 73.3, 73.3, 107.1 (0 of 6 pass); G11a 127; with the web's pull 159.7, 159.7, 159.7, 185.8, 185.8, 238.9 (0 of 6 pass); G11a 514
+[alt] halo 1.00 of the counted one: galaxy alone 27.5, 26.1, 26.6, 22.0, 24.4, 17.0 (6 of 6 pass); G11a 148; with the web's pull 45.8, 22.4, 31.6, 42.9, 31.2, 39.4 (1 of 6 pass); G11a 300
+[alt] halo 0.33 of the counted one: galaxy alone 58.7, 58.7, 58.7, 54.4, 53.5, 80.2 (0 of 6 pass); G11a 95; with the web's pull 90.0, 78.7, 84.2, 103.4, 95.6, 143.6 (0 of 6 pass); G11a 340
+[alt] halo 0.20 of the counted one: galaxy alone 58.7, 58.7, 58.7, 54.4, 54.4, 81.2 (0 of 6 pass); G11a 95; with the web's pull 99.8, 92.1, 95.9, 116.8, 112.2, 161.2 (0 of 6 pass); G11a 370
+[alt] halo 0.00 of the counted one: galaxy alone 58.7, 58.7, 58.7, 54.4, 54.4, 81.3 (0 of 6 pass); G11a 95; with the web's pull 123.0, 123.0, 123.0, 146.8, 146.8, 197.5 (0 of 6 pass); G11a 437
+
+known answers failed: ["P6'", 'P8']

@@ -51,7 +51,7 @@ for b_, c_ in zip(10 ** rng.uniform(-3, 1.2, 60), 10 ** rng.uniform(-3, 1.0, 60)
 check("max_rule", max(er) < 1e-4, f"ordinary matter feels max(law(b), b + c) in 60 random cases: largest difference {max(er):.0e}"); check("cold_pull", max(ec) < 1e-3, f"cold feels b + c when locked, a0 c/(a0 - c) in the law zone: largest difference {max(ec):.0e}")
 
 P("\n== 4. A3: the rule fixes the energy (parallel pulls)")
-P("   W(g_b, g_c), W_1 = b, W_2 = c. Law zone: g_b = law(b) whatever c is, so W_1 = F'(g_b) and W = F(g_b) + H(g_c). Locked: g_b = g_c = g with b + c = g, so W(g, g) = g^2/2. Continuity on the diagonal: H = g^2/2 - F = Fc. Lean: `energy_forced`.")
+P("   W(g_b, g_c), W_1 = b, W_2 = c. Law zone: g_b = law(b) whatever c is, so W_1 = F'(g_b) and W = F(g_b) + H(g_c). Locked: g_b = g_c = g with b + c = g, so W(g, g) = g^2/2. Continuity on the diagonal: H = g^2/2 - F = Fc. Lean: `energy_fixed`.")
 P("\n== 5. A4: convexity in all directions")
 def Uv(p, q): Y, V = np.linalg.norm(p, axis=-1), np.linalg.norm(q, axis=-1); return Fcn(Y) + (Fn(Y + V) if not MUT else Fn(np.linalg.norm(p + q, axis=-1)))
 k = 400000; s1, s2 = 10 ** rng.uniform(-3, 1.5, (2, k, 1)); d = lambda s: rng.normal(size=(k, 3)) * s; p1, q1, p2, q2 = d(s1), d(s2), d(s1), d(s2); gap = 0.5 * (Uv(p1, q1) + Uv(p2, q2)) - Uv((p1 + p2) / 2, (q1 + q2) / 2); sc = Uv(p1, q1) + Uv(p2, q2)

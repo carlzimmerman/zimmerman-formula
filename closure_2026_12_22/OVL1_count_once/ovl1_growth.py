@@ -30,7 +30,7 @@ def prox(P0, Q0, sp, sq):
 class Box:
     def __init__(s, n, L):
         s.n, s.L = n, L; k = 2 * np.pi * np.fft.fftfreq(n, L / n); kz = 2 * np.pi * np.fft.rfftfreq(n, L / n); k[n // 2] = 0; kz = kz.copy(); kz[-1] = 0          # Nyquist planes carry no gradient
-        s.k = np.meshgrid(k, k, kz, indexing="ij"); s.k2 = sum(q * q for q in s.k); s.ik2 = np.where(s.k2 > 0, 1 / np.where(s.k2 > 0, s.k2, 1), 0); s.km = np.sqrt(s.k2); s.w = np.where((np.arange(n // 2 + 1) == 0) | (np.arange(n // 2 + 1) == n // 2), 1.0, 2.0)
+        s.k = np.meshgrid(k, k, kz, indexing="ij"); s.k2 = sum(q * q for q in s.k); s.ik2 = np.where(s.k2 > 0, 1 / np.where(s.k2 > 0, s.k2, 1), 0); s.km = np.sqrt(s.k2); s.w = np.where((np.arange(n // 2 + 1) == 0) | (np.arange(n // 2 + 1) == n // 2), 1.0, 2.0); e = np.arange(n) == n // 2; s.ny = e[:, None, None] | e[None, :, None] | (np.arange(n // 2 + 1) == n // 2)[None, None]          # grid-limit planes: their k is wrong here, so no source may put power on them (FROZEN_CRITERIA_LIGHT.md section 7)
     def f(s, x): return np.fft.rfftn(x, axes=(-3, -2, -1))
     def b(s, x): return np.fft.irfftn(x, s=(s.n,) * 3, axes=(-3, -2, -1))
     def grad(s, fh): return np.array([s.b(1j * q * fh) for q in s.k])
@@ -59,7 +59,7 @@ def std():
     r = solve_ivp(lambda t, y: [y[1], 1.5 * Om / math.exp(3 * t) / E2(math.exp(t)) * y[0] - (2 - 1.5 * Om / math.exp(3 * t) / E2(math.exp(t))) * y[1]], (math.log(1e-3), 0), [1, 1], rtol=1e-10, atol=1e-12, dense_output=True); d0 = r.sol(0.0)[0]; return lambda a: float(r.sol(math.log(a))[0] / d0)
 D = std()
 def web(box, seed):
-    g = np.random.default_rng(seed).normal(size=(box.n,) * 3); d = box.f(g) * np.sqrt(np.where(box.k2 > 0, PK(np.where(box.k2 > 0, box.km, 1.0)), 0) * (box.n / box.L) ** 3); d[box.k2 == 0] = 0; return d
+    g = np.random.default_rng(seed).normal(size=(box.n,) * 3); d = box.f(g) * np.sqrt(np.where(box.k2 > 0, PK(np.where(box.k2 > 0, box.km, 1.0)), 0) * (box.n / box.L) ** 3); d[(box.k2 == 0) | box.ny] = 0; return d
 def long_rms(kmin): m = kv < kmin; f = np.where(m, PK(kv), 0) / (2 * math.pi ** 2); return CG * math.sqrt(itg(f))               # rms pull (three dimensions) of waves longer than the box, z 0, m/s^2
 P(f"OVL1 growth{f', threshold s = {THR:.5f} a0, range term n = 2, xi = 1000' if TAG else ''}{' MUTATE (range term off)' if OFF else ' MUTATE' if MUT else ''}. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED")
 P("\n== 1. The solver against known answers"); B = Box(32, 100.0); rng = np.random.default_rng(5); x = np.arange(32) * 100.0 / 32
