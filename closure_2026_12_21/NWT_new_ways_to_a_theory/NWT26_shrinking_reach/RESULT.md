@@ -10,6 +10,9 @@
 The frozen word rests on a stored number for lambda's own growth, 1.4 per cent, which is about twice too large. The second word uses the corrected 0.6 to
 0.7 per cent. It was found **after the result was known** and needs a new frozen file to count.
 
+**Less room than the table below says:** the KiDS lenses sit at redshift about 0.27, not 0.2, and with every mass bin asked for 90 per cent of the pull at 1 Mpc no
+power passes (n = 10 misses by 4 / 17 per cent in xi). Post hoc, unreviewed: `ADDENDUM_A1_LENS_REDSHIFTS.md`.
+
 **Not a theory that passes.** DCS1 graded this reading with ordinary cold halos: it fails G11a and G13a on both footings and G10a on alt.
 
 **What has and has not been shown** (the reviewer's sentence): "one action with two chosen numbers can reach 1 Mpc around isolated galaxies at z = 0.2 while
