@@ -65,5 +65,5 @@ therefore NO VERDICT. TW-1 bites (x 3.41 / 3.69). TW-2 bites (9262 / 8590).
 Matter level FAILS on both (85 %): right. Flux HOLDS canonical 50 %, alt 40 %: it holds on both, so I leaned the wrong way on alt.
 
 ## What stays open
-The capacity limit (ADDENDUM_A1, 1.185 v*) is running at flux level and will be reported in `RESULT_A1.md`. Rule 6 is unchanged. A constant switch would still have to pass or explain the matter-level gate and
+The capacity limit (ADDENDUM_A1, 1.185 v*) is reported in `RESULT_A1.md`: it survives its frozen tests and fails on groups. Rule 6 is unchanged. A constant switch would still have to pass or explain the matter-level gate and
 needs systems between about 260 and 400 km/s, where nothing here has data.
