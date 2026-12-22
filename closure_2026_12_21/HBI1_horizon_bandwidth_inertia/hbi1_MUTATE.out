@@ -1,0 +1,82 @@
+HBI1: inertia as the share of the horizon's noise a body can follow (FROZEN_CRITERIA.md, 194c675fe2). kappa = 1/2 stays FITTED.
+
+1. THE NOISE (premise B3): what a resting clock in its ground state absorbs
+  PASS  D = 1: transform of the de Sitter correlation (shifted by half a thermal period) is |Gamma(D + i t)|^2/Gamma(2D): largest difference 1.8e-26
+  PASS  D = 1.5: transform of the de Sitter correlation (shifted by half a thermal period) is |Gamma(D + i t)|^2/Gamma(2D): largest difference 4.9e-32
+  PASS  D = 2: transform of the de Sitter correlation (shifted by half a thermal period) is |Gamma(D + i t)|^2/Gamma(2D): largest difference 2.5e-32
+  PASS  D = 3: transform of the de Sitter correlation (shifted by half a thermal period) is |Gamma(D + i t)|^2/Gamma(2D): largest difference 6.2e-33
+  PASS  scalar: closed form is the same spectrum
+  PASS  spinor: closed form is the same spectrum
+  PASS  light: closed form is the same spectrum
+  PASS  gravitational waves: closed form is the same spectrum
+  In flat space the correlation is (tau - i 0)^(-2D): one pole, on the side a resting ground-state clock never encloses, so it absorbs exactly nothing.
+
+2. THE MEMORY (premise B2): weight g exp(-g t) over the past
+  PASS  power gain at frequency w is g^2/(g^2 + w^2): 9.9e-32
+  PASS  Doppler factor between rest frames of a uniformly accelerated body: exp(-g t), and it multiplies
+  PASS  control: the time-dilation factor 1/cosh(g t) does not multiply
+
+3. THE LAW, scalar field, three ways
+   y = 0.02    spectrum 0.103837278264  time average 0.103837278264  12 y^2 (ln y - psi(y)) - 6 y 0.103837278264
+   y = 0.1     spectrum 0.37454038169   time average 0.37454038169   12 y^2 (ln y - psi(y)) - 6 y 0.37454038169
+   y = 0.1667  spectrum 0.513456012049  time average 0.513456012049  12 y^2 (ln y - psi(y)) - 6 y 0.513456012049
+   y = 0.5     spectrum 0.811088536384  time average 0.811088536384  12 y^2 (ln y - psi(y)) - 6 y 0.811088536384
+   y = 2.0     spectrum 0.977416582151  time average 0.977416582151  12 y^2 (ln y - psi(y)) - 6 y 0.977416582151
+   y = 10.0    spectrum 0.999004712789  time average 0.999004712789  12 y^2 (ln y - psi(y)) - 6 y 0.999004712789
+  PASS  the three agree to 1e-9: 1.9e-28
+  PASS  the correlation time (zeroth moment over the variance) is 6/H: integral of rho; the tail beyond x = 60 is 12/60
+
+4. THE SIZE: a0/(c H) = (area of the spectrum)/((pi/2) x its value at zero frequency), and kappa = a0/(c H) x sqrt(8 pi/3)
+   scalar               D = 1.0  a0/(c H) = 0.1666666667  kappa = 0.3411089   1 - mu -> 0.1 (c H/g)^2 = 3.6 (a0/g)^2
+   spinor               D = 1.5  a0/(c H) = 0.1774818701  kappa = 0.36324388  1 - mu -> 0.120515 (c H/g)^2 = 3.826 (a0/g)^2
+   light                D = 2.0  a0/(c H) = 0.1833333333  kappa = 0.37521979  1 - mu -> 0.134199 (c H/g)^2 = 3.993 (a0/g)^2
+   gravitational waves  D = 3.0  a0/(c H) = 0.189484127   kappa = 0.38780834  1 - mu -> 0.151309 (c H/g)^2 = 4.214 (a0/g)^2
+  PASS  closed forms 1/6, 11/60, 191/1008 and [ln 2/(8 pi) + 3 zeta(3)/(16 pi^3)]/(pi/16)
+  FAIL  frozen table: 0.4824, 0.5137, 0.5306, 0.5484
+   any dimension D: 1.0: 0.34111, 1.5: 0.36324, 2.0: 0.37522, 2.5: 0.3827, 3.0: 0.38781, 4.0: 0.39433, 6.0: 0.40099, 10.0: 0.40643, 20.0: 0.41056, 50.0: 0.41306; limit 0.41474
+  PASS  kappa rises with D and stays below the limit at these points (0.482 <= kappa < 0.5866 for every D >= 1 is proved in HBI1.lean, every_field)
+   kappa = 1/2 would need a field of dimension that does not exist, or a memory fading at 0.6822 g/c (scalar), 0.7265 g/c (spinor), 0.7504 g/c (light), 0.7756 g/c (gravitational waves). Each is one tuned number.
+  PASS  small g: mu -> g/a0: at g = 1e-4 c H off by 0.0017, the next term is g ln g
+  PASS  large g: 1 - mu stays below (mean t^2)(c H/g)^2
+   kappa^2 = (8 pi/3) x (rational)^2 for scalar, light and gravitational waves: a multiple of pi, so never exactly 1/4.
+
+   Other memories, scalar field (criteria, section 4). mu/y at small y is 6 K(0)/int K, K the fading of the noise correlation:
+     exponential (registered)                   kappa = 0.34111
+     1/cosh^2                                   kappa = 0.34111
+     Gaussian exp(-s^2/2)                       kappa = 0.42752
+     Gaussian exp(-s^2)                         kappa = 0.3023
+     1/cosh, or a sharp frequency cut           kappa = 0.53581
+     flat window of length c/g                  kappa = 0.17055
+     two-sided exponential                      kappa = 0.68222
+     full correlation of an accelerated body    kappa = 1.1222
+     amplitude fading at the field's own rate D g/c: scalar 0.3411, spinor 0.2422, light 0.1876, gravitational waves 0.1293
+     range 0.129 to 1.122: a MENU by the campaign rules, never a hit.
+
+   Controls
+  PASS  memory rate 2 g/c: mu/y doubles, so kappa halves (all four fields): scalar 0.1706, spinor 0.1817, light 0.1877, gravitational waves 0.194
+  PASS  t/(e^(2 pi t) + 1) in place of t/(e^(2 pi t) - 1): mu/y -> 0, so no flat rotation curves: 0.646, 0.119, 0.0174
+
+5. NUMBERS IN SI, the planets' own pulls with no screen (D4 as frozen; the Sun's own motion fails, see hbi1_after.out)
+  canonical scalar               a0 = 6.3858e-11 m/s^2; extra pull at Saturn 2.3e-16 m/s^2; perihelion, mas/century: Earth -1.1e-04 (5e-05 of the limit), Mars -3.1e-04 (9e-04 of the limit), Saturn -3.1e-02 (2e-02 of the limit)
+  canonical spinor               a0 = 6.8002e-11 m/s^2; extra pull at Saturn 2.7e-16 m/s^2; perihelion, mas/century: Earth -1.3e-04 (7e-05 of the limit), Mars -3.7e-04 (1e-03 of the limit), Saturn -3.7e-02 (3e-02 of the limit)
+  canonical light                a0 = 7.0244e-11 m/s^2; extra pull at Saturn 3.0e-16 m/s^2; perihelion, mas/century: Earth -1.5e-04 (7e-05 of the limit), Mars -4.2e-04 (1e-03 of the limit), Saturn -4.1e-02 (3e-02 of the limit)
+  canonical gravitational waves  a0 = 7.2600e-11 m/s^2; extra pull at Saturn 3.4e-16 m/s^2; perihelion, mas/century: Earth -1.6e-04 (8e-05 of the limit), Mars -4.7e-04 (1e-03 of the limit), Saturn -4.6e-02 (3e-02 of the limit)
+  alt       scalar               a0 = 7.7173e-11 m/s^2; extra pull at Saturn 3.3e-16 m/s^2; perihelion, mas/century: Earth -1.6e-04 (8e-05 of the limit), Mars -4.5e-04 (1e-03 of the limit), Saturn -4.5e-02 (3e-02 of the limit)
+  alt       spinor               a0 = 8.2181e-11 m/s^2; extra pull at Saturn 4.0e-16 m/s^2; perihelion, mas/century: Earth -1.9e-04 (1e-04 of the limit), Mars -5.4e-04 (2e-03 of the limit), Saturn -5.4e-02 (4e-02 of the limit)
+  alt       light                a0 = 8.4890e-11 m/s^2; extra pull at Saturn 4.5e-16 m/s^2; perihelion, mas/century: Earth -2.1e-04 (1e-04 of the limit), Mars -6.1e-04 (2e-03 of the limit), Saturn -6.0e-02 (4e-02 of the limit)
+  alt       gravitational waves  a0 = 8.7738e-11 m/s^2; extra pull at Saturn 5.0e-16 m/s^2; perihelion, mas/century: Earth -2.4e-04 (1e-04 of the limit), Mars -6.8e-04 (2e-03 of the limit), Saturn -6.7e-02 (5e-02 of the limit)
+  PASS  D4: every planet below its limit with no screen (extra pull <= (mean t^2)(c H)^2/g, so these are upper values): largest is 0.05 of the limit
+
+6. KNOWN FAILURES, with numbers
+  memory at g = a0: c/a0 = 149 Gyr, against an age of 13.8 Gyr
+  the Sun: g = 2.09e-10 m/s^2, memory 45 Gyr = 207 turns round the Galaxy; the real Doppler factor between two points of the orbit is never below 0.9985, not exp(-g t/c)
+  with matter the noise a resting clock absorbs is not de Sitter's; NXI1 found the flat-subtracted variance negative before z = 0.028
+  taken with the real expansion rate, a0 = c H(z)/6 would grow with z, the rival law that campaign rule S8 does not admit; the data on record do not decide it
+
+7. IDENTITY CHECKS (campaign rules, section 6)
+  PASS  I1 none of the forbidden numbers appears before section 5: []
+  Stated, not tested: I2 kappa depends on no free constant, only on the chosen field and memory; I3 dimensions fix a0 ~ c sqrt(G rho); I4 the law's kappa is never read; I5 B4 is load-bearing (4 pi G divides kappa by sqrt 2); I6 footings printed apart; I7 hbar cancels; I8 kappa^2 has one power of pi, class odd
+  S3 (dimension): only D = 4 spacetime is worked; no claim for general dimension.
+
+1 checks failed: frozen table: 0.4824, 0.5137, 0.5306, 0.5484
+exit 1

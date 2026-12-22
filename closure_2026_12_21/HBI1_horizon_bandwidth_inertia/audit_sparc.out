@@ -1,0 +1,78 @@
+Audit of HBI1 on SPARC. The laws, the D1 statistic, the f fit, the resampling and one full likelihood are written here afresh; only the data readers and the
+
+D1. weighted rms of log10(g_obs) - log10(g_law), weights (V/eV)^2, one mass-to-light value for all (bulge 1.4 times)
+  canonical scalar   own 0.0997 at 0.63   lane 0.0997 at 0.63   (line 0.110: pass)   every point alike: 0.1952
+  ok    D1 canonical scalar
+  canonical light    own 0.0988 at 0.60   lane 0.0988 at 0.60   (line 0.110: pass)   every point alike: 0.1960
+  ok    D1 canonical light
+  canonical waves    own 0.0986 at 0.59   lane 0.0986 at 0.59   (line 0.110: pass)   every point alike: 0.1964
+  ok    D1 canonical waves
+  canonical adopted  own 0.1009 at 0.60   lane 0.1009 at 0.60   (line 0.110: pass)   every point alike: 0.1951
+  ok    D1 canonical adopted
+  canonical usual    own 0.0999 at 0.62   lane 0.0999 at 0.62   (line 0.110: pass)   every point alike: 0.1950
+  ok    D1 canonical usual
+  alt       scalar   own 0.0988 at 0.58   lane 0.0988 at 0.58   (line 0.110: pass)   every point alike: 0.1973
+  ok    D1 alt scalar
+  alt       light    own 0.0994 at 0.55   lane 0.0994 at 0.55   (line 0.110: pass)   every point alike: 0.2004
+  ok    D1 alt light
+  alt       waves    own 0.0997 at 0.54   lane 0.0997 at 0.54   (line 0.110: pass)   every point alike: 0.2019
+  ok    D1 alt waves
+  alt       adopted  own 0.0994 at 0.55   lane 0.0994 at 0.55   (line 0.110: pass)   every point alike: 0.1977
+  ok    D1 alt adopted
+  alt       usual    own 0.0989 at 0.57   lane 0.0989 at 0.57   (line 0.110: pass)   every point alike: 0.1973
+  ok    D1 alt usual
+
+LIKELIHOOD. own code per galaxy (scipy least_squares, four nuisances with priors, Gauss-Newton determinant) against the shared core, floor 5 %, centre 0.5, canonical
+  149 galaxies, 2700 points
+  D(light less adopted) at a fixed 5 % floor: own -34.41, shared core -34.41; largest difference of -2 ln L in one galaxy 0.0005
+  ok    own likelihood and shared core give the same D to 1
+
+D2. D = -2 ln L(law, a0 fixed) + 2 ln L(adopted, kappa = 1/2); negative = this law is better. Floor fitted for each law; error from 2000 resamples of galaxies (own seed)
+  centre 0.5: scalar  own  -28.4 +- 29.5 (-1.0)   lane  -28.4 +- 30.9   floors 0.0437 (this law), 0.0438 (adopted)
+  ok    D2 scalar 0.5
+  centre 0.5: light   own  -33.6 +- 43.7 (-0.8)   lane  -33.6 +- 45.5   floors 0.0440 (this law), 0.0438 (adopted)
+  ok    D2 light 0.5
+  centre 0.5: waves   own  -29.1 +- 49.2 (-0.6)   lane  -29.2 +- 51.5   floors 0.0441 (this law), 0.0438 (adopted)
+  ok    D2 waves 0.5
+  centre 0.6: scalar  own  -73.9 +- 32.4 (-2.3)   lane  -73.8 +- 32.9   floors 0.0433 (this law), 0.0438 (adopted)
+  ok    D2 scalar 0.6
+  centre 0.6: light   own  -71.5 +- 47.1 (-1.5)   lane  -71.3 +- 48.8   floors 0.0434 (this law), 0.0438 (adopted)
+  ok    D2 light 0.6
+  centre 0.6: waves   own  -63.5 +- 53.3 (-1.2)   lane  -63.4 +- 54.5   floors 0.0435 (this law), 0.0438 (adopted)
+  ok    D2 waves 0.6
+  scalar: kinder centre -2.3, harsher -1.0 -> NOT DISTINGUISHED by the frozen words
+  light: kinder centre -1.5, harsher -0.8 -> NOT DISTINGUISHED by the frozen words
+  waves: kinder centre -1.2, harsher -0.6 -> NOT DISTINGUISHED by the frozen words
+
+CONTROL. a0 three times too large must fail D1 and be DISFAVOURED (canonical)
+  scalar D1 0.1246 at 0.34 (lane 0.1246 at 0.34), inside 0.50 to 0.80 at best 0.1536: FAIL; D2 1126, 1165 (lane 1126, 1164)
+  ok    control scalar
+  light  D1 0.1292 at 0.32 (lane 0.1292 at 0.32), inside 0.50 to 0.80 at best 0.1685: FAIL; D2 1342, 1398 (lane 1341, 1398)
+  ok    control light
+
+BESIDE THE RULE. The same D against the usual relation at kappa = 1/2 (a0 fixed for both), which the lane does not print
+  centre 0.5: scalar    -1.0 +- 16.0 (-0.1)
+  centre 0.5: light     -6.2 +- 30.2 (-0.2)
+  centre 0.6: scalar   -22.5 +- 16.7 (-1.3)
+  centre 0.6: light    -20.0 +- 31.3 (-0.6)
+
+MOCKS, own generator (nuisances from their priors, noise = quoted error plus a floor, correlated along radius), canonical, 60 per case
+  floor 0.050, correlation 0.7: scalar  centre 0.5: true law -31 (scatter 19), adopted true +33 (22); data +0.1 and -2.0 by the resampling error; centre 0.6: true law -27 (scatter 19), adopted true +39 (21); data -1.4 and -3.4 by the resampling error
+  floor 0.050, correlation 0.7: waves   centre 0.5: true law -65 (scatter 27), adopted true +87 (31); data +0.7 and -2.3 by the resampling error; centre 0.6: true law -62 (scatter 31), adopted true +100 (31); data -0.0 and -3.0 by the resampling error
+  floor 0.044, correlation 0.7: scalar  centre 0.5: true law -34 (scatter 20), adopted true +36 (23); data +0.2 and -2.1 by the resampling error; centre 0.6: true law -30 (scatter 20), adopted true +43 (22); data -1.3 and -3.6 by the resampling error
+  floor 0.044, correlation 0.7: waves   centre 0.5: true law -73 (scatter 28), adopted true +94 (32); data +0.9 and -2.4 by the resampling error; centre 0.6: true law -71 (scatter 31), adopted true +108 (32); data +0.1 and -3.1 by the resampling error
+  floor 0.044, correlation 0.0: scalar  centre 0.5: true law -30 (scatter 9), adopted true +29 (12); data +0.0 and -1.8 by the resampling error; centre 0.6: true law -29 (scatter 10), adopted true +33 (11); data -1.4 and -3.2 by the resampling error
+  floor 0.044, correlation 0.0: waves   centre 0.5: true law -64 (scatter 16), adopted true +77 (18); data +0.7 and -2.1 by the resampling error; centre 0.6: true law -68 (scatter 16), adopted true +88 (19); data +0.1 and -2.8 by the resampling error
+  (lane, 20 mocks: scalar -18 / +41 and -21 / +44, data -0.3 / -2.3 and -1.6 / -3.6; waves -52 / +101 and -58 / +107, data +0.4 / -2.5 and -0.1 / -3.1)
+
+D3, scalar and usual, centre 0.5: a0 fitted
+  scalar: log10 a0 = -10.016 (lane -10.016), kappa = 0.515 canonical, 0.426 alt
+  ok    D3 scalar
+  waves: log10 a0 = -10.022 (lane -10.022), kappa = 0.508 canonical, 0.420 alt
+  ok    D3 waves
+  usual: log10 a0 = -9.988 (lane -9.988), kappa = 0.549 canonical, 0.454 alt
+  ok    D3 usual
+  shape alone, a0 free for both, centre 0.5: scalar less usual +4.4 (lane +4.4), waves less usual +1.7 (lane +1.6)
+  ok    shape alone
+
+0 disagreements

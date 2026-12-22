@@ -1,0 +1,465 @@
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1506:12: error: Type mismatch: After simplification, term
+  HasDerivAt.exp (hasDerivAt_neg 0)
+ has type
+  HasDerivAt (fun x => rexp (-x)) (-1) 0
+but is expected to have type
+  HasDerivAt (fun r => rexp (-r)) (-2) 0
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1509:93: error: unsolved goals
+f : ℝ → ℝ
+k : ℝ
+hk : 0 < k
+hf : ∀ (s t : ℝ), f (s + t) = f s * f t
+hd : HasDerivAt f (-k) 0
+x : ℝ
+f0 : f 0 = 1
+hder : ∀ (t : ℝ), HasDerivAt f (-k * f t) t
+hconst : ∀ (t : ℝ), f t * rexp (k * t) = 1
+hfe : f = fun t => rexp (-k * t)
+hint : ∫ (t : ℝ) in Ioi 0, f t = 1 / k
+⊢ 1 = 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1550:126: error: unsolved goals
+k : ℝ
+hk : 0 < k
+w : ℝ
+h1 :
+  ∀ (x : ℝ), ↑(k * rexp (-(k * x))) * Complex.exp (Complex.I * ↑w * ↑x) = ↑k * Complex.exp ((-↑k + Complex.I * ↑w) * ↑x)
+hre : (-↑k + Complex.I * ↑w).re < 0
+h2 : ‖-↑k + Complex.I * ↑w‖ ^ 2 = w ^ 2 + k ^ 2
+⊢ k ^ 2 * (k ^ 2 + w ^ 2)⁻¹ = k ^ 2 * (k ^ 2 * 2 + w ^ 2)⁻¹
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1566:4: error: Application type mismatch: The argument
+  (div_lt_one hA).mpr (lt_int (fun t ht => ?m.53) (gain_int h hy) h.int0)
+has type
+  (∫ (t : ℝ) in Ioi 0, S t * (y ^ 2 / (t ^ 2 + y ^ 2))) / area S < 1
+but is expected to have type
+  share S y < 1 / 2
+in the application
+  ⟨div_pos (pos_int (fun t ht => ?m.36) (gain_int h hy)) hA,
+    (div_lt_one hA).mpr (lt_int (fun t ht => ?m.53) (gain_int h hy) h.int0)⟩
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1569:2: error: No goals to be solved
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1578:70: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Ioi 0
+but is expected to have type
+  0 < y
+in the application
+  gain_int h hx
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1578:86: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ Ioi 0
+but is expected to have type
+  0 < x
+in the application
+  gain_int h hy
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1583:2: error: linarith failed to find a contradiction
+S : ℝ → ℝ
+S₀ : ℝ
+h : IsSpectrum S S₀
+x : ℝ
+hx : x ∈ Ioi 0
+y : ℝ
+hy : y ∈ Ioi 0
+hxy : x < y
+hx' : 0 < x
+hy' : 0 < y
+t : ℝ
+ht : 0 < t
+h1 : x ^ 2 < y ^ 2
+h2 : 0 < t ^ 2
+a✝ : x ^ 2 * (t ^ 2 + y ^ 2) ≤ y ^ 2 * (t ^ 2 + x ^ 2)
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1607:2: error: Type mismatch
+  Tendsto.congr' ?m.557 (Tendsto.div_const key ?m.550)
+has type
+  Tendsto ?m.554 (𝓝[>] 0) (𝓝 ((S₀ * ∫ (a : ℝ) in Ioi 0, K a) / ?m.550))
+but is expected to have type
+  Tendsto (fun y => (∫ (t : ℝ) in Ioi 0, S t * K (t / y)) / area S / y) (𝓝[>] 0)
+    (𝓝 ((2 * S₀ * ∫ (s : ℝ) in Ioi 0, K s) / area S))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1627:2: error: Type mismatch
+  Tendsto.congr' ?m.193 h1
+has type
+  Tendsto ?m.190 (𝓝[>] 0) (𝓝 (1 / scale S S₀))
+but is expected to have type
+  Tendsto (fun y => share S y / y) (𝓝[>] 0) (𝓝 (2 / scale S S₀))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1652:35: error: Application type mismatch: The argument
+  h1
+has type
+  area S - ∫ (t : ℝ) in Ioi 0, S t * (y ^ 2 / (t ^ 2 + y ^ 2)) ≤ (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) / y ^ 2
+but is expected to have type
+  (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) / y ^ 2 ≤ area S - ∫ (t : ℝ) in Ioi 0, S t * (y ^ 2 / (t ^ 2 + y ^ 2))
+in the application
+  div_le_div_of_nonneg_right h1
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1664:14: error: Application type mismatch: The argument
+  hg0
+has type
+  0 < g
+but is expected to have type
+  0 < g ∧ g ≤ n
+in the application
+  And.intro hg0
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1665:40: error: Application type mismatch: The argument
+  h'.left
+has type
+  0 < g' ∧ g' ≤ n
+but is expected to have type
+  g' ∈ Ioi 0
+in the application
+  StrictMonoOn.injOn (newton_strictMono hS hh) h'.left
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1687:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  K * (scale S S₀ * h)
+in the target expression
+  Tendsto (fun r => (r * g r) ^ 2) atTop (𝓝 (2 * K * (scale S S₀ * h)))
+
+S : ℝ → ℝ
+S₀ : ℝ
+hS : IsSpectrum S S₀
+h K : ℝ
+hh : 0 < h
+hK : 0 < K
+g : ℝ → ℝ
+hg : ∀ (r : ℝ), 0 < r → 0 < g r ∧ newton S h (g r) = K / r ^ 2
+hK0 : Tendsto (fun r => K / r ^ 2) atTop (𝓝 0)
+g0 : Tendsto g atTop (𝓝 0)
+gh : Tendsto (fun r => g r / h) atTop (𝓝[>] 0)
+hs : 0 < scale S S₀
+l : Tendsto (fun x => (((fun y => share S y / y) ∘ fun r => g r / h) x)⁻¹) atTop (𝓝 (1 / scale S S₀)⁻¹)
+e : K * h * (1 / scale S S₀)⁻¹ = K * (scale S S₀ * h)
+⊢ Tendsto (fun r => (r * g r) ^ 2) atTop (𝓝 (2 * K * (scale S S₀ * h)))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1698:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / 24
+in the target expression
+  ∫ (t : ℝ) in Ioi 0, t / (rexp (2 * π * t) - 1) = 1 / 12
+
+⊢ ∫ (t : ℝ) in Ioi 0, t / (rexp (2 * π * t) - 1) = 1 / 12
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1701:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / 240
+in the target expression
+  ∫ (t : ℝ) in Ioi 0, t ^ 3 / (rexp (2 * π * t) - 1) = 1 / 120
+
+⊢ ∫ (t : ℝ) in Ioi 0, t ^ 3 / (rexp (2 * π * t) - 1) = 1 / 120
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1704:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / 504
+in the target expression
+  ∫ (t : ℝ) in Ioi 0, t ^ 5 / (rexp (2 * π * t) - 1) = 1 / 252
+
+⊢ ∫ (t : ℝ) in Ioi 0, t ^ 5 / (rexp (2 * π * t) - 1) = 1 / 252
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1707:18: error: Type mismatch
+  spec_isSpectrum one_pos le_rfl le_rfl
+has type
+  IsSpectrum (spec 1 0 0) (1 / (2 * π))
+but is expected to have type
+  IsSpectrum (spec 1 0 0) (1 / π)
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1710:17: error: Type mismatch
+  spec_isSpectrum one_pos zero_le_one le_rfl
+has type
+  IsSpectrum (spec 1 1 0) (1 / (2 * π))
+but is expected to have type
+  IsSpectrum (spec 1 1 0) (1 / π)
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1713:39: error: unsolved goals
+⊢ 0 < ?m.15
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1713:53: error: unsolved goals
+⊢ 0 ≤ ?m.16
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1713:67: error: unsolved goals
+⊢ 0 ≤ ?m.17
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1715:68: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1717:68: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1719:68: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1722:91: error: unsolved goals
+case e_a
+S : ℝ → ℝ
+y : ℝ
+hy : 0 < y
+hf : ∀ (x : ℝ), doppler (y * x) / ∫ (u : ℝ) in Ioi 0, doppler (y * u) = y * rexp (-(y * x))
+t : ℝ
+x✝ : t ∈ Ioi 0
+⊢ S t * (y ^ 2 / (t ^ 2 + y ^ 2)) = S t * ((2 * y) ^ 2 / (t ^ 2 + (2 * y) ^ 2))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1756:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  scale S S₀ * √(8 * π / 3) * (c * √(G * ρ))
+in the target expression
+  Tendsto (fun g => gN g / g ^ 2) (𝓝[>] 0) (𝓝 (1 / a0)) ↔ a0 = 2 * scale S S₀ * √(8 * π / 3) * (c * √(G * ρ))
+
+S : ℝ → ℝ
+S₀ : ℝ
+gN : ℝ → ℝ
+c G ρ H a0 : ℝ
+P : Premises S S₀ c G ρ H gN
+hc : 0 < c
+hH : 0 < H
+hs : 0 < scale S S₀
+hh : 0 < c * H
+hto : Tendsto (fun g => g / (c * H)) (𝓝[>] 0) (𝓝[>] 0)
+l : Tendsto (fun g => gN g / g ^ 2) (𝓝[>] 0) (𝓝 (1 / (scale S S₀ * (c * H))))
+e2 : scale S S₀ * √(8 * π / 3) * (c * √(G * ρ)) = scale S S₀ * (c * H)
+⊢ Tendsto (fun g => gN g / g ^ 2) (𝓝[>] 0) (𝓝 (1 / a0)) ↔ a0 = 2 * scale S S₀ * √(8 * π / 3) * (c * √(G * ρ))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1765:91: error: unsolved goals
+gN : ℝ → ℝ
+c G ρ H a0 : ℝ
+P : Premises scalarS (1 / (2 * π)) c G ρ H gN
+e : 1 / 6 * √(8 * π / 3) = √(2 * π / 27)
+⊢ a0 = √(2 * π / 27) * (c * √(G * ρ)) ↔ a0 = 1 / 2 * (c * √(G * ρ))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1772:91: error: unsolved goals
+gN : ℝ → ℝ
+c G ρ H a0 : ℝ
+P : Premises lightS (1 / (2 * π)) c G ρ H gN
+⊢ a0 = 11 / 60 * √(8 * π / 3) * (c * √(G * ρ)) ↔ a0 = 1 / 2 * (c * √(G * ρ))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1776:91: error: unsolved goals
+gN : ℝ → ℝ
+c G ρ H a0 : ℝ
+P : Premises waveS (4 / (2 * π)) c G ρ H gN
+⊢ a0 = 191 / 1008 * √(8 * π / 3) * (c * √(G * ρ)) ↔ a0 = 1 / 2 * (c * √(G * ρ))
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1786:55: error: linarith failed to find a contradiction
+h2 : π < 3.1416
+a1 : 2.8944 < √(8 * π / 3)
+a2 : √(8 * π / 3) < 2.8945
+h1 : 392699 / 125000 < π
+a✝ : 2 * π / 27 ≤ 37249 / 160000
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1791:12: error: linarith failed to find a contradiction
+left✝ : 0.48235 < √(2 * π / 27)
+h1 : √(2 * π / 27) < 0.48245
+right✝¹ : 0.54835 < 191 / 1008 * √(8 * π / 3) ∧ 191 / 1008 * √(8 * π / 3) < 0.54850
+h2 : 0.53055 < 11 / 60 * √(8 * π / 3)
+right✝ : 11 / 60 * √(8 * π / 3) < 0.53070
+a✝ : √(2 * π / 27) ≤ 1 / 2
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1800:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1801:13: error: `field_simp` made no progress on the goal
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1821:34: error: linarith failed to find a contradiction
+case h2
+S : ℝ → ℝ
+S₀ : ℝ
+hS : IsSpectrum S S₀
+l : ℝ
+hl : 0 < l
+hs : 0 < scale S S₀
+hto : Tendsto (fun y => l * y) (𝓝[>] 0) (𝓝[>] 0)
+h : scale S S₀ * √(8 * π / 3) * 2 = l
+a✝ : scale S S₀ * √(8 * π / 3) < l
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1822:27: error: linarith failed to find a contradiction
+case h2
+S : ℝ → ℝ
+S₀ : ℝ
+hS : IsSpectrum S S₀
+l : ℝ
+hl : 0 < l
+hs : 0 < scale S S₀
+hto : Tendsto (fun y => l * y) (𝓝[>] 0) (𝓝[>] 0)
+h : l = scale S S₀ * √(8 * π / 3)
+a✝ : l < scale S S₀ * √(8 * π / 3) * 2
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1825:40: error: Application type mismatch: The argument
+  hρ
+has type
+  ρ < 0
+but is expected to have type
+  0 < ρ
+in the application
+  Premises.mk hS hc hG hρ
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1825:47: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1825:76: error: failed to prove positivity/nonnegativity/nonzeroness
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1843:2: error: unsolved goals
+case refine_1
+t : ℝ
+ht : 0 < t
+h0 : rexp (-(π * t)) * (π * t / sinh (π * t)) = 2 * π * t / (rexp (2 * π * t) - 1)
+h1 : fieldS 1 t = 2 * π * scalarS t
+h2 : fieldS 2 t = (1 + t ^ 2) * fieldS 1 t
+h3 : fieldS 3 t = (4 + t ^ 2) / 4 * fieldS 2 t
+⊢ t * π * (-1 + rexp (t * π * 2))⁻¹ * 2 + t ^ 3 * π * (-1 + rexp (t * π * 2))⁻¹ * 2 =
+    t * π * (-1 + rexp (t * π * 2))⁻¹ + t ^ 3 * π * (-1 + rexp (t * π * 2))⁻¹
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1848:89: error: Application type mismatch: The argument
+  one_pos
+has type
+  0 < 1
+but is expected to have type
+  0 < 2
+in the application
+  IsSpectrum.mk (fun t x => hpos t) (Continuous.continuousOn (fieldS_cont hD)) ?m.34 ?m.35
+    (Exists.intro 1 fun t ht => ?m.42) one_pos
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1885:53: error: linarith failed to find a contradiction
+case left
+D : ℝ
+hD : 1 ≤ D
+hD0 : 0 < D
+hp : 0 < π
+a1 : area (fieldS 1) = π / 12
+lo : π / 12 ≤ area (fieldS D)
+hi : area (fieldS D) ≤ 1 / π
+a✝ : area (fieldS D) < 1 / 5 * (π / 2 * 1)
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1897:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(2 * π / 27)
+in the target expression
+  1 / 2 ≤ scale (fieldS D) 1 * √(8 * π / 3)
+
+case refine_1
+gN : ℝ → ℝ
+c G ρ H D : ℝ
+hD : 1 ≤ D
+P : Premises (fieldS D) 1 c G ρ H gN
+e : √(2 * π / 27) = 1 / 6 * √(8 * π / 3)
+⊢ 1 / 2 ≤ scale (fieldS D) 1 * √(8 * π / 3)
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1935:13: error: linarith failed to find a contradiction
+case refine_5
+S : ℝ → ℝ
+S₀ : ℝ
+T : ℝ → ℝ
+T₀ a b l u : ℝ
+hS : IsSpectrum S S₀
+hT : IsSpectrum T T₀
+ha : 0 < a
+hb : 0 < b
+h1 : l ≤ scale S S₀ ∧ scale S S₀ ≤ u
+h2 : l ≤ scale T T₀ ∧ scale T T₀ ≤ u
+s0 : 0 < S₀
+t0 : 0 < T₀
+hp : 0 < π
+hi : (area fun t => a * S t + b * T t) = a * area S + b * area T
+g1 : l * (π / 2 * S₀) ≤ area S
+g2 : l * (π / 2 * T₀) ≤ area T
+a✝ : a * area S + b * area T < u * (π / 2 * (a * S₀ + b * T₀))
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1955:27: error: linarith failed to find a contradiction
+case refine_1
+gN : ℝ → ℝ
+c G ρ H a b : ℝ
+ha : 0 < a
+hb : 0 < b
+P : Premises (fun t => a * lightS t + b * waveS t) (a * (1 / (2 * π)) + b * (4 / (2 * π))) c G ρ H gN
+e1 : scale lightS (1 / (2 * π)) = 11 / 60
+e2 : scale waveS (4 / (2 * π)) = 191 / 1008
+left✝ : IsSpectrum (fun t => a * lightS t + b * waveS t) (a * (1 / (2 * π)) + b * (4 / (2 * π)))
+h1 : 11 / 60 ≤ scale (fun t => a * lightS t + b * waveS t) (a * (1 / (2 * π)) + b * (4 / (2 * π)))
+h2 : scale (fun t => a * lightS t + b * waveS t) (a * (1 / (2 * π)) + b * (4 / (2 * π))) ≤ 191 / 1008
+h4 : 191 / 1008 * √(8 * π / 3) < 0.54850
+h5 : 0 ≤ √(8 * π / 3)
+h3 : 10611 / 20000 < 11 / 60 * (√8 * √π / √3)
+this :
+  11 / 60 * (√8 * √π / √3) ≤
+    scale (fun t => a * lightS t + b * waveS t) (a * (π⁻¹ * (1 / 2)) + b * (4 / (2 * π))) * (√8 * √π / √3)
+a✝ : 1 / 2 < scale (fun t => a * lightS t + b * waveS t) (a * (π⁻¹ * (1 / 2)) + b * (4 / (2 * π))) * (√8 * √π / √3)
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1981:10: error: Type mismatch
+  (n₁ * (1 / 24) + n₂ * (11 / 240) + n₃ * (191 / 1008)) * 4 / (n₁ + n₂ + 4 * n₃)
+has type
+  ℝ
+but is expected to have type
+  ℚ
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1981:102: error: unsolved goals
+n₁ n₂ n₃ : ℝ
+hp : 0 < π
+a1 : area scalarS = 1 / 24
+a2 : area lightS = 11 / 240
+a3 : area waveS = 191 / 1008
+hi : (area fun t => n₁ * scalarS t + n₂ * lightS t + n₃ * waveS t) = n₁ * (1 / 24) + n₂ * (11 / 240) + n₃ * (191 / 1008)
+e : π / 2 * (n₁ * (1 / (2 * π)) + n₂ * (1 / (2 * π)) + n₃ * (4 / (2 * π))) = (n₁ + n₂ + 4 * n₃) / 4
+⊢ (n₁ * (1 / 24) + n₂ * (11 / 240) + n₃ * (191 / 1008)) * 4 / (n₁ + n₂ + 4 * n₃) = ↑sorry
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:1988:116: error: unsolved goals
+hp : 0 < π
+left✝ : 0.48235 < √(2 * π / 27)
+r : ℝ := √(8 * π / 3)
+hr : 0 < r
+h1 : 1 / 6 * r < 0.48245
+right✝¹ : 0.54835 < 191 / 1008 * r ∧ 191 / 1008 * r < 0.54850
+h2 : 0.53055 < 11 / 60 * r
+right✝ : 11 / 60 * r < 0.53070
+e0 : √(2 * π / 27) = 1 / 6 * r
+hrd : r = √(8 * π / 3)
+ha : 0 < 11 / 60 * r - 1 / 2
+hb : 0 < 1 / 2 - 1 / 6 * r
+a1 : area scalarS = 1 / 24
+a2 : area lightS = 11 / 240
+hsp :
+  IsSpectrum (fun t => (11 / 60 * r - 1 / 2) * scalarS t + (1 / 2 - 1 / 6 * r) * lightS t)
+      ((11 / 60 * r - 1 / 2) * (1 / (2 * π)) + (1 / 2 - 1 / 6 * r) * (1 / (2 * π))) ∧
+    0 ≤
+        scale (fun t => (11 / 60 * r - 1 / 2) * scalarS t + (1 / 2 - 1 / 6 * r) * lightS t)
+          ((11 / 60 * r - 1 / 2) * (1 / (2 * π)) + (1 / 2 - 1 / 6 * r) * (1 / (2 * π))) ∧
+      scale (fun t => (11 / 60 * r - 1 / 2) * scalarS t + (1 / 2 - 1 / 6 * r) * lightS t)
+          ((11 / 60 * r - 1 / 2) * (1 / (2 * π)) + (1 / 2 - 1 / 6 * r) * (1 / (2 * π))) ≤
+        1
+hi :
+  (area fun t => (11 / 60 * r - 1 / 2) * scalarS t + (1 / 2 - 1 / 6 * r) * lightS t) =
+    (11 / 60 * r - 1 / 2) * (1 / 24) + (1 / 2 - 1 / 6 * r) * (11 / 240)
+e1 : π / 2 * ((11 / 60 * r - 1 / 2) * (1 / (2 * π)) + (1 / 2 - 1 / 6 * r) * (1 / (2 * π))) = r / 240
+⊢ 43200 = 51840
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:2038:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) / area S * X ^ 2 / 4) * area S
+in the target expression
+  (1 + (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) / area S * X ^ 2 / 4) * area S ≤
+    ∫ (t : ℝ) in Ioi 0, S t * ‖∫ (x : ℝ) in Ioi 0, ↑(w x) * Complex.exp (Complex.I * ↑t * ↑x)‖ ^ 2
+
+S : ℝ → ℝ
+S₀ : ℝ
+hS : IsSpectrum S S₀
+w : ℝ → ℝ
+X : ℝ
+hw : IsMemory w X
+hA : 0 < area S
+hi : IntegrableOn (fun t => S t * ‖∫ (x : ℝ) in Ioi 0, ↑(w x) * Complex.exp (Complex.I * ↑t * ↑x)‖ ^ 2) (Ioi 0) volume
+h1 :
+  area S - (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) * (X ^ 2 / 4) ≤
+    ∫ (t : ℝ) in Ioi 0, S t * ‖∫ (x : ℝ) in Ioi 0, ↑(w x) * Complex.exp (Complex.I * ↑t * ↑x)‖ ^ 2
+h3 :
+  (1 - (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) / area S * X ^ 2 / 4) * area S =
+    area S - (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) * (X ^ 2 / 4)
+⊢ (1 + (∫ (t : ℝ) in Ioi 0, t ^ 2 * S t) / area S * X ^ 2 / 4) * area S ≤
+    ∫ (t : ℝ) in Ioi 0, S t * ‖∫ (x : ℝ) in Ioi 0, ↑(w x) * Complex.exp (Complex.I * ↑t * ↑x)‖ ^ 2
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:2052:20: error: linarith failed to find a contradiction
+D : ℝ
+hD : 1 ≤ D
+w : ℝ → ℝ
+X : ℝ
+hw : IsMemory w X
+h0 : 0 ≤ X
+h1 : X ≤ 1
+h2 : 1 - meanSq (fieldS D) * X ^ 2 / 4 ≤ kept (fieldS D) w
+h3 : meanSq (fieldS D) ≤ 24 / π ^ 4
+h4 : 3.14 < π
+h5 : 24 / π ^ 4 ≤ 0.25
+h7 : X ^ 2 ≤ 1
+h8 : meanSq (fieldS D) * X ^ 2 ≤ 1 / 4
+a✝ : 93 / 100 ≤ kept (fieldS D) w
+⊢ False
+failed
+../../closure_2026_12_21/HBI1_horizon_bandwidth_inertia/HBI1_MUTATE.lean:2070:43: error: Type mismatch
+  ite_eq_right (not_le.mpr hx)
+has type
+  (if x ≤ X / 2 then ?m.431 else ?m.432) = ?m.432
+but is expected to have type
+  (if x ≤ X then doppler (y * x) / Z else 0) = 0
+exit 1

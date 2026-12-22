@@ -1,0 +1,101 @@
+Audit of HBI1, theory part. Own derivations; imports nothing from the lane. kappa = 1/2 stays FITTED; footings never pooled.
+
+1. SPECTRA. What a resting ground-state clock absorbs
+  ok    the wave h = (1 + i k eta) exp(-i k eta) solves h'' - (2/eta) h' + k^2 h = 0 (de Sitter, a = -1/(H eta))
+  ok    its tidal (Weyl) field -(h'' - k^2 h)/4 is (i/2) k^3 eta exp(-i k eta)
+  Mode sums at one point. A field strength that scales as eta^D times a plane wave gives (eta eta')^D/(eta - eta')^(2D), and with eta = -exp(-T):
+  ok    eta eta'/(eta - eta')^2 = 1/(4 sinh^2((T - T')/2))
+  conformal scalar: modes eta/sqrt(k), sum k^2 dk/k -> D = 1.   Weyl spinor: eta^(3/2), sum k^2 dk -> D = 3/2.
+  light, field strength: eta^2 sqrt(k), sum k^2 k dk -> D = 2.  gravity, TIDAL field: eta^2 x eta k^(3/2), sum k^2 k^3 dk -> D = 3 (not the wave h itself: its sum diverges at small k).
+  ok    scalar: transform on the physical contour is const x exp(-pi t)|Gamma(1.0 + i t)|^2, and emission/absorption = exp(2 pi t)
+  ok    spinor: transform on the physical contour is const x exp(-pi t)|Gamma(1.5 + i t)|^2, and emission/absorption = exp(2 pi t)
+  ok    light: transform on the physical contour is const x exp(-pi t)|Gamma(2.0 + i t)|^2, and emission/absorption = exp(2 pi t)
+  ok    waves: transform on the physical contour is const x exp(-pi t)|Gamma(3.0 + i t)|^2, and emission/absorption = exp(2 pi t)
+  Flat space: 1/(tau - i 0)^(2D) has its only singularity above the real axis; for positive absorbed frequency the contour closes below: exactly 0. For D = 1, 2, 3 (residue): 0; for D = 3/2 the same (cut above the axis).
+  ok    flat, numerically: pushing the contour to Im tau = -40 leaves nothing  [4.8e-16]
+  ok    the four closed forms are these spectra
+  Unitarity bounds: spin 0: D >= 1; (j,0): D >= j + 1 (spinor 3/2, light 2, tide 3); (j1,j2) both non-zero: D >= j1 + j2 + 2. The lowest over all spins is 1, reached by the free scalar.
+  So 'D >= 1' is right as a bound for every spin. A primary's correlation at two points of a resting path depends on D only, so the formula holds for every spin too.
+  The half that is dropped. Full noise (absorbed + emitted)/2, less the flat vacuum's own noise, minus the absorbed spectrum S:
+  ok    scalar: left over = 0: the absorbed half IS the flat-subtracted noise
+  ok    spinor: full noise less flat is 1/8 at every frequency (no thermal part at all): total infinite
+  ok    light: left over = t/2: total infinite
+  ok    waves: left over = (5 t^3 + 4 t)/2: total infinite
+  So 'absorbed only' is a real choice. For the scalar it is the same thing as subtracting the flat vacuum (area 1/24 = T^2/12 in NXI1's units, 1/(48 pi^2) x 2 pi^2). For the other fields the subtraction leaves an infinite total and no law.
+  Other scalars and couplings: minimally coupled massless scalar S = (t^2 + 1)/(t (e^(2 pi t) - 1)), infinite at t = 0: no law. A clock coupled to the time derivative of the field: t^2 S, zero at t = 0: no flat curves.
+
+2. THE LAW. mu(y) = [int S y^2/(t^2 + y^2)]/[int S] by Binet's integral J(y) = int t dt/((t^2 + y^2)(e^(2 pi t) - 1)) = (ln y - 1/(2 y) - psi(y))/2
+  ok    closed forms agree with direct integration (scalar, light, waves)  [2.1e-24]
+  ok    the lane's digamma form 12 y^2 (ln y - psi) - 6 y  [1.9e-28]
+  ok    areas 1/24, 11/240, 191/1008, spinor ln2/(8 pi)... + 3 zeta(3)/(16 pi^3)
+   field      a0/(cH) own / lane            kappa own / lane           (mean t^2) own / lane      in (a0/g)^2 own / lane
+   scalar   0.1666666667 / 0.1666666667   0.48240084 / 0.48240084         0.1 / 0.1           3.6 / 3.6
+   spinor   0.1774818701 / 0.1774818701   0.51370442 / 0.51370442    0.120515 / 0.120515    3.826 / 3.826
+   light    0.1833333333 / 0.1833333333   0.53064092 / 0.53064092    0.134199 / 0.134199    3.993 / 3.993
+   waves     0.189484127 / 0.189484127    0.54844381 / 0.54844381    0.151309 / 0.151309    4.214 / 4.214
+  ok    table of kappa, a0/(cH), mean t^2
+  ok    small pull: mu/y x a0/(cH) -> 1
+  ok    large pull: (1 - mu) y^2 -> mean t^2
+  ok    kappa rises steadily with D from 1 to 100  [0.4824 to 0.58534; limit 0.58653]
+
+3. EXACTLY 1/2
+   dimension 1.2373 (lane 1.2373); rates 0.9648, 1.027, 1.061, 1.097 g/c (lane 0.9648, 1.027, 1.061, 1.097)
+   MIXTURE of scalar and light: 36.48 % light (share of the noise at zero frequency) gives kappa = 0.5
+   MIXTURE of scalar and spinor: 56.22 % spinor (share of the noise at zero frequency) gives kappa = 0.5
+   MIXTURE of scalar and waves: 26.65 % waves (share of the noise at zero frequency) gives kappa = 0.5
+   So the lane's own allowance 'any mixture' does reach 1/2, with a free mixing weight. Whole-number or rational mixtures of scalar, light and waves cannot: a0/(cH) stays rational and kappa^2 = (8 pi/3) q^2.
+   (Equal unit weights of the lane's printed S for the four fields: kappa = 0.53207 )
+
+4. OTHER MEMORIES, and which motion the noise is taken on
+   scalar, long memory: mu -> 6 y K(0)/int K, so kappa = 0.4824 x int_0^inf K/K(0), K(x) the autocorrelation of the weight, x = g t/c: exponential 0.4824, sech^2 0.4824, Gaussian exp(-s^2/2) 0.6046, Gaussian exp(-s^2) 0.42752, sech 0.75775, flat window 0.2412, two-sided exponential 0.9648, accelerated body's correlation 1.587
+   amplitude fading at rate D g/c: scalar 0.4824, spinor 0.3425, light 0.2653, waves 0.1828  (lane 0.4824, 0.3425, 0.2653, 0.1828)
+   With that variant the FIELD moves kappa from 0.48 to 0.18: 'the choice of field hardly matters' is a property of using one memory for all fields.
+  ok    control 'memory rate 2 g/c halves every kappa', really computed, all four fields  [scalar 0.2413, spinor 0.257, light 0.2654, waves 0.2743]
+   (hbi1.py does not compute it: its line takes size(scalar)/2 and compares with size(scalar)/2, true whatever the law is.)
+   'Share of the noise POWER' is a choice too: the share of its rms size, sqrt(mu), gives g_N ~ g^(3/2) at weak pull and v^2 ~ r^(-1/3), no flat curves.
+   Own path. A uniformly accelerated body in de Sitter space sees heat at sqrt(H^2 + g^2/c^2)/2 pi, spectrum S(t/sqrt(1 + y^2)). With B2's memory kept, mu becomes mu(y/sqrt(1 + y^2)):
+     scalar  mu at strong pull 0.92659 instead of 1; kappa once G is measured at strong pull 0.447 instead of 0.4824
+     spinor  mu at strong pull 0.91568 instead of 1; kappa once G is measured at strong pull 0.4704 instead of 0.5137
+     light   mu at strong pull 0.90909 instead of 1; kappa once G is measured at strong pull 0.4824 instead of 0.5306
+     waves   mu at strong pull 0.90157 instead of 1; kappa once G is measured at strong pull 0.4945 instead of 0.5484
+  ok    scalar: 12 gamma - 6  [0.926588]
+   So B2 (memory of an accelerated body) with B3 (noise of a resting clock) is a mix of two motions. It moves kappa by 7 to 10 per cent. The lane does not say so.
+
+4b. THE MEMORY CANNOT REACH BACK FURTHER THAN THE UNIVERSE'S AGE. Share kept when the weight exp(-g t/c) is cut at 13.8 Gyr and normalised again
+   13.8 Gyr = 0.787/H (H of the dark energy alone, as in the premises). Correlation of the noise over that time: scalar 0.9698, spinor 0.9638, light 0.9598, waves 0.9549
+   scalar  least share, at vanishing pull 0.9949; at g = a0/10 0.9949; at g = a0 0.9949   (uncut law: 0.0882, 0.513)
+   spinor  least share, at vanishing pull 0.9939; at g = a0/10 0.9939; at g = a0 0.9939   (uncut law: 0.0878, 0.509)
+   light   least share, at vanishing pull 0.9932; at g = a0/10 0.9932; at g = a0 0.9932   (uncut law: 0.0876, 0.506)
+   waves   least share, at vanishing pull 0.9923; at g = a0/10 0.9923; at g = a0 0.9923   (uncut law: 0.0874, 0.503)
+  ok    cut at 13.8 Gyr the share never falls below 0.99: Newton's law at every pull, no flat curves
+   So the law needs a past of pure de Sitter space hundreds of Gyr long. And, as the NXI1 audit found there, the noise is frozen over a real body's life: the 'share' is a mean over imagined universes, not something one body can sample.
+   One draw: the averaged noise of one body is a single random number; its power scatters by sqrt(2) = 141 % round the mean that B1 uses (one Gaussian component).
+
+5. DISTANCE FROM THE USUAL RELATION nu = 1/(1 - exp(-sqrt(s))), dense grid in g_N/a0 from 1e-4 to 1e4 (dex in the pull)
+   scalar  largest +0.0078 at 0.0288, lowest -0.0118 at 3.13; at 0.01, 0.1, 1, 10: +0.007, +0.006, -0.007, -0.006
+   spinor  largest +0.0092 at 0.0385, lowest -0.0099 at 3.47; at 0.01, 0.1, 1, 10: +0.008, +0.008, -0.004, -0.005
+   light   largest +0.0101 at 0.0452, lowest -0.0086 at 3.72; at 0.01, 0.1, 1, 10: +0.009, +0.009, -0.002, -0.005
+   waves   largest +0.0111 at 0.0531, lowest -0.0072 at 4.03; at 0.01, 0.1, 1, 10: +0.009, +0.011, -0.000, -0.004
+   ('at most 0.011 dex' at the lane's four points; 0.012 anywhere)
+   Newton's pull at g/a0 = 0.1, 0.3, 1, 3, 10, scalar law against the usual relation: -3.1 %, -2.9 %, +0.6 %, +3.4 %, +1.5 %  (criteria: within 3.5 %)
+
+6. HAND TRIALS LISTED IN THE CRITERIA, in the window 0.452 to 0.628
+   40 values listed, 10 in the window; without the four registered fields 36 and 6 ('about 40', 'about one in five')
+
+7. SI NUMBERS, planets (D4)
+   canonical c H = 5.4185e-10 m/s^2, scalar a0 = 9.0309e-11 (lane 9.0309e-11); c/a0 = 105 Gyr (105); Sun: g = 2.09e-10, memory 45 Gyr (45), 207 turns (207), least Doppler factor 0.9985 (0.9985)
+   scalar, canonical, Earth : extra pull 4.95e-18 m/s^2; perihelion by direct integration -2.16e-04, by perturbation theory -2.16e-04 mas/century (lane -2.2e-04), 1e-04 of the limit 2.0
+  ok    Earth agrees with the lane to 3 %
+   scalar, canonical, Mars  : extra pull 1.15e-17 m/s^2; perihelion by direct integration -6.19e-04, by perturbation theory -6.19e-04 mas/century (lane -6.2e-04), 2e-03 of the limit 0.34
+  ok    Mars agrees with the lane to 3 %
+   scalar, canonical, Saturn: extra pull 4.54e-16 m/s^2; perihelion by direct integration -6.18e-02, by perturbation theory -6.10e-02 mas/century (lane -6.1e-02), 4e-02 of the limit 1.45
+  ok    Saturn agrees with the lane to 3 %
+   (Saturn: the two ways differ by 1.3 % because the lane's a = 9.58 AU and P = 10759.2 d do not quite obey Kepler's law. Harmless.)
+   THE SUN ITSELF: pulled by Jupiter at g = 2.09e-07 m/s^2 = 2314 a0. The same law gives it an extra pull (mean t^2)(c H)^2/g:
+     scalar  1.40e-13 m/s^2 canonical, 2.05e-13 alt;  that is 6.70 times the record's tail a0^2/(2 g)
+     spinor  1.69e-13 m/s^2 canonical, 2.47e-13 alt;  that is 8.08 times the record's tail a0^2/(2 g)
+     light   1.89e-13 m/s^2 canonical, 2.75e-13 alt;  that is 8.99 times the record's tail a0^2/(2 g)
+     waves   2.13e-13 m/s^2 canonical, 3.10e-13 alt;  that is 10.14 times the record's tail a0^2/(2 g)
+     (scalar, canonical) this is 12219 times the extra pull on Mars and 309 times that on Saturn. D4 as frozen looks only at the planets' own pull. See audit_sun_reflex.py.
+
+0 disagreements
