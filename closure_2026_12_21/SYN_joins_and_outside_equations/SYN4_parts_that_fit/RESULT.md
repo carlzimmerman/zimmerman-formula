@@ -5,6 +5,10 @@ with model A's screen and a separate cold component.** It is not known to fail a
 every condition holds, one fewer than form B's 9 on the card, and it still loses G11a with every cold component that has been graded, except one fitted profile on alt.
 No set holds 12 as graded today. No complete theory was found.
 
+> **ADDED LATER the same day (NWT28, reviewed as NWT28R, 326defaa8b).** Every set below with a law that reads baryons only, a reach past about 60 kpc and a cold part that gathers normally should carry one more fail. Counting puts about 25 M_b of cold
+> around a 6e10 Msun galaxy, and with the law on top the rotation and outer lensing rows (G10a, G11a) miss widely. That includes the best join. The frozen words of NWT28 are BETWEEN (canonical) and BUDGET TOO LARGE (alt); the canonical one escapes only
+> because nine errors are stacked one way. The count "8 gates of 17" below was made with 6.41 M_b and is too high for this set. A law of short reach is not covered (NWT31).
+
 UNREVIEWED. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings canonical / alt, never pooled.
 "Held" always means "would hold if every stated condition held".
 
