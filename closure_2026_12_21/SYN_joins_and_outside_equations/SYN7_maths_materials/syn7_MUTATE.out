@@ -1,0 +1,40 @@
+== A. apertures: hole of radius a, conductance k sigma a^(D-2), price P v a^D, one hole per cell of side L
+  D=3: W ~ g^4; depends on spacing L: True; d2(static energy)/da2 = -2 (maximum)
+  D=4: W ~ g^6; depends on spacing L: True; d2(static energy)/da2 = -2 (maximum)
+  D=5: W ~ g^8; depends on spacing L: True; d2(static energy)/da2 = -2.25 (maximum)
+FAIL A1 W ~ g^D in D = 3, 4, 5
+FAIL A2 wall spacing drops out
+PASS A3 stationary hole is an energy MAXIMUM (so candidate 7 fails)
+== B. thresholds in parallel: y = int f(s) (x-s)+ ds
+  Lomax(2)                 norm 1.0000  weak exponent 2.997  y/x^2 at 0.001: 0.0010
+  exponential              norm 1.0000  weak exponent 1.999  y/x^2 at 0.001: 0.9993
+  uniform                  norm 1.0000  weak exponent 2.000  y/x^2 at 0.001: 1.0000
+  half-normal              norm 1.0000  weak exponent 2.000  y/x^2 at 0.001: 1.0000
+  Lomax(4)                 norm 1.0000  weak exponent 1.999  y/x^2 at 0.001: 0.9992
+  f ~ s (Gamma 2)          norm 1.0000  weak exponent 2.999  y/x^2 at 0.001: 0.0007
+  f ~ s^-1/2 (Gamma 1/2)   norm 1.0000  weak exponent 1.500  y/x^2 at 0.001: 23.7836
+FAIL B1 five spreads with f(0)=2 give y = x^2
+FAIL B2 Lomax(2) gives y = x^2/(1+x)
+  extra pull p = x - y never falls with x (p' = share of cells above x), so p(Saturn) >= p(galaxies)
+== B composite: same cells filling space, all closed at zero pull (secant Bruggeman, 3D)
+  Lomax(2)     nothing passes below x_c = 0.333 a0; mu at 0.5, 1.02, 1.5, 3 x_c: 0.0000 0.0066 0.1429 0.4000
+  exponential  nothing passes below x_c = 0.291 a0; mu at 0.5, 1.02, 1.5, 3 x_c: 0.0000 0.0074 0.1644 0.4696
+  uniform      nothing passes below x_c = 0.222 a0; mu at 0.5, 1.02, 1.5, 3 x_c: 0.0000 0.0100 0.2500 0.6250
+  half-normal  nothing passes below x_c = 0.237 a0; mu at 0.5, 1.02, 1.5, 3 x_c: 0.0000 0.0088 0.1984 0.5530
+  Lomax(4)     nothing passes below x_c = 0.312 a0; mu at 0.5, 1.02, 1.5, 3 x_c: 0.0000 0.0070 0.1528 0.4318
+PASS B3 every composite has a finite threshold above 0.05 a0 (candidate 5 fails)
+== C. exact numbers
+  double phase 2 -> 3 in n = 3: alpha >= n(q/p-1) = 3/2  (a Hoelder exponent is at most 1); bounded minimisers q <= p+alpha: alpha >= 1
+  3-Liouville total: 81*pi -> G M a0/sigma^4 = 81/4
+  profile integral 254.47 (81 pi = 254.47); flux check at r=2: 138.8942 vs 138.8942
+PASS C1 3-Liouville mass 81 pi
+== other candidates, one line each
+  1 congestion cost whose dual is the law, low flow: H = y**(5/2)/20 + 2*y**(3/2)/3 + y**2/4
+  3 Monge-Ampere, point mass: (g^3)'/(3 r^2) = source -> g ~ M^(1/3) r^0: no 1/r
+  14 d mu/dx = (x + 1)**(-2) > 0; Perona-Malik and total variation have the opposite sign
+  20 dy/dx = x*(x + 2)/(x + 1)**2 > 0 for all x: no largest flux, no choking
+== D. gates by estimate for the threshold population (information; no candidate is a LEAD)
+  canonical: isolated Sun at Saturn: extra 9.36e-11 (cap 1 a0) = 1.36e+04 times 6.9e-15 m/s^2 (NWT6 line)
+  alt: isolated Sun at Saturn: extra 1.13e-10 (cap 1 a0) = 1.64e+04 times 6.9e-15 m/s^2 (NWT6 line)
+  groups at R2500: the law itself is short by +0.322 / +0.294 dex (FLP1): a reason for the law does not change it
+exit 1
