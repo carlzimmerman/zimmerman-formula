@@ -42,7 +42,7 @@ Median w1 (16 to 84 per cent), units 1e-4; the measured scatter is 14:
 - **Direction against the paper's template:** correlation 0.66 without limit, 0.41 to 0.43 with it, 0.44 to 0.52 with members.
 - **Without the 2 sigma lowering**, 6 of 8 limited-reach cases survive on canonical and 3 of 8 on alt, all at 4.3 to 6.0 sigma: the lone-disc word is close to its line.
 - **No disc leaves its halo**, on either slope.
-- **Form B, everything falling alike:** exactly 0.
+- **Form B, everything falling alike:** exactly 0. (Corrected 2026-12-22: assumed, not derived. Form B's static equation does bend discs, see `../SYN15_law_alone_bends/RESULT.md`.)
 - **A satellite like Fornax at 147 kpc** (masses from memory, PROVISIONAL): extra pull on its stars 6.3e-12 / 6.9e-12; a 1e9 Msun cold halo can hold them against 4.7e-12 (slope 0.5) to 7.4e-12 (slope 1). On the edge of losing its stars. The reach limit does not help at that distance.
 
 ## What could make it wrong
@@ -56,7 +56,7 @@ Median w1 (16 to 84 per cent), units 1e-4; the measured scatter is 14:
 ## Which theories it touches
 
 - **Touched:** every theory where the law reads baryons only (NWT9, NWT26, SYN11). NWT9 with unlimited reach would show a pattern the paper should have seen. NWT26 at its lens edge passes for lone discs only.
-- **Not touched:** form B and any theory where everything falls alike.
+- **Not touched:** form B and any theory where everything falls alike. (Corrected 2026-12-22: true only where outside pulls reach a disc evenly; SYN15.)
 - **What removes the bend:** a shorter reach (costs the lensing at 1 Mpc), or letting the cold part feel the law too (costs growth, back to 4.8 / 5.4 times).
 - **What would decide it:** the paper's released discs, graded with this law's direction field for each disc, group members separately. That needs a download.
 

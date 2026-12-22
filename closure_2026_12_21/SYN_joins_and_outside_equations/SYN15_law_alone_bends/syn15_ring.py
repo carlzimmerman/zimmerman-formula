@@ -77,10 +77,12 @@ def rings(M, q, h=0.2, law=True, shape=None):
 def B_of(d, ret=False):
     S = 0.5 * (d["S"] + d["S"].T); S = S - np.diag(S.sum(1)); z = np.linalg.pinv(S, rcond=1e-9) @ (d["E"] - d["m"]); return (float(WV @ z), z) if ret else float(WV @ z)
 def prof(M, d, Rs, h):
-    """push at single radii: thickness average of -d_z phi over the mean"""
-    from scipy.interpolate import RegularGridInterpolator as RG
-    f = RG((M.s, np.cos(M.t)), d["xe"].reshape(M.nr, M.nt), bounds_error=False, fill_value=None); o = []
-    for R in Rs: z = np.linspace(1e-4, 3 * h, 200); w = 1 / np.cosh(z / h) ** 2; r = np.sqrt(R * R + z * z); p = f(np.stack([np.log(np.maximum(r, 0.011)), z / r], 1)); g = -np.gradient(p, z); o.append((g * w)[2:-2].sum() / w[2:-2].sum() / d["raw"])
+    """push at single radii over the mean: density-weighted average of -d_z phi over the thickness, rings of width 0.2 (0 to 0.1 at the centre)"""
+    o = []
+    for R in Rs:
+        a = b = 0.0
+        for p in M.Q: k = (p["R"] >= R - 0.1) & (p["R"] < R + 0.1); gr, gt = M.grad(d["xe"], p); w = p["w"] * disc(h)[0](p["R"], p["z"]); a += (w * -(gr * p["c"] - gt * p["s"]))[k].sum(); b += w[k].sum()
+        o.append(a / b / d["raw"])
     return np.array(o)
 def round_1d(q, rs, rmax=3e3):
     g = lambda r: (lambda y: .5 * (y + np.sqrt(y * y + 4 * y)))(q * (1 - (1 + r) * np.exp(-r) if r > 1e-3 else r * r / 2) / r ** 2); mu = lambda r: g(r) / (1 + g(r)); er = lambda r: mu(r) * (1 + 1 / (1 + g(r))); r0 = 1e-4
@@ -96,7 +98,7 @@ if __name__ == "__main__":
     # 2 Newton
     d = rings(M, 3.0, law=False); SN, SL, E12 = sd.system(3.0, 1e-4); u = np.array([(x / 3) ** 2 for x in NOD]); rat = (u @ d["S"] @ u) / (u @ SN @ u); ck(abs(rat - 1) < 0.05 and np.abs(d["E"] - d["m"]).max() / d["m"].max() < 0.01, f"Newton: stiffness of a bowl over SYN12's {rat:.3f}; push minus mass, largest {np.abs(d['E']-d['m']).max()/d['m'].max():.1e} of the largest ring; mass on the grid {d['mt']:.4f}; B {B_of(d):.1e}")
     # table
-    QG = np.geomspace(0.05, 40, 13); HS = (0.1, 0.2, 0.3); TB = {}; Rs = (0.01, 1, 2, 3, 5, 8)
+    QG = np.geomspace(0.05, 40, 13); HS = (0.1, 0.2, 0.3); TB = {}; Rs = (0.0, 1, 2, 3, 5, 8)
     for h in HS:
         for q in QG:
             d = rings(M, q, h); b, z = B_of(d, True); sc = np.abs(d["S"]).max(); sym = np.abs(d["S"] - d["S"].T).max() / sc; rig = np.abs(d["S"].sum(1)).max() / sc; TB[h, q] = np.concatenate([[b, d["raw"]], d["m"], d["E"], d["S"].ravel()]); ok = sym < 0.05 and rig < 0.03; BAD += not ok; z = z - z[0]

@@ -18,9 +18,11 @@ Data: Desmond and Ferreira 2026, arXiv:2610.24618, Zenodo 23343105 (CC BY 4.0), 
 In some of our candidate theories, stars and gas feel an extra pull from neighbouring galaxies and the cold dark energy around them does not. A galaxy's flat disc is then tugged sideways inside its own cold halo, and its rim curls up slightly, like a very shallow bowl, on a side we can work out in advance. We worked it out for 3,968 real edge-on discs from their real neighbours and
 compared it with the measured shapes. There is no trace of it. The discs allow at most about 12 per cent of the forecast bend (95 per cent, hardest mix; 8 with the first program alone).
 
-**What falls:** any law that pulls ordinary matter toward its neighbours but leaves the cold halo around it out: NWT9, NWT26 and the joined action of SYN11, as theories with a **normal** cold halo that falls the Newtonian way. The reach limit does not save them, and neither does leaving it out. **A halo thinned to about a third of normal or less is a way out** (see "How much cold halo the discs forbid").
+**What falls:** any law that pulls ordinary matter toward its neighbours but leaves the cold halo around it out: NWT9, NWT26 and the joined action of SYN11, as theories with a **normal** cold halo that falls the Newtonian way. The reach limit does not save them, and neither does leaving it out. **A halo thinned to about a third of normal or less is a way out for a law of the QUMOND form** (SYN15 closes it for the AQUAL form; see "How much cold halo the discs forbid").
 
-**What does not fall:** form B, and every law that pulls both alike, forecasts no bend; so does standard cosmology. The null is no evidence for form B over it. A law with little or no cold halo inside galaxies is not ruled out here.
+**What does not fall:** standard cosmology forecasts no bend. A law with little or no cold halo inside galaxies is not ruled out here **if the law has the QUMOND form this page uses**.
+> **Corrected 2026-12-22 by `../SYN15_law_alone_bends/RESULT.md`.** This paragraph used to say that form B, and every law that pulls stars and halo alike, forecasts no bend. That was assumed, not derived. In the AQUAL form, which is form B's static equation, an outside pull reaches the rim of a disc more weakly than its centre and bends the disc away from its neighbours, with or without a halo. The discs rule that form out too, at any halo share.
+> Form B in motion (MBF) is not computed for discs. Where this page or its criteria print "form B says A = 0", read "assumed".
 
 ## Where it holds (kindest halo, n = 8; canonical / alt)
 
