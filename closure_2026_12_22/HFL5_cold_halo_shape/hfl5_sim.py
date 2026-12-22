@@ -1,7 +1,7 @@
 """HFL5 simulator: one halo of cold dark energy by direct summation on the graphics chip. Rules: FROZEN_CRITERIA.md. Units kpc, km/s, Msun; time in kpc/(km/s). kappa = 1/2, 5.41 and L* are fitted.
 python3 -B hfl5_sim.py D seed [n]              -> cache/D_<seed>.npz        ordinary growth without a galaxy, z 49 to 0.3; n = points per box side (128)
 python3 -B hfl5_sim.py run kind foot seed [opt] -> cache/<kind>_<foot>_<seed>[_opt].npz   kinds N, B, U from D's snapshot at z 4
-Options: dt0.5 eps0.5 n160 early heavy edge0.75 edge1.33 lump0.5 nolimit flat"""
+Options: dt0.5 eps0.5 n160 early heavy edge0.75 edge1.33 lump0.5 nolimit flat noreact"""
 import os,sys,json,time
 import numpy as np, mlx.core as mx
 HERE=os.path.dirname(os.path.abspath(__file__)); C=os.path.join(HERE,"cache"); G=4.30091e-6; H0=.0674; OM,OL=.315,.685; RHM=OM*3*H0**2/(8*np.pi*G); A0={f:a*3.0856775814913673e13 for f,a in (("canonical",9.3603e-11),("alt",1.1312e-10))}; UG=.9777922
@@ -37,7 +37,7 @@ def law(gn,a0): return .5*(gn+np.sqrt(gn*gn+4*gn*a0))
 class Galaxy:
     """kind N, B or U; mass history, edge, law. Everything as smooth functions of time read from a small table."""
     def __init__(s,kind,foot,mb=10**10.8,ah=4.5/1.815,opt=(),lay=None,quad=None,axis=None,static=None):
-        s.k=kind; s.a0=A0[foot]; s.ah=ah; s.rc=1e9 if "nolimit" in opt else 500.; s.early="early" in opt; s.mb=mb*(1.7 if "heavy" in opt else 1); s.edge=.75 if "edge0.75" in opt else 1.33 if "edge1.33" in opt else 1.; s.st=static; s.quad=quad; s.ax=axis
+        s.k=kind; s.a0=A0[foot]; s.ah=ah; s.rc=1e9 if "nolimit" in opt else 500.; s.early="early" in opt; s.noreact="noreact" in opt; s.mb=mb*(1.7 if "heavy" in opt else 1); s.edge=.75 if "edge0.75" in opt else 1.33 if "edge1.33" in opt else 1.; s.st=static; s.quad=quad; s.ax=axis
         s.lay=None if lay is None else np.array(lay)
     def now(s,a):
         if s.st: return s.mb,s.st,1.
@@ -55,7 +55,7 @@ def forces(x,m,eps,gal,xg,a):
     else:
         acc=pull(x,m,eps); g=gn
         if gal.k=="U": gc=G*M/(gal.rc+gal.ah)**2; gc=float(law(gc,gal.a0)-gc); g=gn+sgn*mx.where(r<gal.rc,glaw-gn,gc*gal.rc**2/(r*r))
-        acc=acc-(g/r)[:,None]*d; ag=((m*1e8/M*g/r)[:,None]*d).sum(0)
+        acc=acc-(g/r)[:,None]*d; ag=((m*1e8/M*(gn if gal.noreact else g)/r)[:,None]*d).sum(0)                 # noreact: the galaxy feels only Newton's part of the pull back
     if gal.quad is not None:
         q=gal.quad; lr=mx.log(r); u=mx.clip((lr-q["l0"])/q["dl"],0,q["n"]-1.001); i=mx.floor(u).astype(mx.int32); f=u-i; p2=(q["phi"][i]*(1-f)+q["phi"][i+1]*f)*M/gal.mb; dp=(q["dphi"][i]*(1-f)+q["dphi"][i+1]*f)*M/gal.mb; n=gal.ax; e=d/r[:,None]; mu=(e*n).sum(1)
         F=-(dp*(1.5*mu*mu-.5))[:,None]*e-(3*p2*mu/r)[:,None]*(n-mu[:,None]*e); acc=acc+F

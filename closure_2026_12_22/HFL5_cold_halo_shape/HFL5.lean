@@ -6,6 +6,10 @@ it does not certify the simulations, the measured number or the theory. kappa = 
 3. a round inside can only dilute the stretch of what lies outside: the fitted number lies between 0 and e (`round_inside_dilutes`)
 4. gravity has no scale: a halo grown once may be rescaled to any mass, background and tide included (`rescaled_halo`)
 5. the law's pull used in the runs solves the law's equation (`law_solves`)
+6. if the law reads ordinary matter only and pulls on the cold component too, then by action and reaction a cold element of mass m pulls the galaxy
+   1 + a0/g times as hard as Newton says (`pull_back_over_newton`), and for a light enough galaxy that pull exceeds every bound (`light_galaxy_is_thrown`)
+7. there is no way out inside an energy that does not care where in space the pair sits: the two forces are opposite (`forces_cancel`), so
+   "the law pulls the cold part, the cold part pulls back by Newton only" has no such energy (`no_one_sided_pull`)
 -/
 import Mathlib
 open MeasureTheory intervalIntegral Finset
@@ -103,9 +107,80 @@ theorem law_solves (a0 gN : ℝ) (ha : 0 < a0) (hg : 0 < gN) :
   simp only [g]
   nlinarith [hs]
 
+/-- the law's pull at distance r of a galaxy of ordinary mass M -/
+def lawPull (G a0 r M : ℝ) : ℝ := (G * M / r ^ 2 + Real.sqrt ((G * M / r ^ 2) ^ 2 + 4 * (G * M / r ^ 2) * a0)) / 2
+
+/-- 6a. action = reaction: the cold element m is pulled with m g, so the galaxy is pulled with m g / M; over Newton's G m / r^2 that is 1 + a0/g -/
+theorem pull_back_over_newton (G a0 r M m : ℝ) (hG : 0 < G) (ha : 0 < a0) (hr : 0 < r) (hM : 0 < M) (hm : 0 < m) :
+    (m * lawPull G a0 r M / M) / (G * m / r ^ 2) = 1 + a0 / lawPull G a0 r M := by
+  have hN : 0 < G * M / r ^ 2 := by positivity
+  obtain ⟨hg, he⟩ := law_solves a0 (G * M / r ^ 2) ha hN
+  change 0 < lawPull G a0 r M at hg
+  change lawPull G a0 r M ^ 2 / (a0 + lawPull G a0 r M) = G * M / r ^ 2 at he
+  generalize lawPull G a0 r M = g at hg he ⊢
+  have h1 : g ^ 2 * r ^ 2 = G * M * (a0 + g) := by
+    rw [div_eq_div_iff (by linarith) (by positivity)] at he; exact he
+  rw [div_div_eq_mul_div, div_eq_iff (by positivity)]
+  field_simp
+  nlinarith [h1]
+
+/-- 6b. for every bound there is a galaxy mass below which the pull back of one cold element exceeds it -/
+theorem light_galaxy_is_thrown (G a0 r m : ℝ) (hG : 0 < G) (ha : 0 < a0) (hr : 0 < r) (hm : 0 < m) (K : ℝ) (hK : 0 < K) :
+    ∃ M0 > 0, ∀ M, 0 < M → M < M0 → K < m * lawPull G a0 r M / M := by
+  refine ⟨m ^ 2 * G * a0 / (r ^ 2 * K ^ 2), by positivity, fun M hM hlt => ?_⟩
+  have hN : 0 < G * M / r ^ 2 := by positivity
+  have hlow : Real.sqrt (G * M / r ^ 2 * a0) ≤ lawPull G a0 r M := by
+    have h2 : Real.sqrt (4 * (G * M / r ^ 2 * a0)) ≤ Real.sqrt ((G * M / r ^ 2) ^ 2 + 4 * (G * M / r ^ 2) * a0) :=
+      Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (G * M / r ^ 2)])
+    have h3 : Real.sqrt (4 * (G * M / r ^ 2 * a0)) = 2 * Real.sqrt (G * M / r ^ 2 * a0) := by
+      rw [Real.sqrt_mul (by norm_num), show (4:ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    unfold lawPull; linarith
+  have hkey : K * M / m < Real.sqrt (G * M / r ^ 2 * a0) := by
+    apply Real.lt_sqrt_of_sq_lt
+    rw [lt_div_iff₀ (by positivity)] at hlt
+    have : (K * M / m) ^ 2 = K ^ 2 * M ^ 2 / m ^ 2 := by ring
+    rw [this, div_lt_iff₀ (by positivity)]
+    have e : G * M / r ^ 2 * a0 * m ^ 2 = (m ^ 2 * G * a0) * M / r ^ 2 := by ring
+    rw [e, lt_div_iff₀ (by positivity)]
+    nlinarith [mul_lt_mul_of_pos_right hlt hM]
+  rw [lt_div_iff₀ hM]
+  have := lt_of_lt_of_le hkey hlow
+  rw [div_lt_iff₀ hm] at this
+  linarith
+
+/-- 7a. an energy of galaxy and cold element that is unchanged when both are shifted by the same t: its two forces add up to zero -/
+theorem forces_cancel {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (V : E × E → ℝ) (A : E × E →L[ℝ] ℝ) (p : E × E)
+    (hV : HasFDerivAt V A p) (hs : ∀ (q : E × E) (t : E), V (q + (t, t)) = V q) (t : E) : A (t, 0) + A (0, t) = 0 := by
+  have hline : HasDerivAt (fun s : ℝ => p + s • ((t, t) : E × E)) (t, t) 0 := by
+    simpa using ((hasDerivAt_id (0:ℝ)).smul_const ((t, t) : E × E)).const_add p
+  have hV' : HasFDerivAt V A (p + (0:ℝ) • ((t, t) : E × E)) := by simpa using hV
+  have h1 : HasDerivAt (fun s : ℝ => V (p + s • ((t, t) : E × E))) (A (t, t)) 0 := hV'.comp_hasDerivAt (0:ℝ) hline
+  have h2 : (fun s : ℝ => V (p + s • ((t, t) : E × E))) = fun _ => V p := by
+    funext s; simpa using hs p (s • t)
+  rw [h2] at h1
+  have h3 := h1.unique (hasDerivAt_const (0:ℝ) (V p))
+  rw [← map_add]; simpa using h3
+
+/-- 7b. so the force m g on the cold element (law) and the force m gN on the galaxy (Newton) cannot both come from such an energy:
+along the line u between them A(0,u) = -(m g) and A(u,0) = m gN would force g = gN, that is a0 = 0 -/
+theorem no_one_sided_pull {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (V : E × E → ℝ) (A : E × E →L[ℝ] ℝ) (p : E × E)
+    (hV : HasFDerivAt V A p) (hs : ∀ (q : E × E) (t : E), V (q + (t, t)) = V q) (u : E) (a0 g gN m : ℝ) (ha : 0 < a0) (hg : 0 < g) (hm : 0 < m)
+    (law : g ^ 2 / (a0 + g) = gN) (cold : A (0, u) = -(m * g)) (back : A (u, 0) = m * gN) : False := by
+  have h := forces_cancel V A p hV hs u
+  rw [cold, back] at h
+  have h1 : gN = g := by
+    have : m * (gN - g) = 0 := by linarith
+    rcases mul_eq_zero.1 this with h | h <;> linarith
+  rw [h1, div_eq_iff (by linarith)] at law
+  nlinarith [mul_pos ha hg]
+
 end HFL5
 #print axioms HFL5.constant_stretch
 #print axioms HFL5.beyond_the_edge
 #print axioms HFL5.round_inside_dilutes
 #print axioms HFL5.rescaled_halo
 #print axioms HFL5.law_solves
+#print axioms HFL5.pull_back_over_newton
+#print axioms HFL5.light_galaxy_is_thrown
+#print axioms HFL5.forces_cancel
+#print axioms HFL5.no_one_sided_pull

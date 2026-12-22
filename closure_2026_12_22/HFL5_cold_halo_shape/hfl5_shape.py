@@ -61,7 +61,7 @@ def turn(kind,seeds):
     """f_turn: extra stretch along the galaxy that the law's stretched field gives the cold part, runs with it minus runs without, over the galaxy's own stretch"""
     import hfl5_flat as FL; num=np.zeros((len(seeds),9)); den=np.zeros((len(seeds),9))
     for i,k in enumerate(seeds):
-        d=(load(f"{kind}_canonical_{k}_flat")[0]-load(f"{kind}_canonical_{k}")[0]).mean(0); ax=FL.axis_np(k)
+        e_="_noreact" if kind=="U" else ""; d=(load(f"{kind}_canonical_{k}{e_}_flat")[0]-load(f"{kind}_canonical_{k}{e_}")[0]).mean(0); ax=FL.axis_np(k)
         for l,n in enumerate(LOS): a,b=axes(n); c=ax@n; q=np.sqrt(FL.Q0**2*(1-c*c)+c*c); e=(1-q)/(1+q); s=ax@a+1j*(ax@b); u=-(s/abs(s))**2; num[i]+=(d[:,l]*np.conj(u)).real*e; den[i]+=e*e     # u: direction of the long axis on the sky, doubled angle
     return num.sum(0)/den.sum(0),np.array([av(x/y) for x,y in zip(num,den)])
 def main():
@@ -69,19 +69,19 @@ def main():
     P("accepted halos",acc); D=[load(f"D_{k}")[0] for k in acc]; cd=np.sqrt((np.array(D)[:,0]*np.conj(np.array(D)[:,1])).real.mean((0,2))); P(f"strength of D: {av(cd):.3f} all bins ({' '.join('%.3f'%av(cd,s) for s in COL[:3])} by mass column)")
     nul=np.array([load(f"D_{k}")[1] for k in acc]); c=(nul[:,0]*np.conj(nul[:,1])).real.mean(2); c=c if MUT!="square" else (abs(nul.mean(1))**2).mean(2); m,s=np.array([av(x) for x in c]).mean(),np.array([av(x) for x in c]).std(ddof=1)/nh**.5; k5=abs(m)<3*s; P("K5","PASS" if k5 else "FAIL",f"points turned at random: strength squared {m:.2e} +- {s:.1e} (halos {av(cd)**2:.2e})")
     R={}
-    for n,lab in (("N_canonical","N"),("LIT_canonical","LIT canonical"),("LIT_alt","LIT alt"),("B_canonical","B canonical"),("B_alt","B alt"),("U_canonical","U canonical"),("U_alt","U alt")):
-        X=[load(f"{n}_{k}")[0] for k in acc]; r=ratio(X,D); b=np.array([av(ratio(X,D,i)) for i in BS]); e=b.std(); rd=av(ratio(X,D,own=False)); R[n]=(r,e,rd); w="ROUNDER" if av(r)<=.8 and av(r)+2*e<1 else "MORE STRETCHED" if av(r)>=1.2 and av(r)-2*e>1 else "KEEPS ITS SHAPE"; P(f"{lab:14s} R {av(r):.3f} +- {e:.3f} ({' '.join('%.2f'%av(r,s) for s in COL[:3])}) direction of D kept {rd:.3f} -> {w}"); out["R|"+n]=[float(av(r)),float(e),float(rd),w]
-    D6=[load(f"D_{k}")[0] for k in six]; r6=lambda n:ratio([load(f"{n[:11]}_{k}{n[11:]}")[0] for k in six],D6); base={k:r6(f"{k}_canonical") for k in "BU"}; dev={}
+    for n,lab in (("N_canonical","N"),("LIT_canonical","LIT canonical"),("LIT_alt","LIT alt"),("B_canonical","B canonical"),("B_alt","B alt"),("U_canonical_noreact","U canonical"),("U_alt_noreact","U alt")):
+        q=n.split("_"); X=[load("_".join(q[:2]+[str(k)]+q[2:]))[0] for k in acc]; r=ratio(X,D); b=np.array([av(ratio(X,D,i)) for i in BS]); e=b.std(); rd=av(ratio(X,D,own=False)); R[n]=(r,e,rd); w="ROUNDER" if av(r)<=.8 and av(r)+2*e<1 else "MORE STRETCHED" if av(r)>=1.2 and av(r)-2*e>1 else "KEEPS ITS SHAPE"; P(f"{lab:14s} R {av(r):.3f} +- {e:.3f} ({' '.join('%.2f'%av(r,s) for s in COL[:3])}) direction of D kept {rd:.3f} -> {w}"); out["R|"+n]=[float(av(r)),float(e),float(rd),w]
+    D6=[load(f"D_{k}")[0] for k in six]; r6=lambda n:ratio([load(f"{n[:11]}_{k}{n[11:]}")[0] for k in six],D6); PR_={"B":"","U":"_noreact"}; base={k:r6(f"{k}_canonical{PR_[k]}") for k in "BU"}; dev={}
     for k,os_ in (("B",("early","heavy","edge0.75","edge1.33")),("U",("early","heavy","lump0.5","nolimit"))):
-        for o in os_: dev[k,o]=r6(f"{k}_canonical_{o}")/base[k]; P(f"bracket {k} {o:9s} R times {av(dev[k,o]):.3f}")
+        for o in os_: dev[k,o]=r6(f"{k}_canonical{PR_[k]}_{o}")/base[k]; P(f"bracket {k} {o:9s} R times {av(dev[k,o]):.3f}")
     TN={k:turn(k,six) for k in "BU"}; [P(f"f_turn {k}: {av(TN[k][0]):+.4f} (halo by halo {' '.join('%+.3f'%x for x in TN[k][1])})") for k in "BU"]
     for foot in ("canonical","alt"):
         g=lambda q:np.array([LW[f"{foot}|{z}|{m}"][q] for z,m in BINS]); RD=[]
         def tot(kind,cal,r,F): 
             t=TN[kind][0] if kind in "BU" else 0*r
-            if kind=="U": return (g("a_"+F) if F!="round" else g("a_round"))+g("b")*(cal*r+t)
+            if kind in "UW": return (g("a_"+F) if F!="round" else g("a_round"))+g("b")*(cal*r+t)
             return cal*r+(0 if F=="round" else g("f_in_"+F)+t)
-        for lab,kind,n,fl in (("B, action's field inside","B","B_"+foot,"F"),("B, round inside","B","B_"+foot,"round"),("LIT, action's field inside","LIT","LIT_"+foot,"F"),("U, action's field","U","U_"+foot,"F"),("U, round","U","U_"+foot,"round"),("N, ordinary gravity","N","N_canonical","round"),("D, ordinary halo, no galaxy","D",None,"round")):
+        for lab,kind,n,fl in (("B, action's field inside","B","B_"+foot,"F"),("B, round inside","B","B_"+foot,"round"),("LIT, action's field inside","LIT","LIT_"+foot,"F"),("U, action's field","U","U_"+foot+"_noreact","F"),("U, round","U","U_"+foot+"_noreact","round"),("W, written theory","W","N_canonical","F"),("W, round","W","N_canonical","round"),("N, ordinary gravity","N","N_canonical","round"),("D, ordinary halo, no galaxy","D",None,"round")):
             r,e=(R[n][0],R[n][1]) if n else (np.ones(9),0.); f=tot(kind,.195,r,fl); var=[(tot(kind,.12,r,fl),),(tot(kind,.285,r,fl),),(tot(kind,.195,r*(1+e/av(r)),fl),tot(kind,.195,r*(1-e/av(r)),fl))]
             if fl=="F": var.append((tot(kind,.195,r,"lo"),tot(kind,.195,r,"hi")))
             var+=[(tot(kind,.195,r*dev[k],fl),) for k in dev if k[0]==kind]; row=[]

@@ -1,32 +1,32 @@
-Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-HFL5_MUTATE.lean:8:143: error: unsolved goals
+HFL5_MUTATE.lean:15:28: error: linarith failed to find a contradiction
+case h2
 e : ℝ
-⊢ e * (-1 / 4) + (∫ (x : ℝ) in 0..1, e * x ^ 5) * (3 / 2) = e * 2 - (e * ∫ (x : ℝ) in 0..1, x ^ 5 * (1 / 2)) * 24
-HFL5_MUTATE.lean:11:115: error: unsolved goals
+he : 0 < e
+a : ∫ (x : ℝ) in 0..1, x ^ 3 * -(e * (x * -x ^ 3)) = e / 8
+b : ∫ (x : ℝ) in 0..1, x ^ 3 * (-x ^ 4 / 4) = -(1 / 32)
+a✝ : e * (1 * -1 - 6 * (-1 / 4) + 24 * -(1 / 32)) < (-(fun x => -(e * (x * -x ^ 3))) 1 + 6 / 1 ^ 4 * (e / 8)) / 4
+⊢ False
+failed
+HFL5_MUTATE.lean:17:115: error: unsolved goals
 S2 : ℝ → ℝ
 R r : ℝ
 hR : 0 < R
 hr : R < r
 h0 : ∀ (x : ℝ), R < x → S2 x = 0
 ⊢ r = 0 ∨ ∫ (x : ℝ) in 0..r, x ^ 3 * S2 x = 0
-HFL5_MUTATE.lean:15:22: error: linarith failed to find a contradiction
+HFL5_MUTATE.lean:21:22: error: linarith failed to find a contradiction
 T1 T2 e : ℝ
 he : 0 ≤ e
 h : 0 < (T1 + T2) ^ 2
 a✝ : e * (T1 + T2) ^ 2 < e * T2 * (T1 + T2)
 ⊢ False
 failed
-HFL5_MUTATE.lean:17:105: error: unsolved goals
+HFL5_MUTATE.lean:23:105: error: unsolved goals
 L m d : ℝ
 hL : 0 < L
 hd : 0 < d
 ⊢ m = L * m
-HFL5_MUTATE.lean:21:51: error: linarith failed to find a contradiction
+HFL5_MUTATE.lean:27:51: error: linarith failed to find a contradiction
 a0 gN : ℝ
 ha : 0 < a0
 hg : 0 < gN
@@ -34,3 +34,15 @@ this : 0 ≤ √(gN ^ 2 + 4 * gN * a0)
 a✝ : (gN - √(gN ^ 2 + 4 * gN * a0)) / 2 ≤ 0
 ⊢ False
 failed
+HFL5_MUTATE.lean:29:86: error: unsolved goals
+a0 g : ℝ
+ha : 0 < a0
+hg : 0 < g
+⊢ g + a0 = g
+HFL5_MUTATE.lean:32:130: error: unsolved goals
+V : ℝ × ℝ → ℝ
+A : ℝ × ℝ →L[ℝ] ℝ
+p : ℝ × ℝ
+hV : HasFDerivAt V A p
+t : ℝ
+⊢ A (t, t) = 0

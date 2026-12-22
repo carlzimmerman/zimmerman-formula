@@ -15,10 +15,11 @@ def go(nm):
     if "flat" in opt: q,a=FL.field(p[0],p[1]),FL.axis(p[2])
     S.rung(p[0],p[1],int(p[2]),opt,q,a)
 if part=="main":
-    for k in A: [go(f"{n}_{k}") for n in ("N_canonical","B_canonical","U_canonical","B_alt","U_alt")]
+    for k in A: [go(f"{n}_{k}{o}") for n,o in (("N_canonical",""),("B_canonical",""),("B_alt",""),("U_canonical","_noreact"),("U_alt","_noreact"))]
+    for k in six: go(f"U_canonical_{k}")                                          # as frozen, action = reaction: the galaxy does not stay in its halo (DEPARTURES 7)
 if part=="brackets":
-    for k in six: [go(f"{n}_{k}_{o}") for n,o in (("B_canonical","flat"),("U_canonical","flat"),("B_canonical","early"),("B_canonical","heavy"),("B_canonical","edge0.75"),("B_canonical","edge1.33"),("U_canonical","early"),("U_canonical","heavy"),("U_canonical","lump0.5"),("U_canonical","nolimit"))]
+    for k in six: [go(f"{n}_{k}_{o}") for n,o in (("B_canonical","flat"),("U_canonical","noreact_flat"),("B_canonical","early"),("B_canonical","heavy"),("B_canonical","edge0.75"),("B_canonical","edge1.33"),("U_canonical","noreact_early"),("U_canonical","noreact_heavy"),("U_canonical","noreact_lump0.5"),("U_canonical","noreact_nolimit"))]
 if part=="k7":
     for k in A[:3]:
         if not os.path.exists(os.path.join(S.C,f"D_{k}_n160.npz")): S.runD(k,160,"_n160")
-        [go(f"{n}_{k}_{o}") for n in ("B_canonical","U_canonical","N_canonical") for o in ("dt0.5","eps0.5","n160")]
+        [go(f"{n}_{k}_{o}") for n,e in (("B_canonical",""),("U_canonical","noreact_"),("N_canonical","")) for o in (e+"dt0.5",e+"eps0.5",e+"n160")]
