@@ -31,6 +31,8 @@ Delta = chi2 of the best of the four halos predicted in advance minus chi2 of fo
 - **T2.** If the Galaxy had one of the four predicted halos, the whole-curve row would still pass form B at least 87 times in 100. With T3's smaller errors, at least 97 in 100 (after the fact).
 - **The rule for several analyses.** A row fails only if all analyses agree. Our own curve would hardly ever read "halo preferred" if one of those halos were the truth, and as long as it reads LEVEL it blocks a fail by any other team's curve (certified in Lean). Monari et al.'s published V(20), 217.9 +- 2.8,
   is 4.7 sigma above form B canonical (2.1 above alt); Dillamore et al.'s 214.9 +- 3.5 is 2.9 (0.8). They get different labels on canonical, so the row reads "analysis dependent".
+- **What takes the power away** (added the same day, `mgr1_power.py`). LFL1's own table of required errors comes back, 6 entries of 6. With the gate's bars per bin and no common error, the two heavier halos would have failed form B canonical clearly (Delta -17 and -36).
+  The 3 % common error of the whole curve removes that (-0.9 and -2.0). A curve to 27 kpc with 3 % per bin and a common error of 1 % could fail form B on both footings (-12.6 / -10.2); with a common error of 2 % canonical stays above the line at any error per bin down to 1 %.
 - **The allowance for the model.** In T3 form B canonical passes thanks to the 2 % model floor, about 4.5 km/s per ring. At 1 % it would read PREDICTED HALO PREFERRED (-9.3); with none, both models are excluded on both footings (after the fact).
 - **The one change that fails.** Letting the density slope fall back to 1/3 at 18 kpc puts a cliff of 20 km/s into the curve; both slope rows then read BOTH EXCLUDED, so the halo is out as well. It is an artefact of the assumption, but the frozen rule calls the word FRAGILE for it.
 
@@ -55,4 +57,4 @@ GDL1's trial (-15.1 on canonical) was made on MWD1's curve of DR4 giants. The ga
 - Inside 27 kpc this comparison cannot come out in form B's favour (decision 2026-11-28b); its best result is a tie. The halo has the freedom of four masses.
 
 ## Files
-`mgr1_prep.py` (star file, kept outside the repository), `mgr1_core.py` (pinned scorers), `mgr1.py` (T1 to T3), `mgr1_sb1_repaired_mwb1.json` (the repaired curve in the scorers' format), `mgr1_extra.py` (sections 2 and 3, after the fact), `mgr1_bites.py`, `mgr1_lean.py`; outputs `.out` and `.json`; `DEPARTURES.md`.
+`mgr1_prep.py` (star file, kept outside the repository), `mgr1_core.py` (pinned scorers), `mgr1.py` (T1 to T3), `mgr1_sb1_repaired_mwb1.json` (the repaired curve in the scorers' format), `mgr1_extra.py` (sections 2 and 3, after the fact), `mgr1_power.py`, `mgr1_bites.py`, `mgr1_lean.py`; outputs `.out` and `.json`; `DEPARTURES.md`.
