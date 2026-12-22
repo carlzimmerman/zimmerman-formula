@@ -1,0 +1,77 @@
+SYN11A linear MUTATE (cold put back on g). Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED
+
+== 1. The reduced linear equations against the full Hamiltonian on the lattice (wave cos x, k = 1, uniform background)
+PASS reduced_n6_cold_own: background residual 1e-15; H_N, E_eta, E_phi, C, chi all vanish on the reduced solution: 1e-16 of the largest term
+PASS reduced_n6_cold_on_g: background residual 9e-16; H_N, E_eta, E_phi, C, chi all vanish on the reduced solution: 1e-16 of the largest term
+PASS reduced_n8_cold_own: background residual 9e-16; H_N, E_eta, E_phi, C, chi all vanish on the reduced solution: 4e-17 of the largest term
+PASS T7_tensor_speed: tensor wave (h_yz, along x): omega^2 rises with k^2 with slope 1.000000000000: c_T = c; its kinetic term is positive
+PASS matter_kinetic: energy of the matter flow, per wave: cold 0.761, baryons 0.200 (density times k^2): positive
+PASS reduced_n8_cold_on_g: background residual 9e-16; H_N, E_eta, E_phi, C, chi all vanish on the reduced solution: 1e-16 of the largest term
+PASS reduced_n10_cold_own: background residual 2e-15; H_N, E_eta, E_phi, C, chi all vanish on the reduced solution: 1e-16 of the largest term
+PASS reduced_n10_cold_on_g: background residual 9e-16; H_N, E_eta, E_phi, C, chi all vanish on the reduced solution: 1e-16 of the largest term
+
+== 2. T2 on the universe: is the instantaneous system ever singular? z 0 to 1100, k from 1e-3 of the horizon scale up to 1e6 of it, W 2e-3 to 1e3
+PASS T2_universe_canonical_n6: determinant keeps one sign over 22776 points; form in d eta negative definite, at least 1.0e-03 of (4 k^2 + rho_c)
+PASS T2_universe_canonical_n8: determinant keeps one sign over 22776 points; form in d eta negative definite, at least 1.0e-03 of (4 k^2 + rho_c)
+PASS T2_universe_canonical_n10: determinant keeps one sign over 22776 points; form in d eta negative definite, at least 1.0e-03 of (4 k^2 + rho_c)
+PASS T2_universe_alt_n6: determinant keeps one sign over 22776 points; form in d eta negative definite, at least 1.0e-03 of (4 k^2 + rho_c)
+PASS T2_universe_alt_n8: determinant keeps one sign over 22776 points; form in d eta negative definite, at least 1.0e-03 of (4 k^2 + rho_c)
+PASS T2_universe_alt_n10: determinant keeps one sign over 22776 points; form in d eta negative definite, at least 1.0e-03 of (4 k^2 + rho_c)
+   without any range term and W to infinity, all cold: form = rho * (3*x/(2*(x + 1)**2) - 1/2), largest value -1/8: one sign even then (exact)
+
+== 3. T3: H(z), the lapse, and the leftover function
+PASS T3_canonical_n6: largest departure of H from standard +4.4e-14 per cent (z 16); eta today 0.0e+00; slicing equation gives N = 1 to 3e-08 with a' = N a K/3, so L_c = 0
+PASS T3_canonical_n8: largest departure of H from standard +4.4e-14 per cent (z 16); eta today 0.0e+00; slicing equation gives N = 1 to 3e-08 with a' = N a K/3, so L_c = 0
+PASS T3_canonical_n10: largest departure of H from standard +4.4e-14 per cent (z 16); eta today 0.0e+00; slicing equation gives N = 1 to 3e-08 with a' = N a K/3, so L_c = 0
+PASS T3_alt_n6: largest departure of H from standard +4.4e-14 per cent (z 16); eta today 0.0e+00; slicing equation gives N = 1 to 3e-08 with a' = N a K/3, so L_c = 0
+PASS T3_alt_n8: largest departure of H from standard +4.4e-14 per cent (z 16); eta today 0.0e+00; slicing equation gives N = 1 to 3e-08 with a' = N a K/3, so L_c = 0
+PASS T3_alt_n10: largest departure of H from standard +4.4e-14 per cent (z 16); eta today 0.0e+00; slicing equation gives N = 1 to 3e-08 with a' = N a K/3, so L_c = 0
+   So: the Hamiltonian constraint fixes a from q, the eta equation fixes eta, chi = 0 fixes N (it vanishes only if q' = 0), and keeping the Hamiltonian constraint gives L_c {H, C} = 0, {H, C} = 1.5 (rho + pressure) not 0. q(t) only names the leaves.
+
+== 4. T4: growth from the full linear system (horizon terms kept)
+PASS fast_elimination: against the 4 x 4 system: 4e-14
+[canonical] n  6: total matter over standard, per cent: k 0.05 z 2 +0.019, today +3.900; k 0.2 z 2 +0.306, today +42.324 (line 2); gas k 3, z 3 +7.642 (line 5): FAILS
+[canonical] n  8: total matter over standard, per cent: k 0.05 z 2 +0.001, today +2.625; k 0.2 z 2 +0.022, today +27.526 (line 2); gas k 3, z 3 +0.316 (line 5): FAILS
+[canonical] n 10: total matter over standard, per cent: k 0.05 z 2 +0.000, today +2.033; k 0.2 z 2 +0.002, today +20.513 (line 2); gas k 3, z 3 +0.012 (line 5): FAILS
+[alt] n  6: total matter over standard, per cent: k 0.05 z 2 +0.021, today +4.311; k 0.2 z 2 +0.338, today +47.173 (line 2); gas k 3, z 3 +8.471 (line 5): FAILS
+[alt] n  8: total matter over standard, per cent: k 0.05 z 2 +0.002, today +2.897; k 0.2 z 2 +0.024, today +30.556 (line 2); gas k 3, z 3 +0.349 (line 5): FAILS
+[alt] n 10: total matter over standard, per cent: k 0.05 z 2 +0.000, today +2.249; k 0.2 z 2 +0.002, today +22.772 (line 2); gas k 3, z 3 +0.013 (line 5): FAILS
+   attacks, n 8 and 10 (largest total-matter excess today): [canonical] n 8: web field / 3 33.46, x 3 21.18, start at a = 1/3000 27.52; [canonical] n 10: web field / 3 24.99, x 3 15.78, start at a = 1/3000 20.51; [alt] n 8: web field / 3 37.16, x 3 23.54, start at a = 1/3000 30.55; [alt] n 10: web field / 3 27.75, x 3 17.54, start at a = 1/3000 22.77
+
+   The COLD part alone, growth over standard in per cent (asked for by the NWT session; no test):
+[canonical] n  6: k 0.05: +0.003 / +0.019 / +3.898; k 0.2: +0.045 / +0.306 / +42.306; k 1.0: +1.085 / +6.308 / +172.763; k 3.0: +7.580 / +28.285 / +271.301   (z 3 / 2 / 0)
+[canonical] n  8: k 0.05: +0.000 / +0.001 / +2.624; k 0.2: +0.001 / +0.022 / +27.515; k 1.0: +0.035 / +0.535 / +112.602; k 3.0: +0.314 / +3.953 / +180.534   (z 3 / 2 / 0)
+[canonical] n 10: k 0.05: +0.000 / +0.000 / +2.033; k 0.2: +0.000 / +0.002 / +20.504; k 1.0: +0.001 / +0.046 / +82.370; k 3.0: +0.012 / +0.398 / +133.064   (z 3 / 2 / 0)
+[alt] n  6: k 0.05: +0.003 / +0.021 / +4.309; k 0.2: +0.050 / +0.338 / +47.154; k 1.0: +1.198 / +6.985 / +194.918; k 3.0: +8.403 / +31.512 / +308.171   (z 3 / 2 / 0)
+[alt] n  8: k 0.05: +0.000 / +0.002 / +2.896; k 0.2: +0.002 / +0.024 / +30.543; k 1.0: +0.039 / +0.590 / +126.211; k 3.0: +0.346 / +4.370 / +203.514   (z 3 / 2 / 0)
+[alt] n 10: k 0.05: +0.000 / +0.000 / +2.248; k 0.2: +0.000 / +0.002 / +22.762; k 1.0: +0.001 / +0.050 / +92.065; k 3.0: +0.013 / +0.440 / +149.402   (z 3 / 2 / 0)
+   GAS alone, for the attack in RESULT.md (no line at these redshifts; linear theory, no gas pressure), per cent:
+[canonical] n  6: k 0.2: +0.20 / +3.45 / +42.42; k 1.0: +4.39 / +38.53 / +173.22; k 3.0: +22.07 / +92.79 / +272.01   (z 2.2 / 1 / 0)
+[canonical] n  8: k 0.2: +0.01 / +0.74 / +27.59; k 1.0: +0.30 / +11.89 / +112.90; k 3.0: +2.37 / +38.13 / +181.01   (z 2.2 / 1 / 0)
+[canonical] n 10: k 0.2: +0.00 / +0.18 / +20.56; k 1.0: +0.02 / +3.64 / +82.59; k 3.0: +0.19 / +15.80 / +133.41   (z 2.2 / 1 / 0)
+[alt] n  6: k 0.2: +0.22 / +3.81 / +47.28; k 1.0: +4.86 / +42.95 / +195.43; k 3.0: +24.56 / +104.17 / +308.98   (z 2.2 / 1 / 0)
+[alt] n  8: k 0.2: +0.01 / +0.82 / +30.62; k 1.0: +0.33 / +13.17 / +126.54; k 3.0: +2.61 / +42.46 / +204.05   (z 2.2 / 1 / 0)
+[alt] n 10: k 0.2: +0.00 / +0.20 / +22.82; k 1.0: +0.02 / +4.03 / +92.31; k 3.0: +0.21 / +17.54 / +149.79   (z 2.2 / 1 / 0)
+   Static limit from the same equations (T5): what the law reads, and Psi against Phi, at k = 1 per Mpc, W = 3
+[canonical] z 0.0: law's pull per unit density of cold over that of baryons -8.3e-08; Psi/Phi - 1 = +2.6e-08 (order (aH/k)^2)
+[canonical] z 0.2: law's pull per unit density of cold over that of baryons -9.9e-08; Psi/Phi - 1 = +3.2e-08 (order (aH/k)^2)
+[alt] z 0.0: law's pull per unit density of cold over that of baryons -8.3e-08; Psi/Phi - 1 = +2.6e-08 (order (aH/k)^2)
+[alt] z 0.2: law's pull per unit density of cold over that of baryons -9.9e-08; Psi/Phi - 1 = +3.2e-08 (order (aH/k)^2)
+   largest change of the cold part: 308.17 per cent (flag above 2)
+
+== 5. T6: a body moving at speed v against the leaves, from the linear action (sympy)
+PASS T6_ratio: pull over Newton for a body at any v: (T*W + 4*W*k**2 + 4*k**2)/(T*W + 4*k**2) : v drops out. No time derivative of eta, phi, N or zeta is left in any equation
+   the common factor gamma (1 + v^2) - 1 is 6.0e-06 at 600 km/s and 1.5e-04 at 3000 km/s, the same for the Newtonian part (line 0.10)
+   The non-linear law: its static equations hold at each instant with the density of that instant, so a moving body feels the static law of T5 (corrections v^2/c^2).
+
+== 6. T7: preferred frame (formulas as NWT3, derived again)
+   the law adds W U to g_00 and g_ij and nothing to g_0i (the momentum constraint holds no eta, phi): alpha1 = -8*W/(W + 1), alpha2 = -W/(W + 1)
+[canonical] W at Saturn with model A's screen, CARRIED (0.902 of 6.9e-15 m/s^2): 9.6e-11: alpha1 -7.7e-10 (line 1e-4), alpha2 -9.6e-11 (line 4e-7): meets. Without the screen: Saturn alpha1 -1.2e-05, alpha2 -1.4e-06 (over the line); 1 AU alpha2 -1.6e-08
+[alt] W at Saturn with model A's screen, CARRIED (0.988 of 6.9e-15 m/s^2): 1.1e-10: alpha1 -8.4e-10 (line 1e-4), alpha2 -1.1e-10 (line 4e-7): meets. Without the screen: Saturn alpha1 -1.4e-05, alpha2 -1.8e-06 (over the line); 1 AU alpha2 -1.9e-08
+   The static equations of eta and phi are those of NWT9 (T5), so model A's static screen is the same solution; that its key F keeps the mode count was checked only with a fixed smoothing matrix. Basis: formula COMPUTED, screen CARRIED.
+
+== 7. T1 sign and T9: waves on a locally uniform background with two streams, all k below the horizon
+PASS no_fast_growth: 6000 random cases (cold to baryons 0.01 to 1000, streams to 9000 km/s, k over six decades in k^2): largest growth^2 over full-law clumping 1.0000; no other root, no rise with k
+
+T3 and T4 met for n: canonical [], alt []
+checks failed: []
