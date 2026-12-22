@@ -2,6 +2,8 @@
 
 2026-12-22. Criteria: `FROZEN_CRITERIA.md` (9832274ad8), committed alone before any intersection was computed. Every single limit was known by then. Departures: `DEPARTURES.md`. **A join of results on the record: no new data, fit or simulation. Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Cold dark energy, never a particle. mu_K is in physical units per Mpc.
 
+> **Later the same day, `ADDENDUM_A1.md`.** WGH1 weighed the lone pairs, and the softest clocks are now ruled out on both footings. The hard limits leave 2.28 to 3.52 (canonical) and 2.58 to 3.35 (alt) today, not 0 to 3.52 and 0.63 to 3.35 as below. For a galaxy of 1e11 Msun, like those in the pairs, nothing is left at the 10 per cent ceiling. The words below stand by the frozen rules.
+
 | | Canonical | Alt |
 |---|---|---|
 | **Word: one constant, or one history with a single switch in time** | **CANNOT TELL** | **CANNOT TELL [FRAGILE]** |
