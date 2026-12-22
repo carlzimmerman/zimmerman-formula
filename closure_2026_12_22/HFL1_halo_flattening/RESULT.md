@@ -1,5 +1,8 @@
 # HFL1 RESULT: does a galaxy's own visible mass make the flattened halos Euclid measured?
 
+> **Correction, 22 December 2026 (found while freezing [`HFL5`](../HFL5_cold_halo_shape/FROZEN_CRITERIA.md)).** This page lets the law's halo run on to all radii. Form B as adopted does not: by its rule 6 the law's halo ends at the third caustic, 30 to 72 kpc/h
+> for these galaxies, and nearly all of Euclid's points lie outside it, where the rule puts ordinary cold dark energy. So what this page says about "the present field", "the round reading" or "form B" holds for **the law without its edge, not for form B as adopted**. Its numbers and words stand for that. HFL5 computes form B with its edge.
+
 **Not at the middle of the inputs. The action's own field gives about half of the flattening measured around red galaxies (0.069 against 0.146 +- 0.015 on canonical, 0.076 on alt), 5.2 / 4.8 errors short.
 Even at the top of the input ranges it stays just below for all red galaxies together (0.128 / 0.139, by 1.2 / 0.5 errors, which the frozen rule calls ENOUGH), and light red galaxies are SHORT (to be read as FRAGILE).
 The round reading gives almost none (0.012): 8 errors short even at the top of its range.** Blue galaxies decide nothing.

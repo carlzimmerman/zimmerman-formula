@@ -1,5 +1,8 @@
 # HFL4 RESULT: halo shapes of red galaxies under the peaked window law
 
+> **Correction, 22 December 2026 (found while freezing [`HFL5`](../HFL5_cold_halo_shape/FROZEN_CRITERIA.md)).** This page lets the law's halo run on to all radii. Form B as adopted does not: by its rule 6 the law's halo ends at the third caustic, 30 to 72 kpc/h
+> for these galaxies, and nearly all of Euclid's points lie outside it, where the rule puts ordinary cold dark energy. So what this page says about "the present field", "the round reading" or "form B" holds for **the law without its edge, not for form B as adopted**. Its numbers and words stand for that. HFL5 computes form B with its edge.
+
 **SHORT on both footings, by more than any other law tried except the round reading: 0.024 on canonical and 0.026 on alt against Euclid's 0.146 +- 0.015 for all red galaxies, 8.3 and 8.2 errors too little, 7.1 and 6.9 at the top of its range. An independent program agrees (0.023 / 0.025).**
 It is SHORT in every mass column, and for all red galaxies even if the faint outer light were as flat as the body of the galaxy (0.035 / 0.038).
 **The same weight that brings the window law's pull at the Sun down also rounds its halos**, though for a different reason (below).

@@ -1,5 +1,8 @@
 # HFL2 RESULT: are the window law's halos as flat as the ones Euclid measured?
 
+> **Correction, 22 December 2026 (found while freezing [`HFL5`](../HFL5_cold_halo_shape/FROZEN_CRITERIA.md)).** This page lets the law's halo run on to all radii. Form B as adopted does not: by its rule 6 the law's halo ends at the third caustic, 30 to 72 kpc/h
+> for these galaxies, and nearly all of Euclid's points lie outside it, where the rule puts ordinary cold dark energy. So what this page says about "the present field", "the round reading" or "form B" holds for **the law without its edge, not for form B as adopted**. Its numbers and words stand for that. HFL5 computes form B with its edge.
+
 **Too flat at the middle of the inputs: the sharp-ball version gives 0.236 on canonical and 0.259 on alt against 0.146 +- 0.015, 6.2 and 7.8 errors too much. The inputs are so loose (a factor of about 1.8 either way) that the frozen word is WITHIN THE BRACKETS, which decides nothing.**
 On alt the whole range (0.147 to 0.458) lies above the measured number. Still, it is the first law tried here that can stretch the halo of a red galaxy this much from its visible matter alone.
 It is no rescue of the law: the same law fails on how strongly galaxies bend light (`../BLW_window_law/BLW4_lensing/`).

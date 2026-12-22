@@ -1,5 +1,8 @@
 # HFL3 RESULT: halo shapes with the faint outer light as flat as it is measured
 
+> **Correction, 22 December 2026 (found while freezing [`HFL5`](../HFL5_cold_halo_shape/FROZEN_CRITERIA.md)).** This page lets the law's halo run on to all radii. Form B as adopted does not: by its rule 6 the law's halo ends at the third caustic, 30 to 72 kpc/h
+> for these galaxies, and nearly all of Euclid's points lie outside it, where the rule puts ordinary cold dark energy. So what this page says about "the present field", "the round reading" or "form B" holds for **the law without its edge, not for form B as adopted**. Its numbers and words stand for that. HFL5 computes form B with its edge.
+
 **The theory's present field falls short of Euclid's halo shapes on both footings: 0.047 on canonical and 0.051 on alt against 0.146 +- 0.015 for all red galaxies, 6.7 and 6.5 errors too little, 4.5 and 4.0 at the top of its range. The round reading does worst (0.008). An independent program, given the same outer-light factors, agrees.**
 **The window law with sharp balls comes out on the number at the middle of the inputs, 0.140 / 0.154, but its range is wide (0.090 to 0.217 / 0.098 to 0.237), so this is weak support.** The independent program agrees (0.146 / 0.161). By mass the fit is poor: too little stretch for the lightest galaxies and too much for the heaviest, which average out.
 SHORT means that the galaxy's own light does not make the measured stretch in that field. Either something stretched and unseen sits there too, or the field equation is another one. More mass is needed around these galaxies in any case.
