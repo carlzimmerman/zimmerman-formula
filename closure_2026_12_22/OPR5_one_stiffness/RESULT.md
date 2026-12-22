@@ -85,6 +85,7 @@ Files are in this repository; "CLF4:72" means line 72 of that lane's RESULT.md. 
 - **CLF4's lensing side, MK1's and SV5's lensing** all come from KiDS shapes; the samples differ.
 - **MGP1's halo weights** come from one simulation, not from measurement.
 - **MK1's rows** share one halo model; MK1 and KR2 use the same rotation curves, groups and clusters.
+- **The forest line is where exclusion ends, not where a pass begins** (added 2026-12-22). 45.4 at redshift 2.2 is FRS1's excluded comoving 14.2 per Mpc. FRS1 asks for about 15 to 30 comoving with the gas temperature free and 75 to 100 with it known, which is about 48 to 96 and 240 to 320 physical at redshift 2.2. A history that only just clears 45.4 has not passed the forest. No word here uses it as a pass.
 - **BBN, CMB lensing and the forest** are independent data, but share the quadratic stiffness term.
 - LGF1 is independent data with the same slow-fall formula.
 No errors were combined.
