@@ -1,0 +1,46 @@
+cd REPO/fable_independent_2026/lean_2026 && lake env lean ../../closure_2026_12_22/HFL1_halo_flattening/HFL1_FALSE_TWIN.lean
+REPO/closure_2026_12_22/HFL1_halo_flattening/HFL1_FALSE_TWIN.lean:21:38: error: linarith failed to find a contradiction
+Q r n n1 : ℝ
+hQ : 0 ≤ Q
+hr : 0 < r
+hn : n < 0
+h1 : n1 / n ≤ 0
+hp : 0 ≤ Q / r ^ 2
+e1 : 3 * Q / r ^ 2 * (2 + n + n1 / n) = Q / r ^ 2 * (3 * (2 + n + n1 / n))
+e2 : 4 * Q / r ^ 2 = Q / r ^ 2 * 4
+a✝ : 4 < 3 * (2 + n + n1 / n)
+⊢ False
+failed
+REPO/closure_2026_12_22/HFL1_halo_flattening/HFL1_FALSE_TWIN.lean:31:35: error: linarith failed to find a contradiction
+Q r n n1 : ℝ
+hQ : 0 < Q
+hr : 0 < r
+hn : n < 0
+h1 : n1 / n ≤ 0
+hp : 0 < Q / r ^ 2
+e1 : 3 * Q / r ^ 2 * (2 + n + n1 / n) = Q / r ^ 2 * (3 * (2 + n + n1 / n))
+e2 : 4 * Q / r ^ 2 = Q / r ^ 2 * 4
+a✝ : 4 ≤ 3 * (2 + n + n1 / n)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+REPO/closure_2026_12_22/HFL1_halo_flattening/HFL1_FALSE_TWIN.lean:34:73: error: unsolved goals
+Q r : ℝ
+⊢ Q * r⁻¹ ^ 2 * (9 / 2) = Q * r⁻¹ ^ 2 * 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+REPO/closure_2026_12_22/HFL1_halo_flattening/HFL1_FALSE_TWIN.lean:39:81: error: unsolved goals
+k r : ℝ
+hr : 0 < r
+e : (fun x => x ^ 3 * (k * x ^ 2)) = fun x => k * x ^ 5
+⊢ -(k * r ^ 2 * 2) = 0
+exit code 1
