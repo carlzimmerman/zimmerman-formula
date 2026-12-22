@@ -5,7 +5,7 @@ python3 -c "import s39_final as Z,sys; sys.exit(0 if Z.frozen() else 1)" || { ec
 echo "rules: $(git log -1 --format='%h %ci' -- ../ADDENDUM_A13.md)"
 mkdir -p open
 # hypotheses H1 to H5, set B first, then both halves, then the galaxies without a resolution statement
-for s in B AB X; do nice -n 5 python3 s39_final.py all $s > open/final_$s.out 2>&1; nice -n 5 python3 s39_dip.py $s > open/dip_$s.out 2>&1; done
+for s in B AB X; do nice -n 5 python3 s39_final.py all $s > open/final_$s.out 2>&1; nice -n 5 python3 s39_dip.py $s > open/dip_$s.out 2>&1; nice -n 5 python3 s39_beside.py $s > open/beside_$s.out 2>&1; done
 # part 1 of A12, unchanged
 (nice -n 5 python3 s39_part1.py B; nice -n 5 python3 s39_part1.py AB; python3 s39_part1.py print) > open/part1.out 2>&1 &
 # mass-model ingredients of the clouds (no speeds), then the finalists
