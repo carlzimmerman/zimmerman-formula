@@ -1,0 +1,13 @@
+# HSF1 departures from the frozen page
+
+Information only; adopts nothing; changes no gate word. `FROZEN_CRITERIA.md` (2ae40e08f7) is unchanged.
+
+1. **First solver replaced before any run was read.** The first version of reading S used a shock pressure; its time step went to zero at the first collapse. Shells that meet now share one speed at once, charge and momentum kept, with a smallest distance of 3e-5 kpc between neighbours (`gap` x wall radius). The continuation is the same as the one frozen: one clock, charge and momentum conserved, collisions lose energy.
+2. **A test start was looked at before the checks were finished.** While the solver was being repaired, about ten single runs were printed (1e10 Msun, canonical, mu 6.3, STEP and POWER). They showed that mu 6.3 leaves the halo nearly empty and that STEP with an overdense start makes a held one. No line, word, history or stiffness case was changed after that; the frozen page was already committed.
+3. **Smallest radius 0.3 kpc:** the medium rests on a wall there. The frozen page names no such radius. A run with 0.6 kpc is among the brackets.
+4. **Time step:** 0.3 of the shortest local period over 2 pi, and at most 0.02 of the age. The first check of the dust ball failed (3.7 per cent) without the second limit; with it 0.4 per cent. Reading M uses 0.1 and a wall at 1 kpc: at 0.3 a halo at rest in reading M blew up (a halo at rest passes at 0.1), and with the wall at 0.3 kpc streams that cross the centre pass the flux cap and one run took longer than all of a cell.
+5. **Known answer 4** sums the energy on a field mesh of 1,200 cells instead of the 300 of the runs. With 400 cells the motion is the same to three digits (loss 0.761 and 0.761, edge 0.918 and 0.918) but the sum itself wanders by 2.3 and 3.1 per cent, so it failed first.
+6. **Known answer 2, second part:** shells start on the exact cycloid instead of a small-excess start, which had not reached its limit by today (power 0.865). One comparison I had added, the place of the first returning shell, was dropped: by the end the turned mass is only 14 times the starting ball, too little for the textbook value to apply.
+7. **Values at redshift 0** come from a separate solution of the hold equation on 500 cells for the charge of the run, not from the solver's own field, because empty stretches between shells would be bridged by straight lines.
+8. **Reading H** runs on a fixed mesh of 300 cells from 0.3 to 5,000 kpc, not on shells. So S and H are two different programs for the motion; they share the field solver.
+9. **Added brackets, no vote:** wall at 0.6 kpc, time step at 0.1.
