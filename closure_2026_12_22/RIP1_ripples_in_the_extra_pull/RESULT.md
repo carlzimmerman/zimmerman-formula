@@ -33,7 +33,7 @@ Shuffle check K1 passes in both, with blemishes: scatter 1.42 times the claimed 
 
 - SPARC's ripples give the local law no help and lean against it. They do not rule it out: stars that differ from the assumed mass, gas ripples that are not real or blurred outer parts can lower t to 0.6 to 0.8 with the law true.
 - They do not favour a halo over form B either. The round cloud, a squeezed halo and a smooth halo all fit.
-- A few gas-rich dwarfs carry t above zero (DDO161, NGC2915, NGC3741, DDO154, NGC3198; without them the repeat gives +0.05); UGC04278, UGC02953 and NGC6946 pull hardest the other way.
+- **A few galaxies steer the value both ways** (repeat, canonical). Without the five that favour the law most (DDO161, NGC2915, NGC3741, DDO154, NGC3198) it is +0.05 +- 0.22; without the five that oppose it most (UGC04278, UGC02953 and NGC6946 lead them) +0.92 +- 0.39; without all ten +0.47 +- 0.30, still NOT DECIDED.
 - Close earlier work: [Ko et al. 2025](https://arxiv.org/abs/2508.03569) looked for single features in SPARC and found no clear evidence for the rule of thumb behind this. New here: one number over all galaxies, damping kept apart from the extra pull.
 - **No second sample.** PROBES (496 usable galaxies) ends where the extra pull begins. Better: gas-rich galaxies followed far out, at a resolution well below a disc length.
 
