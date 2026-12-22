@@ -179,3 +179,23 @@ Beside the word: boxes of 10 Mpc with cells of 0.06 Mpc round 24 galaxies per fo
 Expected: lenses LOST 0.92, PARTLY 0.07, KEPT 0.01. Shear CONSISTENT 0.75 / 0.6, else TENSION.
 
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+## 14. After the failed known answers: the lens word from fine boxes (2026-12-22, committed before its runs and before any lens number from them)
+
+**What happened.** The repaired runs are graded. P6' and P8 FAIL, so by section 13 the lens word of the fourth version is **NOT EVALUABLE** on both footings. That stays the word of sections 12 and 13. This section asks the same question again with a better measurement; its word is printed beside, never instead.
+
+**Known already, so nothing here is blind.** Every line of section 12's lens test gives 1 of 6 on both footings (solver and formula, isolated and all centrals). Two set-ups on alt miss the line by 0.6 and 1.0 with the formula. The 16 fine boxes give 0.21 / 0.28 of the law's extra pull at 0.3 Mpc (formula 0.37 / 0.43), 0.10 / 0.13 at 1 Mpc (0.13 / 0.16) and 0.10 / 0.12 at 2 Mpc (0.05 / 0.07).
+Of the failures: 128^3 against 192^3 differ in what is left only inside 0.6 Mpc (up to 0.5 round single mass groups there; at most 0.02 beyond). The 120 Mpc box has cells three times as wide as the 40 Mpc box, so P8 mixed box and cell.
+
+**The measurement.** Boxes of 10 Mpc with cells of 0.06 Mpc (section 13's `zoom`), for a second set of three isolated galaxies in each of the 16 solves, so 48 per footing with the first. q(r) = sum of the extra pull in the fine boxes over the sum of the formula's for the same galaxies, at the radii 0.2 to 2.8 Mpc.
+The share left is the formula's for isolated galaxies, as a function of mass and radius, times q(r); held at its end values outside; never above 1.
+
+**Lines.** Best: formula x q. Kindest: formula x max(q, 1). Both put through section 12's six set-ups and row G11a.
+**Word** of a line as in section 12 (KEPT 6, PARTLY 3 to 5, LOST below 3). Both lines the same: that word. Otherwise "BETWEEN" the two. No other line enters.
+
+**Known answers.** F1: the box, at the same cell. The 40 Mpc webs on 43^3 cells against the 120 Mpc webs on 128^3, z 0.3, rms long waves, two seeds: S at 1 Mpc round centrals of 1.5e10 to 2e11 Msun within 0.05, both footings.
+F2: the cell. Two fine boxes per footing again on 192^3 (cells 0.04 Mpc): the summed extra pull from 0.25 to 2 Mpc within 10 per cent of the formula's extra pull alone in the world, at every radius. F3: q of the first 24 galaxies and of the second 24 give the same word on the best line.
+F1 or F2 fails: NOT EVALUABLE again, and no further attempt in this lane. F3 fails: the word carries FRAGILE.
+
+**Beside the word:** the lines with q plus and minus its jackknife error over the 16 solves; the lines with the web's pulls times 0.9.
+Expected: canonical LOST 0.75, BETWEEN LOST AND PARTLY 0.15, PARTLY 0.03; alt BETWEEN 0.6, LOST 0.25, PARTLY 0.1.
