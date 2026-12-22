@@ -13,7 +13,7 @@ if FIX: _o = F.arf_on; F.arf_on = lambda norm=1.0: _o(norm * AREA)
 PROF = os.path.join(TMP if NEW else os.path.join(R13B, "tmp"), "prof"); SW = {"central": {}, "kT 2": dict(kT=2.), "kT 8": dict(kT=8.), "abund 0.2": dict(ab=.2), "abund 0.5": dict(ab=.5), "NH 1e20": dict(NH=1e20), "NH 8e20": dict(NH=8e20), "area x0.9": dict(arfn=.9), "area x1.1": dict(arfn=1.1), "area x1.17": dict(arfn=BR), "mask 0": dict(mask=0.), "mask 1.5": dict(mask=1.5), "rin 0.10": dict(rin=.1), "rin 0.40": dict(rin=.4)}
 def out(n, o): json.dump(o, open(os.path.join(TMP, f"fit_{ver}_{n}.json"), "w"), indent=1, default=float); print(ver, n, "done", flush=True)
 if st == "terc":
-    lab = sys.argv[3]; PR = F.load(PROF); r = {}
+    lab = sys.argv[3].replace("_", " "); PR = F.load(PROF); r = {}
     for t in (1, 2, 3): it = F.prep_items(PR, [n for n in PR if not n.startswith(("XCOP_", "RAND_")) and F.terc(float(PR[n]["Mgas500"])) == t], **SW[lab]); r[t] = F.fit_set(it); r[t]["d_s2777"] = F.fixed_s(it); r[t]["d_s2825"] = F.fixed_s(it, 2.825)
     out("terc_" + lab.replace(" ", "_"), r)
 elif st == "null":

@@ -9,6 +9,6 @@ def _w(a, b):
 _w('os.path.join(_H, "tmp", "set_" + j["set"], os.path.basename(k))', f'os.path.join({_LS!r}, "tmp", "set_" + j["set"], os.path.basename(k))'); _w('CD = os.path.join(_H, "cache")', 'CD = os.path.join(_H, "tmp", "grade")')
 exec(compile(_q, "lsc1_kids_ro", "exec"))                       # with --worker this runs the record's worker and exits
 if __name__ == "__main__":
-    f = os.path.join(_MY, "tmp", "gas.json")
+    f = os.path.join(_MY, "tmp", "gas_run.json")
     if os.path.exists(f): I.GAS.update({k: (v[0], v[1]) for k, v in json.load(open(f)).items()})
     t, g, s, d = sys.argv[1:5]; j = dict(tag=t, gas=g, set=d, lam=[1.0] * 13); j.update(stars="S0") if s == "S0" else None; O = go(j); print(t, g, s, d, {ft: [round(O["cells"][ft][h]["G-OUT-M3"]["Z"], 3) for h in ("h0672", "h0686")] for ft in ("canonical", "alt")}, flush=True)

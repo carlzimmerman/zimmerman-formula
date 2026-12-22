@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+"""RAW13c post hoc: does the outer slope of the gas come back now that photons outside the map are gone? RAW13b's own control K1 (slope part), which failed then. python3 raw13c_slope.py TRUTH SEED VER -> tmp/slope_*.json. Sets no word; kappa = 1/2 FITTED."""
+import json, os, sys
+tr, sd, VR = float(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; HERE = os.path.dirname(os.path.abspath(__file__)); sys.argv = ["x", "none", VR]; t = open(os.path.join(HERE, "raw13c_fit.py")).read(); exec(compile(t[:t.index('if st == "terc":')], os.path.join(HERE, "raw13c_fit.py"), "exec"))
+PR = F.load(PROF); RN = [n for n in PR if n.startswith("RAND_")]; it = F.prep_items(PR, RN, plant=1.0, rng=np.random.default_rng(sd), s_true=tr); r = F.fit_set(it, nboot=300); json.dump(dict(true=tr, seed=sd, ver=VR, d=r["d"], d_sig=r["d_sig"], s=r["s"], s_sig=r["s_sig"]), open(os.path.join(TMP, f"slope_{VR}_{tr:.3f}_{sd}.json"), "w")); print(VR, tr, sd, round(r["d"], 3), round(r["s"], 3), round(r["s_sig"], 3), flush=True)
