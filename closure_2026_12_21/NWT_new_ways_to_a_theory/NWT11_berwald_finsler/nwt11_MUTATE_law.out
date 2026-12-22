@@ -1,0 +1,58 @@
+NWT11 MUTATE law
+
+Step 2a. V and W from the full connection (gauge Gamma^t_thth = 0)
+  [ok] delta_t L = -V L and delta_theta L = -(theta'/w) W L
+
+Step 2b. Claim T1
+  [ok] W kills t' and v = c r'^2 + 2 b t' r' - w^2 (so L = t'^2 Xi(z), z = v/t'^2)
+    coefficient of (r'/t')^0: -2*(-Xi*k1*k10 + Xi1*k1*k10*z - Xi1*k10*k8*z - Xi1*k4*k8)/k10 = 0
+    coefficient of (r'/t')^1: -2*(-Xi*k10*k2 - Xi1*k1*k8 + Xi1*k10*k2*z - Xi1*k4*k9 - Xi1*k6*k8 + 2*Xi1*k8**2)/k10 = 0
+    coefficient of (r'/t')^2: 2*Xi1*(k2*k8 + k6*k9 - k8*k9)/k10 = 0
+  [ok] p^2: 2 Xi' (c (k6-k8) + b k2)
+  [ok] p^1: 2 k2 Xi + 2 Xi' (c k4 + b (k6+k1-2k8) - k2 z)
+  [ok] p^0: 2 k1 Xi + 2 Xi' (b k4 + (k8-k1) z)
+    k2 != 0: p^1 gives Xi/Xi' = z - z0, so Xi = K (z - z0) and L = K (v - z0 t'^2) is quadratic.
+    k2 = 0:  c (k6-k8) = 0 and c k4 + b (k6+k1-2k8) = 0. Either k9 = 0 (E1, a14 = 1) or k6 = k8 and k4 k9 = -k8 (k1-k8) (E2).
+  [ok] E2 relation
+
+Step 2c. Claim T2 (E2): (1 - a14) Omega^2 = d^2/4 - (k8 + d/2)^2
+  [ok] identity
+  [ok] d ln(phi'/t')/dt = k1 - 2 k8
+
+Controls
+  [ok] C1 Schwarzschild connection returns the Schwarzschild metric
+  [ok] C2 an explicit E2 member solves both equations and is not quadratic
+    its pull k4 = -2, k10 = -1: Omega^2 = -k4/k10 = -2.0 (negative: rotation cannot balance it at all)
+  [ok] C3 with no pull a non-quadratic L is allowed (flat space)
+
+Step 3a. Field equation on what is left: 3 r_ij - g_ij r = 0 -> r_ij = 0, static and round
+  [ok] trace of the field equation is -r
+  [ok] r_tt/A + r_rr/B = (AB)'/(r A B^2), so AB = const
+  [ok] r_thth = 1 - (r A)', so A = 1 - 2m/r: Newton's pull outside, no a0
+    the law instead needs div g = 2*sqrt(GM)*a0/(r*sqrt(GM + 4*a0*r**2)) in empty space; the field equation asks 0
+    So the law can be had only by adding a source or a free function by hand.
+
+Steps 3b and 4. Numbers, per footing
+  canonical: a0 = 9.36030e-19
+    M = 1e+10 Msun, r =  10 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+10 Msun, r =  30 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+10 Msun, r = 100 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+10 Msun, r = 300 kpc: pull/law = 0.9999, M_lens/M_dyn(law) = 0.9999
+    M = 1e+11 Msun, r =  10 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+11 Msun, r =  30 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+11 Msun, r = 100 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+11 Msun, r = 300 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    WORD (canonical): PASSES LENSING
+  alt: a0 = 1.13120e-18
+    M = 1e+10 Msun, r =  10 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+10 Msun, r =  30 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+10 Msun, r = 100 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+10 Msun, r = 300 kpc: pull/law = 0.9999, M_lens/M_dyn(law) = 0.9999
+    M = 1e+11 Msun, r =  10 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+11 Msun, r =  30 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+11 Msun, r = 100 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    M = 1e+11 Msun, r = 300 kpc: pull/law = 1.0000, M_lens/M_dyn(law) = 1.0000
+    WORD (alt): PASSES LENSING
+  Note: within the geometry itself lensing mass equals orbit mass, but both are the baryons' mass.
+
+exit 1
