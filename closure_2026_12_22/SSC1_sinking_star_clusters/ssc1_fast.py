@@ -62,6 +62,16 @@ class Fast:
             v = (v + 0.5 * dt * a) * torch.exp(-0.5 * dt * k)[..., None]; x = x + dt * v; a, k = force(x, v); v = (v * torch.exp(-0.5 * dt * k)[..., None]) + 0.5 * dt * a
             if keep and i % keep == 0: out.append(torch.cat([x, v], 2).cpu().numpy())
         return x.cpu().numpy(), v.cpu().numpy(), out
+def run_c(F, x, v, m, gyr, dt=0.001, pair=True, eps=0.03, keep=0):
+    """the same steps as Fast.run in compiled code (ssc1_step.c)"""
+    import ctypes as c, subprocess
+    so = os.path.join(os.environ.get("SSC1_CACHE", "/tmp"), "ssc1_step.so"); src = os.path.join(HERE, "ssc1_step.c")
+    if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): subprocess.run(["clang", "-O3", "-ffast-math", "-shared", "-o", so + str(os.getpid()), src], check=True); os.replace(so + str(os.getpid()), so)
+    if not hasattr(F, "R"): F.build()
+    D = c.POINTER(c.c_double); p_ = lambda a: a.ctypes.data_as(D); A = lambda a: np.ascontiguousarray(a, dtype=np.float64)
+    class P(c.Structure): _fields_ = [("q0", c.c_double), ("dq", c.c_double), ("nq", c.c_int), ("g", D), ("gn", D), ("lo", c.c_double * 3), ("st", c.c_double * 3), ("n", c.c_int * 3), ("R", D), ("C", c.c_double), ("stop", c.c_double), ("a0", c.c_double), ("eps2", c.c_double), ("law", c.c_int), ("pair", c.c_int)]
+    t, R = A(F.tab.cpu().numpy()), A(F.R.cpu().numpy()); g, gn = A(t[0]), A(t[1]); p = P(F.q[0], F.dq, len(g), p_(g), p_(gn), (c.c_double * 3)(*[a[0] for a in F.ax]), (c.c_double * 3)(*[(a[1] - a[0]) / (a[2] - 1) for a in F.ax]), (c.c_int * 3)(*[a[2] for a in F.ax]), p_(R), float(F.C) * F.lnfac, F.stop, F.a0, eps ** 2, int(F.w == "L"), int(pair))
+    x, v = A(x).copy(), A(v).copy(); m = A(np.broadcast_to(m, x.shape[:2])); n = int(round(gyr / GY / dt)); no = (n + keep - 1) // keep if keep else 0; out = np.zeros((max(no, 1), x.shape[0], x.shape[1], 6)); lib = c.CDLL(so); lib.go.argtypes = [c.POINTER(P), c.c_int, c.c_int, D, D, D, c.c_double, c.c_long, c.c_int, D]; lib.go(c.byref(p), x.shape[0], x.shape[1], p_(x), p_(v), p_(m), dt, n, keep, p_(out)); return x, v, out[:no]
 def start(F, stretch, nrun, nc, rng, rt=60.0):
     """clusters with the stars' shape stretched, at rest on average in the galaxy's own pull"""
     dens = sersic3d(F.M.Re * stretch); a, b = F.M.sample(nrun * nc, dens, F.g, rt, rng); return a.reshape(nrun, nc, 3), b.reshape(nrun, nc, 3)

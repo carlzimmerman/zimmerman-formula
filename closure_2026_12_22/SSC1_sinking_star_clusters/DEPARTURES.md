@@ -10,3 +10,9 @@
 - **D4. Brightnesses.** Clusters are drawn from the galaxy's published brightness function (Gaussian, peak M_V = -7.5; a width of 1.1 is assumed), cut at V = 25.
 - **D5. Two close clusters.** The pull between clusters is softened at 30 pc and mergers are not followed; the published simulations found 0.03 mergers per cluster.
 - **D6. A slip found by a hand check**: the first mass sum of the star sphere was wrong far out (72 instead of 35 km/s at 5 kpc). Fixed before the first simulation.
+- **D7. Settings.** The friction factors and stopping radii come from the canonical wake runs (first batch, all known answers K1 to K4 passed) and are used on both
+  footings; the alt runs check that. C = 0.66 (L), 1.07 (H), 1.10 (S); stopping radius 0.78 kpc in L, none in H and S.
+- **D8. Brightest cluster.** Drawn masses end at M_V = -9.9 (1.6e6 Msun), because a caption of Bar et al. read for the method says the heaviest has about 15e5 Msun.
+- **D9. Time step.** 1 Myr in the main runs, 2 Myr in the variations; the radii of light and heavy clusters agree between the two within their noise.
+- **D10. Outside check.** Bilek et al. 2021 (arXiv:2107.05667), another code with 0.05 kpc cells, a similar galaxy and the same kind of law: a cluster of 1e6 Msun
+  slows down sharply once its farthest point is about 0.5 to 1 kpc. Here it stops near 0.8 kpc.
