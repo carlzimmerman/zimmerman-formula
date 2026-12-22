@@ -2,6 +2,13 @@
 
 2026-12-22, by the coordinating session. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Pairs are canonical / alt and are never pooled. Cold dark energy is a gravitating field component, never a particle.
 
+> **Added later on 22 December, after two results of other sessions (SYN15, OVL1; both read by the coordinating session, not rerun).**
+> 1. **SYN15: 3,968 real discs rule out the galaxy law in its AQUAL form,** with any share of cold halo: bend found over forecast -0.017 +- 0.033 / -0.017 +- 0.032, 0.55 the least allowed. `synthesis_check/aqual_ring_check.py` (separate code) returns its ring pushes to about 2 per cent; stiffness, neighbours and fit were not rechecked.
+> 2. **This reaches form B.** Its static equation is the AQUAL form. One way out is left (MBF12): the cold dark energy of a galaxy has to fall along with the galaxy. MBF9 and MBF10 are testing whether that state lasts. For bodies inside a host the record so far says the charge is left behind (MBF hosted). If it does not last, the discs rule out that version of form B (mu_K = 0). No gate word has moved.
+> 3. **"Little cold dark energy in galaxies" stays open only with a law of the QUMOND form.** The baryon-only actions of this folder have it (NWT9, its reach in NWT26, joined in SYN11).
+> 4. **OVL1 is finished for its first two equations: not solved.** "The stronger pull wins" has a sound field equation. With nothing tuned it fails G11a (171 / 148) and gives no verdict on groups at R2500; discs STRAINED (2.6 / 3.8 errors); two numbers by hand.
+> 5. **OVL1 proves a price that any local version of either rule pays:** if well mixed matter is left to Newton, then at the same pull no galaxy outskirts can feel the law. Growth or outskirts, unless something other than the local pull decides (reach, memory, place, density, depth).
+
 ## In plain words
 
 Thirty-four lanes and one quick look tried new ways to a theory that explains galaxies, groups, clusters and the early universe together. **None is complete.** Most routes fail at a named step. What was learned fits in four sentences:
@@ -23,9 +30,9 @@ Thirty-four lanes and one quick look tried new ways to a theory that explains ga
 | Milky Way | not decided | no published curve against it |
 | outside the list | G13a's other thirds and ellipticals not graded | G13a's middle third (-3.7 / -3.5 for the one-step curve) and X-ray ellipticals (0.3 dex short) are missed |
 | growth of structure, linear | passes with a reach that shrinks into the past: two more chosen numbers | not tested |
-| 3,968 real discs (SYN14) | open: the disc test of its equation (OVL1, another session) reads STRAINED, unreviewed | allowed or cannot tell at 0.08 and below |
+| 3,968 real discs (SYN14) | STRAINED for its equation (OVL1: 2.6 / 3.8 errors) | allowed or cannot tell at 0.08 and below, for a law of the QUMOND form only (SYN15) |
 | is the law needed? | UNDECIDED: with realistic surroundings the lump alone does as well on lenses | yes within these rows: without the law three rows fail |
-| what is missing | an equation that passes, a word on which pulls a small system compares (Pal 4, Pal 3) | any mechanism. One kick speed does not do it (NWT35), an on/off switch does not either (NWT27) |
+| what is missing | OVL1's equation compares the total pulls, and untuned it misses groups too; a reason for its range | any mechanism. One kick speed does not do it (NWT35), an on/off switch does not either (NWT27) |
 
 Form B, the framework's own theory, stays where it was: 9 PASS / 4 FAILS / 4 NOT DECIDED on canonical, 9 / 5 / 3 on alt.
 
@@ -77,7 +84,7 @@ SYN4 (`../SYN_joins_and_outside_equations/SYN4_parts_that_fit/RESULT.md`) holds 
 
 - **Growth.** A law that acts between galaxies makes structure grow up to five times too fast (NWT8, NWT9). Known ways out: a reach that shrinks into the past (NWT26, NWT31), or a law that is silent in an even universe.
 - **Counting twice.** Letting cold dark energy gather normally brings the full lump back (NWT28).
-- **Edge-on discs.** A law that pulls the stars but not their lump would bend discs that are not bent (SYN14). It falls away only if the lump is nearly gone or shares the pull.
+- **Edge-on discs.** A law that pulls the stars but not their lump would bend discs that are not bent (SYN14). It falls away only if the lump is nearly gone or shares the pull. A law of the AQUAL form bends them the other way with no lump at all (SYN15).
 - **Clusters against clusters.** X-COP's clusters want 0.5 to 0.9 of their lump, G13a's a third and its middle third none (NWT33). A smooth rule passes between them by a hair. At 20 per cent hydrostatic bias none does.
 - **G11a.** No share that never falls with mass gets below 75.4 / 77.1 (line 73.68) on top of the law (NWT33).
 - **The Solar System** stops NWT6, NWT18's rescue and NWT19.
@@ -88,7 +95,7 @@ SYN4 (`../SYN_joins_and_outside_equations/SYN4_parts_that_fit/RESULT.md`) holds 
 2. Leave at most about a tenth of the counted lump in galaxies, or let the lump share the law's pull.
 3. Leave about a fifth to a half in groups and most of it in clusters above about 10^15 Msun.
 4. Be silent, or short in reach, in the even young universe.
-5. Say which pulls count inside a host galaxy: Pal 4 is slow, Pal 3 fast.
+5. Say which pulls count inside a host galaxy: Pal 4 is slow, Pal 3 fast. And leave a disc flat when its neighbours pull: no AQUAL-type response to outside fields (SYN15).
 6. Beat the law alone on G11a, where light and heavy lenses pull in opposite directions.
 
 ## What was checked
