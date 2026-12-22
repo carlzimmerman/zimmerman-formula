@@ -19,3 +19,10 @@ Written after the result:
 12. `wfi2_red_need.py` is post hoc and was written after another lane's lensing number was known.
 13. `wfi2_red_share.py` is post hoc and has no rule of its own. It was written after the attack of the second program had pointed at the red galaxies. Its count with all targets has no speed cut and is too noisy in the light classes (some entries are not numbers); only the class above 11.2 is readable there, and it shows no extra loss inside 150 kpc from missed redshifts beyond the weights.
 14. The attack of the second program ran for about 15 minutes with more than the four workers it was allowed.
+
+Addendum A5 (corrected catalogue):
+
+15. The addendum names four files of the second program. `a4_attack.py 1` was run as well, because `a4_combos.py` reads the worlds it stores.
+16. After the corrected numbers had been read, WFI1's addendum A1 (`wfi1_a1.py`) and A2 (`wfi2_a2.py`) were run on the corrected copy too. Post hoc. A1 changes from NEITHER FITS to BOTH FIT; A2 keeps LATE HALOS EXPLAIN IT (speeds alone, chi-square 35.9, 16.5, 6.0, 4.6 for a link of 0, .3, .6, .8).
+17. Not run on the corrected copy: the second programs of WFI1 and WFI3, `a4_attack.py` parts 2 and 3, `a4_eaten.py`, `second_attack.py`, `second_stage2.py`, `wfi2_a4_escape.py`, A4's rows, and `wfi3_lensing_ratio.py`.
+18. The mean of the nine places is taken with weights 1 / error^2 and the nine as independent (`wfi2_a5_read.py`). The addendum did not say how.

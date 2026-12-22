@@ -19,6 +19,8 @@ Scale: 0 is the sky, 1 the first simulation's light halos.
 | chi-square against the sky, 18 numbers, g - r / star formation | 29.2 / 30.3 | 36.7 / 20.8 |
 | check with random colours | pass | pass (chance 0.87) |
 
+**Corrected for the two scales of the DESI catalogue** (lane MSS1; rule in WFI2's `ADDENDUM_A5.md`, outputs in WFI2's `a5_corrected/ML/`), first program: x **0.70 +- 0.17** (g - r), 1.00 +- 0.19 (star formation); chi-square against the sky 26.0 / 35.4; check with random colours pass. The word stays on both, and stays FRAGILE: with g - r the upper edge is 1.05, just above the line of 1 below which the word would be BETWEEN. The second program was not run again here.
+
 The first output read 0.90 +- 0.20; it counted 114 galaxies without light as blue (DEPARTURES 6).
 
 ## What the attack leaves

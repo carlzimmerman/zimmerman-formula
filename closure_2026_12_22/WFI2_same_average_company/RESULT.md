@@ -4,7 +4,7 @@
 
 ## Answer
 
-**Yes, by about 10 per cent, and they also sit closer in. That does not decide between the law and halos.**
+**Probably, by about 9 per cent, and they do sit closer in. That does not decide between the law and halos.** (Corrected the same day, see the next section: the speeds are at 2.8 errors in one program and 4 in the other, which our own rule calls WEAKENED.)
 
 At one point the law led every halo world tried by 29 to 33 in chi-square. **That lead is withdrawn as evidence for the law.** It came from the companions' places, and there the simulation used as the yardstick is wrong about the red galaxies that serve as the reference.
 
@@ -12,6 +12,30 @@ At one point the law led every halo world tried by 29 to 33 in chi-square. **Tha
 |---|---|---|
 | Red | the speeds of halos that hold what fell in (0.95 of the simulated pull, defensible 0.85 to 1.05) | the law on plain stars and gas falls short by about 2 |
 | Blue | the law fed by 2 to 3 star masses, **or** late halos, **or** halos with about 0.6 of the mass | which of the three |
+
+## Corrected for the two scales of the catalogue (addendum A5)
+
+Lane MSS1 found that star masses and red/blue labels of the DESI catalogue are on two scales. The programs were run again unedited on four copies of the catalogue (`ADDENDUM_A5.md` c75b27031f, committed before; `wfi2_a5.out`, `a5_corrected/`). The untouched copy gives the published numbers back exactly. The copy with masses **and** labels repaired gives the words.
+
+| | published | corrected | second program, corrected |
+|---|---|---|---|
+| mean speed offset (ln) | -0.098 +- 0.030 | **-0.092 +- 0.033** | -0.099 +- 0.025 |
+| mean place inside 150 of 500 kpc (ln) | +0.171 +- 0.035 | **+0.173 +- 0.039** | +0.171 +- 0.030 |
+| word, canonical | BETWEEN THE TWO, x 0.28 +- 0.13 | **FOLLOWS THE KIND, HANGS ON THE REPAIR**, 0.27 +- 0.14 | BETWEEN THE TWO, 0.30 +- 0.13 |
+| word, alt | FOLLOWS THE KIND, x 0.19 +- 0.15 | **FOLLOWS THE KIND**, 0.17 +- 0.16 | FOLLOWS THE KIND, 0.20 +- 0.15 |
+| A4, speeds and places | NO HALO WORLD TRIED FITS, 47.2 for 18 | **the same**, 42.8 (chance 9e-4) | the same, 56.1 |
+| law with one free number (canonical / alt) | 18.1 / 18.3 | 17.4 / 17.2 | 21.6 / 21.9 |
+| lead of the law, red galaxies put right, blue lost none / half / as much | 6 / 15 / 30 (second program) | | 8 / 15 / 33 |
+| blue halos with less mass (second program) | 0.61 (0.56 to 0.66) | | 0.62 (0.57 to 0.67), 20.1, still better than the law's 21.6 |
+| red galaxies, mass f as observed | 0.97 +- 0.05 | 0.99 +- 0.05 | |
+
+- **"Slower at equal company": WEAKENED** by the rule written before (3 errors in both programs wanted, 2.8 and 4.0 found). The offset hardly moved; its error grew.
+- **"Closer in": STANDS** (4.4 and 5.7 errors).
+- **The canonical word is a coin on its edge, not a gain for the law.** The lower edge of x, which decides, went from +0.018 to -0.004. With masses alone repaired it stays BETWEEN THE TWO (0.30 +- 0.13), with the blind program's masses too (0.33 +- 0.13), and the second program does not follow the change.
+- **The law's lead stays withdrawn.** UniverseMachine still puts too many companions close to red galaxies (ln share, sky against simulation: -0.90 / -0.73, -0.90 / -0.76, -0.91 / -0.74 in the lightest class of the three samples). Put right, ordinary halos reach a chance of 0.11 to 0.15 (before 0.25 to 0.27).
+- G_R of SDSS-redshift galaxies is not repaired, so the row "purer colours" still mixes scales.
+
+The sections below are as first written; where a number differs, this table holds.
 
 ## The frozen test (speeds only)
 
@@ -59,7 +83,7 @@ Star masses the law must be fed: all red 2.75 [1.69, 4.18], blue 1.20 [0.47, 2.3
 ## What would decide
 
 1. The place of companions near blue and red galaxies from a survey that misses no close neighbours, so that "red ones lost theirs, blue ones kept theirs" can be tested by itself.
-2. Star masses of blue and red galaxies on one scale to better than 0.1 dex.
+2. Star masses of blue and red galaxies on one scale to better than 0.1 dex. A5 repaired the scale between two sources of redshift, not a possible error between the colours: blue masses 0.1 dex too high would still cut the lead to 15, and to -4 together with a share of 0.3 lost near red hosts.
 3. New sky. Everything here is one survey, looked at several times.
 
 ## Corrections to earlier statements of this lane
