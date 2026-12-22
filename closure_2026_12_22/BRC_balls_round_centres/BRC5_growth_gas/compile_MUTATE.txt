@@ -1,0 +1,59 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:20:93: error: unsolved goals
+H : ℝ → ℝ
+c K M : ℝ
+hc : 0 ≤ c
+hK : 0 ≤ K
+hM : 0 ≤ M
+hH : Continuous H
+hb : ∀ (m : ℝ), 0 ≤ m → H m ≤ K * m ^ (1 / 2)
+h1 : V H c M ≤ ∫ (m : ℝ) in 0..M, K * m ^ (1 / 2)
+⊢ K * M ^ (3 / 2) * (2 / 3) = K * M ^ (3 / 2) * (1 / 2)
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:49:115: error: Application type mismatch: The argument
+  hV
+has type
+  V H c (ε * μ) ≤ 1 / 2 * K * (ε ^ (3 / 2) * μ ^ (3 / 2))
+but is expected to have type
+  V H c (ε * μ) ≤ 2 / 3 * K * (ε ^ (3 / 2) * μ ^ (3 / 2))
+in the application
+  mul_le_mul_of_nonneg_left hV
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:53:95: error: linarith failed to find a contradiction
+case mp
+q : ℝ
+h : 2 < 3 * q + 3 / 2
+a✝ : q ≤ 1 / 4
+⊢ False
+failed
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:56:54: error: unsolved goals
+⊢ False
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:70:4: error: Type mismatch: After simplification, term
+  h ε this
+ has type
+  |U ε| ≤ C * ε ^ 2
+but is expected to have type
+  |U ε| ≤ C * |ε| ^ 3
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:85:2: error: linarith failed to find a contradiction
+h : (fun ε => 2 / 3 * ε ^ (5 / 2)) =o[𝓝[>] 0] fun ε => ε ^ 2
+h1 : ∀ᶠ (x : ℝ) in 𝓝[>] 0, ‖2 / 3 * x ^ (5 / 2)‖ ≤ 1 / 2 * ‖x ^ 2‖
+h2 : ∀ᶠ (ε : ℝ) in 𝓝[>] 0, ε < 1
+x : ℝ
+hp : 0 < x
+hx : 2 / 3 * x ^ (5 / 2) ≤ 1 / 2 * x ^ 2
+hx1 : x < 1
+hp' : 0 < x
+h3 : x ^ 2 ≤ x ^ (3 / 2)
+this : 0 < x ^ 2
+⊢ False
+failed
+../../closure_2026_12_22/BRC_balls_round_centres/BRC5_growth_gas/BRC5_MUTATE.lean:90:2: error: Type mismatch: After simplification, term
+  IntervalIntegrable.symm (IntervalIntegrable.comp_sub_left h R enorm_ne_top)
+ has type
+  IntervalIntegrable (fun x => (R - x) ^ (-(3 / 4))) volume 0 R
+but is expected to have type
+  IntervalIntegrable (fun r => (R - r) ^ (-(5 / 4))) volume 0 R
+exit 1
