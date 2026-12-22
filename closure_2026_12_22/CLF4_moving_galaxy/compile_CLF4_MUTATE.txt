@@ -1,0 +1,117 @@
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:24:2: error: linarith failed to find a contradiction
+case h1
+Mb Mt a g p F : ℝ
+hb : 0 < Mb
+ht : 0 ≤ Mt
+h1 : Mb * a = Mb * g + F
+h2 : Mt * a = Mt * (g - p) - F
+h : Mb + Mt ≠ 0
+a✝ : a * (Mb + Mt) < g * (Mb + Mt) - p * Mb
+⊢ False
+failed
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 + Mt / Mb
+in the target expression
+  a = g / (1 + Mb / Mt)
+
+Mb Mt a g F : ℝ
+hb : 0 < Mb
+ht : 0 ≤ Mt
+h1 : Mb * a = Mb * g + F
+h2 : Mt * a = Mt * (g - g) - F
+h : Mb + Mt ≠ 0
+e : 1 + Mt / Mb = (Mb + Mt) / Mb
+⊢ a = g / (1 + Mb / Mt)
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:35:2: error: linarith failed to find a contradiction
+g m : ℝ
+hg : 0 < g
+hm : 1 ≤ m
+h : 1 / 2 ≤ m / (1 + m)
+a✝ : g / 3 < g - g * (m / (1 + m))
+⊢ False
+failed
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:37:97: error: linarith failed to find a contradiction
+case h1
+Mb Mt g F : ℝ
+h2 : 0 = Mt * (g - g) - F
+a✝ : Mb * g + F < Mb * g / 2
+⊢ False
+failed
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:45:2: error: linarith failed to find a contradiction
+Mb Mt K : ℝ
+hb : 0 < Mb
+ht : 0 ≤ Mt
+hK : 0 < K
+h : 0 < Mb + Mt
+e : K * (Mb + Mt) - K * Mt * (Mt / (Mb + Mt)) = 2 * (K * Mb) - K * Mb ^ 2 / (Mb + Mt)
+this : 0 < K * Mb ^ 2 / (Mb + Mt)
+a✝ : 1 * (K * Mb) ≤ 2 * (K * Mb) - K * Mb ^ 2 / (Mb + Mt)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:47:134: error: unsolved goals
+case neg
+k T X z : ℝ
+hk : 0 < k
+hT : 0 < T
+h : z / T ^ 2 = X - k * z
+hX : ¬X = 0
+hT2 : 0 < T ^ 2
+hz : z * (1 + k * T ^ 2) = X * T ^ 2
+hd : 1 + k * T ^ 2 ≠ 0
+hz' : z = X * T ^ 2 / (1 + k * T ^ 2)
+⊢ 1 + T * k = 1 + T ^ 2 * k
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:62:9: error: Application type mismatch: The argument
+  Tendsto.inv_tendsto_atTop h2
+has type
+  Tendsto (fun T => 1 + k * T ^ 2)⁻¹ atTop (𝓝 0)
+but is expected to have type
+  Tendsto ?m.168 atTop (𝓝 1)
+in the application
+  Tendsto.congr (fun T => ?m.173) (Tendsto.inv_tendsto_atTop h2)
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:69:2: error: Type mismatch: After simplification, term
+  ContinuousAt.tendsto h
+ has type
+  Tendsto (fun T => (1 + k * T ^ 2)⁻¹) (𝓝 0) (𝓝 1)
+but is expected to have type
+  Tendsto (fun T => (1 + k * T ^ 2)⁻¹) (𝓝 0) (𝓝 0)
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:71:125: error: unsolved goals
+Q r : ℝ
+hQ : 0 < Q
+hr : Q < r ^ 2
+h1 : r ^ 2 - Q ≠ 0
+h2 : r ^ 2 ≠ 0
+e : 1 + Q / (r ^ 2 - Q) = r ^ 2 / (r ^ 2 - Q)
+⊢ (r ^ 2 + Q) / r ^ 2 = 1
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:85:60: error: unsolved goals
+k r : ℝ
+hr : 0 < r
+e : (fun s => s ^ 2 * (2 * k / s) * 1) = fun s => 2 * k * s
+⊢ 2 * k = k * 3
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:94:68: error: unsolved goals
+k r : ℝ
+hr : 0 < r
+e : (fun s => s ^ 2 * (2 * k / s) * (-1 / s ^ 2)) = fun s => -(2 * k) * s⁻¹
+⊢ k = -k
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:96:76: error: unsolved goals
+⊢ False
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:100:18: error: linarith failed to find a contradiction
+case h2
+b A : ℝ
+h1 : A = 1 - b
+h2 : A = (1 + 2 * b) / 2
+a✝ : 1 / 2 < A
+⊢ False
+failed
+../../closure_2026_12_22/CLF4_moving_galaxy/CLF4_MUTATE.lean:102:95: error: unsolved goals
+M Q : ℝ
+hM : 0 < M
+hQ : 0 < Q
+this : √M ≠ 0
+⊢ 1 = Q
+exit 1

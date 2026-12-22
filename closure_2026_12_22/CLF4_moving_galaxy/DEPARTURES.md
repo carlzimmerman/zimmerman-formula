@@ -1,0 +1,12 @@
+# CLF4 departures
+
+Criteria: `FROZEN_CRITERIA.md` (2a62d030ce). No line of it was moved. Addenda A1, A2, A3 were each committed alone before the numbers they concern.
+
+- **D1. A numerical fault, found by a known answer.** For a very large halo the first solver was off by a constant 2.14: it lost the small difference between two nearly equal equations. New elements (r and 1/r^2) mend it; nailed-down stars then feel exactly g.
+- **D2. Check (b) fails as worded.** Line: 0.1 of the push at 2.2, 4.4 and 8.8 r_M up to 24 time units. It agrees to 0.04 up to 6, and to 0.03 at 8.8 r_M throughout; the stars' fall agrees to 0.002. The inner two places differ by up to 0.71 between 10 and 24. MBF11's stored runs smooth the crossing streams on their grid: with a finer grid the same program moves toward the linear answer, and a straight extrapolation gives -0.555 (linear: -0.555) at time 10 and 0.468 and 0.079 (0.495 and 0.090) at 16. At 24 it cannot be extrapolated. The blind reader's two methods agree with the linear answer for growing pushes, the only kind used on data.
+- **D3. Step B's grid of star masses** was thinned to 30 values for speed. Largest change 0.0003.
+- **D4. Step B's MUTATE does not change the word.** The frozen word takes the weakest row, which is already ALLOWED at every mu_K, and a push of the opposite sign moves L up. The main row does move (0.49 becomes above 1). By the letter that control is blind.
+- **D5. Strong pushes.** Smallest ratios of the full to the simple bend: 0.72 (0.5 Gyr), 0.62 (1 Gyr), 0.43 (2 Gyr). As frozen, forecasts below 0.7 are scaled: 1 Gyr by 0.62, 2 Gyr by 0.43. At 1 Gyr a push five times weaker gives the same shortfall (0.58), so there it is the grid, not the strength. At 2 Gyr even the weak push does not return the simple answer (0.86 and 1.52): that row carries no weight. Runs at 1e10 Msun; alt at 0.5 Gyr only. With the charge's hold left out the solver stops with a singular matrix, so that sabotage gives no number.
+- **D6. Stress rows** (halo frozen; no edge) were run at mu_K 0, 0.5 and 1 Gyr. Same words at 0.5 Gyr; the frozen halo gives RULED OUT at 1 Gyr too.
+- **D7. The blind reader's setup point 2** gives 0.4195 where I have 0.4276 (static, 0.5 R_d): I take off the push itself, it takes off the mean pull on the stars, which differ by 0.4 per cent of g when the clock is stiff.
+- **D8. A3's sabotage** plants a signal in a test that already reads NO POWER; the word cannot change. Blind by construction, recorded as such.
