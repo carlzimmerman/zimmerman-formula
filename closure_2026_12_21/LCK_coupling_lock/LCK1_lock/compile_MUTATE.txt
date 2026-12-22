@@ -1,0 +1,114 @@
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:45:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ (-?n)
+in the target expression
+  c i * l ^ p i * (l ^ p i * s ^ p i) = c i * s ^ p i
+
+n : ℕ
+p : Fin n → ℤ
+l : ℝ
+hl : 0 < l
+s : ℝ
+c : Fin n → ℝ
+i : Fin n
+h : l ^ p i ≠ 0
+⊢ c i * l ^ p i * (l ^ p i * s ^ p i) = c i * s ^ p i
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:139:69: error: unsolved goals
+n : ℕ
+X : Type u_1
+p : Fin n → ℤ
+att : (Fin n → ℝ) → X
+R : X → ℝ
+l : ℝ
+hl : 0 < l
+s : ℝ
+c : Fin n → ℝ
+⊢ R (att (comb p s c)) / (s ^ 2 * l ^ 2) = R (att (comb p s c)) / (s ^ 2 * l)
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:152:34: error: Application type mismatch: The argument
+  orbit_same_background p hl s0 c0
+has type
+  comb p (l * s0) (shift p l c0) = comb p s0 c0
+but is expected to have type
+  comb p (l * s0) c0 = comb p s0 c0
+in the application
+  And.intro (orbit_same_background p hl s0 c0)
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:153:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  locked p att R (l * s0) (shift p l c0)
+in the target expression
+  locked p att R (l * s0) c0 = r
+
+n : ℕ
+X : Type u_1
+p : Fin n → ℤ
+att : (Fin n → ℝ) → X
+R : X → ℝ
+s0 : ℝ
+hs0 : 0 < s0
+c0 : Fin n → ℝ
+hR : 0 < R (att (comb p s0 c0))
+r : ℝ
+hr : 0 < r
+L : ℝ := locked p att R s0 c0
+hLdef : L = locked p att R s0 c0
+hL : 0 < L
+l : ℝ := √(L / r)
+hldef : l = √(L / r)
+hl : 0 < l
+hl2 : l ^ 2 = L / r
+⊢ locked p att R (l * s0) c0 = r
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:163:2: error: linarith failed to find a contradiction
+n : ℕ
+X : Type u_1
+p : Fin n → ℤ
+att : (Fin n → ℝ) → X
+R : X → ℝ
+s0 : ℝ
+hs0 : 0 < s0
+c0 : Fin n → ℝ
+rstar : ℝ
+h : ∀ (s : ℝ) (c : Fin n → ℝ), 0 < s → locked p att R s c = rstar
+h2 : rstar = rstar / 2 ^ 2
+⊢ False
+failed
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:168:99: error: unsolved goals
+K s : ℝ
+hs : 0 < s
+⊢ K = K * 2
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:174:60: error: unsolved goals
+Γ y0 ys0 v : ℝ
+⊢ y0 = ys0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:179:80: error: unsolved goals
+Γ : ℝ
+hΓ : Γ ≠ 0
+y0 ys0 v t : ℝ
+h1 : HasDerivAt (fun t => ys0 + v * t - v / Γ) v t
+h2 : HasDerivAt (fun t => rexp (-(Γ * t))) (rexp (-(Γ * t)) * -(Γ * 1)) t
+h3 :
+  HasDerivAt ((fun t => ys0 + v * t - v / Γ) + fun y => (y0 - ys0 + v / Γ) * rexp (-(Γ * y)))
+    (v + (y0 - ys0 + v / Γ) * (rexp (-(Γ * t)) * -(Γ * 1))) t
+⊢ v - v * rexp (-(Γ * t)) - y0 * Γ * rexp (-(Γ * t)) + ys0 * Γ * rexp (-(Γ * t)) =
+    -v + v * rexp (-(Γ * t)) + y0 * Γ * rexp (-(Γ * t)) - ys0 * Γ * rexp (-(Γ * t))
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:197:2: error: Type mismatch: After simplification, term
+  Tendsto.const_add (-(v / Γ)) (Tendsto.const_mul (y0 - ys0 + v / Γ) he)
+ has type
+  Tendsto (fun x => -(v / Γ) + (y0 - ys0 + v / Γ) * rexp (-(Γ * x))) atTop (𝓝 (-(v / Γ)))
+but is expected to have type
+  Tendsto (fun t => -(v / Γ) + (y0 - ys0 + v / Γ) * rexp (-(Γ * t))) atTop (𝓝 (v / Γ))
+../../closure_2026_12_21/LCK_coupling_lock/LCK1_lock/LCK1_MUTATE.lean:209:2: error: linarith failed to find a contradiction
+Γ t0 m v : ℝ
+hΓ : 0 < Γ
+hm0 : 0 < m
+hm1 : m < 1
+hmem : rexp (-(Γ * t0)) ≤ m
+hL : 0 < log (1 / m)
+h1 : -(Γ * t0) ≤ log m
+hkey : log (1 / m) ≤ Γ * t0
+a✝ : |v| * log (1 / m) < |v| * t0 * Γ
+⊢ False
+failed
+exit 1

@@ -1,0 +1,14 @@
+# LCK3 departures and readings of the frozen rule
+
+Written after the read-only sweep (`SWEEP.md`) and meant to be before T-A was computed. The audit notes this order cannot be checked from the files. The rule's text is in `../FROZEN_CRITERIA.md` section 3.
+
+1. **Lensing representative: the rule's "smallest total error" was ambiguous.** Two rows state a systematic and have a committed script: W4-06 PRIMARY (0.520 +- 0.091 +- 0.235, total 0.252 in kappa, 48.5 %) and KGD1 L1 (1.009, 68 % 0.669 to 1.525, 0.179 dex). In kappa units, the units of T-A, W4-06 is smaller. As a fraction, KGD1 L1 is smaller. Reading taken: **kappa units**, so W4-06 is the representative. T-A is also printed with KGD1 L1 in its place, as information. Both read the same KiDS-1000 lenses of Brouwer et al. 2021 (W4-06 blue lenses, KGD1 L1 all isolated lenses), so they are not two data sets.
+2. **"Any other independent data set with a total error" enters.** The same rule as for lensing is applied: it must state a systematic and have a committed script.
+   - It enters: MIGHTEE-HI (CFG493 P2, 0.444 +- 0.154 / 0.367 +- 0.128) and WALLABY DR2 (CFG493 P3, 0.266 +- 0.105 / 0.220 +- 0.087). Both have per-route budgets with systematic terms and the committed script `cfg493_kappa_combined.py`.
+   - It does not enter, because no separate systematic is stated: wide binaries (KGD1 W1), the Local Group dwarfs (KGD1 D5), and the classical, M31 and ultra-faint dwarfs (open-ended intervals). They are listed in `SWEEP.md`.
+   - Added after the audit, for completeness: the off-band rows also stay out for the same reason (stat only, or the row does not determine kappa). These are WBY1 0.695 (Delta chi2 = 1 only), KGD1 W2 0.311, Z08 ATLAS3D 1.010 and all-542 0.907 (stat only), and A81 1.183 (strong lensing, kappa-blind). At their stated errors, WBY1, ATLAS3D or all-542 alone would make T-A INCONSISTENT; see RESULT section 3.
+   - LITTLE THINGS does not enter: its method control failed.
+3. **Statistical part of CFG493 P2 and P3.** CFG493 prints the statistical term in dex. It is turned into kappa as k ln(10) sigma_dex, and the systematic is the rest in quadrature. This is used only for the stat-only information row.
+4. **Shared systematics are not modelled in T-A.** CFG493's three routes share the flux-tie, gas, stellar and Hubble-flow terms (its own GLS uses them; its chi2 is 2.010 for 2 degrees of freedom, p 0.366). T-A treats every group as independent, as the frozen rule says. This makes it more lenient for SPARC, MIGHTEE and WALLABY together.
+5. **SHO23 gas-dominated route.** Its error is 11.7 % statistical and 27.4 % systematic (SHO23 RESULT line 15; "30 %" in its text).
+6. **T-C rows without printed intervals** (SHO23 inside/outside, SHO15 ladder/flow) are listed with the values only. SHO23's ladder/flow gap is quoted with its printed significance.
