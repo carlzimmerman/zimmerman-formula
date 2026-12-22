@@ -10,7 +10,7 @@
 | second program, its own live halo (slope 0.5, n = 8) | -0.005 +- 0.017 | -0.004 +- 0.016 |
 | hardest mix (post hoc): the first program's weaker pulls with the second's softer live halo | -0.016 +- 0.047, 12.1 errors | -0.023 +- 0.047, 12.1 errors |
 
-2026-12-22. Information only; adopts nothing; moves no gate word. Rules `../FROZEN_CRITERIA_SYN14.md` (88efcca47d, alone, first); programs, forecasts and mocks committed before the real fit (a7d11617ae); `DEPARTURES.md` (twelve). kappa = 1/2, 5.41 and L* FITTED. Footings graded apart.
+2026-12-22. Information only; adopts nothing; moves no gate word. Rules `../FROZEN_CRITERIA_SYN14.md` (88efcca47d, alone, first); programs, forecasts and mocks committed before the real fit (a7d11617ae); `DEPARTURES.md` (thirteen). kappa = 1/2, 5.41 and L* FITTED. Footings graded apart.
 Data: Desmond and Ferreira 2026, arXiv:2610.24618, Zenodo 23343105 (CC BY 4.0), checksums equal the published ones.
 
 ## In plain words
@@ -18,9 +18,9 @@ Data: Desmond and Ferreira 2026, arXiv:2610.24618, Zenodo 23343105 (CC BY 4.0), 
 In some of our candidate theories, stars and gas feel an extra pull from neighbouring galaxies and the cold dark energy around them does not. A galaxy's flat disc is then tugged sideways inside its own cold halo, and its rim curls up slightly, like a very shallow bowl, on a side we can work out in advance. We worked it out for 3,968 real edge-on discs from their real neighbours and
 compared it with the measured shapes. There is no trace of it. The discs allow at most about 12 per cent of the forecast bend (95 per cent, hardest mix; 8 with the first program alone).
 
-**What falls:** any law that pulls ordinary matter toward its neighbours but leaves the cold halo around it out: NWT9, NWT26 and the joined action of SYN11, as theories with a cold halo that falls the Newtonian way. The reach limit does not save them, and neither does leaving it out.
+**What falls:** any law that pulls ordinary matter toward its neighbours but leaves the cold halo around it out: NWT9, NWT26 and the joined action of SYN11, as theories with a **normal** cold halo that falls the Newtonian way. The reach limit does not save them, and neither does leaving it out. **A halo thinned to about a third of normal or less is a way out** (see "How much cold halo the discs forbid").
 
-**What does not fall:** form B, and every law that pulls both alike, forecasts no bend; so does standard cosmology. The null is no evidence for form B over it. A law with no cold halo inside galaxies at all is not tested here.
+**What does not fall:** form B, and every law that pulls both alike, forecasts no bend; so does standard cosmology. The null is no evidence for form B over it. A law with little or no cold halo inside galaxies is not ruled out here.
 
 ## Where it holds (kindest halo, n = 8; canonical / alt)
 
@@ -43,8 +43,26 @@ Lone discs alone reject 0.55 by 7.8 / 8.0 errors. SYN12 had let them survive.
 - **A sign wrong at random:** a fit that does not know the sign still rejects 0.55, by 70 in -2 ln L in the kindest case and by 390 with a rigid halo. With a random-sign signal of full size put in, the same fit finds it.
 - **A measurement that sees nothing:** w1 repeats between the r and i bands (rank correlation 0.81).
 - **A fit that cannot see it:** mocks return 0 and 1 in all 32 cases. The sabotage run (full signal added) reads 1.09 +- 0.04 by the likelihood, the word changes, exit 1. See departure 10 for a flaw in the frozen rule there: SEEN could not have been reached. It had no part here.
-- **A halo of the wrong mass** (post hoc): with 0.1 to 3 times the paper's halo the distance from 0.55 stays above 11 errors. At 0.03 times, with a live halo, it is 3.9 / 3.2. These are with the first program's live halo. The second one is softer by a quarter; carried over, that would leave about 8 errors at 0.1 times and under 3 at 0.03 times (scaled, not run). So a halo of a few per cent of the normal one is not ruled out.
+- **A halo of the wrong mass** (post hoc): see "How much cold halo the discs forbid".
 - **No noise model at all** (second program): of 644 discs with a strong and sure forecast, 48.9 +- 2.0 per cent bend the forecast way. Chance is 50.
+
+## How much cold halo the discs forbid (post hoc, corrected 2026-12-22)
+
+The first version of this page said that a tenth of the normal halo is still ruled out. That case was a **smaller** halo of normal density. A halo of normal size made **thinner** bends the disc much less, and there the discs soon lose their grip. The session that joins the NWT lanes found this (NWT33 addition, 8cf0c7eddb); `syn14_thin.py` repeats it here.
+Distance from 0.55 in errors, slope 0.5, the weaker of the two live halos and of the two footings; in brackets with the strongest 1 per cent of forecasts out:
+
+| paper's halo times | thinner, same size | reading |
+|---|---|---|
+| 1 | 12.0 (7.9) | ruled out |
+| 0.7 | 10.4 (7.4) | ruled out |
+| 0.5 | 7.6 (4.3) | ruled out by the frozen line; the cut leaves it strained |
+| 0.35 | 6.1 (2.6) | not firm: a few strong forecasts carry it |
+| 0.2, 0.1 | 0.55 is only 0.9 to 3.1 times the error | cannot tell |
+
+- Slope 1 is firmer at each step (0.35: 6.6, with the cut 4.3) and cannot tell at 0.1 either.
+- The join session's runs with NWT28's counted halo, 2 to 3 times heavier than the paper's, say the same in mass: share 0.19 rejected (8.7 / 8.6), 0.12 only without the cut (5.4 / 5.7, with it 2.9 / 2.8), 0.08 open.
+- A smaller halo of normal density at 0.1: 9.6 / 9.8 with the second live halo, 4.4 with the cut (their control; it replaces a scaled guess that stood here).
+- A rigid halo stays rejected at every share tried, so the way out needs a halo that is both thin and live.
 
 ## The two programs
 
@@ -66,6 +84,6 @@ Mixing its live halos with my pulls, whole sample, both reaches, both slopes: 12
 
 ## Files
 
-`syn14_sources.py` neighbours; `syn14_pull.py` and `syn14_pull_test.py` the pull and its checks; `syn14_bend.py` the bend; `syn14_forecast.py`; `syn14_fit.py` (mock, real, mutate); `syn14_extra.py` the mix-up checks; `syn14_compare.py` and `syn14_compare_live.py` the two programs; `repeat/` the second program (its `fit.py` was mended after the first job; the older one is in d357c3bc35).
+`syn14_sources.py` neighbours; `syn14_pull.py` and `syn14_pull_test.py` the pull and its checks; `syn14_bend.py` the bend; `syn14_forecast.py`; `syn14_fit.py` (mock, real, mutate); `syn14_extra.py` the mix-up checks; `syn14_thin.py` thinned halos; `syn14_compare.py` and `syn14_compare_live.py` the two programs; `repeat/` the second program (its `fit.py` was mended after the first job; the older one is in d357c3bc35).
 
 Termination line: SYN14; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
