@@ -1,0 +1,78 @@
+== known answers
+  KA1: PASS  eFEDS gas radius is R500 of the lensing mass: offset +0.0001 dex, spread 0.012
+  KA2: PASS  stored rows return: XXL -0.0334 (table -0.0346), eFEDS +0.2726 / +0.3889; largest change 0.0000
+  KA3: PASS  gas at 2e14, z 0.35 with limits as limits: 1.240e+13 (Chiu eq. 70: 1.08 +- 0.13 e13); slope 1.18 (1.19), scatter 0.078 dex
+  KA4: FAIL  stack-like fit as planned: M200 5.1 against 8.7 +- 0.8 (so M500,MT is primary, as planned)
+  KA4b: PASS  repaired: class stacks 9.4 against 9.7, 7.0 against 6.4
+  KA5b: PASS  mock without scatter returns 0
+  KA5: PASS  42 eFEDS clusters against the rest: D = -0.0031, spread 0.017 (200 tries)
+
+== samples: 434 eFEDS clusters (67 gas limits), 40 of the 42 XXL clusters with M500,MT; matched 40; XXL baryons median 13.00, z 0.29; spread of y: eFEDS 0.095 at fixed baryons, XXL 0.218
+
+== base: stored row's recipe on both sides (ratio of sums, posterior centres, Eckert's radius and stars)
+  base D = +0.230 (eFEDS +0.184, XXL -0.046 on 40 matched; XXL on all 40 -0.046, on 42 -0.035); the two stored rows differ by +0.306 (their units differ)
+  a1 posterior median for posterior centre                       D +0.229  change -0.002   eFEDS +0.184 XXL -0.045 n 40 
+  a2 shear bias of the simulations taken out                     D +0.206  change -0.024   eFEDS +0.184 XXL -0.022 n 40 
+  a3 M500,MT (population-calibrated, bias out)                   D +0.153  change -0.077   eFEDS +0.184 XXL +0.031 n 40 
+  a4 stack-like fit (linear in the shear, bias out)              D +0.054  change -0.176   eFEDS +0.184 XXL +0.130 n 40 
+  a5 mean of logs for ratio of sums, with M500,MT                D +0.116  change -0.114   eFEDS +0.217 XXL +0.101 n 40 
+  b  r500 of the HSC mass for Eckert's radius                    D +0.220  change -0.010   eFEDS +0.205 XXL -0.016 n 40 
+  e  matched in baryons only                                     D +0.236  change +0.006   eFEDS +0.190 XXL -0.046 n 40 
+  f  stars at the HSC mass for stars at Eckert's                 D +0.212  change -0.018   eFEDS +0.192 XXL -0.021 n 40 
+  c0 Bahar's gas brought from H0 67.74 to 70                     D +0.259  change +0.029   eFEDS +0.213 XXL -0.046 n 40 
+  mock P: the stored statistic returns -0.075 dex (+- 0.054 for one realisation) when M500,MT is the truth
+
+== (c) gas at the same luminosity, radius and temperature
+  lg gas - 0.5 lg(L R^3), eFEDS minus XXL at fixed temperature: -0.053 +- 0.030 dex (156 and 41 clusters)
+  lg gas - 0.5 lg(L R^3), eFEDS minus XXL at fixed gas mass: -0.039 +- 0.027 dex (156 and 41 clusters)
+  same clusters through eRASS1 (GPC1, with lane CLD07's H0 correction): eFEDS -0.083 +- 0.033, XXL +0.011 +- 0.088, so eFEDS minus XXL -0.094 +- 0.094 (information)
+
+== joint: one mass scale, one radius, one star rule, mean of logs, matched in baryons and redshift
+  form B h 0.672: D raw +0.146 +- 0.034 (sampling); gas -0.051, selection -0.012 -> D = +0.083 +- 0.076 (+1.1); XXL itself +0.132 (stack-like +0.132 +- 0.089, D with it +0.125, half difference 0.010)
+  form B h 0.686: D raw +0.146 +- 0.034 (sampling); gas -0.051, selection -0.012 -> D = +0.083 +- 0.077 (+1.1); XXL itself +0.143 (stack-like +0.144 +- 0.087, D with it +0.124, half difference 0.011)
+  standard cosmology h 0.672: D raw +0.120 +- 0.027 (sampling); gas -0.039, selection -0.012 -> D = +0.069 +- 0.072 (+1.0); XXL itself +0.169 (stack-like +0.170 +- 0.079, D with it +0.105, half difference 0.007)
+  standard cosmology h 0.686: D raw +0.120 +- 0.027 (sampling); gas -0.039, selection -0.012 -> D = +0.069 +- 0.072 (+1.0); XXL itself +0.169 (stack-like +0.170 +- 0.079, D with it +0.105, half difference 0.007)
+  chain:
+    stored rows, each in its own unit                  +0.306
+    clusters on both sides, matched, stored recipe     +0.230
+    + XXL mass M500,MT and mean of logs (a)            +0.116
+    + radius and stars from the HSC mass (b, f)        +0.109
+    + eFEDS gas brought to H0 70                       +0.146
+    + light-to-gas conversion on one scale (c)         +0.094
+    + selection mock (d)                               +0.083
+  WORD: {'formb|0.672': 'RECONCILED', 'formb|0.686': 'RECONCILED', 'lcdm|0.672': 'RECONCILED', 'lcdm|0.686': 'RECONCILED'}
+
+== second route: the two published relations at fixed true mass, z 0.35, same predictor
+  formb h 0.672: D = +0.205 at 2e14, +0.157 at 5e13; mean +0.181 +- 0.081: PARTLY   (XMM gas in XXL / eROSITA gas in eFEDS at fixed mass: +0.225, +0.164)
+  formb h 0.686: D = +0.205 at 2e14, +0.157 at 5e13; mean +0.181 +- 0.081: PARTLY   (XMM gas in XXL / eROSITA gas in eFEDS at fixed mass: +0.225, +0.164)
+  lcdm h 0.672: D = +0.174 at 2e14, +0.110 at 5e13; mean +0.142 +- 0.081: PARTLY   (XMM gas in XXL / eROSITA gas in eFEDS at fixed mass: +0.225, +0.164)
+  lcdm h 0.686: D = +0.174 at 2e14, +0.110 at 5e13; mean +0.142 +- 0.081: PARTLY   (XMM gas in XXL / eROSITA gas in eFEDS at fixed mass: +0.225, +0.164)
+
+== sweeps (form B, h 0.672; full error of the headline)
+  headline                                       D +0.083  RECONCILED
+  3 neighbours                                   D +0.088  RECONCILED
+  10 neighbours                                  D +0.076  RECONCILED
+  gas limits dropped                             D +0.088  RECONCILED
+  gas limits at 1 sigma                          D +0.078  RECONCILED
+  gas limits at 3 sigma                          D +0.085  RECONCILED
+  Chiu's mass with the core kept                 D +0.078  RECONCILED
+  Chiu's random-draw mass                        D +0.059  RECONCILED
+  selection mock with gas scatter 0.074          D +0.100  RECONCILED
+  selection mock with gas scatter 0.39           D +0.070  RECONCILED
+  z below 0.5                                    D +0.044  RECONCILED
+  XXL class 1 only                               D +0.083  RECONCILED
+  stars x 1.5                                    D +0.065  RECONCILED
+  stack-like fit for the XXL mass                D +0.062  RECONCILED
+  gas correction left out                        D +0.134  PARTLY
+  words met: ['PARTLY', 'RECONCILED'] -> FRAGILE
+  M2 (mutation, in-line): PASS  eFEDS gas x 10^-0.20 moves D by +0.141
+
+== shifts for the shared tool (each row in its own unit)
+  formb eFEDS 2e14: clusters at that baryon mass +0.206 +- 0.007, relation +0.262, shear bias 0.999, response 0.70 -> shift -0.039; gas on XXL's scale (H0 frame and conversion; NOT in shifts.json) would add -0.010
+  formb eFEDS 5e13: clusters at that baryon mass +0.385 +- 0.026, relation +0.321, shear bias 1.081, response 0.78 -> shift +0.023; gas on XXL's scale (H0 frame and conversion; NOT in shifts.json) would add -0.007
+  formb XXL: -0.033 -> +0.132: shift +0.166, extra error 0.035
+  lcdm eFEDS 2e14: clusters at that baryon mass +0.235 +- 0.005, relation +0.281, shear bias 0.999, response 0.70 -> shift -0.031; gas on XXL's scale (H0 frame and conversion; NOT in shifts.json) would add -0.008
+  lcdm eFEDS 5e13: clusters at that baryon mass +0.362 +- 0.020, relation +0.329, shear bias 1.081, response 0.78 -> shift -0.001; gas on XXL's scale (H0 frame and conversion; NOT in shifts.json) would add -0.006
+  lcdm XXL: -0.019 -> +0.169: shift +0.188, extra error 0.028
+
+checks: {'KA1': True, 'KA2': True, 'KA3': True, 'KA4': False, 'KA4b': True, 'KA5b': True, 'KA5': True, 'M2 (mutation, in-line)': True}
