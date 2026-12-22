@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+"""LDR1 KA1: KND1's bin, masses and weights in this lane's code. python3 -W ignore -B ldr1_ka1.py -> tmp/ka1.json. kappa = 1/2 FITTED; footings never pooled."""
+from ldr1_core import *; from multiprocessing import Pool
+if __name__ == "__main__":
+    c, p = load(), table(); S = take(c, p, PR["S"]); M = np.ones((1, len(S["ok"]))); cw = cells(S, M[0]); k = S["ok"] & S["red"] & (cw > 0); k2 = k[S["i"]]; i = S["i"][k2]; R, dv, lm = S["R"][k2], S["dv"][k2], S["lm"][i]; nh = np.bincount(S["i"], minlength=len(S["ok"])); w = cw[i] / nh[i]; w = (w * len(i) / w.sum())[None]; V = Vh(lm, "canonical"); a = R < 300
+    s = fit(dv[a] / V[a], V[a], 2000., w[:, a], np.clip(np.searchsorted(RG, R[a], side="right") - 1, 0, 3), 4)[0]; r = np.clip(np.searchsorted(ED, R, side="right") - 1, 0, 9); n = np.array([w[0, r == t].sum() * (1 - fit(dv[r == t] / V[r == t], V[r == t], 2000., w[:, r == t], np.zeros((r == t).sum(), int), 1)[1][0, 0]) for t in range(10)]); T = law((n, R[a], lm[a], w[0, a], 0., 0.)); N = [float(np.exp(np.interp(np.log(s[0]), T[g], np.log(NS_)))) for g in (0, 1)]
+    from knd1_weigh import weigh; z0 = zero(S, cw); has = cw > 0; hst = dict(red=S["red"][has], S=S["S"][has], lm=S["lm"][has], w=cw[has]); W = [float(weigh(f, z0, hst, nb=2)["red"]["W"][0]) for f in FT]; ok = abs(N[0] - 3.07) < .05 and abs(N[1] - 2.58) < .05 and abs(W[0] - 2.05) < .05 and abs(W[1] - 1.96) < .05
+    os.makedirs(os.path.join(HL, "tmp"), exist_ok=True); json.dump(dict(N=N, W=W, ok=bool(ok)), open(os.path.join(HL, "tmp", "ka1.json"), "w")); print(f"KA1 need {N[0]:.3f} / {N[1]:.3f} (KND1 3.07 / 2.58), stars weighed, KND1's own weighing {W[0]:.3f} / {W[1]:.3f} (2.05 / 1.96): {'PASS' if ok else 'FAIL'}")
