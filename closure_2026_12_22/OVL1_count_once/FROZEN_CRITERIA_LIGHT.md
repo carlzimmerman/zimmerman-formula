@@ -52,4 +52,23 @@ KiDS-Legacy xi+ and xi- as published (357 points inside the survey's own cuts), 
 
 Expected, written now: first equation EXCLUDED on both footings 0.90; second CONSISTENT 0.97; L3 EXCLUDED 0.80, L2 0.80, L1 0.50; some xi in run 5 passing both 0.20; Planck lensing fails for the first equation 0.50.
 
+## 7. Repair, written after the first run (2026-12-22). From here on this part is not blind
+
+**The first run does not count.** Two known answers failed, K2 (power of the web 0.35 to 0.65 of HMcode at k 0.2 and from 0.8 up) and K4 (minus 55 / minus 85 instead of plus 9), so by section 5 its words are NOT EVALUABLE. For the record they were: first equation EXCLUDED (d +210 / +267), second CONSISTENT (0 / 0),
+no range term EXCLUDED, L1 +134 / +215, L2 +195 / +313, L3 +208 / +339, all EXCLUDED; xi x 10 EXCLUDED, x 100 TENSION (+35 / +62; with the large box alone -0.5 / +0.3), x 1000 CONSISTENT / TENSION. Its files are kept in `light_run1/`.
+
+**Causes.**
+- Waves at the grid limit have no gradient on the mesh and were filed under the long wavelength of their other components. That diluted the power reading, and it put false long waves into the linear webs of `ovl1_growth.py` (T4) and K3. The audit's own web has the same line, so it could not see it.
+- The 40 Mpc box is too small to hold clusters: with true waves only it has half of HMcode's power at k 0.4 to 1. Multiplying the full power by its ratio overstates the extra. The 120 Mpc box is within 15 per cent from k 0.24 to 1.7.
+- The mock of K4 was made at the equation's best fit to the data, where sigma8 had been dragged to 0.57, twelve errors from the tied value. It measured the price of the tie, not the teeth of the data.
+
+**Changes, fixed before anything is run again.**
+- Grid-limit planes are set to zero in every source and left out of every shell. `ovl1_growth.py` is run again for both equations; the T4 words are read again from it.
+- The 120 Mpc box is used at every k up to 2 per Mpc, R is held above. The 40 Mpc box gives no word. Two webs (seeds 11 and 12), force mesh 384^3; ln R is their mean, and each web alone is printed.
+- Static solves on 128^3, except the second equation and the runs without range term (64^3).
+- One more range, xi x 30, because x 10 and x 100 fell on different sides. For x 10 to x 1000, `ovl1_range.py` prints T5, T8, T9 and the isolated lenses beside the shear word. Sensitivity only, as before.
+- K2: mean power of the two webs, true waves only, within 15 per cent of HMcode for k 0.2 to 2 at z 0.3 (below 0.2 the box has too few waves); and at z 1.1 each run follows its own starting web within 5 per cent below k 0.12. K3: as before, against the new table.
+- K4: mock made with the first equation's R at the tied values (sigma8 0.811, log T 7.8, alignment 0.5, redshift shifts at the prior mean). Newton's web must be worse by at least 9, with the amplitude tied and with it free.
+- Data, robust set, word rule, MUTATE and section 6 are unchanged. If a known answer fails again, NOT EVALUABLE stands. Words of the second run carry the note "after a repair, not blind".
+
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
