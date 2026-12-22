@@ -1,0 +1,20 @@
+C1. static held solution vs the law (|g_static/g_law - 1|), and f after 10 Gyr at w = 0
+  M1e10_alt_muK0_w0_boosted_held                max|g_static/g_law-1| = 0.0031 ; t = 10.0 Gyr max|f-1| = 4.24e-05
+  M1e10_canonical_muK0_w0_boosted_held          max|g_static/g_law-1| = 0.0025 ; t = 10.0 Gyr max|f-1| = 4.36e-05
+  M1e11_alt_muK0_w0_boosted_held                max|g_static/g_law-1| = 0.0012 ; t = 10.0 Gyr max|f-1| = 4.03e-06
+  M1e11_canonical_muK0_w0_boosted_held          max|g_static/g_law-1| = 0.0010 ; t = 10.0 Gyr max|f-1| = 1.07e-05
+
+Resolution / domain / background tests (1e10 canonical, mu_K 0, 230 km/s, boosted_held; old tolerance 1e-10):
+  t230         last t = 6.488 Gyr, stopped: hold constraint did not converge at t=6.488 Gyr (err 2.45e-10); at t = 5.0: f(100 kpc) up/down/avg = 0.868/1.112/0.999
+  t230_Nr160   last t = 6.535 Gyr, stopped: hold constraint did not converge at t=6.535 Gyr (err 1.18e-10); at t = 5.0: f(100 kpc) up/down/avg = 0.861/1.116/1.000
+  t230_Nt48    last t = 6.479 Gyr, stopped: hold constraint did not converge at t=6.479 Gyr (err 1.73e-10); at t = 5.0: f(100 kpc) up/down/avg = 0.871/1.111/0.999
+  t230_dt: no json (stopped by hand)
+  t230_R1500   last t = 3.562 Gyr, stopped: hold constraint did not converge at t=3.562 Gyr (err 1.28e-10); at t = 3.6: f(100 kpc) up/down/avg = 1.448/1.424/1.393
+  t230_R6000   last t = 10.000 Gyr, stopped: no; at t = 5.0: f(100 kpc) up/down/avg = 0.917/1.077/0.999
+  t230_rho01   last t = 7.277 Gyr, stopped: hold constraint did not converge at t=7.277 Gyr (err 2.15e-10); at t = 5.0: f(100 kpc) up/down/avg = 0.956/1.039/1.000
+  t600         last t = 2.486 Gyr, stopped: hold constraint did not converge at t=2.486 Gyr (err 1.33e-10); at t = 2.5: f(100 kpc) up/down/avg = 1.444/1.422/1.359
+  t46          last t = 10.000 Gyr, stopped: no; at t = 5.0: f(100 kpc) up/down/avg = 0.983/1.016/1.000
+
+Mutation (dust force -grad phi + 0.5 grad Xi), 1e10 canonical, w = 0 and 230 km/s:
+  M1e10_canonical_muK0_w0_boosted_held_MUTATE: t = 3.0 Gyr f_avg 3:1.185 10:1.885 30:6.304 100:2.339  -> BITES
+  M1e10_canonical_muK0_w230_boosted_held_MUTATE: t = 3.0 Gyr f_avg 3:1.184 10:1.874 30:6.107 100:2.344  -> BITES
