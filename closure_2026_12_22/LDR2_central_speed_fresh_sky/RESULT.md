@@ -16,6 +16,8 @@ Written down before any speed was read, on 451,727 SDSS galaxies outside the sky
 - **FRAGILE:** the word changes to NOT SETTLED for the strictest isolation (both footings: q of the fast class 2.05 and 1.80) and for z below 0.07 (alt), and to NOT CONFIRMED in a row that keeps only 103 pairs (D3). In every other row it holds. With the better half of the central speeds, post hoc, it holds too (5.5 sigma).
 - Old sky (the part LDR1 used, same programs): q 0.56, 1.16, 2.09, the same order, but only 1.5 sigma at matched star mass. The two skies differ by 1.6 sigma there.
 
+- **Red or blue label** (added after the push, post hoc, `ldr2_labels.out`): lane MSS1 found that DESI's label, on which the red call here was taught, is on another scale for galaxies with SDSS redshifts. Taught on the clean ones only, the word is the same on both footings: q 0.52, 1.22, 2.71 canonical, 5.7 sigma.
+
 ## Not at every star mass
 q canonical, with the grid opened downwards (`ldr2_cells.out`, post hoc):
 

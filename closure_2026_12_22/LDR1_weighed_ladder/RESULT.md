@@ -33,6 +33,8 @@ Split by the speed of the stars in the centre, the shortfall is not spread evenl
 ## Limits
 - Hot gas (0.9 star masses) is measured only near log 11.1 and 11.35 and assumed elsewhere.
 - The DESI group catalogue mixes two scales of star mass, 0.06 to 0.20 dex apart for red galaxies. Amendment A1 puts them on one, before any speed was read.
+- The catalogue's red or blue label is on two scales as well (lane MSS1, found after this lane was read): of the galaxies with SDSS redshifts that it calls blue, 32 per cent are red. Almost none called red are blue, so the hosts here are red, but some red ones are missing and those kept lean to older galaxies. Not repaired here.
+- The row "flag 0 only", which turns word 2 to IN STEP on canonical, leans to empty places (MSS1), because DESI misses galaxies in crowded spots. That fits the part played by company, below.
 - KND1's and LVM1's code also counts background pairs in the law's average, so their needs read about 5 per cent high.
 - This does not support the law for large red galaxies, and it is not a failure of ordinary halos.
 
