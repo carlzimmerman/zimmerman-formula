@@ -16,7 +16,8 @@ published, and the published records were not touched.
 **One check is still open for all 79.** SIMBAD's position search failed on all three of its servers, so the verdict reads
 `PASS_SIMBAD_PENDING`, not `NEW`. I expect little change. The check looks for double-star names, and SIMBAD takes those from two
 catalogues, the Washington one and CCDM; none of the 79 is in either (`WBC18_wds.csv`, `WBC18_ccdm.csv`). SIMBAD's name service
-answered for 13 of the 79 before it stalled too: 10 have no entry, 3 have one without a double-star name.
+answered for 13 of the 79 before it stalled too: 10 have no entry, 3 have one without a double-star name. The control of this step
+(at least 5 known doubles must come back) is open together with it.
 
 | outcome of the 185 | stars |
 |---|---|
@@ -119,5 +120,5 @@ All 185 stars: columns `S1_group` to `S3_group` of `WBC18_verdicts.csv`. Speeds 
 Evidence per step: `WBC18_*.csv`. Scripts, in order: `wbc18_get_gaia.py`, `wbc18_get_catalogues.py`, `wbc18_extract_er21.py`,
 `wbc18_kervella3.py` (downloads); `wbc18_groups.py` (steps 0 and 9, groups), `wbc18_published.py` (1), `wbc18_catalogues.py` (2, 4),
 `wbc18_wds.py` (3), `wbc18_simbad.py` (5), `wbc18_literature.py` (6), `wbc18_fields.py` (7), `wbc18_ps1.py` (8), `wbc18_more.py`
-(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_ccdm.py` (information only), `wbc18_final.py` (verdicts, no network). Each script states its usage at the top.
-Raw downloads are not in the repository. Gaia ids are text in every file.
+(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_ccdm.py` (information only), `wbc18_final.py` (verdicts, no network). Each
+script states its usage at the top. Raw downloads are not in the repository. Gaia ids are text in every file.
