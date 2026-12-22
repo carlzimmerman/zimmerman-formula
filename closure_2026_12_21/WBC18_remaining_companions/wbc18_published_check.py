@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """WBC18 side product: which of the published 262 and 98 companions were in a list before? One row per star, and one row per listing.
 
-No star is looked up here. The matches come from WBC18_published_side_check.csv and its addenda A and C; this script adds the partner's id
-and the separation from the catalogue's own row.
+No star is looked up here. The matches come from WBC18_published_side_check.csv and its addenda A, C and F; this script adds the partner's
+id and the separation from the catalogue's own row.
   WBC18_published_lists_check.csv  360 rows, one per published star, with its strongest listing
   WBC18_published_lists_hits.csv   one row per star and listing, counted or not
-counted = the star is listed as a pair or system: in step 4's catalogues with any partner, in the lists of addenda A and C only together with
-host A or B, in Kervella+2022 only with its bound flag. Everything else is kept with counted = no and the reason in `kind`.
+counted = the star is listed as a pair or system: in step 4's catalogues with any partner, in the lists of addenda A, C and F only together
+with host A or B, in Kervella+2022 only with its bound flag. Everything else is kept with counted = no and the reason in `kind`.
 A partner is our host by its id or position. A partner without a Gaia id (SUPERWIDE has some, with older and coarser positions) is our host
 within 3 arcsec of A or B, or within 0.4 of the separation if that is less.
-Usage: python3 -I wbc18_published_check.py CATS_DIR OUT_DIR rows | make      (rows: reads the catalogue copies; OUT_DIR also holds eight/)
+Usage: python3 -I wbc18_published_check.py CATS_DIR OUT_DIR rows | make      (rows: reads the catalogue copies; OUT_DIR also holds eight/;
+the file of addendum F is CATS_DIR/zavada20/binaries.zip)
 """
 import json
 import math
@@ -21,12 +22,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wbc18_catalogues as W  # noqa: E402
 import wbc18_eight as E8  # noqa: E402
 import wbc18_more as M  # noqa: E402
+import wbc18_zavada20 as F20  # noqa: E402
 from wbc18_common import B262, B98, HERE, WIN1, angsep, is_id, move, num, read_csv, write_csv  # noqa: E402
 
 STEP4 = W.components  # kept before the other two modules' readers are used
-SOURCE = {"": "WBC18_published_side_check.csv", "addendum A": "WBC18_published_side_check_addendum_A.csv", "addendum C": "WBC18_published_side_check_addendum_C.csv"}
+SOURCE = {"": "WBC18_published_side_check.csv", "addendum A": "WBC18_published_side_check_addendum_A.csv", "addendum C": "WBC18_published_side_check_addendum_C.csv",
+          "addendum F": "WBC18_published_side_check_addendum_F.csv"}
 ORDER = ["tian", "er18", "er21", "moschella1", "moschella2", "superwide45", "triples", "quads", "nagarajan", "msc", "andrews17", "tokovinin22", "kervella2", "kervella3", "medan",
-         "triples_all", "superwide78", "zavada_multi", "zavada_merged", "slw2", "jimenez19", "oh17"]  # strongest first: vetted lists, then candidate lists
+         "triples_all", "superwide78", "zavada_multi", "zavada20", "zavada_merged", "slw2", "jimenez19", "oh17"]  # strongest first: vetted lists, then candidate lists
 
 
 def hits():
@@ -45,7 +48,7 @@ def hits():
 def read_rows(job):
     """The catalogue rows behind the matches of one table: {row label: [[ids], ra, dec, G] per star}."""
     cats, outd, name, want = job
-    comp = M.components if name in M.MORE else E8.reader(outd / "eight", False) if name in E8.T else STEP4
+    comp = (lambda c, n: F20.pairs(c / "zavada20/binaries.zip")) if name == "zavada20" else M.components if name in M.MORE else E8.reader(outd / "eight", False) if name in E8.T else STEP4
     got, systems = {}, {}
     for lab, comps, note in comp(cats, name):
         if str(lab) in want:
