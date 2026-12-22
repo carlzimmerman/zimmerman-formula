@@ -1,0 +1,7 @@
+"""SUP1 step 2: FSK1's shear loop round pair midpoints, shifted singles and random points. Prints no signal. python3 -B sup1_shear.py 2|3 (sources behind z + 0.2 or 0.3) -> sums<k>.npz"""
+import os, sys, time, ctypes; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "FSK1_crowding_on_fresh_sky"))
+from fsk1_shear import np, run, legacy, randoms, patches, DC, KG2SUN, W as WF, NP
+W = os.path.join(HERE, "..", "..", "_external_data", "sup1"); T0 = time.time(); k = sys.argv[1]; LIB = ctypes.CDLL(os.path.join(WF, f"loop_0.{k}.so")); G_ = legacy(); print(f"sources {G_[0].shape[1]:,} {time.time() - T0:.0f} s", flush=True); c = np.load(os.path.join(W, "cat.npz")); sky = np.load(os.path.join(WF, "sky.npz")); mask = sky["FRESH"] | sky["OLD"]; q = patches(c["ra"]); out = {}
+for nm, ra, de, z, NR in (("p", c["ra"], c["dec"], c["z"], 10), ("s", c["fra"].ravel(), c["fde"].ravel(), c["fz"].ravel(), 2)):
+    pt = np.clip(np.searchsorted(q, ra, side="right") - 1, 0, NP - 1); O = run(LIB, G_, ra, de, z, DC(z)); X = randoms(mask, sky, q, pt, np.random.default_rng(11), NR); zz = np.tile(z, NR); r = run(LIB, G_, X[:, 0], X[:, 1], zz, DC(zz)).reshape(NR, len(ra), 5, -1).sum(0); O[:, :2] *= KG2SUN; r[:, :2] *= KG2SUN; out.update({nm: O, nm + "r": r, nm + "patch": pt, nm + "NR": NR}); print(nm, len(ra), f"{time.time() - T0:.0f} s", flush=True)
+np.savez(os.path.join(W, f"sums{k}.npz"), **out)
