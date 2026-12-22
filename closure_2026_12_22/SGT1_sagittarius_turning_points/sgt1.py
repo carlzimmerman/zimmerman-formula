@@ -26,7 +26,7 @@ def lib():
     return ctypes.CDLL(so)
 D_ = ctypes.POINTER(ctypes.c_double)
 class Gal(ctypes.Structure): _fields_ = [("mode", ctypes.c_int), ("n", ctypes.c_int), ("dr", ctypes.c_double), ("T", D_), ("P", D_), ("disc", D_), ("nd", ctypes.c_int), ("mb", ctypes.c_double), ("ab", ctypes.c_double), ("a0", ctypes.c_double)]
-L = lib(); L.stream.argtypes = [ctypes.POINTER(Gal), D_, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_int, ctypes.c_double, ctypes.c_int, ctypes.POINTER(ctypes.c_int), D_, D_, D_, D_]
+L = lib(); L.stream.argtypes = [ctypes.POINTER(Gal), D_, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_int, ctypes.c_double, ctypes.c_int, ctypes.POINTER(ctypes.c_int), D_, D_, D_, D_, ctypes.c_double]
 cp = lambda a: a.ctypes.data_as(D_)
 class Field:
     """a spherical field from V^2(r) on RG; disc = (list of M, a, b; bulge mass, scale; a0) switches to flat discs with the law at every point"""
@@ -35,14 +35,15 @@ class Field:
         s.g = Gal(0 if disc is None else 1, len(RG), DR, cp(s.T), cp(s.P), cp(s.d), len(s.d) // 3, 0.0 if disc is None else disc[1], 1.0 if disc is None else disc[2], 1.0 if disc is None else disc[3])
     def vc(s, r): return math.sqrt(np.interp(r, RG, s.V2))
     def mass(s, r): return s.vc(r) ** 2 * r / G
-def stream(fl, now, Ml, al, m, a, sig, tback, dt=0.002, nrel=700, seed=1, strip=None, orbit=False):
+FRT = 1.0
+def stream(fl, now, Ml, al, m, a, sig, tback, dt=0.002, nrel=700, seed=1, strip=None, orbit=False, frt=None):
     """tback, dt in Gyr. strip: None = steady; else width (Gyr) of the bursts at the dwarf's closest passages"""
     K = max(10, int(round(tback / dt))); h = tback / K / TU; rng = np.random.default_rng(seed); gs = np.ascontiguousarray(rng.standard_normal((nrel * 2, 3))); nz = np.cross(now[:3], now[3:6]); nz = np.ascontiguousarray(nz / np.linalg.norm(nz))
     rel = (np.arange(nrel) * (K / nrel)).astype(np.int32); out = np.zeros((2 * nrel, 9)); orb = np.zeros((K + 1, 4)); now = np.ascontiguousarray(np.asarray(now, float)); I_ = ctypes.POINTER(ctypes.c_int)
     if strip is not None:
-        L.stream(ctypes.byref(fl.g), cp(now), Ml, al, m, a, sig, K, h, 1, rel[:1].ctypes.data_as(I_), cp(gs), cp(nz), cp(out), cp(orb)); r = orb[:, 0]; p = [i for i in range(1, K) if r[i] <= r[i - 1] and r[i] < r[i + 1]]
+        L.stream(ctypes.byref(fl.g), cp(now), Ml, al, m, a, sig, K, h, 1, rel[:1].ctypes.data_as(I_), cp(gs), cp(nz), cp(out), cp(orb), FRT if frt is None else frt); r = orb[:, 0]; p = [i for i in range(1, K) if r[i] <= r[i - 1] and r[i] < r[i + 1]]
         if p: t = np.sort(np.clip(np.concatenate([i + rng.standard_normal(nrel // len(p) + 1) * strip / (tback / K) for i in p])[:nrel], 0, K - 1)); rel = np.ascontiguousarray(t.astype(np.int32))
-    n = L.stream(ctypes.byref(fl.g), cp(now), Ml, al, m, a, sig, K, h, nrel, rel.ctypes.data_as(I_), cp(gs), cp(nz), cp(out), cp(orb)); assert n == 2 * nrel; return (out, orb, tback / K) if orbit else out
+    n = L.stream(ctypes.byref(fl.g), cp(now), Ml, al, m, a, sig, K, h, nrel, rel.ctypes.data_as(I_), cp(gs), cp(nz), cp(out), cp(orb), FRT if frt is None else frt); assert n == 2 * nrel; return (out, orb, tback / K) if orbit else out
 
 # ---------------------------------------------------------------- where things are
 _INV = np.linalg.inv(F._SGR @ F._ICRS2GAL)
@@ -60,30 +61,41 @@ def body(o, vsun=F.VSUN, **k):
 
 # ---------------------------------------------------------------- turning points: the same steps for the sky and for computed streams
 WL, WT = (30.0, 110.0), (130.0, 200.0)
-def top(r, ph, half=25.0):
-    """top of a parabola through r(phi) within half degrees of the largest r; phi unwrapped, degrees"""
-    ok = np.isfinite(r)
+def top(r, ph, e=None, half=25.0, it=4):
+    """top of a weighted parabola through r(phi), phi unwrapped in degrees, e the errors of r (AMENDMENT_A3): start at the largest three-bin average, centre again on the parabola's own top"""
+    ok = np.isfinite(r); e = np.ones(len(r)) if e is None else e
     if ok.sum() < 5: return np.nan, np.nan
-    r, ph = r[ok], ph[ok]; i = int(np.argmax(r)); k = np.abs(ph - ph[i]) <= half
-    if k.sum() < 4: return np.nan, np.nan
-    c = np.polyfit(ph[k] - ph[i], r[k], 2)
-    if c[0] >= 0: return np.nan, np.nan
-    x = -c[1] / (2 * c[0]); return (c[2] - c[1] ** 2 / (4 * c[0]), ph[i] + x) if abs(x) <= half + 10 else (np.nan, np.nan)
-def bins(pos, win, minn=4, bmax=20.0, dscale=1.0):
-    lo, la, d = lonlat(pos); e = np.arange(win[0], win[1] + 1e-9, 5.0); r, p = np.full(len(e) - 1, np.nan), np.zeros(len(e) - 1); k0 = np.abs(la) <= bmax
+    r, ph, e = r[ok], ph[ok], e[ok]; w = 1 / e ** 2; N_ = np.abs(ph[:, None] - ph) <= 7.5; c = ph[int(np.argmax((N_ * w * r).sum(1) / (N_ * w).sum(1)))]; R = np.nan
+    for _ in range(it):
+        k = np.abs(ph - c) <= half
+        if k.sum() < 4: return np.nan, np.nan
+        q = np.polyfit(ph[k] - c, r[k], 2, w=1 / e[k])
+        if q[0] >= 0: return np.nan, np.nan
+        x = float(np.clip(-q[1] / (2 * q[0]), -15, 15)); R = float(np.polyval(q, x)); c = c + x
+    return R, float(c)
+def err_med(v): return max(0.5, 0.625 * float(np.subtract(*np.percentile(v, [84, 16])))) / math.sqrt(len(v)) + 0.3
+MINN = 8   # fewest stars in a bin, for the sky and for computed streams alike
+def bins(pos, win, minn=MINN, bmax=20.0):
+    lo, la, d = lonlat(pos); e = np.arange(win[0], win[1] + 1e-9, 5.0); r, p, er = np.full(len(e) - 1, np.nan), np.zeros(len(e) - 1), np.ones(len(e) - 1); k0 = np.abs(la) <= bmax
     for i in range(len(e) - 1):
-        c = 0.5 * (e[i] + e[i + 1]); k = k0 & (lo >= e[i]) & (lo < e[i + 1]); D = np.median(d[k]) if k.sum() >= minn else np.nan; r[i], p[i] = plane((F.P0 + (D if np.isfinite(D) else 60.0) * sky(c, 0.0)).reshape(3))
-    return r, np.degrees(np.unwrap(np.radians(p)))
+        c = 0.5 * (e[i] + e[i + 1]); k = k0 & (lo >= e[i]) & (lo < e[i + 1]); good = k.sum() >= minn; D = np.median(d[k]) if good else 60.0; x, y = plane((F.P0 + D * sky(c, 0.0)).reshape(1, 3)); p[i] = y[0]
+        if good: r[i] = x[0]; er[i] = err_med(d[k])
+    return r, np.degrees(np.unwrap(np.radians(p))), er
+ARC = (50.0, 230.0)   # degrees from the dwarf, seen from the Galactic centre: the first turn only (AMENDMENT_A3)
 def measure(out, wl=(5.0, 170.0), wt=(95.0, 330.0)):
-    """r_L, r_T, psi of a computed stream; arms by the angle ahead of or behind the dwarf, first turn only"""
-    a = np.degrees(out[:, 6]); A = out[(a > 15) & (a < 300)]; T = out[(a < -15) & (a > -320)]
+    """r_L, r_T, psi of a computed stream as seen from the Sun"""
+    a = np.degrees(out[:, 6]); A = out[(a > ARC[0]) & (a < ARC[1])]; T = out[(a < -ARC[0]) & (a > -ARC[1])]
     if len(A) < 30 or len(T) < 30: return np.full(3, np.nan)
     rl, pl = top(*bins(A[:, :3], wl)); rt, pt = top(*bins(T[:, :3], wt)); return np.array([rl, rt, abs((pt - pl + 180.0) % 360.0 - 180.0)])
 def measure_centre(out):
-    """the same for a watcher at the Galactic centre (KA1): 5 degree bins of the angle along the stream itself"""
+    """the same for a watcher at the Galactic centre (known answers): 5 degree bins of the angle along the stream itself"""
     a = np.degrees(out[:, 6]); r = np.sqrt((out[:, :3] ** 2).sum(1)); q = []
     for s in (1, -1):
-        e = np.arange(15.0, 300.1, 5.0); m = np.array([np.median(r[(s * a >= x) & (s * a < x + 5)]) if np.sum((s * a >= x) & (s * a < x + 5)) >= 4 else np.nan for x in e]); q.append(top(m, e + 2.5))
+        e = np.arange(ARC[0], ARC[1], 5.0); m, er = np.full(len(e), np.nan), np.ones(len(e))
+        for i, x in enumerate(e):
+            k = (s * a >= x) & (s * a < x + 5)
+            if k.sum() >= MINN: m[i] = np.median(r[k]); er[i] = err_med(r[k])
+        q.append(top(m, e + 2.5, er))
     return np.array([q[0][0], q[1][0], abs(360.0 - q[0][1] - q[1][1])])
 
 # ---------------------------------------------------------------- fields
@@ -192,8 +204,83 @@ def cmd_nbody(case, seed=1, n=6000, periods=2.5, rp=17.0, ra=75.0, dt=0.0015):
     boot = np.nanstd([measure_centre(o[np.random.default_rng(q).integers(0, n, n)]) for q in range(60)], 0); R = dict(case=case, seed=seed, n=n, period=P_, gyr=periods * P_, bound=bound, end=cen.tolist(), end_r=float(np.linalg.norm(cen[:3])), nbody=nb.tolist(), nbody_err=boot.tolist(), recipe=rec, diff10=(np.array(rec["10.0"]) - nb).tolist(), mass_used=mb, seconds=time.time() - t0)
     os.makedirs(os.path.join(HERE, "runs"), exist_ok=True); json.dump(R, open(os.path.join(HERE, "runs", f"nbody_{case}_{seed}.json"), "w"), indent=1); np.save(os.path.join(tempfile.gettempdir(), f"sgt1_nbody_{case}_{seed}.npy"), o)
     print(f"case {case} seed {seed}: {periods * P_:.2f} Gyr, bound at the end {bound[-1]:.2f}, dwarf ends at r = {R['end_r']:.1f} kpc; simulation {np.round(nb, 1)} +- {np.round(boot, 1)}; recipe at 5 / 10 / 20 km/s {[np.round(v, 1).tolist() for v in rec.values()]}  [{R['seconds']:.0f} s]", flush=True)
+def cmd_ka1b():
+    """recipe against the self-gravitating runs, from their saved ends"""
+    say, R = Out(), {"cases": []}; t0 = time.time(); say("SGT1 KA1b: the recipe against a dwarf that holds itself together (AMENDMENT_A1.md). Recipe: 6000 stars a side, 3 draws, at least 8 stars a bin")
+    pub = dict(b="published 57.2 +- 0.6, 100.3 +- 0.3, 110.6 +- 0.7", a="published 54.6 +- 1.0, 90.5 +- 1.2, 85.8 +- 1.3")
+    for fn in sorted(glob.glob(os.path.join(HERE, "runs", "nbody_*.json"))):
+        q = json.load(open(fn)); mk, M, a = NB[q["case"]]; fl = mk(); now = np.concatenate([q["end"], [500, 0, 0, 0, 0, 0]]); o = np.load(os.path.join(tempfile.gettempdir(), f"sgt1_nbody_{q['case']}_{q['seed']}.npy")); n = len(o); nb = measure_centre(o); bo = np.nanstd([measure_centre(o[np.random.default_rng(j).integers(0, n, n)]) for j in range(60)], 0); rec = {}
+        for sig in (5.0, 10.0, 20.0): rec[sig] = np.nanmean([measure_centre(stream(fl, now, 0.0, 1.0, q["mass_used"], a, sig, q["gyr"], nrel=6000, seed=j)) for j in (1, 2, 3)], 0)
+        d = rec[10.0] - nb; R["cases"].append(dict(case=q["case"], seed=q["seed"], nbody=nb.tolist(), nbody_err=bo.tolist(), recipe={str(k): v.tolist() for k, v in rec.items()}, diff=d.tolist(), ok=bool(np.all(np.abs(d) <= [3, 5, 5])), bound_end=q["bound"][-1], mass_used=q["mass_used"]))
+        say(f"  case {q['case']} (draw {q['seed']}, {q['gyr']:.2f} Gyr, bound at the end {q['bound'][-1]:.2f}): simulation {nb.round(1)} +- {bo.round(1)}; recipe {rec[10.0].round(1)}, difference {d.round(1)} {'within' if R['cases'][-1]['ok'] else 'OUTSIDE'} the lines (5 km/s: {rec[5.0].round(1)}; 20 km/s: {rec[20.0].round(1)})" + (f"; {pub[q['case']]}" if q["case"] in pub else ""))
+    R["ok"] = all(c["ok"] for c in R["cases"] if c["case"] in "abc"); R["accuracy"] = np.maximum(np.max([np.abs(c["diff"]) for c in R["cases"]], 0), [1.5, 3.0, 3.0]).tolist(); say(f"  KA1b {'PASS' if R['ok'] else 'FAIL'}; accuracy of the recipe used in the fits: {np.round(R['accuracy'], 2)}   [{time.time() - t0:.0f} s]"); save(R, say, "sgt1_ka1b")
+
+# ---------------------------------------------------------------- the dwarf with living gravity (AMENDMENT_A2.md)
+L.live.argtypes = [ctypes.POINTER(Gal), D_, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_int, ctypes.c_double, ctypes.c_int, D_, D_, D_, D_, D_]; _UNIT = {}
+def live(fl, now, Ml, al, m, a, tback, dt=0.003, n=6000, seed=1, orbit=False):
+    K = max(20, int(round(tback / dt))); h = tback / K / TU
+    if (n, seed) not in _UNIT: _UNIT[n, seed] = plummer(n, 1.0 / G, 1.0, np.random.default_rng(1000 + seed)); _UNIT[n, seed] -= _UNIT[n, seed].mean(0)
+    s0 = _UNIT[n, seed].copy(); s0[:, :3] *= a; s0[:, 3:] *= math.sqrt(G * m / a); s0 = np.ascontiguousarray(s0); now = np.ascontiguousarray(np.asarray(now, float)); nz = np.cross(now[:3], now[3:6]); nz = np.ascontiguousarray(nz / np.linalg.norm(nz)); out, orb, mb = np.zeros((n, 9)), np.zeros((K + 1, 4)), np.zeros(K // 10 + 1)
+    q = L.live(ctypes.byref(fl.g), cp(now), Ml, al, m / n, 0.1, K, h, n, cp(s0), cp(nz), cp(out), cp(orb), cp(mb)); assert q == n; return (out, orb, mb / m, tback / K) if orbit else out
+def cmd_ka1c():
+    """living gravity against the full simulation: four simulations laid on top of one another, six draws of the program (AMENDMENT_A3.md)"""
+    say, R = Out(), {"cases": []}; t0 = time.time(); say("SGT1 KA1c: the dwarf with living gravity against the full simulation (AMENDMENT_A2.md, A3.md)"); pub = dict(b="; published (Gibbons et al.) 57.2 +- 0.6, 100.3 +- 0.3, 110.6 +- 0.7", a="; published 54.6 +- 1.0, 90.5 +- 1.2, 85.8 +- 1.3")
+    for c in "abcd":
+        fs = sorted(glob.glob(os.path.join(HERE, "runs", f"nbody_{c}_*.json"))); mk, M, a = NB[c]; fl = mk(); O, E, sg = [], [], []
+        for fn in fs: q = json.load(open(fn)); o = np.load(os.path.join(tempfile.gettempdir(), f"sgt1_nbody_{c}_{q['seed']}.npy")); O.append(o); E.append(q); sg.append(measure_centre(o))
+        o = np.vstack(O); n = len(o); nb = measure_centre(o); bo = np.nanstd([measure_centre(o[np.random.default_rng(j).integers(0, n, n)]) for j in range(60)], 0); now = np.concatenate([E[0]["end"], [500, 0, 0, 0, 0, 0]]); lv = [live(fl, now, 0.0, 1.0, M, a, E[0]["gyr"], n=6000, seed=j) for j in range(1, 7)]; one = np.array([measure_centre(x) for x in lv]); v = measure_centre(np.vstack(lv)); d = v - nb; ok = bool(np.all(np.abs(d) <= [3, 5, 5]))
+        R["cases"].append(dict(case=c, draws=len(fs), nbody=nb.tolist(), nbody_err=bo.tolist(), nbody_each=np.array(sg).tolist(), live=v.tolist(), live_each=one.tolist(), diff=d.tolist(), ok=ok, bound=[q["bound"][-1] for q in E], end_r=[q["end_r"] for q in E]))
+        say(f"  case {c}: {len(fs)} simulations {nb.round(1)} +- {bo.round(1)}; living gravity {v.round(1)} (one draw scatters by {np.nanstd(one, 0).round(1)}, {int(np.isnan(one).any(1).sum())} of 6 without a turn); difference {d.round(1)} {'within' if ok else 'OUTSIDE'} the lines{pub.get(c, '')}")
+    R["ok"] = all(c["ok"] for c in R["cases"] if c["case"] in "abc") and all(c["draws"] >= 4 for c in R["cases"]); R["accuracy"] = np.maximum(np.max([np.abs(c["diff"]) for c in R["cases"]], 0), [1.5, 3.0, 3.0]).tolist(); say(f"  KA1c {'PASS' if R['ok'] else 'FAIL'}; accuracy used in the fits: {np.round(R['accuracy'], 2)}   [{time.time() - t0:.0f} s]"); save(R, say, "sgt1_ka1c")
+
+# ---------------------------------------------------------------- the sky: PS1 RR Lyrae
+PS1 = os.path.join(REPO, "_external_data", "ps1_rrlyrae_sesar2017_J_AJ_153_204", "table5_subset.tsv"); CELL = 0.5; DE = np.arange(15.0, 135.01, CELL); DC = 0.5 * (DE[1:] + DE[:-1]); NS = np.arange(2.0, 6.01, 0.5)
+def ps1():
+    o = []
+    for l in open(PS1):
+        if l[0] in "#\n-dR": continue
+        q = l.split("\t")
+        try: o.append((float(q[0]), float(q[1]), float(q[2]), float(q[4])))
+        except ValueError: pass
+    a = np.array(o); a = a[a[:, 2] > 0.9]; d = 10 ** (a[:, 3] / 5 - 2); n = F.icrs_basis(a[:, 0], a[:, 1])[0] @ F.RM.T; return a, d, F.P0 + d[:, None] * n
+def back(c, n):
+    r = np.sqrt(((F.P0 + DC[:, None] * sky(c, 0.0)) ** 2).sum(1)); p = DC ** 2 * np.maximum(r, 5.0) ** -n; return p / p.sum()
+def em(H, B, mu, s, f, it=400, lo=0.0, hi=1e9, smax=12.0):
+    """rows of H: histograms. Gaussian (mu, s, share f) on the fixed background B. Returns mu, s, f, log-likelihood"""
+    mu, s, f = (np.full(len(H), float(v)) if np.isscalar(v) else v.copy() for v in (mu, s, f)); N = H.sum(1)
+    for _ in range(it):
+        g = np.exp(-0.5 * ((DC - mu[:, None]) / s[:, None]) ** 2) / (s[:, None] * math.sqrt(2 * math.pi)) * CELL; p = f[:, None] * g; w = p / (p + (1 - f[:, None]) * B + 1e-300) * H; W = w.sum(1) + 1e-9
+        mu = np.clip((w * DC).sum(1) / W, lo, hi); s = np.clip(np.sqrt((w * (DC - mu[:, None]) ** 2).sum(1) / W), 0.03 * mu, smax); f = np.clip(W / N, 1e-4, 0.999)
+    g = np.exp(-0.5 * ((DC - mu[:, None]) / s[:, None]) ** 2) / (s[:, None] * math.sqrt(2 * math.pi)) * CELL; return mu, s, f, (H * np.log(f[:, None] * g + (1 - f[:, None]) * B + 1e-300)).sum(1)
+ARMS = dict(L=((30.0, 110.0), (30.0, 70.0)), T=((130.0, 200.0), (60.0, 130.0)))
+def cmd_data(nboot=1000):
+    say, R, t0 = Out(), {}, time.time(); a, d, pos = ps1(); lo, la, dd = lonlat(pos); say(f"SGT1 data: {len(a)} PS1 RR Lyrae with S3ab > 0.9; distances agree to {np.abs(dd / d - 1).max():.1e}"); rng = np.random.default_rng(12); boot = {}
+    for arm, (wl, wd) in ARMS.items():
+        e = np.arange(wl[0], wl[1] + 1e-9, 5.0); rows = []; rb = np.full((nboot, len(e) - 1), np.nan); r0 = np.full(len(e) - 1, np.nan); ph = np.zeros(len(e) - 1)
+        for i in range(len(e) - 1):
+            c = 0.5 * (e[i] + e[i + 1]); k = (np.abs(la) < 9.0) & (lo >= e[i]) & (lo < e[i + 1]); H = np.histogram(d[k], DE)[0].astype(float)[None]; ph[i] = plane((F.P0 + 60.0 * sky(c, 0.0)).reshape(1, 3))[1][0]
+            if H.sum() < 20: rows.append(dict(lon=c, n=int(H.sum()))); continue
+            best = None
+            for n in NS:
+                B = back(c, n)
+                for m0 in np.arange(wd[0] + 3, wd[1], 6.0):
+                    q = em(H, B, m0, 4.0, 0.2, 120, *wd)
+                    if best is None or q[3][0] > best[0] + 1e-6: best = (q[3][0], n, q)
+            n = best[1]; B = back(c, n); q = em(H, B, best[2][0], best[2][1], best[2][2], 600, *wd); L0 = max((H * np.log(back(c, m) + 1e-300)).sum() for m in NS); gain = float(q[3][0] - L0); D = float(q[0][0]); r0[i], ph[i] = (float(x[0]) for x in plane((F.P0 + D * sky(c, 0.0)).reshape(1, 3)))
+            Hb = rng.poisson(np.repeat(H, nboot, 0)).astype(float); qb = em(Hb, B, np.full(nboot, D), np.full(nboot, float(q[1][0])), np.full(nboot, float(q[2][0])), 150, *wd); rb[:, i] = plane(F.P0 + qb[0][:, None] * sky(c, 0.0))[0]
+            rows.append(dict(lon=c, n=int(H.sum()), bg=float(n), D=D, eD=float(qb[0].std()), width=float(q[1][0]), stars=float(q[2][0] * H.sum()), gain=gain, r=float(r0[i]), phi=float(ph[i]), er=float(rb[:, i].std())))
+        ok = np.array([("D" in q) and q["gain"] >= 5.0 and q["stars"] >= MINN for q in rows]); r0[~ok] = np.nan; rb[:, ~ok] = np.nan; ph = np.degrees(np.unwrap(np.radians(ph))); er = np.array([q.get('er', 1.0) for q in rows]) + 0.3; t = top(r0, ph, er); boot[arm] = np.array([top(x, ph, er) for x in rb]); R[arm] = dict(rows=rows, r=t[0], phi=t[1], er=float(np.nanstd(boot[arm][:, 0])), ephi=float(np.nanstd(boot[arm][:, 1])), used=ok.tolist()); say(f"arm {arm}: longitudes {wl}, distances {wd}")
+        for q, u in zip(rows, ok): say("   " + (f"{q['lon']:6.1f}  n {q['n']:4d}  D {q['D']:6.1f} +- {q['eD']:4.1f}  width {q['width']:4.1f}  stream stars {q['stars']:6.1f}  gain {q['gain']:6.1f}  r {q['r']:6.1f}  phi {q['phi']:7.1f} {'' if u else ' (not used)'}" if "D" in q else f"{q['lon']:6.1f}  n {q['n']} too few"))
+        say(f"   top of the parabola: r = {t[0]:.2f} +- {R[arm]['er']:.2f} kpc at phi = {t[1]:.1f} +- {R[arm]['ephi']:.1f} deg")
+    psi = abs((R["T"]["phi"] - R["L"]["phi"] + 180) % 360 - 180); b = np.abs((boot["T"][:, 1] - boot["L"][:, 1] + 180) % 360 - 180); R["obs"] = [R["L"]["r"], R["T"]["r"], psi]; R["err"] = [R["L"]["er"], R["T"]["er"], float(np.nanstd(b))]
+    say(f"MY THREE NUMBERS: r_L {R['obs'][0]:.2f} +- {R['err'][0]:.2f}, r_T {R['obs'][1]:.2f} +- {R['err'][1]:.2f} kpc, psi {psi:.2f} +- {R['err'][2]:.2f} deg"); say("published: Belokurov 47.8 +- 0.5, 102.5 +- 2.5, 93.2 +- 3.5; Hernitschek (my conversion) 45.9, 98.4, 99.0")
+    far = [all(abs(x - y) > z for x, y, z in ((R["obs"][j], B_[j], [5, 5, 6][j]), (R["obs"][j], H_[j], [5, 5, 6][j]))) for B_, H_ in (((47.8, 102.5, 93.2), (45.9, 98.4, 99.0)),) for j in range(3)]; R["ok"] = not any(far); say(f"differs from both published sets by more than 5 kpc or 6 deg: {far} -> {'usable' if R['ok'] else 'NO VERDICT until explained'}   [{time.time() - t0:.0f} s]"); save(R, say, "sgt1_data")
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "help"
     if c == "known": cmd_known()
     elif c == "nbody": cmd_nbody(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1)
+    elif c == "ka1b": cmd_ka1b()
+    elif c == "ka1c": cmd_ka1c()
+    elif c == "data": cmd_data()
     else: print(__doc__)
