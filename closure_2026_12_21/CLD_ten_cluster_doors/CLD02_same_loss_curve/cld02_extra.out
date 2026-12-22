@@ -1,0 +1,43 @@
+CLD02 extra: second routes, selection bracket, the curve's own errors in the joint test; kappa = 1/2, 5.41 and L* FITTED; adopts nothing
+
+SECOND ROUTE 1 chi-square with every shared offset fitted: differs from the tool by 7.1e-15 at most: PASS
+SECOND ROUTE 2 eFEDS 2e14: +0.1893 against +0.1893
+SECOND ROUTE 2 eFEDS 5e13: +0.2004 against +0.2003
+SECOND ROUTE 2 HSC outer: +0.1021 against +0.1020
+SECOND ROUTE 2 worst difference 0.0001 dex (limit 0.01): PASS
+
+SELECTION, change of log10(data / prediction) if clusters are picked by X-ray luminosity (gas scatter 0.061 dex at fixed mass, 0.10 dex more in luminosity), calibrators complete / picked the same way
+  median lg M500 13.7: +0.013 / +0.004 dex   (picked clusters hold +0.017 dex more gas than the mean at their mass; n 906397)
+  median lg M500 14.0: +0.016 / +0.004 dex   (picked clusters hold +0.020 dex more gas than the mean at their mass; n 281409)
+  median lg M500 14.3: +0.021 / +0.003 dex   (picked clusters hold +0.024 dex more gas than the mean at their mass; n 67703)
+  median lg M500 14.6: +0.028 / +0.003 dex   (picked clusters hold +0.032 dex more gas than the mean at their mass; n 11205)
+  median lg M500 14.9: +0.045 / +0.004 dex   (picked clusters hold +0.049 dex more gas than the mean at their mass; n 849)
+  formb, primary curve with that shift on the X-ray picked rows, calibrators complete: chi-square 32.32 / 29.83, p 0.014 / 0.028
+  formb, primary curve with that shift on the X-ray picked rows, calibrators picked alike: chi-square 26.71 / 24.30, p 0.062 / 0.111
+  lcdm, primary curve with that shift on the X-ray picked rows, calibrators complete: chi-square 43.08 / 41.22, p 0.000 / 0.001
+  lcdm, primary curve with that shift on the X-ray picked rows, calibrators picked alike: chi-square 35.57 / 33.75, p 0.005 / 0.009
+
+WITH THE CURVE'S OWN SHARED ERRORS (level 0.021 dex, slope 0.025 per dex, hydrostatic scale 10 % on every row but X-COP), my own copy of the joint test, printed only
+  formb h 0.672 all 17       : chi-square 25.32 for 17, p 0.088: CONSISTENT; pulls KiDS shear scale -0.9, eRASS1 gas scale -2.2
+  formb h 0.672 without XXL  : chi-square 11.45 for 16, p 0.781: CONSISTENT
+  formb h 0.672 without eFEDS: chi-square 25.02 for 15, p 0.050: TENSION
+  formb h 0.686 all 17       : chi-square 23.07 for 17, p 0.147: CONSISTENT; pulls KiDS shear scale -0.8, eRASS1 gas scale -2.2
+  formb h 0.686 without XXL  : chi-square 9.21 for 16, p 0.905: CONSISTENT
+  formb h 0.686 without eFEDS: chi-square 22.77 for 15, p 0.089: CONSISTENT
+  lcdm  h 0.672 all 17       : chi-square 33.27 for 17, p 0.010: TENSION; pulls HSC shear scale +0.8, CLASH lensing scale +1.1, eRASS1 gas scale -1.7, eFEDS gas scale -0.8, hydrostatic scale -0.8
+  lcdm  h 0.672 without XXL  : chi-square 16.73 for 16, p 0.403: CONSISTENT
+  lcdm  h 0.672 without eFEDS: chi-square 28.99 for 15, p 0.016: TENSION
+  lcdm  h 0.686 all 17       : chi-square 31.57 for 17, p 0.017: TENSION; pulls HSC shear scale +0.9, CLASH lensing scale +1.2, eRASS1 gas scale -1.7, eFEDS gas scale -0.8, hydrostatic scale -0.8
+  lcdm  h 0.686 without XXL  : chi-square 14.80 for 16, p 0.539: CONSISTENT
+  lcdm  h 0.686 without eFEDS: chi-square 27.29 for 15, p 0.026: TENSION
+
+ADDED AFTER THE NUMBERS WERE SEEN, printed only. Both models with the same eFEDS row errors: standard cosmology's stored ones are half of form B's
+  stored rows    h 0.672: form B 22.30 (p 0.173), with the other's errors 30.56 (p 0.023); standard cosmology 28.15 (p 0.043), with the other's errors 19.54 (p 0.299)
+  stored rows    h 0.686: form B 20.42 (p 0.253), with the other's errors 28.00 (p 0.045); standard cosmology 26.10 (p 0.073), with the other's errors 17.60 (p 0.415)
+  primary curve  h 0.672: form B 26.55 (p 0.065), with the other's errors 26.99 (p 0.058); standard cosmology 35.09 (p 0.006), with the other's errors 32.51 (p 0.013)
+  primary curve  h 0.686: form B 24.12 (p 0.116), with the other's errors 24.58 (p 0.105); standard cosmology 33.26 (p 0.010), with the other's errors 30.66 (p 0.022)
+what each row adds to the chi-square (all 17 less the fit without that row), h 0.672, stored -> primary curve
+  formb: XXL 5.8 -> 14.3; KiDS inner, all 3.4 -> 5.5; KiDS outer, heavy 2.2 -> 3.8; eFEDS 5e13 1.2 -> 0.1; KiDS middle band, mid 0.8 -> 1.8; KiDS middle band, cool 1.0 -> 0.2; HSC outer 1.1 -> 1.8
+  lcdm: XXL 6.7 -> 17.5; eFEDS 5e13 5.8 -> 0.1; CLASH 0.3 -> 2.3; HSC 0.5-1.4 Mpc 0.5 -> 1.7; KiDS inner, all 5.9 -> 7.0; KiDS outer, heavy 3.8 -> 4.8; eFEDS 2e14 0.2 -> 0.9
+  mass trend b, formb, h 0.672, stored -> primary: all +0.00 -> -0.15 +- 0.06; without XXL +0.13 -> -0.03 +- 0.07; without eFEDS -0.04 -> -0.18 +- 0.06
+  mass trend b, lcdm, h 0.672, stored -> primary: all +0.05 -> -0.07 +- 0.04; without XXL +0.11 -> +0.00 +- 0.05; without eFEDS -0.08 -> -0.20 +- 0.06
