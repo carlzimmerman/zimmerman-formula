@@ -1,4 +1,6 @@
-# ENV2 main program, result: inner CANNOT TELL, middle CANNOT TELL [FRAGILE], outer CANNOT TELL (control 3 fails there; the frozen rule read literally says LOWER). Section 6: form B NO POWER; law alone, counted lumps, larger of law and lump CANNOT TELL, on both footings. The gate's lenses are NOT alone: 85 per cent have a forbidden neighbour seen.
+# ENV2 main program, result: inner CANNOT TELL, middle CANNOT TELL [FRAGILE], outer CANNOT TELL (control 3 fails there; the frozen rule read literally says LOWER). Section 6: form B NO POWER; law alone, counted lumps, larger of law and lump CANNOT TELL, on both footings. The gate's lenses are NOT alone: 85 per cent have a forbidden neighbour seen. (The blind second program agrees on the words of section 5 and on the share: `COMPARISON.md`.)
+
+**Note by the lead:** that these lenses are mostly not alone was found before, by KSI1 (2026-12-03) and in the published note KIL1. This lane repeats and extends it; see `COMPARISON.md`.
 
 2026-12-22. Information only: adopts nothing, moves no gate word, the gate and its files are untouched. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Criteria 72185a4c23. Programs, controls and power cfde78c6e7, committed before the first neighbour was looked up. Choices: `DEPARTURES.md`.
 
