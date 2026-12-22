@@ -1,0 +1,261 @@
+lake env lean NWT1N_MUTATE.lean, run in fable_independent_2026/lean_2026 (Lean 4.34.0-rc2) on 2026-12-21
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NWT1N_MUTATE.lean:558:89: error: unsolved goals
+q : ℂ
+hq : ‖q‖ < 1
+hf : DiffContOnCl ℂ (fun z => (1 - q * z)⁻¹) (ball 0 1)
+hw : q ∈ ball 0 1
+h : I * ∫ (x : ℝ) in 0..2 * Real.pi, (1 - 2 * q * ↑(Real.cos x) + q ^ 2)⁻¹ = 2 * ↑Real.pi * I * (1 - q * q)⁻¹
+hint :
+  ∀ (θ : ℝ),
+    deriv (circleMap 0 1) θ • (circleMap 0 1 θ - q)⁻¹ • (1 - q * circleMap 0 1 θ)⁻¹ =
+      I * (1 - 2 * q * ↑(Real.cos θ) + q ^ 2)⁻¹
+hI : I ≠ 0
+⊢ ↑Real.pi * I * (1 - q ^ 2)⁻¹ * 2 = ↑Real.pi * I * (1 + q ^ 2)⁻¹ * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NWT1N_MUTATE.lean:589:100: error: unsolved goals
+q : ℂ
+h0 : q ≠ 0
+hq : ‖q‖ < 1
+hq2 : 1 - q ^ 2 ≠ 0
+c1 : Continuous fun θ => ↑(Real.cos θ)
+i1 : IntervalIntegrable (fun θ => ↑(Real.cos θ)) volume 0 (2 * Real.pi)
+i2 : IntervalIntegrable (fun x => (q + q⁻¹) / 2) volume 0 (2 * Real.pi)
+i3 :
+  IntervalIntegrable (fun θ => (1 - q ^ 2) ^ 2 / (2 * q) * (1 - 2 * q * ↑(Real.cos θ) + q ^ 2)⁻¹) volume 0 (2 * Real.pi)
+⊢ q ^ 2 * 2 = q ^ 2
+NWT1N_MUTATE.lean:605:125: error: unsolved goals
+q : ℂ
+h0 : q ≠ 0
+hq : ‖q‖ < 1
+s h : ℝ
+hs : s ≠ 0
+hh : h ≠ 0
+hZ : (q + q⁻¹) / 2 = ↑s - ↑h * I
+hs' : ↑s ≠ 0
+k0 : -(starRingEnd ℂ) q ≠ 0
+k1 : ‖-(starRingEnd ℂ) q‖ < 1
+hZ' : (-(starRingEnd ℂ) q + (-(starRingEnd ℂ) q)⁻¹) / 2 = -(↑s + ↑h * I)
+im1 : ∀ (θ : ℝ), ↑s - ↑h * I - ↑(Real.cos θ) ≠ 0
+im2 : ∀ (θ : ℝ), -(↑s + ↑h * I) - ↑(Real.cos θ) ≠ 0
+pf :
+  ∀ (θ : ℝ),
+    ↑(Real.sin θ) ^ 2 / (↑s ^ 2 - (↑(Real.cos θ) + ↑h * I) ^ 2) =
+      1 / (2 * ↑s) * (↑(Real.sin θ) ^ 2 / ((q + q⁻¹) / 2 - ↑(Real.cos θ))) -
+        1 / (2 * ↑s) * (↑(Real.sin θ) ^ 2 / ((-(starRingEnd ℂ) q + (-(starRingEnd ℂ) q)⁻¹) / 2 - ↑(Real.cos θ)))
+cs : Continuous fun θ => ↑(Real.sin θ) ^ 2
+cc : Continuous fun θ => ↑(Real.cos θ)
+j1 :
+  IntervalIntegrable (fun θ => 1 / (2 * ↑s) * (↑(Real.sin θ) ^ 2 / ((q + q⁻¹) / 2 - ↑(Real.cos θ)))) volume 0
+    (2 * Real.pi)
+j2 :
+  IntervalIntegrable
+    (fun θ => 1 / (2 * ↑s) * (↑(Real.sin θ) ^ 2 / ((-(starRingEnd ℂ) q + (-(starRingEnd ℂ) q)⁻¹) / 2 - ↑(Real.cos θ))))
+    volume 0 (2 * Real.pi)
+hre : q + (starRingEnd ℂ) q = ↑(2 * q.re)
+this :
+  1 / (2 * ↑s) * (2 * ↑Real.pi * q) - 1 / (2 * ↑s) * (2 * ↑Real.pi * -(starRingEnd ℂ) q) =
+    ↑Real.pi / ↑s * (q + (starRingEnd ℂ) q)
+⊢ 2 * ↑q.re = ↑q.re
+NWT1N_MUTATE.lean:651:20: error: Application type mismatch: The argument
+  h
+has type
+  ‖Z + w‖ < 1
+but is expected to have type
+  ‖Z + w‖ < 1 / 2
+in the application
+  And.intro h
+NWT1N_MUTATE.lean:657:23: error: linarith failed to find a contradiction
+Z : ℂ
+hZ : Z.im ≠ 0
+w : ℂ
+hw : Z ^ 2 - 1 = w * w
+hp : (Z + w) * (Z - w) = 1
+a0 : Z + w ≠ 0
+b0 : Z - w ≠ 0
+i1 : (Z + w)⁻¹ = Z - w
+i2 : (Z - w)⁻¹ = Z + w
+hn : ‖Z + w‖ * ‖Z - w‖ = 1
+h : 1 < ‖Z + w‖
+a✝ : 1 / 2 ≤ ‖Z - w‖
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NWT1N_MUTATE.lean:660:36: error: unsolved goals
+q : ℂ
+s : ℝ
+h0 : q ≠ 0
+hs : s ≠ 0
+h : q.re * (1 + ‖q‖ ^ 2) / (2 * ‖q‖ ^ 2) = s
+hn : ‖q‖ ^ 2 ≠ 0
+h1 : 1 + ‖q‖ ^ 2 ≠ 0
+hr : q.re ≠ 0
+⊢ 4 = 3
+NWT1N_MUTATE.lean:669:36: error: linarith failed to find a contradiction
+b : ℝ
+h0 : 0 < b
+h1 : b < 1
+a✝ : 1 * (1 + b ^ 2) ≤ 4 * b ^ 2
+⊢ False
+failed
+NWT1N_MUTATE.lean:679:54: error: Type mismatch
+  k1
+has type
+  4 * ‖q‖ ^ 2 / (1 + ‖q‖ ^ 2) < 2
+but is expected to have type
+  4 * ‖q‖ ^ 2 / (1 + ‖q‖ ^ 2) < 1
+NWT1N_MUTATE.lean:703:72: error: Type mismatch
+  key t ht
+has type
+  (∫ (θ : ℝ) in 0..2 * Real.pi, ↑(Real.sin θ) ^ 2 / (↑t ^ 2 - (↑(Real.cos θ) + ↑h * I) ^ 2)).re ≤ 2 * Real.pi
+but is expected to have type
+  (re ∘ fun x => ∫ (t : ℝ) in 0..2 * Real.pi, ↑(Real.sin t) ^ 2 / (↑x ^ 2 - (↑(Real.cos t) + ↑h * I) ^ 2)) t ≤ Real.pi
+NWT1N_MUTATE.lean:704:4: error: Type mismatch
+  key s hs
+has type
+  (∫ (θ : ℝ) in 0..2 * Real.pi, ↑(Real.sin θ) ^ 2 / (↑s ^ 2 - (↑(Real.cos θ) + ↑h * I) ^ 2)).re ≤ 2 * Real.pi
+but is expected to have type
+  (∫ (θ : ℝ) in 0..2 * Real.pi, ↑(Real.sin θ) ^ 2 / (↑s ^ 2 - (↑(Real.cos θ) + ↑h * I) ^ 2)).re ≤ Real.pi
+NWT1N_MUTATE.lean:732:2: error: 'show' tactic failed, pattern
+  ?m.652 = 1 / Real.pi * ∫ (θ : ℝ) in 0..2 * Real.pi, H θ
+is not definitionally equal to target
+  2 / Real.pi * ∫ (θ : ℝ) in 0..Real.pi, H θ =
+    2 / Real.pi * ∫ (θ : ℝ) in 0..2 * Real.pi, Real.sin θ ^ 2 * g (Real.cos θ)
+NWT1N_MUTATE.lean:801:13: error: unsolved goals
+μ : Measure ℝ
+inst✝ : IsFiniteMeasure μ
+W0 eta : ℝ
+hW : 0 < W0
+he : 0 < eta
+hp : 0 < Real.pi
+hWc : ↑W0 ≠ 0
+h2 : 0 ≤ 2 * Real.pi
+G : ℝ → ℝ → ℂ := fun θ O => ↑(Real.sin θ) ^ 2 / (↑O ^ 2 - (↑(W0 * Real.cos θ) + ↑eta * I) ^ 2)
+cG : Continuous (Function.uncurry G)
+bG : ∀ (θ O : ℝ), ‖G θ O‖ ≤ 1 / eta ^ 2
+ν : Measure ℝ := volume.restrict (Set.Ioc 0 (2 * Real.pi))
+iG : Integrable (Function.uncurry G) (ν.prod μ)
+swap : ∫ (θ : ℝ), ∫ (O : ℝ), G θ O ∂μ ∂ν = ∫ (O : ℝ), ∫ (θ : ℝ), G θ O ∂ν ∂μ
+up : (∫ (O : ℝ), ∫ (θ : ℝ), G θ O ∂ν ∂μ).re ≤ 2 * Real.pi / W0 ^ 2 * μ.real Set.univ
+ii : Integrable (fun θ => ∫ (O : ℝ), G θ O ∂μ) ν
+e0 : (∫ (θ : ℝ), ∫ (O : ℝ), G θ O ∂μ ∂ν).re = ∫ (θ : ℝ), (∫ (O : ℝ), G θ O ∂μ).re ∂ν
+e1 :
+  ∫ (θ : ℝ) in 0..2 * Real.pi, Real.sin θ ^ 2 * (∫ (O : ℝ), 1 / (↑O ^ 2 - (↑(W0 * Real.cos θ) + ↑eta * I) ^ 2) ∂μ).re =
+    (∫ (θ : ℝ), ∫ (O : ℝ), G θ O ∂μ ∂ν).re
+⊢ 2 * μ.real Set.univ = μ.real Set.univ
+NWT1N_MUTATE.lean:805:38: error: unsolved goals
+case calc.step
+μ : Measure ℝ
+inst✝ : IsFiniteMeasure μ
+W0 eta C : ℝ
+hW : 0 < W0
+he : 0 < eta
+keep : ∀ (w : ℝ), |w| ≤ W0 → C ≤ (∫ (O : ℝ), 1 / (↑O ^ 2 - (↑w + ↑eta * I) ^ 2) ∂μ).re
+hp : 0 < Real.pi
+cw : Continuous fun x => √(1 - x ^ 2)
+low : Real.pi / 2 * C ≤ ∫ (x : ℝ) in -1..1, √(1 - x ^ 2) * (∫ (O : ℝ), 1 / (↑O ^ 2 - (↑(W0 * x) + ↑eta * I) ^ 2) ∂μ).re
+⊢ 2 * μ.real Set.univ / W0 ^ 2 ≤ 1 * μ.real Set.univ / W0 ^ 2
+NWT1N_MUTATE.lean:820:54: error: unsolved goals
+case calc.step
+μ : Measure ℝ
+inst✝ : IsFiniteMeasure μ
+W0 : ℝ
+hW : 0 < W0
+gap : ∀ᵐ (O : ℝ) ∂μ, W0 ≤ |O|
+pt : ∀ᵐ (O : ℝ) ∂μ, 1 / O ^ 2 ≤ 1 / W0 ^ 2
+ii : Integrable (fun O => 1 / O ^ 2) μ
+⊢ μ.real Set.univ / W0 ^ 2 ≤ μ.real Set.univ / (2 * W0 ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NWT1N_MUTATE.lean:830:128: error: unsolved goals
+q : ℂ
+h0 : q ≠ 0
+hq : ‖q‖ < 1
+hn : ‖-q‖ < 1
+hs : 1 - q ^ 2 ≠ 0
+pt :
+  ∀ (φ : ℝ),
+    ↑(Real.cos φ) ^ 2 / (↑(Real.cos φ) ^ 2 - ((q + q⁻¹) / 2) ^ 2) =
+      1 -
+        ((1 + q ^ 2) / 2 * (1 - 2 * q * ↑(Real.cos φ) + q ^ 2)⁻¹ +
+          (1 + q ^ 2) / 2 * (1 - 2 * -q * ↑(Real.cos φ) + (-q) ^ 2)⁻¹)
+i1 : IntervalIntegrable (fun φ => (1 + q ^ 2) / 2 * (1 - 2 * q * ↑(Real.cos φ) + q ^ 2)⁻¹) volume 0 (2 * Real.pi)
+i2 : IntervalIntegrable (fun φ => (1 + q ^ 2) / 2 * (1 - 2 * -q * ↑(Real.cos φ) + (-q) ^ 2)⁻¹) volume 0 (2 * Real.pi)
+i0 : IntervalIntegrable (fun x => 1) volume 0 (2 * Real.pi)
+⊢ -(q ^ 2 * 4) = 2 - q ^ 2 * 2 + q ^ 2 * (1 + q ^ 2)⁻¹ * 4 - q ^ 4 * (1 + q ^ 2)⁻¹ * 2 - (1 + q ^ 2)⁻¹ * 2
+NWT1N_MUTATE.lean:861:51: error: linarith failed to find a contradiction
+c : ℝ
+hc : c < 3
+fin : IsFiniteMeasure ext
+mass : ext.real Set.univ = Real.pi
+a✝ : (2 - c) / 8 ≤ 0
+⊢ False
+failed
+NWT1N_MUTATE.lean:906:29: error: linarith failed to find a contradiction
+rho nu1 D W eps G4 : ℝ
+hD : 0 < D
+hW : 0 < W
+hG : 0 < G4
+h : (1 - eps) * nu1 * W ^ 2 / G4 * D ≤ 2 * (rho * D)
+e : (1 - eps) * (nu1 * D / G4) * W ^ 2 = (1 - eps) * nu1 * W ^ 2 / G4 * D
+h2 : (1 - eps) * nu1 * W ^ 2 ≤ 2 * rho * G4
+a✝ : rho * G4 < (1 - eps) * nu1 * W ^ 2
+⊢ False
+failed
+NWT1N_MUTATE.lean:909:86: error: unsolved goals
+nu1 eps G4 rho0 tg tx : ℝ
+hG : 0 < G4
+hr : 0 < rho0
+hx : 0 < tx
+hg : tg ^ 2 = 1 / (G4 * rho0)
+⊢ (1 - eps) * nu1 * 3 = (1 - eps) * nu1 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+NWT1N_MUTATE.lean:912:100: error: unsolved goals
+l : ℝ
+hl : 1 < l
+a : l ≠ 0
+b : l - 1 ≠ 0
+c : 2 * l + 1 ≠ 0
+⊢ l * 8 = -8 + l * 8
+'NWT1N.poisson_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.semicircle_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.mode_integral_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.exists_root_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.kernel_value_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.kernel_range_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.mode_value_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.mode_le_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.to_angle_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.band_average_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.response_bound_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.gap_bound_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.chi_ext_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.sharp_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.density_form_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.time_reading_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT1N.globe_alt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

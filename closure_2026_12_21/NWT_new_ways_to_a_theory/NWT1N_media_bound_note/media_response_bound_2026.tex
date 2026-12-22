@@ -1,0 +1,211 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.76in,vmargin=0.67in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\setlist{topsep=2pt,partopsep=0pt,parsep=0pt,itemsep=1.5pt}
+\usepackage[hidelinks]{hyperref}
+\linespread{0.955}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+% \V{key}{printed}: a number taken from a computer output. trace_numbers.py checks each one against its source.
+\newcommand{\V}[2]{#2}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}}
+\title{\vspace{-3.4em}How Dense Must an Invisible Medium Be\\ to Carry a Galaxy's Extra Gravity to a Moving Body?\\[4pt] \normalsize A sum-rule bound for passive, linear media at rest. The method is known; its use here appears to be new.}
+\author{Carl P.\ Zimmerman\quad{\small Briar Creek Tech}\qquad{\small 21 December 2026 (draft for reading, not deposited)}}
+\date{}
+\begin{document}
+\sloppy
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\maketitle
+\vspace{-1.6em}
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only.} Stars and gas in galaxies feel more pull than the visible matter supplies. Suppose the extra pull is the ordinary Newtonian weight of an invisible medium that the visible matter pulls into shape. Such a medium has inertia, so it needs time to rearrange itself. This note gives a least density: a thinner medium cannot keep up with bodies that move at speeds up to $w$.
+
+\section*{On this page}
+\begin{enumerate}
+\item \textbf{Result.} Take a disturbance of wavenumber $k$ (size $1/k$) in the visible matter. To keep a share $1-\varepsilon$ of the extra pull that belongs to it at every speed up to $w$, a medium that falls and flows like ordinary matter, responds in proportion, can only absorb energy, and sits at rest needs a density
+\[ \rho\ \ge\ \frac{(1-\varepsilon)(\nu-1)\,w^2k^2}{8\pi G},\qquad \nu=\frac{\text{total pull of the disturbance}}{\text{its Newtonian pull}}. \]
+This is necessary, not sufficient. It follows from an inequality whose constant, 2, cannot be improved.
+\item \textbf{Size.} Let the medium be at rest and as dense as the halo that the law itself puts around a galaxy of visible mass $M_b$. For quadrupole (two-lobed) disturbances it can then keep 90 per cent of the pull only below \V{vr_can_lo}{0.92} to \V{vr_can_hi}{1.24} (canonical $a_0$) or \V{vr_alt_lo}{0.92} to \V{vr_alt_hi}{1.23} (alt) times $\sqrt{GM_b/r}$, about the orbital speed the visible mass alone would give. (Canonical and alt are the programme's two values of the law's constant $a_0$.) Spread evenly at today's mean density of cold dark energy, it is too thin by a factor of at least \V{short_can}{2,900} to keep 90 per cent at 100~km\,s$^{-1}$ or faster, and \V{half_can}{1,600} to keep half (canonical; on alt, computed separately, \V{short_alt}{3,200} and \V{half_alt}{1,790}). A medium that stays this thin cannot supply even the galaxy's own halo, with nothing moving. All this is for \V{grid_r}{10 to 100}~kpc and galaxies of \V{grid_m}{$10^{9.4}$ to $10^{11.5}$}~$M_\odot$. A dipole (one-sided) disturbance needs about a quarter as much (Section~\ref{sec:num}).
+\item \textbf{Not covered.} A response that is not proportional; superfluid, dipolar, and AQUAL- or AeST-type theories (some khronon versions apart); and a medium that travels with its galaxy (Section~\ref{sec:scope}).
+\item \textbf{Not new.} The method. It is standard in optics, and its pieces have been used for stars and black holes, several times this year. That such a medium must respond fast enough has also been said before, and two papers of this month take up moving bodies in khronon theories (Section~\ref{sec:prior}).
+\item \textbf{New, as far as we found.} The least density itself, for any medium of this kind that is to supply a galaxy law's extra pull, uniform or not and with its own gravity included; and the numbers.
+\end{enumerate}
+
+\section{What is assumed}
+\noindent\emph{About the medium}
+\begin{itemize}
+\item[P2] \emph{Coupling.} Ordinary matter acts on the medium only through its Newtonian potential, and the medium's gravitational and inertial masses are equal. (If their ratio is $\pm q$, the inertial density needed falls as $1/q^2$.)
+\item[P3] \emph{Mass.} The medium's mass is conserved, and its mass flux is its momentum density.
+\item[P4a] \emph{Stability.} Left alone, the medium stays in equilibrium: it has no growing mode.
+\item[P4b] \emph{Passivity.} No time course of the added potential can take net energy out of the medium: its absorption is never negative. This does not follow from P4a; Section~\ref{sec:proof} gives a counterexample.
+\item[P5] \emph{Linearity.} Its response is proportional to the added potential, never runs ahead of it, and obeys the same rule at all times. This is separate: a passive medium can respond out of proportion, and a linear one can be active.
+\end{itemize}
+\emph{About the task}
+\begin{itemize}
+\item[P1] \emph{Weight.} The extra pull is the Newtonian gravity of the medium's own mass.
+\item[P6] \emph{Law.} The static response asked of the medium is the one the galaxy law prescribes.
+\item[P7] \emph{Keeping up.} At least $1-\varepsilon$ of that response survives, in step with the body, at every speed up to $w$. (A medium tuned to isolated speeds escapes the bound.)
+\item[P8] \emph{At rest.} The medium rests in the host galaxy or, without one, on average. It does not travel with the body.
+\end{itemize}
+
+\section{The bound and its proof}\label{sec:proof}
+Ordinary matter adds a small potential $\lambda(t)f(\mathbf x)$, with $f$ a fixed real shape. We watch $F(t)=\int\rho f\,d^3x$, the quantity that $\lambda$ couples to. By P5,
+\begin{equation}\label{eq:chi}
+\delta F(t)=-\int_0^\infty\! R(\tau)\,\lambda(t-\tau)\,d\tau,\qquad \chi_f(z)=\int_0^\infty\! R(\tau)\,e^{iz\tau}d\tau\quad(\im z>0).
+\end{equation}
+The second integral converges because no mode grows (P4a). A drive that is switched on slowly, $\lambda\propto e^{\eta t}\cos\omega t$ with $\eta>0$, meets $\chi_f(\omega+i\eta)$. The real part is the response in step with the drive, which supplies the extra pull. The imaginary part is the lag, which only gives drag. The medium's own gravity is part of $\chi_f$, because $f$ is the potential of the ordinary matter alone. Let $\rho_0$ be the density of the undisturbed medium, uniform or not, and let $S_f=\int\rho_0\,|\nabla f|^2\,d^3x$, taken to be finite.
+
+\begin{theorem}\label{th}
+Assume \textup{P2--P5}. For every $W_0>0$ and every switch-on rate $\eta>0$,
+\begin{equation}\label{eq:avg}
+\frac2\pi\int_{-1}^{1}\sqrt{1-x^2}\;\re\chi_f(W_0x+i\eta)\,dx\ \le\ \frac{2S_f}{W_0^2}.
+\end{equation}
+So if the medium is to supply a response $A$, and keeps at least $(1-\varepsilon)A$ in step with the drive at every $|\omega|\le W_0$, then $(1-\varepsilon)A\le 2S_f/W_0^2$. No constant below $2$ will do. If the medium absorbs nothing below $W_0$, its static response is at most $S_f/W_0^2$: the constant is then $1$.
+\end{theorem}
+
+\step{Step 1: a kick fixes the total weight.} Take $\lambda(t)=\lambda_0\delta(t)$. By P2 every element of the medium gains the velocity $-\lambda_0\nabla f$, however it was moving. Internal forces, the medium's own gravity included, are finite and cannot act in an instant. So $F$ is unchanged just after the kick, while by P3 its rate $dF/dt=\int\rho\,\mathbf v\cdot\nabla f\,d^3x$ has jumped by $-\lambda_0S_f$. In terms of \eqref{eq:chi}, $R(0^+)=0$ and $R'(0^+)=S_f$, hence $y^2\chi_f(iy)\to S_f$ as $y\to\infty$. This is the $f$-sum rule. It needs neither uniformity nor thermal equilibrium.
+
+\step{Step 2: passivity makes every weight positive.} The added potential does work on the medium at the rate $-\lambda\,dF/dt$. Drive it with $\lambda=\re(\lambda_0e^{-izt})$, $\im z=\eta>0$, and switch it off at $t=0$. Averaged over the phase of $\lambda_0$, the work done is $|\lambda_0|^2\,\im[z\chi_f(z)]/4\eta$, and by P4b it is not negative. So $h(z)=z\chi_f(z)$ has $\im h\ge0$ in the upper half-plane, and by Step~1 $-iy\,h(iy)\to S_f$. By Nevanlinna's theorem \cite{GT00,BLG11}, $h(z)=\int d\sigma(u)/(u-z)$ with a positive measure $\sigma$ of total mass $S_f$. Since $R$ is real, $\sigma$ is even, and folding it gives
+\begin{equation}\label{eq:rep}
+\chi_f(z)=\int_{[0,\infty)}\frac{d\mu(\Omega)}{\Omega^2-z^2},\qquad d\mu\ge0,\qquad \int d\mu=S_f .
+\end{equation}
+The medium responds like a set of oscillators whose positive weights add up to $S_f$. Damping appears as a continuous spread of $\Omega$.
+
+\step{Step 3: average over the band.} Write $\avg{\cdot}$ for the average over $x$ in \eqref{eq:avg}; its weight integrates to one. Put $s=\Omega/W_0$, $h=\eta/W_0$ and $Z=s+ih$. Splitting into partial fractions and using $x\to-x$, an oscillator of unit weight contributes $K/W_0^2$ to the left side of \eqref{eq:avg}, with
+\[ K=\re\Big\langle\frac{1}{s^2-(x+ih)^2}\Big\rangle=\frac1s\,\re\Big\langle\frac1{Z-x}\Big\rangle . \]
+Let $q$ be the root of $q+1/q=2Z$ with $|q|<1$. For $x=\cos\theta$ we have $\frac{1}{Z-\cos\theta}=\frac{2q}{1-q^2}\big(1+2\sum_{n\ge1}q^n\cos n\theta\big)$, and the weight becomes $\frac2\pi\sin^2\theta\,d\theta=\frac1\pi(1-\cos2\theta)\,d\theta$ on $[0,\pi]$. Only $n=0$ and $n=2$ survive, so $\avg{1/(Z-x)}=2q$. The real part of $q+1/q=2Z$ reads $\re q\,(1+|q|^{-2})=2s$. Therefore
+\begin{equation}\label{eq:K}
+K=\frac{2\re q}{s}=\frac{4|q|^2}{1+|q|^2}<2
+\end{equation}
+(for $s=0$ by continuity). Integrating over $d\mu$ gives \eqref{eq:avg}.
+
+\step{Step 4: the constant.} The weights $d\mu=\frac{2A}{\pi}\,\Omega^2(W_0^2-\Omega^2)^{-1/2}d\Omega$ on $[0,W_0)$, which masses held by springs can realise, add up to $AW_0^2/2$. They give $\chi_f(z)=A\big(1-z/\sqrt{z^2-W_0^2}\big)$, whose real part tends to $A$ as $\eta\to0$, uniformly on every band narrower than $W_0$. Such a band can be as close to $W_0$ as we like, so no constant below 2 will do. If $\mu$ has no weight below $W_0$, then $\chi_f(0)=\int d\mu/\Omega^2\le S_f/W_0^2$, with equality for one oscillator at $W_0$. \hfill$\qed$
+
+\para{Passive is more than stable.} As $\eta\to0$, $K$ is exactly 2 for $s<1$ and $2(s-\sqrt{s^2-1})/s<2$ for $s>1$. Weights inside the band may then have either sign; positivity is needed only above $W_0$. There stability cannot replace it. Take a mode held on top of a steep potential hill by a force at right angles to its velocity, as a magnetic field exerts, and tie to it a mass that sits on a small hill of its own. The pair has positive kinetic energy, no growing motion and the correct $S_f$, yet a probe that pushes the mass finds \V{gyro_lo}{2.0} to \V{gyro_hi}{8.7} times the limit in the examples computed. One of its modes carries negative energy, so it is stable but not passive. P4b holds for a stable collisionless medium whose distribution function depends on energy alone and falls with it. For rotating or anisotropic media it has to be shown case by case.
+
+\section{From response to density}\label{sec:dens}
+Let the added ordinary matter have density $\delta\rho_b$, so that $\nabla^2f=4\pi G\,\delta\rho_b$, and let $\psi$ be the static potential of the medium's response $\delta\rho$. The law sets the boost of this matter's own field, $\nu_f=\int\delta\rho_b\,(f+\psi)\,d^3x\,/\int\delta\rho_b\,f\,d^3x$. By Green's identity $\int\delta\rho\,f=\int\delta\rho_b\,\psi$, so the static response the law asks for is $A=(\nu_f-1)\int|\nabla f|^2d^3x\,/\,4\pi G$. Theorem~\ref{th} then gives the following.
+
+\begin{corollary}
+Under \textup{P1--P8}, the medium's density averaged with weight $|\nabla f|^2$ obeys
+\begin{equation}\label{eq:rho}
+\avg{\rho_0}_f\equiv\frac{\int\rho_0|\nabla f|^2d^3x}{\int|\nabla f|^2d^3x}\ \ge\ \frac{(1-\varepsilon)(\nu_f-1)\,W_0^2}{8\pi G}.
+\end{equation}
+\end{corollary}
+
+\step{Uniform medium.} A body with velocity $\mathbf w$ drives the wavevector $\mathbf k$ at frequency $\mathbf k\cdot\mathbf w$. By P7 the band is $|\omega|\le kw$, so $W_0=kw$, and \eqref{eq:rho} is the formula on the first page. (In an isotropic medium one speed is enough, because the directions of $\mathbf k$ fill the band. If only the plain average over directions had to keep its share, the constant 2 would become about $\frac12\ln(2W_0/\eta)$, which is \V{flat_K}{3.8} for $\eta=10^{-3}W_0$.)
+
+\step{Disturbance inside a host galaxy.} A pattern of angular order $l$ at radius $r$ that moves at speed $v$ has frequencies up to $lv/r$. By P7, $W_0=lw/r$. (In an isotropic medium, or a spherical host that does not rotate, travelling and standing patterns respond alike, so a real $f$ is enough.)
+
+\step{In times.} With $t_g=(4\pi G\rho)^{-1/2}$, the time in which the medium's own gravity acts, the bound says that $1/W_0$ must be at least $t_g\sqrt{(1-\varepsilon)(\nu-1)/2}$. A medium cannot follow what goes past much faster than it could fall together.
+
+\step{A known case.} In a uniform liquid globe held together by its own gravity, all the weight for $f=r^lY_{lm}$ sits in one mode \cite{R94}, at Kelvin's frequency $\omega^2=\frac{8\pi G\rho}{3}\frac{l(l-1)}{2l+1}$ \cite{K63}. The constant-1 case is then an equality and returns the textbook Love number $3/[2(l-1)]$ for every $l\ge2$.
+
+\section{Numbers for a galaxy law}\label{sec:num}
+We take the programme's law, $g_N=g^2/(a_0+g)$ with $a_0=\kappa c\sqrt{G\rho_\Lambda}$ \cite{Z26}. Here $\kappa=1/2$ is fitted, not derived. Two values of $a_0$ are carried side by side and never combined: canonical \V{a0can}{9.3603}$\times10^{-11}$, and alt \V{a0alt}{1.1312}$\times10^{-10}$~m\,s$^{-2}$, which has the critical density in place of $\rho_\Lambda$. The law is used in its AQUAL form \cite{BM84}, linearised about a host with point mass $M_b$: the coefficient is $(y^2+2y)/(1+y)^2$ along the host's field and $y/(1+y)$ across it, with $y=g/a_0$. The probe is a thin shell of order $l=2$ and radius $r$. Today's mean density of cold dark energy (the programme's name for the cold part of the cosmic budget, here \V{ratio}{5.41} times the baryons, a fitted ratio) is \V{mean}{2.28}$\times10^{-27}$~kg\,m$^{-3}$.
+
+\suppressfloats[t]
+\begin{table}[t]
+\centering\small
+\caption{Keeping 90 per cent of the pull at $w=100$~km\,s$^{-1}$, $l=2$. Left: needed density of a uniform medium, divided by the cosmic mean. Right: needed density divided by the average \eqref{eq:rho} of the host's own halo (the one whose Newtonian pull is the law's extra pull), taken at rest. Above 1 the halo cannot keep up; below 1 the bound allows it to, but does not promise it. Every entry grows as $w^2$. For half the pull multiply by $5/9$.}\label{tab}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{needed / cosmic mean} & \multicolumn{3}{c}{needed / own halo}\\
+$\log_{10}(M_b/M_\odot)$ & 9.4 & 10.45 & 11.5 & 9.4 & 10.45 & 11.5\\
+\midrule
+canonical, $r=10$ kpc & \V{S:canonical:9.4:10}{$3.3\times10^5$} & \V{S:canonical:10.45:10}{$7.7\times10^4$} & \V{S:canonical:11.5:10}{$1.1\times10^4$} & \V{B:canonical:9.4:10}{9.9} & \V{B:canonical:10.45:10}{0.74} & \V{B:canonical:11.5:10}{0.048}\\
+\phantom{canonical,} $r=30$ kpc & \V{S:canonical:9.4:30}{$1.2\times10^5$} & \V{S:canonical:10.45:30}{$3.3\times10^4$} & \V{S:canonical:11.5:30}{$7.3\times10^3$} & \V{B:canonical:9.4:30}{32} & \V{B:canonical:10.45:30}{2.6} & \V{B:canonical:11.5:30}{0.19}\\
+\phantom{canonical,} $r=100$ kpc & \V{S:canonical:9.4:100}{$3.7\times10^4$} & \V{S:canonical:10.45:100}{$1.1\times10^4$} & \V{S:canonical:11.5:100}{$2.9\times10^3$} & \V{B:canonical:9.4:100}{110} & \V{B:canonical:10.45:100}{9.4} & \V{B:canonical:11.5:100}{0.78}\\
+\midrule
+alt, $r=10$ kpc & \V{S:alt:9.4:10}{$3.7\times10^5$} & \V{S:alt:10.45:10}{$8.7\times10^4$} & \V{S:alt:11.5:10}{$1.3\times10^4$} & \V{B:alt:9.4:10}{10} & \V{B:alt:10.45:10}{0.75} & \V{B:alt:11.5:10}{0.049}\\
+\phantom{alt,} $r=30$ kpc & \V{S:alt:9.4:30}{$1.3\times10^5$} & \V{S:alt:10.45:30}{$3.6\times10^4$} & \V{S:alt:11.5:30}{$8.3\times10^3$} & \V{B:alt:9.4:30}{32} & \V{B:alt:10.45:30}{2.6} & \V{B:alt:11.5:30}{0.20}\\
+\phantom{alt,} $r=100$ kpc & \V{S:alt:9.4:100}{$4.0\times10^4$} & \V{S:alt:10.45:100}{$1.2\times10^4$} & \V{S:alt:11.5:100}{$3.2\times10^3$} & \V{B:alt:9.4:100}{110} & \V{B:alt:10.45:100}{9.5} & \V{B:alt:11.5:100}{0.79}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{The host's own halo, at rest,} passes for quadrupole disturbances only below the speeds given on the first page. At 30~kpc the limit is about \V{wmax_hi}{225}~km\,s$^{-1}$ for $10^{11.5}\,M_\odot$ and about \V{wmax_lo}{18} for $10^{9.4}\,M_\odot$, on either value of $a_0$. To pass is not enough: solved directly in the first computation, the programme's own medium responds with the wrong sign in \V{nec_fail}{2} of the \V{nec_all}{4} cells where the right half of Table~\ref{tab} is below 1, on each value of $a_0$. Smaller bodies are harder to follow. A satellite of size $1/k=1$~kpc moving at 200~km\,s$^{-1}$ through a $10^{11.5}\,M_\odot$ host at 30~kpc needs \V{sat_can_lo}{88} to \V{sat_can_hi}{267} (canonical) or \V{sat_alt_lo}{94} to \V{sat_alt_hi}{272} (alt) times the halo's density there. (The range is for patterns along and across the host's field, from the uniform-medium formula at the local density. It holds only where the satellite's pull is a small change to the host's field.)
+
+\para{A medium at the mean density} falls short in every cell, least at $10^{11.5}\,M_\odot$, 100~kpc and 100~km\,s$^{-1}$: by factors of \V{own_can}{2,910} (canonical) and \V{own_alt}{3,240} (alt). In that cell its own gravity needs $t_g=\V{tg}{23}$~Gyr to act, while the disturbance changes in $1/W_0=\V{tx}{0.49}$~Gyr. The halo that the law asks for there itself averages about \V{halo_can}{3,700} (canonical) or \V{halo_alt}{4,100} (alt) times the mean. So a medium that stays at the mean density fails even with nothing moving, and the halo is the more useful comparison. Gravitational charges of both signs do not help: where charge and mass are equal in size, the net charge cannot exceed the total mass. The need grows as $w^2$ and roughly as $l^2$; where the host's field is weak it falls roughly as $1/r$ and as $M_b^{-1/2}$. For the broadest pattern, a dipole ($l=1$), the smallest shortfall is only \V{dip_can}{785} (canonical) or \V{dip_alt}{870} (alt), with the recoil of the host left out.
+
+\para{How accurate.} The numbers are from a second, independent solution. The first computation (the programme's work item NWT1) gave densities \V{diff_lo}{0.8} to \V{diff_hi}{2.2} per cent higher (\V{lane_can}{2,940} and \V{lane_alt}{3,260} in the cell above), because its grid smooths the kink at the shell; the right half of Table~\ref{tab} differs by up to \V{diff_B}{2.9} per cent. The QUMOND form of the law \cite{Mil10} asks for \V{q_lo}{2} to \V{q_hi}{10} per cent more extra pull in every cell. The expansion of the universe is neglected; it is far slower than every band edge in Table~\ref{tab}.
+
+\section{What the bound does not cover}\label{sec:scope}
+\begin{itemize}
+\item \emph{Response out of proportion (P5).} The bound is about small disturbances. It does not speak about how a galaxy's halo, far denser than the cosmic mean, forms from a thin medium.
+\item \emph{Superfluid media} \cite{BK15}\emph{.} They act on ordinary matter by a direct force carried by sound waves (P1 fails). A different condition applies there: a star moving faster than the sound speed radiates \cite{Mis22}.
+\item \emph{Dipolar media.} One version has slowly growing modes, as its authors say (P4a fails) \cite{BLT09}. In another the constituents carry gravitational charge of both signs (P2 fails) \cite{B07,BB15}. Step~1 needs only the square of the charge-to-mass ratio, so small disturbances of that second kind of medium obey a bound of the same form, in terms of its total inertial density. We have not worked out what this means for those models' galaxies, where the response is not small.
+\item \emph{AQUAL- and AeST-type theories} \cite{BM84,SZ21}\emph{.} Gravity itself is changed, and no medium's weight supplies the pull (P1 fails). Khronon versions without an expansion term are an exception for small disturbances (Section~\ref{sec:prior}). With that term P3 fails, and even a very thin medium keeps up with bodies slower than its waves \cite{Pro26}.
+\item \emph{A medium that travels with its galaxy (P8), or that need not follow the law (P6).} An ordinary halo bound to its own galaxy is both, so it is not touched.
+\item \emph{Active media (P4b)}, including stable ones held up by magnetic-type forces.
+\end{itemize}
+The list need not be complete, and nothing here shows that any published theory is ruled out.
+
+\para{It applies to this programme too.} In one limit of the programme's own field theory (its clock charge held at rest, with no mass term and no screening length) P1 to P6 hold at linear order. So there too, as in \cite{Dom26}, a small body that crosses a host galaxy fast cannot draw its extra pull from the host's medium: the satellite above cannot keep 90 per cent of it beyond \V{ceil_can_lo}{12} to \V{ceil_can_hi}{21}~km\,s$^{-1}$ (canonical) or \V{ceil_alt_lo}{12} to \V{ceil_alt_hi}{21} (alt). This is about satellites, not rotation curves. Whether a whole galaxy in motion keeps its extra pull is a separate question, still open.
+
+\section{Prior work, and what is new}\label{sec:prior}
+\noindent\textbf{The method is known in optics.} Causality, passivity and the $f$-sum rule together limit how large the refractive index of a transparent material can be over a band of frequencies \cite{SMM21}; Skaar and Seip had earlier bounded the variation of a metamaterial's index over a finite band \cite{SS06}. Gustafsson and Sj\"oberg bound how closely a passive medium can hold its permittivity to a chosen value across a band. They include a version set by the plasma frequency, and they find the same factor of two between absorbing and loss-free bands \cite{GS10}. General accounts are in \cite{BLG11,MM26}. The average in Step~3 is the Stieltjes transform of the semicircle law, a standard formula.
+
+\para{Its pieces are known in gravity.} For a self-gravitating star, the sum rule of Step~1 is Reisenegger's, derived from the star's normal modes \cite{R94}. Nelson and Tremaine set out linear response and the fluctuation--dissipation theorem for stellar systems \cite{NT99}. This year Modrekiladze, Rothstein and Wilson-Gerow use the $f$-sum rule of a medium to show that the logarithm in dynamical friction is universal \cite{MRW26}, and Kehagias and Riotto use causality and passivity to bound how a star's tidal response changes with frequency \cite{KR26}. Related bounds and sum rules for single bodies are in \cite{ALSS26,MS26,M26}.
+
+\para{That the medium must respond fast enough has been said before.} In Zhao and Li's model the field that carries the extra pull can take 10 to 100~Gyr to respond, too slow to follow the formation of galaxies \cite{ZL10}. Marsen takes a real mass that re-forms around each body almost at once, and leaves its response time open \cite{Mar26}. Tenev's medium builds up only part of the extra pull around a body that crosses its own length too fast \cite{Ten26}. Couchot and co-authors give a least density, for a medium of vacuum fluctuations, from the lifetime they assume for these \cite{CDRSU23}. Blanchet's dipolar medium has a ``plasma frequency'' whose formula ties density, susceptibility and frequency together as our constant-1 case does, but for the response to the total field \cite{B07}. Bernard and Blanchet note that in weak fields it is the rate at which the medium's own gravity acts, and expect the polarisation to follow the field even where galaxies change fast \cite{BB15}.
+
+\para{Two papers of this month ask our question for one kind of theory.} In khronon versions of MOND (modified Newtonian dynamics) the extra pull is the gravity of a conserved fluid. Domiriganji shows that, without the paper's relaxation term, this fluid answers a small disturbance at one frequency for each direction, tied to density and static response exactly as in our constant-1 case. With or without that term, the Sun, or a satellite inside its host, moves too fast to gather a halo \cite{Dom26}. Procaccia estimates that 28 of 30 satellites could not hold a halo they already had, and leaves open whether a new one forms on the way \cite{Pro26}. In equilibrium the law itself fixes the density. Neither paper gives a least density for keeping up, or looks at media in general.
+
+\para{What appears to be new} is the combination: the least density \eqref{eq:rho}, with the best constant in its inequality, for any medium at rest that obeys P2 to P5 and is to supply a galaxy law's extra pull to a moving body by its weight; and the numbers of Section~\ref{sec:num}. Three searches on 21 December 2026 (between them arXiv, INSPIRE, OpenAlex, DataCite and the web; logged beside this note) found no earlier statement. Only the third found \cite{Dom26,Pro26}, so there may be more.
+
+\section{What has been checked, and how}\label{sec:checks}
+\begin{itemize}
+\item \emph{Machine-checked (Lean~4 with Mathlib, standard axioms only).} All of Theorem~\ref{th} that follows from \eqref{eq:rep}, integrals included, for any positive spectrum of finite weight and any switch-on rate: inequality \eqref{eq:avg}; the limit on a response kept at every $|\omega|\le W_0$; that no constant below 2 will do; and the constant 1 when nothing is absorbed below $W_0$. Also the algebra from there to a density, its reading in times, and the globe's Love number. Each of the \V{n_lean}{17} listed theorems was altered once, and each altered copy fails.
+\item \emph{By hand only.} Steps~1 and 2 (the sum rule, and positive weights from passivity, which rests on Nevanlinna's theorem), and Section~\ref{sec:dens} up to \eqref{eq:rho} with its frequency bands. That a real medium satisfies P1 to P8 is assumed.
+\item \emph{Numerically.} Formula \eqref{eq:K} against direct quadrature at \V{n_quad}{4,000} random points; \V{n_osc}{20,000} random sets of oscillators and \V{n_damp}{3,000} random damped media, none above the limit; \V{n_lump}{6} lumpy media of \V{n_mass}{30} unequal masses held by springs and their own gravity, followed in time without \eqref{eq:rep}, whose average \eqref{eq:avg} reaches at most \V{lump_max}{0.95} of the limit; the counterexample; the globe; and every cell of Table~\ref{tab} by a second method. In four media with known responses (two self-gravitating gases, an electron plasma, an ideal gas) the first computation found that the response kept across a whole band is \V{k_sg}{0.024} to \V{k_pl}{0.62} of the most the bound allows.
+\item \emph{By separate AI reviewers.} One, given the claim but not its proof, re-derived it and searched \V{n_stream}{6,169} stable streaming media, where the largest such share was \V{stream_max}{0.50}. Two more checked this note, one its proof and numbers, one its references. What they found is listed beside the note.
+\end{itemize}
+One script ties every computed number here, to rounding, to its output, and holds all others to a fixed list; another checks the references. $\kappa=1/2$ and \V{ratio}{5.41} remain fitted. No registered result of the programme changes.
+
+\begin{thebibliography}{99}\fontsize{7.7}{9.1}\selectfont
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{SMM21} H.~Shim, F.~Monticone and O.~D. Miller, ``Fundamental limits to the refractive index of transparent optical materials'', Adv.\ Mater.\ \textbf{33}, 2103946 (2021), arXiv:2103.15697.
+\bibitem{SS06} J.~Skaar and K.~Seip, ``Bounds for the refractive indices of metamaterials'', J.\ Phys.\ D \textbf{39}, 1226 (2006), arXiv:physics/0507001.
+\bibitem{GS10} M.~Gustafsson and D.~Sj\"oberg, ``Sum rules and physical bounds on passive metamaterials'', New J.\ Phys.\ \textbf{12}, 043046 (2010).
+\bibitem{BLG11} A.~Bernland, A.~Luger and M.~Gustafsson, ``Sum rules and constraints on passive systems'', J.\ Phys.\ A \textbf{44}, 145205 (2011).
+\bibitem{MM26} O.~D. Miller and F.~Monticone, ``Fundamental limits in photonics and electromagnetics: a tutorial'', arXiv:2605.24738 (2026).
+\bibitem{GT00} F.~Gesztesy and E.~Tsekanovskii, ``On matrix-valued Herglotz functions'', Math.\ Nachr.\ \textbf{218}, 61 (2000).
+\bibitem{R94} A.~Reisenegger, ``Multipole moments of stellar oscillation modes'', ApJ \textbf{432}, 296 (1994).
+\bibitem{K63} W.~Thomson, ``Dynamical problems regarding elastic spheroidal shells and spheroids of incompressible liquid'', Phil.\ Trans.\ R.\ Soc.\ \textbf{153}, 583 (1863).
+\bibitem{NT99} R.~W. Nelson and S.~Tremaine, ``Linear response, dynamical friction and the fluctuation dissipation theorem in stellar dynamics'', MNRAS \textbf{306}, 1 (1999), arXiv:astro-ph/9707161.
+\bibitem{MRW26} B.~Modrekiladze, I.~Z. Rothstein and J.~Wilson-Gerow, ``A unified treatment of the self-force problem'', arXiv:2609.01644 (2026).
+\bibitem{KR26} A.~Kehagias and A.~Riotto, ``A bound on the dynamical Love number'', arXiv:2607.26686 (2026); ``Universal relations meet causality: bounding the dynamical Love number of neutron stars'', arXiv:2610.08546 (2026).
+\bibitem{ALSS26} T.~Apostolidis, A.~Longo, B.~Salehian and L.~Santoni, ``Toward the CompactHedron: bounds on neutron stars from microscopic principles'', arXiv:2609.36025 (2026).
+\bibitem{MS26} D.~McLoughlin and M.~P. Solon, ``Bounds on Love numbers and quasinormal modes from the surface impedance'', arXiv:2611.33285 (2026).
+\bibitem{M26} M.~Mohsenvand, ``Absorption of impulsive gravitational fronts by matter and by black holes'', arXiv:2612.16383 (2026).
+\bibitem{ZL10} H.~S. Zhao and B.~Li, ``Dark fluid: a unified framework for modified Newtonian dynamics, dark matter, and dark energy'', ApJ \textbf{712}, 130 (2010), arXiv:0804.1588.
+\bibitem{Ten26} T.~G. Tenev, ``The dark-matter effect in the cosmic fabric model. I. A derived renewal law for galaxies, its field theory, and small-scale screening'', version 3, Zenodo, doi:10.5281/zenodo.25400254 (2026).
+\bibitem{Mar26} J.~R. Marsen, ``Can galaxy dynamics be explained by real non-baryonic mass and Newtonian gravity?'', version 2.0.2, Zenodo, doi:10.5281/zenodo.24407159 (2026).
+\bibitem{CDRSU23} F.~Couchot, A.~Djannati-Ata\"i, S.~Robertson, X.~Sarazin and M.~Urban, ``Gravitational effects of free-falling quantum vacuum'', arXiv:2302.01624 (2023).
+\bibitem{Dom26} M.~Domiriganji, ``Dynamical khronon in khronometric QUMOND: a screened Solar System and a conflict with the dwarf spheroidals of the Milky Way'', Zenodo, doi:10.5281/zenodo.25507591 (2026).
+\bibitem{Pro26} F.~Procaccia, ``Moving sources and the static limit in khronometric MOND'', figshare, doi:10.6084/m9.figshare.35352124.v4 (2026).
+\bibitem{B07} L.~Blanchet, ``Gravitational polarization and the phenomenology of MOND'', Class.\ Quant.\ Grav.\ \textbf{24}, 3529 (2007), arXiv:astro-ph/0605637.
+\bibitem{BLT09} L.~Blanchet and A.~Le~Tiec, ``Dipolar dark matter and dark energy'', Phys.\ Rev.\ D \textbf{80}, 023524 (2009), arXiv:0901.3114.
+\bibitem{BB15} L.~Bernard and L.~Blanchet, ``Phenomenology of dark matter via a bimetric extension of general relativity'', Phys.\ Rev.\ D \textbf{91}, 103536 (2015), arXiv:1410.7708.
+\bibitem{BK15} L.~Berezhiani and J.~Khoury, ``Theory of dark matter superfluidity'', Phys.\ Rev.\ D \textbf{92}, 103510 (2015), arXiv:1507.01019.
+\bibitem{Mis22} T.~Mistele, ``Cherenkov radiation from stars constrains hybrid MOND dark matter models'', JCAP \textbf{11} (2022) 008, arXiv:2103.16954.
+\bibitem{BM84} J.~Bekenstein and M.~Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?'', ApJ \textbf{286}, 7 (1984).
+\bibitem{Mil10} M.~Milgrom, ``Quasi-linear formulation of MOND'', MNRAS \textbf{403}, 886 (2010).
+\bibitem{SZ21} C.~Skordis and T.~Z\l{}o\'snik, ``New relativistic theory for modified Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{127}, 161302 (2021), arXiv:2007.00082.
+\bibitem{Z26} C.~P. Zimmerman, ``The one-half in $a_0=\frac12c\sqrt{G\rho_\Lambda}$: a thermal-vector derivation, uniqueness, robustness, and the failure map of the $a_0$ framework'', version 1.21, Zenodo, doi:10.5281/zenodo.25466771 (2026).
+\end{thebibliography}
+\end{document}
