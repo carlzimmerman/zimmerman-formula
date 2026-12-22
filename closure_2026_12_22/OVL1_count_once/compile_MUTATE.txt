@@ -1,0 +1,456 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:783:89: error: unsolved goals
+a x : ℝ
+ha : 0 < a
+hx : 0 ≤ x
+h : a + x ≠ 0
+⊢ x * a + x ^ 2 = x * a * 2 + x ^ 2 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:787:63: error: unsolved goals
+a x : ℝ
+⊢ x ^ 2 * (1 / 2) = x ^ 2
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:792:58: error: linarith failed to find a contradiction
+case h1
+a b : ℝ
+ha : 0 < a
+hb : 0 ≤ b
+hs : √(b ^ 2 / 4 + a * b) ^ 2 = b ^ 2 / 4 + a * b
+hl : 0 ≤ law a b
+a✝ : (b / 2 + √(b ^ 2 / 4 + a * b)) ^ 2 < 2 * b * (a + (b / 2 + √(b ^ 2 / 4 + a * b)))
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:795:81: error: linarith failed to find a contradiction
+case h1
+a b : ℝ
+ha : 0 < a
+hb : 0 ≤ b
+h1 : dF a (law a b) + dFc a (law a b) = law a b
+h2 : dF a (law a b) = b
+a✝ : law a b - b < dF a (law a b)
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:809:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max ?m.200 ?m.201
+in the target expression
+  law a b = min (law a b) (b + c)
+
+a b c y u : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+hlaw : 0 ≤ law a b
+hx : law a b - b = dFc a (law a b)
+hy : 0 ≤ y
+hu : 0 ≤ u
+htot : dFc a y + dF a (y + u) = b + c
+hu0 : 0 < u
+hbar : dF a (y + u) = b
+hT : y + u = law a b
+hcy : dFc a y = c
+hyl : y < law a b
+hlt : c < law a b - b
+hca : c < a
+hn : ¬law a b ≤ b + c
+⊢ law a b = min (law a b) (b + c)
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:816:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max (law a b) (b + c)
+in the target expression
+  b + c = min (law a b) (b + c)
+
+a b c y : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+hlaw : 0 ≤ law a b
+hx : law a b - b = dFc a (law a b)
+hy : 0 ≤ y
+hlock : b ≤ dF a y
+hu : 0 ≤ 0
+htot : dFc a y + dF a y = b + c
+hyy : y = b + c
+hl : law a b ≤ b + c
+⊢ b + c = min (law a b) (b + c)
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:821:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max (law a b) (b + c)
+in the target expression
+  y + u = min (law a b) (b + c)
+
+case pos
+a b c y u : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+hlaw : 0 ≤ law a b
+hx : law a b - b = dFc a (law a b)
+h1 : y = b + c
+h2 : y + u = min (law a b) (b + c)
+hl : law a b ≤ b + c
+⊢ Solves a b c y u
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:827:54: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max (law a b) (b + c)
+in the target expression
+  y + u = min (law a b) (b + c)
+
+case neg
+a b c y u : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+hlaw : 0 ≤ law a b
+hx : law a b - b = dFc a (law a b)
+h1 : y = a * c / (a - c)
+h2 : y + u = min (law a b) (b + c)
+hl : b + c < law a b
+⊢ Solves a b c y u
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:840:68: error: Application type mismatch: The argument
+  (max_rule ha hb hc).mpr ⟨rfl, ?m.52⟩
+has type
+  Solves a b c (coldPull a b c) ?m.45
+but is expected to have type
+  (fun p => Solves a b c p.1 p.2 ∧ 0 < p.2) (coldPull a b c, max (law a b) (b + c) - coldPull a b c)
+in the application
+  And.intro ((max_rule ha hb hc).mpr ⟨rfl, ?m.52⟩)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:840:96: error: unsolved goals
+a b c : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+⊢ coldPull a b c * 2 = max (law a b) (b + c)
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:842:43: error: Application type mismatch: The argument
+  h
+has type
+  Solves a b c (y, u).1 (y, u).2 ∧ 0 < (y, u).2
+but is expected to have type
+  Solves a b c ?m.69 ?m.70
+in the application
+  (max_rule ha hb hc).mp h
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:843:2: error: `simp` made no progress
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:855:40: error: linarith failed to find a contradiction
+case neg
+a b c y u : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+h : Solves a b c y u
+h1 : y = a * c / (a - c)
+hl : b + c < law a b
+hca : c < a
+a✝ : a * c < (b + c) * (a - c)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:857:114: error: unsolved goals
+a b : ℝ
+ha : 0 < a
+hb : 0 < b
+hl : 0 ≤ law a b
+h : a - dFc a (law a b) ≠ 0
+h2 : a + law a b ≠ 0
+⊢ a * law a b = a * law a b * 2
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:881:43: error: linarith failed to find a contradiction
+case h1
+a : ℝ
+ha : 0 < a
+W : ℝ → ℝ → ℝ
+h0 : W 0 0 = 0
+hlaw : ∀ (gc : ℝ), 0 ≤ gc → ∀ (gb : ℝ), gc < gb → HasDerivAt (fun x => W x gc) (dF a gb) gb
+hcont : ∀ (gc : ℝ), 0 ≤ gc → ContinuousOn (fun x => W x gc) (Ici gc)
+hnewton : ∀ (g : ℝ), 0 < g → HasDerivAt (fun x => W x x) g g
+hcontd : ContinuousOn (fun x => W x x) (Ici 0)
+gc : ℝ
+hgc : 0 ≤ gc
+gb : ℝ
+hgb : gc ≤ gb
+cF : ContinuousOn (F a) (Ici 0)
+e1 : W gb gc - F a gb = W gc gc - F a gc
+e3 : F a gc + Fc a gc = gc ^ 2 / 2
+e2 : W gc gc - gc ^ 2 / 2 = 0
+a✝ : W gb gc < F a gb + 2 * Fc a gc
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:926:4: error: linarith failed to find a contradiction
+case pos
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+a : ℝ
+ha : 0 < a
+y₁ u₁ y₂ u₂ : E
+hne : (y₁, u₁) ≠ (y₂, u₂)
+s t : ℝ
+hs : 0 < s
+ht : 0 < t
+hst : s + t = 1
+hN : ‖s • y₁ + t • y₂‖ ≤ s * ‖y₁‖ + t * ‖y₂‖
+hM : ‖s • u₁ + t • u₂‖ ≤ s * ‖u₁‖ + t * ‖u₂‖
+a1 : 0 ≤ ‖y₁‖
+a2 : 0 ≤ ‖y₂‖
+b1 : 0 ≤ ‖u₁‖
+b2 : 0 ≤ ‖u₂‖
+n0 : 0 ≤ ‖s • y₁ + t • y₂‖
+m0 : 0 ≤ ‖s • u₁ + t • u₂‖
+cy : 0 ≤ s * ‖y₁‖ + t * ‖y₂‖
+cu : 0 ≤ s * ‖u₁‖ + t * ‖u₂‖
+P1 : Fc a ‖s • y₁ + t • y₂‖ ≤ Fc a (s * ‖y₁‖ + t * ‖y₂‖)
+P2 : Fc a (s * ‖y₁‖ + t * ‖y₂‖) ≤ s * Fc a ‖y₁‖ + t * Fc a ‖y₂‖
+e : s * ‖y₁‖ + t * ‖y₂‖ + (s * ‖u₁‖ + t * ‖u₂‖) = s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖)
+c1 : 0 ≤ ‖y₁‖ + ‖u₁‖
+c2 : 0 ≤ ‖y₂‖ + ‖u₂‖
+d1 : 0 ≤ ‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖
+d2 : 0 ≤ s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖)
+Q1 : F a (‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖) ≤ F a (s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖))
+Q2 : F a (s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖)) ≤ s * F a (‖y₁‖ + ‖u₁‖) + t * F a (‖y₂‖ + ‖u₂‖)
+hy : y₁ = y₂
+hu : u₁ ≠ u₂
+key : F a (‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖) < s * F a (‖y₁‖ + ‖u₁‖) + t * F a (‖y₂‖ + ‖u₂‖)
+a✝ :
+  Fc a ‖s • y₁ + t • y₂‖ + F a (‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖) ≤
+    s * (Fc a ‖y₁‖ + F a (‖y₁‖ + ‖u₁‖)) + t * (Fc a ‖y₂‖ + F a (‖y₂‖ + ‖u₂‖))
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:934:4: error: linarith failed to find a contradiction
+case neg
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+a : ℝ
+ha : 0 < a
+y₁ u₁ y₂ u₂ : E
+hne : (y₁, u₁) ≠ (y₂, u₂)
+s t : ℝ
+hs : 0 < s
+ht : 0 < t
+hst : s + t = 1
+hN : ‖s • y₁ + t • y₂‖ ≤ s * ‖y₁‖ + t * ‖y₂‖
+hM : ‖s • u₁ + t • u₂‖ ≤ s * ‖u₁‖ + t * ‖u₂‖
+a1 : 0 ≤ ‖y₁‖
+a2 : 0 ≤ ‖y₂‖
+b1 : 0 ≤ ‖u₁‖
+b2 : 0 ≤ ‖u₂‖
+n0 : 0 ≤ ‖s • y₁ + t • y₂‖
+m0 : 0 ≤ ‖s • u₁ + t • u₂‖
+cy : 0 ≤ s * ‖y₁‖ + t * ‖y₂‖
+cu : 0 ≤ s * ‖u₁‖ + t * ‖u₂‖
+P1 : Fc a ‖s • y₁ + t • y₂‖ ≤ Fc a (s * ‖y₁‖ + t * ‖y₂‖)
+P2 : Fc a (s * ‖y₁‖ + t * ‖y₂‖) ≤ s * Fc a ‖y₁‖ + t * Fc a ‖y₂‖
+e : s * ‖y₁‖ + t * ‖y₂‖ + (s * ‖u₁‖ + t * ‖u₂‖) = s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖)
+c1 : 0 ≤ ‖y₁‖ + ‖u₁‖
+c2 : 0 ≤ ‖y₂‖ + ‖u₂‖
+d1 : 0 ≤ ‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖
+d2 : 0 ≤ s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖)
+Q1 : F a (‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖) ≤ F a (s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖))
+Q2 : F a (s * (‖y₁‖ + ‖u₁‖) + t * (‖y₂‖ + ‖u₂‖)) ≤ s * F a (‖y₁‖ + ‖u₁‖) + t * F a (‖y₂‖ + ‖u₂‖)
+hy : ¬y₁ = y₂
+key : Fc a ‖s • y₁ + t • y₂‖ < s * Fc a ‖y₁‖ + t * Fc a ‖y₂‖
+a✝ :
+  Fc a ‖s • y₁ + t • y₂‖ + F a (‖s • y₁ + t • y₂‖ + ‖s • u₁ + t • u₂‖) ≤
+    s * (Fc a ‖y₁‖ + F a (‖y₁‖ + ‖u₁‖)) + t * (Fc a ‖y₂‖ + F a (‖y₂‖ + ‖u₂‖))
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:948:46: error: Application type mismatch: The argument
+  funext h
+has type
+  G v₁ = G v₂
+of sort `Prop` but is expected to have type
+  V
+of sort `Type u_2` in the application
+  hG (funext h)
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:974:17: error: ring failed, ring expressions not equal
+a x : ℝ
+ha : 0 < a
+hx : 0 ≤ x
+h1 : dF a x + dFc a x = x
+h2 : F a x + Fc a x = x ^ 2 / 2
+⊢ x ^ 2 * (-1 / 2) = 0
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:979:2: error: linarith failed to find a contradiction
+a y u : ℝ
+ha : 0 < a
+hy : 0 ≤ y
+hu : 0 ≤ u
+h1 : hF a y + hFc a y = 0
+h2 : hF a y ≤ hF a (y + u)
+a✝ : 0 < hFc a y + hF a (y + u)
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1008:10: error: Application type mismatch: The argument
+  swap b c
+has type
+  E (b + δ) (c - δ) = E b c
+but is expected to have type
+  E (b + δ) (c + δ) = E b c
+in the application
+  And.intro (swap b c)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1022:56: error: unsolved goals
+Kbb Kbc Kcb Kcc : ℝ
+react : ∀ (b c : ℝ), b * (Kbc * c) = c * (Kcb * b)
+fall : ∀ (b c : ℝ), Kbb * b + Kbc * c = Kcb * b + Kcc * c
+h1 : 1 * (Kbc * 1) = 1 * (Kcb * 1)
+h2 : Kbb * 1 + Kbc * 0 = Kcb * 1 + Kcc * 0
+h3 : Kbb * 0 + Kbc * 1 = Kcb * 0 + Kcc * 1
+b c : ℝ
+this : Kbc = Kbb
+⊢ Kbb * b + Kbb * c = Kbb * b + Kbb * c * 2
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1031:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.65 < ?m.66 / ?m.67
+in the target expression
+  dF a T < f * T ↔ T < a * f
+
+a f T : ℝ
+ha : 0 < a
+hf : 0 < f
+hf1 : f < 1
+hT : 0 < T
+h : law a (f * T) ≤ T ↔ f * T ≤ dF a T
+⊢ dF a T < f * T ↔ T < a * f
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1040:73: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max ?m.107 ?m.108
+in the target expression
+  b + c + 0 = min 0 (b + c)
+
+case pos.refine_1
+a s b c : ℝ
+ha : 0 < a
+hs : 0 ≤ s
+hb : 0 < b
+hc : 0 ≤ c
+hbs : b ≤ s
+⊢ b + c + 0 = min 0 (b + c)
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1040:90: error: linarith failed to find a contradiction
+a s b c : ℝ
+ha : 0 < a
+hs : 0 ≤ s
+hb : 0 < b
+hc : 0 ≤ c
+hbs : b ≤ s
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1046:4: error: unsolved goals
+case neg.refine_1
+a s b c : ℝ
+ha : 0 < a
+hs : 0 ≤ s
+hb : 0 < b
+hc : 0 ≤ c
+hbs : s < b
+hb' : 0 < b - s
+hc' : 0 ≤ c + s
+⊢ max (law a (b - s)) (b + c) = min (law a (b - s)) (b + c)
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1053:2: error: linarith failed to find a contradiction
+a q T : ℝ
+ha : 0 < a
+hT : 0 ≤ T
+a✝ : T ^ 2 < ((1 - q ^ 2) * T - a * (1 - q) ^ 2 / 2) * (a + T)
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1066:2: error: linarith failed to find a contradiction
+a q s : ℝ
+ha : 0 < a
+hq : 0 < q
+hq1 : q < 1
+hs : s < 2 * sMin a q
+hT : 0 < a * (1 - q) / q
+e : dF a (a * (1 - q) / q) = (1 - q ^ 2) * (a * (1 - q) / q) - sMin a q
+h : max ((1 - q ^ 2) * (a * (1 - q) / q) - s) 0 ≤ (1 - q ^ 2) * (a * (1 - q) / q) - sMin a q
+this : (1 - q ^ 2) * (a * (1 - q) / q) - s ≤ max ((1 - q ^ 2) * (a * (1 - q) / q) - s) 0
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1069:54: error: Application type mismatch: The argument
+  h
+has type
+  SolvesT a s b c y u
+but is expected to have type
+  SolvesT a (2 * s) b c ?m.35 ?m.36
+in the application
+  (below_threshold ha hb hc hbs).mp h
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1083:2: error: Type mismatch
+  StrictConvexOn.add_convexOn (energy_strictConvex ha) h
+has type
+  StrictConvexOn ℝ univ (U a + fun p => s * ‖p.2‖)
+but is expected to have type
+  StrictConcaveOn ℝ univ fun p => U a p + s * ‖p.2‖
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1093:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * a ^ 2 * σ ^ 3 / (1 - σ)
+in the target expression
+  0 ≤ 4 * (hFc a y + hF a (y + u)) - 2 * (a * σ ^ 2) * u
+
+a σ y u : ℝ
+ha : 0 < a
+hσ : 0 ≤ σ
+hσ1 : σ < 1
+hy : 0 ≤ y
+hu : 0 ≤ u
+h1σ : 0 < 1 - σ
+w : ℝ := a * σ / (1 - σ)
+hw : w = a * σ / (1 - σ)
+hw0 : 0 ≤ w
+hfl : 2 * a ^ 2 * σ ^ 3 / (1 - σ) = 2 * (a * σ ^ 2) * w
+⊢ 0 ≤ 4 * (hFc a y + hF a (y + u)) - 2 * (a * σ ^ 2) * u
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1125:47: error: linarith failed to find a contradiction
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+H : E → E → ℝ
+N₁ P₁ y₁ u₁ N₂ P₂ y₂ u₂ : E
+h₁ : Picks H N₁ P₁ y₁ u₁
+h₂ : Picks H N₂ P₂ y₂ u₂
+a : H y₁ u₁ - ⟪N₁, y₁⟫ - ⟪P₁, u₁⟫ ≤ H y₂ u₂ - ⟪N₁, y₂⟫ - ⟪P₁, u₂⟫
+b : H y₂ u₂ - ⟪N₂, y₂⟫ - ⟪P₂, u₂⟫ ≤ H y₁ u₁ - ⟪N₂, y₁⟫ - ⟪P₂, u₁⟫
+a✝ : ⟪N₁, y₁⟫ - ⟪N₂, y₁⟫ - (⟪N₁, y₂⟫ - ⟪N₂, y₂⟫) + (⟪P₁, u₁⟫ - ⟪P₂, u₁⟫ - (⟪P₁, u₂⟫ - ⟪P₂, u₂⟫)) ≤ 0
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1137:2: error: linarith failed to find a contradiction
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+H : E → E → ℝ
+f p : ℝ
+N y u ym : E
+mix : Picks H N (f • N) ym 0
+h : Picks H N (p • N) y u
+less : f < p
+h1 : 0 ≤ (p - f) * ⟪N, u⟫
+hu : 0 < ⟪N, u⟫
+⊢ False
+failed
+../../closure_2026_12_22/OVL1_count_once/OVL1_MUTATE.lean:1145:54: error: Application type mismatch: The argument
+  hu
+has type
+  0 ≤ ⟪N, u⟫
+but is expected to have type
+  0 < ⟪N, u⟫
+in the application
+  not_le.mpr hu
+exit 1
