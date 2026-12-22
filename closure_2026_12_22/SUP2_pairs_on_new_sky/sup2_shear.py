@@ -11,7 +11,7 @@ def rnd(q, pt, rng, NR):
     return out
 rs = con(m["ra"]); q = patches(rs) if kids else np.quantile(rs, np.linspace(0, 1, NP + 1)); q[0], q[-1] = (0, 360) if kids else (RA0 - 9, RA0 + 369); out = {}; ch = lambda z: DC(z)
 def one(ra, de, z, pt, NR, seed): X = rnd(q, pt, np.random.default_rng(seed), NR); zz = np.tile(z, NR); r = run(LIB, G_, X[:, 0], X[:, 1], zz, ch(zz)).reshape(NR, len(ra), 5, -1).sum(0); return r
-pt = lambda ra: np.clip(np.searchsorted(q, ra, side="right") - 1, 0, NP - 1); p = run(LIB, G_, rs, m["dec"], m["z"], ch(m["z"])); pr = sum(one(rs, m["dec"], m["z"], pt(rs), 10, 11 + d) for d in range(ND)); S, SR, SP = [], [], []; two = nm[0] == "A"
+pt = lambda ra: np.clip(np.searchsorted(q, ra, side="right") - 1, 0, NP - 1); p = run(LIB, G_, rs, m["dec"], m["z"], ch(m["z"])); pr = sum(one(rs, m["dec"], m["z"], pt(rs), 10, 11 + d) for d in range(ND)); S, SR, SP = [], [], []; two = nm[0] in "AC"
 for d in range(ND):
     ro = np.r_[0:nm_:2, 1:nm_:2] if two else np.arange(nm_)                  # SUP1's order: a row per pair, first member's singles, then the second's
     a, b, z = (np.concatenate([v[d][::2], v[d][1::2]], 1).ravel() if two else v[d].ravel() for v in (m["fra"], m["fde"], m["fz"])); a = con(a); t = pt(a); o = run(LIB, G_, a, b, z, ch(z)); r = one(a, b, z, t, 2, 11 + d); back = lambda v: (lambda y: np.stack([y[:, :K], y[:, K:]], 1).reshape(nm_, K, *v.shape[1:]))(v.reshape(nm_ // 2, 2 * K, *v.shape[1:])) if two else v.reshape(nm_, K, *v.shape[1:]); S.append(back(o)); SR.append(back(r)); SP.append(back(t)); print(nm, k, "draw", d, f"{time.time() - T0:.0f} s", flush=True)

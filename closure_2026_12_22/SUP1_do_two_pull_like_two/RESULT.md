@@ -4,6 +4,8 @@
 
 **In plain words.** If the extra pull comes from stuff, two galaxies must bend light as much as the first plus the second. If it comes from a square-root law of the ordinary matter, a pair must fall short of the sum by about a quarter. 2,399 lone pairs of equal-size galaxies do not fall short. They read 1.17 +- 0.17 of the sum. That leans against the law, by 2.3 errors, and is what stuff would do. It is a lean, not a verdict.
 
+> **Correction, 22 December 2026 (found while preparing [SUP2](../SUP2_pairs_on_new_sky/ADDENDUM_A2.md)).** The forecast 0.77 lets the law's halo run on to all radii. Form B as adopted does not: by its rule 6 the law's halo ends at 81 to 110 kpc for these galaxies, and nearly all rings used here lie outside. **So this page judges the law without an edge, not form B as adopted.** Form B asks for 1 if each galaxy keeps its own edge, and for at least 0.79 to 0.83 if a pair counts as one system. The numbers and words below stand for the law without an edge.
+
 **Corrected the same day.** The first version read 1.29 +- 0.23 from one draw of single galaxies, on star masses that the DESI catalogue gives on two scales (lane MSS1 found it). Below, all masses are on one scale and five draws are pooled. The word did not change on either footing.
 
 | | canonical | alt |
@@ -36,7 +38,7 @@
 | sum of two singles | 20.5 +- 1.4 | 20.9 +- 1.4 | 12.5 +- 1.0 | 6.4 +- 1.1 | 2.5 +- 0.5 |
 
 ## What it means
-- **It touches laws that read the whole field of ordinary matter at once,** form B's standing halo in its algebraic form included. Seen from outside, such a law cannot tell two galaxies from one of twice the mass.
+- **It touches laws that read the whole field of ordinary matter at once and run on without an edge.** It does not judge form B as adopted (see the correction at the top). Seen from outside, such a law cannot tell two galaxies from one of twice the mass.
 - **It does not touch a law that acts once per galaxy** (SYN20's "once per peak"): that adds up by construction. If the lean holds, this is the kind of law that is left. Not computed: balls round centres (BRC).
 - **It does not favour the law over dark matter.** Ordinary halos forecast 0.96, 1.3 errors below the reading.
 - The signature that dark matter cannot fake, Q well below 1, is not seen.
