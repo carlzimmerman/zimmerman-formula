@@ -234,6 +234,15 @@ Taken after the results were known; it takes a pass away. The reachable maximum 
 G15 and G16) and **11/17** with the present theory (the nine passes, G12 and G15). A published DR4 curve with its covariance, 3 % or less per bin out to
 27 kpc and a common speed error near 1 % could decide it.
 
+**16. Who decides gate G12 (entered 21 December 2026, Carl's decision (b), later the same day than item 15).** Decision file
+[`CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md`](closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md). The gate is decided by published Gaia DR4
+measurements; the self-built curve SB1 is information and can no longer pass it, fail it or block it. A published whole curve votes if the correlation between
+its points is known, its common errors are stated and the gate could have failed on it. Published votes that differ read NOT DECIDED (before, a pass). The word
+stays **NOT DECIDED** on both footings and the card 9 / 4 / 4. Today, by [`g12_rule.py`](closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_rule.py): at 20 kpc Monari et al. (arXiv:2612.31334) read against canonical and
+Dillamore et al. (arXiv:2612.25297) do not, at 2.9 sigma against a line of 3; nobody reads against alt; no published whole curve votes yet. Monari's curve waits for
+its covariance and sits at the line: its gap on canonical is −10.1 with independent points and −8.7 to −7.7 with neighbours correlated over 2 to 8 kpc, where −9
+decides; on alt −1.6 to −1.8. The rule was written with these numbers known, and before any further search for curves.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
@@ -1515,6 +1524,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   now mean "the floor holds"; the reachable maximum is 12/17 on the adopted rules, 11/17 with the present theory; Revision 13 block, item 14.
 - **2026-12-21, later again:** G12 (the Gaia DR4 Milky Way rotation curve) reads NOT DECIDED instead of PASSES, by Carl's decision; the card is
   9 PASS / 4 FAILS / 4 NOT DECIDED; the reachable maximum keeps its value; Revision 13 block, item 15.
+- **2026-12-21, later again (b):** gate G12 is decided by published DR4 measurements; the self-built curve no longer votes; differing votes read NOT DECIDED;
+  no word moves; Revision 13 block, item 16.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.
