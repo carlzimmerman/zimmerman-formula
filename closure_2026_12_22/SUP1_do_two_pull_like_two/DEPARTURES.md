@@ -13,3 +13,8 @@ The checks showed that five singles per member and one random point per single l
 **Power, known now:** the forecasts are 0.77 (law, both footings) and 0.97 (simulated universe), not 0.71 and 1. They lie 0.2 apart, and the noise on Q is about 0.15. This run can lean; it cannot settle.
 
 **After A1, still before the pair's shear was read:** check (b) reads 0.752 +- 0.104, 2.4 errors from 1. It passes the frozen line of 3 errors but is not clean: the jackknife error may be too small.
+
+## Addendum A2, after the corrected numbers were read
+- **D5.** Q moved by 0.075 between the two sets of masses with pooled draws; A2 expected less than 0.05. `sup1_a2_why.py` was written after that was seen, to find the reason; it sets no word.
+- **D6.** `sup1_a2.py` pool and word were written after A2 was committed and after the pair lists on corrected masses were counted, and before any lensing number on them was read.
+- **D7.** RESULT.md said "in two web searches"; only one was about this ratio. Corrected.
