@@ -24,18 +24,22 @@ class Round:
             r=s.r[:,None]; x=r*q/t; e=np.exp(-(r-q)**2/2/t); z=np.exp(-2*np.minimum(x,300)); xs=np.maximum(x,1e-3); i0=np.where(x<1e-3,1-x,(1-z)/2/xs); i1=np.where(x<2e-2,x/3*(1-x+.6*x*x),(xs*(1+z)-(1-z))/2/xs**2)
             s.pn.append(-NF[1]*t*(4*np.pi*(2*np.pi*t)**-1.5*e*(-r*i0+q*i1)/t*q*q*w*rho4pi(q)).sum(1))
         return s
-    def Q(s,amp=1.):
+    def share(s,lcut): return np.clip((np.log(s.L)+s.dl/2-np.log(max(lcut,1e-30)))/s.dl,0,1)*s.dl      # weight of each size when sizes below lcut carry no law
+    def Q(s,amp=1.,lcut=0.):
         """extra pull for amp times the stored density"""
         o=0
-        for M,g in zip(s.Z,s.pn): g=amp*g; o=o+M@(np.sign(g)*value("Q",FUNC[f"Q{s.f}"],abs(g)))*s.dl
+        for M,g,w in zip(s.Z,s.pn,s.share(lcut)):
+            if w>0: g=amp*g; o=o+M@(np.sign(g)*value("Q",FUNC[f"Q{s.f}"],abs(g)))*w
         return o
-    def A(s,gN,amp=1.,X=None,tol=1e-6,itmax=14):
+    def A(s,gN,amp=1.,X=None,lcut=0.,tol=1e-6,itmax=14):
         """extra pull X solving X = sum P[(1-mu(g)) g], g = P gN + P X; gN = amp times the stored density's pull"""
-        F=FUNC[f"A{s.f}"]; X=law_extra(np.maximum(gN,1e-300)) if X is None else X; n=len(s.r); h=1e-4
+        F=FUNC[f"A{s.f}"]; X=(s.Q(amp,lcut) if lcut>0 else law_extra(np.maximum(gN,1e-300))) if X is None else X; W=s.share(lcut); n=len(s.r); h=1e-4
         E=lambda x:np.sign(x)*abs(x)*(1-value("A",F,abs(x)))
         for it in range(itmax):
             res=-X; J=np.eye(n)
-            for M,Z,p in zip(s.M,s.Z,s.pn): g=amp*p+M@X; res=res+Z@E(g)*s.dl; d=(E(g*(1+h))-E(g*(1-h)))/(2*h*np.where(g==0,1,g)); J-=Z@(d[:,None]*M)*s.dl
+            for M,Z,p,w in zip(s.M,s.Z,s.pn,W):
+                if w==0: continue
+                g=amp*p+M@X; res=res+Z@E(g)*w; d=(E(g*(1+h))-E(g*(1-h)))/(2*h*np.where(g==0,1,g)); J-=Z@(d[:,None]*M)*w
             st=np.linalg.solve(J,res); sc=law_extra(np.maximum(gN,1e-300)); q=abs(st)/sc; X=X+st*min(1,.7/max(q.max(),1e-30)); e=q.max(); s.hist=getattr(s,'hist',[])+[(it,float(e),float(s.r[q.argmax()]))]
             if e<tol: break
         s.last=(it,e); return X
@@ -45,11 +49,11 @@ if __name__=="__main__":
     def P(*x): print(*x,flush=True); print(*x,file=O,flush=True)
     def ck(ok,m):
         global BAD; P(("PASS " if ok else "FAIL ")+m); BAD+=not ok
-    G=Round().newton(plummer_rho); r=G.r; 
+    G=Round(hi=1e5,n=230).newton(plummer_rho); r=G.r; 
     for y in (1.,1e2,1e4):
         m=(r>max(100,3*y**.5))&(r<1000)
         gN=plummer(r,y); q=G.Q(y); a=G.A(gN,y); e=law_extra(gN); ck(abs(q/e-1)[m].max()<5e-3 and abs(a/e-1)[m].max()<5e-3,f"far outside a round body of g_N/a0 = {y:.0e} at one length: both forms give the law, largest errors {abs(q/e-1)[m].max():.1e} (Q) and {abs(a/e-1)[m].max():.1e} (A), {G.last[0]} Newton steps")
-    H=Round(n=300,dl=.12,lmin=.013).newton(plummer_rho); w=[0,0]; hr=np.log(H.r); mm=(r>.2)&(r<100)
+    G=Round().newton(plummer_rho); r=G.r; H=Round(n=300,dl=.12,lmin=.013).newton(plummer_rho); w=[0,0]; hr=np.log(H.r); mm=(r>.2)&(r<100)
     for y in (.03,1,30): w[0]=max(w[0],abs(np.interp(np.log(r),hr,H.Q(y))/G.Q(y)-1)[mm].max()); w[1]=max(w[1],abs(np.interp(np.log(r),hr,H.A(plummer(H.r,y),y))/G.A(plummer(r,y),y)-1)[mm].max())
     ck(max(w)<.01,f"finer grid moves the extra pull by at most {w[0]:.1e} (Q) and {w[1]:.1e} (A)")
     P("Plummer ball, no size cut: extra pull over the round relation's (Q), total pull over the round relation's (Q, A)\n   r/a:            "+" ".join(f"{q:6.2f}" for q in (.1,.3,.6,1,1.5,2,3,5,10,30)))
