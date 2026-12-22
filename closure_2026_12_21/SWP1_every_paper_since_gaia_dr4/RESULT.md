@@ -1,6 +1,6 @@
 # SWP1 RESULT: 295 papers since the Gaia DR4 release; one new vote on the Milky Way gate, and it goes against the alt footing
 
-Canonical a0 = 9.36e-11 m/s^2, alt 1.131e-10, never pooled. kappa = 1/2, 5.41 and L* FITTED. Criteria committed first (3bd7de03a4); not blind, and the expected words were written there. Information: the card moves only by Carl's decision.
+Canonical a0 = 9.36e-11 m/s^2, alt 1.131e-10, never pooled. kappa = 1/2, 5.41 and L* FITTED. Criteria committed first (3bd7de03a4); not blind, and the expected words were written there. Information: the card moves only by Carl's decision, which put FAILS on alt on 22 December ([decision](../MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md)).
 
 | test | canonical | alt |
 |---|---|---|
@@ -29,6 +29,7 @@ errors and with the spherical speeds; planted values read as they should. The sc
 is a broken line with 4.55 +- 0.11 everywhere beyond 19 kpc. For the same star speeds, stars that thin out faster mean a heavier galaxy.
 
 - With the counts it cites, the paper's own method gives 176 to 181 km/s, and 184 to 197 without assuming a halo shape. The alt vote needs 174.7 or less, so it goes.
+  (Checked again on 22 December, addendum A below: 175 to 189 km/s, so it probably goes, and that is not certain.)
 - Twelve published counts were found, in one arXiv search and in the papers cited, and all were used (slopes 2.9 to 6). The alt vote stays in 14 of 36 cases by the paper's method and in 8 of 36 without a halo shape. Three Subaru counts of blue stars (2.9 to 3.9) leave it standing
   almost everywhere.
 - The speed scatters by 15 km/s over the twelve counts, by 6 with the two lowest and two highest left out. The printed error is 3, and an extra 3.7 is enough to take the vote away.
@@ -45,6 +46,27 @@ mass 2.3 times larger, 4.3 sigma apart.
 Nobody's recalculation can overrule a published number under the rule, ours included, so the word stands as FAILS on alt until a published DR4 measurement says otherwise. What would settle it: the same analysis with the counts as measured, or another DR4 mass inside
 30 to 60 kpc. Form B's own check is the star speeds farther out: with counts falling as r^-3.9 to r^-5.4 at every radius they should be 2 to 39 per cent faster than the paper's best model at 80 kpc and 16 to 57 per cent faster at 120 kpc. Only stars that thin
 out still faster there could hide that; Gaia DR4's RR Lyrae do (10.2 +- 0.4 from 100 to 140 kpc, no completeness correction stated).
+
+## Addendum A (22 December 2026): the note checked again. It holds, but its size is less certain
+
+[Criteria](FROZEN_CRITERIA_ADDENDUM_A.md) frozen first (4a6896dbbd); code and numbers in [addendum_a](addendum_a/). Words: **PRINTED FORMULA** and **VOTE GOES**, the second on one of its two parts; the other is NOT EVALUABLE. No gate word moves.
+
+- **A blind check finds the same direction and a larger size** ([report](addendum_a/blind/REPORT.md)). For the same star speeds, the counts the paper cites need 13 to 25 per cent more mass: 180 to 189 km/s, against our 176 to 181.
+- **The objection it raised falls.** The paper's printed predictions follow from the shallow formula it prints (mismatch 3.0 per cent), not from the counts it cites (5.5 per cent; with the mass free 1.8 against 5.1). The gap the blind check saw belongs to orbits of anisotropy 0.6;
+  the printed predictions imply 0.4.
+- **With the Magellanic Cloud included, the cited counts turn the published 169.5 km/s into 175 to 189.** The vote on alt needs 174.7 or less, so it goes in all four cases, but in the lowest one by less than the error of the calculation.
+
+What speaks against the note:
+
+- Our copy of the paper's method gives back its mass only to 2 to 8 per cent when fitted to its printed predictions (3.28 to 3.07e11 against 3.34e11). That part failed its control of 5 per cent, so only the change from one count law to the other is used.
+- As long as the halo has the paper's shape, the measured radial speeds fit the printed formula better than the cited counts: chi2 64 to 76 against 88 to 101 for 29 numbers.
+
+What speaks against the paper's small error, in either direction: no model follows its sideways speeds (chi2 492 for 22 numbers in the best fit), and they do not agree with each other. At 44 kpc one survey gives 108 +- 2 km/s, at 36 kpc another gives 60 +- 2. In the first survey the number is
+108, 76 or 63 depending on how the Sagittarius stream is cut out.
+
+**In short: with the counts the paper cites, the vote on alt would probably go. That is not certain, and it does not move the word.**
+
+Departure: three sets of 40,000 stars per point instead of one. With one set a planted halo came back 3.3 per cent off, against a line of 3; with three sets 1.1. The two words are the same either way (`swp1a_fit_one.out`).
 
 ## T1: the asteroid belt
 
@@ -65,4 +87,4 @@ radius.
 ## Limits
 
 Not blind. One paper, statistical errors only. 204 of the 295 were judged by title after a machine search of the abstract. The check of the star counts assumes a settled, round halo with one constant shape of orbits; it was made after the vote was seen and helps form B, so
-it should be redone by someone else before it is leaned on. `swp1.py`, `swp1_counts.py` and `swp1_table.py` finish in under 20 seconds; `g12_rule.py` with the new file takes about 40.
+it should be redone by someone else before it is leaned on (since then a blind check by a second AI agent and addendum A; no outside person has redone it). `swp1.py`, `swp1_counts.py` and `swp1_table.py` finish in under 20 seconds; `g12_rule.py` with the new file takes about 40.

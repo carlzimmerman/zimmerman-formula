@@ -1,0 +1,38 @@
+A. power law density in a flat rotation curve: sigma_r^2 = v0^2/(g-2b)
+ok  g=3.5 beta=0.0 r=50                                            got 106.904497 want 106.904497
+ok  g=3.5 beta=0.6 r=50                                            got 131.876095 want 131.876095
+ok  g=3.5 beta=0.7 r=50                                            got 138.013111 want 138.013112
+ok  g=4.55 beta=0.0 r=50                                           got 93.761446 want 93.761446
+ok  g=4.55 beta=0.6 r=50                                           got 109.271673 want 109.271673
+ok  g=4.55 beta=0.7 r=50                                           got 112.687234 want 112.687234
+B. power law density around a point mass: sigma_r^2 = GM/r/(g+1-2b)
+ok  g=3.5 beta=0.6 r=80                                            got 69.909985 want 69.909985
+ok  g=4.55 beta=0.7 r=80                                           got 62.340765 want 62.340765
+C. Hernquist sphere, isotropic (Hernquist 1990, eq. 10)
+ok  r=5.0                                                          got 150.730205 want 150.730224
+ok  r=20.0                                                         got 136.658194 want 136.658212
+ok  r=100.0                                                        got 83.318473 want 83.318474
+D. broken power law: far outside the break it must equal the single power law
+ok  BPL vs Power at 50                                             got 110.940039 want 110.940039
+E. exponential disc peak: v^2 max = 0.7734*G M/(2 Rd) ... peak at 2.15 Rd (Freeman)
+ok  peak radius/Rd                                                 got 2.150500 want 2.150000
+ok  peak velocity / sqrt(GM/Rd) = sqrt(0.387)                      got 0.622130 want 0.622093
+F. potential derivative = G M / r^2
+ok  dPhi/dr at 1.0                                                 got 52030.889494 want 52030.889345
+ok  dPhi/dr at 8.0                                                 got 6057.421276 want 6057.421255
+ok  dPhi/dr at 50.0                                                got 566.894101 want 566.894098
+ok  dPhi/dr at 300.0                                               got 35.463166 want 35.463166
+G. does the one-number family (v_c(Sun) = 235, fixed bulge and disc) reproduce the paper's pairs?
+   M200[e11]  c200   rs    M(<50)[e11]   paper M(<50)   v_c(50)
+    5.41    17.82   9.65    3.295         3.34         168.4
+    5.19    18.28   9.28    3.229         3.27         166.7
+    5.23    18.19   9.35    3.241         3.28         167.0
+   R0 = 8.0: c = 17.74, M(<50) = 3.292
+   R0 = 8.122: c = 17.82, M(<50) = 3.295
+   R0 = 8.2: c = 17.88, M(<50) = 3.297
+   R0 = 8.3: c = 17.96, M(<50) = 3.301
+   1-sigma range of M200 (5.08, 5.83): M(<50) 3.195 to 3.418  (paper 3.23 to 3.47)
+one number v0 that reproduces all three published pairs with my razor-thin disc:
+   v0 = 237.64: 3.338 (paper 3.34), 3.270 (paper 3.27), 3.282 (paper 3.28); c = 18.94
+paper: sqrt(G*3.34e11/50) = 169.5 km/s;  +0.13/-0.11 -> 172.8 166.7
+FAILED CHECKS: 0
