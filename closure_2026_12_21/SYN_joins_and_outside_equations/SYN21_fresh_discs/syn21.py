@@ -9,18 +9,32 @@ sys.dont_write_bytecode=True; import numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__)); REPO=os.path.abspath(os.path.join(HERE,*[".."]*3)); S41=REPO+"/closure_2026_12_21/SHO_shutoff_swing/SHO41_probes"; SC=os.environ["SYN21_SCRATCH"]; FD=SC+"/fields"; arg=sys.argv[1:]; sys.argv=sys.argv[:1]; os.makedirs(HERE+"/parts",exist_ok=True)
 sys.path[:0]=[HERE+"/../SYN20_peaks",S41]
 if arg[0]=="build":
-    import p41_field as M41,p41_laws as P; from syn20_discs import disc,sgrid,pull,ratio; os.makedirs(FD,exist_ok=True); Y=pickle.load(open(M41.SAM,"rb")); t0=time.time(); A=[]; B=[]
-    for x in Y:
-        z=dict(np.load(M41.path(x["n"]))); rd=float(z["rd"]); R=M41.XE*rd; s=sgrid(R); r=x["r"]; b,_=M41.stars(x); lr=r[-1]; lI=np.log(b); base=lambda q:np.exp(np.where(q<=lr,np.interp(q,r,lI),lI[-1]-(q-lr)/rd))*1e6; f,RH=M41.ring(x["lHI"])
-        T=np.array([disc(base,r,lr+8*rd,"exp",.196*rd**.633,s),disc(lambda q:f(q)*1e6,[],4*RH,"sech2",.3,s)]); E=np.full((3,4,60),np.nan)
-        for i,U in enumerate(M41.UN):
-            gN=z["gg"]+U*z["gs"]
-            for j,a in enumerate(M41.AN): e,ok=ratio(gN,pull(T,[U,1.],R,s,P.G,a/P.ACC,1),a/P.ACC); E[i,j]=np.where(ok,e*P.LN,np.nan)
-        A.append(50*E[1,1]); B.append(50*z["T"][1,1]); np.savez(FD+"/"+x["n"].replace("/","_")+".npz",**dict(z,T=E))
+    import p41_field as M41,p41_laws as P; from syn20_discs import disc,sgrid,pull,ratio; os.makedirs(FD,exist_ok=True); Y=pickle.load(open(M41.SAM,"rb")); t0=time.time(); A=[]; B=[]; C=[]
+    from syn20_discs import ball
+    part,parts=(int(arg[1]),int(arg[2])) if len(arg)>2 else (0,1); [os.makedirs(FD+v,exist_ok=True) for v in ("_ball","_sphere")]
+    for x in Y[part::parts]:
+        nm=x["n"].replace("/","_")+".npz"
+        if all(os.path.exists(FD+v+"/"+nm) for v in ("","_ball","_sphere")): z=np.load(FD+"/"+nm); A.append(50*z["T"][1,1]); B.append(50*np.load(M41.path(x["n"]))["T"][1,1]); C.append(50*(np.load(FD+"_ball/"+nm)["T"]-z["T"])[1,1]); continue
+        rd=float(np.load(M41.path(x["n"]))["rd"]); R=M41.XE*rd; s=sgrid(R); r=x["r"]; b,_=M41.stars(x); lr=r[-1]; lI=np.log(b); base=lambda q:np.exp(np.where(q<=lr,np.interp(q,r,lI),lI[-1]-(q-lr)/rd))*1e6; f,RH=M41.ring(x["lHI"]); gas=disc(lambda q:f(q)*1e6,[],4*RH,"sech2",.3,s); st=lambda S:disc(S,r,lr+8*rd,"exp",.196*rd**.633,s)
+        u=np.linspace(.8*rd,3.5*rd,100); sl,b0=np.polyfit(u,np.interp(u,r,lI),1); flat=lambda q:np.where(q<1.5*rd,np.minimum(np.exp(b0+sl*q)*1e6,base(q)),base(q)); e=np.linspace(0,1.5*rd,400); m=np.concatenate([[0],np.cumsum(2*np.pi*((base(e)-flat(e))*e)[1:]*np.diff(e))]); bl=ball(e[1:],np.diff(m)/(4/3*np.pi*np.diff(e**3)),s); fl=st(flat)      # the central light above the disc's line as a round ball, as in p41_field.Model
+        for v,stars in (("",st(base)),("_ball",fl+bl),("_sphere",fl+1.4*bl)):
+            z=dict(np.load(M41.path(x["n"],v[1:] or None))); E=np.full((3,4,60),np.nan)
+            for i,U in enumerate(M41.UN):
+                gN=z["gg"]+U*z["gs"]
+                for j,a in enumerate(M41.AN): e_,ok=ratio(gN,pull(np.array([stars,gas]),[U,1.],R,s,P.G,a/P.ACC,1),a/P.ACC); E[i,j]=np.where(ok,e_*P.LN,np.nan)
+            np.savez(FD+v+"/"+nm,**dict(z,T=E))
+        z=np.load(FD+"/"+nm); A.append(50*z["T"][1,1]); B.append(50*np.load(M41.path(x["n"]))["T"][1,1]); C.append(50*(np.load(FD+"_ball/"+nm)["T"]-z["T"])[1,1])
+    if parts>1: print("part",part,f"{time.time()-t0:.0f} s"); sys.exit()
     k=[2,4,6,9,14,19,24,29,39,59]; O=open(HERE+"/syn21_shape.out","w")
-    for t in (f"{len(Y)} galaxies, matter only. Median of ln(speed / round relation) in per cent at a0 0.9e-10, star scale 0.5; R/Rd "+" ".join(f"{M41.XE[i]:.1f}" for i in k),"   this law            "+" ".join(f"{v:+.1f}" for v in np.nanmedian(A,0)[k]),"   the action's field  "+" ".join(f"{v:+.1f}" for v in np.nanmedian(B,0)[k]),f"   galaxies with a missing value: this law {sum(~np.isfinite(a).all() for a in A)}, the action {sum(~np.isfinite(a).all() for a in B)}"): print(t); print(t,file=O)
+    for t in (f"{len(Y)} galaxies, matter only. Median of ln(speed / round relation) in per cent at a0 0.9e-10, star scale 0.5; R/Rd "+" ".join(f"{M41.XE[i]:.1f}" for i in k),"   this law            "+" ".join(f"{v:+.1f}" for v in np.nanmedian(A,0)[k]),"   the action's field  "+" ".join(f"{v:+.1f}" for v in np.nanmedian(B,0)[k]),"   this law, change when the central light is a ball "+" ".join(f"{v:+.1f}" for v in np.nanmedian(C,0)[k]),f"   galaxies with a missing value: this law {sum(~np.isfinite(a).all() for a in A)}, the action {sum(~np.isfinite(a).all() for a in B)}"): print(t); print(t,file=O)
     print(f"{time.time()-t0:.0f} s"); sys.exit()
 import p41_fit as F; P=F.P; load0=P.load; NOW=[None]; P.load=lambda group=None,fd=None,**k:load0(group,fd=NOW[0] or fd); import p41_power as W
+_many=F.Many.__init__
+def many(s,S,*a,**k):
+    """SHO41's fit also needs the change of the law's table when the central light is a ball, or a heavier one: this law's own, not the action's"""
+    _many(s,S,*a,**k)
+    if NOW[0]: T=[np.array([np.load(FD+v+"/"+o.n.replace("/","_")+".npz")["T"] for o in S]) for v in ("","_ball","_sphere")]; assert np.array_equal(T[0],s.T,equal_nan=True); s.dT=T[1]-T[0]; s.hT=T[2]-T[1]
+F.Many.__init__=many
 def rules(): q=lambda *a:subprocess.run(["git","-C",HERE,*a],capture_output=True,text=True).stdout.strip(); f="../FROZEN_CRITERIA_SYN21.md"; return bool(q("log","-1","--format=%h","--",f)) and not q("status","--porcelain","--",f)
 SECOND=dict(side=.04,tie=.3,smooth=.07,reach=3.,nu=4.); STAR=dict(free=F.FREE+("lu",),pri=dict(lu=.1*F.LN)); VER=dict(V1=({},{}),V2=({},STAR),canonical=({},dict(STAR,la=P.L0)),alt=({},dict(STAR,la=P.LALT)),noise2=(dict(noise=SECOND),{}))
 def grade(Vs,ver,exact=False,action=True):
@@ -32,7 +46,7 @@ if arg[0]=="mock":
 if arg[0]=="real":
     if not rules(): sys.exit("refused: the rules are not committed")
     json.dump(grade(None,arg[1],exact=True),open(HERE+f"/parts/real_{arg[1]}.json","w"),default=float)
-if arg[0]=="show":
+if arg[0]=="show" and __name__=="__main__":
     import glob; O=open(HERE+"/syn21.out","w"); w=lambda t:(print(t),print(t,file=O)); J=lambda f:json.load(open(f)); w("SYN21. The peaks law on 616 discs outside SPARC. P: size of its disc effect left free (0 round relation, 1 this law); G, H: gain over the round relation, over the action's own field, 2 ln L (errors)")
     def word(o): z0,z1=o["P"]/o["err"],(o["P"]-1)/o["err"]; return "REPEATS" if z0>=2 and abs(z1)<=2 else "AGAINST IT" if z1<=-2 and o["G"]["z"]<=-2 else "CANNOT TELL"
     for t in ("peaks","round","action"):
