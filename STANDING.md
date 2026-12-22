@@ -194,6 +194,21 @@ words "bare law survives this test" belong to SCREENED_EXCLUDED, which grades FA
 26 September 2026 (9092fc0fd0), dated before any causality number of the frozen theory; only its application to this row after
 the criterion-A grade is post hoc.
 
+**13. Gate G13a, outer cluster shear, reads NOT DECIDED (entered 21 December 2026, Carl's decision, later the same day than item
+12).** Decision file [`CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md`](closure_2026_12_21/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md).
+The card reads **10 PASS / 4 FAILS / 3 NOT DECIDED** on each footing, in place of the 11 / 4 / 2 of item 12. The pass of 16 December
+holds only under PRX1 addendum A4, signed 46.9 hours after the number it grades. A4's raw-photon gas reads 0.130 ± 0.014 dex above
+Chandra / XMM gas on 11 clusters ([`GDC1`](closure_2026_12_21/GDC1_cluster_gas_decider/RESULT.md)). With the KiDS team's own
+redshift and shear calibration the same cell reads +1.89 / +2.03 (h = 0.672 / 0.686) against the line of 2, and +2.41 / +2.42 with
+measured stars and the catalogue's gas ([`LSC1`](closure_2026_12_21/LSC1_one_lensing_scale/RESULT.md)). LSC1 also shows that
+the per-tile leakage row on which M3A1's PARTLY and CSC1's REACHES THE LINE rested is the clusters' own shear being subtracted. With
+the errors of gas, stars and calibration counted, all cluster samples together are consistent with the unchanged rule, p 0.17 / 0.25,
+on a test that is fragile and low on power ([`JCF1`](closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md)). Sample by sample
+the clusters are not closed: HSC's clusters and the eFEDS groups still miss, and no function of the retained baryons passes every
+sample ([`CFF1`](closure_2026_12_21/CFF1_any_baryon_function/RESULT.md)). ΛCDM beside, from the same baryons with a fixed
+10 % loss: p 0.04 / 0.07. The reachable maximum on the adopted rules stays 13/17 (the ten passes, G13a, G15 and G16); with the present
+theory 12/17.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
@@ -1469,6 +1484,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
 
 - **2026-12-21:** seven corrections to the record of the seventeen-row gate card (the reachable maximum on the adopted rules
   is 13/17, not 14/17; G13a, G11a, G16, G10c, G15 and G8 readings); Revision 13 block, item 12. No gate word moves.
+- **2026-12-21, later:** G13a (outer cluster shear) reads NOT DECIDED instead of PASSES, FRAGILE, by Carl's decision; the card is
+  10 PASS / 4 FAILS / 3 NOT DECIDED; Revision 13 block, item 13.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.

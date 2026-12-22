@@ -14,14 +14,14 @@
 a₀ = ½ c √(G ρ_Λ). In the frozen theory (form B, frozen as v3s) the coefficient κ = ½, the cold share 5.41 and the screening
 length L* = 24 pc are FITTED. Gaia DR4 arrived on 2 December and was scored by the rows fixed before the data. The record now
 carries a seventeen-row gate card: each row has a frozen criterion, a final word and the datum that could change it. The card
-reads **11 PASS / 4 FAILS / 2 NOT DECIDED**, and inside the frozen row set a clean sweep is not reachable. Two of the four
+reads **10 PASS / 4 FAILS / 3 NOT DECIDED** (since 21 December 2026, when G13a was marked undecided; 11 / 4 / 2 before), and inside the frozen row set a clean sweep is not reachable. Two of the four
 fails (G10c, G11a) are also fails for ΛCDM on the record's own like-for-like grades, and a third (G0b) is a number fitted on both
 sides; all are listed below with the numbers. The blocks further down are kept as the record of their dates; where they differ, this block is current.
 
 | row | word | what it tests, and the deciding fact |
 |---|---|---|
 | G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 | PASS | Cassini; PPN; the speed of gravitational waves; lensing slip; the L* floor; no particle; health; preferred-frame parameters α₁ = α₂ = 0; the Gaia DR4 Milky Way rotation curve (level with the halo predicted in advance, χ² 7.72 / 7.01 against 7.24, on a self-built curve); the CMB likelihood |
-| G13a | PASSES, FRAGILE | outer cluster shear on KiDS-Legacy, re-registered on 2026-12-16 and signed after the numbers were known (disclosed); a 1.1× rescaling of the X-ray effective area crosses the line by 0.001 |
+| G13a | NOT DECIDED | outer cluster shear on KiDS-Legacy (word changed 21 December 2026, below): its pass of 16 December needs a gas correction that reads 0.13 dex high on clusters with independent X-ray gas; with the survey's own calibration the row reads +1.89 / +2.03 against 2, and the miss with measured stars and gas (+2.41 / +2.42) is inside the errors once those of the inputs are counted; waits a cluster profile from a survey team |
 | G0b | FAILS, POSTULATED | the amount of cold dark energy a halo holds: the action's own flow does not deliver it and its symmetry fixes no amplitude |
 | G2 | FAILS, waits Gaia DR5 | wide binaries against the bare law's boost band (1.1614 to 1.1814 / 1.1917 to 1.2267): Gaia DR4 cannot separate the band from Newton at 3σ |
 | G10c | FAILS, NO-DATA | gas-rich ultra-diffuse galaxies: the row's datum is twelve resolved HI cubes (FRIDA II's eight graded objects may count toward the twelve, though they are not among the 105) and a measured distance for AGC 114905; ten strict (eleven permissive) exist, and the source programme's twelfth target has no recoverable image. That datum would only make the row readable, and on today's numbers it would read FAILS: the offset binds, not the count (corrected 21 December 2026, RHOC2, origin ca22c5adbe) |
@@ -31,12 +31,12 @@ sides; all are listed below with the numbers. The blocks further down are kept a
 
 The table and its sources are in Sec. 7 of the flagship paper below and in
 [`FINAL_CLOSURE_2026_12_12.md`](qwen_4_push/AGENTS_2026_12_12/FINAL_CLOSURE_2026_12_12.md). The gate-table paper of 10 December
-(v3.3, DOI [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690)) reads ten passes, five fails and two undecided; G13a moved on 16 December.
+(v3.3, DOI [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690)) reads ten passes, five fails and two undecided; G13a moved from fail to pass on 16 December and to undecided on 21 December.
 
 **Corrections to the record, 21 December 2026** ([Carl's decision](closure_2026_12_21/RHOC2_all_rows_swing/CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md);
 lanes [`RHOC1`](closure_2026_12_21/RHOC1_critical_density_regrade/RESULT.md), origin 8ad4750bb0, and
-[`RHOC2`](closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md), origin ca22c5adbe). No gate word moves: the card above still reads
-11 PASS / 4 FAILS / 2 NOT DECIDED on each footing, and on the critical-density footing alone every row keeps its word. The files
+[`RHOC2`](closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md), origin ca22c5adbe). These seven move no gate word: when they were entered the card read
+11 PASS / 4 FAILS / 2 NOT DECIDED on each footing (G13a changed later the same day, below), and on the critical-density footing alone every row keeps its word. The files
 that print the superseded readings (the final closure file, the PRX1 addenda, the flagship) are kept as the record of their dates.
 1. G13a's +1.256 / +1.546 (final closure §50, PRX1 addendum A4, the flagship's gate table) are its two h cells (h = 0.672 / 0.686)
    on the canonical footing, not canonical / alt; the alt cells are +1.256 / +1.545.
@@ -55,6 +55,19 @@ that print the superseded readings (the final closure file, the PRX1 addenda, th
 7. G8's criterion B (one global time) is Carl's rule of 26 September 2026 (commit 9092fc0fd0), dated before any causality
    number of the frozen theory; neither the memo of 3 December nor the decision of 4 December cites it, and only applying it
    to this row after the criterion-A grade is post hoc.
+
+**G13a is NOT DECIDED from 21 December 2026** ([Carl's decision](closure_2026_12_21/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md)).
+The card reads 10 PASS / 4 FAILS / 3 NOT DECIDED on each footing. The pass of 16 December rests on addendum A4, signed 46.9 hours after the
+number it grades. Its raw-photon gas reads 0.130 ± 0.014 dex above Chandra / XMM gas on 11 clusters
+([`GDC1`](closure_2026_12_21/GDC1_cluster_gas_decider/RESULT.md)). With the KiDS team's own redshift and shear calibration
+the same cell reads +1.89 / +2.03 (h = 0.672 / 0.686) against the line of 2, and +2.41 / +2.42 with measured stars and the catalogue's gas
+([`LSC1`](closure_2026_12_21/LSC1_one_lensing_scale/RESULT.md)); the reading registered on 9 December, without A4, still
+reads +3.66. The row's error holds only the lensing error. With the errors of gas, stars and calibration counted, all cluster samples together
+are consistent with the unchanged rule, p 0.17 / 0.25, on a test that is fragile and low on power
+([`JCF1`](closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md)). Sample by sample, HSC's clusters and the light eFEDS groups
+still miss, and no rule that sets the cold share from the baryons a cluster holds passes every sample
+([`CFF1`](closure_2026_12_21/CFF1_any_baryon_function/RESULT.md)). ΛCDM beside, from the same baryons with a fixed 10 % loss:
+p 0.04 / 0.07. The reachable maximum on the adopted rules stays 13/17, now the ten passes, G13a, G15 and G16; with the present theory 12/17.
 
 - **G0b, the amount is fitted.** A halo needs a set amount of cold dark energy. The action's own flow delivers a fraction 0.0095 to
   0.068 / 0.0086 to 0.062 of it (8 to 100 times short), and its shift symmetry selects no amplitude. By
