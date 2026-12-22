@@ -80,7 +80,7 @@ def main():
         ids = sorted({i for g in got if g and g[0] == "entry" for i in g[1]})
         dbl = [i for i in ids if i.startswith(DOUBLE)]
         return ("DOUBLE_BY_NAME" if dbl else "ENTRY_BY_NAME" if ids else "NO_ENTRY_BY_NAME" if None not in got else "NO_ANSWER"), dbl, ids
-    want = lambda x: x.startswith(("TYC", "HD ", "HIP", "BD", "CD-", "CPD", "2MASS", "UCAC", "LP ", "LSPM", "WDJ", "NAME", "V* "))  # noqa: E731
+    want = lambda x: x.startswith(("TOI-", "TYC", "HD ", "HIP", "BD", "CD-", "CPD", "2MASS", "UCAC", "LP ", "LSPM", "WDJ", "NAME", "V* "))  # noqa: E731
     R = []
     for s in stars:
         k, dbl, ids = status(s)

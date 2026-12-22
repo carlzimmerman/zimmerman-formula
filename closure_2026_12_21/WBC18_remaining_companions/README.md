@@ -1,8 +1,8 @@
 # WBC18: the 185 audited companions that were never published
 
-Checked 2026-12-21 with the checks of the published lists (WBC14) and a wider search of older catalogues. The rules were committed
-first (`FROZEN_CRITERIA.md`, 71dbd513d0; three addenda, 09008edcba, ddc8a3e99f and bafcaaec63, each before its own numbers). Nothing
-here is published, and the published records were not touched.
+Checked 2026-12-21 and 22 with the checks of the published lists (WBC14) and a wider search of older catalogues. The rules were
+committed first (`FROZEN_CRITERIA.md`, 71dbd513d0; four addenda, 09008edcba, ddc8a3e99f, bafcaaec63 and e78803c678, each before its own
+numbers). Nothing here is published, and the published records were not touched.
 
 ## Result
 
@@ -13,11 +13,11 @@ here is published, and the published records were not touched.
 | bound to the host pair under Newton | **71** |
 | bound only under the framework's law, as the published method measures it | **8** |
 
-**One check is still open for all 79.** SIMBAD's position search failed on all three of its servers, so the verdict reads
-`PASS_SIMBAD_PENDING`, not `NEW`. I expect little change. The check looks for double-star names, and SIMBAD takes those from two
-catalogues, the Washington one and CCDM; none of the 79 is in either (`WBC18_wds.csv`, `WBC18_ccdm.csv`). SIMBAD's name service
-answered for 13 of the 79 before it stalled too: 10 have no entry, 3 have one without a double-star name. The control of this step
-(at least 5 known doubles must come back) is open together with it.
+**One check is still open for all 79.** SIMBAD's position search failed on all three of its servers (last try 2026-12-21, 23:47), so
+the verdict reads `PASS_SIMBAD_PENDING`, not `NEW`. I expect little change. The check looks for double-star names, and SIMBAD takes
+those from two catalogues, the Washington one and CCDM; none of the 79 is in either (`WBC18_wds.csv`, `WBC18_ccdm.csv`). SIMBAD's name
+service has answered for all 79 (addendum B): 58 have no entry, 21 have one, none with a double-star name. The same questions bring
+back all 10 known doubles and 87 of 91 other known entries. Only an entry without a Gaia id could still turn up by position.
 
 | outcome of the 185 | stars |
 |---|---|
@@ -73,7 +73,8 @@ Milliarcseconds; the sigma includes the rule's 0.05 mas floor.
 | literature | known id found in Zenodo and OpenAlex | found |
 | eight more tables (addendum C) | 5 published stars that the session for the corrected records had found there | 5 of 5 found again; 0 with positions shifted by 60" |
 | published lists, listing by listing | that session's own tables, made with separate code | all 292 pairs of star and publication are the same |
-| SIMBAD by name | known doubles of WBC14 | 4 answered, all 4 come back as doubles; 6 without an answer, so the required 5 are not reached |
+| three lists of companions of TESS host stars (addendum D) | complete tables, 5 test rows each | complete; 5 of 5 found again; 0 with positions shifted by 60" |
+| SIMBAD by name (addendum B) | the 10 known doubles of WBC14 | 10 of 10 come back as doubles |
 
 Second look with separately written code: astropy positions against the big catalogues (0 of the 79 found, known repeats found
 again; only 3 of the 79 have a Washington system nearby, each time the host pair itself), 10 random stars of the clean list and 4 known
@@ -100,6 +101,11 @@ recomputed in SI units (184 of 185 agree; 569339597744890624 sits on the line), 
 - **Eight more tables (addendum C), added after the result was known:** none of the 185 is in them with its host, so the count is 79
   with and without them. Medan & Lepine 2023, a list of pairs closer than 2.5", puts 5 of the 79 next to another star, with
   contamination factors of 1.2 to 2.6 against the authors' limit of 0.00193: chance neighbours by their own measure.
+- **6778010592741413376 is TOI-168**, a star TESS listed as a possible planet host. Lists of companions of such stars name the planet
+  host first, so they would name our host pair as the companion. Three of them (addendum D: Behmard+2022, Mugrauer+2022 and 2023)
+  contain no star of any of the 545 systems, these 185 and the 360 published ones; nor do the four lists of addendum C that give no
+  primary. Behmard+2022 does not say for which year its positions hold, so 2000 and 2016 were both tried; the addendum said 2000 only,
+  and a second try can only add matches.
 - **A look-up that was incomplete, now repaired:** Kervella's largest table is asked star by star. The part in which a companion is the
   survey's own target had stopped after 4 of 12 requests, and the script did not notice. Asked again in full (23:22): one row more, for
   one published star, and no verdict changed. The script now refuses an incomplete set.
@@ -130,6 +136,7 @@ All 185 stars: columns `S1_group` to `S3_group` of `WBC18_verdicts.csv`. Speeds 
 Evidence per step: `WBC18_*.csv`. Scripts, in order: `wbc18_get_gaia.py`, `wbc18_get_catalogues.py`, `wbc18_extract_er21.py`,
 `wbc18_kervella3.py` (downloads); `wbc18_groups.py` (steps 0 and 9, groups), `wbc18_published.py` (1), `wbc18_catalogues.py` (2, 4),
 `wbc18_wds.py` (3), `wbc18_simbad.py` (5), `wbc18_literature.py` (6), `wbc18_fields.py` (7), `wbc18_ps1.py` (8), `wbc18_more.py`
-(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_eight.py` (addendum C), `wbc18_ccdm.py` (information only), `wbc18_final.py`
-(verdicts, no network), `wbc18_published_check.py` (the published lists, information only). Each script states its usage at the top. Raw
-downloads are not in the repository. Gaia ids are text in every file.
+(addendum A), `wbc18_simbad_name.py` (addendum B), `wbc18_eight.py` (addendum C), `wbc18_toi.py` (addendum D), `wbc18_ccdm.py`
+(information only), `wbc18_final.py` (verdicts, no network), `wbc18_published_check.py` (the published lists, information only). Each
+script states its usage at the top. Raw downloads are not in the repository. Gaia ids are text in every file. In
+`WBC18_simbad_by_name.csv`, `NO_ANSWER` stands for 61 stars that fail anyway and were not asked by every name.

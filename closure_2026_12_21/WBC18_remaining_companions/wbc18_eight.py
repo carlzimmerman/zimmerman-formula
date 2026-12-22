@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wbc18_catalogues as W  # noqa: E402
-from wbc18_common import AGENT, HERE, RULER, VIZIER, curl, move, num, read_csv, write_csv  # noqa: E402
+from wbc18_common import AGENT, HERE, RULER, VIZIER, angsep, curl, move, num, read_csv, write_csv  # noqa: E402
 
 PAIR = "RAJ2000 DEJ2000 RA2deg DE2deg "
 T = {  # table, printed name, epoch, radius in arcsec, columns
@@ -128,6 +128,13 @@ def compare(outd):
     miss = [s for s, n in KNOWN.items() if not any(r["third_sid"] == s and r["table"] == n and r["counts"] == "yes" and "host" in r["partners"] for r in H)]
     print("PASS" if not miss else "FAIL", f"{len(KNOWN) - len(miss)} of {len(KNOWN)} known answers found again with our own host", miss)
     print("PASS" if not Z else "FAIL", f"positions shifted by 60 arcsec: {len(Z)} counted hits", [(r["third_sid"], r["table"]) for r in Z])
+    back = []  # added after the run, information only: a host star of ours in a table without primaries; the named primary could then be C
+    for name in ALONE:
+        rows = [(note, c[0][1], c[0][2]) for _, c, note in reader(outd, False)(None, name)]
+        for t in targets():
+            for p in (move(*q, T[name][2]) for q in t["pos"][1:] if q):
+                back += [(t["sid"], name, note) for note, a, d in rows if abs(d - p[1]) < 0.002 and angsep(*p, a, d) <= 3.0]
+    print("our host stars listed as the companion of another named star:", back or "none")
     ok = {r["third_sid"] for r in read_csv(HERE / "WBC18_verdicts.csv") if r["verdict"] in ("NEW", "PASS_SIMBAD_PENDING")}
     for r in H:
         if "cand185" in r["sets"].split(";"):
