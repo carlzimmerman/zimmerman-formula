@@ -12,7 +12,7 @@
 
 ## In plain words
 
-An even pull from outside still does nothing. A neighbour is felt only like a tide, falling with the square of the distance. But the weight that spares flat discs asks "is this window looking at one lone lump?", and a neighbour's outskirts or a little gas quickly make the answer no. So neighbours and gas take about four to seven times more than in the plain soft window. For most galaxies that is still small.
+An even pull from outside still does nothing. A neighbour is felt only like a tide, falling with the square of the distance. But the weight that spares flat discs asks "is this window looking at one lone lump?", and a neighbour's outskirts or a little gas quickly make the answer no. So a neighbour takes about four to seven times more than in the plain soft window, and gas two to three times more. For most galaxies that is still small.
 
 The clusters are the sore point. The weight strengthens the extra term at a lone lump and moves it to wider windows, so cutting off narrow windows helps less, and the cut has to be wide.
 
@@ -68,7 +68,7 @@ Every word without a number is NOT EXCLUDED. No host or gas changes a word for m
 
 ## 7. Grain: does not spoil c
 
-Single stars scatter c by 0.003 in windows of 24 pc and less in wider ones. Giant clouds scatter it by up to 0.06 below 100 pc, but the weight there stays under 0.002; from 200 pc up the mean weight is right within 10 per cent. Below 1 pc single stars do count as lone lumps; the cut removes those windows.
+Single stars scatter c by 0.003 in windows of 24 pc and less in wider ones. Giant clouds scatter it by up to 0.06 below 100 pc, but the weight there stays under 0.002; from 200 pc up the mean weight is right within 10 per cent for m = 3 (25 for m = 4). Below 1 pc single stars do count as lone lumps; the cut removes those windows.
 
 ## Checks
 
