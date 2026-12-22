@@ -36,10 +36,9 @@ class Kernel:
     def cum(s, K):
         yK = s.y * K; g = np.zeros_like(K); a, b = yK[:-1], yK[1:]; ok = (a > 0) & (b > 0); p = np.where(ok, np.log(np.maximum(b, 1e-300) / np.maximum(a, 1e-300)), 0.); d = s.x[1] - s.x[0]
         g[1:] = np.where(ok & (np.abs(p) > 1e-6), (b - a) / np.where(np.abs(p) > 1e-6, p, 1.) * d, .5 * (a + b) * d); return np.cumsum(g) + yK[0] / 1.5
-    def push(s, K):
-        W = s.cum(K) / s.y; out = np.zeros_like(K)
-        for lt, w in zip(s.lt, s.w): out += w * s.at(W, s.x + lt + math.log(2 / s.F), 0.5, W[-1])
-        return out
+    def push(s, K):                                                                          # W on an even grid in ln y, so the sum over t is one convolution (weights split between grid neighbours)
+        W = s.cum(K) / s.y; d = s.x[1] - s.x[0]; u = (s.lt + math.log(2 / s.F)) / d; j = np.floor(u).astype(int); n0, n1 = -j.min(), j.max() + 1; c = np.zeros(n0 + n1 + 1); np.add.at(c, j + n0, s.w * (1 - (u - j))); np.add.at(c, j + n0 + 1, s.w * (u - j))
+        E = np.concatenate([W[0] * np.exp(-.5 * d * np.arange(n0, 0, -1)), W, np.full(n1, W[-1])]); return np.convolve(E, c[::-1], "valid")
     def at(s, T, x, lo, hi):                                                                 # below the grid a power law, above it the end value
         return np.where(x < s.x[0], T[0] * np.exp(lo * (x - s.x[0])), np.where(x > s.x[-1], hi, np.interp(x, s.x, T)))
     def k(s, y): return s.at(s.K, np.log(np.maximum(y, 1e-300)), 0.5, s.K[-1])
