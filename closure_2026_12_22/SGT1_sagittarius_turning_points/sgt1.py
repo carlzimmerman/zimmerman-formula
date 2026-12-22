@@ -223,15 +223,16 @@ def live(fl, now, Ml, al, m, a, tback, dt=0.003, n=6000, seed=1, orbit=False):
     s0 = _UNIT[n, seed].copy(); s0[:, :3] *= a; s0[:, 3:] *= math.sqrt(G * m / a); s0 = np.ascontiguousarray(s0); now = np.ascontiguousarray(np.asarray(now, float)); nz = np.cross(now[:3], now[3:6]); nz = np.ascontiguousarray(nz / np.linalg.norm(nz)); out, orb, mb = np.zeros((n, 9)), np.zeros((K + 1, 4)), np.zeros(K // 10 + 1)
     q = L.live(ctypes.byref(fl.g), cp(now), Ml, al, m / n, 0.1, K, h, n, cp(s0), cp(nz), cp(out), cp(orb), cp(mb)); assert q == n; return (out, orb, mb / m, tback / K) if orbit else out
 def cmd_ka1c():
-    """living gravity against the full simulation: four simulations laid on top of one another, six draws of the program (AMENDMENT_A3.md)"""
-    say, R = Out(), {"cases": []}; t0 = time.time(); say("SGT1 KA1c: the dwarf with living gravity against the full simulation (AMENDMENT_A2.md, A3.md)"); pub = dict(b="; published (Gibbons et al.) 57.2 +- 0.6, 100.3 +- 0.3, 110.6 +- 0.7", a="; published 54.6 +- 1.0, 90.5 +- 1.2, 85.8 +- 1.3")
+    """living gravity against the full simulation, run by run, each from that simulation's own end point (AMENDMENT_A4.md)"""
+    say, R = Out(), {"cases": []}; t0 = time.time(); say("SGT1 KA1c: the dwarf with living gravity against the full simulation, run by run (AMENDMENT_A2.md to A4.md)"); pub = dict(b="; published (Gibbons et al.) 57.2 +- 0.6, 100.3 +- 0.3, 110.6 +- 0.7", a="; published 54.6 +- 1.0, 90.5 +- 1.2, 85.8 +- 1.3")
     for c in "abcd":
-        fs = sorted(glob.glob(os.path.join(HERE, "runs", f"nbody_{c}_*.json"))); mk, M, a = NB[c]; fl = mk(); O, E, sg = [], [], []
-        for fn in fs: q = json.load(open(fn)); o = np.load(os.path.join(tempfile.gettempdir(), f"sgt1_nbody_{c}_{q['seed']}.npy")); O.append(o); E.append(q); sg.append(measure_centre(o))
-        o = np.vstack(O); n = len(o); nb = measure_centre(o); bo = np.nanstd([measure_centre(o[np.random.default_rng(j).integers(0, n, n)]) for j in range(60)], 0); now = np.concatenate([E[0]["end"], [500, 0, 0, 0, 0, 0]]); lv = [live(fl, now, 0.0, 1.0, M, a, E[0]["gyr"], n=6000, seed=j) for j in range(1, 7)]; one = np.array([measure_centre(x) for x in lv]); v = measure_centre(np.vstack(lv)); d = v - nb; ok = bool(np.all(np.abs(d) <= [3, 5, 5]))
-        R["cases"].append(dict(case=c, draws=len(fs), nbody=nb.tolist(), nbody_err=bo.tolist(), nbody_each=np.array(sg).tolist(), live=v.tolist(), live_each=one.tolist(), diff=d.tolist(), ok=ok, bound=[q["bound"][-1] for q in E], end_r=[q["end_r"] for q in E]))
-        say(f"  case {c}: {len(fs)} simulations {nb.round(1)} +- {bo.round(1)}; living gravity {v.round(1)} (one draw scatters by {np.nanstd(one, 0).round(1)}, {int(np.isnan(one).any(1).sum())} of 6 without a turn); difference {d.round(1)} {'within' if ok else 'OUTSIDE'} the lines{pub.get(c, '')}")
-    R["ok"] = all(c["ok"] for c in R["cases"] if c["case"] in "abc") and all(c["draws"] >= 4 for c in R["cases"]); R["accuracy"] = np.maximum(np.max([np.abs(c["diff"]) for c in R["cases"]], 0), [1.5, 3.0, 3.0]).tolist(); say(f"  KA1c {'PASS' if R['ok'] else 'FAIL'}; accuracy used in the fits: {np.round(R['accuracy'], 2)}   [{time.time() - t0:.0f} s]"); save(R, say, "sgt1_ka1c")
+        fs = sorted(glob.glob(os.path.join(HERE, "runs", f"nbody_{c}_*.json"))); mk, M, a = NB[c]; fl = mk(); sm, lv = [], []
+        for fn in fs:
+            q = json.load(open(fn)); o = np.load(os.path.join(tempfile.gettempdir(), f"sgt1_nbody_{c}_{q['seed']}.npy")); sm.append(measure_centre(o)); now = np.concatenate([q["end"], [500, 0, 0, 0, 0, 0]]); lv.append(np.nanmean([measure_centre(live(fl, now, 0.0, 1.0, M, a, q["gyr"], n=12000, seed=j)) for j in (1, 2, 3)], 0))
+        sm, lv = np.array(sm), np.array(lv); D = lv - sm; ok_ = np.isfinite(D).all(1); d = D[ok_].mean(0); e = D[ok_].std(0, ddof=1) / math.sqrt(ok_.sum()); ok = bool(np.all(np.abs(d) <= [3, 5, 5])); R["cases"].append(dict(case=c, simulation=sm.tolist(), live=lv.tolist(), used=ok_.tolist(), diff=d.tolist(), diff_err=e.tolist(), ok=ok)); say(f"  case {c}:"); 
+        for x, y in zip(sm, lv): say(f"     simulation {x.round(1)}   living gravity {y.round(1)}   difference {(y - x).round(1)}")
+        say(f"     average difference {d.round(1)} +- {e.round(1)} over {ok_.sum()} of {len(fs)}: {'within' if ok else 'OUTSIDE'} the lines; simulations average {sm[ok_].mean(0).round(1)}{pub.get(c, '')}")
+    R["ok"] = all(c["ok"] for c in R["cases"] if c["case"] in "abc") and all(sum(c["used"]) >= 3 for c in R["cases"]); R["accuracy"] = np.maximum(np.max([np.abs(c["diff"]) for c in R["cases"]], 0), [1.5, 3.0, 3.0]).tolist(); say(f"  KA1c {'PASS' if R['ok'] else 'FAIL'}; accuracy used in the fits: {np.round(R['accuracy'], 2)}   [{time.time() - t0:.0f} s]"); save(R, say, "sgt1_ka1c")
 
 # ---------------------------------------------------------------- the sky: PS1 RR Lyrae
 PS1 = os.path.join(REPO, "_external_data", "ps1_rrlyrae_sesar2017_J_AJ_153_204", "table5_subset.tsv"); CELL = 0.5; DE = np.arange(15.0, 135.01, CELL); DC = 0.5 * (DE[1:] + DE[:-1]); NS = np.arange(2.0, 6.01, 0.5)
@@ -276,6 +277,31 @@ def cmd_data(nboot=1000):
     say(f"MY THREE NUMBERS: r_L {R['obs'][0]:.2f} +- {R['err'][0]:.2f}, r_T {R['obs'][1]:.2f} +- {R['err'][1]:.2f} kpc, psi {psi:.2f} +- {R['err'][2]:.2f} deg"); say("published: Belokurov 47.8 +- 0.5, 102.5 +- 2.5, 93.2 +- 3.5; Hernitschek (my conversion) 45.9, 98.4, 99.0")
     far = [all(abs(x - y) > z for x, y, z in ((R["obs"][j], B_[j], [5, 5, 6][j]), (R["obs"][j], H_[j], [5, 5, 6][j]))) for B_, H_ in (((47.8, 102.5, 93.2), (45.9, 98.4, 99.0)),) for j in range(3)]; R["ok"] = not any(far); say(f"differs from both published sets by more than 5 kpc or 6 deg: {far} -> {'usable' if R['ok'] else 'NO VERDICT until explained'}   [{time.time() - t0:.0f} s]"); save(R, say, "sgt1_data")
 
+# ---------------------------------------------------------------- streams from the real dwarf's place, over the free numbers
+BASE = [("d", 26.5, 1.0), ("v", 142.0, 2.0), ("pmra", -2.692, 0.03), ("pmdec", -1.359, 0.03), ("vs", 245.6, 3.0)]; FLAT = [("lm", 8.0, 9.69897), ("la", math.log10(0.2), math.log10(2.0)), ("tb", 1.5, 5.0), ("Ml", 0.0, 2.0)]
+XTRA = dict(NFW2=[("lM", 11.3, 12.7), ("lc", math.log10(3.0), math.log10(40.0))], TF=[("v0", 140.0, 320.0), ("lrs", math.log10(2.0), 2.0), ("al", 0.0, 1.0)], rend=[("lrend", math.log10(25.0), math.log10(250.0))], e=[("e", 0.0, 0.06)], mb=[("mb", 0.5, 1.5)])
+def spec(tag):
+    """tag: MODEL or MODEL+knob or MODEL+disc. Returns model, knob, list of names, lower, upper (d and the measured numbers over wide ranges)"""
+    m, _, kn = tag.partition("+"); L_ = [("d", 23.5, 29.5)] + [(n, c - 3 * s, c + 3 * s) for n, c, s in BASE[1:]] + FLAT + XTRA.get(m, []) + XTRA.get(kn, []); return m, kn, [x[0] for x in L_], np.array([x[1] for x in L_]), np.array([x[2] for x in L_])
+def make_field(m, kn, q, disc_cache={}):
+    if m == "NFW2": return field(m, nfw=(q["lM"], 10 ** q["lc"]))
+    if m == "TF": return field(m, tf=(q["v0"], 10 ** q["lrs"], q["al"]))
+    if kn == "rend": return field(m, rend=10 ** q["lrend"])
+    if kn in ("e", "mb"): return field(m, **{kn: q[kn]})
+    if (m, kn) not in disc_cache: disc_cache[m, kn] = field(m, disc=(kn == "disc"))
+    return disc_cache[m, kn]
+def run_one(fl, q, n=6000, dt=0.004, seed=1, raw=False):
+    vs = np.array([F.VSUN[0], q["vs"], F.VSUN[2]]); now = np.concatenate([body(SGR, vsun=vs, d=q["d"], v=q["v"], pmra=q["pmra"], pmdec=q["pmdec"]), body(LMC, vsun=vs)]); M = max(q["Ml"], 0.0) * 1e11
+    o = live(fl, now, M, 8.5 * max(M / 1e11, 1e-3) ** 0.6, 10 ** q["lm"], 10 ** q["la"], q["tb"], n=n, dt=dt, seed=seed); return o if raw else measure(o)
+def cmd_train(tag, N=1400, seed=0, near=None, width=0.25):
+    """N streams spread evenly over the free numbers (Sobol), or in a cloud round one point"""
+    from scipy.stats import qmc
+    m, kn, names, lo, hi = spec(tag); t0 = time.time(); u = qmc.Sobol(len(names), seed=77 + seed).random(int(2 ** math.ceil(math.log2(N))))[:N]; X = lo + u * (hi - lo)
+    if near is not None: X = np.clip(near + (u - 0.5) * 2 * width * (hi - lo), lo, hi)
+    Y = np.full((N, 3), np.nan)
+    for i in range(N): q = dict(zip(names, X[i])); Y[i] = run_one(make_field(m, kn, q), q, seed=1 + i % 7)
+    fn = os.path.join(HERE, "runs", f"train_{tag.replace('+', '_')}_{seed}.npz"); np.savez_compressed(fn, X=X, Y=Y, names=np.array(names), lo=lo, hi=hi); print(f"{tag} set {seed}: {N} streams, {np.isfinite(Y).all(1).mean():.2f} with both turns, medians {np.nanmedian(Y, 0).round(1)}  [{time.time() - t0:.0f} s]", flush=True)
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "help"
     if c == "known": cmd_known()
@@ -283,4 +309,5 @@ if __name__ == "__main__":
     elif c == "ka1b": cmd_ka1b()
     elif c == "ka1c": cmd_ka1c()
     elif c == "data": cmd_data()
+    elif c == "train": cmd_train(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 1400, int(sys.argv[4]) if len(sys.argv) > 4 else 0)
     else: print(__doc__)
