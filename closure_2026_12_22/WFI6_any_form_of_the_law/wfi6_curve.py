@@ -23,14 +23,16 @@ def discs(seed=5):
     f = lambda k: np.array([[X[k][I[k] == i].mean(), Y[k][I[k] == i].mean()] if (I[k] == i).any() else [np.nan, np.nan] for i in use])
     for _ in range(300): B.append(f(np.concatenate([ix[a] for a in g.choice(al, len(al))]))[:, 1])
     m = f(np.arange(len(I))); C = np.ma.cov(np.ma.masked_invalid(np.array(B)).T).filled(0) + (.04 * LN) ** 2; return m[:, 0] * LN, m[:, 1] - np.log(L.KU), C, [int((I == i).sum()) for i in use]
+STARS = dict(light=(1., 1.), weighed=(2.15, 1.37))
 def matter(lm, c, cs, bare):
     """ordinary mass inside r (Msun on RR) of a host of light's star mass 10^lm, colour c, companions' stars cs (over the host's, inside 300 kpc)"""
+    if bare == "weighed": s = STARS["weighed"][c]; return matter(lm, c, cs, False) + (s - 1) * 10. ** lm
     if bare: return 10. ** lm * np.ones(len(L.RR))
     r = L.RR; return 10. ** lm * (1 + COLD[c] + HOT[c] * np.minimum(r / 250., 2.) ** 1.5 + cs * np.minimum(r / 300., 2.))
 class Data:
     """ln speed squared, 2 colours x 5 bins x 4 rings"""
-    def __init__(s, m, cal, bare=False):
-        B = len(m["s2"]); s.a, s.b = (x[0] for x in L.profile(m["N"][:1])); s.y = np.log(m["s2"][..., :4]).reshape(B, -1); lab = np.repeat(np.arange(10), 4); s.C = L.block(L.shrink(s.y[1:]), lab) + .06 ** 2 * np.eye(40) + .10 ** 2; s.y0 = s.y[0] - np.tile(cal.ravel(), 2); w = m["N"][0][..., :4]; s.lm = (m["lm"][..., :4] * w).sum(-1) / w.sum(-1); s.cs = m["cs"][..., :4].sum(-1) / .804; s.bare = bare
+    def __init__(s, m, cal, bare=False, widen=1.):
+        B = len(m["s2"]); s.a, s.b = (x[0] for x in L.profile(m["N"][:1])); s.y = np.log(m["s2"][..., :4]).reshape(B, -1); lab = np.repeat(np.arange(10), 4); s.C = widen ** 2 * L.block(L.shrink(s.y[1:]), lab) + .06 ** 2 * np.eye(40) + .10 ** 2; s.y0 = s.y[0] - np.tile(cal.ravel(), 2); w = m["N"][0][..., :4]; s.lm = (m["lm"][..., :4] * w).sum(-1) / w.sum(-1); s.cs = m["cs"][..., :4].sum(-1) / .804; s.bare = bare
     def gn(s, d, dc): return np.array([[L.G * matter(s.lm[c, i], c, s.cs[c, i], s.bare) / L.RR ** 2 * 10 ** (d + (.5 - c) * dc) for i in range(5)] for c in (0, 1)])
     def model(s, th, col=(0, 1)):
         a, p, c2, q, off = th[:5]; g = s.gn(th[5], th[6]); x = np.log(g / G0); lg = a + p * x + c2 * np.clip(x, -5, 5) ** 2 + q * (s.lm - 11.05)[..., None] * LN + off * (np.array([.5, -.5]))[:, None, None]; r = np.array([[np.log(L.s2ring(np.exp(lg[c, i]), s.a[c, i], s.b[c, i])[:4]) for i in range(5)] for c in (0, 1)]); return r.ravel()
@@ -73,7 +75,7 @@ if __name__ == "__main__":
         assert json.load(open("wfi6_curve_check.json"))["ok"]; M = L.draws(P, 300 if st == "real" else 100)
         if st == "real":
             m = L.measure(P, L.FB, M, match=False); say("speeds km/s by star-mass bin (10.6 10.75 10.9 11.05 11.25 11.7), rings 30 70 130 200 300: red " + " | ".join(" ".join(f"{v:.0f}" for v in x) for x in m["s2"][0, 0, :, :4] ** .5) + "; blue " + " | ".join(" ".join(f"{v:.0f}" for v in x) for x in m["s2"][0, 1, :, :4] ** .5)); R["main"] = fits(Data(m, CALS["law"]), S, "MAIN, everything counted")
-            for nm, a in (("bare stars", dict(cal=CALS["law"], bare=True)), ("reading corrected as for halos", dict(cal=CALS["halo"])), ("reading not corrected", dict(cal=CALS["none"]))): R[nm] = fits(Data(m, **a), S, nm, brief=nm != "bare stars")
+            for nm, a in (("bare stars", dict(cal=CALS["law"], bare=True)), ("reading corrected as for halos", dict(cal=CALS["halo"])), ("reading not corrected", dict(cal=CALS["none"])), ("(post hoc) stars as weighed inside, 2.15 red and 1.37 blue", dict(cal=CALS["law"], bare="weighed")), ("(post hoc) every error of the cells 1.3 times larger", dict(cal=CALS["law"], widen=1.3))): R[nm] = fits(Data(m, **a), S, nm, brief=nm != "bare stars" and "weighed" not in nm)
             Z = K.load(); zero = K.colours(Z, K.share(P), .5, 9); m2 = L.measure(Z, L.FB, L.draws(Z, 60), match=False, blue=zero); d = Data(m2, CALS["law"]); d.C = Data(m, CALS["law"]).C; R["halos"] = fits(d, S, "ordinary halos (simulation, colour tied to halo mass 0.5), sky's errors", brief=True)
         else:
             ROW = {"every host once": dict(vote=True), "window 1000 km/s": dict(W=1000.), "floor as at 500 to 1000 kpc": dict(floor="outer"), "purer colours": dict(pure=True), "margin 0": dict(margin=0.), "margin 0.5 (lone)": dict(margin=.5), "near": dict(samples=("near",)), "far": dict(samples=("far",)), "deep": dict(samples=("deep",)), "no weights": dict(wt=False), "quiescent companions": dict(qonly=True)}

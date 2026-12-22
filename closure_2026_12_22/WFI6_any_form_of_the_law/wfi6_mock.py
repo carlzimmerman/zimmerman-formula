@@ -17,10 +17,10 @@ def share(SK):
     for p in SK: b = np.clip(((p["lm"] - 10.6) / .1).astype(int), 0, 10); w = p["ok"] * p["hw"]; out[p["s"]] = np.bincount(b, w * p["blue"], 11) / np.maximum(np.bincount(b, w, 11), 1e-9)
     return out
 def colours(P, sh, m, seed):
-    """blue = light halo at equal star mass with strength m (m None: the simulation's own star formation; m 'random')"""
+    """blue = light halo at equal star mass with strength m (m None: the simulation's own star formation; m 'random'); hosts that sit inside a larger halo keep their own colour"""
     r = np.random.default_rng(seed); out = []
     for p in P:
-        n = len(p["lm"]); u = p["ok"]; x, y = p["lm"] - 11, np.log10(p["Mv"]); c = u & p["cen"]; res = y - np.polyval(np.polyfit(x[c], y[c], 2), x); res /= res[c].std(); v = p["ss"].astype(float) if m is None else r.standard_normal(n) if m == "random" else -m * res + np.sqrt(1 - m * m) * r.standard_normal(n); b = np.clip((x + .4) / .1, 0, 10).astype(int); B = np.zeros(n, bool)
+        n = len(p["lm"]); u = p["ok"]; x, y = p["lm"] - 11, np.log10(p["Mv"]); c = u & p["cen"]; res = y - np.polyval(np.polyfit(x[c], y[c], 2), x); res /= res[c].std(); v = p["ss"].astype(float) if m is None else r.standard_normal(n) if m == "random" else np.where(p["cen"], -m * res + np.sqrt(1 - m * m) * r.standard_normal(n), np.where(p["ss"] > -11, 9., -9.) + 1e-3 * r.standard_normal(n)); b = np.clip((x + .4) / .1, 0, 10).astype(int); B = np.zeros(n, bool)
         for i in range(11):
             k = np.flatnonzero(u & (b == i))
             if len(k): B[k[v[k] > np.quantile(v[k], 1 - sh[p["s"]][i])]] = True

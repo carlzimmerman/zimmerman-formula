@@ -3,11 +3,11 @@ import json, sys, numpy as np, wfi6_lib as L, wfi6_mock as K
 np.seterr(all="ignore"); CK = json.load(open("wfi6_check.json")); out = []; say = lambda t: (print(t, flush=True), out.append(t)); LN = np.log(10); fm = lambda v, k=2: " ".join(f"{x:.{k}f}" for x in v); LAB = np.repeat(range(3), 4)
 CAL = np.log(np.mean([CK["cal"][f"law {ft} 3.5 bins"] for ft in L.A0], 0))      # reading of a planted law, star-mass bins x rings
 WEIGH = dict(canonical=(2.15, .05, 1.37, .16), alt=(2.07, .04, 1.22, .16))
-def climb(m, bare=False, beta=(0., 0.)):
+def climb(m, bare=False, beta=(0., 0.), covs=None, rep=0):
     """power by which pull climbs with star mass at fixed distance: red, blue, both (every colour and ring its own level)"""
-    a, b = L.profile(m["N"], bare); B = len(a); K_ = np.array([[[L.Kflat(a[d, c, i], b[d, c, i], beta[c]) for i in range(5)] for c in (0, 1)] for d in range(B)]); y = (np.log(m["s2"] / K_))[..., :4] - CAL; x = m["lm"][..., :4] * LN; r = []
+    a, b = L.profile(m["N"], bare); B = len(a); K_ = np.array([[[L.Kflat(a[d, c, i], b[d, c, i], beta[c]) for i in range(5)] for c in (0, 1)] for d in range(B)]); y = (np.log(m["s2"] / K_))[..., :4] - CAL; x = m["lm"][..., :4] * LN; r = []; keep = climb.C = []
     for cs in ((0,), (1,), (0, 1)):
-        Y = np.concatenate([y[:, c].reshape(B, -1) for c in cs], 1); X = np.zeros((20 * len(cs), 4 * len(cs) + 1)); q = np.arange(20 * len(cs)); X[q, (q // 20) * 4 + q % 4] = 1; X[:, -1] = np.concatenate([x[c].ravel() for c in cs]) - 11 * LN; C = L.block(L.shrink(Y[1:]), q // 4) + .06 ** 2 * np.eye(len(q)); w = L.gls(Y[0], C, X); r.append((w[0][-1], w[1][-1], w[2], len(q) - X.shape[1]))
+        Y = np.concatenate([y[:, c].reshape(B, -1) for c in cs], 1); X = np.zeros((20 * len(cs), 4 * len(cs) + 1)); q = np.arange(20 * len(cs)); X[q, (q // 20) * 4 + q % 4] = 1; X[:, -1] = np.concatenate([x[c].ravel() for c in cs]) - 11 * LN; C = L.block(L.shrink(Y[1:]), q // 4) + .06 ** 2 * np.eye(len(q)) if covs is None else covs[len(r)]; w = L.gls(Y[rep], C, X); keep.append(C); r.append((w[0][-1], w[1][-1], w[2], len(q) - X.shape[1]))
     return r
 def slopes(P):
     """fall in number of lone hosts with star mass at the class means, red and blue: d log10 N / d log M"""
@@ -75,6 +75,7 @@ if __name__ == "__main__":
             Q = K.load(); Q = Q if nm == "halos" else K.world(Q, "canonical", 3.5); co = K.colours(K.load(), K.share(P), .5, 5); b = split(Q, [~x for x in co]); y, _ = L.pullratio(L.measure(Q, ed, L.draws(Q, 40), blue=b)); r = L.mean_ln(y); say(f"    the same in the simulation, {nm}: R {np.exp(r[0]):.2f} +- {np.exp(r[0]) * r[1]:.2f}"); R["company " + nm] = [r[0], r[1]]
         # ordinary halos, the same program: colours by star formation, and tied to halo mass
         Q = K.load(); sh = K.share(P); zQ = L.draws(Q, 40)
+        for ft in L.A0: pc = climb(L.measure(K.world(Q, ft, 3.5), L.FB, zQ, match=False, blue=K.colours(Q, sh, "random", 3))); say(f"climb read from the law planted in the simulation, {ft}, 3.5 star masses at every star mass: {pc[2][0]:.2f} +- {pc[2][1]:.2f}"); R[f"climb law {ft}"] = pc[2][:2]
         for lk in (None, 0., .4, .7):
             b = K.colours(Q, sh, lk, 9); m2 = L.measure(Q, ed, zQ, blue=b); y, _ = L.pullratio(m2); r = L.mean_ln(y); c = np.exp([L.gls(y[0, i], L.shrink(y[1:, i]))[0][0] for i in range(3)]); mb2 = L.measure(Q, L.FB, zQ, match=False, blue=b); pc = climb(mb2); hm = np.mean([[np.log10(np.mean(p["Mv"][p["ok"] & p["cen"] & x & (np.searchsorted(ed, p["lm"], "right") - 1 == i)]) / np.mean(p["Mv"][p["ok"] & p["cen"] & ~x & (np.searchsorted(ed, p["lm"], "right") - 1 == i)])) for i in range(3)] for p, x in zip(Q, b)]); say(f"ordinary halos, colour {'by star formation' if lk is None else f'tied to halo mass {lk}'}: R {np.exp(r[0]):.2f} +- {np.exp(r[0]) * r[1]:.2f}, by class {fm(c)}; halo mass blue over red {hm:+.2f} dex; climb red {pc[0][0]:.2f} +- {pc[0][1]:.2f}, blue {pc[1][0]:.2f} +- {pc[1][1]:.2f}"); R[f"halos {lk}"] = [r[0], r[1], c.tolist(), hm, pc[0][0], pc[1][0]]
     else:
