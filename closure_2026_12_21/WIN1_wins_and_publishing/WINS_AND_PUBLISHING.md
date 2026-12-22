@@ -1,12 +1,13 @@
 # Wins since the last flagship, and what to publish
 
 2026-12-22. Five statements of the first version (21 December, 21:10) were wrong; they are listed in section 3.
-Covers what was finished between flagship v1.21 (2026-12-20) and 22 December, 07:00. Information only: adopts nothing, moves no gate word.
+Covers what was finished between flagship v1.21 (2026-12-20) and 22 December, 07:45. Information only: adopts nothing, moves no gate word.
 kappa = 1/2, 5.41 and L* are FITTED. The two versions of a0 (canonical / alt) are never pooled.
 
 **No breakthrough.** kappa = 1/2 is still not derived, and no complete theory was found. Four live records were corrected and
 published on 22 December. One result is written up as a short note that waits for Carl to read it, and one more star list is nearly
-ready.
+ready. The newest result counts against our main theory: real galaxy discs do not bend the way the field equation behind form B says
+(section 4).
 
 ## 1. Done: four live records corrected on Zenodo, 22 December
 
@@ -18,6 +19,8 @@ ready.
 | Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
 
 Each was read back from Zenodo's public side and is as prepared. Details and checks: [WIN2](../WIN2_corrected_records/README.md).
+The six Skydex pages with the same stars are rewritten to match and wait for Carl's yes
+([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
 
 Ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration
 ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)). It corrects one wrong sentence about what the Milky Way test can
@@ -29,9 +32,11 @@ show.
 |---|---|---|
 | **A limit on invisible media** ([NWT1](../NWT_new_ways_to_a_theory/NWT1_response_bound/RESULT.md), [note](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/media_response_bound_2026.pdf), [checks](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/VERIFICATION.md)) | If the extra pull in galaxies is the weight of a passive medium at rest that matter pulls into shape, the medium needs a least density to keep up with a moving body. At the average cosmic density it is at least 2,900 times too thin to keep 90 % of the pull of a two-lobed disturbance at 100 km/s or faster, and 1,600 times to keep half (canonical; alt 3,200 and 1,790). A one-sided disturbance needs about a quarter as much | **A five-page note is finished and waits for Carl to read it; until then it is not on GitHub. The best candidate for a new record.** The method is known, in optics and for stars. Two preprints of this month ask the question for one kind of theory ([Domiriganji](https://doi.org/10.5281/zenodo.25507591), [Procaccia](https://doi.org/10.6084/m9.figshare.35352124.v4)); neither gives a least density. Part of the proof is checked by hand only, and no human referee has read it |
 | **78 more companion stars** ([WBC18](../WBC18_remaining_companions/README.md)) | Of 185 stars that were never published, 78 pass every check that could be run: 71 bound under Newton, 7 only on the a0 line. Those 7 do not support that law: against the centre of mass of the host pair 6 are ordinary and 1 is bound under neither law | One check is open: SIMBAD's position search, still down on 22 December at 07:00 (by name, none of the 78 has a double-star entry). Three of the 78 may only belong to a young star group; without them it is 75 |
+| **8 more companions, left out of the 262 list by mistake** ([TEN1](../../closure_2026_12_22/TEN1_left_out_by_mistake/README.md)) | Ten stars had been dropped because a look-up had failed. Checked like the rest, 8 would be new, 2 had been listed before, none fails | For the next version of that list, together with the better star masses of [WMS1](../../closure_2026_12_22/WMS1_star_masses/README.md): with them 6 of the 119 new Newtonian stars leave that group and none of the other new stars of the two lists changes |
+| **Gas just outside light clusters** ([GOC3](../../closure_2026_12_22/GOC3_unused_clusters/RESULT.md)) | Light and medium clusters hold 0.43 of a full cosmic share of gas inside their radius R500 and 0.71 +- 0.06 of one just outside. In heavy clusters it is 0.61 and 0.57. The rise is 5.0 sigma on clusters that did not give the idea | **Not finished:** the blind second program is still running. Fragile: 3 of 17 variations change the word, and the rise is strong in distant clusters and weak in near ones. It does not decide between form B and standard cosmology, which expects this gas. Whether others have shown it already has not been searched properly |
 | **The action allows every kappa or none** ([SHO32](../SHO_shutoff_swing/SHO32_two_sided_bounds/RESULT.md)) | Changing kappa is the same as rescaling the masses, so the action's own slow, weak-field equations can never pick 1/2 | Machine-checked. For the next flagship version that carries new results |
-| **A healthy action in which only ordinary matter feels the law** ([SYN11](../SYN_joins_and_outside_equations/SYNTHESIS.md)) | No extra wave, ordinary growth, and fast bodies keep the law. Two derivations that did not see each other agree. No earlier law of this kind on record does all three | **Ruled out by real discs**, on both footings ([SYN14](../SYN_joins_and_outside_equations/SYN14_real_discs/RESULT.md)): inside a normal cold halo, discs would bend toward their neighbours, and 3,968 real ones do not. It also fails on galaxies, and its Solar System screen is put in by hand. A halo thinned to a third or less escapes the disc test |
-| **Discs do not bend toward their neighbours** ([SYN14](../SYN_joins_and_outside_equations/SYN14_real_discs/RESULT.md)) | A law that pulls stars and gas but not the normal cold halo around them would curl the rims of discs slightly toward neighbouring galaxies. 3,968 real edge-on discs (public data of Desmond and Ferreira 2026) allow at most about 12 % of that bend. Rules fixed first, repeated blind | It removes three of our own candidates (NWT9, NWT26, SYN11), as long as their cold halos are normal. No evidence for form B: standard cosmology expects no bend either. Not ready to publish: what a law without a cold halo would do to discs is being worked out now (SYN15) |
+| **A healthy action in which only ordinary matter feels the law** ([SYN11](../SYN_joins_and_outside_equations/SYNTHESIS.md)) | No extra wave, ordinary growth, and fast bodies keep the law. Two derivations that did not see each other agree. No earlier law of this kind on record does all three | **Ruled out by real discs**, on both footings ([SYN14](../SYN_joins_and_outside_equations/SYN14_real_discs/RESULT.md)): inside a normal cold halo, discs would bend toward their neighbours, and 3,968 real ones do not. It also fails on galaxies, and its Solar System screen is put in by hand. A halo thinned to a third or less escapes the disc test only for a law of the QUMOND form (SYN15) |
+| **Discs do not bend toward their neighbours** ([SYN14](../SYN_joins_and_outside_equations/SYN14_real_discs/RESULT.md)) | A law that pulls stars and gas but not the normal cold halo around them would curl the rims of discs slightly toward neighbouring galaxies. 3,968 real edge-on discs (public data of Desmond and Ferreira 2026) allow at most about 12 % of that bend. Rules fixed first, repeated blind | It removes three of our own candidates (NWT9, NWT26, SYN11), as long as their cold halos are normal. No evidence for form B: standard cosmology expects no bend either. What a law without a cold halo does to discs is worked out too, and it hits form B (SYN15, section 4). Not ready to publish before that is settled |
 | **Velocity test of the companions** ([WBC17](../../closure_2026_12_20/WBC17_rv_3d_check/README.md)) | Every star that is still new and can be tested moves with its host: 19 of 19 and 5 of 5 | Already in the corrected star records |
 | **Wide star pairs, second search** ([PAIR2](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING10/PAIR2_independent_repairing_raw/RESULT.md), not on GitHub yet) | An independent search finds 7,410 of the 7,416 registered pairs again and, with the same cuts, the same excess: 1.125 / 1.140 against 1.1375 / 1.1575 | Not a sign of new gravity: 2 to 3 sigma, not the law's shape, and it depends on two cuts and on data quality. An update to the December notes at most |
 
@@ -53,6 +58,12 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 
 ## 4. Against us since the last flagship
 
+- **Galaxy discs and form B's own equation** ([SYN15](../SYN_joins_and_outside_equations/SYN15_law_alone_bends/RESULT.md)). In that equation (the
+  AQUAL form) a neighbour's pull acts more on the middle of a disc than on its rim, so discs should curve away from their neighbours like
+  shallow bowls. 3,968 real discs do not: the bend found is -0.02 +- 0.03 of the forecast on both footings, 17 errors short of what the equation
+  needs, with any amount of cold halo. A blind second program finds the same forecast. Two ways out are being tested: the cold dark energy around
+  a galaxy falls along with it, or outside pulls do not enter the law at all. The rules of form B already say the second (no external field
+  effect), but the action behind them does not. A next flagship version has to say this. No gate word changes.
 - **Milky Way, inside 50 kpc.** The first published vote on gate G12, Brooks et al. (arXiv:2612.27403), lies 4.7 to 5.5 sigma below form B
   on alt, which counts against it, and 2.2 to 2.9 on canonical, which does not. By
   [Carl's decision of 22 December](../MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md) the gate FAILS on alt and
@@ -63,7 +74,10 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 - **Red and blue galaxies.** At the same star mass, the lensing around red galaxies is 1.9 to 2.2 times what the law gives for their stars
   alone, and around blue ones 1.1 to 1.4 times (canonical; [GAP1](../GAP1_flip_in_the_speed_gap/RESULT.md)). So the law needs red ones to
   hold about 3.3 (canonical) or 2.8 (alt) times their star mass in gas within 250 kpc. Published X-ray data show about 0.9 at the best
-  reading. Not settled, because metal-poor gas could hide the rest ([HGR1](../HGR1_hot_gas_red_blue/RESULT.md)).
+  reading. Not settled, because metal-poor gas could hide the rest ([HGR1](../HGR1_hot_gas_red_blue/RESULT.md)). The extra lensing climbs with
+  crowding and does not come from a few heavy groups ([RGX1](../RGX1_red_lenses_without_groups/RESULT.md)). Around crowded red galaxies the
+  pressure of that gas is not seen out to 700 kpc. It could still hide if it ends within about 400 to 450 kpc or is cool
+  ([CGL1](../../closure_2026_12_22/CGL1_gas_crowded_lonely/RESULT.md), fragile).
 - **Theory.** No healthy completion was found that keeps form B's passes ([HSX](../HSX_healthy_screen_model_a/SYNTHESIS.md)). Two more
   rounds, of 14 and 34 lanes, found no complete theory; around a galaxy there is room for the law's pull or for a full cold halo, not for
   both ([first](../SYN_joins_and_outside_equations/SYNTHESIS.md), [second](../NWT_new_ways_to_a_theory/SYNTHESIS.md)). Two rules set by hand
@@ -90,16 +104,19 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 - "One law, exponent kappa" (STATE4): not blind, and it needs an extra factor of one half.
 - "New decisive" (DR4LIT9): the follow-up on that paper, GSE1, read NEITHER.
 - "4.5 sigma of gas just outside light clusters" (GOC2, both telescopes): three fifths of the weight comes from the map that gave the idea.
-  The second telescope alone gives 1.4 sigma. A third set of clusters is being tested (GOC3).
+  The second telescope alone gives 1.4 sigma. The test on fresh clusters is GOC3, in section 2.
 - "Bound only on the a0 line" (the star lists): most such stars with a resolved host pair are ordinary once the host star's own orbit is
   taken out.
 
 ## 6. Proposed order. Every deposit needs Carl's yes
 
-1. The correction from 18 December, version 1.3 of the Gaia DR4 pre-registration. The other four went out on 22 December.
-2. The note on invisible media, once Carl has read it.
-3. The further stars, once SIMBAD's position search has answered, and without the three that may only belong to a young star group.
-4. The next flagship version with new results: the every-kappa-or-none theorem.
+1. The six corrected Skydex pages. They still show the old counts to every visitor.
+2. The correction from 18 December, version 1.3 of the Gaia DR4 pre-registration.
+3. The note on invisible media, once Carl has read it.
+4. The further stars: WBC18's once SIMBAD's position search has answered, without the three that may only belong to a young star group, and
+   TEN1's eight, as next versions of the two star lists with better masses.
+5. The next flagship version: the every-kappa-or-none theorem, and what the discs say about form B once SYN16 and SYN17 have reported.
+6. The gas outside light clusters, if the blind program agrees and a proper search finds nobody who has shown it.
 
 ## 7. How this was checked
 

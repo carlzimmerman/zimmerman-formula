@@ -90,7 +90,21 @@ less, so it would probably go. Section 7.2 now says this, and what speaks agains
   the gate card of 21 December, on canonical only.
 - The kits refuse to run a second time. A further correction would be a new version of the numbers above.
 - Still with the old counts: the pages on skydex.org that hold the two star lists and the four nicknamed stars, and the publication table
-  in the top-level README.
+  in the top-level README. The six Skydex pages are rewritten and wait for Carl's yes
+  ([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
+
+## For the next version of the two star lists
+
+Found after the deposit. None of it changes a count of new or listed stars.
+
+- **Star masses.** They come from a brightness relation that was used outside its range. With better masses 6 of the 119 leave the
+  Newtonian-bound group, and none of the 9 and none of the 42 changes ([WMS1](../../closure_2026_12_22/WMS1_star_masses/README.md), with a sentence for
+  both notes).
+- **The ten stars left out by mistake.** Checked like the rest, 8 would be new and 2 had been listed before
+  ([TEN1](../../closure_2026_12_22/TEN1_left_out_by_mistake/README.md)).
+- **Missing arrows.** In 25 of the 128 and 9 of the 42 star figures the motion arrow of one star is not drawn, because it ends outside the
+  frame. Two of these are printed in the notes: Zimmerman 297 in the 262 list and 5849893066595895552 in the 98 list. The tables have the right
+  motions. `star_figure` in `closure_2026_12_22/SKD1_skydex_corrections/skd1_pages.py` draws them all.
 
 Also prepared earlier and still not deposited: version 1.3 of 10.5281/zenodo.24641587, a correction to the Gaia DR4
 pre-registration ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)).
