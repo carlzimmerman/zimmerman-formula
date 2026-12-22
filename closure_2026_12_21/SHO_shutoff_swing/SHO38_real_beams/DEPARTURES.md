@@ -11,3 +11,9 @@ Items 1 to 6 were written before the first fit to real speeds.
 5. **Development.** The code was written while the readers worked, on four simulated samples with the draft table. Two faults of the simulator (a smoothing kernel off centre, a velocity grid narrower than the kernel) and one of the analysis
    (peak and envelope readings scaled from the mean) were found and removed there. The sealed samples were drawn afterwards, with the frozen table.
 6. **Reading on the major axis.** Speeds are read on the major axis. Averaging rings up to 45 degrees from it changes a round curve by +0.4 per cent (mean, peak) and +2.2 per cent (envelope), median; not in the budget.
+
+Items 7 to 9 were written after the real fit.
+
+7. **After-the-fact checks.** `s38_after.py`, `s38_after_re.py` and the copy `s38_after_est2.py` (an external field and a mass-to-light prior switch) were written after the word was known. They change no registered number.
+8. **One of them was void at first:** the mass-to-light prior did not reach the fit and four settings gave identical numbers. Repaired and rerun; the numbers in RESULT.md are the repaired ones.
+9. **An effect missing from the budget:** A11 did not list the external field, which the theory has. It is reported as a check. It does not move the outer A.

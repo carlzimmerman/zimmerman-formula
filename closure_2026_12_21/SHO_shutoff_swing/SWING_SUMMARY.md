@@ -46,7 +46,7 @@ No simple formula for kappa is confirmed or excluded by this: the 68 per cent wi
 
 **Does the action's field equation hold inside discs?** NOT DECIDED (SHO37, on both footings). With A = 1 the full field and A = 0 the simple relation, 153 galaxies give A = +0.03 +- 0.18 (statistical), 5 sigma from the full field. But the sign turns with the
 radii used (+0.67 inside two disc lengths, -0.97 beyond), and beam smearing and mass-to-light gradients can move A by about 0.5. A second estimator by the lead agrees. Beyond two lengths neither description fits.
-The published test (arXiv:2207.11069) compares inner with outer points, not the field with the simple relation; do not cite its 6.9 sigma as support for the field equation.
+The published test (arXiv:2207.11069) compares inner with outer points, not the field with the simple relation; do not cite its 6.9 sigma as support for the field equation. **Update, same day: with the real beams (SHO38) the word is NEITHER, section 6 item 5.**
 
 ## 4. Gates
 
@@ -80,3 +80,4 @@ The published test (arXiv:2207.11069) compares inner with outer points, not the 
 3. Solar System: a quadrupole limit four times better, or Saturn twice better, finds or excludes model A's near length.
 4. G2's band recomputed at the measured Galactic field before any theory is graded on wide binaries again.
 5. The real beam sizes of the SPARC source papers, then curves with beams under a quarter of a disc length: they decide the field equation inside discs.
+   **Done the same day (SHO38): NEITHER.** With the real beams of 58 source papers, A = +0.75 +- 0.31 inside two disc lengths and -1.23 +- 0.28 beyond (total errors, a0 free; the same word on both footings). Smearing was not the cause of the inner signal, against SHO37's guess. Neither the action's field nor the round relation fits a whole disc. No gate word moves; see `SHO38_real_beams/RESULT.md`.
