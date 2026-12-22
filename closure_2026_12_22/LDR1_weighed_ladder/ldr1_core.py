@@ -23,10 +23,11 @@ def law(a):
             sl.append(.5 * np.log(np.average(v ** 2, weights=w)))
         o.append(sl)
     return np.array(o)
-def need(S, sel, seed=11, pairw=False, rmax=300., rmin=30., beta=0., two=False, ext=0., nb=NB, full=True, dv=None, W=2000., pool=None):
+def need(S, sel, seed=11, pairw=False, rmax=300., rmin=30., beta=0., two=False, ext=0., nb=NB, full=True, dv=None, W=2000., pool=None, hw=None):
     """star masses needed by the companions of the hosts in sel. Returns N (draws, footing), width in km/s, companions' stars, shares of the floor"""
     k = sel[S["i"]]; i, R, dv, dl = S["i"][k], S["R"][k], (S["dv"] if dv is None else dv)[k], S["dl"][k]; lm = S["lm"][i]; V = Vh(lm, "canonical"); H = np.unique(i); pos = np.searchsorted(H, i); nh = np.bincount(pos); rng = np.random.default_rng(seed); M = np.ones((nb + 1, len(H)))
     for b in range(nb): M[b + 1] = np.bincount(rng.integers(0, len(H), len(H)), minlength=len(H))
+    M = M if hw is None else M * hw[H]
     w = M[:, pos] / (1 if pairw else nh[pos]); w = w * (len(i) / w.sum(1, keepdims=True)); a = (R < rmax) & (R >= rmin); s, f = fit(dv[a] / V[a], V[a], W, w[:, a], np.clip(np.searchsorted(RG, R[a], side="right") - 1, 0, 3), 4); r = np.clip(np.searchsorted(ED, R, side="right") - 1, 0, 9); n = np.zeros((nb + 1, 10)); F = np.zeros((nb + 1, 10))
     for t in range(10):
         u = r == t

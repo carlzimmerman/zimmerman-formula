@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LDR1 step 1 (FROZEN_CRITERIA.md, d5b80bedbf; AMENDMENT_A1.md): hosts of log star mass 10.3 to 11.8, their pairs, central speeds, star-mass scale. Prints counts only; no companion speed, no weighed mass. python3 -W ignore -B ldr1_prep.py pairs | shift | hosts -> _external_data/ldr1/ (outside git), ldr1_prep.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import os, sys; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); X1 = os.path.join(REPO, "_external_data", "ldr1"); os.makedirs(X1, exist_ok=True); sys.path.insert(0, os.path.join(REPO, "closure_2026_12_22", "KND1_what_kind"))
-from knd1_prep import *; BINS = np.array([10.3, 10.6, 10.9, 11.1, 11.3, 11.5, 11.8]); OUT = []
+from knd1_prep import *; HERE = os.path.dirname(os.path.abspath(__file__)); BINS = np.array([10.3, 10.6, 10.9, 11.1, 11.3, 11.5, 11.8]); OUT = []
 def P(s): print(s, flush=True); OUT.append(s)
 if __name__ == "__main__":
     what = sys.argv[1]; c = rc.catalogue() if what != "hosts" else rc.load()
