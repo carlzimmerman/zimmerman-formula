@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (860 rows)
+## Totals (861 rows)
 
-- **563 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **564 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **142 produced a number.** 60 produced one determinate value; 82 are menus of several values from
+- **143 produced a number.** 60 produced one determinate value; 83 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -142,7 +142,7 @@ fact.
 
 | family | rows | determinate | menu | no number | pending | observational |
 |---|---|---|---|---|---|---|
-| HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 57 | 13 | 15 | 29 | 0 | 0 |
+| HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 58 | 13 | 16 | 29 | 0 | 0 |
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
@@ -221,6 +221,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K582 | K004 | `grok_push/K004_VERDICT.md` | horizon ball (4pi/3)(3/8pi)=1/2 moved onto s | - | free | VOID: EMPTY, c and H cancel | db1cdf41a |
 | K740 | W4-19/L3 | `why_4_puzzle/W4_19_literature_addendum` | van Putten 2017 (1707.01619): a0 = sqrt(1-q) H/2pi with Lambda = omega0^2 | {0.798, 0.688} | menu | MISS: (a) sqrt(2/pi), (b) LCDM q0 0.688; both pi-odd, out of window | 726716bac |
 | K860 | NXI1 | `closure_2026_12_21/NXI1_noise_excess_inertia/nxi1.py` | vacuum noise inside an inertia rule: g_N = </g+A/> - </A/>, A = three free unit-coupling fields at the de Sitter temperature; kappa = lambda/2, in general 12 pi lambda sqrt(alpha) | {0.5, 0.4607, 0.4082, 0.3761, 0.25, 0.2041, 1.7725, 3.1416, 10.883, 0.4969} | menu | MENU, 1/2 SPURIOUS: exact 1/2 (Lean) only with two choices, lambda = 1 and the flat subtraction; the covariant one gives a negative variance and no law; S3 NOT PASSED (four dimensions only), so void as a derivation; the mean is over imagined universes; 48 variants 0.204 to 10.88, options listed are a subset; SPARC line, canonical, the only footing covered: FAILS 0.1102 against 0.110 | 21a9973170 |
+| K861 | HBI1 | `closure_2026_12_21/HBI1_horizon_bandwidth_inertia/hbi1.py` | inertia as the share of the horizon's noise power that survives averaging over a memory fading by the Doppler factor, weight (g/c) exp(-g t/c); a0 = cH x area of the absorbed spectrum / (pi/2 x its zero-frequency value) | {0.4824, 0.5137, 0.5306, 0.5484, 0.2412, 0.4275, 0.6046, 0.7577, 0.9648, 1.587, 0.3425, 0.2653, 0.1828} | menu | MENU, no 1/2 without a tuned number (Lean): scalar 0.4824, spinor 0.5137, light 0.5306, gravitational waves 0.5484; every conformal field with D >= 1 in 0.482 to 0.587, any mixture of light and gravitational waves in 0.531 to 0.548 (Lean) with the Doppler memory, 0.18 to 1.59 with other memories; four postulates and several choices. Formula PASSES SPARC, canonical. Mechanism FAILS: NO TIME, a memory cut at the age of the universe leaves plain Newton (Lean age_floor, too_young); the Sun's own motion 35 to 66 times over the Mars ranging budget; lensing (as inertia) or the Cassini tide (as QUMOND). S3 and S8 NOT PASSED; S4 passes SPARC and fails the Solar System | 750855d918 |
 
 ## HE: Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson)
 
