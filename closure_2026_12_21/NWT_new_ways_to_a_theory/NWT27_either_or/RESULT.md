@@ -13,7 +13,7 @@ groups, so the group pass is built in.
 **Cluster passes here are no evidence for the law.** Above v_c the law is off: a cluster pass is "Newton plus cold dark energy, as in the standard model, and is no evidence for the law." X-COP passes by construction, at any v_c on the grid.
 
 **In plain words.** The idea was a clean split: in galaxies the extra pull does the work and there is little cold dark energy; in groups and clusters the extra pull is off and cold dark energy does the work. Galaxies are fine with
-it. But the fair share of cold dark energy is not enough for the heavy side: groups come out about a third too light, and the outskirts of the heaviest clusters fail clearly. No choice of switching speed helps, because all
+it. But the fair share of cold dark energy is not enough for the heavy side: groups come out about a quarter too light, and the outskirts of the heaviest clusters fail clearly. No choice of switching speed helps, because all
 of those clusters are far above every speed we tried. The light bending around lonely galaxies also stays outside its limit for every choice. So the split, as written, does not work. It would need more cold dark energy per
 baryon in groups than in the best-measured clusters.
 
@@ -48,7 +48,7 @@ None fits all three. X-COP wants at most about 6, the cluster outskirts at least
 ## Attack: does the hard step tear anything?
 
 - **Few real systems test v_c.** Within 15 per cent of v_c [SPARC, groups, X-COP]: at 250 [9, 0, 0] / [12, 0, 0]; at 300 none; at 353 / 372 [0, 1, 0]; at 425 [0, 11, 0] / [0, 10, 0]; at 500 [0, 12, 0] / [0, 13, 0]. G13a's sample has 4 to 68 clusters
-  there, none in the graded third. From 250 to about 400 km/s **the grid is untested: there are no systems in the gap**, so "any v_c works for galaxies" is an absence of data.
+  there, none in the graded third. From 250 to about 400 km/s **the grid is untested: no graded system lies in the gap**, so "any v_c works for galaxies" is an absence of data.
 - **Single galaxies.** At v_c 250 the only canonical galaxy hurt is UGC02487 (rms 0.018 to 0.050); on alt UGC02487 (0.020 to 0.050), ESO563-G021 and UGC02885 get worse, NGC0801 and NGC3992 slightly better. At 300 and above none.
 - **Lens bins.** No lens reaches 250 km/s; the medians are 119 to 202. Only hosts and the heaviest neighbours cross. With v_c at 212, through the top bin, G11a is ruined (214 / 254 without cold, 163 / 222 with core100). So v_c must be above about 250.
 - **The jump.** Crossing v_c upward, total mass **drops**. Without cold, at 300 kpc: -0.35 / -0.43 dex at 250, -0.15 / -0.19 at 353 / 372, -0.03 / -0.08 at 500. The real scatter is 0.12 dex for groups and 0.05 for SPARC, so a step near 250 would show. Lean: the two
