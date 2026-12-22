@@ -132,3 +132,26 @@ Rows: galaxies and lenses already count settled matter only. Clusters and groups
 Expected: OPEN 0.7 / 0.65. Lens advantage kept (all six set-ups) at e = 0.008: 0.15.
 
 Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+## 12. The fourth version, hardest test: settled matter where the galaxies are (2026-12-22, committed before any number of it)
+
+**Why.** Run g1 (section 11) spreads the settled matter evenly over the web. Real settled matter sits in galaxies, and there the law is meant to act. So g1 cannot see what the version is built for. And the outside pull of section 11 is only printed by a rule of thumb.
+Known when this was written: section 11's theory tests are met on both footings; g1 gives R between 1.00 and 1.025; by the rule of thumb the lens advantage survives e = 0.008 a0 (6 of 6) and is lost at 0.016 a0 (1 of 6). No shear number of g1 and no number of this section is known.
+
+**The test** (`ovl1_placed.py`). Own particle-mesh webs, 40 Mpc (128^3 particles of 1.2e9 Msun, field mesh 192^3) and 120 Mpc (field mesh 128^3), particles kept. Haloes: spheres of 200 times critical round density peaks. Their masses are put in rank order on Tinker et al.'s counts, their settled mass is the lane's counted relation (the one of the lens rows), placed at the centre. Groups get their satellites' stars too: 0.012 M200 (1 - exp(-M200 / 1e13 Msun)). Settled matter of haloes too small for the 120 Mpc web follows the mass there.
+Then the first field energy is solved with that settled matter as the only source of the extra field; everything else in the web feels y; light feels y + u. Range term n 2, xi 1000. Waves longer than the box act as a uniform pull.
+- **Shear and Planck:** both boxes, two webs, six redshifts, long waves at their rms. R(k) from the 120 Mpc box below k 0.3, from the 40 Mpc box above, held above k 6. Words as in section 3.
+- **Lenses:** z 0.3, the 40 Mpc box, four webs, each with two strengths of the long waves, so that the eight strengths are the 1/16, 3/16, ... 15/16 points of their Maxwell distribution. Galaxies of 3e9 to 2e11 Msun of settled matter with no neighbour above half their settled mass within 1 Mpc (Li et al.'s rule). Mean radial extra pull round them, divided by the same galaxy's extra pull if it were alone, as a function of law(b): S. Then the six lens set-ups of section 10 and row G11a with the extra times S. Inside 0.35 Mpc, which the mesh does not resolve, S comes from the formula below.
+  The same for all centrals, not only the isolated ones. The word uses whichever is kinder.
+- **Formula** (cross-check and inner part): a galaxy with cold pull c_h in a uniform outside pull e feels, averaged over directions, max(law(b) - |e + c_h|, 0) of extra pull; e = Newton's pull averaged over a ball of 0.6 Mpc round the galaxy.
+
+**Known answers.** P1 the kept particles give the cached 120 Mpc web (1e-3). P2 found haloes above 3e11 Msun, 40 Mpc, z 0.3, within a factor 1.5 of Tinker's number. P3 the settled share is 0.0111 within 30 per cent at z 0.3. P4 one galaxy with its halo alone in a small box: the rule within 5 per cent from 0.4 to 1 Mpc; with e = 0.01 a0 the formula within 10 per cent of the rule's extra pull. P5 evenly spread settled matter through this code gives g1's R within 0.002. P6 a coarser mesh (128^3) moves S and R(k below 5) by less than 5 per cent. A failed known answer makes the word NOT EVALUABLE.
+
+**Words**, each footing alone. Shear: as in section 3. Lenses: **KEPT** if all six set-ups pass (at most 30.58), **PARTLY** if three to five, **LOST** if fewer.
+**Door of the fourth version, final:** as in section 11, but shear must be CONSISTENT and Planck pass both for g1 and here.
+**What may be said.** OPEN and KEPT: the text of section 11, and that the version keeps the lens advantage. OPEN and LOST: a galaxy can hold both without spoiling growth, shear or Planck, but the web's own pull ends the law before it reaches the radii where the lenses want it, so that beside a full halo the law buys nothing there. Not OPEN: the last local way out tried here is shut.
+MUTATE: every galaxy alone (S = 1). The lens word must become KEPT, exit 1 if the real word is LOST or PARTLY.
+
+Expected: shear CONSISTENT 0.85 / 0.8. Lenses KEPT 0.07, PARTLY 0.15, LOST 0.78.
+
+Termination line: OVL1 light; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
