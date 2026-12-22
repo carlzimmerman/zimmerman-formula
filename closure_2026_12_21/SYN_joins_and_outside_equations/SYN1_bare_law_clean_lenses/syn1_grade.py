@@ -2,11 +2,12 @@
 """SYN1 step 2 (CANDIDATES.md, committed alone first): form B, the bare law, capped cold and the light halo on (a) KiDS as graded in G11a,
 (b) KiDS with NWT12's photo-z LEAK, (c) Li et al.'s 1-Mpc sample at the review's corrected masses, (c0) the same without the early-type +0.15.
     nice -n 10 python3 -I -B syn1_grade.py            -> syn1_grade.out / .json    (needs cache/arms.npz from syn1_build.py)
-    nice -n 10 python3 -I -B syn1_grade.py --mutate   -> syn1_grade_MUTATE.*, exits 1  (the law's part x 0.5)
+    nice -n 10 python3 -I -B syn1_grade.py --mutate   -> syn1_grade_MUTATE.*        (the law's part x 0.5; does not move (c), DEPARTURES D2)
+    nice -n 10 python3 -I -B syn1_grade.py --plant    -> syn1_grade_MUTATE_plant.*, exits 1  (the law's own curve as the data of (c))
 NWT12's nwt12_grade.py is executed read-only up to its controls. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark
 energy is a gravitating field component. Adopts nothing; moves no gate word."""
 import contextlib, io, json, math, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..")); MUT = "--mutate" in sys.argv; STEM = "syn1_grade" + ("_MUTATE" if MUT else "")
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..")); PLANT = "--plant" in sys.argv; MUT = "--mutate" in sys.argv or PLANT; STEM = "syn1_grade" + ("_MUTATE_plant" if PLANT else "_MUTATE" if MUT else "")
 GF = os.path.join(REPO, "closure_2026_12_21/NWT_new_ways_to_a_theory/NWT12_lens_samples/nwt12_grade.py"); s = open(GF).read(); N = {"__file__": GF, "__name__": "g"}; sys.argv = [GF]
 with contextlib.redirect_stdout(io.StringIO()): exec(compile(s[:s.index("# ---------------- controls\n")], GF, "exec"), N)
 import numpy as np
@@ -31,7 +32,7 @@ def word(r, rB, line=None):
     fit = abs(r["A"][3] - 1) <= 2 * r["s"][3] and (r["p"] >= 0.01 if line is None else r["chi2"] <= line); d = r["chi2"] - rB["chi2"]
     return "FITS" if fit else "BETTER" if d <= -9 else "WORSE" if d >= 9 else "NO BETTER"
 fmt = lambda r: " ".join(f"{a:5.2f}+-{e:.2f}" for a, e in zip(r["A"], r["s"])) + f" | chi2 {r['chi2']:6.1f} p {r['p']:.1e}"
-P(f"SYN1{' MUTATE (law part x 0.5)' if MUT else ''}. Information only; no gate word moves. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled."); P("\nControls")
+P(f"SYN1{' MUTATE (law planted as the data of (c))' if PLANT else ' MUTATE (law part x 0.5)' if MUT else ''}. Information only; no gate word moves. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled."); P("\nControls")
 ctl("build controls", bool(AR["ok"]), "syn1_build.out")
 dK0 = {f: N["dataK"](f, frozenset()) for f in FOOTS}; dKL = {f: N["dataK"](f, frozenset({"LEAK"})) for f in FOOTS}
 for f, r in (("canonical", dict(B=199.1117588, LAW=127.03, DB=130.68, CAP100=88.79, lip=1.004, new=1.206, chi=50, leak=76.3)), ("alt", dict(B=195.8266542, LAW=95.08, DB=149.11, CAP100=80.01, lip=0.994, new=1.196, chi=39, leak=79.1))):
@@ -40,10 +41,11 @@ for f, r in (("canonical", dict(B=199.1117588, LAW=127.03, DB=130.68, CAP100=88.
     v = gS(modS("B", f, LGc)); ctl(f"review's corrected masses [{f}]", abs(v["A"][3] - r["new"]) <= 2e-3 and abs(v["chi2"] - r["chi"]) <= 3, f"A {v['A'][3]:.3f} against {r['new']}, chi2 {v['chi2']:.1f} against about {r['chi']}")
     v = gK(modK("B", f, "none"), *dKL[f])["chi2"]; ctl(f"LEAK, form B, no neighbours [{f}]", abs(v - r["leak"]) <= 0.1, f"{v:.2f} against {r['leak']}")
 if not all(OKS): P("NOT EVALUABLE: a control fails"); open(os.path.join(HERE, STEM + ".out"), "w").write("\n".join(OUT) + "\n"); sys.exit(2)
-NAMES = {"B": "form B", "LAW": "law alone", "CAP60": "law + cap 60", "CAP100": "law + cap 100", "DB": "law + light halo"}; src = lambda nm: "HALF" if MUT and nm == "LAW" else nm
+NAMES = {"B": "form B", "LAW": "law alone", "CAP60": "law + cap 60", "CAP100": "law + cap 100", "DB": "law + light halo"}; src = lambda nm: "HALF" if MUT and not PLANT and nm == "LAW" else nm
 P("\nA = data / model at 0.08-0.13, 0.15-0.25, 0.28-0.45, 0.5-1.1, 1.3-2.7 Mpc. Light halo: cold sized on today's baryons, a lower bound on the cold part.")
 for f in FOOTS:
     P(f"\n===== {f}"); R = RES["main"][f] = {}
+    if PLANT: D1 = modS("LAW", f, LGc)                         # DEPARTURES D2: the law's own curve planted as Li et al.'s data
     for t, d in (("a", "KiDS as graded in G11a, 48 points, line 73.68"), ("b", "KiDS minus the photo-z leak, its error added"), ("c", "Li et al. 1-Mpc, corrected masses, early types +0.15, 15 points"), ("c0", "Li et al., the same without the +0.15")):
         P(f" ({t}) {d}"); R[t] = {}
         for nm in NAMES: R[t][nm] = r = gK(modK(src(nm), f), *(dK0 if t == "a" else dKL)[f]) if t in "ab" else gS(modS(src(nm), f, LGc if t == "c" else LGc0)); r["word"] = "" if nm == "B" else word(r, R[t]["B"], 73.68 if t in "ab" else None); P(f"   {NAMES[nm]:17s} {fmt(r)}  {r['word']}")
