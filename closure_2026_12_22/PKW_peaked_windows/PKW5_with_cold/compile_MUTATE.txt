@@ -1,0 +1,42 @@
+../../closure_2026_12_22/PKW_peaked_windows/PKW5_with_cold/PKW5_MUTATE.lean:9:82: error: Application type mismatch: The argument
+  small
+has type
+  c ^ m * S ≤ 3 * X
+but is expected to have type
+  c ^ m * S ≤ 2 * X
+in the application
+  mul_le_mul_of_nonneg_left small
+../../closure_2026_12_22/PKW_peaked_windows/PKW5_with_cold/PKW5_MUTATE.lean:15:90: error: Application type mismatch: The argument
+  small
+has type
+  c ^ (n + 1) * S ≤ 2 * X
+but is expected to have type
+  c ^ n * S ≤ 2 * X
+in the application
+  mul_le_mul_of_nonneg_left small
+../../closure_2026_12_22/PKW_peaked_windows/PKW5_with_cold/PKW5_MUTATE.lean:22:2: error: linarith failed to find a contradiction
+x X b c : ℝ
+hX : 0 ≤ X
+hb : 0 ≤ b
+h1 : c ≤ 1
+this : X * b * c ≤ X * b * 1
+a✝ : x - 2 * (X * b) < x - 2 * (X * c * b)
+⊢ False
+failed
+../../closure_2026_12_22/PKW_peaked_windows/PKW5_with_cold/PKW5_MUTATE.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ?x + ?f ?y
+in the target expression
+  L (1, 0) - L (0, 1) = 0
+
+U : ℝ × ℝ → ℝ
+L : ℝ × ℝ →L[ℝ] ℝ
+a b : ℝ
+rel : ∀ (t : ℝ), U (a + t, b + t) = U (a, b)
+d : HasFDerivAt U L (a, b)
+g : HasDerivAt (fun t => (a + t, b + t)) (1, 1) 0
+d' : HasFDerivAt U L ((fun t => (a + t, b + t)) 0)
+h : HasDerivAt (fun x => U (a, b)) (L (1, 1)) 0
+k : (U ∘ fun t => (a + t, b + t)) = fun x => U (a, b)
+z : L (1, 1) = 0
+⊢ L (1, 0) - L (0, 1) = 0
+exit 1
