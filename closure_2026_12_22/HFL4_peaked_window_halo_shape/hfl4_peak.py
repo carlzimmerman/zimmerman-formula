@@ -1,5 +1,6 @@
 """HFL4: halo of a stretched galaxy under the peaked window law (closure_2026_12_22/PKW_peaked_windows, section 1). Units G M = 1, a0 = 1 (lengths in r_M).
 rho_R = matter smoothed by a Gaussian of width R = sqrt(s); u = rho_R R, c = -R^2 Lap(rho_R)/(3 rho_R), w = max(c,0)^m. With mu = Int rho exp(-(z-x)^2/2R^2) and A = (2e + u e') w - e c w', B = e w',
+For windows small against their distance from the centre (z > ZC R) w is set to zero: there c is of order (R/z)^2 and w its cube. c is never above 1 for a positive density; the cap keeps the cut expansion in l from breaking that.
 extra density(x) = -1/(2 pi)^3 Int dlnR R^-3 { [Lap k * mu A] - (1/3) [Lap Lap k * mu B] }, k the Gaussian, lengths over R. Everything in Legendre parts, the non-linear step at 16 angles, as in hfl2_soft.py."""
 import os,sys; HERE=os.path.dirname(os.path.abspath(__file__)); D1,D2=[os.path.join(HERE,"..",d) for d in ("HFL1_halo_flattening","HFL2_window_law_halo_shape")]; sys.path[:0]=[HERE,D2,D1]
 import hfl2_window as W, hfl2_soft as S
@@ -35,15 +36,19 @@ def kern(xi,ze,Ls,n):
     for l in range(L+1): f*=(2*l+1); d.append(e*np.where(X>1e-3*(l+1),np.sqrt(np.pi/(2*np.maximum(X,1e-12)))*ive(l+.5,np.maximum(X,1e-12)),np.exp(-X)*X**l/f*(1+X**2/(2*(2*l+3)))))
     up=lambda q: [s2*q[l]-2*X*((l+1)*q[l+1]+(l*q[l-1] if l else 0))/(2*l+1) for l in range(len(q)-1)]          # times the squared distance
     D=up(d); Q=up(D); return np.array([d[l] if n==0 else D[l]-3*d[l] if n==1 else Q[l]-10*D[l]+15*d[l] for l in Ls])
-KC={}
-def solve(body,ms=(3,4),f=1.6,xmax=2500.,xim=30.,x0=.1):
+KC={}; LMAX,ZC=16,5.
+def shells(body,n,Ls):
+    old=W.LM_; W.LM_=Ls
+    try: return W.shells(body,n)
+    finally: W.LM_=old
+def solve(body,ms=(3,4),f=1.6,xmax=2500.,xim=30.,x0=.1,lmax=None,zc=None):
     """extra density (l = 0, 2, 4) at radii x for each m"""
-    y,a,g,mm=W.shells(body,int(300*f)); MB=W.Balls(y,a); h=.08/f; re=body.re; j0=int(np.floor(np.log(1e-3*re)/h)); lam=np.arange(j0,int(np.ceil(np.log(400*xmax)/h))); r=np.exp(lam*h); ny=int(np.searchsorted(r,MB.end))+1; d=MB.dens(lam[:ny]*h)*h; aL=np.array([d*(np.interp(lam[:ny]*h,MB.t,MB.q[i]) if i else 1.) for i in range(5)]); aL*=.5/aL[0].sum()
-    i0=int(np.searchsorted(r,.1*x0*re)); nR=len(r)-i0; de=.2/f; ze=np.arange(0,int((xim+8)/de)+1)*de; key=(round(h,6),round(de,6),xim); dmax=int(np.log(xim+8)/h); dmin=-int(np.log(1e7)/h)
-    if key not in KC: q=np.exp(np.arange(dmin,dmax+1)*h); KC[key]=(kern(q,ze,W.LM_,0),kern(q,ze,W.LM_,1),kern(q,ze,W.LH,1),kern(q,ze,W.LH,2))
-    k0,k1,kL,kLL=KC[key]; nz=int(6/de)+1 if min(ms)>0 else len(ze); VA=np.zeros((len(ms),3,nR,len(ze))); VB=np.zeros_like(VA); z_=np.sqrt(2*np.pi)**3
+    Ls=tuple(range(0,(lmax or LMAX)+1,2)); nl=len(Ls); zc=zc or ZC; PT=np.array(W.leg(W.CT,max(Ls)))[list(Ls)]; y,a,g,mm=shells(body,int(300*f),Ls); MB=W.Balls(y,a); h=.08/f; re=body.re; j0=int(np.floor(np.log(1e-3*re)/h)); lam=np.arange(j0,int(np.ceil(np.log(400*xmax)/h))); r=np.exp(lam*h); ny=int(np.searchsorted(r,MB.end))+1; d=MB.dens(lam[:ny]*h)*h; aL=np.array([d*(np.interp(lam[:ny]*h,MB.t,MB.q[i]) if i else 1.) for i in range(nl)]); aL*=.5/aL[0].sum()
+    i0=int(np.searchsorted(r,.1*x0*re)); nR=len(r)-i0; de=.2/f; ze=np.arange(0,int((xim+8)/de)+1)*de; key=(round(h,6),round(de,6),xim,Ls); dmax=int(np.log(xim+8)/h); dmin=-int(np.log(1e7)/h)
+    if key not in KC: q=np.exp(np.arange(dmin,dmax+1)*h); KC[key]=(kern(q,ze,Ls,0),kern(q,ze,Ls,1),kern(q,ze,W.LH,1),kern(q,ze,W.LH,2))
+    k0,k1,kL,kLL=KC[key]; VA=np.zeros((len(ms),3,nR,len(ze))); VB=np.zeros_like(VA); z_=np.sqrt(2*np.pi)**3
     for n in range(nR):
-        k=i0+n; q=np.arange(ny)-k; ok=q<=dmax; j=np.maximum(q[ok],dmin)-dmin; mu,ml=[np.einsum("lz,lt->zt",np.array([2*(aL[i][ok][None]@K[i][j])[0] for i in range(5)]),W.PT) for K in (k0,k1)]; good=mu>1e-25; mu=np.where(good,mu,0); c=np.where(good,-ml/(3*np.maximum(mu,1e-300)),0.)
+        k=i0+n; q=np.arange(ny)-k; ok=q<=dmax; j=np.maximum(q[ok],dmin)-dmin; mu,ml=[np.einsum("lz,lt->zt",np.array([2*(aL[i][ok][None]@K[i][j])[0] for i in range(nl)]),PT) for K in (k0,k1)]; good=mu>1e-25; mu=np.where(good,mu,0); c=np.where(good&(ze[:,None]<=zc),np.minimum(-ml/(3*np.maximum(mu,1e-300)),1.),0.)
         for im,m in enumerate(ms):
             e,ue=strength(m,mu/(z_*r[k]**2)); e=np.where(good,e,0); ue=np.where(good,ue,0); cp=np.maximum(c,0); w,w1=(cp**m,m*cp**(m-1)) if m else (np.ones_like(c),0*c)
             A=mu*((2*e+ue)*w-e*c*w1); Bb=mu*e*w1*(0 if MUT=="nolap" else 1)
@@ -57,6 +62,6 @@ def solve(body,ms=(3,4),f=1.6,xmax=2500.,xim=30.,x0=.1):
                 v=R3[u]*((VA[im,i][u]*K1).sum(1)-(VB[im,i][u]*K2).sum(1)/3); o[im,i,n]=v.sum()
                 if q[0]>=int(np.log(xim)/h) and v[0]*v[jl]>0: sl=np.log(v[jl]/v[0])/(jl*h); o[im,i,n]+=(v[0]/h/sl-.5*v[0] if .5<sl<6 else 0)
     return x,-o/(2*np.pi**2),(y,a,g,mm)
-def table(body,ms=(3,4),f=1.6):
+def table(body,ms=(3,4),f=1.6,**kw):
     """projected round and shape signals (own light plus halo) on W.RG, one per m"""
-    x,o,(y,a,g,mm)=solve(body,ms,f=f); A0,D0=W.signals(W.RG,*W.own(y,a,W.RG)); q=[W.signals(W.RG,*W.project(x,v,W.RG)) for v in o]; return W.RG,[np.array([A0+A,D0+D]) for A,D in q],(x,o,y,a,g,mm)
+    x,o,(y,a,g,mm)=solve(body,ms,f=f,**kw); A0,D0=W.signals(W.RG,*W.own(y,a[:5],W.RG)); q=[W.signals(W.RG,*W.project(x,v,W.RG)) for v in o]; return W.RG,[np.array([A0+A,D0+D]) for A,D in q],(x,o,y,a,g,mm)
