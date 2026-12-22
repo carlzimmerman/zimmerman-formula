@@ -1,0 +1,33 @@
+== H-C3. The free-fall map x' = x - g t^2/2, v = v' + g t, phi = phi' - g.x (host uniform part), sigma = S(x', t) - t g.x + h(t)
+[PASS] HC3_xi_scalar: Xi_lab(x, t) = Xi'(x', t) exactly when h'(t) = |g|^2 t^2/2: Xi is a scalar of the free-fall map
+[PASS] HC3_xi_offset: for a general h(t): Xi_lab - Xi' = |g|^2 t^2/2 - h'(t) (uniform in space; a gauge at mu_K = 0, a uniform Bernoulli charge mu_K^2 (|g|^2 t^2/2 - h')/(4 pi G) at mu_K > 0, as MBF1's C4)
+[PASS] HC3_velocity: v_tau,lab = v_tau' + g t
+[PASS] HC3_grad_xi_invariant: grad_x Xi_lab = grad_x' Xi': |grad Xi| (what the hold equation reads) is the same number in both frames
+[PASS] HC3_continuity: d_t rho + div(rho v_tau) is the same expression in both frames
+[PASS] HC3_poisson: lap phi_lab = lap' phi' (lap(g.x) = 0)
+[PASS] HC3_charge_euler: the charge's Euler equation is the gradient of Xi's definition in both frames (identically 0 = 0)
+[PASS] HC3_baryon_euler: D v_b/Dt + grad phi is the same in both frames: the baryons' host pull is removed by the map
+[PASS] HC3_hold_invariant: div[(1 - mu(|grad Xi|/a0)) grad Xi] - mu_K^2 Xi takes the same value: its arguments Xi and grad Xi are invariant; the stiffness is a function of the charge (D.P) only, a scalar density like rho
+
+-- the host's held clock, seen from the falling frame
+[PASS] HC3_host_streams: the host's charge, at rest in the host, streams at v' = -g t in the falling frame
+[PASS] HC3_host_xi: Xi'_host(x', t) = C - g.x' - |g|^2 t^2/2: grad' Xi' = -g. The map removes g from phi, NOT from Xi: a uniform host field cannot be removed from |grad Xi|; the EFE in the hold equation survives free fall
+[PASS] HC3_host_force: force on the host charge in the falling frame: -grad phi' + grad Xi' = -g (it stays at rest in the host)
+
+== H-C2. The static EFE state for a body HELD at rest relative to the host charge
+[PASS] HC2_held_state: Xi = phi + C with v_tau = 0: every charge element is force-free (-grad phi + grad Xi = 0), the hold equation 4 pi G rho_tau = div[(1 - mu) grad(phi)] - mu_K^2 (phi + C) fixes rho_tau, Poisson closes it: the static EFE solution (grad phi -> -g far away) is an exact held state if the baryons are held by a non-gravitational force F = M_b g; with F = 0 the baryons accelerate and it is not a solution (that is effect ii)
+
+== Effect (ii), multi-stream: the co-falling held state (unit accelerating at a)
+[PASS] CF1_force: on the held charge, -grad phi + grad Xi = a: the charge co-accelerates with the unit iff Xi - phi = a.x + C there
+[PASS] CF2_aqual_inside: inside the held region, hold + Poisson give div[mu(|grad Xi|/a0) grad Xi] = 4 pi G rho_b: an AQUAL equation for Xi with the baryons as the only source; the baryons feel -grad phi = -grad Xi + a, so they move with the unit iff grad Xi has no uniform (external) part at them: inside the held region the law is the ISOLATED law
+[PASS] CF3_fall_rate: momentum (host pull on the baryons only; host Newton + hold cancel on held charge, U1 T3): a = g M_b/(M_b + M_D); a = g only if M_D = 0, so no charge can be held co-falling at g (T3's 'cannot keep its EFE phantom' as an identity)
+[PASS] CF4_dielectric_consistency: law S at r_t,law (internal isolated law field = g_ext): (M_b + M_D)/M_b = 1/mu(x_e), so the momentum fall rate a = g M_b/(M_b + M_D) equals mu(x_e) g, the fall rate of a hold-screened sphere in a medium of permittivity (1 - mu_e) (induced surface charge -3 (1 - mu_e) g cos(theta)/(4 pi G), interior Newtonian pull -(1 - mu_e) g)
+[PASS] CF5_sphere: linear-medium sphere: B = g R^3, sigma_1 = -3 (1 - mu_e) g/(4 pi G), baryons pulled at g - (1 - mu_e) g = mu_e g
+[PASS] CF6_lag_equals_R: the lag of the held charge |p|/M_D equals R exactly at r_t,law: the held region ends there (marginal); the record's r_t = sqrt(G M_b/g_ext) (Newtonian baryons, U1 T3) is the inner bracket
+
+== Effect (i), single-stream: capture (KSD1)
+[PASS] SS1_capture: Lambda_N(r) = 2 G M_b/(r w^2) = R_A/r: own clock only inside R_A = 2 G M_b/w^2 (c_K << w)
+[PASS] SS2_front: front speed (chi_h + w^2/2)/w (lead RESULT section 2): w/2 without pile-up, 1.5 w at chi_h = w^2
+[PASS] SS3_pileup: a piled-up charge dM at scale r shifts Xi - phi by G dM mu_e/((1 - mu_e) r) (hold vs Poisson, linear medium)
+
+22/22 checks pass
