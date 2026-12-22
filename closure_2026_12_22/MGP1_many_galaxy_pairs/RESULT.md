@@ -8,6 +8,8 @@
 >
 > **All numbers below have both mended** (`corrected_a2/`), and the time put right (3.8 Gyr since redshift 0.5; the criteria said 4.2 by a slip). Earlier versions: "Before and after".
 
+> **Settled further by WGH1** (`../WGH1_weighed_pairs/RESULT.md`): lensing weighs such pairs at 0.88 +- 0.13 of the simulated ones (blind 0.85 +- 0.11), where this lane had assumed 1 +- 0.25. With the weight measured, both footings read FLOOR 2. The words below stay as they were graded here.
+
 ## In plain words
 
 CLF4 found a way for form B's equation to keep discs straight: each galaxy falls together with its halo. The price is a slow fall when the clock is soft. LGF1 put that price to the Milky Way and Andromeda, and one pair was too blunt. This lane uses 1,358 lone pairs of equal-size galaxies in DESI, 50 to 500 kpc apart, beside a simulated universe run through the same selection.

@@ -1,0 +1,61 @@
+../../closure_2026_12_22/WGH1_weighed_pairs/WGH1_MUTATE.lean:20:46: error: unsolved goals
+ι : Type u_1
+s : Finset ι
+w T : ι → ℝ
+a : ℝ
+h : ∑ i ∈ s, w i * T i ≠ 0
+e : ∑ i ∈ s, w i * (a * T i) = a * ∑ i ∈ s, w i * T i
+⊢ a = a + 1
+../../closure_2026_12_22/WGH1_weighed_pairs/WGH1_MUTATE.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a / ?c + ?b / ?c
+in the target expression
+  (∑ i ∈ s, w i * (fun i => y i + d i) i) / ∑ i ∈ s, w i * T i =
+    (∑ i ∈ s, w i * y i) / ∑ i ∈ s, w i * T i - (∑ i ∈ s, w i * d i) / ∑ i ∈ s, w i * T i
+
+ι : Type u_1
+s : Finset ι
+w T y d : ι → ℝ
+⊢ (∑ i ∈ s, w i * (fun i => y i + d i) i) / ∑ i ∈ s, w i * T i =
+    (∑ i ∈ s, w i * y i) / ∑ i ∈ s, w i * T i - (∑ i ∈ s, w i * d i) / ∑ i ∈ s, w i * T i
+../../closure_2026_12_22/WGH1_weighed_pairs/WGH1_MUTATE.lean:36:34: error: Application type mismatch: The argument
+  hW
+has type
+  0 < W
+but is expected to have type
+  0 < R
+in the application
+  div_lt_div_of_pos_left hS hW
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/WGH1_weighed_pairs/WGH1_MUTATE.lean:38:88: error: unsolved goals
+a : ℝ
+h : 0 < a
+⊢ Real.log a * (1 / 2) = Real.log a * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/WGH1_weighed_pairs/WGH1_MUTATE.lean:45:34: error: unsolved goals
+ι : Type u_1
+s : Finset ι
+w x : ι → ℝ
+c m A : ℝ
+i : ι
+x✝ : i ∈ s
+⊢ -(w i * x i * A * 2) + w i * x i ^ 2 + w i * A ^ 2 =
+    -(w i * x i * A * 2) - w i * x i * m * 4 + w i * x i ^ 2 + w i * A * m * 4 + w i * A ^ 2 + w i * m ^ 2 * 4
+../../closure_2026_12_22/WGH1_weighed_pairs/WGH1_MUTATE.lean:49:31: error: Application type mismatch: The argument
+  this
+has type
+  (A - m) ^ 2 < (B - m) ^ 2
+but is expected to have type
+  (B - m) ^ 2 < (A - m) ^ 2
+in the application
+  mul_lt_mul_of_pos_left this
+exit 1
