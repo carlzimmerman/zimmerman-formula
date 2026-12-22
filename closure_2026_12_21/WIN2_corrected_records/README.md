@@ -29,17 +29,22 @@ hid the other 131 and 45. The largest of these is the resolved triples of Sharia
   partner. Against the centre of mass of the host pair, 5 of the 9 are ordinary Newtonian companions and 2 exceed both limits. In
   the 98 list the hosts' own velocities changed by far more than the excess that defines the group.
 - The repeats are real companions. The search found them without those lists, so they test it. They are not discoveries.
+- **Ten companions are missing from the 262 list by mistake.** It had removed 12 as "not detected" in Pan-STARRS. Asked again at the
+  survey's own archive, ten of them are there and fit; the first look-ups had failed. The note now says so. They stay out, because the
+  later checks were not made for them (`catalogue_recheck/win2_ps1_recheck.csv`). In the 98 list the one such star is still not detected.
 
 **The full 2020 list.** The complete pair list of Zavada & Píška 2020 (80,560 pairs, from
 [their page](https://www.fzu.cz/~piska/Catalogue/)) was read on 22 December. It holds 49 of the 360 stars. Three of them had still
 been called new: Zimmerman 162 (3604769865464477824) in the 262 list, 441519137638296576 and 5585278928890699264 in the 98 list.
 
 **What is still read only in part.** Two of the 29 lists are at hand only through the authors' public merged list: 898,877 of 900,842
-pairs of their 2021 list, and 9,504 of the 10,358 pairs of Sapozhnikov et al. 2020. As far as the lists at hand can show, the merged
-list leaves a pair out where another of its sources gives one of the two stars a different partner
-(`catalogue_recheck/win2_merged_gap.out`). Of the stars still called new, 25 and 2 lie within reach of the 2021 list. None of them or
-of their hosts has such a rival partner, so none is expected among the unread pairs. The other list ends at 100 pc, and all of them are
-farther away; the three nearest to that limit have no rival partner either. Both notes describe this gap.
+pairs of their 2021 list, and 9,504 of the 10,358 pairs of Sapozhnikov et al. 2020. The merged list seems to leave a pair out where
+another of its sources gives one of the two stars a different partner. Of the 1,749 pairs of 2020 that it leaves out, 1,141 have such a
+partner in the lists at hand, and the other 608 all lie in the range of the two unread lists, against 59 % of the pairs it keeps
+(`win2_merged_gap.out`, counted again by another route in `win2_merged_gap_recount.out`). Of the stars still called new, 25 and 2 lie
+within reach of the 2021 list. No rival partner is known for them or their hosts, so none is expected among the unread pairs. The other
+list ends at 100 pc, and all of them are farther away; the three nearest to that limit have no rival partner either. This is an
+inference, not a look-up. Both notes say so.
 
 ## Files
 
@@ -59,17 +64,18 @@ farther away; the three nearest to that limit have no rival partner either. Both
 
 | record | audit | mutated twin | deposit gates without the decision | live record still the one replaced |
 |---|---|---|---|---|
-| 262 list v1.2 | 53 of 53, extra 25 of 25 | fails 53 of 53 | pass | yes |
-| 98 list v1.1 | 51 of 51, extra 24 of 24 | fails 51 of 51 | pass | yes |
+| 262 list v1.2 | 57 of 57, extra 28 of 28 | fails 57 of 57 | pass | yes |
+| 98 list v1.1 | 52 of 52, extra 26 of 26 | fails 52 of 52 | pass | yes |
 | Gaia first measurements v1.1 | 9 of 9, extra 9 of 9 | fails 9 of 9 | pass | yes |
-| Flagship v1.22 | 22 of 22, extra 9 of 9 | fails 22 of 22 | pass | yes |
+| Flagship v1.22 | 22 of 22, extra 10 of 10 | fails 22 of 22 | pass | yes |
 
-A second session searched 28 of the 29 lists with its own code (`closure_2026_12_21/WBC18_remaining_companions/`). It finds 133 of
-the 134 and 54 of the 56; the three it lacks are only in the full 2020 list. Its own page counts 130 and 52, because five of those
-listings count only under the stricter rule used here.
+A second session searched 28 of the 29 lists with its own code (`closure_2026_12_21/WBC18_remaining_companions/`). It finds the same 134
+and 56 stars and no others. Its own page counts 131 and 54, because five of those listings count only under the stricter rule used here.
 
-The flagship quotes the decision of 22 December on gate G12. A blind second calculation of the vote behind it is running. If it
-changes the word, or the weakness described in Section 7.2, the paper needs one more pass before a deposit.
+The flagship quotes the decision of 22 December on gate G12. The blind second calculation of the vote behind it is finished
+([SWP1, addendum A](../SWP1_every_paper_since_gaia_dr4/RESULT.md)): the word and the card stay. The weakness of the vote stays too, but its
+size is less certain. With the star counts the paper cites, the same star speeds would give 175 to 189 km/s, and the vote needs 174.7 or
+less, so it would probably go. Section 7.2 now says this, and what speaks against it.
 
 ## To deposit, only on Carl's explicit yes
 

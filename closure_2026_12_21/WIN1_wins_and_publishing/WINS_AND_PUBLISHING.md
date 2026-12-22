@@ -26,7 +26,7 @@ Also ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.
 | result | what it says | state |
 |---|---|---|
 | **A limit on invisible media** ([NWT1](../NWT_new_ways_to_a_theory/NWT1_response_bound/RESULT.md), [note](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/media_response_bound_2026.pdf), [checks](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/VERIFICATION.md)) | If the extra pull in galaxies is the weight of a passive medium at rest that matter pulls into shape, the medium needs a least density to keep up with a moving body. At the average cosmic density it is at least 2,900 times too thin to keep 90 % of the pull of a two-lobed disturbance at 100 km/s or faster, and 1,600 times to keep half (canonical; alt 3,200 and 1,790). A one-sided disturbance needs about a quarter as much | **A five-page note is finished and waits for Carl to read it. The best candidate for a new record.** The method is known, in optics and for stars. Two preprints of this month ask the question for one kind of theory ([Domiriganji](https://doi.org/10.5281/zenodo.25507591), [Procaccia](https://doi.org/10.6084/m9.figshare.35352124.v4)); neither gives a least density. Part of the proof is checked by hand only, and no human referee has read it |
-| **79 more companion stars** ([WBC18](../WBC18_remaining_companions/README.md)) | Of 185 stars that were never published, 79 pass every check that could be run: 71 bound under Newton, 8 only on the a0 line. Those 8 do not support that law: against the centre of mass of the host pair 7 are ordinary and 1 is bound under neither law | At most 78 are new: the full 2020 list of Zavada and Píška has 1018164126852111488, one of the 8, with the same host. It also pairs 6050024218869443072 with a star that is not its host. Two checks are open: SIMBAD's position search, which was down (by name, none of the 79 has a double-star entry), and whether some are only members of the same young star group |
+| **78 more companion stars** ([WBC18](../WBC18_remaining_companions/README.md)) | Of 185 stars that were never published, 78 pass every check that could be run: 71 bound under Newton, 7 only on the a0 line. Those 7 do not support that law: against the centre of mass of the host pair 6 are ordinary and 1 is bound under neither law | One check is open: SIMBAD's position search, which was down (by name, none of the 78 has a double-star entry). Three of the 78 may only belong to a young star group; without them it is 75 |
 | **The action allows every kappa or none** ([SHO32](../SHO_shutoff_swing/SHO32_two_sided_bounds/RESULT.md)) | Changing kappa is the same as rescaling the masses, so the action's own slow, weak-field equations can never pick 1/2 | Machine-checked. For the next flagship version that carries new results |
 | **A healthy action in which only ordinary matter feels the law** ([SYN11](../SYN_joins_and_outside_equations/SYNTHESIS.md)) | No extra wave, ordinary growth, and fast bodies keep the law. Two derivations that did not see each other agree. No earlier law of this kind on record does all three | **It fails on galaxies**, because its cold part gathers into full halos beside the law, and its Solar System screen is put in by hand. A building block, not a theory that passes |
 | **Velocity test of the companions** ([WBC17](../../closure_2026_12_20/WBC17_rv_3d_check/README.md)) | Every star that is still new and can be tested moves with its host: 19 of 19 and 5 of 5 | Already in the corrected star records |
@@ -53,8 +53,8 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 - **Milky Way, inside 50 kpc.** The first published vote on gate G12, Brooks et al. (arXiv:2612.27403), lies 4.7 to 5.5 sigma below form B
   on alt, which counts against it, and 2.2 to 2.9 on canonical, which does not. By
   [Carl's decision of 22 December](../MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md) the gate FAILS on alt and
-  stays undecided on canonical. The vote is fragile ([SWP1](../SWP1_every_paper_since_gaia_dr4/RESULT.md)); a blind second calculation is
-  running.
+  stays undecided on canonical. The vote is fragile: with the star counts the paper cites it would probably go, though that is not certain
+  ([SWP1](../SWP1_every_paper_since_gaia_dr4/RESULT.md), checked by a blind second calculation). It counts all the same.
 - **Outer Milky Way** ([GAX1](../GAX1_giant_distances/RESULT.md)): Cepheids and giants, with separate distances, both run faster than form B
   at 12 to 17 kpc. Taken together +10.4 +- 1.8 km/s (canonical) and +8.7 +- 1.8 (alt), found after the fact.
 - **Red and blue galaxies.** At the same star mass, the lensing around red galaxies is 1.9 to 2.2 times what the law gives for their stars
@@ -67,7 +67,9 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 - **kappa**: 37 lanes and 415 counted values gave no derivation ([summary](../SHO_shutoff_swing/SWING_SUMMARY.md)).
 - **Clusters**: the outer-shear row is undecided. All cluster data together do not exclude form B, but the test is weak
   ([JCF1](../JCF1_joint_cluster_fit/RESULT.md)).
-- **Satellites**: at linear order form B loses the law for a small satellite moving fast through its host's halo (NWT1).
+- **Satellites**: small bodies falling inside their host's halo lose the law's pull in form B or keep only part of it, whichever way the
+  folded clock is read ([MBF4](../MBF_moving_body_form_b/MBF4_hosted_analytic/RESULT.md), worked out by hand; numerical checks are still
+  running). At the value of mu_K that form B adopted, the question cannot be evaluated.
 
 ## 5. Names that sound like wins and are not
 
@@ -82,7 +84,7 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 
 1. The corrected versions of the four live records, and the one from 18 December.
 2. The note on invisible media, once Carl has read it.
-3. The further stars, once the two open checks are done.
+3. The further stars, once SIMBAD's position search has answered, and without the three that may only belong to a young star group.
 4. The next flagship version with new results: the every-kappa-or-none theorem.
 
 ## 7. How this was checked
