@@ -51,7 +51,7 @@ static double integ(const double *p, double r, double *F, double *T){
   double hi[6]; if(!inv3(h,hi)) return 0; double lam=flat(h)*SS/S; double det=-(h[0]*(h[1]*h[2]-h[5]*h[5])-h[3]*(h[3]*h[2]-h[5]*h[4])+h[4]*(h[3]*h[5]-h[1]*h[4])), sq=sqrt(SS*SS*SS*det);
   double M[2]={0,0},gp[2][3]={{0}},mg[2][NMV][3]; memset(mg,0,sizeof mg); double ev=EPS*EPS*r*r;
   for(int a=0;a<n;a++){ const double *x=X+3*a; double y0=p[0]-x[0],y1=p[1]-x[1],y2=p[2]-x[2],q=sqrt(y0*y0+y1*y1+y2*y2),dq,v=VA[a]+ev; if(q>r+5.5*sqrt(v)) continue; double f=ball(r,q,v,&dq); int t=TY[a]; M[t]+=MU[a]*f; if(dq!=0){ dq*=MU[a]/(q+1e-300); gp[t][0]+=dq*y0; gp[t][1]+=dq*y1; gp[t][2]+=dq*y2; if(MO[a]>=0){ double *u=mg[t][MO[a]]; u[0]+=dq*y0; u[1]+=dq*y1; u[2]+=dq*y2; } } }
-  double vol=4*M_PI/3*r*r*r; double Mb=M[0]-MNb*vol, C=M[1]-MNc*vol; if(TERM==1){ if(Mb<=0) return lam; } else if(Mb+C<=0) return lam; if(TERM==2&&C<0){ Mb+=C; C=0; }
+  double vol=4*M_PI/3*r*r*r; double Mb=M[0]-MNb*vol, C=M[1]-MNc*vol; if(TERM==1){ if(Mb<=0) return lam; } else if(Mb+C<=0) return lam; if(TERM==2){ Mb+=C; C=0; }
   static const int ID[3][3]={{0,3,4},{3,1,5},{4,5,2}}; static const int J3[3][3][3]={{{0,3,4},{3,5,9},{4,9,7}},{{3,5,9},{5,1,6},{9,6,8}},{{4,9,7},{9,6,8},{7,8,2}}};
   double dl[NMV][3], dM[2][NMV][3];
   for(int m=0;m<NM;m++){ double Q[3][3]; for(int i=0;i<3;i++) for(int k=0;k<3;k++){ Q[i][k]=0; for(int j=0;j<3;j++) Q[i][k]+=hi[ID[i][j]]*mh[m][ID[j][k]]; }

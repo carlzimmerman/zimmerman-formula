@@ -54,6 +54,11 @@ for trial in range(100):
         lf = B.balls(X, M, V, T, np.full(len(M), -1), xb, term, h=.04, rmin=6., rmax=3000., every=True, life=True)[1]
         for r in (40., 120., 250., 500.): st = np.concatenate([xb, xb.mean(0) + rng.normal(0, 260, (200, 3))]); p = B.peaks(X, M, V, T, term, r, st); u = []; [u.append(q) for q in p[np.isfinite(p[:, 0])] if all(np.linalg.norm(q - z) > 1e-2 * r for z in u)]; a = int((lf > r).sum()); n_ += 1; miss += a < len(u); more += a > len(u)
 ck(miss + more < .02 * n_, f"peaks followed against peaks from 208 starts, {n_} cases: too few {miss}, too many {more}")
+# what is called ordinary and what cold must not matter to T2, also with the list's mean taken out
+rng = np.random.default_rng(12); dv = []
+for trial in range(12):
+    J = 8; mb = 10 ** rng.uniform(8.5, 10.8, J); xb = rng.normal(0, 700, (J, 3)); xb[0] = 0; L_, S_ = B.gauss(mb); X = np.concatenate([xb] * 8); M = np.concatenate([mb] + list(L_)); V = np.concatenate([2 * B.rd(mb) ** 2] + list(S_)); W = np.full(len(M), -1); W[0] = 0; F = [B.balls(X, M, V, ty, W, xb, 2, X_=(1.,), offs=(-4.4,), means=mm, h=.02, eps=.02, rmin=6.)[0][0, 0, 0] for ty, mm in ((np.r_[np.zeros(J, int), np.ones(7 * J, int)], (.4, 4.)), (np.ones(8 * J, int), (.4, 4.)), (np.zeros(8 * J, int), (4., .4)))]; dv += [np.linalg.norm(F[k] - F[0]) / np.linalg.norm(F[0]) for k in (1, 2)]
+ck(max(dv) < 1e-6, f"T2 gives the same pull whatever is called ordinary or cold, with the list's mean taken out: worst {max(dv):.1e}")
 # halos
 r = np.array([5, 10, 30, 60, 100, 150, 200, 300.]); from scipy.special import erf
 for mb in (1e9, 1e10, 1e11): Lm, S = B.gauss(mb); z = r[:, None] / np.sqrt(2 * S[None]); g = (Lm * (erf(z) - 2 / math.sqrt(math.pi) * z * np.exp(-z * z))).sum(1); P(f"INFO halo of {mb:.0e}: M200 {B.halo(mb)[0]:.2e}, R200 {B.halo(mb)[2]:.0f} kpc; mass of the Gaussians over the counted one at {r.astype(int).tolist()} kpc: {(g/B.cold(r,mb)).round(3)}")
