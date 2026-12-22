@@ -1,0 +1,64 @@
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:22:2: error: linarith failed to find a contradiction
+K W : ℝ → ℝ
+Wg E : ℝ
+hE : ∀ (t : ℝ), K t + W t = E
+h : Wg ≤ E
+t : ℝ
+a : K t = 0
+b : W t = Wg
+this : 0 + Wg = E
+⊢ False
+failed
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:28:2: error: linarith failed to find a contradiction
+case h1
+K W : ℝ → ℝ
+Wg E : ℝ
+hE : ∀ (t : ℝ), K t + W t = E
+s t : ℝ
+a : K t + W t = E
+b : K s + W s = E
+a✝ : K t - (W t - Wg) < K s - (W s - Wg)
+⊢ False
+failed
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:33:2: error: linarith failed to find a contradiction
+case h1
+K0 W0 L W1 : ℝ
+hL : 0 + W1 = K0 + W0 - L
+a✝ : L < K0 - (W0 - W1)
+⊢ False
+failed
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:44:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 ≤ -?m.105
+in the target expression
+  -∑ x ∈ range (m - 1), (f (x + 1) - f x) * ∑ i ∈ range (x + 1), (n i - g i) ≤ 0
+
+m : ℕ
+n g f : ℕ → ℝ
+hf : Monotone f
+hD : ∀ (k : ℕ), ∑ i ∈ range k, n i ≤ ∑ i ∈ range k, g i
+hT : ∑ i ∈ range m, n i = ∑ i ∈ range m, g i
+e :
+  ∑ x ∈ range m, f x * (n x - g x) =
+    f (m - 1) * ∑ i ∈ range m, (n i - g i) - ∑ x ∈ range (m - 1), (f (x + 1) - f x) * ∑ i ∈ range (x + 1), (n i - g i)
+z : ∑ i ∈ range m, (n i - g i) = 0
+⊢ -∑ x ∈ range (m - 1), (f (x + 1) - f x) * ∑ i ∈ range (x + 1), (n i - g i) ≤ 0
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:54:95: error: unsolved goals
+case right
+⊢ False
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:59:44: error: Application type mismatch: The argument
+  LT.lt.le hx
+has type
+  0 ≤ x
+but is expected to have type
+  0 ≤ y
+in the application
+  Real.rpow_lt_rpow (LT.lt.le hx)
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_MUTATE.lean:74:53: error: Application type mismatch: The argument
+  LT.lt.le hx
+has type
+  0 ≤ x
+but is expected to have type
+  0 ≤ y
+in the application
+  Real.rpow_le_rpow (LT.lt.le hx)
+exit 1

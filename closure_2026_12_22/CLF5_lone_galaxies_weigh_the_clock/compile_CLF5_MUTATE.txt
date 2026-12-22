@@ -1,0 +1,97 @@
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:34:2: error: linarith failed to find a contradiction
+case h1
+X c t : ℝ
+hX : 0 < X
+hc : 0 ≤ c
+ht : 0 < t
+h : (1 + X) ^ 2 * t = (1 + c) * (t * (t + (1 + X)))
+h1 : 0 < 1 + X
+h2 : 0 < 1 + c
+h3 : 0 < t + (1 + X)
+e : ((1 + X) / t) ^ 2 / (1 + (1 + X) / t) = (1 + X) ^ 2 / (t * (t + (1 + X)))
+k : (1 + X) ^ 2 = (1 + c) * (t + (1 + X))
+a✝ : t * (1 + c) < (1 + X) * (X + c)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:37:77: error: unsolved goals
+X t : ℝ
+hX : 0 < X
+ht : 0 < t
+h : ((1 + X) / t) ^ 2 / (1 + (1 + X) / t) = (1 + 0) / t
+this : t = (1 + X) * (X + 0) / (1 + 0)
+⊢ X + X ^ 2 = X ^ 2
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:46:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.108 / (1 + d) < ?m.110 / (1 + c)
+in the target expression
+  (1 + X) * (X - c) / (1 + c) < (1 + X) * (X - d) / (1 + d)
+
+X c d : ℝ
+hX : 0 < X
+hc : 0 ≤ c
+hd : c < d
+h1 : 0 < 1 + c
+h2 : 0 < 1 + d
+⊢ (1 + X) * (X - c) / (1 + c) < (1 + X) * (X - d) / (1 + d)
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:59:77: error: linarith failed to find a contradiction
+X c t : ℝ
+hX : 0 < X
+hc : 0 ≤ c
+ht : 0 < t
+h : ((1 + X) / t) ^ 2 / (1 + (1 + X) / t) = (1 + c) / t
+e : t = (1 + X) * (X + c) / (1 + c)
+h1 : 0 < 1 + X
+h2 : 0 < 1 + c
+q : ¬X < c
+a✝ : 0 < X - c
+⊢ False
+failed
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:60:2: error: linarith failed to find a contradiction
+X c t : ℝ
+hX : 0 < X
+hc : 0 ≤ c
+ht : 0 < t
+h : ((1 + X) / t) ^ 2 / (1 + (1 + X) / t) = (1 + c) / t
+e : t = (1 + X) * (X + c) / (1 + c)
+h1 : 0 < 1 + X
+h2 : 0 < 1 + c
+q : ¬X < c
+this : (1 + X) * (X - c) / (1 + c) ≤ 0
+⊢ False
+failed
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:67:2: error: linarith failed to find a contradiction
+m n : ℝ
+hm : 0 ≤ m
+h : m ≤ n
+this : √(m ^ 2 / 4 + m) ≤ √(n ^ 2 / 4 + n)
+a✝ : m / 2 + √(m ^ 2 / 4 + m) < n / 2 + √(n ^ 2 / 4 + n)
+⊢ False
+failed
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f R * R ^ 3 / 3
+in the target expression
+  f R * R ^ 3 / 2 ≤ ∫ (r : ℝ) in 0..R, f r * r ^ 2
+
+f : ℝ → ℝ
+R k : ℝ
+hR : 0 ≤ R
+hf : AntitoneOn f (Icc 0 R)
+hk : 0 ≤ k
+i1 : IntervalIntegrable f volume 0 R
+i2 : IntervalIntegrable (fun r => f r * r ^ 2) volume 0 R
+i3 : IntervalIntegrable (fun r => f R * r ^ 2) volume 0 R
+e : ∫ (r : ℝ) in 0..R, f R * r ^ 2 = f R * R ^ 3 / 3
+⊢ f R * R ^ 3 / 2 ≤ ∫ (r : ℝ) in 0..R, f r * r ^ 2
+../../closure_2026_12_22/CLF5_lone_galaxies_weigh_the_clock/CLF5_MUTATE.lean:91:2: error: linarith failed to find a contradiction
+a b L : ℝ
+hL : 0 ≤ L
+ha : L ≤ a
+a✝ : a ^ 2 - b ^ 2 < L ^ 2
+⊢ False
+failed
+exit 1
