@@ -1,0 +1,34 @@
+"""KTG1 checks KA1 to KA4, M1, M2 (with DEPARTURES D1 to D5): my own disc, the settled model galaxy (agama), the frame, the pull tables. Of h277 and m12i only the mean motion at the centre is read.   python3 -B ktg1_checks.py DATA"""
+import json, sys
+import numpy as np
+import ktg1_core as C
+D = sys.argv[1]; O, LOG = {}, []; TH = range(0, 360, 30); rms = lambda x: float(np.sqrt(np.mean(np.square(x))))
+def say(s=""): print(s, flush=True); LOG.append(s)
+def ok(n, c): O[n] = bool(c); return "PASS" if c else "FAIL"
+def own(seed, n=1_200_000, vc=230., K=70., hz=.35, hR=2.8, hs=9., S0=(30., 45.)):   # a settled disc, two warmths, pull K_z = K f(z), f(1.1) = 1, flat V_c; both balances hold star by star group
+    g = np.random.default_rng(seed); r = np.linspace(5.5, 20, 6000); p = np.cumsum(r * np.exp(-r / hR)); R = np.interp(g.random(n) * p[-1], p, r); hot = g.random(n) < .3; sz = np.where(hot, 36., 19.); kk = K * 1e6 * C.G2PI / (C.HK / np.hypot(C.HK, hz)); zz = np.linspace(-6, 6, 6001); z = np.zeros(n)
+    for h, s in ((False, 19.), (True, 36.)): q = np.cumsum(np.exp(-kk * (np.hypot(zz, hz) - hz) / s ** 2)); z[hot == h] = np.interp(g.random((hot == h).sum()) * q[-1], q, zz)
+    s2 = np.where(hot, S0[1], S0[0]) ** 2 * np.exp(-(R - 8) / hs); sp2 = s2 / 2; m = np.sqrt(vc ** 2 + s2 * (1 - R / hR - R / hs) - sp2); return dict(R=R, z=z, th=g.uniform(0, 360, n), vR=np.sqrt(s2) * g.standard_normal(n), vp=m + np.sqrt(sp2) * g.standard_normal(n), vz=sz * g.standard_normal(n))
+say("KTG1 checks. Information only; no word.\n\nKA1 my own disc: flat 230 km/s, pull 70 Msun/pc^2 at 1.1 kpc"); S = own(1); Rm, V = C.speeds(S); al = C.take(S, np.abs(S["R"] - 8.2) < 1); g = np.random.default_rng(5); a = C.kz(al, 0.); sm = [C.kz({k: v[i] for k, v in al.items()}, 0.) for i in (g.choice(len(al["R"]), 3000, replace=False) for _ in range(60))]
+say("  V by ring 7..17: " + " ".join(f"{v:.1f}" for v in V) + f"\n  K_z, {len(al['R'])} stars {a:.1f}; mean of 60 subsets of 3000 stars {np.mean(sm):.1f} (scatter {np.std(sm) / 70:.1%}): bias of thin samples {np.mean(sm) / a - 1:+.1%}"); say("  " + ok("KA1", np.all(np.abs(V[1:10] - 230) < 2) and abs(a / 70 - 1) < .03 and abs(np.mean(sm) / a - 1) < .03))
+T = {g_: C.load(D, g_) for g_ in ("agama", "h277", "m12i")}
+ny = {g_: int(C.pick(T[g_], "young")["R"].size) for g_ in ("h277", "m12i")}; c = own(7, n=ny["h277"], S0=(15., 15.)); Rm, V = C.speeds(c); f = lambda R: 230. + 0 * R; w = [C.take(c, C.near(c, t, 30)) for t in TH]; st = [C.step(x, f) for x in w]; e = [C.boot(lambda q: C.step(x, f, q), len(x["R"])) for x in w]
+say(f"\nKA1b a cold disc of my own with h277's number of young stars ({ny['h277']}; m12i has {ny['m12i']})\n  V by ring " + " ".join(f"{v:.1f}" for v in V) + f"; twelve steps rms {rms(st):.2f}, bootstrap {rms(e):.2f}: after noise {C.spread(st, e):.2f} km/s; " + ok("KA1b", np.all(np.abs(V[1:10] - 230) < 2) and C.spread(st, e) <= 2))
+say("\nKA3 the frame"); good = True
+for g_, S in T.items():
+    k = (S["R"] > 7) & (S["R"] < 9) & S["old"]; q = [np.median(S["vp"][k & C.near(S, t, 45)]) for t in (0, 90, 180, 270)]; off = rms(S["vsun"] - C.VSUN[g_]) * 3 ** .5; good &= min(q) > 0 and off < 5; say(f"  {g_}: {S['nfiles']} chunks, solar velocity from {int(S['cen'].sum())} central stars {np.round(S['vsun'], 1)}, authors' {C.VSUN[g_]}, apart {off:.1f} km/s; turns the same way in four directions: {min(q) > 0}")
+say("  " + ok("KA3", good))
+say("\nKA2 agama, settled and round (V_c(R0) = 242 on the authors' page)"); A = T["agama"]
+for kind in ("red", "young"):
+    P = C.pick(A, kind); Rm, V = C.speeds(P); f = lambda R: np.interp(R, Rm, V); w = [C.take(P, C.near(P, t, 30)) for t in TH]; st = [C.step(x, f) for x in w]; e = [C.boot(lambda q: C.step(x, f, q), len(x["R"])) for x in w]; O[kind] = dict(V=V.tolist(), step=st, e=e, V82=float(np.interp(8.2, Rm, V)))
+    say(f"  {kind}{' (information only, D3)' if kind == 'young' else ''}: {len(P['R'])} stars; V whole ring 7..17: " + " ".join(f"{v:.1f}" for v in V) + f"; at 8.2 kpc {O[kind]['V82']:.1f}\n     twelve steps " + " ".join(f"{x:+.1f}" for x in st) + f"; rms {rms(st):.2f}, bootstrap {rms(e):.2f} km/s; restlessness {C.restless(P):.2f}")
+RK = C.take(A, A["old"]); ts = C.tiltslope(RK); W = [C.take(RK, (np.abs(RK["R"] - 8.2) < 1) & C.near(RK, t, 15)) for t in TH]; al = C.take(RK, np.abs(RK["R"] - 8.2) < 1); k0 = C.kz(al, ts); K = np.array([C.kz(w_, ts) for w_ in W]); e = np.array([C.boot(lambda q: C.kz(w_, ts, q), len(w_["R"])) for w_ in W]); r = rms(K / k0 - 1)
+O["kz"] = dict(ring=float(k0), places=K.tolist(), e=e.tolist(), n=len(W[0]["R"])); say(f"  pull toward the disc, whole ring {k0:.1f}; twelve places ({len(W[0]['R'])} stars each) " + " ".join(f"{x:.0f}" for x in K) + f"; rms {r:.1%}, bootstrap {rms(e / k0):.1%}")
+say("  step " + ok("KA2 step", rms(O["red"]["step"]) <= 2) + "; V at 8.2 " + ok("KA2 V", abs(O["red"]["V82"] - 242) < 4) + "; pull " + ok("KA2 pull", r <= .04))
+say("\nKA4 m12i's published pull"); F = D + "/m12i_pull"; P0 = C.Pull(F); k = (P0.r > 3) & (P0.r < 40); q = C.CubicSpline(np.log(P0.r), P0.D[0][0])(np.log(P0.r[k]), 1) / P0.r[k] / P0.D[0][1][k] - 1; RR = np.array([8.5, 9.5, 10.5, 12.5, 13.5, 14.5, 15.5, 16.5]); stp = lambda P: np.mean(P.vc(RR)[3:]) - np.mean(P.vc(RR)[:3])
+say(f"  dark part, my slope against the table's: worst {np.max(np.abs(q)):.2%}"); alt = {"scale 1 kpc": C.Pull(F, sc=1.), "scale 0.1": C.Pull(F, sc=.1), "finer angular fit": C.Pull(F, bar="600.bar.none_8.coef_cylsp_DR", dark="600.dark.none_8.coef_mul_DR"), "every second node": C.Pull(F, thin=2)}
+for n, P in {"as used": P0, **alt}.items(): say(f"  {n:<18} V_c at 8.2 {P.vc(8.2)[0]:.1f}, step of the curve itself {stp(P):+.2f} km/s, K_z(8.2, 1.1) {P.kz(8.2)[0]:.1f}")
+O["truth spread"] = [float(max(abs(stp(P) - stp(P0)) for n, P in alt.items() if n != "every second node")), float(max(abs(P.kz(8.2)[0] / P0.kz(8.2)[0] - 1) for n, P in alt.items() if n != "every second node"))]; say("  " + ok("KA4", np.max(np.abs(q)) < .005 and O["truth spread"][0] < 1 and O["truth spread"][1] < .02) + f"   (other readings of the tables: step within {O['truth spread'][0]:.2f} km/s, pull within {O['truth spread'][1]:.1%}; every second node dropped, an overestimate of the grid's error: {stp(alt['every second node']) - stp(P0):+.1f} km/s, {alt['every second node'].kz(8.2)[0] / P0.kz(8.2)[0] - 1:+.1%})")
+say("\nM1, M2 planted faults, on agama"); P = C.pick(A, "red"); Q = dict(P, vp=P["vp"] + 11. * (P["R"] >= 12)); Rm, V = C.speeds(P); f = lambda R: np.interp(R, Rm, V); d = C.step(Q, f) - C.step(P, f); k2 = C.kz(dict(al, vz=al["vz"] * 1.1), ts) / k0 - 1
+say(f"  +11 km/s beyond 12 kpc: step rises by {d:+.1f}: " + ok("M1", abs(d - 11) < 1.5) + f"\n  vertical speeds + 10 per cent: pull rises by {k2:+.1%}: " + ok("M2", abs(k2 - .21) < .04))
+json.dump(O, open("ktg1_checks.json", "w"), indent=1); open("ktg1_checks.out", "w").write("\n".join(LOG) + "\n")

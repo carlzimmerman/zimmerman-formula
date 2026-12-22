@@ -1,0 +1,11 @@
+# KTG1 departures
+
+All five were made while running the checks on my own disc and on the settled model galaxy (agama), before any speed, step or pull of h277 or m12i was read. Of those two only the mean motion of the stars at their centres had been printed (D2), and m12i's published pull tables.
+
+- **D1 (KA4).** m12i's table for gas and stars holds the potential only, no slopes. The slope check of KA4 is done on the dark part; for gas and stars the check is that other ways of reading the table (two other spline scales, the finer angular fit) move the step of the true curve by less than 1 km/s and the pull by less than 2 per cent.
+- **D2 (frame).** Demanding that the stars within 1 kpc of the centre stand still is biased: the catalogue stops at brightness 21, so the near side of the turning bulge is over-sampled. It gave (13.2, 243.8, 8.0) for agama, off by 1.8 km/s forward. The authors' own solar velocities are used instead:
+  (12.9, 245.6, 7.8) for h277 and agama, (-17.2, 235.2, -11.5) for m12i. KA3 now asks that the central mean agrees with them to 5 km/s.
+- **D3 (young stars in agama).** The model's ages were painted on by a network trained on h277, so its "young" stars are not a settled population: over the whole ring they read 219 km/s where the red stars read 240 and the model has 242. They cannot test the method. KA2 is therefore asked of the red stars only.
+  For the young stars the known answer is a cold disc of my own (KA1b): twelve windows with as many stars as h277 has, V within 2 km/s, step rms at most 2 km/s after noise.
+- **D4 (more stars).** Two thousand stars per place left 13 per cent of noise in the pull. Now 10 chunks per galaxy instead of 3 or 4, and for test 2 all settled stars (logTe < 3.88, M_G < 4.5, complete at that ring) instead of red ones only.
+- **D5 (bias of the fits).** Fitting the logarithm of binned counts reads the pull 18 per cent low when bins hold few stars (40 random subsets of agama's ring against the whole ring). Densities are now fitted by maximum likelihood without bins, same shapes and ranges as frozen; the spread sigma_z^2 by a straight line through the single stars; the radial spread by its own likelihood.
