@@ -1,0 +1,73 @@
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:16:44: error: unsolved goals
+⊢ False
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:20:48: error: linarith failed to find a contradiction
+case mp.h1
+s : ℝ
+h : (1 + (1 - s)) / 2 = 1
+a✝ : s < 1
+⊢ False
+failed
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:20:48: error: linarith failed to find a contradiction
+case mpr.h1
+s : ℝ
+h : s = 1
+a✝ : (1 + (1 - s)) / 2 < 1
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:24:60: error: unsolved goals
+K r : ℝ
+hr : r ≠ 0
+h : HasDerivAt (fun x => K / x ^ 2) ((0 * r ^ 2 - K * (2 * r)) / (r ^ 2) ^ 2) r
+⊢ -K = 0
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:39:6: error: linarith failed to find a contradiction
+case mp.inr.h1
+m n : ℝ
+hm : 0 < m
+hn : 0 < n
+h : m * √n = n * √m
+h2 : m ^ 2 * n = n ^ 2 * m
+h3 : m * n * (m - n) = 0
+h4 : m - n = 0
+a✝ : m < 2 * n
+⊢ False
+failed
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:40:16: error: Tactic `rfl` failed: The left-hand side
+  2 * n * √n
+is not definitionally equal to the right-hand side
+  n * √(2 * n)
+
+case mpr
+n : ℝ
+hn : 0 < n
+hm : 0 < 2 * n
+⊢ 2 * n * √n = n * √(2 * n)
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:44:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √?m.20 < ?m.21
+in the target expression
+  √m + √n < √(m + n)
+
+m n : ℝ
+hm : 0 < m
+hn : 0 < n
+⊢ √m + √n < √(m + n)
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:56:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ √(1 - (√2)⁻¹) = 1 / 2
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT21_graviton_condensate/NWT21_MUTATE.lean:74:2: error: linarith failed to find a contradiction
+y g : ℝ
+hy : 0 < y
+hg : 0 < g
+law : g ^ 2 = y * (1 + g)
+hs : 0 < √y
+h2 : √y ^ 2 = y
+h : g ≤ y + √y
+this : 0 < y * √y
+⊢ False
+failed
+exit 1
