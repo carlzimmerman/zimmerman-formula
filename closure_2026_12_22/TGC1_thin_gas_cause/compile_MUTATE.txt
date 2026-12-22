@@ -1,0 +1,84 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:26:121: error: unsolved goals
+r C e k : ℝ → ℝ
+x r' e' k' : ℝ
+hr : HasDerivAt r r' x
+he : HasDerivAt e e' x
+hC : HasDerivAt C (k (r x)) (r x)
+hk : HasDerivAt k k' (r x)
+h1 : HasDerivAt (r * k ∘ r - C ∘ r) (r' * (k ∘ r) x + r x * (k' * r') - k (r x) * r') x
+⊢ r' * r x * k' * e x + k (r x) * r x * e' - C (r x) * e' = r' * r x * k' * e x + k (r x) * r x * e' + C (r x) * e'
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:35:37: error: linarith failed to find a contradiction
+c2 η ρ₁ ρ₂ : ℝ
+κ : ℝ → ℝ
+h1 : 0 < ρ₁
+h12 : ρ₁ < ρ₂
+thin : κ ρ₁ = 0
+settled : κ ρ₂ = 1
+stable : MonotoneOn (fun ρ => c2 * log ρ + κ ρ * η) (Icc ρ₁ ρ₂)
+h : c2 * log ρ₁ + 0 * η ≤ c2 * log ρ₂ + 1 * η
+a✝ : c2 * (log ρ₂ - log ρ₁) / 2 < -η
+⊢ False
+failed
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:41:2: error: Type mismatch
+  depth_bound h1 h12 thin settled
+    (monotoneOn_of_deriv_nonneg (convex_Icc ρ₁ ρ₂)
+      (fun ρ hρ => ContinuousAt.continuousWithinAt (HasDerivAt.continuousAt (d ρ hρ)))
+      (fun ρ hρ => DifferentiableAt.differentiableWithinAt (HasDerivAt.differentiableAt (d ρ (interior_subset hρ))))
+      fun ρ hρ => ?m.221)
+has type
+  -η ≤ c2 * log (ρ₂ / ρ₁) / 2
+but is expected to have type
+  -η ≤ c2 * log (ρ₂ / ρ₁) / 3
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:50:77: error: Application type mismatch: The argument
+  deep
+has type
+  c2 * log (ρ₂ / ρ₁) < -4 * η
+but is expected to have type
+  c2 * log (ρ₂ / ρ₁) / 3 < -η
+in the application
+  not_le.mpr deep
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:63:65: error: linarith failed to find a contradiction
+case right.mp
+c2 η ρ₁ ρ₂ ρ : ℝ
+h1 : 0 < ρ₁
+h12 : ρ₁ < ρ₂
+hρ : 0 < ρ
+L : 0 < log (ρ₂ / ρ₁)
+e : c2 + ρ * (1 / (ρ * log (ρ₂ / ρ₁))) * η = (c2 * log (ρ₂ / ρ₁) + η) / log (ρ₂ / ρ₁)
+h : 0 ≤ c2 * log (ρ₂ / ρ₁) + η
+a✝ : 2 * c2 * log (ρ₂ / ρ₁) < -η
+⊢ False
+failed
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:63:65: error: linarith failed to find a contradiction
+case right.mpr
+c2 η ρ₁ ρ₂ ρ : ℝ
+h1 : 0 < ρ₁
+h12 : ρ₁ < ρ₂
+hρ : 0 < ρ
+L : 0 < log (ρ₂ / ρ₁)
+e : c2 + ρ * (1 / (ρ * log (ρ₂ / ρ₁))) * η = (c2 * log (ρ₂ / ρ₁) + η) / log (ρ₂ / ρ₁)
+h : -η ≤ 2 * c2 * log (ρ₂ / ρ₁)
+a✝ : c2 * log (ρ₂ / ρ₁) + η < 0
+⊢ False
+failed
+../../closure_2026_12_22/TGC1_thin_gas_cause/TGC1_MUTATE.lean:67:39: error: linarith failed to find a contradiction
+c2 η ρ C n : ℝ
+hc : 0 < c2
+deep : η ≤ 0
+thin : n ≤ ρ - C
+rest : 0 ≤ c2 * ρ + (ρ - C) * η
+a✝ : ρ * c2 < 2 * n * -η
+⊢ False
+failed
+'TGC1.force_form' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TGC1.depth_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TGC1.depth_bound_speed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TGC1.gap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TGC1.best_key' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

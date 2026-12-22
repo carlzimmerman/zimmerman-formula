@@ -1,0 +1,94 @@
+TGC1 blind repeat (A3, C). All depths printed as sqrt(depth) in km/s.
+
+Checks
+ closed form, bare point mass 1e10, Int law dr from 5 to 484 kpc: exact 5.56363504e+10, numeric 5.56363504e+10, ratio-1 1.6e-15
+ deep-law value sqrt(G M a0) ln(484/5) over the exact one: 0.9161 (K2-like; from 50 kpc: 0.9848)
+ end of law, canonical e 0.008, M 1e+10: point mass 484.3 kpc, with the spread of the mass 482.4 kpc (criteria: 484, 1531)
+ end of law, canonical e 0.008, M 1e+11: point mass 1531.6 kpc, with the spread of the mass 1527.7 kpc (criteria: 484, 1531)
+ range-term solver, 1e10 canonical, 5 kpc: 2000 steps 192.0066, 4000 steps 192.0066 km/s
+ same start, adaptive integrator, |eta| c^2 at 1 Mpc: RK4 1.52999e+10, adaptive 1.52999e+10
+ xi 1000 -> 10 at 5 kpc: 231.76 km/s (must be deeper than 192.01)
+
+Halos: M, lg M200, R200 kpc, c, a kpc
+ 1e+09 10.415 63 8.47 0.98
+ 3e+09 11.027 100 7.53 1.36
+ 1e+10 11.481 142 6.90 1.95
+ 3e+10 11.877 192 6.39 2.71
+ 6e+10 12.257 258 5.93 3.34
+ 1e+11 12.594 334 5.56 3.89
+
+A3 canonical: sqrt(depth) km/s at 5 / 8 / 20 kpc
+   M        (i) range term        (ii) e 0.008          (iii) e 0.016       r where (i) has half its 5 kpc depth, end of (i) in kpc
+ 1e+09 125.36/122.68/117.70   77.20/ 72.79/ 64.03   64.37/ 59.00/ 47.78   284, 5145
+ 3e+09 146.83/143.85/140.57   84.97/ 79.70/ 73.62   66.80/ 59.96/ 51.59   539, 6303
+ 1e+10 192.01/186.74/181.33  121.21/112.68/103.47   96.19/ 85.19/ 72.57   726, 7781
+ 3e+10 248.89/239.95/229.90  172.70/159.54/143.98  140.42/123.88/103.07   903, 9384
+ 6e+10 266.23/254.76/245.49  179.38/161.87/146.84  137.15/113.29/ 90.52   1387, 10799
+          locked (no range term) between 19.5 and 229.8 kpc, 1136 of 4000 points
+ 1e+11 268.31/256.54/252.10  170.72/151.55/143.91  118.62/ 88.84/ 75.06   2001, 12140
+          locked (no range term) between 12.8 and 414.4 kpc, 1599 of 4000 points
+
+A3 alt: sqrt(depth) km/s at 5 / 8 / 20 kpc
+   M        (i) range term        (ii) e 0.008          (iii) e 0.016       r where (i) has half its 5 kpc depth, end of (i) in kpc
+ 1e+09 133.40/130.29/124.34   82.66/ 77.54/ 67.06   69.54/ 63.37/ 50.01   257, 4987
+ 3e+09 159.36/155.66/150.65   96.01/ 89.74/ 80.74   78.67/ 70.89/ 59.07   454, 6109
+ 1e+10 210.54/204.38/196.44  138.56/129.00/116.02  114.99/103.27/ 86.50   592, 7483
+ 3e+10 275.34/265.40/251.91  198.00/183.93/163.87  167.62/150.74/125.48   709, 9025
+ 6e+10 292.95/279.50/263.51  203.67/183.80/158.42  163.68/138.18/102.02   1150, 10386
+          locked (no range term) between 30.9 and 163.0 kpc, 766 of 4000 points
+ 1e+11 298.67/282.62/268.47  199.65/174.73/150.78  152.63/118.17/ 78.53   1660, 11584
+          locked (no range term) between 19.5 and 377.4 kpc, 1363 of 4000 points
+
+Limits of A (km/s)
+ kind: T 2e4, n2 0.3, n1 = mean at z 4.2 (hydrogen only) = 2.679e-05 per cm^3: 50.65
+ kind: T 2e4, n2 0.3, n1 = mean at z 4.2 (all baryons) = 3.525e-05 per cm^3: 49.90
+ main if z_t = 5: n1 (hydrogen) 4.12e-05: 29.17
+ main if z_t = 7: n1 (hydrogen) 9.76e-05: 27.06
+ main if z_t = 10: n1 (hydrogen) 2.54e-04: 24.51
+ main if z_t = 15: n1 (hydrogen) 7.80e-04: 21.12
+ main if z_t = 20: n1 (hydrogen) 1.76e-03: 18.28
+ main if z_t = 30: n1 (hydrogen) 5.68e-03: 13.16
+ canonical, 5 kpc: smallest of the three depths 64.4 66.8 96.2 140.4 137.1 118.6; above the kind limit at 1e10 or more: ['1e+10', '3e+10', '6e+10', '1e+11']
+ canonical, 8 kpc: smallest of the three depths 59.0 60.0 85.2 123.9 113.3 88.8; above the kind limit at 1e10 or more: ['1e+10', '3e+10', '6e+10', '1e+11']
+ canonical, 20 kpc: smallest of the three depths 47.8 51.6 72.6 103.1 90.5 75.1; above the kind limit at 1e10 or more: ['1e+10', '3e+10', '6e+10', '1e+11']
+ alt, 5 kpc: smallest of the three depths 69.5 78.7 115.0 167.6 163.7 152.6; above the kind limit at 1e10 or more: ['1e+10', '3e+10', '6e+10', '1e+11']
+ alt, 8 kpc: smallest of the three depths 63.4 70.9 103.3 150.7 138.2 118.2; above the kind limit at 1e10 or more: ['1e+10', '3e+10', '6e+10', '1e+11']
+ alt, 20 kpc: smallest of the three depths 50.0 59.1 86.5 125.5 102.0 78.5; above the kind limit at 1e10 or more: ['1e+10', '3e+10', '6e+10', '1e+11']
+ B, for information, canonical: m_p x smallest depth of 6e10 at 8 kpc = 1.34e+02 eV (line 1e-6)
+ B, for information, alt: m_p x smallest depth of 6e10 at 8 kpc = 1.99e+02 eV (line 1e-6)
+
+C canonical e 0.008: 1e10 Msun. R kpc: sqrt(E) km/s (R_e kpc)
+  5: 140.6 (484)  10: 119.8 (484)  20: 108.8 (484)  50: 165.0 (697)  100: 197.9 (934)  200: 190.5 (1055)  300: 168.6 (1060)  500: 135.6 (1088)  700: 111.8 (1147)  1000: 89.0 (1310)  1500: 82.9 (1778)  2000: 106.1 (2445)  3000: 179.5 (4188)  5000: 338.4 (8786)  7000: 493.8 (14487)  10000: 719.0 (24694)
+  smallest E beyond 20 kpc: 80.76 km/s at 1325 kpc; E = 0 on no radius
+  mean gas alone keeps the law on beyond 1643 kpc
+  D = 1e9 at 5 kpc = 77.20 km/s: E(20 kpc) 108.79; edge stops at NO radius; never stops from 20 kpc outward (grid to 100 Mpc); word RUNS AWAY
+      all crossings of E = D beyond 20 kpc: [] kpc
+  D = 1e10 at 5 kpc = 121.21 km/s: E(20 kpc) 108.79; edge stops at 20 kpc; never stops from 2228 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [29, 613, 2228] kpc
+
+C canonical e 0.016: 1e10 Msun. R kpc: sqrt(E) km/s (R_e kpc)
+  5: 119.5 (243)  10: 94.2 (243)  20: 79.8 (243)  50: 133.0 (350)  100: 159.5 (469)  200: 143.2 (529)  300: 112.0 (532)  500: 45.2 (546)  700: 0.0 (576)  1000: 0.0 (658)  1500: 0.0 (893)  2000: 0.0 (1227)  3000: 0.0 (2102)  5000: 0.0 (4410)  7000: 113.2 (7272)  10000: 350.9 (12396)
+  smallest E beyond 20 kpc: 0.00 km/s at 552 kpc; E = 0 on 552 to 6466 kpc
+  mean gas alone keeps the law on beyond 6520 kpc
+  D = 1e9 at 5 kpc = 64.37 km/s: E(20 kpc) 79.79; edge stops at 452 kpc; never stops from 6655 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [452, 6655] kpc
+  D = 1e10 at 5 kpc = 96.19 km/s: E(20 kpc) 79.79; edge stops at 20 kpc; never stops from 6862 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [31, 352, 6862] kpc
+
+C alt e 0.008: 1e10 Msun. R kpc: sqrt(E) km/s (R_e kpc)
+  5: 156.9 (441)  10: 134.9 (441)  20: 121.2 (441)  50: 173.2 (634)  100: 204.5 (849)  200: 194.6 (959)  300: 170.4 (964)  500: 133.5 (990)  700: 105.5 (1044)  1000: 75.2 (1192)  1500: 57.9 (1617)  2000: 80.8 (2224)  3000: 159.2 (3810)  5000: 323.6 (7992)  7000: 482.8 (13178)  10000: 713.2 (22463)
+  smallest E beyond 20 kpc: 57.46 km/s at 1434 kpc; E = 0 on no radius
+  mean gas alone keeps the law on beyond 1985 kpc
+  D = 1e9 at 5 kpc = 82.66 km/s: E(20 kpc) 121.20; edge stops at 913 kpc; never stops from 2027 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [913, 2027] kpc
+  D = 1e10 at 5 kpc = 138.56 km/s: E(20 kpc) 121.20; edge stops at 20 kpc; never stops from 2748 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [32, 468, 2748] kpc
+
+C alt e 0.016: 1e10 Msun. R kpc: sqrt(E) km/s (R_e kpc)
+  5: 136.4 (221)  10: 110.4 (221)  20: 93.2 (221)  50: 139.6 (318)  100: 163.5 (426)  200: 143.3 (482)  300: 107.6 (484)  500: 0.0 (497)  700: 0.0 (524)  1000: 0.0 (598)  1500: 0.0 (812)  2000: 0.0 (1116)  3000: 0.0 (1912)  5000: 0.0 (4012)  7000: 0.0 (6615)  10000: 275.0 (11276)
+  smallest E beyond 20 kpc: 0.00 km/s at 499 kpc; E = 0 on 499 to 7843 kpc
+  mean gas alone keeps the law on beyond 7879 kpc
+  D = 1e9 at 5 kpc = 69.54 km/s: E(20 kpc) 93.16; edge stops at 403 kpc; never stops from 8021 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [403, 8021] kpc
+  D = 1e10 at 5 kpc = 114.99 km/s: E(20 kpc) 93.16; edge stops at 20 kpc; never stops from 8303 kpc outward (grid to 100 Mpc); word HOLDS
+      all crossings of E = D beyond 20 kpc: [34, 279, 8303] kpc
