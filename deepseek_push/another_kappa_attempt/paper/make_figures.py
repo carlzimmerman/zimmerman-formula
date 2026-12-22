@@ -175,21 +175,22 @@ plt.close(fig)
 fig, ax = plt.subplots(figsize=(9.2, 3.25))
 ax.set_xlim(0, 17); ax.set_ylim(0, 3.2); ax.axis("off")
 gates = [("G1", "PASS"), ("G3", "PASS"), ("G4", "PASS"), ("G5", "PASS"), ("G6", "PASS"),
-         ("G7", "PASS"), ("G8", "PASS"), ("G9", "PASS"), ("G12", "PASS"), ("G14", "PASS"),
-         ("G13a", "PASS*"), ("G0b", "FAILS"), ("G2", "FAILS"), ("G10c", "FAILS"),
-         ("G11a", "FAILS"), ("G15", "ND"), ("G16", "ND")]
-colors = {"PASS": "#cfe8cf", "PASS*": "#cfe8cf", "FAILS": "#f3c4c4", "ND": "#d9d9d9"}
-edge = {"PASS": "#2e6b34", "PASS*": "#8a6d00", "FAILS": "#8b1a1a", "ND": "#555555"}
+         ("G7", "PASS"), ("G8", "PASS"), ("G9", "PASS"), ("G14", "PASS"),
+         ("G0b", "FAILS"), ("G2", "FAILS"), ("G10c", "FAILS"), ("G11a", "FAILS"),
+         ("G12", "ND"), ("G13a", "ND"), ("G15", "ND"), ("G16", "ND")]
+count = {w: sum(1 for _, s in gates if s == w) for w in ("PASS", "FAILS", "ND")}
+assert (len(gates), count["PASS"], count["FAILS"], count["ND"]) == (17, 9, 4, 4)
+colors = {"PASS": "#cfe8cf", "FAILS": "#f3c4c4", "ND": "#d9d9d9"}
+edge = {"PASS": "#2e6b34", "FAILS": "#8b1a1a", "ND": "#555555"}
 for i, (name, st) in enumerate(gates):
     x = 0.1 + i * 1.0
     ax.add_patch(Rectangle((x, 1.25), 0.9, 0.95, fc=colors[st], ec=edge[st], lw=0.9))
     ax.text(x + 0.45, 1.73, name, ha="center", va="center", fontsize=9.0, weight="bold")
-    lab = "PASS*" if st == "PASS*" else st
-    ax.text(x + 0.45, 0.68, lab, ha="center", va="center", fontsize=7.4, rotation=0)
-ax.text(0.1, 2.75, "The 17-row gate card at 2026-12-16", fontsize=11, weight="bold")
-ax.text(0.1, 2.35, "11 PASS (incl. G13a PASSES, FRAGILE)   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   2 NOT DECIDED (G15, G16)",
+    ax.text(x + 0.45, 0.68, st, ha="center", va="center", fontsize=7.4, rotation=0)
+ax.text(0.1, 2.75, "The 17-row gate card at 2026-12-21", fontsize=11, weight="bold")
+ax.text(0.1, 2.35, "9 PASS   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   4 NOT DECIDED (G12, G13a, G15, G16)",
         fontsize=9.2)
-ax.text(0.1, 0.22, "PASS* = PASSES, FRAGILE.  Every row carries a final word.  Reachable maximum 14/17; 17/17 unreachable in the frozen row set.",
+ax.text(0.1, 0.22, "ND = NOT DECIDED.  Every row carries a final word.  Reachable maximum 12/17 on the adopted rules; 17/17 unreachable in the frozen row set.",
         fontsize=8.3, style="italic")
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(FIG, "fig_gateboard.pdf"), bbox_inches="tight")
