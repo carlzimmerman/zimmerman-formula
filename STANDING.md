@@ -202,11 +202,13 @@ Chandra / XMM gas on 11 clusters ([`GDC1`](closure_2026_12_21/GDC1_cluster_gas_d
 redshift and shear calibration the same cell reads +1.89 / +2.03 (h = 0.672 / 0.686) against the line of 2, and +2.41 / +2.42 with
 measured stars and the catalogue's gas ([`LSC1`](closure_2026_12_21/LSC1_one_lensing_scale/RESULT.md)). LSC1 also shows that
 the per-tile leakage row on which M3A1's PARTLY and CSC1's REACHES THE LINE rested is the clusters' own shear being subtracted. With
-the errors of gas, stars and calibration counted, all cluster samples together are consistent with the unchanged rule, p 0.17 / 0.25,
-on a test that is fragile and low on power ([`JCF1`](closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md)). Sample by sample
+the errors of gas, stars and calibration counted, all cluster samples together are consistent with the unchanged rule, p 0.16 / 0.27
+(first printed as 0.17 / 0.25), on a test that is fragile and low on power ([`JCF1`](closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md)). Ten further lanes give
+p 0.39 / 0.51; the motions of the galaxies, without any lensing, also put the survey clusters above the rule's mass, by 0.19 ± 0.08 dex,
+fragile ([`CLD`](closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md)). Sample by sample
 the clusters are not closed: HSC's clusters and the eFEDS groups still miss, and no function of the retained baryons passes every
 sample ([`CFF1`](closure_2026_12_21/CFF1_any_baryon_function/RESULT.md)). ΛCDM beside, from the same baryons with a fixed
-10 % loss: p 0.04 / 0.07. The reachable maximum on the adopted rules stays 13/17 (the ten passes, G13a, G15 and G16); with the present
+10 % loss: p 0.09 / 0.14 (first printed as 0.04 / 0.07, which held an error), and 0.69 / 0.73 with the ten lanes. The reachable maximum on the adopted rules stays 13/17 (the ten passes, G13a, G15 and G16); with the present
 theory 12/17.
 
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.

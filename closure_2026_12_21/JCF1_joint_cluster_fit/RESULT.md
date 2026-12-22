@@ -3,6 +3,9 @@
 Criteria `fce7ed3842`. 17 rows, no fitted parameter, both footings printed (they agree to 0.001 in p), never pooled. kappa = 1/2, 5.41 and L* FITTED.
 Information only: adopts nothing, changes no gate word. **G13a's registered line is per key and is not touched by this.** Not blind (disclosed in the criteria).
 
+> **Erratum, 2026-12-21 (later the same day).** Lanes CLD10 and CLD01 rebuilt this fit and found errors in it: KiDS's own errors counted two null tests that are noise, XXL's stars used masses 1.87 times too high, X-COP lacked the h scaling, HSC's scatter was left out, CCCP's error was too small, and standard cosmology's KiDS rows lacked the cluster-centre offsets form B's have.
+> Corrected, 17 rows: form B **22.7 / 20.2, p 0.16 / 0.27** (printed below: 22.3 / 20.4, p 0.17 / 0.25), standard cosmology **25.5 / 23.3, p 0.09 / 0.14** (printed below: 28.2 / 26.1, p 0.04 / 0.07). Form B's word stays CONSISTENT; **standard cosmology's TENSION at h 0.672 is withdrawn.** The text below is left as first written. See [`CLD`](../CLD_ten_cluster_doors/RESULT.md), which also puts in ten further lanes.
+
 ## Word: CONSISTENT [FRAGILE] [LOW POWER]
 
 | | h 0.672 | h 0.686 |

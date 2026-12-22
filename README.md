@@ -63,11 +63,13 @@ number it grades. Its raw-photon gas reads 0.130 ± 0.014 dex above Chandra / XM
 the same cell reads +1.89 / +2.03 (h = 0.672 / 0.686) against the line of 2, and +2.41 / +2.42 with measured stars and the catalogue's gas
 ([`LSC1`](closure_2026_12_21/LSC1_one_lensing_scale/RESULT.md)); the reading registered on 9 December, without A4, still
 reads +3.66. The row's error holds only the lensing error. With the errors of gas, stars and calibration counted, all cluster samples together
-are consistent with the unchanged rule, p 0.17 / 0.25, on a test that is fragile and low on power
-([`JCF1`](closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md)). Sample by sample, HSC's clusters and the light eFEDS groups
+are consistent with the unchanged rule, p 0.16 / 0.27 (first printed as 0.17 / 0.25), on a test that is fragile and low on power
+([`JCF1`](closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md)). Ten further lanes give p 0.39 / 0.51; the motions of the galaxies, without
+any lensing, also put the survey clusters above the rule's mass, by 0.19 ± 0.08 dex, fragile
+([`CLD`](closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md)). Sample by sample, HSC's clusters and the light eFEDS groups
 still miss, and no rule that sets the cold share from the baryons a cluster holds passes every sample
 ([`CFF1`](closure_2026_12_21/CFF1_any_baryon_function/RESULT.md)). ΛCDM beside, from the same baryons with a fixed 10 % loss:
-p 0.04 / 0.07. The reachable maximum on the adopted rules stays 13/17, now the ten passes, G13a, G15 and G16; with the present theory 12/17.
+p 0.09 / 0.14 (first printed as 0.04 / 0.07, which held an error), and 0.69 / 0.73 with the ten lanes. The reachable maximum on the adopted rules stays 13/17, now the ten passes, G13a, G15 and G16; with the present theory 12/17.
 
 - **G0b, the amount is fitted.** A halo needs a set amount of cold dark energy. The action's own flow delivers a fraction 0.0095 to
   0.068 / 0.0086 to 0.062 of it (8 to 100 times short), and its shift symmetry selects no amplitude. By
