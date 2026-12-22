@@ -68,7 +68,7 @@ class Matter:
 R_ = np.exp(np.arange(math.log(LCUT), math.log(4e5), .04)); DR = R_ * .04; S_ = R_ ** 2 / F_; N0 = (2 * math.pi * S_) ** -1.5
 class Opt:
     """readings. sig 0: no T2; t1 False: no T1. X1, X2; mean "z" physical at z, "today"; X1, X2 raised by one if inrho; push: D's push; solved: H and H2 solved; larger: only the larger extra pull; dfac: quick look's D (all mass of the ball as a point)"""
-    def __init__(s, sig=.05, t1=True, X1=100., X2=1., mean="z", inrho=False, push=True, solved=True, signed=False, larger=False, ballD=False, K2=None): s.__dict__.update(sig=sig, t1=t1, X1=X1 + inrho, X2=X2 + inrho, mean=mean, push=push, solved=solved, signed=signed, larger=larger, ballD=ballD, K2=K2)
+    def __init__(s, sig=.05, t1=True, X1=100., X2=1., mean="z", inrho=False, push=True, solved=True, signed=False, larger=False, ballD=False, K2=None, sub=None): s.__dict__.update(sig=sig, t1=t1, X1=X1 + inrho, X2=X2 + inrho, mean=mean, push=push, solved=solved, signed=signed, larger=larger, ballD=ballD, K2=K2, sub=sub)
     def but(s, **k): o = Opt(); o.__dict__.update(s.__dict__); o.__dict__.update(k); return o
 def _D(m, X, rho, ballM=None):
     A, B = m.blur(S_) if ballM is None else (ballM, ballM); den = np.maximum(A + X * rho / N0, 1e-300); B = np.maximum(B, 0); q = B / den; return q ** (3 * P_), q ** (3 * P_ - 1) / den, q ** (3 * P_) / den        # D, D/B, D/(A + X rho) (both over n0)
@@ -82,7 +82,7 @@ def extra(x, ob, co, z, foot, o, energy=False):
         F = tab(1, 0., o.solved); Mb, C = np.maximum(ob.inside(R_), 0), np.maximum(co.inside(R_), 0); y, c = Mb / U, C / U; k = F.k(y); v, yo = F.beside(y, c); V = a0 * U * v; D, Db, Da = _D(ob, o.X1, RHOB0 * f, Mb if o.ballD else None)
         g = lambda v: np.interp(np.log(x), np.log(R_), v); O["t1"] = g(D * np.maximum(k - c, 0) * a0); O["c1"] = -g(D * yo * a0); O["p1"] = _push(x, V, Db, Da) if o.push else 0 * x; T += float((D * V * DR).sum())
     if o.sig or o.K2 is not None:
-        F = o.K2 if o.K2 is not None else tab(2, o.sig, o.solved, o.signed); al = ob.plus(co) if co.n or co.p else ob; M = np.maximum(al.inside(R_), 0); y = M / U; V = a0 * U * F.i(y); D, Db, Da = _D(al, o.X2, (1 + X5) * RHOB0 * f, M if o.ballD else None)
+        F = o.K2 if o.K2 is not None else tab(2, o.sig, o.solved, o.signed); al = ob.plus(co) if co.n or co.p else ob; M = np.maximum(al.inside(R_) - (0 if o.sub is None else 4 * math.pi / 3 * (1 + X5) * RHOB0 * f * (R_ if o.sub == "empty" else np.minimum(R_, al.e[-1])) ** 3), 0); y = M / U; V = a0 * U * F.i(y); D, Db, Da = _D(al, o.X2, (1 + X5) * RHOB0 * f, M if o.ballD else None)
         g = lambda v: np.interp(np.log(x), np.log(R_), v); O["t2"] = g(D * F.k(y) * a0); O["p2"] = _push(x, V, Db, Da) if o.push else 0 * x; T += float((D * V * DR).sum()); O["D2"] = g(D)
     if energy: return T
     return O

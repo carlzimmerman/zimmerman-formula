@@ -13,14 +13,14 @@ def make_halo(M, z, edge="cut", cf=1., n=200):
     top = dict(cut=1., long=4., soft=8.)[edge]; e = np.r_[np.geomspace(1e-3 * R2, R2, n), R2 * np.geomspace(1, top, n // 2)[1:] if top > 1 else []]
     return Matter(0., e, L.soft(M, e, z, 1., cf)[0] if edge == "soft" else L.lump(M, e, z, 1., cf, top)), R2
 GN, GW = L.GN, L.GW
-def eff(Mb, r, foot, o, z=.3, edge="cut", cf=1., s=1., scat=False, env=None, nohalo=False, dM=0., **kw):
-    """effective mass inside r of a lens galaxy (a point of Mb) with its halo; s: factor on halo mass M200; env: None, "li3", "kids3" = simulated surroundings put inside the balls"""
+def eff(Mb, r, foot, o, z=.3, edge="cut", cf=1., s=1., scat=False, env=None, envf=1., nohalo=False, **kw):
+    """effective mass inside r of a lens galaxy (a point of Mb) with its halo; s: factor on halo mass M200; env: None, "li3", "kids3" = simulated surroundings (excess over the mean) put inside the balls, times envf"""
     if nohalo: return system(r, Matter(Mb), NONE, z, foot, o)
     T = 0.; lg = math.log10(Mb); sg = L.SG(lg) if scat else 0.
     for x, w in (zip(GN, GW) if scat else ((0., 1.),)):
         M = float(m200(Mb)) * s * 10 ** (sg * x); co, R2 = make_halo(M, z, edge, cf); ob = Matter(Mb)
         if env:
-            e = np.geomspace(.3 * R2, 4e4, 80); E = L.env3("kids" if env == "kids3" else "li", L.star(lg), e); ob = Matter(Mb, e, E / (1 + X5)); co = co.plus(Matter(0., e, E * X5 / (1 + X5)))
+            e = np.geomspace(.3 * R2, 4e4, 80); E = envf * L.env3("kids" if env == "kids3" else "li", L.star(lg), e); ob = Matter(Mb, e, E / (1 + X5)); co = co.plus(Matter(0., e, E * X5 / (1 + X5)))
         T = T + w * system(r, ob, co, z, foot, o, R2=R2, **kw)
     return T
 def table(foot, o, **k): return np.array([eff(10 ** lg, RL, foot, o, **k) / 10 ** lg for lg in LGG])
