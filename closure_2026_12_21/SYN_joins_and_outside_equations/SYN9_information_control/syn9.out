@@ -1,0 +1,58 @@
+A. Which side is the root on? local exponent d ln g / d ln g_N at source 1e-6 and 1e6 (units of each law's own scale); the law needs 1/2 then 1
+  law                                  weak 0.500  strong 1.000
+  I1 fresh book, swept once            weak 0.500  strong 1.000
+  I1 published crossover F(eta)        weak 1.000  strong 0.500
+  I3 integral feedback                 weak 0.000  strong 0.000
+  I4 leaky log loop, gain 1            weak 0.500  strong 0.500
+  I4 leaky linear loop, gain 1         weak 1.000  strong 1.000
+  I6 dark light + photon noise         weak 1.000  strong 0.500
+  I6 Weber-Fechner                     weak 1.000  strong 0.072
+  I8 Anscombe with read noise          weak 1.000  strong 0.500
+  I9 dithered threshold                weak 1.000  strong 0.000
+  I12 returns to origin (n steps)      weak 1.000  strong 0.500
+  ok   A1 law: 1/2 then 1
+B. The fresh book: rho(u) = 1 - exp(-u/xi), g_N = g - xi (1 - exp(-g/xi)); weak g_N = g^2/(2 xi), so a0 = 2 xi; strong g = g_N + a0/2
+  ok   B1: strong excess 1.000000 xi; weak g^2/(2 xi g_N) 1.0005
+  against the law at the same a0: largest gap 0.041 dex at g_N/a0 = 1.26
+  published SPARC points (2002): law  best a0 1.148e-10, rms 0.1355 dex; at canonical 0.1397, alt 0.1355
+  published SPARC points (2002): book best a0 1.288e-10, rms 0.1366 dex; at canonical 0.1482, alt 0.1386
+  Earth's orbit, canonical: leftover pull a0/2 = 4.68e-11 m/s^2 = 1279 times the record's bound 3.66e-14
+  Earth's orbit, alt: leftover pull a0/2 = 5.66e-11 m/s^2 = 1545 times the record's bound 3.66e-14
+C. The same book left alone with a static source. D = nu = rho_inf = 1, xi = 1. Q swept in at t = 0.
+  book re-centres on the present field
+    just swept: g = [0.1017, 0.1448, 0.2069, 0.4285, 0.8889, 1.8414, 3.9813], exponent of the first three 0.512
+    after  0.1 refill times: g = [0.00731, 0.0142, 0.0272, 0.0978, 0.323, 1.09, 3.2], g/g_N = [1.46, 1.42, 1.36, 1.22, 1.08, 1.09, 1.07], exponent of the first three 0.949
+    after  1.0 refill times: g = [0.00508, 0.00989, 0.0192, 0.0714, 0.248, 0.817, 2.72], g/g_N = [1.02, 0.989, 0.959, 0.893, 0.827, 0.817, 0.905], exponent of the first three 0.958
+    after  4.0 refill times: g = [0.00496, 0.00965, 0.0187, 0.0698, 0.243, 0.801, 2.65], g/g_N = [0.992, 0.965, 0.936, 0.872, 0.81, 0.801, 0.883], exponent of the first three 0.958
+  ok   C1 an old static source gives a pull close to g_N, no root: weak exponent 0.958, g/g_N from 0.80 to 0.99; a root would give 20 at the weakest
+  book pinned at zero field
+    just swept: g = [0.1017, 0.1448, 0.2069, 0.4285, 0.8889, 1.8414, 3.9813], exponent of the first three 0.512
+    after  0.1 refill times: g = [0.00403, 0.00797, 0.0157, 0.0576, 0.168, 0.246, 0.247], g/g_N = [0.805, 0.797, 0.783, 0.72, 0.559, 0.246, 0.0822], exponent of the first three 0.980
+    after  1.0 refill times: g = [0.000522, 0.00104, 0.00208, 0.00818, 0.0291, 0.0792, 0.121], g/g_N = [0.104, 0.104, 0.104, 0.102, 0.097, 0.0792, 0.0403], exponent of the first three 0.997
+    after  4.0 refill times: g = [1.3e-05, 2.6e-05, 5.2e-05, 0.000207, 0.000763, 0.00237, 0.00542], g/g_N = [0.0026, 0.0026, 0.0026, 0.00259, 0.00254, 0.00237, 0.00181], exponent of the first three 0.999
+  ok   C2 pinned book: field dies: g(4)/g(0) = 0.000
+  closed form, small Q, re-centring book: Laplace transform of g is Q/(2(sqrt(1+s)-1)), residue Q at s = 0, so g -> g_N as Q -> 0 with G unchanged
+  life of the root at field g is (g/xi)^2 = (2 g/a0)^2 of the time 1/nu that made the book. If the book was ready by z = 2.5 (2.6 Gyr):
+    g = 0.3 a0: 0.936 Gyr
+    g = 0.1 a0: 0.104 Gyr
+    g = 0.05 a0: 0.026 Gyr
+D. Three-component field. No isotropic odd scalar exists, so the two sides of the price become a vector imbalance phi_i: phi''+2phi'/u-2phi/u^2 = phi-1
+  ok   D1 linear at zero field: exponent 0.973, slope 0.6543, so a0 = 3.057 xi; strong excess 1.948 xi
+E. Loop gain hidden in the law: d ln g/d ln g_N = 1/(1+K), K = a0/(a0+g) = 1 - mu
+  ok   E1: exact at four points
+F. Efficient coding, prior p ~ 1/g_N (scale free), Fisher information J ~ p^alpha, g = int sqrt J:
+    alpha 2.000 (information, budget on int sqrt J): exponent 0.000 (logarithm)
+    alpha 1.000 (information, budget on int J): exponent 0.500
+    alpha 0.667 (squared error, budget on int sqrt J): exponent 0.667
+    alpha 0.500 (squared error, budget on int J): exponent 0.750
+   with the prior of fields round isolated masses, p ~ g_N^(-5/2): exponents [-1.5, -0.25, 0.167, 0.375] (one half needs alpha = 0.4)
+G. Wiener gain S/(S+N): with S/N = (g/a0)^2 the weak limit is g^3 = a0^2 g_N, exponent 0.333; the law needs S/N = g/a0
+H. Networks. Channel of conductance k and upkeep k^s, load D: k ~ D^(2/(s+1)), force D/k ~ D^((s-1)/(s+1)):
+    s = 0.5: force exponent -0.333, cost exponent 0.667  Murray / Poiseuille
+    s = 1: force exponent +0.000, cost exponent 1.000  plain volume
+    s = 3: force exponent +0.500, cost exponent 1.500  what the law needs
+    river slope against area: -0.5 (force falls with load)
+I. Quarter powers: volume filling 1/(d+1); law 1/(2(d-1)) from the d-Laplacian: [(2, 0.333, 0.5), (3, 0.25, 0.25), (4, 0.2, 0.167), (5, 0.167, 0.125)]
+  ok   I1 meet only at d = 3: d + 1 = 2(d - 1)
+J. Set point from the expansion: a0(z=2.5)/a0(0) for a loop that reads all of H, Omega_m 0.315: 3.77; vacuum part only: 1
+SCORE all checks pass
