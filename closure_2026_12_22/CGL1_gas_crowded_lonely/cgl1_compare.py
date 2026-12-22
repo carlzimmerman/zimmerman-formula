@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""CGL1 post hoc 5: the blind repeat's readings against this lane's code, place by place, crowded quarter, dust-cleaned map; and how many listed neighbours the lenses have. -> cgl1_compare.out. Sets no word."""
+import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); q_ = open(os.path.join(HERE, "cgl1_deep.py")).read(); sys.argv = ["x"]; _m = __name__; __name__ = "lib"; exec(compile(q_, "d", "exec"), globals()); __name__ = _m
+def go(a): m = openmap("clean"); return np.array([[rings(m, x, y, v)[0] for x, y in zip(p, q)] for p, q, v in a])
+if __name__ == "__main__":
+    B = np.load(os.path.join(W_, "blind_empty.npz")); pos = np.full(len(Q["z"]), -1); pos[u] = np.arange(len(u)); kb = pos[B["i"]]
+    for g in GRP:
+        w = (matched(GRP[g][0] & red, GRP[g][0] & ~red)[0] * (GRP[g][0] & red))[kb]
+        for c, k in enumerate(MAPS): a, b = S["y_" + k][kb], B["lens"][:, c]; ok = np.isfinite(a + b).all(1) & (w > 0) & S["ok_" + k][kb]; P(f"lenses, {g}, {k}: this code {np.round(w[ok] @ a[ok] / w[ok].sum() * 1e8, 1)}, the repeat {np.round(w[ok] @ b[ok] / w[ok].sum() * 1e8, 1)}")
+    w = (matched(GRP["crowded"][0] & red, GRP["crowded"][0] & ~red)[0] * (GRP["crowded"][0] & red))[kb]; I = np.flatnonzero(w > 0); BR, BD, BY = B["ra"][I], B["dec"][I], B["y"][I]; dd = da[kb[I]]
+    with ProcessPoolExecutor(4) as ex: V = np.concatenate(list(ex.map(go, [[(BR[i], BD[i], dd[i]) for i in q] for q in np.array_split(np.arange(len(I)), 64)])))
+    ok = np.isfinite(V).all((1, 2)) & np.isfinite(BY).all((1, 2)); wi = w[I]; P(f"the repeat's empty places, crowded: this code {np.round(wi[ok] @ V[ok].mean(1) / wi[ok].sum() * 1e8, 2)}, the repeat {np.round(wi[ok] @ BY[ok].mean(1) / wi[ok].sum() * 1e8, 2)}")
+    X, Y = np.load(os.path.join(W_, "deep.npz")), np.load(os.path.join(W_, "dist.npz")); E = np.full((len(u), NB), np.nan); E[X["i0"]] = (40 * X["e0"][:, :, 0].mean(1) + 30 * Y["e0"][:, :, 0].mean(1)) / 70; q = BY.mean(1) - E[kb[I]]; ok &= np.isfinite(q).all(1); pt = patch[kb[I]]; a = np.array([np.bincount(pt[ok], (wi[:, None] * q)[ok, j], NP) for j in range(NB)]).T; b = np.bincount(pt[ok], wi[ok], NP); j = ((a.sum(0) - a) / (b.sum() - b)[:, None])[b > 0]; C = (len(j) - 1) / len(j) * (j - j.mean(0)).T @ (j - j.mean(0)); t = a.sum(0) / b.sum(); P(f"the repeat's 8 places less 70 of this lane: {np.round(t * 1e8, 1)} +- {np.round(np.sqrt(np.diag(C)) * 1e8, 1)}, p {C2.sf(t @ np.linalg.inv(C) @ t * (len(j) - NB - 2) / (len(j) - 1), NB):.4f}")
+    from scipy.spatial import cKDTree; r_, d_, z_ = np.radians(Q["ra"]), np.radians(Q["dec"]), Q["z"]; v = np.c_[np.cos(d_) * np.cos(r_), np.cos(d_) * np.sin(r_), np.sin(d_)]; T = cKDTree(v); s = np.random.default_rng(5).choice(np.flatnonzero((z_ > .2) & (z_ < .5)), 20000, replace=False); D = DA(z_); H = np.zeros(6); ed = np.array([0, 250, 500, 750, 1000, 2000, 3000.])
+    for i, n in zip(s, T.query_ball_point(v[s], 3000 / D[s])): n = np.array(n); n = n[(n != i) & (np.abs(z_[n] - z_[i]) < .02)]; H += np.histogram(np.linalg.norm(v[n] - v[i], axis=1) * D[i], ed)[0]
+    H /= ed[1:] ** 2 - ed[:-1] ** 2; P(f"listed neighbours within 0.02 in redshift, density over that at 2 to 3 Mpc, rings {ed.astype(int).tolist()} kpc: {np.round(H / H[-1], 3)}"); open(os.path.join(HERE, "cgl1_compare.out"), "w").write("\n".join(L) + "\nPost hoc: sets no word.\n")
