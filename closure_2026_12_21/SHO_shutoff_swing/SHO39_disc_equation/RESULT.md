@@ -6,7 +6,7 @@ A sharper version of it, tested once in SHO40, did not repeat its lead.
 **Discs as a whole prefer the round relation to the action's own disc field, but that is not firm:** the sharpest curves lean the other way (section 2).
 
 Information only. No gate word moves. kappa = 1/2 and the rule's 0.02 stay FITTED. Footings (canonical / alt) are never pooled. Nothing here bears on kappa.
-Rules: `../ADDENDUM_A12.md`, `../ADDENDUM_A13.md` (05904e98f7, committed alone before the opening). The words are worked out by `s39_words.py` from the stored numbers and checked against this file.
+Rules: `../ADDENDUM_A12.md`, `../ADDENDUM_A13.md` (05904e98f7, on the public branch 3dc6ea2991, committed alone before the opening). The words are worked out by `s39_words.py` from the stored numbers and checked against this file.
 
 ## 1. The words
 Set A = 57 galaxies for the search. B = 57 held back, opened once under A13 and once more for SHO40. X = 39 without a stated beam (decides nothing).

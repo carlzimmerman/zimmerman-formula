@@ -5,7 +5,7 @@
 It still does better than the round relation and the action's own field on set B in the main fit, by less than 2 errors. **It is not a theory**, and nothing here supports calling it an improvement.
 
 Information only. No gate word moves, nothing is adopted. kappa = 1/2 and 0.02 stay FITTED. Footings (canonical / alt) are never pooled.
-Criteria: `FROZEN_CRITERIA.md`, committed alone in 187f32acee before the run. One run, `s40_open.sh`. Nothing crashed, nothing was retuned.
+Criteria: `FROZEN_CRITERIA.md`, committed alone in 187f32acee (on the public branch c7d2907058) before the run. One run, `s40_open.sh`. Nothing crashed, nothing was retuned.
 
 ## The words (`words_B.out`)
 | test | number | word |
