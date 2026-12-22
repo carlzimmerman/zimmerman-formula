@@ -4,6 +4,9 @@
 queries and rules `CANDIDATES.md` (cd2387c6db, alone, first), `DEPARTURES.md`. Everything read through a tool is PROVISIONAL. UNREVIEWED. Numbers marked [calc] are from `syn6.py`.
 "Not in the record" means: no .md file of the dated closure and rebuild folders names the arXiv number.
 
+**CORRECTED by the lead (`lead_check/NOTE.md`): items 2 and 3 below were already in the record. Item 2 was graded and CLOSED as CFG643 (12 October): the baryons cannot supply the energy. Item 3 was graded on
+23 September. Only item 1 is new. The word USE on items 2 and 3 is withdrawn.**
+
 ## The top three, in plain words
 
 **1. A new test that a "law reads baryons only" theory will probably fail.** (arXiv:2610.24618, Desmond, October 2026; with 2509.01713, Fornax.)
