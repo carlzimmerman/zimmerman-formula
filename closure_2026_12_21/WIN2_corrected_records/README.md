@@ -90,9 +90,8 @@ less, so it would probably go. Section 7.2 now says this, and what speaks agains
   ten stars left out by mistake. The 98 list points to the 262 list's permanent DOI. The flagship's closing paragraph had still given
   the gate card of 21 December, on canonical only.
 - The kits refuse to run a second time. A further correction would be a new version of the numbers above.
-- Still with the old counts: the pages on skydex.org that hold the two star lists and the four nicknamed stars, and the publication table
-  in the top-level README. The six Skydex pages are rewritten and were sent on 22 December; Skydex has not merged them yet
-  ([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
+- Still with the old counts: the publication table in the top-level README. The six pages on skydex.org are corrected and live since
+  22 December, 16:59 UTC ([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
 
 ## For the next version of the two star lists
 

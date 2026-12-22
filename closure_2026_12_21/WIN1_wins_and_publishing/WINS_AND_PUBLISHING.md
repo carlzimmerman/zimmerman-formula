@@ -20,8 +20,8 @@ rules agree with the discs, and following them costs no gate. What is missing is
 | Gaia DR4 results note | v2.1, [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872) | says that the registered wide-binary values use uncorrected parallaxes; with Gaia's correction for each star they read 1.110 / 1.145 instead of 1.1375 / 1.1575; registered values and labels stand |
 
 Each was read back from Zenodo's public side and is as prepared. Details and checks: [WIN2](../WIN2_corrected_records/README.md).
-The six Skydex pages with the same stars are rewritten to match and were sent on 22 December. They are not live yet, because Skydex's own checker
-is out of order for everyone ([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
+The six Skydex pages with the same stars are rewritten to match and went live on 22 December, 16:59 UTC; read back, all 14 files
+as prepared ([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
 
 Ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration
 ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)). It corrects one wrong sentence about what the Milky Way test can
@@ -117,7 +117,7 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 
 ## 6. Proposed order. Every deposit needs Carl's yes
 
-1. Sent and waiting: the six corrected Skydex pages. Until Skydex merges them, the site shows the old counts.
+1. Done on 22 December: the six corrected Skydex pages are live, with 128 and 42 new companions.
 2. The correction from 18 December, version 1.3 of the Gaia DR4 pre-registration.
 3. The note on invisible media, once Carl has read it.
 4. The further stars: WBC18's once SIMBAD's position search has answered, without the three that may only belong to a young star group, and

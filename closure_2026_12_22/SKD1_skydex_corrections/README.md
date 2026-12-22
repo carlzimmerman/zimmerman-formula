@@ -1,11 +1,11 @@
 # SKD1: our six Skydex pages, corrected and sent
 
-2026-12-22. **Sent on Carl's yes, 13:56 UTC, as [change request 2965](https://github.com/macrogrants/skydex/pull/2965). Not live yet:** Skydex's
-own checker has failed at startup for every request since at least 06:14 UTC, not only ours
-([their issue 2946](https://github.com/macrogrants/skydex/issues/2946) names the cause). When it works again, ours will probably need its check
-restarted. Information only; no gate word moves; kappa = 1/2 is FITTED.
+2026-12-22. **Live since 16:59 UTC.** Sent on Carl's yes at 13:56 UTC as [change request 2965](https://github.com/macrogrants/skydex/pull/2965),
+merged by Skydex after it had repaired its own checker ([their issue 2946](https://github.com/macrogrants/skydex/issues/2946)). Read back at 19:12 UTC:
+14 of 14 files equal the prepared ones, and all six pages show the corrected text to a visitor. Information only; no gate word moves; kappa = 1/2 is
+FITTED.
 
-The live pages say that no catalogue lists our companion stars. That is wrong for 134 of the 262 and for 56 of the 98, and for all four
+The old pages said that no catalogue lists our companion stars. That was wrong for 134 of the 262 and for 56 of the 98, and for all four
 nicknamed stars. The Zenodo records were corrected on 22 December ([WIN2](../../closure_2026_12_21/WIN2_corrected_records/README.md)); these pages
 say the same.
 
@@ -28,5 +28,8 @@ all identical, so nothing of anyone else's was overwritten. The branch was compa
 Skydex's checker was run again on the six final texts (no fault), and its ownership check too: it passes for our account and refuses the same change
 from a stranger. Text of the request: [PR_TEXT.md](PR_TEXT.md).
 
-**When it is merged:** run `skd1_readback.py`. It compares the 14 files on Skydex with the prepared ones. **If their checker is repaired and ours still
-waits:** restart its check by a new push to the same branch, or by closing and reopening the request.
+**After the merge.** `skd1_readback.py` compares the 14 files on Skydex with the prepared ones: 14 of 14 equal. Seen on the site: 128 new and 134 listed before
+([262 stars](https://skydex.org/gaia-dr4-304-uncatalogued-companions-resolved-binaries)), 42 and 56
+([98 stars](https://skydex.org/gaia-dr4-98-uncatalogued-companions-acceleration-solution-stars)),
+[Bandit](https://skydex.org/bandit-gaia-dr4-1533758183184133120) and Smokey marked withdrawn, Fried Okra and Crispy Chicken as checks of a listed candidate. One small
+thing left as it is: the banner on Bandit's page shows only the newest correction, the mass; the reason for the withdrawal stands in the headline.
