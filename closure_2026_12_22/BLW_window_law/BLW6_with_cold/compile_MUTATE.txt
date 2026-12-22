@@ -1,0 +1,95 @@
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:22:2: error: Type mismatch
+  HasDerivAt.const_add ?m.96
+    (integral_hasDerivAt_right (Continuous.intervalIntegrable k ?m.69 ?m.95)
+      (Continuous.stronglyMeasurableAtFilter k volume (nhds ?m.95)) (Continuous.continuousAt k))
+has type
+  HasDerivAt (fun x => ?m.96 + ∫ (x : ℝ) in ?m.69..x, max (h x) (x + c)) (max (h ?m.95) (?m.95 + c)) ?m.95
+but is expected to have type
+  HasDerivAt (fun x => w h x c) (min (h b) (b + c)) b
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:25:120: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?a
+in the target expression
+  HasDerivAt ((fun x => W x c) - fun x => w h x c) (max (h x) (x + c) - min (h x) (x + c)) x
+
+h : ℝ → ℝ
+hc : Continuous h
+W : ℝ → ℝ → ℝ
+hW : ∀ (b c : ℝ), HasDerivAt (fun x => W x c) (max (h b) (b + c)) b
+h0 : ∀ (c : ℝ), W 0 c = c ^ 2
+b c x : ℝ
+t : HasDerivAt ((fun x => W x c) - fun x => w h x c) (max (h x) (x + c) - min (h x) (x + c)) x
+⊢ HasDerivAt (fun x => W x c - w h x c) 0 x
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:29:22: error: linarith failed to find a contradiction
+case h1
+h : ℝ → ℝ
+hc : Continuous h
+W : ℝ → ℝ → ℝ
+hW : ∀ (b c : ℝ), HasDerivAt (fun x => W x c) (max (h b) (b + c)) b
+h0 : ∀ (c : ℝ), W 0 c = c ^ 2
+b c : ℝ
+d : ∀ (x : ℝ), HasDerivAt (fun x => W x c - w h x c) 0 x
+e : W b c - w h b c = W 0 c - w h 0 c
+z : w h 0 c = c ^ 2 / 2
+this : W b c - w h b c = c ^ 2 - c ^ 2 / 2
+a✝ : W b c < w h b c
+⊢ False
+failed
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:34:37: error: Application type mismatch: The argument
+  LT.lt.le less
+has type
+  f ≤ p
+but is expected to have type
+  p ≤ f
+in the application
+  m (mem_univ p) (mem_univ f) (LT.lt.le less)
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:39:97: error: unsolved goals
+e : ℝ → ℝ
+D s M R : ℝ
+thin : D * R ^ 3 ≤ s * M
+⊢ D * R ^ 3 < s * M → e (s * M / R ^ 2) ≤ (1 - s) * M / R ^ 2
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:40:15: warning: This simp argument is unused:
+  not_lt.2 thin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extra]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:47:124: error: Application type mismatch: The argument
+  mix_silent e (le_of_eq ?m.273)
+has type
+  extra e ?m.265 ?m.266 ?m.267 ?m.268 = 0
+but is expected to have type
+  f * ν / D = p * ν / (2 * D)
+in the application
+  And.intro (mix_silent e (le_of_eq ?m.273))
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:48:2: error: unsolved goals
+e : ℝ → ℝ
+D p f ν : ℝ
+hD : 0 < D
+hp : 0 < p
+less : p < f
+hν : 0 < ν
+beats : (1 - p) * ν < e (p * ν)
+hf : 0 < f
+r1 : 0 < f * ν / D
+r2 : 0 < p * ν / (2 * D)
+⊢ extra e D f (ν ^ 3 * f ^ 2 / D ^ 2) (ν * f / D) = 0 ∧
+    0 < extra e D p (ν ^ 3 * p ^ 2 / (D ^ 2 * 2 ^ 2)) (ν * p / (D * 2))
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:49:2: error: No goals to be solved
+../../closure_2026_12_22/BLW_window_law/BLW6_with_cold/BLW6_MUTATE.lean:64:31: error: linarith failed to find a contradiction
+e : ℝ → ℝ
+p f ν : ℝ
+hν : 0 < ν
+less : f < p
+rise : MonotoneOn e (Icc (p * ν) (f * ν))
+mix : bare e f ν = 0
+a✝ : f * ν < p * ν
+⊢ False
+failed
+'BLW6.pull_rule' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW6.energy_fixed' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW6.ball_fork' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW6.mix_silent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW6.escape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'BLW6.no_switch_no_escape' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
