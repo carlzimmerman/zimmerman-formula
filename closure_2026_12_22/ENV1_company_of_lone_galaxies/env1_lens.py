@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""ENV1 section 8: the lens rows of NWT31R and BRC4 with the simulated surroundings multiplied by the measured A (A_in inside 1 Mpc, A_out for what lies beyond). Their programs are imported read only; only the surroundings they look up are replaced in memory. Runs only after env1_real.out is written.
+"""ENV1 section 8: the lens rows of NWT31R and BRC4 with the simulated surroundings multiplied by the measured A (A_in inside 1 Mpc, A_out for what lies beyond). Their programs are imported read only; only the surroundings they look up are replaced in memory. Runs only after env1_real.out is written. With ENV1_FIRST=1 it takes the first run's A (env1_lens_first.out), else ADDENDUM_A1's (env1_lens_A1.out).
 nice -n 10 python3 -W ignore -B env1_lens.py nwt I | brc I (I = 0..3: measured, minus one error, plus one error, as simulated) | report. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. KRR rows carry A only as an assumption."""
 import os, sys, json
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ[v] = "1"
 sys.dont_write_bytecode = True
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(HERE); CA = os.path.join(HERE, "cache"); R31 = os.path.join(UP, "..", "closure_2026_12_21", "NWT_new_ways_to_a_theory", "NWT31R_blind_review"); mode, k = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 0; sys.argv = sys.argv[:1]
-M = json.load(open(os.path.join(HERE, "env1_real.json")))["MAIN"]; SETS = [(M["in"]["A"] + s * M["in"]["e"], M["out"]["A"] + s * M["out"]["e"]) for s in (0, -1, 1)] + [(1., 1.)]; NAMES = ("measured A", "A less one error", "A plus one error", "as simulated"); FT = ("canonical", "alt")
+HERE = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(HERE); FIRST = bool(os.environ.get("ENV1_FIRST")); CA = os.path.join(HERE, "cache" if FIRST else "cache_A1"); R31 = os.path.join(UP, "..", "closure_2026_12_21", "NWT_new_ways_to_a_theory", "NWT31R_blind_review"); mode, k = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 0; sys.argv = sys.argv[:1]
+M = json.load(open(os.path.join(HERE, "env1_real.json" if FIRST else "env1_real_A1.json")))["MAIN"]; SETS = [(M["in"]["A"] + s * M["in"]["e"], M["out"]["A"] + s * M["out"]["e"]) for s in (0, -1, 1)] + [(1., 1.)]; NAMES = ("measured A", "A less one error", "A plus one error", "as simulated"); FT = ("canonical", "alt")
 def scale(m, r, A): """enclosed excess mass m at radii r (Mpc): A_in inside 1 Mpc, A_out for what is added beyond"""; m1 = np.interp(0., np.log(r), m); return np.where(r <= 1, A[0] * m, A[0] * m1 + A[1] * (m - m1))
 def patch(L, A):
     e3, rp = L.env3, L.RP; grid = np.geomspace(1e-3, 1e2, 4000); L.env3 = lambda sel, lg, r: np.interp(np.log(np.maximum(r, 1e-9) / 1e3), np.log(grid), scale(e3(sel, lg, grid * 1e3), grid, A)) if A != (1., 1.) else e3(sel, lg, r)
@@ -63,5 +63,5 @@ def report():
         for sc in (0, 1):
             P(f"  [{f}] {'with' if sc else 'no'} scatter in lump mass")
             for i in (3, 0, 1, 2): P(f"    {NAMES[i]:17s} " + "   ".join(f"{n} {B[i][f'{n}|{f}|{sc}'][0]:6.1f} | {B[i][f'{n}|{f}|{sc}'][1]:5.1f}{ok(B[i][f'{n}|{f}|{sc}'][1])}" for n in ("no law", "sigma 0.02", "sigma 0.03", "sigma 0.05")))
-    open(os.path.join(HERE, "env1_lens.out"), "w").write("\n".join(out) + "\n")
+    open(os.path.join(HERE, "env1_lens_first.out" if FIRST else "env1_lens_A1.out"), "w").write("\n".join(out) + "\n")
 {"nwt": lambda: nwt(k), "brc": lambda: brc(k), "report": report}[mode]()
