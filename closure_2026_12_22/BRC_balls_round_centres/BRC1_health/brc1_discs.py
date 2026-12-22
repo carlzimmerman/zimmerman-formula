@@ -7,10 +7,12 @@ sys.path.insert(0,os.path.join(HERE,"..","..","BLW_window_law","BLW6_with_cold")
 o=Out("brc1_discs"); P=o.P; T1=tab1(); T2=tab2(); nu=lambda y:.5+np.sqrt(.25+1/y); tz,wz=np.polynomial.legendre.leggauss(16)
 def Tk(k,h): s=np.exp(np.linspace(np.log(1e-6/k**2),np.log(40/k**2),600)); d=np.log(s[1]/s[0]); f=s*np.exp(-k*k*s)/np.sqrt(4*np.pi*(s+h*h)); return 2*k*d*(f.sum()-(f[0]+f[-1])/2)
 def thick(r,h): z=r[:,None]*(tz+1)/2; return (r[:,None]*wz*np.exp(-z*z/2/h/h)/np.sqrt(2*np.pi)/h*(1-z*z/r[:,None]**2)).sum(1)          # both halves of the layer
+def crestDM(r,e,k,gr,h,Sg,q=Q):
+    s=r*r/3; es=e*np.exp(-k*k*s/2); A,B,C=es*k,gr*es,gr*(1+es); Rr=np.hypot(A,B); ok=C<Rr; th=np.where(ok,np.arctan2(B,A)+np.arcsin(np.clip(C/Rr,-1,1)),0); N=1+es*(1+np.cos(th)); ax=s*(es*k*k*np.cos(th)/N+gr*gr); ay=s*es*k*k/N
+    return np.where(ok&(ax>0),(np.maximum(ax,0)*ay*s/(s+h*h))**q,0),Sg*(np.pi*r*r+e*(1+np.cos(th))*2*np.pi*r*j1(k*r)/k)*thick(r,h)
 def crest(e,k,gr,h,Sg,rc,a0,L=L0,q=Q):
     """T1 per unit area of the crests, one per cell (2 pi/k)^2"""
-    r=np.exp(np.arange(np.log(L),np.log(60/k),.02)); s=r*r/3; es=e*np.exp(-k*k*s/2); A,B,C=es*k,gr*es,gr*(1+es); Rr=np.hypot(A,B); ok=C<Rr; th=np.where(ok,np.arctan2(B,A)+np.arcsin(np.clip(C/Rr,-1,1)),0); N=1+es*(1+np.cos(th)); ax=s*(es*k*k*np.cos(th)/N+gr*gr); ay=s*es*k*k/N; D=np.where(ok&(ax>0),(np.maximum(ax,0)*ay*s/(s+h*h))**q,0)
-    M=Sg*(np.pi*r*r+e*(1+np.cos(th))*2*np.pi*r*j1(k*r)/k)*thick(r,h); u=a0*r*r/Gk; v=a0*u*T1.open_(np.maximum(M,0)/u,4*np.pi/3*rc*r**3/u)[0]; return (k/2/np.pi)**2*(D*v*r).sum()*.02
+    r=np.exp(np.arange(np.log(L),np.log(60/k),.02)); D,M=crestDM(r,e,k,gr,h,Sg,q); u=a0*r*r/Gk; v=a0*u*T1.open_(np.maximum(M,0)/u,4*np.pi/3*rc*r**3/u)[0]; return (k/2/np.pi)**2*(D*v*r).sum()*.02
 def Sx(e,k,gr,h,Sg,rc,a0,q=Q): d=.02*e; return (crest(e+d,k,gr,h,Sg,rc,a0,q=q)-crest(e-d,k,gr,h,Sg,rc,a0,q=q))/2/d*k/(2*np.pi*Gk*Sg**2*Tk(k,h)*e)
 # closed forms against a brute grid
 k,e,gr,h=2*np.pi/1.5,.5,1/2.6,.3; bad=0
@@ -18,6 +20,8 @@ for r in (.2,.4,.6):
     s=r*r/3; f=lambda x,y:np.exp(-gr*x)*(1+e*np.exp(-k*k*s/2)*(np.cos(k*x)+np.cos(k*y))); x=np.linspace(-.5,.1,600001); v=f(x,0*x); i=np.where((v[1:-1]>v[:-2])&(v[1:-1]>=v[2:]))[0]+1; i=i[-1]; H=1e-3; F=f(x[i],0.); ax=-s*(f(x[i]+H,0.)+f(x[i]-H,0.)-2*F)/H/H/F; ay=-s*(f(x[i],H)+f(x[i],-H)-2*F)/H/H/F
     es=e*np.exp(-k*k*s/2); th=np.arctan2(gr*es,es*k)+np.arcsin(gr*(1+es)/np.hypot(es*k,gr*es)); N=1+es*(1+np.cos(th)); bad=max(bad,abs(th/k+x[i]),abs(s*(es*k*k*np.cos(th)/N+gr*gr)-ax),abs(s*es*k*k/N-ay))
 o.ck("crest_forms",bad<1e-4,f"place and curvatures of a crest on a sloping disc, closed form against a grid: {bad:.0e}")
+k,e,h=2*np.pi/2.,.2,.3; g_=(np.arange(41)-20)*.3; X=np.array([[a,b,0.] for a in g_ for b in g_]); m=.09*(1+e*np.exp(k*k*h*h/2)*(np.cos(k*X[:,0])+np.cos(k*X[:,1]))); r=np.array([.3,.6,1.,1.4,1.9]); d,_,H=jets(np.zeros((5,3)),r*r/3,m,X,np.full(len(X),h*h),2); Dl=np.sqrt(np.linalg.det(-(r*r/3)[:,None,None]*H.sum(1)/d.sum(1)[:,None,None])); Ml=(ballf(r[:,None],np.sqrt((X*X).sum(1))[None],h*h)[0]*m).sum(1); Df,Mf=crestDM(r,e,k,0.,h,1.)
+o.ck("crest_lumps",max(np.abs(Df/Dl-1).max(),np.abs(Mf/Ml-1).max())<.03,f"centre factor and ball mass of a crest against a layer built of 1681 lumps, balls 0.3 to 1.9 kpc: {np.abs(Df/Dl-1).max():.1e}, {np.abs(Mf/Ml-1).max():.1e}")
 halo=lambda M,R:float((L6.coldin(L6.m200(M),R*1.01,0.)-L6.coldin(L6.m200(M),R*.99,0.))/(.02*R)/(4*np.pi*R*R))
 CASES=(("faint disc",5.,.3,21.,.05,4.,2.,1e9,((5.,8.),)),("the Sun's place",44.3,.3,37.,170.**2/8.2,8.2,2.6,6e10,((33.,35.),(11.3,8.))),("bright inner disc",500.,.3,118.,200.**2/3,3.,2.6,6e10,((450.,60.),(50.,10.)))); ks=np.geomspace(.2,40,26)
 P("\n== R6a. Small ripples: no crest beats the disc's own slope, so T1 answers only through the mass inside the ball round the galaxy's centre: S = H'(y)/(k R T), y = g_N/a0")

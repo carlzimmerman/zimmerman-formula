@@ -1,0 +1,18 @@
+== R1a. T1 round a lone point, a0 = G = 1
+   H over the law's extra pull at g_N/a0 = 1e-4, 1e-2, 1, 100, 1e4: 0.9989, 0.9889, 0.8863, 0.4407, 0.5084 ; hand: 1 far out, 0.4795 close in
+   H > 0: True ; rising in the mass: False (least step -1.9e-03; highest H 0.6479 at y = 4.68); H never above the law's extra: True
+MISSED R1a_rising: the plan also asked that H rise with the mass. It overshoots and rings: tops and dips at y = 4.68 (0.648), 306 (0.405), 1.88e+04 (0.513), 1.16e+06 (0.465)
+   if H is forced to rise, as quick_look/var2.py does, the lone body has up to 0.3 per cent too much total pull (at g_N = 25.4 a0), and its extra pull is 2 and 18 per cent too strong at 10 and 100 a0
+PASS R1a_sum: pull of a lone point by a direct sum in ln r against the law: largest error of the total pull 1.2e-05
+   lumps, a speck at distance 1 of a body with g_N = 0.001: extra pull 0.031118, law 0.031127
+   lumps, a speck at distance 1 of a body with g_N = 0.1: extra pull 0.270075, law 0.270156
+   lumps, a speck at distance 1 of a body with g_N = 1: extra pull 0.617788, law 0.618034
+   lumps, a speck at distance 1 of a body with g_N = 30: extra pull 0.967485, law 0.968719
+PASS R1a_lumps: the same from the three-part variation on lumps: 2.6e-04 of the total pull
+
+== R1b. T2 round a lone point, sigma = 0.05
+   solved in 62 steps to 8e-14; asks nothing above g_N = 0.0526 a0; bracket open below 0.0386 a0
+   pull asked, bracket, pull got (a0): y 0.0001: 0.00214 0.00212 0.00214 | y 0.001: 0.00610 0.00588 0.00610 | y 0.01: 0.01261 0.01049 0.01261 | y 0.03: 0.00949 0.00416 0.00949 | y 0.045: 0.00357 0.00000 0.00665 | y 0.0526: 0.00013 0.00000 0.00710 | y 0.07: 0.00000 0.00000 0.00778 | y 0.1: 0.00000 0.00000 0.00833 | y 0.3: 0.00000 0.00000 0.00803 | y 1: 0.00000 0.00000 0.00591
+MISSED R1b: largest miss 13.40 per cent of the total pull, at g_N = 0.053 a0; it is a leftover pull inside, falling as distance^3 against Newton's: 2.68 per cent at 0.3 a0, 0.591 at a0
+   both terms round a bare ordinary body, extra pull over the law's: y 1e-05: 1.221, y 0.0001: 1.215, y 0.001: 1.196, y 0.01: 1.133, y 0.05: 1.035 (the speed squared far out is 1.22 of the law's; the two terms add)
+checks failed: [] ; rows missed: ['R1a_rising', 'R1b']

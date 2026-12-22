@@ -42,19 +42,22 @@ theorem scaling (T : ℝ → ℝ) (A : ℝ) (h : ∀ l d : ℝ, 0 < l → 0 < d 
   have := h d 1 hd one_pos; rwa [mul_one] at this
 
 /-- A peak that ends as the fourth root: its part of the energy, and that this has the ordinary slope t^(1/4). -/
-theorem root_sum (t : ℝ) (ht : 0 ≤ t) : ∫ r in (0 : ℝ)..t, (t - r) ^ (1 / 4 : ℝ) = 4 / 5 * t ^ (5 / 4 : ℝ) := by
+theorem root_sum (t : ℝ) : ∫ r in (0 : ℝ)..t, (t - r) ^ (1 / 4 : ℝ) = 4 / 5 * t ^ (5 / 4 : ℝ) := by
   rw [integral_comp_sub_left (fun x => x ^ (1 / 4 : ℝ)) t, sub_self, sub_zero, integral_rpow (Or.inl (by norm_num))]
   rw [zero_rpow (by norm_num)]; norm_num; ring
 theorem root_slope (t : ℝ) (ht : 0 < t) : HasDerivAt (fun t : ℝ => 4 / 5 * t ^ (5 / 4 : ℝ)) (t ^ (1 / 4 : ℝ)) t := by
   have h := (hasDerivAt_rpow_const (p := (5 / 4 : ℝ)) (Or.inl ht.ne')).const_mul (4 / 5 : ℝ)
-  convert h using 1; norm_num; ring
+  have e : (4 / 5 : ℝ) * (5 / 4 * t ^ ((5 / 4 : ℝ) - 1)) = t ^ (1 / 4 : ℝ) := by
+    have h2 : ((5 / 4 : ℝ) - 1) = 1 / 4 := by norm_num
+    rw [h2, ← mul_assoc, show (4 / 5 : ℝ) * (5 / 4) = 1 by norm_num, one_mul]
+  exact h.congr_deriv e
 
 /-- A peak being born pulls as distance^(-1/4): the impulse over a stretch e is finite. -/
 theorem born_impulse (e : ℝ) : ∫ x in (0 : ℝ)..e, x ^ (-(1 / 4) : ℝ) = 4 / 3 * e ^ (3 / 4 : ℝ) := by
   rw [integral_rpow (Or.inl (by norm_num)), show (-(1 / 4) + 1 : ℝ) = 3 / 4 by norm_num, zero_rpow (by norm_num)]; ring
 
-/-- An extra energy that starts with the first power of the ripple: evenness is never a resting place, however stiff the rest. -/
-theorem first_order_gain (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (e : ℝ) (he : 0 < e) (hs : e < b / a) : a * e ^ 2 - b * e < 0 := by
+/-- An extra energy that starts with the first power of the ripple: evenness is never a resting place, however stiff the rest (such e exist when b > 0). -/
+theorem first_order_gain (a b : ℝ) (ha : 0 < a) (e : ℝ) (he : 0 < e) (hs : e < b / a) : a * e ^ 2 - b * e < 0 := by
   have : a * e < b := by rwa [lt_div_iff₀ ha, mul_comm] at hs
   nlinarith
 
