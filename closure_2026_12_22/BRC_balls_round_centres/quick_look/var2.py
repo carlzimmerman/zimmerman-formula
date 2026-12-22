@@ -17,8 +17,8 @@ def VV(gb,c,r,a0): t=c/a0; g1=np.where(t<H[-1],np.interp(t,H,y),np.inf); yb=gb/a
 def pulls3(rr,mr,hz,R,a0,cold,X_):
     r=np.exp(np.arange(math.log(max(.03,.2*R.min())),math.log(30*R.max()),.03)); o=np.argsort(rr); a,m,z=rr[o],mr[o],hz[o]; Mc=np.interp(np.log(r),np.log(a),np.cumsum(m)-m/2,left=0,right=m.sum()); gb=G*Mc/r**2; c=G*cold(r)/r**2; E,p=VV(gb,c,r,a0)
     s=r*r/f; w=s[:,None]/(s[:,None]+z[None,:]**2); e=np.exp(-a[None,:]**2/(2*s[:,None]))*np.sqrt(w); S0=np.maximum((m*e).sum(1),1e-300); A2=(m*e*a**2).sum(1)/S0; X=np.maximum(1-A2/(2*s),1e-6); Z=np.maximum((m*e*w).sum(1)/S0,1e-9); b=S0*(2*math.pi*s)**-1.5; fg=b/(b+6.7*X_); D=(X*X*Z)**q*fg**(3*q); out=np.interp(np.log(R),np.log(r),D*p); dr=r*.03; eps=.01; k=[]
-    for a1 in (R*(1-eps),R*(1+eps)): ee=np.exp(-a1[:,None]**2/(2*s[None,:])); k.append((E*dr*ee/S0*D*q*(2/X*(a1[:,None]**2-A2)/(2*s)*(X>2e-6)+3*(1-fg))).sum(1))
-    # psi = -Int E dD/dm ; pull = dpsi/dR
+    for a1 in (R*(1-eps),R*(1+eps)): ee=np.exp(-a1[:,None]**2/(2*s[None,:])); k.append((E*dr*ee/S0*D*q*(2/X*(a1[:,None]**2-A2)/(2*s)*(X>2e-6)-3*(1-fg))).sum(1))
+    # psi = -Int E dD/dm ; pull = dpsi/dR ; the 3(1-fg) part had the wrong sign until lane BRC2 found it (12-22)
     return out-(-(k[1]-k[0])/(2*eps*R)),np.interp(np.log(R),np.log(r),c)
 def run(v):
     X_,sg=v; T={(ft,k):[] for ft in FOOT for k in ("law","max")}

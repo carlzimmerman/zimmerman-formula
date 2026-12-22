@@ -18,7 +18,7 @@ SYN20's one-term-per-peak law, with "stronger wins" decided at each blur size, m
 | | rms | tilt |
 |---|---|---|
 | T1 with halos, X = 100, lone-body law restored | **0.0624 / 0.0614** | **+0.28 +- 0.12 / +0.08 +- 0.11** |
-| T1 without halos, the same | 0.0671 / 0.0628 | +0.08 / -0.03 |
+| T1 without halos, the same (corrected, see below) | 0.0651 / 0.0613 | +0.06 / -0.06 |
 | T1 without a centre factor, no halos | 0.0544 / 0.0520 | +0.05 / -0.03 |
 | hand rule, "stronger wins" | 0.0608 / 0.0601 | +0.04 / -0.02 |
 | the round law | 0.0541 / 0.0537 | +0.02 / -0.02 |
@@ -110,3 +110,9 @@ H2 solved for a lone body, D of the point plus its halo, the push that comes fro
 - Controls: a lone body gets the law back to 0.04 per cent; the edge program returns Newton's 0.99 and, with the push off, `edge.py`'s 1.359 / 1.382 to 0.1 per cent. That second control failed four times before it passed and uncovered real faults: a unit slip, the mean not subtracted (also in `lens3.py`), too coarse a table, and a centre factor that counted the whole mass where `edge.py` counts the excess.
 - **The edge depends on that last choice.** With the whole mass in the centre factor, T2 acts on the early, nearly even universe and the edge is not fixed by this program. A lump with all its mass at a point cannot settle it; lane BRC5 follows the growth itself.
 - BRC4's unfinished output has KRR 215 / 231 and Li et al. 23.8 / 32.0. The two programs differ by 8 to 16 per cent on KRR, not yet explained. Both are far above 133 / 119.
+
+## 9. A wrong sign, found by lane BRC2 (corrected 12-22)
+In `var2.py` one part of the push from D, the 3(1 - f) part that says how far the centre stands out from the mean, had the wrong sign. Worked out again by hand and turned; `var2.out` is the new run.
+- T1 without halos: 0.0651 / 0.0613 with tilt +0.06 / -0.06, not 0.0671 / 0.0628. BRC2 has 0.0650 / 0.0613 with its own program. So on canonical this row passes the scatter line, where it had failed.
+- With halos the scores move by at most 0.0001: 0.0623 / 0.0614, tilt +0.27 / +0.07. No other program here holds this formula with the wrong sign (`lens3.py` has it right).
+- At the Sun (section 3) `sun.py` leaves the push from D out: BRC2 finds 0.6 to 1.0 / 1.1 to 1.7 Msun/pc^2 from T1 beside a halo, not 1.4 / 2.2.
