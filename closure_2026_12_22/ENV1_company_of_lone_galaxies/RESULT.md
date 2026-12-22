@@ -1,4 +1,4 @@
-# ENV1 result: A_in STANDS [FRAGILE], A_out STANDS [FRAGILE], until the second program agrees
+# ENV1 result: A_in STANDS [FRAGILE], A_out STANDS [FRAGILE]; the blind second program agrees (`COMPARISON.md`)
 
 2026-12-22. Criteria 8b0decd8a7. Programs and controls 2870c7ea1b, before any real count. Frozen run e388689feb. Addendum A1: rule 79142bf99e, numbers 4e151d457b. Information only: adopts nothing, moves no gate word, tests no gravity law. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. "Cold" means cold dark energy, never a particle.
 
