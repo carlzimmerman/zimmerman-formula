@@ -84,7 +84,7 @@ CFG340 graded nearly the same larger-of rule and failed SPARC and KiDS, with a c
 
 - Settings: 28,224 grid cells per footing in four variants (7,056 each) and 326 / 332 refined. Hot readings and the two stacks were graded on every cell. With this many tries a narrow pass means little; the words do not rest on one: of the five fast rows, 13 cells per footing of the yielding arm on the word's grid fail G11a alone, and none of the 4,608 with a reach does.
 - Controls pass: law alone on every row, no end to the law, NWT28's Newton row, NWT28R's 20 kpc numbers, G13a, MGR1's words. The fast copy of G11a equals the harness itself to all printed digits at every best setting.
-- MUTATE (a0 x 4) changes word one on both footings (Li et al. then fails too) and exits 1. The new best is a law frozen within a few kpc that passes the same five rows as before even with a0 four times too large: one more sign that a short reach is not testing the law. Lean: `compile.txt` exit 0, altered twin exit 1; it covers the logic of the words and the larger-of rule, not the data.
+- MUTATE (a0 x 4) changes word one on both footings (Li et al. then fails too) and exits 1. The new best is a law frozen within a few kpc that fails the same two rows (G13a not run) as the short-reach law did with the true a0, although a0 is four times too large: one more sign that a short reach is not testing the law. Lean: `compile.txt` exit 0, altered twin exit 1; it covers the logic of the words and the larger-of rule, not the data.
 - Hand estimate: PARTLY with G11a the likeliest failure came true; LAW NEEDED was not foreseen. Departures: DEPARTURES.md.
 
 ## Not done
