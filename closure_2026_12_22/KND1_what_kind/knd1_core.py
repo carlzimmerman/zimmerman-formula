@@ -1,7 +1,7 @@
 """KND1 core (FROZEN_CRITERIA.md, 5f2a1a67c0): the companions' speeds as a function of colour and of the hosts' central speed S. kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import os, sys, json; sys.dont_write_bytecode = True; HERE_ = os.path.dirname(os.path.abspath(__file__)); REPO_ = os.path.dirname(os.path.dirname(HERE_)); C22 = os.path.join(REPO_, "closure_2026_12_22"); X_ = os.path.join(REPO_, "_external_data", "knd1")
 for d in ("RBS1_red_blue_satellite_speeds", "LVM1_light_and_motion"): sys.path.insert(0, os.path.join(C22, d))
-from lvm1_motion import *; FEET = ("canonical", "alt"); X_ = os.path.join(REPO_, "_external_data", "knd1"); PR = dict(np.load(os.path.join(X_, "prep.npz"))); EG = np.linspace(-1.5, 3.5, 11); LN10 = np.log(10)
+from lvm1_motion import *; HERE_ = os.path.dirname(os.path.abspath(__file__)); FEET = ("canonical", "alt"); X_ = os.path.join(REPO_, "_external_data", "knd1"); PR = dict(np.load(os.path.join(X_, "prep.npz"))); EG = np.linspace(-1.5, 3.5, 11); LN10 = np.log(10)
 def cells(S, m, sv=None):
     """red hosts weighted to blue in mass (0.1) and z (0.02) cells; with sv also in S (0.05 dex), cells without both colours dropped"""
     if sv is None: return cellw(S, m)
