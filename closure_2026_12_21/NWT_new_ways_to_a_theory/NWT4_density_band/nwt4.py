@@ -99,7 +99,7 @@ def G14(cs): return max(abs(grow(k, cs, zf=2.0) / dust(k, 2.0) - 1) for k in (0.
 TR = {f: {} for f in FEET}
 for f in FEET:
     zS = zof(RS[f] / RC)
-    for nm, dP in (("half", dPm[f]), ("three quarters (shallow wells)", float(np.percentile(W[f], 25)))):
+    for nm, dP in (("half", dPm[f]), ("the shallowest quarter", float(np.percentile(W[f], 25)))):
         KK = dP / RS[f]; cs = lambda z: math.sqrt(KK * NBAR(z)) if z <= zS else 0.0; t = TF(cs); g = G14(cs); TR[f][f"V|{nm}"] = dict(T=t, G14=g)
         P(f"[{f}] V, least K that empties {nm} of SPARC (c_s {math.sqrt(KK * NBAR(2)) / 1e3:.0f} km/s on the mean at z 2; R13's line is 13), web stiff from z {zS:.1f}: k 1 {t[1.0]:.3f}, k 3 {t[3.0]:.3f}, k 10 {t[10.0]:+.3f}; growth off by {100 * g:.1f} % at z 2")
     for vs in (65, 130, 500, 2000, 4000, 5657, 8000, 11314):                               # K in HSX3's units: K = v_s^2 / (100 rho_crit, h 0.7); its cluster statics are V's own statics
@@ -128,6 +128,7 @@ P("   L with the released energy taken away by a further field: dust before the 
 P(f"   Released energy over the cold rest energy: {dPm['canonical'] / C ** 2:.1e}; dV over dark energy above: the background and the CMB do not notice either.")
 RES["transfer"] = {f: {k: ({str(a): b for a, b in v.items()} if isinstance(v, dict) else v) for k, v in TR[f].items()} for f in FEET}
 
+# the arms below leave out the soft remnant named in CANDIDATES item 6 (DEPARTURES D7); the 25th percentile above is the shallowest quarter of the wells
 P("\n== 5. G10a with the smallest soft halo derived (line 0.0660)")
 Hsi = lambda z: 67.4e3 / MPC * math.sqrt(0.315 * (1 + z) ** 3 + 0.685); G10 = {f: {} for f in FEET}
 for f in FEET:
@@ -155,6 +156,7 @@ P(f"   dust end (wells deeper than |mu_B| go back to dust): G13a Z {J13['dl']['c
 RES["windows"] = WIN; RES["rows"] = TAB
 
 P("\n== 7. Words")
+P("   The spreading part of the word comes from the lemma of section 1 (for L also the premise that dust converts on contact), not from a computed number; MUTATE does not test it.")
 WD = {}; KEYS = [f"{l}{w}" for l in ("ball", "core") for w in RHOW]
 for f in FEET:
     Lrows = [g for g in ("G10a", "G11a", "G13a") if not any(TAB[f"{f}|{k}"][g] for k in KEYS)]

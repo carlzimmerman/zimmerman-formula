@@ -8,7 +8,7 @@ import Mathlib
 
 namespace NWT4M
 
-/-- a stiff phase at dust's pressure (P = rho mu - eps = 0) whose energy was lowered below dust's (eps < 0) has mu < 0 = mu_dust: dust in contact converts -/
+/-- a stiff phase at dust's pressure (P = rho mu - eps = 0) whose energy was lowered below dust's (eps < 0) has mu < 0 = mu_dust (that dust in contact then converts is a premise) -/
 theorem paid_phase_converts {ρ μ e : ℝ} (hρ : 0 < ρ) (hP : ρ * μ - e = 0) (he : e < 0) : 0 < μ := by
   by_contra h
   have := mul_nonneg hρ.le (not_lt.mp h)
@@ -19,7 +19,7 @@ theorem plain_drop_pushes {K ρ dV : ℝ} (hK : 0 < K) (hD : 0 < dV) : ρ * (K *
   have : 0 ≤ K * ρ ^ 2 := by positivity
   nlinarith
 
-/-- without payment (eps >= 0) the stiff phase at zero pressure never lies below dust: nothing converts -/
+/-- without payment (eps >= 0) the stiff phase at zero pressure has mu >= 0 = mu_dust -/
 theorem unpaid_phase_does_not_convert {ρ μ e : ℝ} (hρ : 0 < ρ) (hP : ρ * μ - e = 0) (he : 0 ≤ e) : μ < 0 := by
   by_contra h
   have := mul_neg_of_pos_of_neg hρ (not_le.mp h)
@@ -31,7 +31,7 @@ theorem payment {ρw dV dΦ : ℝ} (hρ : 0 < ρw) (h : -dV / ρw + dΦ ≤ 0) :
   calc ρw * dΦ ≤ ρw * (dV / ρw) := mul_le_mul_of_nonneg_left h1 hρ.le
     _ = dV := by field_simp
 
-/-- the zero-pressure density of a quadratic band is the geometric mean of its edges -/
+/-- algebraic identity only; that rs^2 - s^2 is the squared zero-pressure density is nwt4.py's sympy check -/
 theorem liquid_density {rs s : ℝ} : (rs - s) * (rs + s) = rs ^ 2 + s ^ 2 := by ring
 
 /-- one constant density at the edge and an edge density falling with time cannot agree at two epochs -/

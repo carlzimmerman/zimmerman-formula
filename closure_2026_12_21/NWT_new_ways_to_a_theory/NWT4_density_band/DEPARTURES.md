@@ -14,3 +14,13 @@ All made after a first full run was seen. None moves a word toward a pass.
 - **D5 (MUTATE).** It also changes G13a, because removing the share leaves the law alone, which fails the clusters.
 
 Tried in all: 4 forms, 2 heat readings, 2 layouts, 7 wall densities, 10 values of K (two set by SPARC, eight in the scan), 30 bands.
+
+After the blind review (`../NWT4R_blind_review/REVIEW.md`, c82f10a854), all twelve corrections accepted:
+
+- **D6 (word line).** "Spreading" is now V's alone. For L only conversion on contact remains, as a premise. FAILS AT is unchanged. The spreading
+  part was always a fixed string from the lemma; nwt4.py now prints that. Its printed word still says "both forms".
+- **D7 (undisclosed until the review).** The G10a arms omit the soft remnant that CANDIDATES item 6 named. The review computed it: every wall
+  at 3, 10 and 30 still passes (numbers in RESULT.md).
+- **D8 (label).** The 25th percentile of the wells is the shallowest quarter, not three quarters. The label in nwt4.py is fixed, which
+  renames one key in nwt4.json; no number changes. The slip comes from HSX3, which was not edited. Comments in the two Lean files
+  now say what the lemmas prove; both were recompiled.
