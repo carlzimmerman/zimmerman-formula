@@ -17,11 +17,11 @@ mechanism in another file were merged into one; pure re-runs are marked `audit`.
 Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-14/15 directories, the p62/p63 scripts, the
 10-20 KAPPA_LOGIC Lean file, and the gated brute-force verdict, which `.gitignore` hides through its `*brute*` pattern).
 
-## Totals (861 rows)
+## Totals (864 rows)
 
-- **564 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
+- **567 derivation or selection attempts.** That excludes observational, audit, Lean and κ-blind rows.
 - **None derives κ = ½.**
-- **143 produced a number.** 60 produced one determinate value; 83 are menus of several values from
+- **145 produced a number.** 60 produced one determinate value; 85 are menus of several values from
   admissible variants. Every other attempt ended in one of four ways:
   - a condition equal to the target,
   - a free ratio, or a trade for a new constant,
@@ -37,7 +37,7 @@ Rows marked `untracked` are files on disk that are not committed (31 sol61 Oct-1
 - The rate (about 33%) is what a random draw from the record-natural number set gives (27–28%; see
   `kappa_campaign_lee.out`). So the landings are no evidence that any route knows κ.
 
-**77 attempts output exactly ½, and every one was voided or left conditional.** That is about one attempt in seven.
+**79 attempts output exactly ½, and every one was voided or left conditional.** That is about one attempt in seven.
 The ½ got in by one of these routes:
 - inserted or written in (CFG43, CFG187, G031);
 - posited (the free-fall surface gravity c²/2R*, i.e. J = Gρr²/c² = 1);
@@ -142,7 +142,7 @@ fact.
 
 | family | rows | determinate | menu | no number | pending | observational |
 |---|---|---|---|---|---|---|
-| HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 58 | 13 | 16 | 29 | 0 | 0 |
+| HT Horizon / thermodynamic (Unruh, Gibbons-Hawking, KMS, surface gravity) | 60 | 13 | 17 | 30 | 0 | 0 |
 | HE Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson) | 43 | 9 | 15 | 19 | 0 | 0 |
 | VM Vacuum-energy matching (the a0 sector's vacuum = rho_DE; kernel tails, BIMOND/QUMOND) | 65 | 4 | 10 | 50 | 0 | 0 |
 | FN Field-theory normalisation of W(u) / action coefficients (four-form, spectral, heat kernel, a0-as-field) | 154 | 9 | 12 | 128 | 5 | 0 |
@@ -152,7 +152,7 @@ fact.
 | QG Quantum-gravity programmes (asymptotic safety, DSSYK, RG improvement) | 29 | 6 | 1 | 22 | 0 | 0 |
 | KS Kinetic / settling / collective / cold-energy dynamics | 36 | 2 | 2 | 32 | 0 | 0 |
 | CC Cosmological consistency (horizons, epochs, H0, unimodular, sequestering) | 51 | 2 | 4 | 40 | 0 | 0 |
-| NU Numerology and grammar searches (flagged) | 30 | 1 | 2 | 9 | 0 | 0 |
+| NU Numerology and grammar searches (flagged) | 31 | 1 | 3 | 9 | 0 | 0 |
 | OB Observational determinations of kappa (NOT derivations) | 58 | 0 | 0 | 0 | 0 | 48 |
 | AU Audits, controls, meta-analyses | 179 | 0 | 0 | 0 | 1 | 0 |
 | LN Logic / Lean formalisations | 16 | 0 | 0 | 0 | 1 | 0 |
@@ -222,6 +222,8 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K740 | W4-19/L3 | `why_4_puzzle/W4_19_literature_addendum` | van Putten 2017 (1707.01619): a0 = sqrt(1-q) H/2pi with Lambda = omega0^2 | {0.798, 0.688} | menu | MISS: (a) sqrt(2/pi), (b) LCDM q0 0.688; both pi-odd, out of window | 726716bac |
 | K860 | NXI1 | `closure_2026_12_21/NXI1_noise_excess_inertia/nxi1.py` | vacuum noise inside an inertia rule: g_N = </g+A/> - </A/>, A = three free unit-coupling fields at the de Sitter temperature; kappa = lambda/2, in general 12 pi lambda sqrt(alpha) | {0.5, 0.4607, 0.4082, 0.3761, 0.25, 0.2041, 1.7725, 3.1416, 10.883, 0.4969} | menu | MENU, 1/2 SPURIOUS: exact 1/2 (Lean) only with two choices, lambda = 1 and the flat subtraction; the covariant one gives a negative variance and no law; S3 NOT PASSED (four dimensions only), so void as a derivation; the mean is over imagined universes; 48 variants 0.204 to 10.88, options listed are a subset; SPARC line, canonical, the only footing covered: FAILS 0.1102 against 0.110 | 21a9973170 |
 | K861 | HBI1 | `closure_2026_12_21/HBI1_horizon_bandwidth_inertia/hbi1.py` | inertia as the share of the horizon's noise power that survives averaging over a memory fading by the Doppler factor, weight (g/c) exp(-g t/c); a0 = cH x area of the absorbed spectrum / (pi/2 x its zero-frequency value) | {0.4824, 0.5137, 0.5306, 0.5484, 0.2412, 0.4275, 0.6046, 0.7577, 0.9648, 1.587, 0.3425, 0.2653, 0.1828} | menu | MENU, no 1/2 without a tuned number (Lean): scalar 0.4824, spinor 0.5137, light 0.5306, gravitational waves 0.5484; every conformal field with D >= 1 in 0.482 to 0.587, any mixture of light and gravitational waves in 0.531 to 0.548 (Lean) with the Doppler memory, 0.18 to 1.59 with other memories; four postulates and several choices. Formula PASSES SPARC, canonical. Mechanism FAILS: NO TIME, a memory cut at the age of the universe leaves plain Newton (Lean age_floor, too_young); the Sun's own motion 35 to 66 times over the Mars ranging budget; lensing (as inertia) or the Cassini tide (as QUMOND). S3 and S8 NOT PASSED; S4 passes SPARC and fails the Solar System | 750855d918 |
+| K862 | HCM1 | `closure_2026_12_21/HCM1_horizon_crystal_melting/hcm1.py` | crystal sheet on the cosmic horizon: a pull stiffens it by 1 + g/a0 and its free energy beyond first order is form B's; T S = rho V, sound <= c with inertia T s, two-dimensional melting Y b^2 >= 16 pi k T give kappa <= (1/2)(4/3)^(1/4) for one site per cell | {0.5, 0.5373, 0.5066, 0.7598} | menu | VOID (frozen word; audit CONFIRMED WITH CORRECTIONS). At rest MENU: at most 0.5373 for one site per cell, sqrt n higher for n sites, so no general ceiling; exactly 1/2 only for a square lattice tuned isotropic, as stiff as light allows and at its melting point; springs 0.5066. Broken: a pull stiffens the sheet and its sound passes light above 0.155 a0 at 1/2 (Lean half_stops, no_sheet_for_every_pull); at T = H/2 pi every wave is quantum, so form B itself is lost. 16 pi was recognised with the target known. S3, S4 and S8 NOT PASSED | 77cbbf07fb |
+| K863 | HCM1-grains | `closure_2026_12_21/HCM1_horizon_crystal_melting/hcm1_after.py` | loose grains in heat, pressed down by the pull, their own raised mass pulling back, held by the weakest pull that can hold them (post hoc repair of HCM1) | - | free | CONDITION ONLY, after the criteria: a0 is exactly half of the weakest pull that can hold the grains (Lean edge_half), and the law is form B exactly; so 1/2 needs a holding pull c sqrt(G rho), which nothing explains (premise A again, K840, K843). With the horizon's own pull c H it would be 1.447. Fine-tuned: 1 per cent above the edge gives Newton with G 4.1 times larger; the edge must be met to 5e-5. One grain per site is a further postulate. Shifted mass at vacuum density needs 2.4 to 4 Gyr (round) at g = a0 | 77cbbf07fb |
 
 ## HE: Holographic / entropic (BH entropy, CKN seesaw, Verlinde, entanglement, Jacobson)
 
@@ -800,6 +802,7 @@ Class key: `odd` determinate, a-and-H-only (kappa^2 in Q*pi^odd; cannot give 1/2
 | K579 | G019 | `glm53_push/G019_Z_derivation.py` | 'Z theorem' Z = sqrt(8pi Omega_L/3) | - | audit | identity | fb16b7db3 |
 | K590 | R10 | `RETRACTIONS.md` | SM bridge / number field | - | audit | obstruction | 508a12052 |
 | K743 | W4-19/L6 | `why_4_puzzle/W4_19_literature_addendum` | Funkhouser 2006 (physics/0502049): large-number scaling a0 ~ c Lambda^(1/2), factor b free | - | free | FREE: order statement; a0 = c H_Lambda reading gives sqrt(8pi/3) 2.894 pi-odd | 726716bac |
+| K864 | HCM1-hand | `closure_2026_12_21/HCM1_horizon_crystal_melting/RESULT.md` | 29 values tried by hand in the same sitting, none taken further: particle shares, e-fold shares, same modes, P-field fluctuations, defect pairs, a matrix model, baryon share, Jeans length, largest black hole, Eyring viscosity, near-horizon quanta, grain at its quantum size, averages of the horizon's pull | {0.485, 0.479, 0.462, 0.456, 0.331, 0.34, 0.423, 0.299, 1.77, 2.31, 0.342, 1.0, 0.5, 5.01, 2.89, 0.4515, 0.430, 0.564, 0.399, 0.557, 1.67, 0.399, 0.450, 0.577, 0.461, 0.482, 1.447, 0.543, 1.085} | menu | NUMEROLOGY, hand trials only, listed so that the count of tries stays honest: 13 of 29 between 0.40 and 0.56, no route taken further; 21 of them are in the frozen criteria, section 4, the rest in RESULT.md, section 8 | 77cbbf07fb |
 
 ## OB: Observational determinations of kappa (NOT derivations)
 
