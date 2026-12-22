@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""OVL1 part D, D1 to D3: the static equation solved off the parallel case, on an axisymmetric finite-element mesh.   nice -n 5 python3 -B ovl1_static.py [MUTATE] -> ovl1_static.out, ovl1_static.json
-Minimise Int U(|grad Y|, |grad eta|) - grad(Phi_b + Phi_c).grad Y - grad Phi_b.grad eta over linear triangles in (R, z), ring weight 2 pi R, mesh even in ln r. Phi_b, Phi_c: Newton potentials. Convex, so damped Newton steps find the one minimum.
+"""OVL1 part D, D1 to D3: the static equation solved off the parallel case, on an axisymmetric finite-element mesh.   nice -n 5 python3 -B ovl1_static.py [threshold] [MUTATE] -> ovl1_static[_threshold].out, .json
+U = Fc(|y|) + F(|y| + |u|) + s |u|, s from ovl1_s.py (0: first equation). Minimise Int U(|grad Y|, |grad eta|) - grad(Phi_b + Phi_c).grad Y - grad Phi_b.grad eta over linear triangles in (R, z), ring weight 2 pi R, mesh even in ln r. Phi_b, Phi_c: Newton potentials. Convex, so damped Newton steps find the one minimum.
 Corners at y = 0 and u = 0 rounded, |v| -> sqrt(v^2 + e^2) - e, e from 0.3 to 1e-4 a0. Units a0 = 1, kpc. MUTATE: the lock removed (U = Fc(|y|) + F(|y + u|)). Range term off (kpc scales). Information only; kappa = 1/2, 5.41 and L* FITTED."""
 import os, sys, math, json, time
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ[v] = "1"
 import numpy as np, scipy.sparse as ss
 from scipy.sparse.linalg import splu
-HERE = os.path.dirname(os.path.abspath(__file__)); MUT = "MUTATE" in sys.argv[1:]; OUT, BAD, RES = [], [], {}
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; from ovl1_s import S, TAG; MUT = "MUTATE" in sys.argv[1:]; OUT, BAD, RES = [], [], {}
 def P(s=""): print(s, flush=True); OUT.append(str(s))
 def check(n, ok, m):
     P(f"{'PASS' if ok else 'FAIL'} {n}: {m}")
     if not ok: BAD.append(n)
 A0SI = {"canonical": 9.3603e-11, "alt": 1.1312e-10}; GN, MS, KPC = 6.6743e-11, 1.98847e30, 3.0856775814913673e19; QM = {f: GN * MS / KPC ** 2 / a for f, a in A0SI.items()}          # G M in a0 kpc^2 per Msun
-law = lambda b: 0.5 * b + np.sqrt(0.25 * b * b + b); felt = lambda b, c: np.maximum(law(b), b + c)
+law = lambda b: 0.5 * b + np.sqrt(0.25 * b * b + b); lawt = lambda b: law(np.maximum(b - S, 0)); felt = lambda b, c: np.maximum(lawt(b), b + c)
 J = json.load(open(os.path.join(HERE, "..", "..", "closure_2026_12_21", "NWT_new_ways_to_a_theory", "NWT28_halo_budget", "nwt28_budget.json"))); LB, LR = np.array(J["lgMb"]), np.array(J["lgM200"]["a"]) - np.array(J["lgMb"]); mn = lambda x: np.log1p(x) - x / (1 + x); RHOC = 3 * (70e3 / (1e3 * KPC)) ** 2 / (8 * math.pi * GN) * KPC ** 3 / MS
 def halo(Mb): M = Mb * 10 ** float(np.interp(math.log10(Mb), LB, LR)); c = 5.71 * (M / (2e12 / 0.7)) ** -0.084; R = (3 * M / (800 * math.pi * RHOC)) ** (1 / 3); return M, c, R                                                  # counted halo, normal concentration
 class NFW:
@@ -45,8 +45,8 @@ def terms(y, u, e, hess=True):
     ay, SU = np.sqrt((y * y).sum(0) + 1e-30), np.sqrt((u * u).sum(0) + e * e); I = np.eye(2)[:, :, None]; o = lambda a, b: a[:, None] * b[None]
     if MUT:
         x = y + u; X = np.sqrt((x * x).sum(0) + 1e-30); E = ay - np.log1p(ay) + X * X / 2 - X + np.log1p(X); gF = x * X / (1 + X); H = I * X / (1 + X) + o(x, x) / X / (1 + X) ** 2; return E, y / (1 + ay) + gF, gF, (I / (1 + ay) - o(y, y) / ay / (1 + ay) ** 2 + H, H, H)
-    SY = np.sqrt((y * y).sum(0) + e * e); X = SY + SU - 2 * e; F1, F2 = X * X / (1 + X), 1 - 1 / (1 + X) ** 2; a, d = y / SY, u / SU; E = ay - np.log1p(ay) + X * X / 2 - X + np.log1p(X)
-    return E, y / (1 + ay) + F1 * a, F1 * d, (I / (1 + ay) - o(y, y) / ay / (1 + ay) ** 2 + F2 * o(a, a) + F1 / SY * (I - o(a, a)), F2 * o(a, d), F2 * o(d, d) + F1 / SU * (I - o(d, d))) if hess else None
+    SY = np.sqrt((y * y).sum(0) + e * e); X = SY + SU - 2 * e; F1, F2 = X * X / (1 + X), 1 - 1 / (1 + X) ** 2; a, d = y / SY, u / SU; E = ay - np.log1p(ay) + X * X / 2 - X + np.log1p(X) + S * (SU - e)
+    return E, y / (1 + ay) + F1 * a, (F1 + S) * d, (I / (1 + ay) - o(y, y) / ay / (1 + ay) ** 2 + F2 * o(a, a) + F1 / SY * (I - o(a, a)), F2 * o(a, d), F2 * o(d, d) + (F1 + S) / SU * (I - o(d, d))) if hess else None
 def solve(m, pb, pc, bcY=None, bcE=None, eps=(0.3, 0.1, 0.03, 0.01, 3e-3, 1e-3, 3e-4, 1e-4), tol=1e-9, start=None):
     """pb, pc: Newton potentials at the nodes; bcY, bcE: values on the outer sphere (default: Newton for Y, 0 for eta)"""
     gb, gc = m.grad(pb), m.grad(pc); gt = gb + gc; Y = (pb + pc).copy() if start is None else start[0].copy(); E = np.zeros(m.N) if start is None else start[1].copy(); Y[m.outer] = (pb + pc)[m.outer] if bcY is None else bcY; E[m.outer] = 0 if bcE is None else bcE; f = m.free; nf = len(f); G = [g[:, f] for g in m.G]; w = m.w; tot = 0
@@ -69,12 +69,15 @@ def edge_theta(n, graded):                                                      
     if not graded: return np.linspace(0, math.pi, n)
     d = np.geomspace(0.35, 6.0, n - 1); d *= 90 / d.sum(); return np.radians(90 - np.concatenate([[0], np.cumsum(d)]))[::-1].clip(0)
 f0 = "canonical"
-P(f"OVL1 static solutions{' MUTATE (lock removed)' if MUT else ''}. Units a0 = 1, kpc. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED")
+P(f"OVL1 static solutions{f', threshold s = {S:.5f} a0' if S else ''}{' MUTATE (lock removed)' if MUT else ''}. Units a0 = 1, kpc. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED")
 P("\n== 1. Controls"); q = QM[f0]; m = Mesh(0.1, 300, 90, edge_theta(31, False)); pb, pc = Plummer(1e10, 2, q), Plummer(5e11, 25, q); Y, E, o = solve(m, pb.phi(m.R, m.z), pc.phi(m.R, m.z), bcY=0.0)
-r = np.sqrt(m.r[1:] * m.r[:-1]); dr = np.diff(m.r); k = m.nt // 3; g = lambda f_: np.diff(f_.reshape(m.nr, m.nt)[:, k]) / dr; rb, rc = [np.diff(p.phi(m.r, 0 * m.r)) / dr for p in (pb, pc)]; i = (r > 0.5) & (r < 200); e1 = np.abs(g(Y + E) / felt(rb, rc) - 1)[i].max(); lk = (rc >= law(rb) - rb)[i].mean(); yy = np.where(rc >= law(rb) - rb, rb + rc, rc / (1 - np.minimum(rc, .999))); e2 = np.abs(g(Y) / yy - 1)[i].max()
-P(f"   round galaxy in round cold cloud: {o['steps']} steps; {100 * lk:.0f} per cent of radii locked; largest difference from max(law(b), b + c): {100 * e1:.2f} per cent; of cold's pull {100 * e2:.2f} per cent"); check("round_returns_formula", e1 < 0.02 and e2 < 0.02, "0.5 to 200 kpc (what is left is the rounded corner, 1e-4 a0, where the pull is 0.02 a0)")
+r = np.sqrt(m.r[1:] * m.r[:-1]); dr = np.diff(m.r); k = m.nt // 3; g = lambda f_: np.diff(f_.reshape(m.nr, m.nt)[:, k]) / dr; rb, rc = [np.diff(p.phi(m.r, 0 * m.r)) / dr for p in (pb, pc)]; i = (r > 0.5) & (r < 200); e1 = np.abs(g(Y + E) / felt(rb, rc) - 1)[i].max(); lk = (rb + rc >= lawt(rb))[i].mean(); yy = np.where(rb + rc >= lawt(rb), rb + rc, (rc + S) / (1 - np.minimum(rc + S, .999))); e2 = np.abs(g(Y) / yy - 1)[i].max()
+P(f"   round galaxy in round cold cloud: {o['steps']} steps; {100 * lk:.0f} per cent of radii locked; largest difference from max(law(b - s), b + c): {100 * e1:.2f} per cent; of cold's pull {100 * e2:.2f} per cent"); check("round_returns_formula", e1 < 0.02 and e2 < 0.02, "0.5 to 200 kpc (what is left is the rounded corner, 1e-4 a0, where the pull is 0.02 a0)")
 Y, E, o = solve(m, 0 * m.R, pc.phi(m.R, m.z), bcY=0.0); e3 = np.abs(g(Y) / rc - 1)[i].max(); e4 = np.abs(g(E))[i].max(); check("cold_alone_is_Newton", MUT or (e3 < 0.01 and e4 < 0.01), f"no baryons: cold's pull against Newton {100 * e3:.2f} per cent, extra at most {e4:.4f} a0")
-Y, E, o = solve(m, pb.phi(m.R, m.z), 0 * m.R, bcY=0.0); e5 = np.abs(g(Y + E) / law(rb) - 1)[i].max(); check("no_cold_is_the_law", e5 < 0.02, f"no cold: the law, {100 * e5:.2f} per cent")
+Y, E, o = solve(m, pb.phi(m.R, m.z), 0 * m.R, bcY=0.0)
+T5 = g(Y + E); op = lawt(rb) > rb
+if not S: e5 = np.abs(T5 / felt(rb, 0 * rb) - 1)[i].max(); check("no_cold_is_the_law", e5 < 0.02, f"no cold: the law, {100 * e5:.2f} per cent")
+else: e5 = np.abs((T5 ** 2 / (1 + T5) + S) / rb - 1)[i & op].max(); e6 = np.abs(T5 - rb)[i & ~op].max(); check("no_cold_is_the_law", e5 < 0.02 and e6 < 1e-3, f"no cold: inside the edge of the law's reach ({r[op].max():.0f} kpc) flux against source {100 * e5:.2f} per cent; beyond it Newton's pull within {e6:.1e} a0 (the pull itself drops steeply at the edge, so the flux is graded, not the pull)")
 def forces(m, Y, E, b=None, c=None):
     gY, gE = m.grad(Y)[1], m.grad(E)[1]; o = []
     for p, h in ((b, gY + gE), (c, gY)): w_ = m.mass(p) if p is not None else None; o.append((float(-(w_ * h).sum() / (4 * math.pi)), float(w_.sum() / (4 * math.pi))) if p is not None else None)
@@ -90,7 +93,7 @@ for f in A0SI:
         def at(A_, R, z): return float(RS(np.log(md.r), md.th, A_.reshape(md.nr, md.nt), kx=1, ky=1)(math.log(math.hypot(R, z)), math.atan2(R, z))[0, 0])
         kz = lambda A_: (at(A_, 8, 1.2) - at(A_, 8, 1.0)) / 0.2; Kz = [kz(v) * A0SI[f] / (2 * math.pi * GN) * KPC ** 2 / MS / 1e6 for v in (Y + E, pb, pb + pc)]          # Msun/pc^2
         V = lambda R: math.sqrt(float(np.interp(R, rr, gR * rr)) * A0SI[f] * KPC) / 1e3; Vf = lambda R: math.sqrt(float(np.interp(R, rr, fm * rr)) * A0SI[f] * KPC) / 1e3
-        P(f"   {nm}: in the plane, 4 to 25 kpc, solution against max(law(b), b + c): {100 * dev[s].min():+.1f} to {100 * dev[s].max():+.1f} per cent; V(4, 8, 12, 20) = " + ", ".join(f"{V(x):.0f} ({Vf(x):.0f})" for x in (4, 8, 12, 20)) + f" km/s (formula); locked where the formula says so: {100 * (cc >= law(b) - b)[s].mean():.0f} per cent of radii; vertical pull at 1.1 kpc, R 8: {Kz[0]:.0f} Msun/pc2 (baryons alone {Kz[1]:.0f}, Newton with the halo {Kz[2]:.0f}); {o['steps']} steps")
+        P(f"   {nm}: in the plane, 4 to 25 kpc, solution against max(law(b - s), b + c): {100 * dev[s].min():+.1f} to {100 * dev[s].max():+.1f} per cent; V(4, 8, 12, 20) = " + ", ".join(f"{V(x):.0f} ({Vf(x):.0f})" for x in (4, 8, 12, 20)) + f" km/s (formula); locked where the formula says so: {100 * (b + cc >= lawt(b))[s].mean():.0f} per cent of radii; vertical pull at 1.1 kpc, R 8: {Kz[0]:.0f} Msun/pc2 (baryons alone {Kz[1]:.0f}, Newton with the halo {Kz[2]:.0f}); {o['steps']} steps")
         RES["D1"][f"{f}|{nm}"] = dict(lo=float(dev[s].min()), hi=float(dev[s].max()), V=[V(x) for x in (4, 8, 12, 20)], Kz=Kz)
         if nm == "counted halo": D1ok[f] = float(np.abs(dev[s]).max()) <= 0.10
 for f, v in D1ok.items(): check(f"D1 {f}", v, "in-plane pull within 10 per cent of the parallel formula, 4 to 25 kpc")
@@ -114,4 +117,4 @@ for f in A0SI:
         mx = max(v[1] for v in o_) * A0SI[f]; ok = mx > 3e-12; D3ok &= ok
         P(f"[{f}] {Mb:.0e} Msun in {M:.1e}: pull back to the centre, a0 (Newton): " + ", ".join(f"{v[0]} kpc {v[1]:.3f} ({v[2]:.3f})" for v in o_) + f"; largest {mx:.1e} m/s2 against 3e-12: {'HELD' if ok else 'NOT HELD'}; mesh error (own pull on itself) {max(abs(v[3]) for v in o_):.1e}"); RES["D3"][f"{f}|{Mb:.0e}"] = dict(rows=o_, largest=mx, ok=bool(ok))
 check("D3", D3ok, "galaxies are held")
-P(f"\nchecks failed: {BAD}"); json.dump(RES, open(os.path.join(HERE, f"ovl1_static{'_MUTATE' if MUT else ''}.json"), "w"), indent=0, default=float); open(os.path.join(HERE, f"ovl1_static{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(1 if BAD else 0)
+P(f"\nchecks failed: {BAD}"); json.dump(RES, open(os.path.join(HERE, f"ovl1_static{TAG}{'_MUTATE' if MUT else ''}.json"), "w"), indent=0, default=float); open(os.path.join(HERE, f"ovl1_static{TAG}{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(1 if BAD else 0)

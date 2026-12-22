@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""OVL1 attack D4: does the cold halo keep its shape under its own law? Spherical shells of cold matter moving in the count-once pull.   nice -n 5 python3 -W ignore -B ovl1_shells.py [MUTATE] -> ovl1_shells.out
-Cold shells feel y: b + c where the pulls are locked (c >= p(b), p = law(b) - b), a0 c/(a0 - c) in the law zone; b from ordinary matter, c from the shells inside. Start: isotropic equilibrium (Eddington) of the counted halo with ordinary matter spread like the cold part (1/6.41 of all mass);
+"""OVL1 attack D4: does the cold halo keep its shape under its own law? Spherical shells of cold matter moving in the count-once pull.   nice -n 5 python3 -W ignore -B ovl1_shells.py [threshold] [MUTATE] -> ovl1_shells[_threshold].out
+Cold shells feel y: b + c where the pulls are locked (b + c >= law(b - s)), a0 (c + s)/(a0 - c - s) in the law zone (s in a0, 0 for the first equation); b from ordinary matter, c from the shells inside. Start: isotropic equilibrium (Eddington) of the counted halo with ordinary matter spread like the cold part (1/6.41 of all mass);
 the ordinary matter then sinks to its exponential disc's round equivalent over 1.5 Gyr and the law's own cold pull switches on with it; then 20 crossing times (2 pi r/v at 10 kpc). A twin run with Newton's pull all through separates the law from the discreteness of the shells.
 Graded (FROZEN_CRITERIA section 3, D4): cold mass inside 10 and 30 kpc after the settling, first against last of the 20 crossing times, within 15 per cent. Printed: the response M_c(r)/M_c,0(r) against part C's formula 0.45 + 0.38 (h + 1.16)^0.53, h = 5.41 (y/c - 1), c = the cold part before anything sank, as in ovl1_rows.py.
 MUTATE: cold's own pull made 0.6 of what the law asks after the settling: the halo must swell and the run exit 1. Information only; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import os, sys, math, json, time
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ[v] = "1"
 sys.dont_write_bytecode = True; import numpy as np
-np.seterr(all="ignore"); HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..")); MUT = "MUTATE" in sys.argv[1:]; OUT, BAD = [], []; t0 = time.time()
+np.seterr(all="ignore"); HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, HERE); from ovl1_s import S as THR, TAG; MUT = "MUTATE" in sys.argv[1:]; OUT, BAD = [], []; t0 = time.time()
 def P(s=""): print(s, flush=True); OUT.append(str(s))
 def check(n, ok, m):
     P(f"{'PASS' if ok else 'FAIL'} {n}: {m}")
@@ -16,7 +16,7 @@ G = 4.30091e-6; KMS2 = 3.0856775814913673e19 / 1e6; A0 = {"canonical": 9.3603e-1
 J = json.load(open(os.path.join(REPO, "closure_2026_12_21", "NWT_new_ways_to_a_theory", "NWT28_halo_budget", "nwt28_budget.json"))); LB, LR = np.array(J["lgMb"]), np.array(J["lgM200"]["a"]) - np.array(J["lgMb"]); RHOC = 3 * 0.07 ** 2 / (8 * math.pi * G); mn = lambda x: np.log1p(x) - x / (1 + x)
 def halo(Mb): M = Mb * 10 ** float(np.interp(math.log10(Mb), LB, LR)); c = 5.71 * (M / (2e12 / 0.7)) ** -0.084; return M, c, (3 * M / (800 * math.pi * RHOC)) ** (1 / 3)
 law = lambda b, a0: 0.5 * b + np.sqrt(0.25 * b * b + a0 * b)
-def ypull(b, c, a0): return np.where(c >= law(b, a0) - b, b + c, a0 * c / np.maximum(a0 - c, 1e-3 * a0))
+def ypull(b, c, a0): k = c + THR * a0; return np.where(b + c >= law(np.maximum(b - THR * a0, 0), a0), b + c, a0 * k / np.maximum(a0 - k, 1e-3 * a0))
 def eddington(r, rho, phi, n, rng):
     """n shells (r, v_r, L) of equal mass from an isotropic equilibrium; tables r, rho, phi (rising, -> 0)"""
     E = -phi; o = np.argsort(E); e, d = E[o], rho[o]; L1 = np.gradient(np.log(d), np.log(e)); d1 = d * L1 / e; d2 = np.gradient(d1, e); u = np.geomspace(1e-4, 1, 160); f = np.zeros(len(e)); w = np.gradient(u)
@@ -46,7 +46,7 @@ def run(foot, Mb, Rd, newton, n=12000, seed=5):
         if t >= next_: R = np.sqrt((X ** 2).sum(0)); rec.append([t] + [mc * float((R < q_).sum()) for q_ in (5, 10, 20, 30, 60)]); next_ += tc / 8
     rec = np.array(rec); av = lambda s_: rec[s_, 1:].mean(0); q = slice(0, 16), slice(-16, None); fin = av(slice(-32, None)); base = np.array([fc * np.interp(x, r, Mt) for x in (5, 10, 20, 30, 60)]); return dict(first=av(q[0]), last=av(q[1]), fin=fin, base=base, tc=tc * 0.978, steps=nst, disc=disc, M=M)
 if __name__ == "__main__":
-    P(f"OVL1 attack D4{' MUTATE (cold pull x 0.6 after settling)' if MUT else ''}: cold shells under the count-once law. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED")
+    P(f"OVL1 attack D4{' MUTATE (cold pull x 0.6 after settling)' if MUT else ''}: cold shells under the count-once law{f', threshold s = {THR:.5f} a0' if THR else ''}. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED")
     for foot in ("canonical", "alt"):
         for Mb, Rd in ((1e10, 3.5), (6e10, 3.0)):
             A = {}
@@ -54,4 +54,4 @@ if __name__ == "__main__":
             s, w = A[False], A[True]; d = s["last"] / s["first"] - 1; dn = w["last"] / w["first"] - 1; x = np.array([5, 10, 20, 30, 60.]); b, c = G * s["disc"](x) / x ** 2, G * s["base"] / x ** 2; h = 5.41 * (ypull(b, c, A0[foot]) / c - 1); form = 0.45 + 0.38 * (h + 1.16) ** 0.53
             P(f"[{foot}] {Mb:.0e} Msun in {s['M']:.1e}: crossing time at 10 kpc {s['tc']:.2f} Gyr, {s['steps']} steps; cold mass inside 5, 10, 20, 30, 60 kpc, last against first of the 20 crossings: " + " ".join(f"{100 * v:+.1f}" for v in d) + " per cent (Newton twin " + " ".join(f"{100 * v:+.1f}" for v in dn) + ")")
             check(f"twin {foot} {Mb:.0e}", abs(dn[1]) < 0.10 and abs(dn[3]) < 0.10, "Newton twin steady within 10 per cent: the shells themselves do not heat the halo"); P(f"   response M_c / start: " + " ".join(f"{v:.2f}" for v in s["fin"] / s["base"]) + "; formula " + " ".join(f"{v:.2f}" for v in form) + "; Newton twin " + " ".join(f"{v:.2f}" for v in w["fin"] / w["base"]) + f"   [{time.time() - t0:.0f} s]"); check(f"D4 {foot} {Mb:.0e}", abs(d[1]) < 0.15 and abs(d[3]) < 0.15, "mass inside 10 and 30 kpc steady within 15 per cent")
-    P(f"\nchecks failed: {BAD}"); open(os.path.join(HERE, f"ovl1_shells{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(1 if BAD else 0)
+    P(f"\nchecks failed: {BAD}"); open(os.path.join(HERE, f"ovl1_shells{TAG}{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(1 if BAD else 0)

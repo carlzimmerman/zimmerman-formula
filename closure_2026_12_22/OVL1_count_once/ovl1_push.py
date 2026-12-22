@@ -3,7 +3,7 @@
 Solver of ovl1_static.py (its source is executed up to the first control). Median disc of SYN14's list: lg M_b 10.04, exponential, R_d 5.63 kpc, 0.1 R_d thick; counted halo (NWT28), normal concentration, cut at R200.
 Outside field along the axis: extra pull u and cold's own pull y, each a plain number at 4 Mpc. Push on a ring = pull on ordinary matter there minus pull on the cold part there = -d eta/dz. Rule written in DEPARTURES.md D3 before this was run. Information only; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import os, sys, math, json
-HERE = os.path.dirname(os.path.abspath(__file__)); _s = open(os.path.join(HERE, "ovl1_static.py")).read(); _a = sys.argv; sys.argv = _a[:1]; exec(compile(_s[:_s.index('f0 = "canonical"')], "ovl1_static.py", "exec"), globals()); sys.argv = _a; OUT, BAD, RES = [], [], {}
+HERE = os.path.dirname(os.path.abspath(__file__)); _s = open(os.path.join(HERE, "ovl1_static.py")).read(); sys.path.insert(0, HERE); import ovl1_s; _a = sys.argv; sys.argv = _a[:1]; exec(compile(_s[:_s.index('f0 = "canonical"')], "ovl1_static.py", "exec"), globals()); sys.argv = _a; OUT, BAD, RES = [], [], {}
 def angles(n, first=0.5):                                                       # symmetric about the plane, fine there
     d = np.geomspace(first, 7.0, n); d *= 90 / d.sum(); t = np.concatenate([[0], np.cumsum(d)]); return np.radians(np.concatenate([90 - t[::-1], 90 + t[1:]])).clip(0, math.pi)
 MB, RD = 10 ** 10.04, 5.63; M = Mesh(0.06, 4000.0, 118, angles(30)); mid = 30                                      # index of the plane
