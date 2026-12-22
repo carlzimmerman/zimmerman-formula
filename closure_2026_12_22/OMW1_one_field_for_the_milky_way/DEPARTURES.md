@@ -1,0 +1,10 @@
+# OMW1 departures from the frozen criteria
+
+1. **Two further errors instead of one** ([AMENDMENT_A1.md](AMENDMENT_A1.md), written after the free curve and before any form B or rival fit): the frozen rule had no solution. eps = 2.4 km/s for each ring, tau = 4.8 per cent for each halo method.
+2. The first start of `omw1.py fit` stopped with an error while looking for tau, before any model was fitted. That is how item 1 was found. After the amendment it ran once, to the end.
+3. **The Sagittarius map** is made in ln(chi^2 + 1); three other forms were tried on left-out curves and this one missed least (1.15, middle value 0.32). Chosen before the fit. The row's chi^2 is 0.0 to 0.1 for form B either way.
+4. **K3 and K4** draw the star mass of each made-up Galaxy from the prior the fit uses, and leave the Sagittarius row out, because no made-up stream can be drawn. Before that change (made-up rows only) the claimed errors were too large.
+5. **M2 did not bite.** The frozen line was a rise of more than 9; a0 doubled lowers chi^2 by 28 (canonical) and 4 (alt). The program is not at fault (K4 finds a planted change; with the star mass held, a0 doubled costs 10 / 95 in the repeat). The disc rows want a stronger, flatter pull. By the letter this check failed, and it is reported as failed.
+6. **"What the discs pull" was wrong in my own notes.** I took the discs' pull out of the sealed RM-v curves as if RM-v were the round law's cloud plus the discs. RM-v's cloud is counted from the pull in the plane (CFG516's definition), so 17 to 24 per cent too much V^2 went into the discs of the rival and of the free curve. Form B's own rows are not touched (K1). Worked out directly the rival has 35.3 in place of 36.7, and no word changes. Found by the repeat.
+7. The repeat's K2 is 0.38 per cent in the pull at 30 kpc, 0.19 in speed; my line of 0.3 per cent was for the speed.
+8. Everything in `omw1_posthoc*.py` was done after the fit. The ring, the cuts by distance, the shared streaming and the longer disc are not frozen tests.
