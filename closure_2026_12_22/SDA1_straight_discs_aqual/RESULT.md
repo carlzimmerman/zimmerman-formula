@@ -22,7 +22,7 @@ It said ruled out at 16.8 and 17.7 errors for all three curves. Two things were 
 1. **Disc sizes.** SYN14, SYN15 and the first fit took R_d = half-light axis / 0.94, the factor Desmond and Ferreira use. The catalogue's axis comes from a flattened two-dimensional fit. The same fit on made-up edge-on discs gives 1.33, 1.57, 1.71 for heights 0.1, 0.2, 0.3 (`sda1_size.py`). The discs were 1.4 to 1.8 times too large, and smaller discs bend less. Desmond and Ferreira's own variant, 1.68, is close to our values.
 2. **Chance errors** in masses, sizes and missing neighbours pull A toward zero by themselves: a true 1 is found as 0.59 (`sda1_scatter.py`). The first rules did not count that.
 
-The first fit's files stay as they are (`sda1_fit_*`), as "sizes as first used". **SYN14 and SYN15 carry the same size factor and no allowance for chance errors; their words are not regraded here, but should not be quoted without this note.**
+The first fit's files stay as they are (`sda1_fit_*`), as "sizes as first used". **SYN14 and SYN15 carry the same size factor and no allowance for chance errors; their words are not regraded here.** SYN15's own case (settled discs, borrowed pull, law alone) is the first row of the table: with the new sizes it stays beyond 5 errors, 6.0 / 6.3 with chance errors, not 17. SYN15's rows with a cold halo, and all of SYN14, have not been redone.
 
 ## In plain words
 
