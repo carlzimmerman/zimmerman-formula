@@ -8,6 +8,8 @@
 > - **Two steps can.** 0 to 0.08 in lumps up to 1000 km/s, about 0.2 in groups, then this lane's rise: the same five rows pass, and only G11a fails (102 to 127 / 86 to 95). That costs at least two more chosen numbers and is no derivation.
 > - Not covered: the pulls between galaxies are SYN14's, for a law with a limited range (n 8). Discs that such a thin halo could not hold (about a fifth of them at 0.19) are left out.
 >
+> - **Later the same day (SYN15):** the way out with a thin halo holds only for a law of the QUMOND form, as in NWT9. The AQUAL form is ruled out by the same discs with any halo.
+>
 > The frozen join with NWT34 (criteria, section 5) was not run: NWT34 came out NOT RELIABLE.
 
 **Word, canonical: ONE CURVE FITS BUT FOR G11a (galaxy lensing). Word, alt: ONE CURVE FITS BUT FOR G11a.**
