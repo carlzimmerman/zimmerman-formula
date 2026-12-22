@@ -1,0 +1,222 @@
+MBF5 aggregate: 299 run files
+
+== H-C1 (host off) against MBF3's stored runs (1e11 Msun canonical, 230 km/s; 10 / 30 / 100 kpc)
+  MS 10.0 kpc: MBF5 avg 1.0000 up 1.0000 | MBF3 avg 1.0000 up 1.0000
+  MS 30.0 kpc: MBF5 avg 0.9999 up 0.9999 | MBF3 avg 0.9999 up 0.9999
+  MS 100.0 kpc: MBF5 avg 1.0000 up 1.0000 | MBF3 avg 1.0000 up 1.0000
+  MS: max |delta f| = 5.40e-11 -> PASS (line 0.05)
+  SS 10.0 kpc: MBF5 avg 0.9625 up 1.1038 | MBF3 avg 0.9625 up 1.1038
+  SS 30.0 kpc: MBF5 avg 0.3693 up 0.3781 | MBF3 avg 0.3693 up 0.3781
+  SS 100.0 kpc: MBF5 avg 0.1247 up 0.1640 | MBF3 avg 0.1247 up 0.1640
+  SS: max |delta f| = 1.28e-14 -> PASS (line 0.05)
+  MUTATE twin 1 : hold/Poisson solve failed: Factor is exactly singular at t = 0.0681 t_M
+
+== H-C2 (stream off, field on, body held at rest) against the static EFE truncation
+  Pal4 alt MS start efe res lo mut 0: f_EFE [1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 60, settled True, breakdown None
+  Pal4 alt MS start iso res lo mut 0: f_EFE [1.026, 0.839] max|f-1| 0.161 -> DIFFERS-FROM-STATIC; t_end 60, settled False, breakdown None
+  Pal4 alt SS start efe res lo mut 0: f_EFE [1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 60, settled True, breakdown None
+  Pal4 alt SS start iso res lo mut 0: f_EFE [1.026, 0.839] max|f-1| 0.161 -> DIFFERS-FROM-STATIC; t_end 60, settled False, breakdown None
+  Pal4 canonical MS start efe res lo mut 0: f_EFE [1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 60, settled True, breakdown None
+  Pal4 canonical MS start efe res lo mut 1: f_EFE [1.178, 1.036] max|f-1| 0.178 -> DIFFERS-FROM-STATIC; t_end 2, settled True, breakdown hold/Poisson solve failed: hold/AQUAL Newton did n
+  Pal4 canonical MS start iso res hi mut 0: f_EFE [1.059, 0.859] max|f-1| 0.141 -> DIFFERS-FROM-STATIC; t_end 60, settled False, breakdown None
+  Pal4 canonical MS start iso res lo mut 0: f_EFE [1.05, 0.86] max|f-1| 0.140 -> DIFFERS-FROM-STATIC; t_end 60, settled False, breakdown None
+  Pal4 canonical MS start iso res lo mut 0: f_EFE [1.004, 0.992] max|f-1| 0.008 -> REPRODUCES-STATIC; t_end 180, settled False, breakdown None
+  Pal4 canonical SS start efe res lo mut 0: f_EFE [1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 60, settled True, breakdown None
+  Pal4 canonical SS start iso res lo mut 0: f_EFE [1.05, 0.86] max|f-1| 0.140 -> DIFFERS-FROM-STATIC; t_end 60, settled False, breakdown None
+  Sun alt MS start efe res lo mut 0: f_EFE [1.0, 1.0, 1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 30, settled True, breakdown None
+  Sun alt MS start iso res lo mut 0: f_EFE [0.909, 0.784, 0.823, 0.85] max|f-1| 0.216 -> DIFFERS-FROM-STATIC; t_end 30, settled True, breakdown None
+  Sun alt SS start efe res lo mut 0: f_EFE [1.0, 1.0, 1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 30, settled True, breakdown None
+  Sun alt SS start iso res lo mut 0: f_EFE [0.909, 0.784, 0.823, 0.85] max|f-1| 0.216 -> DIFFERS-FROM-STATIC; t_end 30, settled True, breakdown None
+  Sun canonical MS start efe res lo mut 0: f_EFE [1.0, 1.0, 1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 30, settled True, breakdown None
+  Sun canonical MS start efe res lo mut 1: f_EFE [1.0, 1.0, 1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 0, settled True, breakdown hold/Poisson solve failed: hold/AQUAL Newton did n
+  Sun canonical MS start iso res hi mut 0: f_EFE [0.885, 0.77, 0.831, 0.849] max|f-1| 0.230 -> DIFFERS-FROM-STATIC; t_end 30, settled True, breakdown None
+  Sun canonical MS start iso res lo mut 0: f_EFE [0.872, 0.766, 0.819, 0.847] max|f-1| 0.234 -> DIFFERS-FROM-STATIC; t_end 30, settled True, breakdown None
+  Sun canonical MS iso: START FAILED hold/AQUAL Newton did not converge (relative residual 3.66e-
+  Sun canonical MS start iso res xlo mut 0: f_EFE [0.86, 0.742, 0.801, 0.823] max|f-1| 0.258 -> DIFFERS-FROM-STATIC; t_end 30, settled True, breakdown None
+  Sun canonical SS start efe res lo mut 0: f_EFE [1.0, 1.0, 1.0, 1.0] max|f-1| 0.000 -> REPRODUCES-STATIC; t_end 30, settled True, breakdown None
+  Sun canonical SS start iso res lo mut 0: f_EFE [0.872, 0.766, 0.819, 0.847] max|f-1| 0.234 -> DIFFERS-FROM-STATIC; t_end 30, settled True, breakdown None
+
+== Named systems (graded set-up). f_EFE avg at graded radii (static extra > 10 per cent of Newton)
+
+== Markdown table of the named systems (S-EFE start)
+| system | footing | r | static extra / Newton | MS both (= ii) | SS ii | SS both +1 | SS both -1 | SSm both +1 | t_f MS (Myr) | r_s MS | word MS / SS both +1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Sun | canonical | 5000 AU | 0.275 | 0.327 | 0.326 | 0.326 | 0.326 (not settled) | 0.326 | 0.339 | 3622 AU | STRIPPED / STRIPPED |
+| Sun | canonical | 10000 AU | 0.379 | 0.240 | 0.240 | 0.240 | 0.240 (not settled) | 0.240 | 0.339 | 3622 AU | STRIPPED / STRIPPED |
+| Sun | canonical | 20000 AU | 0.384 | 0.235 | 0.234 | 0.234 | 0.238 (not settled) | 0.235 | 0.452 | 3622 AU | STRIPPED / STRIPPED |
+| Sun | canonical | 30000 AU | 0.384 | 0.232 | 0.232 | 0.232 | 0.243 (not settled) | 0.232 | 0.565 | 3622 AU | STRIPPED / STRIPPED |
+| WB | canonical | 5000 AU | 0.203 | 0.411 | 0.410 | 0.410 | 0.410 | 0.410 | 0.375 | 4436 AU | STRIPPED / STRIPPED |
+| WB | canonical | 10000 AU | 0.370 | 0.237 | 0.237 | 0.237 | 0.237 | 0.237 | 0.375 | 4436 AU | STRIPPED / STRIPPED |
+| WB | canonical | 20000 AU | 0.383 | 0.236 | 0.235 | 0.235 | 0.237 | 0.235 | 0.5 | 4436 AU | STRIPPED / STRIPPED |
+| WB | canonical | 30000 AU | 0.378 | 0.225 | 0.224 | 0.224 | 0.231 | 0.225 | 0.5 | 4436 AU | STRIPPED / STRIPPED |
+| Pal3 | canonical | 20.2 pc | 5.343 | 0.000 | 0.000 | 0.000 | 0.564 (not settled) | 0.000 | 26.4 | 1.9 pc | STRIPPED / STRIPPED |
+| Pal3 | canonical | 40.4 pc | 6.889 | 0.000 | 0.000 | 0.000 | 1.281 (not settled) | 0.000 | 31.6 | 1.9 pc | STRIPPED / STRIPPED |
+| Pal4 | canonical | 15.9 pc | 4.750 | -0.000 | -0.000 | -0.000 | 0.000 | -0.000 (not settled) | 25.1 | 1.5 pc | STRIPPED / STRIPPED |
+| Pal4 | canonical | 31.8 pc | 6.469 | 0.000 | 0.000 | 0.000 | 1.399 | 0.000 (not settled) | 27.7 | 1.5 pc | STRIPPED / STRIPPED |
+| Pal14 | canonical | 27.6 pc | 5.195 | 0.000 | 0.000 | 0.000 | 1.269 (not settled) | 0.000 | 23.9 | 3.1 pc | STRIPPED / STRIPPED |
+| Pal14 | canonical | 55.2 pc | 5.388 | 0.001 | 0.001 | 0.001 | 0.614 (not settled) | 0.001 | 31.9 | 3.1 pc | STRIPPED / STRIPPED |
+| Crater | canonical | 19.6 pc | 6.752 | 0.000 | 0.000 | 0.000 | 0.000 | 0.008 (not settled) | 30.8 | 1.8 pc | STRIPPED / STRIPPED |
+| Pyxis | canonical | 17.1 pc | 2.701 | -0.001 | -0.001 | 1.037 (lost t 0.76) | 1.349 (not settled) | -0.001 | 15.1 | 1.8 pc | STRIPPED / NOT EVALUABLE (hold solve lost at t 0.758 t_M) |
+| Draco | canonical | 257.0 pc | 6.454 | 0.002 | 0.002 | 0.002 | 1.138 (not settled) | 0.002 | 81.8 | 32.3 pc | STRIPPED / STRIPPED |
+| Segue1 | canonical | 23.9 pc | 2.108 | 0.031 | 0.027 | 0.021 | 0.025 | 0.021 | 17.6 | 6.5 pc | STRIPPED / STRIPPED |
+| Sun | alt | 5000 AU | 0.323 | 0.281 | 0.281 | 0.281 | 0.281 (not settled) | 0.281 | 0.392 | 3294 AU | STRIPPED / STRIPPED |
+| Sun | alt | 10000 AU | 0.455 | 0.197 | 0.197 | 0.197 | 0.198 (not settled) | 0.197 | 0.392 | 3294 AU | STRIPPED / STRIPPED |
+| Sun | alt | 20000 AU | 0.462 | 0.188 | 0.188 | 0.188 | 0.196 (not settled) | 0.188 | 0.392 | 3294 AU | STRIPPED / STRIPPED |
+| Sun | alt | 30000 AU | 0.469 | 0.194 | 0.194 | 0.194 | 0.219 (not settled) | 0.194 | 0.49 | 3294 AU | STRIPPED / STRIPPED |
+| WB | alt | 5000 AU | 0.244 | 0.362 | 0.362 | 0.717 (lost t 0.74) | 0.362 (not settled) | 0.362 | 0.434 | 4035 AU | STRIPPED / NOT EVALUABLE (hold solve lost at t 0.742 t_M) |
+| WB | alt | 10000 AU | 0.448 | 0.202 | 0.202 | 0.659 (lost t 0.74) | 0.202 (not settled) | 0.202 | 0.434 | 4035 AU | STRIPPED / NOT EVALUABLE (hold solve lost at t 0.742 t_M) |
+| WB | alt | 20000 AU | 0.465 | 0.195 | 0.195 | 0.835 (lost t 0.74) | 0.199 (not settled) | 0.195 | 0.434 | 4035 AU | STRIPPED / NOT EVALUABLE (hold solve lost at t 0.742 t_M) |
+| WB | alt | 30000 AU | 0.463 | 0.188 | 0.188 | 0.961 (lost t 0.74) | 0.202 (not settled) | 0.188 | 0.543 | 4035 AU | STRIPPED / NOT EVALUABLE (hold solve lost at t 0.742 t_M) |
+| Pal3 | alt | 20.2 pc | 5.912 | 0.000 | 0.000 | 0.000 | 0.089 (not settled) | 0.000 (not settled) | 25.2 | 1.9 pc | STRIPPED / STRIPPED |
+| Pal3 | alt | 40.4 pc | 7.613 | 0.000 | 0.000 | 0.000 | 1.303 (not settled) | 0.002 (not settled) | 29.7 | 1.9 pc | STRIPPED / STRIPPED |
+| Pal4 | alt | 15.9 pc | 5.256 | 0.000 | -0.000 | -0.000 | 0.000 | -0.000 (not settled) | 21.8 | 1.5 pc | STRIPPED / STRIPPED |
+| Pal4 | alt | 31.8 pc | 7.136 | 0.000 | 0.000 | 0.000 | 1.393 | 0.002 (not settled) | 28.4 | 1.5 pc | STRIPPED / STRIPPED |
+| Pal14 | alt | 27.6 pc | 5.732 | 0.001 | 0.001 | 0.001 | 1.444 (not settled) | 0.001 | 23.1 | 3.0 pc | STRIPPED / STRIPPED |
+| Pal14 | alt | 55.2 pc | 5.942 | 0.001 | 0.001 | 0.001 | 0.705 (not settled) | 0.001 | 30 | 3.0 pc | STRIPPED / STRIPPED |
+| Crater | alt | 19.6 pc | 7.464 | 0.001 | 0.001 | 0.000 | 0.000 | 0.235 (not settled) | 28.8 | 1.8 pc | STRIPPED / STRIPPED |
+| Pyxis | alt | 17.1 pc | 3.005 | -0.001 | -0.001 | 1.025 (lost t 0.88) | 1.543 (not settled) | -0.001 | 15.8 | 1.8 pc | STRIPPED / NOT EVALUABLE (hold solve lost at t 0.884 t_M) |
+| Draco | alt | 257.0 pc | 7.136 | 0.002 | 0.002 | 0.002 | 0.976 (not settled) | 0.002 | 76.4 | 31.9 pc | STRIPPED / STRIPPED |
+| Segue1 | alt | 23.9 pc | 2.356 | 0.032 | 0.029 | 0.021 | 0.024 | not run | 16.2 | 6.3 pc | STRIPPED / STRIPPED |
+  per-system rows written to SYSTEMS.tsv
+
+== Words by the H5 lines (per reading and footing; KEPT needs f >= 0.9 at every graded radius of every system, STRIPPED f < 0.5 at every one)
+  canonical MS  effect ii   sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'STRIPPED', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  canonical MS  effect i    sign +1: HOSTED-LAW-KEPT  {'Sun': 'KEPT', 'Pal4': 'KEPT'}  (not run: ['WB', 'Pal3', 'Pal14', 'Crater', 'Pyxis', 'Draco', 'Segue1'])
+  canonical MS  effect both sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED [from effect ii; MS both at t 3 differs by <= 0.001]', 'Pal4': 'STRIPPED'}  (not run: ['WB', 'Pal3', 'Pal14', 'Crater', 'Pyxis', 'Draco', 'Segue1'])
+  canonical MS  effect both sign -1: HOSTED-LAW-STRIPPED  {'Pal4': 'STRIPPED'}  (not run: ['Sun', 'WB', 'Pal3', 'Pal14', 'Crater', 'Pyxis', 'Draco', 'Segue1'])
+  canonical SS  effect ii   sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'STRIPPED', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  canonical SS  effect i    sign +1: NOT EVALUABLE for ['Sun', 'WB', 'Pyxis']; the rest STRIPPED  {'Sun': 'NOT EVALUABLE (hold solve lost at t 0.727 t_M)', 'WB': 'NOT EVALUABLE (hold solve lost at t 0.714 t_M)', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'NOT EVALUABLE (hold solve lost at t 0.789 t_M)', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  canonical SS  effect both sign +1: NOT EVALUABLE for ['Pyxis']; the rest STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'NOT EVALUABLE (hold solve lost at t 0.758 t_M)', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  canonical SS  effect both sign -1: NOT EVALUABLE for ['Pal3', 'Pal14', 'Pyxis', 'Draco']; the rest mixed  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'NOT SETTLED', 'Pal4': 'WEAKENED', 'Pal14': 'NOT SETTLED', 'Crater': 'STRIPPED', 'Pyxis': 'NOT SETTLED', 'Draco': 'NOT SETTLED', 'Segue1': 'STRIPPED'}
+  canonical SSm effect both sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'STRIPPED', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  alt       MS  effect ii   sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'STRIPPED', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  alt       MS  effect i    sign +1: HOSTED-LAW-KEPT  {'Pal4': 'KEPT'}  (not run: ['Sun', 'WB', 'Pal3', 'Pal14', 'Crater', 'Pyxis', 'Draco', 'Segue1'])
+  alt       MS  effect both sign +1: HOSTED-LAW-STRIPPED  {'Pal4': 'STRIPPED'}  (not run: ['Sun', 'WB', 'Pal3', 'Pal14', 'Crater', 'Pyxis', 'Draco', 'Segue1'])
+  alt       MS  effect both sign -1: HOSTED-LAW-STRIPPED  {'Pal4': 'STRIPPED'}  (not run: ['Sun', 'WB', 'Pal3', 'Pal14', 'Crater', 'Pyxis', 'Draco', 'Segue1'])
+  alt       SS  effect ii   sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'STRIPPED', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  alt       SS  effect i    sign +1: NOT EVALUABLE for ['Sun', 'WB', 'Pyxis']; the rest STRIPPED  {'Sun': 'NOT EVALUABLE (hold solve lost at t 0.858 t_M)', 'WB': 'NOT EVALUABLE (hold solve lost at t 0.749 t_M)', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'NOT EVALUABLE (hold solve lost at t 0.933 t_M)', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  alt       SS  effect both sign +1: NOT EVALUABLE for ['WB', 'Pyxis']; the rest STRIPPED  {'Sun': 'STRIPPED', 'WB': 'NOT EVALUABLE (hold solve lost at t 0.742 t_M)', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'NOT EVALUABLE (hold solve lost at t 0.884 t_M)', 'Draco': 'STRIPPED', 'Segue1': 'STRIPPED'}
+  alt       SS  effect both sign -1: NOT EVALUABLE for ['Pal3', 'Pal14', 'Pyxis', 'Draco']; the rest mixed  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'NOT SETTLED', 'Pal4': 'WEAKENED', 'Pal14': 'NOT SETTLED', 'Crater': 'STRIPPED', 'Pyxis': 'NOT SETTLED', 'Draco': 'NOT SETTLED', 'Segue1': 'STRIPPED'}
+  alt       SSm effect both sign +1: HOSTED-LAW-STRIPPED  {'Sun': 'STRIPPED', 'WB': 'STRIPPED', 'Pal3': 'STRIPPED', 'Pal4': 'STRIPPED', 'Pal14': 'STRIPPED', 'Crater': 'STRIPPED', 'Pyxis': 'STRIPPED', 'Draco': 'STRIPPED'}  (not run: ['Segue1'])
+
+== Wide binaries (H5a): gamma_pred = g / g_N = 1 + f_EFE x (static extra), screen moved below 200 AU; with L* as adopted gamma_pred = 1 (hedgehog <= 5e-4)
+  canonical MS ii +1: 5000 AU: 1.083 (-1.1 sigma, CONSISTENT); 10000 AU: 1.088 (-1.0 sigma, CONSISTENT); 20000 AU: 1.090 (-1.0 sigma, CONSISTENT); 30000 AU: 1.085 (-1.1 sigma, CONSISTENT)
+  canonical SS ii +1: 5000 AU: 1.083 (-1.1 sigma, CONSISTENT); 10000 AU: 1.088 (-1.1 sigma, CONSISTENT); 20000 AU: 1.090 (-1.0 sigma, CONSISTENT); 30000 AU: 1.085 (-1.1 sigma, CONSISTENT)
+  canonical SS both +1: 5000 AU: 1.083 (-1.1 sigma, CONSISTENT); 10000 AU: 1.088 (-1.1 sigma, CONSISTENT); 20000 AU: 1.090 (-1.0 sigma, CONSISTENT); 30000 AU: 1.085 (-1.1 sigma, CONSISTENT)
+  canonical SS both -1: 5000 AU: 1.083 (-1.1 sigma, CONSISTENT); 10000 AU: 1.088 (-1.0 sigma, CONSISTENT); 20000 AU: 1.091 (-1.0 sigma, CONSISTENT); 30000 AU: 1.087 (-1.1 sigma, CONSISTENT)
+  canonical SSm both +1: 5000 AU: 1.083 (-1.1 sigma, CONSISTENT); 10000 AU: 1.088 (-1.0 sigma, CONSISTENT); 20000 AU: 1.090 (-1.0 sigma, CONSISTENT); 30000 AU: 1.085 (-1.1 sigma, CONSISTENT)
+  canonical static EFE truncation (no screen) for reference: ['5000 AU 1.203', '10000 AU 1.370', '20000 AU 1.383', '30000 AU 1.378']; Newton 1.000 (-2.9 sigma)
+  alt MS ii +1: 5000 AU: 1.088 (-1.4 sigma, CONSISTENT); 10000 AU: 1.090 (-1.4 sigma, CONSISTENT); 20000 AU: 1.091 (-1.4 sigma, CONSISTENT); 30000 AU: 1.087 (-1.4 sigma, CONSISTENT)
+  alt SS ii +1: 5000 AU: 1.088 (-1.4 sigma, CONSISTENT); 10000 AU: 1.090 (-1.4 sigma, CONSISTENT); 20000 AU: 1.091 (-1.4 sigma, CONSISTENT); 30000 AU: 1.087 (-1.4 sigma, CONSISTENT)
+  alt SS both +1: NOT EVALUABLE (hold solve lost at t 0.742 t_M); not graded
+  alt SS both -1: 5000 AU: 1.088 (-1.4 sigma, CONSISTENT); 10000 AU: 1.091 (-1.4 sigma, CONSISTENT); 20000 AU: 1.093 (-1.3 sigma, CONSISTENT); 30000 AU: 1.094 (-1.3 sigma, CONSISTENT)
+  alt SSm both +1: 5000 AU: 1.088 (-1.4 sigma, CONSISTENT); 10000 AU: 1.090 (-1.4 sigma, CONSISTENT); 20000 AU: 1.091 (-1.4 sigma, CONSISTENT); 30000 AU: 1.087 (-1.4 sigma, CONSISTENT)
+  alt static EFE truncation (no screen) for reference: ['5000 AU 1.244', '10000 AU 1.448', '20000 AU 1.465', '30000 AU 1.463']; Newton 1.000 (-3.2 sigma)
+
+== Clusters (H5c, POST HOC: the needed ordering was known from HSX5): f_EFE at r_h, settled state
+  canonical MS ii +1: Pyxis -0.001 < Pal4 -0.000 < Pal3 0.000 < Crater 0.000 < Pal14 0.000 -> DOES-NOT-ORDER
+  canonical SS ii +1: Pyxis -0.001 < Pal4 -0.000 < Pal3 0.000 < Crater 0.000 < Pal14 0.000 -> DOES-NOT-ORDER
+  canonical SS both +1: Pal4 -0.000 < Pal3 0.000 < Crater 0.000 < Pal14 0.000 < Pyxis 1.037 [lost] -> DOES-NOT-ORDER
+  canonical SS both -1: Crater 0.000 < Pal4 0.000 < Pal3 0.564 [not settled] < Pal14 1.269 [not settled] < Pyxis 1.349 [not settled] -> NOT EVALUABLE (Pal 3/4/14 not settled)
+  canonical SSm both +1: Pyxis -0.001 < Pal4 -0.000 < Pal3 0.000 < Pal14 0.000 < Crater 0.008 -> DOES-NOT-ORDER
+  alt MS ii +1: Pyxis -0.001 < Pal4 -0.000 < Pal3 0.000 < Pal14 0.001 < Crater 0.001 -> DOES-NOT-ORDER
+  alt SS ii +1: Pyxis -0.001 < Pal4 -0.000 < Pal3 0.000 < Pal14 0.001 < Crater 0.001 -> DOES-NOT-ORDER
+  alt SS both +1: Pal4 -0.000 < Pal3 0.000 < Crater 0.000 < Pal14 0.001 < Pyxis 1.025 [lost] -> DOES-NOT-ORDER
+  alt SS both -1: Pal4 0.000 < Crater 0.000 < Pal3 0.089 [not settled] < Pal14 1.444 [not settled] < Pyxis 1.543 [not settled] -> NOT EVALUABLE (Pal 3/4/14 not settled)
+  alt SSm both +1: Pyxis -0.001 < Pal4 -0.000 < Pal3 0.000 < Pal14 0.001 < Crater 0.235 -> DOES-NOT-ORDER
+
+== Dispersion ratio at r_h implied by the settled pull, sqrt(g / g_static,EFE) (dex), and t_f (Myr); information
+  canonical MS ii +1: Pal3 -0.40 dex (t_f 26); Pal4 -0.38 dex (t_f 25); Pal14 -0.40 dex (t_f 24); Crater -0.44 dex (t_f 31); Pyxis -0.28 dex (t_f 15); Draco -0.43 dex (t_f 82); Segue1 -0.23 dex (t_f 18)
+  canonical MS both +1: Pal4 -0.38 dex (t_f 25)
+  canonical MS both -1: Pal4 -0.38 dex (t_f 25)
+  canonical SS ii +1: Pal3 -0.40 dex (t_f 26); Pal4 -0.38 dex (t_f 25); Pal14 -0.40 dex (t_f 24); Crater -0.44 dex (t_f 31); Pyxis -0.28 dex (t_f 15); Draco -0.43 dex (t_f 82); Segue1 -0.23 dex (t_f 19)
+  canonical SS both +1: Pal3 -0.40 dex (t_f 5); Pal4 -0.38 dex (t_f 5); Pal14 -0.40 dex (t_f 4); Crater -0.44 dex (t_f 8); Pyxis lost; Draco -0.43 dex (t_f 14); Segue1 -0.24 dex (t_f 1)
+  canonical SS both -1: Pal3 -0.10 dex (t_f 69 not settled); Pal4 -0.38 dex (t_f 26); Pal14 +0.04 dex (t_f 76 not settled); Crater -0.44 dex (t_f 31); Pyxis +0.05 dex (t_f 89 not settled); Draco +0.02 dex (t_f 187 not settled); Segue1 -0.24 dex (t_f 1)
+  canonical SSm both +1: Pal3 -0.40 dex (t_f 10); Pal4 -0.38 dex (t_f 10); Pal14 -0.40 dex (t_f 7); Crater -0.43 dex (t_f 14); Pyxis -0.28 dex (t_f 3); Draco -0.43 dex (t_f 19); Segue1 -0.24 dex (t_f 1)
+  alt MS ii +1: Pal3 -0.42 dex (t_f 25); Pal4 -0.40 dex (t_f 22); Pal14 -0.41 dex (t_f 23); Crater -0.46 dex (t_f 29); Pyxis -0.30 dex (t_f 16); Draco -0.45 dex (t_f 76); Segue1 -0.25 dex (t_f 16)
+  alt MS both +1: Pal4 -0.40 dex (t_f 22)
+  alt MS both -1: Pal4 -0.40 dex (t_f 22)
+  alt SS ii +1: Pal3 -0.42 dex (t_f 25); Pal4 -0.40 dex (t_f 22); Pal14 -0.41 dex (t_f 23); Crater -0.46 dex (t_f 29); Pyxis -0.30 dex (t_f 16); Draco -0.45 dex (t_f 76); Segue1 -0.25 dex (t_f 17)
+  alt SS both +1: Pal3 -0.42 dex (t_f 5); Pal4 -0.40 dex (t_f 5); Pal14 -0.41 dex (t_f 3); Crater -0.46 dex (t_f 8); Pyxis lost; Draco -0.45 dex (t_f 14); Segue1 -0.25 dex (t_f 1)
+  alt SS both -1: Pal3 -0.33 dex (t_f 58 not settled); Pal4 -0.40 dex (t_f 23); Pal14 +0.07 dex (t_f 67 not settled); Crater -0.46 dex (t_f 29); Pyxis +0.07 dex (t_f 78 not settled); Draco -0.00 dex (t_f 161 not settled); Segue1 -0.25 dex (t_f 1)
+  alt SSm both +1: Pal3 -0.42 dex (t_f 10); Pal4 -0.40 dex (t_f 10); Pal14 -0.41 dex (t_f 6); Crater -0.24 dex (t_f 12); Pyxis -0.30 dex (t_f 3); Draco -0.45 dex (t_f 19)
+
+== Checks (effect (ii) alone, multi-stream, S-EFE unless stated): f_EFE avg at the graded radii, final
+  pt_g1778 res hi rout 2000 rin 0.3 amode fixed muK 0 mut 0 : 0.628:0.311 1.26:0.226 2.51:0.222 3.77:0.222 | t_end 30 settled True M_in 0.0832
+  pt_g1778 res lo rout 2000 rin 0.3 amode fixed muK 0 mut 0 : 0.628:0.314 1.26:0.231 2.51:0.226 3.77:0.226 | t_end 30 settled True M_in 0.0832
+  pt_g1778 res xlo rout 2000 rin 0.3 amode fixed muK 0 mut 0 : 0.513:0.411 0.628:0.327 1.03:0.237 1.26:0.240 2.05:0.236 2.51:0.235 3.08:0.225 3.77:0.232 | t_end 30 settled True M_in 0.0832
+  pt_g1778 res xlo rout 2000 rin 0.3 amode fixed muK 0 mut 1 : 0.513:1.000 0.628:1.000 1.03:1.000 1.26:1.000 2.05:1.000 2.51:1.000 3.08:1.000 3.77:1.000 | t_end 0 settled True M_in 0.0831 BREAKDOWN hold/Poisson solve failed: hold/AQUAL Ne at t 0.0754
+  pt_g1778 res xlo rout 2000 rin 0.3 amode fixed muK 0 mut 2 : 0.513:1.000 0.628:1.000 1.03:1.000 1.26:1.000 2.05:1.000 2.51:1.000 3.08:1.000 3.77:1.000 | t_end 10 settled True M_in 0.0831
+  pt_g1778 res xlo rout 2000 rin 0.3 amode fixed muK 3.9e-09 mut 0 muK01: 0.628:0.326 1.26:0.240 2.51:0.235 3.77:0.233 | t_end 8 settled True M_in 0.0831
+  pt_g1778 res xlo rout 2000 rin 0.02 amode fixed muK 0 mut 0 rin002: 0.025:1.000 0.05:0.999 0.1:0.997 0.25:0.942 0.5:0.572 1:0.538 | t_end 1.05 settled False M_in 0.0004 BREAKDOWN hold/Poisson solve failed: Factor is exa at t 1.07
+  pt_g1778 res xlo rout 2000 rin 0.05 amode fixed muK 0 mut 0 rin005: 0.06:0.751 0.1:0.536 0.25:0.050 0.5:0.033 1:0.026 | t_end 3 settled False M_in 0.0025
+  pt_g1778 res xlo rout 2000 rin 0.1 amode fixed muK 0 mut 0 rin010: 0.126:0.751 0.251:0.229 0.628:0.047 1.26:0.043 2.51:0.045 3.77:0.035 | t_end 6 settled True M_in 0.0099
+  pt_g1778 res xlo rout 2000 rin 0.15 amode fixed muK 0 mut 0 rin015: 0.251:0.412 0.628:0.106 1.26:0.077 2.51:0.071 3.77:0.076 | t_end 8 settled True M_in 0.0220
+  pt_g1778 res xlo rout 2000 rin 0.45 amode fixed muK 0 mut 0 rin045: 0.628:0.660 1.26:0.463 2.51:0.466 3.77:0.466 | t_end 8 settled True M_in 0.1727
+  pt_g1778 res xlo rout 2000 rin 0.3 amode self muK 0 mut 0 : 0.628:0.326 1.26:0.240 2.51:0.235 3.77:0.233 | t_end 8 settled True M_in 0.0831
+  pt_g1778 res xlo rout 2000 rin 0.3 amode selfb muK 0 mut 0 : 0.628:0.326 1.26:0.240 2.51:0.235 3.77:0.233 | t_end 8 settled True M_in 0.0831
+  pt_g1778 res xlo rout 4000 rin 0.3 amode fixed muK 0 mut 0 : 0.628:0.326 1.26:0.240 2.51:0.235 3.77:0.230 | t_end 30 settled True M_in 0.0832
+  Pal4 res hi rout 2000 rin 0.167 amode fixed muK 0 mut 0 : 3.33:0.001 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  Pal4 res lo rout 2000 rin 0.167 amode fixed muK 0 mut 0 : 3.33:0.001 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  Pal4 res xlo rout 2000 rin 0.167 amode fixed muK 0 mut 0 : 3.33:-0.000 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  Pal4 res xlo rout 2000 rin 0.167 amode fixed muK 4.8e-07 mut 0 muK01: 3.33:-0.000 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  Pal4 res xlo rout 2000 rin 0.0666 amode fixed muK 0 mut 0 rin002a: 3.33:-0.001 6.66:-0.000 | t_end 60 settled True M_in 0.0002
+  Pal4 res xlo rout 2000 rin 0.5 amode fixed muK 0 mut 0 rin015a: 3.33:0.015 6.66:0.006 | t_end 60 settled True M_in 0.0270
+  Pal4 res xlo rout 2000 rin 0.167 amode self muK 0 mut 0 : 3.33:0.924 6.66:0.629 | t_end 60 settled False M_in 0.0018
+  Pal4 res xlo rout 2000 rin 0.167 amode selfb muK 0 mut 0 : 3.33:-0.000 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  Pal4 res xlo rout 4000 rin 0.167 amode fixed muK 0 mut 0 : 3.33:-0.000 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  pericentre x_e 0.105: Crater alt: 5.08:0.000 | t_end 60 settled True M_in 0.0028
+  pericentre x_e 0.117: Crater canonical: 4.62:0.000 | t_end 60 settled True M_in 0.0025
+  pericentre x_e 2.322: Pal14 alt: 5.69:0.999 11.4:0.623 | t_end 50 settled False M_in 0.1020 BREAKDOWN hold/Poisson solve failed: Factor is exa at t 50.2
+  pericentre x_e 2.690: Pal14 canonical: 5.17:0.919 10.3:0.583 | t_end 42 settled False M_in 0.0804 BREAKDOWN hold/Poisson solve failed: Factor is exa at t 43.2
+  pericentre x_e 0.198: Pal3 alt: 4.23:0.000 8.46:0.001 | t_end 60 settled True M_in 0.0024
+  pericentre x_e 0.219: Pal3 canonical: 3.85:0.000 7.7:0.001 | t_end 60 settled True M_in 0.0022
+  pericentre x_e 0.125: Pal4 alt: 3.66:-0.000 7.32:0.000 | t_end 60 settled True M_in 0.0020
+  pericentre x_e 0.139: Pal4 canonical: 3.33:-0.000 6.66:0.000 | t_end 60 settled True M_in 0.0018
+  pericentre x_e 0.229: Pyxis alt: 2.71:-0.001 | t_end 60 settled True M_in 0.0015
+  pericentre x_e 0.254: Pyxis canonical: 2.47:-0.001 | t_end 60 settled True M_in 0.0014
+
+== Multi-stream with the stream (effect i alone and both) against effect (ii) alone at common times
+  Pal4 alt MS both sign -1 W 39: |f(both) - f(ii)| max 0.000 at t 60 (ii at 60); f(both) final 3.66:0.000 7.32:0.000
+  Pal4 alt MS both sign +1 W 39: |f(both) - f(ii)| max 0.000 at t 60 (ii at 60); f(both) final 3.66:0.000 7.32:0.000
+  Pal4 alt MS effect i W 39: max|f - 1| = 4.99e-05 at t 60
+  Pal4 canonical MS both sign -1 W 40.9: |f(both) - f(ii)| max 0.000 at t 60 (ii at 60); f(both) final 3.33:-0.000 6.66:0.000
+  Pal4 canonical MS both sign +1 W 40.9: |f(both) - f(ii)| max 0.000 at t 60 (ii at 60); f(both) final 3.33:-0.000 6.66:0.000
+  Pal4 canonical MS effect i W 40.9: max|f - 1| = 4.08e-05 at t 60
+  Sun canonical MS both sign +1 W 688: |f(both) - f(ii)| max 0.001 at t 3 (ii at 3); f(both) final 0.628:0.334 1.26:0.253 2.51:0.284 3.77:0.356
+  Sun canonical MS effect i W 688: max|f - 1| = 5.37e-04 at t 3
+  WB30 canonical MS both sign +1 W 81.2: |f(both) - f(ii)| max 0.002 at t 30 (ii at 30); f(both) final 0.513:0.412 1.03:0.238 2.05:0.236 3.08:0.225
+
+== Single-stream with the stream, reflecting core (variant; charge piles on the core)
+  Crater alt SS both +1: hold solve lost at t 6.56 t_M; last f 5.08:1.423; monopole flux 0.260 + host 0.056; densest at r 0.269
+  Crater alt SS i +1: hold solve lost at t 7.22 t_M; last f 5.08:1.499; monopole flux 0.285 + host 0.056; densest at r 0.269
+  Crater canonical SS both +1: hold solve lost at t 5.63 t_M; last f 4.62:1.440; monopole flux 0.285 + host 0.061; densest at r 0.245
+  Crater canonical SS i +1: hold solve lost at t 6.14 t_M; last f 4.62:1.506; monopole flux 0.289 + host 0.061; densest at r 0.245
+  Draco alt SSm both +1: hold solve lost at t 3.34 t_M; last f 9.45:1.443; monopole flux 0.251 + host 0.096; densest at r 0.502
+  Draco canonical SSm both +1: hold solve lost at t 2.8 t_M; last f 8.6:1.446; monopole flux 0.217 + host 0.105; densest at r 0.456
+  Pal14 canonical SS both +1: hold solve lost at t 1.96 t_M; last f 5.17:1.413 10.3:1.124; monopole flux 0.205 + host 0.124; densest at r 0.275
+  Pal3 alt SS both +1: hold solve lost at t 3.8 t_M; last f 4.23:1.450 8.46:1.094; monopole flux 0.307 + host 0.081; densest at r 0.224
+  Pal3 alt SS i +1: hold solve lost at t 4.11 t_M; last f 4.23:1.481 8.46:1.092; monopole flux 0.322 + host 0.081; densest at r 0.224
+  Pal3 canonical SS both +1: hold solve lost at t 3.26 t_M; last f 3.85:1.460 7.7:1.095; monopole flux 0.335 + host 0.089; densest at r 0.204
+  Pal3 canonical SS i +1: hold solve lost at t 3.5 t_M; last f 3.85:1.487 7.7:1.092; monopole flux 0.346 + host 0.089; densest at r 0.204
+  Pal4 alt SS both +1: hold solve lost at t 4.01 t_M; last f 3.66:1.461 7.32:1.118; monopole flux 0.351 + host 0.077; densest at r 0.194
+  Pal4 alt SS i +1: hold solve lost at t 4.33 t_M; last f 3.66:1.512 7.32:1.122; monopole flux 0.355 + host 0.077; densest at r 0.194
+  Pal4 canonical SS both +1: hold solve lost at t 3.43 t_M; last f 3.33:1.476 6.66:1.124; monopole flux 0.358 + host 0.084; densest at r 0.177
+  Pal4 canonical SS i +1: hold solve lost at t 3.7 t_M; last f 3.33:1.514 6.66:1.122; monopole flux 0.408 + host 0.084; densest at r 0.177
+  Pyxis alt SS both +1: hold solve lost at t 0.884 t_M; last f 2.71:1.434; monopole flux 0.441 + host 0.186; densest at r 0.144
+  Pyxis alt SS i +1: hold solve lost at t 0.917 t_M; last f 2.71:1.420; monopole flux 0.427 + host 0.186; densest at r 0.144
+  Pyxis canonical SS both +1: hold solve lost at t 0.758 t_M; last f 2.47:1.437; monopole flux 0.484 + host 0.203; densest at r 0.131
+  Pyxis canonical SSm both +1: hold solve lost at t 1.08 t_M; last f 2.47:1.257; monopole flux 0.591 + host 0.203; densest at r 0.131
+  Pyxis canonical SS i +1: hold solve lost at t 0.782 t_M; last f 2.47:1.429; monopole flux 0.460 + host 0.203; densest at r 0.131
+  Sun alt SS both +1: hold solve lost at t 0.821 t_M; last f 0.69:0.848 1.38:0.943 2.76:1.144 4.14:1.240
+  Sun alt SSm both +1: hold solve lost at t 0.645 t_M; last f 0.69:0.873 1.38:0.792 2.76:1.039 4.14:2.200
+  Sun alt SS i +1: hold solve lost at t 0.858 t_M; last f 0.69:1.071 1.38:1.107 2.76:1.187 4.14:1.260
+  Sun canonical SS both +1: hold solve lost at t 0.696 t_M; last f 0.628:0.860 1.26:0.959 2.51:1.153 3.77:1.254
+  Sun canonical SSm both +1: hold solve lost at t 0.546 t_M; last f 0.628:0.916 1.26:0.921 2.51:1.047 3.77:1.683
+  Sun canonical SS i +1: hold solve lost at t 0.727 t_M; last f 0.628:1.063 1.26:1.114 2.51:1.195 3.77:1.274
+  WB alt SS both +1: hold solve lost at t 0.717 t_M; last f 0.564:0.974 1.13:0.917 2.26:1.114 3.38:1.198
+  WB alt SSm both +1: hold solve lost at t 0.577 t_M; last f 0.564:1.000 1.13:0.953 2.26:1.449 3.38:1.554; monopole flux 0.894 + host 0.611; densest at r 0.318
+  WB alt SS i +1: hold solve lost at t 0.749 t_M; last f 0.564:1.057 1.13:1.072 2.26:1.161 3.38:1.219
+  WB canonical SS both +1: hold solve lost at t 0.683 t_M; last f 0.513:0.942 1.03:0.889 2.05:1.110 3.08:1.207
+  WB canonical SSm both +1: hold solve lost at t 0.54 t_M; last f 0.513:0.994 1.03:0.852 2.05:1.858 3.08:3.953
+  WB canonical SS i +1: hold solve lost at t 0.714 t_M; last f 0.513:1.033 1.03:1.081 2.05:1.171 3.08:1.234
