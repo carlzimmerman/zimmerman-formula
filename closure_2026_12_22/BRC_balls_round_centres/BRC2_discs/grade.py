@@ -1,9 +1,9 @@
-"""BRC2: G10a, G10b, and whether the galaxy law is needed on SPARC beside halos.   python3 -B grade.py -> grade.out, grade.json   (needs sparc_pulls.npz)
+"""BRC2: G10a, G10b, and whether the galaxy law is needed on SPARC beside halos.   python3 -B grade.py -> grade.out, grade.json   (needs sparc_pulls.npz from sparc.py solve, in $BRC2_SCRATCH; 4.7 MB, not committed)
 Grader: SPD1's grade_set, read only. Added pulls go on QX8's own Newton pull (as PKW1); 'own' = on SPARC's own.
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import json, os, sys
 from sparc import *
-LOG = []; GG = Q8.load_sparc(); n = len(GG); Z = np.load(os.path.join(HERE, "sparc_pulls.npz")); I29 = [q["name"] for q in GG].index("UGC02953"); IN = [int(np.argmin(np.abs(Q8.UPS - u))) for u in NODES]; J = {}
+LOG = []; GG = Q8.load_sparc(); n = len(GG); Z = np.load(os.path.join(SC, "sparc_pulls.npz")); I29 = [q["name"] for q in GG].index("UGC02953"); IN = [int(np.argmin(np.abs(Q8.UPS - u))) for u in NODES]; J = {}
 def P(s=""): print(s, flush=True); LOG.append(s)
 get = lambda f, i, k: Z[f"{i:03d}|{f}|{k}"].astype(float)
 nu_ = lambda g, a0: law(np.maximum(g, 1e-9) / a0) * a0

@@ -1,4 +1,4 @@
-"""BRC2 rows G10a, G10b: the added pulls on the 175 SPARC galaxies.   nice -n 10 python3 -B sparc.py cache | solve   ($BRC2_SCRATCH holds the cache; solve writes sparc_pulls.npz)
+"""BRC2 rows G10a, G10b: the added pulls on the 175 SPARC galaxies.   nice -n 10 python3 -B sparc.py cache | solve   ($BRC2_SCRATCH holds the cache; solve writes sparc_pulls.npz there, not committed)
 Matter: QX8's arrays (upper half, doubled), all cells in radius and height; UGC02953's gas refitted (`robust` of PKW's quick_look/fix.py, read, not rewritten). Halos: blw6_lib's m200 and coldin.
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import math, os, pickle, sys, time
@@ -79,4 +79,4 @@ if __name__ == "__main__":
         for k, x in enumerate(p.imap_unordered(cache_one if sys.argv[1] == "cache" else solve_one, range(n)), 1):
             if sys.argv[1] == "solve": D.update({f"{x[0]:03d}|{a}": v for a, v in x[1].items()})
             if k % 25 == 0 or k == n: print(f"{k}/{n} [{time.time() - t0:.0f} s]", flush=True)
-    if sys.argv[1] == "solve": np.savez_compressed(os.path.join(HERE, "sparc_pulls.npz"), **{a: v.astype(np.float32) for a, v in D.items()})
+    if sys.argv[1] == "solve": np.savez_compressed(os.path.join(SC, "sparc_pulls.npz"), **{a: v.astype(np.float32) for a, v in D.items()})
