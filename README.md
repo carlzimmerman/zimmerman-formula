@@ -14,13 +14,14 @@
 a₀ = ½ c √(G ρ_Λ). In the frozen theory (form B, frozen as v3s) the coefficient κ = ½, the cold share 5.41 and the screening
 length L* = 24 pc are FITTED. Gaia DR4 arrived on 2 December and was scored by the rows fixed before the data. The record now
 carries a seventeen-row gate card: each row has a frozen criterion, a final word and the datum that could change it. The card
-reads **10 PASS / 4 FAILS / 3 NOT DECIDED** (since 21 December 2026, when G13a was marked undecided; 11 / 4 / 2 before), and inside the frozen row set a clean sweep is not reachable. Two of the four
+reads **9 PASS / 4 FAILS / 4 NOT DECIDED** (since 21 December 2026, when G13a and then G12 were marked undecided; 11 / 4 / 2 before), and inside the frozen row set a clean sweep is not reachable. Two of the four
 fails (G10c, G11a) are also fails for ΛCDM on the record's own like-for-like grades, and a third (G0b) is a number fitted on both
 sides; all are listed below with the numbers. The blocks further down are kept as the record of their dates; where they differ, this block is current.
 
 | row | word | what it tests, and the deciding fact |
 |---|---|---|
-| G1, G3, G4, G5, G6, G7, G8, G9, G12, G14 | PASS | Cassini; PPN; the speed of gravitational waves; lensing slip; the L* floor; no particle; health; preferred-frame parameters α₁ = α₂ = 0; the Gaia DR4 Milky Way rotation curve (level with the halo predicted in advance, χ² 7.72 / 7.01 against 7.24, on a self-built curve); the CMB likelihood |
+| G1, G3, G4, G5, G6, G7, G8, G9, G14 | PASS | Cassini; PPN; the speed of gravitational waves; lensing slip; the L* floor; no particle; health; preferred-frame parameters α₁ = α₂ = 0; the CMB likelihood |
+| G12 | NOT DECIDED | the Gaia DR4 Milky Way rotation curve, on a self-built curve (word changed 21 December 2026, below): level with the halo predicted in advance (χ² 7.72 / 7.01 against 7.24; with the outer speeds repaired 40.3 / 32.2 against 34.2, where a gap of 9 decides), but the test could hardly have failed; waits a published DR4 curve with its covariance and a common speed error near 1 % |
 | G13a | NOT DECIDED | outer cluster shear on KiDS-Legacy (word changed 21 December 2026, below): its pass of 16 December needs a gas correction that reads 0.13 dex high on clusters with independent X-ray gas; with the survey's own calibration the row reads +1.89 / +2.03 against 2, and the miss with measured stars and gas (+2.41 / +2.42) is inside the errors once those of the inputs are counted; waits a cluster profile from a survey team; with rule 5 read as written (Carl's decision, 21 December 2026, below) the row can only fail from below, and cannot become a pass until the gas around clusters is measured |
 | G0b | FAILS, POSTULATED | the amount of cold dark energy a halo holds: the action's own flow does not deliver it and its symmetry fixes no amplitude |
 | G2 | FAILS, waits Gaia DR5 | wide binaries against the bare law's boost band (1.1614 to 1.1814 / 1.1917 to 1.2267): Gaia DR4 cannot separate the band from Newton at 3σ |
@@ -31,12 +32,12 @@ sides; all are listed below with the numbers. The blocks further down are kept a
 
 The table and its sources are in Sec. 7 of the flagship paper below and in
 [`FINAL_CLOSURE_2026_12_12.md`](qwen_4_push/AGENTS_2026_12_12/FINAL_CLOSURE_2026_12_12.md). The gate-table paper of 10 December
-(v3.3, DOI [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690)) reads ten passes, five fails and two undecided; G13a moved from fail to pass on 16 December and to undecided on 21 December.
+(v3.3, DOI [10.5281/zenodo.25030690](https://doi.org/10.5281/zenodo.25030690)) reads ten passes, five fails and two undecided; G13a moved from fail to pass on 16 December and to undecided on 21 December, and G12 from pass to undecided on 21 December.
 
 **Corrections to the record, 21 December 2026** ([Carl's decision](closure_2026_12_21/RHOC2_all_rows_swing/CARLS_DECISION_2026-12-21_RECORD_CORRECTIONS_README_STANDING.md);
 lanes [`RHOC1`](closure_2026_12_21/RHOC1_critical_density_regrade/RESULT.md), origin 8ad4750bb0, and
 [`RHOC2`](closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md), origin ca22c5adbe). These seven move no gate word: when they were entered the card read
-11 PASS / 4 FAILS / 2 NOT DECIDED on each footing (G13a changed later the same day, below), and on the critical-density footing alone every row keeps its word. The files
+11 PASS / 4 FAILS / 2 NOT DECIDED on each footing (G13a and G12 changed later the same day, below), and on the critical-density footing alone every row keeps its word. The files
 that print the superseded readings (the final closure file, the PRX1 addenda, the flagship) are kept as the record of their dates.
 1. G13a's +1.256 / +1.546 (final closure §50, PRX1 addendum A4, the flagship's gate table) are its two h cells (h = 0.672 / 0.686)
    on the canonical footing, not canonical / alt; the alt cells are +1.256 / +1.545.
@@ -57,7 +58,7 @@ that print the superseded readings (the final closure file, the PRX1 addenda, th
    to this row after the criterion-A grade is post hoc.
 
 **G13a is NOT DECIDED from 21 December 2026** ([Carl's decision](closure_2026_12_21/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md)).
-The card reads 10 PASS / 4 FAILS / 3 NOT DECIDED on each footing. The pass of 16 December rests on addendum A4, signed 46.9 hours after the
+With it the card read 10 PASS / 4 FAILS / 3 NOT DECIDED on each footing (G12 changed later the same day, below). The pass of 16 December rests on addendum A4, signed 46.9 hours after the
 number it grades. Its raw-photon gas reads 0.130 ± 0.014 dex above Chandra / XMM gas on 11 clusters
 ([`GDC1`](closure_2026_12_21/GDC1_cluster_gas_decider/RESULT.md)). With the KiDS team's own redshift and shear calibration
 the same cell reads +1.89 / +2.03 (h = 0.672 / 0.686) against the line of 2, and +2.41 / +2.42 with measured stars and the catalogue's gas
@@ -79,7 +80,16 @@ the lowest row (X-COP) at −1.1 / −0.9σ; the test would catch a share 25 % t
 As written, the rule gives clusters the same masses as ΛCDM within what the data can separate. Clusters therefore count neither for form B nor
 against it, and earlier lines saying that form B "passes" a cluster sample mean only that the floor holds. The decision was taken after the
 results were known: it is a weaker claim, not a better fit. G13a stays NOT DECIDED. **The reachable maximum is 12/17 on the adopted rules**
-(the ten passes, G15 and G16) **and 11/17 with the present theory.**
+(then the ten passes, G15 and G16; since G12's change the nine passes, G12, G15 and G16) **and 11/17 with the present theory.**
+
+**G12 is NOT DECIDED from 21 December 2026** ([Carl's decision](closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md)).
+The card reads 9 PASS / 4 FAILS / 4 NOT DECIDED on each footing. The gate sets the Gaia DR4 rotation curve against form B and against the best of
+four ΛCDM halos predicted in advance, and fails form B when the halo fits better by 9 in χ². It could hardly have failed: with any of those halos
+as the truth it would still pass form B at least 87 times in 100, because the self-built curve carries a common error of 3 %. That curve was also
+too low beyond 12 kpc, where the giants thin out faster than it assumed. Repaired, it still reads level: the gap goes from −0.48 / +0.23 to
+−6.11 / +2.02 (canonical / alt; negative favours the halo). Cepheids and giants placed by Gaia's own parallaxes read level too, −4.6 / −1.0. In both,
+speeds step up by about 11 km/s near 12 kpc; form B misses that step on either footing, and so does every allowed halo. The decision was taken after
+these numbers were known, and it takes a pass away. The reachable maximum keeps its value ([`MGR1`](closure_2026_12_21/MGR1_milky_way_gate_rescore/RESULT.md)).
 
 - **G0b, the amount is fitted.** A halo needs a set amount of cold dark energy. The action's own flow delivers a fraction 0.0095 to
   0.068 / 0.0086 to 0.062 of it (8 to 100 times short), and its shift symmetry selects no amplitude. By

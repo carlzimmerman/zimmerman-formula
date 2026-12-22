@@ -196,7 +196,7 @@ the criterion-A grade is post hoc.
 
 **13. Gate G13a, outer cluster shear, reads NOT DECIDED (entered 21 December 2026, Carl's decision, later the same day than item
 12).** Decision file [`CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md`](closure_2026_12_21/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md).
-The card reads **10 PASS / 4 FAILS / 3 NOT DECIDED** on each footing, in place of the 11 / 4 / 2 of item 12. The pass of 16 December
+With it the card read **10 PASS / 4 FAILS / 3 NOT DECIDED** on each footing, in place of the 11 / 4 / 2 of item 12 (item 15 changes it again). The pass of 16 December
 holds only under PRX1 addendum A4, signed 46.9 hours after the number it grades. A4's raw-photon gas reads 0.130 ± 0.014 dex above
 Chandra / XMM gas on 11 clusters ([`GDC1`](closure_2026_12_21/GDC1_cluster_gas_decider/RESULT.md)). With the KiDS team's own
 redshift and shear calibration the same cell reads +1.89 / +2.03 (h = 0.672 / 0.686) against the line of 2, and +2.41 / +2.42 with
@@ -219,9 +219,20 @@ earlier "passes" on LoCuSS, CCCP, CLASH, SPT, X-COP and groups mean that the flo
 lowest row X-COP at −1.1 / −0.9σ, power for a share 25 % too high and none for 10 % ([`cld_floor.out`](closure_2026_12_21/CLD_ten_cluster_doors/cld_floor.out)).
 Rule 5 as written gives clusters the same masses as ΛCDM within what the data can separate ([`CLD`](closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md)),
 so clusters count neither for form B nor against it. Taken after the results were known: a weaker claim, not a better fit. G13a stays NOT DECIDED
-and on its present reading cannot become a PASS; the card stays 10 / 4 / 3. The reachable maximum is **12/17** on the adopted rules (the ten passes,
-G15 and G16) and **11/17** with the present theory (the ten passes and G15). A measurement of the baryons between R500 and turnaround, without a
+and on its present reading cannot become a PASS; the card stayed 10 / 4 / 3 (item 15 changes it). The reachable maximum is **12/17** on the adopted rules (then the ten passes,
+G15 and G16) and **11/17** with the present theory (then the ten passes and G15). A measurement of the baryons between R500 and turnaround, without a
 total mass, would make the row two-sided again.
+
+**15. Gate G12, the Gaia DR4 Milky Way rotation curve, reads NOT DECIDED (entered 21 December 2026, Carl's decision, later the same day than item
+14).** Decision file [`CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md`](closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md).
+The card reads **9 PASS / 4 FAILS / 4 NOT DECIDED** on each footing, in place of the 10 / 4 / 3 of items 13 and 14. The gate could hardly have
+failed: with any of the four halos predicted in advance as the truth it passes form B at least 87 times in 100, because of the 3 % common error of the
+self-built curve. With the outer speeds repaired (the giants thin out faster beyond 12 kpc than the curve assumed) it still reads LEVEL, Δχ² −6.11 /
++2.02 against the line of −9 (before −0.48 / +0.23). Cepheids and Gaia-placed giants with measured errors read LEVEL too, −4.6 / −1.0. Both tracers step
+up by about 11 km/s near 12 kpc, which form B and every allowed halo miss ([`MGR1`](closure_2026_12_21/MGR1_milky_way_gate_rescore/RESULT.md)).
+Taken after the results were known; it takes a pass away. The reachable maximum keeps its value: **12/17** on the adopted rules (the nine passes, G12,
+G15 and G16) and **11/17** with the present theory (the nine passes, G12 and G15). A published DR4 curve with its covariance, 3 % or less per bin out to
+27 kpc and a common speed error near 1 % could decide it.
 
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
@@ -1502,6 +1513,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   10 PASS / 4 FAILS / 3 NOT DECIDED; Revision 13 block, item 13.
 - **2026-12-21, later still:** cluster predictions use rule 5 as written (baryons that fell in), by Carl's decision; "passes" on cluster samples
   now mean "the floor holds"; the reachable maximum is 12/17 on the adopted rules, 11/17 with the present theory; Revision 13 block, item 14.
+- **2026-12-21, later again:** G12 (the Gaia DR4 Milky Way rotation curve) reads NOT DECIDED instead of PASSES, by Carl's decision; the card is
+  9 PASS / 4 FAILS / 4 NOT DECIDED; the reachable maximum keeps its value; Revision 13 block, item 15.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.
