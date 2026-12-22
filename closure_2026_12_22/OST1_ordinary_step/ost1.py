@@ -63,8 +63,8 @@ def spread(S, E):
 def keep(T, vf=80.0, Q=2, inc=(30.0, 90.0)): return [g for g in T.values() if g["Q"] <= Q and inc[0] <= g["inc"] <= inc[1] and g["Vf"] >= vf]
 def place(g, a0, how):
     if how != "pull": return how * g["Rd"]
-    mw = milky(); i = np.argsort(mw["r"]); t = float(np.interp(XMW, mw["r"][i], ((mw["st"] + mw["gs"]) / mw["r"])[i]))   # the rings are listed by kind of star, not in order; b = (g["st"] + g["gs"]) / g["r"]; k = np.where((b[:-1] >= t) & (b[1:] < t))[0]
-    if len(k) == 0: return None
+    mw = milky(); i = np.argsort(mw["r"]); t = float(np.interp(XMW, mw["r"][i], ((mw["st"] + mw["gs"]) / mw["r"])[i])); b = (g["st"] + g["gs"]) / g["r"]; k = np.where((b[:-1] >= t) & (b[1:] < t))[0]
+    if len(k) == 0: return None   # (above: the rings are listed by kind of star, not in order)
     k = k[-1]; return float(np.exp(np.interp(math.log(t), [math.log(b[k + 1]), math.log(b[k])], [math.log(g["r"][k + 1]), math.log(g["r"][k])])))
 def sample(gs, a0, how=4.5, **kw):
     o = []

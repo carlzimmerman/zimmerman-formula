@@ -2,6 +2,8 @@
 
 22 December 2026. Rules: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), [AMENDMENT_A1.md](AMENDMENT_A1.md). What went differently: [DEPARTURES.md](DEPARTURES.md). Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
+**Added later the same day:** [OST1](../OST1_ordinary_step/RESULT.md) measured the same step in 44 other galaxies. Theirs are about as large, and with their spread on the disc rows both footings read ONE FIELD FITS. The frozen words below stay as they are.
+
 Thirty numbers from ten measurements, 8 to 222 kpc, against one form B field with nothing free but the star mass inside its measured range.
 
 ## By the frozen rules
