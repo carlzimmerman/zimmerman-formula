@@ -58,3 +58,7 @@ GDL1's trial (-15.1 on canonical) was made on MWD1's curve of DR4 giants. The ga
 
 ## Files
 `mgr1_prep.py` (star file, kept outside the repository), `mgr1_core.py` (pinned scorers), `mgr1.py` (T1 to T3), `mgr1_sb1_repaired_mwb1.json` (the repaired curve in the scorers' format), `mgr1_extra.py` (sections 2 and 3, after the fact), `mgr1_power.py`, `mgr1_bites.py`, `mgr1_lean.py`; outputs `.out` and `.json`; `DEPARTURES.md`.
+
+## Later the same day: who decides the gate
+
+Carl's decision (b), [`CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md`](CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md): published DR4 measurements decide G12 and the self-built curve is information. `g12_rule.py` (output `g12_rule.out`, `.json`) applies it: NOT DECIDED on both footings, all 13 planted checks pass. A published curve that follows a halo now fails form B on each footing; under the old rule the self-built curve blocked that. The decision file calls a fail on canonical likely once Monari's covariance is out; the script, run after it, says it is closer than that: the gap is -10.1 with independent points and -9.5 to -7.7 with neighbours correlated over 1 to 8 kpc, against the line of -9.
