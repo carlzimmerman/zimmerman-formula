@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""LDR2 beside the words (no word): the most any galaxy property could sort simulated lone red galaxies, namely by the mass of their halo itself, in the shares and at the star masses of the real slow, middle and fast classes. python3 -W ignore -B ldr2_halos.py <foot> <sorted|noisy|blind> [sdss] -> tmp/halos_*.json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
+from ldr2_core import *
+def simsky(sdss=False):
+    D = [dict(np.load(os.path.join(T2, f"sim_{x}.npz") if sdss else os.path.join(HL, "tmp", f"fair_{x}.npz"))) for x in range(3)]; off = np.cumsum([0] + [len(d["L"]) for d in D]); S = dict(lm=np.concatenate([d["L"] for d in D]), ok=np.concatenate([d["ok"] & (sdss | ~d["veto"]) for d in D]), mv=np.concatenate([d["mv"] for d in D]), i=np.concatenate([d["i"] + o for d, o in zip(D, off)]), **{k: np.concatenate([d[k] for d in D]).astype(float) for k in ("R", "dv", "dl")}); k = S["ok"][S["i"]]; [S.__setitem__(n, S[n][k]) for n in ("i", "R", "dv", "dl")]; S["has"] = np.zeros(len(S["lm"]), bool); S["has"][S["i"]] = True; S["red"] = np.ones(len(S["lm"]), bool); return S
+if __name__ == "__main__":
+    f, how = sys.argv[1:3]; SD = len(sys.argv) > 3; TG = "_sdss" if SD else ""; R = sky("fresh"); LH = lnH(R, f)[0]; cl = classes(R); real = R["has"] & R["ok"]; S = simsky(SD); rng = np.random.default_rng(3); key = S["mv"] + {"sorted": 0., "noisy": .3, "blind": 0.}[how] * rng.standard_normal(len(S["mv"])); key = rng.random(len(key)) if how == "blind" else key; lab = np.full(len(S["lm"]), -1); lh = np.zeros(len(S["lm"]), np.float32)
+    for lo in np.arange(10.9, 11.79, .1):
+        r = real & (R["lm"] >= lo) & (R["lm"] < lo + .1); s = np.flatnonzero(S["has"] & (S["lm"] >= lo) & (S["lm"] < lo + .1)); n = np.array([(r & cl[c]).sum() for c in CL], float); e = np.round(np.cumsum(n / n.sum()) * len(s)).astype(int); o = s[np.argsort(key[s], kind="stable")]
+        for a, (p, q) in enumerate(zip(np.r_[0, e[:-1]], e)): lab[o[p:q]] = a; m = r & cl[CL[a]]; lh[o[p:q]] = LH[m].mean() if m.any() else LH[r].mean()
+    out = {}
+    for a, c in enumerate(CL): x = S["has"] & (lab == a); q, r = q_of(S, x, np.repeat(lh[None], 61, 0), f, nb=60); out[c] = dict(q=float(np.exp(q[0])), e=float(q[1:].std()), hosts=r["hosts"], pairs=r["pairs"], kms=float(r["kms"][0]), halo=float(np.median(S["mv"][x])), lm=float(S["lm"][x].mean())); print(f"[{f}]{TG} {how:7s} {c:7s} halo {out[c]['halo']:.2f} star mass {out[c]['lm']:.2f} q {out[c]['q']:.2f} (ln err {out[c]['e']:.2f}) hosts {r['hosts']} pairs {r['pairs']} {out[c]['kms']:.0f} km/s", flush=True)
+    json.dump(out, open(os.path.join(T2, f"halos_{f}_{how}{TG}.json"), "w"))

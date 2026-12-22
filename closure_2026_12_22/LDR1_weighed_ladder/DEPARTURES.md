@@ -6,3 +6,9 @@ Before any real companion speed of this lane was read:
 - **D3, grid.** N is searched up to 40, not 16: ordinary halos need 18 in the top bin.
 - **D4, KA1** compares the weighing with KND1's own weighing step on KND1's masses. This lane's own weighing (quadratic, one scale) gives 2.14 on the lone red hosts of 10.9 to 11.3; KND1 has 2.05 on its mix of hosts.
 - **D5, KA3** is a linear estimate of the share of a companion-like Gaussian (width of one law speed), since a share fitted between 0 and 1 cannot show a negative one.
+
+After the real speeds were read:
+- **D6, addendum A3** (51f2efdb8f, committed before its own numbers): a simulated sample chosen and weighted like the real one, because the frozen halo ladder was not selected the same way. Post hoc; sets no frozen word.
+- **D7, the map by central speed** (`ldr1_flip.py`) was made after the words were read, because the frozen side check (thirds of central speed) showed a large split. Post hoc; it sets no word here. LDR2 tests it on other sky.
+- **D8, frozen "reported" items not run:** the need of blue galaxies (no top bin to compare with), and the X-ray groups and clusters on the same axis (only their stored FLP1 numbers exist, on another radius).
+- **D9, a misplaced file.** `ldr1_prep.py` wrote its text output into the neighbouring folder KND1_what_kind. It was moved here and the path mended; no number changed.
