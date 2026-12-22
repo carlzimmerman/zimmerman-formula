@@ -1,12 +1,16 @@
 """E4: per-galaxy ingredients on SHO23's mass model (set A, no speeds used), stored in ../cache/e4_GALAXY.npz. Arrays (5,5,n) unless said.
 gN Newton pull; act the action's pull (stored T); msph baryon mass inside the sphere r=R; mph extra mass inside that sphere of the quasi-linear field (its flux); Mb total baryons (5,5);
 iso_K pull of a cloud of 1 M_b with density exp(-Phi/s2), s2 = k sqrt(G M_b a0), Phi the galaxy's own (quasi-linear) potential, its own weight left out.
-nice -n 10 python3 -B e4_make.py PART OF"""
+nice -n 10 python3 -B e4_make.py PART OF [SETS]   (SETS other than A only after ADDENDUM_A13.md is committed; no speed is used in any case)"""
 import os,sys,time; H=os.path.dirname(os.path.abspath(__file__)); L=os.path.dirname(H); sys.path.insert(0,L); sys.dont_write_bytecode=True
 import numpy as np, s39_try as Y, s39_fit as F
 import sho23_solver as S, sho23_field as SF
 KS=dict(i22=2/9,i10=.1,i05=.05,i30=.3); a,b=int(sys.argv[1]),int(sys.argv[2]); t0=time.time(); n0=0
-for n in F.names("A")[a::b]:
+sets=sys.argv[3] if len(sys.argv)>3 else "A"
+if sets!="A":
+    import s39_final as Z
+    if not Z.frozen(): sys.exit("refused: ADDENDUM_A13.md is not committed")
+for n in F.names(sets)[a::b]:
     f=os.path.join(L,"cache","e4_"+n+".npz")
     if os.path.exists(f): continue
     m=Y.model(n)
