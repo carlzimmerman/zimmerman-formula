@@ -34,6 +34,7 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 from fractions import Fraction
 from math import gcd, log, pi
@@ -140,6 +141,15 @@ def read_register():
     path = os.path.join(HERE, "kappa_attempts_register.csv")
     with open(path, newline="") as fh:
         rows = list(csv.DictReader(fh))
+    # Rows are never edited (rules, section 9). An audit row "CORRECTION of Knnn" that carries a kappa
+    # supplies it for row Knnn, but only where that row's own kappa is blank.
+    by_id = {r["kid"]: r for r in rows}
+    for r in rows:
+        m = re.match(r"CORRECTION of (K\d+)\b", r["mechanism"] or "")
+        if m and r["cls"] == "audit" and as_float(r["kappa"]) is not None:
+            old = by_id.get(m.group(1))
+            if old is not None and not (old["kappa"] or "").strip():
+                old["kappa"] = r["kappa"]
     return rows
 
 
