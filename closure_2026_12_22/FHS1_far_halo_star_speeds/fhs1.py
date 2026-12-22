@@ -65,11 +65,11 @@ def load_bhb():
     assert np.array_equal(np.asarray(rv["TARGETID"]), np.asarray(fm["TARGETID"]))
     v, ev, d = np.asarray(rv["VRAD"], float), np.asarray(rv["VRAD_ERR"], float), np.asarray(fm["DIST"], float)
     ok = np.asarray(rv["PRIMARY"]).astype(bool) & np.isfinite(v) & (ev > 0) & (d > 0) & np.isfinite(np.asarray(fm["MAG_DERED_G"], float)) & np.isfinite(np.asarray(fm["ABS_MAG_G"], float))
-    sid = np.asarray(ga["SOURCE_ID"]).astype(np.int64); ref = np.asarray(fm["REF_ID"]).astype(np.int64); X = {}
+    sid = np.asarray(ga["SOURCE_ID"]).astype(np.int64); X = {}
     for x in csv.DictReader(open(F_XM)):
         if x["probable_match"].strip().lower() == "true": X.setdefault(int(x["dr3_source_id"]), []).append(x)
     n = len(v); pm = np.full((n, 5), np.nan)
-    for i in np.where(ok & (sid > 0) & (sid == ref))[0]:
+    for i in np.where(ok & (sid > 0))[0]:   # run 1 also asked REF_ID == SOURCE_ID, which is 0 for faint stars and lost 21 of 24 matches (DEPARTURES 1)
         q = X.get(int(sid[i]), [])
         if len(q) == 1:
             t = [float(q[0][k]) if q[0][k] else np.nan for k in ("pmra", "pmdec", "pmra_error", "pmdec_error", "pmra_pmdec_corr", "ruwe")]

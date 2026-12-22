@@ -1,4 +1,4 @@
-# FHS1 data fetched for this lane (the two tables stay on disk and are not committed; they belong to their authors)
+# FHS1 data fetched for this lane (the tables stay on disk and are not committed; they belong to their authors)
 
 Anonymous queries to the official VizieR mirror at the Center for Astrophysics (vizier.cfa.harvard.edu, asu-tsv), 2026-12-22.
 
@@ -10,3 +10,7 @@ Anonymous queries to the official VizieR mirror at the Center for Astrophysics (
 The hashes include VizieR's own date lines, so a new download has another hash but the same rows.
 Already on disk from earlier lanes: DESI DR1 MWS BHB v1.0 (RAW1), PS1 RR Lyrae (Sesar et al. 2017), DES Y6 RR Lyrae (Stringer et al. 2021),
 Gaia DR4 `vari_rrlyrae` with astrometry and the DR3 to DR4 match of the BHB (OCR1, OCR1B).
+
+After the result, by `../fhs1_gaia_query.sh` (anonymous queries to the public Gaia archive, gaiadr4.gaia_source, 2026-12-22; run twice, same rows):
+- `gaia_dr4_rv73.csv`: DR4 astrometry and class probabilities at the positions of the 73 radial-speed stars. sha256 a7380b0796460a238fac1768bf3d75e99dca036904fb8214cfbd509e332fbff7
+- `gaia_dr4_pm174.csv`: the same for the 174 proper-motion stars. sha256 902673e7f6e1edb6ac8792ae6f753b6a4acbe5aa6b59bfc8c1c598e7847ca662
