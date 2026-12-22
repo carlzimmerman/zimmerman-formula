@@ -1,0 +1,120 @@
+== Q0. The free function e(u)
+PASS Q0_m3: point mass, pull over the law - 1 at g_N/a0 = 1e-4 .. 100: +3e-05, +3e-05, +2e-05, +4e-06, +1e-07, +3e-08; e = 1.7214/sqrt(u) thin, 0.2716/u dense
+PASS Q0_m4: point mass, pull over the law - 1 at g_N/a0 = 1e-4 .. 100: +3e-05, +3e-05, +2e-05, +4e-06, +1e-07, +3e-08; e = 2.1881/sqrt(u) thin, 0.2901/u dense
+PASS Q0_m0: point mass, pull over the law - 1 at g_N/a0 = 1e-4 .. 100: +3e-05, +3e-05, +2e-05, +4e-06, +1e-07, +3e-08; e = 0.3868/sqrt(u) thin
+   m = 3: peak.py's e over this one - 1 at u = 1e-6, 1e-5 .. 1e4: -9e-07, -7e-07, -4e-07, +1e-07, +9e-07, +1e-06, +2e-05, +7e-06, +2e-05, +2e-03, +2e-01
+   m = 4: peak.py's e over this one - 1 at u = 1e-6, 1e-5 .. 1e4: -1e-06, -8e-07, -5e-07, -3e-07, +1e-09, -1e-06, +9e-06, +5e-05, +1e-03, +4e-02, +1e+00
+
+== Convexity, window by window
+   W = rho^2 e(u) c^m has det(Hessian) = m(m-1) e^2 c^(2m-2) Q(u), Q = f'' + (m-2-f')(1+f')/(m-1), f = ln e, ' = d/dln u. Newton + W: det = m(m-1) e c^(m-2) (2 + e c^m Q).
+   m = 3: Q < 0 for u from 0.12 to 5.15, least -0.099; so on EVERY background S >= min(e Q)/2 = -0.0481 (c <= 1), and 1 + S >= 0.9519
+   m = 4: Q < 0 for u from 0.104 to 2, least -0.100; so on EVERY background S >= min(e Q)/2 = -0.0594 (c <= 1), and 1 + S >= 0.9406
+PASS Q1_m3: Newton plus extra positive on every background, at every wavelength, by the bound (at least 0.952 of Newton's)
+PASS Q1_m4: Newton plus extra positive on every background, at every wavelength, by the bound (at least 0.941 of Newton's)
+
+== Q1, Q2 in places (S = extra over Newton's second variation; G = a0 = 1)
+   even medium: p = 0, so for m = 3 and 4 all three second derivatives vanish: S = 0 exactly at every wavelength. The plain soft window (m = 0) has S > 0 there.
+   sheet, Sigma G/a0 = 0.01, thickness 1, k = 0.1 .. 10: S of the sheet's own ripple (least over vertical shapes): 1.85 (1.5e-01), 2.03 (9.1e-02), 2.03 (1.7e-03), 1.1 (1.8e-07), 0.252 (4.3e-13)
+   sheet, Sigma G/a0 = 0.1, thickness 1, k = 0.1 .. 10: S of the sheet's own ripple (least over vertical shapes): 0.396 (3.7e-02), 0.445 (2.2e-02), 0.473 (4.1e-04), 0.28 (4.5e-08), 0.0701 (1.2e-13)
+   sheet, Sigma G/a0 = 1, thickness 1, k = 0.1 .. 10: S of the sheet's own ripple (least over vertical shapes): 0.0466 (5.9e-03), 0.0545 (3.5e-03), 0.0654 (6.4e-05), 0.047 (7.9e-09), 0.015 (2.5e-14)
+   sheet, Sigma G/a0 = 10, thickness 1, k = 0.1 .. 10: S of the sheet's own ripple (least over vertical shapes): 0.00433 (5.8e-04), 0.00505 (3.4e-04), 0.00605 (6.1e-06), 0.00459 (8.0e-10), 0.00181 (3.2e-15)
+   sheet, Sigma G/a0 = 100, thickness 1, k = 0.1 .. 10: S of the sheet's own ripple (least over vertical shapes): 0.00043 (5.6e-05), 0.0005 (3.3e-05), 0.000596 (6.0e-07), 0.000444 (7.7e-11), 0.000169 (2.8e-16)
+   thread, G lambda/(a0 b) = 0.01, k = 0.1 .. 3: 10.2 (1.2e+00), 8.66 (8.8e-01), 7.08 (2.8e-02), 3.58 (4.3e-06)
+   thread, G lambda/(a0 b) = 0.1, k = 0.1 .. 3: 2.91 (3.3e-01), 2.39 (2.5e-01), 1.93 (8.0e-03), 1 (1.2e-06)
+   thread, G lambda/(a0 b) = 1, k = 0.1 .. 3: 0.668 (7.6e-02), 0.503 (5.8e-02), 0.391 (1.9e-03), 0.218 (2.9e-07)
+   thread, G lambda/(a0 b) = 10, k = 0.1 .. 3: 0.0959 (1.0e-02), 0.06 (7.9e-03), 0.0437 (2.7e-04), 0.0272 (4.2e-08)
+   thread, G lambda/(a0 b) = 100, k = 0.1 .. 3: 0.00929 (9.6e-04), 0.00564 (7.4e-04), 0.00411 (2.5e-05), 0.00254 (4.0e-09)
+   m = 3, lone lump, core and surroundings together, G M/(a0 b) = 0.01, 0.1 .. 1e3: least and largest S over round ripples: 2.7e+00 to 7.6e+02, 8.2e-01 to 2.4e+02, 2.2e-01 to 76, 4.4e-02 to 24, 4.9e-03 to 7.1, 4.6e-04 to 2
+   m = 4, lone lump, core and surroundings together, G M/(a0 b) = 0.01, 0.1 .. 1e3: least and largest S over round ripples: 2.7e-01 to 8e+02, 7.9e-02 to 2.5e+02, 2.0e-02 to 80, 3.6e-03 to 25, 3.6e-04 to 7.3, 3.5e-05 to 1.9
+   160 random backgrounds (one to three nested Gaussians, sheet, thread or lump, half of them in an even medium), 11 ripple shapes each: least S -6.9e-16 (m = 3), -1.9e-17 (m = 4)
+   why the negative band does not show: a ripple cannot sit in one window size alone. At a lump's centre the cost of confining it in ln s against the band's gain leaves the lowest value at +1.7e-01 (m = 3), +2.4e-01 (m = 4)
+PASS Q2a_m3: extra part never negative on average in any place tried, least S -6.9e-16 (rounding is about 1e-15)
+MISS Q2b_m3: the convexity test (which would prove it for every background)
+PASS Q2a_m4: extra part never negative on average in any place tried, least S -1.9e-17 (rounding is about 1e-15)
+MISS Q2b_m4: the convexity test (which would prove it for every background)
+
+   second route: energy of a rippled sheet summed on a grid, second difference in the ripple, against the formula
+   Sigma 0.05, k 0.3: formula 0.7348, grid 0.7363
+   Sigma 0.05, k 1: formula 0.7615, grid 0.7628
+   Sigma 1, k 1: formula 0.0654, grid 0.0655
+   Sigma 10, k 0.3: formula 0.0050, grid 0.0051
+PASS Q2_route2: the two agree to 2.1e-03
+
+== Q3. Is the energy bounded below?
+   c <= 1 for matter of positive density (a smoothed density is a mixture of Gaussians: -s Lap rho_s/rho_s = 3 - <q^2>), so 0 <= weight <= 1; rho_s <= M (2 pi s)^(-3/2);
+   m = 3: extra energy of ANY arrangement of mass M is above -38.4 G M^2/r_M (r_M^2 = GM/a0, windows up to 1000 r_M; grows as the log of that, as in every such law); one point has -4.8
+   m = 4: extra energy of ANY arrangement of mass M is above -47.3 G M^2/r_M (r_M^2 = GM/a0, windows up to 1000 r_M; grows as the log of that, as in every such law); one point has -4.6
+PASS Q3_m3: bounded at fixed mass whatever the shape: no gain without end from lumps, threads or rings; a still round gas ball (5/3) is stable at every size (least breathing value 0.51; Newton 0.50)
+PASS Q3_m4: bounded at fixed mass whatever the shape: no gain without end from lumps, threads or rings; a still round gas ball (5/3) is stable at every size (least breathing value 0.51; Newton 0.50)
+
+== Q4. Break-up of discs (own line: speed needed to hold the disc at most 1.25 of the plain algebraic law's)
+   canonical, faint disc (5 Msun/pc^2, g_N/a0 0.05): speed needed, km/s: Newton 0.0, algebraic 2.9, m = 0 7.6, m = 3 5.0, m = 4 0.0; m = 3 over algebraic 1.73, m = 4 0.00
+      S of m = 3 at 1/k = 5, 1.5, 0.5, 0.15, 0.05 kpc: 2.1, 2.3, 2.5, 1.8, 0.59; algebraic 1.8 at all; fastest growth with no random speed, over algebraic: 0.95
+   canonical, the Sun's place (44.3 Msun/pc^2, g_N/a0 1.22): speed needed, km/s: Newton 5.5, algebraic 7.6, m = 0 17.7, m = 3 15.2, m = 4 10.5; m = 3 over algebraic 2.01, m = 4 1.39
+      S of m = 3 at 1/k = 5, 1.5, 0.5, 0.15, 0.05 kpc: 0.52, 0.58, 0.65, 0.49, 0.17; algebraic 0.14 at all; fastest growth with no random speed, over algebraic: 1.19
+   canonical, bright inner disc (500 Msun/pc^2, g_N/a0 4.62): speed needed, km/s: Newton 22.7, algebraic 24.1, m = 0 28.0, m = 3 27.3, m = 4 24.9; m = 3 over algebraic 1.13, m = 4 1.03
+      S of m = 3 at 1/k = 5, 1.5, 0.5, 0.15, 0.05 kpc: 0.061, 0.069, 0.084, 0.076, 0.033; algebraic 0.025 at all; fastest growth with no random speed, over algebraic: 1.00
+   alt, faint disc (5 Msun/pc^2, g_N/a0 0.04): speed needed, km/s: Newton 0.0, algebraic 3.5, m = 0 8.5, m = 3 6.0, m = 4 0.0; m = 3 over algebraic 1.68, m = 4 0.00
+      S of m = 3 at 1/k = 5, 1.5, 0.5, 0.15, 0.05 kpc: 2.4, 2.6, 2.8, 2, 0.65; algebraic 2 at all; fastest growth with no random speed, over algebraic: 0.95
+   alt, the Sun's place (44.3 Msun/pc^2, g_N/a0 1.01): speed needed, km/s: Newton 5.5, algebraic 8.0, m = 0 19.3, m = 3 16.5, m = 4 11.2; m = 3 over algebraic 2.05, m = 4 1.39
+      S of m = 3 at 1/k = 5, 1.5, 0.5, 0.15, 0.05 kpc: 0.6, 0.66, 0.74, 0.56, 0.2; algebraic 0.17 at all; fastest growth with no random speed, over algebraic: 1.20
+   alt, bright inner disc (500 Msun/pc^2, g_N/a0 3.82): speed needed, km/s: Newton 22.7, algebraic 24.5, m = 0 29.2, m = 3 28.2, m = 4 25.3; m = 3 over algebraic 1.15, m = 4 1.03
+      S of m = 3 at 1/k = 5, 1.5, 0.5, 0.15, 0.05 kpc: 0.074, 0.084, 0.1, 0.091, 0.039; algebraic 0.032 at all; fastest growth with no random speed, over algebraic: 1.00
+   information only, added after the numbers: real speeds, stars and gas together. Largest 2 pi G k T (1 + S) Sum Sigma/(kappa^2 + k^2 c^2); below 1 the disc holds:
+      canonical, faint disc: Newton 0.22, m = 3 0.78
+      canonical, the Sun's place: Newton 0.41, m = 3 0.66
+      canonical, bright inner disc: Newton 0.62, m = 3 0.67
+      alt, faint disc: Newton 0.22, m = 3 0.85
+      alt, the Sun's place: Newton 0.41, m = 3 0.70
+      alt, bright inner disc: Newton 0.62, m = 3 0.68
+
+== Q5. Two near bodies and their surroundings
+   thin sheet, uncut, S at k h = 3, 10, 30, 100: 4.3e-01, 1.0e-01, 2.2e-02, 3.8e-03: falls as k^-1.44 (hand: -1.5): the force between small ripples goes back to Newton's
+   one body's own pull at g_N/a0 = 1, even medium of b times (mass / distance^3): change of the extra pull: b 0.0001: -4.3e-02, b 0.001: -1.6e-01, b 0.01: -4.6e-01, b 0.1: -8.8e-01
+   one body's own pull at g_N/a0 = 100, even medium of b times (mass / distance^3): change of the extra pull: b 0.0001: -1.3e-01, b 0.001: -3.3e-01, b 0.01: -6.3e-01, b 0.1: -9.3e-01
+   So the extra pull of a body IS weakened by an even medium around it, far more than in proportion to b, because wide windows count. (Newton's part never changes.) Galaxies in the mean density of today, if the windows read the full density:
+      canonical, ordinary matter 6.7 Msun/kpc^3: change of the extra pull at 30, 100, 300 kpc for 1e9 | 1e10 | 1e11 Msun: -4%, -31%, -91% | -1%, -9%, -48% | -0%, -2%, -16%
+      canonical, all matter 43 Msun/kpc^3: change of the extra pull at 30, 100, 300 kpc for 1e9 | 1e10 | 1e11 Msun: -13%, -65%, -102% | -3%, -26%, -84% | -1%, -7%, -40%
+      alt, ordinary matter 6.7 Msun/kpc^3: change of the extra pull at 30, 100, 300 kpc for 1e9 | 1e10 | 1e11 Msun: -4%, -31%, -91% | -1%, -9%, -48% | -0%, -2%, -16%
+      alt, all matter 43 Msun/kpc^3: change of the extra pull at 30, 100, 300 kpc for 1e9 | 1e10 | 1e11 Msun: -13%, -65%, -102% | -3%, -26%, -84% | -1%, -7%, -40%
+   canonical, cut at 24 pc, a lone star of 1 Msun: extra over Newton 4.3e-12 at 100 AU, 3.7e-15 at Saturn (2.4e-19 m/s^2, line 6.9e-15); it grows as distance cubed. Uncut the star would have the whole law, a0 at Saturn
+PASS Q5_canonical: with the cut, the pull between near bodies is Newton's, whatever stands around
+   alt, cut at 24 pc, a lone star of 1 Msun: extra over Newton 4.7e-12 at 100 AU, 4.1e-15 at Saturn (2.7e-19 m/s^2, line 6.9e-15); it grows as distance cubed. Uncut the star would have the whole law, a0 at Saturn
+PASS Q5_alt: with the cut, the pull between near bodies is Newton's, whatever stands around
+
+== Q6. The actions of BLW5 with this law
+   W1: at rest Phi = S*r + r (times Newton's factor), slip 0, waves omega^2 = [k**2/(3*S)]
+   W3: at rest Phi = S*r + r (times Newton's factor), slip 0, waves omega^2 = none
+   W4: at rest Phi = S*r + r + r_c (times Newton's factor), slip 0, waves omega^2 = none
+PASS Q6_static: E[phi] is any functional of the slice's matter (Lap phi), so the static limit is this law exactly and light bends as mass pulls; the traceless curvature is untouched, so gravity waves move at c
+   What is new. The windows must read the FULL density. Lap phi alone gives the contrast rho - mean, which passes through zero in voids while p > 0; there c has no bound and W grows as (contrast)^(-3/2):
+      p fixed at 1, density read 1: W = 0.289
+      p fixed at 1, density read 0.1: W = 26.7
+      p fixed at 1, density read 0.01: W = 1.36e+03
+      p fixed at 1, density read 0.001: W = 5.05e+04
+   Cure: add the slice mean of the density (one more global quantity). Then rho_s > 0 and c <= 1 in W3 and W4, where phi follows matter alone; in W1 the clock's wave adds to Lap phi, and in empty places could drive it below zero.
+   Even universe: p = 0, E = 0, and it stays zero to second order in ripples: the expansion law and linear growth are untouched. In W1 the clock's wave then has no linear form there (energy about |eta|^(3/2)): stiff, positive, but not an ordinary wave.
+   canonical: W1, galaxy at 600 km/s, change of the extra pull (3 S v^2/c^2, largest S over ripple sizes) at 30, 100, 300 kpc: 1e9 | 1e10 | 1e11 Msun: 8e-04, 3e-03, 8e-03 | 3e-04, 9e-04, 3e-03 | 8e-05, 3e-04, 8e-04; W3, W4: of order v^2/c^2 = 4e-06
+      frame numbers at Saturn with the cut: alpha1 -3e-14, alpha2 -4e-15 (lines 1e-4, 4e-7); without it alpha2 = -1.4e-06: FAILS
+   alt: W1, galaxy at 600 km/s, change of the extra pull (3 S v^2/c^2, largest S over ripple sizes) at 30, 100, 300 kpc: 1e9 | 1e10 | 1e11 Msun: 9e-04, 3e-03, 9e-03 | 3e-04, 1e-03, 3e-03 | 8e-05, 3e-04, 9e-04; W3, W4: of order v^2/c^2 = 4e-06
+      frame numbers at Saturn with the cut: alpha1 -3e-14, alpha2 -4e-15 (lines 1e-4, 4e-7); without it alpha2 = -1.7e-06: FAILS
+
+== Words (member with the cut at 24 pc)
+   canonical m = 3 W1: FAILS AT Q2 (extra part alone: time field's own wave), Q4 (disc break-up)  [on the average test alone Q2 would be met]
+   canonical m = 3 W3: FAILS AT Q4 (disc break-up)
+   canonical m = 3 W4 (post hoc in BLW5): FAILS AT Q4 (disc break-up)
+   LANE WORD canonical m = 3: FAILS AT Q4 (disc break-up)
+   canonical m = 4 W1: FAILS AT Q2 (extra part alone: time field's own wave), Q4 (disc break-up)  [on the average test alone Q2 would be met]
+   canonical m = 4 W3: FAILS AT Q4 (disc break-up)
+   canonical m = 4 W4 (post hoc in BLW5): FAILS AT Q4 (disc break-up)
+   beside     canonical m = 4: FAILS AT Q4 (disc break-up)
+   alt       m = 3 W1: FAILS AT Q2 (extra part alone: time field's own wave), Q4 (disc break-up)  [on the average test alone Q2 would be met]
+   alt       m = 3 W3: FAILS AT Q4 (disc break-up)
+   alt       m = 3 W4 (post hoc in BLW5): FAILS AT Q4 (disc break-up)
+   LANE WORD alt m = 3: FAILS AT Q4 (disc break-up)
+   alt       m = 4 W1: FAILS AT Q2 (extra part alone: time field's own wave), Q4 (disc break-up)  [on the average test alone Q2 would be met]
+   alt       m = 4 W3: FAILS AT Q4 (disc break-up)
+   alt       m = 4 W4 (post hoc in BLW5): FAILS AT Q4 (disc break-up)
+   beside     alt m = 4: FAILS AT Q4 (disc break-up)
+
+0 FAIL []
