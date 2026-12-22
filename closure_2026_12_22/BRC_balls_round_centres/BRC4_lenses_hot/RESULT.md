@@ -2,7 +2,7 @@
 
 **Canonical: JOINS BUT FOR (KRR lenses; groups at R2500). Alt: DOES NOT JOIN (fails both lens rows).**
 
-Both words are fragile, and the reason counts against the energy: **they hold only for halos with nothing round them.** T2 reads all matter in the ball, so neighbours count. With simulated surroundings in the balls, sigma = 0.05 fails both lens rows by far (Li et al. 299 / 422, KRR 929 / 1255), while the same halos with no law pass Li et al. (26.7). In 4 of the 7 halo set-ups canonical would read DOES NOT JOIN, and alt in 6 of 7. On alt the miss itself is small (Li et al. 32.0 against 30.58): three other readings of the frozen text, or a halo concentration of 0.8, or sigma 0.045, turn it into a pass.
+Both words are fragile, and the reason counts against the energy: **they rest on halos that end at R200 with nothing inside the balls round them.** T2 reads all matter in the ball, so neighbours count. With simulated surroundings in the balls, sigma = 0.05 fails both lens rows by far (Li et al. 299 / 422, KRR 929 / 1255), while the same halos with no law pass Li et al. (26.7). In 4 of the 7 halo set-ups canonical would read DOES NOT JOIN, and alt in 6 of 7. On alt the miss itself is small (Li et al. 32.0 against 30.58): three other readings of the frozen text, or a halo concentration of 0.8, or sigma 0.045, turn it into a pass.
 
 Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings canonical / alt, never pooled. Five more numbers are set by hand: the power 1/2, the blur r^2/3, X = 100 (1 in T2), sigma = 0.05, the cut L. **Not blind:** I had seen the quick look's numbers. Unreviewed.
 
@@ -13,7 +13,7 @@ Known beforehand: (1) with counted halos and no law at all SPARC already passes 
 - **The energy halves the lens miss and never closes it.** KRR falls from 430 to 215 / 231. The line is 74. No sigma gets below 212.
 - **The quick look's 133 / 119 was too kind.** The frozen energy comes out 82 / 112 worse. Most of that is the push of the centre factor, with H and H2 solved for a lone body as the frozen text asks (59 / 92).
 - **T1 does next to nothing here** (KRR 417 / 413 alone, against 430 with no law). T2 does the work.
-- **A law is not shown to be needed.** It helps when halos end at R200, and not when they run on or have neighbours. That edge is a choice, not a measurement.
+- **A law is not shown to be needed.** At sigma 0.05 it helps when halos end at R200, and hurts when they run on or have neighbours in the balls. That edge is a choice, not a measurement. With sigma fitted anew for each kind of halo it is needed in 4 of 7 set-ups, and not in the one with neighbours in the balls.
 - **KRR cannot be cured by any far law that only adds pull**, at any lens mass scale from -0.2 to +0.2 dex (halos held). The model is too heavy inside 0.4 Mpc of the heavier lenses before any law is added.
 - **Clusters are not harmed.** T2 adds 2 per cent at R200 and 6 per cent at 2 R200 of a big cluster.
 
