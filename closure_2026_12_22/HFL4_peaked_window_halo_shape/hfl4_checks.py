@@ -1,0 +1,16 @@
+"""HFL4 checks K1 to K5. python3 hfl4_checks.py   (HFL4_MUTATE=weak or nolap must fail)"""
+import hfl4_peak as P, os,sys,time,importlib.util, numpy as np; W,S,H1=P.W,P.S,P.H1; bad=[]; T0=time.time()
+def say(n,ok,t): bad.append(n) if not ok else None; print(("PASS " if ok else "FAIL ")+n+" "+t+"  (%.0f s)"%(time.time()-T0),flush=True)
+q=os.path.join(P.HERE,"../PKW_peaked_windows/quick_look"); sp=importlib.util.spec_from_file_location("pkw_peak",os.path.join(q,"peak.py")); PK=importlib.util.module_from_spec(sp); sp.loader.exec_module(PK); Z=np.load(os.path.join(q,"laws.npz")); u=np.geomspace(1e-4,10,41)
+for m in (3,4):
+    L=np.log(u); b=PK.BSpline(PK.T,Z[str(m)],3); e=np.exp(-L/2)*b(L); d=np.exp(-L/2)*(b.derivative()(L)-b(L)/2); a=P.strength(m,u); say(f"K5 e(u), m = {m}",max(abs(a[0]/e-1).max(),abs((2*a[0]+a[1])/(2*e+d)-1).max())<.01,f"largest difference from the PKW table: e {abs(a[0]/e-1).max():.4f}, 2e + u e' {abs((2*a[0]+a[1])/(2*e+d)-1).max():.4f}; e sqrt(u) far out {a[0][0]*u[0]**.5:.4f}")
+a=P.strength(0,u); e=2*S.Hm1("gauss",(2*np.pi)**1.5*u); print("     m = 0: 2e + u e' against HFL2's S-gauss function, largest difference %.5f"%abs((2*a[0]+a[1])/e-1).max())
+law=S.point_law([4.,10.,25.]); r,T,_=P.table(H1.Body([(1,.01,1.,H1.sersic(1))])); w=(r>3)&(r<60)
+for i,m in enumerate((3,4)): e=np.interp(np.log([4.,10.,25.]),np.log(r),T[i][1])/law-1; say(f"K2 compact round galaxy, m = {m}",abs(e).max()<.01 and (abs(T[i][0])/T[i][1])[w].max()<1e-3,"round signal against the law's at 4, 10, 25 r_M "+np.array2string(e,precision=4)+f", largest shape signal {(abs(T[i][0])/T[i][1])[w].max():.1e}")
+b=H1.Body([(1,.4,.6,H1.sersic(4))]); r,T0_,_=P.table(b,(0,3,4)); _,Tg,_=S.table(b,"gauss"); w=(r>=3)&(r<=25); say("K1 m = 0 against HFL2's S-gauss",abs(T0_[0][0]/Tg[0]-1)[w].max()<.01,f"shape signal, largest difference {abs(T0_[0][0]/Tg[0]-1)[w].max():.4f}")
+b1=H1.Body([(1,1.,.6,H1.sersic(1))]); x,o,(y,a,g,mm)=P.solve(b1,(3,4),xmax=2e4); q2=2*(a[1]/5*y**2).sum(); k=(x>300)&(x<3000)
+for i,(m,K) in enumerate(((3,2.058),(4,1.767))): rat=(o[i,1]/o[i,0]*x**2)[k]/q2; say(f"K3 far coefficient, m = {m}",abs(np.median(rat)/K-1)<.03,"r^2 rho2/(rho0 q) at r = 300 to 3000: "+np.array2string(rat[::8],precision=3)+f" against {K}")
+r,T1,_=P.table(b); _,T3,_=P.table(b,f=3.2)
+for i,m in enumerate((3,4)): e=abs(T1[i][0]/T3[i][0]-1)[w].max(); say(f"K4 grid halved, m = {m}",e<.01,f"largest change of the shape signal {e:.4f}")
+F=H1.table(H1.Shape(b)); q=np.array([3.,6.,12.,25.]); print("example, half-light radius 0.4 r_M, axis ratio 0.6: shape signal / round signal at 3, 6, 12, 25 r_M:"," | ".join(f"{n} "+np.array2string(np.interp(q,r,t[0])/np.interp(q,r,t[1]),precision=4) for n,t in (("m = 3",T1[0]),("m = 4",T1[1]),("S-gauss",Tg))),"| present field",np.array2string(np.interp(q,F["A"][0],F["A"][1])/np.interp(q,F["A"][0],F["A"][2]),precision=4))
+print("all checks","PASS" if not bad else "FAIL: "+", ".join(bad)); sys.exit(1 if bad else 0)
