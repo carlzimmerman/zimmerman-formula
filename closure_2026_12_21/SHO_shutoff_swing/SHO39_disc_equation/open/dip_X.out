@@ -1,0 +1,30 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "s39_dip.py", line 10, in run
+    b=F.fit(S,la=la,A=[0.]+[0.]*len(K)+[1.],q=None); r=F.fit(S,la=la,A=[0.]+[None]*len(K)+[1.],q=None); o=1 if la is None else 0
+  File "s39_fit.py", line 90, in fit
+    d=-np.linalg.solve(H+lam*np.diag(np.diag(H)),G); d=np.clip(d,-lim,lim)
+                                     ~~~~~~~^^^
+  File "twodim_base.py", line 303, in diag
+    raise ValueError("Input must be 1- or 2-d.")
+ValueError: Input must be 1- or 2-d.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "s39_dip.py", line 16, in <module>
+    with get_context("fork").Pool(3) as p: D=dict(p.map(run,[(s,f) for f in ("free","can","alt")]))
+                                                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "pool.py", line 774, in get
+    raise self._value
+ValueError: Input must be 1- or 2-d.
