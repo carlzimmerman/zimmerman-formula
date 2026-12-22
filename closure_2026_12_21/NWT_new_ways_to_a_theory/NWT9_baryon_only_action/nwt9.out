@@ -1,0 +1,97 @@
+NWT9. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED
+
+== 1. C2's static equations, radial fields, from the action (sympy)
+PASS lensing: Psi's equation is lap Phi = lap Psi: light is bent by the same potential that moves matter, cold share included
+   Phi's equation: lap(Psi - eta) = 4 pi G (rho_b + rho_c), residual 0
+   summed equations: lap phi = 4 pi G x [rho_b(r)]: the source the law reads
+PASS cold_drops_out: the law's source holds baryons only
+   phi's equation: lap eta = div(Q' grad phi), Q' = nu - 1: eta is the law's extra pull. Baryons and light feel Phi = (Newton of everything) + eta; the cold component feels Phi - eta = Newton of everything
+PASS reduces_to_model_A: with no cold component eta can be eliminated and 4A.Deta - 2|Deta|^2 - 4Deta.Dphi becomes 2|A - Dphi|^2: SHO30's action, exactly
+
+== 2. Linear waves: baryons + cold + clock in a uniform field (units 16 pi G = c = 1, slope W; static background, k above the clock's own Jeans scale)
+PASS det_kinetic: determinant of the kinetic form = 8*k**2*rho_b*rho_c*(3*lambda + 2)/(2*k**2*lambda - rho_b - rho_c) : positive when lambda k^2 > 8 pi G rho
+PASS H1_no_ghost: kinetic form positive in 4000 random cases (lambda 1e-6 to 0.04, W 1e-6 to 1e3, baryon share 2 to 98 per cent); smallest scaled eigenvalue 7.75e-01
+   fastest growth squared over 4 pi G (rho + W rho_b): 1.0023 over the whole scan, 1.000021 once lambda k^2 exceeds 1000 x 16 pi G rho
+PASS H2_no_gradient_instability: nothing grows faster than clumping with the law's own pull on baryons, at any wavelength scanned
+   the clock's own wave: omega^2/k^2 = lambda/(W*(3*lambda + 2)) (SHO30: lambda/(W(2+3 lambda)))
+
+== 3. Planets, wave speed, preferred frame: carried from SHO25/SHO30 because C2 without cold IS that action (section 1)
+   stored: Saturn 0.902 / 0.988 of its line; tide 1.69e-27 / 1.78e-27 of 5.2e-27 s^-2; alpha1 -3e-11, alpha2 4e-12 (lines 1e-4, 4e-7); tensor waves at c, only the trace K enters. Alt's planet row has a margin of 1 per cent
+   cold component near the Sun (0.4 GeV/cm^3, LCDM's local density): pull at Saturn 2.9e-19 m/s^2, as in LCDM; baryons and light see it as ordinary mass
+
+== 4. H7: the expanding universe. A uniform eta(t) enters only through the cold lapse N exp(-eta)
+   as written: dL/d eta_bar = N*a**3*rho_c*exp(-eta_bar) = 0
+FAIL H7_as_written: NO solution unless the cold density is zero: C2 as written has no universe with a cold component in it
+   rescue (a): add -xi K^2 eta^2 to the bracket. It adds no gradient and vanishes where K = 0; in the universe K = 3H and eta_bar = Omega_c(t)/(3 xi) at first order
+   first order: eta_bar = 8*pi*G*rho_c/(8*pi*G*rho_c + 9*H**2*xi)
+   xi = 30: eta_bar rises to 9.4e-03 in the matter era (that much change of the cold mass per unit), expansion rate shifted by about 2.0e-03
+   xi = 100: eta_bar rises to 2.8e-03 in the matter era (that much change of the cold mass per unit), expansion rate shifted by about 5.9e-04
+   xi = 1000: eta_bar rises to 2.8e-04 in the matter era (that much change of the cold mass per unit), expansion rate shifted by about 5.9e-05
+
+== 5. What rescue (a) does to the law in galaxies: eta gets a mass, 4.5 xi (H/c)^2 / (1/W)
+[canonical] 1e11 Msun of baryons, source left at 0.3 Mpc: xi 1e+03: 0.999, xi 1e+05: 0.970, xi 1e+06: 0.822, xi 1e+07: 0.312. Pull right to 10 per cent (source 0.81) needs xi <= 1.10e+06 at 0.3 Mpc, 2.92e+04 at 1 Mpc
+[alt] 1e11 Msun of baryons, source left at 0.3 Mpc: xi 1e+03: 0.999, xi 1e+05: 0.967, xi 1e+06: 0.809, xi 1e+07: 0.284. Pull right to 10 per cent (source 0.81) needs xi <= 9.96e+05 at 0.3 Mpc, 2.65e+04 at 1 Mpc
+   health of the new term: the form lambda dK^2 + 4 H Omega_c dK deta + 9 xi H^2 deta^2 is positive when xi > 4 Omega_c^2/(9 lambda) = 39 at lambda 8.1e-3
+
+== 6. H8: growth of structure and the CMB, law on the baryons only, clock at rest
+PASS growth_control: law off: growth from z = 2 to today 2.397, textbook 2.397
+   typical field of the web today 9.52e-13 m/s^2 (all matter), baryons' part 1.5e-13
+[canonical] xi 0: total growth over the standard one, z = 2 / today: k 0.05: 1.22 / 1.42; k 0.2: 1.22 / 1.42; k 1.0: 1.22 / 1.42
+[canonical] xi 1.1e+06 (largest that keeps the law to 0.3 Mpc): total growth over the standard one, z = 2 / today: k 0.05: 1.00 / 1.00; k 0.2: 1.00 / 1.00; k 1.0: 1.03 / 1.08
+[canonical] 2 per cent needs xi >= 1.2e+04 (k 0.05), 2.0e+05 (k 0.2); galaxies allow 1.1e+06 (0.3 Mpc) or 2.9e+04 (1 Mpc): gap at k 0.2 of a factor 0.2 or 7
+PASS H8_growth_canonical: growth within 2 per cent at the largest xi galaxies allow
+[canonical] rescue (b), a floor on eta's stiffness instead: growth needs floor >= 3.1, so the law's extra pull is at most 0.32 of the baryons' Newtonian pull anywhere; the law at 0.01 a0 wants 9.5. Dead
+[canonical] at recombination, k = 0.02: baryons' field 3.2 a0; extra pull on the baryon-photon fluid over the whole Newtonian pull 2.8 per cent with xi 0, 0.00 with xi 1.1e+06. CMB peaks NOT COMPUTED
+[canonical] at recombination, k = 0.1: baryons' field 15.9 a0; extra pull on the baryon-photon fluid over the whole Newtonian pull 0.6 per cent with xi 0, 0.00 with xi 1.1e+06. CMB peaks NOT COMPUTED
+[alt] xi 0: total growth over the standard one, z = 2 / today: k 0.05: 1.24 / 1.48; k 0.2: 1.24 / 1.48; k 1.0: 1.24 / 1.48
+[alt] xi 1.0e+06 (largest that keeps the law to 0.3 Mpc): total growth over the standard one, z = 2 / today: k 0.05: 1.00 / 1.00; k 0.2: 1.00 / 1.00; k 1.0: 1.04 / 1.09
+[alt] 2 per cent needs xi >= 1.2e+04 (k 0.05), 2.0e+05 (k 0.2); galaxies allow 1.0e+06 (0.3 Mpc) or 2.7e+04 (1 Mpc): gap at k 0.2 of a factor 0.2 or 7
+PASS H8_growth_alt: growth within 2 per cent at the largest xi galaxies allow
+[alt] rescue (b), a floor on eta's stiffness instead: growth needs floor >= 3.1, so the law's extra pull is at most 0.32 of the baryons' Newtonian pull anywhere; the law at 0.01 a0 wants 9.5. Dead
+[alt] at recombination, k = 0.02: baryons' field 2.6 a0; extra pull on the baryon-photon fluid over the whole Newtonian pull 3.3 per cent with xi 0, 0.00 with xi 1.0e+06. CMB peaks NOT COMPUTED
+[alt] at recombination, k = 0.1: baryons' field 13.1 a0; extra pull on the baryon-photon fluid over the whole Newtonian pull 0.8 per cent with xi 0, 0.00 with xi 1.0e+06. CMB peaks NOT COMPUTED
+   rescue (c), eta's stiffness raised by K^2 (natural size 9 H^2 c^2 / a0^2): the clock's own equation makes K uniform, delta K = 2 v g_law / (lambda c^2)
+[canonical] galaxy at 300 km/s, lambda 8.1e-3: delta K / 3H = 0.012. K is 3H inside galaxies as in the web, so the key cannot tell them apart. Dead; size today would be 440
+[alt] galaxy at 300 km/s, lambda 8.1e-3: delta K / 3H = 0.014. K is 3H inside galaxies as in the web, so the key cannot tell them apart. Dead; size today would be 302
+
+== 6b. Own attack on section 6 (added after its numbers; DEPARTURES D2)
+   lambda's own growth (stored, SHO30): lambda 9.2e-4 (600 km/s at 0.01 a0) costs 1.4 per cent, 8.1e-3 (3000 km/s at 0.1 a0) costs 12. Only 9.2e-4 to 1.3e-3 is left; cluster members at 3000 km/s then lose the law by more than 10 per cent
+[canonical] k 0.2, law part 0.36 per cent + lambda 1.4 = 1.78 per cent (line 2)
+[canonical] forest scales, z = 3, xi 1.1e+06 (law kept to 0.3 Mpc): growth over the standard one, all matter / baryons: k 1: 1.03 / 1.13; k 3: 1.11 / 1.51; k 10: 1.17 / 1.76
+[canonical] forest scales, z = 3, xi 3.1e+07 (law kept only to 0.1 Mpc): growth over the standard one, all matter / baryons: k 1: 1.00 / 1.01; k 3: 1.01 / 1.05; k 10: 1.07 / 1.33
+[canonical] gas at k = 3 per Mpc within 5 per cent at z = 3 needs xi >= 2.8e+07: 26 times what the law to 0.3 Mpc allows, 0.9 times what the law to 0.1 Mpc allows
+[canonical] the same at k = 10 per Mpc (gas pressure ignored) needs xi >= 3.1e+08: 10 times what the law to 0.1 Mpc allows
+FAIL H8_forest_canonical: gas clumping at k = 3 per Mpc, z = 3: 1.51 times the standard one (line 1.05)
+[alt] k 0.2, law part 0.40 per cent + lambda 1.4 = 1.82 per cent (line 2)
+[alt] forest scales, z = 3, xi 1.0e+06 (law kept to 0.3 Mpc): growth over the standard one, all matter / baryons: k 1: 1.03 / 1.14; k 3: 1.12 / 1.57; k 10: 1.19 / 1.85
+[alt] forest scales, z = 3, xi 2.8e+07 (law kept only to 0.1 Mpc): growth over the standard one, all matter / baryons: k 1: 1.00 / 1.01; k 3: 1.01 / 1.05; k 10: 1.08 / 1.37
+[alt] gas at k = 3 per Mpc within 5 per cent at z = 3 needs xi >= 2.8e+07: 28 times what the law to 0.3 Mpc allows, 1.0 times what the law to 0.1 Mpc allows
+[alt] the same at k = 10 per Mpc (gas pressure ignored) needs xi >= 3.2e+08: 11 times what the law to 0.1 Mpc allows
+FAIL H8_forest_alt: gas clumping at k = 3 per Mpc, z = 3: 1.57 times the standard one (line 1.05)
+
+   streaming: baryons or cold moving along the wave relative to the clock (lambda 1e-3, W 1 and 10)
+   W 1, clock wave speed 6699 km/s, baryons streaming at 0 / 0.5 / 1 / 1.5 of it, growth over the clumping rate at k = 1e3, 1e4, 1e5: 0.94, 0.94, 0.94; 0.85, 0.85, 0.85; 1.96, 4.19, 13.33; 0.85, 0.85, 8.48
+   W 1, clock wave speed 6699 km/s, cold streaming at 0 / 0.5 / 1 / 1.5 of it, growth over the clumping rate at k = 1e3, 1e4, 1e5: 0.94, 0.94, 0.94; 0.99, 0.99, 0.99; 2.25, 4.67, 13.96; 0.52, 0.52, 0.52
+   W 10, clock wave speed 2118 km/s, baryons streaming at 0 / 0.5 / 1 / 1.5 of it, growth over the clumping rate at k = 1e3, 1e4, 1e5: 0.85, 0.85, 0.85; 0.94, 0.96, 0.57; 1.32, 2.78, 12.82; 0.57, 0.57, 1.75
+   W 10, clock wave speed 2118 km/s, cold streaming at 0 / 0.5 / 1 / 1.5 of it, growth over the clumping rate at k = 1e3, 1e4, 1e5: 0.85, 0.85, 0.85; 0.82, 0.82, 0.82; 0.82, 1.07, 3.67; 0.82, 0.82, 0.82
+
+== 7. H8: unequal fall of baryons and cold
+[canonical] Milky Way (6e10 Msun, cold halo of 5.41 times that, scale 20 kpc): extra pull on stars over the cold component's pull: 20 kpc 0.98, 50 kpc 1.63, 100 kpc 2.25. Line about 0.1 (PROVISIONAL, for satellites held together by cold matter): FLAGGED
+[canonical] laboratory: C2 0 exactly (all atoms on one metric). C1, charge = baryon number: unscreened 1.1e-14 against 7.0e-15; the law's extra pull on Earth is 1.2e-11 of g
+[alt] Milky Way (6e10 Msun, cold halo of 5.41 times that, scale 20 kpc): extra pull on stars over the cold component's pull: 20 kpc 1.10, 50 kpc 1.80, 100 kpc 2.48. Line about 0.1 (PROVISIONAL, for satellites held together by cold matter): FLAGGED
+[alt] laboratory: C2 0 exactly (all atoms on one metric). C1, charge = baryon number: unscreened 1.3e-14 against 7.0e-15; the law's extra pull on Earth is 1.4e-11 of g
+   stars, gas, dust, antimatter, light, neutrinos: all on g, equal fall exactly. The premise is 'the cold component sits on its own lapse', not 'the law knows baryon number'
+
+== 8. The other candidates
+[canonical] C3: gravity waves skip eta, light does not: delay from the Milky Way's law potential out to 300 kpc alone 1.8e+07 s, allowed 1.7 s. FAILS H5 (DEC1 has 3.5e7 / 3.9e7 s)
+[alt] C3: gravity waves skip eta, light does not: delay from the Milky Way's law potential out to 300 kpc alone 2.0e+07 s, allowed 1.7 s. FAILS H5 (DEC1 has 3.5e7 / 3.9e7 s)
+   C1: photons carry no baryon number, so eta bends no light: at 0.01 a0 lensing sees 1 part in 11 of the baryons' dynamical mass. FAILS H3 on both footings
+   C4: the function depends on grad(Phi - Phi_c), whose source is rho_b - rho_c: with 5.41 times as much cold the law reads mostly the cold component, with the wrong sign. FAILS S on both footings
+
+== 9. Word
+[canonical] C2 with rescue (a): S meets, H1 meets, H2 meets, H3 meets, H4 meets, H5 meets, H6 meets, H7 meets, H8 FAILS
+[canonical] WORD: FAILS AT H8
+[alt] C2 with rescue (a): S meets, H1 meets, H2 meets, H3 meets, H4 meets, H5 meets, H6 meets, H7 meets, H8 FAILS
+[alt] WORD: FAILS AT H8
+
+checks failed: ['H7_as_written', 'H8_forest_alt', 'H8_forest_canonical']; the set reported in RESULT.md
