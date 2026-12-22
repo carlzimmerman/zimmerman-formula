@@ -44,7 +44,7 @@ T = log10 of the pull over the algebraic law, at U 0.6, canonical, slow | fast g
 
 - **Radii.** Inside 2 R_d alone gives a ball tilt of +0.26 / +0.15; outside alone +0.06 / 0.00. **Galaxies.** The slow ones alone give +0.24 / +0.21; the fast ones alone +0.02 / -0.04.
 - Raised most: UGC01281, DDO064, NGC3741, UGC07524, UGC05716, UGC12632, UGCA444, F574-1. Median star mass of the slow ones, algebraic law to ball: 0.55 to 0.77 (canonical), 0.44 to 0.67 (alt); the fast ones stay at 0.53, and 0.46 to 0.48.
-- The outer excess works the other way on the tilt but costs scatter: UGC00128, NGC5371, UGC09133, DDO161 and NGC3198 carry most of the ball's extra.
+- The outer excess works the other way on the tilt but costs scatter: UGC00128, NGC5371, UGC09133, DDO161 and NGC3198 carry 57 per cent of the ball's extra over AQUAL on canonical, 39 on alt.
 - **Why no shape cures it.** Every window averages the mass smoothly, so near the centre of a body the pull must grow in step with radius. The law asks for the square root of radius. The deficit therefore deepens toward every centre, by half a dex per dex, whatever the window:
   in a round cored body (Plummer, weak pulls) T at 0.1 b is -0.47 (ball), -0.44 (gauss), -0.43 (poisson), where the algebraic law and AQUAL are exact (`centre.out`). Outside, a softer window forgets the body's size sooner: at 15 b +0.040, +0.014, +0.007.
   So the shape can remove the outer error, not the inner one. This is argued and checked on examples, not proved in Lean.
