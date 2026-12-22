@@ -149,7 +149,10 @@ the evidence tables.
   gives one of its stars a different partner. 19 of the 78 lie within reach of the list of 2021, and none of them has such a clash in the
   lists at hand. Two of the 19 lie near the edge of the other unread list, so the rule names them: 4601844152412049920 and
   6409771401134716288. Gaia DR2 rules them out as well, looked up afterwards: one host is not in DR2, the other has no parallax there,
-  and both companions lie beyond the 100 pc of that list.
+  and both companions lie beyond the 100 pc of that list. How good that sign is: from the list of 2020 the merged list had dropped 23 of
+  the companions checked here (these 185 and the published lists). 10 of them clash with a list at hand, and the other 13 all lie in the
+  field of the unread list of 2021 (of the 41 pairs that were kept, 11 do). So a dropped pair seems always to have a clash. That no star
+  is hidden in the list of 2021 is still an inference, not a look-up; only the 737 MB file would prove it.
 - **A look-up that was incomplete, now repaired:** Kervella's largest table is asked star by star. The part in which a companion is the
   survey's own target had stopped after 4 of 12 requests, and the script did not notice. Asked again in full (23:22): one row more, for
   one published star, and no verdict changed. The script now refuses an incomplete set.

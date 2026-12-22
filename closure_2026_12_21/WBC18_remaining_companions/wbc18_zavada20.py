@@ -93,11 +93,14 @@ def hide(P, cats):
         r21 = th < 15.5 and abs(latitude(*t["pos"][0][:2])) > 24.9
         r6 = max(G[s] for s in (t["sid"], t["A"], t["B"]) if s in G) > 9.5
         own = [frozenset((i, j)) for i in me for j in full["Zavada & Piska 2020"].get(i, ()) if j in us["host A"] | us["host B"]]
-        if own and not any(p in merged for p in own):
-            seen.append((t["sid"], bool(riv) or r21 and r6))
+        if own:  # paired with a host in the full list of 2020: did the merged list keep the pair, and if not, why?
+            seen.append((any(p in merged for p in own), bool(riv), abs(latitude(*t["pos"][0][:2])) > 24.9 or r6))
         if t["sid"] in ok and t["sid"] not in cut and "cand185" in t["sets"]:
             out.append((t["sid"], ok[t["sid"]], r21, r6, riv, th))
-    print(f"test of the test: {len(seen)} of our companions are paired with a host in the full list of 2020 but not in the merged list; {sum(x for _, x in seen)} of them have a partner clash at hand")
+    drop, kept = [x for x in seen if not x[0]], [x for x in seen if x[0]]
+    rest = [x for x in drop if not x[1]]
+    print(f"test of the test: {len(drop)} of our companions are paired with a host in the full list of 2020 but not in the merged list; {len(drop) - len(rest)} of them have a partner clash at hand;",
+          f"of the other {len(rest)}, {sum(x[2] for x in rest)} lie in the field of an unread list (of the {len(kept)} pairs that were kept {sum(x[2] for x in kept)} do, {sum(x[1] for x in kept)} with a clash)")
     a, b = [x for x in out if x[2]], [x for x in out if x[3]]
     named = [x for x in out if (x[2] or x[3]) and x[4] or x[2] and x[3]]
     print(f"{len(out)} passing stars: within reach of the list of 2021 {len(a)}, of Sapozhnikov+2020 {len(b)}, of both {sum(x[3] for x in a)}; COULD_BE_HIDDEN: {len(named)}")
