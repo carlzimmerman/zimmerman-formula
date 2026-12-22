@@ -2,9 +2,12 @@
 
 **Canonical: FAILS AT R1a by the letter of the plan. Alt: FAILS AT R1a by the letter of the plan.** The miss is one clause: I also asked that the solved function H rise with the mass, and it does not. The law itself comes back to 1 part in 80,000, and no other
 row uses that clause. **Without it, both footings: HEALTHY EXCEPT** R1b (the far law leaves a small pull inside), R4c (a peak being born pulls without limit for an instant), R5b (small galaxies are held weakly in their halos), R5e (cold matter pushed outward between
-bare galaxies), R6c (perfectly even matter). Which of the two to use is the coordinator's choice; a favourable word needs a blind review in any case. Not blind, unreviewed.
+bare galaxies), R6c (perfectly even matter). By the rule I wrote before any number the word is FAILS AT R1a; the second reading is information, and I set the clause aside only after seeing it missed. A favourable word counts only after a blind review. Not blind, unreviewed.
 
 Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED. Footings canonical / alt, never pooled. Five numbers by hand (power 1/2, blur r^2/3, X = 100 and 1, sigma = 0.05, cut L), besides those three.
+
+Known beforehand: (1) with counted halos and no law at all SPARC already passes (0.0589), so a pass there is no evidence for T1. (2) T1 letting go at X = 1 gives good lenses and is ruled out by straight discs (7.0 / 7.9 errors); at X = 100 the discs have no power and the
+lenses are those of halos alone; T2 is there because of this. (3) sigma = 0.05 was picked on Li et al. and KRR, so a pass there is a fit. This lane tests none of those data.
 
 ## In plain words
 
@@ -71,7 +74,7 @@ In the early universe the odd start of R6c is small only because X = 100: for wa
 
 ## 5. Proposal, not tested
 
-The power 1 in place of 1/2 would by the same scaling turn the infinite force at a birth into a step and give a sheet the ordinary e^2. It would not cure threads, arms or the weak hold on small galaxies, and the quick look had slightly worse disc scores with it. It is one of
+The power 1 in place of 1/2 would by the same scaling turn the infinite force at a birth into a step and give a sheet the ordinary e^2. It would not cure threads, arms or the weak hold on small galaxies, and the quick look's one try of it, with a narrower blur as well (r^2/5), scored slightly worse on discs (0.0638 / 0.0632 against 0.0624 / 0.0614). It is one of
 the five hand-set numbers, so it is not tried here. No obvious repair for the clumps on arms.
 
 ## Doubts and what is not done
