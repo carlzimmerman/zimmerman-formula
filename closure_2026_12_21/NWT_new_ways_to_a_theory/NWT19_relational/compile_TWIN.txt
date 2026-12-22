@@ -1,0 +1,84 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:16:110: error: unsolved goals
+n : ℕ
+m v : Fin n → ℝ
+h :
+  ∀ (i j : Fin n),
+    m i * m j * (v i - v j) ^ 2 = m i * v i ^ 2 * m j + m i * (m j * v j ^ 2) - 2 * (m i * v i * (m j * v j))
+⊢ ((∑ x, m x * v x ^ 2) * ∑ i, m i) * 2 - (∑ x, m x * v x) ^ 2 * 2 =
+    (∑ x, m x * v x ^ 2) * ∑ i, m i - (∑ x, m x * v x) ^ 2
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:23:76: error: linarith failed to find a contradiction
+case h1
+I g gN : ℝ
+h : I * g = gN
+a✝ : I * (2 * g) < 3 * gN
+⊢ False
+failed
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:31:2: error: linarith failed to find a contradiction
+a0 g : ℝ
+ha : 0 < a0
+hg : 0 < g
+h1 : a0 + g ≠ 0
+h2 : a0 + 2 * g ≠ 0
+h : 2 ^ 2 = 4
+⊢ False
+failed
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:38:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.103 / ?m.104 ≤ ?m.105 / (a0 + g)
+in the target expression
+  a0 ≤ a0 * g / (a0 + g)
+
+a0 g gN : ℝ
+ha : 0 < a0
+hg : a0 ≤ g
+h : g ^ 2 / (a0 + g) = gN
+hp : 0 < a0 + g
+e : g - gN = a0 * g / (a0 + g)
+⊢ a0 ≤ a0 * g / (a0 + g)
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:59:2: error: 'calc' expression has type
+  k / (g * R + k) ≤ ∑ i, p i * (k / (g * r i + k))
+but is expected to have type
+  ∑ i, p i * (k / (g * r i + k)) < k / (g * R + k)
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:68:2: error: Type mismatch
+  div_le_div_of_nonneg_left (sq_nonneg c) hpos h
+has type
+  c ^ 2 / R ≤ c ^ 2 / ∑ i, p i * r i
+but is expected to have type
+  c ^ 2 / ∑ i, p i * r i < c ^ 2 / R
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:76:65: error: unsolved goals
+x : ℝ
+hx : 0 < x
+h1 : 1 + x ≠ 0
+a1 : HasDerivAt (fun x => x ^ 2) (2 * x) x
+a2 : HasDerivAt (fun x => 2 * x) 2 x
+a3 : HasDerivAt (fun x => 1 + x) 1 x
+⊢ x ^ 2 = x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT19_relational/NWT19_TWIN.lean:85:33: error: unsolved goals
+A : ℝ → ℝ
+A' a0 t : ℝ
+ha : 0 < a0
+hA : 0 < A t
+h : HasDerivAt A A' t
+h1 : a0 + A t ≠ 0
+h2 : (a0 + A t) / A t ≠ 0
+h3 : HasDerivAt (fun s => (a0 + A s) / A s) ((A' * A t - (a0 + A t) * A') / A t ^ 2) t
+h4 : A t ≠ 0
+⊢ -(A' * a0) = A' * a0
+exit 1
