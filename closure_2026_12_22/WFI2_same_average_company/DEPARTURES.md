@@ -9,3 +9,9 @@ Written before any speed was read by real colour:
 5. Simulated satellites keep the simulation's own colour at every strength, as in WFI1.
 6. "Blue star masses 0.1 dex up or down" moves the class a blue host falls in, not its isolation limit.
 7. A first start of the checks hung (forked workers) and was stopped by hand; it had printed nothing.
+
+Written after the result:
+
+8. Check 3 was printed only by eye in the main output; its number is in `wfi2_check3.out`.
+9. A3: the share of neighbours with a redshift is well measured for red hosts. For blue hosts of the deep sample it is not (0.88 and 1.10 in the two rings, no error), so the last three "blue offsets with missed neighbours put back" say nothing.
+10. A3's first line of code recomputes the hosts kept by the library and asserts that they are the same.
