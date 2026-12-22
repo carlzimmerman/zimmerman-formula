@@ -16,7 +16,9 @@ MUT = "--mutate" in sys.argv
 LFC = os.path.join(ROOT, "closure_2026_12_02", "DR4LFC1_lfl1_inner_reach_correction")
 LFL = os.path.join(ROOT, "closure_2026_11_28", "LFL1_like_for_like_milky_way")
 MWR = os.path.join(ROOT, "dr4_push_2026_11_05", "DP3_release_day", "release_2026_12_02", "milky_way", "RESULT_MILKY_WAY_2026-12-02.md")
-WORD = {2: "two", 8: "eight"}
+WORD = {2: "two", 7: "seven", 8: "eight"}
+MCC = os.path.join(ROOT, "closure_2026_12_21", "MCC1_monari_cepheid_curve")
+MGR = os.path.join(ROOT, "closure_2026_12_21", "MGR1_milky_way_gate_rescore")
 
 
 def rd(*p):
@@ -75,6 +77,15 @@ chk_head = one(r"Synthetic curves, (\d+) radii", chk, "radii of the check of 2 D
 # ---- version 1.2's own numbers, the Gaia DR4 result and the scorer
 o = {f: one(r"required precision \[" + f + r"\]: truth = form B \(s = 1\).*?\|Delta\| reaches ([\d.]+)", old, f"original {f}") for f in ("canonical", "alt")}
 r = one(r"LFL1 \(form B vs LambdaCDM, prediction vs prediction\) \| vector LEVEL \(chi2 form B ([\d.]+), best predicted halo ([\d.]+), Delta [-+\d.]+\).*?\| vector LEVEL \(([\d.]+) vs ([\d.]+),", res, "Gaia DR4 result")
+# ---- section 7: the same scorer on published Gaia DR4 speeds, and the repaired self-built curve
+lfl = rd(MCC, "mcc1_lfl1.out"); part = {h: lfl.split("### " + h + "\n")[1].split("\n### ")[0] for h in ("curve_external", "curve_external_sys3", "curve_uniform", "curve_uniform_sys3")}
+NUM = r"([\d.]+)"
+def pub(h, f):
+    v = one(r"\[" + f + r"\] vector: N (\d+);.*?Delta ([-+][\d.]+);.*?-> ([A-Z][A-Z ]+[A-Z])", part[h], f"{h} {f} curve"); q = one(r"\[" + f + r"\]\s+P2_V20: " + NUM + r" \+- " + NUM + "; form B " + NUM + r"\.\." + NUM + r" \(d " + NUM + r"\); predicted halo " + NUM + r"\.\." + NUM + r" \(d [\d.]+\) -> ([A-Z][A-Z ]+[A-Z])", part[h], f"{h} {f} 20 kpc"); return v, q
+P = {(h, f): pub(h, f) for h in part for f in ("canonical", "alt")}
+rule = rd(MGR, "g12_rule.out").split("== planted checks ==")[0]
+others = re.findall(r"^\s+(P2_V20|P2_Vc_R0)\s+(Dillamore|Khoperskov)\s+(.*?)\s\s+.*\| ([A-Z][A-Z ]+[A-Z])\s*$", rule, re.M)
+rep = {f: one(r"\[" + f + r"\] SB1 repaired, 39 bins:.*?\*\*Delta ([-+][\d.]+)\*\*;.*?whole curve ([A-Z]+)", rd(MGR, "mgr1.out"), f"repaired curve {f}") for f in ("canonical", "alt")}
 score_sha = hashlib.sha256(open(os.path.join(LFL, "lfl1_score.py"), "rb").read() + (b" " if MUT else b"")).hexdigest()
 
 
@@ -114,7 +125,21 @@ E.append(("description: gap at s = 1", f"reaches only {F(c1.group(1)):.2f} / {F(
 E.append(("description: reach", f"the lower {N(reach['canonical'].group(5))} % of the registered band on the canonical footing and the lower {N(reach['alt'].group(5))} % on the alt footing", desc))
 E.append(("description: Gaia DR4 result", f"chi-squared {F(r.group(1)):.2f} / {F(r.group(3)):.2f} for the theory against {F(r.group(2)):.2f}", desc))
 
+(vc, qc), (va, qa), (v3, q3) = P["curve_external", "canonical"], P["curve_external", "alt"], P["curve_external_sys3", "canonical"]
+E.append(("section 7: speed at 20 kpc", f"${F(qc.group(1), 0.11):.1f} \\pm {F(qc.group(2), 0.11):.1f}$ km/s off the paper's curve", tex))
+E.append(("section 7: canonical, 20 kpc", f"{F(qc.group(5)):.2f} sigma above form B's band ({F(qc.group(3), 0.11):.1f} to {F(qc.group(4), 0.11):.1f} km/s) and inside the predicted halo's ({F(qc.group(6), 0.11):.1f} to {F(qc.group(7), 0.11):.1f}): {qc.group(8) + ('x' if MUT else '')}", tex))
+E.append(("section 7: canonical, curve", f"its {WORD.get(N(vc.group(1)), N(vc.group(1)))} points taken as independent, gives the same label with a gap of ${F(vc.group(2)):+.2f}$", tex))
+E.append(("section 7: alt", f"both read {va.group(3) + ('x' if MUT else '')} ({F(qa.group(5)):.2f} sigma at 20 kpc, a gap of ${F(va.group(2)):+.2f}$)", tex))
+E.append(("section 7: streaming added", f"the canonical label stays ({F(q3.group(5)):.2f} sigma, a gap of ${F(v3.group(2)):+.2f}$)", tex))
+E.append(("section 7: repaired self-built curve", f"still reads {rep['canonical'].group(2)}, with gaps of ${F(rep['canonical'].group(1)):+.2f}$ (canonical) and ${F(rep['alt'].group(1)):+.2f}$ (alt)", tex))
+E.append(("description: published curve", f"at 20 kpc ({F(qc.group(5)):.2f} sigma above the theory's band) and for the whole curve (gap {F(vc.group(2)):+.2f}, its {WORD.get(N(vc.group(1)), N(vc.group(1)))} points taken as independent)", desc))
+
 X = [  # extra checks, not mutated
+    ("section 7: canonical prefers the halo at 20 kpc and for the curve, with and without streaming", all(g.group(k) == "PREDICTED HALO PREFERRED" for g, k in ((vc, 3), (qc, 8), (v3, 3), (q3, 8)))),
+    ("section 7: alt is LEVEL throughout, and with the other priors no label prefers the halo", all(a.group(3) == b.group(8) == "LEVEL" for (h, f), (a, b) in P.items() if f == "alt" or "uniform" in h)),
+    ("section 7: the two other published speeds are LEVEL on both footings", len(others) == 4 and all(o_[3] == "LEVEL" and o_[2] == "not against" for o_ in others)),
+    ("section 7: the repaired curve is LEVEL on both footings", all(m_.group(2) == "LEVEL" for m_ in rep.values())),
+    ("both texts say that the one curve that does not read LEVEL goes against the theory", "Only the Cepheid curve does not read LEVEL, and it goes against form B on the canonical footing" in tex and "the one curve that does not read LEVEL goes against the theory" in desc),
     ("the two halo chi-squared values of the result are one number", r.group(2) == r.group(4)),
     ("the note names both commits", "dd7a2499f7" in tex and "032cacd9d2" in tex),
     ("the note says it changes no registered rule", "It changes no registered rule, scorer, threshold, prediction or label" in tex),

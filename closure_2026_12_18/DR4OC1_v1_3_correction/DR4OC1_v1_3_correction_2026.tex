@@ -18,7 +18,7 @@
 \vspace{2pt}
 {\large Third addendum: a correction to what the like-for-like Milky Way test can read\par}
 \vspace{4pt}
-Carl P. Zimmerman (Briar Creek Tech) \quad 2026-12-18 \quad A correction, made after the data.
+Carl P. Zimmerman (Briar Creek Tech) \quad 2026-12-18, section 7 added 2026-12-22 \quad A correction, made after the data.
 
 \vspace{6pt}
 \textbf{Made after the Gaia DR4 release of 2 December 2026 and after the Milky Way result was known. Versions 1.0 to
@@ -127,13 +127,35 @@ baryon scale $s$ & error for a gap of 9 & gap, error $\to 0$ & error for a gap o
   about what the test could read. It is not a prediction and it is not support.
 \end{itemize}
 
-\section*{7. Provenance}
+\section*{7. What the same test has read since (added 22 December)}
+
+The correction widens what the test can return. It does not say which way the data go. Since 18 December the registered
+scorer, unedited, has been run on published Gaia DR4 speeds. \textbf{Only the Cepheid curve
+does not read LEVEL, and it goes against form B on the canonical footing.}
+
+\begin{itemize}
+\item \textbf{Cepheids, Monari et al.\ (arXiv:2612.31334), the paper's reference fit.} At 20 kpc the scorer reads
+  $217.7 \pm 2.8$ km/s off the paper's curve. On the canonical footing that is 4.59 sigma above form B's band (193.9 to
+  204.8 km/s) and inside the predicted halo's (198.6 to 219.1): PREDICTED HALO PREFERRED. The whole curve, its seven
+  points taken as independent, gives the same label with a gap of $-19.18$. On the alt footing both read LEVEL (2.03 sigma
+  at 20 kpc, a gap of $-1.49$).
+\item \textbf{How firm that is.} With 3 km/s added for streaming motions, which the paper's errors do not fully hold, the
+  canonical label stays (3.19 sigma, a gap of $-10.09$). With the paper's other priors no label prefers the halo. Only ten of
+  the Cepheids have median radii beyond 19 kpc and four beyond 20 kpc, and the covariance of the points is not published.
+\item \textbf{The two other published speeds} scored this way, at 20 kpc (Dillamore et al., arXiv:2612.25297) and at the
+  Sun (Khoperskov et al., arXiv:2612.26826), read LEVEL on both footings.
+\item \textbf{The self-built curve} of section 6 was later found to run too low beyond 12 kpc. Repaired, it still reads LEVEL,
+  with gaps of $-6.11$ (canonical) and $+2.02$ (alt).
+\end{itemize}
+
+\section*{8. Provenance}
 
 \begin{itemize}\raggedright
 \item The correction of 2 December: \texttt{CORRECTION.md}, \texttt{lfc1\_check.py} and \texttt{lfc1\_check.out},
   commit \texttt{dd7a2499f7}. The band scan of 18 December: \texttt{BAND\_SCAN\_2026-12-18.md},
   \texttt{lfc1\_band\_scan.py}, its output and the output of its mutated twin, commit \texttt{032cacd9d2}. The archive
-  holds these seven files as committed, with their sha256.
+  holds these seven files as committed, with their sha256. The numbers of section 7 are in the public repository: lanes
+  MCC1 and MGR1 of 21 December. They are not in the archive.
 \item The mutated twin restricts the scan to $s = 1$, as in the original calculation. Its two checks of the
   correction then fail, as they must: looking only at the centre of the band is what produced the wrong sentence.
 \item Synthetic curves only. No Gaia data enter any number of sections 3 to 5; only the radii of a published
