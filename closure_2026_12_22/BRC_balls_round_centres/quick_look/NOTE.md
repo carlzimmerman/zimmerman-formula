@@ -1,10 +1,15 @@
 # Quick look at "balls round the centre"
 2026-12-22. One program family, one author, not blind, not reviewed, no freeze. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED. Canonical / alt, never pooled.
 
+> **CORRECTED the same afternoon. Two claims of this page are withdrawn** (`lens3.py`, `reach2.py`; section 8).
+> 1. **"The best lens scores of the search with halos in place" is wrong.** The first program left out the push that comes from the centre factor D, used D of a bare point, took today's cosmic mean at z 0.3, and did not subtract the mean inside the balls. With all of that in, sigma 0.05 gives **KRR 250 / 250, not 133 / 119**. The hand rule of NWT31 (146 / 123) stays better. Li et al. still pass, 26.2 / 24.0.
+> 2. **"X = 10 serves Li et al. and the Local Group together" is wrong.** At X = 10 Li et al. read 54.3 / 50.2 and fail.
+> Lane BRC4 found the first fault on its own, in its unfinished output; its RESULT.md will hold the numbers to quote.
+
 ## The short version
 - An energy can hold "the stronger pull wins" at each radius and still know no pull from outside. Joined with counted halos it passes SPARC's scatter line on both footings. So do the same halos with no law (0.0589).
 - **A law on ordinary matter that reaches far enough for the lenses is ruled out by the straight discs. One that lets go early enough for the discs does nothing for the lenses.**
-- A second term, which far out reads 5 per cent of all matter and pulls all matter alike, gives the best lens scores of the search with halos in place. The main lens row still fails.
+- A second term, which far out reads 5 per cent of all matter and pulls all matter alike, passes Li et al. at a fitted sigma. The main lens row fails by far (corrected, see above).
 
 ## 1. Deciding per window size does not work (`ptp.py`)
 SYN20's one-term-per-peak law, with "stronger wins" decided at each blur size, misses the hand rule max(law, Newton of all) by up to +0.19 dex (6e10 Msun, 200 kpc, alt). Soft windows mix radii. Sharp balls do not: each radius is decided alone.
@@ -36,7 +41,7 @@ T1 lets go where the ordinary matter in its window falls to X times the cosmic m
 
 Stars feel the neighbour's extra pull and their own halo does not. That is what SYN14 rules out.
 
-## 5. A far law on all matter (`lens2.py`)
+## 5. A far law on all matter (`lens2.py`; KRR values too low, see section 8)
 Everything feels max(N, law(sigma N)), N = Newton's pull of all matter. Stars and halo then feel the same pull, so a neighbour does not shove the disc against its halo (argued, not computed). T1 at X = 100 stays on inside.
 
 | sigma | KRR | Li et al. |
@@ -86,5 +91,22 @@ Galaxies about 0.93 +- 0.12 Mpc away stand still between infall and expansion (r
 | **10** | 212 / 188 | **27.5 / 21.8** | **1.13 / 1.14** |
 | 30 | 280 / 256 | 49.3 / 42.1 | 1.05 / 1.05 |
 
-So X = 10 serves Li et al. and the Local Group together, 1.7 errors from its edge, and gives up most of the gain on KRR. **X = 10 is not adopted:** the frozen X = 1 stays the lanes' setting, and this table was made after the freeze.
+**This table is superseded by section 8.** Its reading, that X = 10 serves Li et al. and the Local Group together, is withdrawn. X = 10 was never adopted.
 - Treated as one lump with all its mass inside; the real pair is not that. Known answer: Newton with 1.9e12 gives 0.971 here, 0.96 in print.
+
+## 8. The same rows with nothing left out (`lens3.py`, `reach2.py`)
+H2 solved for a lone body, D of the point plus its halo, the push that comes from D, the mean of the time subtracted in the balls, T2 in the halo's answer. T2 alone (T1 hardly moves these rows). Sigma 0.05, canonical / alt:
+
+| T2 lets go at | KRR (73.68) | Li et al. (30.58) | Local Group's edge for 2e12 Msun (0.93 +- 0.12) |
+|---|---|---|---|
+| **1 times the mean, as frozen** | **250 / 250** | **26.2 / 24.0, pass** | **1.30 / 1.32** |
+| 3 | 274 / 272 | 35.0 / 31.4 | 1.20 / 1.22 |
+| 10 | 323 / 321 | 54.3 / 50.2 | 1.10 / 1.11 |
+| 30 | 371 / 370 | 74.9 / 72.1 | 1.03 / 1.03 |
+
+- **No row of this table passes Li et al. and lies within two errors of the edge.** At X = 1 the edge is 3.1 / 3.3 errors out (2.3 / 2.4 with the method error). At X = 3 Li et al. fail by a little (35.0 / 31.4) and the edge is 2.3 / 2.4 errors out (1.7 / 1.8).
+- Taken one by one (X = 1): without the push 218 / 196, with D of a bare point 259 / 267, without T2 in the halo's answer 248 / 237, none of the three 212 / 193.
+- sigma 0.08 is worse on KRR at every X and passes Li et al. nowhere.
+- Controls: a lone body gets the law back to 0.04 per cent; the edge program returns Newton's 0.99 and, with the push off, `edge.py`'s 1.359 / 1.382 to 0.1 per cent. That second control failed four times before it passed and uncovered real faults: a unit slip, the mean not subtracted (also in `lens3.py`), too coarse a table, and a centre factor that counted the whole mass where `edge.py` counts the excess.
+- **The edge depends on that last choice.** With the whole mass in the centre factor, T2 acts on the early, nearly even universe and the edge is not fixed by this program. A lump with all its mass at a point cannot settle it; lane BRC5 follows the growth itself.
+- BRC4's unfinished output has KRR 215 / 231 and Li et al. 23.8 / 32.0. The two programs differ by 8 to 16 per cent on KRR, not yet explained. Both are far above 133 / 119.
