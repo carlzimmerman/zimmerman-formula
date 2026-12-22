@@ -28,7 +28,7 @@ The version that only switches on in dense balls loses the outer pull too. And i
 - **Controls.** P without neighbours is the law alone by construction and returns 126.98 / 95.05 (127.03 / 95.08), raw 84.6 / 85.1, Li 74.0 / 58.7. A lone point gives the law to 2e-6; Newton comes back for an extended body; one lens with one neighbour agrees with a direct sum over balls to 0.019 of the pull (line 0.02, a narrow pass).
 - **Which convention.** 127.03 / 95.08 is the harness **as stored**; the lines and the earlier lanes use it, and the word does. 187 / 138 is NWT32R's setting A (lens list cut in the published mass). Here it gives 190.0 / 141.3 for the law alone, 1797 / 1918 for P with neighbours the frozen way, 544 / 488 for T(5.55), 308 / 245 for T(2).
 - **Lens masses 0.08 to 0.09 dex lower:** law alone 175 to 181 / 128 to 133; T(5.55) with neighbours 537 to 547 / 481 to 491. Worse everywhere. With 0.2 dex more mass T(5.55) still has 295 / 276.
-- **Raw KiDS (line 68.71, one free level per bin, so shape only):** without neighbours P 84.6 / 85.1, T(5.55) 156 / 156. With neighbours P 71 / 71 (mock throughout), T(2) 54 / 54 and T(3) 60 / 60, under the line. That is a pass in shape only: T(2) then needs 1.5 to 1.6 / 1.4 to 1.5 times its signal in bins 2 to 4. NWT30 calls this row weak evidence.
+- **Raw KiDS (line 68.71, one free level per bin, so shape only):** without neighbours P 84.6 / 85.1, T(5.55) 156 / 156. With neighbours P 71 / 71 (mock throughout), just over the line; T(2) 54 / 54 and T(3) 60 / 60, under it. Those two pass in shape only: T(2) then needs 1.5 to 1.6 / 1.4 to 1.5 times its signal in bins 2 to 4. NWT30 calls this row weak evidence.
 - **More ordinary matter on the lens** (spread to 300 kpc, neighbours outside the balls): times 1.9 or 4 gives no pass anywhere (KRR 128 / 192 at best).
 
 ## The lensing mass of one galaxy
@@ -51,12 +51,12 @@ Same star mass (log M* 10.9 to 11.3), four quarters by neighbours within 500 kpc
 | P, all the signal, in the same measure (both footings) | 0.91 | 0.95 | 0.95 | 1.00 |
 | T(5.55), the same | 1.00 | 1.00 | 1.05 | 1.05 |
 
-- **The lens's own pull is softer in the crowded quarter:** P 0.86 at 100 kpc, 0.80 at 200, 0.76 at 500; T(5.55) 0.86, 0.80, 0.81. SOFTER IN CROWDS for P, for every D up to 100 and for the critical density, on both footings.
+- **The lens's own pull is softer in the crowded quarter:** P 0.86 at 100 kpc, 0.80 at 200, 0.76 at 500; T(5.55) 0.86, 0.80, 0.81. SOFTER IN CROWDS for P, for every D from 2 to 100 and for the critical density, on both footings.
 - Companions add their own pull, so the whole signal stays about level, up 4 per cent for P. A sum over galaxies would climb 23 per cent (A 1.12 to 1.38). RGX1's red lenses climb by 95 per cent in A, by a factor of 3.3 in N. The window law takes away most of what little climb neighbours give.
 - Only D of 200 and more turns level or harder at 200 kpc (1.03 to 1.07), and those members have lost nearly all lensing there.
 
 ## Limits, the largest first
-1. **Where the neighbours are comes from a simulated sky** (positions and star masses only), with 2 to 3 times more neighbour baryons beyond 0.5 Mpc than the harness counts round real lenses. KRR for P with neighbours therefore has no firm value: 285 to 1772, depending on the bookkeeping. The direction and the failure do not depend on it.
+1. **Where the neighbours are comes from a simulated sky** (positions and star masses only), with more neighbour baryons than the harness counts round real lenses (1.2 to 2.6 times inside 1 Mpc, 2.5 to 5 times inside 3 Mpc; bins 2 to 4). KRR for P with neighbours therefore has no firm value: 285 to 1772, depending on the bookkeeping. The direction and the failure do not depend on it.
 2. **The unseen baryons are an even sea.** In truth they gather round galaxies. That would add ordinary mass to the lens, which the times 1.9 and 4 rows test only outside the balls.
 3. P's number also depends on balls of 8 to 15 Mpc (KRR 341 to 287, 285 to 237). T(D) does not.
 4. The mock quarters are all galaxies, not red ones, and RGX1's climb is itself post hoc.
