@@ -22,6 +22,8 @@ n0=len(rows)
 for f in sorted(glob.glob(P+"/trials_*.tsv")):
     L=[l.split("\t") for l in open(f).read().splitlines()]; h=L[0]
     for l in L[1:]:
-        d=dict(zip(h,l)); add(os.path.basename(f)[7:-4],"equation: "+d["family"],d["name"]+(f" ({d['constants']})" if d["constants"] not in ("none","") else ""),"s39_try.py",d["sample"],"thick gas and random motion",float(d["size_if_free"]),float(d["size_err"]),float(d["gain_over_round"]),float(d["leftover_T"]),float(d["leftover_err"]),float(d["gain_over_action"]))
+        d=dict(zip(h,l))
+        if "family" not in d: add(os.path.basename(f)[7:-4],"data side",d.get("try","")+": "+d.get("what",""),"own",d.get("sample",""),d.get("note",""),*(float(d[k]) if d.get(k) not in (None,"","nan") else None for k in ("A_or_shift","err")),None,None,None,None); continue
+        add(os.path.basename(f)[7:-4],"equation: "+d["family"],d["name"]+(f" ({d['constants']})" if d["constants"] not in ("none","") else ""),"s39_try.py",d["sample"],"thick gas and random motion",float(d["size_if_free"]),float(d["size_err"]),float(d["gain_over_round"]),float(d["leftover_T"]),float(d["leftover_err"]),float(d["gain_over_action"]))
 open(os.path.join(H,"TRIALS.tsv"),"w").write("who\tkind\tname\tscript\tsample\tprediction_includes\tsize\tsize_err\tgain_over_round\tT_with_it\tT_err\tgain_with_T_or_over_action\n"+"\n".join(rows)+"\n")
 names={(r.split("\t")[0],r.split("\t")[2]) for r in rows}; print(len(rows),"rows,",n0,"from the lead;",len(names),"different shapes or equations")

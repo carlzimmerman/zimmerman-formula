@@ -3,7 +3,7 @@ Every equation gets the same freedom: a0, the ripple factor q and four nuisances
 The two ordinary effects (thick gas layer, random motion of the gas, 10 km/s, s39_ord.py) are in the prediction for all of them, at fixed size.
   tables(name, eq, procs=2)   solve eq in SHO23's mass model of each galaxy on the 25 nodes and store it (cache/eq_NAME_GALAXY.npz)
   score(name, tab, family, constants, log)   prints one block and appends one row to parts/trials_LOG.tsv
-Set B stays closed: this file refuses it unless FINAL.md is committed (see final())."""
+Sets B and X stay closed: one() refuses their galaxies unless ADDENDUM_A13.md is committed. tables() reads mass models only, no speeds, so it may be run for any galaxy."""
 import os,sys,json,time,numpy as np, s39_fit as F, s39_vars as W, s39_ord as O
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(H,"..","SHO23_disc_field_kappa")); C=F.C; T=W.T
 SAM={"clean":O.CLEAN,"clean inside":O.SAM["clean inside"],"beyond":F.OUT,"all":None}; COLS=["when","name","family","constants","sample","n_gal","n_pts","gain_over_round","gain_over_action","action_over_round","size_if_free","size_err","leftover_T","leftover_err","a0_e-10","q","q_err"]
@@ -48,6 +48,9 @@ def _try(S,A,k):
     except np.linalg.LinAlgError: return dict(keys=[])          # a candidate without any effect has no size to fit
 def one(z,tab,ordinary=1.,gal=None,q=None,la=None,nb=600,**bk):
     """bk goes to F.build: gam (mass-to-light gradient, dex per disc length), blur, cls"""
+    if gal and set(gal)-set(F.names("A")):
+        import s39_final as Z
+        if not Z.frozen(): raise SystemExit("refused: galaxies outside set A, and ADDENDUM_A13.md is not committed")
     S=F.build(gal or F.names("A"),tabs=[T,tab,O.ord_("10")],cut=SAM[z],**bk); k=dict(q=q,la=la,nb=nb); o=ordinary
     r=F.fit(S,A=[0.,0.,o],**k); a=F.fit(S,A=[1.,0.,o],**k); c=F.fit(S,A=[0.,1.,o],**k); s=_try(S,[0.,None,o],k); t=_try(S,[None,1.,o],k); v=lambda w,key:(w["val"][w["keys"].index(key)],w["err"][w["keys"].index(key)]) if key in w["keys"] else (np.nan,np.nan)
     return dict(n=r["n"],pts=r["pts"],gain=r["f"]-c["f"],over_action=a["f"]-c["f"],action=r["f"]-a["f"],size=v(s,"A1"),left=v(t,"A0"),a0=float(np.exp(c["p"]["la"])*1e10),q=v(c,"q0"),each=dict(zip(r["names"],np.array(r["each"])-np.array(c["each"]))))

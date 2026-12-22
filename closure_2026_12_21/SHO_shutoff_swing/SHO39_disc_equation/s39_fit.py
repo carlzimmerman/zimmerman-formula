@@ -35,7 +35,7 @@ class Gx:
     def curve(s,t,p):
         """p: dict la, A (list), q (list of one, or two with split: gas, stars); returns speeds and derivatives (t: 4; la, A_j, q_j)"""
         x=s.x; yd,yb=np.exp(s.ml*t[0])*s.b[1],np.exp(s.ml*t[1])*s.b[2]; g=np.maximum(s.b[0]+yd+yb,.02*(yd+yb)+1e-9); a=np.exp(p["la"])*KPC; r=np.sqrt(.25+a/g); nu=.5+r; h=(a/g)/(2*r*nu); q_=1-h
-        fu=np.clip(np.interp(C.UN[2]+s.ml*t[0],C.UN,np.arange(5)),0,3.999); fv=np.clip(np.interp(p["la"],C.AN,np.arange(5)),0,3.999); i,j=int(fu),int(fv); du,dv=C.UN[i+1]-C.UN[i],C.AN[j+1]-C.AN[j]; L=.5*np.log(nu*g*s.R); Ju=np.zeros(len(g)); Ja=.5*h; JA=[]
+        fu=np.clip(np.interp(C.UN[2]+s.ml*t[0],C.UN,np.arange(5)),0,3.999); fv=np.clip(np.interp(p["la"],C.AN,np.arange(5)),0,3.999); i,j=int(fu),int(fv); du=C.UN[i+1]-C.UN[i] if C.UN[0]<C.UN[2]+s.ml*t[0]<C.UN[-1] else np.inf; dv=C.AN[j+1]-C.AN[j] if C.AN[0]<p["la"]<C.AN[-1] else np.inf; L=.5*np.log(nu*g*s.R); Ju=np.zeros(len(g)); Ja=.5*h; JA=[]
         for A,E in zip(p["A"],s.E): e,eu,ev=s.tab(E,fu-i,fv-j,i,j); L=L+.5*A*e; Ju+=.5*A*eu/du; Ja=Ja+.5*A*ev/dv; JA.append(.5*e)
         inc=max(x["inc"]+x["ei"]*t[3],.05); J=[.5*q_*s.ml*yd/g+Ju*s.ml,.5*q_*s.ml*yb/g,np.full(len(g),.5*x["sD"]),np.full(len(g),x["ei"]/np.tan(inc)),Ja]+JA; J=np.stack(J,1); q=p["q"]
         if s.split: rg=.5*q_*(s.Q@s.b[0])/g; rs=s.Q@L-rg; L2=L-(1-q[0])*rg-(1-q[1])*rs; Jq=np.stack([rg,rs],1); J=J-(1-q[1])*(s.Q@J)
