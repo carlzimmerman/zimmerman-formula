@@ -5,7 +5,7 @@
   python3 -B win2_publish.py RECORD --public-check               reads the public record without a token: is it still the latest version, with our files?
   python3 -B win2_publish.py RECORD --decision <file> --check    every gate
   python3 -B win2_publish.py RECORD --decision <file> --publish  only on Carl's explicit go
-RECORD is DR4FIRST1, WBC14 or WBC16.
+RECORD is DR4FIRST1, WBC14, WBC16 or DR4RES1 (version 2.1, prepared 22 December, not deposited).
 
 Gates: the receipt of the live version names the deposition; no receipt of this version exists; every file to deposit is
 committed as it is on disk; the audit passes and its mutated twin fails, and both outputs are the committed ones; the PDF
@@ -28,6 +28,8 @@ REC = {
                   files=["NOTE.pdf", "WBC14_new_v1_2.csv", "WBC14_listed_before_v1_2.csv", "WBC14_v1_2_archive.zip"], says=["Correction to version 1.1"], also=["../win2_star_audit.py", "../win2_star_notes.py", "NOTE.typ"]),
     "WBC16": dict(dir="WBC16_v1_1", version="1.1", old=25400156, receipt=f"{W16}/note/WBC16_zenodo_record.json", audit="wbc16_v1_1_audit.py",
                   files=["NOTE.pdf", "WBC16_new_v1_1.csv", "WBC16_listed_before_v1_1.csv", "WBC16_v1_1_archive.zip"], says=["Correction to version 1.0"], also=["../win2_star_audit.py", "../win2_star_notes.py", "NOTE.typ"]),
+    "DR4RES1": dict(dir="../../closure_2026_12_22/DR4RES1_v2_1_parallax", version="2.1", old=24763220, receipt="closure_2026_12_02/DR4RES1_results_deposit/DR4RES1_record_v2_0.json", audit="dr4res1_v2_1_audit.py",
+                    files=["DR4RES1_gaia_dr4_results_2026.pdf", "DR4RES1_v2_1_correction_2026.zip"], says=["Version 2.1, 22 December 2026", "something this note did not say", "1.1100"], also=["dr4res1_v2_1_make.py", "zenodo_make.py"]),
 }
 BADS = (b"/" + b"Users/", b"github" + b".com/carl")
 
@@ -53,7 +55,7 @@ def clean(name, b):
 
 
 def gates(name, argv, decide):
-    c = REC[name]; D = os.path.join(HERE, c["dir"]); n = 0
+    c = REC[name]; D = os.path.normpath(os.path.join(HERE, c["dir"])); n = 0
     path = lambda f: os.path.join(ROOT, f[1:]) if f.startswith("/") else os.path.join(D, f)
     if json.load(open(os.path.join(ROOT, c["receipt"])))["deposition_id"] != c["old"]: refuse(f"the receipt does not name deposition {c['old']}")
     receipt = os.path.join(D, "zenodo_record.json")
