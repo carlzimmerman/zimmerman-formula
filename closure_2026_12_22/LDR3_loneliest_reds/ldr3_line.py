@@ -1,6 +1,6 @@
 """LDR3 one line through all sizes: ln(need / held) = a + b (log star mass - 11), fitted at once to every pair (30 to 300 kpc, 2000 km/s) of a sample, each host counting once, over a flat floor with its own share in 4 rings x 3 star masses. The law on what a galaxy holds: b = 0. The same fit is made on simulated halos. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
 from ldr3_core import *; from ldr3_fit import simset
-RR = np.array([30., 75., 150., 220., 300.]); MC = np.array([10.9, 11.2]); GA, GB = np.linspace(-1.8, 1.2, 31), np.linspace(-2.5, 4.5, 29); GM = np.linspace(10., 14.2, 43); ZERR = dict(A=14., B=14., C=21.); WW = 2000.
+RR = np.array([30., 75., 150., 220., 300.]); MC = np.array([10.9, 11.2]); GA, GB = np.linspace(-1.8, 1.2, 31), np.linspace(-2.5, 4.5, 29); GM = np.linspace(10., 14.2, 43); ZERR = dict(A=14., B=14., C=21., D=20.); WW = 2000.
 PW, GAS, MINM = False, .9, 0.
 ROW = {"main": {}, "each pair once": dict(PW=True), "30 to 200 kpc": dict(RR=np.array([30., 75., 130., 200.])), "75 to 300 kpc": dict(RR=np.array([75., 150., 220., 300.])), "no hot gas": dict(GAS=0.), "gas rising 0.3 to 1.5": dict(GAS=(.9, 1.2)), "from 10.6 up": dict(MINM=10.6), "lone by 0.7 dex": {}}
 def setrow(r): globals().update(ROW[r]); return "" if r == "main" else "_" + r.replace(" ", "_")
