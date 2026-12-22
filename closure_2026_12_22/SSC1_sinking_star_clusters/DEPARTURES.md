@@ -16,3 +16,10 @@
 - **D9. Time step.** 1 Myr in the main runs, 2 Myr in the variations; the radii of light and heavy clusters agree between the two within their noise.
 - **D10. Outside check.** Bilek et al. 2021 (arXiv:2107.05667), another code with 0.05 kpc cells, a similar galaxy and the same kind of law: a cluster of 1e6 Msun
   slows down sharply once its farthest point is about 0.5 to 1 kpc. Here it stops near 0.8 kpc.
+
+## After the data were read (13:39, 22 December)
+
+- **D11. Four bins, not three.** The figure has four brightness bins (12, 12, 7 and 2 clusters) and also every single cluster; the four bins are used as they are.
+  The brightest bin holds only two clusters.
+- **D12. Post hoc, no word:** (a) the same grade without the two brightest clusters; (b) every cluster by itself instead of bins; (c) how much sinking the galaxy
+  needs: S with its friction multiplied by 2, 3, 5, 8 and 12, and L by 2 and 3; (d) heavy clusters born closer in.
