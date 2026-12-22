@@ -1,5 +1,10 @@
 # WBC14 — verification of the WBC13+ uncatalogued third stars
 
+> **CORRECTION, version 1.2 (2026-12-22): 128 of the 262 are uncatalogued, not all of them.** 134 had been listed before: the
+> comparison used Gaia DR4 identifiers against catalogues with older ones, and several lists had not been searched. None of the four
+> nicknamed stars is new. Published as **10.5281/zenodo.25525206**; lists, checks and reasons in [WIN2](../../closure_2026_12_21/WIN2_corrected_records/README.md).
+
+
 > **CORRECTION, version 1.1 (2026-12-18): 262 companions, not 304.** A parallax re-check (`ADDENDUM_B_PARALLAX.md`,
 > `WBC14_parallax.py`) withdraws 42 of the 304: the screen's 3-sigma parallax test let distant background stars
 > through where the host pair's parallax was poor. Rule: host parallax/error >= 10, host parallax >= 4.5 mas, companion

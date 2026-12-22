@@ -1,5 +1,10 @@
 # DR4FIRST1: deposit kit for the Gaia DR4 measurements not yet in any deposited record (NOT PUBLISHED)
 
+> **Published since:** version 1.0 on 2026-12-04 (10.5281/zenodo.24808043), corrected version 1.1 on 2026-12-22
+> (**10.5281/zenodo.25525269**): the rotation speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2. This kit still builds
+> version 1.0; see [WIN2](../../closure_2026_12_21/WIN2_corrected_records/README.md).
+
+
 Built 2026-12-03 for the owner's "we want to be first on all crispy computations". A KIT only: nothing has been
 published, no outside address was contacted, no token was read. Publishing needs a separate owner decision file,
 committed by itself, that names DR4FIRST1 and Zenodo (see READY.md).

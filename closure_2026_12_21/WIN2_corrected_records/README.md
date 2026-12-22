@@ -1,18 +1,22 @@
 # WIN2: corrected versions of four live Zenodo records
 
-2026-12-22. **Prepared, not deposited.** Each is a new version of a live record and waits for Carl's yes. Corrections only: no new
-result, no gate word moves, nothing is adopted. kappa = 1/2, 5.41 and L* are FITTED. Not peer reviewed.
+**Published on 22 December 2026**, each as a new version of the live record. Corrections only: no new result, no gate word moves,
+nothing is adopted. kappa = 1/2, 5.41 and L* are FITTED. Not peer reviewed.
 
-| record | live now | prepared | what changes | where |
+| record | new version | replaces | what changes | where |
 |---|---|---|---|---|
-| Companion stars, 262 list | [10.5281/zenodo.25397900](https://doi.org/10.5281/zenodo.25397900), v1.1 | v1.2 | 134 of the 262 had been listed before; 128 are in none of the 29 lists checked | [WBC14_v1_2](WBC14_v1_2/NOTE.pdf) |
-| Companion stars, 98 list | [10.5281/zenodo.25400156](https://doi.org/10.5281/zenodo.25400156), v1.0 | v1.1 | 56 of the 98 had been listed before; 42 are in none | [WBC16_v1_1](WBC16_v1_1/NOTE.pdf) |
-| First measurements with Gaia DR4 | [10.5281/zenodo.24808043](https://doi.org/10.5281/zenodo.24808043), v1.0 | v1.1 | The Milky Way's speed at the Sun from Cepheids: 240.2 ± 7.2 km/s is withdrawn, 227.4 ± 6.9 is right. No label changes | [DR4FIRST1_v1_1](DR4FIRST1_v1_1/DR4FIRST1_gaia_dr4_first_measurements_2026.pdf) |
-| Flagship | [10.5281/zenodo.25466771](https://doi.org/10.5281/zenodo.25466771), v1.21 | v1.22 | Gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, with a maximum of 11/17 on each (decisions of 21 and 22 December); four references; the lower edge of the cutoff range | [paper folder](../../deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.pdf) |
+| Companion stars, 262 list | **v1.2**, [10.5281/zenodo.25525206](https://doi.org/10.5281/zenodo.25525206) | v1.1, 25397900 | 134 of the 262 had been listed before; 128 are in none of the 29 lists checked | [WBC14_v1_2](WBC14_v1_2/NOTE.pdf) |
+| Companion stars, 98 list | **v1.1**, [10.5281/zenodo.25525251](https://doi.org/10.5281/zenodo.25525251) | v1.0, 25400156 | 56 of the 98 had been listed before; 42 are in none | [WBC16_v1_1](WBC16_v1_1/NOTE.pdf) |
+| First measurements with Gaia DR4 | **v1.1**, [10.5281/zenodo.25525269](https://doi.org/10.5281/zenodo.25525269) | v1.0, 24808043 | The Milky Way's speed at the Sun from Cepheids: 240.2 ± 7.2 km/s is withdrawn, 227.4 ± 6.9 is right. No label changes | [DR4FIRST1_v1_1](DR4FIRST1_v1_1/DR4FIRST1_gaia_dr4_first_measurements_2026.pdf) |
+| Flagship | **v1.22**, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | v1.21, 25466771 | Gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, with a maximum of 11/17 on each (decisions of 21 and 22 December); four references; the lower edge of the cutoff range | [paper folder](../../deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.pdf) |
+
+After each deposit the record was read back from Zenodo's public side. Files, version, title, description, author, licence and related
+records are as prepared, the permanent DOI is the same as before, and the old version now leads to the new one. Receipts:
+`zenodo_record.json` in each record's folder, `FLAGSHIP_record_v1_22.json` in the paper folder.
 
 ## The two star lists
 
-Both live records call all their companions uncatalogued. That is wrong, for two reasons, both ours. The comparison used Gaia DR4
+The earlier versions called all their companions uncatalogued. That was wrong, for two reasons, both ours. The comparison used Gaia DR4
 identifiers against catalogues that carry older ones, which hid 3 and 11 stars. And several lists had not been searched at all, which
 hid the other 131 and 45. The largest of these is the resolved triples of Shariat et al. 2025, with 90 and 14 of our stars.
 
@@ -62,12 +66,12 @@ inference, not a look-up. Both notes say so.
 
 ## State of the checks
 
-| record | audit | mutated twin | deposit gates without the decision | live record still the one replaced |
+| record | audit | mutated twin | deposit gates | read back from Zenodo |
 |---|---|---|---|---|
-| 262 list v1.2 | 57 of 57, extra 28 of 28 | fails 57 of 57 | pass | yes |
-| 98 list v1.1 | 52 of 52, extra 26 of 26 | fails 52 of 52 | pass | yes |
-| Gaia first measurements v1.1 | 9 of 9, extra 9 of 9 | fails 9 of 9 | pass | yes |
-| Flagship v1.22 | 22 of 22, extra 10 of 10 | fails 22 of 22 | pass | yes |
+| 262 list v1.2 | 58 of 58, extra 29 of 29 | fails 58 of 58 | pass, 28 checks | as prepared |
+| 98 list v1.1 | 52 of 52, extra 27 of 27 | fails 52 of 52 | pass, 28 checks | as prepared |
+| Gaia first measurements v1.1 | 9 of 9, extra 9 of 9 | fails 9 of 9 | pass, 23 checks | as prepared |
+| Flagship v1.22 | 22 of 22, extra 11 of 11 | fails 22 of 22 | pass | as prepared |
 
 A second session searched 28 of the 29 lists with its own code (`closure_2026_12_21/WBC18_remaining_companions/`). It finds the same 134
 and 56 stars and no others. Its own page counts 131 and 54, because five of those listings count only under the stricter rule used here.
@@ -77,11 +81,16 @@ The flagship quotes the decision of 22 December on gate G12. The blind second ca
 size is less certain. With the star counts the paper cites, the same star speeds would give 175 to 189 km/s, and the vote needs 174.7 or
 less, so it would probably go. Section 7.2 now says this, and what speaks against it.
 
-## To deposit, only on Carl's explicit yes
+## The deposits
 
-1. Write a dated decision file in the record's folder that names the record, the version and Zenodo, and commit it on its own.
-2. `python3 -B win2_publish.py WBC14 --decision <file> --check` (or `WBC16`, `DR4FIRST1`), the file's path given from the top of the repository.
-3. The same with `--publish`. Never run it to try the kit out.
+- Carl's decision files of 22 December, one for each record, were each committed on their own before the deposit. For the three data
+  records the file is part of the record.
+- In a last reading before the deposit three descriptions were put right; no PDF changed. The 262 list's description now also names the
+  ten stars left out by mistake. The 98 list points to the 262 list's permanent DOI. The flagship's closing paragraph had still given
+  the gate card of 21 December, on canonical only.
+- The kits refuse to run a second time. A further correction would be a new version of the numbers above.
+- Still with the old counts: the pages on skydex.org that hold the two star lists and the four nicknamed stars, and the publication table
+  in the top-level README.
 
 Also prepared earlier and still not deposited: version 1.3 of 10.5281/zenodo.24641587, a correction to the Gaia DR4
 pre-registration ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)).

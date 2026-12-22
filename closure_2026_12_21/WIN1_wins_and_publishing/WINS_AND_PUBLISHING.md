@@ -1,34 +1,37 @@
 # Wins since the last flagship, and what to publish
 
 2026-12-22. Five statements of the first version (21 December, 21:10) were wrong; they are listed in section 3.
-Covers everything after flagship v1.21 (2026-12-20). Information only: adopts nothing, moves no gate word, deposits nothing.
+Covers what was finished between flagship v1.21 (2026-12-20) and 22 December, 07:00. Information only: adopts nothing, moves no gate word.
 kappa = 1/2, 5.41 and L* are FITTED. The two versions of a0 (canonical / alt) are never pooled.
 
-**No breakthrough.** kappa = 1/2 is still not derived, and no complete theory was found. One result is written up as a short
-note, one more star list is nearly ready, and corrected versions of four live records wait for Carl.
+**No breakthrough.** kappa = 1/2 is still not derived, and no complete theory was found. Four live records were corrected and
+published on 22 December. One result is written up as a short note that waits for Carl to read it, and one more star list is nearly
+ready.
 
-## 1. First: four live records, corrected and ready
+## 1. Done: four live records corrected on Zenodo, 22 December
 
-Details, checks and the deposit steps are in [WIN2](../WIN2_corrected_records/README.md). Nothing is deposited.
+| record | new version | what the correction says |
+|---|---|---|
+| 262 companion stars | v1.2, [10.5281/zenodo.25525206](https://doi.org/10.5281/zenodo.25525206) | 134 had been listed before; **128** are in none of the 29 lists checked |
+| 98 companion stars | v1.1, [10.5281/zenodo.25525251](https://doi.org/10.5281/zenodo.25525251) | 56 had been listed before; **42** are in none |
+| Gaia DR4 first measurements | v1.1, [10.5281/zenodo.25525269](https://doi.org/10.5281/zenodo.25525269) | the Milky Way's speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2 |
+| Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
 
-| record | live | ready | what the correction says |
-|---|---|---|---|
-| 262 companion stars, 10.5281/zenodo.25397900 | v1.1 | v1.2 | 134 had been listed before; **128** are in none of the 29 lists checked |
-| 98 companion stars, 10.5281/zenodo.25400156 | v1.0 | v1.1 | 56 had been listed before; **42** are in none |
-| Gaia DR4 first measurements, 10.5281/zenodo.24808043 | v1.0 | v1.1 | the Milky Way's speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2 |
-| Flagship, 10.5281/zenodo.25466771 | v1.21 | v1.22 | gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
+Each was read back from Zenodo's public side and is as prepared. Details and checks: [WIN2](../WIN2_corrected_records/README.md).
 
-Also ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration
-([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)).
+Ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration
+([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)). It corrects one wrong sentence about what the Milky Way test can
+show.
 
 ## 2. New and unpublished
 
 | result | what it says | state |
 |---|---|---|
 | **A limit on invisible media** ([NWT1](../NWT_new_ways_to_a_theory/NWT1_response_bound/RESULT.md), [note](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/media_response_bound_2026.pdf), [checks](../NWT_new_ways_to_a_theory/NWT1N_media_bound_note/VERIFICATION.md)) | If the extra pull in galaxies is the weight of a passive medium at rest that matter pulls into shape, the medium needs a least density to keep up with a moving body. At the average cosmic density it is at least 2,900 times too thin to keep 90 % of the pull of a two-lobed disturbance at 100 km/s or faster, and 1,600 times to keep half (canonical; alt 3,200 and 1,790). A one-sided disturbance needs about a quarter as much | **A five-page note is finished and waits for Carl to read it. The best candidate for a new record.** The method is known, in optics and for stars. Two preprints of this month ask the question for one kind of theory ([Domiriganji](https://doi.org/10.5281/zenodo.25507591), [Procaccia](https://doi.org/10.6084/m9.figshare.35352124.v4)); neither gives a least density. Part of the proof is checked by hand only, and no human referee has read it |
-| **78 more companion stars** ([WBC18](../WBC18_remaining_companions/README.md)) | Of 185 stars that were never published, 78 pass every check that could be run: 71 bound under Newton, 7 only on the a0 line. Those 7 do not support that law: against the centre of mass of the host pair 6 are ordinary and 1 is bound under neither law | One check is open: SIMBAD's position search, which was down (by name, none of the 78 has a double-star entry). Three of the 78 may only belong to a young star group; without them it is 75 |
+| **78 more companion stars** ([WBC18](../WBC18_remaining_companions/README.md)) | Of 185 stars that were never published, 78 pass every check that could be run: 71 bound under Newton, 7 only on the a0 line. Those 7 do not support that law: against the centre of mass of the host pair 6 are ordinary and 1 is bound under neither law | One check is open: SIMBAD's position search, still down on 22 December at 07:00 (by name, none of the 78 has a double-star entry). Three of the 78 may only belong to a young star group; without them it is 75 |
 | **The action allows every kappa or none** ([SHO32](../SHO_shutoff_swing/SHO32_two_sided_bounds/RESULT.md)) | Changing kappa is the same as rescaling the masses, so the action's own slow, weak-field equations can never pick 1/2 | Machine-checked. For the next flagship version that carries new results |
-| **A healthy action in which only ordinary matter feels the law** ([SYN11](../SYN_joins_and_outside_equations/SYNTHESIS.md)) | No extra wave, ordinary growth, and fast bodies keep the law. Two derivations that did not see each other agree. No earlier law of this kind on record does all three | **It fails on galaxies**, because its cold part gathers into full halos beside the law, and its Solar System screen is put in by hand. A building block, not a theory that passes |
+| **A healthy action in which only ordinary matter feels the law** ([SYN11](../SYN_joins_and_outside_equations/SYNTHESIS.md)) | No extra wave, ordinary growth, and fast bodies keep the law. Two derivations that did not see each other agree. No earlier law of this kind on record does all three | **Ruled out by real discs**, on both footings ([SYN14](../SYN_joins_and_outside_equations/SYN14_real_discs/RESULT.md)): inside a normal cold halo, discs would bend toward their neighbours, and 3,968 real ones do not. It also fails on galaxies, and its Solar System screen is put in by hand. A halo thinned to a third or less escapes the disc test |
+| **Discs do not bend toward their neighbours** ([SYN14](../SYN_joins_and_outside_equations/SYN14_real_discs/RESULT.md)) | A law that pulls stars and gas but not the normal cold halo around them would curl the rims of discs slightly toward neighbouring galaxies. 3,968 real edge-on discs (public data of Desmond and Ferreira 2026) allow at most about 12 % of that bend. Rules fixed first, repeated blind | It removes three of our own candidates (NWT9, NWT26, SYN11), as long as their cold halos are normal. No evidence for form B: standard cosmology expects no bend either. Not ready to publish: what a law without a cold halo would do to discs is being worked out now (SYN15) |
 | **Velocity test of the companions** ([WBC17](../../closure_2026_12_20/WBC17_rv_3d_check/README.md)) | Every star that is still new and can be tested moves with its host: 19 of 19 and 5 of 5 | Already in the corrected star records |
 | **Wide star pairs, second search** ([PAIR2](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING10/PAIR2_independent_repairing_raw/RESULT.md)) | An independent search finds 7,410 of the 7,416 registered pairs again and, with the same cuts, the same excess: 1.125 / 1.140 against 1.1375 / 1.1575 | Not a sign of new gravity: 2 to 3 sigma, not the law's shape, and it depends on two cuts and on data quality. An update to the December notes at most |
 
@@ -61,15 +64,24 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
   alone, and around blue ones 1.1 to 1.4 times (canonical; [GAP1](../GAP1_flip_in_the_speed_gap/RESULT.md)). So the law needs red ones to
   hold about 3.3 (canonical) or 2.8 (alt) times their star mass in gas within 250 kpc. Published X-ray data show about 0.9 at the best
   reading. Not settled, because metal-poor gas could hide the rest ([HGR1](../HGR1_hot_gas_red_blue/RESULT.md)).
-- **Theory.** No healthy completion was found that keeps form B's passes ([HSX](../HSX_healthy_screen_model_a/SYNTHESIS.md)). Thirteen more
-  lanes found no complete theory; around a galaxy there is room for the law's pull or for a full cold halo, not for both
-  ([synthesis](../SYN_joins_and_outside_equations/SYNTHESIS.md)).
+- **Theory.** No healthy completion was found that keeps form B's passes ([HSX](../HSX_healthy_screen_model_a/SYNTHESIS.md)). Two more
+  rounds, of 14 and 34 lanes, found no complete theory; around a galaxy there is room for the law's pull or for a full cold halo, not for
+  both ([first](../SYN_joins_and_outside_equations/SYNTHESIS.md), [second](../NWT_new_ways_to_a_theory/SYNTHESIS.md)). Two rules set by hand
+  meet every row of their own list except the lensing row, G11a.
+- **The lensing row, G11a.** Its lenses are 0.08 to 0.09 dex too heavy for the published star-mass bins. Put right, the row misses by more:
+  284.7 / 274.0 instead of 199.1 / 195.8, where 73.68 is allowed ([review](../NWT_new_ways_to_a_theory/NWT32R_blind_review/REVIEW.md)). It fails
+  either way.
+- **Discs outside SPARC.** On 616 more rotation curves the disc field of the theory's own action is not there at full strength, and the
+  settling rule that had fitted SPARC does not repeat. Both words are fragile, and a second fit does not repeat them
+  ([SHO41](../SHO_shutoff_swing/SHO41_probes/RESULT.md)).
 - **kappa**: 37 lanes and 415 counted values gave no derivation ([summary](../SHO_shutoff_swing/SWING_SUMMARY.md)).
 - **Clusters**: the outer-shear row is undecided. All cluster data together do not exclude form B, but the test is weak
   ([JCF1](../JCF1_joint_cluster_fit/RESULT.md)).
-- **Satellites**: small bodies falling inside their host's halo lose the law's pull in form B or keep only part of it, whichever way the
-  folded clock is read ([MBF4](../MBF_moving_body_form_b/MBF4_hosted_analytic/RESULT.md), worked out by hand; numerical checks are still
-  running). At the value of mu_K that form B adopted, the question cannot be evaluated.
+- **Bodies inside a host**: wide star pairs, star clusters and dwarf galaxies that fall freely inside their host lose most or all of the
+  law's pull in form B, on both footings and whichever way the folded clock is read. The host pulls the stars but not the charge held around them, so the
+  charge is left behind; only a body held at rest would keep it ([MBF](../MBF_moving_body_form_b/RESULT_HOSTED.md), three lanes, one blind).
+  This holds for mu_K = 0; at the value form B adopted, the question cannot be evaluated. Circular orbits are being worked out now. No gate
+  word changes: these rows keep their static grading by an earlier decision.
 
 ## 5. Names that sound like wins and are not
 
@@ -77,19 +89,21 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 - "Exact form found" for 5.41 (SHARE4): 44 equally simple formulas fit as well, which is chance level.
 - "One law, exponent kappa" (STATE4): not blind, and it needs an extra factor of one half.
 - "New decisive" (DR4LIT9): the follow-up on that paper, GSE1, read NEITHER.
+- "4.5 sigma of gas just outside light clusters" (GOC2, both telescopes): three fifths of the weight comes from the map that gave the idea.
+  The second telescope alone gives 1.4 sigma. A third set of clusters is being tested (GOC3).
 - "Bound only on the a0 line" (the star lists): most such stars with a resolved host pair are ordinary once the host star's own orbit is
   taken out.
 
 ## 6. Proposed order. Every deposit needs Carl's yes
 
-1. The corrected versions of the four live records, and the one from 18 December.
+1. The correction from 18 December, version 1.3 of the Gaia DR4 pre-registration. The other four went out on 22 December.
 2. The note on invisible media, once Carl has read it.
 3. The further stars, once SIMBAD's position search has answered, and without the three that may only belong to a young star group.
 4. The next flagship version with new results: the every-kappa-or-none theorem.
 
 ## 7. How this was checked
 
-- Section 1: [WIN2](../WIN2_corrected_records/README.md) recounts every number with separate code, and the live versions on Zenodo were read again.
+- Section 1: [WIN2](../WIN2_corrected_records/README.md) recounts every number with separate code. The four new versions were read back from Zenodo.
 - Sections 2 to 5 quote each lane's own result page. The numbers were looked up there again for this version, not rerun. The wide-pair overlap
   (7,410 of 7,416) was recounted from the raw pair list. The lanes under `deepseek_push/` have had no separate review.
 - The `win1_*` files in this folder belong to the first version. Their 14 repeats are among the 190 that WIN2 found.

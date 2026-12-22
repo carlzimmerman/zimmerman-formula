@@ -1,5 +1,9 @@
 # WBC16: verification of the WBC15 companions of Gaia DR4 acceleration-solution stars
 
+> **CORRECTION, version 1.1 (2026-12-22): 42 of the 98 are uncatalogued, not all of them.** 56 had been listed before. Published as
+> **10.5281/zenodo.25525251**; lists, checks and reasons in [WIN2](../../closure_2026_12_21/WIN2_corrected_records/README.md). The text below describes version 1.0.
+
+
 The WBC15 sweep (DeepSeek) listed 118 bound third stars, absent from the catalogues it checked, around the 60,261
 Gaia DR4 stars at parallax 5–10 mas with an astrometric acceleration or jerk solution. WBC16 tested each one under
 `FROZEN_CRITERIA.md`: parallax, WDS by host/separation/position angle, SIMBAD, literature by Gaia id, Pan-STARRS DR2,
