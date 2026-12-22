@@ -113,3 +113,11 @@ Files: `INVENTORY.md`, `CANDIDATES.md` (f2dfe2d6ff, alone), `nwt2_speeds.*` (16f
 `nwt2_MUTATE.out/.json`, `NWT2.lean`, `NWT2_MUTATE.lean`, `compile*.txt`, `DEPARTURES.md`. Run: `python3 -B nwt2.py` (17 CPU minutes, 3 processes).
 
 Termination line: NWT; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+## Note added on the sources (2026-12-21, by the supervising session, not by the lane)
+
+The first lines say the missing hold was "already on record (JDB1 Case A, 'at P9 rule 6 holds it')". Checked: the quoted words are FCG1's (its
+clause table, resting on KFR1: whether a host's clock stands is "NOT DETERMINED BY THE ACTION"). JDB1's own statement is about stars: the action
+has no static state beyond 324 AU of any star, and "only rule 6, a rule and not a solution of the action (G0)", removes the excess inside planetary
+orbits. So the gap between the action and rule 6 is on record. The number for a galaxy (known answer KA1: a halo placed at rest falls in
+within 0.1 to 0.2 Gyr, 0.03 / 0.04 of the extra pull left at 30 kpc after 10 Gyr) is this lane's own, and no second reader has checked it.
