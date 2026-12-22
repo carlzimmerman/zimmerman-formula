@@ -9,7 +9,7 @@ pooled; pairs of numbers are canonical / alt. Not reviewed yet, so no word count
 
 Take the galaxy law, feed it only the ordinary matter, and add nothing. Does it bend light around lonely galaxies by the right amount? At 0.5 to 1.1 Mpc
 it does: 1.18 +- 0.11 / 1.08 +- 0.10 of the predicted signal is seen. But the curve has the wrong shape. The data drop faster with distance than the law:
-closer in (0.15 to 0.25 Mpc) the law predicts too little by about 54 / 41 per cent, and at 1.3 to 2.7 Mpc it predicts too much (0.75 / 0.68). Moving all
+closer in (0.15 to 0.25 Mpc) the data lie 54 / 41 per cent above the law, and at 1.3 to 2.7 Mpc they reach only 0.75 / 0.68 of it. Moving all
 galaxy masses up or down together does not repair this. Extra cold mass close to the galaxy does help on this sample, but the same halo is far too heavy
 on KiDS.
 
@@ -145,7 +145,7 @@ The stand-in repairs the outer group and helps. Canonical on (c) stays WORSE; **
 ## Other checks
 
 - Li et al., masses by type, by mass, gas held fixed, NWT12's gas rule, LIP1's old masses, D_l^2 and D_l^-0.16 weights: WORSE in all 14 cells (`syn1_grade.out`).
-- Without the assumed +0.15: WORSE canonical (103.8 against 87.0), NO BETTER alt (81.2 against 75.0). Every model but the light halo fails harder there.
+- Without the assumed +0.15: WORSE canonical (103.8 against 87.0), NO BETTER alt (81.2 against 75.0). Chi-square rises there for every model except the light halo on alt (31.9 to 25.0).
 - Controls: all pass (form B, law, light halo and cap 100 on KiDS; LIP1 as run; the review's 1.206 / 1.196 and chi-square; NWT12's leak; projection to 1e-14).
 - MUTATE: the frozen one could not move a word already at the bottom and exits 0; the added one (`--plant`) turns (c) to FITS and exits 1 (DEPARTURES D2).
 - No Lean: no exact statement is made.
