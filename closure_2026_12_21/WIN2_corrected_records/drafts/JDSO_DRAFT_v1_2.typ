@@ -1,22 +1,22 @@
-// DRAFT for the Journal of Double Star Observations. Not submitted. Corrected 21 December 2026: the first draft called 262 stars new, and 133 of them had been listed before.
+// DRAFT for the Journal of Double Star Observations. Not submitted. Corrected 22 December 2026: the first draft called 262 stars new, and 134 of them had been listed before.
 // Do not submit before version 1.2 of the data release is online: until then its public version still lists 262.
 // Before submitting: check JDSO's current author instructions (format, length, table layout) and fill the
 // author e-mail; ask the WDS team for a discoverer code and replace the informal-name column if they wish.
-#set document(title: "129 New Common Proper Motion Companions to Gaia DR4 Resolved Binaries", author: "Carl Zimmerman")
+#set document(title: "128 New Common Proper Motion Companions to Gaia DR4 Resolved Binaries", author: "Carl Zimmerman")
 #set page(paper: "us-letter", margin: (x: 2.2cm, y: 2.2cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 10.5pt)
 #set par(justify: true)
 #set heading(numbering: none)
 
 #align(center)[
-  #text(size: 15pt, weight: "bold")[129 New Common Proper Motion Companions to Gaia DR4 Resolved Binaries]
+  #text(size: 15pt, weight: "bold")[128 New Common Proper Motion Companions to Gaia DR4 Resolved Binaries]
   #v(3pt)
   Carl Zimmerman \
   Briar Creek Tech (independent researcher), USA · [author e-mail]
 ]
 
 #v(6pt)
-*Abstract:* We report 129 previously uncatalogued stars that share the parallax and proper motion of
+*Abstract:* We report 128 previously uncatalogued stars that share the parallax and proper motion of
 resolved binaries in the Gaia Data Release 4 (DR4) non-single-star resolved-pair table, making each system a
 probable hierarchical triple. The companions lie 4.1″ to 160″ from the nearer binary component (430 to
 28,000 AU projected) at distances of 100 to 215 pc, with G magnitudes from 6.8 to 20.5. Each was checked
@@ -45,7 +45,7 @@ astrometry (RUWE ≤ 1.2, astrometric excess noise ≤ 0.5 mas, ≥ 30 matched t
 
 *Physical association.* We call a companion projected-bound (N in Table 1) if its sky-plane velocity
 relative to the host, v#sub[rel], is below the Newtonian escape speed for the total mass estimated from
-absolute G magnitudes, v#sub[esc] = 42.1 (M/s)#super[1/2] km/s (M in solar masses, s in AU). 10
+absolute G magnitudes, v#sub[esc] = 42.1 (M/s)#super[1/2] km/s (M in solar masses, s in AU). 9
 companions exceed that speed in projection but still share the motion within the selection limits; we list them
 as common proper motion pairs (M) without a boundness claim.
 
@@ -66,12 +66,12 @@ multiple-star tables:
   [Recovered in a fresh Gaia DR4 query of its own field], [3 not recovered],
   [Pan-STARRS DR2 within 3″, position consistent with the Gaia motion], [28],
   [Parallax re-check (above)], [42],
-  [Listed before as a member of a pair, triple or quadruple in at least one of 29 published lists, by Gaia DR4, DR3 and DR2 identifier or by position], [133],
-  [*new companions*], [*129*],
+  [Listed before as a member of a pair, triple or quadruple in at least one of 29 published lists, by Gaia DR4, DR3 and DR2 identifier or by position], [134],
+  [*new companions*], [*128*],
 )
 
 *Earlier lists.* The 29 lists are named in the data release. An earlier version of that release called 262 stars uncatalogued. It had compared DR4
-identifiers with catalogues that carry older ones, and it had not searched several lists. 133 of the 262 are in at least one list, 90 of them in the
+identifiers with catalogues that carry older ones, and it had not searched several lists. 134 of the 262 are in at least one list, 90 of them in the
 resolved triples and quadruples of Shariat, El-Badry & Naoz (2025), and are left out here.
 
 *Decoys.* The same selection, run in all target fields with the host proper motion shifted by 10 or 20 km/s in
@@ -81,7 +81,7 @@ after an earlier list of 304 was found to include 42 distant background stars, w
 
 = Results
 
-Table 1 lists the 129 companions: 119 projected-bound (N) and 10 common proper motion pairs (M). 93 have no SIMBAD
+Table 1 lists the 128 companions: 119 projected-bound (N) and 9 common proper motion pairs (M). 92 have no SIMBAD
 object within 3″; the others have an entry there without a double-star designation. Two examples
 are shown in Figure 1. The brightest new companion is HD 223707 (G = 6.79), 8.6″ (1,496 AU) from a faint
 (G ≈ 16) Gaia DR4 pair at 175 pc that shares its motion; the widest projected-bound one is Gaia DR4 2055218030984967936,
@@ -97,9 +97,9 @@ release; they are not proposed as designations.
 = Discussion
 
 All boundness here is projected and two-dimensional, and it compares the companion with the nearer host star, which itself circles its
-partner. Compared with the centre of mass of the host pair instead (masses estimated from brightness), 107 of the 119 N companions and 6 of the 10 M companions
+partner. Compared with the centre of mass of the host pair instead (masses estimated from brightness), 107 of the 119 N companions and 5 of the 9 M companions
 are slower than the escape speed. A radial velocity for the companion and the host that agree
-within about 1 km/s would confirm each triple. Gaia DR4 gives a usable velocity for both in 19 of the 129 systems, and the two agree in all 19 (within 3σ + 1 km/s, plus the orbital speed
+within about 1 km/s would confirm each triple. Gaia DR4 gives a usable velocity for both in 19 of the 128 systems, and the two agree in all 19 (within 3σ + 1 km/s, plus the orbital speed
 of the host pair where only one of its stars has a velocity). Separations and position angles in Table 1 are from Gaia DR4
 positions at epoch 2017.5, measured from host component A as listed in the resolved-pair table.
 

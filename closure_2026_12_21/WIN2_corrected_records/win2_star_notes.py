@@ -18,7 +18,7 @@ W14, W16 = os.path.join(ROOT, "closure_2026_12_18/WBC14_wbc13_verification"), os
 rd = lambda p: list(csv.DictReader(open(p, newline="", encoding="utf-8")))
 INK, MUTED, GRID, BLUE, ORANGE, GREY = "#191919", "#666666", "#e3e3e3", "#257de0", "#f47230", "#a8a8a8"
 N_TIER = {"clean_pending_simbad": "newtonian_bound", "framework_only": "a0_line_only"}
-DATE = "21 December 2026"
+DATE = "22 December 2026"
 
 # publication -> (citation, what it lists). The keys are those of win2_listings.csv.
 PUB = {
@@ -52,7 +52,7 @@ PUB = {
     "Mugrauer & Michel 2020": ("Mugrauer & Michel 2020, AN 341, 996", "companions of TESS planet candidates, DR2"),
     "Mugrauer & Michel 2021": ("Mugrauer & Michel 2021, AN 342, 840", "companions of TESS planet candidates, EDR3"),
 }
-SECOND = set(PUB) - {"SLoWPoKES-II", "SLoWPoKES", "GAMBLES", "Deacon et al. 2014", "Medan & Lepine 2023", "CCDM", "Mugrauer 2019", "Mugrauer & Michel 2020", "Mugrauer & Michel 2021"}   # searched by the second code (lane WBC18) too
+SECOND = set(PUB) - {"CCDM"}   # searched by the second code (lane WBC18) too; the pairs of Zavada & Piska 2020 only in the merged form
 CFG = {
     "WBC14": dict(tag="262 list", dir="WBC14_v1_2", v="1.2", vf="v1_2", old="1.1", olddoi="10.5281/zenodo.25397900", oldid=25397900, src=os.path.join(W14, "WBC14_new_v1_1.csv"), masses=os.path.join(W14, "WBC14_masses.csv"),
                   final=os.path.join(W14, "WBC14_final.csv"), oldnote=os.path.join(W14, "note/NOTE.typ"), oldzip=os.path.join(W14, "note/WBC14_archive_v1_1.zip"), oldmeta=os.path.join(W14, "note/WBC14_zenodo_v1_1.json"), prefix="version_1_1/"),
@@ -140,9 +140,12 @@ def main(REC):
         h = [V[i]["G"] for i in {r["sid_A"], r["sid_B"]} if not math.isnan(V[i]["G"])]; return bool(h) and V[r["third_sid"]]["G"] < min(h)
     wds = [r for r in rd(os.path.join(RE, "win2_wds.csv")) if r["list"] == c["tag"]]; assert not wds, wds   # no catalogue entry fits in either direction
     wctl = re.search(r"control: (\d+) candidates.*?'host-C': (\d+).*?'C-host': (\d+)", open(os.path.join(RE, "win2_wds_CONTROL.out")).read(), re.S).groups(); assert len(set(wctl)) == 1, wctl
-    keepw = lambda x: not x["table"].startswith("kervella") or "bound 1" in x["note"] or float((re.search(r"score ([\d.]+)", x["note"]) or [0, "0"])[1]) > 0
-    theirs = {x["third_sid"] for fn in ("WBC18_published_side_check.csv", "WBC18_published_side_check_addendum_A.csv") for x in rd(os.path.join(W18, fn)) if (x["counts"] == "yes" or x["table"].startswith("zavada")) and ("list262" if two else "list98") in x["sets"] and keepw(x)}
-    ours = {x["dr4_source_id"] for x in LI if x["grade"] != "other" and x["publication"] in SECOND}; assert ours == theirs, ours ^ theirs
+    keepw = lambda x: (not x["table"].startswith("kervella") or "bound 1" in x["note"] or float((re.search(r"score ([\d.]+)", x["note"]) or [0, "0"])[1]) > 0) and (x["table"] != "medan" or float(re.search(r"factor ([\d.eE+-]+)", x["note"])[1]) < 0.00193)
+    theirs = {x["third_sid"] for fn in ("WBC18_published_side_check.csv", "WBC18_published_side_check_addendum_A.csv", "WBC18_published_side_check_addendum_C.csv") for x in rd(os.path.join(W18, fn)) if (x["counts"] == "yes" or x["table"].startswith("zavada")) and ("list262" if two else "list98") in x["sets"] and keepw(x)}
+    ours, first = {}, {r["dr4_source_id"] for r in rd(os.path.join(RE, "win2_more_hits.csv")) if r["same_star"] == "yes" and r["table"] == "merged pairs" and "Zavada & Piska 2020" in r["catalogue"]}   # first: in the pairs of 2020 as the second code read them
+    for x in LI:
+        if x["grade"] != "other": ours.setdefault(x["dr4_source_id"], set()).add(x["publication"] if x["publication"] != "Zavada & Piska 2020" or x["dr4_source_id"] in first else "full list of 2020")
+    late = {s for s, v in ours.items() if v == {"full list of 2020"}}; assert theirs == set(ours) - late and not any(v & {"CCDM"} for v in ours.values()), set(ours) ^ theirs
     def row(r, extra):
         s = S[r["third_sid"]]; d = {}
         for k in keep:
@@ -168,7 +171,9 @@ def main(REC):
 
     SEEN = {"Tian et al. 2020", "El-Badry & Rix 2018", "El-Badry et al. 2021", "Moschella et al. 2022", "Gonzalez-Payo et al. 2023"}   # searched for the earlier version, with SUPERWIDE's vetted pairs
     seen = {x["dr4_source_id"] for x in LI if x["grade"] != "other" and (x["publication"] in SEEN or x["publication"] == "SUPERWIDE" and x["grade"] == "known")}; rest = m - len(seen)
-    mrg = re.search(r"Zavada & Piska 2021 (\d+).*?Zavada & Piska 2020 (\d+)", open(os.path.join(RE, "win2_more.out")).read()); lit = re.search(r"(\d+) older ids of (\d+) companions searched; failed look-ups 0\nno hit for any older id", open(os.path.join(RE, "win2_literature.out")).read()); assert mrg and lit
+    gap = open(os.path.join(RE, "win2_merged_gap.out")).read(); g21 = re.search(r"Zavada & Piska 2021 (\d+) of (\d+), \d+ missing", gap).groups(); g6 = re.search(r"Sapozhnikov et al. 2020 (\d+) of (\d+), \d+ missing", gap).groups(); reach = re.search(r"separation up to ([\d.]+) arcsec, \|b\| at least ([\d.]+) deg", gap).groups(); plx6 = float(re.search(r"parallax at least ([\d.]+) mas", gap)[1])
+    left = re.search(r"pairs of 2020 missing in the merged list: (\d+); a different partner in a list at hand: (\d+).*?no such reason: (\d+)\n  of these \3: .*?in neither field 0;", gap, re.S).groups(); near21, rival, near6 = map(int, re.search(c["tag"] + rf": {n} new; within the reach of Zavada & Piska 2021: (\d+), of which with a different partner in a full list (\d+); within the reach of Sapozhnikov et al. 2020: (\d+)", gap).groups())
+    assert rival == 0 and int(left[1]) + int(left[2]) == int(left[0]) and "of these with a different partner in a list at hand: 0" in open(os.path.join(RE, "win2_merged_gap_CONTROL.out")).read() and "KEPT pair of 2020: 767, of which 0 with" in gap and max(fnum(r, "plx") for r in new) < plx6 - 0.2 and round(float(reach[0])) == 15 and round(float(reach[1])) == 25; lit = re.search(r"(\d+) older ids of (\d+) companions searched; failed look-ups 0\nno hit for any older id", open(os.path.join(RE, "win2_literature.out")).read()); assert lit
     nrep = int(re.search(r"the 14 repeats of lane WIN1: found again (\d+)", open(os.path.join(RE, "win2_catalogues.out")).read())[1]); assert nrep == 14 and "found again 0;" in open(os.path.join(RE, "win2_catalogues_DR4ONLY.out")).read()
     # ---- tables of the note
     t = sorted(new, key=lambda r: float(r["ra"])); tn = lambda r: "N" if r["tier"] != "framework_only" else "a0"; tc = lambda r: tn(r) + (" c" if r["third_sid"] in CL else ""); inc = [r for r in t if r["third_sid"] in CL]; nc = len(inc)
@@ -215,9 +220,9 @@ def main(REC):
 + *Identifiers.* The comparison used Gaia DR4 identifiers. The catalogues carry identifiers from DR1, DR2 or EDR3, and a star's identifier can change from one release to the next: {dr2_diff} of the {tot} companions have another identifier in DR2{f", and {chain_diff} in DR3" if chain_diff else ""}. This hid {words(len(seen)) if len(seen) < 10 else len(seen)} repeats in catalogues that we had searched.
 + *Lists not searched.* The other {rest} repeats are only in lists that we had not searched: the resolved triples and quadruples of Shariat et al. 2025, SUPERWIDE's table of unvetted pairs, the pair and trinary candidates of Zavada & Píška, and smaller ones.
 
-*What was done.* Every companion was looked up again in {nl} lists (Table 1), in two ways that do not depend on each other: by all of its Gaia identifiers (DR4, and the DR3 and DR2 identifiers that Gaia's own cross-match tables give), and by its position, moved to each list's epoch, within 1″ (2″ to 5″ for lists with older positions) and with a matching magnitude where the list gives one. One list, the merged pairs of Zavada & Píška, has identifiers only. A companion counts as listed if any list has it as a member of a pair, triple or quadruple, vetted or not, with our host or with another star. The older identifiers of the {lit[2]} companions of both our records whose identifier changed were also searched in Zenodo and OpenAlex, with no hit.
+*What was done.* Every companion was looked up again in {nl} lists (Table 1), in two ways that do not depend on each other: by all of its Gaia identifiers (DR4, and the DR3 and DR2 identifiers that Gaia's own cross-match tables give), and by its position, moved to each list's epoch, within 1″ (2″ to 5″ for lists with older positions) and with a matching magnitude where the list gives one. The pairs of Zavada & Píška 2021 and of Sapozhnikov et al. 2020 were read from a merged list that has identifiers only. A companion counts as listed if any list has it as a member of a pair, triple or quadruple, vetted or not, with our host or with another star. The older identifiers of the {lit[2]} companions of both our records whose identifier changed were also searched in Zenodo and OpenAlex, with no hit.
 
-*Controls.* With all positions moved by 60″ and all identifiers altered, the search finds nothing. With DR4 identifiers alone it finds none of the {nrep} repeats that brought this fault to light. A second code, written separately, searched {len(SECOND)} of the {nl} lists and finds the same {len(ours)} stars in them.
+*Controls.* With all positions moved by 60″ and all identifiers altered, the search finds nothing. With DR4 identifiers alone it finds none of the {nrep} repeats that brought this fault to light. A second code, written separately, searched {len(SECOND)} of the {nl} lists. It finds {len(theirs)} of the same {m} stars and no others; the {'one' if len(late) == 1 else words(len(late))} it misses {'is' if len(late) == 1 else 'are'} only in the full pair list of Zavada & Píška 2020, which it read in the shorter merged form.
 
 *Washington Double Star Catalog.* It was searched again too. The published check compared its angles only with the direction from the host to the companion, but the catalogue normally measures from the brighter star, and {sum(map(bright, P))} of the {tot} companions are brighter than their hosts. Searched in both directions, with the first and the last measurement of each pair, the VizieR edition of October 2026 has no entry that fits any of the {tot}. As a control, the same code recovers the {wctl[0]} pairs that our two published checks had removed, also with host and companion swapped.
 
@@ -288,7 +293,7 @@ The {n} companions have G = {rng(new, 'G', '{:.1f}')} and lie {rng(new, 'th_min'
 
 - Boundness is projected and two-dimensional, except where radial velocities are given above.
 - "Uncatalogued" means: in none of the {nl} lists named here, not in the Washington Double Star Catalog as a companion of its host, as of {DATE}, and with no double-star entry in SIMBAD on 18 December 2026. Other lists may exist.
-- Two lists were read only in part. The public merged list of Zavada & Píška holds the pairs that the authors call unambiguous: {com(int(mrg[1]))} of their 900,842 pairs of 2021 and {com(int(mrg[2]))} of their 80,560 pairs of 2020.
+- *Two lists were read only in part,* through the public merged list of Zavada & Píška, which leaves out some pairs. It has {com(int(g6[0]))} of the {com(int(g6[1]))} pairs of Sapozhnikov et al. 2020, but those lie within 100 pc and the {n} companions lie farther away. It has {com(int(g21[0]))} of the {com(int(g21[1]))} pairs of Zavada & Píška 2021, which reach up to 15″ at galactic latitudes above 25°; {words(near21)} of the {n} companions are in that range. The merged list leaves out a pair where another of its source lists gives one of the two stars a different partner. This fits all {com(int(left[0]))} pairs of 2020 that it leaves out, a list that we read in full. In the lists read in full, no such partner is known for these companions or their hosts, so we do not expect any of them among the missing pairs.
 """ + (f"- For {merged3} of the {n}, Gaia DR3 does not separate all three stars. Lists of triples made from DR3 could not contain these systems as triples.\n" if two else "- The unseen inner companion adds mass, so the true escape speeds are higher than those used here.\n") + (
         "") + f"""- *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): {'; '.join(sorted({group(r) for r in inc}))}. They are marked c in Appendix A.
 - The {nF} companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.
@@ -351,7 +356,7 @@ N: Newtonian-bound; a0: bound only on the a#sub[0] line; c: companion or host is
 {checks.rstrip()}
 
 {fig1}{examples}{limits}{data}{app}"""
-    open(f("NOTE.typ"), "w", encoding="utf-8").write(page); q = subprocess.run(["typst", "compile", "--creation-timestamp", "1797829200", f("NOTE.typ"), f("NOTE.pdf")], capture_output=True, text=True)
+    open(f("NOTE.typ"), "w", encoding="utf-8").write(page); q = subprocess.run(["typst", "compile", "--creation-timestamp", "1797915600", f("NOTE.typ"), f("NOTE.pdf")], capture_output=True, text=True)
     if q.returncode or q.stderr.strip(): sys.exit("typst: " + q.stderr[:3000])
 
     # ---- metadata and archive
@@ -360,7 +365,7 @@ N: Newtonian-bound; a0: bound only on the a#sub[0] line; c: companion or host is
             f"Every companion has now been looked up in {nl} lists by its DR4, DR3 and DR2 identifiers and by position. {len(known)} are in a catalogue that vetted the system, {len(cand)} only in lists of unvetted or candidate systems, and <b>{n} are in none of them</b> ({nN} Newtonian-bound in projection, {nF} only on the a0 line). "
             f"The {m} pass the same checks and were found without those lists, but they are not new.</p><p>{plain(abstract)}</p>"
             + ("<p>None of the four nicknamed stars (Bandit = HD 108973, Smokey, Crispy Chicken, Fried Okra) is new. Every star keeps its informal name as a label of this search; no name is an IAU or WDS designation.</p>" if two else "")
-            + f"<p>Limits: boundness is projected and two-dimensional, except for the {len(rvn)} of the {n} whose radial velocities could be compared ({len(rvng)} agree). \"Uncatalogued\" means in none of the lists named in the note, as of {DATE}; the pairs of Zavada &amp; Píška were read in their public merged form. In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group. The speeds include the host star's own orbit around its partner, so the group bound only on the a0 line is no evidence for that law.</p>"
+            + f"<p>Limits: boundness is projected and two-dimensional, except for the {len(rvn)} of the {n} whose radial velocities could be compared ({len(rvng)} agree). \"Uncatalogued\" means in none of the lists named in the note, as of {DATE}; two of those lists could be read only in part, and the note says why none of the {n} is expected in the rest. In {nc} of the {n} systems the companion or its host is a listed member of a star cluster or moving group. The speeds include the host star's own orbit around its partner, so the group bound only on the a0 line is no evidence for that law.</p>"
             f"<p>Files: the note (PDF); {REC}_new_{c['vf']}.csv (the {n}); {REC}_listed_before_{c['vf']}.csv (the {m}, with every list that has them); and an archive with the recheck, the radial velocities, the note source, a figure for each of the {n}, and the files of version {c['old']}. Data: ESA Gaia DR4, DR3 and DR2, the lists named in the note, Washington Double Star Catalog, Pan-STARRS DR2, SIMBAD. Analysis by the author with AI coding assistants (Anthropic Claude, DeepSeek).</p>")
     md = dict(om); md.update(title=title, version=c["v"], description=desc, keywords=[k for k in om["keywords"] if k not in ("HD 108973", "correction", "discovery")] + ["correction"])
     json.dump(dict(metadata=md, built_from=dict(record=f"NEW VERSION of deposition {c['oldid']} ({c['olddoi']})", tables="closure_2026_12_21/WIN2_corrected_records/catalogue_recheck", deposited=False)), open(f("zenodo.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -391,7 +396,7 @@ The tier `newtonian_bound` was called `clean_pending_simbad` in earlier versions
     for x in z.namelist():
         if not x.startswith("figures/"): ent[c["prefix"] + x] = z.read(x)
     with zipfile.ZipFile(f(f"{REC}_{c['vf']}_archive.zip"), "w") as out:
-        for k, b in ent.items(): zi = zipfile.ZipInfo(k, date_time=(2026, 12, 21, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; out.writestr(zi, b)
+        for k, b in ent.items(): zi = zipfile.ZipInfo(k, date_time=(2026, 12, 22, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; out.writestr(zi, b)
     for x in os.listdir(tmp): os.remove(os.path.join(tmp, x))
     os.rmdir(tmp); pages = subprocess.run(["pdfinfo", f("NOTE.pdf")], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0]
     print(f"{REC} version {c['v']}: {tot} = {n} new ({nN} + {nF}) + {len(cand)} candidate + {len(known)} vetted; {len(rvng)} of {len(rvn)} new velocities agree; note {pages} pages; archive {len(ent)} files, {os.path.getsize(f(REC + '_' + c['vf'] + '_archive.zip'))} bytes")

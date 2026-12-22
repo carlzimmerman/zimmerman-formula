@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""WIN2: the published companions (262 and 98) against three lists that are not on VizieR. Own code; every id as text.
+"""WIN2: the published companions (262 and 98) against four lists that are not on VizieR. Own code; every id as text.
 
   Zavada & Piska 2021 (arXiv:2104.04231), trinaries and quaternaries from Gaia DR2, |b| > 25 deg: ids and positions
-  their merged list of unambiguous DR2 pairs, ids only; mask digits 1 = Zavada & Piska 2021, 3 = SUPERWIDE, 4 = Zavada & Piska 2020, 5 = Jimenez-Esteban+2019, 6 = Sapozhnikov+2020
+  Zavada & Piska 2020 (AJ 159, 33), all 80,560 pairs from Gaia DR2: ids and positions
+  their merged list of unambiguous DR2 pairs, ids only (it leaves out pairs on which its source lists disagree, see win2_merged_gap.py); mask digits 1 = Zavada & Piska 2021, 3 = SUPERWIDE, 4 = Zavada & Piska 2020, 5 = Jimenez-Esteban+2019, 6 = Sapozhnikov+2020
   Nagarajan & El-Badry 2024 (10.5281/zenodo.12791391), wide pairs around stars with DR3 acceleration or orbit solutions: ids and positions
-  python3 -I win2_more.py FOLDER            FOLDER holds zavada_multi/tq.zip, zavada_merged/merged.csv, nagarajan/*.fits
+  python3 -I win2_more.py FOLDER            FOLDER holds zavada_multi/tq.zip, zavada_2020/Catalogue3D-Zavada-ver03-binaries.zip, zavada_merged/merged.csv, nagarajan/*.fits
   python3 -I win2_more.py FOLDER --shift60  control: positions moved by 60", last digit of every id altered; must find nothing
   python3 -I win2_more.py FOLDER --dr4-only control: DR4 ids alone, no positions
 Writes win2_more_hits.csv (normal run) and win2_more*.out. Information only; adopts nothing.
@@ -40,12 +41,19 @@ def fits_rows(path, want):   # a plain binary table: header cards, then rows of 
     dt = np.dtype(dt); assert dt.itemsize == int(h["NAXIS1"]), (dt.itemsize, h["NAXIS1"]); t = np.frombuffer(b, dtype=dt, count=int(h["NAXIS2"]), offset=j); return {k: t[k] for k in want}
 
 
+FULL = "zavada_2020/Catalogue3D-Zavada-ver03-binaries.zip"
+
+
 def systems():   # yields file, row, epoch, note, [(id, ra, dec, G), ...]
     z = zipfile.ZipFile(os.path.join(D, "zavada_multi", "tq.zip"))
     for kind in ("trinaries", "quaternaries"):
         g = {}
         for r in csv.DictReader(io.StringIO(z.read(f"Catalogue2D-Zavada-ver01-{kind}.csv").decode())): g.setdefault(r["#GroupID"].strip(), []).append((r["source_id"].strip(), float(r["ra"]), float(r["dec"]), float(r["phot_g_mean_mag"])))
         for k, m in g.items(): yield kind, k, 2015.5, f"{kind[:-3]}y candidate", m
+    g = {}
+    for r in csv.DictReader(io.TextIOWrapper(zipfile.ZipFile(os.path.join(D, FULL)).open("Catalogue3D-Zavada-ver03-binaries.csv"), encoding="utf-8", newline="")): g.setdefault(r["#GroupID"].strip(), []).append((r["source_id"].strip(), float(r["ra"]), float(r["dec"]), float(r["phot_g_mean_mag"])))
+    assert len(g) == 80560 and all(len(m) == 2 for m in g.values()), len(g)   # the number of pairs in the paper
+    for k, m in g.items(): yield "pairs 2020", k, 2015.5, "pair candidate", m
     for r in csv.reader(open(os.path.join(D, "zavada_merged", "merged.csv"))):
         if not r[0].startswith("#"): yield "merged pairs", r[0], None, "mask " + r[1], [(r[2].strip(), None, None, None), (r[3].strip(), None, None, None)]
     for f in ("acceleration", "orbital"):
@@ -53,7 +61,7 @@ def systems():   # yields file, row, epoch, note, [(id, ra, dec, G), ...]
         for i in range(len(t["ra1"])): yield f, i, 2016.0, f"R={t['R_chance_align'][i]:.3g}", [(str(int(t["source_id" + k][i])), float(t["ra" + k][i]), float(t["dec" + k][i]), float(t["phot_g_mean_mag" + k][i])) for k in "12"]
 
 
-LABEL = {"trinaries": "Zavada & Piska 2021", "quaternaries": "Zavada & Piska 2021", "acceleration": "Nagarajan & El-Badry 2024", "orbital": "Nagarajan & El-Badry 2024"}; MASK = {"1": "Zavada & Piska 2021", "3": "SUPERWIDE", "4": "Zavada & Piska 2020", "5": "Jimenez-Esteban et al. 2019", "6": "Sapozhnikov et al. 2020"}
+LABEL = {"pairs 2020": "Zavada & Piska 2020", "trinaries": "Zavada & Piska 2021", "quaternaries": "Zavada & Piska 2021", "acceleration": "Nagarajan & El-Badry 2024", "orbital": "Nagarajan & El-Badry 2024"}; MASK = {"1": "Zavada & Piska 2021", "3": "SUPERWIDE", "4": "Zavada & Piska 2020", "5": "Jimenez-Esteban et al. 2019", "6": "Sapozhnikov et al. 2020"}
 out, count, digits = [], {}, {}
 for f, k, ep, note, m in systems():
     count[f] = count.get(f, 0) + 1
@@ -70,10 +78,10 @@ for f, k, ep, note, m in systems():
             dG = None if G is None else abs(G - x["G"]); d = None if ep is None else dist((ra, dec), x["p"][ep]); others = [q[0] for n, q in enumerate(m) if n != j]; host = any(o in own.get(h, (h,)) for o in others for h in x["hosts"])
             lab = LABEL.get(f) or " + ".join(MASK[c] for c in note[5:] if c != "0")
             out.append(dict(list=x["tag"], name=x["name"], dr4_source_id=x["id"], catalogue=lab, table=f, recno=k, matched_id=i, by_id="yes" if x in a else "no", by_position="" if d is None else "yes" if d <= 1.0 else "no", offset_arcsec="" if d is None else f"{d:.3f}", dG="" if dG is None else f"{dG:.3f}",
-                            same_star="yes" if (dG is None or dG <= 0.5) and (d is None or d <= 1.0) else "no", partner_ids=" ".join(others), extra=note, partner="our host" if host else "another star"))
+                            same_star="yes" if (dG is None or dG <= 0.5) and (d <= 1.0 if d is not None else i in {bad(q) for q in own.get(x["id"], {x["id"]})}) else "no", partner_ids=" ".join(others), extra=note, partner="our host" if host else "another star"))
 out.sort(key=lambda o: (o["list"], o["dr4_source_id"], o["table"], str(o["recno"]))); mode = "_SHIFT60" if SH else "_DR4ONLY" if ONLY else ""
 L = [f"{len(C)} companions; {'positions moved by 60 arcsec and ids altered (must find nothing)' if SH else 'DR4 ids alone, no positions' if ONLY else 'full id chains, and positions where the list has them'}"]
-for f in ("zavada_multi/tq.zip", "zavada_merged/merged.csv", "nagarajan/acceleration.fits", "nagarajan/orbital.fits"): L.append(f"{f}: sha256 {hashlib.sha256(open(os.path.join(D, f), 'rb').read()).hexdigest()[:16]}")
+for f in ("zavada_multi/tq.zip", FULL, "zavada_merged/merged.csv", "nagarajan/acceleration.fits", "nagarajan/orbital.fits"): L.append(f"{f}: sha256 {hashlib.sha256(open(os.path.join(D, f), 'rb').read()).hexdigest()[:16]}")
 L.append("systems read: " + ", ".join(f"{k} {v}" for k, v in count.items()) + "; merged pairs by source digit: " + ", ".join(f"{MASK[d]} {digits[d]}" for d in sorted(digits) if d != "0"))
 for tag, _ in LISTS:
     for f in count:

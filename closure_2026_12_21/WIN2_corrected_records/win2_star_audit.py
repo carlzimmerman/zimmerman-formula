@@ -77,6 +77,15 @@ def run(REC):
          ("velocities: new", f"Among the {n} new companions it is {N(len(good & free))} of {N(len(tested & free))}.", flat), ("range of G", "have G = " + rng("G", "{:.1f}"), flat), ("range of separation", f"lie {rng('th_min', '{:.1f}')}″ (" + com(min(f(r, "sep_AU") for r in F) + (3 if MUT else 0)), flat),
          ("cluster limit", f"In {N(len(clu))} of the {n} systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024", flat), ("a0 limit", f"The {N(nF)} companions bound only on the a#sub[0] line depend", flat), ("appendix A", f"Appendix A: the {N(n)} companions in none of the lists checked", flat), ("appendix B", f"Appendix B: the {N(m)} companions listed before", flat),
          ("description: listed", f"{N(m)} of them had been listed before", desc), ("description: new", f"<b>{N(n)} are in none of them</b> ({N(nN)} Newtonian-bound in projection, {N(nF)} only on the a0 line)", desc), ("description: vetted", f"{N(v)} are in a catalogue that vetted the system, {N(u)} only in lists", desc)]
+    # the lists read in part, and what the second code cannot see: from the raw rows and the published positions
+    mo = open(os.path.join(RE, "win2_more.out")).read(); cnt = {q: int(re.search(re.escape(q) + r" (\d+)", mo[mo.index("by source digit"):]).group(1)) for q in ("Zavada & Piska 2021", "Zavada & Piska 2020", "Sapozhnikov et al. 2020")}
+    lat = lambda r: math.degrees(math.asin(math.cos(math.radians(27.12825)) * math.cos(math.radians(f(r, "dec"))) * math.cos(math.radians(f(r, "ra") - 192.85948)) + math.sin(math.radians(27.12825)) * math.sin(math.radians(f(r, "dec")))))
+    reach = sum(abs(lat(r)) > 25 and f(r, "th_min") <= 15 for r in F); src = defaultdict(set)
+    for r in rows(os.path.join(RE, "win2_more_hits.csv")):
+        if r["same_star"] == "yes": src[r["dr4_source_id"]].add(r["table"] if r["table"] != "merged pairs" or "Zavada & Piska 2020" in r["catalogue"] else "other merged")
+    late = {s for s in listed if set(V[s]) == {"Zavada & Piska 2020"} and "merged pairs" not in src[s]}
+    E += [("lists read in part: Sapozhnikov", f"It has {com(cnt['Sapozhnikov et al. 2020'] + (1 if MUT else 0))} of the 10,358 pairs of Sapozhnikov et al. 2020", flat), ("lists read in part: 2021", f"It has {com(cnt['Zavada & Piska 2021'] + (1 if MUT else 0))} of the 900,842 pairs of Zavada & Píška 2021", flat), ("lists read in part: companions in reach", f"; {w(N(reach))} of the {n} companions are in that range", flat),
+          ("lists read in part: the pairs of 2020 left out", f"This fits all {com(80560 - cnt['Zavada & Piska 2020'] + (1 if MUT else 0))} pairs of 2020 that it leaves out", flat), ("the second code", f"It finds {N(m - len(late))} of the same {m} stars and no others", flat)]
     if two: E += [("not separate in DR3", f"For {N(sum(sep3[s] == 'no' for s in free))} of the {n}, Gaia DR3 does not separate all three stars", flat)]
     by = defaultdict(lambda: [0, 0])
     for s in listed:

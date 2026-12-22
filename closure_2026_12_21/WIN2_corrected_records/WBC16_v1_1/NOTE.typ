@@ -1,43 +1,43 @@
-#set document(title: "44 uncatalogued co-moving companions of Gaia DR4 stars with astrometric acceleration solutions: candidate hierarchical triples", author: "Carl Zimmerman")
+#set document(title: "42 uncatalogued co-moving companions of Gaia DR4 stars with astrometric acceleration solutions: candidate hierarchical triples", author: "Carl Zimmerman")
 #set page(paper: "a4", margin: (x: 2cm, y: 2cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 10pt)
 #set par(justify: true)
 #set heading(numbering: "1.")
 
 #align(center)[
-  #text(size: 15pt, weight: "bold")[44 uncatalogued co-moving companions of Gaia DR4 stars with astrometric acceleration solutions: candidate hierarchical triples]
+  #text(size: 15pt, weight: "bold")[42 uncatalogued co-moving companions of Gaia DR4 stars with astrometric acceleration solutions: candidate hierarchical triples]
   #v(4pt)
   Carl Zimmerman (Briar Creek Tech, independent researcher) \
-  21 December 2026 · version 1.1 (corrects version 1.0: 54 of its 98 companions had been listed before)
+  22 December 2026 · version 1.1 (corrects version 1.0: 56 of its 98 companions had been listed before)
 ]
 
 #v(6pt)
-#block(inset: 8pt, stroke: 0.5pt + gray, radius: 3pt)[*Abstract.* We searched Gaia DR4 for co-moving companions of the 60,261 stars at parallax 5–10 mas whose DR4 astrometry needs an acceleration (or jerk) solution, the signature of an unseen close companion. 98 co-moving companions pass our checks of parallax, motion, imaging and chance alignment. Version 1.0 called all 98 uncatalogued. *That was wrong: 54 of the 98 had been listed before.* 23 are in a catalogue that vetted the system, and 31 more are only in lists of unvetted or candidate systems. *44 companions are in none of the 29 lists we have now checked:* 38 are bound in projection by the Newtonian escape speed, and 6 only by the higher escape speed of the a#sub[0] line (Section 2), which is no evidence for that law (Section 5). In 13 of the 44 systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other 54 pass the same checks. The search found them without those lists, so they test it, but they are not new. Because each host already has an unseen close companion, each system is a candidate hierarchical triple.]
+#block(inset: 8pt, stroke: 0.5pt + gray, radius: 3pt)[*Abstract.* We searched Gaia DR4 for co-moving companions of the 60,261 stars at parallax 5–10 mas whose DR4 astrometry needs an acceleration (or jerk) solution, the signature of an unseen close companion. 98 co-moving companions pass our checks of parallax, motion, imaging and chance alignment. Version 1.0 called all 98 uncatalogued. *That was wrong: 56 of the 98 had been listed before.* 23 are in a catalogue that vetted the system, and 33 more are only in lists of unvetted or candidate systems. *42 companions are in none of the 29 lists we have now checked:* 37 are bound in projection by the Newtonian escape speed, and 5 only by the higher escape speed of the a#sub[0] line (Section 2), which is no evidence for that law (Section 5). In 11 of the 42 systems the companion or its host is a listed member of a star cluster or moving group, where neighbours can share a motion without being bound to each other. The other 56 pass the same checks. The search found them without those lists, so they test it, but they are not new. Because each host already has an unseen close companion, each system is a candidate hierarchical triple.]
 
 = Correction to version 1.0
 
-Version 1.0 (10.5281/zenodo.25400156) said that its 98 companions were absent from the published catalogues of wide pairs. For 54 of them that is not true. There were two faults, and both are ours:
+Version 1.0 (10.5281/zenodo.25400156) said that its 98 companions were absent from the published catalogues of wide pairs. For 56 of them that is not true. There were two faults, and both are ours:
 
 + *Identifiers.* The comparison used Gaia DR4 identifiers. The catalogues carry identifiers from DR1, DR2 or EDR3, and a star's identifier can change from one release to the next: 16 of the 98 companions have another identifier in DR2, and 9 in DR3. This hid 11 repeats in catalogues that we had searched.
-+ *Lists not searched.* The other 43 repeats are only in lists that we had not searched: the resolved triples and quadruples of Shariat et al. 2025, SUPERWIDE's table of unvetted pairs, the pair and trinary candidates of Zavada & Píška, and smaller ones.
++ *Lists not searched.* The other 45 repeats are only in lists that we had not searched: the resolved triples and quadruples of Shariat et al. 2025, SUPERWIDE's table of unvetted pairs, the pair and trinary candidates of Zavada & Píška, and smaller ones.
 
-*What was done.* Every companion was looked up again in 29 lists (Table 1), in two ways that do not depend on each other: by all of its Gaia identifiers (DR4, and the DR3 and DR2 identifiers that Gaia's own cross-match tables give), and by its position, moved to each list's epoch, within 1″ (2″ to 5″ for lists with older positions) and with a matching magnitude where the list gives one. One list, the merged pairs of Zavada & Píška, has identifiers only. A companion counts as listed if any list has it as a member of a pair, triple or quadruple, vetted or not, with our host or with another star. The older identifiers of the 23 companions of both our records whose identifier changed were also searched in Zenodo and OpenAlex, with no hit.
+*What was done.* Every companion was looked up again in 29 lists (Table 1), in two ways that do not depend on each other: by all of its Gaia identifiers (DR4, and the DR3 and DR2 identifiers that Gaia's own cross-match tables give), and by its position, moved to each list's epoch, within 1″ (2″ to 5″ for lists with older positions) and with a matching magnitude where the list gives one. The pairs of Zavada & Píška 2021 and of Sapozhnikov et al. 2020 were read from a merged list that has identifiers only. A companion counts as listed if any list has it as a member of a pair, triple or quadruple, vetted or not, with our host or with another star. The older identifiers of the 23 companions of both our records whose identifier changed were also searched in Zenodo and OpenAlex, with no hit.
 
-*Controls.* With all positions moved by 60″ and all identifiers altered, the search finds nothing. With DR4 identifiers alone it finds none of the 14 repeats that brought this fault to light. A second code, written separately, searched 20 of the 29 lists and finds the same 54 stars in them.
+*Controls.* With all positions moved by 60″ and all identifiers altered, the search finds nothing. With DR4 identifiers alone it finds none of the 14 repeats that brought this fault to light. A second code, written separately, searched 28 of the 29 lists. It finds 54 of the same 56 stars and no others; the two it misses are only in the full pair list of Zavada & Píška 2020, which it read in the shorter merged form.
 
 *Washington Double Star Catalog.* It was searched again too. The published check compared its angles only with the direction from the host to the companion, but the catalogue normally measures from the brighter star, and 36 of the 98 companions are brighter than their hosts. Searched in both directions, with the first and the last measurement of each pair, the VizieR edition of October 2026 has no entry that fits any of the 98. As a control, the same code recovers the 25 pairs that our two published checks had removed, also with host and companion swapped.
 
 #block(breakable: false)[#table(columns: (3.2fr, 0.8fr, 1.1fr, 1fr), stroke: 0.4pt + gray, inset: 4pt, align: (left, right, right, right),
   table.header([*companions of version 1.0*], [*stars*], [*Newtonian-bound*], [*a#sub[0] line only*]),
-  [in none of the 29 lists: *still new*], [*44*], [*38*], [*6*],
-  [only in lists of unvetted or candidate systems (Appendix B)], [31], [29], [2],
+  [in none of the 29 lists: *still new*], [*42*], [*37*], [*5*],
+  [only in lists of unvetted or candidate systems (Appendix B)], [33], [30], [3],
   [in a catalogue that vetted the system (Appendix B)], [23], [21], [2],
   [total], [98], [88], [10],
 )]
 
 #figure(table(columns: (2.6fr, 2.2fr, 0.7fr, 0.9fr), stroke: 0.4pt + gray, inset: 3.5pt, align: (left, left, right, right),
   table.header([*list*], [*what it holds*], [*vetted*], [*candidate only*]),
-  [Zavada & Píška 2020, AJ 159, 33], [pair candidates, DR2], [0], [21],
+  [Zavada & Píška 2020, AJ 159, 33], [pair candidates, DR2], [0], [24],
   [Zavada & Píška 2021, AJ 163, 33], [pair and trinary candidates, DR2], [0], [15],
   [Shariat, El-Badry & Naoz 2025, PASP 137, 094201], [resolved triples and quadruples, DR3], [7], [7],
   [El-Badry, Rix & Heintz 2021, MNRAS 506, 2269], [pairs, EDR3], [9], [0],
@@ -79,24 +79,24 @@ The criteria were fixed and committed before any result except an exploratory pa
   [Own-field decoy screen: C recovered as bound in a fresh Gaia DR4 cone of its host], [0],
   [Pan-STARRS DR2 within 3″: position consistent with the Gaia DR4 motion], [6],
   [*version 1.0: pass every check above*], [*98*],
-  [Catalogue recheck (version 1.1): listed before in at least one of the 29 lists], [54],
-  [*in none of them*], [*44*],
+  [Catalogue recheck (version 1.1): listed before in at least one of the 29 lists], [56],
+  [*in none of them*], [*42*],
 )]
 
 *Decoy control.* The identical screen in all 115 host fields with the host proper motion shifted by 10 or 20 km/s in
 ±RA and ±Dec (8 decoys) gives a mean of 0 chance co-movers per decoy against 124 real bound rows. Every target
 was recovered in its own fresh field. The test establishes co-motion; it does not decide which gravity law binds the pairs.
 
-*SIMBAD.* 24 of the 44 have no SIMBAD object within 3″; 20 have one, with no double-star designation.
+*SIMBAD.* 24 of the 42 have no SIMBAD object within 3″; 18 have one, with no double-star designation.
 
 #figure(image("WBC16_overview_v1_1.png", width: 100%),
-  caption: [Left: relative speed on the sky, divided by the Newtonian escape speed, against projected separation for all 118 candidates. Blue circles: in none of the lists checked. Orange squares: listed before. Grey crosses: removed by an earlier check. Right: the 44 and the 54 on the sky.])
+  caption: [Left: relative speed on the sky, divided by the Newtonian escape speed, against projected separation for all 118 candidates. Blue circles: in none of the lists checked. Orange squares: listed before. Grey crosses: removed by an earlier check. Right: the 42 and the 56 on the sky.])
 
-*Radial velocities.* Version 1.0 used none. Gaia DR4 has a usable velocity for the companion and for its host in 16 of the 98 systems, and the two agree in all of these. Among the 44 new companions it is 5 of 5. "Agree" means within 3σ + 1 km/s, plus the orbital speed of the host pair where only one of its stars has a velocity; one system of the version 1.0 list agrees only within its escape speed. The unseen inner companion can shift the host's velocity, and this was not removed.
+*Radial velocities.* Version 1.0 used none. Gaia DR4 has a usable velocity for the companion and for its host in 16 of the 98 systems, and the two agree in all of these. Among the 42 new companions it is 5 of 5. "Agree" means within 3σ + 1 km/s, plus the orbital speed of the host pair where only one of its stars has a velocity; one system of the version 1.0 list agrees only within its escape speed. The unseen inner companion can shift the host's velocity, and this was not removed.
 
 = Examples
 
-The 44 companions have G = 9.7 to 20.5 and lie 1.8 to 212.7″ (277 to 28,478 AU in projection) from their hosts, at 112 to 202 pc. Four of the 28 that are Newtonian-bound and not in a listed cluster or moving group:
+The 42 companions have G = 11.5 to 20.5 and lie 1.8 to 212.7″ (277 to 28,478 AU in projection) from their hosts, at 112 to 202 pc. Four of the 28 that are Newtonian-bound and not in a listed cluster or moving group:
 
 #block(breakable: false)[#table(columns: 7, stroke: 0.4pt + gray, inset: 3.5pt, align: (left, right, right, right, right, right, right),
   [*of these, the*], [*Gaia DR4*], [*G*], [*d (pc)*], [*θ (″)*], [*s (AU)*], [*v/v#sub[esc]*],
@@ -108,25 +108,25 @@ The 44 companions have G = 9.7 to 20.5 and lie 1.8 to 212.7″ (277 to 28,478 AU
 
 #grid(columns: 2, gutter: 6pt,
   image("wbc16-gaia-dr4-6072334679887915904.jpg"), image("wbc16-gaia-dr4-5849893066595895552.jpg"), image("wbc16-gaia-dr4-6050634482180904704.jpg"), image("wbc16-gaia-dr4-3027216336046660736.jpg"))
-#text(size: 8.5pt)[*Figure 2.* The four examples in the order of the table. Left of each pair: the system on the sky, with Gaia DR4 proper motions as arrows. Right: relative speed against projected separation, with the escape speeds for the system's mass; grey dots are the other companions listed as new. The archive holds this figure for all 44.]
+#text(size: 8.5pt)[*Figure 2.* The four examples in the order of the table. Left of each pair: the system on the sky, with Gaia DR4 proper motions as arrows. Right: relative speed against projected separation, with the escape speeds for the system's mass; grey dots are the other companions listed as new. The archive holds this figure for all 42.]
 
 = Limits
 
 - Boundness is projected and two-dimensional, except where radial velocities are given above.
-- "Uncatalogued" means: in none of the 29 lists named here, not in the Washington Double Star Catalog as a companion of its host, as of 21 December 2026, and with no double-star entry in SIMBAD on 18 December 2026. Other lists may exist.
-- Two lists were read only in part. The public merged list of Zavada & Píška holds the pairs that the authors call unambiguous: 898,877 of their 900,842 pairs of 2021 and 78,811 of their 80,560 pairs of 2020.
+- "Uncatalogued" means: in none of the 29 lists named here, not in the Washington Double Star Catalog as a companion of its host, as of 22 December 2026, and with no double-star entry in SIMBAD on 18 December 2026. Other lists may exist.
+- *Two lists were read only in part,* through the public merged list of Zavada & Píška, which leaves out some pairs. It has 9,504 of the 10,358 pairs of Sapozhnikov et al. 2020, but those lie within 100 pc and the 42 companions lie farther away. It has 898,877 of the 900,842 pairs of Zavada & Píška 2021, which reach up to 15″ at galactic latitudes above 25°; two of the 42 companions are in that range. The merged list leaves out a pair where another of its source lists gives one of the two stars a different partner. This fits all 1,749 pairs of 2020 that it leaves out, a list that we read in full. In the lists read in full, no such partner is known for these companions or their hosts, so we do not expect any of them among the missing pairs.
 - The unseen inner companion adds mass, so the true escape speeds are higher than those used here.
-- *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In 13 of the 44 systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): CWNU 1129 (moving group); HSC 2907 (open cluster); HSC 2919 (open cluster); IC 2602 (open cluster); Melotte 20 (open cluster); NGC 2451A (open cluster); NGC 2632 (open cluster); OC 0666 (moving group); OCSN 100 (open cluster); OCSN 91 (moving group); OCSN 98 (moving group); UPK 640 (open cluster). They are marked c in Appendix A.
-- The 6 companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.
-- *The host stars move too.* Each host circles an unseen partner, and the groups do not allow for it. By Gaia's own acceleration solutions the velocity of the 95 hosts on the sky changed by 0.06 to 8.6 km/s (median 1.0) in the 5.5 years of DR4. The 6 companions of the a#sub[0] group exceed the Newtonian limit by at most 0.06 km/s, while the velocities of their hosts changed by 0.4 to 5.2 km/s. That group is therefore no evidence for that law. The star lists give this change for each host.
+- *Clusters.* Stars of one cluster share a motion without orbiting each other, and the decoy control, which shifts the motion by 10 or 20 km/s, cannot tell the two apart. In 11 of the 42 systems the companion or its host is a listed member of a star cluster or moving group (Hunt & Reffert 2024, A&A 686, A42): CWNU 1129 (moving group); HSC 2907 (open cluster); HSC 2919 (open cluster); IC 2602 (open cluster); NGC 2632 (open cluster); OC 0666 (moving group); OCSN 100 (open cluster); OCSN 91 (moving group); OCSN 98 (moving group); UPK 640 (open cluster). They are marked c in Appendix A.
+- The 5 companions bound only on the a#sub[0] line depend on the gravity law assumed and on the unknown separation along the line of sight. They are listed as co-moving companions first.
+- *The host stars move too.* Each host circles an unseen partner, and the groups do not allow for it. By Gaia's own acceleration solutions the velocity of the 95 hosts on the sky changed by 0.06 to 8.6 km/s (median 1.0) in the 5.5 years of DR4. The 5 companions of the a#sub[0] group exceed the Newtonian limit by at most 0.06 km/s, while the velocities of their hosts changed by 0.7 to 5.2 km/s. That group is therefore no evidence for that law. The star lists give this change for each host.
 - No names are proposed here.
 
 = Data and reproducibility
 
-`WBC16_new_v1_1.csv` holds the 44 companions, `WBC16_listed_before_v1_1.csv` the 54 listed before, with every list that has them. Both give the exact DR4, DR3 and DR2 identifiers as text. The archive adds the catalogue recheck (scripts, identifier chains, every matching row, controls), the radial velocities, the source of this note, a figure for each of the 44, and all files of version 1.0 except its star figures. Data: ESA Gaia DR4, DR3 and DR2 (ESA Gaia archive); the lists of Table 1 (VizieR, CfA mirror, and their authors' pages); Washington Double Star Catalog, Pan-STARRS DR2 and SIMBAD (CfA mirrors); Zenodo and OpenAlex. Analysis by the author with AI coding assistants (Anthropic Claude, DeepSeek).
+`WBC16_new_v1_1.csv` holds the 42 companions, `WBC16_listed_before_v1_1.csv` the 56 listed before, with every list that has them. Both give the exact DR4, DR3 and DR2 identifiers as text. The archive adds the catalogue recheck (scripts, identifier chains, every matching row, controls), the radial velocities, the source of this note, a figure for each of the 42, and all files of version 1.0 except its star figures. Data: ESA Gaia DR4, DR3 and DR2 (ESA Gaia archive); the lists of Table 1 (VizieR, CfA mirror, and their authors' pages); Washington Double Star Catalog, Pan-STARRS DR2 and SIMBAD (CfA mirrors); Zenodo and OpenAlex. Analysis by the author with AI coding assistants (Anthropic Claude, DeepSeek).
 
 #set heading(numbering: none)
-= Appendix A: the 44 companions in none of the lists checked
+= Appendix A: the 42 companions in none of the lists checked
 
 N: Newtonian-bound; a0: bound only on the a#sub[0] line; c: companion or host is a listed member of a cluster or moving group. Positions ICRS at J2017.5 (Gaia DR4); θ and s from the host.
 
@@ -136,7 +136,7 @@ N: Newtonian-bound; a0: bound only on the a#sub[0] line; c: companion or host is
   ..csv("table_new.csv").flatten())
 #set text(size: 10pt)
 
-= Appendix B: the 54 companions listed before
+= Appendix B: the 56 companions listed before
 
 *In a catalogue that vetted the system (23).* "With another star" means that the list pairs the companion with a star that is not our host.
 
@@ -146,7 +146,7 @@ N: Newtonian-bound; a0: bound only on the a#sub[0] line; c: companion or host is
   ..csv("table_vetted.csv").flatten())
 #set text(size: 10pt)
 
-*Only in lists of unvetted or candidate systems (31).*
+*Only in lists of unvetted or candidate systems (33).*
 
 #set text(size: 6.6pt)
 #table(columns: (auto, auto, auto, auto, 1fr), stroke: 0.3pt + gray, inset: 2pt, align: (right, right, right, right, left),

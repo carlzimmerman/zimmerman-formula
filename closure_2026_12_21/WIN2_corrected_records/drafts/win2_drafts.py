@@ -32,7 +32,7 @@ def edit(t, E):
 
 
 J = edit(old("JDSO_DRAFT.typ"), [
-    ("// DRAFT for the Journal of Double Star Observations. Not submitted.\n", f"// DRAFT for the Journal of Double Star Observations. Not submitted. Corrected 21 December 2026: the first draft called {tot} stars new, and {m} of them had been listed before.\n// Do not submit before version 1.2 of the data release is online: until then its public version still lists {tot}.\n"),
+    ("// DRAFT for the Journal of Double Star Observations. Not submitted.\n", f"// DRAFT for the Journal of Double Star Observations. Not submitted. Corrected 22 December 2026: the first draft called {tot} stars new, and {m} of them had been listed before.\n// Do not submit before version 1.2 of the data release is online: until then its public version still lists {tot}.\n"),
     ('title: "262 New Common', f'title: "{n} New Common'), ('weight: "bold")[262 New Common', f'weight: "bold")[{n} New Common'),
     ("We report 262 previously uncatalogued stars", f"We report {n} previously uncatalogued stars"),
     ("The companions lie 4.0″ to 289″ from the nearer binary component (430 to\n29,000 AU projected) at distances of 100 to 225 pc, with G magnitudes from 6.5 to 20.6. Each was checked\nagainst the Washington", f"The companions lie {th} from the nearer binary component ({au}) at distances of {d}, with G magnitudes from {g}. Each was checked\nagainst {lists} published lists of pairs and multiple systems, against the Washington"),
@@ -57,7 +57,7 @@ J = edit(old("JDSO_DRAFT.typ"), [
     ('..csv("table_typ.csv")', '..csv("table_typ_v1_2.csv")')])
 open(os.path.join(HERE, "JDSO_DRAFT_v1_2.typ"), "w", encoding="utf-8").write(J)
 for r in (b, w): shutil.copyfile(os.path.join(REC, fig(r)), os.path.join(HERE, fig(r)))
-q = subprocess.run(["typst", "compile", "--creation-timestamp", "1797829200", os.path.join(HERE, "JDSO_DRAFT_v1_2.typ"), os.path.join(HERE, "JDSO_DRAFT_v1_2.pdf")], capture_output=True, text=True)
+q = subprocess.run(["typst", "compile", "--creation-timestamp", "1797915600", os.path.join(HERE, "JDSO_DRAFT_v1_2.typ"), os.path.join(HERE, "JDSO_DRAFT_v1_2.pdf")], capture_output=True, text=True)
 if q.returncode or q.stderr.strip(): sys.exit("typst: " + q.stderr[:1500])
 left = [x for x in re.findall(r"[^\n]*\b(?:262|237|199|108973|25397900|Bandit|Smokey)\b[^\n]*", J)]
 print(f"{n} stars in the corrected drafts ({len(N)} N, {M} M); lines that still name an old number or star:"); print("\n".join("  " + x[:170] for x in left))

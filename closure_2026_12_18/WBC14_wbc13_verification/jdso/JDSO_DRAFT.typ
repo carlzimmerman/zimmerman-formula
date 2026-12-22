@@ -1,4 +1,4 @@
-// SUPERSEDED on 21 December 2026, do not submit: 133 of these 262 stars had been listed before. Corrected draft: closure_2026_12_21/WIN2_corrected_records/drafts/JDSO_DRAFT_v1_2.typ
+// SUPERSEDED on 21 December 2026, do not submit: 134 of these 262 stars had been listed before. Corrected draft: closure_2026_12_21/WIN2_corrected_records/drafts/JDSO_DRAFT_v1_2.typ
 // DRAFT for the Journal of Double Star Observations. Not submitted.
 // Before submitting: check JDSO's current author instructions (format, length, table layout) and fill the
 // author e-mail; ask the WDS team for a discoverer code and replace the informal-name column if they wish.
