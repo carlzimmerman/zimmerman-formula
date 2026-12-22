@@ -1,0 +1,24 @@
+TTG1 lattice, part count MUTATE. Units 16 pi G = c = a0 = 1, K0 = 1. Information only; kappa = 1/2 FITTED
+
+== H1a, off the constraint surface (exact second derivatives), key switching across the box
+   [3x3] key X from 0.084 to 0.44 (switch at 0.35); filter length from 0.34 to 0.68 (box 6.28); the filter moves phi by up to 0.09 of its range
+   3x3: rank 52 of 54 (6 per point), smallest kept 5.3e-03 of 1.78, 2 zero(s) (largest 6e-17, gap 8e+13): modes 5 = 2 tensors + 2 matter + 1
+   [5x5] key X from 0.051 to 0.56 (switch at 0.35); filter length from 0.24 to 0.69 (box 6.28); the filter moves phi by up to 0.09 of its range
+   5x5: rank 148 of 150 (6 per point), smallest kept 4.1e-03 of 2.32, 2 zero(s) (largest 1e-16, gap 3e+13): modes 5 = 2 tensors + 2 matter + 1
+   [5x5, long filter] key X from 0.051 to 0.56 (switch at 0.35); filter length from 0.44 to 1.19 (box 6.28); the filter moves phi by up to 0.20 of its range
+   5x5, long filter: rank 148 of 150 (6 per point), smallest kept 1.4e-03 of 2.40, 2 zero(s) (largest 5e-17, gap 3e+13): modes 5 = 2 tensors + 2 matter + 1
+   [5x5, power 10] key X from 0.051 to 0.56 (switch at 0.35); filter length from 0.24 to 0.69 (box 6.28); the filter moves phi by up to 0.09 of its range
+   5x5, power 10: rank 148 of 150 (6 per point), smallest kept 2.8e-04 of 2.32, 2 zero(s) (largest 2e-16, gap 1e+12): modes 5 = 2 tensors + 2 matter + 1
+   [5x5, outer field] key X from 0.81 to 1.9 (switch at 1.3); filter length from 0.28 to 0.58 (box 6.28); the filter moves phi by up to 0.05 of its range
+   5x5, outer field: rank 148 of 150 (6 per point), smallest kept 7.9e-04 of 2.42, 2 zero(s) (largest 9e-17, gap 9e+12): modes 5 = 2 tensors + 2 matter + 1
+   what the key's own variation adds to each constraint (largest entry over the constraint's largest): H_N 0, E_eta 0, E_phi 0.28, C 0, chi 0.13
+PASS key_is_live: the variation of the key is in the equations
+PASS filter_to_zero: a filter of no length returns SYN11A's equations
+
+== H1b, kinetic terms: second derivatives of N H along the momenta, with the filter in against without it
+   tensor wave pi_yz: 0.990528 with the filter, 0.990528 without
+   flow of ordinary matter: 0.245930 with the filter, 0.245930 without
+   flow of cold dark energy: 0.546181 with the filter, 0.546181 without
+PASS H1b_kinetic: positive, and the filter does not touch them (it holds no momentum)
+FAIL H1a_count_off_shell: extra modes at most 1 in 5 backgrounds; smallest kept singular value over the largest 1e-04, gap to the zeros at least 1e+12
+checks failed: ['H1a_count_off_shell']
