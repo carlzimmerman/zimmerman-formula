@@ -2,6 +2,10 @@
 
 Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Frozen criteria f2ea2ef6c9, candidates 9b24131bdc.
 
+> **After the blind review (12-22, `../NWT31R_blind_review/REVIEW.md`: CONFIRMED WITH CORRECTIONS). Word two is now UNDECIDED on both footings, not LAW NEEDED.** Word one stays PARTLY (G11a fails).
+> The lump without the law fails Li et al. only when it stops dead at R200 with nothing round it. With a soft edge, the matter that simulated lone galaxies have round them and a realistic scatter, the lump alone reads 24.0 on Li et al. (line 30.58), and on KRR 185 against 195 / 231 with the law. With lenses 0.1 dex lighter, as NWT32R asks, the law is ahead again on KRR (139 / 152 against 183). Neither passes KRR (73.68).
+> Other corrections: G13a with the rule's own edge is +1.36, +1.12 / +1.27, +1.01 (still a pass). At Li et al.'s own distance (z 0.19) the best setting reads 28.5 / 31.7, so alt needs a slightly different setting there. The contraction formula is right as written. The growth correction below is confirmed at power 6.
+
 > **Correction by the coordinating session (12-22, after the lane closed; `nwt31_add_range.py`, `.out`).** Step 3 says "No range serves both rows" and point 3 below says the winner fails growth. Step 3 tried ranges up to 2 Mpc and then no end at all.
 > In between there is room. With a range that shrinks going back in time (NWT26's form), the yielding rule at the best setting passes both growth lines and keeps the rows it had: power 4 of the expansion rate, 21 / 15 Mpc today: matter +0.4 / +0.0 per cent, gas +5.0, Li et al. 23.7 / 21.6 (line 30.6), KRR 150 / 135;
 > power 6, 44 / 40 Mpc: matter +1.3, gas +1.3 / +1.6, Li 25.5 / 27.8, KRR 146 / 121 (canonical / alt). With the assumed web field three times weaker, powers 6 to 10 still pass both; power 4 passes growth, and Li et al. only on alt with the lump cut at R200, on both footings with the long lump. A length that does not shrink does not work, and power 2 loses Li et al. with the lump cut at R200.
@@ -9,8 +13,8 @@ Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* F
 
 | footing | word one | word two |
 |---|---|---|
-| **canonical** | **PARTLY (G11a fails)** | **LAW NEEDED** |
-| **alt** | **PARTLY (G11a fails)** | **LAW NEEDED** |
+| **canonical** | **PARTLY (G11a fails)** | **LAW NEEDED** (after review: **UNDECIDED**) |
+| **alt** | **PARTLY (G11a fails)** | **LAW NEEDED** (after review: **UNDECIDED**) |
 
 Three things belong in the same breath:
 
