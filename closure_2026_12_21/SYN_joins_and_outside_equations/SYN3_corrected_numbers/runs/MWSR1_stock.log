@@ -1,0 +1,139 @@
+cfg514_head:78: RuntimeWarning: overflow encountered in cosh
+cfg514_head:78: RuntimeWarning: overflow encountered in square
+cfg514_head:79: RuntimeWarning: overflow encountered in cosh
+cfg514_head:79: RuntimeWarning: overflow encountered in square
+================================================================================================================
+MWSR1: a radially running acceleration scale on the Gaia DR4 Milky Way curve
+FROZEN_CRITERIA.md 05785f347e, committed alone before this script existed.
+Information only. No gate word moves. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+================================================================================================================
+================================================================================================================
+MWSR1 checks C1-C9 (FROZEN_CRITERIA.md, commit 05785f347e). No data-curve number is read as a result here.
+================================================================================================================
+  [PASS] C1 the 7 sha256 pins of the inputs and of CFG532/CFG516/CFG553
+  [PASS] C2 at p = 0 the lane's model reproduces CFG553's sealed P2 V_c, 23 radii, both footings (max rel dev 2.22e-16 <= 1e-9)
+  [PASS] C3 planted p = +0.25 recovered off by 0.0000 (<= 0.02); a0/a0_truth 1.0001 (within 1 %)
+  [PASS] C4 planted null p = 0 recovered off by 0.0000 (<= 0.02)
+  [PASS] C5 planted p = -0.25 recovered off by 0.0000 (<= 0.02)
+  [PASS] C6 the per-bin a0 inversion is exact at p = 0 and p = 1/4 (max rel dev 1.11e-16 <= 1e-9)
+      frozen form: chi2(p_hat +- 0.05) - min = 0.273 / 0.256
+  [FAIL] C7 (as frozen, step 0.05 in p) the chi2 minimum is genuine: >= 1.0
+      at the fit's own 1 sigma: chi2(p_hat +- sigma_p) - min = 1.102 / 0.916
+      frozen form: chi2(x +- 5 %) - min = 0.197 / 0.178
+  [FAIL] C7b (as frozen, step 5 % in a0) the minimum is genuine: >= 1.0
+  [PASS] C7c (content of C7) the minimum is interior in p and in a0; delta chi2 at +-1 sigma_p = 1.102/0.916 (in [0.7, 1.6]); sigma_a0/a0 = 0.1111
+  [PASS] C8 the 3 % normalisation term bites: sigma_p 0.0976 with, 0.0659 without, change 32.5 % (>= 20 %)
+  [PASS] C9 R0 blindness: p_hat and sigma_p at R0 = 8.178 vs 8.122 agree to 9.37e-07 (<= 1e-6)
+9/11 checks pass
+  SUPERSEDED (DEPARTURES D1): the two frozen-step forms of C7 are replaced by C7c, which tests the same
+  content at the fit's own 68 % resolution; both numbers are printed above. Readiness is assessed on
+  every other check plus C7c.
+
+--- cases A-J. 'a0 free' means the likelihood is footing blind (section 2 of the criteria):
+    the p_hat column is one number by construction, and kappa_best carries the footing.
+  [A] N 41  RMv s1  (41 SB1 bins)
+      p_hat -0.0575 +- 0.0976   a0 1.14021e-10 m/s^2   chi2 38.365   68 % [-0.1506, +0.0446]
+      z0 -0.59  z25 -3.15   kappa_best canonical 0.6091, alt 0.5045
+  [B] N 45  RMv s1  (A + 4 BHB)
+      p_hat -0.0825 +- 0.0701   a0 1.18694e-10 m/s^2   chi2 39.618   68 % [-0.1508, -0.0105]
+      z0 -1.18  z25 -4.74   kappa_best canonical 0.6340, alt 0.5252
+  [C] N 39  RMv s1  (39 bins, R <= 27)
+      p_hat -0.0900 +- 0.0938   a0 1.24144e-10 m/s^2   chi2 26.115   68 % [-0.1791, +0.0085]
+      z0 -0.96  z25 -3.63   kappa_best canonical 0.6632, alt 0.5493
+  [D] N 43  RMv s1  (C + 4 BHB)
+      p_hat -0.1025 +- 0.0685   a0 1.26955e-10 m/s^2   chi2 27.246   68 % [-0.1697, -0.0326]
+      z0 -1.50  z25 -5.14   kappa_best canonical 0.6782, alt 0.5617
+  [E] N 40  RMv s1  (A without the 61.98 kpc bin)
+      p_hat -0.0950 +- 0.0933   a0 1.24675e-10 m/s^2   chi2 26.651   68 % [-0.1829, +0.0036]
+      z0 -1.02  z25 -3.70   kappa_best canonical 0.6660, alt 0.5517
+  [F] N 45  RMv s1  (A + 4 RR Lyrae)
+      p_hat -0.1950 +- 0.0671   a0 1.26613e-10 m/s^2   chi2 61.256   68 % [-0.2588, -0.1246]
+      z0 -2.91  z25 -6.63   kappa_best canonical 0.6764, alt 0.5602
+  [G] N 41  ALG s1  (A, ALG shape)
+      p_hat -0.2925 +- 0.0623   a0 1.51321e-10 m/s^2   chi2 36.731   68 % [-0.3433, -0.2186]
+      z0 -4.69  z25 -8.70   kappa_best canonical 0.8083, alt 0.6696
+
+--- H: the five census amplitudes on case A
+  [H s-   ] p_hat -0.1850 +- 0.0777  a0 1.43208e-10  chi2 36.468  z0 -2.38  z25 -5.60  68 % [-0.2507, -0.0953]
+  [H s-/2 ] p_hat -0.1225 +- 0.0911  a0 1.27636e-10  chi2 37.330  z0 -1.34  z25 -4.09  68 % [-0.2081, -0.0258]
+  [H s1   ] p_hat -0.0575 +- 0.0976  a0 1.14021e-10  chi2 38.365  z0 -0.59  z25 -3.15  68 % [-0.1506, +0.0446]
+  [H s+/2 ] p_hat +0.0050 +- 0.1039  a0 1.03011e-10  chi2 39.604  z0 +0.05  z25 -2.36  68 % [-0.0929, +0.1150]
+  [H s+   ] p_hat +0.0675 +- 0.1098  a0 9.36468e-11  chi2 41.078  z0 +0.61  z25 -1.66  68 % [-0.0354, +0.1842]
+  [H envelope 68 %] [-0.2507, +0.1842]
+
+--- I: pinned a0 = A0[foot] (kappa = 1/2 exactly, no free scale), case A, one parameter
+  [I canonical] p_hat +0.0200 +- 0.0537  chi2 39.168  z0 +0.37  z25 -4.29  68 % [-0.0332, +0.0741]
+  [I alt      ] p_hat -0.0550 +- 0.0524  chi2 38.368  z0 -1.05  z25 -5.82  68 % [-0.1069, -0.0020]
+
+--- J: the a0 each measured bin implies through the model (E3), and its log-log slope (E4)
+  [J, exponent 0.00] 0 of 41 bins outside the model's a0 reach; 39 bins in 6-30 kpc; d ln a0 / d ln R = -0.1337 +- 0.0636 (unweighted, scatter about the line)
+  [J, exponent 0.25] 0 of 41 bins outside the model's a0 reach; 39 bins in 6-30 kpc; d ln a0 / d ln R = -0.3837 +- 0.0636 (unweighted, scatter about the line)
+  per bin (exponent 0):
+      R    6.247  vc  229.298 +-   1.185  a0(0) 1.137e-10  a0(1/4) 1.214e-10  kappa_can 0.607  ok
+      R    6.746  vc  228.186 +-   0.975  a0(0) 1.030e-10  a0(1/4) 1.079e-10  kappa_can 0.550  ok
+      R    7.225  vc  231.013 +-   0.967  a0(0) 1.114e-10  a0(1/4) 1.147e-10  kappa_can 0.595  ok
+      R    7.831  vc  227.194 +-   2.443  a0(0) 9.601e-11  a0(1/4) 9.687e-11  kappa_can 0.513  ok
+      R    8.223  vc  229.400 +-   0.976  a0(0) 1.048e-10  a0(1/4) 1.045e-10  kappa_can 0.560  ok
+      R    8.757  vc  227.701 +-   1.485  a0(0) 1.009e-10  a0(1/4) 9.896e-11  kappa_can 0.539  ok
+      R    9.261  vc  228.319 +-   0.439  a0(0) 1.060e-10  a0(1/4) 1.026e-10  kappa_can 0.566  ok
+      R    9.751  vc  226.795 +-   0.386  a0(0) 1.043e-10  a0(1/4) 9.965e-11  kappa_can 0.557  ok
+      R   10.253  vc  226.883 +-   0.445  a0(0) 1.087e-10  a0(1/4) 1.025e-10  kappa_can 0.581  ok
+      R   10.753  vc  225.567 +-   0.418  a0(0) 1.085e-10  a0(1/4) 1.012e-10  kappa_can 0.580  ok
+      R   11.246  vc  224.896 +-   0.506  a0(0) 1.107e-10  a0(1/4) 1.020e-10  kappa_can 0.591  ok
+      R   11.747  vc  224.920 +-   0.447  a0(0) 1.153e-10  a0(1/4) 1.051e-10  kappa_can 0.616  ok
+      R   12.243  vc  224.888 +-   0.427  a0(0) 1.197e-10  a0(1/4) 1.080e-10  kappa_can 0.639  ok
+      R   12.741  vc  223.386 +-   0.503  a0(0) 1.190e-10  a0(1/4) 1.063e-10  kappa_can 0.636  ok
+      R   13.234  vc  223.166 +-   0.589  a0(0) 1.226e-10  a0(1/4) 1.085e-10  kappa_can 0.655  ok
+      R   13.736  vc  220.824 +-   0.618  a0(0) 1.191e-10  a0(1/4) 1.044e-10  kappa_can 0.636  ok
+      R   14.231  vc  219.646 +-   0.662  a0(0) 1.192e-10  a0(1/4) 1.036e-10  kappa_can 0.637  ok
+      R   14.729  vc  218.311 +-   0.841  a0(0) 1.186e-10  a0(1/4) 1.022e-10  kappa_can 0.633  ok
+      R   15.233  vc  216.127 +-   0.905  a0(0) 1.153e-10  a0(1/4) 9.854e-11  kappa_can 0.616  ok
+      R   15.722  vc  218.626 +-   1.035  a0(0) 1.269e-10  a0(1/4) 1.075e-10  kappa_can 0.678  ok
+      R   16.240  vc  216.601 +-   1.614  a0(0) 1.237e-10  a0(1/4) 1.040e-10  kappa_can 0.661  ok
+      R   16.767  vc  216.023 +-   1.500  a0(0) 1.252e-10  a0(1/4) 1.044e-10  kappa_can 0.669  ok
+      R   17.220  vc  217.626 +-   1.627  a0(0) 1.333e-10  a0(1/4) 1.104e-10  kappa_can 0.712  ok
+      R   17.767  vc  213.276 +-   1.782  a0(0) 1.224e-10  a0(1/4) 1.006e-10  kappa_can 0.654  ok
+      R   18.268  vc  212.356 +-   2.177  a0(0) 1.221e-10  a0(1/4) 9.973e-11  kappa_can 0.652  ok
+      R   18.747  vc  209.123 +-   1.600  a0(0) 1.148e-10  a0(1/4) 9.315e-11  kappa_can 0.613  ok
+      R   19.229  vc  207.193 +-   1.579  a0(0) 1.113e-10  a0(1/4) 8.975e-11  kappa_can 0.595  ok
+      R   19.724  vc  205.239 +-   1.310  a0(0) 1.080e-10  a0(1/4) 8.646e-11  kappa_can 0.577  ok
+      R   20.233  vc  201.873 +-   2.091  a0(0) 1.008e-10  a0(1/4) 8.020e-11  kappa_can 0.538  ok
+      R   20.748  vc  195.639 +-   3.035  a0(0) 8.671e-11  a0(1/4) 6.857e-11  kappa_can 0.463  ok
+      R   21.224  vc  199.206 +-   1.959  a0(0) 9.740e-11  a0(1/4) 7.660e-11  kappa_can 0.520  ok
+      R   21.737  vc  198.714 +-   2.524  a0(0) 9.781e-11  a0(1/4) 7.646e-11  kappa_can 0.523  ok
+      R   22.232  vc  194.574 +-   4.233  a0(0) 8.903e-11  a0(1/4) 6.921e-11  kappa_can 0.476  ok
+      R   22.707  vc  208.255 +-  14.119  a0(0) 1.283e-10  a0(1/4) 9.919e-11  kappa_can 0.685  ok
+      R   23.260  vc  194.297 +-   5.493  a0(0) 9.126e-11  a0(1/4) 7.014e-11  kappa_can 0.487  ok
+      R   23.598  vc  187.193 +-   6.699  a0(0) 7.577e-11  a0(1/4) 5.803e-11  kappa_can 0.405  ok
+      R   24.554  vc  196.184 +-  11.525  a0(0) 9.945e-11  a0(1/4) 7.541e-11  kappa_can 0.531  ok
+      R   25.416  vc  186.445 +-   8.143  a0(0) 7.821e-11  a0(1/4) 5.880e-11  kappa_can 0.418  ok
+      R   26.906  vc  174.389 +-  23.486  a0(0) 5.739e-11  a0(1/4) 4.253e-11  kappa_can 0.307  ok
+      R   30.862  vc  176.292 +-  23.097  a0(0) 6.679e-11  a0(1/4) 4.783e-11  kappa_can 0.357  ok
+      R   61.976  vc  519.618 +-  99.435  a0(0) 7.923e-09  a0(1/4) 4.766e-09  kappa_can 42.322  ok
+
+--- K (information only, added after the freeze -- DEPARTURES D2): the record's own headline measurement file
+    sb1_dr4_mwb1.json (39 bins, its own sigma_stat ~7 km/s inner to ~31 km/s outer, norm_frac 0.03, R x 8.122/8.178)
+  [K] N 39  p_hat -0.0325 +- 0.1437  a0 1.13369e-10  chi2 6.960  z0 -0.23  z25 -1.97  68 % [-0.1696, +0.1177]
+      it does not move the word: the frozen estimator is (hi - lo)/2 on D1, and this row cannot upgrade it.
+
+--- L (information only, added after the freeze -- DEPARTURES D3): case A with G12R1's frozen outer lift
+    (+13.027 km/s on the 25 bins at R >= 13 kpc, sigma unchanged; the largest single sensitivity named in this lane)
+  [L] N 41  p_hat +0.2800 +- 0.0951  a0 1.23022e-10  chi2 71.458  z0 +2.94  z25 +0.32  68 % [+0.1895, +0.3798]
+      it does not move the word (the frozen data are D1); it measures how much of the reading is the curve's
+      known-low outer bins.  verdict on this row: MWSR1-AT-KAPPA-HALF
+
+  chi2 at p = 0 (a0 profiled): 38.700 ; at p = 1/4: 45.629 ; at the minimum: 38.365
+  a0_fit/A0_canonical = 1.21817  (interior of the 0.50-1.60 grid)
+
+================================================================================================================
+HEADLINE (E1: case A, B1_s1, RM-v, a0 free): p_hat = -0.057500 +- 0.097614
+  z against 0 = -0.589   z against 1/4 = -3.150   (frozen thresholds 2.0)
+  a0_fit = 1.140208e-10 m/s^2 ;  kappa_best canonical 0.6091, alt 0.5045
+  footing blindness: A0 sets only the unit of a0, so the a0-free likelihood and p_hat are identical on both footings.
+  base verdict: MWSR1-AT-ZERO
+  W1 census band: 3/5 census variants return the same verdict (need >= 3)
+  W2 outer tracers: 2 of B/D/F return the same verdict (need >= 1)
+  W3 grid cut: C and E return the same verdict = True
+  W4 resolution: closed 68 % interval [-0.1506, 0.0446], sigma_p 0.0976 <= 0.125 = True
+WORD: MWSR1-AT-ZERO
+SYN3 rerun MWSR1_stock: exit 0; swapped inputs read: 0 of 0

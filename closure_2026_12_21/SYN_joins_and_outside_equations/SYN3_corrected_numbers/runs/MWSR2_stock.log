@@ -1,0 +1,105 @@
+cfg514_head:78: RuntimeWarning: overflow encountered in cosh
+cfg514_head:78: RuntimeWarning: overflow encountered in square
+cfg514_head:79: RuntimeWarning: overflow encountered in cosh
+cfg514_head:79: RuntimeWarning: overflow encountered in square
+================================================================================================================
+MWSR2: the radial-running exponent p across G12R1's 12 admissible DR4 curves
+FROZEN_CRITERIA.md 821b924e98, committed alone before this script existed.
+Information only. No gate word moves. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+================================================================================================================
+================================================================================================================
+MWSR2 checks C1-C10 (FROZEN_CRITERIA.md, commit 821b924e98). No lane number is read as a result here.
+================================================================================================================
+  [PASS] C1 the 12 sha256 pins of the inputs, G12R1's and MWSR1's files, CFG532/CFG516/CFG553
+  [PASS] C2 reproduction of MWSR1 case K on CTRL: p -0.0325 (MWSR1 -0.0325, d 0.0000 <= 0.001), sigma_p 0.1437 (0.1437, d 0.0000 <= 0.002), chi2 6.9596 (6.9596, d 0.00000 <= 0.01)
+  [PASS] C3 the 12 curves are G12R1's own constructions: N B3:39/39 B10:39/39 BR:39/39 C13:14/14 C12:12/12 D1:39/39 D1r:39/39 D2:39/39 K224:39/39 K225:39/39 K226:39/39 K225r:39/39 CTRL:39/39; inner bins (R < 13) bit-identical to CTRL for the 10 record-derived curves; B10-B3 = +7.000; BR 213.500 and D2 214.900 at 20.2331; sigma 3.5 / 1.0 / record where frozen; C13 = OCRD bin for bin
+  [PASS] C4 planted p = +0.25 / 0 / -0.25 on CTRL's radii, both footings, E1 and E2: worst recovery error 0.0000 <= 0.02 (at canonical truth +0.25 E1: p_hat +0.2500, a0/a0_truth 1.0000)
+  [PASS] C5 the 2 % model floor bites: sigma_p 0.1437 with, 0.1287 without, change 10.4 % (>= 5 %)
+  [PASS] C6 the curve's own normalisation term bites: sigma_p 0.1437 with, 0.1200 without, change 16.4 % (>= 10 %); the OCR1 RR-Lyrae file declares norm_frac 0.0 and is graded at 0.00
+  [PASS] C7 every one of the 12 E1 rows has an interior p minimum and an a0 vertex >= 1 grid cell inside [0.50, 1.60]; offenders none; degenerate a0 rows (outer curves, reported as DEGENERATE-A0): ['OCRR', 'OCRB']
+  [PASS] C8 sigma_p is the delta-chi2 = 1 half-width: at both endpoints of every E1 interval chi2 - chi2_min in [0.85, 1.15] (an endpoint that runs to the frozen grid edge must have chi2 - chi2_min < 1, and is completed on PG2 per DEPARTURES D3); offenders none; rows completed on PG2: ['C13', 'OCRD']
+  [PASS] C9 word arithmetic recomputed from the table: n25 12 (2-dp count 12) of 12, n0 10 (2-dp count 10) of 12 -> MWSR2-CURVE-DEPENDENT; the two named conditions are exclusive and the count is mechanical
+  [PASS] C10 mwsr2_curves.json written (16 curves), sha256 289333854bf56302..., arrays bit-equal to memory
+10/10 checks pass
+
+--- the 12 admissible curves, E1 (a0 free: the likelihood is footing-blind, MWSR1 section 4)
+    model form-B RM-v, B1_s1, floor 2 %, the curve's own sigma_stat and norm_frac
+  curve    N    p_hat    sig_p      z0     z25     chi2                68%  chi2(0) chi2(1/4)
+  B3      39  +0.0575   0.1437   +0.40   -1.34    8.391  [-0.079,+0.208]    8.560    9.970
+  B10     39  +0.2625   0.1440   +1.82   +0.09   13.882  [+0.126,+0.414]   17.901   13.891
+  BR      39  +0.2900   0.1496   +1.94   +0.27    6.620  [+0.148,+0.447]   11.230    6.692
+  C13     14  +0.4975   0.1742   +2.86   +1.42   25.310  [+0.336,+0.684]   37.414   27.801
+  C12     12  +0.3475   0.1907   +1.82   +0.51   15.710  [+0.169,+0.550]   19.916   15.989
+  D1      39  +0.0375   0.1451   +0.26   -1.46    9.171  [-0.100,+0.190]    9.239   11.022
+  D1r     39  +0.0100   0.1456   +0.07   -1.65    8.062  [-0.127,+0.164]    8.068   10.344
+  D2      39  +0.3375   0.1419   +2.38   +0.62   17.488  [+0.203,+0.486]   25.136   17.896
+  K224    39  +0.1550   0.1512   +1.03   -0.63   20.775  [+0.014,+0.316]   21.994   21.137
+  K225    39  +0.1675   0.1520   +1.10   -0.54   22.322  [+0.024,+0.328]   23.712   22.606
+  K226    39  +0.1775   0.1529   +1.16   -0.47   23.948  [+0.034,+0.340]   25.521   24.161
+  K225r   39  +0.0525   0.1486   +0.35   -1.33   12.582  [-0.088,+0.209]   12.715   14.119
+  CTRL    39  -0.0325   0.1437   -0.23   -1.97    6.960  [-0.170,+0.118]    7.012   10.148   (control, = MWSR1 case K)
+    a0_fit/A0_canonical B3 1.214 B10 1.208 BR 1.158 C13 1.067 C12 1.138 D1 1.178 D1r 1.192 D2 1.206 K224 1.118 K225 1.109 K226 1.103 K225r 1.152
+    chi2 at the minimum B3 8.39 B10 13.88 BR 6.62 C13 25.31 C12 15.71 D1 9.17 D1r 8.06 D2 17.49 K224 20.77 K225 22.32 K226 23.95 K225r 12.58
+    Delta chi2(1/4) - min B3 +1.58 B10 +0.01 BR +0.07 C13 +2.49 C12 +0.28 D1 +1.85 D1r +2.28 D2 +0.41 K224 +0.36 K225 +0.28 K226 +0.21 K225r +1.54
+
+--- the outer curves (information; the halo ones have no baryons, so a0 free is not identifiable)
+  OCRD    14  +0.4975   0.1742   +2.86   +1.42   25.310  [+0.336,+0.684]  x_fit 1.067   OCR1 Cepheid-only disc curve (14 bins; = C13)
+  OCRR     4  +0.2650   0.0663   +4.00   +0.23    4.077  [+0.178,+0.311]  x_fit 0.494  DEGENERATE-A0 (a0 at the grid edge; p not read)   OCR1 RR-Lyrae-only halo curve (4 bins, 30-60 kpc)
+  OCRB     4  -0.2400   0.1110   -2.16   -4.41    0.310  [-0.284,-0.062]  x_fit 1.626  DEGENERATE-A0 (a0 at the grid edge; p not read)   OCR1 BHB halo curve (4 bins, 30-60 kpc; OCR1 BHB PENDING)
+
+--- E2: a0 pinned at A0[foot] (kappa = 1/2 exactly, no free scale), both footings, never pooled
+  [canonical]  A0 = 9.360000e-11 m/s^2
+    B3      39  +0.1500   0.0951   +1.58   -1.05    9.005  [+0.053,+0.244]
+    B10     39  +0.3550   0.0917   +3.87   +1.15   14.475  [+0.263,+0.446]
+    BR      39  +0.3625   0.0915   +3.96   +1.23    6.971  [+0.271,+0.454]
+    C13     14  +0.5325   0.1054   +5.05   +2.68   25.376  [+0.428,+0.639]
+    C12     12  +0.4225   0.1177   +3.59   +1.47   15.940  [+0.304,+0.539]
+    D1      39  +0.1150   0.0930   +1.24   -1.45    9.600  [+0.021,+0.207]
+    D1r     39  +0.0925   0.0961   +0.96   -1.64    8.547  [-0.004,+0.188]
+    D2      39  +0.4300   0.0887   +4.85   +2.03   18.081  [+0.340,+0.517]
+    K224    39  +0.2100   0.0872   +2.41   -0.46   20.959  [+0.123,+0.298]
+    K225    39  +0.2200   0.0870   +2.53   -0.34   22.486  [+0.131,+0.305]
+    K226    39  +0.2275   0.0868   +2.62   -0.26   24.091  [+0.139,+0.313]
+    K225r   39  +0.1200   0.0956   +1.25   -1.36   12.895  [+0.024,+0.215]
+    CTRL    39  +0.0575   0.0968   +0.59   -1.99    7.559  [-0.041,+0.152]
+    OCRD    14  +0.5325   0.1054   +5.05   +2.68   25.376  [+0.428,+0.639]
+    OCRR     4  -0.1375   0.0469   -2.93   -8.26   10.420  [-0.185,-0.091]
+    OCRB     4  +0.0425   0.0442   +0.96   -4.69    2.289  [-0.002,+0.087]
+  [alt]  A0 = 1.130000e-10 m/s^2
+    B3      39  +0.0600   0.0921   +0.65   -2.06    8.392  [-0.033,+0.151]
+    B10     39  +0.2625   0.0890   +2.95   +0.14   13.882  [+0.173,+0.351]
+    BR      39  +0.2700   0.0889   +3.04   +0.23    6.648  [+0.180,+0.358]
+    C13     14  +0.4300   0.1018   +4.22   +1.77   25.574  [+0.328,+0.532]
+    C12     12  +0.3150   0.1146   +2.75   +0.57   15.760  [+0.198,+0.428]
+    D1      39  +0.0250   0.0902   +0.28   -2.50    9.181  [-0.065,+0.115]
+    D1r     39  +0.0050   0.0930   +0.05   -2.63    8.065  [-0.090,+0.097]
+    D2      39  +0.3375   0.0862   +3.92   +1.02   17.488  [+0.250,+0.422]
+    K224    39  +0.1175   0.0848   +1.39   -1.56   20.875  [+0.033,+0.202]
+    K225    39  +0.1250   0.0846   +1.48   -1.48   22.438  [+0.040,+0.210]
+    K226    39  +0.1325   0.0844   +1.57   -1.39   24.082  [+0.048,+0.217]
+    K225r   39  +0.0300   0.0926   +0.32   -2.38   12.620  [-0.063,+0.123]
+    CTRL    39  -0.0300   0.0937   -0.32   -2.99    6.960  [-0.126,+0.061]
+    OCRD    14  +0.4300   0.1018   +4.22   +1.77   25.574  [+0.328,+0.532]
+    OCRR     4  -0.2475   0.0470   -5.27  -10.59   12.640  [-0.294,-0.200]
+    OCRB     4  -0.0675   0.0443   -1.52   -7.17    1.300  [-0.113,-0.024]
+
+================================================================================================================
+HEADLINE (E1, a0 free, B1_s1, RM-v, each curve's own sigma_stat and norm_frac):
+  n25 = 12/12 curves admit p = 1/4 within 2 sigma ; n0 = 10/12 admit p = 0 within 2 sigma
+  p_hat range +0.0100 ... +0.4975 ; sigma_p range 0.1419 ... 0.1907
+  base verdict E1: MWSR2-CURVE-DEPENDENT
+  E2[canonical]: n25 = 10/12, n0 = 4/12 -> MWSR2-CURVE-DEPENDENT
+  E2[alt]: n25 = 8/12, n0 = 7/12 -> MWSR2-CURVE-DEPENDENT
+  W-robustness (E1, E2[canonical], E2[alt] agree): True
+WORD: MWSR2-CURVE-DEPENDENT
+
+  likelihood face (information, not the frozen z): Delta chi2 at p = 1/4 on the 12 -> B3 1.58 B10 0.01 BR 0.07 C13 2.49 C12 0.28 D1 1.85 D1r 2.28 D2 0.41 K224 0.36 K225 0.28 K226 0.21 K225r 1.54
+  number of the 12 with Delta chi2(1/4) <= 4: 12 ; <= 1: 7 ; p = 0: <= 4: 7
+
+--- R1/R2 census band and shape (E1, information only)
+  [CTRL] census p_hat s- -0.175+-0.115 s-/2 -0.105+-0.134 s1 -0.033+-0.144 s+/2 +0.043+-0.154 s+ +0.125+-0.166  ALG -0.270+-0.097
+  [B3] census p_hat s- -0.085+-0.115 s-/2 -0.015+-0.134 s1 +0.058+-0.144 s+/2 +0.135+-0.154 s+ +0.215+-0.166  ALG -0.182+-0.097
+  [B10] census p_hat s- +0.117+-0.116 s-/2 +0.188+-0.135 s1 +0.263+-0.144 s+/2 +0.340+-0.154 s+ +0.422+-0.164  ALG +0.010+-0.097
+--- R3 radii as G12R1 gives them (no 8.122/8.178 rescaling), E1
+  max |dp| 0.0050  max |dsigma| 0.0011  (over the 12 + CTRL)
+SYN3 rerun MWSR2_stock: exit 0; swapped inputs read: 0 of 0

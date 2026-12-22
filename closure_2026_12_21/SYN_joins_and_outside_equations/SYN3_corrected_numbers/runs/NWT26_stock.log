@@ -1,0 +1,76 @@
+NWT26. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED
+
+== 0. Controls
+PASS n2_canonical: n = 2: xi 2.93e+04 at 1 Mpc gives growth +10.9 per cent (NWT9R 10.9); xi 1.10e+06 at 0.3 Mpc gives gas 1.51 (NWT9 1.51)
+PASS n2_alt: n = 2: xi 2.65e+04 at 1 Mpc gives growth +12.2 per cent (NWT9R 12.2); xi 9.94e+05 at 0.3 Mpc gives gas 1.57 (NWT9 1.57)
+PASS xi_infinite: xi = 1e16: largest departure from standard growth 7.0e-11
+PASS integrator: fast integrator against an adaptive one: 9.5e-10
+
+== 1. Static limits, in m = xi E(z)^n
+[canonical] reach 1.0 Mpc needs m <= 2.95e+04; 0.5 Mpc m <= 2.39e+05; law at 10 kpc right to 10 per cent needs m <= 1.40e+10 (1e10 Msun), 1.11e+11 (1e11)
+[alt] reach 1.0 Mpc needs m <= 2.68e+04; 0.5 Mpc m <= 2.17e+05; law at 10 kpc right to 10 per cent needs m <= 1.22e+10 (1e10 Msun), 8.99e+10 (1e11)
+   E(0.2) = 1.109, E(1) = 1.79, E(2.5) = 3.77, E(3) = 4.57
+
+== 2. Background and health
+   exact: eta exp(eta) = Omega_c(z) / (3 xi E^(n-2)), a solution for every xi > 0 (Lean); eta is largest near today for n >= 4
+   second variation of the term, in units e eta^2 dK^2, e K eta dK deta, e K^2 deta^2 with e = xi (K/K0)^(n-2): n*(n - 1)/2, 2*n, 1 (sympy)
+   n = 4: uniform background positive for xi > 186 at lambda 9.2e-4; largest growth^2 over clumping for grid xi above that: 0.9983
+   n = 6: uniform background positive for xi > 241 at lambda 9.2e-4; largest growth^2 over clumping for grid xi above that: 0.9982
+   n = 8: uniform background positive for xi > 333 at lambda 9.2e-4; largest growth^2 over clumping for grid xi above that: 0.9980
+   n = 10: uniform background positive for xi > 472 at lambda 9.2e-4; largest growth^2 over clumping for grid xi above that: 0.9980
+   n = 12: uniform background positive for xi > 667 at lambda 9.2e-4; largest growth^2 over clumping for grid xi above that: 0.9980
+
+== 3. The scan
+
+[canonical] edges in xi (exact), by n:   lenses: xi <= ; growth: xi >= (law + lambda's 1.4; law alone in brackets); gas: xi >= ; discs: xi <=
+   n  4: lenses 1.95e+04 (0.5 Mpc: 1.58e+05); growth 9.61e+04 [2.56e+04]; gas 4.94e+05; discs 6.97e+07 | at the lens edge growth is +2.5 per cent (z 2 / today at k 0.2: 0.1 / 2.5; k 0.05: 0.0 / 0.2), gas +33.5; growth allows a reach at z 0.2 of 0.60 [0.92] Mpc
+   n  6: lenses 1.59e+04 (0.5 Mpc: 1.29e+05); growth 3.74e+04 [8.74e+03]; gas 1.44e+04; discs 4.91e+06 | at the lens edge growth is +1.3 per cent (z 2 / today at k 0.2: 0.0 / 1.3; k 0.05: 0.0 / 0.1), gas +4.7; growth allows a reach at z 0.2 of 0.76 [1.24] Mpc
+   n  8: lenses 1.29e+04 (0.5 Mpc: 1.05e+05); growth 1.93e+04 [3.83e+03]; gas 5.23e+02; discs 3.46e+05 | at the lens edge growth is +0.8 per cent (z 2 / today at k 0.2: 0.0 / 0.8; k 0.05: 0.0 / 0.1), gas +0.4; growth allows a reach at z 0.2 of 0.89 [1.51] Mpc
+   n 10: lenses 1.05e+04 (0.5 Mpc: 8.51e+04); growth 1.14e+04 [1.86e+03]; gas 2.08e+01; discs 2.44e+04 | at the lens edge growth is +0.6 per cent (z 2 / today at k 0.2: 0.0 / 0.6; k 0.05: 0.0 / 0.1), gas +0.0; growth allows a reach at z 0.2 of 0.97 [1.80] Mpc
+   n 12: lenses 8.54e+03 (0.5 Mpc: 6.92e+04); growth 7.24e+03 [9.52e+02]; gas 8.72e-01; discs 1.72e+03 | at the lens edge growth is +0.5 per cent (z 2 / today at k 0.2: 0.0 / 0.5; k 0.05: 0.0 / 0.0), gas +0.0; growth allows a reach at z 0.2 of 1.07 [2.07] Mpc
+   nearest pair with the full reach: n = 12, xi = 8.54e+03: law's growth +0.5, with lambda's share +1.9 per cent against 2; gas +0.0 per cent against 5
+   205 grid pairs, first test failed: {'lenses': 120, 'growth': 85, 'gas': 0, 'discs': 0, 'background': 0, 'health': 0}; all six pass: 0
+   reach 0.5 Mpc instead (information): n 4: growth window OPEN [law alone OPEN], with gas shut, with discs shut; n 6: growth window OPEN [law alone OPEN], with gas OPEN, with discs OPEN; n 8: growth window OPEN [law alone OPEN], with gas OPEN, with discs OPEN; n 10: growth window OPEN [law alone OPEN], with gas OPEN, with discs OPEN; n 12: growth window OPEN [law alone OPEN], with gas OPEN, with discs shut
+   attack on the fail, nearest pair: web field x 1/3, 3, 10: +0.6, +0.5, +0.4 per cent; start at a = 1/3000: +0.5
+   discs at the nearest pair: extra pull at 10 kpc around 1e10 Msun is 1.00 of full at z = 1, 0.69 at z = 2.5 (line 0.90)
+   wells, warning only: n(n+1)/2 xi eta^2 = 3.5e-06 (1e11 Msun at 1 kpc), 1.2e-03 (1e14 Msun at 100 kpc) against lambda 9.2e-4, today
+
+[alt] edges in xi (exact), by n:   lenses: xi <= ; growth: xi >= (law + lambda's 1.4; law alone in brackets); gas: xi >= ; discs: xi <=
+   n  4: lenses 1.77e+04 (0.5 Mpc: 1.43e+05); growth 9.67e+04 [2.61e+04]; gas 5.04e+05; discs 6.08e+07 | at the lens edge growth is +2.8 per cent (z 2 / today at k 0.2: 0.2 / 2.8; k 0.05: 0.0 / 0.2), gas +37.2; growth allows a reach at z 0.2 of 0.58 [0.89] Mpc
+   n  6: lenses 1.44e+04 (0.5 Mpc: 1.17e+05); growth 3.78e+04 [9.08e+03]; gas 1.50e+04; discs 4.29e+06 | at the lens edge growth is +1.4 per cent (z 2 / today at k 0.2: 0.0 / 1.4; k 0.05: 0.0 / 0.1), gas +5.2; growth allows a reach at z 0.2 of 0.74 [1.18] Mpc
+   n  8: lenses 1.17e+04 (0.5 Mpc: 9.49e+04); growth 1.96e+04 [4.06e+03]; gas 5.61e+02; discs 3.02e+05 | at the lens edge growth is +0.9 per cent (z 2 / today at k 0.2: 0.0 / 0.9; k 0.05: 0.0 / 0.1), gas +0.4; growth allows a reach at z 0.2 of 0.85 [1.43] Mpc
+   n 10: lenses 9.54e+03 (0.5 Mpc: 7.72e+04); growth 1.17e+04 [2.03e+03]; gas 2.30e+01; discs 2.13e+04 | at the lens edge growth is +0.7 per cent (z 2 / today at k 0.2: 0.0 / 0.7; k 0.05: 0.0 / 0.1), gas +0.0; growth allows a reach at z 0.2 of 0.94 [1.70] Mpc
+   n 12: lenses 7.76e+03 (0.5 Mpc: 6.28e+04); growth 7.48e+03 [1.07e+03]; gas 9.90e-01; discs 1.50e+03 | at the lens edge growth is +0.6 per cent (z 2 / today at k 0.2: 0.0 / 0.6; k 0.05: 0.0 / 0.0), gas +0.0; growth allows a reach at z 0.2 of 1.02 [1.94] Mpc
+   nearest pair with the full reach: n = 12, xi = 7.76e+03: law's growth +0.6, with lambda's share +2.0 per cent against 2; gas +0.0 per cent against 5
+   205 grid pairs, first test failed: {'lenses': 122, 'growth': 83, 'gas': 0, 'discs': 0, 'background': 0, 'health': 0}; all six pass: 0
+   reach 0.5 Mpc instead (information): n 4: growth window OPEN [law alone OPEN], with gas shut, with discs shut; n 6: growth window OPEN [law alone OPEN], with gas OPEN, with discs OPEN; n 8: growth window OPEN [law alone OPEN], with gas OPEN, with discs OPEN; n 10: growth window OPEN [law alone OPEN], with gas OPEN, with discs OPEN; n 12: growth window OPEN [law alone OPEN], with gas OPEN, with discs shut
+   attack on the fail, nearest pair: web field x 1/3, 3, 10: +0.7, +0.5, +0.4 per cent; start at a = 1/3000: +0.6
+   discs at the nearest pair: extra pull at 10 kpc around 1e10 Msun is 1.00 of full at z = 1, 0.68 at z = 2.5 (line 0.90)
+   wells, warning only: n(n+1)/2 xi eta^2 = 3.9e-06 (1e11 Msun at 1 kpc), 1.3e-03 (1e14 Msun at 100 kpc) against lambda 9.2e-4, today
+
+== 3b. How sharp the word is (information; sets no word; added after the scan, DEPARTURES D2)
+   lambda's own growth, matter only, clumping since a = 1.6e-8 as in SHO30's run at k 0.05: lambda 0.00092: 1.37 / 1.44 per cent (z 2 / today); lambda 0.0013: 1.94 / 2.05 per cent (z 2 / today)
+   lambda's own growth, with radiation, clumping since a = 1e-7: lambda 0.00092: 0.66 / 0.74 per cent (z 2 / today); lambda 0.0013: 0.94 / 1.04 per cent (z 2 / today)
+[canonical] any power 4 to 12, xi as large as lenses and discs allow: smallest law growth +0.61 per cent at n = 10.50, xi = 9.97e+03 (gas +0.02)
+      lambda's share stored 1.4 per cent: tests 1 to 4 all met for n in no n; frozen grid: none
+      lambda's share recomputed 0.74 per cent: tests 1 to 4 all met for n in 6.00 to 11.50; frozen grid: [6, 8, 10]
+      lambda's share none per cent: tests 1 to 4 all met for n in 6.00 to 12.00; frozen grid: [6, 8, 10, 12]
+[canonical] attack on n = 8 at its lens edge xi = 1.29e+04: law growth +0.84; web field x 1/3: +0.92, x 3: +0.73; background 8.9e-04 per cent; waves 0.9980 (0.9980 at lambda 1.3e-3); reach at z 0.2 for 1e10 / 1e12 Msun: 0.68 / 1.47 Mpc
+      wells, n(n+1)/2 e eta^2 against lambda 9.2e-4, galaxy at 2 kpc / cluster at 100 kpc: z 0: 2.2e-06 / 7.5e-04 (reach 1.314 Mpc); z 1: 3.9e-05 / 7.9e-03 (reach 0.281 Mpc); z 2.5: 9.9e-04 / 5.6e-02 (reach 0.042 Mpc)
+[canonical] attack on n = 10 at its lens edge xi = 1.05e+04: law growth +0.64; web field x 1/3: +0.71, x 3: +0.55; background 1.2e-03 per cent; waves 0.9980 (0.9980 at lambda 1.3e-3); reach at z 0.2 for 1e10 / 1e12 Msun: 0.68 / 1.47 Mpc
+      wells, n(n+1)/2 e eta^2 against lambda 9.2e-4, galaxy at 2 kpc / cluster at 100 kpc: z 0: 2.9e-06 / 9.7e-04 (reach 1.406 Mpc); z 1: 1.3e-04 / 2.3e-02 (reach 0.205 Mpc); z 2.5: 8.4e-03 / 2.0e-01 (reach 0.021 Mpc)
+[alt] any power 4 to 12, xi as large as lenses and discs allow: smallest law growth +0.67 per cent at n = 10.50, xi = 9.06e+03 (gas +0.02)
+      lambda's share stored 1.4 per cent: tests 1 to 4 all met for n in no n; frozen grid: none
+      lambda's share recomputed 0.74 per cent: tests 1 to 4 all met for n in 6.50 to 11.50; frozen grid: [8, 10]
+      lambda's share none per cent: tests 1 to 4 all met for n in 6.25 to 12.00; frozen grid: [8, 10, 12]
+[alt] attack on n = 8 at its lens edge xi = 1.17e+04: law growth +0.93; web field x 1/3: +1.02, x 3: +0.80; background 9.8e-04 per cent; waves 0.9980 (0.9980 at lambda 1.3e-3); reach at z 0.2 for 1e10 / 1e12 Msun: 0.68 / 1.47 Mpc
+      wells, n(n+1)/2 e eta^2 against lambda 9.2e-4, galaxy at 2 kpc / cluster at 100 kpc: z 0: 2.5e-06 / 8.6e-04 (reach 1.314 Mpc); z 1: 4.4e-05 / 9.2e-03 (reach 0.281 Mpc); z 2.5: 1.2e-03 / 6.7e-02 (reach 0.042 Mpc)
+[alt] attack on n = 10 at its lens edge xi = 9.54e+03: law growth +0.71; web field x 1/3: +0.78, x 3: +0.61; background 1.4e-03 per cent; waves 0.9980 (0.9980 at lambda 1.3e-3); reach at z 0.2 for 1e10 / 1e12 Msun: 0.68 / 1.47 Mpc
+      wells, n(n+1)/2 e eta^2 against lambda 9.2e-4, galaxy at 2 kpc / cluster at 100 kpc: z 0: 3.2e-06 / 1.1e-03 (reach 1.406 Mpc); z 1: 1.5e-04 / 2.7e-02 (reach 0.205 Mpc); z 2.5: 9.9e-03 / 2.4e-01 (reach 0.021 Mpc)
+
+== 4. Words
+[canonical] WORD: FAILS AT discs
+[alt] WORD: FAILS AT discs
+
+controls failed: []; words as RESULT.md
+SYN3 rerun NWT26_stock: exit 0; swapped inputs read: 0 of 0

@@ -1,0 +1,187 @@
+========================================================================================================================
+A0V1  the a0 vote across the DR4 probes   PRIMARY
+Criteria 58dcf825b6 (committed alone). Information only. No gate word moves: the board is read as filed,
+11 PASS / 4 FAILS (G0b, G2, G10c, G11a) / 2 NOT DECIDED (G15, G16), maximum 14/17. kappa = 1/2, the share 5.41
+and L* are FITTED. Footings never pooled. One free parameter per fit: a0. A measurement made after the data.
+========================================================================================================================
+
+--- C1 the pinned files
+  [PASS] C1: 18 files pinned by sha256, all matched
+cfg514_head:78: RuntimeWarning: overflow encountered in cosh
+cfg514_head:78: RuntimeWarning: overflow encountered in square
+cfg514_head:79: RuntimeWarning: overflow encountered in cosh
+cfg514_head:79: RuntimeWarning: overflow encountered in square
+
+--- C2 the model copy against CFG553's sealed P2 and P5 V_c
+  [PASS] C2: 5 census variants x 2 footings, max relative deviation 0.00e+00 (< 1e-12)
+
+--- C3 the LFL1/MWB1 chi-squared reproduced at kappa = 1/2
+    [canonical] chi2_min 7.71623597712 (s 1.0252); the record's own 7.71623597712; difference +8.88e-16
+    [alt] chi2_min 7.01413092872 (s 0.9885); the record's own 7.01413092872; difference -9.77e-15
+  [PASS] C3: kappa = 1/2 on the 39-bin record file: max |difference| 9.77e-15 (< 1e-9)
+
+--- C4 SMF1's encoding against the committed sb1_dr4_mwb1.json
+  [PASS] C4: 39 bins reproduced (R, V, sigma_stat), max |difference| 0.0e+00; the same two bins dropped 30.8618, 61.9756
+
+--- C5 LFL1's own scoring path (lfl1_score.py imported through MWA0, its one() called)
+    [canonical] LFL1 one(): chi2_F 7.7162, halo [9.33, 7.73, 7.24, 7.71], Delta -0.475, label LEVEL
+    [alt] LFL1 one(): chi2_F 7.0141, halo [9.33, 7.73, 7.24, 7.71], Delta +0.227, label LEVEL
+    DR3 rehearsal (Ou+24), canonical: chi2_F 8.2865 vs stored 8.2865
+  [PASS] C5: the record's LFL1 DR4 print reproduced (7.716 / 7.014, Delta -0.475 / +0.227, LEVEL both) and the stored DR3 rehearsal matched, max |difference| 2.4e-04 (< 0.01)
+
+--- the member sets (frozen shapes; only LFL1's [5, 60] kpc grid drops a bin)
+    SB1  R0 8.178  N  40  R 6.204 .. 30.650 kpc  dropped outside the grid [61.551]
+    CEP  R0 8.122  N  13  R 5.683 .. 18.510 kpc  dropped outside the grid [4.615]
+    CEP6 R0 8.122  N  12  R 6.567 .. 18.510 kpc  dropped outside the grid [4.615, 5.683]
+    RR   R0 8.122  N   4  R 30.000 .. 60.000 kpc  nothing dropped
+    BHB  R0 8.122  N   4  R 30.000 .. 60.000 kpc  nothing dropped
+    B3    R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    B10   R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    BR    R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    C13   R0 8.122  N  13  R 5.683 .. 18.510 kpc  dropped [4.615]
+    C12   R0 8.122  N  12  R 6.567 .. 18.510 kpc  nothing dropped
+    D1    R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    D1r   R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    D2    R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    K224  R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    K225  R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    K226  R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+    K225r R0 8.178  N  39  R 6.204 .. 26.722 kpc  nothing dropped
+  [PASS] C11: N(D1) 40, N(CEP) 13, N(RR) 4, N(CEPRR) 17, N(D2) 57 = 40 + 13 + 4; group iv 12 members, N 12 / 13 / 10 x 39; members per group 1 / 3 / 1 / 12
+
+--- C12 the 12 curves are G12R1's, and their frozen constructions hold bin for bin
+  [PASS] C12: CTRL = the committed 39 bins to 0.0e+00; inner bins identical to CTRL, B10-B3 = +7.000, BR 213.500, D2 214.900, sigma 3.5 on D1/D2, D1r and K225r on the record's own sigma, 1.0 on K224/225/226; C13 = OCR1's 14 bins, C12 = those above 6 kpc, to 1e-12; g12r1_results.json's N equals each case's raw bin count and each member set equals its in-grid count (C13 14 -> 13, C12 12 -> 12); the 30.8618 kpc bin is in D1 (yes) and absent from all twelve (yes); max |difference| 0.0e+00
+
+--- C8 / C9 the estimator's validity on synthetic truths
+    [canonical] plant kappa 0.600 (s = 1): recovered 0.6000, chi2_min 0.000e+00
+    [alt] plant kappa 0.600 (s = 1): recovered 0.6000, chi2_min 0.000e+00
+  [PASS] C8: planted kappa 0.600 recovered as 0.6000 / 0.6000 (within 0.005, chi2 < 1e-9)
+    [canonical] truth at the footing's own a0 (kappa 0.5): recovered 0.5000, chi2_min 0.000e+00
+    [alt] truth at the footing's own a0 (kappa 0.5): recovered 0.5000, chi2_min 0.000e+00
+    sigma map: sigma_kappa 0.0979 -> 0.1606 (ratio 1.640); kappa_best moves 0.0085
+  [PASS] C9: doubling D1's errors gives sigma_kappa ratio 1.640 in [1.3, 2.0] and moves kappa_best 0.0085 (<= 0.02)
+
+--- the fits (kappa grid 0.2000-1.0000 step 0.0025 + 0.0005 refinement; Delta chi2 = 1 / 4; s profiled over 201)
+
+  == group i: the 41-bin SB1 curve alone
+  D1         N  40 | canonical: kappa 0.5760  chi2   7.255  chi2(1/2)   7.949  D +0.693  68% [0.4859, 0.6818]  s 0.0979  z +0.776  a0 1.0783e-10 +- 1.83e-11
+                  | alt      : kappa 0.4770  chi2   7.255  chi2(1/2)   7.332  D +0.077  68% [0.4025, 0.5647]  s 0.0811  z -0.284  a0 1.0792e-10 +- 1.84e-11
+                  -> label N (both inside 1s); closer footing alt; a0 differs between footings by +0.080 %
+
+  == group ii: the outer tracers alone
+  CEP        N  13 | canonical: kappa 0.9285  chi2  20.402  chi2(1/2)  34.631  D +14.229  68% [0.7935, 1.0000] open  s 0.1033  z +4.149  a0 1.7382e-10 +- 1.93e-11
+                  | alt      : kappa 0.7690  chi2  20.402  chi2(1/2)  27.540  D +7.138  68% [0.6572, 0.8953]  s 0.1190  z +2.260  a0 1.7398e-10 +- 2.69e-11
+                  -> label X (both excluded >=2s); closer footing alt; a0 differs between footings by +0.091 %
+  RR         N   4 | canonical: kappa 0.4300  chi2   7.302  chi2(1/2)   8.253  D +0.951  68% [0.3352, 0.5019]  s 0.0833  z -0.840  a0 8.0499e-11 +- 1.56e-11
+                  | alt      : kappa 0.3560  chi2   7.302  chi2(1/2)  12.316  D +5.014  68% [0.2777, 0.4157]  s 0.0690  z -2.086  a0 8.0542e-11 +- 1.56e-11
+                  -> label C (alt excluded >=2s, canonical inside 1s); closer footing canonical; a0 differs between footings by +0.053 %
+    (CEPRR = CEP + RR in one chi-squared, one shared s; N = 13 + 4 = 17)
+  CEPRR      N  17 | canonical: kappa 0.6075  chi2  39.853  chi2(1/2)  42.911  D +3.058  68% [0.5441, 0.6771]  s 0.0665  z +1.617  a0 1.1373e-10 +- 1.24e-11
+                  | alt      : kappa 0.5035  chi2  39.853  chi2(1/2)  39.856  D +0.004  68% [0.4507, 0.5608]  s 0.0551  z +0.064  a0 1.1391e-10 +- 1.25e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.162 %
+
+  == group iii: the combined set (MWA0's D2)
+  D2         N  57 | canonical: kappa 0.6125  chi2  48.422  chi2(1/2)  52.855  D +4.433  68% [0.5589, 0.6697]  s 0.0554  z +2.031  a0 1.1466e-10 +- 1.04e-11
+                  | alt      : kappa 0.5075  chi2  48.422  chi2(1/2)  48.448  D +0.026  68% [0.4630, 0.5547]  s 0.0459  z +0.163  a0 1.1482e-10 +- 1.04e-11
+                  -> label A (canonical excluded >=2s, alt inside 1s); closer footing alt; a0 differs between footings by +0.134 %
+
+  == group iv: G12R1's 12 admissible curves
+  G12_B3     N  39 | canonical: kappa 0.6810  chi2   7.994  chi2(1/2)  11.202  D +3.207  68% [0.5736, 0.8079]  s 0.1171  z +1.545  a0 1.2749e-10 +- 2.19e-11
+                  | alt      : kappa 0.5640  chi2   7.994  chi2(1/2)   8.490  D +0.495  68% [0.4751, 0.6692]  s 0.0970  z +0.660  a0 1.2760e-10 +- 2.20e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.088 %
+  G12_B10    N  39 | canonical: kappa 0.8930  chi2  13.807  chi2(1/2)  26.918  D +13.111  68% [0.7671, 1.0000] open  s 0.1164  z +3.375  a0 1.6718e-10 +- 2.18e-11
+                  | alt      : kappa 0.7395  chi2  13.807  chi2(1/2)  20.085  D +6.278  68% [0.6354, 0.8563]  s 0.1105  z +2.168  a0 1.6731e-10 +- 2.50e-11
+                  -> label X (both excluded >=2s); closer footing alt; a0 differs between footings by +0.078 %
+  G12_BR     N  39 | canonical: kappa 0.8870  chi2   7.252  chi2(1/2)  20.133  D +12.881  68% [0.7624, 1.0000] open  s 0.1188  z +3.258  a0 1.6605e-10 +- 2.22e-11
+                  | alt      : kappa 0.7350  chi2   7.252  chi2(1/2)  13.361  D +6.109  68% [0.6315, 0.8505]  s 0.1095  z +2.147  a0 1.6629e-10 +- 2.48e-11
+                  -> label X (both excluded >=2s); closer footing alt; a0 differs between footings by +0.141 %
+    (C13 is the Cepheid curve, identical to CEP to the last digit)
+  G12_C13    N  13 | canonical: kappa 0.9285  chi2  20.402  chi2(1/2)  34.631  D +14.229  68% [0.7935, 1.0000] open  s 0.1033  z +4.149  a0 1.7382e-10 +- 1.93e-11
+                  | alt      : kappa 0.7690  chi2  20.402  chi2(1/2)  27.540  D +7.138  68% [0.6572, 0.8953]  s 0.1190  z +2.260  a0 1.7398e-10 +- 2.69e-11
+                  -> label X (both excluded >=2s); closer footing alt; a0 differs between footings by +0.091 %
+    (C12 is the Cepheid curve, identical to CEP6 to the last digit)
+  G12_C12    N  12 | canonical: kappa 0.8890  chi2  17.094  chi2(1/2)  27.686  D +10.592  68% [0.7552, 1.0000] open  s 0.1224  z +3.178  a0 1.6643e-10 +- 2.29e-11
+                  | alt      : kappa 0.7360  chi2  17.094  chi2(1/2)  22.209  D +5.115  68% [0.6255, 0.8617]  s 0.1181  z +1.998  a0 1.6651e-10 +- 2.67e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.052 %
+  G12_D1     N  39 | canonical: kappa 0.6340  chi2   8.973  chi2(1/2)  10.972  D +1.999  68% [0.5362, 0.7484]  s 0.1061  z +1.263  a0 1.1869e-10 +- 1.99e-11
+                  | alt      : kappa 0.5250  chi2   8.973  chi2(1/2)   9.059  D +0.086  68% [0.4441, 0.6199]  s 0.0879  z +0.284  a0 1.1878e-10 +- 1.99e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.074 %
+  G12_D1r    N  39 | canonical: kappa 0.6130  chi2   7.923  chi2(1/2)   9.340  D +1.417  68% [0.5167, 0.7263]  s 0.1048  z +1.078  a0 1.1476e-10 +- 1.96e-11
+                  | alt      : kappa 0.5075  chi2   7.923  chi2(1/2)   7.931  D +0.008  68% [0.4280, 0.6016]  s 0.0868  z +0.086  a0 1.1482e-10 +- 1.96e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.052 %
+  G12_D2     N  39 | canonical: kappa 0.9710  chi2  18.933  chi2(1/2)  36.691  D +17.758  68% [0.8369, 1.0200] open  s 0.0915  z +5.146  a0 1.8178e-10 +- 1.71e-11
+                  | alt      : kappa 0.8040  chi2  18.933  chi2(1/2)  28.438  D +9.505  68% [0.6933, 0.9283]  s 0.1175  z +2.587  a0 1.8190e-10 +- 2.66e-11
+                  -> label X (both excluded >=2s); closer footing alt; a0 differs between footings by +0.066 %
+  G12_K224   N  39 | canonical: kappa 0.7330  chi2  20.507  chi2(1/2)  26.166  D +5.659  68% [0.6257, 0.8473]  s 0.1108  z +2.103  a0 1.3722e-10 +- 2.07e-11
+                  | alt      : kappa 0.6070  chi2  20.507  chi2(1/2)  22.000  D +1.492  68% [0.5183, 0.7018]  s 0.0918  z +1.166  a0 1.3733e-10 +- 2.08e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.077 %
+  G12_K225   N  39 | canonical: kappa 0.7390  chi2  22.075  chi2(1/2)  28.090  D +6.015  68% [0.6328, 0.8535]  s 0.1103  z +2.166  a0 1.3835e-10 +- 2.07e-11
+                  | alt      : kappa 0.6120  chi2  22.075  chi2(1/2)  23.748  D +1.673  68% [0.5242, 0.7070]  s 0.0914  z +1.225  a0 1.3846e-10 +- 2.07e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.082 %
+  G12_K226   N  39 | canonical: kappa 0.7445  chi2  23.732  chi2(1/2)  30.107  D +6.375  68% [0.6396, 0.8598]  s 0.1101  z +2.221  a0 1.3938e-10 +- 2.06e-11
+                  | alt      : kappa 0.6165  chi2  23.732  chi2(1/2)  25.588  D +1.856  68% [0.5298, 0.7122]  s 0.0912  z +1.278  a0 1.3948e-10 +- 2.06e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.073 %
+  G12_K225r  N  39 | canonical: kappa 0.6365  chi2  12.342  chi2(1/2)  14.306  D +1.964  68% [0.5360, 0.7546]  s 0.1093  z +1.249  a0 1.1916e-10 +- 2.05e-11
+                  | alt      : kappa 0.5270  chi2  12.342  chi2(1/2)  12.438  D +0.096  68% [0.4440, 0.6251]  s 0.0905  z +0.298  a0 1.1923e-10 +- 2.05e-11
+                  -> label G (gap: one inside 1s, the other between 1s and 2s); closer footing alt; a0 differs between footings by +0.060 %
+
+--- C6 / C7 the reuse of MWA0's estimator, exact
+    D1 canonical: kappa 0.5760 vs committed 0.5760; sigma 0.097925 vs 0.097925; chi2 7.255354 vs 7.255354; z +0.7761 vs +0.7761
+    D1 alt      : kappa 0.4770 vs committed 0.4770; sigma 0.081118 vs 0.081118; chi2 7.255361 vs 7.255361; z -0.2835 vs -0.2835
+    D2 canonical: kappa 0.6125 vs committed 0.6125; sigma 0.055398 vs 0.055398; chi2 48.421988 vs 48.421988; z +2.0308 vs +2.0308
+    D2 alt      : kappa 0.5075 vs committed 0.5075; sigma 0.045895 vs 0.045895; chi2 48.422009 vs 48.422009; z +0.1634 vs +0.1634
+  [PASS] C6: D1 and D2, both footings, reproduce mwa0_results.json (kappa_best, sigma_kappa, chi2_min, z, a0); max |difference| 0.00e+00
+    CEP     canonical: kappa 0.9285 vs committed 0.9285; sigma 0.1033 vs 0.1033; z +4.149 vs +4.149
+    CEP     alt      : kappa 0.7690 vs committed 0.7690; sigma 0.1190 vs 0.1190; z +2.260 vs +2.260
+    CEP6    canonical: kappa 0.8890 vs committed 0.8890; sigma 0.1224 vs 0.1224; z +3.178 vs +3.178
+    CEP6    alt      : kappa 0.7360 vs committed 0.7360; sigma 0.1181 vs 0.1181; z +1.998 vs +1.998
+    RR      canonical: kappa 0.4300 vs committed 0.4300; sigma 0.0833 vs 0.0833; z -0.840 vs -0.840
+    RR      alt      : kappa 0.3560 vs committed 0.3560; sigma 0.0690 vs 0.0690; z -2.086 vs -2.086
+    SB1RR   canonical: kappa 0.4820 vs committed 0.4820; sigma 0.0652 vs 0.0652; z -0.276 vs -0.276
+    SB1RR   alt      : kappa 0.3995 vs committed 0.3995; sigma 0.0540 vs 0.0540; z -1.861 vs -1.861
+    SB1BHB  canonical: kappa 0.5535 vs committed 0.5535; sigma 0.0749 vs 0.0749; z +0.714 vs +0.714
+    SB1BHB  alt      : kappa 0.4585 vs committed 0.4585; sigma 0.0620 vs 0.0620; z -0.669 vs -0.669
+    D2BHB   canonical: kappa 0.6955 vs committed 0.6955; sigma 0.0650 vs 0.0650; z +3.006 vs +3.006
+    D2BHB   alt      : kappa 0.5760 vs committed 0.5760; sigma 0.0539 vs 0.0539; z +1.411 vs +1.411
+  [PASS] C7: MWA0's six committed legs x 2 footings reproduced (kappa_best, sigma_kappa); max |difference| 0.00e+00
+
+--- C13 the a0 -> kappa conversion
+  [PASS] C13: D2 a0 1.146640e-10 / 1.148172e-10 m/s2 and kappa_from_a0 0.6125 reproduce MWA0's printed 1.146640e-10 / 1.148172e-10 / 0.6125; max relative difference 3.5e-07
+
+--- information legs (not members of any group; the same estimator)
+  SB1RR   N  44 | canonical kappa 0.4820 +- 0.0652 z -0.276 | alt kappa 0.3995 +- 0.0540 z -1.861 -> G
+  SB1BHB  N  44 | canonical kappa 0.5535 +- 0.0749 z +0.714 | alt kappa 0.4585 +- 0.0620 z -0.669 -> N
+  D2BHB   N  57 | canonical kappa 0.6955 +- 0.0650 z +3.006 | alt kappa 0.5760 +- 0.0539 z +1.411 -> G
+
+--- C10 the label, majority and word arithmetic
+    labels (2.3, 0.4) -> A; (0.4, 2.3) -> C; (2.3, 2.4) -> X; (0.4, 0.8) -> N; (0.6, 1.4) -> G
+    majorities 12 members {'X': 5, 'A': 7} -> A; 12 members {'X': 6, 'A': 6} -> N; 3 members {'A': 2, 'C': 1} -> A; 3 members {'X': 1, 'A': 1, 'C': 1} -> N; 12 members {'C': 12} -> C
+    words ['A', 'A', 'A', 'N'] + members ['A', 'A', 'A', 'N'] -> A0V1-ALT-CONSISTENT; ['C', 'C', 'C', 'N'] + members ['C', 'C', 'C', 'N'] -> A0V1-CANONICAL-CONSISTENT; ['A', 'C', 'N', 'N'] + members ['A', 'C', 'N', 'N'] -> A0V1-SPLIT; ['N', 'N', 'N', 'N'] + members ['N', 'N', 'N', 'N'] -> A0V1-SPLIT; ['N', 'N', 'N', 'N'] + members ['N', 'N', 'X', 'N'] -> A0V1-UNDECIDED; ['A', 'A', 'X', 'N'] + members ['A', 'A', 'X', 'N'] -> A0V1-UNDECIDED
+  [PASS] C10: five label branches; strict majorities 7/5->A, 6/6->N, 2of3->A, 1/1/1->N, 12->C; words 3A->ALT, 3C->CANONICAL, A+C->SPLIT, no exclusion anywhere->SPLIT, an X with no preference->UNDECIDED, 2A+X->UNDECIDED
+
+--- the group verdicts (strict majority of each group's member sets; criteria section 5)
+  group i    members  1: labels D1=N  -> tally {'N': 1}  VERDICT N
+  group ii   members  3: labels CEP=X RR=C CEPRR=G  -> tally {'C': 1, 'X': 1, 'G': 1}  VERDICT N   (no strict majority: names no preference)
+  group iii  members  1: labels D2=A  -> tally {'A': 1}  VERDICT A
+  group iv   members 12: labels G12_B3=G G12_B10=X G12_BR=X G12_C13=X G12_C12=G G12_D1=G G12_D1r=G G12_D2=X G12_K224=G G12_K225=G G12_K226=G G12_K225r=G  -> tally {'X': 4, 'G': 8}  VERDICT G
+
+  n_A = 1 group(s) read A (canonical excluded >=2s, alt inside 1s); n_C = 0 read C
+  member labels anywhere: {'A': 1, 'C': 1, 'X': 5, 'N': 1, 'G': 9}
+  WORD: A0V1-UNDECIDED
+
+--- R0 robustness (LFL1 section 3: 8.122 / 8.178 / 8.275 / 8.34 kpc; every member set rescaled to the assumed R0)
+  R0 8.122 kpc: group verdicts i N ii N iii A iv G -> A0V1-UNDECIDED
+  R0 8.178 kpc: group verdicts i N ii N iii G iv G -> A0V1-UNDECIDED
+  R0 8.275 kpc: group verdicts i N ii N iii G iv G -> A0V1-UNDECIDED
+  R0 8.340 kpc: group verdicts i N ii N iii G iv G -> A0V1-UNDECIDED
+  the word at the four assumed R0: A0V1-UNDECIDED / A0V1-UNDECIDED / A0V1-UNDECIDED / A0V1-UNDECIDED   (R0 independent)
+
+--- descriptive only (no sigma, no error, no likelihood): the twelve
+  kappa_best (canonical frame) median 0.7418, range 0.6130..0.9710
+  a0 (canonical frame) median 1.3886e-10, range 1.1476e-10..1.8178e-10 m/s^2
+  z median: canonical +2.194, alt +1.252
+
+--- checks: 13/13 PASS
+WORD: A0V1-UNDECIDED
+wrote a0v1.out and a0v1_results.json
+SYN3 rerun A0V1_stock: exit 0; swapped inputs read: 0 of 0

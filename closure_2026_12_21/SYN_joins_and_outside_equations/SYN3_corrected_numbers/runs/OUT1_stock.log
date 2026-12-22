@@ -1,0 +1,133 @@
+==========================================================================================================================
+OUT1  why the DR4 outer tracers disagree about a0; does one calibration reconcile them?   PRIMARY
+Criteria bcb8e927be (committed alone). Information only. No gate word moves: the board is read as filed,
+11 PASS / 4 FAILS (G0b, G2, G10c, G11a) / 2 NOT DECIDED (G15, G16), maximum 14/17. kappa = 1/2, the share 5.41
+and L* are FITTED. Footings never pooled. 21 ladder members, one calibration at a time. A measurement made
+after the data, not a prediction.
+==========================================================================================================================
+
+--- C1 the 19 pinned files
+  [PASS] C1: 19 files pinned by sha256, all matched
+cfg514_head:78: RuntimeWarning: overflow encountered in cosh
+cfg514_head:78: RuntimeWarning: overflow encountered in square
+cfg514_head:79: RuntimeWarning: overflow encountered in cosh
+cfg514_head:79: RuntimeWarning: overflow encountered in square
+
+--- C3 the model against CFG553's sealed P2 and P5 V_c
+  [PASS] C3: 5 census variants x 2 footings, max relative deviation 0.00e+00 (< 1e-12)
+
+--- the segments (LFL1's [5, 60] kpc grid is the only cut)
+    CEP  N  13  R 5.683 .. 18.510 kpc  dropped [4.615]
+    RR   N   4  R 30.000 .. 60.000 kpc  dropped []
+    BHB  N   4  R 30.000 .. 60.000 kpc  dropped []
+    RRB_x   N   4  V [170.4, 176.03, 180.53, 184.29]
+    RRB_800 N   4  V [168.53, 175.33, 180.78, 185.37]
+    RRB_500 N   4  V [165.58, 173.99, 180.8, 186.56]
+    BHB_x   N   4  V [198.11, 196.02, 194.41, 193.1]
+    BHB_800 N   4  V [197.62, 192.58, 188.75, 185.69]
+    BHB_500 N   4  V [197.01, 188.39, 181.96, 176.87]
+    OCR1's drift column (median R, s^2/V): 4.61 4.6; 5.68 1.7; 6.57 0.8; 7.54 0.6; 8.13 0.2; 9.49 0.7; 10.53 0.7; 11.48 0.5; 12.46 0.5; 13.49 0.4; 14.47 0.4; 15.58 0.3; 16.93 0.5; 18.51 0.9; 22.88 17.3
+  [PASS] C7: CEP 13 + RR 4 = 17 bins; the 4.615 kpc bin dropped by the grid; the 19.5-35 kpc bin already dropped by OCR1 (A3); OCR1's table has 15 rows
+  [PASS] C11: 4 BHB rows + the RR exact-id row of OCR1B_RESULT.md reproduced from the committed files, max |difference| 0.047 km/s (< 0.05)
+
+--- the baselines (a0v1_results.json, the same estimator and the same curves)
+  CEP  canonical N 13  kappa 0.9285  sigma 0.1033  chi2  20.402  chi2(1/2)  34.631  z  +4.149  a0 1.738212e-10 +- 1.93e-11
+  CEP  alt       N 13  kappa 0.7690  sigma 0.1190  chi2  20.402  chi2(1/2)  27.540  z  +2.260  a0 1.739791e-10 +- 2.69e-11
+  RR   canonical N  4  kappa 0.4300  sigma 0.0833  chi2   7.302  chi2(1/2)   8.253  z  -0.840  a0 8.049879e-11 +- 1.56e-11
+  RR   alt       N  4  kappa 0.3560  sigma 0.0690  chi2   7.302  chi2(1/2)  12.316  z  -2.086  a0 8.054169e-11 +- 1.56e-11
+  CEPRR canonical N 17  kappa 0.6075  sigma 0.0665  z  +1.617  a0 1.137279e-10 +- 1.24e-11
+  CEPRR alt      N 17  kappa 0.5035  sigma 0.0551  z  +0.064  a0 1.139122e-10 +- 1.25e-11
+  [PASS] C2: CEP kappa 0.9285/0.7690, a0 1.7382e-10; RR 0.4300/0.3560, a0 8.0499e-11; max relative difference from A0V1 0.0e+00; pair 3.35 sigma on the frozen mean sigma, 3.76 sigma on the canonical sigma alone (the two readings of section 4); CEPRR kappa 0.6075/0.5035, a0 1.1373e-10 (A0V1 1.1373e-10, max relative difference 0.0e+00)
+
+--- C4 a planted kappa = 0.600 truth
+  [PASS] C4: planted 0.600 recovered 0.6000 with chi2_min 0.00e+00
+
+--- C5 the amplification: a0(f = 0.95) / a0(1), V scaled, R held
+    CEP  a0 1.7382e-10 -> 1.3853e-10 (ratio 0.797); d ln a0 / d ln V = 4.42
+    RR   a0 8.0499e-11 -> 6.3557e-11 (ratio 0.790); d ln a0 / d ln V = 4.61
+  [PASS] C5: a 5 % velocity drop moves a0 by x0.797 (CEP) and x0.790 (RR), exponents 4.42 / 4.61 (both in [3, 6])
+
+--- the ladder: one calibration at a time (criteria section 6)
+  Z1      Z1   DR4 parallax zero point -0.044 mas (gate only) [BOTH] a0 1.7382e-10 (k 0.9285) z_can  +4.15 z_alt  +2.26 | pair  3.35 sigma  names NONE/canonical
+  X1a     X1   CEP PW zero point +0.05 mag                    [CEP] a0 1.9657e-10 (k 1.0500) z_can  +7.58 z_alt  +3.00 | pair  4.47 sigma  names NONE/canonical
+  X1b     X1   CEP PW zero point -0.05 mag                    [CEP] a0 1.5239e-10 (k 0.8140) z_can  +2.46 z_alt  +1.64 | pair  2.52 sigma  names alt/canonical
+  X1c     X1   RR A_G +0.10 mag                               [RR] a0 6.3650e-11 (k 0.3400) z_can  -2.50 z_alt  -4.12 | pair  4.23 sigma  names NONE/NONE
+  X1d     X1   RR A_G -0.10 mag                               [RR] a0 9.3510e-11 (k 0.4995) z_can  -0.00 z_alt  -0.92 | pair  2.57 sigma  names NONE/canonical
+  R1_8122 R1   R0 = 8.122 kpc                                 [CEP] a0 1.7382e-10 (k 0.9285) z_can  +4.15 z_alt  +2.26 | pair  3.35 sigma  names NONE/canonical
+  R1_8122 R1   R0 = 8.122 kpc                                 [RR] a0 8.0499e-11 (k 0.4300) z_can  -0.84 z_alt  -2.09 | pair  3.35 sigma  names NONE/canonical
+  R1_8178 R1   R0 = 8.178 kpc                                 [CEP] a0 1.7232e-10 (k 0.9205) z_can  +3.93 z_alt  +2.21 | pair  3.26 sigma  names NONE/canonical
+  R1_8178 R1   R0 = 8.178 kpc                                 [RR] a0 8.0218e-11 (k 0.4285) z_can  -0.86 z_alt  -2.12 | pair  3.36 sigma  names NONE/canonical
+  R1_8275 R1   R0 = 8.275 kpc                                 [CEP] a0 1.6989e-10 (k 0.9075) z_can  +3.60 z_alt  +2.13 | pair  3.13 sigma  names NONE/canonical
+  R1_8275 R1   R0 = 8.275 kpc                                 [RR] a0 7.9750e-11 (k 0.4260) z_can  -0.91 z_alt  -2.17 | pair  3.39 sigma  names NONE/canonical
+  R1_8340 R1   R0 = 8.340 kpc                                 [CEP] a0 1.6821e-10 (k 0.8985) z_can  +3.40 z_alt  +2.08 | pair  3.04 sigma  names NONE/canonical
+  R1_8340 R1   R0 = 8.340 kpc                                 [RR] a0 7.9469e-11 (k 0.4245) z_can  -0.93 z_alt  -2.21 | pair  3.41 sigma  names NONE/canonical
+    (A1's weight w = min(1, R0/R) is printed beside each bin: 5.7:1.00 6.6:1.00 7.5:1.00 8.1:1.00 9.5:0.86 10.5:0.77
+  A1ap    A1   V_sun,y 245.6 -> 220.0 (IAU)                   [CEP] a0 1.5641e-10 (k 0.8355) z_can  +2.39 z_alt  +1.65 | pair  2.49 sigma  names alt/canonical
+  A1ar    A1   V_sun,y 245.6 -> 220.0 (IAU)                   [RR] a0 9.1450e-11 (k 0.4885) z_can  -0.11 z_alt  -1.14 | pair  2.76 sigma  names NONE/canonical
+  A1bp    A1   V_sun,y 245.6 -> 247.3 (Ou+24)                 [CEP] a0 1.7242e-10 (k 0.9210) z_can  +3.98 z_alt  +2.24 | pair  3.29 sigma  names NONE/canonical
+  A1br    A1   V_sun,y 245.6 -> 247.3 (Ou+24)                 [RR] a0 7.9750e-11 (k 0.4260) z_can  -0.90 z_alt  -2.16 | pair  3.38 sigma  names NONE/canonical
+  P1a     P1   RR anisotropy with DR4 PMs (beta55-80 -0.235)  [RR] a0 9.1638e-11 (k 0.4895) z_can  -0.11 z_alt  -1.21 | pair  2.83 sigma  names NONE/canonical
+  P1b     P1   RR vt800 cut                                   [RR] a0 9.1450e-11 (k 0.4885) z_can  -0.13 z_alt  -1.29 | pair  2.88 sigma  names NONE/canonical
+  P1c     P1   RR vt500 cut                                   [RR] a0 9.0046e-11 (k 0.4810) z_can  -0.22 z_alt  -1.45 | pair  2.99 sigma  names NONE/canonical
+  P1d     P1   CEP asymmetric drift V_c = V_phi + s^2/V       [CEP] a0 1.7429e-10 (k 0.9310) z_can  +4.21 z_alt  +2.27 | pair  3.36 sigma  names NONE/canonical
+  H1a     H1   BHB in place of RRab (OCR1, DR3-PM beta)       [RR] a0 9.0514e-11 (k 0.4835) z_can  -0.13 z_alt  -0.93 | pair  2.48 sigma  names NONE/canonical
+  H1b     H1   BHB exact ids, DR4-PM beta                     [RR] a0 1.3938e-10 (k 0.7445) z_can  +1.41 z_alt  +0.81 | pair  0.87 sigma  names NONE/alt
+  H1c     H1   BHB vt800                                      [RR] a0 1.0418e-10 (k 0.5565) z_can  +0.35 z_alt  -0.29 | pair  1.83 sigma  names NONE/alt
+  H1d     H1   BHB vt500                                      [RR] a0 9.1263e-11 (k 0.4875) z_can  -0.09 z_alt  -0.86 | pair  2.41 sigma  names NONE/canonical
+  D1a     D1   Cepheid distance scale 0.7845 (V and R)        [CEP] a0 3.2948e-11 (k 0.1760) z_can  -9.84 z_alt -24.03 | pair  2.89 sigma  names NONE/canonical
+  D1b     D1   Cepheid distance scale 0.7845 (V only)         [CEP] a0 6.2246e-11 (k 0.3325) z_can  -3.40 z_alt  -5.50 | pair  1.01 sigma  names NONE/canonical
+
+--- C6 leakage / C12 the ladders' identities
+  [PASS] C6: Z1 returns the baseline pair exactly (3.3461 sigma); all 24 tracer-specific members move their own curve and only it (24/24 untouched rows at the baseline bit for bit); R1 at 8.122 kpc is the identity on both tracers (2 rows)
+  [PASS] C12: R1 at 8.122 kpc returns each tracer's baseline a0 exactly, on both footings (factor 1.0)
+
+--- the pair statistic, the naming rule, the word (criteria sections 4 and 5)
+  baseline (no calibration)   3.35 sigma (3.76 on the canonical sigma)  names NONE / canonical
+  the six closest members:
+    H1b     BHB exact ids, DR4-PM beta                      0.87 sigma  names NONE / alt
+    D1b     Cepheid distance scale 0.7845 (V only)          1.01 sigma  names NONE / canonical
+    H1c     BHB vt800                                       1.83 sigma  names NONE / alt
+    H1d     BHB vt500                                       2.41 sigma  names NONE / canonical
+    H1a     BHB in place of RRab (OCR1, DR3-PM beta)        2.48 sigma  names NONE / canonical
+    A1ap    V_sun,y 245.6 -> 220.0 (IAU)                    2.49 sigma  names alt / canonical
+  members meeting both limbs: none
+  minimum delta over the ladder: 0.87 sigma (H1b)
+  WORD: OUT1-UNDECIDED   (some member below 3 sigma, none satisfies both limbs)
+  on the canonical-sigma reading of the same statistic: OUT1-UNDECIDED (some member below 3 sigma, none satisfies both limbs); the word does not depend on the sigma convention
+  reading 2 (closer footing, exclusion ignored): members meeting both limbs [('H1b', 'alt'), ('H1c', 'alt'), ('D1b', 'canonical')] -> OUT1-UNDECIDED (footing-ambiguous)
+
+--- information: two calibrations at once (outside the frozen rule; the rule allows one)
+    A1a+H1b   CEP a0 1.5648e-10 (name alt      )  RR a0 1.3943e-10 (name alt      )  pair  0.41 sigma  both limbs MET
+    A1a+H1c   CEP a0 1.5648e-10 (name alt      )  RR a0 1.0424e-10 (name alt      )  pair  1.30 sigma  both limbs MET
+    X1b+H1b   CEP a0 1.5244e-10 (name alt      )  RR a0 1.3943e-10 (name alt      )  pair  0.32 sigma  both limbs MET
+    D1b+H1b   CEP a0 6.2288e-11 (name NONE     )  RR a0 1.3943e-10 (name alt      )  pair  2.29 sigma  both limbs not met
+    compositions meeting both limbs: ['A1a+H1b', 'A1a+H1c', 'X1b+H1b']
+
+--- C8 / C9 the rules on trial states
+    names (z_can 0.5, z_alt 2.5) -> canonical; (z_can 2.5, z_alt 0.5) -> alt; (z_can 2.5, z_alt 3.5) -> NONE; (z_can 0.3, z_alt 0.34) -> NONE; (z_can 1.9, z_alt 2.6) -> canonical
+    words [(1.5, 'alt', 'alt'), (3.5, 'alt', 'canonical')] -> OUT1-RECONCILED; [(1.5, 'alt', 'canonical'), (3.5, 'alt', 'alt')] -> OUT1-UNDECIDED; [(2.5, 'alt', 'alt'), (3.5, 'alt', 'alt')] -> OUT1-UNDECIDED; [(3.2, 'alt', 'alt'), (4.0, 'alt', 'alt')] -> OUT1-GENUINE-DISAGREEMENT; [(1.2, 'alt', 'alt'), (1.8, 'canonical', 'canonical')] -> OUT1-UNDECIDED
+  [PASS] C8: five naming trials: canonical / alt / NONE / NONE (tie) / canonical
+  [PASS] C9: five word trials: RECONCILED / UNDECIDED / UNDECIDED / GENUINE-DISAGREEMENT / UNDECIDED (footing-ambiguous)
+
+--- C10 the zero-point arithmetic and the photometric-distance text
+  [PASS] C10: the D1 median moves 0.7845 -> 0.9722 with +0.044 mas (inside D1's [0.93, 1.07]); implied median d 4.265 kpc; neither cep_distance nor rrl_distance reads a parallax
+
+--- information: the two curves against the model at kappa = 1/2 (canonical)
+    CEP  5.7:215/222 6.6:233/225 7.5:230/226 8.1:240/226 9.5:220/224 10.5:222/222 11.5:224/219 12.5:227/216 13.5:230/213 14.5:227/211 15.6:222/208 16.9:221/205 18.5:225/202
+    RR   30.0:166/189 40.0:171/184 50.0:174/180 60.0:178/178
+    (R: data V / model V_c at canonical kappa = 1/2)
+
+--- information: which bins carry the pull (standardised residuals at each best fit, s profiled)
+    CEP  s = 0.8950  residuals 5.7:-2.50 6.6:-0.00 7.5:-1.20 8.1:+0.77 9.5:-3.21 10.5:-2.64 11.5:-1.89 12.5:-0.73 13.5:+0.22 14.5:-0.07 15.6:-0.72 16.9:-0.42 18.5:+0.49
+    RR   s = 0.8950  residuals 30.0:-2.04 40.0:-0.56 50.0:+0.74 60.0:+1.50
+
+--- information: the transfer function and the midpoint
+    d ln a0 / d ln V = 4.42 (CEP), 4.61 (RR)
+    the a0 ratio CEP/RR = 2.160 -> a velocity ratio 1.190
+    the midpoint where the named footing flips: (A0_can + A0_alt)/2 = 1.033618e-10 m/s^2
+    the D1 distance scale that would put CEP exactly at the midpoint: 0.8891
+
+--- checks: 12/12 PASS
+WORD: OUT1-UNDECIDED
+wrote out1.out and out1_results.json
+SYN3 rerun OUT1_stock: exit 0; swapped inputs read: 0 of 0
