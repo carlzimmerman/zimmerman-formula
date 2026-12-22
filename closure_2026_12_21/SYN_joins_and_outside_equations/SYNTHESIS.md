@@ -80,7 +80,7 @@ LIP3 becomes fragile. MWA0's a0 error is 0.104 and not 0.0104. The full list wit
 
 1. **NWT31** (running elsewhere): a law that ends within tens of kpc, and whether the law is then needed at all.
 2. ~~SYN12 against the released discs~~ **Done on 22 December (SYN14): ruled out by the discs, lone ones and group members alike.** The joined theory of SYN11 falls with it; a law must pull the cold halo as it pulls the stars, or have at most a thin cold halo inside galaxies (about a third of normal or less). **Narrowed the same day (SYN15):** that way out is open only to a law of the QUMOND form. The AQUAL form bends discs by itself, and they are not bent.
-   **What this asks of form B:** a galaxy's cold dark energy must fall along with the galaxy. If it stays with the surroundings, the field is the AQUAL form with the outside field (MBF12) and the discs should be bent. MBF9 and MBF10 test whether the falling state lasts.
+   **What this asks of form B:** a galaxy's cold dark energy must fall along with the galaxy. If it stays with the surroundings, the field is the AQUAL form with the outside field (MBF12, provisional until its open twin MBF11 agrees) and the discs should be bent. Two routes: a falling state (MBF9 and MBF10 test whether it lasts), or no outside field in the law at all, which would also remove it from the rows that use it.
 3. **Red against blue at equal star mass** (GAP1): the only sign so far of what the switch might read.
 4. **HFG1 and KLG1** on a refilled list. They use the 40,667 "host-free" lenses, and about one in six of those has a real heavier neighbour the blank masses hid (SYN13).
 5. The direct graders on CFF1, CSW and LSC1 with the corrected cluster rows.
