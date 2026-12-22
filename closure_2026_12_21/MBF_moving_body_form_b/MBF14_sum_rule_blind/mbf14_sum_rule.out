@@ -1,0 +1,127 @@
+MBF14 sum-rule checks (base: c_Xi = 1)
+
+1. Stress identities
+  [PASS] 1a  d_j T^phi_ij = d_i phi lap phi (generic phi)
+  [PASS] 1b  d_j T^Xi_ij = d_i Xi div(J_Y grad Xi) (generic Xi, generic J_Y)
+  [PASS] 1c  dJcal/ds = mu(u) - 1 for the action's J (up to the constant Lambda and c^4)
+  [PASS] 1d  held state: d(s + Jcal)/ds = mu, so T^phi + T^Xi at Xi = phi + C is the line-47 stress
+  [PASS] 1e  same identity with the action's J and a concrete Xi (worst rel. residual 1.2e-163)
+  [PASS] 1e' negative control (pressure factor 1): residual 4.839e-01 is not zero
+  [PASS] 1f  flux identity: div(grad phi + J_Y grad Xi) = 4 pi G rho_b for any charge state
+
+2. Linearised surface stress about the host's uniform field
+  [PASS] 2a  lin T^phi n = G0 (n.p) + [p (G0.n) - n (G0.p)]
+  [PASS] 2b  lin T^Xi n = H0 (n.D_Xi q) + J_Y0 [q (H0.n) - n (H0.q)], D_Xi = J_Y0 I + 2 J_YY0 H0 H0^T
+  [PASS] 2c  held host: I + D_Xi = mu(x_e) (I + L z_hat z_hat), L = 1/(1 + x_e)
+  [PASS] 2d  not-held host: I + D_Xi = mu(x_H) (I + L(x_H) H_hat H_hat), x_H = |grad Xi_host|/a0
+
+3. Far-field quadrature on a sphere (units G = M_b = a0 = 1); c_Xi = 1
+  x_e= 0.10 h/g=+0.0: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 8.786266024 (f/mu_H = 8.786266024); F_big = (-0.00e+00, -0.00e+00, 0.100000000) vs expected z 0.100000000; r=3 gives z 0.100000000
+  [PASS] 3   x_e=0.1 h/g=+0.0: flux = 4 pi G M_b
+  [PASS] 3   x_e=0.1 h/g=+0.0: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=0.1 h/g=+0.0: F_big matches, transverse zero, r-independent
+  [PASS] 3   x_e=0.1: base word input F_big = M_b g (held host)
+  x_e= 0.10 h/g=+0.3: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 12.151055296 (f/mu_H = 12.151055296); F_big = (-0.00e+00, -0.00e+00, 0.434531659) vs expected z 0.434531659; r=3 gives z 0.434531659
+  [PASS] 3   x_e=0.1 h/g=+0.3: flux = 4 pi G M_b
+  [PASS] 3   x_e=0.1 h/g=+0.3: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=0.1 h/g=+0.3: F_big matches, transverse zero, r-independent
+  x_e= 0.10 h/g=-0.4: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 6.543809941 (f/mu_H = 6.543809941); F_big = (-0.00e+00, -0.00e+00, -0.121752398) vs expected z -0.121752398; r=3 gives z -0.121752398
+  [PASS] 3   x_e=0.1 h/g=-0.4: flux = 4 pi G M_b
+  [PASS] 3   x_e=0.1 h/g=-0.4: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=0.1 h/g=-0.4: F_big matches, transverse zero, r-independent
+  x_e= 0.50 h/g=+0.0: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 2.515818997 (f/mu_H = 2.515818997); F_big = (-0.00e+00, -0.00e+00, 0.500000000) vs expected z 0.500000000; r=3 gives z 0.500000000
+  [PASS] 3   x_e=0.5 h/g=+0.0: flux = 4 pi G M_b
+  [PASS] 3   x_e=0.5 h/g=+0.0: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=0.5 h/g=+0.0: F_big matches, transverse zero, r-independent
+  [PASS] 3   x_e=0.5: base word input F_big = M_b g (held host)
+  x_e= 0.50 h/g=+0.3: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 3.184854394 (f/mu_H = 3.184854394); F_big = (-0.00e+00, -0.00e+00, 0.827728159) vs expected z 0.827728159; r=3 gives z 0.827728159
+  [PASS] 3   x_e=0.5 h/g=+0.3: flux = 4 pi G M_b
+  [PASS] 3   x_e=0.5 h/g=+0.3: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=0.5 h/g=+0.3: F_big matches, transverse zero, r-independent
+  x_e= 0.50 h/g=-0.4: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 2.071728006 (f/mu_H = 2.071728006); F_big = (-0.00e+00, -0.00e+00, 0.285654399) vs expected z 0.285654399; r=3 gives z 0.285654399
+  [PASS] 3   x_e=0.5 h/g=-0.4: flux = 4 pi G M_b
+  [PASS] 3   x_e=0.5 h/g=-0.4: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=0.5 h/g=-0.4: F_big matches, transverse zero, r-independent
+  x_e= 1.00 h/g=+0.0: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.740839503 (f/mu_H = 1.740839503); F_big = (-0.00e+00, -0.00e+00, 1.000000000) vs expected z 1.000000000; r=3 gives z 1.000000000
+  [PASS] 3   x_e=1.0 h/g=+0.0: flux = 4 pi G M_b
+  [PASS] 3   x_e=1.0 h/g=+0.0: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=1.0 h/g=+0.0: F_big matches, transverse zero, r-independent
+  [PASS] 3   x_e=1.0: base word input F_big = M_b g (held host)
+  x_e= 1.00 h/g=+0.3: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 2.071728006 (f/mu_H = 2.071728006); F_big = (-0.00e+00, -0.00e+00, 1.321518402) vs expected z 1.321518402; r=3 gives z 1.321518402
+  [PASS] 3   x_e=1.0 h/g=+0.3: flux = 4 pi G M_b
+  [PASS] 3   x_e=1.0 h/g=+0.3: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=1.0 h/g=+0.3: F_big matches, transverse zero, r-independent
+  x_e= 1.00 h/g=-0.4: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.522290425 (f/mu_H = 1.522290425); F_big = (-0.00e+00, -0.00e+00, 0.791083830) vs expected z 0.791083830; r=3 gives z 0.791083830
+  [PASS] 3   x_e=1.0 h/g=-0.4: flux = 4 pi G M_b
+  [PASS] 3   x_e=1.0 h/g=-0.4: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=1.0 h/g=-0.4: F_big matches, transverse zero, r-independent
+  x_e= 2.00 h/g=+0.0: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.360349523 (f/mu_H = 1.360349523); F_big = (-0.00e+00, -0.00e+00, 2.000000000) vs expected z 2.000000000; r=3 gives z 2.000000000
+  [PASS] 3   x_e=2.0 h/g=+0.0: flux = 4 pi G M_b
+  [PASS] 3   x_e=2.0 h/g=+0.0: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=2.0 h/g=+0.0: F_big matches, transverse zero, r-independent
+  [PASS] 3   x_e=2.0: base word input F_big = M_b g (held host)
+  x_e= 2.00 h/g=+0.3: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.522290425 (f/mu_H = 1.522290425); F_big = (-0.00e+00, -0.00e+00, 2.313374255) vs expected z 2.313374255; r=3 gives z 2.313374255
+  [PASS] 3   x_e=2.0 h/g=+0.3: flux = 4 pi G M_b
+  [PASS] 3   x_e=2.0 h/g=+0.3: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=2.0 h/g=+0.3: F_big matches, transverse zero, r-independent
+  x_e= 2.00 h/g=-0.4: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.253954687 (f/mu_H = 1.253954687); F_big = (-0.00e+00, -0.00e+00, 1.796836250) vs expected z 1.796836250; r=3 gives z 1.796836250
+  [PASS] 3   x_e=2.0 h/g=-0.4: flux = 4 pi G M_b
+  [PASS] 3   x_e=2.0 h/g=-0.4: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=2.0 h/g=-0.4: F_big matches, transverse zero, r-independent
+  x_e=10.00 h/g=+0.0: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.068374556 (f/mu_H = 1.068374556); F_big = (-0.00e+00, -0.00e+00, 10.000000000) vs expected z 10.000000000; r=3 gives z 10.000000000
+  [PASS] 3   x_e=10.0 h/g=+0.0: flux = 4 pi G M_b
+  [PASS] 3   x_e=10.0 h/g=+0.0: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=10.0 h/g=+0.0: F_big matches, transverse zero, r-independent
+  [PASS] 3   x_e=10.0: base word input F_big = M_b g (held host)
+  x_e=10.00 h/g=+0.3: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.098518780 (f/mu_H = 1.098518780); F_big = (-0.00e+00, -0.00e+00, 10.295556341) vs expected z 10.295556341; r=3 gives z 10.295556341
+  [PASS] 3   x_e=10.0 h/g=+0.3: flux = 4 pi G M_b
+  [PASS] 3   x_e=10.0 h/g=+0.3: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=10.0 h/g=+0.3: F_big matches, transverse zero, r-independent
+  x_e=10.00 h/g=-0.4: flux of (I+D_Xi)grad psi /4pi = 1.000000000000; M_N,inf = 1.048528307 (f/mu_H = 1.048528307); F_big = (-0.00e+00, -0.00e+00, 9.805886771) vs expected z 9.805886771; r=3 gives z 9.805886771
+  [PASS] 3   x_e=10.0 h/g=-0.4: flux = 4 pi G M_b
+  [PASS] 3   x_e=10.0 h/g=-0.4: M_N,inf = f(L) M_b / mu_H
+  [PASS] 3   x_e=10.0 h/g=-0.4: F_big matches, transverse zero, r-independent
+  far-field pulls (G = M_b = 1, r = 1): axis vs 1/mu_e, perpendicular vs 1/(mu_e sqrt(1+L))
+    x_e=0.1: axis 11.000000000 (1/mu_e 11.000000000), perp 7.961215509 (1/(mu_e sqrt(1+L)) 7.961215509), angle-avg f/mu_e 8.786266024
+  [PASS] 3   x_e=0.1: axis pull = G M_b/(mu_e r^2)
+    x_e=1.0: axis 2.000000000 (1/mu_e 2.000000000), perp 1.632993162 (1/(mu_e sqrt(1+L)) 1.632993162), angle-avg f/mu_e 1.740839503
+  [PASS] 3   x_e=1.0: axis pull = G M_b/(mu_e r^2)
+    x_e=10.0: axis 1.100000000 (1/mu_e 1.100000000), perp 1.053169819 (1/(mu_e sqrt(1+L)) 1.053169819), angle-avg f/mu_e 1.068374556
+  [PASS] 3   x_e=10.0: axis pull = G M_b/(mu_e r^2)
+
+4. Isolated held charge and the layer
+  [PASS] 4a  g_iso solves mu(g/a0) g = g_N
+  [PASS] 4b  M_tau(<r) = M_b (1/mu - 1) = M_b a0 / g(r)
+  [PASS] 4c  layer net mass = 0; mass moment = 4*pi*R**3*Sigma_0/3 (fixed, so zero momentum)
+
+5. Momentum budget and the product (G_eff/G)(A/g_ext)
+  A = M_b*g_ext/(M_D + M_b)
+  product at R+ (angle-averaged pull, Gauss) = 1
+  product far along the host axis = M_b*(x_e + 1)/(x_e*(M_D + M_b))
+  at R = r_t,law (M_D = M_b(1/mu_e - 1) = M_b/x_e): A = g_ext*x_e/(x_e + 1); axis product = 1
+  spherical held host: g_N,host = mu(x_e) g_ext, so A - g_N,host = 0
+  [PASS] 5a  product at R+ equals 1 for every R and carried share
+  [PASS] 5b  far axis product equals 1 at R = r_t,law
+  product with charge M_left left behind inside the test body's separation = (M_D + M_b + M_left)/(M_D + M_b)
+  isolated profile carried to R (x_R = g_iso(R)/a0): A = g_ext*x_R/(x_R + 1); far axis product = x_R*(x_e + 1)/(x_e*(x_R + 1)) (= mu(x_R)/mu(x_e))
+  [PASS] 5c  far axis product = mu(x_R)/mu(x_e) for the isolated profile carried to R
+  not-held host (h_par = component of grad(Xi_host - phi_host) along g): A = (M_D*h_par + M_b*g_ext)/(M_D + M_b); product at R+ = M_D*h_par/(M_b*g_ext) + 1; at the r_t,law share A = (g_ext*x_e + h_par)/(x_e + 1)
+
+6. Per footing (never pooled); M_b = 1 solar mass for r_t,law; illustrative g_ext
+  canonical: a0 = 9.3603e-11 m/s^2
+    g_ext[m/s^2]  x_e      mu_e      M_D/M_b    A/g_ext   A[m/s^2]    r_t[AU]   L      far avg   far perp  R+
+      1.0e-11   0.1068   0.09652     9.3603   0.09652  9.6522e-13    78390.8  0.903   0.79960   0.72481   1.0000
+      3.0e-11   0.3205   0.24271     3.1201   0.24271  7.2814e-12    28541.2  0.757   0.82291   0.75436   1.0000
+      1.0e-10   1.0683   0.51652     0.9360   0.51652  5.1652e-11    10716.1  0.483   0.87381   0.82103   1.0000
+      3.0e-10   3.2050   0.76219     0.3120   0.76219  2.2866e-10     5093.2  0.238   0.93042   0.89882   1.0000
+      1.0e-09  10.6834   0.91441     0.0936   0.91441  9.1441e-10     2546.9  0.086   0.97285   0.95977   1.0000
+  alt: a0 = 1.1312e-10 m/s^2
+    g_ext[m/s^2]  x_e      mu_e      M_D/M_b    A/g_ext   A[m/s^2]    r_t[AU]   L      far avg   far perp  R+
+      1.0e-11   0.0884   0.08122    11.3120   0.08122  8.1222e-13    85456.1  0.919   0.79729   0.72192   1.0000
+      3.0e-11   0.2652   0.20961     3.7707   0.20961  6.2884e-12    30712.0  0.790   0.81743   0.74735   1.0000
+      1.0e-10   0.8840   0.46922     1.1312   0.46922  4.6922e-11    11243.2  0.531   0.86423   0.80825   1.0000
+      3.0e-10   2.6521   0.72618     0.3771   0.72618  2.1785e-10     5217.9  0.274   0.92130   0.88603   1.0000
+      1.0e-09   8.8402   0.89838     0.1131   0.89838  8.9838e-10     2569.5  0.102   0.96805   0.95276   1.0000
+
+WORD (base): SUM-RULE-HOLDS
+checks failed: 0
