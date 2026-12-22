@@ -8,7 +8,14 @@
 **The canonical word is a narrow escape, not a pass.** It survives only because the frozen rule adds all nine errors at 2 sigma in the same direction at once, which pushes the budget down to its floor (6.41 M_b), where the grades
 were already known. With the errors added in the usual way (root sum of squares, still 2 sigma) the same rule reads BUDGET TOO LARGE on both footings.
 
-UNREVIEWED. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; numbers canonical / alt.
+> **Corrections after the blind review** (NWT28R_blind_review/REVIEW.md, 326defaa8b: CONFIRMED WITH CORRECTIONS; added after the result, no word changes, numbers below this box left as first written)
+> - **Cold share.** The cold part is 0.84 of M_200, not M_200 minus the baryons seen today. Budget (a) then holds about 25 M_b of cold instead of 28 to 29: G10a 0.1151 / 0.1250 (written: 0.1286 / 0.1384); G11a, reviewer's own projection, 960 / 1118 (its value for the written budget: 1309 / 1496).
+> - **Is the count fair for these lenses?** With no law, they ask for 1.26, 0.92, 0.60 and 0.59 of budget (a), light to heavy bins. With that lighter lump plus the law, G11a is still 555 / 676 against 127 / 95 for the law alone.
+> - **Both words lean on the clip at 6.41 M_b,** not canonical alone. Without it the stacked rule reads BETWEEN on both; with the errors in quadrature it reads BUDGET TOO LARGE on both.
+> - **The Step 3 lensing column is one factor on the whole halo, not a mass inside 300 kpc.** With free shells at least 24 to 66 / 33 to 72 per cent is missing inside 300 kpc, and 85 / 94 per cent or more inside 100 kpc above lg M_b 10.7.
+> - **A premise was not stated:** the law must reach past about 60 kpc. A law that ends near 15 to 30 kpc with about half the counted lump passes G10a (at 20 kpc, best 0.0590 / 0.0630). Post hoc, contraction left out, lensing a near miss. Lane NWT31 takes it up.
+
+Reviewed (see the box). Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; numbers canonical / alt.
 
 **In plain words.** In this reading, gravity's extra pull listens to ordinary matter only, and cold dark energy just adds its own weight. Earlier work gave each galaxy only about six times its visible weight in total, as if
 the galaxy had kept all the ordinary matter it started with. Galaxies have not: most of theirs is missing. So we counted. If cold dark energy clumps as the sky says it does, we know how many clumps of each weight there are. Hand the heaviest
