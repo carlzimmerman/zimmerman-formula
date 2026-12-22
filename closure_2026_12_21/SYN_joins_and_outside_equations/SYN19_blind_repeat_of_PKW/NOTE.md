@@ -39,3 +39,7 @@ It is one inverse integral, not a fit: the point-mass condition is linear in e. 
 One fault on the way: the first real-space check stopped its sum at a fixed window size and missed 1 per cent far out; the range now follows the distance. The solution e(u) was not touched.
 
 Files: `syn19_point.py`, `syn19_sun.py`, `rows.json`, and their `.out` files.
+
+## Added after the comparison (2026-12-22, after ae1785751b was committed and sent)
+
+PKW's section 2 and its `quick_look/` were then opened. On its own rough Milky Way disc (Gaussian layer of 0.3 kpc, plus a ball) this program gives an extra pull of 15.76 / 18.07 for m = 3 and 11.82 / 13.59 for m = 4; PKW has 15.8 / 18.1 and 11.9 / 13.7 (`syn19_compare.out`). **The two programs agree within 1 per cent**, and each solved its own e(u). The higher extra pulls in the table above come from the census rows' different matter, not from the programs. The author of this lane is no longer blind to PKW.
