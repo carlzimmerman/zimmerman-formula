@@ -80,8 +80,9 @@ if __name__ == "__main__":
         w, rows = word(PUB + NEW, f); O[f] = dict(word=w, rows=rows); say(f"  [{f}] **{w}**")
         for r, v in rows.items(): [say(f"      {r:<18} {i:<20} {x or 'no vote':<12} {y}") for i, x, y in v]
     # ---- planted checks
+    T = {f: word(PUB, f) for f in FT}                          # the first check is about the four measurements of 21 December, whatever files are added
     say("\n== planted checks =="); SB = J("closure_2026_12_21", "MGR1_milky_way_gate_rescore", "mgr1_sb1_repaired_mwb1.json"); SB["g12"] = {"ours": True, "correlation": "independent bins", "common errors": True}; SB["id"] = "SB1 repaired"; R = A_(SB["curve"]["R"]) * 8.122 / 8.178; HV = lambda i, f: H.curve(str(i), f, R)[100]; FB = lambda f: S.curve("RMv", f, R)[100]
-    check("today: NOT DECIDED on both footings; 20 kpc splits on canonical (Monari against, Dillamore not) and nobody is against on alt", all(O[f]["word"] == "NOT DECIDED" for f in FT) and {x[1] for x in O["canonical"]["rows"]["P2_V20"]} == {"against", "not against"} and not any(x[1] == "against" for v in O["alt"]["rows"].values() for x in v)) if not NEW else None
+    check("today: NOT DECIDED on both footings; 20 kpc splits on canonical (Monari against, Dillamore not) and nobody is against on alt", all(T[f][0] == "NOT DECIDED" for f in FT) and {x[1] for x in T["canonical"][1]["P2_V20"]} == {"against", "not against"} and not any(x[1] == "against" for v in T["alt"][1].values() for x in v)) if not NEW else None
     for f, i in (("canonical", 3), ("alt", 0)):
         a = plant(HV(i, f), R, .03, .01, "planted halo"); w = word(PUB + [a], f)[0]; o = old_word(PUB + [SB, a], f); check(f"[{f}] a published curve that follows a halo (3 % per point, 1 % common): new rule {w}, old rule with our curve in the vote {o}", w == "FAILS" and o == "PASSES")
         a = plant(HV(i, f), R, .03, .01, "ours", ours=True); check(f"[{f}] the same curve made by us: {word(PUB + [a], f)[0]}", word(PUB + [a], f)[0] == "NOT DECIDED")
