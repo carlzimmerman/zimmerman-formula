@@ -152,6 +152,12 @@ for f_, a0 in A0.items():
             RESULT["thresholds"].append(th)
             P(f"   linear (iii) r={rk:>3} kpc: c_s {acr / KMS:.1f} (across) - {alo / KMS:.1f} (along) km/s; v_c {th['v_c_kms']:.1f}, sqrt(2GM/r) {th['v_esc_newton_kms']:.1f}, v_f {vf / KMS:.1f}; r_cap(230) {th['r_cap_kpc_at_230']:.2f} kpc; r/c_s {th['relax_time_Myr']:.0f} Myr")
 
+P("\n== B (ii). Uniform cosmic charge at rest, x = 0 (M = 1): threshold w_t = sqrt(4 pi G rho/2) L* (stiffness), 0 without it")
+for f_ in A0:
+    wt = math.sqrt(4 * math.pi * G * RHO_AMB_COSMIC / 2) * LSTAR[f_]
+    RESULT["thresholds"].append({"footing": f_, "case": "ii cosmic", "w_t_m_per_s": wt})
+    P(f"   [{f_}] w_t = {wt:.3f} m/s: every astrophysical speed is far above it; linear response there is the bare G (the law is not linearisable at x = 0 anyway)")
+
 P("\n== D. One solar mass, 1-100 kAU; ambient = Galactic charge at R0 (spherical flat-curve estimate), w relative to it; t = 10 orbital times")
 R0, V0 = 8.2 * KPC, 233 * KMS
 for f_, a0 in A0.items():
