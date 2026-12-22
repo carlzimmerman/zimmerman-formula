@@ -1,8 +1,8 @@
 # WMS1: do the groups stand with better star masses?
 
 2026-12-22. **Mostly yes.** With better masses 6 of the 119 new "Newtonian-bound" stars of the 262 list leave that group; none of its 9
-"a0 line only" stars and none of the 42 new stars of the 98 list changes. No companion stops being a companion: the lists rest on position,
-distance and motion, not on masses. Information only; publishes nothing, adopts nothing; kappa = 1/2 is FITTED.
+"a0 line only" stars and none of the 42 new stars of the 98 list changes. Information only; publishes nothing,
+adopts nothing; kappa = 1/2 is FITTED.
 
 **What was wrong.** The masses behind the escape speeds came from a relation for normal stars between absolute magnitudes 0.6 and 11.1, and
 its end values were used outside. So 331 of 1,246 star places, all fainter than 11.1, got 0.232 suns (the faintest have about 0.11), six
@@ -31,6 +31,11 @@ companions and Zimmerman 292 is faster than both limits, with the published mass
 counts for the new stars stay as published (107, 3 and 9 of the 119; 5, 2 and 2 of the 9), although five of the 119 trade places
 (Zimmerman 3, 79, 112, 226, 265). A star above its Newtonian limit is no
 evidence for the a0 law.
+
+**Does it touch who is on the list?** A little. The search kept only stars slower than the a0-line limit, measured from the nearer host star.
+With better masses Zimmerman 39, 67 and 225 would have missed that rule. Against the centre of mass they move at 0.28, 0.41 and 0.21 of the
+Newtonian limit, so there is no reason to take them off. Companions that the search missed because of a mass that was too low (white
+dwarfs) are not looked for here.
 
 **Checks.** With the published masses all 448 escape speeds come back to 0.0001 km/s, all groups and all 262 centre-of-mass groups too. With
 all masses halved 61 of the 119 change group; with all masses doubled no Newtonian star leaves.
