@@ -5,3 +5,8 @@ Written before any companion speed or weighed star mass was split by the real pr
 - **D3.** Mocks: 100 per truth, 40 per shuffle; the error compared with the scatter is the mean of three mocks with 100 host draws each.
 - **D4.** The size used on the light side is KiDS' half-light radius as measured, with the seeing in it.
 - **D5.** Outliers beyond 4 robust standard deviations are left out of the fit of ln W.
+
+Written after the words were read.
+- **D6.** The reported line on age against central speed in `knd1_real.out` is no number (its grid was coarser than the errors). `knd1_after.py age` repeats it on a finer grid; the frozen words do not use it.
+- **D7.** Post hoc and without a word: room for gas in thirds of central speed, and the star-mass scale of the weighed galaxies against the hosts' (`knd1_after.py rest`).
+- **D8.** The check outputs first went into the neighbouring lane's folder through a wrong path; moved, path fixed, before the real split was run.
