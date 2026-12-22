@@ -9,7 +9,7 @@ The words, by the frozen rules (size 0 = round relation, 1 = that law at full st
 - **Both carry NOT REPEATED.** The second fit's words are LIKE THE ROUND RELATION and NOT DECIDED.
 
 Information only. No gate word moves. kappa = 1/2 and the rule's 0.02 stay FITTED, and nothing here bears on kappa. Footings (canonical / alt) are never pooled.
-Rules: `FROZEN_CRITERIA.md`, committed alone in 8784d2619e before the one run. Data: PROBES I, https://arxiv.org/abs/2209.09912, doi 10.5281/zenodo.10456320 (CC BY 4.0).
+Rules: `FROZEN_CRITERIA.md`, committed alone in 8784d2619e (on the public branch 9e41e9ff86) before the one run. Data: PROBES I, https://arxiv.org/abs/2209.09912, doi 10.5281/zenodo.10456320 (CC BY 4.0).
 
 ## 1. The two fits
 Errors here are the galaxies' own; "so many errors away" below adds the models' 0.23 (A) or 0.38 (B) in square, unless said otherwise.
