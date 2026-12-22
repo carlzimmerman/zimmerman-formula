@@ -1,0 +1,30 @@
+v = -1 grad sigma: Dv/Dt + grad phi - grad Xi = 0 ? True
+v = +1 grad sigma: Dv/Dt + grad phi - grad Xi = 0 ? False
+Xi'(x',t) - Xi(x'+A,t) = 0
+lap phi' - lap phi = 0
+v_tau' - (v_tau - Adot) = [0, 0, 0]
+force = div(stress), residual 4.86e-17
+force = div(stress), residual 6.11e-16
+force = div(stress), residual -1.11e-15
+round law: m*Y - g^2/(1+g) = 0
+dF/dY = g*(g + 2)/(-L + g**2 + 2*g + 1)   dY/dg at g->0: 1 - L
+
+Sizes: V 150 km/s, R_d 3.5, clock stands to 70 kpc, neighbour the same, its mass ending at 70 kpc
+canonical M_b 4.08e+10 M_dyn(70) 3.66e+11 charge share of the pull 0.889 ; g_int(R_d) 2.226 a0, g_int(70) 0.1113 a0
+alt M_b 3.37e+10 M_dyn(70) 3.66e+11 charge share of the pull 0.908 ; g_int(R_d) 1.842 a0, g_int(70) 0.0921 a0
+d  | pull/a0(can) | pull/own pull at 17.5, 70 | tide/own at 17.5, 70 | uneven same-way push/pull at 7, 17.5 | clock slip km/s in min(10 Gyr, free fall), time | (Omega Rs/V)^2
+  100 0.05453 | 0.1225 0.4900 | 0.04287 0.6860 | 0.0074 0.0459 | 138.0 km/s 0.6 Gyr | 0.6860
+  200 0.01363 | 0.0306 0.1225 | 0.00536 0.0857 | 0.0018 0.0115 | 48.8 km/s 1.7 Gyr | 0.0858
+  500 0.00218 | 0.0049 0.0196 | 0.00034 0.0055 | 0.0003 0.0018 | 12.3 km/s 6.8 Gyr | 0.0055
+ 1000 0.00055 | 0.0012 0.0049 | 0.00004 0.0007 | 0.0001 0.0005 | 2.3 km/s 10.0 Gyr | 0.0007
+share s of the pull the clock resists when the neighbour carries clock charge: (M_tau/M)(1+mu d)exp(-mu d); s*pull/a0; time for the far clock to slip 70 kpc
+mu_K 0 /Mpc  100: 0.89, 0.048 a0, 0.98 Gyr | 200: 0.89, 0.012 a0, 2 Gyr | 500: 0.89, 0.0019 a0, 4.9 Gyr | 1000: 0.89, 0.00048 a0, 9.8 Gyr
+mu_K 0.1 /Mpc  100: 0.89, 0.048 a0, 0.98 Gyr | 200: 0.89, 0.012 a0, 2 Gyr | 500: 0.89, 0.0019 a0, 4.9 Gyr | 1000: 0.88, 0.00048 a0, 9.8 Gyr
+mu_K 10 /Mpc  100: 0.65, 0.036 a0, 1.1 Gyr | 200: 0.36, 0.0049 a0, 3.1 Gyr | 500: 0.036, 7.8e-05 a0, 24 Gyr | 1000: 0.00044, 2.4e-07 a0, 4.4e+02 Gyr
+mu_K 1e+09 /Mpc  100: 0, 0 a0, inf Gyr | 200: 0, 0 a0, inf Gyr | 500: 0, 0 a0, inf Gyr | 1000: 0, 0 a0, inf Gyr
+relative speed w of galaxy and far clock: edge term w^2/V^2 : {5: 0.001, 20: 0.018, 50: 0.111, 100: 0.444, 200: 1.778}  crossing 70 kpc in Gyr {5: 13.69, 20: 3.42, 50: 1.37, 100: 0.68, 200: 0.34}
+expansion: H r at 70 kpc 4.9 km/s, 0.5 H^2 r / own pull 5.3e-04 ; (V/c)^2 2.5e-07
+
+real	0m9.935s
+user	0m0.728s
+sys	0m0.118s

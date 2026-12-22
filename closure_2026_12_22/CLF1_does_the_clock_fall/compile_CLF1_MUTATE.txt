@@ -1,0 +1,220 @@
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:29:72: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+σ : ℝ × E → ℝ
+b b' : ℝ → E
+h : ℝ → ℝ
+t σt h1 : ℝ
+y s v a : E
+hσ : HasFDerivAt σ (σt • ContinuousLinearMap.fst ℝ ℝ E + (innerSL ℝ) s ∘SL ContinuousLinearMap.snd ℝ ℝ E) (t, y + b t)
+hb : HasDerivAt b v t
+hb' : HasDerivAt b' a t
+hh : HasDerivAt h h1 t
+h1' : HasDerivAt (fun τ => (τ, y + b τ)) (1, v) t
+h2 :
+  HasDerivAt (σ ∘ fun τ => (τ, y + b τ))
+    ((σt • ContinuousLinearMap.fst ℝ ℝ E + (innerSL ℝ) s ∘SL ContinuousLinearMap.snd ℝ ℝ E) (1, v)) t
+h3 : HasDerivAt (fun τ => inner ℝ (b' τ) y) (inner ℝ a y) t
+h4 :
+  HasDerivAt (((σ ∘ fun τ => (τ, y + b τ)) + fun τ => inner ℝ (b' τ) y) + h)
+    ((σt • ContinuousLinearMap.fst ℝ ℝ E + (innerSL ℝ) s ∘SL ContinuousLinearMap.snd ℝ ℝ E) (1, v) + inner ℝ a y + h1) t
+⊢ inner ℝ s v = 0
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:39:68: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+σ : ℝ × E → ℝ
+b b' : ℝ → E
+h : ℝ → ℝ
+t σt : ℝ
+y s : E
+hσ : HasFDerivAt σ (σt • ContinuousLinearMap.fst ℝ ℝ E + (innerSL ℝ) s ∘SL ContinuousLinearMap.snd ℝ ℝ E) (t, y + b t)
+h1 : HasFDerivAt (fun z => (t, z + b t)) (ContinuousLinearMap.inr ℝ ℝ E) y
+h2 :
+  HasFDerivAt (σ ∘ fun z => (t, z + b t))
+    ((σt • ContinuousLinearMap.fst ℝ ℝ E + (innerSL ℝ) s ∘SL ContinuousLinearMap.snd ℝ ℝ E) ∘SL
+      ContinuousLinearMap.inr ℝ ℝ E)
+    y
+h3 : HasFDerivAt (fun z => inner ℝ (b' t) z) ((innerSL ℝ) (b' t)) y
+h4 :
+  HasFDerivAt (fun x => ((σ ∘ fun z => (t, z + b t)) + fun z => inner ℝ (b' t) z) x + h t)
+    ((σt • ContinuousLinearMap.fst ℝ ℝ E + (innerSL ℝ) s ∘SL ContinuousLinearMap.snd ℝ ℝ E) ∘SL
+        ContinuousLinearMap.inr ℝ ℝ E +
+      (innerSL ℝ) (b' t))
+    y
+z : E
+⊢ inner ℝ (b' t) z = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:53:122: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+φ σt h1 f : ℝ
+y s v a : E
+⊢ φ + f - σt - h1 + ‖s‖ ^ 2 * (1 / 2) + ‖v‖ ^ 2 * (1 / 2) = φ + f - σt - h1 + ‖s‖ ^ 2 * (1 / 2) + ‖v‖ ^ 2 * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:57:110: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+φ σt f : ℝ
+y s v a : E
+⊢ φ - σt + ‖v‖ ^ 2 + ‖s‖ ^ 2 * (1 / 2) = φ - σt + ‖s‖ ^ 2 * (1 / 2)
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:64:14: error: Application type mismatch: The argument
+  hX
+has type
+  HasFDerivAt Xi L y
+but is expected to have type
+  HasFDerivAt ?m.94 ?m.95 (y + b)
+in the application
+  HasFDerivAt.comp y hX
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:70:13: error: Type mismatch: After simplification, term
+  h
+ has type
+  gX = 0
+but is expected to have type
+  gX = gφ
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:71:2: error: unsolved goals
+case mpr
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+gφ gX : E
+h : gX = gφ
+⊢ gφ = 0
+Try this:
+  [apply] abel_nf
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:74:123: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+acc gφ gX g : E
+s : ℝ
+h : acc = -gφ + gX
+hg : gφ = -g
+ha : acc = (1 - s) • g
+this : gX = acc + gφ
+⊢ -1 • s • g = s • g
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:79:123: error: unsolved goals
+V R d : ℝ
+hV : V ≠ 0
+hR : R ≠ 0
+hd : d ≠ 0
+⊢ R = d
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  V ^ 2 / d * (r / d) ^ 2
+in the target expression
+  V ^ 2 * r ^ 2 / (d * (d ^ 2 + r ^ 2)) ≤ V ^ 2 / d * (r / d) ^ 3
+
+V r d : ℝ
+hd : 0 < d
+h1 : 0 < d ^ 2 + r ^ 2
+h2 : V ^ 2 / d - V ^ 2 * d / (d ^ 2 + r ^ 2) = V ^ 2 * r ^ 2 / (d * (d ^ 2 + r ^ 2))
+h3 : V ^ 2 / d * (r / d) ^ 2 = V ^ 2 * r ^ 2 / (d * d ^ 2)
+⊢ V ^ 2 * r ^ 2 / (d * (d ^ 2 + r ^ 2)) ≤ V ^ 2 / d * (r / d) ^ 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:98:2: error: unsolved goals
+case right
+lam g : ℝ
+hg : 0 ≤ g
+h : 1 + g ≠ 0
+h2 : 1 - g / (1 + g) = 1 / (1 + g)
+⊢ g ^ 2 = g
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:102:2: error: linarith failed to find a contradiction
+lam p : ℝ
+h0 : 0 ≤ p
+h1 : p < 1
+this : 1 ≤ 1 / (1 - p)
+a✝ : 1 / (1 - p) - lam < 2 - lam
+⊢ False
+failed
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:106:2: error: linarith failed to find a contradiction
+lam p : ℝ
+h0 : 0 ≤ p
+h1 : p < 1
+this : 1 ≤ 1 / (1 - p) ^ 2
+a✝ : 1 / (1 - p) ^ 2 - lam < 2 - lam
+⊢ False
+failed
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:111:34: error: linarith failed to find a contradiction
+lam : ℝ
+h : 1 ≤ lam
+y : ℝ := (lam - 1) / 4
+hy : y = (lam - 1) / 4
+a✝ : (lam - 1) / 4 ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:128:107: error: unsolved goals
+lam g : ℝ
+hg : 0 ≤ g
+h : 1 + g ≠ 0
+⊢ g - g * lam + g ^ 2 = g - g * lam + g ^ 2 - g ^ 2 * lam
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:134:2: error: linarith failed to find a contradiction
+g : ℝ
+hg : 0 ≤ g
+this : g ^ 2 / (1 + g) ≤ g ^ 2
+a✝ : g ^ 3 < (1 - 1) * g + 1 * (g ^ 2 / (1 + g))
+⊢ False
+failed
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:156:2: error: linarith failed to find a contradiction
+lam m₁ m₂ w₁ w₂ : ℝ
+hl0 : 0 ≤ lam
+hl1 : lam ≤ 1
+h1 : 0 < m₁
+h1' : m₁ ≤ 1
+h2 : 0 < m₂
+h2' : m₂ ≤ 1
+hw1 : 0 ≤ w₁
+hw2 : 0 ≤ w₂
+hw : w₁ + w₂ = 1
+d1 : 0 < 1 - lam * (1 - m₁)
+d2 : 0 < 1 - lam * (1 - m₂)
+hs : 0 < w₁ / (1 - lam * (1 - m₁)) + w₂ / (1 - lam * (1 - m₂))
+key :
+  w₁ * m₁ / (1 - lam * (1 - m₁)) + w₂ * m₂ / (1 - lam * (1 - m₂)) -
+      (w₁ * m₁ + w₂ * m₂) * (w₁ / (1 - lam * (1 - m₁)) + w₂ / (1 - lam * (1 - m₂))) =
+    -(lam * (w₁ * w₂) * (m₁ - m₂) ^ 2 / ((1 - lam * (1 - m₁)) * (1 - lam * (1 - m₂))))
+hk : 0 ≤ lam * (w₁ * w₂) * (m₁ - m₂) ^ 2 / ((1 - lam * (1 - m₁)) * (1 - lam * (1 - m₂)))
+this :
+  (w₁ * m₁ / (1 - lam * (1 - m₁)) + w₂ * m₂ / (1 - lam * (1 - m₂))) /
+      (w₁ / (1 - lam * (1 - m₁)) + w₂ / (1 - lam * (1 - m₂))) ≤
+    w₁ * m₁ + w₂ * m₂
+a✝ :
+  1 -
+      (w₁ * m₁ / (1 - lam * (1 - m₁)) + w₂ * m₂ / (1 - lam * (1 - m₂))) /
+        (w₁ / (1 - lam * (1 - m₁)) + w₂ / (1 - lam * (1 - m₂))) <
+    1 - (w₁ * m₁ + w₂ * m₂) / 2
+⊢ False
+failed
+../../closure_2026_12_22/CLF1_does_the_clock_fall/CLF1_MUTATE.lean:161:17: error: linarith failed to find a contradiction
+s e x : ℝ
+he : 0 < e
+hx : x ≤ s + 5 * e
+h : 5 ≤ (11 / 20 - s) / e
+this : 5 * e ≤ 11 / 20 - s
+a✝ : 1 / 2 < x
+⊢ False
+failed
+exit 1
