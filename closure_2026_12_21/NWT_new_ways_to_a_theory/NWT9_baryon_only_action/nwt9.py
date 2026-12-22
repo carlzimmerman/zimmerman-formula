@@ -157,23 +157,17 @@ for f in FOOT:
 
 P("\n   streaming: baryons or cold moving along the wave relative to the clock (lambda 1e-3, W 1 and 10)")
 def roots(l_, w_, pb_, pc_, kk, vb_, vc_):
-    """growth rates from the full linear system; unknowns z, U, Phi, eta, phi, Sb, Sc and velocities, as sigma M1 + M0 (generalised eigenproblem)"""
-    # L = 1/2 X^dag [..] X; rows are the Euler equations in e^{sigma t}, with D = sigma + i k v for each fluid
-    n = 9; A = np.zeros((n, n), complex); B = np.zeros((n, n), complex)   # (A + sigma B) x = 0; x = z, zt(=k z'), U, Phi, eta, phi, Sb, Sc, spare
-    c = 2 + 3 * l_
-    def poly(sg):
-        Db, Dc = sg + 1j * kk * vb_, sg + 1j * kk * vc_; m = np.zeros((7, 7), complex); Z, UU, PH, ET, VP, SB, SC = range(7)
-        m[Z] = [6 * c * sg * sg + 4 * kk ** 2, -2 * c * kk * sg, 4 * kk ** 2, 0, 0, 0, 0]
-        m[UU] = [2 * c * kk * sg, -2 * l_ * kk ** 2 + pb_ + pc_, 0, 0, 0, pb_ * Db, pc_ * Dc]
-        m[PH] = [4 * kk ** 2, 0, 0, 4 * kk ** 2, 0, pb_ * kk, pc_ * kk]
-        m[ET] = [0, 0, 4 * kk ** 2, -4 * kk ** 2, -4 * kk ** 2, 0, -sc * pc_ * kk]
-        m[VP] = [0, 0, 0, -4 * kk ** 2, 4 * w_ * kk ** 2, 0, 0]
-        m[SB] = [0, -pb_ * Db, pb_ * kk, 0, 0, -pb_ * Db ** 2, 0]
-        m[SC] = [0, -pc_ * Dc, pc_ * kk, -sc * pc_ * kk, 0, 0, -pc_ * Dc ** 2]
-        return m
-    M0, Mp, Mm = poly(0), poly(1), poly(-1); M2 = (Mp + Mm) / 2 - M0; M1 = (Mp - Mm) / 2; s_ = np.array([kk, kk, 1, 1, 1, 1, 1.])
-    BB = np.block([[np.eye(7), np.zeros((7, 7))], [np.zeros((7, 7)), M2]]); AA = np.block([[np.zeros((7, 7)), np.eye(7)], [-M0, -M1]])
-    import scipy.linalg as sl; ev = sl.eig(AA, BB, right=False); ev = ev[np.isfinite(ev)]; ev = ev[np.abs(ev) < 1e3 * max(kk, 1)]; return max(ev.real)
+    """largest growth rate from the full linear system: exact determinant in rational numbers, roots at 60 digits (review NWT9R, correction 6: double precision invented growth at k = 1e5)"""
+    l_, w_, pb_, pc_, kk, vb_, vc_ = [sp.Rational(float(v_)) for v_ in (l_, w_, pb_, pc_, kk, vb_, vc_)]; sg = sp.symbols("sigma"); c = 2 + 3 * l_
+    Db, Dc = sg + sp.I * kk * vb_, sg + sp.I * kk * vc_
+    m = sp.Matrix([[6 * c * sg ** 2 + 4 * kk ** 2, -2 * c * kk * sg, 4 * kk ** 2, 0, 0, 0, 0],
+                   [2 * c * kk * sg, -2 * l_ * kk ** 2 + pb_ + pc_, 0, 0, 0, pb_ * Db, pc_ * Dc],
+                   [4 * kk ** 2, 0, 0, 4 * kk ** 2, 0, pb_ * kk, pc_ * kk],
+                   [0, 0, 4 * kk ** 2, -4 * kk ** 2, -4 * kk ** 2, 0, -sc * pc_ * kk],
+                   [0, 0, 0, -4 * kk ** 2, 4 * w_ * kk ** 2, 0, 0],
+                   [0, -pb_ * Db, pb_ * kk, 0, 0, -pb_ * Db ** 2, 0],
+                   [0, -pc_ * Dc, pc_ * kk, -sc * pc_ * kk, 0, 0, -pc_ * Dc ** 2]])
+    return max(float(sp.re(q_)) for q_ in sp.Poly(sp.expand(m.det(method="berkowitz")), sg).nroots(n=60, maxsteps=500))
 for w_ in (1.0, 10.0):
     vcl = math.sqrt(1e-3 / (w_ * 2.003)); base = 0.5 * math.sqrt(1 + w_ * fb)
     for nm, i_ in (("baryons", 0), ("cold", 1)):

@@ -166,6 +166,24 @@ theorem repaired_form_positive (l xi H O x y : ℝ) (hl : 0 < l) (hH : 0 < H) (h
 /-- The clock's own wave is stable for every `λ > 0`, `W > 0`. -/
 theorem clock_wave (l w : ℝ) (hl : 0 < l) (hw : 0 < w) : 0 < l / (w * (2 + 3 * l)) := by positivity
 
+/-! The five altered statements of `NWT9_MUTATE.lean` are false, not only unproved. -/
+
+theorem m1_false : ¬ ∀ g rb rc lPhi lPsi lEta lphi : ℝ, lPsi = lPhi → lPsi - lEta = g * (rb + rc) → lPhi - lEta - lphi = 0 → lphi = g * rb := by
+  intro h; have := h 1 1 1 2 2 0 2 rfl (by norm_num) (by norm_num); norm_num at this
+
+theorem m2_false : ¬ ∀ A p : ℝ, 4 * A * (A - p) - 2 * (A - p) ^ 2 + 4 * (A - p) * p = 2 * (A - p) ^ 2 := by
+  intro h; have := h 2 1; norm_num at this
+
+theorem m3_false : ¬ ∃ eta : ℝ, (1 : ℝ) * 1 ^ 3 * 1 * exp (-eta) = 0 := by
+  rintro ⟨eta, h⟩; have := exp_pos (-eta); simp at h
+
+theorem m4_false : ¬ ∀ l xi H O x y : ℝ, 0 < l → 0 < H → 0 < xi → (x ≠ 0 ∨ y ≠ 0) →
+    0 < l * x ^ 2 + 4 * H * O * x * y + 9 * xi * H ^ 2 * y ^ 2 := by
+  intro h; have := h 1 (1 / 100) 1 1 (-1) 1 (by norm_num) (by norm_num) (by norm_num) (Or.inr one_ne_zero); norm_num at this
+
+theorem m5_false : ¬ ∀ l w : ℝ, l < 0 → 0 < w → 0 < l / (w * (2 + 3 * l)) := by
+  intro h; have := h (-1 / 3) 1 (by norm_num) (by norm_num); norm_num at this
+
 end NWT9
 
 #print axioms NWT9.equal_fall_no_law
