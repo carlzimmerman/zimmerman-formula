@@ -6,12 +6,12 @@ OUT = []
 def P(s=""): print(s, flush=True); OUT.append(str(s))
 R = {}
 for p in glob.glob(HERE + "/runs/B*.json"): q = re.match(r"B(\d+)_N(\d+)_([a-z]+)_([a-zA-Z0-9]+)(_[\w.]+)?\.json", os.path.basename(p)).groups(); R[q] = json.load(open(p))
-ref = lambda t: t if t in ("_s2", "_s3", "_ns") else None
+ref = lambda t: next((x for x in ("_s2", "_s3", "_ns") if t and t.endswith(x)), None)
 def pct(b, n, f, l, t, z, k, i):
     r = R.get((b, n, f, l, t)); s = R.get((b, n, "canonical", "none", ref(t)))
     if r is None or s is None or k not in r[z] or k not in s[z]: return None
     return 100 * (math.sqrt(r[z][k][i] / s[z][k][i]) - 1)
-LW = ("T1T2", "T2", "T1"); G_ = [("4.2", "3"), ("3.0", "3"), ("2.2", "3")]; M_ = [("2.0", "0.05"), ("2.0", "0.2"), ("0.0", "0.05"), ("0.0", "0.2")]; TG = [("64", None), ("128", None), ("128", "_s2"), ("128", "_s3"), ("256", None), ("128", "_ns"), ("128", "_dl"), ("64", "_ex"), ("128", "_ex"), ("64", "_sig.02"), ("64", "_sig.03"), ("64", "_sig.08")]; WORD = ("_s2", "_s3", "_ns", "_dl", None)
+LW = ("T1T2", "T2", "T1"); G_ = [("4.2", "3"), ("3.0", "3"), ("2.2", "3")]; M_ = [("2.0", "0.05"), ("2.0", "0.2"), ("0.0", "0.05"), ("0.0", "0.2")]; TG = [("64", None), ("128", None), ("128", "_s2"), ("128", "_s3"), ("256", None), ("128", "_ns"), ("128", "_dl"), ("64", "_ex"), ("128", "_ex"), ("64", "_sig.02"), ("64", "_sig.03"), ("64", "_sig.08"), ("128", "_sig.02"), ("128", "_sig.02_s2"), ("128", "_sig.03"), ("128", "_sig.03_s2")]; WORD = ("_s2", "_s3", "_ns", "_dl", None)
 fmt = lambda x: "    --" if x is None else f"{x:+7.2f}"
 P("BRC5 mesh runs over the standard run of the same seed, per cent in amplitude. _s2, _s3 other seeds; _ns twice the time steps; _dl half the step in ball size; _ex centre factor from the excess density (reading B); _sig other sigma (information)")
 for title, b, cols, i in (("GAS LINE (5): ordinary-matter density, k = 3, z 4.2 / 3 / 2.2", "20", G_, 1), ("  information: cells clipped at contrast 100", "20", G_, 3), ("  information: forest flux, k = 3 (stand-in)", "20", G_, 2), ("  information: ordinary matter, k = 1", "20", [("4.2", "1"), ("3.0", "1"), ("2.2", "1")], 1), ("  information: all matter, k = 3", "20", G_, 0), ("GROWTH LINE (2): all matter, z 2 k 0.05, z 2 k 0.2, today k 0.05, today k 0.2", "100", M_, 0), ("  information: all matter, k = 1, z 2, 1, 0.5, today", "100", [("2.0", "1"), ("1.0", "1"), ("0.5", "1"), ("0.0", "1")], 0), ("  information: k = 0.2, z 1, 0.5, today", "100", [("1.0", "0.2"), ("0.5", "0.2"), ("0.0", "0.2")], 0), ("  information: 50 Mpc box, all matter, k = 0.2 today, k = 1 at z 1, today", "50", [("0.0", "0.2"), ("1.0", "1"), ("0.0", "1")], 0)):
@@ -20,7 +20,7 @@ for title, b, cols, i in (("GAS LINE (5): ordinary-matter density, k = 3, z 4.2 
         for l in LW:
             for n, t in TG:
                 v = [pct(b, n, f, l, t, z, k, i) for z, k in cols]
-                if any(x is not None for x in v): P(f"[{f:9s}] {l:5s} N{n}{t or '':8s} " + " ".join(fmt(x) for x in v))
+                if any(x is not None for x in v): P(f"[{f:9s}] {l:5s} N{n}{t or '':10s} " + " ".join(fmt(x) for x in v))
 P("\nMATCHED HALOS (friends of friends, link 0.2, cold particles; same seed): mass with the law over mass without, dex, median (16 to 84 per cent), by standard mass; then number of halos above that mass over the standard number")
 for (b, n, f, l, t), r in sorted(R.items(), key=lambda x: (x[0][0], x[0][1], x[0][3], x[0][2], str(x[0][4]))):
     if l == "none": continue

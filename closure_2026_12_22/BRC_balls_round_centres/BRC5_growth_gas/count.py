@@ -25,8 +25,8 @@ for k in keys:
     r = row(*k)
     if r is None: continue
     ROW[k] = r; P(f"[{k[1]:9s}] start {k[0]:4s} {k[2]:4s} sigma {k[3]:g}{' D from the excess' if k[4]==0 else ''}: lg M 10 to 15: " + "  ".join(f"{a[0]:+.2f} | {a[1]:+.2f} | {a[2]:.2f} | {a[3]:.2f}" for a in r))
-P("\n== 2. Count of halos over the standard count at the same M200c, and the halo at fixed ordinary mass (change in dex; line 0.2)"); L0 = lumps(); P0 = bmf(); y0, _, e0, _ = match(L0, P0, .2); at = lambda y, l: float(np.interp(l, B, y)); SM = (11., 11.5, 12., 12.5, 13., 13.5, 14., 14.5)
-P(f"  standard: miss of the matched counts {100*e0:.1f} per cent; lg M200c at lg M_b {', '.join(map(str, SHOW))}: " + ", ".join(f"{at(y0, l):.2f}" for l in SHOW)); RES["lgMb"] = B.tolist(); RES["standard"] = y0.tolist(); RES["show"] = SHOW; RES["change"] = {}; RES["lgM200c"] = {}
+P("\n== 2. Count of halos over the standard count at the same M200c, and the halo at fixed ordinary mass (change in dex; line 0.2)"); L0 = lumps(); P0 = bmf(); y0, _, e0, _ = match(L0, P0, .2); at = lambda y, l: float(np.interp(l, B, y)); share = lambda x, n, c: float(np.trapz(np.where(x > c, 10 ** np.minimum(x, 17) * n, 0), x) / (N['OMC'] * 2.77536627e11 * h * h)); SM = (11., 11.5, 12., 12.5, 13., 13.5, 14., 14.5)
+P(f"  standard: miss of the matched counts {100*e0:.1f} per cent; lg M200c at lg M_b {', '.join(map(str, SHOW))}: " + ", ".join(f"{at(y0, l):.2f}" for l in SHOW)); P(f"  standard: share of all matter inside halos over 1e10 / 1e11.5: {', '.join(f'{share(L0[0], L0[2], c):.2f}' for c in (10., 11.5))}"); RES["lgMb"] = B.tolist(); RES["standard"] = y0.tolist(); RES["show"] = SHOW; RES["change"] = {}; RES["lgM200c"] = {}
 for k, r in ROW.items():
     l200 = np.log10(r[:, 4]); lf = np.log10(r[:, 5]); W = {}
     up = np.interp(L0[0], l200, r[:, 0]); x = L0[0] + up; W["a"] = (x, L0[1] / np.gradient(x, L0[0]))
@@ -34,10 +34,15 @@ for k, r in ROW.items():
     nm = "|".join(map(str, k)); RES["change"][nm] = {}; RES["lgM200c"][nm] = {}
     for w, (x, n) in W.items():
         y, _, e, _ = match((x, n), P0, .2); d = [at(y, l) - at(y0, l) for l in SHOW]; ra = [float(np.exp(np.interp(m, x, np.log(np.maximum(n, 1e-300))) - np.interp(m, L0[0], np.log(L0[1])))) for m in SM]; RES["change"][nm][w] = d; RES["lgM200c"][nm][w] = y.tolist()
-        P(f"[{k[1]:9s}] start {k[0]:4s} {k[2]:4s} sigma {k[3]:g}{' D from the excess' if k[4]==0 else ''}, way ({w}): count x " + " ".join(f"{v:.2f}" for v in ra) + f" at lg M200c {SM[0]:g} to {SM[-1]:g} | halo at fixed M_b " + " ".join(f"{v:+.2f}" for v in d) + f" ({'holds' if max(map(abs, d)) <= .2 else 'MOVED'}; miss {100*e:.0f})")
+        P(f"[{k[1]:9s}] start {k[0]:4s} {k[2]:4s} sigma {k[3]:g}{' D from the excess' if k[4]==0 else ''}, way ({w}): count x " + " ".join(f"{v:.2f}" for v in ra) + f" at lg M200c {SM[0]:g} to {SM[-1]:g} | halo at fixed M_b " + " ".join(f"{v:+.2f}" for v in d) + f" ({'holds' if max(map(abs, d)) <= .2 else 'MOVED'}; miss {100*e:.0f}) | share of all matter inside halos (M200c, no companions) over 1e10 / 1e11.5 Msun: {', '.join(f'{share(x, n * L0[2] / np.maximum(L0[1], 1e-300), c):.2f}' for c in (10., 11.5))}")
 P("\n== 3. Where a lone group's shells stand still today (Mpc), T1 + T2 against Newton, and the mass inside"); 
 for k in keys[:12]:
     if k in ROW and k[2] == "T1T2": P(f"[{k[1]:9s}] start {k[0]}: " + "; ".join(f"M200c {10**0*a[4]*10**a[0]:.1e}: {a[6]:.2f} (Newton's halo of {a[4]:.1e}: {a[7]:.2f})" for a in ROW[k]))
+P("  the edge for 2e12 Msun inside it, D from the true blurred density of the shells (quick_look/edge2.py, all mass at a point: Newton 0.99, law 1.30 / 1.32; Local Group 0.93 +- 0.12):")
+for p in ("hist", "mean"):
+    for f, l, s, x in [("canonical", "none", .05, 1.)] + [(f, l, s, x) for f in FEET for l, s, x in (("T1T2", .05, 1.), ("T1T2", .05, 0.), ("T1T2", .02, 1.), ("T1T2", .03, 1.), ("T1T2", .08, 1.))]:
+        g = [get(M, p, f, l, s, x) for M in MS_[:4]]; g = [d["edge"] for d in g if d and d["edge"]]
+        if len(g) >= 2: g = np.log(np.array(sorted(g, key=lambda e: e[1]), float)); P(f"[{f:9s}] start {p} {l:4s} sigma {s:g}{' D from the excess' if x == 0 else ''}: {math.exp(np.interp(math.log(2e12), g[:, 1], g[:, 0])):.2f} Mpc")
 P("\n== 4. Mass inside r over Newton's, the same halo, T1 + T2"); RR = (.03, .1, .2, .3, .5, 1., 2.); P("  r, Mpc: " + ", ".join(map(str, RR)))
 for f in FEET:
     for p in ("hist", "mean"):

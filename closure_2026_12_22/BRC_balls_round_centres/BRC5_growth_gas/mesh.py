@@ -90,7 +90,7 @@ def run(box, ng, aend, f, law, dlr=.2, ns=24, seed=1, ai=1 / 50, amp=1., sig=SIG
                 if s_.sum() < 2 or k1 > math.pi / M.cell * .8: continue
                 p = lambda q: float((mult[s_] * np.abs(q[s_]) ** 2).sum()); r[b] = [p(km), p(kb)] + ([p(fk), p(ck)] if fk is not None else [])
             if halos and z in (0., 1.):
-                lab, cnt = fof(xc, ng, .2, 20); r["fof_counts"] = np.sort(cnt[cnt >= 20])[::-1].tolist(); np.savez_compressed(f"{HERE}/runs/F{halos}_z{z:g}.npz", lab=np.where(cnt[lab] >= 20, lab, -1).astype(np.int32))
+                lab, cnt = fof(xc, ng, .2, 20); r["fof_counts"] = np.sort(cnt[cnt >= 20])[::-1].tolist(); np.savez_compressed(f"{HERE}/runs/F{halos}_z{z:g}.npz", lab=np.where(cnt[lab] >= 20, lab, -1).astype(np.int32), x=(xc * (65536 / ng)).astype(np.uint16))      # cold particles' group and place
             res[z] = r
     t0 = time.time()
     for i in range(len(las)):       # leapfrog, kicks centred
@@ -129,5 +129,8 @@ if __name__ == "__main__" and "control" in sys.argv:
     P(f"controls failed: {BAD}"); open(os.path.join(HERE, f"mesh_control{'_MUTATE' if MUT else ''}.out"), "w").write("\n".join(OUT) + "\n"); sys.exit(1 if BAD else 0)
 if __name__ == "__main__" and "run" in sys.argv:
     i = sys.argv.index("run"); box, ng, aend, f, law = sys.argv[i + 1:i + 6]; kw = dict(x.split("=") for x in sys.argv[i + 6:]); tag = kw.pop("tag", ""); kw = {k: (float(v) if k in ("dlr", "amp", "sig", "rmin", "x2") else int(v)) for k, v in kw.items()}; os.makedirs(HERE + "/runs", exist_ok=True); nm = f"B{box}_N{ng}_{f}_{law}{tag}"
+    if os.path.exists(f"{HERE}/runs/{nm}.json"): print("there already", nm); sys.exit(0)
+    try: os.close(os.open(f"{HERE}/runs/{nm}.claim", os.O_CREAT | os.O_EXCL))          # two run lists may hold the same run
+    except FileExistsError: print("being run", nm); sys.exit(0)
     if kw.get("halos"): kw["halos"] = nm
     r = run(float(box), int(ng), float(aend), f, law, **kw); json.dump(r, open(f"{HERE}/runs/{nm}.json", "w"), indent=0); print("done", box, ng, f, law, tag, flush=True)

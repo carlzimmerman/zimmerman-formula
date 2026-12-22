@@ -13,3 +13,9 @@
 9. A convergence check of the lone halo was stopped by another lane by mistake and run again; no number of the stopped run is used.
 10. **A limit on dying peaks** (LIM in pm.c), added after the first control run and before any growth run. When a peak is about to die its place moves without bound and one radius of the ladder can carry a huge pull (one random field in seven).
    In the exact law this is spread over the radius and stays finite. The mesh now holds the least slope at a tenth of the mean one, only in that part of the pull.
+11. **A third way to count halos, measured on the mesh** (halos_mesh.py): the k-th heaviest halo with the law against the k-th heaviest without, same sky. CANDIDATES.md planned only a check of the same halos above 1e13 Msun. Written after way (a) had turned out to put
+   more than all matter into halos (share printed in count.out), so (a) cannot be right for small halos. The three ways are all printed. New boxes for it: 25 and 50 Mpc, 128^3, two seeds.
+12. Masses 1e10 and 1e15 were added to the lone halos: the count needs them at its ends.
+13. run_mesh3.sh and run_mesh4.sh are the planned runs in another order, so that the 256^3 gas box comes early.
+14. The controls were run again after point 10's change; control_exits.txt and mesh_control*.out are from that run.
+15. sigma 0.03 and 0.02 were run again on 128^3 with two seeds (run_mesh5.sh), after 64^3 had shown both inside the growth and gas lines. Information only: sigma is not re-tuned, 0.05 decides.

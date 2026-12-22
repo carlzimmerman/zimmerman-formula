@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BRC5 section 2: lone halos under the ball law, from shells.  halo.py one MASS PROFILE FOOTING LAW SIGMA X2 -> runs/H_...json ; halo.py control ; halo.py table -> halo.out"""
+"""BRC5 section 2: lone halos under the ball law, from shells.  halo.py one MASS PROFILE FOOTING LAW SIGMA X2 -> runs/H_...json (count.py makes the table)"""
 from sphere import *
 import sphere as S, json, glob
 Z = (0, .25, .5, .75, 1, 1.5, 2, 3, 4)
