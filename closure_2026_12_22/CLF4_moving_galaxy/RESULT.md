@@ -94,7 +94,7 @@ LVM1's lensing and speeds of the companions of lone galaxies, with one change: t
 - **Pushes that swing back and forth.** The blind reader notes that an orbiting neighbour turns the sign round again and can hit the halo's own rhythm (0.1 to 8 Gyr). Only growing pushes are tested.
 - **Strong pushes.** Above about 0.01 to 0.02 a0 a slowly pushed halo starts to lose its edge.
 - Discs are thin sheets in the bend, round bodies in the halo's answer.
-- Pairs of large galaxies, such as the Milky Way and Andromeda: a soft clock would slow their approach too. Not computed here; done afterwards in LGF1 (`../LGF1_slow_fall_local_group/RESULT.md`): it cannot tell.
+- Pairs of large galaxies, such as the Milky Way and Andromeda: a soft clock would slow their approach too. Not computed here; done afterwards in LGF1 (`../LGF1_slow_fall_local_group/RESULT.md`): it cannot tell. Many lone pairs followed in MGP1 (`../MGP1_many_galaxy_pairs/RESULT.md`): a soft clock is strained there, not ruled out, and not firmly.
 
 ## Checks
 

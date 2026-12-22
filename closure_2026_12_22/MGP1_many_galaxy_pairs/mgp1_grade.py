@@ -1,4 +1,4 @@
-"""MGP1 sections 4, 6 and 7 (f), (g): the real pairs. python3 -B mgp1_grade.py -> mgp1_grade.out, mgp1_grade.json"""
+"""MGP1 sections 4, 6 and 7 (g): the real pairs. python3 -B mgp1_grade.py -> mgp1_grade.out, mgp1_grade.json"""
 from mgp1_lib import *; import json; from concurrent.futures import ProcessPoolExecutor
 DATA = {"main": {}, "z < 0.10": dict(zmax=.10), "third 0.6 dex": dict(third=.6), "|dv| < 1500": dict(W=1500.), "DESI redshifts only": dict(desi=True)}; EXTRA = ("red pairs", "mixed or blue", "light half", "heavy half"); NB = 500
 def cut(T, k): return {a: (b[k] if isinstance(b, np.ndarray) else b) for a, b in T.items()}
@@ -23,5 +23,4 @@ if __name__ == "__main__":
         w = "NOT EVALUABLE" if not ok else "CANNOT TELL" if n == 0 else "NO ROOM" if MU[n - 1] >= 3.5 else f"FLOOR {MU[n-1]:g}"; c = .95 if f == "canonical" else .76; L.append(f"WORD {f}: {w}; STRAINED or worse at mu_K {[m for m in MU if W[m] >= 3]}; CTS1's window ({c}): {word(W[c]) if ok else 'NOT EVALUABLE'} {W[c]:.2f}"); out["WORD " + f] = w
         q = os.path.join(HERE, f"mgp1_forecast_MUTATE_{f}.json")
         if os.path.exists(q): p = json.load(open(q)); x = g("main", p["main|0"])[0]; y = out[f"{f}|0"]["main"]; L.append(f"(g) MUTATE {f}: push turned round, S at mu_K 0 main {x:.2f} against {y:.2f}: " + ("changed by more than 2" if abs(x - y) > 2 else "NOT CHANGED BY 2"))
-    X = desi(shift=6000.); L.append(f"(f) every second galaxy moved by 6000 km/s: {len(X['R'])} chance pairs left of {sum(R['main']['n'])}" + ("" if len(X["R"]) < 40 else f"; floor shares {r_(widths(X)[1][0])}"))
     json.dump(out, open(HERE + "/mgp1_grade.json", "w"), indent=0); open(HERE + "/mgp1_grade.out", "w").write("\n".join(L) + "\n"); print("\n".join(L))

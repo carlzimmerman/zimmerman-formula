@@ -22,8 +22,8 @@ def desi(shift=0., **kw):
     from astropy.io import fits
     fl = np.array(fits.open(os.path.join(R1.REPO, "_external_data", "desi_dr1_bgs_groups_v1.0", "bgs-groups-dr1-v1.0.fits"), memmap=True)[1].data["Z_ASSIGNED_FLAG"]).astype(int)[g]; un = np.flatnonzero(~c["meas"]); TU = cKDTree(c["u"][un]); T = cKDTree(u); h = np.flatnonzero(cand); nb = T.query_ball_point(u[h], 1. / DA[h], workers=4); n = np.array([len(x) for x in nb]); I = np.repeat(h, n); J = np.concatenate([np.array(x, int) for x in nb]); k = I != J; I, J = I[k], J[k]; dv = C * (z[J] - z[I]) / (1 + z[I]); R = np.sqrt(((u[J] - u[I]) ** 2).sum(1)) * DA[I] * 1e3; ap = c["ap"][g]; mb = np.full(len(g), 99.)
     for t, x in zip(h, TU.query_ball_point(u[h], .3 / DA[h], workers=4)): mb[t] = c["ap"][un[x]].min() if len(x) else 99.
-    if shift: s = np.where(np.arange(len(g)) % 2 == 0, shift, 0.); dv = dv + s[J] - s[I]
-    k = np.abs(dv) < 1500 if not shift else np.abs(dv) < 1500
+    if shift: dv = dv + np.where(I < J, shift, -shift)                    # every pair pulled apart in redshift: only chance pairs can remain
+    k = np.abs(dv) < 1500
     a, b, r, v = lone(I[k], J[k], R[k], dv[k], lm, cand, o["third"], o["W"], lambda a, b: min(mb[a], mb[b]) <= max(ap[a], ap[b])); q = c["q"][g]
     keep = (fl[a] == 0) & (fl[b] == 0) if o["desi"] else np.ones(len(a), bool); return dict(R=r[keep], dv=v[keep], l1=lm[a][keep], l2=lm[b][keep], z=z[a][keep], red=((q[a] == 1).astype(int) + (q[b] == 1))[keep], W=o["W"])
 def simbase():
