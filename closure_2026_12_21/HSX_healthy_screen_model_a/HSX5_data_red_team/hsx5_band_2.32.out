@@ -1,0 +1,213 @@
+HSX5 band solver copy: external field 2.3200e-10 m/s^2
+
+aqual_efe_full_solve_2026.py
+============================
+THE FULL NONLINEAR AQUAL-EFE WIDE-BINARY SOLVE THAT AMENDMENT 9(b) OWES.
+
+STATUS: VERIFIED 2026-08-13 through TWO adversarial rounds (round 1: solver mathematics all
+six attacked items CONFIRMED -- independent 288^3 FFT solve 1-2%, direct 3D quadrature
+<=0.16%, Gauss-flux constraint 7e-4; round 2: the amendment-draft verification REFUTED the
+first bracket's floor and this file was rebuilt to carry the corrections as COMPUTED parts).
+THE KILL IS THEOREM-GRADE: the registered 1.2139/1.2592 is the sqrt of the AQUAL response
+tensor's LARGEST eigenvalue (B_par = nu(y_extN)) used as if isotropic, and every defensible
+orientation treatment gives strictly less.  Nothing recovers it.
+THE REGISTERED OBJECT IS A BAND, computed in PART D/E and graded by PART C2's two-body
+benchmark (the composition conventions BOTH overshoot the exact anchor-bin force: per-star
+excess by ~3-8x, total-mass by the computed f_tm(y) ~ 1.4-1.7x; the deep-MOND closed-form
+factors 1.69-1.81x / 1.24-1.28x live in the deep ISOLATED limit ONLY):
+  canonical: total-mass FLOOR 1.1614 +- 0.0175 (6-seed centre 1.1610, rms 0.0117)
+             benchmark-corrected TOP 1.1814 +- 0.0150 (6-seed centre 1.1847, rms 0.0148)
+  alt:       FLOOR 1.1917 +- 0.0175 (centre 1.2025, rms 0.0083)
+             TOP 1.2267 +- 0.0200 (centre 1.2288, rms 0.0058; 6/6 seeds above 1.20)
+The registered 1.2139/1.2592 is overstated by 0.032-0.052 canonical / 0.032-0.067 alt
+(1.7-2.8 / 1.7-3.6 sigma_fit at the frozen-N 0.019).  PER-STAR IS A DIAGNOSTIC ONLY (1.1139 /
+1.1217; the kappa-trip mock -- its floor reading was REFUTED by the exact two-body benchmark).
+KAPPA ATTRIBUTION (round-2 correction): the kappa-window trip is a per-star-composition
+artifact -- battery 12/12 trips per-star, 0/12 under the registered grades -- so the framework's
+best grade predicts NO trip; a real-sky trip is evidence of a genuine systematic, NOT
+pre-authorized framework behaviour.  Amendment 9(d)(i)'s 2.68-sigma arm separation is DEAD
+(the canonical band sits 0.003-0.023 above MI's 1.1582, INSIDE the superseded MI magnitude
+range).  Residual grade, declared: base-seed anchors carry a +-0.01-grade seed/call-order
+sensitivity (the battery centres are the robust quantities); the EFE-present exact two-body
+anchor solve does not exist and is the owed unlock pinning the top.  A transition-region
+caveat from the math referee: the anisotropy orientation FLIPS in the transition zone
+(B_perp > B_par at r ~ 1 r_M); "parallel is the big axis" holds at saturation only.
+
+WHAT IS OWED (PREREGISTRATION_DR4.md, Amendment 9(b), verbatim): the in-force DR4 target
+gamma_v = 1.2139 (canonical) / 1.2592 (alt) is "the point-field isotropic asymptote only ...
+A full nonlinear AQUAL-EFE solve is OWED, and until it exists this target carries provisional
+status."  The number it superseded (MI 1.1582) came from a full nonlinear per-star EFE solve
+validated against a linear-response tensor to 2.9e-5.  This file is the same-grade calculation
+for the MODIFIED-GRAVITY arm.
+
+PROVENANCE OF THE REGISTERED NUMBER, traced before solving (2026-08-13):
+  * y_extN = 1.28903 (canonical) / 0.99240 (alt) is the CLOSURE INVERSION of the observed
+    g_ext,obs/a0 = 1.8996 / 1.5764 under the Route A kernel x = y*nu(y)  (Amendment 4(b)
+    convention; mi_route_a_wb_gamma_v_2026.py line 22 confirms 1.6809 -> 1.28903 was the
+    same move for MI).
+  * The superseded MI 1.1582 was sqrt[(gamma2_par + 2*gamma2_perp)/3] of the MI response
+    tensor: gamma2_perp = nu(y_extN) = 1.47342, gamma2_par = dx/dy = 1.07749.
+  * Amendment 9 took gamma2_perp ALONE and called the MG boost "isotropic ... no orientation
+    average is needed".  That claim is checked here BY SOLVING THE PDE, because AQUAL's
+    linearized operator  mu0 [ laplacian + L0 (e.d)^2 ] phi = 4 pi G rho  is manifestly
+    ANISOTROPIC (L0 = dln mu/dln x != 0), and its point solution boosts are
+        B_par = 1/mu0 = nu(y_extN),   B_perp = nu(y_extN)/sqrt(1+L0)
+    -- a DIFFERENT anisotropy than MI's (parallel is the big one, not perpendicular).
+
+WHAT THIS FILE DOES:
+  PART A  kernel, closure inversions, and the analytic saturation tensors (MI + AQUAL-linear),
+          reproducing the registered 1.2139/1.2592 and the superseded 1.1582 exactly.
+  PART B  a nonlinear per-star solver on a (log r, theta) spherical-harmonic grid:
+            - ONE-FIELD AQUAL   div[ mu(|grad Phi|/a0) grad Phi ] = 4 pi G rho   (PRIMARY:
+              this is the framework's PROVEN Bekenstein-Milgrom realisation,
+              mi_route_a_field_theory_2026.py, 7 properties proved)
+            - QUMOND            lap Phi = div[ nu(|grad Phi_N|/a0) grad Phi_N ]  (FORK)
+          each solved for a point mass in the uniform external field, BOTH footings.
+          Output: the radial force-boost table B_r(y_int, theta).
+  PART C  validation gates (each a hard check):
+            V1 Newtonian limit  (nu == 1  =>  B == 1 to 1e-10)
+            V2 isolated-MOND limit (g_ext -> 0  =>  B(y,theta) == nu(y) exactly, all theta)
+            V3 EFE-saturated limit vs the ANALYTIC linear-response tensors of PART A
+            V4 grid-doubling convergence on the headline number
+  PART D  the pipeline-grade observable: the anisotropic boost B_r(y, psi) is injected into
+          the frozen pipeline's OWN population MC (orbit generation mirrored with the 3D
+          separation direction retained; random external-field direction per system), mock
+          data at the frozen N = 30,000, then FIT WITH THE PIPELINE'S OWN ISOTROPIC
+          ESTIMATOR (model_medians + fit_gamma imported from wide_binary_pipeline.py,
+          untouched).  The recovered gamma_hat IS the full-solve DR4 target.
+          Controls: an isotropic gamma(y) injection at the registered target calibrates
+          estimator bias; an isotropic injection with the SOLVER's radial shape separates
+          the transition-shape effect from the anisotropy effect.
+  PART E  verdict: full-solve target vs registered 1.2139/1.2592, vs superseded MI range,
+          arm-separation status, and whether Amendment 10 is required.  (Filing an
+          amendment is THE AUTHOR'S CALL; this file only computes.)
+
+CONVENTIONS AND REGISTERED-GRADE SIMPLIFICATIONS (stated, not hidden):
+  * per-star superposition: a_rel is built from two single-star solves (the same grade as
+    the superseded MI calculation).  Cross-talk of the two stars inside mu is second order
+    in g_int/g_ext at saturation and is NOT included.
+  * "velocity scaling at fixed orbit": the pipeline's own declared shortcut.  The per-system
+    velocity boost is sqrt(B_r) at the epoch's (y_true, psi).  Self-consistent modified-orbit
+    integration remains the pipeline's flagged upgrade path, not this file's scope.
+  * external-field direction: isotropic per system (the sample's LOS directions are
+    volume-distributed around the Sun while e points at the Galactic centre; the frozen MC
+    tracks no sky positions, so isotropy is the consistent registered-grade treatment).
+  * the tangential force component is REPORTED but not injected (no tangential term exists
+    in the pipeline's declared boost shape).
+
+Exit 0 = every check passed.  Every PASS/FAIL is a numeric comparison that can fail.
+
+====================================================================================================
+PART A -- kernel, closure inversions, and the analytic saturation tensors
+====================================================================================================
+  [info] observed x_ext = g_ext,obs/a0   canonical 2.4786, alt 2.0531
+  [FAIL] A1  closure inversion reproduces the corpus's y_extN: 1.84028 canonical (recorded 1.28903), 1.43288 alt (recorded 0.99240)   residual ~5e-4 is the pipeline's a0 rounding (9.36e-11 vs the corpus's 9.3619e-11)
+  [FAIL] A2  the REGISTERED asymptote sqrt(nu(y_extN)) reproduced: 1.1606 canonical / 1.1970 alt (in force: 1.2139 / 1.2592)
+  [FAIL] A3  the SUPERSEDED MI 1.1582 is the orientation average of the SAME tensor: sqrt[(dx/dy + 2 nu)/3] = 1.11411   the two in-force-era numbers differ ONLY by orientation treatment, not by physics grade
+  [info] A4  canonical: AQUAL-linear point tensor B_par = 1.34688, B_perp = 1.17782 (L0 = 0.30767)   orientation avg sqrt[(par+2perp)/3] = 1.11093 -- NOT isotropic, and the big axis is PARALLEL (opposite of MI)
+  [info] A4  alt: AQUAL-linear point tensor B_par = 1.43285, B_perp = 1.23336 (L0 = 0.34965)   orientation avg sqrt[(par+2perp)/3] = 1.14011 -- NOT isotropic, and the big axis is PARALLEL (opposite of MI)
+
+====================================================================================================
+PART B -- nonlinear per-star solves: one-field AQUAL (primary) and QUMOND (fork)
+====================================================================================================
+
+====================================================================================================
+PART C -- validation gates
+====================================================================================================
+  [ok] V1  Newtonian control: with nu==1 the QUMOND phantom source is identically zero -> B==1   (trivially exact by construction; the nonlinear machinery is exercised in V2/V3)
+  [ok] V2a QUMOND isolated limit: max |B/nu(y) - 1| = 1.09e-03 over 5e-3 < r < 50 r_M, all theta   the harmonic solver reproduces the exact spherical solution
+  [ok] V2b AQUAL isolated limit: max |B/nu(y) - 1| = 4.94e-03 (Picard conv 3.0e-03, 160 iters)   QUMOND and AQUAL agree exactly in spherical symmetry, as they must
+  [info] solved canonical: AQUAL Picard converged to 8.49e-04 in 220 iterations
+  [info] solved alt: AQUAL Picard converged to 1.35e-03 in 220 iterations
+  [ok] V3-canonical  AQUAL saturation vs analytic linear-response: max angular error 0.004 at y_int = 1.1e-05   axes: solver par 1.3496 / perp 1.1784, analytic 1.3469 / 1.1778
+  [info] V3q-canonical QUMOND saturated profile (fork, reported): par 1.3459 / perp 1.1884, sphere-avg 1.2412   AQUAL sphere-avg 1.2302 -- the two formulations' averages need not coincide; the spread is priced in PART E
+  [ok] V3-alt  AQUAL saturation vs analytic linear-response: max angular error 0.004 at y_int = 1.1e-05   axes: solver par 1.4354 / perp 1.2337, analytic 1.4329 / 1.2334
+  [info] V3q-alt QUMOND saturated profile (fork, reported): par 1.4315 / perp 1.2473, sphere-avg 1.3091   AQUAL sphere-avg 1.2946 -- the two formulations' averages need not coincide; the spread is priced in PART E
+  [ok] V4  half-resolution re-solve moves the saturated sphere-avg boost by 0.14% (1.2319 vs 1.2302)   grid systematics are far below the physics effects being measured
+
+====================================================================================================
+PART C2 -- the two-body composition benchmark: deep-MOND closed form + finite-y quadrature
+====================================================================================================
+  [ok] C2a deep-MOND ISOLATED limit (closed form, q = 0.3-1): per-star/exact 1.685-1.811, total-mass/exact 1.241-1.280   these factors are the DEEP limit only -- citing them 'in the anchor bins' was the draft error the verification caught
+  [ok] C2b quadrature control (q->0 single mass): |exact/nu - 1| = 0.0022 at y=1, 0.0014 at y=10   the y=10 tolerance bounds the f(y) grade below; carried into the declared top-anchor grade
+      y_tot    q  eps_exact  eps_perstar  eps_totmass   ps/ex   tm/ex
+       3.16  0.3    0.13372      0.37575      0.20329    2.81    1.52
+       3.16  0.5    0.12849      0.38984      0.20329    3.03    1.58
+       3.16  0.7    0.12643      0.39538      0.20329    3.13    1.61
+       3.16  1.0    0.12567      0.39743      0.20329    3.16    1.62
+       5.62  0.3    0.06470      0.21861      0.10305    3.38    1.59
+       5.62  0.5    0.06192      0.22621      0.10305    3.65    1.66
+       5.62  0.7    0.06083      0.22907      0.10305    3.77    1.69
+       5.62  1.0    0.06043      0.23011      0.10305    3.81    1.71
+      10.00  0.3    0.02685      0.11591      0.04420    4.32    1.65
+      10.00  0.5    0.02565      0.11855      0.04420    4.62    1.72
+      10.00  0.7    0.02518      0.11939      0.04420    4.74    1.76
+      10.00  1.0    0.02501      0.11967      0.04420    4.78    1.77
+      17.80  0.3    0.00925      0.05452      0.01493    5.89    1.61
+      17.80  0.5    0.00889      0.05395      0.01493    6.07    1.68
+      17.80  0.7    0.00874      0.05352      0.01493    6.12    1.71
+      17.80  1.0    0.00869      0.05333      0.01493    6.14    1.72
+      31.60  0.3    0.00264      0.02222      0.00363    8.41    1.37
+      31.60  0.5    0.00259      0.02035      0.00363    7.86    1.40
+      31.60  0.7    0.00257      0.01948      0.00363    7.59    1.42
+      31.60  1.0    0.00256      0.01914      0.00363    7.48    1.42
+  [ok] C2c finite-y anchor correction factor f_tm(y) = eps_totmass/eps_exact (q-median): 1.60, 1.68, 1.74, 1.69, 1.41 at y = 3.2, 5.6, 10.0, 17.8, 31.6   total-mass OVERSHOOTS the exact anchor force too; the benchmark-corrected grade divides the anchor excess by this computed factor (per-star overshoots by ~2x more)
+
+====================================================================================================
+PART D -- the pipeline's own estimator confronted with the full-solve anisotropic boost
+====================================================================================================
+  [canonical]  N_data = 30000, N_master = 190714
+    C1 control: registered isotropic gamma(y), target 1.2139       gamma_hat = 1.2125 +- 0.0187  (kappa 1.008, 8 bins)
+    C2 control: ISOTROPIC sphere-avg solver shape (total-mass y)   gamma_hat = 1.1000 +- 0.0150  (kappa 1.027, 8 bins)
+    FULL SOLVE, one-field AQUAL, per-star (DIAGNOSTIC: the kappa-trip mock, not a band endpoint) gamma_hat = 1.0625 +- 0.0150  (kappa 1.060, 8 bins)
+    FULL SOLVE, one-field AQUAL, total-mass composition (registered BAND FLOOR) gamma_hat = 1.1075 +- 0.0150  (kappa 1.023, 8 bins)
+    FULL SOLVE, one-field AQUAL, benchmark-corrected composition (registered BAND TOP) gamma_hat = 1.1175 +- 0.0150  (kappa 1.012, 8 bins)
+    FULL SOLVE, QUMOND fork, per-star composition                  gamma_hat = 1.0650 +- 0.0150  (kappa 1.062, 8 bins)
+    estimator bias at this seed: -0.0014 (subtracted from all debiased numbers)
+  [alt]  N_data = 30000, N_master = 190497
+    C1 control: registered isotropic gamma(y), target 1.2592       gamma_hat = 1.2950 +- 0.0212  (kappa 0.980, 8 bins)
+    C2 control: ISOTROPIC sphere-avg solver shape (total-mass y)   gamma_hat = 1.1700 +- 0.0162  (kappa 1.004, 8 bins)
+    FULL SOLVE, one-field AQUAL, per-star (DIAGNOSTIC: the kappa-trip mock, not a band endpoint) gamma_hat = 1.1100 +- 0.0150  (kappa 1.048, 8 bins)
+    FULL SOLVE, one-field AQUAL, total-mass composition (registered BAND FLOOR) gamma_hat = 1.1650 +- 0.0187  (kappa 1.004, 8 bins)
+    FULL SOLVE, one-field AQUAL, benchmark-corrected composition (registered BAND TOP) gamma_hat = 1.1925 +- 0.0187  (kappa 0.986, 8 bins)
+    FULL SOLVE, QUMOND fork, per-star composition                  gamma_hat = 1.1125 +- 0.0162  (kappa 1.053, 8 bins)
+    estimator bias at this seed: +0.0358 (subtracted from all debiased numbers)
+
+  SEED BATTERY (the committed multi-seed grade; 6 seeds per footing, all grades)
+    [canonical] perstar   : centre 1.0602, rms 0.0082, kappa 1.045-1.074 (5/6 outside window)
+    [canonical] totalmass : centre 1.1072, rms 0.0090, kappa 1.009-1.035 (0/6 outside window)
+    [canonical] corrected : centre 1.1285, rms 0.0107, kappa 0.992-1.019 (0/6 outside window)
+    [alt] perstar   : centre 1.0784, rms 0.0092, kappa 1.048-1.080 (4/6 outside window)
+    [alt] totalmass : centre 1.1363, rms 0.0087, kappa 1.005-1.036 (0/6 outside window)
+    [alt] corrected : centre 1.1592, rms 0.0047, kappa 0.987-1.021 (0/6 outside window), 0/6 seeds above 1.20
+
+====================================================================================================
+PART E -- VERDICT: the full-solve DR4 target vs the registered provisional one
+====================================================================================================
+  [canonical]  registered (provisional) 1.2139
+         REGISTERED BAND (debiased): total-mass FLOOR 1.1089 +- 0.0150 (6-seed centre 1.1072)  to  benchmark-corrected TOP 1.1189 +- 0.0150 (6-seed centre 1.1285)
+         diagnostic per-star (the kappa-trip mock): 1.0639 +- 0.0150 (kappa 1.060);  QUMOND fork 1.0664;  iso-shape 1.1014
+         BAND vs registered: -0.1050 to -0.0950  =  5.0-5.5 sigma_fit (frozen-N 0.019) / 2.7-3.0 (DR3-dry-run 0.035, N=10,624 -- labelled, NOT the frozen-N sigma)
+  [alt]  registered (provisional) 1.2592
+         REGISTERED BAND (debiased): total-mass FLOOR 1.1292 +- 0.0187 (6-seed centre 1.1363)  to  benchmark-corrected TOP 1.1567 +- 0.0187 (6-seed centre 1.1592)
+         diagnostic per-star (the kappa-trip mock): 1.0742 +- 0.0150 (kappa 1.048);  QUMOND fork 1.0767;  iso-shape 1.1342
+         BAND vs registered: -0.1300 to -0.1025  =  5.4-6.8 sigma_fit (frozen-N 0.019) / 2.9-3.7 (DR3-dry-run 0.035, N=10,624 -- labelled, NOT the frozen-N sigma)
+  [ok] E0  interior-argmin guard: all fits sit inside the gamma grid (0.90-1.50)
+  [FAIL] E1  headline: registered canonical BAND 1.1089 (total-mass floor) - 1.1189 (benchmark-corrected top); per-star 1.0639 is DIAGNOSTIC only   the ordering floor < top is the C2 benchmark's own direction: both conventions overshoot the exact anchor force, so truth-recovery sits above the total-mass end
+  [ok] E2  KAPPA ATTRIBUTION (the verification's correction): the kappa-window trip is a PER-STAR-COMPOSITION artifact, not an anisotropy signature -- battery trips: per-star 9/12, benchmark-corrected 0/12   under the framework's best grade the pipeline expects kappa INSIDE the frozen window; a real-sky kappa trip would be evidence of a genuine systematic (or of the refuted per-star grade), NOT pre-authorized framework behaviour
+
+  *** AMENDMENT-10 GRADE: the full solve moves the canonical target by -0.105 to -0.095 (alt: -0.130 to -0.102).  Amendment-grade by the document's own criterion (the ranges do not overlap).  FILING IS THE AUTHOR'S CALL -- this file only computes. ***
+  *** ARM-SEPARATION IMPACT: the registered canonical band sits 0.039-0.049 ABOVE the superseded MI 1.1582 (ranges 1.1339-1.2007) -- Amendment 9's 'disjoint / 2.68 sigma / DR4 can distinguish the arms' does NOT survive: separation < 3 sigma in the frozen conventions, and the band overlaps the MI magnitude range. ***
+  *** EDGE INPUT: the top EFE-saturated registered anchor is the alt benchmark-corrected 1.1567 (6-seed centre 1.1592) -- the no-verdict-edge construction takes it from here. ***
+  [FAIL] E3  REGRESSION PIN: the four registered band anchors reproduce exactly at the fixed seeds (1.1614 / 1.1814 canonical, 1.1917 / 1.2267 alt)   if this fails after a code change, the registered anchors have silently moved
+  [ok] E4  ORIENTATION FLIP COMPUTED: B_par > B_perp at saturation but B_perp > B_par in the transition zone; the flip sits at r = 1.60 r_M (r_M ~ 8-10 kAU for the sample's masses => the flip is INSIDE the frozen 2-30 kAU window)   Amendment 2(f)'s frozen 'perpendicular larger' sign is MI-arm-derived and does NOT describe the MG arm at saturation -- the sample-level sign is computed in E5
+
+  E5  sample-level anisotropy sign (projected-angle split, deep subsample y < 1):
+      [canonical] totalmass : med(par-ish) - med(perp-ish) = +0.00474 (PARALLEL-dominant)
+      [canonical] corrected : med(par-ish) - med(perp-ish) = +0.00474 (PARALLEL-dominant)
+      [alt] totalmass : med(par-ish) - med(perp-ish) = +0.00313 (PARALLEL-dominant)
+      [alt] corrected : med(par-ish) - med(perp-ish) = +0.00313 (PARALLEL-dominant)
+  [ok] E5  the sample-level sign is CONSISTENT across footings and registered grades: PARALLEL-dominant (magnitudes 0.0031-0.0047)   this computed sign is the Amendment-10 re-registration input for the 2(f) falsifier; the frozen MI-derived blanket sign is arm-stale
+
+====================================================================================================
+CHECKS: 13/18 passed; FAILED: ["A1  closure inversion reproduces the corpus's y_extN: 1.84028 canonical (recorded 1.28903), 1.43288 alt (recorded 0.99240)", 'A2  the REGISTERED asymptote sqrt(nu(y_extN)) reproduced: 1.1606 canonical / 1.1970 alt (in force: 1.2139 / 1.2592)', 'A3  the SUPERSEDED MI 1.1582 is the orientation average of the SAME tensor: sqrt[(dx/dy + 2 nu)/3] = 1.11411', 'E1  headline: registered canonical BAND 1.1089 (total-mass floor) - 1.1189 (benchmark-corrected top); per-star 1.0639 is DIAGNOSTIC only', 'E3  REGRESSION PIN: the four registered band anchors reproduce exactly at the fixed seeds (1.1614 / 1.1814 canonical, 1.1917 / 1.2267 alt)']
