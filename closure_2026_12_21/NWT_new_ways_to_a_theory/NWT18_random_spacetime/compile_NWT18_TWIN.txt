@@ -1,0 +1,59 @@
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT18_random_spacetime/NWT18_TWIN.lean:25:2: error: linarith failed to find a contradiction
+case h1
+f : ℝ → ℝ
+b c : ℝ
+hodd : ∀ (x : ℝ), f (-x) = -f x
+h : Tendsto (fun x => (f x - b * x - c * x ^ 2) / x ^ 2) (𝓝[≠] 0) (𝓝 0)
+hn : Tendsto (fun x => -x) (𝓝[≠] 0) (𝓝[≠] 0)
+hs :
+  Tendsto (fun x => (f x - b * x - c * x ^ 2) / x ^ 2 + ((fun x => (f x - b * x - c * x ^ 2) / x ^ 2) ∘ fun x => -x) x)
+    (𝓝[≠] 0) (𝓝 (0 + 0))
+he :
+  (fun x =>
+      (f x - b * x - c * x ^ 2) / x ^ 2 + ((fun x => (f x - b * x - c * x ^ 2) / x ^ 2) ∘ fun x => -x) x) =ᶠ[𝓝[≠] 0]
+    fun x => -2 * c
+this : -2 * c = 0 + 0
+a✝ : c < 1
+⊢ False
+failed
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT18_random_spacetime/NWT18_TWIN.lean:40:87: error: Type mismatch
+  h1
+has type
+  c * √t ≤ K * √t
+but is expected to have type
+  c * √t ≤ K * t
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT18_random_spacetime/NWT18_TWIN.lean:60:51: error: Application type mismatch: The argument
+  h4
+has type
+  c * 2 = c * 2 ^ k
+but is expected to have type
+  c * 2 = c * 4 ^ k
+in the application
+  mul_left_cancel₀ hc h4
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT18_random_spacetime/NWT18_TWIN.lean:70:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(a0 * g) * √(a0 * g)
+in the target expression
+  a0 * g = a0 * g * √(a0 * g)
+
+C a0 g : ℝ
+hC : 0 < C
+ha : 0 < a0
+hg : 0 < g
+h : 0 < a0 * g
+⊢ a0 * g = a0 * g * √(a0 * g)
+../../closure_2026_12_21/NWT_new_ways_to_a_theory/NWT18_random_spacetime/NWT18_TWIN.lean:77:2: error: linarith failed to find a contradiction
+case h1
+c V r s2 : ℝ
+hc : c ≠ 0
+hV : V ≠ 0
+hr : r ≠ 0
+h : s2 * r ^ 2 = 2 * c ^ 2 * V
+a✝ : s2 * r ^ 2 < c ^ 2 * V
+⊢ False
+failed
+'NWT18.odd_no_square' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT18.linear_bound_not_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT18.whole_power_not_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT18.rescue_deep_law' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWT18.needed_variance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

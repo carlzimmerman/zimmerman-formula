@@ -1,0 +1,44 @@
+0  controls
+  [ok] numeric mean of a unit vector equals the closed form
+  [ok] a linear response is untouched by noise
+  [ok] the bare law without noise has slope 1/2 at low pull
+A  noise that does not depend on the matter: slope d ln(pull)/d ln(g_N) far below the noise
+     square root                slope 0.5000
+     the law, a0 = noise        slope 0.5079
+     the law, a0 = 100 noise    slope 0.5008
+     unit vector                slope 0.0000
+     square                     slope 2.0000
+  [FAIL] every response goes as g_N to the first power below the noise
+     KiDS slope below 1e-13 m/s^2: 0.537 +- 0.026; slope 1 off by 17.6 sigma, slope 1/3 (smooth inverse relation) by 7.7 sigma
+A2 law put in first, noise in g_N only blurs it: largest noise the slope allows (slope below line + 2 sigma, i.e. 0.590)
+     canonical: noise per axis below 1.6e-15 m/s^2 = 1.7e-05 a0 (slope without noise 0.503)
+     alt: noise per axis below 1.6e-15 m/s^2 = 1.4e-05 a0 (slope without noise 0.503)
+B  noise variance going as M^p (p whole), smooth response: even orders only
+     p = 0: rms goes as M^0; mean pull as M^0, M^0, ... ; the data need M^0.5
+     p = 1: rms goes as M^0.5; mean pull as M^1, M^2, ... ; the data need M^0.5
+     p = 2: rms goes as M^1; mean pull as M^2, M^4, ... ; the data need M^0.5
+C  rescue: constant-size response a = a0/C with noise variance a0 g_N
+     C = 0.5319, a = 1.880 a0
+  [ok] deep limit of the toy is sqrt(a0 g_N)
+     largest distance from the law for g_N/a0 from 0.01 to 100: +0.072 dex at g_N = 0.89 a0 (line 0.110)
+     canonical: leftover pull near the Sun 1.76e-10 m/s^2; perihelion shift over the limit: Earth 1923x, Mars 13898x, Saturn 8143x
+     alt: leftover pull near the Sun 2.13e-10 m/s^2; perihelion shift over the limit: Earth 2323x, Mars 16796x, Saturn 9841x
+D  strength needed against the laboratory (information)
+     canonical: M = 1e11 Msun, r = 10 kpc: extra pull 1.1e-10, random pull needed by eq. 22 2.6e-07 m/s^2 = 2258 times it; variance needed goes as M^(1/2)/r^2
+        noise left by eq. 26 at the laboratory bound 1e-42, averaged over the galaxy, 1 Gyr: 2.6e-28 m/s^2, short by 10^21.0
+        noise left by eq. 26 at the laboratory bound 1e-42, averaged over one star, one orbit: 3.0e-22 m/s^2, short by 10^14.9
+        noise left by eq. 26 at the laboratory bound 1e-42, averaged over 1 cm, 1000 s: 2.5e-10 m/s^2, short by 10^3.0
+        if instead the needed noise is present in the laboratory and white, it must forget itself within 8e-06 s (1e-18 (m/s^2)^2/Hz at mHz)
+     alt: M = 1e11 Msun, r = 10 kpc: extra pull 1.3e-10, random pull needed by eq. 22 2.7e-07 m/s^2 = 2154 times it; variance needed goes as M^(1/2)/r^2
+        noise left by eq. 26 at the laboratory bound 1e-42, averaged over the galaxy, 1 Gyr: 2.6e-28 m/s^2, short by 10^21.0
+        noise left by eq. 26 at the laboratory bound 1e-42, averaged over one star, one orbit: 3.1e-22 m/s^2, short by 10^14.9
+        noise left by eq. 26 at the laboratory bound 1e-42, averaged over 1 cm, 1000 s: 2.5e-10 m/s^2, short by 10^3.0
+        if instead the needed noise is present in the laboratory and white, it must forget itself within 7e-06 s (1e-18 (m/s^2)^2/Hz at mHz)
+words:
+  A canonical: NOT SHOWN
+  A alt: NOT SHOWN
+  B canonical: FAILS AT (mass scaling)
+  B alt: FAILS AT (mass scaling)
+  C canonical: FAILS AT (planets)
+  C alt: FAILS AT (planets)
+exit 1 ['every response goes as g_N to the first power below the noise']
