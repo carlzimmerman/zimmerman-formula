@@ -32,7 +32,7 @@ one = np.where(bV >= 0, bV, -1); show("no weighting in mass and redshift", Split
 iw = np.load(os.path.join(C, "iw.npy")); show("lenses weighted by 1/(chance of a DESI redshift)", Split(S, Rn, bV, cV, none, T, iw=iw), False)
 for a, z_ in ((.05, .2), (.2, .3), (.3, .5)): b = np.where((zs >= a) & (zs < z_), bV, -1); show(f"real redshift {a} to {z_}", Split(S, Rn, b, cells(b, ls, zs, b >= 0, 3, 3), none, T), False)
 for x in range(4): show(f"mass bin {x + 1}", p0, False, use=[x])
-X = Split(S, Rn, bV, cV, none, T, comp=1); X.run(); q = {k: ((X.pN / X.sig ** 2)[:, i].sum() / (1 / X.sig ** 2)[:, i].sum()) for k, i in RI.items()}; P("cross shear of the lenses with none seen, Msun/pc^2 (counted error of ALL): " + "; ".join(f"{k} {v:+.3f} ({1 / np.sqrt((1 / X.sig ** 2)[:, RI[k]].sum()):.3f})" for k, v in q.items()))
+X = Split(S, Rn, bV, cV, none, T, comp=1); r = X.run(); W = 1 / X.sig ** 2; X.pB = np.array([X.prof(X.N, X.rN, m) for m in BOOT]); P("cross shear of the lenses with none seen, Msun/pc^2, patch error: " + "; ".join(f"{k} {(W * X.pN)[:, i].sum() / W[:, i].sum():+.3f}+-{((W * X.pB)[:, :, i].sum((1, 2)) / W[:, i].sum()).std():.3f}" for k, i in RI.items()))
 sA, sN = p0.A[..., 1].sum(1) / p0.nA, p0.N[..., 1].sum(1) / p0.nA; P("pair weight per lens, none seen over all, by ring (mean of bins): " + " ".join(f"{v:.3f}" for v in (sN / sA).mean(0)))
 P("\nprofiles, Msun/pc^2, random points off; rings " + " ".join(f"{x:.2f}" for x in RC))
 for x in range(4): [P(f"  bin {x + 1} {nm:12s} " + " ".join(f"{v:7.2f}" for v in y[x])) for nm, y in (("all", p0.pA), ("none seen", p0.pN), ("its error", p0.eN), ("company seen", co.pN))]

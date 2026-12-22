@@ -25,7 +25,7 @@ class Split:
         a = cell >= 0; nc = cell.max() + 1; iw = np.ones(len(b)) if iw is None else iw; nA = np.bincount(cell[a], weights=iw[a], minlength=nc); nN = np.bincount(cell[a & N], weights=iw[a & N], minlength=nc); ok = a & (nN[np.maximum(cell, 0)] > 0); s.lost = int((a & ~ok).sum()); f = np.where(nN > 0, nA / np.maximum(nN, 1e-9), 0)
         s.nA, s.nN = int(ok.sum()), int((ok & N).sum()); w = np.zeros(len(b)); w[ok & N] = (f[cell] * iw)[ok & N]; s.plain = plain; s.T = T; s.use = list(use); g = np.maximum(b, 0) * NP + pt
         def sums(X, m, u): i = np.where(m)[0]; o = np.zeros((4 * NP, 15, 2)); np.add.at(o, g[i], np.stack([X[i][:, :, comp], X[i][:, :, 2]], -1) * u[i][:, None, None]); return o.reshape(4, NP, 15, 2)
-        one = iw; s.A, s.N = sums(D, ok, one), sums(D, ok & N, w); s.rA, s.rN = (sums(Rn, ok, one), sums(Rn, ok & N, w)) if rand else (None, None); v = np.array([D[ok & (b == x)][:, :, 3].sum(0) for x in range(4)]); s.sig = np.sqrt(v) / np.maximum(s.A[..., 1].sum(1), 1e-30)
+        one = iw; s.A, s.N = sums(D, ok, one), sums(D, ok & N, w); s.rA, s.rN = (sums(Rn, ok, one), sums(Rn, ok & N, w)) if rand else (None, None); v = np.array([D[ok & (b == x)][:, :, 3].sum(0) for x in range(4)]); d_ = s.A[..., 1].sum(1); s.sig = np.where(v > 0, np.sqrt(v) / np.where(v > 0, d_, 1), np.inf)
         s.effN = [float(w[ok & (b == x)].sum() ** 2 / max((w[ok & (b == x)] ** 2).sum(), 1e-9)) for x in range(4)]
     def prof(s, S, R, m):
         q = np.einsum("p,bprk->brk", m, S); o = q[..., 0] / np.where(q[..., 1] > 0, q[..., 1], np.inf)
