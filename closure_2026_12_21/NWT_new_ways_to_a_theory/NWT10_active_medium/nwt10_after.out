@@ -1,0 +1,23 @@
+== 1. High-gain hand-made media, rebuilt as matrices: is the gain real? (band edge W0 = 1) ==
+  rate/W0 100, 3 coordinates: growth 9.5e-43, f-sum 1.0, kept >= 1.0, gain 2668.0, N/S 5.987e+5, 2 O_neg/b 0.01, all good True
+      static stiffness left: 0.000169 W0^2; a loss of that much makes it collapse
+  rate/W0 20, 4 coordinates: growth 3.0e-41, f-sum 1.0, kept >= 1.0, gain 1.264e+4, N/S 1.447e+8, 2 O_neg/b 0.0502, all good True
+      static stiffness left: 3.56e-5 W0^2; a loss of that much makes it collapse
+  rate/W0 40, 4 coordinates: growth 1.3e-40, f-sum 1.0, kept >= 1.0, gain 1.995e+5, N/S 2.3e+9, 2 O_neg/b 0.0251, all good True
+      static stiffness left: 2.26e-6 W0^2; a loss of that much makes it collapse
+== 2. Every cell of the grid, not only 30 kpc ==
+  drivers that reach the rate anywhere: none ; best rate/needed: {'D1 cosmic rotation, CMB limit': 7.7e-11, 'D1 loosest, omega = H0': 0.1, 'D2 halo spin 0.1': 0.86, 'D3 large-scale shear': 0.1, 'D4 gravitomagnetic': 1.1e-05, 'D6 held by own weight': 0.037}
+  a medium in full circular rotation about the galaxy would reach the rate in 32 of 54 cells; it is bound to the galaxy, so it is not the medium asked about
+== 3. Rescue: a medium stirred only late (the z = 3 line does not see it) ==
+  z = 0 Jeans line at k = 1.0/Mpc: u <= 43 km/s; kindest need 67 (w 100), 133 (w 200), 400 (w 600)
+  z = 0 Jeans line at k = 0.5/Mpc: u <= 85 km/s; kindest need 67 (w 100), 133 (w 200), 400 (w 600)
+  z = 0 Jeans line at k = 0.3/Mpc: u <= 142 km/s; kindest need 67 (w 100), 133 (w 200), 400 (w 600)
+  so late stirring at 100 km/s is only barred by data on scales above k ~ 0.43/Mpc; it then has to beat needs of 7e3 to 5e6 with rate/W0 about 1
+  gain at rate/W0 = 2 (search):  [1.2075091504634896, 1.4887185815221664] -> stirring at a few times w does not supply the gain either
+== 4. Density change that undoes a fixed tuning: rho_mean/(nu-1) ==
+  canon logM 9.4: overdensity 0.09 of the mean flips the static stiffness; the law's halo there is 3.4e+03 x the mean
+  canon logM 10.45: overdensity 0.34 of the mean flips the static stiffness; the law's halo there is 1.1e+04 x the mean
+  canon logM 11.5: overdensity 1.50 of the mean flips the static stiffness; the law's halo there is 3.6e+04 x the mean
+  alt logM 9.4: overdensity 0.08 of the mean flips the static stiffness; the law's halo there is 3.7e+03 x the mean
+  alt logM 10.45: overdensity 0.30 of the mean flips the static stiffness; the law's halo there is 1.2e+04 x the mean
+  alt logM 11.5: overdensity 1.32 of the mean flips the static stiffness; the law's halo there is 4.0e+04 x the mean
