@@ -7,7 +7,7 @@
 
 - **The question.** To settle onto the law, the cold part of a galaxy has to lose its motion within about 2 billion years. In every program so far that energy just vanished. It cannot be light or heat in the gas: both are excluded (HEQ4, HEQ5). Where can it go?
 - **The answer tried here:** into a few of the cold charges themselves. They take the energy and fly off; the rest calms down. A cup of tea cools in the same way: its fastest molecules leave as steam. The speed of a thrown charge is not a new number: it is the speed at which charge counts as stirred in this theory (819 / 989 km/s today, lower in the past).
-- **Does it still work?** Yes, on both footings, at the first try. Galaxies stay on the law in 36 of 36 runs on each, clusters fit, and energy and charge are kept to one part in a trillion.
+- **Does it still work?** Yes, on both footings, at the first try. Galaxies stay on the law in 36 of 36 runs on each, clusters fit, and nothing vanishes: what the calm part loses is what the thrown ones get plus what still waits to be paid out, to one part in a trillion.
 - **What it would mean if real.** Round every galaxy there would be a thin, fast part of the cold dark energy: thrown out so far are about 2 per cent of the cold share that belongs to a galaxy of 1e9 Msun, 5 at 1e10 and 10 at 1e11 (estimate by hand, with a tenth of all ordinary matter sitting in galaxies).
 - **What is still by hand:** that calm charge settles at all, and how fast. This is an exchange law, not a derivation, so **G0b still fails** by its letter.
 
