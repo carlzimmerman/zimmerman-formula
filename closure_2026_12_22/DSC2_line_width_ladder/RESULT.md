@@ -1,4 +1,4 @@
-# DSC2 RESULT: 3,638 discs by line width do not choose between the law and ordinary halos. Line and spread together favour the law over four halo recipes, but a full simulation makes discs as alike as halos need
+# DSC2 RESULT: 3,638 discs by line width do not choose between the law and ordinary halos. Line and spread together favour the law over four halo recipes, but a complete simulated sky (Simba) does as well as the law
 
 TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md (committed before any forecast was compared with a width).
 
@@ -78,6 +78,32 @@ Its discs spread by 0.02 to 0.04 dex in speed at 30 kpc, less than measured. In 
 **So A1's lead is a lead over recipes built for all galaxies, not over halos.** What stays: the law gives a straight, thin line with nothing adjusted; halos give one if discs are a tidy subset.
 
 On alt the law alone misses its own limit (18.9 against 15.0): it leads there because the recipes do worse, not because it fits.
+
+## Addendum A2: the law against two complete simulated skies (rules in ADDENDUM_A2.md, frozen before their program existed)
+
+3,310 discs above ordinary mass 10^9.5. Each sky is taken as it comes; nothing is adjusted to the discs.
+
+| | canonical | alt |
+|---|---|---|
+| **word** | **NO CHOICE, FRAGILE** | **NO CHOICE, FRAGILE** |
+| law ahead of Simba | +1.9, CANNOT TELL | -4.6, CANNOT TELL |
+| law ahead of UniverseMachine | +32.9, LAW NEARER | +26.4, LAW NEARER |
+| misfit: law / Simba / UniverseMachine | 11.2 / 13.1 / 44.1 | 17.7 / 13.1 / 44.1 |
+| variants with another word | u3, u6: LAW AHEAD OF BOTH SKIES | u3: LAW AHEAD OF BOTH SKIES; u1, u5: A SKY IS AHEAD |
+| second program, blind (3,317 discs) | NO CHOICE, FRAGILE: Simba -2.9, UniverseMachine +35.1 | NO CHOICE, FRAGILE: Simba -9.7 (the bar is -10), UniverseMachine +28.4 |
+
+- **One complete sky of ordinary halos, Simba, describes the line and the spread of these discs as well as the law.** By the meaning fixed beforehand this closes the level, the bend and the spread of disc speeds as a way to choose.
+- Simba needs the halo freedom the rules allow it. Without it (u3) it loses by 25 and 18, because its big discs turn 0.07 dex too fast. With its turning galaxies only (u1), or above 10^10 only (u5), it leads, on alt by more than the bar.
+- UniverseMachine fails on the spread of the giants (27.9 of its 44.1), as the recipes do. Halos of its star-forming galaxies are not alike enough.
+- Smallest spreads allowed, at 10^10.6 / 10^11.1: law 0.019 / 0.018, Simba 0.037 / 0.037, UniverseMachine 0.043 / 0.058; measured 0.040 / 0.049.
+
+**The blind second program** (`BLIND_A2/REPORT.md`) finds the same words. Its variants: canonical u6 LAW AHEAD OF BOTH; alt u1, u4, u5 and u8 A SKY IS AHEAD. What it adds:
+1. On alt the word stands on a knife-edge; a careful program with slightly different open choices could cross the bar.
+2. Against Simba the level decides, and against the law: the law needs shared errors that cost it 9.1 of its 11.6 (15.1 of 18.4 on alt), Simba 2.5 of 8.7. In shape alone the law is slightly better.
+3. UniverseMachine loses by spread alone, nearly all of it above 10^11: a loss of its wide halo masses, not of halos as such.
+4. Star masses after McGaugh instead of the atlas's move Simba from -3 to +16.
+
+What line and spread cannot decide, the gas share of discs of equal mass can test: `../GSH1_gas_share_of_equal_discs/`.
 
 ## Limits
 
