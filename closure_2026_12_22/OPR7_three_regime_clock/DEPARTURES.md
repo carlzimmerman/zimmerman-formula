@@ -11,3 +11,4 @@ Frozen criteria: 572d0751d6. Addendum A1: de8fd9bd31. None of these changes a ga
 7. The time budget was cut while G8 was waiting. What was not run is listed in RESULT.md.
 8. The computer rebooted at 19:58 on 22 December and all scratch files were lost. Made before it, and read from this folder: G1, G2, G4 (18:10), the action check (18:18), G7 (18:47), the time program's check (18:36), G6 (19:39), G5 (19:53). Made after it: G3 (all of it, controls included), the joins, the sabotage run, everything of A1. No gate was cut off half-way: G3's grid had not written a result yet.
 9. Rerun from nothing after the reboot: G7 (output identical) and the 48 own-halo points of G6 (compared in RESULT.md). The four points with neighbours, G1, G2, G4 and G5 were not rerun.
+10. A1: its join, growth and G1/G2 runs were made after the reboot and after the frozen word was handed over. It has no sabotage run of its own.

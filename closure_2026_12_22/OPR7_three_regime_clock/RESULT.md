@@ -69,4 +69,24 @@ Charge at rest beyond a gap. (The equations here do not settle it: far outside a
 
 Whether a heavier halo with charge beyond a gap exists at rest and is reached; then G6 again with it.
 
-Files: `opr7_*.py` with their `.out` and `.json`, `DEPARTURES.md`. The smooth history of `ADDENDUM_A1.md` was still to run when this was written; its word will stand beside this one, not in its place.
+Files: `opr7_*.py` with their `.out` and `.json`, `DEPARTURES.md`. The smooth history of `ADDENDUM_A1.md` is in the last section; its word stands beside the one above, not in its place.
+
+## Addendum A1: the stiffness falls smoothly, mu = mu_L (1+z)^p
+
+**Canonical: FAILS AT G6. Alt: FAILS AT G6. Both for the halo that ends where the stiffness sets in.** Not blind; the addendum was committed alone (de8fd9bd31) before any of its numbers. 36 members per footing: p 1.5, 2, 2.5; mu_L 5, 6.3, 8, 10; theta 0.5, 0.8, 0.95. Three hand-chosen numbers in place of five.
+
+| gate | members that pass, canonical / alt | number |
+|---|---|---|
+| G1 health | 36 / 36 | least inertia 0.050; terms made by mu' at most 5.5e-6, inside held halos today (theta 0.8, mu_L 5, p 2.5) |
+| G2 early universe | 36 / 36 | mu at T = 0.1 MeV at least 4e13 (line 8.9e6); at z 3400 at least 9.9e5 (line 198) |
+| G3 growth, CMB lensing | 36 / 36 | dchi2 at most 0.001; T^2 at least 0.991 |
+| G4 forest, line 30 (gas temperature free) | 33 / 33 | equal-loss k_c, theta 0.8, mu_L 5 / 6.3 / 8 / 10: p 1.5: 27 / 34 / 43 / 54; p 2: 79 / 99 / 126 / 157; p 2.5: 191 / 241 / 306 / 382 per Mpc |
+| G4, line 100 (temperature known) | 18 / 18 | p 1.5 never; p 2 from mu_L 8; p 2.5 always |
+| G5 rotation curves | 27 / 24 | the frozen table, mu today |
+| **G6 lone-galaxy lensing** | **0 / 0** | 5.2 to 5.3 errors at every mu from 5 to 10, and 5.33 with no halo at all (line 2) |
+| G7 groups | 0 / 0 | the pull is already too strong at mu 5, and more so at higher mu |
+
+- **The word is the same with the forest line at 30 or at 100**, with 24 / 21 members left before G6 at line 30 and 12 / 10 at line 100.
+- **Why G6 needed no run with mu at each lens's redshift.** An earlier lens sees a stiffer clock, so mu is never below mu_L. The gate fails at every tabulated mu from 5 to 10 and at the end point of no halo. That it fails between 10 and that end point is read from the levelling off, not computed.
+- **Check from outside.** The equal-loss k_c agrees within 1 per Mpc with the second of the two programs quoted in the addendum, wherever both have a value; the first is about 10 per cent lower.
+- **Not run:** G8 for this history (a gate before it had emptied all members); a sabotage run of its own; FRS1's flux program with a history; the neighbours' halos at the redshift of the lenses. While mu falls, the switch-free history still puts energy into held halos, 1 to 5 per cent of a halo's own per Gyr today at p 2.5.
