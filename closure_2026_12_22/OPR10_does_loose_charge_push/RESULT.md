@@ -44,7 +44,7 @@ The cold dark energy of the simulated halos (ordinary profile, out to 6 virial r
 | KWH1's frozen count | 1.00 | 1.00 | 0.89 | 0.61 / 0.60 | 0.37 |
 
 - **Against the line of 0.8 of the point rate,** at 3.5 and 5 per Mpc and every weight and distance: least 1.007 / 1.004 (plain clock), 1.15 / 1.14 (term). At 2 and 6.3 the same holds.
-- **The loose part alone** (charge beyond KWH1's best share, plain clock) also pushes, at 0.8 to 1.1 of the point rate or more. It is weakest just outside the place where it begins, because the loose charge further out pushes back inward.
+- **The loose part alone** (charge beyond KWH1's best share, plain clock) also pushes, at 0.85 to 1.2 times the point rate, wherever it is more than 5 per cent of the halo inside d. It is weakest just outside the place where it begins, because the loose charge further out pushes back inward.
 - **KWH1's frozen count is not too hard on this clock.** For the same halos the term's own equation pushes as hard or harder. Its softer row, (1 + mu d) exp(-mu d), on which canonical turns to OPEN AGAIN (2.65), is milder than the term's own equation everywhere here. The pairs were not counted again with these pushes, so KWH1's mark FRAGILE stays.
 
 Checks: point charge to 9e-5; mu near 0 to 1e-7; two methods for the plain clock (Newton on a grid, and from outside inward) to 2e-4; half as many steps to 5e-4.
