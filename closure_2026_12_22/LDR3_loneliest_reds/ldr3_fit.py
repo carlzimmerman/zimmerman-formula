@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LDR3 fits. python3 -W ignore -B ldr3_fit.py sim <A|B|C> <noise> [area] [cut] | mock <A|B|C> <bin> <seed> | moved -> tmp/*.json. Mocks use real hosts and places with invented speeds; no mode here reads a real speed but 'moved', whose partners are 6000 km/s off. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
 from ldr3_core import *; from ldr3_sim import simname; from ldr1_controls import plant; import ldr1_controls
-def simset(nm, *a): D = [dict(np.load(simname(nm, x, *a))) for x in range(3)]; off = np.cumsum([0] + [len(d["lm"]) for d in D]); S = dict(i=np.concatenate([d["i"] + o for d, o in zip(D, off)]), **{k: np.concatenate([d[k] for d in D]) for k in ("lm", "ok", "hw", "R", "dv", "dl", "mv")}); return ready(S)
+def simset(nm, *a): D = [dict(np.load(simname("D" if nm == "E" else nm, x, *a))) for x in range(3)]; off = np.cumsum([0] + [len(d["lm"]) for d in D]); S = dict(i=np.concatenate([d["i"] + o for d, o in zip(D, off)]), **{k: np.concatenate([d[k] for d in D]) for k in ("lm", "ok", "hw", "R", "dv", "dl", "mv")}); return ready(S)
 def binheld(R, LH, S, use):
     """the real hosts' mean held baryons per bin, given to simulated hosts (first row only: errors of the held mass are counted once, on the real side)"""
     L = np.zeros(len(S["lm"]), np.float32)

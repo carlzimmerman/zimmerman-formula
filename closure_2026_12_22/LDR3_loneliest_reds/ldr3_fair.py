@@ -7,9 +7,9 @@ def fair(y, C, f, cut=.4, sh=.4, sl=.2, no=("0", "0.1"), line=None):
     nm = sorted(y); v = np.concatenate([y[n] for n in nm]); N = len(v); K = np.zeros((N, N)); ub, ua = np.tile([0., 1.], len(nm)), np.tile([1., 0.], len(nm))
     for i, n in enumerate(nm): K[2 * i:2 * i + 2, 2 * i:2 * i + 2] = C[n]
     Kl = np.linalg.inv(K + SB ** 2 * np.outer(ub, ub)); L = np.linspace(LO, HI, 97); cl = [float((v - l * ua) @ Kl @ (v - l * ua)) for l in L]; a = min(cl); best = None
-    for t, n_ in enumerate(no):
+    for n_ in no:
         m, Q = np.zeros(N), K + (SB ** 2 + sh ** 2) * np.outer(ub, ub) + sl ** 2 * np.outer(ua, ua)
-        for i, n in enumerate(nm): h, c = simline("D" if n == "E" else n, f, n_); h = h + (np.array([np.log(line[2] / SRC["UniverseMachine"][2]), line[t] - SRC["UniverseMachine"][t]]) if line else np.array([0., -cut])); m[2 * i:2 * i + 2] = h; Q[2 * i:2 * i + 2, 2 * i:2 * i + 2] += c
+        for i, n in enumerate(nm): h, c = simline("D" if n == "E" else n, f, n_); h = h + (np.array([np.log(line[2] / SRC["UniverseMachine"][2]), line[int(n_ != "0")] - SRC["UniverseMachine"][int(n_ != "0")]]) if line else np.array([0., -cut])); m[2 * i:2 * i + 2] = h; Q[2 * i:2 * i + 2, 2 * i:2 * i + 2] += c
         b = float((v - m) @ np.linalg.solve(Q, v - m)); best = (b, n_) if best is None or b < best[0] else best
     d = best[0] - a; pl, ph = float(chi2.sf(a, N - 1)), float(chi2.sf(best[0], N)); return dict(word="NEITHER" if pl < .01 and ph < .01 else "ONE CURVE OF THE LAW" if d >= 9 and pl > .01 else "ORDINARY HALOS' LINE" if d <= -9 and ph > .01 else "CANNOT TELL", D=d, law=a, halo=best[0], noise=best[1], level=float(np.exp(L[int(np.argmin(cl))])), pl=pl, ph=ph)
 def data(names, f):

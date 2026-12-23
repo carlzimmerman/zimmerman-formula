@@ -8,3 +8,4 @@
 - **D6.** The halo relations were gathered by a helper that saw no real result. The final rule (A2, A3) was then made stricter against the law, never easier.
 - **D7.** The forecast in the criteria (wrong word in 0.3 per cent or less) holds only if real halos are UniverseMachine's. With the flattest relations it is 2 to 10 per cent.
 - **D8.** The row at 0.7 dex uses simulated samples made anew by the real rule for unmeasured neighbours. LDR2's own rows at 0.7 and 1.0 dex had used a stricter one (LDR2, D9).
+- **D9, programs of the final look, written before sample E was on disk.** `ldr3_rest.py` (sample E, and all samples again with the drift row), `ldr3_real3.py` (fits), `ldr3_final.py` (the rule of A2 to A4). On B, C and D the judge gives A3's numbers back. While testing it a slip in `ldr3_fair.py` was mended: with halos at 0.1 dex alone it took the slope shift of 0 dex. No number printed before used that case.

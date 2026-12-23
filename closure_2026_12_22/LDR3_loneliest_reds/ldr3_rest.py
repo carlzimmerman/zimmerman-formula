@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""LDR3 sample E: the unused faint companions on the rest of DESI's sky, built as D was (ldr3_new.py). With LDR3_DRIFT=0.055 the DESI star masses are first raised by 0.055 dex per 0.05 in redshift (addendum A4) and A, B, D, E are chosen anew. Without it A, B and D are made again and must equal the files on disk. Counts only, no companion speed. python3 -W ignore -B ldr3_rest.py <folder of csv slices> -> _external_data/ldr3/ (outside git), ldr3_rest<suffix>.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
+from ldr3_new import *; import glob, csv
+def strip(ra, de): return (de > -4) & (de < 3) & (((ra > 128.5) & (ra < 141.5)) | ((ra > 155) & (ra < 237.5)))
+def slices(d):
+    o = []
+    for f in sorted(glob.glob(os.path.join(d, "zpix_ra*.csv"))): r = np.loadtxt(f, delimiter=",", skiprows=1, usecols=(0,), dtype=np.int64, ndmin=1); x = np.loadtxt(f, delimiter=",", skiprows=1, usecols=(1, 2, 3), ndmin=2); o.append((r, x))
+    return np.concatenate([a for a, _ in o]), *np.concatenate([b for _, b in o]).T
+if __name__ == "__main__":
+    P(__doc__.split("python3")[0]); c, p, h = data()
+    if DRIFT: c["lm"] = np.where(c["lm"] > 5, c["lm"] + DRIFT * (c["z"] - .1) / .05, c["lm"]); p["dl"] = c["lm"][p["j"]] - c["lm"][p["h"][p["i"]]]
+    zc, lim = limits(c, h); H = p["h"]; S = pick(c, p, h, speed=False); near = np.bincount(p["i"][(np.abs(p["dv"]) < 1500) & (-p["dl"] < ISO)], minlength=len(H)) > 0; vis = np.interp(S["z"], zc, lim) < S["lm"] - ISO; base = S["ok"] & S["red"] & ~near & vis & (S["lm"] >= EB[0]) & (S["lm"] < EB[-1]); has = np.isfinite(h["S"])
+    def put(nm, o):
+        f = os.path.join(X3, nm + SUF + ".npz")
+        if not DRIFT and nm in ("A", "B", "D", "D_moved", "D_moved2"): d = np.load(f); same = all(np.array_equal(d[k], o[k], equal_nan=d[k].dtype.kind == "f") for k in o); P(f"   {nm} made again: {'the same as on disk' if same else 'DIFFERS'}"); assert same; return
+        np.savez(f, **o)
+    for nm, u in (("A", base & has), ("B", base & ~has)): k = u[S["i"]]; n = np.cumsum(u) - 1; o = {x: S[x][u] for x in ("lm", "z", "S")}; o.update(ok=np.ones(u.sum(), bool), i=n[S["i"][k]], R=S["R"][k].astype(np.float32), dv=S["dv"][k].astype(np.float32), dl=S["dl"][k].astype(np.float32)); put(nm, o); P(f"{nm}: hosts {u.sum():,}, pairs inside 300 kpc {(o['R'] < 300).sum():,}")
+    with fits.open(os.path.join(os.path.dirname(Z3), "_external_data", "desi_dr1_bgs_groups_v1.0", "bgs-groups-dr1-v1.0.fits")) as f: d = f[1].data; RA, DE, ZZ = [np.array(d[x]).astype(float) for x in ("RA", "DEC", "Z")]; TID = np.array(d["TARGETID"]); fl = np.array(d["Z_ASSIGNED_FLAG"])
+    T0 = cKDTree(xyz(RA, DE)); q = np.load(os.path.join(X3, "strip_zpix.npz")); t, ra, de, z = slices(sys.argv[1]); P(f"slices: {len(t):,} redshifts, {len(np.unique(t)):,} different"); u, i = np.unique(q["tid"], return_index=True); j = np.clip(np.searchsorted(u, t), 0, len(u) - 1); m = u[j] == t; a = strip(ra, de) & (z > .02); P(f"on the strip: {a.sum():,} here, {((q['z'] >= .02) & (q['z'] <= .175)).sum():,} there; the same galaxy and redshift for {(m & a & (np.abs(q['z'][i][j] - z) < 1e-9)).sum():,}")
+    u, i = np.unique(t, return_index=True); j = np.clip(np.searchsorted(u, TID), 0, len(u) - 1); m = (u[j] == TID) & (fl == 0); y = (z[i][j[m]] - ZZ[m]) * CL; P(f"same galaxies as the group catalogue: {m.sum():,}; redshift difference median {np.median(y):+.2f}, 1.48 MAD {1.4826 * np.median(np.abs(y)):.2f} km/s")
+    for nm, Q, on in (("D", (q["tid"], q["ra"], q["de"], q["z"]), True), ("E", (t, ra, de, z), False)):
+        k = ~np.isin(Q[0], TID) & (Q[3] > .012) & (Q[3] < .22); r_, d_, z_ = Q[1][k], Q[2][k], Q[3][k]; U = xyz(r_, d_); k = T0.query(U)[0] > np.radians(3 / 3600); n0 = (~k).sum(); z_, U = z_[k], U[k]; b = cKDTree(U).query_pairs(np.radians(3 / 3600), output_type="ndarray"); k = np.ones(len(z_), bool); k[b[:, 1]] = False; P(f"{nm}: not in the group catalogue {len(k) + n0:,}; dropped {n0:,} within 3 arcsec of a catalogue galaxy, {(~k).sum():,} second redshifts"); z_, U = z_[k], U[k]
+        idx = np.flatnonzero(base); hr, hd = RA[H[idx]], DE[H[idx]]; s_ = strip(hr, hd); s_ = s_ if on else ~s_; idx = idx[s_]; G = xyz(hr[s_], hd[s_]); zh = ZZ[H[idx]]; T = cKDTree(U); DA = c["DA"][H[idx]]; DA = DA * (1000. if np.median(DA) < 2000 else 1.); L = T.query_ball_point(G, 2 * np.sin(450 / DA / 2)); a = np.repeat(np.arange(len(idx)), [len(x) for x in L]); n = np.concatenate([np.array(x, int) for x in L]); R = 2 * np.arcsin(np.linalg.norm(U[n] - G[a], axis=1) / 2) * DA[a]; v = CL * (z_[n] - zh[a]) / (1 + zh[a]); lm = S["lm"][idx]; pB = ~has[idx]
+        for tag, sh in ((nm, 0.), (nm + "_moved", 6000.), (nm + "_moved2", -6000.)):
+            x = v - sh; k = (np.abs(x) < 2000) & (R >= 30) & (R < 450); o = dict(lm=lm, z=zh, S=S["S"][idx], ok=np.ones(len(lm), bool), i=a[k], R=R[k].astype(np.float32), dv=x[k].astype(np.float32), dl=np.full(k.sum(), -9., np.float32), nospeed=pB); put(tag, o); e = np.searchsorted(EB, lm[a[k]], side="right") - 1; r = R[k] < 300; P(f"{tag}: hosts {len(idx):,}; pairs 30 to 300 kpc within 2000 km/s by star mass " + " ".join(str(int((r & (e == g)).sum())) for g in range(5)) + f", in all {r.sum():,}, round hosts of B {int((r & pB[a[k]]).sum()):,}")
+    open(os.path.join(H3, f"ldr3_rest{SUF}.out"), "w").write("\n".join(O) + "\n")
