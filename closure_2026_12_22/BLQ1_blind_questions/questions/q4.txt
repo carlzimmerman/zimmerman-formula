@@ -1,0 +1,19 @@
+Treat this page as a complete, stand-alone problem. Use nothing else you may know about where it comes from: no folder names, no other files, no guesses about what the asker would like to hear. "There is no such answer" is a full and welcome result. You may run small Python calculations (one thread, under a minute each) on the table named in your message. Open no other file, write no files, search nothing.
+
+PROBLEM: FIND THE RULE
+
+The table named in your message holds measurements of 63 objects, 1271 rows. Each object has two kinds of stuff, 1 and 2.
+ object  number of the object
+ r       distance from the object's centre
+ a       what stuff 1 of this object should contribute to y at r, computed from a map of stuff 1 by a known linear rule
+ b       the same for stuff 2 (it may be slightly negative near the centre)
+ A, B    total amounts of stuff 1 and stuff 2 in the object, in units such that a approaches A/r^2 and b approaches B/r^2 far out
+ y       the measured quantity, in the same units as a and b
+If nothing else were going on, y would equal a + b. It does not.
+Errors: about 0.10 to 0.13 in log10(y), mostly shared by all points of one object; the scale of a may be off by a common factor for all objects; single points are good to about 0.04. Rows of one object are not independent.
+
+QUESTION. Find the rule y = f(r, a, b, A, B) with at most three constants. Look for what the simplest rule misses: does the misfit depend on r, on A, on B, on A/B, on A + B, on anything built from them? Fit only on the table, and guard against fitting noise: judge every extra term by leaving out whole objects.
+Give at most three formulas, best first. Each as one Python/numpy expression in r, a, b, A, B, c0, c1, c2 (use only sqrt, exp, log, tanh, arctan, minimum, maximum, abs, powers), with fitted constants, the mean |log10(y/f)| per object, and how much of the gain over your simplest formula survives when whole objects are left out, with an error. Say plainly if the second and third constants are not needed.
+It will be scored on objects you have not seen.
+
+LAST, after everything else: one line "RECOGNISED: yes/no" and, if yes, from what field you think the problem comes.
