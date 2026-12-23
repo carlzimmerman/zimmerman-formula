@@ -2,6 +2,8 @@
 
 Written 2026-12-22 from APF1, DSC1 and DSC2. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
+**Not final:** two follow-ups are running, the law against two complete simulated skies (addendum A2) and the gas share of discs of one mass.
+
 ## The answer
 
 **Disc speeds do not choose between the law and ordinary halos, and more of them will not.** The law forecasts discs from dwarfs to giants with nothing adjusted to them, on canonical to within about 8 per cent in mean speed (the super spirals turn 19 per cent faster than it says, 1.9 errors). Ordinary halos do as well if two things hold: halo mass follows ordinary mass along a straight line, and gas-rich discs of one mass live in halos about twice as alike as the usual recipes say. One full simulation (Simba) makes them that alike.
@@ -10,8 +12,8 @@ Written 2026-12-22 from APF1, DSC1 and DSC2. INFORMATION ONLY: adopts nothing, m
 |---|---|---|---|---|
 | APF1: fresh outer speeds | 178 | FORECAST REPEATS, FRAGILE | NOT DECIDED, FRAGILE | same words |
 | DSC1: dwarfs to giants against four halo recipes | 210 | LAW LEADS, FRAGILE | LAW LEADS, FRAGILE | same words |
-| DSC2: line of speed against mass, line widths | 3,638 | CANNOT TELL, FRAGILE | CANNOT TELL, FRAGILE | BLIND_CAN / BLIND_ALT |
-| DSC2 A1: line and spread together | 3,638 | FAVOUR THE LAW, FRAGILE | FAVOUR THE LAW, FRAGILE | A1_CAN / A1_ALT |
+| DSC2: line of speed against mass, line widths | 3,638 | CANNOT TELL, FRAGILE | CANNOT TELL, FRAGILE | same words |
+| DSC2 A1: line and spread together | 3,638 | FAVOUR THE LAW, FRAGILE | FAVOUR THE LAW, FRAGILE | same words |
 
 ## What stands
 

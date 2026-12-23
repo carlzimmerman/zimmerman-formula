@@ -9,7 +9,7 @@ TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.
 | **lane word** | **CANNOT TELL, FRAGILE** | **CANNOT TELL, FRAGILE** |
 | the law alone | FITS (chi^2 19.1, limit 23.0) | DOES NOT FIT (25.5, limit 23.0) |
 | law ahead of: count / moster / behroozi / lensing | -1.6 / +20.8 / -3.4 / +2.1 | -8.0 / +14.4 / -9.8 / -4.3 |
-| second program, blind | BLIND_CAN | BLIND_ALT |
+| second program, blind | CANNOT TELL, FRAGILE | CANNOT TELL, FRAGILE |
 
 Positive favours the law. Only the halos after Moster lose clearly.
 
@@ -46,7 +46,7 @@ The spread of the discs about the line limits the star-mass error, and halos add
 | **word** | **SPREAD AND LINE FAVOUR THE LAW, FRAGILE** | **the same, FRAGILE** |
 | law ahead of count / moster / behroozi / lensing | +56 / +125 / +242 / +99 | +49 / +118 / +235 / +92 |
 | the word becomes STILL CANNOT TELL with | w1 (halo scatter halved) | w1, w7 (ring at 0.7) |
-| second program, blind | A1_CAN | A1_ALT |
+| second program, blind | FAVOUR THE LAW, FRAGILE | FAVOUR THE LAW, FRAGILE |
 
 | log ordinary mass | 9.6 | 10.1 | 10.6 | 10.9 | 11.1 | 11.3 |
 |---|---|---|---|---|---|---|
@@ -81,7 +81,14 @@ On alt the law alone misses its own limit (18.9 against 15.0): it leads there be
 
 ## Limits
 
-One line width per galaxy, no radius: the ring is set by a rule. The width rule rests on 44 galaxies, mostly between 60 and 230 km/s. BLIND_LIMITS
+One line width per galaxy, no radius: the ring is set by a rule. The width rule rests on 44 galaxies, mostly between 60 and 230 km/s. 
+
+**The blind second program** (`BLIND/REPORT.md`, 3,645 discs) gives the same words in both parts and nearly the same numbers: law ahead by -1.0 / +27.1 / -0.4 / +5.6 on canonical with the same reading of the mean, +47 / +124 / +224 / +87 in A1. Its objections, strongest first:
+1. **At one mass, gas-rich discs turn slower than the law says** (about -0.09 dex against -0.02 for gas-poor ones). Splitting each step in three by gas share gives BENDS, HALOS LEAD on both footings. Found after seeing the data; followed up in its own lane.
+2. The slope of the width rule: 0.95 or 1.00 instead of 0.896 gives BENDS on both. Its own crude refit gives 0.94.
+3. The star-mass error: 0.18 gives BENDS on both.
+4. Beyond 40 Mpc only: BENDS on both, because nearby dwarfs hold up the law against the count halos.
+5. A1 hangs on the scatter of halo mass in the four steps above 10^10.5; below, STILL CANNOT TELL.
 
 Files: `dsc2_build.py` (table), `dsc2_width.py` (width rule), `dsc2.py` (check, run, variants), `dsc2_after.py`, `dsc2_spread.py` (A1), `dsc2_alike.py`, `dsc2_sims.py`, DEPARTURES.md.
 Sources: Haynes et al. 2018; Durbala et al. 2020; Moustakas et al. 2023 (atlas); Moster et al. 2013; Behroozi et al. 2013; Mandelbaum et al. 2016; Dutton & Maccio 2014; Wang et al. 2016; Desmond 2017; Ferrero et al. 2017; Glowacki et al. 2020; Dave et al. 2019 (Simba); Behroozi et al. 2019 (UniverseMachine).
