@@ -26,16 +26,17 @@ geometries" does not yet apply. What is missing:
   by 0.069 (canonical) and 0.062 (alt), beyond the 0.05 line. The whole difference is the held core: each lane's wide
   binary ends at its own core's charge, and the cores differ (section 2). **Added after the first version (POST HOC):**
   MBF8 rerun with MBF7's 0.3 r_M core ends within 0.019 (canonical) and 0.021 (alt) of MBF7, with the same word
-  (`MBF8_matched_core_check/RESULT.md`). The gap was the core's radius. This item is resolved by that post hoc pair if
-  Carl adopts it as the comparison; until then the frozen word stands as stated.
+  (`MBF8_matched_core_check/RESULT.md`). The gap was the core's radius. By Carl's decision of 2026-12-22
+  (`CARLS_DECISION_2026-12-22_MATCHED_CORE_INFORMATION.md`) that pair stays information and is not adopted as the comparison, so the frozen
+  word stands as stated.
 - **Single-stream with the host's charge streaming past:** MBF7 loses the hold solve for the wide binary on both
   footings (shares 0.49 to 0.50 at 10 kAU and falling). MBF8 steps through a lost hold solve with a fallback and strips.
   Different words, so NOT EVALUABLE (section 3).
 
 Said plainly: the circular orbit does not overturn HOSTED-LAW-STRIPPED anywhere it was evaluated, and nothing in either
 lane points to a kept charge. The hosted word covers the circular orbit in substance. It does not cover it by the frozen
-lines until Carl adopts the matched-core pair (or reads the core term out of the f line) and the single-stream wide
-binary with the stream is settled.
+lines: Carl kept the matched-core pair as information (2026-12-22), and the single-stream wide binary with the stream
+is not settled.
 
 ## 1. Checks by the lead
 

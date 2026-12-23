@@ -15,8 +15,9 @@ At mu_K = 0, a body that falls freely in a host has no state in which it keeps i
 whatever the start.
 - **Radial plunge** (hosted result): the charge is stripped, HOSTED-LAW-STRIPPED, both readings, both footings.
 - **Circular orbit:** every finished run strips exactly as the plunge does; the frozen word is NOT EVALUABLE on two
-  named items (`RESULT_CIRCULAR.md`). A later POST HOC matched-core run resolves the multi-stream item if Carl adopts
-  it (`MBF8_matched_core_check/RESULT.md`); the single-stream item stays open.
+  named items (`RESULT_CIRCULAR.md`). A later POST HOC matched-core run shows the multi-stream gap was the core's
+  radius (`MBF8_matched_core_check/RESULT.md`); by Carl's decision of 2026-12-22 it stays information, so the frozen
+  word stands. The single-stream item stays open.
 - **Starting already co-falling** (part A): no co-falling state lasts. The wide binary has none to start from; Pal 4's
   erodes and breaks up within about one stripping time. The frozen word is NOT EVALUABLE (`RESULT_START.md`).
 - **The sum rule:** a carried charge costs the unit exactly the Galactic pull it adds to the binary (SUM-RULE-HOLDS). At
@@ -55,8 +56,8 @@ lanes reported: it cannot move a part A word (`RESULT_START.md` section 6).
   Whether to read the core's own charge out of the f line is a reading for Carl.
 - Matched-core check (added later, POST HOC, lines 60c40a5cf5 committed first): MBF8 rerun with MBF7's 0.3 r_M core ends
   at 0.2184 / 0.1813 at 10 kAU against MBF7's 0.2370 / 0.2019, within 0.05 with the same word on both footings. The
-  multi-stream gap was the core's radius. If Carl adopts this pair as the comparison, the multi-stream word reads
-  CIRCULAR-STRIPPED on both footings.
+  multi-stream gap was the core's radius. By Carl's decision of 2026-12-22 (`CARLS_DECISION_2026-12-22_MATCHED_CORE_INFORMATION.md`) this
+  pair stays information and is not adopted as the comparison; the frozen circular word stays NOT EVALUABLE.
 - The single-stream one is real and open: with the host's charge streaming past, the wide binary's hold equation may
   have no solution in the exact law. MBF5's plunge met the same loss.
 - The only kept charge is in a boost run far outside the physical range (Pal 4 at Omega_b / omega of 1.1 to 2.0, not

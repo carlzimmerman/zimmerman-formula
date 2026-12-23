@@ -6,8 +6,8 @@
 
 POST HOC. Contract: `FROZEN_LINES.md`, local 60c40a5cf5, committed alone before any script or number. This result moves
 no word by itself.
-- The frozen circular word stays NOT EVALUABLE unless Carl adopts this run as the multi-stream comparison. If he does,
-  the multi-stream word reads CIRCULAR-STRIPPED on both footings.
+- By Carl's decision of 2026-12-22 (`../CARLS_DECISION_2026-12-22_MATCHED_CORE_INFORMATION.md`) this run stays
+  information and is not adopted as the multi-stream comparison. The frozen circular word stays NOT EVALUABLE.
 - The single-stream item (MBF7 loses the wide binary's hold solve with the host stream) stays open either way.
 
 Information only, for mu_K = 0. P9 is not evaluated. No gate word moves, and the hosted rows keep their static grading.
