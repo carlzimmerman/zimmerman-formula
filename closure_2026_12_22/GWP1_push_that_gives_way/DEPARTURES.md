@@ -12,5 +12,6 @@
 8. **Added, no vote:** `gwp_stir.py`, a known answer for rule B's random speed. The program's own lines, cut out as they stand, read 300 km/s as 299.5, two streams at +-400 as 230.9 (wanted 230.9), and a smooth fall as 2.
 9. **Resolution** is TCL2's D2: 24,000 + 8,000 shells and half steps. Section 2 did not name it.
 10. **The control on the FRAGILE rows** is printed beside the settings. Without a push the clusters read CANNOT TELL at 50 kpc and with sideways motion 0.2, both by being too heavy, so on those two rows no setting can be asked to do better than that.
+11. **Runs that cannot change a word are left out** (`gwp_decide.py`, written after 80 cluster and 112 galaxy runs had been seen; the runs with a push of long histories take 7 to 9 minutes each). A setting counts only if galaxies HOLD and clusters are not SHUT, so its runs stop once three of twelve galaxies are off the law at one mass, or once the cluster word is certain. Lines, settings, histories and words are untouched. The price: for settings that galaxies refuse, the cluster columns are not always filled.
 
 Termination line: GWP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
