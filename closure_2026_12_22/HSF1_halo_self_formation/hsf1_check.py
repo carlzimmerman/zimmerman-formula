@@ -6,7 +6,7 @@ def P(s): OUT.append(s); print(s, flush=True)
 def ck(ok, s):
     global bad; bad += not ok; P(("PASS " if ok else "FAIL ") + s)
 def par(foot, mu, lgM=10, expand=0, reading="S", key=1, theta=0.8, mutf=1.0, Mb=None, OLx=None, Omx=None, rb=None, cfl=0.3, rmin=0.3, eps=1e-4, dtmax=0.02, XR=1, xR=1e3, tg=1.5, Tg=0.3):
-    return Par(a0=A0[foot], theta=theta, mu0=mu, mue=1, zs=2, zw=.5, npow=0, muk=0, H0=H0, OL=OL if OLx is None else OLx, Om=Om if Omx is None else Omx, rhob0=rb0 if rb is None else rb, Mb=10.0 ** lgM if Mb is None else Mb, ah=HALF[lgM] / (1 + np.sqrt(2)), XR=XR, xR=xR, share=SHARE, tg=tg / TU, Tg=Tg / TU, rmin=rmin, reading=dict(S=0, M=2)[reading], expand=expand, cfl=cfl, eps=eps, key=key, mutf=mutf, dtmax=dtmax, gap=1e-4, drag=0)
+    return Par(a0=A0[foot], theta=theta, mu0=mu, mue=1, zs=2, zw=.5, npow=0, muk=0, H0=H0, OL=OL if OLx is None else OLx, Om=Om if Omx is None else Omx, rhob0=rb0 if rb is None else rb, Mb=10.0 ** lgM if Mb is None else Mb, ah=HALF[lgM] / (1 + np.sqrt(2)), XR=XR, xR=xR, share=SHARE, tg=tg / TU, Tg=Tg / TU, rmin=rmin, reading=dict(S=0, M=2)[reading], expand=expand, cfl=cfl, eps=eps, key=key, mutf=mutf, dtmax=dtmax, gap=1e-4, drag=0, move=0.1)
 def own(M, reading): return 0.5 * (np.append(M[1:], M[-1]) - np.append(0, M[:-1])) if reading == "S" else np.diff(np.append(0, M))
 def halo_start(lgM, foot, mu, stretch=1.0, n=200):
     Rs, Qs = static(lgM, foot, mu); r = np.geomspace(0.4, Rs, n); M = qlaw(lgM, r, foot); r = np.append(r * stretch, 5000.0); M = np.append(M, M[-1]); rf = np.geomspace(0.3, 5000, 301); Mf = np.interp(rf ** 3, r ** 3, M); Mf[0] = 0; s, u, S, X = hold(rf, Mf, foot, mu); return Rs, Qs, r, M, X

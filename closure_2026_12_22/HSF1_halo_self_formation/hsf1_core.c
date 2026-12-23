@@ -46,9 +46,9 @@ static double etaf(double u, double S) {
   if (u >= a) return 0;
   if (u >= X) return TH*(Jp(a)*(a-u) - (J0(a)-J0(u)));
   return TH*(Jp(a)*(a-X) - (J0(a)-J0(X)) + (X-log1p(X)) - (u-log1p(u))); }
-static double finv(double f, double S) {                                      /* pull from flux, closed form (clf3_term.uof); linear and steep above 0.999 */
+static double finv(double f, double S) {                                      /* pull from flux, closed form (clf3_term.uof); above f = 0.98 (pull 49 a0, only in passing at the wall) the tangent is followed */
   double sg = f < 0 ? -1 : 1, lin = 0; f = fabs(f);
-  if (f > 0.999) { lin = (f-0.999)*1e6; f = 0.999; }
+  if (f > 0.98) { lin = (f-0.98)*2500; f = 0.98; }
   if (!KEY) return sg*(f/(1-f) + lin);
   double u1 = u1of(S), ux = u1*u1/(1+u1);
   if (f <= (1-TH)*ux/(1+ux)) { double g = f/(1-TH); return sg*g/(1-g); }
@@ -92,7 +92,7 @@ static int solve_hold(int n, const double *rf, const double *Mf, double a0, doub
   return best < 1e-3 ? it : -1; }
 
 /* ---- the universe and the ordinary matter ---- */
-typedef struct { double a0, theta, mu0, mue, zs, zw, npow, muk, H0, OL, Om, rhob0, Mb, ah, XR, xR, share, tg, Tg, rmin, reading, expand, cfl, eps, key, mutf, dtmax, gap, drag; } Par;
+typedef struct { double a0, theta, mu0, mue, zs, zw, npow, muk, H0, OL, Om, rhob0, Mb, ah, XR, xR, share, tg, Tg, rmin, reading, expand, cfl, eps, key, mutf, dtmax, gap, drag, move; } Par;
 static double aof(const Par *p, double t) { return p->expand == 1 ? pow(p->Om/p->OL, 1./3)*pow(sinh(1.5*sqrt(p->OL)*p->H0*t), 2./3) : 1; }
 static double muof(const Par *p, double a) {
   double z = 1/a - 1;
@@ -142,7 +142,7 @@ int run(const Par *p, int N, double *r, double *v, double *M, double *m, int ng,
       SS[i] = mu*fabs((1-wc)*X[jc] + wc*X[jc+1]);
       double u = finv((G/p->a0)*M[i]/(ri*ri) - pp*ri, SS[i]), au = fabs(u); uu[i] = u; gg[i] = G*(Mbar(p, ri, M[i], t, a)+M[i])/(ri*ri)/p->a0;
       acc[i] = p->a0*(p->mutf*u - gg[i]) + (p->expand == 1 ? p->OL*p->H0*p->H0*ri : p->expand == 2 ? 4*PI/3*G*p->share*p->rhob0*ri : 0);
-      if (k < N-1 && (ri > p->rmin*1.02 || acc[i] > 0)) { double o2 = 2*p->a0*(au*(1+au) + gg[i])/ri; if (o2 > w2) w2 = o2; double z = 0.2*ri/(fabs(v[i])+1e-9); if (z < dtn) dtn = z; } }
+      if (k < N-1 && (ri > p->rmin*1.02 || acc[i] > 0)) { double o2 = 2*p->a0*(au*(1+au) + gg[i])/ri; if (o2 > w2) w2 = o2; double z = p->move*ri/((fabs(v[i])+1)*(1+(au < 50 ? au : 50))); if (z < dtn) dtn = z; } }                  /* f goes as 1/r^2 and u = f/(1-f): a step may not change f by more than about 2 move (1-f) */
     if (step) for (int i = 0; i < N-1; i++) { v[i] += acc[i]*dt/2; if (p->drag > 0) v[i] /= 1+p->drag*dt; if (-v[i] > vin[i]) vin[i] = -v[i]; if (r[i] <= p->rmin*1.02 && v[i] < 0 && !cross) v[i] = 0; }
     while (io < no && t >= tout[io]-1e-12) {
       double Ek = 0, Eg = 0, Ec = 0; memset(diag + (long)io*8, 0, 8*sizeof(double));
