@@ -14,4 +14,10 @@
 10. **Colours, no vote:** bluest by star formation per star mass, at the sky's blue share in each class.
 11. The published numbers of control 3 are formulas written from memory.
 
+
+## After the count (22 December, 21:51 to 22:10)
+
+12. `sbl1_after.py` was written after count and rows: other random draws, other shifts of the star masses, reading N with the published concentration. No vote.
+13. Nothing in `sbl1.py`, and no choice above, was changed after the first count.
+
 Termination line: SBL1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
