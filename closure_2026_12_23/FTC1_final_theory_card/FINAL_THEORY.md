@@ -37,6 +37,7 @@ A screening length, L\* = 24 pc, switches the law off near stars, so the Solar S
 
 - **From the action:** the law where the clock stands, cold dust where it falls, the conserved charge, light bent as matter is, gravity waves at the speed of light.
 - **Rules by hand:** 5 and 6. The joint cannot be built within this family of actions ([no-go note](https://doi.org/10.5281/zenodo.24651726)). This is the theory's one real gap, and gate G0b is its name on the card.
+- **A motion behind rules 5 and 6 is being tested, by hand, not adopted:** cold dark energy stirred faster than a set speed is not pushed and keeps its motion. In all 72 runs of model galaxies the law comes out. Clusters fit on alt with the switch at 250 km/s and nearly fit on canonical. How far this is from an equation: [`DIRECT_PATH.md`](DIRECT_PATH.md).
 
 ## 5. How it stands
 
