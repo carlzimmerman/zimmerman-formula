@@ -63,6 +63,8 @@ for f in ("canonical", "alt"):
         P(f"{MU[i]:5.2f} | {Jm[i]:.2f} | {rows['all galaxies'][i]:+7.2f} | {Qa[i]**.5:.2f} {Qw[i]**.5:.2f} | {fair(Qa[i],3):.2f} {fair(Qw[i],3):.2f} | {wr[i]}")
     u, z = np.sqrt(Qw), fair(Qw, 3); ua, za = np.sqrt(Qa), fair(Qa, 3)
     P(f"lowest: usual {ua.min():.2f} at {MU[ua.argmin()]:g} (all galaxies), {u.min():.2f} at {MU[u.argmin()]:g} (weakest); fair {za.min():.2f} at {MU[za.argmin()]:g}, {z.min():.2f} at {MU[z.argmin()]:g}; chance {chi2.sf(Qw.min(),3):.1e}")
+    # DEPARTURES.md D2: at the best shared stiffness itself three data sets leave two degrees of freedom, not three
+    P(f"at the best point, 2 degrees of freedom: {fair(Qa.min(),2):.3f} (all galaxies), {fair(Qw.min(),2):.3f} (weakest); CLF5 alone, 1 degree of freedom: {Jm.min():.2f}")
     wu, wf = word(u), word(z)
     P(f"WORD {f}: {wf}" + (" [FRAGILE: the usual score says " + wu + "]" if wu.split(" ")[0] != wf.split(" ")[0] else f" (usual score: {wu})"))
     P(f"  usual score, all galaxies: {word(ua)}")

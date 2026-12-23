@@ -19,7 +19,7 @@ Suppose form B's clock has one stiffness, the same everywhere today. Three kinds
 | Without the pairs | WINDOW, 0 to 3.8 | WINDOW, 0 to 3.15 |
 | Pairs and light only (CLF5), fair | ONLY STRAINED LEFT, lowest 4.1 at 6.3 | ONLY STRAINED LEFT, lowest 4.3 at 5 |
 
-FRAGILE on alt because the usual score gives another word. On canonical the usual score gives the same word only because the weakest row counts.
+FRAGILE on alt because the usual score gives another word. At its best point alt is on the line (5.0, see below). On canonical the usual score gives the same word only because the weakest row counts.
 
 ## Numbers
 
@@ -40,6 +40,8 @@ J = light and pairs (CLF5, milder of two programs). D = curves, chi-square again
 ## Why the fair score
 
 Each lane quotes the square root of a chi-square difference as "errors". That is right for one number. Here three differences are added, each measured from its own best value, so even for the true stiffness the sum of squares would be about 3 by chance, which the usual score would call 1.7 errors. The fair score reads the sum as a chi-square with three degrees of freedom. The same remark applies to CLF5's joint score, which adds two: its lowest 4.46 / 4.72 become 4.1 / 4.3. Its word does not change.
+
+**At the best point itself** (added after the result, D2). Three degrees of freedom belong to the question whether one given stiffness is excluded. For "does any stiffness fit?" the stiffness is chosen to fit best, and two are left. Counted so, the best single stiffness is **4.5 errors off on canonical and 5.0 on alt** (weakest row; 4.7 and 5.1 with all galaxies). Canonical stays strained. **Alt sits on the line of ruled out.** For CLF5's two data sets the count at its best point is one, so its own 4.46 / 4.72 are right as printed; what is said about them above holds only for a stiffness fixed beforehand.
 
 ## Weak points
 
