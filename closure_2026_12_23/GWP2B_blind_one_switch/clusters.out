@@ -1,0 +1,492 @@
+C = (real minus run) in errors: plus too light, minus too heavy. Row triples: C at the named radius (else 100 kpc) / C at 300 kpc, histories 0.4, 0.25, 0.6
+f 20,000 + 4,000 shells; t twice that; c 8,000 + 2,000, no vote
+
+==== canonical ====
+f vote       CANNOT TELL | e 0.4: C100 +0.13 (X-COP alone -1.01, CLASH alone +1.19) C300 -3.08 | e 0.25: C100 +1.63 (X-COP alone +1.00, CLASH alone +1.31) C300 -1.33 | e 0.6: C100 -1.96 (X-COP alone -2.67, CLASH alone -0.11) C300 -3.93
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | +0.36/-3.08 (alone -0.82, +0.98), +1.25/-1.33 (alone +0.34, +1.28), -1.56/-3.93 (alone -2.15, -0.43)
+      row 150 kpc           CANNOT TELL  control FITS | -1.75/-3.08 (alone -2.06, -0.38), -0.24/-1.33 (alone -0.69, +0.37), -3.82/-3.93 (alone -3.25, -2.14)
+      row 200 kpc           CANNOT TELL  control FITS | -4.33/-3.08 (alone -3.97, -2.12), -1.71/-1.33 (alone -1.42, -0.99), -5.15/-3.93 (alone -4.33, -2.92)
+      row masses 20% lower  CANNOT TELL  control FITS | -1.32/-4.50 (alone -1.98, +0.11), +0.10/-2.81 (alone -0.08, +0.22), -3.30/-5.32 (alone -3.55, -1.13)
+      row stars x2          CANNOT TELL  control FITS | -1.54/-4.11 (alone -1.78, -0.35), -0.22/-2.46 (alone -0.07, -0.25), -3.27/-4.92 (alone -3.19, -1.38)
+      row common 0.3        FITS         control FITS | +0.09/-2.07 (alone -0.69, +0.82), +1.12/-0.89 (alone +0.68, +0.90), -1.35/-2.64 (alone -1.84, -0.07)
+f ctrl       FITS | e 0.4: C100 -0.87 (X-COP alone -1.14, CLASH alone -0.09) C300 +1.51 | e 0.25: C100 +0.53 (X-COP alone -0.30, CLASH alone +1.05) C300 +2.23 | e 0.6: C100 -4.35 (X-COP alone -3.75, CLASH alone -2.41) C300 -0.89
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -3.75/+1.51 (alone -2.67, -2.72), -2.30/+2.23 (alone -1.92, -1.48), -6.26/-0.89 (alone -4.21, -4.72)
+      row 150 kpc           FITS         control FITS | +0.54/+1.51 (alone +0.05, +0.72), +1.63/+2.23 (alone +0.55, +1.78), -3.11/-0.89 (alone -2.83, -1.55)
+      row 200 kpc           FITS         control FITS | +1.10/+1.51 (alone +0.65, +0.91), +2.11/+2.23 (alone +1.02, +1.98), -2.12/-0.89 (alone -2.12, -0.86)
+      row masses 20% lower  FITS         control FITS | -2.27/-0.06 (alone -2.10, -1.11), -0.94/+0.64 (alone -1.31, -0.03), -5.57/-2.38 (alone -4.57, -3.32)
+      row stars x2          FITS         control FITS | -2.31/+0.19 (alone -1.88, -1.36), -1.17/+0.79 (alone -1.17, -0.46), -5.19/-2.08 (alone -4.11, -3.20)
+      row common 0.3        FITS         control FITS | -0.59/+1.02 (alone -0.78, -0.06), +0.37/+1.51 (alone -0.21, +0.72), -2.99/-0.59 (alone -2.58, -1.65)
+f tiny       1 of 1 histories fit | e 0.4: C100 -0.84 (X-COP alone -1.10, CLASH alone -0.08) C300 +1.49
+t vote       1 of 2 histories fit | e 0.4: C100 -0.24 (X-COP alone -1.43, CLASH alone +1.08) C300 -3.18 | e 0.25: C100 +1.56 (X-COP alone +0.91, CLASH alone +1.30) C300 -1.31
+      row 50 kpc            1 of 2 histories fit control 0 of 1 histories fit | -0.08/-3.18 (alone -1.11, +0.65), +0.94/-1.31 (alone -0.01, +1.14)
+      row 150 kpc           1 of 2 histories fit control 1 of 1 histories fit | -1.90/-3.18 (alone -2.16, -0.50), -0.28/-1.31 (alone -0.69, +0.31)
+      row 200 kpc           1 of 2 histories fit control 1 of 1 histories fit | -4.39/-3.18 (alone -3.89, -2.30), -1.73/-1.31 (alone -1.39, -1.04)
+      row masses 20% lower  1 of 2 histories fit control 1 of 1 histories fit | -1.67/-4.59 (alone -2.38, +0.00), +0.04/-2.78 (alone -0.16, +0.21)
+      row stars x2          1 of 2 histories fit control 1 of 1 histories fit | -1.85/-4.21 (alone -2.13, -0.44), -0.28/-2.44 (alone -0.14, -0.26)
+      row common 0.3        FITS         control 1 of 1 histories fit | -0.17/-2.13 (alone -0.98, +0.74), +1.07/-0.88 (alone +0.62, +0.89)
+t ctrl       1 of 1 histories fit | e 0.4: C100 -0.76 (X-COP alone -1.04, CLASH alone -0.03) C300 +1.47
+c vote       FITS | e 0.4: C100 -0.14 (X-COP alone -0.82, CLASH alone +0.61) C300 -2.85 | e 0.25: C100 +1.56 (X-COP alone +0.97, CLASH alone +1.24) C300 -1.29 | e 0.6: C100 -1.83 (X-COP alone -2.20, CLASH alone -0.39) C300 -3.85
+      row 50 kpc            FITS         control CANNOT TELL | -0.03/-2.85 (alone -0.72, +0.45), +1.40/-1.29 (alone +0.24, +1.53), -1.66/-3.85 (alone -1.72, -0.85)
+      row 150 kpc           FITS         control FITS | -2.39/-2.85 (alone -1.84, -1.54), -0.50/-1.29 (alone -0.82, +0.13), -3.55/-3.85 (alone -2.85, -2.16)
+      row 200 kpc           CANNOT TELL  control FITS | -4.40/-2.85 (alone -3.75, -2.46), -1.80/-1.29 (alone -1.51, -1.03), -4.98/-3.85 (alone -4.16, -2.86)
+      row masses 20% lower  CANNOT TELL  control FITS | -1.58/-4.28 (alone -1.80, -0.44), +0.03/-2.77 (alone -0.11, +0.15), -3.18/-5.24 (alone -3.11, -1.40)
+      row stars x2          CANNOT TELL  control FITS | -1.73/-3.93 (alone -1.61, -0.80), -0.28/-2.42 (alone -0.09, -0.31), -3.13/-4.83 (alone -2.79, -1.60)
+      row common 0.3        FITS         control FITS | -0.10/-1.91 (alone -0.56, +0.42), +1.07/-0.87 (alone +0.67, +0.85), -1.26/-2.59 (alone -1.51, -0.27)
+c ctrl       FITS | e 0.4: C100 -0.71 (X-COP alone -1.10, CLASH alone +0.09) C300 +1.59 | e 0.25: C100 +0.53 (X-COP alone -0.24, CLASH alone +0.98) C300 +2.24 | e 0.6: C100 -3.88 (X-COP alone -3.34, CLASH alone -2.15) C300 -0.51
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -3.65/+1.59 (alone -2.64, -2.62), -2.32/+2.24 (alone -1.96, -1.48), -6.03/-0.51 (alone -4.09, -4.52)
+      row 150 kpc           FITS         control FITS | +0.62/+1.59 (alone +0.06, +0.83), +1.56/+2.24 (alone +0.56, +1.66), -2.61/-0.51 (alone -2.29, -1.39)
+      row 200 kpc           FITS         control FITS | +1.25/+1.59 (alone +0.70, +1.07), +2.08/+2.24 (alone +1.01, +1.95), -1.68/-0.51 (alone -1.55, -0.81)
+      row masses 20% lower  FITS         control FITS | -2.12/+0.01 (alone -2.06, -0.94), -0.94/+0.64 (alone -1.25, -0.09), -5.13/-2.02 (alone -4.18, -3.07)
+      row stars x2          FITS         control FITS | -2.18/+0.26 (alone -1.85, -1.22), -1.17/+0.79 (alone -1.12, -0.51), -4.79/-1.71 (alone -3.76, -3.00)
+      row common 0.3        FITS         control FITS | -0.49/+1.07 (alone -0.75, +0.06), +0.36/+1.51 (alone -0.16, +0.68), -2.67/-0.34 (alone -2.29, -1.48)
+c ctrl_j02   CANNOT TELL | e 0.4: C100 -3.63 (X-COP alone -3.13, CLASH alone -2.01) C300 -0.72 | e 0.25: C100 -2.68 (X-COP alone -2.63, CLASH alone -1.16) C300 -0.08 | e 0.6: C100 -5.67 (X-COP alone -4.73, CLASH alone -3.30) C300 -1.76
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -5.39/-0.72 (alone -3.71, -4.01), -4.41/-0.08 (alone -3.21, -3.16), -7.14/-1.76 (alone -4.76, -5.41)
+      row 150 kpc           FITS         control FITS | -2.53/-0.72 (alone -2.24, -1.33), -1.51/-0.08 (alone -1.69, -0.42), -4.24/-1.76 (alone -3.67, -2.30)
+      row 200 kpc           FITS         control FITS | -1.66/-0.72 (alone -1.61, -0.73), -0.55/-0.08 (alone -1.05, +0.30), -3.09/-1.76 (alone -2.81, -1.53)
+      row masses 20% lower  CANNOT TELL  control FITS | -4.89/-2.21 (alone -3.98, -2.94), -3.99/-1.59 (alone -3.52, -2.13), -6.83/-3.22 (alone -5.50, -4.16)
+      row stars x2          CANNOT TELL  control FITS | -4.59/-1.89 (alone -3.58, -2.89), -3.82/-1.33 (alone -3.16, -2.21), -6.28/-2.89 (alone -4.94, -3.91)
+      row common 0.3        FITS         control FITS | -2.50/-0.48 (alone -2.15, -1.38), -1.84/-0.04 (alone -1.81, -0.80), -3.90/-1.18 (alone -3.25, -2.26)
+c j02        CANNOT TELL | e 0.4: C100 -3.83 (X-COP alone -4.35, CLASH alone -1.07) C300 -6.70 | e 0.25: C100 -4.33 (X-COP alone -4.61, CLASH alone -1.52) C300 -6.63 | e 0.6: C100 -6.39 (X-COP alone -5.83, CLASH alone -3.22) C300 -6.21
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -2.36/-6.70 (alone -2.27, -1.31), -1.02/-6.63 (alone -3.01, +0.79), -5.05/-6.21 (alone -4.70, -2.93)
+      row 150 kpc           SHUT if the sign is dropped control FITS | -5.72/-6.70 (alone -5.73, -2.30), -6.05/-6.63 (alone -5.28, -3.24), -6.80/-6.21 (alone -6.11, -3.46)
+      row 200 kpc           SHUT if the sign is dropped control FITS | -6.96/-6.70 (alone -6.59, -3.19), -7.74/-6.63 (alone -6.52, -4.40), -6.96/-6.21 (alone -6.29, -3.50)
+      row masses 20% lower  SHUT if the sign is dropped control CANNOT TELL | -5.07/-8.01 (alone -5.14, -2.04), -5.55/-7.94 (alone -5.39, -2.47), -7.51/-7.53 (alone -6.54, -4.09)
+      row stars x2          CANNOT TELL  control CANNOT TELL | -4.84/-7.58 (alone -4.62, -2.14), -5.24/-7.44 (alone -4.84, -2.50), -6.92/-7.10 (alone -5.88, -3.84)
+      row common 0.3        CANNOT TELL  control FITS | -2.63/-4.49 (alone -2.99, -0.74), -2.97/-4.46 (alone -3.17, -1.05), -4.39/-4.16 (alone -4.01, -2.21)
+c huge       SHUT | e 0.4: C100 +9.35 (X-COP alone +5.74, CLASH alone +7.47) C300 +9.49 | e 0.25: C100 +9.37 (X-COP alone +5.75, CLASH alone +7.50) C300 +8.93 | e 0.6: C100 +9.33 (X-COP alone +5.72, CLASH alone +7.46) C300 +9.45
+c tiny       1 of 1 histories fit | e 0.4: C100 -0.81 (X-COP alone -1.18, CLASH alone +0.04) C300 +1.53
+c everywhere 0 of 1 histories fit | e 0.4: C100 +9.35 (X-COP alone +5.74, CLASH alone +7.47) C300 +9.49
+c hard       FITS | e 0.4: C100 -0.17 (X-COP alone -0.98, CLASH alone +0.74) C300 -2.66 | e 0.25: C100 +1.89 (X-COP alone +1.07, CLASH alone +1.60) C300 -1.43
+c sc125      FITS | e 0.4: C100 -2.47 (X-COP alone -2.42, CLASH alone -1.08) C300 +0.70 | e 0.25: C100 -0.48 (X-COP alone -1.01, CLASH alone +0.33) C300 +1.85
+c sc150      FITS | e 0.4: C100 -2.65 (X-COP alone -2.20, CLASH alone -1.55) C300 +0.26 | e 0.25: C100 -1.24 (X-COP alone -1.48, CLASH alone -0.27) C300 +1.89
+c sc175      1 of 2 histories fit | e 0.4: C100 -3.01 (X-COP alone -2.49, CLASH alone -1.77) C300 -0.15 | e 0.25: C100 -0.09 (X-COP alone -0.55, CLASH alone +0.42) C300 +1.40
+c sc200      FITS | e 0.4: C100 -2.02 (X-COP alone -1.85, CLASH alone -1.01) C300 -0.88 | e 0.25: C100 +1.62 (X-COP alone +0.79, CLASH alone +1.50) C300 +0.62
+c sc225      FITS | e 0.4: C100 -1.07 (X-COP alone -1.82, CLASH alone +0.30) C300 -1.85 | e 0.25: C100 +1.93 (X-COP alone +1.45, CLASH alone +1.28) C300 -0.19
+c sc275      1 of 2 histories fit | e 0.4: C100 -0.11 (X-COP alone -1.73, CLASH alone +1.56) C300 -3.67 | e 0.25: C100 +0.90 (X-COP alone +0.21, CLASH alone +1.07) C300 -2.28
+c sc300      1 of 2 histories fit | e 0.4: C100 -0.15 (X-COP alone -0.59, CLASH alone +0.37) C300 -3.67 | e 0.25: C100 -1.25 (X-COP alone -2.15, CLASH alone +0.38) C300 -2.15
+c sc325      1 of 2 histories fit | e 0.4: C100 -5.01 (X-COP alone -3.86, CLASH alone -3.23) C300 -2.90 | e 0.25: C100 -2.49 (X-COP alone -2.11, CLASH alone -1.41) C300 -2.08
+c sc350      1 of 2 histories fit | e 0.4: C100 -1.72 (X-COP alone +1.24, CLASH alone -3.67) C300 -0.15 | e 0.25: C100 +1.22 (X-COP alone +1.97, CLASH alone -0.24) C300 +1.29
+c tau1       FITS | e 0.4: C100 -0.76 (X-COP alone -1.78, CLASH alone +0.70) C300 -2.77 | e 0.25: C100 +0.95 (X-COP alone -0.01, CLASH alone +1.35) C300 -1.58
+c tau1.5     FITS | e 0.4: C100 +0.11 (X-COP alone -1.08, CLASH alone +1.22) C300 -2.97 | e 0.25: C100 +2.04 (X-COP alone +1.48, CLASH alone +1.39) C300 -1.41
+c tau3       FITS | e 0.4: C100 -0.30 (X-COP alone -1.24, CLASH alone +0.82) C300 -2.99 | e 0.25: C100 +1.53 (X-COP alone +1.23, CLASH alone +0.93) C300 -1.18
+c tau4       FITS | e 0.4: C100 -0.41 (X-COP alone -1.55, CLASH alone +0.96) C300 -2.67 | e 0.25: C100 +1.92 (X-COP alone +1.52, CLASH alone +1.19) C300 -1.13
+c pow4       0 of 2 histories fit | e 0.4: C100 +4.96 (X-COP alone +2.24, CLASH alone +4.77) C300 +2.45 | e 0.25: C100 +5.36 (X-COP alone +2.87, CLASH alone +4.71) C300 +2.52
+c pow6       FITS | e 0.4: C100 +0.19 (X-COP alone -0.27, CLASH alone +0.54) C300 -2.31 | e 0.25: C100 +2.05 (X-COP alone +1.15, CLASH alone +1.75) C300 -0.82
+c pow12      FITS | e 0.4: C100 -1.18 (X-COP alone -1.52, CLASH alone -0.15) C300 -1.60 | e 0.25: C100 +2.64 (X-COP alone +1.93, CLASH alone +1.81) C300 -0.52
+c pow16      1 of 2 histories fit | e 0.4: C100 -0.88 (X-COP alone -1.41, CLASH alone +0.15) C300 -0.97 | e 0.25: C100 +3.79 (X-COP alone +3.11, CLASH alone +2.25) C300 -0.05
+c y005       1 of 2 histories fit | e 0.4: C100 -4.37 (X-COP alone -4.34, CLASH alone -1.84) C300 -3.40 | e 0.25: C100 +1.22 (X-COP alone -0.52, CLASH alone +2.25) C300 -1.26
+c y013       FITS | e 0.4: C100 -0.25 (X-COP alone -1.17, CLASH alone +0.81) C300 -0.49 | e 0.25: C100 +2.00 (X-COP alone +1.36, CLASH alone +1.48) C300 +0.22
+c win01      FITS | e 0.4: C100 +0.01 (X-COP alone -0.93, CLASH alone +0.94) C300 -1.81 | e 0.25: C100 +1.97 (X-COP alone +0.97, CLASH alone +1.82) C300 -0.74
+c win10      FITS | e 0.4: C100 -0.34 (X-COP alone -1.55, CLASH alone +1.07) C300 -2.71 | e 0.25: C100 +1.54 (X-COP alone +1.11, CLASH alone +1.07) C300 -1.30
+c line       FITS | e 0.4: C100 -0.13 (X-COP alone -1.47, CLASH alone +1.27) C300 -3.00 | e 0.25: C100 +1.93 (X-COP alone +1.48, CLASH alone +1.26) C300 -1.38
+c vwin01     FITS | e 0.4: C100 +0.05 (X-COP alone -1.01, CLASH alone +1.08) C300 -2.93 | e 0.25: C100 +1.47 (X-COP alone +1.14, CLASH alone +0.94) C300 -1.21
+c vwin10     FITS | e 0.4: C100 -0.17 (X-COP alone -1.34, CLASH alone +1.09) C300 -2.85 | e 0.25: C100 +1.63 (X-COP alone +0.91, CLASH alone +1.40) C300 -1.24
+c j03        0 of 2 histories fit | e 0.4: C100 -1.54 (X-COP alone -2.70, CLASH alone +0.52) C300 -4.32 | e 0.25: C100 -0.99 (X-COP alone -2.04, CLASH alone +0.63) C300 -3.45
+c j04        1 of 2 histories fit | e 0.4: C100 +1.04 (X-COP alone -0.22, CLASH alone +1.69) C300 -1.19 | e 0.25: C100 +4.71 (X-COP alone +3.21, CLASH alone +3.46) C300 +0.73
+c j05        1 of 2 histories fit | e 0.4: C100 +2.37 (X-COP alone +1.38, CLASH alone +1.96) C300 +0.89 | e 0.25: C100 +5.47 (X-COP alone +3.32, CLASH alone +4.42) C300 +3.45
+
+==== alt ====
+f vote       FITS | e 0.4: C100 -0.84 (X-COP alone -1.39, CLASH alone +0.20) C300 -1.36 | e 0.25: C100 +1.75 (X-COP alone +0.77, CLASH alone +1.71) C300 -0.13 | e 0.6: C100 -3.37 (X-COP alone -3.12, CLASH alone -1.64) C300 -2.79
+      row 50 kpc            FITS         control CANNOT TELL | +0.33/-1.36 (alone -0.93, +1.03), +1.82/-0.13 (alone +0.34, +1.97), -2.49/-2.79 (alone -2.34, -1.42)
+      row 150 kpc           FITS         control FITS | -1.78/-1.36 (alone -2.16, -0.32), +0.18/-0.13 (alone -0.22, +0.48), -3.95/-2.79 (alone -3.27, -2.30)
+      row 200 kpc           FITS         control FITS | -2.11/-1.36 (alone -2.08, -0.88), -0.53/-0.13 (alone -0.70, -0.04), -4.06/-2.79 (alone -3.18, -2.55)
+      row masses 20% lower  FITS         control FITS | -2.24/-2.84 (alone -2.34, -0.83), +0.22/-1.65 (alone -0.30, +0.60), -4.64/-4.21 (alone -3.98, -2.59)
+      row stars x2          FITS         control FITS | -2.34/-2.56 (alone -2.12, -1.16), -0.18/-1.41 (alone -0.28, +0.03), -4.42/-3.80 (alone -3.59, -2.63)
+      row common 0.3        FITS         control FITS | -0.57/-0.91 (alone -0.96, +0.14), +1.21/-0.08 (alone +0.53, +1.18), -2.31/-1.88 (alone -2.14, -1.13)
+f ctrl       FITS | e 0.4: C100 -0.87 (X-COP alone -1.14, CLASH alone -0.09) C300 +1.51 | e 0.25: C100 +0.53 (X-COP alone -0.30, CLASH alone +1.05) C300 +2.24 | e 0.6: C100 -4.35 (X-COP alone -3.75, CLASH alone -2.40) C300 -0.88
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -3.76/+1.51 (alone -2.68, -2.72), -2.30/+2.24 (alone -1.93, -1.47), -6.28/-0.88 (alone -4.23, -4.72)
+      row 150 kpc           FITS         control FITS | +0.54/+1.51 (alone +0.05, +0.72), +1.63/+2.24 (alone +0.55, +1.78), -3.11/-0.88 (alone -2.83, -1.55)
+      row 200 kpc           FITS         control FITS | +1.10/+1.51 (alone +0.65, +0.91), +2.11/+2.24 (alone +1.02, +1.98), -2.12/-0.88 (alone -2.12, -0.85)
+      row masses 20% lower  FITS         control FITS | -2.27/-0.06 (alone -2.10, -1.11), -0.94/+0.64 (alone -1.31, -0.03), -5.58/-2.37 (alone -4.58, -3.31)
+      row stars x2          FITS         control FITS | -2.34/+0.16 (alone -1.90, -1.40), -1.21/+0.76 (alone -1.19, -0.49), -5.23/-2.11 (alone -4.13, -3.24)
+      row common 0.3        FITS         control FITS | -0.59/+1.02 (alone -0.78, -0.06), +0.37/+1.51 (alone -0.20, +0.72), -2.99/-0.59 (alone -2.58, -1.65)
+f tiny       1 of 1 histories fit | e 0.4: C100 -0.84 (X-COP alone -1.10, CLASH alone -0.08) C300 +1.49
+t vote       FITS | e 0.4: C100 -0.93 (X-COP alone -1.85, CLASH alone +0.53) C300 -1.50 | e 0.25: C100 +2.05 (X-COP alone +1.15, CLASH alone +1.75) C300 -0.05
+      row 50 kpc            FITS         control 0 of 1 histories fit | +0.24/-1.50 (alone -1.17, +1.08), +1.88/-0.05 (alone +0.39, +2.01)
+      row 150 kpc           FITS         control 1 of 1 histories fit | -1.49/-1.50 (alone -2.11, +0.04), +0.24/-0.05 (alone -0.01, +0.36)
+      row 200 kpc           FITS         control 1 of 1 histories fit | -2.10/-1.50 (alone -2.27, -0.67), -0.47/-0.05 (alone -0.64, -0.02)
+      row masses 20% lower  FITS         control 1 of 1 histories fit | -2.33/-2.97 (alone -2.78, -0.52), +0.50/-1.57 (alone +0.06, +0.64)
+      row stars x2          FITS         control 1 of 1 histories fit | -2.46/-2.71 (alone -2.51, -0.91), +0.07/-1.33 (alone +0.04, +0.06)
+      row common 0.3        FITS         control 1 of 1 histories fit | -0.64/-1.00 (alone -1.27, +0.36), +1.41/-0.03 (alone +0.79, +1.20)
+t ctrl       1 of 1 histories fit | e 0.4: C100 -0.76 (X-COP alone -1.04, CLASH alone -0.03) C300 +1.48
+c vote       FITS | e 0.4: C100 -1.14 (X-COP alone -1.55, CLASH alone -0.06) C300 -1.26 | e 0.25: C100 +2.59 (X-COP alone +1.62, CLASH alone +2.05) C300 -0.05 | e 0.6: C100 -3.30 (X-COP alone -3.41, CLASH alone -1.25) C300 -2.96
+      row 50 kpc            FITS         control CANNOT TELL | -0.24/-1.26 (alone -0.72, +0.20), +2.45/-0.05 (alone +0.81, +2.41), -1.84/-2.96 (alone -2.46, -0.55)
+      row 150 kpc           FITS         control FITS | -1.86/-1.26 (alone -1.89, -0.73), +0.12/-0.05 (alone -0.14, +0.32), -4.51/-2.96 (alone -3.70, -2.66)
+      row 200 kpc           FITS         control FITS | -2.11/-1.26 (alone -2.13, -0.84), -0.58/-0.05 (alone -0.67, -0.13), -4.32/-2.96 (alone -3.40, -2.70)
+      row masses 20% lower  FITS         control FITS | -2.52/-2.74 (alone -2.49, -1.08), +1.01/-1.57 (alone +0.51, +0.92), -4.57/-4.38 (alone -4.25, -2.22)
+      row stars x2          FITS         control FITS | -2.58/-2.46 (alone -2.25, -1.38), +0.53/-1.33 (alone +0.44, +0.30), -4.39/-3.98 (alone -3.84, -2.32)
+      row common 0.3        FITS         control FITS | -0.78/-0.84 (alone -1.06, -0.04), +1.78/-0.03 (alone +1.11, +1.41), -2.26/-1.99 (alone -2.34, -0.86)
+c ctrl       FITS | e 0.4: C100 -0.71 (X-COP alone -1.10, CLASH alone +0.09) C300 +1.59 | e 0.25: C100 +0.53 (X-COP alone -0.24, CLASH alone +0.98) C300 +2.24 | e 0.6: C100 -3.88 (X-COP alone -3.34, CLASH alone -2.15) C300 -0.51
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -3.66/+1.59 (alone -2.65, -2.62), -2.33/+2.24 (alone -1.97, -1.48), -6.05/-0.51 (alone -4.11, -4.52)
+      row 150 kpc           FITS         control FITS | +0.62/+1.59 (alone +0.06, +0.83), +1.56/+2.24 (alone +0.56, +1.66), -2.61/-0.51 (alone -2.29, -1.39)
+      row 200 kpc           FITS         control FITS | +1.25/+1.59 (alone +0.70, +1.07), +2.09/+2.24 (alone +1.02, +1.95), -1.68/-0.51 (alone -1.55, -0.81)
+      row masses 20% lower  FITS         control FITS | -2.12/+0.02 (alone -2.06, -0.94), -0.94/+0.64 (alone -1.25, -0.09), -5.13/-2.01 (alone -4.19, -3.07)
+      row stars x2          FITS         control FITS | -2.22/+0.23 (alone -1.87, -1.26), -1.20/+0.77 (alone -1.14, -0.55), -4.83/-1.73 (alone -3.78, -3.03)
+      row common 0.3        FITS         control FITS | -0.49/+1.07 (alone -0.75, +0.06), +0.36/+1.52 (alone -0.16, +0.68), -2.67/-0.34 (alone -2.29, -1.48)
+c ctrl_j02   CANNOT TELL | e 0.4: C100 -3.63 (X-COP alone -3.13, CLASH alone -2.01) C300 -0.71 | e 0.25: C100 -2.68 (X-COP alone -2.63, CLASH alone -1.16) C300 -0.07 | e 0.6: C100 -5.68 (X-COP alone -4.73, CLASH alone -3.29) C300 -1.75
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -5.41/-0.71 (alone -3.73, -4.00), -4.43/-0.07 (alone -3.23, -3.15), -7.16/-1.75 (alone -4.79, -5.40)
+      row 150 kpc           FITS         control FITS | -2.53/-0.71 (alone -2.24, -1.33), -1.51/-0.07 (alone -1.69, -0.42), -4.23/-1.75 (alone -3.66, -2.30)
+      row 200 kpc           FITS         control FITS | -1.66/-0.71 (alone -1.61, -0.73), -0.54/-0.07 (alone -1.05, +0.31), -3.09/-1.75 (alone -2.81, -1.53)
+      row masses 20% lower  CANNOT TELL  control FITS | -4.89/-2.21 (alone -3.99, -2.94), -3.99/-1.59 (alone -3.52, -2.13), -6.83/-3.22 (alone -5.51, -4.16)
+      row stars x2          CANNOT TELL  control FITS | -4.63/-1.91 (alone -3.60, -2.92), -3.86/-1.35 (alone -3.18, -2.25), -6.32/-2.91 (alone -4.97, -3.94)
+      row common 0.3        FITS         control FITS | -2.50/-0.48 (alone -2.15, -1.38), -1.84/-0.04 (alone -1.81, -0.80), -3.90/-1.17 (alone -3.25, -2.26)
+c j02        SHUT if the sign is dropped | e 0.4: C100 -5.73 (X-COP alone -5.06, CLASH alone -3.04) C300 -6.80 | e 0.25: C100 -5.18 (X-COP alone -4.92, CLASH alone -2.41) C300 -6.60 | e 0.6: C100 -8.09 (X-COP alone -7.09, CLASH alone -4.36) C300 -5.75
+      row 50 kpc            CANNOT TELL  control CANNOT TELL | -4.76/-6.80 (alone -3.60, -3.31), -3.31/-6.60 (alone -2.58, -2.25), -6.18/-5.75 (alone -5.17, -3.96)
+      row 150 kpc           SHUT if the sign is dropped control FITS | -7.69/-6.80 (alone -5.88, -4.98), -8.12/-6.60 (alone -6.36, -5.11), -7.97/-5.75 (alone -6.87, -4.36)
+      row 200 kpc           SHUT if the sign is dropped control FITS | -8.20/-6.80 (alone -6.54, -5.03), -8.51/-6.60 (alone -6.87, -5.14), -7.17/-5.75 (alone -6.21, -3.90)
+      row masses 20% lower  SHUT if the sign is dropped control CANNOT TELL | -6.88/-8.09 (alone -5.81, -3.92), -6.35/-7.91 (alone -5.68, -3.32), -9.12/-7.09 (alone -7.74, -5.17)
+      row stars x2          SHUT if the sign is dropped control CANNOT TELL | -6.39/-7.58 (alone -5.25, -3.74), -5.95/-7.41 (alone -5.13, -3.24), -8.37/-6.66 (alone -6.98, -4.79)
+      row common 0.3        CANNOT TELL  control FITS | -3.93/-4.57 (alone -3.47, -2.09), -3.55/-4.44 (alone -3.38, -1.65), -5.56/-3.86 (alone -4.87, -3.00)
+c huge       SHUT | e 0.4: C100 +8.64 (X-COP alone +5.25, CLASH alone +6.96) C300 +8.55 | e 0.25: C100 +8.62 (X-COP alone +5.20, CLASH alone +6.99) C300 +7.98 | e 0.6: C100 +8.65 (X-COP alone +5.26, CLASH alone +6.97) C300 +8.71
+c tiny       1 of 1 histories fit | e 0.4: C100 -0.81 (X-COP alone -1.18, CLASH alone +0.04) C300 +1.54
+c everywhere 0 of 1 histories fit | e 0.4: C100 +8.64 (X-COP alone +5.25, CLASH alone +6.96) C300 +8.55
+c hard       FITS | e 0.4: C100 -0.64 (X-COP alone -1.05, CLASH alone +0.14) C300 -1.12 | e 0.25: C100 +2.51 (X-COP alone +1.42, CLASH alone +2.13) C300 -0.01
+c sc125      FITS | e 0.4: C100 -2.34 (X-COP alone -2.29, CLASH alone -1.02) C300 +0.64 | e 0.25: C100 -0.31 (X-COP alone -0.93, CLASH alone +0.50) C300 +1.85
+c sc150      1 of 2 histories fit | e 0.4: C100 -3.24 (X-COP alone -2.92, CLASH alone -1.67) C300 +0.73 | e 0.25: C100 -0.91 (X-COP alone -1.39, CLASH alone +0.10) C300 +2.11
+c sc175      FITS | e 0.4: C100 -2.29 (X-COP alone -1.87, CLASH alone -1.37) C300 +0.26 | e 0.25: C100 -1.15 (X-COP alone -1.19, CLASH alone -0.44) C300 +1.59
+c sc200      FITS | e 0.4: C100 -2.39 (X-COP alone -2.11, CLASH alone -1.27) C300 -0.39 | e 0.25: C100 +0.25 (X-COP alone -0.33, CLASH alone +0.69) C300 +1.28
+c sc225      FITS | e 0.4: C100 -2.11 (X-COP alone -2.27, CLASH alone -0.72) C300 -0.68 | e 0.25: C100 +2.40 (X-COP alone +1.34, CLASH alone +2.04) C300 +0.49
+c sc275      FITS | e 0.4: C100 -0.63 (X-COP alone -1.39, CLASH alone +0.50) C300 -2.41 | e 0.25: C100 +1.04 (X-COP alone +0.09, CLASH alone +1.38) C300 -1.43
+c sc300      1 of 2 histories fit | e 0.4: C100 +0.11 (X-COP alone -0.56, CLASH alone +0.70) C300 -3.52 | e 0.25: C100 +1.26 (X-COP alone +0.35, CLASH alone +1.43) C300 -2.37
+c sc325      1 of 2 histories fit | e 0.4: C100 -0.05 (X-COP alone -0.48, CLASH alone +0.41) C300 -3.83 | e 0.25: C100 -0.39 (X-COP alone -1.52, CLASH alone +0.96) C300 -2.34
+c sc350      FITS | e 0.4: C100 -1.03 (X-COP alone -2.13, CLASH alone +0.68) C300 -2.56 | e 0.25: C100 -0.42 (X-COP alone -0.94, CLASH alone +0.35) C300 -1.02
+c tau1       FITS | e 0.4: C100 -1.18 (X-COP alone -1.42, CLASH alone -0.24) C300 -1.47 | e 0.25: C100 +1.71 (X-COP alone +0.99, CLASH alone +1.43) C300 -0.21
+c tau1.5     FITS | e 0.4: C100 -0.97 (X-COP alone -1.48, CLASH alone +0.11) C300 -1.47 | e 0.25: C100 +2.55 (X-COP alone +1.94, CLASH alone +1.66) C300 +0.08
+c tau3       FITS | e 0.4: C100 -1.09 (X-COP alone -1.39, CLASH alone -0.15) C300 -1.47 | e 0.25: C100 +2.44 (X-COP alone +1.71, CLASH alone +1.74) C300 -0.00
+c tau4       FITS | e 0.4: C100 -1.10 (X-COP alone -1.41, CLASH alone -0.15) C300 -1.17 | e 0.25: C100 +2.82 (X-COP alone +2.10, CLASH alone +1.89) C300 +0.15
+c pow4       0 of 2 histories fit | e 0.4: C100 +3.49 (X-COP alone +1.43, CLASH alone +3.50) C300 +0.54 | e 0.25: C100 +4.03 (X-COP alone +1.45, CLASH alone +4.25) C300 +0.75
+c pow6       FITS | e 0.4: C100 -0.22 (X-COP alone -0.73, CLASH alone +0.42) C300 -1.08 | e 0.25: C100 +1.54 (X-COP alone +0.54, CLASH alone +1.63) C300 -0.27
+c pow12      FITS | e 0.4: C100 -1.88 (X-COP alone -2.04, CLASH alone -0.62) C300 -1.04 | e 0.25: C100 +2.08 (X-COP alone +1.62, CLASH alone +1.32) C300 +0.20
+c pow16      FITS | e 0.4: C100 -1.81 (X-COP alone -1.92, CLASH alone -0.64) C300 -0.73 | e 0.25: C100 +2.10 (X-COP alone +1.63, CLASH alone +1.34) C300 +0.46
+c y005       1 of 2 histories fit | e 0.4: C100 -4.02 (X-COP alone -2.71, CLASH alone -2.98) C300 -2.34 | e 0.25: C100 +2.10 (X-COP alone +1.25, CLASH alone +1.71) C300 -1.01
+c y013       FITS | e 0.4: C100 -0.72 (X-COP alone -0.74, CLASH alone -0.28) C300 +0.59 | e 0.25: C100 +1.61 (X-COP alone +0.65, CLASH alone +1.63) C300 +0.87
+c win01      FITS | e 0.4: C100 -0.50 (X-COP alone -0.86, CLASH alone +0.16) C300 -1.20 | e 0.25: C100 +1.75 (X-COP alone +1.05, CLASH alone +1.43) C300 -0.14
+c win10      FITS | e 0.4: C100 -1.73 (X-COP alone -1.56, CLASH alone -0.89) C300 -1.55 | e 0.25: C100 +2.13 (X-COP alone +1.31, CLASH alone +1.70) C300 +0.08
+c line       FITS | e 0.4: C100 -0.81 (X-COP alone -1.15, CLASH alone +0.00) C300 -1.50 | e 0.25: C100 +1.61 (X-COP alone +0.95, CLASH alone +1.32) C300 -0.39
+c vwin01     FITS | e 0.4: C100 -0.92 (X-COP alone -1.23, CLASH alone -0.08) C300 -1.40 | e 0.25: C100 +2.34 (X-COP alone +1.60, CLASH alone +1.72) C300 -0.19
+c vwin10     FITS | e 0.4: C100 -1.26 (X-COP alone -1.15, CLASH alone -0.63) C300 -1.42 | e 0.25: C100 +2.32 (X-COP alone +1.53, CLASH alone +1.74) C300 -0.13
+c j03        FITS | e 0.4: C100 -2.51 (X-COP alone -2.57, CLASH alone -0.98) C300 -2.92 | e 0.25: C100 -1.26 (X-COP alone -1.36, CLASH alone -0.42) C300 -2.13
+c j04        1 of 2 histories fit | e 0.4: C100 +0.05 (X-COP alone -0.42, CLASH alone +0.49) C300 -0.33 | e 0.25: C100 +3.98 (X-COP alone +2.37, CLASH alone +3.25) C300 +1.33
+c j05        1 of 2 histories fit | e 0.4: C100 +1.99 (X-COP alone +1.22, CLASH alone +1.60) C300 +1.62 | e 0.25: C100 +3.41 (X-COP alone +1.63, CLASH alone +3.19) C300 +3.67
+
+PRINTED: ln K/K_law at 50 100 150 200 300 500 700 1000 kpc | mean s, km/s, same radii
+  f vote canonical e 0.4 XCOP: 1.54 1.69 1.95 2.37 2.02 1.38 1.05 0.68 | 884 700 754 934 1085 1075 1039 837
+  f vote canonical e 0.4 CLASH: 1.56 1.56 1.92 2.30 2.07 1.51 1.21 0.88 | 1097 922 956 1062 1209 1339 1198 970
+  f vote canonical e 0.25 XCOP: 1.09 1.19 1.63 1.79 1.68 1.26 1.01 0.72 | 638 639 703 862 1012 1168 989 859
+  f vote canonical e 0.25 CLASH: 1.48 1.53 1.73 2.03 1.85 1.41 1.13 0.86 | 806 842 842 1009 1040 1371 1147 968
+  f vote canonical e 0.6 XCOP: 2.05 2.10 2.22 2.45 2.19 1.57 1.19 0.78 | 1018 896 897 970 1037 1110 1076 835
+  f vote canonical e 0.6 CLASH: 1.93 1.89 2.34 2.49 2.17 1.61 1.25 0.88 | 1238 1041 1099 1134 1174 1273 1181 992
+  f ctrl canonical e 0.4 XCOP: 2.25 1.72 1.46 1.31 1.17 0.97 0.80 0.56 | 743 813 832 829 910 826 988 785
+  f ctrl canonical e 0.4 CLASH: 2.52 1.88 1.65 1.59 1.44 1.10 0.94 0.77 | 941 994 1056 1030 1076 1184 1079 905
+  f ctrl canonical e 0.25 XCOP: 1.96 1.51 1.34 1.23 1.13 0.93 0.85 0.61 | 673 756 865 893 954 1046 974 902
+  f ctrl canonical e 0.25 CLASH: 2.20 1.60 1.40 1.33 1.23 1.11 0.99 0.79 | 729 922 1012 1062 1054 1309 1089 975
+  f ctrl canonical e 0.6 XCOP: 2.84 2.37 2.13 1.95 1.65 1.29 1.06 0.76 | 969 974 1007 988 1049 936 945 788
+  f ctrl canonical e 0.6 CLASH: 3.04 2.46 2.20 2.00 1.73 1.38 1.16 0.85 | 1135 1136 1123 1071 1105 1273 1036 992
+  f tiny canonical e 0.4 XCOP: 2.26 1.71 1.46 1.32 1.18 0.97 0.80 0.56 | 746 838 831 827 914 830 984 786
+  f tiny canonical e 0.4 CLASH: 2.52 1.88 1.65 1.59 1.44 1.11 0.94 0.77 | 955 995 1047 1034 1067 1186 1085 901
+  f vote alt e 0.4 XCOP: 1.45 1.66 1.86 1.82 1.63 1.14 0.90 0.57 | 752 766 863 867 922 1034 950 907
+  f vote alt e 0.4 CLASH: 1.42 1.68 1.78 1.89 1.67 1.22 0.97 0.74 | 970 905 993 1019 1095 1328 1092 938
+  f vote alt e 0.25 XCOP: 0.97 1.13 1.41 1.51 1.40 1.05 0.87 0.59 | 607 636 719 776 968 1166 1013 818
+  f vote alt e 0.25 CLASH: 1.18 1.31 1.59 1.69 1.50 1.16 0.96 0.72 | 748 750 917 994 1053 1290 1125 992
+  f vote alt e 0.6 XCOP: 1.99 2.09 2.12 2.07 1.78 1.23 0.91 0.55 | 864 887 898 915 941 907 986 779
+  f vote alt e 0.6 CLASH: 2.06 2.14 2.26 2.28 2.00 1.42 1.07 0.77 | 1153 1043 1177 1083 1141 1318 1193 891
+  f ctrl alt e 0.4 XCOP: 2.12 1.60 1.34 1.20 1.06 0.86 0.69 0.45 | 743 813 832 829 910 826 988 785
+  f ctrl alt e 0.4 CLASH: 2.39 1.76 1.53 1.46 1.32 0.99 0.83 0.66 | 941 994 1056 1030 1076 1184 1079 905
+  f ctrl alt e 0.25 XCOP: 1.83 1.39 1.23 1.11 1.02 0.82 0.74 0.51 | 673 756 865 893 954 1046 974 902
+  f ctrl alt e 0.25 CLASH: 2.07 1.47 1.27 1.21 1.11 0.99 0.88 0.68 | 729 922 1012 1062 1054 1309 1089 975
+  f ctrl alt e 0.6 XCOP: 2.71 2.25 2.01 1.83 1.53 1.18 0.95 0.65 | 969 974 1007 988 1049 936 945 788
+  f ctrl alt e 0.6 CLASH: 2.91 2.33 2.07 1.88 1.61 1.26 1.05 0.74 | 1135 1136 1123 1071 1105 1273 1036 992
+  f tiny alt e 0.4 XCOP: 2.13 1.59 1.34 1.21 1.06 0.86 0.69 0.45 | 746 838 831 827 914 830 984 786
+  f tiny alt e 0.4 CLASH: 2.39 1.75 1.53 1.47 1.32 0.99 0.83 0.66 | 955 995 1047 1034 1067 1186 1085 901
+  c vote canonical e 0.4 XCOP: 1.50 1.64 1.90 2.32 2.02 1.36 1.03 0.67 | 828 709 738 898 1053 1070 1044 844
+  c vote canonical e 0.4 CLASH: 1.70 1.71 2.19 2.38 1.99 1.47 1.16 0.85 | 1031 869 950 1116 1168 1355 1205 952
+  c vote canonical e 0.25 XCOP: 1.13 1.19 1.66 1.81 1.67 1.27 1.02 0.73 | 631 648 750 858 996 1185 985 838
+  c vote canonical e 0.25 CLASH: 1.42 1.55 1.79 2.04 1.85 1.42 1.14 0.87 | 777 801 876 1004 1049 1387 1120 955
+  c vote canonical e 0.6 XCOP: 1.88 1.98 2.13 2.41 2.15 1.58 1.19 0.77 | 1033 894 882 991 1007 1069 1049 876
+  c vote canonical e 0.6 CLASH: 2.04 1.96 2.34 2.47 2.19 1.63 1.28 0.91 | 1222 1017 1136 1145 1207 1284 1208 1001
+  c ctrl canonical e 0.4 XCOP: 2.23 1.71 1.46 1.30 1.15 1.00 0.81 0.57 | 717 784 860 835 928 845 984 789
+  c ctrl canonical e 0.4 CLASH: 2.50 1.84 1.62 1.55 1.43 1.11 0.95 0.78 | 907 977 1020 1013 1071 1210 1067 907
+  c ctrl canonical e 0.25 XCOP: 1.97 1.49 1.34 1.23 1.13 0.92 0.85 0.61 | 662 749 855 883 953 1043 972 901
+  c ctrl canonical e 0.25 CLASH: 2.20 1.61 1.42 1.34 1.23 1.11 0.99 0.79 | 727 938 1010 1062 1068 1308 1097 978
+  c ctrl canonical e 0.6 XCOP: 2.79 2.27 2.00 1.82 1.55 1.11 0.88 0.57 | 902 909 882 904 880 834 913 785
+  c ctrl canonical e 0.6 CLASH: 2.99 2.39 2.16 1.99 1.72 1.34 1.12 0.83 | 1144 1072 1082 1077 1072 1252 1050 957
+  c ctrl_j02 canonical e 0.4 XCOP: 2.65 2.21 1.99 1.83 1.57 1.19 0.90 0.56 | 1011 1057 1087 1010 1235 934 868 804
+  c ctrl_j02 canonical e 0.4 CLASH: 2.85 2.36 2.14 1.97 1.76 1.35 1.09 0.82 | 1297 1332 1371 1226 1353 1113 1023 917
+  c ctrl_j02 canonical e 0.25 XCOP: 2.46 2.09 1.86 1.70 1.50 1.17 0.90 0.63 | 901 1097 1107 1061 1290 1050 932 819
+  c ctrl_j02 canonical e 0.25 CLASH: 2.63 2.15 1.93 1.73 1.61 1.25 1.03 0.81 | 1053 1259 1250 1238 1367 1173 1049 938
+  c ctrl_j02 canonical e 0.6 XCOP: 3.05 2.61 2.32 2.10 1.79 1.34 1.02 0.67 | 1145 1172 1155 1096 1173 946 881 762
+  c ctrl_j02 canonical e 0.6 CLASH: 3.22 2.68 2.38 2.16 1.87 1.40 1.11 0.80 | 1359 1371 1281 1212 1262 1065 955 916
+  c j02 canonical e 0.4 XCOP: 2.09 2.52 2.80 2.96 2.78 2.18 1.71 1.20 | 1458 1296 1294 1380 1191 898 855 694
+  c j02 canonical e 0.4 CLASH: 2.16 2.12 2.38 2.55 2.48 2.02 1.65 1.29 | 1474 1426 1325 1516 1203 903 695 556
+  c j02 canonical e 0.25 XCOP: 2.38 2.58 2.70 2.95 2.68 2.08 1.64 1.13 | 1179 1165 1241 1322 1118 886 692 515
+  c j02 canonical e 0.25 CLASH: 1.61 2.24 2.60 2.84 2.56 1.91 1.52 1.14 | 1298 1147 1268 1195 1177 893 685 538
+  c j02 canonical e 0.6 XCOP: 3.03 2.89 2.89 2.90 2.68 2.18 1.74 1.21 | 1448 1380 1373 1420 1136 879 793 814
+  c j02 canonical e 0.6 CLASH: 2.57 2.66 2.66 2.62 2.42 2.00 1.66 1.25 | 1574 1569 1634 1561 1205 965 858 746
+  c huge canonical e 0.4 XCOP: 0.01 0.00 -0.00 0.00 0.00 0.04 0.06 -0.11 | 12 6 7 5 11 41 98 38
+  c huge canonical e 0.4 CLASH: 0.00 0.01 0.01 0.01 -0.01 0.08 0.04 -0.15 | 14 13 14 19 25 83 127 53
+  c huge canonical e 0.25 XCOP: 0.01 0.00 0.00 -0.01 0.03 0.11 -0.06 -0.42 | 9 7 18 21 45 130 88 47
+  c huge canonical e 0.25 CLASH: 0.01 -0.00 0.00 -0.02 0.15 0.02 -0.17 -0.49 | 16 27 32 57 110 146 81 54
+  c huge canonical e 0.6 XCOP: 0.00 0.01 0.01 0.01 0.01 -0.01 0.06 0.03 | 11 7 3 4 3 11 31 75
+  c huge canonical e 0.6 CLASH: -0.01 0.01 0.01 0.01 0.00 0.01 0.08 0.02 | 15 9 7 5 10 23 57 91
+  c tiny canonical e 0.4 XCOP: 2.24 1.73 1.46 1.31 1.17 1.00 0.82 0.58 | 701 794 862 840 921 858 987 776
+  c tiny canonical e 0.4 CLASH: 2.49 1.85 1.61 1.54 1.43 1.11 0.95 0.78 | 923 986 1024 1008 1087 1205 1063 901
+  c everywhere canonical e 0.4 XCOP: 0.01 0.00 -0.00 0.00 0.00 0.04 0.06 -0.11 | 12 6 7 5 11 41 98 38
+  c everywhere canonical e 0.4 CLASH: 0.00 0.01 0.01 0.01 -0.01 0.08 0.04 -0.15 | 14 13 14 19 25 83 127 53
+  c hard canonical e 0.4 XCOP: 1.36 1.68 1.89 2.08 1.93 1.39 1.06 0.69 | 766 795 775 901 1014 1088 1035 851
+  c hard canonical e 0.4 CLASH: 1.63 1.68 2.01 2.31 2.03 1.47 1.16 0.85 | 1014 888 994 1037 1201 1367 1182 948
+  c hard canonical e 0.25 XCOP: 1.18 1.17 1.68 1.84 1.70 1.26 1.01 0.73 | 590 632 710 849 954 1186 981 851
+  c hard canonical e 0.25 CLASH: 1.34 1.46 1.71 1.97 1.86 1.42 1.14 0.88 | 789 807 848 1022 1033 1390 1122 931
+  c sc125 canonical e 0.4 XCOP: 2.35 2.04 1.73 1.60 1.42 1.16 1.00 0.71 | 620 854 916 953 949 967 918 858
+  c sc125 canonical e 0.4 CLASH: 2.57 2.13 1.80 1.63 1.44 1.12 0.98 0.75 | 746 1032 978 1024 1036 1280 1047 893
+  c sc125 canonical e 0.25 XCOP: 2.06 1.69 1.40 1.28 1.19 0.96 0.86 0.61 | 549 761 818 889 922 987 995 880
+  c sc125 canonical e 0.25 CLASH: 2.25 1.78 1.51 1.41 1.30 1.12 0.98 0.80 | 705 918 917 1087 1024 1255 1141 927
+  c sc150 canonical e 0.4 XCOP: 1.75 1.98 1.86 1.71 1.45 1.10 0.94 0.68 | 686 792 835 917 1023 882 938 848
+  c sc150 canonical e 0.4 CLASH: 2.05 2.24 2.03 1.80 1.56 1.26 1.09 0.84 | 888 890 1024 1149 1130 1263 1067 977
+  c sc150 canonical e 0.25 XCOP: 0.50 1.80 1.49 1.33 1.19 0.92 0.81 0.57 | 521 725 769 811 899 950 1017 879
+  c sc150 canonical e 0.25 CLASH: 0.94 1.93 1.62 1.46 1.28 1.09 0.97 0.80 | 697 910 957 1080 1048 1268 1089 874
+  c sc175 canonical e 0.4 XCOP: 1.70 2.06 1.99 1.83 1.53 1.13 0.97 0.70 | 700 771 816 934 978 1006 957 830
+  c sc175 canonical e 0.4 CLASH: 1.80 2.30 2.16 1.94 1.61 1.17 1.00 0.80 | 836 893 977 1087 1180 1251 1026 963
+  c sc175 canonical e 0.25 XCOP: 1.16 1.57 1.50 1.42 1.23 0.85 0.78 0.55 | 528 629 728 764 960 924 956 837
+  c sc175 canonical e 0.25 CLASH: 1.21 1.76 1.69 1.61 1.41 1.16 1.02 0.81 | 715 798 924 1045 1105 1300 1098 981
+  c sc200 canonical e 0.4 XCOP: 1.55 1.89 2.05 1.96 1.65 1.17 0.96 0.71 | 715 805 840 867 1041 1016 976 794
+  c sc200 canonical e 0.4 CLASH: 1.76 2.11 2.25 2.08 1.73 1.25 1.06 0.82 | 896 933 970 1068 1184 1314 1115 926
+  c sc200 canonical e 0.25 XCOP: 1.03 1.24 1.54 1.58 1.41 1.00 0.84 0.58 | 593 687 706 788 989 1037 972 833
+  c sc200 canonical e 0.25 CLASH: 1.24 1.49 1.71 1.67 1.47 1.16 1.02 0.82 | 688 788 865 1010 1056 1327 1078 962
+  c sc225 canonical e 0.4 XCOP: 1.67 1.89 2.10 2.14 1.82 1.29 1.00 0.69 | 786 759 858 905 969 1063 1007 815
+  c sc225 canonical e 0.4 CLASH: 1.64 1.78 2.38 2.25 1.87 1.35 1.09 0.84 | 974 854 1057 1105 1169 1390 1128 963
+  c sc225 canonical e 0.25 XCOP: 0.88 1.07 1.59 1.70 1.54 1.16 0.97 0.68 | 631 648 754 817 1037 1185 993 869
+  c sc225 canonical e 0.25 CLASH: 1.33 1.54 1.87 1.87 1.61 1.26 1.06 0.84 | 703 764 935 982 1094 1319 1111 947
+  c sc275 canonical e 0.4 XCOP: 1.58 1.87 2.17 2.20 2.11 1.54 1.18 0.79 | 828 769 774 936 1024 1163 1027 883
+  c sc275 canonical e 0.4 CLASH: 1.53 1.47 1.86 2.45 2.18 1.57 1.26 0.92 | 1089 922 851 1072 1236 1348 1133 966
+  c sc275 canonical e 0.25 XCOP: 1.42 1.38 1.48 1.80 1.83 1.40 1.10 0.77 | 712 641 663 812 972 1214 1048 860
+  c sc275 canonical e 0.25 CLASH: 1.48 1.59 1.94 2.28 2.00 1.50 1.20 0.91 | 771 765 781 1103 1097 1354 1142 944
+  c sc300 canonical e 0.4 XCOP: 1.56 1.58 1.80 1.93 2.05 1.67 1.31 0.87 | 883 803 810 824 1015 1118 985 907
+  c sc300 canonical e 0.4 CLASH: 1.64 1.77 2.20 2.29 2.25 1.75 1.38 1.00 | 1054 982 947 1045 1170 1358 1143 964
+  c sc300 canonical e 0.25 XCOP: 2.07 1.97 1.74 1.55 1.69 1.61 1.27 0.86 | 957 825 759 705 964 1130 1024 900
+  c sc300 canonical e 0.25 CLASH: 1.80 1.76 1.88 1.97 2.12 1.65 1.28 0.95 | 864 841 775 925 1097 1318 1180 904
+  c sc325 canonical e 0.4 XCOP: 2.60 2.40 2.19 2.03 1.83 1.74 1.35 0.98 | 979 857 783 738 883 1193 986 779
+  c sc325 canonical e 0.4 CLASH: 2.78 2.66 2.52 2.35 2.23 1.87 1.52 1.10 | 1046 989 1097 989 1265 1239 1136 1016
+  c sc325 canonical e 0.25 XCOP: 2.09 1.96 1.83 1.73 1.61 1.73 1.33 0.92 | 891 801 723 702 706 1123 1015 879
+  c sc325 canonical e 0.25 CLASH: 2.49 2.21 2.08 2.03 2.18 1.83 1.41 1.02 | 999 870 815 854 1166 1265 1206 896
+  c sc350 canonical e 0.4 XCOP: 1.10 1.13 1.10 1.06 1.04 1.11 1.30 1.00 | 556 507 507 509 466 575 765 646
+  c sc350 canonical e 0.4 CLASH: 3.08 2.77 2.56 2.43 2.14 2.04 1.64 1.23 | 1312 1136 1033 945 950 1315 1059 870
+  c sc350 canonical e 0.25 XCOP: 0.98 0.94 0.93 0.93 1.04 1.56 1.43 0.99 | 580 536 487 458 498 897 866 689
+  c sc350 canonical e 0.25 CLASH: 2.20 1.92 1.73 1.64 1.65 1.89 1.52 1.13 | 902 844 782 750 824 1111 902 713
+  c tau1 canonical e 0.4 XCOP: 1.73 1.88 2.27 2.44 2.03 1.37 1.05 0.67 | 776 691 811 966 1105 1051 1025 852
+  c tau1 canonical e 0.4 CLASH: 1.64 1.69 2.21 2.37 1.96 1.43 1.15 0.83 | 1001 844 906 1164 1121 1277 1114 919
+  c tau1 canonical e 0.25 XCOP: 1.21 1.44 1.73 1.88 1.73 1.26 1.00 0.71 | 623 607 684 862 958 1151 982 875
+  c tau1 canonical e 0.25 CLASH: 1.40 1.52 1.94 2.18 1.88 1.39 1.13 0.87 | 750 718 928 1061 1125 1351 1111 992
+  c tau1.5 canonical e 0.4 XCOP: 1.54 1.70 2.02 2.36 2.03 1.39 1.05 0.69 | 838 742 770 946 1062 1081 1056 857
+  c tau1.5 canonical e 0.4 CLASH: 1.57 1.56 2.03 2.38 2.02 1.43 1.13 0.82 | 1038 839 940 1089 1124 1310 1165 936
+  c tau1.5 canonical e 0.25 XCOP: 1.00 1.06 1.65 1.81 1.69 1.26 1.01 0.73 | 639 605 733 854 1007 1191 972 832
+  c tau1.5 canonical e 0.25 CLASH: 1.40 1.51 1.76 2.10 1.86 1.40 1.13 0.87 | 808 741 867 981 1069 1400 1145 913
+  c tau3 canonical e 0.4 XCOP: 1.45 1.74 1.86 2.25 2.02 1.44 1.10 0.74 | 839 794 749 937 1016 1147 1032 885
+  c tau3 canonical e 0.4 CLASH: 1.70 1.66 2.04 2.39 2.05 1.50 1.19 0.87 | 1078 912 989 1099 1229 1351 1162 943
+  c tau3 canonical e 0.25 XCOP: 0.98 1.13 1.58 1.71 1.64 1.26 1.02 0.73 | 644 639 720 842 986 1155 970 838
+  c tau3 canonical e 0.25 CLASH: 1.42 1.63 1.76 1.97 1.84 1.41 1.13 0.88 | 751 799 866 1022 1049 1407 1154 923
+  c tau4 canonical e 0.4 XCOP: 1.58 1.82 1.95 2.07 1.92 1.41 1.07 0.71 | 795 824 799 879 1010 1128 1044 854
+  c tau4 canonical e 0.4 CLASH: 1.66 1.62 2.03 2.35 2.05 1.47 1.17 0.85 | 1055 883 977 1061 1162 1332 1181 943
+  c tau4 canonical e 0.25 XCOP: 0.95 1.05 1.51 1.69 1.63 1.25 1.03 0.73 | 628 637 724 855 971 1136 1008 848
+  c tau4 canonical e 0.25 CLASH: 1.39 1.56 1.74 1.96 1.84 1.41 1.13 0.88 | 779 834 863 1008 1044 1411 1125 941
+  c pow4 canonical e 0.4 XCOP: 0.66 0.88 0.99 1.02 1.15 1.30 1.14 0.78 | 474 535 542 556 689 824 905 795
+  c pow4 canonical e 0.4 CLASH: 0.52 0.68 0.80 0.92 1.13 1.27 1.19 0.94 | 513 539 597 641 794 1097 926 999
+  c pow4 canonical e 0.25 XCOP: 0.49 0.72 0.84 0.93 1.18 1.28 1.09 0.78 | 364 394 413 455 700 1014 1000 804
+  c pow4 canonical e 0.25 CLASH: 0.60 0.69 0.83 0.89 1.08 1.26 1.20 0.93 | 599 650 693 680 918 1131 977 966
+  c pow6 canonical e 0.4 XCOP: 1.36 1.50 1.65 1.80 1.88 1.45 1.14 0.77 | 728 713 732 780 919 1081 1005 833
+  c pow6 canonical e 0.4 CLASH: 1.75 1.73 1.83 1.92 1.97 1.56 1.27 0.93 | 941 913 972 989 1085 1308 1087 1024
+  c pow6 canonical e 0.25 XCOP: 0.93 1.15 1.34 1.53 1.65 1.30 1.06 0.76 | 544 573 613 710 894 1189 933 875
+  c pow6 canonical e 0.25 CLASH: 1.25 1.42 1.50 1.64 1.70 1.45 1.19 0.90 | 791 843 912 1000 1020 1209 1071 968
+  c pow12 canonical e 0.4 XCOP: 1.43 1.81 2.20 2.19 1.78 1.22 0.95 0.63 | 778 713 840 874 1006 982 982 890
+  c pow12 canonical e 0.4 CLASH: 1.63 1.90 2.22 2.15 1.84 1.30 1.08 0.82 | 968 897 962 940 1192 1304 1062 920
+  c pow12 canonical e 0.25 XCOP: 1.00 0.95 1.59 1.73 1.60 1.20 0.97 0.70 | 636 681 706 820 1002 1100 1002 757
+  c pow12 canonical e 0.25 CLASH: 1.36 1.41 1.90 1.88 1.66 1.30 1.09 0.85 | 734 763 979 1023 1082 1344 1112 1018
+  c pow16 canonical e 0.4 XCOP: 1.32 1.79 2.00 1.94 1.68 1.16 0.91 0.61 | 707 752 805 806 960 944 967 818
+  c pow16 canonical e 0.4 CLASH: 1.54 1.82 2.04 1.99 1.72 1.27 1.07 0.83 | 875 953 969 975 1191 1322 1097 922
+  c pow16 canonical e 0.25 XCOP: 0.87 0.66 1.46 1.58 1.52 1.16 0.94 0.67 | 640 667 683 828 947 1074 1031 845
+  c pow16 canonical e 0.25 CLASH: 1.23 1.30 1.81 1.80 1.59 1.28 1.09 0.85 | 733 758 933 1041 1045 1335 1067 949
+  c y005 canonical e 0.4 XCOP: 2.64 2.52 2.41 2.49 2.11 1.48 1.13 0.77 | 828 699 880 1001 1104 1226 992 810
+  c y005 canonical e 0.4 CLASH: 2.44 2.32 2.23 2.38 2.08 1.53 1.20 0.88 | 893 870 1002 1143 1157 1324 1140 894
+  c y005 canonical e 0.25 XCOP: 1.65 1.56 1.69 1.85 1.71 1.35 1.06 0.75 | 681 583 731 890 1014 1158 917 775
+  c y005 canonical e 0.25 CLASH: 1.37 1.30 1.60 1.88 1.79 1.43 1.14 0.86 | 810 869 867 1038 979 1275 1051 904
+  c y013 canonical e 0.4 XCOP: 1.50 1.73 1.76 1.73 1.54 1.18 0.96 0.64 | 746 812 854 881 941 962 944 859
+  c y013 canonical e 0.4 CLASH: 1.57 1.66 1.80 1.86 1.72 1.33 1.09 0.84 | 912 936 939 1034 1017 1241 1111 962
+  c y013 canonical e 0.25 XCOP: 1.09 1.10 1.38 1.56 1.46 1.12 0.93 0.64 | 682 666 726 812 910 1062 942 840
+  c y013 canonical e 0.25 CLASH: 1.33 1.49 1.67 1.73 1.57 1.28 1.07 0.83 | 785 831 950 975 1042 1309 1077 897
+  c win01 canonical e 0.4 XCOP: 1.52 1.67 1.87 1.97 1.87 1.35 1.05 0.71 | 811 782 794 874 959 1022 985 822
+  c win01 canonical e 0.4 CLASH: 1.52 1.63 1.69 1.85 1.81 1.43 1.15 0.86 | 945 977 958 1038 1057 1286 1126 979
+  c win01 canonical e 0.25 XCOP: 1.05 1.19 1.57 1.73 1.62 1.24 1.01 0.72 | 624 624 720 836 949 1142 1013 854
+  c win01 canonical e 0.25 CLASH: 1.31 1.41 1.69 1.81 1.71 1.37 1.14 0.88 | 784 783 882 1029 971 1325 1122 965
+  c win10 canonical e 0.4 XCOP: 1.71 1.82 1.85 2.16 2.00 1.43 1.08 0.71 | 847 799 804 910 1009 1152 1061 861
+  c win10 canonical e 0.4 CLASH: 1.51 1.59 2.06 2.32 1.97 1.41 1.12 0.83 | 1013 848 937 1032 1157 1292 1188 925
+  c win10 canonical e 0.25 XCOP: 1.16 1.16 1.62 1.80 1.68 1.23 1.01 0.72 | 604 638 708 843 972 1195 946 818
+  c win10 canonical e 0.25 CLASH: 1.43 1.59 1.79 2.04 1.84 1.37 1.11 0.87 | 753 821 905 1005 1060 1383 1153 930
+  c line canonical e 0.4 XCOP: 1.53 1.80 2.01 2.25 2.01 1.40 1.06 0.68 | 825 769 791 941 999 1098 1045 825
+  c line canonical e 0.4 CLASH: 1.56 1.54 2.01 2.32 2.05 1.50 1.20 0.87 | 1083 871 963 1083 1232 1318 1164 976
+  c line canonical e 0.25 XCOP: 0.97 1.07 1.61 1.79 1.68 1.26 1.01 0.73 | 621 637 716 847 989 1205 970 881
+  c line canonical e 0.25 CLASH: 1.44 1.55 1.78 2.03 1.87 1.39 1.12 0.88 | 749 815 862 1024 1014 1405 1169 927
+  c vwin01 canonical e 0.4 XCOP: 1.49 1.68 1.90 2.26 2.03 1.40 1.06 0.70 | 865 760 766 907 1057 1101 1040 856
+  c vwin01 canonical e 0.4 CLASH: 1.51 1.59 2.06 2.32 2.01 1.45 1.15 0.83 | 1048 854 952 1057 1159 1289 1202 952
+  c vwin01 canonical e 0.25 XCOP: 1.00 1.15 1.55 1.74 1.66 1.26 1.02 0.74 | 632 660 720 838 987 1198 981 858
+  c vwin01 canonical e 0.25 CLASH: 1.44 1.63 1.78 2.02 1.83 1.40 1.13 0.88 | 793 796 908 993 1064 1420 1130 908
+  c vwin10 canonical e 0.4 XCOP: 1.54 1.77 2.01 2.30 2.00 1.38 1.03 0.65 | 842 720 777 910 1031 1096 993 828
+  c vwin10 canonical e 0.4 CLASH: 1.60 1.59 2.11 2.33 2.02 1.47 1.16 0.84 | 1042 837 954 1098 1135 1297 1166 925
+  c vwin10 canonical e 0.25 XCOP: 1.10 1.21 1.63 1.76 1.66 1.26 0.99 0.70 | 606 628 708 816 961 1148 962 808
+  c vwin10 canonical e 0.25 CLASH: 1.37 1.51 1.74 2.05 1.84 1.39 1.12 0.85 | 777 814 862 988 1042 1334 1114 970
+  c j03 canonical e 0.4 XCOP: 1.91 2.11 2.27 2.50 2.25 1.66 1.24 0.82 | 925 898 883 1018 998 1113 1005 862
+  c j03 canonical e 0.4 CLASH: 1.78 1.73 2.33 2.65 2.24 1.67 1.31 0.95 | 1251 1003 1078 1245 1275 1210 1111 935
+  c j03 canonical e 0.25 XCOP: 1.57 1.94 2.16 2.37 2.09 1.57 1.19 0.81 | 739 791 852 990 987 1179 1007 814
+  c j03 canonical e 0.25 CLASH: 1.60 1.70 2.45 2.55 2.12 1.61 1.27 0.93 | 1007 863 1026 1265 1310 1196 1136 941
+  c j04 canonical e 0.4 XCOP: 1.35 1.49 1.69 1.82 1.66 1.21 0.92 0.64 | 670 671 733 818 891 928 1063 861
+  c j04 canonical e 0.4 CLASH: 1.49 1.44 1.95 2.16 1.82 1.24 1.02 0.79 | 922 732 871 1016 1103 1108 1161 931
+  c j04 canonical e 0.25 XCOP: 0.70 0.63 0.97 1.24 1.37 1.00 0.85 0.61 | 568 521 578 704 781 862 1018 837
+  c j04 canonical e 0.25 CLASH: 1.15 1.00 1.40 1.59 1.48 1.13 1.01 0.81 | 652 708 782 934 1033 1198 1178 989
+  c j05 canonical e 0.4 XCOP: 0.93 1.09 1.24 1.41 1.30 0.90 0.66 0.50 | 534 539 554 688 786 928 765 884
+  c j05 canonical e 0.4 CLASH: 1.15 1.37 1.52 1.70 1.51 1.04 0.80 0.71 | 602 601 682 851 951 1050 998 1000
+  c j05 canonical e 0.25 XCOP: 0.52 0.61 0.67 0.60 0.91 0.74 0.50 0.47 | 488 485 468 530 701 885 759 886
+  c j05 canonical e 0.25 CLASH: 0.59 0.76 0.99 1.09 1.06 0.82 0.72 0.70 | 522 545 628 764 817 885 1064 972
+  c vote alt e 0.4 XCOP: 1.37 1.70 1.79 1.83 1.61 1.13 0.87 0.54 | 729 756 859 880 979 978 955 879
+  c vote alt e 0.4 CLASH: 1.64 1.75 1.88 1.88 1.66 1.22 0.96 0.70 | 929 947 1062 974 1082 1346 1099 915
+  c vote alt e 0.25 XCOP: 0.79 0.91 1.39 1.50 1.39 1.05 0.86 0.59 | 647 625 743 798 960 1176 1018 839
+  c vote alt e 0.25 CLASH: 1.06 1.23 1.63 1.71 1.49 1.16 0.95 0.73 | 787 803 916 1033 1072 1322 1115 981
+  c vote alt e 0.6 XCOP: 2.04 2.17 2.21 2.12 1.83 1.25 0.88 0.51 | 901 873 954 935 869 950 981 789
+  c vote alt e 0.6 CLASH: 1.83 2.04 2.34 2.32 2.00 1.41 1.07 0.75 | 1165 1002 1145 1111 1146 1386 1168 919
+  c ctrl alt e 0.4 XCOP: 2.11 1.59 1.34 1.19 1.04 0.89 0.70 0.47 | 717 784 860 835 928 845 984 789
+  c ctrl alt e 0.4 CLASH: 2.37 1.71 1.50 1.43 1.31 0.99 0.83 0.67 | 907 977 1020 1013 1071 1210 1067 907
+  c ctrl alt e 0.25 XCOP: 1.85 1.38 1.23 1.12 1.02 0.80 0.74 0.50 | 662 749 855 883 953 1043 972 901
+  c ctrl alt e 0.25 CLASH: 2.07 1.49 1.30 1.22 1.11 0.99 0.88 0.68 | 727 938 1010 1062 1068 1308 1097 978
+  c ctrl alt e 0.6 XCOP: 2.67 2.15 1.89 1.70 1.43 1.00 0.77 0.46 | 902 909 882 904 880 834 913 785
+  c ctrl alt e 0.6 CLASH: 2.86 2.27 2.03 1.87 1.60 1.22 1.01 0.71 | 1144 1072 1082 1077 1072 1252 1050 957
+  c ctrl_j02 alt e 0.4 XCOP: 2.52 2.10 1.88 1.71 1.46 1.08 0.79 0.45 | 1011 1057 1087 1010 1235 934 868 804
+  c ctrl_j02 alt e 0.4 CLASH: 2.72 2.23 2.02 1.85 1.64 1.23 0.98 0.71 | 1297 1332 1371 1226 1353 1113 1023 917
+  c ctrl_j02 alt e 0.25 XCOP: 2.33 1.97 1.75 1.59 1.39 1.06 0.79 0.52 | 901 1097 1107 1061 1290 1050 932 819
+  c ctrl_j02 alt e 0.25 CLASH: 2.50 2.02 1.80 1.61 1.49 1.14 0.92 0.70 | 1053 1259 1250 1238 1367 1173 1049 938
+  c ctrl_j02 alt e 0.6 XCOP: 2.93 2.49 2.21 1.99 1.68 1.22 0.91 0.56 | 1145 1172 1155 1096 1173 946 881 762
+  c ctrl_j02 alt e 0.6 CLASH: 3.09 2.55 2.25 2.04 1.75 1.28 1.00 0.69 | 1359 1371 1281 1212 1262 1065 955 916
+  c j02 alt e 0.4 XCOP: 2.47 2.58 2.72 2.84 2.54 1.96 1.47 0.98 | 1337 1329 1360 1327 1102 976 958 850
+  c j02 alt e 0.4 CLASH: 2.54 2.49 2.90 2.86 2.53 1.93 1.54 1.11 | 1552 1459 1569 1450 1302 1007 990 884
+  c j02 alt e 0.25 XCOP: 2.08 2.54 2.83 2.91 2.53 1.88 1.44 0.94 | 1242 1136 1303 1289 1193 973 902 778
+  c j02 alt e 0.25 CLASH: 2.27 2.33 2.93 2.89 2.48 1.90 1.49 1.06 | 1462 1396 1486 1484 1285 1029 954 653
+  c j02 alt e 0.6 XCOP: 3.07 3.08 2.95 2.76 2.42 1.88 1.44 0.96 | 1376 1396 1360 1330 1093 921 922 752
+  c j02 alt e 0.6 CLASH: 2.71 2.81 2.75 2.60 2.30 1.82 1.46 1.06 | 1526 1557 1553 1534 1222 1013 966 792
+  c huge alt e 0.4 XCOP: 0.00 0.01 0.03 0.02 0.07 0.00 0.09 -0.26 | 15 10 17 20 51 104 98 50
+  c huge alt e 0.4 CLASH: 0.01 0.01 0.01 0.01 -0.01 0.06 0.01 -0.33 | 24 16 12 20 48 132 99 61
+  c huge alt e 0.25 XCOP: -0.01 0.02 0.00 -0.01 0.10 0.09 -0.16 -0.59 | 30 27 19 32 69 130 71 47
+  c huge alt e 0.25 CLASH: 0.01 0.00 -0.00 0.01 0.16 -0.00 -0.33 -0.64 | 17 25 29 49 147 114 75 75
+  c huge alt e 0.6 XCOP: 0.01 0.01 -0.00 0.00 0.01 0.08 0.03 -0.12 | 17 9 9 6 8 34 94 29
+  c huge alt e 0.6 CLASH: -0.00 0.00 0.01 0.01 0.01 0.00 0.09 -0.07 | 7 6 5 9 16 47 110 76
+  c tiny alt e 0.4 XCOP: 2.11 1.61 1.34 1.19 1.05 0.89 0.71 0.47 | 701 794 862 840 921 858 987 776
+  c tiny alt e 0.4 CLASH: 2.36 1.72 1.49 1.42 1.31 0.99 0.83 0.67 | 923 986 1024 1008 1087 1205 1063 901
+  c everywhere alt e 0.4 XCOP: 0.00 0.01 0.03 0.02 0.07 0.00 0.09 -0.26 | 15 10 17 20 51 104 98 50
+  c everywhere alt e 0.4 CLASH: 0.01 0.01 0.01 0.01 -0.01 0.06 0.01 -0.33 | 24 16 12 20 48 132 99 61
+  c hard alt e 0.4 XCOP: 1.23 1.58 1.78 1.80 1.56 1.07 0.84 0.51 | 712 747 810 831 944 955 964 832
+  c hard alt e 0.4 CLASH: 1.54 1.70 1.87 1.89 1.67 1.27 1.01 0.75 | 911 932 979 1047 1134 1338 1139 913
+  c hard alt e 0.25 XCOP: 0.77 0.96 1.29 1.48 1.38 1.03 0.84 0.57 | 611 637 695 787 981 1120 1001 844
+  c hard alt e 0.25 CLASH: 1.06 1.20 1.62 1.68 1.48 1.15 0.96 0.73 | 764 762 920 1038 1064 1314 1133 982
+  c sc125 alt e 0.4 XCOP: 2.52 1.89 1.59 1.44 1.28 1.00 0.84 0.59 | 767 933 923 927 964 1010 944 843
+  c sc125 alt e 0.4 CLASH: 2.70 1.99 1.67 1.58 1.37 1.14 0.98 0.72 | 909 1048 1048 1070 1061 1306 1051 1020
+  c sc125 alt e 0.25 XCOP: 1.77 1.55 1.27 1.18 1.07 0.84 0.76 0.51 | 542 824 793 905 951 1021 990 818
+  c sc125 alt e 0.25 CLASH: 1.86 1.61 1.40 1.35 1.19 1.01 0.88 0.69 | 632 965 944 1043 1059 1271 1141 943
+  c sc150 alt e 0.4 XCOP: 1.82 2.04 1.72 1.49 1.26 0.99 0.83 0.56 | 645 842 918 891 969 854 936 869
+  c sc150 alt e 0.4 CLASH: 2.08 2.15 1.84 1.62 1.36 1.04 0.91 0.71 | 821 954 1044 1129 1052 1162 1022 948
+  c sc150 alt e 0.25 XCOP: 1.92 1.66 1.38 1.19 1.01 0.80 0.72 0.47 | 519 816 819 876 970 965 981 805
+  c sc150 alt e 0.25 CLASH: 2.33 1.71 1.43 1.31 1.16 1.01 0.87 0.69 | 689 970 968 1070 1078 1236 1127 901
+  c sc175 alt e 0.4 XCOP: 1.34 1.78 1.70 1.57 1.34 1.00 0.84 0.59 | 693 789 884 880 965 976 945 837
+  c sc175 alt e 0.4 CLASH: 1.77 2.07 1.94 1.73 1.43 1.05 0.91 0.65 | 825 860 1036 1103 1164 1197 1013 997
+  c sc175 alt e 0.25 XCOP: 0.69 1.61 1.37 1.23 1.14 0.89 0.74 0.48 | 586 661 736 829 888 934 1024 863
+  c sc175 alt e 0.25 CLASH: 0.93 1.84 1.54 1.38 1.20 0.97 0.85 0.66 | 709 872 932 1005 979 1215 1094 968
+  c sc200 alt e 0.4 XCOP: 1.57 1.84 1.84 1.71 1.44 1.07 0.91 0.58 | 723 811 836 922 1048 1035 936 862
+  c sc200 alt e 0.4 CLASH: 1.73 2.05 2.05 1.87 1.55 1.10 0.93 0.69 | 859 925 939 963 1161 1368 1108 915
+  c sc200 alt e 0.25 XCOP: 0.88 1.40 1.38 1.32 1.19 0.88 0.77 0.47 | 539 652 654 734 907 980 999 856
+  c sc200 alt e 0.25 CLASH: 1.15 1.56 1.60 1.49 1.25 0.97 0.87 0.70 | 675 774 950 1019 1056 1255 1127 932
+  c sc225 alt e 0.4 XCOP: 1.72 1.88 1.92 1.79 1.51 1.05 0.84 0.56 | 704 777 837 837 985 1050 955 842
+  c sc225 alt e 0.4 CLASH: 1.77 1.91 2.01 1.89 1.57 1.09 0.89 0.69 | 878 908 973 993 1051 1354 1090 905
+  c sc225 alt e 0.25 XCOP: 0.93 0.98 1.27 1.44 1.34 1.01 0.84 0.57 | 641 671 750 860 931 1163 962 831
+  c sc225 alt e 0.25 CLASH: 1.10 1.23 1.58 1.56 1.36 1.08 0.92 0.73 | 726 776 871 993 1081 1320 1108 918
+  c sc275 alt e 0.4 XCOP: 1.42 1.66 1.85 1.92 1.79 1.27 0.97 0.62 | 815 784 834 869 985 1059 1020 809
+  c sc275 alt e 0.4 CLASH: 1.46 1.61 1.75 1.86 1.85 1.38 1.09 0.78 | 974 967 971 1071 1074 1321 1156 977
+  c sc275 alt e 0.25 XCOP: 1.07 1.30 1.37 1.66 1.67 1.20 0.95 0.64 | 744 652 698 827 958 1182 1049 871
+  c sc275 alt e 0.25 CLASH: 1.25 1.39 1.63 1.81 1.65 1.28 1.03 0.78 | 768 799 903 980 1046 1356 1094 890
+  c sc300 alt e 0.4 XCOP: 1.42 1.46 1.74 1.94 1.92 1.44 1.09 0.71 | 870 753 811 889 952 1186 1050 865
+  c sc300 alt e 0.4 CLASH: 1.42 1.56 1.66 2.08 2.09 1.51 1.18 0.83 | 1017 940 853 1044 1171 1357 1179 969
+  c sc300 alt e 0.25 XCOP: 1.27 1.23 1.30 1.51 1.73 1.33 1.03 0.69 | 743 642 645 758 950 1236 1007 877
+  c sc300 alt e 0.25 CLASH: 1.24 1.38 1.44 2.10 1.91 1.41 1.10 0.82 | 859 783 741 1033 1098 1365 1134 921
+  c sc325 alt e 0.4 XCOP: 1.33 1.44 1.56 1.85 1.96 1.54 1.19 0.74 | 870 750 757 812 1007 1165 951 894
+  c sc325 alt e 0.4 CLASH: 1.59 1.63 1.92 2.13 2.16 1.68 1.28 0.90 | 1071 964 986 987 1148 1348 1190 987
+  c sc325 alt e 0.25 XCOP: 1.71 1.69 1.61 1.51 1.70 1.53 1.15 0.75 | 791 759 691 633 917 1192 1075 900
+  c sc325 alt e 0.25 CLASH: 1.56 1.49 1.71 1.86 1.93 1.53 1.22 0.87 | 848 804 857 939 1116 1231 1190 968
+  c sc350 alt e 0.4 XCOP: 1.95 1.85 1.69 1.60 1.61 1.56 1.27 0.87 | 956 853 797 768 916 1083 935 848
+  c sc350 alt e 0.4 CLASH: 1.45 1.57 1.81 1.99 2.11 1.78 1.41 0.99 | 1135 959 1016 941 1231 1142 1223 1016
+  c sc350 alt e 0.25 XCOP: 1.66 1.55 1.44 1.36 1.32 1.58 1.23 0.86 | 898 808 743 691 663 1137 1015 772
+  c sc350 alt e 0.25 CLASH: 1.67 1.65 1.59 1.52 1.90 1.66 1.32 0.95 | 1006 930 837 863 1159 1153 1125 915
+  c tau1 alt e 0.4 XCOP: 1.29 1.67 1.80 1.83 1.64 1.12 0.85 0.55 | 755 765 853 844 964 1041 1001 769
+  c tau1 alt e 0.4 CLASH: 1.70 1.79 1.96 1.94 1.70 1.25 0.98 0.72 | 968 933 1064 1029 1107 1372 1124 940
+  c tau1 alt e 0.25 XCOP: 0.81 1.07 1.40 1.53 1.42 1.02 0.83 0.56 | 586 631 727 787 979 1131 1006 852
+  c tau1 alt e 0.25 CLASH: 1.24 1.38 1.67 1.75 1.51 1.16 0.94 0.71 | 694 777 904 1007 1080 1296 1134 978
+  c tau1.5 alt e 0.4 XCOP: 1.32 1.69 1.82 1.85 1.58 1.10 0.85 0.54 | 754 747 851 805 921 1026 968 824
+  c tau1.5 alt e 0.4 CLASH: 1.53 1.71 1.83 1.91 1.76 1.26 0.98 0.71 | 953 910 993 1010 1093 1360 1166 907
+  c tau1.5 alt e 0.25 XCOP: 0.62 0.83 1.21 1.43 1.34 0.97 0.79 0.54 | 584 639 704 765 974 1046 1008 811
+  c tau1.5 alt e 0.25 CLASH: 1.14 1.32 1.62 1.71 1.50 1.15 0.94 0.72 | 701 794 910 997 1064 1296 1127 974
+  c tau3 alt e 0.4 XCOP: 1.34 1.66 1.82 1.79 1.62 1.12 0.84 0.55 | 752 787 830 862 911 995 981 824
+  c tau3 alt e 0.4 CLASH: 1.62 1.77 1.92 1.94 1.72 1.26 1.01 0.72 | 918 907 995 1081 1042 1351 1138 952
+  c tau3 alt e 0.25 XCOP: 0.75 0.89 1.31 1.47 1.36 1.05 0.86 0.58 | 593 663 728 843 983 1130 1028 870
+  c tau3 alt e 0.25 CLASH: 1.19 1.30 1.64 1.72 1.50 1.15 0.95 0.73 | 724 782 903 1022 1089 1312 1122 977
+  c tau4 alt e 0.4 XCOP: 1.35 1.67 1.82 1.80 1.55 1.13 0.87 0.56 | 719 750 808 890 944 975 998 853
+  c tau4 alt e 0.4 CLASH: 1.59 1.77 1.81 1.88 1.69 1.24 1.01 0.74 | 930 942 1034 1036 1157 1330 1118 975
+  c tau4 alt e 0.25 XCOP: 0.66 0.79 1.20 1.42 1.32 1.02 0.86 0.58 | 629 635 717 780 945 1115 1009 831
+  c tau4 alt e 0.25 CLASH: 1.13 1.26 1.63 1.72 1.49 1.15 0.96 0.73 | 734 809 900 1007 1099 1307 1113 982
+  c pow4 alt e 0.4 XCOP: 0.74 0.96 1.07 1.16 1.36 1.17 0.94 0.64 | 584 563 588 678 807 967 950 782
+  c pow4 alt e 0.4 CLASH: 0.64 0.87 0.96 1.08 1.32 1.25 1.06 0.80 | 652 666 670 797 960 1174 1096 868
+  c pow4 alt e 0.25 XCOP: 0.69 0.96 1.02 1.10 1.32 1.11 0.92 0.63 | 491 519 528 686 858 1046 979 808
+  c pow4 alt e 0.25 CLASH: 0.50 0.68 0.80 0.97 1.29 1.25 1.05 0.79 | 557 576 625 772 970 1213 1105 895
+  c pow6 alt e 0.4 XCOP: 1.27 1.50 1.62 1.65 1.55 1.21 0.95 0.63 | 740 753 811 837 935 1044 991 794
+  c pow6 alt e 0.4 CLASH: 1.54 1.63 1.68 1.74 1.66 1.29 1.06 0.75 | 928 940 1017 1059 1120 1265 1108 909
+  c pow6 alt e 0.25 XCOP: 0.89 1.18 1.23 1.46 1.45 1.12 0.91 0.62 | 660 670 717 798 938 1180 1003 848
+  c pow6 alt e 0.25 CLASH: 1.11 1.33 1.55 1.63 1.50 1.21 0.99 0.76 | 724 781 940 968 1046 1364 1160 947
+  c pow12 alt e 0.4 XCOP: 1.42 1.83 1.95 1.84 1.61 1.14 0.92 0.62 | 709 786 854 876 943 1116 953 829
+  c pow12 alt e 0.4 CLASH: 1.64 1.89 1.95 1.85 1.59 1.15 0.97 0.74 | 875 940 997 989 1206 1343 1060 939
+  c pow12 alt e 0.25 XCOP: 0.87 0.91 1.40 1.52 1.35 0.99 0.80 0.55 | 618 668 738 814 987 1111 1003 822
+  c pow12 alt e 0.25 CLASH: 1.19 1.40 1.63 1.62 1.45 1.14 0.95 0.72 | 681 762 934 1015 1043 1306 1100 958
+  c pow16 alt e 0.4 XCOP: 1.33 1.79 1.90 1.79 1.56 1.12 0.89 0.57 | 727 789 862 860 966 1073 955 828
+  c pow16 alt e 0.4 CLASH: 1.63 1.89 1.89 1.78 1.53 1.15 0.95 0.73 | 853 955 904 1051 1190 1302 1056 947
+  c pow16 alt e 0.25 XCOP: 0.81 0.91 1.22 1.39 1.32 0.99 0.81 0.54 | 571 668 733 821 969 1046 1043 812
+  c pow16 alt e 0.25 CLASH: 1.17 1.40 1.62 1.54 1.39 1.09 0.92 0.71 | 712 754 976 1027 1041 1311 1086 988
+  c y005 alt e 0.4 XCOP: 1.48 1.99 2.14 2.19 1.80 1.20 0.89 0.57 | 745 725 903 920 964 1090 970 817
+  c y005 alt e 0.4 CLASH: 1.81 2.47 2.49 2.27 1.82 1.31 1.05 0.78 | 869 909 1093 1241 1221 1354 1097 905
+  c y005 alt e 0.25 XCOP: 0.96 1.00 1.59 1.69 1.55 1.15 0.92 0.62 | 648 619 698 853 990 1161 934 855
+  c y005 alt e 0.25 CLASH: 1.23 1.31 1.74 1.86 1.64 1.24 0.99 0.76 | 779 819 946 1013 1028 1307 1068 901
+  c y013 alt e 0.4 XCOP: 1.30 1.50 1.52 1.42 1.20 0.83 0.65 0.43 | 643 701 772 791 845 888 948 772
+  c y013 alt e 0.4 CLASH: 1.69 1.80 1.72 1.65 1.48 1.11 0.92 0.72 | 847 966 987 1033 1106 1299 1078 925
+  c y013 alt e 0.25 XCOP: 0.97 1.16 1.29 1.33 1.26 0.97 0.83 0.55 | 630 708 748 879 930 1128 936 831
+  c y013 alt e 0.25 CLASH: 1.16 1.33 1.43 1.43 1.32 1.07 0.92 0.71 | 689 784 884 967 1034 1347 1050 954
+  c win01 alt e 0.4 XCOP: 1.31 1.53 1.78 1.83 1.63 1.19 0.94 0.64 | 777 745 826 878 969 1112 980 872
+  c win01 alt e 0.4 CLASH: 1.51 1.69 1.76 1.80 1.62 1.19 0.96 0.73 | 877 879 986 998 1059 1265 1097 895
+  c win01 alt e 0.25 XCOP: 0.92 1.06 1.36 1.47 1.41 1.04 0.86 0.58 | 617 642 736 795 877 1113 978 853
+  c win01 alt e 0.25 CLASH: 1.20 1.38 1.68 1.65 1.50 1.16 0.97 0.74 | 694 803 928 984 1003 1305 1128 1007
+  c win10 alt e 0.4 XCOP: 1.45 1.70 1.89 1.85 1.58 1.05 0.79 0.48 | 751 748 834 864 947 964 968 836
+  c win10 alt e 0.4 CLASH: 1.79 1.95 2.19 2.10 1.79 1.23 0.98 0.73 | 968 900 1029 1052 1134 1369 1103 926
+  c win10 alt e 0.25 XCOP: 0.91 0.99 1.35 1.54 1.38 1.05 0.85 0.57 | 611 658 765 847 986 1168 950 832
+  c win10 alt e 0.25 CLASH: 1.21 1.31 1.67 1.65 1.45 1.14 0.97 0.74 | 737 741 902 1045 1069 1321 1082 948
+  c line alt e 0.4 XCOP: 1.25 1.60 1.86 1.86 1.63 1.13 0.87 0.57 | 756 750 826 854 977 966 983 817
+  c line alt e 0.4 CLASH: 1.64 1.73 1.87 1.95 1.72 1.24 1.01 0.76 | 910 908 968 1006 1113 1322 1093 952
+  c line alt e 0.25 XCOP: 0.89 1.08 1.36 1.55 1.44 1.09 0.87 0.60 | 589 624 742 801 1003 1206 991 831
+  c line alt e 0.25 CLASH: 1.23 1.41 1.71 1.75 1.55 1.20 0.98 0.75 | 689 796 957 991 1039 1328 1092 965
+  c vwin01 alt e 0.4 XCOP: 1.29 1.62 1.75 1.78 1.59 1.11 0.87 0.53 | 756 758 840 845 956 983 977 838
+  c vwin01 alt e 0.4 CLASH: 1.58 1.75 1.92 1.91 1.73 1.27 1.02 0.75 | 953 955 1020 1047 1041 1349 1139 974
+  c vwin01 alt e 0.25 XCOP: 0.78 0.92 1.34 1.53 1.41 1.08 0.88 0.60 | 623 644 748 799 1024 1161 998 863
+  c vwin01 alt e 0.25 CLASH: 1.12 1.31 1.64 1.71 1.51 1.17 0.97 0.74 | 771 783 918 1003 1090 1320 1102 974
+  c vwin10 alt e 0.4 XCOP: 1.24 1.60 1.81 1.84 1.59 1.06 0.79 0.49 | 738 745 817 825 902 951 963 781
+  c vwin10 alt e 0.4 CLASH: 1.79 1.89 1.99 1.97 1.74 1.24 0.98 0.71 | 901 919 1033 1048 1116 1341 1116 914
+  c vwin10 alt e 0.25 XCOP: 0.84 0.94 1.30 1.55 1.42 1.06 0.85 0.56 | 613 618 718 766 1007 1186 994 814
+  c vwin10 alt e 0.25 CLASH: 1.09 1.30 1.61 1.71 1.48 1.14 0.93 0.70 | 767 759 919 1001 1051 1282 1089 950
+  c j03 alt e 0.4 XCOP: 1.74 1.96 2.03 2.10 1.89 1.40 1.03 0.66 | 909 899 989 937 1018 1110 963 783
+  c j03 alt e 0.4 CLASH: 1.81 1.98 2.12 2.15 1.92 1.43 1.07 0.79 | 1087 1030 1126 1118 975 1307 1119 915
+  c j03 alt e 0.25 XCOP: 1.27 1.66 1.94 1.97 1.75 1.31 0.99 0.68 | 781 802 912 871 974 1150 929 837
+  c j03 alt e 0.25 CLASH: 1.44 1.84 2.04 2.08 1.81 1.37 1.07 0.81 | 925 921 1080 1110 1164 1311 1147 904
+  c j04 alt e 0.4 XCOP: 1.20 1.42 1.60 1.63 1.43 1.01 0.78 0.54 | 636 669 732 822 906 917 1025 886
+  c j04 alt e 0.4 CLASH: 1.47 1.61 1.83 1.82 1.54 1.05 0.89 0.68 | 771 793 953 996 1094 1130 1149 992
+  c j04 alt e 0.25 XCOP: 0.71 0.73 0.94 1.08 1.16 0.85 0.70 0.49 | 551 618 581 740 767 848 1043 855
+  c j04 alt e 0.25 CLASH: 1.01 0.93 1.26 1.43 1.27 0.93 0.86 0.68 | 670 726 788 871 1050 1125 1134 993
+  c j05 alt e 0.4 XCOP: 0.87 1.01 1.23 1.27 1.09 0.72 0.51 0.36 | 551 551 646 677 831 884 769 915
+  c j05 alt e 0.4 CLASH: 1.02 1.34 1.51 1.48 1.24 0.88 0.67 0.61 | 620 639 764 870 929 1010 1018 1009
+  c j05 alt e 0.25 XCOP: 0.57 0.91 0.95 0.87 0.77 0.58 0.37 0.35 | 294 419 553 630 685 817 763 896
+  c j05 alt e 0.25 CLASH: 0.59 0.94 1.05 1.01 0.89 0.68 0.60 0.58 | 379 562 667 765 874 880 1071 981
