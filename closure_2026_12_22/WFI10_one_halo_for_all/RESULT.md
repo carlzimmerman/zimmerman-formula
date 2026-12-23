@@ -4,6 +4,9 @@
 
 ## Answer
 
+**Repeated the same evening.** (1) A blind second program (`second_program/`): light 0.57 +- 0.06 (here 0.65 +- 0.05; by class 0.52, 0.68, 0.51), companions 0.97, 0.88, 0.58 of the simulation's, no one halo for light and numbers (28.0 for 8, chance 5e-4). Same word; its light is lower by 0.08. (2) DECADE's light instead of KiDS's (`wfi10_fit_new.out`): NO ONE HALO FITS on both skies (chance 2e-5 and 2e-4). Light over what the halo does to matter is then 0.68 +- 0.17 (DESI) and 0.62 +- 0.12 (fresh), so **"light and speeds agree" holds only for KiDS with DESI's own galaxies and is not firm.** (3) Noisier star masses do not explain it at the noise measured (WFI13). A slip in the row "0.1 dex more scatter" on DESI: 23.2, not 20.8; same word.
+
+
 | | DESI's own galaxies (main) | fresh SDSS sky |
 |---|---|---|
 | light, speeds and numbers, one halo mass per class | **NO ONE HALO FITS** (chi-square 28.9 for 5, chance 3e-5) | **NO ONE HALO FITS** (21.6 for 5, 6e-4) |
@@ -27,7 +30,7 @@ The number of companions over the simulation's is the same on both skies (1.05, 
 ## What it means
 
 1. **"Galaxies pull like ordinary halos" may be said only with both numbers beside it:** 0.93 +- 0.06 (blind 0.91 +- 0.07) from speeds, 0.65 +- 0.05 from light. WFI2's and WFI4's agreement with 1 rests on the simulation's companions. In light galaxies the speeds hardly notice a lighter halo at all (0.93 of the pull at 0.2 dex less), so there they are a weak test of halo mass.
-2. **No sign that light and matter feel different pulls.** On the galaxies used for the light they agree within 10 per cent; on the fresh sky, other galaxies with star masses put on DESI's scale by us, light is 2.5 errors lower. The check could not have reached 3 errors for a factor of 0.70 (A3).
+2. **Whether light and matter feel different pulls: CANNOT TELL.** On the galaxies used for the light they agree within 10 per cent; on the fresh sky, other galaxies with star masses put on DESI's scale by us, light is 2.5 errors lower. The check could not have reached 3 errors for a factor of 0.70 (A3).
 3. **It looks like a known open puzzle.** Halo models tuned to how many galaxies there are and how they cluster forecast more bending than is seen, by 20 to 40 per cent for heavy galaxies (Leauthaud et al. 2017, "Lensing is low"). UniverseMachine is tuned in that way. Named causes in print: galaxies placed in halos by more than halo mass, gas blown out, a smoother universe, the satellites' treatment. Halo masses from light in print lie 0.15 to 0.35 dex below UniverseMachine's (WFI8); ours 0.23 to 0.47. We did not read these papers in full for this page.
 4. **It is no help to the law.** Fed by stars it needs, by light, 1.1 / 2.2 / 3.4 star masses (canonical; alt 0.9 / 1.9 / 3.0), by speeds 4.0 / 4.4 / 5.0 at the least (3.3 / 3.7 / 4.2). One star mass does not serve both, least of all where light alone would let plain stars do. Its need from light climbs threefold with star mass.
 5. **It is no win for standard cosmology either:** the misfit is with its own simulation. The framework's cold field is meant to give the same halos, and carries the same misfit.
@@ -41,7 +44,7 @@ Light counts every galaxy once; the speeds above count every companion once, so 
 - **RBS1 read less need from speeds without any simulation:** 2.7 star masses for red and 1.1 for blue lone galaxies of 10.9 to 11.3, with every companion taken to be bound to its host and on random orbits. Here only true satellites are moved by the law, and neighbours keep the box's speeds. The difference is one of method and is not resolved; RBS1's own range runs from 1.6 to 4.8 for red ones.
 - **A fourth scale, far neighbours at 3 to 12 Mpc (WFI12): CANNOT TELL**, leaning to the simulation's halos by the heavy galaxies.
 - One simulation carries all three forecasts. How many companions a halo of given mass has is its weakest part (WFI5).
-- The light comes from KiDS alone, by one program. A blind second one is running; DECADE is read by WFI7.
+- The light above comes from KiDS by one program; the repeats are named at the top.
 - Range of halo masses reached: -0.43, -0.53, -0.71 dex. Beyond -0.3 dex few simulated hosts are left.
 
 ## Checks
