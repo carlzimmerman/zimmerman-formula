@@ -12,6 +12,8 @@
 
 BLQ1's one new piece does not remove the conflict. Dropping the fixed length and giving the push a fixed cost instead leaves light and lone pairs pulling in opposite directions, as strongly as before. Ordinary halos fit the same data. **Nothing here is evidence for form B.**
 
+One thing could soften this. If the galaxies in a pair push no more than light allows them to hold, the two come within reach of each other (2.67 / 2.87). The equation as written does not say so; see below.
+
 ## Why it fails
 
 The equation has one number, y0: the pull, in units of a0, at which the push lets go. It also sets the most a galaxy can hold, 1/y0 times its ordinary mass.
@@ -46,15 +48,18 @@ None of the frozen rows turns the galaxy word. Zones 15 per cent smaller give 3.
 
 "Everything" is fragile: on canonical it turns to STRAINED with smaller zones (4.73) or a common cluster error of 0.3 (4.54); on alt it turns to SHUT with larger zones (5.14).
 
-Three readings without a vote, all run after the main scores were seen:
+**The word does hang on how much of each galaxy in a pair is pushed.** Light is cut at 1/y0 times the ordinary mass. The pairs push the simulated halo, and more than half of those hold more than that inside their zone. The blind program found this gap in the frozen page. Four readings, none with a vote, all run after the main scores were seen:
 
-| who pushes | canonical | alt |
-|---|---|---|
-| only charge inside a zone, which is what the equation says (DEPARTURES 6) | 3.91 | 3.85 |
-| only the halo that light gives each galaxy; the rest of the pair's weight falls freely | 2.23 | 2.37 |
-| the pair weighs nothing but those two halos | 7.06 | 7.16 |
+| what is pushed in the pairs | canonical | alt | by the frozen lines |
+|---|---|---|---|
+| only charge inside a zone, which is what the equation says (DEPARTURES 6) | 3.91 | 3.85 | ONLY STRAINED |
+| no more than 1/y0 times the ordinary mass (DEPARTURES 7) | 2.67 | 2.87 | OPEN, narrowly |
+| only the halo that light gives each galaxy; the rest of the pair's weight falls freely | 2.23 | 2.37 | OPEN |
+| the same, and the pair weighs nothing but those two halos | 7.06 | 7.16 | SHUT |
 
-The second would be OPEN by the frozen lines. It is not a win. It needs pairs to hold loose weight that the light round lone galaxies is not asked to show, and it was chosen after the fact. Take that loose weight away, the third line, and the pairs fail badly, whatever the push does, because they are then too light. **So the question comes down to how heavy lone pairs are and where that weight sits.** The closing page (CLR1) names the same thing, and lane WGH2 is measuring it on a new sky.
+The two readings that come out OPEN are not wins. Both need a pair to hold a lot of loose charge that is not pushed. Inside a zone the equation pushes loose charge too, so that charge would have to sit outside the zones, and nobody has shown that it does. Light round lone galaxies is not asked to show it either. Without it, the last line, the pairs are too light and fail badly, whatever the push does. With clusters the capped reading gives 4.0 / 3.7, STRAINED.
+
+**So the question comes down to how heavy lone pairs are and where that weight sits.** The closing page (CLR1) names the same thing, and lane WGH2 is measuring it on a new sky.
 
 ## The blind second program
 
@@ -70,6 +75,8 @@ Written from the frozen page alone, by a second solver that had not seen this on
 - Every pair score agrees to 0.2 and every light score to 0.2.
 - **On the main rows alone both programs say SHUT on both footings.** The milder word, ONLY STRAINED, comes from the frozen rule that the kindest row counts. So the word above is the gentle reading, not the harsh one.
 - The push between two bodies agrees to 0.01 up to 0.95 of the summed rims. The blind program follows the joined zone further than I could: it lets go at 1.08 for equal halos, mine at 1.05. In its own test the pair score at 0.08 moves by 0.02 with this.
+- It also ran the capped reading, on its main row at 0.08: together 3.8 / 4.2, where the word would be ONLY STRAINED instead of SHUT. The same direction as mine.
+- It points out that the push is plus the change of J with distance, so the state with the lower J is the one with the higher energy. HEQ3 has checked this with the action and finds the zone's edge healthy; its page is not out yet.
 
 ## Checks
 
@@ -79,7 +86,13 @@ Written from the frozen page alone, by a second solver that had not seen this on
 - Light of halos three times too heavy is RULED OUT at the best y0 of light on both footings, so the light count can fail.
 - Lane HEQ3, another session, solves the same two bodies with a smooth step. In its first numbers the zones part at about 1.1 times the sum of the rims and the push is about 8 per cent stronger near the edge. That is not final, it lies inside the row "held longer", and it would make the pairs slightly worse.
 
+## Beside lane OPR11 (another session, provisional)
+
+OPR11 grades a near relative: a push that stays off until the pull of the cold charge passes the same limit, with no jump. Its own pair program gives scores within 0.3 of mine at all six y0 it shares with this page, and with this page's light it gets 4.08 / 4.31, ONLY STRAINED. Only when its halo may go on past the rim, which this push does not allow, does it find room for light and pairs together, in a count made after the first was known (6f94108769). That is OPR11's to settle.
+
 ## Limits
+
+- All pair scores divide by one simulated sky. OPR11's session warns that about a third of its closest pairs hold galaxies whose own halo is lost in the simulation and whose speeds come from a recipe. It is scoring the pairs again without them (OPR12 amendment A1). The scores here could move with that.
 
 - Only the static equation is used. Its action, its health and what switches the push on belong to HEQ3. HEQ3 reports that in the early universe, above redshift 83 / 101, the equation has no answer at all.
 - That the push is on wherever that is the lower state is a rule taken from BLQ1; the action does not give it.
@@ -97,6 +110,6 @@ Written from the frozen page alone, by a second solver that had not seen this on
 
 ## Files
 
-`fcp1_two.py` (two bodies), `fcp1_light.py`, `fcp1_pairs.py` (known, run, rows, strict), `fcp1_rest.py` (clusters, groups), `fcp1_joint.py` (the words), `fcp1_own.py` (no vote), `fcp1_facts.py`, `fcp1_compare.py`, `DEPARTURES.md`; the blind program is in `../FCP1B_blind_fixed_cost/`.
+`fcp1_two.py` (two bodies), `fcp1_light.py`, `fcp1_pairs.py` (known, run, rows, strict, capped), `fcp1_rest.py` (clusters, groups), `fcp1_joint.py` (the words), `fcp1_own.py` (no vote), `fcp1_facts.py`, `fcp1_compare.py`, `DEPARTURES.md`; the blind program is in `../FCP1B_blind_fixed_cost/`.
 
 Termination line: FCP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

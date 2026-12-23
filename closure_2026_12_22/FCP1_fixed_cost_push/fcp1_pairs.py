@@ -1,7 +1,7 @@
 """FCP1 step 3: lone pairs with a push that ends at a fixed pull. WGH1's draws, rows, weights and score, through KWH1's grade(); the fall is KWH1's runW with only the left-over push replaced by the two-body solution (fcp1_two.npz). FROZEN_CRITERIA.md section 4.
 python3 -B fcp1_pairs.py known | run | rows -> fcp1_pairs_*.out, .json. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import os, sys, json, math; sys.dont_write_bytecode = True; ME = os.path.dirname(os.path.abspath(__file__)); K1 = os.path.join(os.path.dirname(ME), "KWH1_whole_halo_of_the_soft_clock"); _m = sys.argv[1] if len(sys.argv) > 1 else ""; sys.argv = ["x"]; sys.path.insert(0, K1); import kwh1_pairs as KP; from kwh1_pairs import *; LG = []; BAD = 0
-Y0 = (.01, .02, .03, .04, .05, .065, .08, .10, .13, .185); KEEP = os.path.join(os.path.dirname(K.STORE), "fcp1", "pair"); os.makedirs(KEEP, exist_ok=True); SHAPE = {"main": (1., 0.), "R x 0.85": (.85, 0.), "R x 1.15": (1.15, 0.), "kept to 1.2": (1., 1.2)}; NONE = {"no zone": (1e-9, 0.), "strict": (1., 0.)}
+Y0 = (.01, .02, .03, .04, .05, .065, .08, .10, .13, .185); KEEP = os.path.join(os.path.dirname(K.STORE), "fcp1", "pair"); os.makedirs(KEEP, exist_ok=True); SHAPE = {"main": (1., 0.), "R x 0.85": (.85, 0.), "R x 1.15": (1.15, 0.), "kept to 1.2": (1., 1.2)}; NONE = {"no zone": (1e-9, 0.), "strict": (1., 0.), "capped": (1., 0.)}
 def P(s=""): print(s, flush=True); LG.append(s)
 def ck(ok, s):
     global BAD; BAD += not ok; P(("PASS " if ok else "FAIL ") + s)
@@ -29,6 +29,7 @@ def runF(T, t, y0, foot, shape="main", ton=0., held=None, dt=.004, eps=5.):
         if i * t / n >= ton - 1e-9:
             Q1, Q2 = m1 - b1, m2 - b2
             if shape == "strict": Q1, Q2 = np.minimum(Q1, C1), np.minimum(Q2, C2)      # no vote: charge beyond a zone is not pushed
+            if shape == "capped": Q1, Q2 = np.minimum(Q1, b1 / y0), np.minimum(Q2, b2 / y0)      # no vote, the blind program's point 1: no more than 1/y0 times the ordinary mass is pushed
             if held is None: q1, q2 = np.minimum(h6[0], d * np.sqrt(A0K[foot] / (G * np.maximum(Q2, 1e6)))), np.minimum(h6[1], d * np.sqrt(A0K[foot] / (G * np.maximum(Q1, 1e6))))
             else: q1 = q2 = np.full(len(d), float(held))
             p = p - two(d / RS, sh, keep) * (Q1 * q2 / (1 + q2) + Q2 * q1 / (1 + q1))
@@ -58,5 +59,5 @@ if __name__ == "__main__":
         o = do((1e-5, 50.), ("main",), "known"); 
         for f, w in (("canonical", 6.00), ("alt", 6.36)): ck(abs(o[f"{f}|main"][0] - w) < .1, f"(b) {f}: a push that never ends {o[f'{f}|main'][0]:.2f}, CLF5 {w}"); P(f"    (b) as frozen, {f}: y0 50 reads {o[f'{f}|main'][1]:.2f}, asked 0 to 0.05 (DEPARTURES 1)")
     else:
-        assert "ALL PASS" in open(ME + "/fcp1_pairs_known.out").read(); YS = Y0 if _m in ("run", "strict") else (.03, .04, .05, .065, .08, .10, .13, .185); P("" if _m == "run" else "rows at y0 " + " ".join(f"{y:g}" for y in YS)); out = do(YS, {"run": ("main",), "rows": tuple(SHAPE)[1:], "strict": ("strict",)}[_m], "pairs"); json.dump(dict(y0=YS, S=out), open(f"{ME}/fcp1_pairs_{_m}.json", "w"), indent=0)
+        assert "ALL PASS" in open(ME + "/fcp1_pairs_known.out").read(); YS = Y0 if _m in ("run", "strict") else (.05, .065, .08, .10, .13) if _m == "capped" else (.03, .04, .05, .065, .08, .10, .13, .185); P("" if _m == "run" else "rows at y0 " + " ".join(f"{y:g}" for y in YS)); out = do(YS, {"run": ("main",), "rows": tuple(SHAPE)[1:], "strict": ("strict",), "capped": ("capped",)}[_m], "pairs"); json.dump(dict(y0=YS, S=out), open(f"{ME}/fcp1_pairs_{_m}.json", "w"), indent=0)
     P("ALL PASS" if not BAD else f"{BAD} FAIL"); P("Termination line: FCP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"); open(f"{ME}/fcp1_pairs_{_m}.out", "w").write("\n".join(LG) + "\n"); sys.exit(BAD > 0)
