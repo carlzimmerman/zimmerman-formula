@@ -1,0 +1,38 @@
+**UPHELD WITH CORRECTIONS.** VOID stands on both footings, but the page says too much in two places: forgetting does not give the law, and the list of three keepers is not complete, so the explanation is not "excluded".
+
+2026-12-22. Own program `review.py` (output `review.out`), own Lean run (`compile.txt`). Nothing in FGT/ was changed. Information only; adopts nothing; kappa = 1/2 stays FITTED. FGT's a0 is 8.62e-11 m/s^2 on both footings.
+
+## Corrections, with the wording wanted
+
+1. **Headline.** Replace "Forgetting gives the law and 0.461 with nothing fitted, and it is fast enough" by: "If a body's resistance is set by the share of its count that survives, forgetting gives a0 = cH/(2 pi) (kappa 0.461 / 0.381) with nothing fitted, and fast enough. That 'if' does not follow from forgetting. The Sun rules out a count kept by whole bodies."
+2. **"What it gives", add:** "F3 is a premise, not a result. Worked out as forgetting without memory (F1, F2, F5), a body's middle speed is exactly g t, Newton's answer, for every g; only the spread is new. The surviving signal can be read in several ways: g/sqrt(g^2 + a0^2) (wave), g^2/(g^2 + a0^2), or exp(-a0/g). Race needs a count that ticks at random moments, which a steady phase does not do."
+3. **Gates.** P0: "pass for the reason; the step from lost count to lost pull has none". P3: "pass only with F3 put in; the kept share is a third choice". P4: "pass, given F3".
+4. **Speed.** Replace "a planet, no time at all" by "a planet, no longer than light needs to cross it (the formula gives less, which no shared count can do)". Add: "This takes the phase between the two ends of the whole body as real, though no planet is spread out over its own size as one wave."
+5. **Sun.** Add: "This holds if the whole body keeps one count of its net pull. If its atoms kept the count, in the Sun's own gravity (274 m/s^2 at the surface), the share lost would be 3e-13 (race) or 5e-26 (wave), and the planets would see nothing. But then no star would ever show the law. Dwarf galaxies measured by their stars alone (https://arxiv.org/abs/0906.0341) show the largest extra pull of all. So that reading fails too, on galaxies." Also: "6.6 to 8.1 m uses the audit's own fits; the record's largest, 12.7 m, scales to 10.8 m. The race number is scaled, not refitted: an order of magnitude only."
+6. **Light.** Replace "Light then sees ordinary matter alone. The record excludes that at about 21 errors" by: "If light keeps no count, it sees ordinary matter alone, which the record excludes at about 21 errors in clusters. If light keeps count by its energy (F1 with m = E/c^2), it would follow the law: across 100 kpc a beam 3 cm wide is enough at 500 nm, 3 km at 6 cm. That was not worked out, so light is not a clean kill." Drop "and light" from the headline and put "(light: only if it keeps no count)" in the closing table.
+7. **Shaking, what the test reaches.** Add: "This is for pushes that hit each body separately. Pushes shared by a whole region move both cubes alike and cancel; LISA Pathfinder is then quiet if the region is larger than about 1,700 km (difference taken to grow evenly with distance). But shared pushes also leave the count between neighbours untouched, so inside the region nothing is forgotten and the law goes as well."
+8. **Shaking, the repair.** Replace "It can be made harmless ... it does not change a0" by: "A smallest length of 1e-8 m stops the shaking, but an atom is smaller than that, so hydrogen gas would then feel no extra pull, and gas discs are where the law is seen best. With 1e-10 m instead, and each atom forgetting on its own, the Earth would make 4e15 W, about 80 times the heat that flows out of it (47 TW, https://doi.org/10.5194/se-1-5-2010). At 1e-8 m it is 4e13 W, still about all of it. If atoms keep the count, no length works."
+9. **Medium, add the strong charge:** "With MGE1's charge q in place of the mass, the count is q g d/hbar. If the loss also goes with q, Planck's constant still cancels and a0 is still c k T/hbar; if the loss goes with the weight, kappa is 0.461 m/q, a free number. The count's own length is then 570 Mpc x m/q, so Lean `piece_length` no longer blocks it. What blocks it is that a piece held within a length d has energy of at least about hbar c/d, whatever its charge. Held within 10 kpc the pieces carry about 60,000 times the dark energy, and a pressure about a million times the edge's, so they are not at the edge."
+10. **Medium, a stronger reason, add:** "3e41 pieces per cubic metre at 2e-30 K cannot be one ordinary gas. Their waves overlap unless each piece weighs 1e13 kg, so the pressure is not n k T. The pieces would all have to be of different kinds."
+11. **Entropy.** The page says it does not cover heat multiplied by a horizon's entropy. Add: "The medium's pieces inside the horizon number exactly the horizon's entropy divided by 6 pi^2 (5.6e120), so this case is a close relative of that one."
+12. **Closing claim.** Replace "Then there are three cases, and each fails" by "Three cases were tried, and each fails as built". Replace "the explanation is excluded" by: "these three explanations fail. A fourth keeper is open: the pull's own field in a region. Its energy is g^2/(8 pi G), 0.8 per cent of the dark energy at g = a0; in 10 kpc it is 5e96 quantum lengths, so it is fast and light, its size cancels, and all bodies and light could follow alike. It has no mechanism, meets correction 2 like the others, and must still pass the Galaxy's tide near Saturn, where HBI1's audit found similar laws failing by 16 to 20 errors in the standard field equation."
+
+## What I checked and found right
+
+- **Both rates scale with N.** The phase between the ends, and independent losses of which any one spoils it, both grow as N. Size and mass cancel for every share that depends on g/a0 only.
+- **Pushes.** A loss linear in the length does mean pushes at a rate proportional to 1/q^2, and a middle speed of a0 t.
+- **LISA Pathfinder.** 1.74 fm/s^2/sqrt(Hz) above 2 mHz is the published figure. It allows 3.9e-14 m/s over 1000 s; the claim needs 1.7e-7; ratio 4.4 million. 1000 s is 1 mHz, slightly below the band, which does not matter here. The pushes involved belong to lengths of about 3e-28 m, so the test says nothing about forgetting over a body's full size.
+- **Sun.** The wave version's tail is a0^2/(2 g), exactly the one the orbit program used, with a0 = 9.36e-11 there. Scaling by 0.849 is right.
+- **Medium.** n = 2.9e41 per cubic metre, 570 Mpc, 1.7 per cent, 3.1e7 at 10 kpc: all repeated. The premise agrees with MGE1 (a0^2 = 4 pi G P).
+- **Other keepers.** Pairs of bodies: each star of a galaxy would then keep its own count with a tiny pull and add a pull that falls only as 1/r. The sum grows with the number of stars, not with the root of the mass, so it fails the galaxy law (by hand, not computed).
+
+## Lean
+
+Compiles, exit 0, 9 theorems, standard axioms, no sorry. Each theorem says what the page says, with three limits:
+- `race` and `wave` cancel a number N; that N = m c d/hbar is not in the statement.
+- `own_count` shows that the kept shares differ. It says nothing about the Sun's orbit.
+- `piece_length` is about the ordinary quantum length, hbar/(m c). It does not cover a strong charge.
+
+## Not checked
+
+No orbit fit was rerun. HBI1's 7.78 to 9.49 m were taken as printed. Correction 2 is for losses that do not depend on g; a loss that depends on the pull could change the mean fall, but that is another premise. The dwarf galaxy paper and the Earth's heat paper were read as search summaries only, as was the LISA Pathfinder paper.
