@@ -56,7 +56,7 @@ A time tau that lets galaxies' halos settle lets the clusters' halos settle too.
 
 ## Against this result
 
-1. **Round clusters only.** Lumps, threads and mergers could bring matter in faster. That is the largest gap. For any shape only TCL1's ceiling holds, and there the word is CANNOT TELL (4.80 / 3.72). Lane TCL3 grows a lumpy one.
+1. **Round clusters only.** Lumps, threads and mergers could bring matter in faster. That is the largest gap. For any shape only TCL1's ceiling holds, and there the word is CANNOT TELL (4.80 / 3.72). Lane TCL3 has grown lumpy ones since: NOT EVALUABLE by its page, because one control missed its line, but every number reads SHUT; the lumps do not make the cores heavier.
 2. **A loss of energy leads to rest, and rest means the law.** So the rows with a loss test only whether there is time to settle.
 3. The gas and stars are put in by hand with the measured profile. The blind program changed the inner part by factors of four and five: no effect on the word.
 4. The control works at one amount of sideways motion only. The word is the same at all three.
