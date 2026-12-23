@@ -1,4 +1,4 @@
-# DSC2 RESULT: 3,638 discs by line width. The line alone does not choose; line and spread together favour the law over four halo recipes, unless halos are twice as alike as the recipes say
+# DSC2 RESULT: 3,638 discs by line width do not choose between the law and ordinary halos. Line and spread together favour the law over four halo recipes, but a full simulation makes discs as alike as halos need
 
 TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md (committed before any forecast was compared with a width).
 
@@ -63,7 +63,19 @@ Halo recipes spread the giants more than nature does, even with star masses good
 |---|---|---|---|---|---|
 | misfit of free halos (law: 12.6 canonical, 18.9 alt, nothing free) | 10.3 | 10.3 | 10.5 | 18.4 | 58.4 |
 
-So ordinary halos can do as well as the law, on two conditions: their masses follow the ordinary mass along a straight line, and discs of one mass live in halos about twice as alike as the recipes say. The law has both built in. That is a point for the law, not a proof against halos: discs with gas may be a tidy subset.
+So ordinary halos do as well as the law on two conditions: their masses follow the ordinary mass along a straight line, and discs of one mass live in halos about twice as alike as the recipes say.
+
+**The second condition is met in a full simulation** (`dsc2_sims.out`, after the fact). Simba, central galaxies, scatter of log halo mass at given ordinary mass:
+
+| ordinary mass (recipe: star mass) | 9.5-10 | 10-10.5 | 10.5-11 | 11-11.5 |
+|---|---|---|---|---|
+| recipe (Moster), at given star mass | 0.08 | 0.13 | 0.28 | 0.37 |
+| Simba, as rich in hydrogen as these discs | 0.11 | 0.13 | 0.15 | 0.27 |
+| Simba, the same and turning | 0.08 | 0.09 | 0.09 | 0.14 |
+
+Its discs spread by 0.02 to 0.04 dex in speed at 30 kpc, less than measured. In UniverseMachine star-forming galaxies are hardly more alike than the recipe (0.22 and 0.30 above 10^10.5), so simulations differ. Simba's own weakness is the level: its discs turn 0.03 to 0.08 dex faster than the law's canonical forecast at 30 kpc, while the measured ones turn slower.
+
+**So A1's lead is a lead over recipes built for all galaxies, not over halos.** What stays: the law gives a straight, thin line with nothing adjusted; halos give one if discs are a tidy subset.
 
 On alt the law alone misses its own limit (18.9 against 15.0): it leads there because the recipes do worse, not because it fits.
 
@@ -71,5 +83,5 @@ On alt the law alone misses its own limit (18.9 against 15.0): it leads there be
 
 One line width per galaxy, no radius: the ring is set by a rule. The width rule rests on 44 galaxies, mostly between 60 and 230 km/s. BLIND_LIMITS
 
-Files: `dsc2_build.py` (table), `dsc2_width.py` (width rule), `dsc2.py` (check, run, variants), `dsc2_after.py`, DEPARTURES.md.
-Sources: Haynes et al. 2018; Durbala et al. 2020; Moustakas et al. 2023 (atlas); Moster et al. 2013; Behroozi et al. 2013; Mandelbaum et al. 2016; Dutton & Maccio 2014; Wang et al. 2016.
+Files: `dsc2_build.py` (table), `dsc2_width.py` (width rule), `dsc2.py` (check, run, variants), `dsc2_after.py`, `dsc2_spread.py` (A1), `dsc2_alike.py`, `dsc2_sims.py`, DEPARTURES.md.
+Sources: Haynes et al. 2018; Durbala et al. 2020; Moustakas et al. 2023 (atlas); Moster et al. 2013; Behroozi et al. 2013; Mandelbaum et al. 2016; Dutton & Maccio 2014; Wang et al. 2016; Desmond 2017; Ferrero et al. 2017; Glowacki et al. 2020; Dave et al. 2019 (Simba); Behroozi et al. 2019 (UniverseMachine).
