@@ -12,6 +12,9 @@ def spec():
     r["local_R0.7_b300_v4740_side"] = dict(b0, kind="local", R=.7, b=.3, v=4740)
     for mu in (5., 3.5, 8., 6.3):
         for foot in Q.A0: r["soft_mu%g_%s_b300_v4740_side" % (mu, foot)] = dict(b0, kind="soft", mu=mu, th=.5, foot=foot, b=.3, v=4740)
+    for v, M in ((2700, (6.3, 8., 5., 10., 3.5)), (4740, (10.,)), (2700, (5.5, 6.)), (4740, (5.5, 6.))):
+        for mu in M:
+            for foot in Q.A0: r["soft_mu%g_%s_b300_v%d_side" % (mu, foot, v)] = dict(b0, kind="soft", mu=mu, th=.5, foot=foot, b=.3, v=v)
     return r
 def go(a):
     os.nice(3); Q.BIG = V.W; Q.one = V.one; Q.look = lambda S: V.look0(V.side(S))

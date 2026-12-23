@@ -15,4 +15,6 @@
 
 **Expected, written now:** form B's own clock at 0.35 Mpc and 300 kpc comes out between 15 and 60, so CANNOT TELL or SHUT; at 0.5 Mpc SHUT; the window's own clock SHUT at every setting.
 
+**Longer list, 05:07 EST, before any soft clock had been seen from the side at 300 kpc.** The first results of this list: form B's own clock at 0.5 Mpc 222 and 361, SHUT; **at 0.35 Mpc, 300 kpc off at the start, 2,700 km/s, passing at 233 kpc: 5.9, WINDOW.** So the lower speed is the kinder one here, and halos of about 0.35 Mpc are the ones that get through. The soft clock has halos of that size from about 6 per Mpc on (edges 0.39 and 0.37 Mpc at 6.3, 0.32 and 0.30 at 8, 0.27 and 0.26 at 10). It is therefore run at 2,700 km/s too, and at 10 per Mpc at both speeds; at 5.5 and 6 per Mpc if 6.3 is not SHUT. Lone galaxies hold at 6.3, 8 and 10 per Mpc a misfit of 3.3 to 4.8 errors in every simulated sky (`cxc4_galaxies.json`): strained, not excluded. If the Bullet lets such a clock through, the lane may say that the collision shuts the clock *at the settings galaxies like best*, not that it shuts the window whole.
+
 Termination line: CXC4 A2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
