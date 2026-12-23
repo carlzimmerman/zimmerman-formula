@@ -25,19 +25,26 @@ def checks():
     for m in (0, 2): a = P("main", "canonical", m)[0]; b, eb = P("kick10", "canonical", m); L.append(f"(A1, 4) kick of 10 km/s, mu_K {m}: P {fm(b)} (+- {fm(eb)}) against {fm(a)}: largest change {np.abs(a - b).max():.3f} -> {'no vote' if np.abs(a - b).max() <= .05 else 'VOTES AS WELL'}")
     L.append("speeds without slow fall, km/s, ten seeds: exact return " + " ".join(f"{x:.0f}" for x in s) + "; twin with 1 km/s " + " ".join(f"{x:.0f}" for x in kicks("main", "canonical", None).mean(0)) + "; with 10 km/s " + " ".join(f"{x:.0f}" for x in kicks("kick10", "canonical", None).mean(0)))
     print("\n".join(L)); open(HERE + "/ktp1_checks.out", "w").write("\n".join(L) + "\n")
-def pairs(z, h):
-    k = np.concatenate([z[f"half{i}"] == h for i in (1, 2)]); return dict({c: np.concatenate([z[f"{c}{i}"] for i in (1, 2)])[k] for c in ("R", "dv", "l1", "l2")}, W=1000.)
+def pairs(r, f, m, h):
+    """pair tables of one half of the box, two seeds of the mock sky from every kick (amendment A2)"""
+    t = f"{O}/{r}_{f}_{'none' if m is None else m}"; T = {c: [] for c in ("R", "dv", "l1", "l2")}
+    for x in [t + ".npz"] + [f"{t}@{k}.npz" for k in range(1, 6)]:
+        if os.path.exists(x):
+            z = np.load(x)
+            for i in (1, 2): k = z[f"half{i}"] == h; [T[c].append(z[f"{c}{i}"][k]) for c in T]
+    return dict({c: np.concatenate(T[c]) for c in T}, W=1000.)
 def method(f, m, N=200):
-    """section 6: made-up DESI samples from a world whose slow fall is known, scored with MGP1's published p"""
-    D = dict(np.load(X + "/desi.npz")); D["W"] = 1000.; nr = np.bincount(np.digitize(D["R"], ML.RG[1:-1]), minlength=4); W = S("main", f if m is not None else "canonical", m); Z0 = S("main", "canonical", None); i = FT.index(f); out = []; ref = []
-    for h in (False, True): T = pairs(Z0, not h); s, _ = ML.widths(T, ML.weights(T, D), nb=200, seed=7); ref.append((s[0], np.log(s[1:]).std(0)))
-    H = []
-    for h in (False, True): T = pairs(W, h); w = ML.weights(T, D); H.append((T, w, np.digitize(T["R"], ML.RG[1:-1])))
+    """section 6: made-up DESI samples from a world whose slow fall is known, scored with MGP1's published p. Kept per sample: published p, main and weakest forecast row, for each mu_K; then ln D, its error, the weight and its error"""
+    D = dict(np.load(X + "/desi.npz")); D["W"] = 1000.; nr = np.bincount(np.digitize(D["R"], ML.RG[1:-1]), minlength=4); i = FT.index(f); out = []; ref = []; H = []
+    for h in (False, True):
+        T = pairs("main", "canonical", None, not h); s, _ = ML.widths(T, ML.weights(T, D)); one = {c: T[c][:len(T["R"]) // len(kicks("main", "canonical", None)) // 2] for c in ("R", "dv", "l1", "l2")}; one["W"] = 1000.; u, _ = ML.widths(one, ML.weights(one, D), nb=100, seed=7); ref.append((s[0], np.log(u[1:]).std(0)))
+        T = pairs("main", f if m is not None else "canonical", m, h); w = ML.weights(T, D); H.append((T, w, np.digitize(T["R"], ML.RG[1:-1])))
     for k in range(N):
         rng = np.random.default_rng(5000 + k); T, w, g = H[k % 2]; s0, e0 = ref[k % 2]; j = np.concatenate([rng.choice(np.flatnonzero(g == r), nr[r], p=w[g == r] / w[g == r].sum()) for r in range(4)]); F = dict({c: T[c][j] for c in ("R", "dv", "l1", "l2")}, W=1000.); s, _ = ML.widths(F, nb=40, seed=k); x, e = np.log(s[0] / s0), np.hypot(np.log(s[1:]).std(0), e0); ah = max(rng.normal(1, .127), .3); a, q = .5 * math.log(ah), .5 * .127 / ah; row = []
-        for t, mm in enumerate(MS): lp = [np.log(PP[i, r, t, 0] / PP[i, r, 0, 0]) for r in range(4)]; v = [score(x, e, y, a, q) for y in lp]; row += [v[0], min(v)]
-        out.append(row + [score(x, e, np.log(P("main", f, mm)[0]), a, q) for mm in (0, WIN[f], 2, 3.5)])
+        for t, mm in enumerate(MS): v = [score(x, e, np.log(PP[i, r, t, 0] / PP[i, r, 0, 0]), a, q) for r in range(4)]; row += [v[0], min(v)]
+        out.append(np.r_[row, x, e, a, q])
     np.save(f"{O}/method_{f}_{'none' if m is None else m}.npy", np.array(out)); print("done", f, m)
+def lane(a, f, m): p = np.log(P("main", f, m)[0]); return np.array([score(r[14:18], r[18:22], p, r[22], r[23]) for r in a])
 def have(r, f, m): return os.path.exists(f"{O}/{r}_{f}_{m}.npz") and os.path.exists(f"{O}/{'main' if r in ('R1', 'R2') else r}_canonical_none.npz")
 def grade():
     global DRAW
@@ -56,8 +63,8 @@ def grade():
         u = lambda m, k="use": J[f"{f}|{m}"][k]; un = []; mt = [m for m in (0, W, 2, 3.5)]
         for m in mt:
             if not os.path.exists(f"{O}/method_{f}_{m}.npy"): L.append(f"method, world with mu_K {m}: NOT RUN"); continue
-            a = np.load(f"{O}/method_{f}_{m}.npy"); t = MS.index(m); fa = np.mean(a[:, 2 * t + 1] >= 5) * 100; un.append((m, fa)); L.append(f"method, world with mu_K {m}: the truth scores {np.median(a[:, 2 * t]):.2f} main, {np.median(a[:, 2 * t + 1]):.2f} weakest forecast row; read as ruled out in {fa:.1f} of 100, strained or worse in {np.mean(a[:, 2 * t + 1] >= 3) * 100:.0f}; no slow fall scores {np.median(a[:, 0]):.2f}, 3 or more in {np.mean(a[:, 0] >= 3) * 100:.0f}; with this lane's P the truth scores {np.median(a[:, 14 + mt.index(m)]):.2f}")
-        a = np.load(f"{O}/method_{f}_none.npy"); L.append("method, world without slow fall: " + "; ".join(f"mu_K {m} main {np.median(a[:, 2 * t]):.2f}, 5 or more in {np.mean(a[:, 2 * t] >= 5) * 100:.0f} (weakest {np.mean(a[:, 2 * t + 1] >= 5) * 100:.0f}) of 100, with this lane's P {np.median(a[:, 14 + q]):.2f}, {np.mean(a[:, 14 + q] >= 5) * 100:.0f}" for q, (m, t) in enumerate((m, MS.index(m)) for m in mt)))
+            a = np.load(f"{O}/method_{f}_{m}.npy"); t = MS.index(m); fa = np.mean(a[:, 2 * t + 1] >= 5) * 100; un.append((m, fa)); L.append(f"method, world with mu_K {m}: the truth scores {np.median(a[:, 2 * t]):.2f} main, {np.median(a[:, 2 * t + 1]):.2f} weakest forecast row; read as ruled out in {fa:.1f} of 100, strained or worse in {np.mean(a[:, 2 * t + 1] >= 3) * 100:.0f}; no slow fall scores {np.median(a[:, 0]):.2f}, 3 or more in {np.mean(a[:, 0] >= 3) * 100:.0f}; with this lane's P the truth scores {np.median(lane(a, f, m)):.2f}, 5 or more in {np.mean(lane(a, f, m) >= 5) * 100:.0f}")
+        a = np.load(f"{O}/method_{f}_none.npy"); L.append("method, world without slow fall: " + "; ".join(f"mu_K {m} main {np.median(a[:, 2 * t]):.2f}, 5 or more in {np.mean(a[:, 2 * t] >= 5) * 100:.0f} (weakest {np.mean(a[:, 2 * t + 1] >= 5) * 100:.0f}) of 100, with this lane's P {np.median(lane(a, f, m)):.2f}, {np.mean(lane(a, f, m) >= 5) * 100:.0f}" for m, t in ((m, MS.index(m)) for m in mt if have("main", f, m))))
         unsafe = any(x > 5 for m, x in un if m != 3.5); V = [0, W, 2]
         def wd(k):
             if u(0, k) < 5: return "FLOOR GONE"

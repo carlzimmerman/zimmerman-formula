@@ -31,7 +31,7 @@ def do(j, tag):
     for k in range(1, (3 if kk else NS) + 1):
         q = sky(B, a, seed=k); S.append(ML.widths(q, ML.weights(q, D))[0][0])
         if k < 3: x = B[B[:, 10] > .5, 0]; keep.update({f"{c}{k}": q[c] for c in ("R", "dv", "l1", "l2", "d")}); keep[f"half{k}"] = x[q["a"]] % LBOX > LBOX / 2
-    np.savez(fn, s=np.array(S), a=a, info=s, x=B[:, :6].astype("f4"), alive=B[:, 10] > .5, **keep); return f"{name(j)} {s}; widths " + " ".join(f"{v:.0f}" for v in np.mean(S, 0)) + f"; {time.time() - t:.0f} s"
+    np.savez(fn, s=np.array(S), a=a, info=s, **({} if kk else dict(x=B[:, :6].astype("f4"), alive=B[:, 10] > .5)), **keep); return f"{name(j)} {s}; widths " + " ".join(f"{v:.0f}" for v in np.mean(S, 0)) + f"; {time.time() - t:.0f} s"
 if __name__ == "__main__":
     w = sys.argv[1]; J = jobs()
     if not os.path.exists(X + "/desi.npz"): desi_shape()
