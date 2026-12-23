@@ -5,17 +5,17 @@ OUT = os.path.join(sys.argv[1], "raw"); STEP, WANT = 2.0, 2377661; URL = "https:
 def one(i):
     a, b = i * STEP, (i + 1) * STEP; p = os.path.join(OUT, f"zpix_ra{a:05.1f}_{b:05.1f}.csv")
     if os.path.exists(p): return 0
-    for k in range(15):
+    for k in range(150):
         try:
-            d = urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", MAXREC="1000000", QUERY=f"SELECT {HEAD.replace(',', ', ')} FROM desi_dr1.zpix WHERE {W} AND mean_fiber_ra >= {a} AND mean_fiber_ra < {b}")), timeout=170).read()
+            d = urllib.request.urlopen(URL + "?" + urllib.parse.urlencode(dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", MAXREC="1000000", QUERY=f"SELECT {HEAD.replace(',', ', ')} FROM desi_dr1.zpix WHERE {W} AND mean_fiber_ra >= {a} AND mean_fiber_ra < {b}")), timeout=400).read()
             if d[:len(HEAD)].decode("latin1").lower() == HEAD: open(p + ".part", "wb").write(d); os.replace(p + ".part", p); print(f"{a} {b} rows {d.count(bytes([10])) - 1} bytes {len(d)}", flush=True); time.sleep(1); return 0
             m = d[:200]
         except Exception as e: m = repr(e)[:200]
-        print("retry", a, k, m, flush=True); time.sleep(10 + 10 * k)
+        print("retry", a, k, m, flush=True); time.sleep(min(60, 15 + 10 * k))
     print("FAILED", a, flush=True); return 1
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    with cf.ThreadPoolExecutor(3) as ex: bad = sum(ex.map(one, range(int(360 / STEP))))
+    with cf.ThreadPoolExecutor(2) as ex: bad = sum(ex.map(one, range(int(360 / STEP))))
     F = sorted(glob.glob(os.path.join(OUT, "*.csv"))); n = 0; s = []
     for f in F: d = open(f, "rb").read(); n += sum(1 for l in d.splitlines()[1:] if l.strip()); s.append(f"{hashlib.sha256(d).hexdigest()}  {os.path.basename(f)}")
     print(f"slices {len(F)} of 180, failed {bad}, rows {n:,} of {WANT:,}", flush=True)
