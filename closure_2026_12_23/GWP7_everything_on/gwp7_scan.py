@@ -3,7 +3,7 @@
   python3 -W ignore -B gwp7_scan.py grade            -> gwp7_scan.out / .json
 Runs lie in _external_data/gwp7/scan. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import json, os, sys, time, math; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "GWP4_switch_from_an_action"))
-import gwp4_follow as Z; from gwp4_lib import *; import gwp_groups as GG, gwp_grid as G; from concurrent.futures import ProcessPoolExecutor
+import gwp4_follow as Z; from gwp4_lib import *; HERE = os.path.dirname(os.path.abspath(__file__)); import gwp_groups as GG, gwp_grid as G; from concurrent.futures import ProcessPoolExecutor
 XS, EE, KD, BIG7 = (.577, .5, .4), (.4, .25, .6), ("xcop", "clash"), T.ROOT + "/_external_data/gwp7/scan"; os.makedirs(BIG7, exist_ok=True); LG = []
 END = "GWP7; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"
 def P(s=""): print(s, flush=True); LG.append(s)
