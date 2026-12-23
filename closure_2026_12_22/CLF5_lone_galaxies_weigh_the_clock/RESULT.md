@@ -7,7 +7,7 @@
 Form B's equation has one free number besides the law: how stiff the clock is. A soft clock lets halos follow the law far out, but then two galaxies fall towards each other too slowly. A stiff clock lets them fall properly, but cuts their halos short. The pairs of WGH1 asked for a stiff clock. This lane asks 22,031 real lone galaxies, by the light they bend, how much halo they have.
 
 - **One stiffness today: nothing fits well.** Every value from 0 to 10 per Mpc is RULED OUT or STRAINED by pairs and lone galaxies together. The best that is left is 4.5 errors off (canonical, near 6) and 4.7 (alt, near 5). 5 is the line for RULED OUT.
-- **CLF3's term, soft where the clock is held and stiff outside, is RULED OUT by light alone:** its own halos hold too little. It lives only if other cold dark energy lies around them, and that is put in by hand.
+- **CLF3's term, soft where the clock is held and stiff outside, is RULED OUT by light alone:** its own halos hold too little. It lives only if other cold dark energy lies around them. That was put in by hand here; KWH1 has since found such halos in the equations themselves, and they are only strained (see the end).
 - **Ordinary halos fit the same light.** Nothing here is evidence for form B.
 
 ## Words
@@ -59,7 +59,7 @@ Light wants about 1.5 per Mpc, the pairs want 10 or more. Neither has the other'
 - **Weakest of seven rows** is kind to every stiffness.
 - **How two added tests count.** For the question asked here, "does any stiffness fit?", the lowest joint score has one degree of freedom: two data sets, one shared stiffness. So 4.5 (canonical) and 4.7 (alt) stand. For one stiffness named beforehand the count is two, and its score is lower than printed: read so, the strained range is wider, from 1.4 to beyond 10 and 1.7 to 8.9. Nothing is ALLOWED either way. (An earlier version of this page, a few minutes old, gave 4.1 and 4.3 for the lowest scores; that was the wrong count for this question.)
 - The star mass factor N sits on its limits (0.7 and 3) in the lightest bin and for ordinary halos.
-- Pairs and lone galaxies share 4.8 per cent of the sources. The pair scores rest on WGH1; a session is testing them with planted answers (KTP1).
+- Pairs and lone galaxies share 4.8 per cent of the sources. The pair scores rest on WGH1. **KTP1 has since tested them** (`../KTP1_known_truth_pairs/RESULT.md`): with the slow fall really planted in 257,879 simulated galaxies moving together, the forecast holds, and clocks of 0 to 2 per Mpc stay ruled out by the pairs on both footings, blind program the same. It hangs on the lensing weight of the pairs. Its caution counts here too: a true soft clock reads 3 or more in 7 to 18 of 100 made-up samples by the weakest row, so a strain that comes from pairs alone is weak evidence. (KTP1's remark that its scores are chi-squares of four numbers does not touch this page, which takes the score without slow fall off first.)
 - Simulated halos with nothing free are too heavy for the heaviest bin (0.67 +- 0.05 of them, blind program, after the reading). Not chased.
 
 ## What it means
@@ -67,6 +67,15 @@ Light wants about 1.5 per Mpc, the pairs want 10 or more. Neither has the other'
 **Joined with the outer curves of heavy galaxies** (OPR9, `../OPR9_one_clock_joint/RESULT.md`, designed after its inputs were seen): still ONLY STRAINED LEFT, near 2.5 per Mpc; at the best point 4.5 errors (canonical) and 5.0 (alt, on the line of ruled out), by that page's corrected count. All of the strain comes from the pairs; light and curves alone allow 0 to 3.8 and 0 to 3.15.
 
 OPR5 left one window for form B's equation with one clock. That window is now STRAINED from end to end, and nothing better opens above it. It is not closed at 5 errors. Adopted form B, whose halos are put in by rule, is not touched: but no stiffness of its own equation makes those halos and lets galaxies fall properly without strain. The way round, a term that is soft inside, makes halos that are too light; whether anything could gather around them is CLF6's question.
+
+**The way round, tried since (KWH1, `../KWH1_whole_halo_of_the_soft_clock/RESULT.md`; two programs, same words on both footings).** The same term also lets charge rest further out: a core on the law, a gap, and a shell around it. So TERM IS TOO LIGHT holds for the core alone, not for every halo this term can hold.
+
+| | canonical | alt |
+|---|---|---|
+| Galaxies: light and lone pairs | ONLY STRAINED, FRAGILE, 3.36 (blind light 3.44) | ONLY STRAINED, 4.09 (4.27) |
+| With clusters, one clock for all | SHUT, FRAGILE, 5.35 (5.36) | SHUT, FRAGILE, 5.61 (5.64) |
+
+With the shell, light stops objecting (0.0 to 2.4 errors at 3.5 and 5 per Mpc, theta 0.5), and the pairs object instead. It needs 6 to 17 times the ordinary matter at rest round each galaxy, and no way is known for it to come to rest there in every galaxy (HSF1 and its blind repeat HSF1B: colliding streams that lose energy, DOES NOT FORM on both footings). Ordinary halos fit the same light as well or better.
 
 Expected, written before: NOTHING LEFT 0.45, ONLY STRAINED LEFT 0.4, WINDOW 0.15; TERM IS TOO LIGHT 0.8 (it is); the term with rest as good as ordinary halos 0.7 (it is).
 

@@ -103,7 +103,7 @@ So the reason was looked for, with a reading fixed beforehand (D32, no vote; 2e1
 
 **All three are needed together.** With all three the halo lies on the law at every radius (worst 0.10, mostly under 0.03) and is steady. So the law's halo does attract, but only cold, unturning charge of the right amount. The braking is put in by hand, the right amount is put in by hand, and nothing in the action supplies either.
 
-The third condition collides with CLF5: light asks for more charge round a galaxy than this halo holds, and here more charge spoils the inside. The likely cause, not tested, is that charge outside raises the clock's field inside and so moves the stiff zone inwards. Whether extra charge can rest further out without that is KWH1's question.
+The third condition collides with CLF5: light asks for more charge round a galaxy than this halo holds, and here more charge spoils the inside. **The cause, tested since by KWH1** (`../KWH1_whole_halo_of_the_soft_clock/kwh1_inside.out`, halos at rest): charge further out raises the clock's field inside, so the soft zone, where the law holds, shrinks. At theta 0.8 and mu r_M = 0.08 it ends at 5.4 r_M with a charge of 5 M_b, at 3.5 with 20 and at 2.2 with 60. Inside it the pull stays the law's to better than 5 per cent. So extra charge can rest further out, in a shell; the price is a smaller zone on the law, not a weaker one.
 
 ## Controls
 
@@ -132,7 +132,18 @@ HISTORY PASSES 0.8: yes. DOES NOT FORM 0.7: yes. THE TERM HELPS 0.35: no. The ru
 
 ## What it means for the clock
 
-CLF5 and CLF6 are the two verdicts on the last written term. By light alone its own halos are too light (CLF5). By infall they do not form (here). The form B action with one stiffness was left strained by CLF5 and also misses the law here when it forms. What is still open is outside this lane: colliding streams (HSF1), and a second resting place further out (KWH1).
+CLF5 and CLF6 are the two verdicts on the last written term. By light alone its own halos are too light (CLF5). By infall they do not form (here). The form B action with one stiffness was left strained by CLF5 and also misses the law here when it forms. 
+
+**The two ways out, both tried since.**
+
+| Way out | Canonical | Alt |
+|---|---|---|
+| Streams that collide and lose energy (HSF1, blind repeat HSF1B: same word in all ten stiffness cases) | **DOES NOT FORM** | **DOES NOT FORM** |
+| A second shell of charge further out (KWH1, blind repeat KWH1B: same words), galaxies | **ONLY STRAINED**, FRAGILE, 3.4 errors | **ONLY STRAINED**, 4.1 |
+| the same with clusters, one clock for all | **SHUT**, FRAGILE, 5.35 | **SHUT**, FRAGILE, 5.6 |
+
+- **Colliding streams.** With one stiffness for all time almost nothing gathers: in the blind program 0 of 216 runs form, in the first program 7, all of them heavy galaxies at 10 per Mpc. A clock that was very stiff in the young universe lets some galaxies form a halo, 41 and 36 of 144 runs, but never most, and the amount follows history. So losing energy, one of the three things missing above, is not enough by itself: the right amount is still not supplied by anything.
+- **The two meet.** In regions with three times the ordinary matter, and a clock that was stiff early, both programs end with a small core, a gap and a shell nearly at rest: the shape KWH1 needs. There the law holds only in the core, 4 to 10 kpc for 1e10 and 1e11 Msun. No vote; not tested against light or rotation curves.
 
 Files: `clf6_lib.py`, `clf6_core.c`, `clf6_grid.py` (runs), `clf6_grade.py` and `clf6_grade.out` (words), `clf6_swing.py`, `clf6_same_start.py`, `clf6_compare_blind.py`, `clf6_why.py`, `clf6_outer.py` (where the charge ends up), `clf6_history.py`, `clf6_forest.py`, `blind/` (second program and its own page). Runs are kept outside git.
 
