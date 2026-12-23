@@ -64,7 +64,7 @@ if __name__ == "__main__":
                 w = [min((t[n][ft]["W"][f"{m:g}|{th:g}"]["S"], n) for n in t) for m in MU7]; P(f"{ft} theta {th:g}: weakest row " + " ".join(f"{x[0]:.2f}" for x in w) + "   (" + ", ".join(sorted(set(x[1] for x in w))) + ")"); J.setdefault(ft, {})[f"{th:g}"] = [x[0] for x in w]; J[ft][f"{th:g}|60"] = [min(t[n][ft]["W"][f"{m:g}|{th:g}"]["S60"] for n in t) for m in MU7]
                 for m in MU7: v = t["main"][ft]["W"][f"{m:g}|{th:g}"]; P(f"    mu {m:g}: chi-square {v['chi2']:.1f} by bin {np.round(v['bin'], 1).tolist()}, N {np.round(v['N'], 2).tolist()}, X {np.round(v['X'], 1).tolist()}, A {v['A']:.2f}; X to 60: {v['chi2_60']:.1f}")
         if mode == "mutate":
-            R = json.load(open(HERE + "/kwh1_light_real.json"))["light"]; W = lambda z: word(min(min(z[f"{th:g}"]) for th in TH3))
-            for ft in FT: ck(W(J[ft]) != W(R[ft]), f"{ft}: planted {W(J[ft])}, real {W(R[ft])}; planted scores theta 0.8 {np.round(J[ft]['0.8'], 1).tolist()}")
+            R = json.load(open(HERE + "/kwh1_light_real.json"))["light"]
+            for ft in FT: v, m, th = min((R[ft][f"{th:g}"][i], m, th) for i, m in enumerate(MU7) for th in TH3); z = J[ft][f"{th:g}"][MU7.index(m)]; ck(word(z) != word(v), f"{ft}, the setting the real light likes best (mu {m:g}, theta {th:g}): real {v:.2f} {word(v)}, planted {z:.1f} {word(z)}")
         json.dump(dict(mu=MU7, light=J, rows=t), open(f"{HERE}/kwh1_light_{mode}.json", "w"), indent=0)
     P("ALL PASS" if not BAD else f"{BAD} FAIL"); P("Termination line: KWH1; " + K.END); open(f"{HERE}/kwh1_light_{mode}.out", "w").write("\n".join(LG) + "\n"); sys.exit(1 if mode == "mutate" or BAD else 0)
