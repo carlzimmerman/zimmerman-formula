@@ -1,0 +1,174 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.85in,vmargin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{topsep=3pt,partopsep=0pt,parsep=0pt,itemsep=2pt}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\g}{\mathbf g}
+\newcommand{\x}{\mathbf x}
+\newcommand{\V}{\mathbf V}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\title{\vspace{-2.6em}One Gravity Field for Every Lone Body\\[4pt] \large A machine-checked proof that a MOND field equation is sound, with flat rotation curves for any shape}
+\author{Carl P.\ Zimmerman\quad{\small Briar Creek Tech}}
+\date{\small 23 December 2026, version 1.0}
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-1.4em}
+\noindent\textbf{AI-assisted research programme; not peer reviewed.} The proofs and this text were written by language models working under the author's direction. The proofs are checked by the Lean~4 proof assistant, which does not depend on who wrote them. \textbf{No new physics and no new mathematical method is claimed. What appears to be new is the machine check.}
+
+\section*{In plain words}
+Stars in the outer parts of galaxies move faster than the visible matter explains. One family of ideas, called MOND, changes the law of gravity where the pull is very weak. In 1984 Bekenstein and Milgrom wrote such a law as a field equation \cite{BM84}: give it the matter, and it should return the gravity.
+
+For a round galaxy the equation can be solved by hand. For any other shape it has in general no formula as its solution, and is solved by computer. That leaves questions a computer run cannot settle. Is there always a solution? Only one? Does it have a definite value at every point? Does a flat galaxy also get a flat rotation curve? Can a lopsided body push itself along?
+
+For one common form of the law, this note reports proofs of all of these, checked line by line by a computer. For every lone body of finite size and finite density, of any shape:
+\begin{enumerate}
+\item there is \textbf{exactly one} continuous gravity field;
+\item far away the rotation curve is \textbf{flat}, $V^4=GMa_0$, and the body's shape no longer matters;
+\item the body \textbf{cannot push or turn itself};
+\item its mass alone sets a \textbf{least value} for its virial, the quantity that says how fast its parts must move.
+\end{enumerate}
+This shows that the equation is a sound one. \textbf{It does not show that nature uses it.}
+
+\section{The equation and the theorem}\label{sec:thm}
+Let $\Phi$ be the potential and $\g=\nabla\Phi$, so that a star is accelerated by $-\g$. The equation is
+\begin{equation}\label{eq:law}
+\nabla\!\cdot\!\left[\frac{|\g|}{a_0+|\g|}\;\g\right]=4\pi G\rho ,\qquad G>0,\; a_0>0 .
+\end{equation}
+This is the equation of Bekenstein and Milgrom \cite{BM84} with the ``simple'' function $\mu(s)=s/(1+s)$ \cite{FB05}. For a round body it says $g^2/(a_0+g)=GM(r)/r^2$, with $M(r)$ the mass inside $r$. A strong pull is Newton's, up to an extra pull of about $a_0$; a weak one is $g=\sqrt{a_0\,g_N}$, with $g_N$ Newton's pull. The theorem holds for every $a_0>0$, so it says nothing about the value of $a_0$ or its origin.
+
+\para{Body.} The density $\rho$ is measurable, bounded, nowhere negative, and zero outside some ball. It may jump and may have sharp edges. Its mass is $M=\int\rho\,d^3x$.
+
+\para{Solution.} $\Phi$ and $\g$ are square integrable on every ball, $\g$ is the weak gradient of $\Phi$, and \eqref{eq:law} holds against every smooth test function of compact support. Nothing is assumed about smoothness.
+
+\para{Lone.} Nothing else pulls from far away. Precisely: there is a round smooth lump of the same mass $M$, centred at the origin, with field $\mathbf p$, such that $\g$ differs from $\mathbf p$ by a finite energy. That is,
+\[ E(|\g|)-E(|\mathbf p|)-\frac{|\mathbf p|}{a_0+|\mathbf p|}\,\mathbf p\cdot(\g-\mathbf p)\,,\qquad E(t)=\int_0^t\frac{s^2}{a_0+s}\,ds , \]
+which is never negative, has a finite integral over all of space. (The body itself need not be centred at the origin.) With $\mathbf q=\g-\mathbf p$ this implies that $\int |\mathbf q|^3/(a_0+|\mathbf q|)\,d^3x$ is finite. Some condition of this kind is needed: in empty space every constant field solves \eqref{eq:law}, so without one the solution is not unique.
+
+\begin{theorem}\label{th}
+Let $\rho$ be a body in the sense above.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{One field.} There is exactly one continuous field $\g$ for which the body is lone. It is, at every point, the gradient of a potential with one continuous derivative. Every other solution for which the body is lone agrees with it up to a set of volume zero.
+\item \textup{Flat rotation curve.} As $|\x|\to\infty$, in every direction,
+\[ |\x|\,\g(\x)-\sqrt{GMa_0}\;\frac{\x}{|\x|}\;\longrightarrow\;0 . \]
+With $V^2=\g\cdot\x$ this gives $V^4\to GMa_0$.
+\item \textup{No self-force and no self-torque.} $\displaystyle\int\rho\,\g\,d^3x=0$ and $\displaystyle\int\rho\;\x\times\g\,d^3x=0$.
+\item \textup{Virial.}
+\begin{equation}\label{eq:vir}
+\int\rho\;\g\cdot\x\;d^3x=\tfrac23\,M\sqrt{GMa_0}+\frac1{4\pi G}\int e(|\g|)\,d^3x,\qquad e(t)=\int_0^t\frac{s^3}{(a_0+s)^2}\,ds\ \ge 0 .
+\end{equation}
+If $M>0$ the last term is positive, so the virial is always more than $\frac23M\sqrt{GMa_0}$.
+\end{enumerate}
+\end{theorem}
+
+\para{Also proved.} (i) \emph{Every} solution on all of space, lone or not, has a potential with one continuous derivative. (ii) Two continuous derivatives are too much to ask: for a round smooth body with matter at its centre, the field is not differentiable at that centre. (iii) If two bodies together form one lone system, the total forces on them are equal and opposite. (iv) For a round smooth body centred at the origin the one field is the law $g^2/(a_0+g)=GM(r)/r^2$ at every radius.
+
+\para{What (d) means.} If a body is in a steady state and held up by motions alone, standard mechanics says that its virial is $M$ times the mean square speed of its parts. Then
+\[ \langle v^2\rangle\;>\;\tfrac23\sqrt{GMa_0}, \]
+whatever the shape, size or orbits. A body of smoothly spread matter cannot be so spread out that its parts move more slowly than this. Newton's gravity has no such floor. Two cautions. This last step is ordinary mechanics and is not part of the Lean proof; it needs the body to be truly alone, since a pull from outside removes the premise. And in a system of separate stars the motions \emph{inside} each star count too. For the motions of the stars themselves the floor is lower: in weak fields by the factor $1-\sum_i(m_i/M)^{3/2}$ \cite{M94}, which is $1-1/\sqrt N$ for $N$ equal stars. That is nothing for a galaxy, but not for a small cluster or a pair.
+
+\section{Why it is true}\label{sec:why}
+The full proof is about 14,500 lines of Lean, tests included. Five ideas carry it.
+
+\para{1. Existence: the lowest energy.} Equation \eqref{eq:law} is the condition for a convex energy to be least. The energy of a lone body on all of space is infinite, because its field falls off only as $1/r$. So, as Bekenstein and Milgrom did, one counts the energy from the known field of a round lump of the same mass. The difference is finite, and a least one exists.
+
+\para{2. Uniqueness: no room for a second field.} Take two solutions that both differ from the round field by a finite energy. Subtract their equations and test with their own difference, cut off at a large radius. The energy is strictly convex, so the difference must vanish once the cut-off term goes to zero, and finite energy forces it to.
+
+\para{3. Smoothness: look at the flux, not the field.} In weak fields \eqref{eq:law} loses its stiffness, and the usual theory for such equations is long. This law has a property that shortens it. Let $\V=\frac1{4\pi G}\frac{|\g|}{a_0+|\g|}\g$ be the flux, so that $\nabla\cdot\V=\rho$. A small change of $\g$ changes $\V$ with a stiffness across the field and another along it, and
+\begin{equation}\label{eq:ratio}
+\frac{\text{stiffness along}}{\text{stiffness across}}=\frac{2a_0+|\g|}{a_0+|\g|}\ \le\ 2 ,
+\end{equation}
+also where $\g\to0$ and both vanish. Because of this the curl of $\V$ is small against its whole derivative: with $P_{ij}=\partial_iV_j$,
+\[ \tfrac12\sum_{ij}(P_{ij}-P_{ji})^2\ \le\ \tfrac15\sum_{ij}P_{ij}^2 . \]
+So the divergence of $\V$ is bounded, its curl is nearly under control, and the two together show that $\sum P_{ij}^2$ added up over a small ball of radius $r$ is at most a constant times $r^{9/8}$. Any power above $1$ makes $\V$ continuous. (This is done first for an equation with a little extra stiffness, where the derivatives are known to exist; the extra stiffness is then taken to zero.) The field is then read back from the flux.
+
+\para{4. Far away: one estimate at every size.} If $\g(\x)$ solves \eqref{eq:law}, so does $\g(s\x)$, for the same $a_0$ and the density $s\rho(s\x)$. So the estimate of step 3 holds on balls of every size with one constant. Use it at a distant point, on a ball whose radius is half the distance. If the flux there differed from Newton's $M\x/4\pi|\x|^3$ by a fixed share, it would differ on a whole ball around that point, and that would cost a fixed amount of energy. But the energy left beyond a large radius goes to zero. So $|\x|^2$ times the flux tends to that of a point mass, whatever the shape, and \eqref{eq:law} turns this into $|\x|\,|\g|\to\sqrt{GMa_0}$.
+
+\para{5. Force, torque and virial: one balance.} The energy does not change when the whole picture is shifted. This gives a balance of forces that needs no second derivative of $\Phi$. Test it on a large ball. For the force the term at the edge dies like $1/R$. For the torque it dies because the far field points straight at the body. For the virial it does not die: it leaves $\frac23M\sqrt{GMa_0}$.
+
+\section{What was checked, and how}\label{sec:check}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+statement & name in Lean & word\\
+\midrule
+Theorem \ref{th} in one statement, $G$ and $a_0$ written out$^{*}$ & \lean{FEX6.Rev.restated}, \lean{FEX6.physical} & proved\\
+(a) one continuous field & \lean{FEX6.oneFieldEveryBody\_all} & proved\\
+(b) flat rotation curve; $V^4\to GMa_0$ & \lean{FEX6.flatFarAway\_all}, \lean{FEX6.tullyFisher} & proved\\
+(c) no self-force; no self-torque & \lean{FEX6.noSelfForce\_all}, \lean{FEX6.noSelfTorque\_all} & proved\\
+(d) virial; more than the floor if $M>0$ & \lean{FEX6.virial\_all}, \lean{FEX6.Rev.floor\_not\_reached} & proved\\
+(i) every solution has a $C^1$ potential & \lean{FEX6.edges\_all} & proved\\
+(ii) no second derivative at a centre & \lean{FEX5.Sh.not\_C2}, \lean{FEX5.Sh.no\_C2\_potential} & proved\\
+(iii) equal and opposite forces & \lean{FEX6.actionReaction} & proved\\
+(iv) round bodies obey the round law & \lean{FEX4.roundSmooth} & proved\\
+not unique without a condition far away & \lean{Rev.no\_unique\_without\_far} & proved\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.93\linewidth}{\footnotesize $^{*}$But for the last sentence of (a) and the last sentence of (d), which are in the rows below. In Lean $e(t)$ is written $3E(t)-t^3/(a_0+t)$, which is the same function; \lean{FEX6.physical} gives (d) as an inequality only.}
+\end{center}
+
+\begin{itemize}
+\item \emph{Nothing is taken on trust.} Lean accepts all files with its three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). There is no \texttt{sorry}, Lean's mark for a gap, and no classical theorem is assumed: whatever is used beyond Lean's library Mathlib is proved in the files. (Lean 4.34.0-rc2.)
+\item \emph{Statements first.} The statements behind (a) to (d) and (i) were fixed and recorded before their proofs, and none was changed afterwards. (iv) was fixed beforehand too; its file did not compile at first and was repaired, with the same meaning, before any proof. The one-statement versions, $V^4\to GMa_0$, (ii), (iii) and the strict sign in (d) were added later.
+\item \emph{Built again.} For this note everything in the table was compiled again from source, from a copy that held only the files of the archive: 53 files, with nothing taken as given but Lean and Mathlib. \lean{build\_archive.py} does this.
+\item \emph{Wrong statements fail.} Four altered statements are refused by Lean, and each is also \emph{proved false}: twice the mass in the flat curve; one in place of two thirds in the virial; the far flux falling as $1/r^3$; no self-force without ``lone''.
+\item \emph{A second reader.} A separate AI reader, who had written none of the proofs, wrote the statements again from scratch with $G$ and $a_0$ in place, and derived them from the proofs. Two of the parts, which carry the far field in (b), were read only at their final statements.
+\item \emph{Outside Lean.} A short script beside this note tests \eqref{eq:vir} on uniform balls from very weak to very strong gravity, the inequality for $P_{ij}$ on random matrices, and the constants of step 3.
+\end{itemize}
+Lean checks that the theorems follow from the definitions. That the definitions say what Section~\ref{sec:thm} says in words is for a reader to judge; the shortest place to do so is the first section of \lean{FEX6\_Review.lean} (\lean{Matter}, \lean{Equation}, \lean{Alone}), which uses no other definition of the programme. A comment in \lean{FEX4\_Statement.lean} still calls one statement ``not proved''; FEX5 proved it a few hours later.
+
+\section{What was known before}\label{sec:prior}
+\begin{itemize}
+\item \emph{The physics.} The equation, the far field of any bound body with the size of the next term, no net force or torque of a lone body on itself, action and reaction, and the energy counted from a fixed system of the same mass are all in Bekenstein and Milgrom \cite{BM84}, argued on paper. The flat curve $V^4=GMa_0$ is Milgrom's \cite{M83}.
+\item \emph{Existence and uniqueness.} N\'u\~nez proved both for weak solutions in a function space matched to the law \cite{N13}. By descriptions of that paper, Milgrom had shown uniqueness before \cite{M86}, and the field is found to be H\"older continuous where it is not too strong. Of these two we have seen only abstracts and such descriptions, not the full texts, and have not compared their conditions with ours. For related models see Rein \cite{R13} on round galaxies in equilibrium and Frenkler \cite{F24} on a sister equation of MOND.
+\item \emph{The virial.} The relation at every strength of the field, for general $\mu$, is Milgrom's \cite{M94} (his eq.~13; also eq.~22 of \cite{FM12}), as is its weak-field value $\frac23M\sqrt{GMa_0}$ for smoothly spread matter, with a term taken off for point masses \cite{M94,M14}. Equation \eqref{eq:vir} is his relation for this $\mu$, with the extra term rewritten so that its sign is plain. We did not find the lower bound itself stated in \cite{M94} or \cite{FM12}, but have not searched further.
+\item \emph{Smoothness.} One continuous derivative is classical for equations of this kind (Lieberman \cite{L91} and others before). Square-integrable derivatives of the flux are due to Cianchi and Maz'ya \cite{CM18}.
+\item \emph{Lean.} Armstrong and Kempe formalised the regularity theory for \emph{linear} equations with rough coefficients \cite{AK26}, and Soto Franco and Marshall-Stevens the solvability of linear equations \cite{SM26}. Neither is used here.
+\end{itemize}
+\textbf{What appears to be new} is a machine-checked proof for a MOND field equation, and one that runs without a gap from existence to the flat curve without assuming how the field falls off. A handful of web searches in December 2026 found no earlier one. That is not a survey.
+
+\section{What it does not show}\label{sec:not}
+\begin{itemize}
+\item \emph{That the law is right.} Whether galaxies follow \eqref{eq:law} is a question for telescopes. In this programme's own tests the law fed by visible matter alone runs into trouble, among other places with the bending of light around galaxies and with clusters of galaxies \cite{Z26}. Nothing here changes that.
+\item \emph{The value of $a_0$.} The programme uses $a_0=\frac12c\sqrt{G\rho_\Lambda}$, with $\rho_\Lambda$ the density of dark energy. The $\frac12$ is fitted, not derived \cite{Z26}, and the theorem does not bear on it.
+\item \emph{Other forms of the law.} Only $\mu(s)=s/(1+s)$ is covered.
+\item \emph{Bodies outside the definition:} point masses, infinitely thin discs, and discs that fade out without ever ending. Real stars are bodies in this sense, but see the caution on their motions in Section~\ref{sec:thm}.
+\item \emph{A pull from outside,} such as a dwarf galaxy near a large one, unless both are put into the one density.
+\item \emph{Time.} The field is that of matter at one moment. Light, waves, moving bodies and the growth of structure are not covered.
+\item \emph{How fast the curve becomes flat.} (b) is a limit without a rate.
+\item \emph{Circular orbits.} $V$ is defined by $V^2=\g\cdot\x$. That stars can move on circles around a body that is not round is not shown.
+\item \emph{The equation at each point.} It holds against test functions, not point by point.
+\end{itemize}
+
+\para{Files.} The archive beside this note holds every Lean file of the proof, the logs, the frozen statements, the proofs on paper and the scripts. To check the proof without trusting anything above, unpack it and run \lean{build\_archive.py} with any project that has Mathlib built (Lean 4.34.0-rc2). The same files are public at \url{https://github.com/carlzimmerman/zimmerman-formula}, in the folders \lean{closure\_2026\_12\_22}, \lean{astra\_63\_push/gravity} and \lean{fable\_independent\_2026/lean\_2026}.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{BM84} J.~Bekenstein and M.~Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?'', ApJ \textbf{286}, 7 (1984), doi:10.1086/162570.
+\bibitem{M83} M.~Milgrom, ``A modification of the Newtonian dynamics: Implications for galaxies'', ApJ \textbf{270}, 371 (1983), doi:10.1086/161131.
+\bibitem{M86} M.~Milgrom, ``Solutions for the modified Newtonian dynamics field equation'', ApJ \textbf{302}, 617 (1986), doi:10.1086/164021.
+\bibitem{N13} M.~N\'u\~nez, ``On the gravitational potential of modified Newtonian dynamics'', J.\ Math.\ Phys.\ \textbf{54}, 082502 (2013), doi:10.1063/1.4817858.
+\bibitem{M94} M.~Milgrom, ``Modified dynamics predictions agree with observations of the H\,\textsc{i} kinematics in faint dwarf galaxies contrary to the conclusions of Lo, Sargent, and Young'', ApJ \textbf{429}, 540 (1994), arXiv:astro-ph/9311031.
+\bibitem{FM12} B.~Famaey and S.~S. McGaugh, ``Modified Newtonian Dynamics (MOND): Observational phenomenology and relativistic extensions'', Living Rev.\ Relativity \textbf{15}, 10 (2012), arXiv:1112.3960.
+\bibitem{R13} G.~Rein, ``Galactic dynamics in MOND---Existence of equilibria with finite mass and compact support'', arXiv:1312.3765 (2013).
+\bibitem{F24} J.~Frenkler, ``A mathematical foundation for QUMOND'', arXiv:2403.13498 (2024).
+\bibitem{M14} M.~Milgrom, ``General virial theorem for modified-gravity MOND'', Phys.\ Rev.\ D \textbf{89}, 024016 (2014), arXiv:1311.2579.
+\bibitem{FB05} B.~Famaey and J.~Binney, ``Modified Newtonian dynamics in the Milky Way'', MNRAS \textbf{363}, 603 (2005), arXiv:astro-ph/0506723.
+\bibitem{L91} G.~M. Lieberman, ``The natural generalization of the natural conditions of Ladyzhenskaya and Ural'tseva for elliptic equations'', Comm.\ Partial Differential Equations \textbf{16}, 311 (1991), doi:10.1080/03605309108820761.
+\bibitem{CM18} A.~Cianchi and V.~G. Maz'ya, ``Second-order two-sided estimates in nonlinear elliptic problems'', Arch.\ Ration.\ Mech.\ Anal.\ \textbf{229}, 569 (2018), doi:10.1007/s00205-018-1223-7.
+\bibitem{AK26} S.~Armstrong and J.~Kempe, ``Formalization of De Giorgi--Nash--Moser theory in Lean'', arXiv:2604.05984 (2026).
+\bibitem{SM26} A.~J. Soto Franco and K.~Marshall-Stevens, ``Formalising linear elliptic PDE theory in Lean 4'', arXiv:2609.32561 (2026).
+\bibitem{Z26} C.~P. Zimmerman, ``The one-half in $a_0=\frac12c\sqrt{G\rho_\Lambda}$: a thermal-vector derivation, uniqueness, robustness, and the failure map of the $a_0$ framework'', version 1.22, Zenodo, doi:10.5281/zenodo.25525305 (2026).
+\end{thebibliography}
+\end{document}
