@@ -37,7 +37,7 @@ A screening length, L\* = 24 pc, switches the law off near stars, so the Solar S
 
 - **From the action:** the law where the clock stands, cold dust where it falls, the conserved charge, light bent as matter is, gravity waves at the speed of light.
 - **Rules by hand:** 5 and 6. The joint cannot be built within this family of actions ([no-go note](https://doi.org/10.5281/zenodo.24651726)). This is the theory's one real gap, and gate G0b is its name on the card.
-- **A motion behind rules 5 and 6 is being tested, by hand, not adopted:** cold dark energy stirred faster than a set speed is not pushed and keeps its motion. In all 72 runs of model galaxies the law comes out. Clusters fit on alt with the switch at 250 km/s and nearly fit on canonical. How far this is from an equation: [`DIRECT_PATH.md`](DIRECT_PATH.md).
+- **A motion behind rules 5 and 6 has been tried, by hand, not adopted:** each cold charge is calm or stirred, and only calm charge pushes and is pushed. In two programs and on both footings model galaxies up to 1e11 Msun then settle onto the law and clusters keep their mass. Galaxies of 3e11 Msun and groups do not come out yet ([GWP9](../GWP9_switch_that_follows_the_depth/RESULT.md)). The push has a relativistic action, and the law is derived from it ([RFM3](../RFM3_relativistic_form_with_a_carried_state/RESULT.md)); there the cold part is many streams beside the clock, no longer the clock's own charge. How a charge changes its state and loses its motion is still a rule. What is left: [`DIRECT_PATH.md`](DIRECT_PATH.md).
 
 ## 5. How it stands
 

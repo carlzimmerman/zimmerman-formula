@@ -16,20 +16,36 @@ It goes with [`FINAL_THEORY.md`](FINAL_THEORY.md) (the theory on one page) and [
 
 ## Step 1, ours: G0b, an equation for the halos
 
-In galaxies the cold part must settle onto the law. In clusters it must not, or their middle comes out about five times too light. One rule by hand now does both, or nearly: **cold dark energy that is stirred faster than a set speed is not pushed and keeps its motion.**
+In galaxies the cold part must settle onto the law. In clusters it must not, or their middle comes out about five times too light. On the evening of 23 December the answer has three parts: **one stands in an action, two are rules by hand.**
 
-| where the switch sits | galaxies on the law | clusters, canonical | clusters, alt |
-|---|---|---|---|
-| 250 km/s, by hand ([GWP2](../GWP2_one_switch/FROZEN_CRITERIA.md)) | 36 of 36 on each | three lines missed by little: CANNOT TELL | they fit: WINDOW on the first grade |
-| the theory's own dividing speed over the root of 2, falling with time; no number chosen ([GWP3](../GWP3_switch_at_own_speed/FROZEN_CRITERIA.md)) | 36 of 36 on each | a little too light: CANNOT TELL | too light: NO WINDOW |
+| part | what it says | where it stands |
+|---|---|---|
+| **the push** | calm cold charge pushes itself apart, and where it comes to rest the pull is the law | **in an action,** for any speed and any geometry, and the law is derived from it ([RFM3](../RFM3_relativistic_form_with_a_carried_state/RESULT.md): THE FORM HOLDS TOGETHER) |
+| **who is pushed** | each charge carries a state, calm or stirred. Only calm charge pushes and is pushed, and every change of state is paid for | by hand ([GWP9](../GWP9_switch_that_follows_the_depth/RESULT.md)) |
+| **how motion is lost** | calm charge loses its random motion within about 2 billion years; a few charges fly off with it | by hand ([GWP5](../GWP5_where_the_motion_goes/RESULT.md)) |
 
-Their stress tests and blind second programs are still running on 23 December, so these are first words. What is left, in this order:
+As run, the two rules keep momentum only on average: a charge that is thrown out has no partner to take the recoil. The action asks for it at every meeting of charges.
 
-1. **The same rule out of an action** ([GWP4](../GWP4_switch_from_an_action/FROZEN_CRITERIA.md), running). In an action what is not pushed does not push either, so the runs change. The calm state must also hold together: here it does as long as the push is shallower than 0.68 of the switch speed squared, a formula a particle program confirms to 2 per cent.
-2. **Where the lost motion goes.** Cold dark energy has to settle within about 2 billion years, and no equation says why. This is the deepest hole left.
+**What the two rules give,** with the switch at 386 / 404 km/s today, falling as H0/H (a setting picked by hand from earlier runs):
+
+| | canonical | alt |
+|---|---|---|
+| galaxies of 1e9, 1e10, 1e11 Msun on the law, of 12 (10 asked) | 12, 12, 12; blind 12, 12, 12 | 12, 12, 11; blind 12, 12, 12 |
+| clusters | fit; blind fit | fit; blind fit |
+| galaxies of 3e11 Msun | **4; blind 9** | **8; blind 9** |
+| groups | **miss**; blind miss | agree, weakly; blind **miss** |
+
+In the blind program the groups' miss is small, and ordinary halos miss there too. The galaxies fail a stress row: with a change of state ten times slower 6 and 9 of 12 hold in the first program (FRAGILE).
+
+What is left, in this order:
+
+1. **A reason for the two rules by hand.** Both turn random motion into something ordered, the depth of the push or a few fast charges. A gas that seeks balance does the opposite. A law of collisions that respects the balance of heat, and still lets galaxies settle, is the deepest hole left. The smaller first step: give every thrown charge a partner that takes the recoil, as the action asks, and run GWP9 again.
+2. **Groups and galaxies of 3e11 Msun with the same setting.** The two pull the switch in opposite directions. Every run so far has one round body that grows quietly; real groups grow out of several galaxies that fall together. That has not been tried.
 3. **What sets** the switch speed, the threshold of the push (0.08) and how sharp the switch is.
 
-If 1 fails, the rule is not the theory's equation. Then the word of the [closing page](../../closure_2026_12_22/CLR1_closing_rule/ADDENDUM_2.md) stands: no equation of form B's own is known that makes its halos. Ordinary halos fit clusters with none of this, so even a full success here would close a hole, not prove the theory.
+**Tried and out:** a switch that reads the random speed inside the action loses large galaxies ([GWP6](../GWP6_the_whole_action/RESULT.md), [GWP7](../GWP7_everything_on/RESULT.md), [GWP10](../GWP10_straight_switch/RESULT.md)); a push with a greatest depth loses groups and galaxies of 3e11 Msun ([GWP11](../GWP11_ceiling_on_the_push/RESULT.md)); a dividing speed that never changes fails the clumping of matter by far, as a rule for whole halos ([CCF1](../../closure_2026_12_21/CCF1_cooling_ceiling_forest/RESULT.md)).
+
+If 1 has no answer, form B's halos stay a rule, and the word of the [closing page](../../closure_2026_12_22/CLR1_closing_rule/ADDENDUM_2.md) stands. Ordinary halos fit clusters with none of this, so even a full success here would close a hole, not prove the theory.
 
 ## Step 2, waiting for others
 
