@@ -1,0 +1,75 @@
+# DSC2 RESULT: 3,638 discs by line width. The line alone does not choose; line and spread together favour the law over four halo recipes, unless halos are twice as alike as the recipes say
+
+TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md (committed before any forecast was compared with a width).
+
+## Words
+
+| | canonical | alt |
+|---|---|---|
+| **lane word** | **CANNOT TELL, FRAGILE** | **CANNOT TELL, FRAGILE** |
+| the law alone | FITS (chi^2 19.1, limit 23.0) | DOES NOT FIT (25.5, limit 23.0) |
+| law ahead of: count / moster / behroozi / lensing | -1.6 / +20.8 / -3.4 / +2.1 | -8.0 / +14.4 / -9.8 / -4.3 |
+| second program, blind | BLIND_CAN | BLIND_ALT |
+
+Positive favours the law. Only the halos after Moster lose clearly.
+
+## What it means
+
+1. **Thousands of discs do not repeat the law's lead of DSC1.** Three of four ordinary halo recipes do as well as the law.
+2. **It leans away from the law, not towards it.** Were the law exactly true, its lead over those three should have been +7 to +64 with these galaxies; it is -3 to +2 (canonical). Were those halos exactly true, it should have been -12 to -90. The data lie between: neither, as written, is the whole story.
+3. **Where a variant moves the word, it moves to BENDS, HALOS LEAD:** canonical v5 (ring at 0.7 of the radius) and v8 (above 10^9.5 only); alt v4, v5, v7, v8, v9, v13. None moves it to the law.
+4. **The discs turn 8 per cent slower than the law's canonical forecast**, over nearly the whole range (APF1's fresh galaxies: 6.5 per cent). The shared errors of star mass, gas, distance and width rule can absorb it, each by one to two of its errors. With a0 free the best value is 5.6e-11 instead of 9.36e-11 (chi^2 11.7 against 19.1).
+
+## Why more galaxies will not help
+
+The word hangs on one number nobody knows well enough: how wrong a single galaxy's star mass is. The rules take 0.12 dex.
+
+| error of star masses (dex) | law ahead of count / moster / behroozi / lensing, canonical | alt |
+|---|---|---|
+| 0.06 | +6 / +45 / +14 / +20 | 0 / +38 / +7 / +14 |
+| 0.08 | +4 / +38 / +9 / +16 | -3 / +32 / +2 / +9 |
+| 0.10 | +1 / +30 / +3 / +9 | -5 / +24 / -4 / +3 |
+| 0.12 (frozen) | -2 / +21 / -3 / +2 | -8 / +14 / -10 / -4 |
+| 0.14 | -5 / +10 / -10 / -6 | -11 / +4 / -16 / -12 |
+| 0.16 | -9 / -1 / -18 / -14 | -15 / -7 / -24 / -20 |
+
+On a steep relation such errors flatten or bend the measured line. The same discs speak for the law or for halos, depending on it. Chance is no longer the limit: the steps' errors are already 0.008 to 0.011 dex, nearly all of it the floor for what is not modelled.
+
+Also after the fact: read the other way (log of the mean halo mass), the halos after Behroozi fall behind (+13.6 / +7.2), count and lensing stay level. Another floor (0.004 or 0.015) changes no comparison with count, behroozi and lensing by more than 4.
+
+## Addendum A1: line and spread together (rules in ADDENDUM_A1.md, frozen after the run above and before its own)
+
+The spread of the discs about the line limits the star-mass error, and halos add spread of their own.
+
+| | canonical | alt |
+|---|---|---|
+| **word** | **SPREAD AND LINE FAVOUR THE LAW, FRAGILE** | **the same, FRAGILE** |
+| law ahead of count / moster / behroozi / lensing | +56 / +125 / +242 / +99 | +49 / +118 / +235 / +92 |
+| the word becomes STILL CANNOT TELL with | w1 (halo scatter halved) | w1, w7 (ring at 0.7) |
+| second program, blind | A1_CAN | A1_ALT |
+
+| log ordinary mass | 9.6 | 10.1 | 10.6 | 10.9 | 11.1 | 11.3 |
+|---|---|---|---|---|---|---|
+| measured spread, dex in speed | 0.077 | 0.050 | 0.040 | 0.047 | 0.048 | 0.040 |
+| smallest the law allows | 0.025 | 0.022 | 0.019 | 0.019 | 0.018 | 0.019 |
+| smallest with count halos | 0.044 | 0.043 | 0.049 | 0.061 | 0.071 | 0.069 |
+| smallest with lensing halos | 0.041 | 0.041 | 0.048 | 0.061 | 0.076 | 0.073 |
+
+Halo recipes spread the giants more than nature does, even with star masses good to 0.04 dex, the smallest error allowed here. The same is in the literature: Desmond (2017) finds the spread predicted for SPARC 3.6 sigma too large. Simulated discs spread by about 0.07 dex in speed (EAGLE: Ferrero et al. 2017; Simba: Glowacki et al. 2020), with other definitions of speed and no measuring errors.
+
+**What halos would need** (`dsc2_alike_*.out`, after the fact). Let halo mass be any power law of ORDINARY mass, two free numbers:
+
+| halo-to-halo scatter, times the recipe's (0.20 dex at 10^10.5, 0.34 at 10^11 in halo mass) | 0 | 0.25 | 0.5 | 0.75 | 1 |
+|---|---|---|---|---|---|
+| misfit of free halos (law: 12.6 canonical, 18.9 alt, nothing free) | 10.3 | 10.3 | 10.5 | 18.4 | 58.4 |
+
+So ordinary halos can do as well as the law, on two conditions: their masses follow the ordinary mass along a straight line, and discs of one mass live in halos about twice as alike as the recipes say. The law has both built in. That is a point for the law, not a proof against halos: discs with gas may be a tidy subset.
+
+On alt the law alone misses its own limit (18.9 against 15.0): it leads there because the recipes do worse, not because it fits.
+
+## Limits
+
+One line width per galaxy, no radius: the ring is set by a rule. The width rule rests on 44 galaxies, mostly between 60 and 230 km/s. BLIND_LIMITS
+
+Files: `dsc2_build.py` (table), `dsc2_width.py` (width rule), `dsc2.py` (check, run, variants), `dsc2_after.py`, DEPARTURES.md.
+Sources: Haynes et al. 2018; Durbala et al. 2020; Moustakas et al. 2023 (atlas); Moster et al. 2013; Behroozi et al. 2013; Mandelbaum et al. 2016; Dutton & Maccio 2014; Wang et al. 2016.
