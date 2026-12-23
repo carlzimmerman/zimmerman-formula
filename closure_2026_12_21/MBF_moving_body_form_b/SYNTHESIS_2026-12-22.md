@@ -59,7 +59,9 @@ lanes reported: it cannot move a part A word (`RESULT_START.md` section 6).
   multi-stream gap was the core's radius. By Carl's decision of 2026-12-22 (`CARLS_DECISION_2026-12-22_MATCHED_CORE_INFORMATION.md`) this
   pair stays information and is not adopted as the comparison; the frozen circular word stays NOT EVALUABLE.
 - The single-stream one is real and open: with the host's charge streaming past, the wide binary's hold equation may
-  have no solution in the exact law. MBF5's plunge met the same loss.
+  have no solution in the exact law. MBF5's plunge met the same loss. A later POST HOC rerun at nphi 16
+  (`MBF7_nphi16_check/`) loses it sooner (0.792 / 0.830 t_M against 0.858 / 0.900), at the same shell beside the core:
+  no azimuthal grid limit is in sight. The radial grid there, the core's rule and MBF8's stepping rule are not tested.
 - The only kept charge is in a boost run far outside the physical range (Pal 4 at Omega_b / omega of 1.1 to 2.0, not
   settled, no tidal term).
 - Members of clusters and groups (G13a, G10), information: by x_e and Omega t_f, typical members sit inside the range
@@ -132,8 +134,9 @@ estimate does not close it, and MBF11's B-3 keeps the charge at the Milky Way's 
 
 ## 8. Not run, and open
 
-- Circular: nphi 16 reruns of MBF7's single-stream wide binary with the stream; the tidal term; boosts at N = 2 and 20
-  for the wide binary in MBF8. (The matched-core comparison was run later, POST HOC: `MBF8_matched_core_check/`.)
+- Circular: the radial grid and the core's rule beside the wide binary's core in MBF7's single-stream runs with the
+  stream; the tidal term; boosts at N = 2 and 20 for the wide binary in MBF8. (Run later, POST HOC: the matched-core
+  comparison, `MBF8_matched_core_check/`; the nphi 16 reruns, `MBF7_nphi16_check/`.)
 - Part A: phase 2; MBF9's clump check; MBF9's evolution of the alt construction at R_eff = 1.25 r_M.
 - Part B: B-3 in the blind lane; a common baryon field for reading (iii).
 - P9 and any mu_K > 0.

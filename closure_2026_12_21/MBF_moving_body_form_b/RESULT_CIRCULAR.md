@@ -102,6 +102,12 @@ charge that enters a core cell.
   gave for its own losses. MBF5's plunge of the wide binary alt with the stream also lost the hold solve, at 0.74 t_M.
   So for the wide binary either the exact law has no Xi there, or the grid is too coarse; nphi 16 reruns, about 2 hours
   each at this load, would tell them apart.
+- **nphi 16 reruns (added later, POST HOC; `MBF7_nphi16_check/`, lines 607c18586e committed first).** MBF7's solver,
+  unchanged, at nphi 16 loses the wide binary's hold solve sooner: 0.792 t_M (canonical) and 0.830 t_M (alt), against
+  0.858 and 0.900. It fails at the same shell just outside the core, with a slightly larger flux needed. Before the loss
+  the two grids agree to 0.002 at 10 kAU. N1 is MISSED on both footings, in a case the frozen lines did not name (more
+  than 0.05 t_M earlier). No azimuthal grid limit is in sight. The radial grid next to the core, the core's rule and
+  MBF8's stepping rule are not tested. The item stays open.
 - MBF8's stream-on times are set by its box, not the body: the stream's front moves at about w/2 from the face and
   strips on arrival. Its fallback (fields kept from the last step) carries the run through the same kind of failure
   MBF7 stops at.
@@ -158,8 +164,9 @@ model. No row is graded; the hosted rows keep their static grading.
 
 ## 8. Not run
 
-- MBF7: the wide binary's core scan; Pal 4's finer radial-polar check; nphi 16 reruns of the wide binary's
-  single-stream runs with the stream; the wide-binary boost at N = 20; the host's tidal term T.
+- MBF7: the wide binary's core scan; Pal 4's finer radial-polar check; the wide-binary boost at N = 20; the host's
+  tidal term T. (The nphi 16 reruns of the wide binary's single-stream runs with the stream were run later, POST HOC:
+  `MBF7_nphi16_check/`.)
 - MBF8: Pal 3 and Draco; the boost at N = 20 and 2; switch T; the momentum-sticky bracket; S-ISO; a start with the
   stream already filling the box.
 - The lanes' held cores were matched later, POST HOC, in `MBF8_matched_core_check/` (MBF8 at 0.3 r_M). The rule at the
