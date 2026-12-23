@@ -1,6 +1,6 @@
-"""CLR1_closing_rule: turns the lanes' words into the page's words, exactly as FROZEN_CRITERIA.md section 3 and 4 say.
+"""CLR1_closing_rule: turns the lanes' words into the page's words, exactly as FROZEN_CRITERIA.md section 3 and 4 and AMENDMENT_A2.md say.
   python3 clr1_rule.py test            every combination of words, before any lane reports
-  python3 clr1_rule.py test MUTATE     wrong twin (NOT IN read as SHUT): must be caught, exit 1
+  python3 clr1_rule.py test MUTATE     wrong twin (NOT IN read as SHUT, a later test allowed to shut): must be caught, exit 1
   python3 clr1_rule.py close words.json   the page's words
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import sys, json, itertools
@@ -11,6 +11,8 @@ W = {
  'OPR6': ['HEAVY GALAXIES SHUT IT', 'STRAINED', 'GAP LEFT', 'GAP LEFT [NO TEST THERE]', 'CANNOT TELL', 'NO POWER', NI],
  'OPR7': ['FAILS AT A GATE', 'SURVIVES EVERY GATE TRIED', 'NOT EVALUABLE', NI],
  'OPR8': ['RULED OUT TO 10', 'LEAVES SOME OF WHAT SURVIVES', 'LEAVES NONE OF WHAT SURVIVES', NI],
+ 'OPR7A1': ['FAILS AT A GATE', 'SURVIVES EVERY GATE TRIED', 'NOT EVALUABLE', NI],      # later history, amendment A2
+ 'CLF5': ['NOTHING LEFT', 'ONLY STRAINED LEFT', 'WINDOW', 'NOT EVALUABLE', NI],          # bound later, result on disk, unread
  'OFC1': ['SHUT', 'WINDOW', 'CANNOT TELL', NI],
  'DOR1': ['NO DOOR REOPENS', 'A ROAD WITH AN EQUATION REOPENS', 'OTHER DOORS REOPEN', 'NOT COMPLETE', NI]}
 WB = {
@@ -24,20 +26,26 @@ def pick(d, k, words):
     w = d[k]
     if w not in words: raise SystemExit('unknown word for %s: %r' % (k, w))
     return w
-def a1(d):
-    k, o = pick(d, 'KTP1', W['KTP1']), pick(d, 'OPR6', W['OPR6'])
+def a1(d, clf5=True):
+    k, o = pick(d, 'KTP1', W['KTP1']), pick(d, 'OPR6', W['OPR6']); c = pick(d, 'CLF5', W['CLF5']) if clf5 else NI
     if MUT and NI in (k, o): return 'SHUT'
-    if o == 'GAP LEFT' or k in ('FLOOR LOWERED', 'FLOOR GONE'): return 'WINDOW'
-    if NI in (k, o): return NI
-    return 'SHUT' if k == 'FLOOR STANDS' and o == 'HEAVY GALAXIES SHUT IT' else 'CANNOT TELL'
+    shut = k == 'FLOOR STANDS' and (o == 'HEAVY GALAXIES SHUT IT' or c == 'NOTHING LEFT')
+    window = o == 'GAP LEFT' or k in ('FLOOR LOWERED', 'FLOOR GONE') or c == 'WINDOW'
+    if shut and window: return 'CANNOT TELL'
+    if window: return 'WINDOW'
+    if shut: return 'SHUT' if o != NI else NI          # OPR6 could still say GAP LEFT
+    return NI if NI in (k, o) else 'CANNOT TELL'
 def a2(d):
-    s, f = pick(d, 'OPR7', W['OPR7']), pick(d, 'OPR8', W['OPR8'])
-    if s == 'FAILS AT A GATE' or f == 'RULED OUT TO 10': return 'SHUT'
+    s, f, h = pick(d, 'OPR7', W['OPR7']), pick(d, 'OPR8', W['OPR8']), pick(d, 'OPR7A1', W['OPR7A1'])
+    if MUT and h == 'FAILS AT A GATE': return 'SHUT'
+    if f == 'RULED OUT TO 10': return 'SHUT'
+    if s == 'FAILS AT A GATE' and h != 'SURVIVES EVERY GATE TRIED': return 'SHUT'
     if MUT and NI in (s, f): return 'SHUT'
     if NI in (s, f): return NI
-    return 'WINDOW' if s == 'SURVIVES EVERY GATE TRIED' and f == 'LEAVES SOME OF WHAT SURVIVES' else 'CANNOT TELL'
-def wordA(d):
+    return 'WINDOW' if 'SURVIVES EVERY GATE TRIED' in (s, h) and f == 'LEAVES SOME OF WHAT SURVIVES' else 'CANNOT TELL'
+def wordA(d, later=False):
     p1, p2, p3 = a1(d), a2(d), pick(d, 'OFC1', W['OFC1'])
+    if later and d.get('OFC2') == 'SHUT': p1 = 'SHUT'          # second line of the page only (amendment A2, 4)
     if MUT and p3 == NI: p3 = 'SHUT'
     gal = 'SHUT' if p1 == p2 == 'SHUT' else 'WINDOW' if 'WINDOW' in (p1, p2) else NI if NI in (p1, p2) else 'CANNOT TELL'
     if p3 == 'SHUT' or gal == 'SHUT': w = 'NO EQUATION'
@@ -61,8 +69,8 @@ def wordC(d):
     if s == 'CLOSED FOR A SHORTFALL': return 'SHORTFALL SEEN'
     if r == 'STRAINED' and s == 'OPEN': return 'STRAINED'
     return 'NOT DECIDED'
-def closing(d):
-    A, parts = wordA(d); e = pick(d, 'DOR1', W['DOR1'])
+def closing(d, later=False):
+    A, parts = wordA(d, later); e = pick(d, 'DOR1', W['DOR1'])
     if A == NI or (A == 'NO EQUATION' and e == NI and not MUT): return 'NOT FINISHED', A, parts
     if A == 'NO EQUATION': return ('CLOSED BUT FOR ONE DOOR' if e == 'A ROAD WITH AN EQUATION REOPENS'
                                    else 'CLOSED: A LAW WITHOUT AN EQUATION FOR ITS HALOS'), A, parts
@@ -70,7 +78,9 @@ def closing(d):
     return 'CLOSED AS FAR AS THE DATA GO', A, parts
 
 def test():
-    bad = 0; tally = {}; keys = list(W)
+    bad = 0; tally = {}; keys = list(W); old = [0, 0]; OLD = None
+    if len(sys.argv) > 2 and sys.argv[2].endswith('.py'):
+        import importlib.util as u; sp = u.spec_from_file_location('old', sys.argv[2]); OLD = u.module_from_spec(sp); sp.loader.exec_module(OLD)
     for combo in itertools.product(*W.values()):
         d = dict(zip(keys, combo)); w, A, parts = closing(d); tally[w] = tally.get(w, 0) + 1
         if w == 'CLOSED AS FAR AS THE DATA GO' and NI in (parts['A1'], parts['A2'], parts['A3']): bad += 1
@@ -82,6 +92,13 @@ def test():
         # one more SHUT may never open anything
         for k, v in (('OFC1', 'SHUT'), ('OPR7', 'FAILS AT A GATE'), ('OPR8', 'RULED OUT TO 10')):
             if A == 'NO EQUATION' and wordA(dict(d, **{k: v}))[0] != 'NO EQUATION': bad += 1
+        # amendment A2: a later test may never shut; with the new lanes out, nothing changes; a window never closes
+        if parts['A2'] == 'SHUT' and d['OPR7A1'] != NI and a2(dict(d, OPR7A1=NI)) != 'SHUT': bad += 1
+        if parts['A1'] == 'SHUT' and d['CLF5'] == 'WINDOW': bad += 1
+        if parts['A1'] == 'SHUT' and d['KTP1'] != 'FLOOR STANDS': bad += 1
+        if OLD and d['CLF5'] == NI == d['OPR7A1'] and closing(d)[0] != OLD.closing(d)[0]: bad += 1; old[1] += 1
+        if OLD and d['CLF5'] == NI == d['OPR7A1']: old[0] += 1
+    if OLD: print('compared with the first program, new lanes NOT IN: %d combinations, %d differ' % tuple(old))
     nb = sum(1 for c in itertools.product(*WB.values()) if wordB(dict(zip(WB, c)))[0])
     nc = sum(1 for c in itertools.product(*WC.values()) if wordC(dict(zip(WC, c))))
     print('A and closing word: %d combinations, each exactly one word' % sum(tally.values()))
@@ -96,3 +113,5 @@ if __name__ == '__main__':
         d = D[foot]; w, A, parts = closing(d)
         print('== %s: %s' % (foot, w)); print('   A %s  %s' % (A, parts)); print('   B %s' % wordB(d)[0]); print('   C %s' % wordC(d))
         print('   D %s   E %s' % (d['VAC1'], d['DOR1']))
+        print('   A1 without CLF5: %s' % a1(d, clf5=False))
+        w2, A_2, p2 = closing(d, later=True); print('   if the later tests were allowed to vote (Carl\'s decision): %s   A %s  %s' % (w2, A_2, p2))
