@@ -32,12 +32,17 @@ def lenses(ax):
     np.savez(os.path.join(W, f"sky_{ax}.npz"), i=i, dn=dn, zs=zs, zp=zp, lm=lm, ms=M[i], b=bn, iso=iso, sat=sat, host=host, hd=hd, mh=g[i, 7] / h, X=np.c_[gx[i], X[i, ax]], r1=RC[0] * DA(zs) / DA(zp) * (1 + zs), amp=(1 + zs) ** 2 * kr); P.save()
 def surround(ax, cf):
     t0 = time.time(); S = load(f"sky_{ax}"); H = load("um")["H"].astype(float); Tx = [i for i in range(3) if i != ax]; HX = np.mod(H[:, Tx + [ax]] / h, BOX) * (1 - 1e-9); Mv = H[:, 3] / h; lo = H[:, 3] < 1e11; T, r = table(cf); own = np.where(S["sat"], -1, S["host"]); O = {}
-    for nm, s in (("res", ~lo), ("light", lo)): O[nm] = (pairs(S["X"], S["r1"], own, HX, Mv, s * 1., T, r) * S["amp"][:, None]).astype("f4"); print(f"axis {ax} cf {cf} {nm} [{time.time() - t0:.0f} s]", flush=True)
+    for nm, s in (("res", ~lo), ("light", lo)):
+        if nm == "light" and cf != 1: O[nm] = load(f"sur_{ax}_1.0")[nm]; continue          # light hosts: the concentration rows keep them as they are (DEPARTURES D27)
+        O[nm] = (pairs(S["X"], S["r1"], own, HX, Mv, s * 1., T, r) * S["amp"][:, None]).astype("f4"); print(f"axis {ax} cf {cf} {nm} [{time.time() - t0:.0f} s]", flush=True)
     np.savez(os.path.join(W, f"sur_{ax}_{cf}.npz"), **O)
 RQ = EDGE[1] / EDGE[0]
+def centred(T, m, r1):
+    """per lens and ring, a halo of virial mass m seen on centre, per Msun"""
+    mi = np.clip(np.round((np.log10(m) - MG[0]) / .05).astype(int), 0, len(MG) - 1)[:, None]; _, k, f = at(None, r1); C0 = T[:, :, 0]; return C0[mi, k] * (1 - f) + C0[mi, k + 1] * f
 def at(T0, r1):
     """rows of a table in ln R at the fifteen rings of each lens"""
-    x = np.maximum((np.log(r1) - LR0) / ST, 0); l = x.astype(int); f = (x - l)[:, None]; k = l[:, None] + 8 * np.arange(NR); return T0, k, f
+    x = np.maximum((np.log(r1) - LR0) / ST, 0); l = x.astype(int); f = (x - l)[:, None]; k = l[:, None] + RS * np.arange(NR); return T0, k, f
 def ownhalo(ax, cf):
     """own halo of the lens (smooth part: halo less stars), stars at the centre; satellites: present mass, cut at the tidal radius rt = d (m(rt) / 2 M_host(d))^(1/3); also uncut"""
     S = load(f"sky_{ax}"); T, _ = table(cf); H = load("um")["H"]; n = len(S["b"]); mi = np.clip(np.round((np.log10(S["mh"]) - MG[0]) / .05).astype(int), 0, len(MG) - 1); _, k, f = at(None, S["r1"]); am = S["amp"][:, None]; C0 = T[:, :, 0]; unc = C0[mi[:, None], k] * (1 - f) + C0[mi[:, None], k + 1] * f; ms = 10 ** S["ms"]; smooth = np.maximum(S["mh"] - ms, 0)[:, None]
@@ -47,12 +52,12 @@ def ownhalo(ax, cf):
     for _ in range(60): r = .5 * r + .5 * np.minimum(d * (S["mh"][s] * Fi(mi[s], r) / (2 * MH)) ** (1 / 3), 1e3)
     rt[s] = r
     # table of cut halos: mass by 0.05 dex, cut radius in ln steps of 0.1
-    cg = np.exp(np.arange(np.log(1e-3), np.log(3), .1)); mm = np.unique(mi[s]); TC = np.zeros((len(MG), len(cg), NLR), "f4"); q = np.exp(LR0 + ST * (np.arange(-60, NLR + 5)))
+    cg = np.exp(np.arange(np.log(1e-3), np.log(3), .1)); mm = np.unique(mi[s]); TC = np.zeros((len(MG), len(cg), NLR), "f4"); q = np.exp(LR0 + ST * (np.arange(-120, NLR + RS)))
     t = np.linspace(0, 1, 121)[None]
     for m_ in mm:
         p = halo(10 ** MG[m_], cf)
         for ic, rc in enumerate(cg):
-            z = np.sqrt(np.maximum(rc ** 2 - q ** 2, 0))[:, None]; l = np.sinh(t * np.arcsinh(z / q[:, None])) * q[:, None]; y = rho(np.hypot(q[:, None], l), p); sg = np.where(q < rc, np.sum((y[:, 1:] + y[:, :-1]) * np.diff(l, axis=1), 1), 0); f_ = 2 * np.pi * q ** 2 * sg; M = np.cumsum(np.r_[np.pi * q[0] ** 2 * sg[0] * 1.3, .5 * (f_[1:] + f_[:-1]) * ST]); M = np.where(q >= rc, m3(rc, p), np.minimum(M, m3(rc, p))); y = (M / (np.pi * q ** 2) - sg) * q ** 2; c = np.r_[0, np.cumsum(.5 * (y[1:] + y[:-1]) * ST)]; kk = 60 + np.arange(NLR); TC[m_, ic] = (c[kk + 4] - c[np.maximum(kk - 4, 0)]) / (q[kk + 4] ** 2 / 2 - q[kk - 4] ** 2 / 2) / 1e12 / 10 ** MG[m_]
+            z = np.sqrt(np.maximum(rc ** 2 - q ** 2, 0))[:, None]; l = np.sinh(t * np.arcsinh(z / q[:, None])) * q[:, None]; y = rho(np.hypot(q[:, None], l), p); sg = np.where(q < rc, np.sum((y[:, 1:] + y[:, :-1]) * np.diff(l, axis=1), 1), 0); f_ = 2 * np.pi * q ** 2 * sg; M = np.cumsum(np.r_[np.pi * q[0] ** 2 * sg[0] * 1.3, .5 * (f_[1:] + f_[:-1]) * ST]); M = np.where(q >= rc, m3(rc, p), np.minimum(M, m3(rc, p))); y = (M / (np.pi * q ** 2) - sg) * q ** 2; c = np.r_[0, np.cumsum(.5 * (y[1:] + y[:-1]) * ST)]; kk = 120 + np.arange(NLR); TC[m_, ic] = (c[kk + RS // 2] - c[kk - RS // 2]) / (q[kk + RS // 2] ** 2 / 2 - q[kk - RS // 2] ** 2 / 2) / 1e12 / 10 ** MG[m_]
     ci = np.clip(np.round((np.log(rt[s]) - np.log(cg[0])) / .1).astype(int), 0, len(cg) - 1); cut = unc.copy(); cut[s] = TC[mi[s][:, None], ci[:, None], k[s]] * (1 - f[s]) + TC[mi[s][:, None], ci[:, None], k[s] + 1] * f[s]
     np.savez(os.path.join(W, f"own_{ax}_{cf}.npz"), halo=(smooth * cut * am).astype("f4"), halo_uncut=(smooth * unc * am).astype("f4"), star=(star * am).astype("f4"), rt=rt); print(f"own {ax} {cf}: tidal radius over distance to the host's centre, median {np.median(rt[s] / d):.3f}; share of the present mass kept, median {np.median(Fi(mi[s], rt[s])):.3f}")
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ def measured():
     """patch sums for ALL and list; mean pair weight per lens by photometric redshift and ring"""
     f = os.path.join(W, "measured.npz")
     if os.path.exists(f): z = np.load(f); return {k: z[k] for k in z.files}
-    p = E2.load("pool"); Z = [np.load(os.path.join(W2, "sh_V8all_0.npz"))] + [np.load(os.path.join(W, f"shall_{i}.npz")) for i in (0, 1)]; r = np.concatenate([z["rows"] for z in Z]); D = {k: np.concatenate([z[k] for z in Z]).astype(float) for k in ("num", "x", "W", "W2")}; se = float(Z[0]["SE2"]); lm = p["lm"][r]; ok = (cb(lm) >= 0) & (p["zp"][r] > .1) & (p["zp"][r] < .5); r, lm = r[ok], lm[ok]; D = {k: v[ok] for k, v in D.items()}; b, V, zp = cb(lm), p["V"][r], p["zp"][r]
+    p = E2.load("pool"); Z = [np.load(os.path.join(W2, "sh_V8all_0.npz"))] + [np.load(os.path.join(W, f"shall_{i}.npz")) for i in range(8) if os.path.exists(os.path.join(W, f"shall_{i}.npz"))]; r = np.concatenate([z["rows"] for z in Z]); D = {k: np.concatenate([z[k] for z in Z]).astype(float) for k in ("num", "x", "W", "W2")}; se = float(Z[0]["SE2"]); lm = p["lm"][r]; ok = (cb(lm) >= 0) & (p["zp"][r] > .1) & (p["zp"][r] < .5); r, lm = r[ok], lm[ok]; D = {k: v[ok] for k, v in D.items()}; b, V, zp = cb(lm), p["V"][r], p["zp"][r]
     ra, de = p["ra"][r], p["dec"][r]; n = de > -15; lab = np.zeros(len(r), int); c = [shift(ra) * np.cos(np.radians(de)), de]
     def cut(ix, k, base):
         if k == 1: lab[ix] = base; return base + 1
