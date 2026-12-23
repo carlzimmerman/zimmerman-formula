@@ -1,0 +1,12 @@
+"""LSP1: light bent by lone galaxies of UniverseMachine, per step of star mass, from 20 kpc to 1 Mpc, surroundings included (WFI7's light()). Lone as on the sky: nothing with more stars within 1 Mpc across and 1,000 km/s. Writes _external_data/lsp1/um.npz"""
+from lsp1_lib import *; W0.HERE = S; import wfi7_sim as U; RAD, MORE, TAG = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3]; from wfi7_sim import *
+g, h = base(); x = np.log10(g["obs_sm"].astype(float)); P, V = g["pos"][:, :3].astype(float), g["pos"][:, 3:].astype(float); cen = g["upid"] == -1; K = Kernel(2.6) if not os.path.exists(S + "/kernel.pkl") else pickle.load(open(S + "/kernel.pkl", "rb")); pickle.dump(K, open(S + "/kernel.pkl", "wb"), 4); T0 = time.time()
+ix = dict(zip(g["id"][cen].tolist(), np.flatnonzero(cen).tolist())); par = np.array([ix.get(u, -1) for u in g["upid"].tolist()]); par[cen] = np.flatnonzero(cen); up = np.where(par >= 0, par, np.arange(len(x))); hid = cKDTree(h[:, :3] % BOX, boxsize=BOX).query(P[up] % BOX)[1]; ss = np.log10(np.maximum(g["obs_sfr"], 1e-6)) - x; rng = np.random.default_rng(3); eb = np.arange(9., 11.41, .2); R = dict(eb=eb)
+for i, a in enumerate(eb[:-1]):
+    k = np.flatnonzero((x >= a) & (x < a + .2) & (ss > -11)); k = rng.choice(k, min(6000, len(k)), False)
+    for ax in range(3):
+        o = [y for y in range(3) if y != ax]; X = P[:, o] % BOX; s = (P[:, ax] + V[:, ax] / VH) % BOX; Q = np.flatnonzero(x > a + MORE); T = cKDTree(X[Q], boxsize=BOX); ok = np.ones(len(k), bool)
+        for t, v in enumerate(T.query_ball_point(X[k], RAD / KP, workers=3)): j = Q[np.array(v, int)]; j = j[j != k[t]]; dl = s[j] - s[k[t]]; dl -= BOX * np.round(dl / BOX); ok[t] = not np.any((np.abs(dl * VH) < 1000) & (x[j] > x[k[t]] + MORE))
+        L = k[ok]; sat = ~cen[L] & (par[L] >= 0); own, big, small = light(K, g, h, L, ax, 10 ** x[L], sat, hid[L]); y = np.array([ring(own).mean(0), ring(big).mean(0), ring(small).mean(0)]); R[f"{i}_{ax}"] = y; R[f"{i}_{ax}n"] = np.array([len(L), len(k), sat.mean(), np.log10((g["m"][L] / .7).mean()), np.log10(np.median(g["v"][L]))])
+    print(f"{a:.1f}: lone {ok.mean():.2f}, satellites {sat.mean():.2f}, mean log halo mass {R[f'{i}_2n'][3]:.2f}, median top speed {10 ** R[f'{i}_2n'][4]:.0f}; light " + " ".join(f"{v:.1f}" for v in np.mean([R[f"{i}_{q}"].sum(0) for q in range(3)], 0)), round(time.time() - T0), "s", flush=True)
+np.savez(S + f"/um{TAG}.npz", **R)
