@@ -10,5 +10,7 @@
 8. **A1, softened charge.** Below 0.5 (R1 + R2) the grid's charges overlap (width 0.22 R) and the push reads low. With width 0.08 it is 1.01 at 0.25 and 0.4, so 1 is used there.
 9. **A1, rows for light.** FCP1's row "A 1 +- 0.3" is left out: it equals the main row there.
 10. **The cluster number is FCP1's** (`fcp1_rest.out`), which scores the law alone. This clock gives a cluster at rest the same.
+11. **The price in discs was counted twice.** The criteria say "median offset" without saying of what. My program took all points beyond the let-go radius together; the blind one took each galaxy's last point and missed the line. Counted galaxy by galaxy my own data miss it too (`opr11_discs_by_galaxy.out`, made after the blind report). The harder reading counts. The line in `opr11_joint.out` that says "price paid" is the first reading.
+12. **The blind program's failed check:** a push that never ends scores 6.49 there on canonical, not 6.0, because it measures speeds along 30 directions and WGH1 along 6 random ones. Its pair scores are the harder ones, by 0.1 to 0.4.
 
 Sabotage: with the sign of the push turned round the pairs widen (272 249 224 180 km/s at y0 0.08) and the score loses its meaning (0.00); the forest line finds no speed too fast. Both outputs are kept (`opr11_pairs_turned.out`, `opr11_early_turned.out`).
