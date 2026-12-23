@@ -57,3 +57,14 @@ A theory in which the same event makes ordinary matter, the cold part and the va
 
 17 values of kappa: 10 in `csl.py`, 3 in `csl2.py`, 4 by hand and dropped. Controls exit 1 as wanted. S5 and S6 agree with direct integrals. DESI comparison: sound horizon by a power law. Lean: 7 theorems, 6 altered copies false, standard axioms; algebra only.
 Nearest rows: K439, K606, K647, K594, K665, K847, K874. Outside: one solid for both, ratio not explained (https://arxiv.org/abs/2606.27290).
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_C/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. **`no_link` is nearly empty and cannot carry the headline.** It splits a given total in another way and then defines a0 with a free number; no source enters. Read: *the smooth expansion does not link 5.41 to kappa, nor do the seven sources tried.*
+2. **"The cold amount is a starting value" is not always true and not needed.** Freeze-out or a shared asymmetry could fix 5.41. Kappa stays free because a0 is absent from such early events: on canonical a source at the rate a0/c makes about 3e-6 of the cold part by z = 1100.
+3. **The one idea left standing is weaker on canonical.** Any seed of vacuum energy starts the feed at once (kappa below 5e-4). It needs a switch, not only a date.
+4. Physical events tried as its start: none works on canonical (reionisation gives 0.72, about 2 errors off). On alt one of 12 lands (typical clump of 1e8 solar masses, 0.358), not blind, with DESI worse by about 10. It stays a TRADE.

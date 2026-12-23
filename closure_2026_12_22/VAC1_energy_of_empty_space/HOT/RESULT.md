@@ -73,3 +73,15 @@ Nearest rows: K163, K528, K074, K347 (number), K552, K563 (occupation), K173, K3
 ## Checks
 
 `hot_l1.py`, `hot_l2.py`, `hot_ds.py`: all pass; each control exits 1. Lean: 15 theorems, 11 altered copies proved false, standard axioms only (`compile.sh`). Only the algebra is certified.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_A/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. **The word.** MISS does not fit section 3 of the criteria, because kappa = 0.461 lies inside the window. Read: **the number fits, the law fails its frozen galaxy line, and no word of section 3 fits; not CONDITIONAL.**
+2. **The galaxy failure is fragile, on alt very much so.** To meet the line of 0.005 dex, both laws at the same stars, 23 per cent heavier stars are enough on canonical and **10 per cent on alt** (not 25 to 38). The lead's own program gives the same. The likelihood still prefers form B, by 73 and 21, with stars free.
+3. Against heavier stars: inside 11 kpc of the Milky Way HOT needs 1.30 / 1.21 times the counted star mass (2.9 / 2.0 errors). This was done after the fact, without errors on the speeds: a lean, not a verdict.
+4. "Nothing found makes g/c the rate" is wrong. Lifting any mass by its own Compton length costs hbar g/c, whatever the mass. Steps up and down such a ladder in the horizon's heat give this law. But the ladder and its speed limit are put in by hand, and at g = a0 one step is 0.17 of the horizon's width, so it is blurred just where the law matters.
+5. Part 2: for a falling expansion rate, curvature makes the change come **later**, not earlier.

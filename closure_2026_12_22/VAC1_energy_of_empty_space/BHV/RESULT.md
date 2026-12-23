@@ -71,3 +71,13 @@ Holes born at 0.5 Msun or lighter, a local equation giving P2 and P3, and a sepa
 Nearest rows: K866, K872 to K874.
 
 arXiv: [1] 2110.15607 [2] 2405.12282 [3] 2504.20338 [4] 2409.16952 [5] 2307.02474 [6] 2302.12386 [7] 2305.01307 [8] 2305.03408 [9] 2409.01801 [10] 2304.09817 [11] 2306.11588 [12] 2302.07878 [13] 2507.03408
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_B/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. **Why VOID:** the size is fitted and the law is put in. No premise is shown to be false; the evidence against growing holes is 2 to 4 errors and mostly fails if holes are born light.
+2. **Census:** fast radio bursts weigh the gas along the way, when less had been used up. The gap is then 2.5 / 4.2 errors, not 2.9 / 4.9. It tests star formation as the clock of births, not growing holes.
+3. Published fits do not prefer the model: level with a constant, or about 2 errors worse; supernovae make it worse. The "50 worse" model (2507.03408) is a different one and is dropped.

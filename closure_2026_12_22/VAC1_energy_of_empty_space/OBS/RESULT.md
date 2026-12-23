@@ -66,3 +66,16 @@ On alt the patch result looks good, but the delay sets it: 3, 5, 8 Gyr give 0.24
 
 ## Count and record
 55 values of kappa: 45 ranges, 6 scan medians, 3 by hand, 1 from Sorini. No register row uses observers; nearest are K634 and K626 (both TRADE). Milgrom already suggested an observer reason for a0 near cH (review: ned.ipac.caltech.edu/level5/Sept01/Milgrom/Milgrom4.html). Not found elsewhere: kappa's distribution, and the test of the law's own effect on it.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_B/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. **Published chances run from 0.5 to 13 per cent**, not only the harshest: Sorini 0.5, [Sudoh et al.](https://arxiv.org/abs/1607.00180) 6.7, [Oh et al.](https://arxiv.org/abs/2209.08783) 13, with the same flat prior.
+2. **Late infall moves the median up, not down:** 0.106 to 0.115 in the main case, chance 3.0 to 6.4 per cent (upper estimate). "Hardly" holds within a factor of 2.
+3. **A published tie exists:** [Sanders 2001](https://arxiv.org/abs/astro-ph/0011439), after Milgrom 1989, ties the moment when observers appear to a0 and the vacuum energy when structure itself grows by modified dynamics. It gives "why now", not the ratio. The adopted theory uses the usual growth.
+4. Only a prior that links a0 and the vacuum energy could change the outcome. That link is the missing physics.
+
+Two other programs (the reviewer's and the lead's) give the main median as 0.092 and the chance as 5.0 per cent.

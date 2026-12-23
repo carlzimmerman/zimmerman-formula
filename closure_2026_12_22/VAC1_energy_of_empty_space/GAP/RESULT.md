@@ -54,3 +54,16 @@ A new term that contains a0 and Lambda together, or a rule outside the action fo
 
 **Numbers tried: 2,** both limits (15 and 3e8); no value of kappa was proposed.
 **Nearest rows:** K111 (weak field, no threshold), K266 (local horizon crossing, another action), K024, K091; KDL1 C1, C3. New here: the full metric from centre to horizon in the adopted action, the slide, the fixed join.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_C/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. **"In the adopted action"** needs the addition: *with mu_K set to zero where the clock is held*. That switch is by hand; with one constant mu_K everywhere the clock at rest is not solved.
+2. **"For every kappa and every mass a solution exists"** is shown for some body. For given bodies it is numerical: 64 cases here and 82 by the reviewer with an equation of state, all but the most compact ones work. Lean's `no_selection` contains no density and no second equation.
+3. **The place where the clock lets go is free**, anywhere from r_pk to r_0. "Fix r_j" and "removes the free constant" are withdrawn: the rule that picks r_pk rests on a clock mode the record calls HEALTHY. That the clock is held at all is an assumption.
+4. "Nothing can break" is too strong: one coefficient cannot vanish while F > 0.
+5. **The scaling argument is wider than claimed:** it also holds for fields that change in time and are not round, if slow and weak, without the stiffness terms, for a rule meant for all masses. The clock's constant and the stiffness length could only trade kappa for themselves.
+6. Relativity breaks it by a0 R/c^2: at most 6.5e-5 for the largest clusters, 1e-23 for a neutron star. Only something as large as the horizon could select.

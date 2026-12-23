@@ -53,3 +53,15 @@ C2 is within about 1 error of SHO15, and its a0 is 1.15e-10. That is no support:
 - Limits: pages were read through a page reader. The MOND white paper (2612.15663) could not be opened. No search is complete.
 
 **Nearest register rows.** K740 (van Putten), K741 (Luo), K165 and K559 (Verlinde), K592 (Oppenheim, Russo), K187 and K212 (Blanchet, Seraille), K651 (everpresent Lambda), K225 and K872 (a0^2 from a pressure). No row has the logotropic fluid, but the record has its halo column (pressure_selection_2026_10_28) and proved that no fluid with pressure set by density alone gives the law's halo shape (SHAPE_search, route C). QW5 joined the QCD idea to a0 before.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_B/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. "Selection by observers got worse" is not a fair summary; see OBS, correction 1.
+2. **QCD size:** it goes as the sixth power of the scale of the strong force. The range 0.22 to 0.89 holds for 100 MeV; 200 MeV gives 14 to 57. So there is a choice of scale besides the guessed coefficient.
+3. **2507.22096:** the printed number leaves out the formula's own factor 1/(16 pi^2). With it and the paper's own count the result is 320 to 390 times too small. The arXiv version was read, not the journal's.
+4. Missed by the search: [Perez and Sudarsky](https://arxiv.org/abs/1711.05183), a size from graininess at the Planck scale with one unknown coefficient; no a0.
+5. If one QCD term gave both, kappa = q sqrt(3/(8 pi)) with a0 = q G (rho/H); the strong force drops out and only q is missing. The two tries, 2.17 and 4.34, miss.

@@ -61,3 +61,13 @@ Nearest rows: K272 (cuscuton), K008, K089, K144, K149, K365 (membranes), K163, K
 ## Checks
 
 `rel.py`: all pass; control exits 1. Second methods: wall by junction, smooth brake and overshoot by integration. Lean: 8 theorems, 8 altered copies proved false, standard axioms only (`compile.sh`). They certify the algebra, not the stoppers.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_A/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. "Every sharp stop comes far too late" means every sharp stop **tried**. This is a list, not a proof (IND finds no clean statement either).
+2. "Smooth brake excluded" holds for the first power only. In general 1 + w is at least n^2/6 for power n. The power that would give 1/2, n = 0.345, has no support.
+3. Added by the reviewer: a stop set by the law's own field energy gives kappa 8.1 / 6.7 (MISS); one set by the sector's own temperature or by a set age is a TRADE.

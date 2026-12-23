@@ -67,3 +67,15 @@ A reason, without kappa in it, that fixes heat against attraction at about 0.004
 
 **Read, through a page reader:** https://arxiv.org/abs/0711.3170, https://arxiv.org/abs/gr-qc/0405012, https://arxiv.org/abs/1506.08419.
 **Nearest rows:** K872 (same ratio, free), K225, K285, K744 (self-bound lattice weighs as dust), K862, K865, K871, K873, K874. KDL1's C6 already has 3.545 and 4.342.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_A/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS.
+
+1. **The last sentence of section 6 is too strong.** What cancels an added constant drives the vacuum to balance in Volovik's case, not in every case. Sequestering cancels it without balance; what it leaves has the wrong sign for an ordinary medium. IND proves in Lean that a third kind of rule exists (`third_kind`).
+2. **The first reason why balance fails is the expansion**, not the number: at balance the total pressure is zero, so nothing speeds the expansion up, whatever kappa is.
+3. Balance shared by several sectors is a TRADE: kappa^2 = 4 pi f, and 1/2 needs a share f = 0.020.
+4. The closed static space is a TRADE, not a MISS: the source's equation 7.5 allows kappa from 0 to 2.51.
+5. "A substance with a rest frame: no" was shown for fluids with power-law forces only. A rigid medium can be stable at w = -0.95, with a free stiffness (TRADE).
