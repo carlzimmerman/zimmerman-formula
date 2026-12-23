@@ -1,0 +1,25 @@
+HEQ5_MUTATE.lean:8:108: error: Type mismatch
+  loss_rate tau hm
+has type
+  ∑ i ∈ s, m i * ?m.76 i * (-(?m.76 i - common s m ?m.76) / tau) =
+    (-∑ i ∈ s, m i * (?m.76 i - common s m ?m.76) ^ 2) / tau
+but is expected to have type
+  ∑ i ∈ s, m i * v i * (-(v i - common s m v) / tau) = (∑ i ∈ s, m i * (v i - common s m v) ^ 2) / tau
+HEQ5_MUTATE.lean:11:70: error: Type mismatch
+  no_loss_iff_together pos
+has type
+  ∑ i ∈ s, m i * (?m.57 i - common s m ?m.57) ^ 2 = 0 ↔ ∀ i ∈ s, ?m.57 i = common s m ?m.57
+but is expected to have type
+  ∑ i ∈ s, m i * (v i - common s m v) ^ 2 = 0 ↔ ∀ i ∈ s, v i = 0
+HEQ5_MUTATE.lean:13:122: error: Type mismatch
+  relative_motion_dies h t
+has type
+  w t = w 0 * Real.exp (-t / tau)
+but is expected to have type
+  w t = w 0 * Real.exp (-t / (2 * tau))
+HEQ5_MUTATE.lean:16:113: error: Type mismatch
+  energy_falls hx hv hU t
+has type
+  HasDerivAt (fun t => v t ^ 2 / 2 + U (x t)) (-(v t ^ 2 / tau)) t
+but is expected to have type
+  HasDerivAt (fun t => v t ^ 2 / 2 + U (x t)) (v t ^ 2 / tau) t
