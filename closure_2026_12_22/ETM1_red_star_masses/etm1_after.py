@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""ETM1, AFTER the shift was seen (post hoc, carries no word): route V by redshift slice, a by-hand weighing with no model, and where the shift comes from. ETM1_TMP=... nice -n 10 python3 -W ignore -B etm1_after.py -> etm1_after.out. kappa = 1/2, 5.41 and L* FITTED; adopts nothing; footings never pooled."""
+import sys, io, contextlib; sys.argv = ["etm1_v.py", "none"]; src = open(__file__.replace("etm1_after.py", "etm1_v.py")).read(); src = src[:src.index("R = {}; k = LONE")]; exec(compile(src, "etm1_v.py", "exec"), globals()); OUT.clear()
+k = LONE & EARLY & GOOD; lr = lens_logR(c0[0]); base = (Q >= 1) & RED; b = np.digitize(v["cor"], EDG) - 1
+for case, foot in CASES[:3]:
+    y = stars(case, foot); cf = calib(y, base)[0]; P(f"[{foot}] {NAME[case]}: shift per redshift slice, bins 10.6-10.8 and 10.8-11.0 (lenses): " + "; ".join(f"{a}-{z_}: " + " ".join(f"{o:+.3f} ({n})" for o, n in zip(*[q[2:] for q in shiftV(cf, lr, k & (v['z'] >= a) & (v['z'] < z_))[1:]])) for a, z_ in ((.04, .10), (.10, .13), (.13, .16), (.16, .20), (.20, .35))))
+for j in (1, 2, 3):
+    q = k & (b == j) & np.isfinite(v["ls"]) & np.isfinite(lr); vir = np.log10(5.) + 2 * (v["ls"][q] + .066 * np.log10(5 / 10 ** lr[q])) + 6 + lr[q] + np.log10(KPC / G / MS); m = clip(vir - v["cor"][q])[0]; P(f"by hand, 5 s^2 R / G with s at R: bin {EDG[j]}-{EDG[j + 1]}: median speed {10 ** np.median(v['ls'][q]):.0f} km/s, radius {10 ** np.median(lr[q]):.1f} kpc, all the mass over the published stars {m:+.3f} dex (route V with no extra pull taken off: {shiftV(calib(stars('none', '-'), base)[0], lr, k)[1][j]:+.3f})")
+k3 = (Q == 3) & RED; c = {r: tie(r, 1)[0] for r in ("WG", "WK")}; P(f"where it comes from, at log mass 10.8 and 180 km/s: weighed stars over Wisconsin's masses +0.20 (KA3; +0.15 over DynPop's own spectra-based masses with the same mix, its paper); Wisconsin's masses over KiDS's published ones {-c['WK'][0]:+.3f} at z 0.06, over GAMA's {-c['WG'][0]:+.3f}")
+open(os.path.join(HERE, "etm1_after.out"), "w").write("\n".join(OUT) + "\n")
