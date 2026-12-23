@@ -1,4 +1,4 @@
-# SYN23 RESULT: a halo that streams freely gives the measured drift; a halo that follows its galaxy at once does not
+# SYN23 RESULT: a halo that streams freely gives the measured drift; a halo tied to its galaxy as one stiff ball does not
 
 | reading | canonical | alt |
 |---|---|---|
@@ -7,7 +7,7 @@
 | measured (Petersen and Penarrubia 2021, 40 to 120 kpc) | 32 +- 4 | 32 +- 4 |
 
 2026-12-22. Information only; adopts nothing; moves no gate word. Rules `../FROZEN_CRITERIA_SYN23.md`, committed alone, first. kappa = 1/2, 5.41 and L* FITTED. Footings graded apart, never pooled. Cold dark energy, never a particle: the tracers of the program follow a field component.
-**One condition on the word of H, found after the results** (addendum A2, `../FROZEN_CRITERIA_SYN23_SYN24_ADDENDUM_A2.md`): it holds only if whatever carries the halo does not push the far stars as it pushes the disc. If it does, the stiff halo MATCHES too (24.6 / 25.9). Form B's action does not allow such a push, see below.
+**One condition on the word of H, found after the results** (addendum A2, `../FROZEN_CRITERIA_SYN23_SYN24_ADDENDUM_A2.md`): it holds only if whatever carries the halo does not push the far stars as it pushes the disc. If it does, the stiff halo MATCHES too (24.6 / 25.9). Form B's action does not allow such a push. Form B also holds only the inner halo, and that weakens the word of H for it: see below.
 Changes of plan and faults: `DEPARTURES.md`. All numbers: `syn23_drift.out`. Blind repeat: `repeat/REPEAT.md` (last section).
 
 ## In plain words
@@ -17,7 +17,7 @@ The Magellanic Clouds are swinging past, and the Milky Way's disc drifts against
 - **If the halos may bend, stretch and lag behind, the drift comes out right in size and in its rise with distance.** It points south, as every survey finds, but about 63 degrees away from the direction of the measurement graded here (Petersen and Penarrubia: longitude 56, latitude -34). The surveys do not agree on the direction among themselves, and the rules gave it no word.
 - **If each halo is carried by its galaxy as one stiff ball, it comes out four times too small and points north.** Nearly the whole Milky Way then falls towards the Clouds together, stars and all, and there is little to see.
 
-**A match is no evidence for form B.** An ordinary dark halo of textbook mass gives the same (30 in this program, 28 in SYN22's). What this lane adds is the second line. Form B's rules say what shape a halo has and leave open what holds it there. This says that whatever holds it cannot do so at once. How slow it must be is SYN24.
+**A match is no evidence for form B.** An ordinary dark halo of textbook mass gives the same (30 in this program, 28 in SYN22's). What this lane adds is the second line. Form B's rules say what shape a halo has and leave open what holds it there. This says that a halo cannot be tied to its galaxy as one stiff whole. Form B's rules hold only the inner part, and for that SYN24 finds a drift that matches or not by where the holder's push goes.
 
 ## The numbers
 
@@ -48,7 +48,11 @@ If each halo is carried by its galaxy, something takes the push. Here the disc t
 | towards (galactic longitude, latitude) | -53, -80 | -51, -81 |
 | by the plain fit | 18.8, STRAINED | 20.2, STRAINED |
 
-So the drift alone does not rule out every stiff halo. What rules it out **for form B** is form B's own action: ordinary matter feels gravity and nothing else. Then the carrier cannot push stars at all, near or far, and the cold part has to take the push itself. SYN24 computed that case (its version g): the quick end gives 6.6 / 7.1 km/s and FAILS on both footings, within 2 km/s of the stiff ball here.
+So the drift alone does not rule out every stiff halo. **For form B** two of its own rules decide. Ordinary matter feels gravity and nothing else, so the carrier cannot push stars at all, near or far. And only the halo inside R_3 (about 99 kpc for the Milky Way) is held; the rest falls freely. The stiff balls here hold everything. SYN24 computed form B's own case. What a quick holder does there depends on where its push goes, which form B's rules leave open:
+- push kept inside R_3 (its version m), held almost at once (within 0.03 billion years): 8.8 / 7.0 km/s, FAILS, within half a km/s of the stiff balls here; within 0.1: 14.3 / 12.1, STRAINED; within 0.3 to 0.4 or slower: MATCHES;
+- push spread over the whole halo (its version j): 25.0 / 26.0 even at 0.03 billion years, MATCHES.
+
+**So the FAILS of H does not rule form B out.** It rules out halos that are tied to their galaxies as a whole, and quick holders that keep their push close in.
 
 ## Checks
 
