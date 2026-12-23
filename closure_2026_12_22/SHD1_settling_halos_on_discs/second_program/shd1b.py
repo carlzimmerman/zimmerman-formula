@@ -260,16 +260,20 @@ def count():
 
 
 ROWS = dict(r1=("lean of the width rule not applied", dict(discs=dict(lean=False))), r2=("WALLABY's lean (-0.0153 +- 0.0166)", dict(wallaby=True, sig=dict(wl=.0166))), r3=("x = 0", dict(xs=(0.0,))), r4=("x = 0.06", dict(xs=(0.06,))), r5=("above 10^10", dict(discs=dict(mmin=10.0))), r6=("signal to noise 30", dict(discs=dict(snr=30))), r7=("ALFALFA alone", dict(discs=dict(which="alfalfa"))), r8=("u = exp(-t / tau)", dict(how="exp")), r9=("t twice as long", dict(mul=2.0)), r10=("the settled part follows the law of the matter of a time tau ago", dict(early=True)),
-            a1=("NOT IN THE RULES: ages carried from the simulation's day (z = 0.19) to today, t + 2.4 Gyr", dict(add=2.4)), a2=("NOT IN THE RULES: spread charged only where a model spreads too much", dict(one=True)), a3=("NOT IN THE RULES: ages shuffled among galaxies of like star mass", dict(shuffle=9)), a4=("NOT IN THE RULES: lean not applied and x = 0.06", dict(discs=dict(lean=False), xs=(.06,))), a5=("NOT IN THE RULES: no halo mass freedom", dict(sig=dict(dm=1e-4))))
+            a1=("NOT IN THE RULES: ages carried from the simulation's day (z = 0.19) to today, t + 2.4 Gyr", dict(add=2.4)), a2=("NOT IN THE RULES: spread charged only where a model spreads too much", dict(one=True)), a3=("NOT IN THE RULES: ages shuffled among galaxies of like star mass", dict(shuffle=9)), a4=("NOT IN THE RULES: lean not applied and x = 0.06", dict(discs=dict(lean=False), xs=(.06,))), a5=("NOT IN THE RULES: no halo mass freedom", dict(sig=dict(dm=1e-4))),
+            a6=("NOT IN THE RULES, added after the count: x free up to 0.08, each model its own best; samples at x 0.04", dict(xs=(.02, .04, .05, .06, .07, .08), best=True)), a7=("NOT IN THE RULES, added after the count: as a6, lean of the width rule not applied", dict(discs=dict(lean=False), xs=(.02, .04, .05, .06, .07, .08), best=True)))
 
 
 def rows(names):
     main = json.load(open(os.path.join(HERE, "count.json")))
     for r in names:
         LINES.clear(); lab, c = ROWS[r]; c = dict(dict(taus=RT, Kj=15), **c); bx = {ft: main[ft]["best_x"] for ft in FT}; c.setdefault("xs", tuple(sorted(set(bx.values())))); xi = {ft: c["xs"].index(bx[ft]) if len(c["xs"]) > 1 else 0 for ft in FT}; X = {ft: c["xs"][xi[ft]] for ft in FT}
+        if c.get("best"): xi, X = {ft: None for ft in FT}, {ft: .04 for ft in FT}
         t0 = time.time(); w, F, pool = work(r, c); U = made_up(w, pool, X, seed=100 + 7 * list(ROWS).index(r), tag=r); pool.terminate(); R = real(w, F); say(f"{r} {lab}; {len(w.T['v'])} discs; x {X}"); O = {}
         for ft in FT:
-            C = np.array([[b["C"] for b in R[w.at(ft, t)]] for t in RT]); o = word(C, RT, U, ft, xi[ft]); tell(o, ft, RT); O[ft] = o; o["changes"] = o["word"] != main[ft]["word"]; say(f"     same word as the main count: {not o['changes']}")
+            C = np.array([[b["C"] for b in R[w.at(ft, t)]] for t in RT]); o = word(C, RT, U, ft, xi[ft]); tell(o, ft, RT); O[ft] = o; o["x_of_tau"] = [c["xs"][a] for a in np.argmin(C, 1)]; o["C_tau_x"] = C.tolist()
+            if c.get("best"): say("     its own best x: " + "; ".join(f"{tn(t)} {x}" for t, x in zip(RT, o["x_of_tau"]))); [say(f"     x = {x}: " + " ".join(f"{a:7.1f}" for a in C[:, j])) for j, x in enumerate(c["xs"])]
+            o["changes"] = o["word"] != main[ft]["word"]; say(f"     same word as the main count: {not o['changes']}")
         print(f"{time.time() - t0:.0f} s", flush=True); save("row_" + r, O)
 
 
