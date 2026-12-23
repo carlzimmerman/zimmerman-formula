@@ -1,0 +1,50 @@
+model light with the weights over with all: one 1.0000 main 0.9981 half 0.9948 none 0.9909 twin 1.0000
+clocks run: one 2, kwh 3.5, kwh 5, own 0.1, own 0.13
+PASS (a) ASIS: OPR12's stored scores come back; largest difference 0.059 (canonical ('own', 0.13))
+     mine/stored: canonical one 2 5.92/5.94, canonical kwh 3.5 4.28/4.29, canonical kwh 5 3.51/3.52, canonical own 0.1 3.85/3.87, canonical own 0.13 2.88/2.94, alt one 2 6.08/6.11, alt kwh 3.5 4.48/4.50, alt kwh 5 4.22/4.23, alt own 0.1 3.17/3.20, alt own 0.13 2.40/2.37
+FAIL (a) FAST: OPR12's stored scores come back; largest difference 0.354 (alt ('own', 0.13))
+     mine/stored: canonical one 2 5.04/5.12, canonical kwh 3.5 3.31/3.43, canonical kwh 5 2.50/2.44, canonical own 0.1 2.98/2.93, canonical own 0.13 1.90/2.19, alt one 2 5.16/5.12, alt kwh 3.5 3.34/3.61, alt kwh 5 3.22/3.15, alt own 0.1 2.21/2.49, alt own 0.13 1.29/1.65
+FAIL (a) OUT: OPR12's stored scores come back; largest difference 0.512 (alt ('kwh', 3.5))
+     mine/stored: canonical one 2 4.24/4.47, canonical kwh 3.5 2.23/2.39, canonical kwh 5 0.83/0.68, canonical own 0.1 1.89/2.00, canonical own 0.13 1.05/1.05, alt one 2 4.35/4.48, alt kwh 3.5 1.97/2.48, alt kwh 5 2.16/2.14, alt own 0.1 1.28/1.28, alt own 0.13 0.00/0.00
+PASS (e) the wrong twin misses FAST: largest difference 1.55, median 0.82
+no clock at all, main row, mean of draws: one|0 1.99 one|0.4 1.76 one|0.8 1.62 one|1.2 1.65 one|1.6 1.78 one|2 1.94 main|0 1.85 main|0.4 1.75 main|0.8 1.72 main|1.2 1.77 main|1.6 1.86 main|2 1.98 half|0 1.70 half|0.4 1.74 half|0.8 1.74 half|1.2 1.78 half|1.6 1.85 half|2 1.91 none|0 1.84 twin|1 2.35
+
+canonical: row | q, t | W1 (at stiffness) | W2 | beside: W1 with standing clusters; threshold clock; stiffness 0; 3.5
+  best t | main, +1.51 | 1.62 OPEN AGAIN (5) | 4.56 FLOOR LOWERED | 4.47; 1.22; not run; not run
+  t - error | main, +1.22 | 1.84 OPEN AGAIN (5) | 4.66 FLOOR LOWERED | 4.55; 1.32; not run; not run
+  t + error | main, +1.80 | 1.34 OPEN AGAIN (5) | 4.49 FLOOR LOWERED | 4.37; 1.30; not run; not run
+  q = 1, own t | one, +1.40 | 2.10 OPEN AGAIN (5) | 4.77 FLOOR LOWERED | 4.66; 1.51; not run; not run
+  q half, own t | half, +1.81 | 1.06 OPEN AGAIN (5) | 4.34 FLOOR LOWERED | 4.29; 1.04; not run; not run
+  t of source C | main, -0.13 | 3.00 ONLY STRAINED (5) | 5.39 FLOOR STANDS | 5.13; 2.24; not run; not run
+  t of class A | main, +0.64 | 2.24 OPEN AGAIN (5) | 4.92 FLOOR LOWERED | 4.72; 1.81; not run; not run
+  (no vote) class A t - error | main, +0.49 | 2.35 OPEN AGAIN (5) | 5.00 FLOOR LOWERED | 4.78; 1.94; not run; not run
+  (no vote) class A t + error | main, +0.79 | 2.14 OPEN AGAIN (5) | 4.84 FLOOR LOWERED | 4.68; 1.67; not run; not run
+  (no vote) class A q = 1 | one, +0.76 | 2.73 OPEN AGAIN (5) | 5.16 FLOOR STANDS | 4.97; 2.20; not run; not run
+  (no vote) class A q half | half, +0.55 | 1.79 OPEN AGAIN (5) | 4.61 FLOOR LOWERED | 4.53; 1.31; not run; not run
+  (no vote) source C q = 1 | one, +0.25 | 3.24 ONLY STRAINED (5) | 5.61 FLOOR STANDS | 5.27; 2.76; not run; not run
+  (no vote) source C q half | half, -0.90 cut to -0.50 | 2.64 OPEN AGAIN (5) | 4.95 FLOOR LOWERED | 4.92; 2.14; not run; not run
+  (no vote) source C t - error | main, -0.43 | 3.49 ONLY STRAINED (5) | 5.61 FLOOR STANDS | 5.43; 2.10; not run; not run
+  (no vote) source C t + error | main, +0.24 | 2.57 OPEN AGAIN (5) | 5.15 FLOOR STANDS | 4.89; 2.13; not run; not run
+  without the CANNOT TELL lines the word would be: HANGS ON THE LOST GALAXIES; words met: [('ONLY STRAINED', 'FLOOR STANDS'), ('OPEN AGAIN', 'FLOOR LOWERED')]
+
+alt: row | q, t | W1 (at stiffness) | W2 | beside: W1 with standing clusters; threshold clock; stiffness 0; 3.5
+  best t | main, +1.51 | 2.49 OPEN AGAIN (3.5) | 4.72 FLOOR LOWERED | 4.82; 0.68; not run; not run
+  t - error | main, +1.22 | 2.73 OPEN AGAIN (3.5) | 4.81 FLOOR LOWERED | 4.90; 0.69; not run; not run
+  t + error | main, +1.80 | 2.28 OPEN AGAIN (3.5) | 4.65 FLOOR LOWERED | 4.74; 0.60; not run; not run
+  q = 1, own t | one, +1.40 | 2.92 OPEN AGAIN (3.5) | 4.93 FLOOR LOWERED | 5.01; 1.09; not run; not run
+  q half, own t | half, +1.81 | 2.10 OPEN AGAIN (3.5) | 4.50 FLOOR LOWERED | 4.66; 0.22; not run; not run
+  t of source C | main, -0.13 | 3.64 ONLY STRAINED (5) | 5.58 FLOOR STANDS | 5.46; 1.99; not run; not run
+  t of class A | main, +0.64 | 3.03 ONLY STRAINED (5) | 5.08 FLOOR STANDS | 5.08; 0.79; not run; not run
+  (no vote) class A t - error | main, +0.49 | 3.13 ONLY STRAINED (5) | 5.16 FLOOR STANDS | 5.13; 0.89; not run; not run
+  (no vote) class A t + error | main, +0.79 | 2.95 OPEN AGAIN (5) | 5.00 FLOOR LOWERED | 5.03; 0.73; not run; not run
+  (no vote) class A q = 1 | one, +0.76 | 3.42 ONLY STRAINED (5) | 5.32 FLOOR STANDS | 5.32; 1.45; not run; not run
+  (no vote) class A q half | half, +0.55 | 2.69 OPEN AGAIN (5) | 4.77 FLOOR LOWERED | 4.88; 0.01; not run; not run
+  (no vote) source C q = 1 | one, +0.25 | 3.92 ONLY STRAINED (5) | 5.79 FLOOR STANDS | 5.65; 1.99; not run; not run
+  (no vote) source C q half | half, -0.90 cut to -0.50 | 3.01 ONLY STRAINED (3.5) | 5.14 FLOOR STANDS | 5.23; 1.87; not run; not run
+  (no vote) source C t - error | main, -0.43 | 3.83 ONLY STRAINED (3.5) | 5.81 FLOOR STANDS | 5.70; 2.69; not run; not run
+  (no vote) source C t + error | main, +0.24 | 3.31 ONLY STRAINED (5) | 5.32 FLOOR STANDS | 5.24; 1.19; not run; not run
+  without the CANNOT TELL lines the word would be: HANGS ON THE LOST GALAXIES; words met: [('ONLY STRAINED', 'FLOOR STANDS'), ('OPEN AGAIN', 'FLOOR LOWERED')]
+
+class P against A: 2.7 joint errors; S (class P) against C: 3.7; class A against C: 2.1. The line is 2
+LANE WORD on both footings: CANNOT TELL
+2 FAIL
