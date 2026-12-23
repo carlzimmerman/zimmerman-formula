@@ -8,3 +8,4 @@ Written before any voting run was started, unless a line says otherwise.
 - **D4, GWP7's line as its program reads it:** every distance from 2 kpc to R/2, and R itself (as in GWP7 and GWP9).
 - **D5, galaxies of 3e11 Msun** have a half-mass radius of 11.1 kpc here (8 kpc x 3^0.3). GWP7's table has 11.0. *(This line first said that GWP7 had used 2 kpc for that weight. It had not. Found before the first grade, put right after it.)*
 - **D6,** the stress row "another seed, nodes" is run as two rows, as the page's list has it.
+- **D7, rows stopped.** The rows were stopped after 60 of 192 runs (all of "loss time 1 Gyr", nothing complete after it) to make room for the relativistic form. When the blind program came back with another word for the clusters, they were not taken up again.
