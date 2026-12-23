@@ -4,6 +4,7 @@
 Only the 28 (galaxy mass, radius) cells next to a galaxy of the sample are filled, the rest stays empty (nan), unless --all is given. --compiled: mfg_step.c, step length set by the orbit, instead of equal steps on the chip. --check: friction off must keep the spread of radii.
 Writes $MFG_CACHE/pool_WORLD_FOOT_VARIANT.npz, the file mfg_compare.py reads. kappa = 1/2 FITTED. Adopts nothing."""
 import json, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np, torch
 from mfg_model import fast, shape, HERE, sf
 from mfg_pool import LM, LR, SS, MC, creep
@@ -44,7 +45,10 @@ def lean(F, x, v, m, gyr, off=False, rstop=0.02, eta=0.07):
     if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): subprocess.run(["clang", "-O3", "-ffast-math", "-shared", "-o", so + str(os.getpid()), src], check=True); os.replace(so + str(os.getpid()), so)
     class P(c.Structure): _fields_ = [("q0", c.c_double), ("dq", c.c_double), ("eta", c.c_double), ("rstop", c.c_double), ("C", c.c_double), ("nq", c.c_int), ("off", c.c_int), ("n", c.c_int * 3), ("lo", c.c_double * 3), ("st", c.c_double * 3)]
     D = c.POINTER(c.c_double); q = lambda a: a.ctypes.data_as(D); A = lambda a: np.ascontiguousarray(a, dtype=np.float64); g, R, x, v, m = A(F.tab[0].cpu().numpy()), A(F.R.cpu().numpy()), A(x).copy(), A(v).copy(), A(np.log(m)); mark = (gyr - np.array([1.5, 1.0, 0.5, 0.0])) / sf.GY; out = np.empty((len(x), 4))
-    p = P(F.q[0], F.dq, eta, rstop, float(F.C) * F.lnfac, len(g), int(off), (c.c_int * 3)(*[a[2] for a in F.ax]), (c.c_double * 3)(*[a[0] for a in F.ax]), (c.c_double * 3)(*[(a[1] - a[0]) / (a[2] - 1) for a in F.ax])); lib = c.CDLL(so); lib.go.restype = c.c_long; lib.go.argtypes = [c.POINTER(P), D, D, c.c_long, D, D, D, c.c_int, D, D]; lib.go(c.byref(p), q(g), q(R), len(x), q(x), q(v), q(m), 4, q(mark), q(out)); return out
+    p = P(F.q[0], F.dq, eta, rstop, float(F.C) * F.lnfac, len(g), int(off), (c.c_int * 3)(*[a[2] for a in F.ax]), (c.c_double * 3)(*[a[0] for a in F.ax]), (c.c_double * 3)(*[(a[1] - a[0]) / (a[2] - 1) for a in F.ax])); lib = c.CDLL(so); lib.go.restype = c.c_long; lib.go.argtypes = [c.POINTER(P), D, D, c.c_long, D, D, D, c.c_int, D, D]; part = np.array_split(np.random.default_rng(0).permutation(len(x)), 4); X, V, M, O = [x[i] for i in part], [v[i] for i in part], [m[i] for i in part], [np.empty((len(i), 4)) for i in part]
+    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda k: lib.go(c.byref(p), q(g), q(R), len(part[k]), q(X[k]), q(V[k]), q(M[k]), 4, q(mark), q(O[k])), range(4)))
+    for i, o in zip(part, O): out[i] = o
+    return out
 def grid(world, foot, var, cal, C, no=160, gyr=10.0, off=False, starts=SS):
     Fs, X, V = [], [], []
     for i, j in C:
@@ -53,7 +57,7 @@ def grid(world, foot, var, cal, C, no=160, gyr=10.0, off=False, starts=SS):
             rng = np.random.default_rng([1, SS.index(s)]); a, b = F.M.sample(no, shape(Re * s, 1.0), F.g, min(60.0, 40 * Re * s), rng); xs.append(np.repeat(a[None], len(MC), 0)); vs.append(np.repeat(b[None], len(MC), 0))
         X.append(np.stack(xs).reshape(-1, 3)); V.append(np.stack(vs).reshape(-1, 3))
     M = np.broadcast_to(MC[None, :, None], (len(starts), len(MC), no)).ravel()
-    if "--compiled" in sys.argv: o = np.stack([lean(F, x, v, M, gyr, off, 0.03 * 10 ** LR[j]) for F, x, v, (i, j) in zip(Fs, X, V, C)])
+    if "--compiled" in sys.argv: o = np.stack([lean(F, x, v, M, gyr, off, 0.03 * 10 ** LR[j], 0.07 if no >= 160 else 0.1) for F, x, v, (i, j) in zip(Fs, X, V, C)])
     else: o = march(Fs, np.stack(X), np.stack(V), M, gyr, off=off)
     return o.reshape(len(C), len(starts), len(MC), no * 4), np.linalg.norm(np.stack(X), axis=2).reshape(len(C), len(starts), len(MC), no)
 if __name__ == "__main__":

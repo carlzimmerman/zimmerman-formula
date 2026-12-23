@@ -26,4 +26,4 @@
   halo's two footings disagreed. Now they are counted in all worlds. **It lowers the power for law against halo**; the power check committed before (3be3b0480c, canonical) was too good and is replaced. One variation is added that counts for FRAGILE: clusters that
   end within 0.05 radii have merged into one nucleus and are taken out.
 - **D9, what LOW POWER means here.** The criteria say "told apart in less than half of the cases". Taken as the mean over the eight made-up worlds of a pair (two truths, four start sizes), fixed before the opening. Canonical / alt: law against halo 0.54 / 0.60, law against stiff
-  0.91 / 0.95, halo against stiff 0.56 / 0.52. No pair is LOW POWER on average, but law against halo and halo against stiff are close to even odds, and below them for some start sizes.
+  0.91 / 0.94, halo against stiff 0.56 / 0.52. No pair is LOW POWER on average, but law against halo and halo against stiff are close to even odds, and below them for some start sizes.
