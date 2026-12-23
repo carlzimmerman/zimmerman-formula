@@ -6,7 +6,7 @@ Star clusters sink towards the middle of a galaxy, faster if the pull comes from
 
 ## What the four pictures are
 
-- **L**: a law on ordinary matter that acts at once. **It is not form B's action.** Lane FRB1 (under review) finds that the action's extra pull cannot follow a moving cluster at once.
+- **L**: a law on ordinary matter that acts at once. **It is not form B's action.** Lane FRB1 (`../FRB1_friction_in_form_b/`, checked by a blind second hand) finds that the action's extra pull cannot follow a moving cluster at once; it brakes like H instead, 1.7 to 4 times harder on elongated orbits.
 - **H**: a movable halo of the same pull. **S**: a stiff field of the same pull, which makes no wake.
 - **E**: L with the Perseus cluster's outside pull. That is AQUAL's version; form B's written rule has no outside pull.
 
