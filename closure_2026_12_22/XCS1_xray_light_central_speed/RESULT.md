@@ -34,7 +34,7 @@ c is the steepness of X-ray light with central speed at equal starlight. Line: c
 ## Post hoc (`xcs1_after.py`, `xcs1_wide_after.py`; set no word)
 - Small galaxies pull c down: below log L_B 10 it is 0.49 +- 1.31, with 11 of 56 detected. From 10 up it is 3.38 +- 1.74, and at KND1's star masses (log L_B 10.1 to 10.8, n 56) 3.39 +- 1.70. Cut by near infrared light instead (n 23), 1.08 +- 2.39.
 - Gas fitted beside the X-rays of ordinary stars: c 4.0 to 4.5 +- 2.2. It allows the need and allows no climb at 2 errors.
-- KND1's middle and top thirds, taken at their best values, ask for c = 6.6. The whole sample excludes that; the bigger galaxies are 1.8 errors below it. **After the correction of KND1's star masses (lane MSS1, same day) they ask for 8.7;** the bigger galaxies are then 3.1 errors below. The frozen line, 3.8 for a mere doubling, and the word do not change.
+- KND1's middle and top thirds, taken at their best values, ask for c = 6.6. The whole sample excludes that; the bigger galaxies are 1.8 errors below it. **After the correction of KND1's star masses (lane MSS1, same day) they ask for 8.7, after all repairs (lane MSS2) for about 8;** the bigger galaxies are then 3.1 errors below. The frozen line, 3.8 for a mere doubling, and the word do not change.
 - NGC 5273 and NGC 3998, two of the three galaxies that move c most, are remembered as having active nuclei (not checked), so their X-rays may not be gas.
 
 ## Checks
