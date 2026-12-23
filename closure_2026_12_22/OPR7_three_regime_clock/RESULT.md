@@ -2,6 +2,8 @@
 
 **Canonical: FAILS AT G6 (lensing of lone galaxies), for the halo that ends where the stiffness sets in. Alt: FAILS AT G6, for the same halo.** Graded apart, never pooled.
 
+**Read this with it (addendum A2, below): ordinary halos fail G6 too, on both footings.** So G6 alone does not rule this clock out. The clock misses by more (4.6 to 5.1 errors with neighbours, against 2.5 to 4.2).
+
 2026-12-22. Criteria frozen in 572d0751d6 before any scan. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Cold dark energy.
 
 ## In plain words
@@ -90,3 +92,27 @@ Files: `opr7_*.py` with their `.out` and `.json`, `DEPARTURES.md`. The smooth hi
 - **Why G6 needed no run with mu at each lens's redshift.** An earlier lens sees a stiffer clock, so mu is never below mu_L. The gate fails at every tabulated mu from 5 to 10 and at the end point of no halo. That it fails between 10 and that end point is read from the levelling off, not computed.
 - **Check from outside.** The equal-loss k_c agrees within 1 per Mpc with the second of the two programs quoted in the addendum, wherever both have a value; the first is about 10 per cent lower.
 - **Not run:** G8 for this history (a gate before it had emptied all members); a sabotage run of its own; FRS1's flux program with a history; the neighbours' halos at the redshift of the lenses. While mu falls, the switch-free history still puts energy into held halos, 1 to 5 per cent of a halo's own per Gyr today at p 2.5.
+
+## Addendum A2: ordinary halos through the same gate. G6 DOES NOT SEPARATE, on canonical and on alt
+
+Rule committed alone in cdcf489029, after OPR7's word was known and after a rough estimate by the lead; not blind. Program `opr7_a2.py`, output `opr7_a2.out`. The gate's own program and lines, with ordinary (NFW) halos in place of this action's halo.
+
+Largest miss in errors, canonical / alt (line 2):
+
+| halo | own halo only | with neighbours' halos | outer over inner light, with neighbours (sky 0.811 / 0.809) |
+|---|---|---|---|
+| ordinary, cut at R200 | 4.57 / 4.57 | 4.18 / 4.19 | 0.258 / 0.257 |
+| ordinary, out to 3 R200 | 3.22 / 3.22 | **2.52 / 2.53** | 0.492 / 0.490 |
+| ordinary, masses doubled, out to 3 R200 | 3.25 / 3.25 | 2.51 / 2.52 | 0.491 / 0.490 |
+| this clock, theta 0.8, mu_L 2 | 4.89 / 4.93 | 4.56 / 4.62 | 0.212 / 0.203 |
+| this clock, theta 0.8, mu_L 6.3 | 5.28 / 5.30 | 5.06 / 5.08 | 0.142 / 0.139 |
+
+**What it means.**
+- All three ordinary forms fail, so FAILS AT G6 is not by itself a reason to drop this clock. The frozen words of this page and of addendum A1 stay as they are.
+- **The misses are not equal.** Ordinary halos that go on to 3 R200 miss by half an error past the line and meet the gate's chi-square (5.9, line 9.49); this clock misses by 2 to 2.5 errors more. A2's sentence that OPR7 would then be "no evidence that this clock does worse than ordinary halos in light" goes too far. What this gate says is: worse than ordinary halos that reach far out, about as bad as ordinary halos cut at R200. No significance was worked out for the difference.
+- So far out (0.8 to 2.6 Mpc for the median lens) much of the light belongs to the surroundings. The gate counts only catalogued neighbours.
+- The like-for-like light tests, with ordinary halos and surroundings in the same fit, are CLF5 and KWH1: the one-piece halo is ruled out at 5 per Mpc and above and strained at 3.5; the whole halo with its shell is not objected to by light at 3.5 and 5.
+
+**Limits.** The two narrow fails depend on the halo recipe (Moster et al. 2013 with Duffy et al. 2008, no scatter, taken at redshift 0.25 while the lenses' median is 0.31; satellites get a central galaxy's halo). The doubled masses are not an independent form: the gate's free mass factor falls from 0.84 to 0.61 and undoes most of it. The lead's rough estimate (3.6 to 4.9 on own halos) was too high for the far-reaching form. No sabotage run. The output's KWH1 row is not to be used (DEPARTURES.md 16c). OPR7B's writer was asked the same question without these numbers; its answer is not in here.
+
+**Checks.** MK1's own-halo numbers at mu 0 and 3 return within 2.2e-5 errors on both footings; the neighbours' kernel agrees with the own-halo projection within 2.3e-5.
