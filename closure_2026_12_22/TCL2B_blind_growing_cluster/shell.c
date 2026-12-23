@@ -1,0 +1,75 @@
+/* TCL2 blind: round shells of cold matter (gravity, push of the threshold clock, loss, sideways motion)
+   and ordinary shells (gravity only) that join a body of given shape. Units kpc, Gyr, 1e12 Msun. */
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+typedef struct {double G,a0,OmL,H0,Om,rhoc0,eps,d0fac,d0const,tau,j,rmin,Mt,Rb0,Hobs,eta,t0,t1,win,dtmax;
+  int push,body,cosmo,grav;} P;
+typedef struct {double r;int i;} KEY;
+#define NT 16000
+static void isort(KEY*k,int n){for(int a=1;a<n;a++){KEY x=k[a];int b=a-1;while(b>=0&&k[b].r>x.r){k[b+1]=k[b];b--;}k[b+1]=x;}}
+static int kc(const void*a,const void*b){double x=((KEY*)a)->r,y=((KEY*)b)->r;return (x>y)-(x<y);}
+/* solves max(D0, E/(1+E)) + eps E = D, no push while D <= D0 */
+double push_E(double D,double D0,double eps){
+  if(D<=D0)return 0; double E=(D-D0)/eps; if(D0>=1||E<=D0*(1+E))return E;
+  double B=1+eps-D,S=sqrt(B*B+4*eps*D); return B>0?2*D/(B+S):(S-B)/(2*eps);}
+static double ha(const P*p,double t,double*z1){ /* H, and 1+z */
+  if(!p->cosmo){*z1=0;return p->H0;} double s=sqrt(p->OmL),x=1.5*s*p->H0*t;
+  *z1=1/(pow(p->Om/p->OmL,1./3)*pow(sinh(x),2./3)); return p->H0*s/tanh(x);}
+/* f: body's mass share inside x kpc of the unstretched body, even table on 0..2000 kpc */
+static inline double fb(const double*f,double x){if(x>=2000)return 1;double u=x*(NT/2000.);int i=(int)u;return f[i]+(u-i)*(f[i+1]-f[i]);}
+/* per snapshot and radius: K, b ; mb: body mass ; tt: first turn time ; stat: steps, largest E, ordinary shells left, body */
+int run(const P*p,int n,double*r,double*v,double*m,double*L,int no,double*ro,double*vo,double*mo,const double*f,
+        int ns,const double*ts,int nr,const double*R,double*outK,double*outb,double*mb,double*tt,double*stat){
+  KEY*k=malloc(n*sizeof(KEY)),*q=malloc((no+1)*sizeof(KEY));
+  double*a=calloc(n,8),*ao=calloc(no+1,8),*pm=malloc((n+1)*8),*pv=malloc((n+1)*8),*rt=calloc(n,8);
+  char*st=calloc(n,1); double Mb=0,t=p->t0,dt=0,Emax=0; int is=0,first=1; long step=0;
+  for(int i=0;i<n;i++){k[i].r=r[i];k[i].i=i;tt[i]=-1;}
+  for(int i=0;i<no;i++){q[i].r=ro[i];q[i].i=i;}
+  qsort(k,n,sizeof(KEY),kc);qsort(q,no,sizeof(KEY),kc);
+  double G=p->grav?p->G:0;
+  while(1){
+    double z1,H=ha(p,t,&z1),Rb=0, rhom=p->cosmo?p->rhoc0*z1*z1*z1:0,lam=p->cosmo?p->OmL*p->H0*p->H0:0;
+    double D0=p->d0const>0?p->d0const:p->d0fac*(p->cosmo?H/p->H0:1);
+    if(p->body){ int again=1; while(again){again=0; double x=Mb/p->Mt;if(x<.01)x=.01;
+        Rb=p->cosmo?p->Rb0*cbrt(x)*pow(p->Hobs/H,2./3):p->Rb0;
+        int c=0;while(c<no&&q[c].r<Rb){Mb+=mo[q[c].i];c++;}
+        if(c){memmove(q,q+c,(no-c)*sizeof(KEY));no-=c;again=p->cosmo;}}}
+    double sx=Rb>0?2000/Rb:0,cum=0,co=0,mn=1e30,ck=4*M_PI/3*rhom; int o=0;
+#define ORD(lim) while(o<no&&q[o].r<(lim)){int w=q[o].i;double y=q[o].r,Mo=cum+co+.5*mo[w]+(Rb>0?Mb*fb(f,y*sx):0);\
+        ao[w]=-G*Mo/(y*y)+lam*y;co+=mo[w];o++;}
+    for(int s=0;s<n;s++){int i=k[s].i;double x=k[s].r,ir=1/x; ORD(x)
+      double Mc=cum+.5*m[i],M=Mc+co+(Rb>0?Mb*fb(f,x*sx):0); cum+=m[i];
+      double g=-G*M*ir*ir+lam*x+L[i]*L[i]*ir*ir*ir;
+      if(p->push){double D=p->G*(Mc-ck*x*x*x)*ir*ir/p->a0,E=push_E(D,D0,p->eps);g+=p->a0*E;if(E>Emax)Emax=E;}
+      a[i]=g; pm[s]=M; }
+    ORD(1e300)
+    if(!first){ /* second half kick, turning points, loss */
+      for(int s=0;s<n;s++){int i=k[s].i;double nv=v[i]+a[i]*dt*.5;
+        if(st[i]==0&&nv<0){st[i]=1;rt[i]=r[i];tt[i]=t;L[i]=p->j*sqrt(p->G*pm[s]*r[i]);a[i]+=L[i]*L[i]/(r[i]*r[i]*r[i]);}
+        else if(st[i]==1&&nv>0&&r[i]<.9*rt[i])st[i]=2;
+        v[i]=nv;}
+      for(int s=0;s<no;s++){int i=q[s].i;vo[i]+=ao[i]*dt*.5;}
+      if(p->tau>0){double fac=exp(-dt/p->tau);pm[0]=pv[0]=0;
+        for(int s=0;s<n;s++){int i=k[s].i;pm[s+1]=pm[s]+m[i];pv[s+1]=pv[s]+m[i]*v[i];}
+        int lo=0,hi=0;for(int s=0;s<n;s++){double x=k[s].r;int i=k[s].i;
+          while(k[lo].r<x*(1-p->win))lo++; while(hi<n&&k[hi].r<=x*(1+p->win))hi++;
+          double V=(pv[hi]-pv[lo])/(pm[hi]-pm[lo]); v[i]=V+(v[i]-V)*fac; if(st[i]==2)L[i]*=fac;}}
+    }
+    first=0;
+    while(is<ns&&t>=ts[is]-1e-10){ int s=0,w=0;double c=0,d=0;
+      for(int h=0;h<nr;h++){while(s<n&&k[s].r<R[h])c+=m[k[s++].i];while(w<no&&q[w].r<R[h])d+=mo[q[w++].i];
+        double u=p->G/(p->a0*R[h]*R[h]);outK[is*nr+h]=u*c;outb[is*nr+h]=u*(d+(Rb>0?Mb*fb(f,R[h]*sx):0));}
+      mb[is]=Mb;is++;}
+    if(t>=p->t1-1e-10)break;
+    for(int i=0;i<n;i++){double x=fabs(a[i])/r[i],y=v[i]/r[i];y*=y;if(y>x)x=y;x=1/x;if(x<mn)mn=x;}
+    for(int s=0;s<no;s++){int i=q[s].i;double x=fabs(ao[i])/ro[i],y=vo[i]/ro[i];y*=y;if(y>x)x=y;x=1/x;if(x<mn)mn=x;}
+    dt=p->eta*sqrt(mn);if(dt>p->dtmax)dt=p->dtmax;if(p->cosmo&&dt>.1*p->eta*t)dt=.1*p->eta*t;if(p->tau>0&&dt>.05*p->tau)dt=.05*p->tau;
+    double te=is<ns?ts[is]:p->t1; if(t+dt>te)dt=te-t; else if(t+2*dt>te)dt=.5*(te-t);
+    for(int i=0;i<n;i++){v[i]+=a[i]*dt*.5;r[i]+=v[i]*dt;
+      if(r[i]<p->rmin){r[i]=2*p->rmin-r[i];v[i]=-v[i];if(st[i]==1)st[i]=2;}}
+    for(int s=0;s<no;s++){int i=q[s].i;vo[i]+=ao[i]*dt*.5;ro[i]+=vo[i]*dt;q[s].r=ro[i];}
+    for(int s=0;s<n;s++)k[s].r=r[k[s].i];
+    isort(k,n);isort(q,no); t+=dt; step++; }
+  stat[0]=step;stat[1]=Emax;stat[2]=no;stat[3]=Mb;
+  free(k);free(q);free(a);free(ao);free(pm);free(pv);free(rt);free(st);return 0;}
