@@ -1,0 +1,82 @@
+== common tool: s is the cubic coefficient (K = 1)
+PASS E = B^2 + p^2/2 + sqrt(s) p^3/(3B) + s p^4/(4B^2) + ...
+== way 2: full transform in (P, A). At given x: E/A^2 = w+s, g/A = y, q/A = 2s+2w-xy
+PASS E* = E at the same point (degree 2 in (P,A))
+  sign -1 c = 1/(2s): first orders that fail: [(6, 1/(36*s)), (7, 1/(12*s)), (8, 13/(80*s))]
+PASS mirror holds through order 5 for EVERY s and fails at order 6 with a coefficient that has no root
+  sign 1 c = 1/(2s): first orders that fail: [(3, -2/3), (4, -2), (5, -22/5)]
+PASS without mirror it fails at order 3 for every s
+  order 0 needs s = c^2 4 s^2, c = 1/(2s) (up to sign); taking c = 1 by hand gives s = 1/2
+== joint convexity in (P, A): 2(w+s)w'' >= w'^2, i.e. s >= x^2/2 - w;  max of the right side for x > 0: -3.3335833834243575e-13
+PASS least s for joint convexity is 0
+== way 3: four-sphere, V4 = 8 pi^2/(3 H^4), H^2 = 2 s A^2/3
+PASS Euclidean action = -pi/(G H^2) = -(horizon entropy x hbar)
+PASS A x flux = 2 pi/(G H^2), no s left
+== way 4: G carried by a field f, V = lam A^2 f^2 + al f^4 + be A^4
+PASS steady G needs f V_f = 4 V, i.e. lam A^2 f^2 + 2 be A^4 = 0; al drops out
+  al = be = 0, H constant, f = exp(u H t): [(2*xi/(4*xi + 1), xi*(6*xi + 1)*(16*xi + 3)/(4*xi + 1)**2)]
+  one loop of f, flat space, dV/dln mu = V_ff^2/(32 pi^2) (hbar = 1): beta_lam = 3*al*lam/(2*pi**2)  beta_al = 9*al**2/(2*pi**2)  beta_be = lam**2/(8*pi**2)
+PASS beta_lam = 3 al lam/(2 pi^2): zero at lam > 0 only for al = 0, and then for every lam
+== way 1: law at work at horizon strength, m = 0, Lambda = 1, a = A/sqrt(Lambda) = 1/sqrt(2 s)
+  deep limit: (9.740249428254072e-05, 0.0012741180985213927, 3.6309751368312165e-10) r_j/r_0 = 0.7370734666241342
+PASS reproduces ONEMU 0.4^(1/3) = 0.737
+  body of radius 4 GM; Newton's own limit (pull zero at the surface) GM sqrt(Lambda) = 0.1768
+   s     0.001: joins at 13/16 masses, no gap True, largest 0.0459 = 0.2598 of Newton's; beyond: no charge at the surface; r_j 0.173, pull there 0.0656 a0
+   s      0.01: joins at 13/16 masses, no gap True, largest 0.0647 = 0.3661 of Newton's; beyond: no charge at the surface; r_j 0.225, pull there 0.133 a0
+   s       0.1: joins at 14/16 masses, no gap True, largest 0.0878 = 0.4966 of Newton's; beyond: no charge at the surface; r_j 0.321, pull there 0.287 a0
+   s       0.5: joins at 14/16 masses, no gap True, largest 0.1049 = 0.5934 of Newton's; beyond: no charge at the surface; r_j 0.373, pull there 0.465 a0
+   s         1: joins at 15/16 masses, no gap True, largest 0.1121 = 0.6340 of Newton's; beyond: no charge at the surface; r_j 0.443, pull there 0.616 a0
+   s       1.5: joins at 15/16 masses, no gap True, largest 0.1162 = 0.6573 of Newton's; beyond: no charge at the surface; r_j 0.455, pull there 0.692 a0
+   s         3: joins at 15/16 masses, no gap True, largest 0.1229 = 0.6951 of Newton's; beyond: no charge at the surface; r_j 0.476, pull there 0.845 a0
+   s     12.57: joins at 15/16 masses, no gap True, largest 0.1353 = 0.7651 of Newton's; beyond: no charge at the surface; r_j 0.517, pull there 1.27 a0
+   s      34.4: joins at 15/16 masses, no gap True, largest 0.1427 = 0.8072 of Newton's; beyond: no charge at the surface; r_j 0.541, pull there 1.68 a0
+   s     50.27: joins at 15/16 masses, no gap True, largest 0.1452 = 0.8215 of Newton's; beyond: no charge at the surface; r_j 0.549, pull there 1.86 a0
+   s      59.2: joins at 15/16 masses, no gap True, largest 0.1462 = 0.8271 of Newton's; beyond: no charge at the surface; r_j 0.553, pull there 1.95 a0
+   s       200: joins at 15/16 masses, no gap True, largest 0.1531 = 0.8662 of Newton's; beyond: no charge at the surface; r_j 0.575, pull there 2.71 a0
+   s      1000: joins at 15/16 masses, no gap True, largest 0.1601 = 0.9059 of Newton's; beyond: no charge at the surface; r_j 0.598, pull there 4.15 a0
+   s     1e+05: joins at 15/16 masses, no gap True, largest 0.1710 = 0.9674 of Newton's; beyond: no charge at the surface; r_j 0.635, pull there 13.6 a0
+  body of radius 10 GM; Newton's own limit (pull zero at the surface) GM sqrt(Lambda) = 0.0447
+   s     0.001: joins at 12/16 masses, no gap True, largest 0.0096 = 0.2144 of Newton's; beyond: no charge at the surface; r_j 0.093, pull there 0.0464 a0
+   s      0.01: joins at 13/16 masses, no gap True, largest 0.0136 = 0.3048 of Newton's; beyond: no charge at the surface; r_j 0.135, pull there 0.0997 a0
+   s       0.1: joins at 13/16 masses, no gap True, largest 0.0188 = 0.4209 of Newton's; beyond: no charge at the surface; r_j 0.171, pull there 0.2 a0
+   s       0.5: joins at 14/16 masses, no gap True, largest 0.0229 = 0.5128 of Newton's; beyond: no charge at the surface; r_j 0.220, pull there 0.341 a0
+   s         1: joins at 14/16 masses, no gap True, largest 0.0247 = 0.5534 of Newton's; beyond: no charge at the surface; r_j 0.234, pull there 0.418 a0
+   s       1.5: joins at 14/16 masses, no gap True, largest 0.0258 = 0.5772 of Newton's; beyond: no charge at the surface; r_j 0.242, pull there 0.471 a0
+   s         3: joins at 14/16 masses, no gap True, largest 0.0276 = 0.6173 of Newton's; beyond: no charge at the surface; r_j 0.256, pull there 0.577 a0
+   s     12.57: joins at 15/16 masses, no gap True, largest 0.0311 = 0.6955 of Newton's; beyond: no charge at the surface; r_j 0.308, pull there 0.912 a0
+   s      34.4: joins at 15/16 masses, no gap True, largest 0.0333 = 0.7452 of Newton's; beyond: no charge at the surface; r_j 0.326, pull there 1.21 a0
+   s     50.27: joins at 15/16 masses, no gap True, largest 0.0341 = 0.7626 of Newton's; beyond: no charge at the surface; r_j 0.333, pull there 1.34 a0
+   s      59.2: joins at 15/16 masses, no gap True, largest 0.0344 = 0.7699 of Newton's; beyond: no charge at the surface; r_j 0.335, pull there 1.41 a0
+   s       200: joins at 15/16 masses, no gap True, largest 0.0366 = 0.8188 of Newton's; beyond: no charge at the surface; r_j 0.354, pull there 1.96 a0
+   s      1000: joins at 15/16 masses, no gap True, largest 0.0389 = 0.8705 of Newton's; beyond: no charge at the surface; r_j 0.373, pull there 3.02 a0
+   s     1e+05: joins at 15/16 masses, no gap True, largest 0.0427 = 0.9549 of Newton's; beyond: no charge at the surface; r_j 0.405, pull there 9.98 a0
+  body of radius 30 GM; Newton's own limit (pull zero at the surface) GM sqrt(Lambda) = 0.0086
+   s     0.001: joins at 10/16 masses, no gap True, largest 0.0015 = 0.1771 of Newton's; beyond: no charge at the surface; r_j 0.045, pull there 0.0319 a0
+   s      0.01: joins at 11/16 masses, no gap True, largest 0.0022 = 0.2540 of Newton's; beyond: no charge at the surface; r_j 0.063, pull there 0.0672 a0
+   s       0.1: joins at 12/16 masses, no gap True, largest 0.0031 = 0.3563 of Newton's; beyond: no charge at the surface; r_j 0.088, pull there 0.141 a0
+   s       0.5: joins at 13/16 masses, no gap True, largest 0.0038 = 0.4417 of Newton's; beyond: no charge at the surface; r_j 0.111, pull there 0.238 a0
+   s         1: joins at 13/16 masses, no gap True, largest 0.0041 = 0.4810 of Newton's; beyond: no charge at the surface; r_j 0.119, pull there 0.292 a0
+   s       1.5: joins at 13/16 masses, no gap True, largest 0.0043 = 0.5045 of Newton's; beyond: no charge at the surface; r_j 0.123, pull there 0.33 a0
+   s         3: joins at 13/16 masses, no gap True, largest 0.0047 = 0.5448 of Newton's; beyond: no charge at the surface; r_j 0.131, pull there 0.405 a0
+   s     12.57: joins at 14/16 masses, no gap True, largest 0.0054 = 0.6273 of Newton's; beyond: no charge at the surface; r_j 0.157, pull there 0.634 a0
+   s      34.4: joins at 14/16 masses, no gap True, largest 0.0059 = 0.6821 of Newton's; beyond: no charge at the surface; r_j 0.169, pull there 0.845 a0
+   s     50.27: joins at 14/16 masses, no gap True, largest 0.0060 = 0.7018 of Newton's; beyond: no charge at the surface; r_j 0.173, pull there 0.941 a0
+   s      59.2: joins at 14/16 masses, no gap True, largest 0.0061 = 0.7102 of Newton's; beyond: no charge at the surface; r_j 0.174, pull there 0.985 a0
+   s       200: joins at 15/16 masses, no gap True, largest 0.0066 = 0.7676 of Newton's; beyond: no charge at the surface; r_j 0.197, pull there 1.42 a0
+   s      1000: joins at 15/16 masses, no gap True, largest 0.0072 = 0.8311 of Newton's; beyond: no charge at the surface; r_j 0.211, pull there 2.2 a0
+   s     1e+05: joins at 15/16 masses, no gap True, largest 0.0081 = 0.9393 of Newton's; beyond: no charge at the surface; r_j 0.236, pull there 7.37 a0
+PASS bodies are joined at every s tried
+== every value of s and kappa tried (canonical / alt)
+   duality with c = 1                 s       0.5 kappa 5.013 / 4.149  errors +86.0 / +85.7
+   H = A (equal temperatures)         s       1.5 kappa 2.894 / 2.396  errors +46.0 / +45.9
+   H = 2A                             s         6 kappa 1.447 / 1.198  errors +18.7 / +18.7
+   H = 2 pi A                         s     59.22 kappa 0.4607 / 0.3813  errors +0.1 / +0.1
+   rest term A^2/(16 pi G)            s      0.25 kappa 7.09 / 5.868  errors +125.2 / +124.8
+   A^2/(8 pi G), Lambda = A^2         s       0.5 kappa 5.013 / 4.149  errors +86.0 / +85.7
+   A^2/(4 pi G)                       s         1 kappa 3.545 / 2.934  errors +58.3 / +58.1
+   A^2/G                              s     12.57 kappa 1 / 0.8276  errors +10.3 / +10.2
+   cut omega = k at W's own scale k0  s  0.006333 kappa 44.55 / 36.87  errors +831.9 / +829.4
+   the same, 2 pi k0                  s      9.87 kappa 1.128 / 0.9339  errors +12.7 / +12.7
+   the same, 4 pi k0                  s     157.9 kappa 0.2821 / 0.2335  errors -3.3 / -3.3
+FAILS 0
+exit 0
