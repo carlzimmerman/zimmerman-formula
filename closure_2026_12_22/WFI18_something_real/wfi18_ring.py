@@ -75,10 +75,10 @@ if __name__ == "__main__":
         if mode == "mutate": P_(("PASS" if not any(x == "FAVOURED" for x in w.values()) and float(Y @ np.linalg.inv(Cs) @ Y) < 110 else "FAIL") + f" random points for lenses: signal against nothing {float(Y @ np.linalg.inv(Cs) @ Y):.1f} for 66; no pattern may be favoured")
         else:
             r = Run(Z["kids"], Sim()); a = [r.c[i, "all"]["A"][0] for i in range(NC)]; P_(("PASS" if max(abs(np.array(a) - (.62, .74, .60))) < .01 else "FAIL") + f" WFI7's class amplitudes on KiDS {f2(a, 3)}")
-            W = 1 / np.diag(Cs).reshape(2, NC, NR); y, t = Y.reshape(2, NC, NR), P.T.reshape(2, NC, NR); P_("rings at, kpc            " + " ".join(f"{x:9.0f}" for x in rm))
-            for i in range(NC): R = (W * t * y)[:, i].sum(0) / (W * t * t)[:, i].sum(0); e = (W * t * t)[:, i].sum(0) ** -.5; P_(f"sky over simulated {NAMES[i]:6s}" + " ".join(f"{x:5.2f}+-{z:.2f}"[:10].rjust(9) for x, z in zip(R, e)))
-            R = (W * t * y).sum((0, 1)) / (W * t * t).sum((0, 1)); e = (W * t * t).sum((0, 1)) ** -.5; P_("all classes              " + " ".join(f"{x:5.2f}+-{z:.2f}"[:10].rjust(9) for x, z in zip(R, e)))
-            for k in PT: j = P.M[k][np.abs(P.g[k] - b[k][1]).argmin()].reshape(2, NC, NR); P_(f"  best {k} {LAB[k]:16s}" + " ".join(f"{x:9.2f}" for x in (W * t * j).sum((0, 1)) / (W * t * t).sum((0, 1))))
+            W = 1 / np.diag(Cs).reshape(2, NC, NR); y, t = Y.reshape(2, NC, NR), P.T.reshape(2, NC, NR); P_("rings at, kpc            " + " ".join(f"{x:10.0f}" for x in rm))
+            for i in range(NC): R = (W * t * y)[:, i].sum(0) / (W * t * t)[:, i].sum(0); e = (W * t * t)[:, i].sum(0) ** -.5; P_(f"sky over simulated {NAMES[i]:6s}" + " ".join(f"{x:.2f}+-{z:.2f}".rjust(10) for x, z in zip(R, e)))
+            R = (W * t * y).sum((0, 1)) / (W * t * t).sum((0, 1)); e = (W * t * t).sum((0, 1)) ** -.5; P_("all classes              " + " ".join(f"{x:.2f}+-{z:.2f}".rjust(10) for x, z in zip(R, e)))
+            for k in PT: j = P.M[k][np.abs(P.g[k] - b[k][1]).argmin()].reshape(2, NC, NR); P_(f"  best {k} {LAB[k]:16s}" + " ".join(f"{x:10.2f}" for x in (W * t * j).sum((0, 1)) / (W * t * t).sum((0, 1))))
             ix = np.arange(66); ri, sk, cl = ix % NR, ix // 33, (ix % 33) // NR
             for lab, sel in (("KiDS", sk == 0), ("DECADE", sk == 1), ("without 60 to 95 kpc", ri > 1), ("to 550 kpc", ri < 9), ("light class", cl == 0), ("middle class", cl == 1), ("heavy class", cl == 2)): grade(Pat(o, Cs, sel), Y, lab)
             for n in ("desi", "fresh"): d, e3, e1, bx = speeds_io(n); z = {q: float(np.mean(d - v)) for q, v in bx.items()}; P_(f"[{n}] speeds: ln(pull inside 150 kpc over outside), sky less box, by class {f2(d - bx[.5])} +- {f2(e3)}; mean {z[.5]:+.3f} +- {e1:.3f} with half the orphans ({z[0.]:+.3f} with none, {z[1.]:+.3f} with all): " + ("SAME AS SIMULATED" if abs(z[.5]) < 3 * e1 else "LOWER INSIDE" if z[.5] < 0 else "LOWER OUTSIDE"))

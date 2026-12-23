@@ -1,7 +1,7 @@
 """WFI18 part B: nine candidates with one number each against light, speeds and numbers, with WFI10's tables and errors. python3 -W ignore -B wfi18_joint.py prep <kids|new|far> <noise> | predict | checks | fit
 prep: class amplitudes of the light and how each candidate moves the simulated ones -> STORE18/light_*.pkl. kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing."""
 import sys; A_ = sys.argv[1:]; sys.argv = [sys.argv[0], "x", "x"]
-from wfi18_lib import *; SG = (0., .1, .2, .3); OUT = []; f2 = lambda x, d=2: " ".join(f"{v:.{d}f}" for v in np.atleast_1d(x)); k0 = list(K).index(0.); NB = {("desi", 0.): (1, 2), ("desi", .1): (1, 2), ("desi", .2): (1, 2, 3), ("desi", .3): (1, 2), ("fresh", 0.): (1, 2), ("fresh", .1): (1,), ("fresh", .2): (1,), ("fresh", .3): (1,)}
+from wfi18_lib import *; SG = (0., .1, .2, .3); OUT = []; f2 = lambda x, d=2: " ".join(f"{v:.{d}f}" for v in np.atleast_1d(x)); k0 = list(K).index(0.); NB = {("desi", 0.): (1, 2), ("desi", .1): (1, 2), ("desi", .2): (1, 2), ("desi", .3): (1, 2), ("fresh", 0.): (1, 2), ("fresh", .1): (1,), ("fresh", .2): (1,), ("fresh", .3): (1,)}
 def P_(s=""): print(s, flush=True); OUT.append(s)
 def farsky():
     """DECADE with its two far distance bins only, extra sources taken out, as in wfi7_rival.py"""
@@ -20,7 +20,7 @@ def lit(which, sg):
 class World:
     """light, speeds and numbers for one pairing of skies, tables at four noises"""
     def __init__(s, which, nm, cut="all", half=1., use=("light", "speed", "number"), nd=45):
-        s.use, s.half = use, half; s.T = [(lit(which, g), speeds(nm, boxes(nm, g, NB[nm, g]), cut)) for g in SG]; J = [Joint(l, v, half=half, use=use) for l, v in s.T]; s.J = J; s.ax = [np.linspace(J[0].lo[i], J[0].hi[i], nd) for i in range(3)]; z = [np.append(a, 0.) for a in s.ax]; s.R = []
+        s.use, s.half = use, half; s.T = [(lit(which, g), speeds_n(nm, g, cut)) for g in SG]; J = [Joint(l, v, half=half, use=use) for l, v in s.T]; s.J = J; s.ax = [np.linspace(J[0].lo[i], J[0].hi[i], nd) for i in range(3)]; z = [np.append(a, 0.) for a in s.ax]; s.R = []
         for (l, v), j in zip(s.T, J):
             t = lambda tab, own, i: np.interp(z[i], own["D"][::-1, i], tab[::-1, i]); s.R.append(dict(G=[t(l["G"], l, i) for i in range(3)], P=[[t(v["P"][:, q], v, i) for i in range(3)] for q in range(len(Q))], M=[[t(v["M"][:, q], v, i) for i in range(3)] for q in range(len(Q))]))
         l, v = s.T[0]; s.resp = np.array([(np.interp(-.2, v["D"][::-1, i], (v["P"][:, 2, i])[::-1]) - v["P"][k0, 2, i]) / (.2 * np.log(10) * 2 / 3) for i in range(3)])      # how much of a change in the virial speed squared (mass^(2/3)) the box's companions show; half the orphans
@@ -31,11 +31,12 @@ class World:
         o = {}; o["light"] = [mix(l0["a"], l1["a"])[i] - m[i] * mix(R0["G"][i], R1["G"][i]) for i in range(3)]
         for nm, tb, d in (("speed", "P", dp), ("number", "M", dn)): o[nm] = [(1 - f) * mix(R0[tb][j][i], R1[tb][j][i]) + f * mix(R0[tb][j + 1][i], R1[tb][j + 1][i]) - d[i] for i in range(3)]
         return o
+    def cov(s, u, c): sg = c.get("N", 0.) * 10; a = min(int(sg), 2); f = sg - a; return (1 - f) * s.J[a].C[u] + f * s.J[a + 1].C[u]          # errors at that noise
     def chi(s, q, c, free):
         """lowest chi-square over the halo masses (free) or with them as simulated, and where"""
         o = s.res(q, c); t = 0.; sl = slice(0, -1) if free else slice(-1, None); sh = lambda x, i: x[sl].reshape([-1 if k == i else 1 for k in range(3)])
         for u in s.use:
-            C = s.J[0].C[u]; r = [sh(o[u][i], i) for i in range(3)]
+            C = s.cov(u, c); r = [sh(o[u][i], i) for i in range(3)]
             for i in range(3):
                 t = t + C[i, i] * r[i] ** 2
                 for j in range(i): t = t + 2 * C[i, j] * r[i] * r[j]
@@ -58,14 +59,20 @@ class World:
     def polish(s, o):
         """halo masses and orphans' share off the grid, the candidate's number held"""
         c = o[4]; at = lambda r: {u: np.array([np.interp(x, s.ax[i], r[u][i][:-1]) for i, x in enumerate(at.D)]) for u in s.use}
+        CV = {u: s.cov(u, c) for u in s.use}
         def fun(p):
-            at.D = p[:3]; r = at(s.res(p[3], c)); v = sum(float(r[u] @ s.J[0].C[u] @ r[u]) for u in s.use); return v if np.isfinite(v) else 1e6
+            at.D = p[:3]; r = at(s.res(p[3], c)); v = sum(float(r[u] @ CV[u] @ r[u]) for u in s.use); return v if np.isfinite(v) else 1e6
         m = minimize(fun, np.r_[o[1], o[3]], method="Powell", bounds=[(a[0], a[-1]) for a in s.ax] + [(0, 1)], options=dict(xtol=1e-3, ftol=1e-5))
         if m.fun >= o[0]: return o
         fun(m.x); r = at(s.res(m.x[3], c)); return float(m.fun), m.x[:3], {u: r[u].tolist() for u in s.use}, float(m.x[3]), c
 FREE = dict(S=np.linspace(.3, 1.4, 23), V=np.linspace(.6, 3., 25), G=np.linspace(0, 3, 13), E=GRID["E"], C=GRID["C"], N=np.linspace(0, .3, 13), K=np.exp(np.linspace(np.log(.4), np.log(6), 28)))
 LIM = dict(S=np.linspace(.90, 1.1, 5), V=np.linspace(1., 1.2, 5), G=np.linspace(0, 1, 5), E=GRID["E"], C=np.array([0., .05, .1, .15, .2]), N=np.linspace(0, .15, 7), K=np.exp(np.linspace(np.log(.7), np.log(1.4), 9)))       # S: a slip that acts everywhere (each E_G survey about 10 per cent)
 REAL, ORD = ("S", "V", "E", "C"), ("N", "K", "G"); FULL = dict(S="slip, light over motion", V="companions faster than the mass says", G="gas pushed out", E="halo ends early, virial radii", C="core, virial radii", N="star-mass noise, dex", K="companions per halo", D="one shift of halo mass, dex")
+def speeds_n(nm, sg, cut):
+    """WFI10's speeds and numbers at noise sg; on DESI the numbers are set beside the untouched box, WFI5's yardstick, as WFI13 repaired it (departure D7)"""
+    B = boxes(nm, sg, NB[nm, sg]); v = speeds(nm, B, cut)
+    if nm == "desi": wn = 1 / E5.reshape(3, 3) ** 2; wn /= wn.sum(0); v["M"] = v["M"] - (np.log(B["N"][k0, -1] / boxes(nm, 0., NB[nm, 0.])["N"][k0, -1]).reshape(3, 3) * wn).sum(0)
+    return v
 def shift(w):
     """candidate D: one shift of log halo mass, all classes, orphans free"""
     o = (9e9,); g = np.linspace(-.6, .3, 37)
@@ -73,7 +80,7 @@ def shift(w):
         r = w.res(q, {})
         for d in g:
             c = 0.
-            for u in w.use: x = np.array([np.interp(d, w.ax[i], r[u][i][:-1]) for i in range(3)]); c += float(x @ w.J[0].C[u] @ x)
+            for u in w.use: x = np.array([np.interp(d, w.ax[i], r[u][i][:-1]) for i in range(3)]); c += float(x @ w.cov(u, {}) @ x)
             if c < o[0]: o = (c, d, q)
     return o
 def show(b, dof, w): p = chi2.sf(b[0], dof); return f"chi-square {b[0]:5.1f} for {dof} (chance {p:.2g}); " + ", ".join(f"{k} {v:.2f}" for k, v in b[4].items()) + f"; orphans {b[3]:.2f}; halo mass {f2(b[1])}; left: " + "; ".join(f"{u} {f2(v)}" for u, v in b[2].items())
@@ -93,6 +100,7 @@ if __name__ == "__main__":
         def ck(ok, s):
             global bad; bad += not ok; P_(("PASS " if ok else "FAIL ") + s)
         for n, ref in (("desi", 28.9), ("fresh", 21.6)): b = W["kids", n].best(True, {}, np.linspace(0, 1, 21)); ck(abs(b[0] - ref) < .3, f"(1) {n}: no candidate, KiDS light: {b[0]:.2f}, WFI10 {ref}; halo mass {f2(b[1])}, orphans {b[3]:.2f}")
+        for n, ref in (("desi", (23.2, 17.6, 12.7)), ("fresh", (18.1, 12.9, 8.9))): x = [W["kids", n].best(True, {"N": [g]}, np.linspace(0, 1, 21))[0] for g in SG[1:]]; ck(np.abs(np.array(x) - ref).max() < .3, f"(1b) {n}: noise 0.1, 0.2, 0.3, KiDS light: {f2(x, 1)}, WFI13 {f2(ref, 1)}")
         for n in ("desi", "fresh"):
             w = World(("kids", "new"), n); D0 = np.array([-.1, -.1, -.1])
             for l, v in w.T: l["a"] = .7 * np.array([np.interp(D0[i], l["D"][::-1, i], l["G"][::-1, i]) for i in range(3)])
