@@ -8,7 +8,7 @@ Needs mfg2_radii.npz. kappa = 1/2 FITTED; footings never pooled. Adopts nothing.
 import json, os, sys
 import numpy as np
 import mfg2_fast
-HERE = os.path.dirname(os.path.abspath(__file__)); Z = np.load(os.environ.get("RADII", os.path.join(HERE, "mfg2_radii.npz"))); DATA = os.environ.get("DATA", os.path.join(HERE, "mfg2_data.json")); W, FT = "LEHS", tuple(os.environ.get("FOOT", "canonical alt").split()); MUT = "MUTATE" in os.environ
+HERE = os.path.dirname(os.path.abspath(__file__)); Z = dict(np.load(os.environ.get("RADII", os.path.join(HERE, "mfg2_radii.npz")))); DATA = os.environ.get("DATA", os.path.join(HERE, "mfg2_data.json")); W, FT = "LEHS", tuple(os.environ.get("FOOT", "canonical alt").split()); MUT = "MUTATE" in os.environ
 ALL = {g["id"]: g for g in json.load(open(os.path.join(HERE, "mfg2_sample_blind.json")))["galaxies"]}; S = [ALL[str(i)] for i in Z["ids"]]; n = len(S); ls = np.log(Z["SS"]); A = lambda k: np.array([g[k] for g in S], float)
 lR, lM, N = np.log(A("Re") / 1.9), A("logM") * np.log(10), A("NGC"); light = A("logM") < 8; stand = 1.4 / np.sqrt(2 * np.maximum(0.42 * N, 3))
 NQ = 181; QG = np.linspace(np.log(0.35), np.log(9), NQ); TAU = (0.1, 0.2, 0.3, 0.45, 0.65, 0.9); K = [np.exp(-0.5 * ((QG[:, None] - QG[None]) / x) ** 2) for x in TAU]; K = [k / k.sum(0) for k in K]
@@ -16,7 +16,7 @@ LO, HI = np.array([QG[0], -2, -1, -1]), np.array([QG[-1], 1.5, 1, 1]); lin = np.
 dense = np.argsort(np.argsort(lM - 2 * lR)); swap = np.argsort(lM - 2 * lR)[::-1][dense]                                 # MUTATE: the densest galaxy gets the forecast of the thinnest, and so on
 def forecast(w, foot, var, analysis=True):
     """ln(radius / effective radius) on the fine list of start sizes, [galaxy, start]"""
-    k = f"{w}_{foot}_{var}"; Y = Z[k if k in Z.files else f"{w}_{foot}_base"]; Y = Y[swap] if MUT and analysis else Y; return np.array([np.interp(QG, ls[np.isfinite(y)], y[np.isfinite(y)]) for y in Y])                # a start so wide that no cluster is left keeps the last radius that exists
+    k = f"{w}_{foot}_{var}"; Y = Z[k if k in Z else f"{w}_{foot}_base"]; Y = Y[swap] if MUT and analysis else Y; return np.array([np.interp(QG, ls[np.isfinite(y)], y[np.isfinite(y)]) for y in Y])                # a start so wide that no cluster is left keeps the last radius that exists
 class Fit:
     """one selection of galaxies, one break of the start rule, one or two scatters"""
     def __init__(s, y, err, sel=None, brk=8.0, two=False):
@@ -62,8 +62,8 @@ class Fit:
         return np.array(out)
 PAIRS = [("L", "H"), ("L", "S"), ("E", "H"), ("E", "S")]
 def pair_word(D, same): return "CANNOT TELL" if abs(D) < 6 else ("PREFERRED" if same >= 0.95 else "LEANS")
-def words(y, err, foot, var="base", ns=300, nr=1000, seed=5, only=None, **kw):
-    F = Fit(y, err, **kw); P = [forecast(w, foot, var) for w in W]; Ts = [F.terms(p) for p in P]; B = [F.best(t) for t in Ts]; sf = F.surface(); R = F.redraw(Ts, B, nr, np.random.default_rng([seed, 1])); out = dict(world={}, pair={}, B=B, Ts=Ts, F=F)
+def words(y, err, foot, var="base", ns=300, nr=1000, seed=5, only=None, on=W, **kw):
+    F = Fit(y, err, **kw); P = [forecast(w, foot, var if w in on else "base") for w in W]; Ts = [F.terms(p) for p in P]; B = [F.best(t) for t in Ts]; sf = F.surface(); R = F.redraw(Ts, B, nr, np.random.default_rng([seed, 1])); out = dict(world={}, pair={}, B=B, Ts=Ts, F=F)
     if only is None:
         for a, w in enumerate(W):
             rng = np.random.default_rng([seed, 2, a]); f0 = B[a][0] - sf; f = []
@@ -72,19 +72,20 @@ def words(y, err, foot, var="base", ns=300, nr=1000, seed=5, only=None, **kw):
     for a, b in (PAIRS if only is None else [only]):
         i, j = W.index(a), W.index(b); D = B[j][0] - B[i][0]; d = R[j] - R[i]; same = float(np.mean(d * np.sign(D) > 0)); w = pair_word(D, same); out["pair"][a + b] = ((a if D > 0 else b) + " " + w if w != "CANNOT TELL" else w), D, same
     out["all"] = {a + b: B[j][0] - B[i][0] for i, a in enumerate(W) for j, b in enumerate(W) if i < j}; return out
+INFO = "(apart in all four)"                                                                                             # printed only: the criteria name L and E; the first run after the opening had all four (DEPARTURES.md D12)
 def show(o): return " | ".join(f"{w}: {v[0]} (p {v[1]:.3f})" for w, v in o["world"].items()) + (" || " if o["world"] else "") + " | ".join(f"{k[0]} against {k[1]}: {v[0]} ({v[1]:+.1f}, {v[2]:.2f})" for k, v in o["pair"].items())
 def chain(y, err, foot, quick=False):
     base = words(y, err, foot, ns=200 if quick else 1000); print(f"\n== {foot} ==\nMAIN  " + show(base)); print("      all six differences D (first world ahead if positive):", {k: round(v, 1) for k, v in base["all"].items()})
     for w, b in zip(W, base["B"]): print(f"      {w}: best start {np.exp(b[1][0]):.2f} R_e at 1.9 kpc and 3e8 Msun, powers: radius {b[1][1]:+.2f}, mass {b[1][2]:+.2f}, extra below 1e8 {b[1][3]:+.2f}, scatter {TAU[b[2]]}; median start of the light galaxies {base['world'][w][2]:.2f} R_e; misfit against a smooth surface {base['world'][w][3]:+.1f}")
     b = base["B"][0]; q = np.clip(b[1] @ base["F"].X, QG[0], QG[-1]); sh = np.array([np.interp(a, QG, p) for a, p in zip(q, forecast("L", foot, "base"))]) - q; X = np.stack([np.ones(n), lR, lM, sh], 1); wt = 1 / np.sqrt(err ** 2 + 0.3 ** 2); c, *_ = np.linalg.lstsq(X * wt[:, None], y * wt, rcond=None); r = (y - X @ c) * wt; Cv = np.linalg.inv((X * wt[:, None]).T @ (X * wt[:, None])) * (r @ r) / (n - 4); print(f"      information: slope of ln(R_GC/R_e) on L's shrinking at fixed mass and size {c[3]:+.2f} +- {np.sqrt(Cv[3, 3]):.2f} (1 = as L says, 0 = nothing sinks)")
     if quick: return base, set()
-    m = 2 * np.log10(2); V = [(v, dict(var=v)) for v in ("fr0.67", "fr1.5", "age8", "bright", "faint", "apart", "pair", "cut", "tide", "half")] + [("m2", dict(var="m2", brk=8 - np.log10(2))), ("m0.5", dict(var="m0.5", brk=8 + np.log10(2))), ("break at 6e7", dict(brk=np.log10(6e7))), ("break at 2e8", dict(brk=np.log10(2e8))), ("own scatter of the light", dict(two=True)), ("N 15 or more", dict(sel=np.where(N >= 15)[0])), ("flag 0", dict(sel=np.where(A("flag") == 0)[0])), ("without the two named", dict(sel=[i for i, g in enumerate(S) if g["id"] not in ("EDwC-0403", "EDwC-0791")]))]
+    m = 2 * np.log10(2); V = [(v, dict(var=v)) for v in ("fr0.67", "fr1.5", "age8", "bright", "faint")] + [("apart in L and E", dict(var="apart", on="LE")), (INFO, dict(var="apart"))] + [(v, dict(var=v)) for v in ("pair", "cut", "tide", "half")] + [("m2", dict(var="m2", brk=8 - np.log10(2))), ("m0.5", dict(var="m0.5", brk=8 + np.log10(2))), ("break at 6e7", dict(brk=np.log10(6e7))), ("break at 2e8", dict(brk=np.log10(2e8))), ("own scatter of the light", dict(two=True)), ("N 15 or more", dict(sel=np.where(N >= 15)[0])), ("flag 0", dict(sel=np.where(A("flag") == 0)[0])), ("without the two named", dict(sel=[i for i, g in enumerate(S) if g["id"] not in ("EDwC-0403", "EDwC-0791")]))]
     ch = {}; key = lambda o: {**{w: v[0] for w, v in o["world"].items()}, **{k: v[0] for k, v in o["pair"].items()}}; k0 = key(base)
     for nm, kw in V:
-        if "var" in kw and not any(f"{w}_{foot}_{kw['var']}" in Z.files for w in W): print(f"  {nm:26s}NOT YET COMPUTED: no row, not counted for FRAGILE"); continue
+        if "var" in kw and not any(f"{w}_{foot}_{kw['var']}" in Z for w in W): print(f"  {nm:26s}NOT YET COMPUTED: no row, not counted for FRAGILE"); continue
         o = words(y, err, foot, **kw); print(f"  {nm:26s}" + show(o), flush=True)
         for k, v in key(o).items():
-            if v != k0[k]: ch.setdefault(k, []).append(nm)
+            if v != k0[k] and nm != INFO: ch.setdefault(k, []).append(nm)
     for a, b in PAIRS:                                                                                                   # without the five galaxies that weigh most in D
         i, j = W.index(a), W.index(b); F = base["F"]; one = lambda t, B: t[B[2]].ravel()[F.at(B[1][None])[0]]; d = one(base["Ts"][j], base["B"][j]) - one(base["Ts"][i], base["B"][i]); s = np.sign(base["pair"][a + b][1]); drop = np.argsort(-d * s)[:5]; o = words(y, err, foot, only=(a, b), sel=[q for q in range(n) if q not in drop]); print(f"  without {', '.join(S[q]['id'][5:] for q in drop)}: " + show(o), flush=True)
         if o["pair"][a + b][0] != k0[a + b]: ch.setdefault(a + b, []).append("without the five heaviest")
@@ -105,7 +106,7 @@ def counts():
             b.append(m)
         print(f"selection check, {foot}, {len(g)} galaxies: D", {p + q: round(b[W.index(q)] - b[W.index(p)], 1) for p, q in PAIRS}, "| median ratio inside 1.5 R_e over all: with a radius %.2f, without %.2f" % (np.median((y / Nt)[a("radius") == 1]), np.median((y / Nt)[a("radius") == 0])))
 if __name__ == "__main__":
-    m = sys.argv[1]; print("MFG2", m, "| MUTATED: forecasts of dense and thin galaxies exchanged" if MUT else "", "| settings", {w: json.loads(str(Z[f"{w}_canonical_base_settings"])).get("C") for w in W if f"{w}_canonical_base_settings" in Z.files})
+    m = sys.argv[1]; print("MFG2", m, "| MUTATED: forecasts of dense and thin galaxies exchanged" if MUT else "", "| settings", {w: json.loads(str(Z[f"{w}_canonical_base_settings"])).get("C") for w in W if f"{w}_canonical_base_settings" in Z})
     if m == "power":
         ns = int(sys.argv[2]) if len(sys.argv) > 2 else 60; err = errors(); print(f"{n} galaxies, median error {np.median(err):.2f} ({os.environ.get('ERR', 'stand-in')}), {ns} made-up samples a row, start sizes scatter by 0.3"); F = Fit(np.zeros(n), err)
         for b, foot in enumerate(FT):

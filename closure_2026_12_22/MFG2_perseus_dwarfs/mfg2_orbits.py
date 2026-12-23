@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """MFG2: where star clusters are after 8 and 10 billion years in each Perseus dwarf, at its own mass, radius and Sersic index. MFG1's formula, settings and stepping (mfg_grid.py march, on the graphics chip), nothing refitted.
-  MFG_CACHE=dir python3 -B mfg2_orbits.py WORLD,FOOT,VARIANT ...   (all named sets are stepped together)     WORLD L, H, S or E; VARIANT base | m2 | m0.5 (stellar mass) | cut (halo ends at 3 effective radii, H) | half (settling radius halved where the Sersic index is above 1.1: L, E, S) | pair (clusters pull on each other; several worlds at once, as LHSE,canonical,pair)
+  MFG_CACHE=dir python3 -B mfg2_orbits.py WORLD,FOOT,VARIANT ...   (all named sets are stepped together)     WORLD L, H, S or E; VARIANT base | m2 | m0.5 (stellar mass) | cut (halo ends at 3 effective radii, H) | half (settling radius halved where the Sersic index is above 1.1: L, E, S) | x1.7, x2.4, x4 (friction stronger by that factor, after the opening, information only) | pair (clusters pull on each other; several worlds at once, as LHSE,canonical,pair)
   MFG_CACHE=dir python3 -B mfg2_orbits.py check                  friction off keeps the radii; chip against compiled code; two galaxies of MFG1's grid are repeated and compared with MFG1's file (MFG1_POOL=file)
-Writes $MFG_CACHE/orb_WORLD_FOOT_VARIANT.npz: R[age (10, 8 billion years), galaxy, start size, cluster mass, orbit x 2 late moments], distance in kpc (pair: lists of clusters with their masses).
+Writes $MFG_CACHE/orb_WORLD_FOOT_VARIANT.npz: R[age (10, 8 billion years), galaxy, start size, cluster mass, orbit x 2 late moments], distance in kpc (pair: lists of clusters with their masses; COMPILED=1: in ssc1_step.c).
 Base: all 105 galaxies that pass the cuts (59 of them with a radius); variants: the 59. World E: the law's strengthening is taken at sqrt(g_N^2 + g_Ne^2), g_Ne from the weight of the Perseus cluster.
 Settings from MFG1's mfg_calibration.json; E uses L's. Sersic 0.6 uses L_shape (L, E, S); above 1.1 there is no wake run and a = 0.8 is carried. S settles near the middle as L does. kappa = 1/2 FITTED. Adopts nothing."""
 import json, os, sys, time
@@ -15,6 +15,7 @@ from mfg_grid import march, DEV
 torch.set_num_threads(1); CACHE = os.environ["MFG_CACHE"]
 ALL = json.load(open(os.path.join(HERE, "mfg2_sample_blind.json")))["galaxies"]; S2 = sorted([g for g in ALL if g["cut2"] == ""], key=lambda g: (not g["radius"], g["id"])); S1 = [g for g in S2 if g["radius"]]
 SS = (0.35, 0.6, 1.0, 1.5, 2.0, 3.0, 4.5, 6.5, 9.0); MC = 10 ** np.arange(4.93, 6.4, 0.24)                             # start sizes in effective radii; cluster masses 8.5e4 to 2.3e6 (0.67 times the turnover up to the last that carry weight)
+SEED = int(os.environ.get("SEED", 7))
 class Even:
     """numpy's generator, but the first draw (the start radii) is evenly spread: less chance noise in the radii"""
     def __init__(s, seed): s.g = np.random.default_rng(seed); s.first = True
@@ -26,7 +27,7 @@ def number(g): return int(str(g.get("id", "0")).split("-")[-1])
 def outside(Rkpc, foot): x = 1.2 * Rkpc / 358; g = G * 6.65e14 * (np.log(1 + x) - x / (1 + x)) / (np.log(6) - 5 / 6) / (1.2 * Rkpc) ** 2; return g * g / (A0[foot] + g)
 def settings(w):
     c = json.load(open(os.path.join(M1, "mfg_calibration.json"))); d = dict(c["L" if w == "E" else w]); d["shape"] = c.get("L_shape", {}); return d
-def tables(w, foot, g, fac=1.0, cut=False, off=False, ns=None, half=False):
+def tables(w, foot, g, fac=1.0, cut=False, off=False, ns=None, half=False, push=1.0):
     ms, Re, ns = 10 ** g["logM"] * fac, g["Re"], ns or round(round(np.clip(g["n"], 0.6, 2.4) / 0.2) * 0.2, 1); e = outside(g["Rcl"], foot) if w == "E" else 0.0; b = "L" if w == "E" else w; c = settings(w); old = sf.Model
     def make(*a):
         M = mm.Dwarf(foot, ms, Re, ns)
@@ -34,7 +35,7 @@ def tables(w, foot, g, fac=1.0, cut=False, off=False, ns=None, half=False):
         if cut: M.rhoh = np.where(RR < 3 * Re, M.rhoh, 0); M.g = M.gN + G * np.interp(np.minimum(RR, 3 * Re), RR, M.mh) / RR ** 2
         return M
     sf.Model = make
-    try: F = sf.Fast(b, foot, 0.0 if off else c["C"])
+    try: F = sf.Fast(b, foot, 0.0 if off else c["C"] * push)
     finally: sf.Model = old
     if w == "E": F.tab[1] = torch.sqrt(F.tab[1] ** 2 + e ** 2)
     F.build()
@@ -43,7 +44,7 @@ def tables(w, foot, g, fac=1.0, cut=False, off=False, ns=None, half=False):
     om = np.sqrt(np.interp(0.1 * Re, RR, F.g) / (0.1 * Re)); return F, ms, Re, 0.002 if om * 0.002 < 0.25 else 0.001 if om * 0.001 < 0.25 else 0.0005
 def starts_of(F, ms, Re, no, starts, nm, gid):
     """for every start size (mass x orbit, 3) places and speeds: other draws for each galaxy, start and cluster mass, the same ones in every world"""
-    return [F.M.sample(no * nm, shape(Re * s, 1.0), F.g, min(60.0, 40 * Re * s), Even([7, SS.index(s), gid])) for s in starts]
+    return [F.M.sample(no * nm, shape(Re * s, 1.0), F.g, min(60.0, 40 * Re * s), Even([SEED, SS.index(s), gid])) for s in starts]
 def many(w, foot, gs, no, off=False, starts=SS, masses=MC, ns=None, gyr=10.02, **kw): return batch([(w, foot, g, dict(off=off, ns=ns, **kw)) for g in gs], no, off, starts, masses, gyr)
 def batch(jobs, no, off=False, starts=SS, masses=MC, gyr=10.02):
     """all jobs (world, footing, galaxy, options) together on the graphics chip (MFG1's march): r3[late (10, 8 billion years), galaxy, start, mass, orbit x 2], the two moments being the age itself and one billion years before it"""
@@ -81,6 +82,10 @@ def systems(g, T, seed, real=330):
 def paired(ws, foot, gs, seed=11, gyr=10.02):
     """every galaxy in several worlds at once, with clusters that pull on each other: for each world, galaxy and start (masses, distances) of all clusters at 9 and 10 billion years"""
     I0 = [(w, i) for w in ws for i in range(len(gs))]; T = [tables(w, foot, gs[i]) for w, i in I0]; S = [systems(gs[i], t, seed) for (w, i), t in zip(I0, T)]; nc = np.array([s[0][0].shape[1] for s in S]); out = [[None] * len(SS) for _ in I0]
+    if "COMPILED" in os.environ:                                                                                             # the same steps in ssc1_step.c, one system after another
+        for (w, i), t, s, o in zip(I0, T, S, out):
+            for j, (x, v, m) in enumerate(s): q = np.linalg.norm(sf.run_c(t[0], x, v, m, gyr, dt=t[3], pair=True, keep=int(round(1 / sf.GY / t[3])))[2][-2:, ..., :3], axis=-1); o[j] = (np.concatenate([m.ravel(), m.ravel()]).astype(np.float32), q.reshape(-1).astype(np.float32))
+        return {w: out[k * len(gs):(k + 1) * len(gs)] for k, w in enumerate(ws)}
     for lo, hi in ((0, 18), (18, 45), (45, 140)):
         for dt in sorted({t[3] for t in T}):
             use = [i for i in range(len(I0)) if lo < nc[i] <= hi and T[i][3] == dt]
@@ -89,7 +94,7 @@ def paired(ws, foot, gs, seed=11, gyr=10.02):
             o = march_pair([T[i][0] for i in use], np.concatenate([np.full(len(S[i][j][0]), k) for k, i, j in I]), np.concatenate([far(S[i][j][0]) for _, i, j in I]), np.concatenate([pad(S[i][j][1]) for _, i, j in I]), np.concatenate([pad(S[i][j][2]) for _, i, j in I]), gyr, dt, int(round(1 / sf.GY / dt))); c = 0
             for _, i, j in I: nr = len(S[i][j][0]); q = o[c:c + nr, :nc[i]]; c += nr; m = S[i][j][2]; out[i][j] = (np.concatenate([m.ravel(), m.ravel()]).astype(np.float32), np.concatenate([q[..., 0].ravel(), q[..., 1].ravel()]).astype(np.float32))
     return {w: out[k * len(gs):(k + 1) * len(gs)] for k, w in enumerate(ws)}
-OPT = {"base": {}, "m2": dict(fac=2.0), "m0.5": dict(fac=0.5), "cut": dict(cut=True), "half": dict(half=True)}
+OPT = {"base": {}, "m2": dict(fac=2.0), "m0.5": dict(fac=0.5), "cut": dict(cut=True), "half": dict(half=True), "more": {}, "x1.7": dict(push=1.7), "x2.4": dict(push=2.4), "x4": dict(push=4.0)}
 def save(names):
     """names: WORLD,FOOT,VARIANT ... stepped together"""
     t = time.time(); L = [a.split(",") for a in names]; path = lambda w, f, v: os.path.join(CACHE, f"orb_{w}_{f}_{v}.npz")
@@ -101,8 +106,9 @@ def save(names):
             for w, q in np.load(b, allow_pickle=True).item().items(): P[w] += q
         for w, P in P.items(): f = path(w, foot, "pair"); np.savez_compressed(f + ".part.npz", ids=[g["id"] for g in S1], n=[[len(q[0]) for q in p] for p in P], m=np.concatenate([q[0] for p in P for q in p]), r=np.concatenate([q[1] for p in P for q in p]), SS=SS); os.replace(f + ".part.npz", f)
     else:
-        no = int(os.environ.get("NO", 112)); U = [S2 if v == "base" else S1 for _, _, v in L]; R = batch([(w, f, g, OPT[v]) for (w, f, v), u in zip(L, U) for g in u], no)[0]; c = 0
-        for (w, f, v), u in zip(L, U): f = path(w, f, v); np.savez_compressed(f + ".part.npz", R=R[:, c:c + len(u)], ids=[g["id"] for g in u], SS=SS, MC=MC, cal=json.dumps(settings(w))); os.replace(f + ".part.npz", f); c += len(u)
+        few = L[0][2] == "more"; A = dict(starts=SS[1:7], masses=MC[1:6]) if few else dict(starts=SS, masses=MC)                    # "more" (after the opening): further orbits with other random numbers (SEED=8 NO=336) where the fits need them
+        no = int(os.environ.get("NO", 112)); U = [S2 if v == "base" else S1 for _, _, v in L]; R = batch([(w, f, g, OPT[v]) for (w, f, v), u in zip(L, U) for g in u], no, **A)[0]; c = 0
+        for (w, f, v), u in zip(L, U): f = path(w, f, v); np.savez_compressed(f + ".part.npz", R=R[:, c:c + len(u)], ids=[g["id"] for g in u], SS=A["starts"], MC=A["masses"], cal=json.dumps(settings(w))); os.replace(f + ".part.npz", f); c += len(u)
     print(" ".join(names), f"{time.time() - t:.0f} s; settings", json.dumps({w: {k: v for k, v in settings(w).items() if k in ("C", "a", "p", "e")} for w in "LHSE"}), flush=True)
 def check():
     gs = [S1[i] for i in (0, 20, 40)]

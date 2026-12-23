@@ -31,13 +31,25 @@ def table(R, W, gs, w, foot, apart=False, tide=False):
 for f in sorted(glob.glob(os.path.join(CACHE, "orb_*.npz"))):
     w, foot, var = os.path.basename(f)[4:-4].split("_"); key = lambda v: f"{w}_{foot}_{v}"; t = time.time(); D = {}; out = os.path.join(CACHE, "rad_" + os.path.basename(f)[4:])
     if ".part" in f or os.path.exists(out) or (len(sys.argv) > 1 and foot != sys.argv[1]): continue
-    z = np.load(f)
+    z = dict(np.load(f))
     gs = [G[i] for i in z["ids"]]; n = sum(g["radius"] for g in gs); D["SS"] = z["SS"]; D["ids"] = np.array([g["id"] for g in gs if g["radius"]])
     if var == "pair":
         c = np.concatenate([[0], np.cumsum(z["n"].ravel())]); Y = np.empty(z["n"].shape)
         for q in range(Y.size):
             i, j = np.unravel_index(q, Y.shape); m, r = z["m"][c[q]:c[q + 1]], z["r"][c[q]:c[q + 1]].astype(float); k = m >= 1.28e5; Y[i, j] = np.log(published_radius(r[k], weight(r[k], np.ones(k.sum()), gs[i], False), gs[i]["Re"]) / gs[i]["Re"])
         D[key(var)] = Y
+    elif var == "more":                                                                                                      # after the opening: the base orbits and further ones with other random numbers, together
+        b = dict(np.load(os.path.join(CACHE, f"orb_{w}_{foot}_base.npz"))); W = mass_weights(b["MC"]); Y = np.empty((n, len(b["SS"]))); at = lambda a, x: int(np.argmin(abs(np.asarray(a) - x)))
+        for i in range(n):
+            for j, s in enumerate(b["SS"]):
+                r, wt = [], []
+                for q, m in enumerate(b["MC"]):
+                    if W[q] < 1e-3: continue
+                    a = b["R"][0, i, j, q]
+                    if abs(z["SS"] - s).min() < 1e-6 and abs(z["MC"] / m - 1).min() < 1e-6: a = np.concatenate([a, z["R"][0, i, at(z["SS"], s), at(z["MC"], m)]])
+                    r.append(a); wt.append(np.full(len(a), W[q] / len(a)))
+                r, wt = np.concatenate(r).astype(float), np.concatenate(wt); Y[i, j] = np.log(published_radius(r, weight(r, wt, gs[i], False), gs[i]["Re"]) / gs[i]["Re"])
+        D[key(var)] = Y; D["SS"] = b["SS"]
     else:
         R, MC = z["R"], z["MC"]; W = mass_weights(MC); D[key(var)] = table(R[0, :n], W, gs[:n], w, foot)
         if var == "base":
