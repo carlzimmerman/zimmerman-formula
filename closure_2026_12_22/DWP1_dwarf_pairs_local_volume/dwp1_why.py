@@ -18,3 +18,5 @@ for foot in ("canonical", "alt"):
             for k in LINKS: lr, vr, vt, w = cloud(m, k, foot, rng, OPT); g = np.abs(lr - math.log(r0)) < 0.15; v.append(np.sqrt(np.average(vr[g] ** 2 + vt[g] ** 2, weights=w[g])) if g.sum() > 3 else np.nan)
             s[m] = np.nanmedian(v)
         print(f"[{foot}] speed in space at a true distance of {r0} kpc, median link: " + ", ".join(f"{m} {x:.0f}" for m, x in s.items()) + " km/s")
+    for m in ("L0", "L1", "B", "H", "N"):
+        v = [np.mean(speeds(m, k, foot, rng, OPT) ** 2) for k in LINKS]; print(f"[{foot}] {m}: spread along the line of sight, orbits only, no errors: " + ", ".join(f"{math.sqrt(np.mean([x for x, k in zip(v, LINKS) if lo <= k['Rp_kpc'] < hi])):.0f}" for lo, hi in ((0, 30), (30, 100), (100, 250), (250, 700))) + " km/s")

@@ -1,0 +1,461 @@
+DWP1 blind second program. Information only; adopts nothing. No real speed was read.
+
+######## CHECKS (dwpb_check.py)
+a. age today 13.7962 Gyr, start 0.1791 Gyr
+b. timing pair M 4.731e+12: r 770.00, v_r -109.25 (LGF1 -109.3), v_t 0.00, largest distance 1031.6
+b. timing pair M 5.815e+12: r 770.00, v_r -113.03 (LGF1 -109.3), v_t 82.40, largest distance 1055.6
+b2. backward from 770 kpc at -109.3 km/s, constant sideways 0.0: closest (1.0 kpc) 13.80 Gyr ago (age 13.80)
+b2. backward from 770 kpc at -109.3 km/s, constant sideways 82.4: closest (87.9 kpc) 13.80 Gyr ago (age 13.80)
+c. L0 ri 18.0 eta 0.3  C r   30.188 vr    6.964 vt  15.847 | scipy   30.188    6.971  15.847 | rm 29.6 tm 0.59 Gyr, last change 2.5e-05
+c. L0 ri  9.0 eta 0.6  C r    4.589 vr   18.256 vt  77.968 | scipy    4.586   18.126  78.031 | rm 10.9 tm 0.30 Gyr, last change 4.4e-05
+c. L1 ri 18.0 eta 0.3  C r   30.129 vr    7.731 vt  15.870 | scipy   30.129    7.737  15.870 | rm 29.6 tm 0.59 Gyr, last change 2.5e-05
+c. L1 ri  9.0 eta 0.6  C r    4.587 vr   18.164 vt  78.012 | scipy    4.583   18.028  78.077 | rm 10.9 tm 0.30 Gyr, last change 4.4e-05
+c. B  ri 18.0 eta 0.3  C r   16.568 vr  -58.889 vt  29.261 | scipy   16.540  -58.979  29.310 | rm 26.9 tm 0.49 Gyr, last change 3.3e-05
+c. B  ri  9.0 eta 0.6  C r    8.685 vr   31.402 vt  47.674 | scipy    8.682   31.431  47.694 | rm 10.4 tm 0.27 Gyr, last change 2.1e-05
+c. H  ri 18.0 eta 0.3  C r    3.962 vr   62.626 vt 143.733 | scipy    3.956   62.242 143.963 | rm 23.4 tm 0.36 Gyr, last change 1.8e-05
+c. H  ri  9.0 eta 0.6  C r    6.892 vr   49.004 vt  72.172 | scipy    6.878   49.066  72.321 | rm 9.9 tm 0.24 Gyr, last change 4.4e-05
+c. N  ri 18.0 eta 0.3  C r  325.320 vr   20.791 vt   1.043 | scipy  325.320   20.791   1.043 | rm 325.3 tm 13.80 Gyr, last change 1.4e-06
+c. N  ri  9.0 eta 0.6  C r   23.567 vr   -3.515 vt   7.806 | scipy   23.568   -3.515   7.805 | rm 24.0 tm 1.77 Gyr, last change 5.6e-05
+d. energy, no expansion, L0: worst change 3.8e-07 of the depth of the well
+d. energy, no expansion, L1: worst change 5.3e-07 of the depth of the well
+d. energy, no expansion, B : worst change 5.3e-05 of the depth of the well
+d. energy, no expansion, H : worst change 3.7e-06 of the depth of the well
+d. energy, no expansion, N : worst change 2.5e-08 of the depth of the well
+e. L0 far speed of a light companion: 0.9990 of (G M a0)^(1/4)
+f. L1 far pull over G_eff Newton: 95.9800, nu_e 95.979
+g. halo: stars 2.68e+08 -> M200 5.606e+10, R200 81.0, c 11.19
+g. halo: stars 6.00e+06 -> M200 1.123e+10, R200 47.4, c 13.16
+h. pulls at 10,30,100,300,1000 kpc for link 1, as speed sqrt(g r), km/s
+   canonical L0 [55.2 53.9 53.5 53.3 53.3]
+   canonical L1 [55.2 53.9 50.1 32.2 17.7]
+   canonical B  [67.1 58.3 41.1 27.9 15.4]
+   canonical H  [84.2 78.6 56.2 32.4 17.8]
+   canonical N  [19.8 11.4  6.3  3.6  2. ]
+   alt       L0 [57.7 56.5 56.  55.9 55.9]
+   alt       L1 [57.7 56.4 53.4 35.4 19.4]
+   alt       B  [70.2 60.4 41.5 27.9 15.4]
+   alt       H  [84.2 78.6 56.2 32.4 17.8]
+   alt       N  [19.8 11.4  6.3  3.6  2. ]
+i. wall 5.11 s for 2000 orbits, 1328 steps each
+   iteration not settled to 1e-3 in 0.143 of orbits
+
+######## MAIN RESULT: 16,000 orbits per link (dwpb_orbits.py 16000 fill 12 1.5; dwpb_score.py fill 2 0.06 20000)
+TAG fill seed 2 window 0.06 null 20000 
+
+== canonical ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  42.6 / 43.9    33.2 / 43.4    23.9 / 38.6    24.1 / 26.6   effective orbits per link min/median 92/1529
+  L1  37.9 / 39.4    26.0 / 38.2    16.4 / 34.4    18.9 / 22.0   effective orbits per link min/median 148/1340
+  B   37.4 / 39.1    22.1 / 35.7    16.2 / 34.4    18.9 / 22.1   effective orbits per link min/median 261/1210
+  H   54.9 / 58.8    30.5 / 42.7    18.6 / 36.1    18.7 / 22.9   effective orbits per link min/median 201/1630
+  N    9.5 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 72/423
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.24  0.67  0.30  0.10  |  1.28  1.03
+    L1 from H   1.65  0.92  0.37  0.10  |  1.67  1.37
+    H from L0   0.72  0.46  0.52  1.71  |  2.43  0.98
+    L0 from H   0.93  0.45  0.43  1.37  |  2.02  1.16
+    B from L1   0.17  0.40  0.05  0.06  |  0.61  0.07
+    L1 from B   0.15  0.35  0.05  0.06  |  0.53  0.07
+  VOTES  L1 over H   P3 0.034  P2 0.266   line 5.51, median G null -1.48, from X 2.20
+  VOTES  H  over L1  P3 0.073  P2 0.327   line 6.47, median G null -1.94, from X 1.56
+  VOTES  L0 over H   P3 0.134  P2 0.453   line 7.43, median G null -2.68, from X 3.39
+  VOTES  H  over L0  P3 0.107  P2 0.405   line 6.92, median G null -2.97, from X 2.77
+  VOTES  L1 over B   P3 0.019  P2 0.125   line 3.89, median G null -0.57, from X 0.48
+  VOTES  B  over L1  P3 0.006  P2 0.100   line 3.67, median G null -0.47, from X 0.63
+  report B  over H   P3 0.043  P2 0.310   line 6.18, median G null -2.15, from X 2.75
+  report H  over B   P3 0.115  P2 0.419   line 6.78, median G null -2.49, from X 2.35
+  report L0 over L1  P3 0.245  P2 0.539   line 7.21, median G null -3.63, from X 3.90
+  report L0 over N   P3 0.996  P2 1.000   line 1.32, median G null -26.39, from X 27.58
+  report L1 over N   P3 0.961  P2 0.998   line 5.29, median G null -19.22, from X 22.39
+  sabotage: L1 doubled over L1  P3 0.654  P2 0.916
+     same, errors doubled too                     P3 0.694  P2 0.932
+     same, no strangers in the doubled samples    P3 0.789  P2 0.954
+     same, strangers 0.3                          P3 0.477  P2 0.862
+     same, null with A = 1 and f = 0.1            P3 0.756  P2 0.957
+  largest voting P3 0.134
+
+== alt ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  44.5 / 45.8    35.3 / 45.0    25.4 / 39.5    25.4 / 27.8   effective orbits per link min/median 131/1590
+  L1  39.2 / 40.6    27.9 / 39.5    17.1 / 34.8    19.0 / 22.1   effective orbits per link min/median 179/1453
+  B   39.0 / 40.7    22.4 / 35.9    16.1 / 34.3    18.9 / 22.1   effective orbits per link min/median 292/1285
+  H   54.9 / 58.8    30.5 / 42.7    18.6 / 36.1    18.7 / 22.9   effective orbits per link min/median 201/1634
+  N    9.5 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 72/422
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.03  0.47  0.18  0.12  |  0.91  0.89
+    L1 from H   1.35  0.63  0.22  0.12  |  1.14  1.18
+    H from L0   0.59  0.63  0.65  2.17  |  3.11  0.93
+    L0 from H   0.76  0.58  0.54  1.68  |  2.49  1.06
+    B from L1   0.27  0.75  0.17  0.14  |  1.19  0.15
+    L1 from B   0.25  0.63  0.15  0.13  |  1.01  0.15
+  VOTES  L1 over H   P3 0.034  P2 0.223   line 5.23, median G null -1.16, from X 1.90
+  VOTES  H  over L1  P3 0.063  P2 0.281   line 5.73, median G null -1.64, from X 1.24
+  VOTES  L0 over H   P3 0.170  P2 0.488   line 7.39, median G null -3.07, from X 3.67
+  VOTES  H  over L0  P3 0.096  P2 0.405   line 7.49, median G null -3.27, from X 3.13
+  VOTES  L1 over B   P3 0.042  P2 0.192   line 4.84, median G null -1.09, from X 0.99
+  VOTES  B  over L1  P3 0.024  P2 0.182   line 4.74, median G null -0.93, from X 1.16
+  report B  over H   P3 0.043  P2 0.294   line 6.02, median G null -2.01, from X 2.73
+  report H  over B   P3 0.119  P2 0.413   line 6.59, median G null -2.38, from X 2.28
+  report L0 over L1  P3 0.212  P2 0.520   line 7.22, median G null -3.46, from X 3.63
+  report L0 over N   P3 0.994  P2 1.000   line 2.77, median G null -27.74, from X 27.90
+  report L1 over N   P3 0.968  P2 0.997   line 5.07, median G null -20.61, from X 23.08
+  sabotage: L1 doubled over L1  P3 0.653  P2 0.923
+     same, errors doubled too                     P3 0.695  P2 0.929
+     same, no strangers in the doubled samples    P3 0.795  P2 0.952
+     same, strangers 0.3                          P3 0.498  P2 0.868
+     same, null with A = 1 and f = 0.1            P3 0.784  P2 0.964
+  largest voting P3 0.170
+
+WORD: NO POWER
+
+######## EXTRAS (dwpb_extra.py)
+canonical L1 with speeds x 0.5 over L1: P3 0.518 P2 0.912
+canonical L1 with speeds x 1.5 over L1: P3 0.212 P2 0.577
+canonical L1 with speeds x 2.0 over L1: P3 0.649 P2 0.917
+canonical L1 with speeds x 2.5 over L1: P3 0.884 P2 0.983
+canonical L1 with speeds x 3.0 over L1: P3 0.957 P2 0.996
+canonical L1 with speeds x 4.0 over L1: P3 0.987 P2 1.000
+alt       L1 with speeds x 0.5 over L1: P3 0.555 P2 0.926
+alt       L1 with speeds x 1.5 over L1: P3 0.238 P2 0.574
+alt       L1 with speeds x 2.0 over L1: P3 0.682 P2 0.913
+alt       L1 with speeds x 2.5 over L1: P3 0.883 P2 0.979
+alt       L1 with speeds x 3.0 over L1: P3 0.953 P2 0.996
+alt       L1 with speeds x 4.0 over L1: P3 0.991 P2 1.000
+mean G made by orbit noise alone, half of the orbits against the other half: L1 0.030, H 0.013; L1 against H in the two halves 2.332 2.367
+L1 lists against curves: chi^2 per link, 19 expected: mean 18.8, largest 32.0
+H lists against curves: chi^2 per link, 19 expected: mean 18.4, largest 35.3
+
+######## SAME, other filling of the starting distances (dwpb_orbits.py 8000 main; dwpb_score.py main 1 0.06 20000)
+TAG main seed 1 window 0.06 null 20000 
+
+== canonical ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  40.1 / 41.5    33.1 / 43.3    23.8 / 38.5    24.1 / 26.7   effective orbits per link min/median 91/365
+  L1  37.3 / 38.8    26.0 / 38.2    16.4 / 34.4    18.9 / 22.1   effective orbits per link min/median 91/351
+  B   37.4 / 39.1    22.1 / 35.7    16.2 / 34.4    18.9 / 22.2   effective orbits per link min/median 95/307
+  H   53.5 / 57.5    30.5 / 42.7    18.6 / 36.1    18.7 / 22.9   effective orbits per link min/median 72/378
+  N    9.4 / 13.8    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 112/542
+  number of links [8, 11, 4, 10]
+  VOTES  L1 over H   P3 0.051  P2 0.270   line 5.48, median G null -1.62, from X 2.32
+  VOTES  H  over L1  P3 0.086  P2 0.344   line 6.67, median G null -2.01, from X 1.68
+  VOTES  L0 over H   P3 0.164  P2 0.483   line 7.50, median G null -2.92, from X 3.74
+  VOTES  H  over L0  P3 0.099  P2 0.407   line 7.10, median G null -3.13, from X 2.94
+  VOTES  L1 over B   P3 0.013  P2 0.132   line 4.24, median G null -0.62, from X 0.64
+  VOTES  B  over L1  P3 0.014  P2 0.117   line 3.92, median G null -0.55, from X 0.68
+  report B  over H   P3 0.054  P2 0.312   line 6.19, median G null -2.26, from X 2.91
+  report H  over B   P3 0.133  P2 0.423   line 6.86, median G null -2.53, from X 2.55
+  report L0 over L1  P3 0.205  P2 0.549   line 7.88, median G null -3.54, from X 4.06
+  report L0 over N   P3 0.994  P2 1.000   line 0.96, median G null -25.81, from X 27.32
+  report L1 over N   P3 0.970  P2 0.997   line 4.40, median G null -19.20, from X 22.37
+  sabotage: L1 doubled over L1  P3 0.623  P2 0.911
+  largest voting P3 0.164
+
+== alt ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  44.3 / 45.6    35.2 / 45.0    25.4 / 39.5    25.4 / 27.9   effective orbits per link min/median 85/353
+  L1  39.6 / 41.0    27.9 / 39.5    17.1 / 34.7    19.0 / 22.1   effective orbits per link min/median 84/338
+  B   39.0 / 40.7    22.4 / 35.8    16.2 / 34.3    18.9 / 22.1   effective orbits per link min/median 95/417
+  H   53.5 / 57.5    30.5 / 42.7    18.6 / 36.1    18.7 / 22.9   effective orbits per link min/median 72/379
+  N    9.4 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 112/542
+  number of links [8, 11, 4, 10]
+  VOTES  L1 over H   P3 0.027  P2 0.232   line 5.44, median G null -1.24, from X 1.96
+  VOTES  H  over L1  P3 0.066  P2 0.268   line 5.90, median G null -1.63, from X 1.16
+  VOTES  L0 over H   P3 0.166  P2 0.507   line 7.66, median G null -3.13, from X 3.89
+  VOTES  H  over L0  P3 0.130  P2 0.448   line 7.14, median G null -3.27, from X 3.26
+  VOTES  L1 over B   P3 0.032  P2 0.194   line 5.01, median G null -1.09, from X 1.11
+  VOTES  B  over L1  P3 0.021  P2 0.180   line 5.04, median G null -0.93, from X 1.24
+  report B  over H   P3 0.058  P2 0.303   line 5.91, median G null -2.05, from X 2.69
+  report H  over B   P3 0.127  P2 0.405   line 6.36, median G null -2.37, from X 2.22
+  report L0 over L1  P3 0.217  P2 0.538   line 7.41, median G null -3.51, from X 3.88
+  report L0 over N   P3 0.993  P2 1.000   line 1.39, median G null -27.83, from X 28.38
+  report L1 over N   P3 0.981  P2 0.998   line 4.25, median G null -21.02, from X 23.63
+  sabotage: L1 doubled over L1  P3 0.635  P2 0.917
+  largest voting P3 0.166
+
+WORD: NO POWER
+
+######## SAME, window 12 per cent (fill 3 0.12 10000)
+TAG fill seed 3 window 0.12 null 10000 
+
+== canonical ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  42.5 / 43.8    33.2 / 43.4    23.8 / 38.5    24.0 / 26.6   effective orbits per link min/median 101/1938
+  L1  37.9 / 39.4    26.0 / 38.1    16.6 / 34.5    19.2 / 22.3   effective orbits per link min/median 179/1694
+  B   37.4 / 39.1    22.1 / 35.7    16.3 / 34.4    19.2 / 22.4   effective orbits per link min/median 278/1521
+  H   54.9 / 58.8    30.5 / 42.7    18.7 / 36.2    19.1 / 23.2   effective orbits per link min/median 218/1949
+  N    9.5 / 13.9    10.8 / 29.9    18.1 / 35.3    22.4 / 25.1   effective orbits per link min/median 112/485
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.23  0.65  0.27  0.09  |  1.24  1.01
+    L1 from H   1.63  0.89  0.34  0.09  |  1.62  1.33
+    H from L0   0.72  0.44  0.49  1.59  |  2.33  0.92
+    L0 from H   0.91  0.43  0.42  1.27  |  1.95  1.09
+    B from L1   0.15  0.40  0.05  0.05  |  0.58  0.06
+    L1 from B   0.14  0.35  0.04  0.05  |  0.51  0.06
+  VOTES  L1 over H   P3 0.041  P2 0.243   line 5.30, median G null -1.40, from X 2.14
+  VOTES  H  over L1  P3 0.076  P2 0.343   line 6.62, median G null -1.92, from X 1.55
+  VOTES  L0 over H   P3 0.173  P2 0.447   line 6.61, median G null -2.59, from X 3.23
+  VOTES  H  over L0  P3 0.090  P2 0.350   line 6.84, median G null -2.80, from X 2.54
+  VOTES  L1 over B   P3 0.010  P2 0.113   line 4.10, median G null -0.56, from X 0.47
+  VOTES  B  over L1  P3 0.008  P2 0.098   line 3.56, median G null -0.43, from X 0.61
+  report B  over H   P3 0.051  P2 0.299   line 5.99, median G null -2.12, from X 2.70
+  report H  over B   P3 0.117  P2 0.425   line 7.04, median G null -2.48, from X 2.45
+  report L0 over L1  P3 0.168  P2 0.525   line 7.85, median G null -3.43, from X 3.70
+  report L0 over N   P3 0.991  P2 1.000   line 1.74, median G null -25.96, from X 27.27
+  report L1 over N   P3 0.964  P2 0.997   line 4.37, median G null -19.14, from X 22.15
+  sabotage: L1 doubled over L1  P3 0.607  P2 0.907
+     same, errors doubled too                     P3 0.643  P2 0.923
+     same, no strangers in the doubled samples    P3 0.741  P2 0.944
+     same, strangers 0.3                          P3 0.436  P2 0.858
+     same, null with A = 1 and f = 0.1            P3 0.747  P2 0.954
+  largest voting P3 0.173
+
+== alt ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  44.4 / 45.7    35.1 / 44.9    25.3 / 39.5    25.3 / 27.8   effective orbits per link min/median 155/1993
+  L1  39.3 / 40.7    27.8 / 39.4    17.3 / 34.9    19.3 / 22.4   effective orbits per link min/median 217/1755
+  B   39.2 / 40.9    22.5 / 35.9    16.2 / 34.4    19.2 / 22.4   effective orbits per link min/median 280/1546
+  H   54.9 / 58.8    30.6 / 42.7    18.7 / 36.2    19.1 / 23.2   effective orbits per link min/median 218/1945
+  N    9.5 / 13.9    10.8 / 29.9    18.1 / 35.3    22.4 / 25.2   effective orbits per link min/median 112/482
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.03  0.48  0.17  0.11  |  0.90  0.89
+    L1 from H   1.35  0.64  0.21  0.11  |  1.14  1.17
+    H from L0   0.59  0.60  0.65  2.03  |  2.97  0.90
+    L0 from H   0.75  0.56  0.54  1.57  |  2.39  1.03
+    B from L1   0.27  0.72  0.16  0.13  |  1.13  0.16
+    L1 from B   0.25  0.61  0.14  0.12  |  0.96  0.16
+  VOTES  L1 over H   P3 0.037  P2 0.219   line 5.22, median G null -1.13, from X 1.94
+  VOTES  H  over L1  P3 0.069  P2 0.262   line 5.90, median G null -1.59, from X 1.10
+  VOTES  L0 over H   P3 0.151  P2 0.483   line 7.64, median G null -2.98, from X 3.61
+  VOTES  H  over L0  P3 0.108  P2 0.408   line 7.19, median G null -3.20, from X 3.07
+  VOTES  L1 over B   P3 0.035  P2 0.204   line 4.84, median G null -1.05, from X 1.04
+  VOTES  B  over L1  P3 0.018  P2 0.153   line 4.85, median G null -0.90, from X 1.14
+  report B  over H   P3 0.072  P2 0.295   line 5.52, median G null -1.86, from X 2.65
+  report H  over B   P3 0.120  P2 0.400   line 6.43, median G null -2.33, from X 2.23
+  report L0 over L1  P3 0.180  P2 0.520   line 7.70, median G null -3.28, from X 3.57
+  report L0 over N   P3 0.995  P2 1.000   line 2.28, median G null -27.51, from X 28.05
+  report L1 over N   P3 0.968  P2 0.998   line 4.74, median G null -20.52, from X 23.00
+  sabotage: L1 doubled over L1  P3 0.633  P2 0.910
+     same, errors doubled too                     P3 0.645  P2 0.926
+     same, no strangers in the doubled samples    P3 0.764  P2 0.946
+     same, strangers 0.3                          P3 0.476  P2 0.883
+     same, null with A = 1 and f = 0.1            P3 0.742  P2 0.953
+  largest voting P3 0.151
+
+WORD: NO POWER
+
+######## SAME, first half of the orbits (fill 4 0.06 10000 first)
+TAG fill seed 4 window 0.06 null 10000 first
+
+== canonical ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  41.6 / 42.9    33.2 / 43.4    23.9 / 38.6    24.0 / 26.6   effective orbits per link min/median 65/778
+  L1  37.5 / 39.0    26.0 / 38.2    16.4 / 34.4    18.9 / 22.0   effective orbits per link min/median 87/669
+  B   37.1 / 38.8    22.1 / 35.7    16.1 / 34.3    18.9 / 22.1   effective orbits per link min/median 116/633
+  H   54.6 / 58.4    30.4 / 42.6    18.7 / 36.2    18.7 / 22.9   effective orbits per link min/median 102/789
+  N    9.5 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 36/220
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.25  0.66  0.30  0.10  |  1.26  1.06
+    L1 from H   1.65  0.91  0.37  0.11  |  1.65  1.39
+    H from L0   0.80  0.46  0.52  1.71  |  2.44  1.05
+    L0 from H   1.06  0.45  0.43  1.36  |  2.03  1.28
+    B from L1   0.17  0.40  0.05  0.06  |  0.60  0.08
+    L1 from B   0.16  0.35  0.05  0.05  |  0.53  0.08
+  VOTES  L1 over H   P3 0.025  P2 0.246   line 5.73, median G null -1.47, from X 2.29
+  VOTES  H  over L1  P3 0.068  P2 0.360   line 6.84, median G null -1.93, from X 1.71
+  VOTES  L0 over H   P3 0.127  P2 0.442   line 7.64, median G null -2.70, from X 3.41
+  VOTES  H  over L0  P3 0.100  P2 0.394   line 7.16, median G null -3.13, from X 2.83
+  VOTES  L1 over B   P3 0.017  P2 0.129   line 3.87, median G null -0.60, from X 0.52
+  VOTES  B  over L1  P3 0.009  P2 0.096   line 3.70, median G null -0.46, from X 0.63
+  report B  over H   P3 0.043  P2 0.295   line 6.37, median G null -2.11, from X 2.84
+  report H  over B   P3 0.140  P2 0.434   line 6.53, median G null -2.44, from X 2.55
+  report L0 over L1  P3 0.224  P2 0.544   line 7.29, median G null -3.66, from X 3.91
+  report L0 over N   P3 0.987  P2 1.000   line 4.24, median G null -26.32, from X 27.40
+  report L1 over N   P3 0.941  P2 0.996   line 7.12, median G null -19.29, from X 22.18
+  sabotage: L1 doubled over L1  P3 0.625  P2 0.916
+     same, errors doubled too                     P3 0.650  P2 0.926
+     same, no strangers in the doubled samples    P3 0.760  P2 0.945
+     same, strangers 0.3                          P3 0.436  P2 0.854
+     same, null with A = 1 and f = 0.1            P3 0.795  P2 0.960
+  largest voting P3 0.127
+
+== alt ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  43.7 / 45.0    35.2 / 45.0    25.4 / 39.5    25.3 / 27.8   effective orbits per link min/median 106/795
+  L1  39.4 / 40.8    27.9 / 39.4    17.2 / 34.8    19.0 / 22.1   effective orbits per link min/median 102/729
+  B   38.9 / 40.6    22.4 / 35.9    16.1 / 34.3    18.9 / 22.1   effective orbits per link min/median 144/655
+  H   54.6 / 58.5    30.4 / 42.6    18.7 / 36.2    18.7 / 22.9   effective orbits per link min/median 102/789
+  N    9.5 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 36/220
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.01  0.47  0.18  0.13  |  0.89  0.90
+    L1 from H   1.36  0.64  0.22  0.12  |  1.12  1.22
+    H from L0   0.64  0.63  0.64  2.17  |  3.10  0.97
+    L0 from H   0.80  0.58  0.53  1.68  |  2.49  1.11
+    B from L1   0.28  0.75  0.18  0.14  |  1.19  0.15
+    L1 from B   0.25  0.62  0.16  0.13  |  1.01  0.15
+  VOTES  L1 over H   P3 0.035  P2 0.224   line 5.22, median G null -1.26, from X 1.88
+  VOTES  H  over L1  P3 0.073  P2 0.290   line 5.64, median G null -1.63, from X 1.25
+  VOTES  L0 over H   P3 0.184  P2 0.511   line 7.38, median G null -3.19, from X 3.84
+  VOTES  H  over L0  P3 0.107  P2 0.444   line 7.39, median G null -3.35, from X 3.37
+  VOTES  L1 over B   P3 0.029  P2 0.178   line 5.18, median G null -1.05, from X 1.03
+  VOTES  B  over L1  P3 0.025  P2 0.154   line 4.55, median G null -0.91, from X 1.15
+  report B  over H   P3 0.052  P2 0.302   line 5.80, median G null -2.09, from X 2.76
+  report H  over B   P3 0.121  P2 0.396   line 6.59, median G null -2.38, from X 2.39
+  report L0 over L1  P3 0.242  P2 0.537   line 6.93, median G null -3.42, from X 3.74
+  report L0 over N   P3 0.995  P2 1.000   line 1.69, median G null -27.59, from X 28.02
+  report L1 over N   P3 0.974  P2 0.997   line 4.20, median G null -20.71, from X 23.43
+  sabotage: L1 doubled over L1  P3 0.632  P2 0.917
+     same, errors doubled too                     P3 0.651  P2 0.935
+     same, no strangers in the doubled samples    P3 0.776  P2 0.950
+     same, strangers 0.3                          P3 0.463  P2 0.877
+     same, null with A = 1 and f = 0.1            P3 0.753  P2 0.958
+  largest voting P3 0.184
+
+WORD: NO POWER
+
+######## SAME, second half (fill 5 0.06 10000 second)
+TAG fill seed 5 window 0.06 null 10000 second
+
+== canonical ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  42.8 / 44.1    33.3 / 43.4    23.8 / 38.5    24.1 / 26.7   effective orbits per link min/median 46/782
+  L1  37.9 / 39.3    26.0 / 38.1    16.4 / 34.4    18.9 / 22.0   effective orbits per link min/median 72/675
+  B   37.5 / 39.2    22.1 / 35.7    16.2 / 34.4    18.9 / 22.1   effective orbits per link min/median 147/603
+  H   55.1 / 59.1    30.6 / 42.8    18.5 / 36.1    18.7 / 22.9   effective orbits per link min/median 109/839
+  N    9.5 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 36/202
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.30  0.67  0.29  0.10  |  1.31  1.06
+    L1 from H   1.74  0.92  0.36  0.11  |  1.71  1.42
+    H from L0   0.73  0.48  0.52  1.72  |  2.46  0.99
+    L0 from H   0.93  0.47  0.43  1.38  |  2.05  1.16
+    B from L1   0.18  0.40  0.05  0.06  |  0.61  0.08
+    L1 from B   0.17  0.35  0.05  0.06  |  0.54  0.08
+  VOTES  L1 over H   P3 0.039  P2 0.271   line 5.64, median G null -1.53, from X 2.26
+  VOTES  H  over L1  P3 0.098  P2 0.340   line 6.04, median G null -1.97, from X 1.68
+  VOTES  L0 over H   P3 0.156  P2 0.462   line 7.16, median G null -2.73, from X 3.47
+  VOTES  H  over L0  P3 0.111  P2 0.382   line 6.79, median G null -2.92, from X 2.78
+  VOTES  L1 over B   P3 0.018  P2 0.131   line 3.96, median G null -0.62, from X 0.55
+  VOTES  B  over L1  P3 0.008  P2 0.109   line 3.80, median G null -0.47, from X 0.66
+  report B  over H   P3 0.060  P2 0.314   line 6.04, median G null -2.22, from X 2.86
+  report H  over B   P3 0.108  P2 0.437   line 7.07, median G null -2.55, from X 2.46
+  report L0 over L1  P3 0.207  P2 0.553   line 7.71, median G null -3.60, from X 4.08
+  report L0 over N   P3 0.995  P2 1.000   line 1.98, median G null -26.54, from X 27.51
+  report L1 over N   P3 0.969  P2 0.996   line 4.15, median G null -19.32, from X 22.20
+  sabotage: L1 doubled over L1  P3 0.656  P2 0.914
+     same, errors doubled too                     P3 0.685  P2 0.940
+     same, no strangers in the doubled samples    P3 0.795  P2 0.949
+     same, strangers 0.3                          P3 0.501  P2 0.880
+     same, null with A = 1 and f = 0.1            P3 0.773  P2 0.952
+  largest voting P3 0.156
+
+== alt ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  44.7 / 46.0    35.2 / 44.9    25.4 / 39.5    25.4 / 27.8   effective orbits per link min/median 54/799
+  L1  38.6 / 40.1    27.8 / 39.4    17.1 / 34.8    19.0 / 22.1   effective orbits per link min/median 89/727
+  B   38.7 / 40.4    22.4 / 35.9    16.2 / 34.3    18.9 / 22.1   effective orbits per link min/median 165/630
+  H   55.1 / 59.1    30.6 / 42.8    18.5 / 36.1    18.7 / 22.9   effective orbits per link min/median 109/833
+  N    9.5 / 13.9    10.6 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 36/202
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.12  0.47  0.17  0.12  |  0.94  0.95
+    L1 from H   1.47  0.63  0.21  0.12  |  1.18  1.25
+    H from L0   0.61  0.61  0.67  2.18  |  3.13  0.93
+    L0 from H   0.79  0.57  0.55  1.69  |  2.51  1.08
+    B from L1   0.31  0.75  0.17  0.14  |  1.18  0.18
+    L1 from B   0.29  0.62  0.15  0.13  |  1.00  0.19
+  VOTES  L1 over H   P3 0.027  P2 0.228   line 5.72, median G null -1.19, from X 1.96
+  VOTES  H  over L1  P3 0.055  P2 0.279   line 6.40, median G null -1.69, from X 1.28
+  VOTES  L0 over H   P3 0.160  P2 0.482   line 7.52, median G null -3.13, from X 3.70
+  VOTES  H  over L0  P3 0.090  P2 0.429   line 7.87, median G null -3.35, from X 3.19
+  VOTES  L1 over B   P3 0.028  P2 0.214   line 5.21, median G null -1.07, from X 1.06
+  VOTES  B  over L1  P3 0.016  P2 0.171   line 5.04, median G null -0.95, from X 1.21
+  report B  over H   P3 0.045  P2 0.319   line 6.17, median G null -2.03, from X 2.81
+  report H  over B   P3 0.130  P2 0.430   line 6.51, median G null -2.43, from X 2.35
+  report L0 over L1  P3 0.186  P2 0.528   line 7.78, median G null -3.55, from X 3.73
+  report L0 over N   P3 0.995  P2 1.000   line 1.32, median G null -27.65, from X 28.16
+  report L1 over N   P3 0.969  P2 0.998   line 5.19, median G null -20.44, from X 22.87
+  sabotage: L1 doubled over L1  P3 0.652  P2 0.909
+     same, errors doubled too                     P3 0.657  P2 0.923
+     same, no strangers in the doubled samples    P3 0.771  P2 0.941
+     same, strangers 0.3                          P3 0.458  P2 0.851
+     same, null with A = 1 and f = 0.1            P3 0.755  P2 0.961
+  largest voting P3 0.160
+
+WORD: NO POWER
+
+######## SAME, sideways motion set in one round (dwpb_orbits.py 8000 once 1 1.5; once 6 0.06 10000)
+TAG once seed 6 window 0.06 null 10000 
+
+== canonical ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  41.6 / 43.0    33.1 / 43.3    23.3 / 38.2    26.7 / 29.1   effective orbits per link min/median 60/765
+  L1  37.7 / 39.2    26.3 / 38.3    18.3 / 35.4    19.1 / 22.3   effective orbits per link min/median 82/667
+  B   37.4 / 39.1    22.2 / 35.7    17.5 / 35.0    18.9 / 22.2   effective orbits per link min/median 127/621
+  H   54.1 / 58.0    30.8 / 42.9    20.8 / 37.4    19.4 / 23.5   effective orbits per link min/median 132/885
+  N    9.6 / 13.9    10.7 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 44/221
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   1.22  0.65  0.19  0.09  |  1.16  0.99
+    L1 from H   1.60  0.89  0.22  0.09  |  1.50  1.30
+    H from L0   0.77  0.40  0.28  2.08  |  2.52  1.01
+    L0 from H   1.01  0.39  0.27  1.67  |  2.11  1.23
+    B from L1   0.18  0.50  0.05  0.06  |  0.68  0.12
+    L1 from B   0.16  0.43  0.05  0.06  |  0.59  0.11
+  VOTES  L1 over H   P3 0.029  P2 0.225   line 5.32, median G null -1.36, from X 2.08
+  VOTES  H  over L1  P3 0.066  P2 0.317   line 6.40, median G null -1.79, from X 1.46
+  VOTES  L0 over H   P3 0.144  P2 0.458   line 7.49, median G null -2.81, from X 3.50
+  VOTES  H  over L0  P3 0.115  P2 0.406   line 6.95, median G null -3.07, from X 2.95
+  VOTES  L1 over B   P3 0.014  P2 0.121   line 4.36, median G null -0.65, from X 0.57
+  VOTES  B  over L1  P3 0.011  P2 0.108   line 3.88, median G null -0.59, from X 0.71
+  report B  over H   P3 0.064  P2 0.275   line 5.78, median G null -2.13, from X 2.71
+  report H  over B   P3 0.112  P2 0.409   line 6.89, median G null -2.45, from X 2.43
+  report L0 over L1  P3 0.213  P2 0.515   line 7.02, median G null -3.31, from X 3.60
+  report L0 over N   P3 0.993  P2 1.000   line 2.27, median G null -25.78, from X 26.97
+  report L1 over N   P3 0.957  P2 0.994   line 4.91, median G null -19.20, from X 21.67
+  sabotage: L1 doubled over L1  P3 0.631  P2 0.905
+     same, errors doubled too                     P3 0.665  P2 0.926
+     same, no strangers in the doubled samples    P3 0.757  P2 0.932
+     same, strangers 0.3                          P3 0.466  P2 0.859
+     same, null with A = 1 and f = 0.1            P3 0.761  P2 0.951
+  largest voting P3 0.144
+
+== alt ==
+expected rms dV without strangers, |dV|<250 (noise-free / with scatter and errors), links at projected
+  L0  44.0 / 45.3    35.2 / 44.9    24.8 / 39.1    28.2 / 30.4   effective orbits per link min/median 107/771
+  L1  39.5 / 40.9    28.1 / 39.6    19.4 / 36.0    19.5 / 22.6   effective orbits per link min/median 88/717
+  B   39.5 / 41.2    22.4 / 35.8    17.4 / 35.0    18.9 / 22.2   effective orbits per link min/median 118/623
+  H   54.1 / 58.0    30.7 / 42.9    20.8 / 37.4    19.4 / 23.5   effective orbits per link min/median 131/881
+  N    9.5 / 13.9    10.7 / 29.8    17.9 / 35.1    22.1 / 24.9   effective orbits per link min/median 44/221
+  number of links [8, 11, 4, 10]
+  mean G per sample expected at A = 1, f = 0.1, by projected distance (0-30, 30-100, 100-250, 250-700; good distances on both sides / without)
+    H from L1   0.99  0.47  0.11  0.10  |  0.82  0.85
+    L1 from H   1.33  0.62  0.12  0.10  |  1.02  1.15
+    H from L0   0.58  0.57  0.35  2.56  |  3.15  0.89
+    L0 from H   0.73  0.52  0.32  2.02  |  2.57  1.02
+    B from L1   0.29  0.89  0.15  0.17  |  1.30  0.21
+    L1 from B   0.27  0.73  0.15  0.16  |  1.10  0.21
+  VOTES  L1 over H   P3 0.023  P2 0.222   line 5.18, median G null -1.10, from X 1.77
+  VOTES  H  over L1  P3 0.058  P2 0.266   line 5.80, median G null -1.54, from X 1.02
+  VOTES  L0 over H   P3 0.192  P2 0.511   line 7.11, median G null -3.14, from X 3.84
+  VOTES  H  over L0  P3 0.126  P2 0.441   line 7.14, median G null -3.29, from X 3.24
+  VOTES  L1 over B   P3 0.040  P2 0.211   line 5.31, median G null -1.20, from X 1.16
+  VOTES  B  over L1  P3 0.026  P2 0.177   line 5.08, median G null -0.95, from X 1.31
+  report B  over H   P3 0.042  P2 0.305   line 5.78, median G null -1.93, from X 2.70
+  report H  over B   P3 0.103  P2 0.397   line 6.65, median G null -2.37, from X 2.20
+  report L0 over L1  P3 0.176  P2 0.502   line 7.14, median G null -3.19, from X 3.37
+  report L0 over N   P3 0.997  P2 1.000   line 1.25, median G null -27.27, from X 27.51
+  report L1 over N   P3 0.979  P2 0.997   line 3.58, median G null -20.74, from X 23.24
+  sabotage: L1 doubled over L1  P3 0.637  P2 0.915
+     same, errors doubled too                     P3 0.675  P2 0.926
+     same, no strangers in the doubled samples    P3 0.770  P2 0.938
+     same, strangers 0.3                          P3 0.493  P2 0.871
+     same, null with A = 1 and f = 0.1            P3 0.776  P2 0.956
+  largest voting P3 0.192
+
+WORD: NO POWER

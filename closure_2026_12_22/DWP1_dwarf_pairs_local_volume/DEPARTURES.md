@@ -16,3 +16,9 @@ After the forecast:
 - **D9.** `dwp1_grade.py` (section 6) was written before the main row had run. It stops by itself when no comparison is separable, and has never opened `data/speeds.tsv`.
 - **D10.** `dwp1_data.py` had to read the speeds in the table to write them to their own file and to check the copy against the paper's column; it prints counts only.
 - **D11.** Two rows added after the forecast, no word: every galaxy's distance good to 0.05 mag (about what the red-giant tip can give between two neighbours) and to 0.02 mag. The frozen row "depth" takes the distances as exact, which nothing measures.
+
+After the blind report:
+
+- **D12.** Check (a)'s second pair (5.815e12 Msun, 82.4 km/s sideways) reads -109.3 km/s only with constant sideways motion, which is LGF1's history and what the check used. With the growing sideways motion of section 4 the blind program reads -113.0. A difference of histories, not of integrators.
+- **D13.** Row "wide": the mass spread of L1 and N doubled to 0.12, since speed goes as the root of mass where the outside pull or plain Newton rules. No chance rises above 0.19; no word.
+- **D14.** Departure from section 7(g): the blind program was given D1 to D5 as clarifications and form B's halo table (`dwp1_halo.json`), so for form B it is not independent.

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """DWP1 forecast: can made-up samples of these links tell the models apart? Usage: dwp1_forecast.py <footing> <row> [seed]. Reads no real speed.
-Rows: main, settled, g12, g24, nomatter, H5, good, plane, more (list repeated), depth (distances along the line of sight known), d05 and d02 (every distance good to 0.05 / 0.02 mag; after the fact). DWP1_MUTATE=1: the law's pull replaced by halos' (wrong twin)."""
+Rows: main, settled, g12, g24, nomatter, H5, good, plane, more (list repeated), depth (distances along the line of sight known), d05 and d02 (every distance good to 0.05 / 0.02 mag; after the fact), wide (0.12 for L1 and N; after the blind report). DWP1_MUTATE=1: the law's pull replaced by halos' (wrong twin)."""
 import time; from dwp1_lib import *; import dwp1_lib as LIB
 foot, row = sys.argv[1:3]; seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; rng = np.random.default_rng(1000 * seed + 17); t0 = time.time()
 opt = dict(OPT, **dict(settled=dict(settled=True), g12=dict(gamma=1.2), g24=dict(gamma=2.4), nomatter=dict(bg=0), H5=dict(hcut=5.0), plane=dict(plane=True)).get(row, {}))
 if os.environ.get("DWP1_MUTATE"): _q = LIB.cloud; LIB.cloud = lambda m, k, f, g, o: _q("H" if m in ("L0", "L1") else m, k, f, g, o)      # wrong twin: the law moves as halos do
+if row == "wide": PRI.update(L1=0.12, N=0.12); SCAT.update(L1=0.12, N=0.12)      # after the blind report: where the outside pull or plain Newton rules, speed goes as the root of mass
 links = [k for k in LINKS if k["dD_kpc"] == k["dD_kpc"]] if row == "good" else LINKS; VOTE = [("L1", "H"), ("H", "L1"), ("L0", "H"), ("H", "L0"), ("L1", "B"), ("B", "L1")]; REP = [("B", "H"), ("H", "B"), ("L1", "N"), ("H", "N"), ("B", "N"), ("N", "L1"), ("N", "H"), ("L0", "L1"), ("L1", "L0")]
 NN, NP = 20000, 4000; OUT = dict(foot=foot, row=row, seed=seed, links=len(links), P={})
 def batch(P, idx): return np.concatenate([lnZ(P, idx[i:i + 500]) for i in range(0, len(idx), 500)])
