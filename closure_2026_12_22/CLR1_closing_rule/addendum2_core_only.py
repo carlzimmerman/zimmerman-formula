@@ -1,0 +1,15 @@
+"""CLR1 addendum 2, after the fact, no vote: the kindest way to ask clusters about the clock that is soft where it is held. KWH1 holds two things against it: a core too light, and cold mass left outside the clock's edge. Here only the core counts; whatever lies outside the edge may be loose matter that is not held.
+  python3 -W ignore -B addendum2_core_only.py
+Functions, clusters, planted halos and errors are KWH1's (kwh1_clusters.py), unchanged; the mass outside is switched off by letting the count of it end at 150 kpc. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import sys, os, json; sys.dont_write_bytecode = True; H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); K_ = UP + "/KWH1_whole_halo_of_the_soft_clock"; sys.argv = ["x"]; sys.path.insert(0, K_); import kwh1_clusters as K; import numpy as np
+A0, NAMES = K.A0, K.NAMES; L = []; P = lambda s="": (print(s, flush=True), L.append(s)); CC = {k: dict(c, core=150.) for k, c in K.load().items() if k in NAMES}; R = {}
+def null(c, a0, mu, th, i, nd=300):
+    M, e, q = K.plant(c, a0, mu, th); ok = abs(q - 1) < .01 and 150 < e < c["R200"]; z = dict(c, M=M); r = [K.A_of(z, a0, mu, th, K.draws(z, np.random.default_rng([K.SEED, i, k]), nd, mo), outer="core")[:, 0] for k, mo in enumerate(("smooth", "common"))]; return max(x.mean() for x in r), max(x.std() for x in r), ok
+P("clusters against the clock that is soft where it is held, in errors; common error 0.2, in brackets 0.3. Core and outside: as KWH1 counts. Core only: cold mass outside the clock's edge is not held against it")
+for f, th in [(f, th) for f in A0 for th in (.5, .8, .95)]:
+    J = json.load(open(K_ + "/kwh1_clusters_run_%s_%g.json" % (f, th))); R["%s|%g" % (f, th)] = {}
+    for mu in K.MU7:
+        full = np.array([K.A_of(CC[k], A0[f], mu, th)[0, 0] for k in NAMES]); w = J["%g" % mu]; assert abs(full - np.array(w["A"])).max() < 1e-6, "KWH1's own numbers do not come back"
+        a = np.array([K.A_of(CC[k], A0[f], mu, th, outer="core")[0] for k in NAMES]); n = [null(CC[k], A0[f], mu, th, i) for i, k in enumerate(NAMES)]; off, sd, ok = (np.array([x[j] for x in n]) for j in range(3)); ok = ok.astype(bool); g = ok if ok.any() else np.ones(len(NAMES), bool); off, sd = np.where(ok, off, off[g].mean()), np.where(ok, sd, sd[g].mean()); s, s3 = K.count(a[:, 0], off, sd), K.count(a[:, 0], off, sd, .3)
+        R["%s|%g" % (f, th)]["%g" % mu] = dict(C=float(s[0]), C3=float(s3[0]), A=a[:, 0].tolist(), edge=a[:, 1].tolist()); P(f"  {f}, theta {th:g}, {mu:g} per Mpc: as KWH1 counts {w['C']:.2f} ({w['C3']:.2f}); core only {s[0]:.2f} ({s3[0]:.2f}): the core is off by a factor {np.exp(s[1]):.2f} on average, edge near {np.median(a[:, 1]):.0f} kpc")
+json.dump(R, open(H + "/addendum2_core_only.json", "w"), indent=0); P("CLR1 addendum 2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"); open(H + "/addendum2_core_only.out", "w").write("\n".join(L) + "\n")
