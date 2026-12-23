@@ -53,7 +53,7 @@ SSC1 said that under L clusters stop short of the middle. The long live runs of 
 
 ## What to make of the stiff field's lead
 
-- **It is not about sinking.** When the places of bright and faint clusters are swapped inside each galaxy, L and H get worse by 15 in -2 ln L and become STRAINED. Heavy clusters really do sit closer in. But the stiff field's lead stays (-11.3 instead of -12.6). It comes from the shape of the
+- **It is not about sinking.** When the places of bright and faint clusters are swapped inside each galaxy, all three get worse by 15 to 16 in -2 ln L (L and H become STRAINED, S still holds). Heavy clusters really do sit closer in. But the stiff field's lead stays (-11.3 instead of -12.6). It comes from the shape of the
   whole distribution: too few clusters piled up close to the middle for L and H.
 - **Few galaxies carry it.** It is gone with Georgiev's galaxies only (L against S -0.1) and in the lonely ones (+2.2).
 - **In my program one galaxy carries most of the lead over the law.** KK 221 gives 10.8 of the 12.6 (canonical; 8.8 on alt). Its brightest cluster weighs half as much as all its stars, where a friction formula for a light body in a heavy galaxy does not hold. *Added after the opening, no word depends on it:*
