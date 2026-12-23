@@ -9,13 +9,15 @@
 > **All numbers below have both mended** (`corrected_a2/`), and the time put right (3.8 Gyr since redshift 0.5; the criteria said 4.2 by a slip). Earlier versions: "Before and after".
 
 > **Settled further by WGH1** (`../WGH1_weighed_pairs/RESULT.md`): lensing weighs such pairs at 0.88 +- 0.13 of the simulated ones (blind 0.85 +- 0.11), where this lane had assumed 1 +- 0.25. With the weight measured, both footings read FLOOR 2. The words below stay as they were graded here.
+>
+> **The forecast itself was tested by KTP1** (`../KTP1_known_truth_pairs/RESULT.md`): a slow fall planted in a whole simulated sky comes back as this lane said it would. With WGH1's weight the floor of 2 per Mpc stands on both footings, blind program the same.
 
 ## In plain words
 
 CLF4 found a way for form B's equation to keep discs straight: each galaxy falls together with its halo. The price is a slow fall when the clock is soft. LGF1 put that price to the Milky Way and Andromeda, and one pair was too blunt. This lane uses 1,358 lone pairs of equal-size galaxies in DESI, 50 to 500 kpc apart, beside a simulated universe run through the same selection.
 
 - **Real pairs move at 183, 192, 183 and 153 km/s** (near to far, +-13 to 8). The simulated ones, where matter moves as light says, at 182, 186, 176 and 171.
-- **The ratios are 1.01, 1.03, 1.04 and 0.90** (+-0.06 to 0.08). No slow fall fits: 1.5 standard errors.
+- **The ratios are 1.01, 1.03, 1.04 and 0.90** (+-0.06 to 0.08). No slow fall fits: score 1.5 (how to read the score: below the table).
 - **A soft clock should have slowed them to about 0.6 to 0.85.** It would need all halos to be nearly twice as heavy as light says.
 - **The softest clocks are at the line for "ruled out" (5).** Alt: 5.2 at stiffness 0 and 0.5 per Mpc, over it, in the blind program too. Canonical: 5.0 here, 4.95 in the blind program, so the milder word stands.
 - **The puzzle of the widest pairs is mostly gone.** They looked slow by about 4 errors; most of that was the wrong area. Now 1.6.
@@ -41,7 +43,7 @@ FLOOR 0.5: a clock at most that stiff, soft since redshift 0.5, is ruled out by 
 
 Speeds are along the line of sight, at 10^11.3 Msun of stars per pair. Errors of D are relative. Forecasts: canonical, 3.8 Gyr; alt within 0.01.
 
-Standard errors against each stiffness, main row / the row that counts. "Three rings" leaves the widest out: after the fact, sets no word, only the mark FRAGILE.
+Score S against each stiffness, main row / the row that counts. "Three rings" leaves the widest out: after the fact, sets no word, only the mark FRAGILE.
 
 | mu_K per Mpc | Canonical | Word | Three rings | Alt | Word | Three rings |
 |---|---|---|---|---|---|---|
@@ -56,6 +58,8 @@ Standard errors against each stiffness, main row / the row that counts. "Three r
 | no slow fall | 1.5 / 1.0 | ALLOWED | 0.4 / 0.4 | 1.5 / 1.0 | ALLOWED | 0.4 / 0.4 |
 
 (Three rings from 3.5 per Mpc on: data rows only.)
+
+**How to read the score** (wording corrected after KTP1; no number, line or word changes). S is the root of a chi-square of four numbers, not a count of standard errors, as this page first said. S = 5, the frozen line, is about 4.1 standard errors; 5.2 is 4.3; 3 is 1.9; 1.5 is 0.4.
 
 **No vote, 4.2 Gyr:** halos that weigh no more than the stars (m = 1), which measured rotation curves forbid: 3.6 at mu_K 0, 3.3 at 0.95. Clock soft only since redshift 0.25: 5.7 at mu_K 0, 5.5 at 0.95. Always soft (scaled, not evolved): 5.8 / 6.0 at mu_K 0. Pairs of two red galaxies 5.2, pairs with a blue one 4.4 (canonical); the catalogue's red/blue label is on two scales too and is not repaired.
 

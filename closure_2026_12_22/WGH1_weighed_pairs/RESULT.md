@@ -9,7 +9,7 @@ MGP1 found that lone pairs of equal-size galaxies move as fast as light's halos 
 - **1,973 such pairs were weighed by the light they bend** (KiDS-Legacy north, redshift 0.02 to 0.30). They weigh **0.88 +- 0.13** of the simulated pairs. A blind second program, written from the criteria alone, finds **0.85 +- 0.11**.
 - **The slow fall asks for about 2.1** at the softest. It does not get it.
 - **Clocks up to a stiffness of 2 per Mpc are ruled out on both footings,** in both of MGP1's programs and with either weight. That includes the window CTS1 left (0.95 / 0.76 per Mpc).
-- **No slow fall still fits** (1.6 to 2.0 standard errors).
+- **No slow fall still fits** (score 1.6 to 2.0).
 
 | | Canonical | Alt |
 |---|---|---|
@@ -24,6 +24,8 @@ MGP1 found that lone pairs of equal-size galaxies move as fast as light's halos 
 | No slow fall | ALLOWED (2.0) | ALLOWED (2.0) |
 
 Each number is the mildest of MGP1's published draw, the mean of twelve draws, and its blind program. FLOOR 2: a clock at most that stiff, soft since redshift 0.5, is ruled out by these pairs.
+
+**How to read the score** (wording corrected after KTP1; no number, line or word changes). It is the root of a chi-square of four numbers, not a count of standard errors, as this page first said. 5, the frozen line, is about 4.1 standard errors; 6.2 and 6.6 at mu_K 0 are 5.3 and 5.8; 5.2 and 5.4 at 2 are 4.3 and 4.5. Counted against no slow fall, with one free number, CLF5 finds 6.0 and 6.4 at 0 and 4.9 and 5.1 at 2, and those are standard errors.
 
 ## The weight
 
@@ -64,6 +66,7 @@ Of the 0.127, 0.108 is noise; the rest is shear calibration (3 per cent), the sh
 - **Old and fresh sky differ** by about 2 errors (0.73 against 1.20; blind 2.4 errors). Not explained. On the fresh sky alone the canonical word at mu_K 0 falls to STRAINED (4.9).
 - **Most of the weighed pairs lie farther away** than the timed ones (redshift 0.13 to 0.30 against 0.02 to 0.13). The near group agrees, at +- 0.22.
 - A clock that turned soft only lately was not graded here.
+- **KTP1 has since tested the forecast** (`../KTP1_known_truth_pairs/RESULT.md`), with the slow fall planted in 257,879 simulated galaxies that move together. FLOOR 2 stands on both footings, blind program the same. It hangs on the weight measured here: with the old sky's weight it stands, with the near pairs' own weight it falls to 0, on the line, and with the fresh sky's weight alone it is gone (4.7 at mu_K 0). More sky with lensing is what could reopen it.
 
 ## What is left for the clock
 
