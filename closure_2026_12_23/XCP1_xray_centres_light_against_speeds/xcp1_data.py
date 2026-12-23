@@ -13,8 +13,8 @@ def sky(o=MAIN, part="both", tag=""):
         if part not in ("both", nm): continue
         f = np.load(W + f"/shear_{nm}{tag}.npz"); i = f["idx"]; b = bins(nm == "kids", z[i], o["src"])[:, :, None]; O, Or = ((f[k] * b[:, :, None]).sum(1) for k in ("O", "Or")); v = (O[:, 1] ** 2).sum() / O[:, 2].sum(); t = s[i, None]; C["T"][i], C["X"][i], C["D"][i] = O[:, 0] * t / v, O[:, 1] * t / v, O[:, 2] * t ** 2 / v; C["RT"][i], C["RD"][i] = Or[:, 0] * t / v, Or[:, 2] * t ** 2 / v; C["DQ"][i] = O[:, 4] * t ** 3 / v
     C["VT"] = C["D"]; settle(C, o); C["w"] = weights(C, o); C["w"][C["D"].sum(1) <= 0] = 0; o_ = np.argsort(d["ra"]); C["grp"] = np.empty(n, int); C["grp"][o_] = np.arange(n) * 40 // n; C["sh"] = np.clip(np.searchsorted(F.SH, z, "right") - 1, 0, 4); return C
-def box(nm, S, tag="0.1_40_0.12_1.0", o=MAIN, thin=None, sel=None):
-    d = np.load(W + f"/twins_{nm}_{tag}.npz"); src = d["src"]; n = len(src); MX = d["MX"]; vx = v200(MX, float(d["zb"])); g = np.random.default_rng(2).random(len(d["I"])); base = dict(z=S["z"][src], vx=vx, win=S["win"][src], sh=S["sh"][src]); vl = S["g"][src]; use = vl < 25; p = np.ones(5) if thin is None else thin
+def box(nm, S, tag="0.1_40_0.12_1.0", o=MAIN, thin=None, sel=None, sky_=""):
+    d = np.load(W + f"/twins{sky_}_{nm}_{tag}.npz"); src = d["src"]; n = len(src); MX = d["MX"]; vx = v200(MX, float(d["zb"])); g = np.random.default_rng(2).random(len(d["I"])); base = dict(z=S["z"][src], vx=vx, win=S["win"][src], sh=S["sh"][src]); vl = S["g"][src]; use = vl < 25; p = np.ones(5) if thin is None else thin
     def make(p):
         k = g < p[base["sh"][d["I"]]]; C = dict(base, I=d["I"][k], R=d["R"][k].astype(float), V=d["V"][k].astype(float)); C["cp"] = np.ones(k.sum()); return settle(C, o)
     for it in range(1 if thin is not None else 4):
