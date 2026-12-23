@@ -333,7 +333,8 @@ def describe(F, T, full=True, seed=21):
 
 
 ROWS = dict(t1=("lean of the width rule not applied", dict(lean=False), {}), t3=("colour slope and molecular gas left out", {}, dict(mid={}, off=("col", "h2"))), t4=("both at the top of what is published", {}, dict(mid=dict(col=.4, h2=.2), off=("col", "h2"))), t5=("tilt 60 to 80", dict(lo=60), {}), t6=("signal to noise at least 30", dict(snr=30), {}), t7=("above 10^10", dict(mmin=10.0), {}), t8=("ring at 0.7", dict(ring=.7), {}), t9=("ring at 1.4", dict(ring=1.4), {}), t10=("star masses from z light", dict(zlight=True), {}), t11=("no halo freedom", {}, dict(off=("dm", "dc"))), t12=("error for what is not modelled doubled", {}, dict(floor=(.016, .016, .020))), t13=("red ones out", dict(blue=True), {}), t14=("ALFALFA alone", dict(which="alfalfa"), {}), t15=("both samples", dict(which="both"), {}),
-            t21=("NOT IN THE RULES: spread charged only where a model spreads too much", {}, dict(one=True)), t22=("NOT IN THE RULES: width error as the two telescopes differ on the same galaxies", dict(wide=True), {}), t23=("NOT IN THE RULES: both", dict(wide=True), dict(one=True)))
+            t21=("NOT IN THE RULES: spread charged only where a model spreads too much", {}, dict(one=True)), t22=("NOT IN THE RULES: width error as the two telescopes differ on the same galaxies", dict(wide=True), {}), t23=("NOT IN THE RULES: both", dict(wide=True), dict(one=True)),
+            t24=("NOT IN THE RULES: spread charged from one side, lean of the width rule not applied", dict(lean=False), dict(one=True)), t25=("NOT IN THE RULES: spread charged from one side, ALFALFA alone", dict(which="alfalfa"), dict(one=True)))
 
 
 def check():
