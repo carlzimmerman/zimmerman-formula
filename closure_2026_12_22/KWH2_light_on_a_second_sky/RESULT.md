@@ -50,7 +50,7 @@ Theta 0.8 and 0.95 read 5.0 to 6.5 in the weakest row at 5 per Mpc and above, 3.
 
 ## The soft spot: company around the heaviest galaxies
 
-This clock's halo has ended at 400 kpc. The light beyond is what it fits worst, and there neighbours matter most. The simulated neighbours of such lone galaxies add almost nothing (0.1 Msun/pc^2, where the heaviest galaxies show 12 to 15). The reviewer added more by hand, the same for every model:
+This clock's halo has ended at 400 kpc. The light beyond is what it fits worst, and there neighbours matter most. The simulated neighbours of such lone galaxies add almost nothing (0.1 Msun/pc^2, where the heaviest galaxies show 12 to 15). So the page's own row for this (company times 1 +- 0.3) tests nothing, as the blind program points out. The reviewer added more by hand, the same for every model:
 
 | extra company beyond 250 kpc | light: main row, least S | weak row, least S | the sum |
 |---|---|---|---|
@@ -106,7 +106,7 @@ Light and lone pairs together, least over 2 to 16 per Mpc, theta 0.5, in LHL1's 
 ## Checks
 
 - (a) The lens rule on KiDS gives CLF5's 22,031 galaxies, the same ones. (b) The loop gives CLF5's sums on 300 of them. (c) KWH1's scores come back exactly. (d) DECADE: cross shear chi-square 40.7 for 44; random points -0.1 errors; a planted signal back within 0.2 per cent. **(e) Power: FAILS** in the weakest row (A1). (f) Sabotage: exit 1, but it cannot tell two words apart without power.
-- **Blind second program** (own lens choice, own shear sums, own fit, halos of KWH1B): the same 36,415 galaxies, the same failed checks, NO POWER on both footings. The skies agree there with p 0.34.
+- **Blind second program** (own lens choice, own shear sums, own fit, halos of KWH1B): the same 36,415 galaxies, the same failed checks, NO POWER on both footings. The skies agree there with p 0.34. All 18 settings stand at 3.5 or more in its weakest row. The page does not say which row check (e) means; both programs fixed the weakest one before they looked, and in the main row (e) would pass in both.
 - **Review:** the joint scores recounted with other code, the same to two decimals. No lens is in both skies. The skies agree ring by ring (43.6 for 44). DECADE's light 10 per cent weaker or stronger moves the weak row by 0.23 at most. The reviewer saw two output files of the blind program by accident, said so, and used nothing of them.
 - Extra sources: round heavy red galaxies the innermost ring holds up to 41 per cent more sources than round random points (26 with all colours). The repair is WFI7's. Left in, the sum with all rings reads 6.5 in place of 6.8.
 
