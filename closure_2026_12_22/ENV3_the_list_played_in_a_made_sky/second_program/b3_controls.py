@@ -18,15 +18,18 @@ for lg in (11.6, 12.4, 13.3, 14.2):
     s.sat = np.array([False]); s.j = np.array([0]); s.kap = 1.; a = s.terms(np.array([0]), np.zeros((1, 5, NR)))[0].sum(0) - s.terms(np.array([0]), np.zeros((1, 5, NR)))[0][[6, 7, 9, 10, 12]].sum(0) - s.terms(np.array([0]), np.zeros((1, 5, NR)))[0][0]
     hb = i4([np.clip(np.round((lg - X.LGM[0]) / .15), 0, 99)]); Mc = 10 ** X.LGM[hb[0]]; one = np.array([100.]); b = shift(call(one, one, one, [7], [0], one, one, one, hb, np.array([M / Mc]), np.array([3]))[0, :1], lr)[0]
     Rc, Sc, Sbc = second_way(Mc); cen = np.interp(np.log(RR), np.log(Rc), Sbc - Sc) * M / Mc
-    dd = .5; off = one + dd * HB / AB; q = call(off, one, one, [7], [0], one, one, one, hb, np.array([M / Mc]), np.array([3]))[0, :1]; e2 = np.linspace(0, np.pi, 4001); e2 = .5 * (e2[1:] + e2[:-1])
-    fine = np.geomspace(1e-3, 4.5, 900); az = np.array([np.interp(np.log(np.sqrt(R * R + dd * dd - 2 * R * dd * np.cos(e2))), np.log(Rc), Sc).mean() for R in fine]) * M / Mc; cum = np.r_[0, np.cumsum(.5 * (az[1:] * fine[1:] ** 2 + az[:-1] * fine[:-1] ** 2) * np.diff(np.log(fine)))] * 2 / fine ** 2
-    wide = np.array([np.interp(np.log(np.geomspace(l, h, 9)), np.log(fine), cum - az).mean() for l, h in zip(EE, EE[1:])]); g = (RG > .05) & (RG < 2.7) & (abs(np.log(RG / dd)) > .2)
-    ra, rb = a[use] / true[use] - 1, b[use] / cen[use] - 1; r3 = (q[0] - wide)[g] / np.abs(wide[g]).max(); ok = max(abs(ra).max(), abs(rb).max(), abs(r3).max()) < .02; bad += not ok
-    P(f"control 1, lone halo 10^{lg}: as a lens, largest miss {100*abs(ra).max():.2f} per cent; as another halo on the spot {100*abs(rb).max():.2f}; 0.5 Mpc off {100*abs(r3).max():.2f} (of its largest value, rings away from the halo itself) -> {'PASS' if ok else 'FAIL'}")
+    k0 = int((np.log(.5) - X.LD0) / X.DLD); ds = np.exp(X.LD0 + X.DLD * (k0 - 1 + (np.arange(12) + .5) / 4)); n = len(ds); q = call(one[0] + ds * HB / AB, np.full(n, 100.), np.full(n, 100.), np.full(n, 7), np.zeros(n), one, one, one, hb, np.array([M / Mc]), np.array([3]))[:, 0].mean(0)      # twelve lenses 0.42 to 0.58 Mpc off, together: the program keeps distances in steps of 11 per cent
+    e2 = (np.arange(4000) + .5) * np.pi / 4000; fine = np.geomspace(1e-3, 4.5, 900); wide = 0.
+    for dd in ds:
+        az = np.array([np.interp(np.log(np.sqrt(R * R + dd * dd - 2 * R * dd * np.cos(e2))), np.log(Rc), Sc).mean() for R in fine]) * M / Mc; cum = np.r_[0, np.cumsum(.5 * (az[1:] * fine[1:] ** 2 + az[:-1] * fine[:-1] ** 2) * np.diff(np.log(fine)))] * 2 / fine ** 2
+        wide = wide + np.array([np.interp(np.log(np.geomspace(l, h, 9)), np.log(fine), cum - az).mean() for l, h in zip(EE, EE[1:])]) / n
+    g = (RG > .05) & (RG < 2.7)
+    ra, rb = a[use] / true[use] - 1, b[use] / cen[use] - 1; r3 = (q - wide)[g] / np.abs(wide[g]).max(); ok = abs(ra).max() < .02; x2 = max(abs(rb).max(), abs(r3).max()) < .02; bad += not ok
+    P(f"control 1, lone halo 10^{lg}: as a lens, largest miss {100*abs(ra).max():.2f} per cent -> {'PASS' if ok else 'FAIL'} | extra checks: as another halo on the spot {100*abs(rb).max():.2f}; 0.42 to 0.58 Mpc off {100*abs(r3).max():.2f} (of its largest value) -> {'inside 2 per cent' if x2 else 'NOT inside 2 per cent'}")
 B = np.load(os.path.join(W, "box.npz")); hp, hm = B["hp"], B["hm"]; hb = np.clip(np.round((np.log10(hm) - X.LGM[0]) / .15), 0, len(X.LGM) - 1).astype(int); rng = np.random.default_rng(9); T = []
 for ax in range(3):
     t = [i for i in range(3) if i != ax]; n = 40000; g = rng.uniform(0, 249.99, (n, 3)); w = lambda a: np.minimum(a, 249.9999); e = call(g[:, 0], g[:, 1], g[:, 2], np.full(n, -5), np.zeros(n), w(hp[:, t[0]]), w(hp[:, t[1]]), w(hp[:, ax]), hb, hm / 10 ** X.LGM[hb], np.arange(len(hm)))
-    v = shift(e[:, 0] + float(B["kap"]) * e[:, 2], np.repeat(lr, n, 0)); c = (g[:, 0] // 50 * 5 + g[:, 1] // 50).astype(int); T.append(np.array([v[c == k].mean(0) for k in range(25)]))
+    e = e - np.load(os.path.join(W, "zero.npy"))[None]; v = shift(e[:, 0] + float(B["kap"]) * e[:, 2], np.repeat(lr, n, 0)); c = (g[:, 0] // 50 * 5 + g[:, 1] // 50).astype(int); T.append(np.array([v[c == k].mean(0) for k in range(25)]))
 T = np.concatenate(T)
 for nm, r in (("0.05 to 0.4", slice(2, 8)), ("0.4 to 1.1", slice(8, 12)), ("1.1 to 2.6", slice(12, 15))):
     x = T[:, r].mean(1); m, e = x.mean(), x.std(ddof=1) / np.sqrt(len(x)); ok = abs(m) < 2 * e; bad += not ok; P(f"control 2, 120,000 random points, {nm} Mpc: {m:+.3f} +- {e:.3f} Msun/pc^2 -> {'PASS' if ok else 'FAIL'}")

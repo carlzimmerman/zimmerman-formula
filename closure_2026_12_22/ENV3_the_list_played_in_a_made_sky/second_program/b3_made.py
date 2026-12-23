@@ -12,8 +12,9 @@ def tab_sub(cf=1.):
     return o
 def lin(x, a, d, n): u = np.clip((x - a) / d, 0, n - 1.0001); i = u.astype(int); return i, u - i
 def shift(prof, lnR):
-    """prof (N, NR) on RG -> values at lnR (N, 15), straight lines in ln R"""
-    i, f = lin(lnR, LR0, DLR, NR); r = np.arange(len(prof))[:, None]; return prof[r, i] * (1 - f) + prof[r, i + 1] * f
+    """prof (N, NR) on RG -> values at lnR (N, 15), cubic (Catmull-Rom) in ln R on R x prof, which is flatter"""
+    p = prof * RG; p = np.concatenate([2 * p[:, :1] - p[:, 1:2], p, 2 * p[:, -1:] - p[:, -2:-1]], 1); i, f = lin(lnR, LR0, DLR, NR); r = np.arange(len(p))[:, None]; a, b, c, d = (p[r, i + k] for k in range(4))
+    return (b + .5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a)))) / np.exp(lnR)
 class Made:
     COMP = ["star", "own c", "own s", "other", "host", "light", "own c .8", "own s .8", "env .8", "own c 1.2", "own s 1.2", "env 1.2", "own s uncut"]
     def __init__(s, axes=(0, 1, 2)):
@@ -43,7 +44,7 @@ class Made:
     def env(a):
         n = len(np.load(os.path.join(W, "box.npz"))["lm"]); E = np.zeros((n, 5, NR), "f4")
         for k in (0, 1): z = np.load(os.path.join(W, f"env_{a}_{k}.npz")); E[z["q"]] = z["out"]
-        return E
+        return E - np.load(os.path.join(W, "zero.npy"))[None].astype("f4")
     def sums(s):
         """per cone, set (ALL, list), bin: weighted sums of the terms, and the weights; plus satellites' share"""
         nc = s.cone.max() + 1; T = np.zeros((nc, 2, 4, len(s.COMP), 15)); w = np.zeros((nc, 2, 4)); sa = np.zeros((nc, 2, 4, 2)); s.per = np.zeros((len(s.j), len(s.COMP), 15), "f4")

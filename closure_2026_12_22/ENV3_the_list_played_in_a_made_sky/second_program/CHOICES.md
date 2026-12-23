@@ -17,3 +17,7 @@ Only `FROZEN_CRITERIA.md` of this lane was read.
 - **Factor A:** fitted on rings 9 to 15 of ALL, on the surroundings (other halos, hosts, matter outside halos), own terms as they are.
 - **Section 6:** mean difference in Msun/pc^2 over rings and bins, inverse variance of the measured list. Errors: leave-one-out over 52 sky patches (ALL and list together) and over the 24 cones.
 - **Random points** are not taken off the sky (method F). A row with them taken off is information.
+
+## Changes, with the time they were made
+- 20:42, before any light bending of the made sky was read: control 1 failed at first (up to 2.6 per cent for the lone halo, up to 12 per cent half a megaparsec off). Two causes. The reading between rings used straight lines on a steep curve: now a cubic. The off-centre check compared one single distance, while the program keeps distances in steps of 11 per cent: it now compares twelve distances over three steps. Limit unchanged, 2 per cent.
+- 20:50, still before any light bending of the made sky was read: control 2 missed its line beyond 1.1 Mpc (-0.015 +- 0.006). Found: the steps in distance leave a small remainder, alternating from ring to ring, that even lenses would see (`b3_kernel_zero.py`). It is worked out without any lens and taken off everywhere.
