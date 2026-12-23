@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""LGL1 step 6: the light bending round the loneliest red galaxies, the words and the rows (FROZEN_CRITERIA.md). python3 -W ignore -B lgl1_real.py -> lgl1_real.out, lgl1_real.json. With LGL1_DRY=law or halo the tangential shear is not read: the cross shear with a planted signal stands in for it (twins) -> lgl1_twin_*.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing"""
+from lgl1_judge import *; O = []; P = lambda s="": (print(s, flush=True), O.append(s)); row = lambda x, f="5.1f": "  ".join(" ".join(f"{v:{f}}" for v in r) for r in x); HS = ("0", "0.1"); NM = "lgl1_twin_" + DRY if DRY else "lgl1_real"
+def joined(o):
+    """the sample with nothing within 0.7 dex: main and side sums together"""
+    a, b = Set(**o), Set(keep=lambda L: L["red"] & L["lone7"], mode="side", **o); c = Set.__new__(Set); c.NR = a.NR; f = a.NR / b.NR
+    for n in ("O", "pt", "lm", "b", "B", "W"): setattr(c, n, np.concatenate([getattr(a, n), getattr(b, n)]))
+    c.R = np.concatenate([a.R, b.R * f]); c.WR = np.concatenate([a.WR, b.WR * f]); c.L = {n: np.concatenate([a.L[n], b.L[n]]) for n in a.L}; c.y, c.yR = ({k: np.concatenate([x[k], y[k] * (f if r else 1)]) for k in (0, 1)} for x, y, r in ((a.y, b.y, 0), (a.yR, b.yR, 1))); c.n = len(c.lm); return c
+def heldof(s, foot, how="mean"):
+    if how == "own":
+        h = held(s.lm, foot)[0].copy(); k = np.isfinite(s.L["S"]); h[k] = held(s.lm[k], foot, S=s.L["S"][k])[0]; return h
+    if how == "rising": return held(s.lm, foot, gas=(.9, 1.2))[0]
+    return held(s.lm, foot)[0]
+def grade(s, foot, r=MAINR, sim=HS, how="mean", boost=False, simk={}, jack=False, rcut=1000., gen=None):
+    e = errors(s); z0 = np.nan_to_num; G = z0(s.law(foot, heldof(s, foot, how), rcut)); hs = [z0(halos(s, no=n, **simk)) for n in sim]; y = z0(s.signal(boost=boost)); q = judge(y, e, G, hs, r); a, b, c = fit(y, e, G, list(r)); q.update(a=a, b=b, free=c, y=y.tolist(), e=e.tolist(), n=s.n); j0 = int(np.argmin(abs(GB))); x = (cut_(y[None] - G[:, j0], r) ** 2 / cut_(e, r) ** 2).sum(1); k = int(np.clip(x.argmin(), 1, len(GA) - 2)); q["one"] = float(GA[k] + .5 * (x[k - 1] - x[k + 1]) / (x[k - 1] - 2 * x[k] + x[k + 1]) * (GA[1] - GA[0])); q["half"] = [fit(h, e, G, list(r))[:2] for h in hs]; u = GA[x <= x.min() + 1]; q["one_range"] = [float(u.min()), float(u.max())]
+    if jack:
+        rng = np.random.default_rng(12); f = []
+        for t in range(NPT + 200): m = (s.pt != t).astype(float) if t < NPT else np.bincount(rng.integers(0, s.n, s.n), minlength=s.n).astype(float); f.append(fit(z0(s.signal(m, boost=boost)), e, G, list(r))[:2])
+        f = np.array(f); q["jack"] = (np.sqrt((NPT - 1) / NPT * ((f[:NPT] - f[:NPT].mean(0)) ** 2).sum(0))).tolist(); q["boot"] = f[NPT:].std(0).tolist(); rng = np.random.default_rng(8); g = G[int(np.argmin(abs(GA - np.clip(a, -2.9, 1.9)))), int(np.argmin(abs(GB - np.clip(b, -4.9, 6.4))))]; z = np.array([fit(g + e * rng.standard_normal(e.shape), e, G, list(r))[:2] for _ in range(300)]); q["noise"] = z.std(0).tolist()
+    return q
+K = lambda c: dict(keep=c)
+ROWS = [("rings 60 to 250 kpc, as LVM1", {}, dict(r=(0, 1, 2)), 1), ("without 60 to 100 kpc", {}, dict(r=(1, 2, 3)), 1), ("sources behind z + 0.3", dict(src="0.3"), {}, 1), ("no calibration factor", dict(cal=False), {}, 1), ("divided by the random points' weights", {}, dict(boost=True), 1), ("galaxies below redshift 0.16, LDR3's range", K(lambda L: L["z"] < .16), {}, 1), ("deep enough by the red galaxies' edge", K(lambda L: L["visr"]), {}, 1), ("from 10.6 up", K(lambda L: L["lm"] >= 10.6), {}, 1), ("nothing within 0.7 dex", "lone7", {}, 1), ("own central speeds where known", {}, dict(how="own"), 1), ("gas rising from 0.3 to 1.5", {}, dict(how="rising"), 1), ("halos at 3,000 square degrees", {}, dict(sim=("0",), simk=dict(area="3000")), 1), ("halos quenched below -10.8", {}, dict(sim=("0",), simk=dict(cut="-10.8")), 1), ("halos quenched below -11.3", {}, dict(sim=("0",), simk=dict(cut="-11.3")), 1), ("halos with 0.2 dex more noise too", {}, dict(sim=("0", "0.1", "0.2")), 1), ("halos, stars of 1.0", {}, dict(simk=dict(stars=1.)), 1), ("halos, stars of 2.3", {}, dict(simk=dict(stars=2.3)), 1),
+        ("without the heaviest step", K(lambda L: L["lm"] < 11.3), {}, 0), ("old sky", K(lambda L: ~L["fresh"]), {}, 0), ("fresh sky", K(lambda L: L["fresh"]), {}, 0), ("not in LVM1's stack", "new", {}, 0), ("DESI redshifts only", K(lambda L: L["flag"] == 0), {}, 0), ("no unmeasured target within 2.5 magnitudes inside 1 Mpc", K(lambda L: L["miss1"] > 2.5), {}, 0), ("rings to 630 kpc", {}, dict(r=(0, 1, 2, 3, 4)), 0)]
+def sample(sel):
+    if sel == "lone7": return joined({})
+    if sel == "new": v = np.load(os.path.join(RP, "_external_data", "lvm1", "light.npz")); w = v["h"][v["lone"] & v["red"]]; return Set(keep=lambda L: ~np.isin(L["h"], w))
+    return Set(**sel)
+if __name__ == "__main__":
+    ct = json.load(open(os.path.join(HG, "lgl1_checks.json"))); good = all(v for k, v in ct.items() if k != "inflate"); assert DRY or good and os.path.exists(os.path.join(HG, "FROZEN_CRITERIA.md")); P(__doc__.split("python3")[0]); P(f"all checks passed beforehand: {good}. Numbers in five steps of star mass (10.3-10.6-10.9-11.1-11.3-11.8), rings 60-100, 100-160, 160-250, 250-400, 400-630 kpc, Msun/pc^2"); s = Set(); J = {}; j0 = int(np.argmin(abs(GB)))
+    for f in FT:
+        q = J[f] = dict(main=grade(s, f, jack=True), rows={}); m = q["main"]; G = s.law(f, heldof(s, f)); er = np.maximum(np.maximum(m["jack"], m["boot"]), m["noise"]); m["ea"], m["eb"] = map(float, er); P(f"\n[{f}] WORD: {m['word']}"); P(f"  lenses {m['n']:,}; signal  {row(m['y'])}"); P(f"  error           {row(m['e'])}"); P(f"  law, level 0.76 {row(G[int(np.argmin(abs(GA - np.log(.76)))), j0])}"); P(f"  halos           {row(halos(s))}"); P(f"  halos, 0.1 dex  {row(halos(s, no='0.1'))}")
+        P(f"  D = halos less law {m['D']:+.1f}; law {m['law']:.1f} for 19 (p {m['pl']:.3f}), at level {m['level']:.2f}; halos {m['halo']:.1f} for 20 (p {m['ph']:.3f}, {HS[m['which']]} dex)"); P(f"  level of need over held at log star mass 11: {np.exp(m['a']):.2f}, ln {m['a']:+.2f} +- {er[0]:.2f}; slope {m['b']:+.2f} +- {er[1]:.2f} (jackknife {m['jack'][0]:.2f}, {m['jack'][1]:.2f}; redrawn lenses {m['boot'][0]:.2f}, {m['boot'][1]:.2f}; noise {m['noise'][0]:.2f}, {m['noise'][1]:.2f}); level alone, slope 0: {np.exp(m['one']):.2f} [{np.exp(m['one_range'][0]):.2f}, {np.exp(m['one_range'][1]):.2f}]"); P("  simulated halos read the same way: " + "; ".join(f"{n} dex: level {np.exp(x[0]):.2f}, slope {x[1]:+.2f}" for n, x in zip(HS, m["half"]))); d = m["stars"] - m["both"]; m["second"] = "STARS ALONE" if d <= -4 else "STARS AND GAS" if d >= 4 else "LEVEL OPEN"; P(f"  second word: {m['second']} (chi-square, stars alone {m['stars']:.1f}, stars and gas {m['both']:.1f})")
+        for nm, sel, kw, cnt in ROWS:
+            t = sample(sel); kw = dict(kw)
+            if nm == "nothing within 0.7 dex": kw["simk"] = dict(tag="_iso0.7")
+            r = q["rows"][nm] = dict(grade(t, f, **kw), counts=cnt); P(f"    {'' if cnt else '(reported) '}{nm}: n {r['n']:,}, D {r['D']:+.1f} (law {r['law']:.1f}, p {r['pl']:.3f}; halos {r['halo']:.1f}, p {r['ph']:.3f}); level {np.exp(r['a']):.2f}, slope {r['b']:+.2f}; level alone {np.exp(r['one']):.2f} [{np.exp(r['one_range'][0]):.2f}, {np.exp(r['one_range'][1]):.2f}]; halos {np.exp(r['half'][0][0]):.2f}, {r['half'][0][1]:+.2f} -> {r['word']}")
+        fr = [n for n, r in q["rows"].items() if r["counts"] and r["word"] != m["word"]]; q["fragile"] = fr; P(f"  FRAGILE: {fr or 'no'}")
+    json.dump(J, open(os.path.join(HG, NM + ".json"), "w"), indent=0, default=float); open(os.path.join(HG, NM + ".out"), "w").write("\n".join(O) + "\n")
