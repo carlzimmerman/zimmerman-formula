@@ -82,7 +82,7 @@ The rule assumes streams that pass through each other. Streams that collide are 
 
 ## The bill (no word), and where I was wrong
 
-Step C takes radial speed out of the charge inside the edge by hand, at a rate 1/tau. I had written that energy is the one thing missing, so this should bring the halo to the law. **It does not.** 0 of 60 runs settle, and faster braking makes the miss larger:
+Step C takes radial speed out of the charge inside the edge by hand, at a rate 1/tau. I had written that energy is the one thing missing, so this should bring the halo to the law. **It does not.** 0 of 60 runs settle, and braking within 3 Gyr or less makes the typical miss larger than in the main run (median 0.26):
 
 | tau, Gyr | Share of the infall energy taken out | Mean miss over 12 cells (median) |
 |---|---|---|
