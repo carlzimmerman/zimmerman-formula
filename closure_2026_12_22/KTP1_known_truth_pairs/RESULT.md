@@ -1,6 +1,6 @@
 # KTP1 result: FLOOR STANDS on both footings. A sky in which the slow fall is really planted looks as MGP1 and WGH1 said it would
 
-2026-12-22. Criteria: `FROZEN_CRITERIA.md` (ed2a8e2656), committed alone. Four amendments, each committed alone before the runs it names; the last one (A4) was **not blind**. Departures: `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
+2026-12-22. Criteria: `FROZEN_CRITERIA.md` (844209eae6; ed2a8e2656 before the push, the name the other files use), committed alone. Four amendments, each committed alone before the runs it names; the last one (A4) was **not blind**. Departures: `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
 
 ## In plain words
 
