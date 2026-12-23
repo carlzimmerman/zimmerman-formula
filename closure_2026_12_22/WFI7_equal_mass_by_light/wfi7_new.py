@@ -2,7 +2,7 @@
 python3 -W ignore -B wfi7_new.py known -> sign of the second shape number and the signal of crowded galaxies (none of them a lens of WFI7) on DECADE against KiDS, wfi7_new_known.out
 ... lens -> STORE/lens_new.npz, wfi7_new_lens.out; ... shear -> STORE/sums_new.npz; ... plant -> STORE/plant_new.npz. None of them prints a tangential signal of the lone lenses."""
 from wfi7_shear import *; import glob; from wfi7_lens import chance
-RAW = os.path.join(EXT, "sup2", "raw"); R0 = 95.; con = lambda r: R0 + (r - R0) % 360; NZ = os.path.join(os.path.dirname(REPO), "_external_data", "desi_dr1_lensing", "extracted", "covariances", "pzwei_sources_desy3_tom{}_zmax3.dat")
+RAW = os.path.join(EXT, "sup2", "raw"); SC = (1e5, 1e5, 1e4, 1e4, 1e2); NEED = np.zeros(49152, bool); NEED[np.load(os.path.join(EXT, "sup1", "need.npy"))] = True; R0 = 95.; con = lambda r: R0 + (r - R0) % 360; NZ = os.path.join(os.path.dirname(REPO), "_external_data", "desi_dr1_lensing", "extracted", "covariances", "pzwei_sources_desy3_tom{}_zmax3.dat")
 RESP = {"n": np.array([.836, .771, .741, .621]), "s": np.array([.844, .778, .748, .626])}; MB = np.array([-.00923, -.01895, -.04004, -.03733])      # published response per distance bin and cap; shear bias from the authors' made-up images (arXiv 2502.17676, table 1)
 ZM = np.array([.3304, .5079, .7177, .9106]); EDG = (0., .381, .619, .803, 1.3)                                                                      # mean redshift and edges of the four bins (arXiv 2502.17675, table 2)
 def nz():
@@ -18,7 +18,9 @@ def sources(sg=1., new=False):
     """new: take the blocks of sky that are there now and write their names down; otherwise the blocks written down"""
     BL = os.path.join(STORE, "blocks.txt")
     if new: open(BL, "w").write("\n".join(os.path.basename(q) for q in sorted(glob.glob(os.path.join(RAW, "*_*.npy"))) if ".tmp" not in q))
-    f = [os.path.join(RAW, q) for q in open(BL).read().split()]; x = np.concatenate([np.load(q) for q in f]).T; b = x[5].astype(int) - 1; ra = con(x[0]); r = np.where(ra < 285, RESP["n"][b], RESP["s"][b]) * (1 + MB[b]); return np.stack([ra, x[1], x[2] / r, sg * x[3] / r, x[4] * r * r, ZM[b]]), len(f)
+    f = [q for q in open(BL).read().split() if NEED[int(q[:-4].split("_")[0]):int(q[:-4].split("_")[1]) + 1].any()]; v = [np.load(os.path.join(RAW, q)) for q in f]; b = np.concatenate([q[:, 5] for q in v]).astype(int) - 1; x = np.empty((6, len(b)))      # blocks near DESI's lone galaxies only (SUP1's list of cells)
+    for i in range(5): x[i] = np.concatenate([q[:, i] / (SC[i] if q.dtype.kind == "i" else 1.) for q in v])                                          # SUP2 stores whole numbers since 19:55
+    del v; x[0] = con(x[0]); r = np.where(x[0] < 285, RESP["n"][b], RESP["s"][b]) * (1 + MB[b]); x[2] /= r; x[3] *= sg / r; x[4] *= r * r; x[5] = ZM[b]; return x, len(f)
 def sky(x):
     """cells of 0.1 degree with at least a quarter of the median number of sources, and fine cells of 0.02 degree with a source in them; KiDS's cells cut out"""
     D0 = np.floor(x[1].min()) - .2; ny = int(np.ceil((x[1].max() - D0) / .1)) + 2; H = np.zeros((3600, ny), "i4"); np.add.at(H, (((x[0] - R0) / .1).astype(int), ((x[1] - D0) / .1).astype(int)), 1); cd = np.cos(np.radians(D0 + (np.arange(ny) + .5) * .1)); d = H / cd; M = d > np.median(d[H > 20]) / 4
@@ -31,7 +33,9 @@ def edge(c, h):
     u = uv(c["ra"], c["de"]); T = cKDTree(u); ok = np.zeros(len(h), bool)
     for t, (k, n) in enumerate(zip(h, T.query_ball_point(u[h], np.radians(.25), workers=3))): n = np.array(n); a = np.arctan2(c["de"][n] - c["de"][k], ((c["ra"][n] - c["ra"][k] + 180) % 360 - 180) * np.cos(np.radians(c["de"][k]))); ok[t] = len(np.unique(((a[n != k] + np.pi) / (np.pi / 4)).astype(int) % 8)) == 8
     return ok
-def split(x): b = np.searchsorted((ZM[1:] + ZM[:-1]) / 2, x[5]); return [grid(x[:, b == q]) for q in range(4)]
+def split(x):
+    """one table per distance bin, small in memory: x is emptied"""
+    b = np.searchsorted((ZM[1:] + ZM[:-1]) / 2, x[5]); return [grid(x[:, b == q]) for q in range(4)]
 def allbins(L, Gs, ra, de, z, plant=None):
     """sums per distance bin, sources at the bin's mean: [bin, lens, sums, ring]"""
     return np.array([run(L, G, ra, de, z, .2, plant) for G in Gs])
@@ -58,8 +62,12 @@ if __name__ == "__main__":
         c = cat(); ms = (c["fl"] == 0) | (c["fl"] == -1); h = np.flatnonzero(ms & (c["lm"] > 11.2) & (c["lm"] < 11.7) & (c["z"] > .05) & (c["z"] < .30)); h = h[~lone(c, h)]; x, nf = sources(new=True); M, F, D0, A = sky(x); D = h[on(M, D0, c["ra"][h], c["de"][h])]; K = np.load(os.path.join(EXT, "fsk1", "sky.npz")); km = K["FRESH"] | K["OLD"]; i, j = np.floor((c["ra"][h] - 120) / .1).astype(int), np.floor((c["de"][h] + 7) / .1).astype(int); g = (i >= 0) & (i < km.shape[0]) & (j >= 0) & (j < km.shape[1]); g[g] = km[i[g], j[g]]; Kd = h[g]; res = {}
         z_, P = nz(); P_(f"{nf} blocks, {x.shape[1]:,} sources; usable sky outside KiDS {A:.0f} square degrees; crowded galaxies 11.2 to 11.7: {len(D):,} there, {len(Kd):,} on KiDS")
         P_("bending strength against all sources at the bin's mean, lens z 0.10 0.15 0.20 0.25 0.30: " + "; ".join(f"bin {b + 1} " + " / ".join(" ".join(f"{v:.3f}" for v in bend(np.array([.1, .15, .2, .25, .3]), b, s)) for s in (0, 1)) for b in range(4)))
-        for sg in (1., -1.): y = x.copy(); y[3] *= sg; B = allbins(L, split(y), con(c["ra"][D]), c["de"][D], c["z"][D]); res[sg] = join(B, c["z"][D]), join(B, c["z"][D], shape=1); S = res[sg][0][:, 0, :IN].sum(1); P_(f"second shape number times {sg:+.0f}: summed tangential signal is {S.sum() / np.sqrt((S ** 2).sum()):.1f} errors, cross {res[sg][0][:, 1, :IN].sum() / np.sqrt((res[sg][0][:, 1, :IN].sum(1) ** 2).sum()):.1f}")
-        n = {s: res[s][0][:, 0, :IN].sum() for s in res}; sg = max(n, key=n.get); open(SF, "w").write(str(sg)); k = run(L, kids(), c["ra"][Kd], c["de"][Kd], c["z"][Kd]); V = np.load(os.path.join(EXT, "lvm1", "light.npz")); ck = np.interp(c["z"][Kd], V["GR"], V["cal"]); lb = lambda i: np.clip(((c["lm"][i] - 11.2) / .1).astype(int), 0, 4) * 5 + np.clip(((c["z"][i] - .05) / .05).astype(int), 0, 4)
+        Gs = split(x); del x
+        for sg in (1., -1.):
+            if sg < 0:
+                for G in Gs: G[0][3] *= -1
+            B = allbins(L, Gs, con(c["ra"][D]), c["de"][D], c["z"][D]); res[sg] = join(B, c["z"][D]), join(B, c["z"][D], shape=1); S = res[sg][0][:, 0, :IN].sum(1); P_(f"second shape number times {sg:+.0f}: summed tangential signal is {S.sum() / np.sqrt((S ** 2).sum()):.1f} errors, cross {res[sg][0][:, 1, :IN].sum() / np.sqrt((res[sg][0][:, 1, :IN].sum(1) ** 2).sum()):.1f}")
+        n = {s: res[s][0][:, 0, :IN].sum() for s in res}; sg = max(n, key=n.get); open(SF, "w").write(str(sg)); del Gs, G; k = run(L, kids(), c["ra"][Kd], c["de"][Kd], c["z"][Kd]); V = np.load(os.path.join(EXT, "lvm1", "light.npz")); ck = np.interp(c["z"][Kd], V["GR"], V["cal"]); lb = lambda i: np.clip(((c["lm"][i] - 11.2) / .1).astype(int), 0, 4) * 5 + np.clip(((c["z"][i] - .05) / .05).astype(int), 0, 4)
         a, b = lb(D), lb(Kd); w = np.bincount(b, k[:, 2, :IN].sum(1), 25) / np.maximum(np.bincount(a, res[sg][0][:, 2, :IN].sum(1), 25), 1e-30); wd = w[a]; rng = np.random.default_rng(3)
         def amp(o, w_, cc, i): return (w_[i, None] * o[i, 0] * cc[i, None]).sum(0) / (w_[i, None] * o[i, 2]).sum(0)
         T = Y = None; vk = np.array([amp(k, np.ones(len(Kd)), ck, rng.integers(0, len(Kd), len(Kd))) for _ in range(300)]); yk = amp(k, np.ones(len(Kd)), ck, np.arange(len(Kd)))
@@ -70,9 +78,9 @@ if __name__ == "__main__":
         for i in range(NC): y = kl == i; P_(f"class {i}: red {(y & red).sum():,}, blue {(y & ~red).sum():,}; north {(y & (ra < 285)).sum():,}; median z {np.median(z[y]):.3f}; mean log star mass red {lm[y & red].mean():.3f}, blue {lm[y & ~red].mean():.3f}; lone share {np.mean(ok[klass(c['z'][h], c['lm'][h]) == i]):.2f}")
         np.savez(os.path.join(STORE, "lens_new.npz"), k=k, ra=ra, de=c["de"][k], z=z, lm=lm, red=red, fresh=ra < 285, unread=np.ones(len(k), bool), kl=kl, fl=c["fl"][k], strict=st[ok], ch=chance(c, k, True), gr=c["gr"][k]); g = np.linspace(0, .5, 6); np.savez(os.path.join(STORE, "cal_new.npz"), GR=g, cal=np.ones(6), cal3=np.ones(6))
     if mode in ("shear", "plant"):
-        Z = np.load(os.path.join(STORE, "lens_new.npz")); ra, de, z = Z["ra"], Z["de"], Z["z"]; x, nf = sources(float(open(SF).read())); Gs = split(x); P_(f"{nf} blocks, {x.shape[1]:,} sources; lenses {len(z):,} ({time.time() - T0:.0f} s)")
+        Z = np.load(os.path.join(STORE, "lens_new.npz")); ra, de, z = Z["ra"], Z["de"], Z["z"]; x, nf = sources(float(open(SF).read())); ns = x.shape[1]; M, F, D0, A = sky(x); Gs = split(x); del x; P_(f"{nf} blocks, {ns:,} sources; lenses {len(z):,} ({time.time() - T0:.0f} s)")
         if mode == "plant": np.savez(os.path.join(STORE, "plant_new.npz"), P=join(allbins(L, Gs, ra, de, z, planted(Z)), z)[:, 5]); sys.exit()
-        M, F, D0, A = sky(x); q, pt = patches(ra); q[0], q[-1] = R0 - 1, R0 + 361; pt = np.clip(np.searchsorted(q, ra, "right") - 1, 0, NP - 1); O = allbins(L, Gs, ra, de, z); P_(f"lenses done ({time.time() - T0:.0f} s)"); R = nback(L, Gs, q, pt, z, points(F, D0, np.random.default_rng(11), 6000000), np.random.default_rng(14)); out = dict(q=q, pt=pt)
+        q, pt = patches(ra); q[0], q[-1] = R0 - 1, R0 + 361; pt = np.clip(np.searchsorted(q, ra, "right") - 1, 0, NP - 1); O = allbins(L, Gs, ra, de, z); P_(f"lenses done ({time.time() - T0:.0f} s)"); R = nback(L, Gs, q, pt, z, points(F, D0, np.random.default_rng(11), 6000000), np.random.default_rng(14)); out = dict(q=q, pt=pt)
         for tag, kw in (("2", {}), ("3", dict(dz=.3)), ("b", dict(shape=1)), ("f", dict(bins=(2, 3)))): out["O" + tag] = join(O, z, **kw); out["R" + tag] = np.array([join(R[i], z, **kw) for i in (0, 1)])
         np.savez(os.path.join(STORE, "sums_new.npz"), **out); P_(f"sources per lens within 300 kpc {out['O2'][:, 3, :IN].sum(1).mean():.0f} ({time.time() - T0:.0f} s)")
     open(os.path.join(HERE, f"wfi7_new_{mode}.out"), "w").write("\n".join(OUT) + "\n")
