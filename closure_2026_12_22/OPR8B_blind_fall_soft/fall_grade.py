@@ -13,7 +13,7 @@ for foot, sh in (("canonical", "can"), ("alt", "alt")):
         """[draw, row] scores: five data rows with forecast f(main), then held 3, lag, back, alpha"""
         g = lambda r: f(r) - base(r); L = [[score(*D[i, k], g("main")[k]) for i in range(5)] + ([score(*D[0, k], g(r)[k]) for r in ("held 3", "lag", "back", "alpha")] if full else []) for k in range(13)]; return np.array(L)
     def third(key):
-        if q is None: return None
+        if q is None or (key and f"{key}|main" not in q): return None
         b = lambda r: q["none|" + (r if r in ("back", "alpha") else "main")]; g = lambda r: (q[f"{key}|{r}"] - b(r)) if key else np.zeros(4); v = {n: score(*D3[i], g("main")) for i, n in enumerate(ROWS)}
         if key: v.update({r: score(*D3[0], g(r)) for r in ("back", "held 3", "alpha")})
         return v
@@ -24,7 +24,7 @@ for foot, sh in (("canonical", "can"), ("alt", "alt")):
     P(f"\n[{foot}]" + (" SABOTAGE: the push turned round" if SAB else "")); inf = grade(None, "inf"); R[f"{foot}|inf"] = inf; P(f"   mu infinite, no push: {show(inf)} -> {word(inf['counts'])}")
     if not SAB:
         w = np.array([[score(*D[i, k], p["inf6|main"][k] - base("main")[k]) for i in range(5)] for k in range(13)]); P(f"   beside it, rule 6's halos, soft only where they touch: p {np.exp((p['inf6|main'] - base('main')).mean(0)).round(3).tolist()}, weakest data row {min(w[0].min(), w[1:].min(1).mean()):.2f}"); P(f"   stiff everywhere (mu 1000): p {np.exp((p['key|0.8|1000.0|main'] - base('main')).mean(0)).round(4).tolist()}")
-        for m in (0., 2., 3.5): g = grade(f"const|{m}", "const"); R[f"{foot}|const|{m}"] = g; P(f"   one stiffness {m:g} (WGH1's row): p {np.exp((p[f'const|{m}|main'] - base('main')).mean(0)).round(2).tolist()}; {show(g)}")
+        for m in (0., 2., 3.5, 6.3, 10., 16.): g = grade(f"const|{m}", "const"); R[f"{foot}|const|{m}"] = g; P(f"   one stiffness {m:g} {"(WGH1's row)" if m < 5 else "(added, D5; no third reading)"}: p {np.exp((p[f'const|{m}|main'] - base('main')).mean(0)).round(2).tolist()}; {show(g)}")
     for th in TH:
         W = {}
         for mu in MU:
@@ -34,4 +34,4 @@ for foot, sh in (("canonical", "can"), ("alt", "alt")):
             g["word"] = "NOT EVALUABLE" if g.get("ne") else word(g["counts"]); W[mu] = g["word"]; R[f"{foot}|{th}|{mu}"] = g; P(f"   theta {th:g} mu {mu:4g}: p {g['p']}; {show(g)} -> {g['word']}{x}")
         ok = [m for m in MU if W[m] != "NOT EVALUABLE"]; ro = [m for m in ok if all(W[n] == "RULED OUT" for n in ok if n <= m)]; al = [m for m in ok if all(W[n] == "ALLOWED" for n in ok if n >= m)]; s = f"RULED OUT up to {ro[-1]:g}" if ro else "RULED OUT nowhere"; st = [m for m in ok if W[m] == "STRAINED"]; s += f"; STRAINED at {', '.join(f'{m:g}' for m in st) or 'none'}; ALLOWED from {f'{al[0]:g}' if al else 'infinity only'}"; ne = [m for m in MU if m not in ok]; s += f"; NOT EVALUABLE at {ne}" if ne else ""; R[f"WORD {foot} {th}"] = s; P(f"   WORD {foot} theta {th:g}: {s}")
 json.dump(R, open(f"{HERE}/fall_grade{'_sabotage' if SAB else ''}.json", "w"), indent=0, default=float); open(f"{HERE}/fall_grade{'_sabotage' if SAB else ''}.out", "w").write("\n".join(OUT) + "\n")
-if SAB: o = json.load(open(HERE + "/fall_grade.json")); ch = [k for k in o if k.startswith("WORD") and o[k] != R[k]]; print("SABOTAGE:", f"words changed: {ch}" if ch else "NOT CHANGED: the test is blind")
+if SAB: o = json.load(open(HERE + "/fall_grade.json")); ch = [k for k in o if k.startswith("WORD") and o[k] != R[k]]; t = f"SABOTAGE: words changed: {ch}" if ch else "SABOTAGE: NOT CHANGED, the test is blind"; print(t); open(f"{HERE}/fall_grade_sabotage.out", "a").write(t + "\n")

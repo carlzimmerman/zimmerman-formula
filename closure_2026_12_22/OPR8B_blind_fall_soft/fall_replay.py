@@ -86,6 +86,7 @@ def jobs(foot, sab=False):
     J += [dict(n=f"const|{mu}|{r}", mode="const", mu=mu, **k) for mu in (0., 2., 3.5) for r, k in (("main", {}), ("held 3", dict(held=3.)), ("lag", dict(ton=.5)), ("back", dict(back=True)), ("alpha", dict(al=.876)))] + [dict(n="inf6|main", mode="inf6"), dict(n="key|0.8|1000.0|main", th=.8, mu=1000.)]
     for th in TH:
         for mu in MU: J += [dict(n=f"key|{th}|{mu}|{r}", th=th, mu=mu, **k) for r, k in (("main", {}), ("held 3", dict(held=3.)), ("lag", dict(ton=.5)), ("back", dict(back=True)), ("alpha", dict(al=.876)), ("over zero", dict(over="zero")), ("over full", dict(over="full")), ("over plan", dict(over="plan")), ("over keep", dict(over="keep")))]
+    J += [dict(n=f"const|{mu}|{r}", mode="const", mu=mu, **k) for mu in (6.3, 10., 16.) for r, k in (("main", {}), ("held 3", dict(held=3.)), ("lag", dict(ton=.5)), ("back", dict(back=True)), ("alpha", dict(al=.876)))]      # added after the grade (D5): one stiffness everywhere at the higher grid values, for comparison only
     return J
 if __name__ == "__main__":
     if sys.argv[1] == "pairs": build(); sys.exit()
