@@ -4,6 +4,8 @@
 
 > **Correction, 2026-12-22, part B only.** Part B takes LVM1's data, and those had two faults, found by MSS1 (`../MSS1_one_mass_scale/RESULT.md`): star masses on two scales, and too few random points. `clf4_fall.py` was run again unedited on the repaired data, by MSS1 and once more here, with the same output byte for byte. **At mu_K 0 the word goes from ALLOWED to STRAINED on both footings** (weakest sample 4.4 and 4.2 errors, was 2.7 and 2.5). At 2 and 3.5 it stays ALLOWED, nothing reaches RULED OUT, L_fall stays 0, so the lane word REOPENED stands. The numbers below are the corrected ones; the old ones are in `clf4_fall.out`, the new in `corrected/`. Parts A and C do not use these data. The catalogue's red/blue label is on two scales as well and is not repaired, so these numbers may still move a little.
 
+> **Second correction, 2026-12-22, part B only.** MSS2 (`../MSS2_all_repairs/RESULT.md`, `repaired/clf4_fall.out`) repaired the red/blue label, the rule for "lone" and the law's average as well, and ran `clf4_fall.py` again with that average put in. With the whole halo falling slowly, weakest sample, canonical / alt: mu_K 0: 4.7 / 4.6 errors, STRAINED. **mu_K 2: 3.3 / 3.1, now STRAINED (was ALLOWED).** mu_K 3.5: 2.5 / 2.3, ALLOWED. L_fall stays 0 and the lane word REOPENED stands. These numbers replace the ones of section B, which are left as they were. One caution: LVM1's joined number mixes red (0.80 +- 0.11) and blue (1.50 +- 0.25) galaxies, 2.6 errors apart, so a word built on it is softer than its error says.
+
 ## In plain words
 
 Form B's equation, solved with everything held still, says a neighbour's pull should bow a disc. 3,968 real discs are not bowed (SYN15). CLF1 and CLF2, the two earlier lanes of this series, used that forecast to rule things out.
@@ -21,8 +23,8 @@ This solves nothing yet, and it is not evidence for form B: standard cosmology a
 | | Canonical | Alt |
 |---|---|---|
 | A. Do the discs rule out a soft clock for free galaxies? | **THE DISCS CANNOT TELL** | **THE DISCS CANNOT TELL** |
-| B. Fall of companions at mu_K 0, 2, 3.5 per Mpc (weakest sample votes) | **STRAINED**, ALLOWED, ALLOWED | **STRAINED**, ALLOWED, ALLOWED |
-| B on the main sample alone (does not vote) | RULED OUT, RULED OUT, RULED OUT | RULED OUT, RULED OUT, STRAINED |
+| B. Fall of companions at mu_K 0, 2, 3.5 per Mpc (weakest sample votes; second correction) | **STRAINED**, **STRAINED**, ALLOWED | **STRAINED**, **STRAINED**, ALLOWED |
+| B on the main sample alone (does not vote; second correction) | RULED OUT, RULED OUT, STRAINED | RULED OUT, RULED OUT, STRAINED |
 | C. Do companions keep their halos? | YES (29 galaxies) | same (no a0 in it) |
 | **Lane word** | **REOPENED** | **REOPENED** |
 
