@@ -48,10 +48,10 @@ def light(tag, seed=1):
                 if len(new): o[1:, new] = np.stack(S.light(k, g, h, H[new], ax, ms_[new], sat[new], hid[H[new]])[1:])
                 R[f"{key}_{q}"] = o
             R.update({key + "_mult": mult, key + "_lm": lm[H], key + "_sat": ~cen[H], key + "_M": g["m"][H] / .7, key + "_ss": np.log10(np.maximum(g["obs_sfr"][H], 1e-6)) - x[H], key + "_xyz": Pos[H], key + "_id": H}); print(f"{tag} class {i} axis {ax}: lone hosts per draw {np.mean([len(d) for d in D]):.0f}, new ones {len(new)}, mean log halo mass {np.log10(np.average(m, weights=mult)):.2f}; {time.time() - t0:.0f} s", flush=True)
-    np.savez(os.path.join(S14, f"sim_{tag}.part.npz"), **R); os.replace(os.path.join(S14, f"sim_{tag}.part.npz"), os.path.join(S14, f"sim_{tag}.npz"))
+    np.savez(os.path.join(S14, f"part_{tag}_{seed}.npz"), **R); os.replace(os.path.join(S14, f"part_{tag}_{seed}.npz"), os.path.join(S14, f"sim_{tag}{'' if seed == 1 else f'_{seed}'}.npz"))
 def box(tag, nm, draw):
     d = os.path.join(S14, tag); os.makedirs(d, exist_ok=True); W10 = os.environ["WFI10_STORE"]
     for f in ("orph.npy",):
         if not os.path.exists(os.path.join(d, f)): os.link(os.path.join(W10, f), os.path.join(d, f))
     os.environ["WFI10_STORE"] = d; import wfi10_box as B, wfi4_lib as L4; t0 = time.time(); np.seterr(all="ignore"); g = L4.simcat().copy(); T = np.load(os.path.join(S14, "true4.npy")); assert np.array_equal(T[:, 1].astype(int), g["id"] % 100000); quiet = np.log10(np.maximum(g["obs_sfr"], 1e-6)) - np.log10(g["obs_sm"]) < -11; g["obs_sm"] = g["obs_sm"] if tag == "own" else 10 ** noisy(T[:, 0], quiet, tag, 10 * draw + (nm == "fresh")); L4.simcat = lambda: g; B.boxtable(nm, 0., draw, False); print(tag, nm, draw, f"{time.time() - t0:.0f} s", flush=True)
-if __name__ == "__main__": a = sys.argv[1:]; light(a[1]) if a[0] == "light" else box(a[1], a[2], int(a[3]))
+if __name__ == "__main__": a = sys.argv[1:]; light(a[1], int(a[2]) if len(a) > 2 else 1) if a[0] == "light" else box(a[1], a[2], int(a[3]))
