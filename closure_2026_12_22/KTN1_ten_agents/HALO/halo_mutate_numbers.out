@@ -1,0 +1,45 @@
+cold density today 2.273e-27 kg/m3
+
+1. CONTACT: E = 16 pi G rho^4/w^2 (ln y + c) + B (w/rho)^2, y = 8 pi G rho^2/(a0 w); units G = a0 = 1
+FAIL static: phi + dE/drho is constant to 1.2e+00 v^2 for three speeds and no ordinary matter
+
+canonical: B = 1.40e+31 J/m = 0.115 (300 km/s)^4/G
+  halo of 170 km/s: density at 300 kpc = 2.76 of the mean at z 3; has that mean at 499 kpc, y 0.020
+  halo of 300 km/s: density at 300 kpc = 8.61 of the mean at z 3; has that mean at 880 kpc, y 0.035
+  z 3, k 5 per Mpc comoving, density 1 x mean: stiffness over gravity 2.8e+05; growth stops above k 0.22 per Mpc
+  z 3, k 5 per Mpc comoving, density 3 x mean: stiffness over gravity 3.1e+04; growth stops above k 0.38 per Mpc
+PASS contact stops the forest canonical: 3.1e+04
+  pairs of 150 km/s, halos overlapping: contact force 12 pi B over gravity 56 (I = 1.234)
+
+alt: B = 1.54e+31 J/m = 0.127 (300 km/s)^4/G
+  halo of 170 km/s: density at 300 kpc = 2.76 of the mean at z 3; has that mean at 499 kpc, y 0.017
+  halo of 300 km/s: density at 300 kpc = 8.61 of the mean at z 3; has that mean at 880 kpc, y 0.029
+  z 3, k 5 per Mpc comoving, density 1 x mean: stiffness over gravity 3.1e+05; growth stops above k 0.21 per Mpc
+  z 3, k 5 per Mpc comoving, density 3 x mean: stiffness over gravity 3.4e+04; growth stops above k 0.37 per Mpc
+PASS contact stops the forest alt: 3.4e+04
+  pairs of 150 km/s, halos overlapping: contact force 12 pi B over gravity 62 (I = 1.234)
+
+2. READS THE BARYONS: E(rho, D), deep limit, dE/drho = C(v^2) + v^2 ln y, v^2 = a0 D/(4 pi G rho), y = sqrt(D/a0)
+FAIL identity: d(force on ordinary matter)/d ln rho = a0 (1/2 - cs^2/v^2) to 3.0e+00
+canonical
+  z 3, k 5.0, contrast 1.0: y 0.0193, state of a halo of 163 km/s at 479 kpc, stiffness over gravity 362.9
+  z 3, k 5.0, contrast 0.1: y 0.0061, state of a halo of 52 km/s at 152 kpc, stiffness over gravity 46.9
+  z 3, k 1.0, contrast 0.3: y 0.0236, state of a halo of 200 km/s at 587 kpc, stiffness over gravity 20.7
+  z 2, k 0.2, contrast 0.2: y 0.0323, state of a halo of 422 km/s at 1905 kpc, stiffness over gravity 4.5
+PASS reads-baryons stops the forest canonical: 363
+alt
+  z 3, k 5.0, contrast 1.0: y 0.0175, state of a halo of 180 km/s at 527 kpc, stiffness over gravity 449.1
+  z 3, k 5.0, contrast 0.1: y 0.0055, state of a halo of 57 km/s at 167 kpc, stiffness over gravity 57.7
+  z 3, k 1.0, contrast 0.3: y 0.0215, state of a halo of 220 km/s at 645 kpc, stiffness over gravity 25.6
+  z 2, k 0.2, contrast 0.2: y 0.0294, state of a halo of 464 km/s at 2095 kpc, stiffness over gravity 5.6
+PASS reads-baryons stops the forest alt: 449
+force on stars, difference between 1e11 and 1e8 Msun at the same pull of ordinary matter, in units of the pull itself (no footing in it):
+  y 0.05: 8.62 a0 = 172.4 times g
+  y 0.10: 6.23 a0 = 62.3 times g
+  y 0.20: 3.83 a0 = 19.2 times g
+  y 0.30: 2.43 a0 = 8.1 times g
+  y 0.60: 0.04 a0 = 0.1 times g
+smallest possible worst slope for y 0.1 to 0.6, any C: 0.90 a0 per e-fold of rho
+
+FAILED: static, identity
+exit 1
