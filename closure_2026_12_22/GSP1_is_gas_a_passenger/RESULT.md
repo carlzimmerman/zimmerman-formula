@@ -26,7 +26,7 @@ Speed change for each tenfold rise in gas over stars, against the law, canonical
 ## What could change it
 
 - **Star masses.** If red stars are heavier than assumed, the colour effect shrinks: with the colour slope about doubled (0.8 added to 0.755) it falls from +0.185 to +0.074. Removing all of it takes about three times the slope.
-- **What is left of the gas effect** (5 to 7 per cent in line widths) is many chance errors from zero, but only about 1.3 to 2.0 errors if GSH1's own error is used, which is mostly calibration (its slope of -0.063 stood at 3.3 errors).
+- **What is left of the gas effect** (5 to 7 per cent in line widths) is many chance errors from zero, but only about 1.3 to 2.0 errors if GSH1's own error is used, which is mostly calibration (its slope is -0.062 +- 0.019).
 - **Not blind, no second program.** Errors in the tables are chance errors only.
 
 ## What would decide
