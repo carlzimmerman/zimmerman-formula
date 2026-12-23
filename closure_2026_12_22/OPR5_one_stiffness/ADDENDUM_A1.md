@@ -40,4 +40,6 @@ One number has to serve every galaxy, so the 1e11 row is the fairer reading. It 
 
 Files: `opr5_a1.py`, `opr5_a1.out`.
 
+**Added 2026-12-22, after OPR6** (`../OPR6_heavy_galaxy_halo/RESULT.md`): with real rotation curves of heavy galaxies in place of the 10 per cent tolerance, the collision at 1e11 Msun is not there. The curves are strained only from 3.80 (canonical) / 3.10 (alt) per Mpc, above the pairs' floor of 2.28 / 2.58. The gap is left by weak data, not by agreement, and OPR6's own word is CANNOT TELL [FRAGILE], because no stiffness fits the lensing. The words of this addendum are unchanged; what falls is the reading that heavy galaxies leave nothing.
+
 Termination line: OPR5 A1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
