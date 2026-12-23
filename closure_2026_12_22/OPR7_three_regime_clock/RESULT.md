@@ -1,0 +1,72 @@
+# OPR7: one written action with three regimes of the clock's stiffness, graded at the same numbers
+
+**Canonical: FAILS AT G6 (lensing of lone galaxies), for the halo that ends where the stiffness sets in. Alt: FAILS AT G6, for the same halo.** Graded apart, never pooled.
+
+2026-12-22. Criteria frozen in 572d0751d6 before any scan. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Cold dark energy.
+
+## In plain words
+
+One action with all three regimes can be written down, and it is healthy: no ghost and no runaway from redshift 1e9 to today, through the switch. It meets the early-universe, growth and forest limits, and rotation curves on the two counts that vote. It then fails on light. Its halo ends where the stiffness sets in, so far out a lone galaxy bends light too little: outside, the model has 0.10 to 0.25 of its inner signal, the data 0.81. That is 4.3 to 5.3 errors at every member of the grid. A softer clock outside today would help, but not enough at 1 per Mpc, the softest tried.
+
+**Which halo.** G5, G6 and G8 rest on CLF3's halo: one piece, ending where the stiffness sets in, nothing beyond. If the same equations also allow charge at rest further out, behind an empty gap, this word does not cover it.
+
+## The action (weak field)
+
+L = -|grad phi|^2/(8 pi G) - rho_b phi + (a0^2/4 pi G) [u^2/2 - J(u) + eta(u, S)], with Xi = phi + chi_t + |grad chi|^2/2, u = |grad Xi|/a0, S = mu(tau)|Xi|/a0, tau = t - chi/c^2, and mu(tau) falling from mu_E to mu_L round redshift z_s.
+
+- J, form B's law. eta, CLF3's soft-where-held term. mu(tau), CTS1's stiffness in the clock's own time. The action joins repository pieces; it is not claimed as published or as new.
+- **Five numbers chosen by hand, none derived: theta, mu_L, mu_E, z_s, w.**
+- Its equations were derived and agree with differences of the action in all three branches to 4e-7 (`opr7_action.out`).
+- Below the term's second branch, u and S separate: eta = S^2/2 - theta (u - ln(1+u)). This is why AKD1's ghost does not appear.
+
+## Gates
+
+| gate | canonical | alt | number |
+|---|---|---|---|
+| G1 health | **PASS** 144 of 144 | **PASS** 144 of 144 | least inertia 0.050 of (mu^2 + k^2), positive throughout; terms made by the switch at most 1.3e-4 (line 1e-2) |
+| G2 early universe | **PASS** 144 | **PASS** 144 | mu 8.900e6 at T = 0.1 MeV (line 8.890e6 / 8.889e6) and at z 3400 (line 198); passes because mu_E was chosen to |
+| G3 growth, CMB lensing | **PASS** 133 of 144 | **PASS** 133 of 144 (no footing enters) | all members with mu_L 2 and up pass: dchi2 at most 0.01 (line 4), amplitude at most 0.05 per cent (line 7.2), T^2 at least 0.843 (line 0.835). The 11 that fail all have mu_L 1, on T^2 |
+| G4 forest | **PASS** 144 | **PASS** 144 | smallest comoving k_c at z >= 2.2 is 8.1e3 per Mpc (line 200) |
+| G5 rotation curves | passes at mu_L <= 6.3 / 8 / 10 for theta 0.5 / 0.8 / 0.95 | <= 6.3 / 8 / 8 | at mu 6.3, theta 0.8: 0.7 per cent of 153 galaxies on (a), 0 on (c), line 5. [FAILS THE STRICT COUNT] (b) from mu 3 to 4 up |
+| **G6 lone-galaxy lensing** | **FAIL, 144 of 144** | **FAIL, 144 of 144** | worst difference 4.3 to 5.3 / 4.4 to 5.3 errors (line 2) |
+| G7 groups, at their own depth | only mu_L 3, theta 0.95 | the same | passes between about 2.1 and 3.2 (canonical, all theta); at mu 4 to 10 the pull is 0.3 to 1.1 dex too strong |
+| G8 the switch | see below | see below | not decided; cannot change the word |
+
+- **Neighbours' halos** do not rescue G6 (theta 0.8): 4.56 / 4.62 errors at mu 2, 5.06 / 5.08 at 6.3.
+- **Which gate decides.** Before G6, 115 (canonical) and 109 (alt) of 144 members are left; after it none. G6 is the only gate that empties the region alone.
+- **Same word with G5's strict count (b)**, from 37 and 25 members left.
+- **With G6 failing only at 5 errors, the word is FAILS AT G7** on both footings: 19 members are left (mu_L 1 and 2), and none of them passes the groups. The groups' window lies between the grid's steps, so this second word is FRAGILE to the grid.
+- **Pairs, quoted and not voted:** OPR5's floor is 2.28 / 2.58 per Mpc.
+
+## G8: what the switch does to a halo
+
+- **Bookkeeping, derived.** While mu falls, the action puts energy into the halo at the rate -(a0^2/4 pi G) times the integral of eta_S |Xi|/a0 mu'. It is paid from the clock charge's rest energy: N c^2 + E is kept. The charge lost is about 1e-6 of dilution. The energy lifts the halo. This identity was not checked numerically through the switch.
+- **Time program, checks only.** A static halo stays put for 5 Gyr. Small ripples ring at the expected rate (232.7 against 232.6 per Gyr^2). A halo stretched by 3 per cent rings and its shells cross after 1.5 Gyr, at constant mu; beyond a crossing these equations say nothing. Shell number was not varied, so this crossing is not shown to be physical.
+- **NOT RUN:** a halo followed through the switch, the infall of a cloud after it, 1e11 Msun, the largest charge. So whether a halo survives the switch is **open**.
+- A halo with only the cosmic share of charge, 5.41 M_b, ends at 5.89 r_M: 22 per cent (canonical) and 31 per cent (alt) of the SPARC galaxies have points beyond it.
+
+## Controls
+
+CLF3's stored counts 32 of 32; CTS1's stored values; MK1's lensing at mu 0 and 3 on both footings; MK1's group bracket and interval; AKD1's ghost at redshift 3400; static halo, energy and ripples. All PASS.
+Sabotage (`opr7_join_SABOTAGE.out`): with the switch removed, the word moves from G6 to G2 on both footings, as it must. G3 was not recomputed without the switch; G2 comes before it.
+Rerun from nothing after a reboot: all 48 own-halo lensing points agree with the first run (largest difference 0e+00 errors, every PASS or FAIL the same), and the groups' output is identical.
+
+**Second look by the lead session, with its own code** (halo built outward by trial, not inward from a table; own projection; from the lane only the measured ratio 0.811 +- 0.137 was taken): the halo's edge agrees to about 1 per cent at 14 of 15 places, and at the fifteenth (theta 0.5, mu r_M 0.3, larger than any lens here needs) once a table of the check that ended too early is allowed for. Far out the light is 0.13 to 0.20 of its inner share at every theta and mu_L from 1 to 10 on both footings, which is 4.5 to 4.9 errors short. No halo at all gives 0.13, an endless one 1.00. So G6's failure does not hang on this lane's program. All galaxies together only; types and neighbours were not redone.
+
+## Weak points
+
+- The word holds for the one-piece halo only.
+- G6 has 2 errors as its line. At 5 errors instead, the word moves as printed above; members at mu 1 to 3 lie close to that line, and the grid's steps matter there.
+- The neighbours' halos were run at four points, not on the grid.
+- G2 is met by choice, not by a prediction.
+- Inside a host of 300 km/s at mu 6.3, theta 0.8, the law would reach only 5 kpc round 1e10 Msun, if the clock is held at the host's depth (reported, no vote).
+
+## Not tried
+
+Charge at rest beyond a gap. (The equations here do not settle it: far outside a lone halo a small extra charge is pulled inwards, since the clock's pull is screened and gravity is not, but a heavy outer shell changes the clock's depth and is not excluded by that.) Motion in pairs and round hosts; clusters; the CMB's own spectra; rotation curves above z_s; health beyond leading order; what follows once shells cross; mu_L below 1.
+
+## What would decide it
+
+Whether a heavier halo with charge beyond a gap exists at rest and is reached; then G6 again with it.
+
+Files: `opr7_*.py` with their `.out` and `.json`, `DEPARTURES.md`. The smooth history of `ADDENDUM_A1.md` was still to run when this was written; its word will stand beside this one, not in its place.
