@@ -1,0 +1,16 @@
+# Choices of the blind program for addendum A1, written before Q1 or Q2 was computed
+
+**What this program's writer had already seen.** After the first real run a table was printed on screen (never saved in this folder) with D of each of the 12 clusters at R = 0.3, 0.4, 0.6, 0.8, 1.0, 1.3 Mpc and R200, and the cold mass at 0.05, 0.1, 0.3, 0.6, 1.0 Mpc and R200, on both footings. Q1 could be guessed by hand from it. So this program is blind to the other program's numbers, but not to the data. The choices below follow the page's words or the kinder side; none was tried on real data first.
+
+1. D, I, the draws (correlated in ln r), the 1 per cent floor of the cold mass, extrapolations and units: as in CHOICES.md.
+2. A(R) = max(D, E, 0) on the grid of R (steps of 1 per cent), from the larger of 0.15 Mpc and the core radius up to R200. Below the core radius D has no meaning.
+3. E is 0 from its reference radius on, and never below 0.
+4. Q2: the window is applied to mu(R) of the same draw. When no R of a draw lies in it, the R with the nearest mu is taken. This is done in the planted draws in the same way.
+5. The value of a cluster is that of the undisturbed data. Offset and scatter: 400 planted skies of 12 clusters; the offset is the mean of their means, the scatter the standard deviation of their means.
+6. A cluster is above its line if its value minus its own planted offset is above 2 times its own error. The own error is the larger of the spread in the planted draws and the spread in draws of the real data, with the common 0.2 added in squares. The count without the 0.2 is printed too.
+7. Planted halo: mu 3.2 on both footings, depth found so that the cold mass inside R500 is the measured one. If a depth between 2e5 and 3e8 (km/s)^2 cannot do it, the nearest is taken and the cluster named.
+8. Rows that change the clusters (stars, core mass, NFW column) get their own planted halos made with the changed clusters. The other rows use the same planted halos, analysed as the row says. At least 9 of 12 is read as at least three quarters where fewer clusters are used, rounded up.
+9. Wider window: lower end times 0.8, upper end times 1.2.
+10. CLASH: pull and ordinary pull follow straight lines in logarithms between the points, the cold mass between points comes from these. For R beyond the largest radius given, the second radius of D is that largest radius, the pull goes on as 1/r, E is 0, and R goes to 2 Mpc. Offset and scatter from planted halos with each cluster's own ordinary matter, read at the same radii with the same independent errors, depth from the cold mass inside the largest radius. The common 0.2 is added. The row counts as changing the word only if a SHUT is not backed, that is if CLASH stays below 3.
+11. Planted NFW cluster: cold mass 1e15 Msun inside R200, c 4, with the ordinary matter of A1795 and of A2142; R500 from its total mass.
+12. Extra rows, no vote, fixed now: upper end of the galaxies' window raised to 4.5, 5.5 and 6.5 per Mpc; core mass 40 per cent lower; the outer cold mass is lowered by taking the measured total mass 20 per cent lower at R500, falling linearly in ln r from no change at 0.3 Mpc (hydrostatic masses too high outside, or matter that belongs to member galaxies).
