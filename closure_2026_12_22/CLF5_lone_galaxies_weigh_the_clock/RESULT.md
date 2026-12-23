@@ -75,6 +75,11 @@ OPR5 left one window for form B's equation with one clock. That window is now ST
 | Galaxies: light and lone pairs | ONLY STRAINED, FRAGILE, 3.36 (blind light 3.44) | ONLY STRAINED, 4.09 (4.27) |
 | With clusters, one clock for all | SHUT, FRAGILE, 5.35 (5.36) | SHUT, FRAGILE, 5.61 (5.64) |
 
+**Added 2026-12-23: what the pairs say here leans on galaxies whose halo the simulation lost** (OPR12, LHL1; WGH1's page has the count). If those move as fast as a gas simulation has them:
+- *One stiffness everywhere* stays ONLY STRAINED LEFT. Pairs and light together read 3.5 to 3.9 at 2 and 3.5 per Mpc on both footings, where the page had 4.7 to 5.2. If they are slow, 4.3 to 5.0 (`../WGH1_weighed_pairs/wgh1_mended.out`; the other values were not replayed; no vote, one program).
+- *The shell* (table above): galaxies no longer object to it, 1.6 (canonical) and 2.6 (alt) with both skies' weight. If the lost galaxies are slow, 3.0 and 3.6. With clusters it is then strained, 4.5 / 4.8; with slow ones still shut, 5.1 / 5.4 (LHL1's numbers).
+- LHL1's word on which sky is right is CANNOT TELL. That the shell does not form by colliding streams (HSF1, HSF1B) owes nothing to pairs.
+
 With the shell, light stops objecting (0.0 to 2.4 errors at 3.5 and 5 per Mpc, theta 0.5), and the pairs object instead. It needs 6 to 17 times the ordinary matter at rest round each galaxy, and no way is known for it to come to rest there in every galaxy (HSF1 and its blind repeat HSF1B: colliding streams that lose energy, DOES NOT FORM on both footings). Ordinary halos fit the same light as well or better.
 
 Expected, written before: NOTHING LEFT 0.45, ONLY STRAINED LEFT 0.4, WINDOW 0.15; TERM IS TOO LIGHT 0.8 (it is); the term with rest as good as ordinary halos 0.7 (it is).

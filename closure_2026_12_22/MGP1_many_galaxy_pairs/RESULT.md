@@ -12,6 +12,17 @@
 >
 > **The forecast itself was tested by KTP1** (`../KTP1_known_truth_pairs/RESULT.md`): a slow fall planted in a whole simulated sky comes back as this lane said it would. With WGH1's weight the floor of 2 per Mpc stands on both footings, blind program the same.
 
+> **Added 2026-12-23: the words lean on galaxies whose halo the simulation lost** (OPR12, LHL1). In 35, 14, 5 and 3 per cent of the simulated pairs, near to far, one galaxy has lost its halo, and a recipe gives it about half of its neighbours' speed. This lane did not see it. Its own frozen grade again with that mended (`../WGH1_weighed_pairs/wgh1_mended.out`; after the fact, no vote, one program), weakest row, canonical / alt:
+>
+> | Simulated sky | mu_K 0 | 2 | 3.5 |
+> |---|---|---|---|
+> | As it is | 5.0 / 5.3 | 3.9 / 3.9 | 3.4 / 3.4 |
+> | Lost galaxies as fast as a gas simulation has them | 3.8 / 4.0 | 2.7 / 2.8 | 2.2 / 2.2 |
+> | As slow as DESI's faint companions suggest | 4.5 / 4.8 | 3.5 / 3.5 | 3.0 / 3.0 |
+> | Pairs with a lost galaxy left out | 3.7 / 3.9 | 2.6 / 2.6 | 2.2 / 2.2 |
+>
+> **With the weight assumed, as here, none of these clocks is ruled out in any mended sky,** so FLOOR 0.5 on alt holds only in the sky as it is. The softest clocks stay strained. Which sky is right cannot be told today (LHL1: CANNOT TELL). The words with the weight measured are in WGH1 and KTP1, each with a note of its own. WGH2 found the same weight on a second sky (0.883 +- 0.185; joined 0.878 +- 0.111).
+
 ## In plain words
 
 CLF4 found a way for form B's equation to keep discs straight: each galaxy falls together with its halo. The price is a slow fall when the clock is soft. LGF1 put that price to the Milky Way and Andromeda, and one pair was too blunt. This lane uses 1,358 lone pairs of equal-size galaxies in DESI, 50 to 500 kpc apart, beside a simulated universe run through the same selection.
