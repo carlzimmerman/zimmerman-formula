@@ -23,3 +23,9 @@ Main program `thq1.py`. Times are local, 2026-12-22. "Before" means before any j
 17. In Simba and UniverseMachine the galaxy that lends its halo to a disc is kept while one unknown is moved; only its middle value moves.
 18. **Which C counts (before, 21:21, after the controls):** the expanded one, because the limits come from it. On a made-up sample that a model fits badly the expansion was off by 7 in 88 (law fitted to Simba's discs), on a good fit by 0.3. If the C from new draws would give another word for the measured speeds, the milder word stands.
 19. **t2 (before, 21:21):** GSH1's addendum is in (commit babff50660): WALLABY's lean -0.0153, error 0.0166 in its file (the larger of 0.015 from the fit and 0.017 from redrawn galaxies); the file's numbers are used.
+
+## After the main count was read
+
+20. **Order (21:33 to 22:02).** Forecasts and made-up samples of the rows were prepared before the main count was read, with the committed program; the rows' measured speeds were read after it. t11's forecasts for the law and all of t1's and t12's are those of the main count, because nothing in them changes. The program was not changed after the controls.
+21. **thq1_after.py (21:36, after):** the spread left out, and the spread one-sided, each with its own limits from made-up samples, for the main count and for t1, t2, t14. Announced in point 10 before the count, written after it. Changes no word.
+22. For less than four minutes four processes ran instead of three; one was stopped and run again later.
