@@ -6,5 +6,5 @@ Written before any voting run was started, unless a line says otherwise.
 - **D2, the lone ball** has s_c = 60 km/s, so that it passes the ceiling (GWP7's 100 km/s leaves it mostly below), and a heavier ball was added. No step had to be made finer: energy strays by 0.0001 to 0.006, where 0.02 is allowed.
 - **D3, the ladder says nothing.** Its known answer KA3 fails: these round halos without any push need 0.39 to 0.82 of what simulated halos need, 1 of 6 bins within 35 per cent, 5 asked. The page says that then the ladder says nothing and the rest stands. The control runs are GWP10's.
 - **D4, GWP7's line as its program reads it:** every distance from 2 kpc to R/2, and R itself (as in GWP7 and GWP9).
-- **D5, galaxies of 3e11 Msun** have a half-mass radius of 11 kpc here, as GWP9B took it. GWP7's program used 2 kpc for that weight.
+- **D5, galaxies of 3e11 Msun** have a half-mass radius of 11.1 kpc here (8 kpc x 3^0.3). GWP7's table has 11.0. *(Corrected before the grade was read out: this line first said that GWP7 had used 2 kpc for that weight. It had not.)*
 - **D6,** the stress row "another seed, nodes" is run as two rows, as the page's list has it.
