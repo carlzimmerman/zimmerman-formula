@@ -22,3 +22,7 @@ Allowed from the floor up: 2.28 to 3.83 (canonical), 2.58 to 3.11 (alt). No sing
 **What it hangs on.** The curves disagree with each other far beyond their errors: single galaxies ask for A from -37 to +33 at mu_K = 2.5. The frozen rule turns that into an added scatter of about 4.5, which sets s. Without it (post hoc, information only) one galaxy, UGC09133, carries 91 per cent of the weight.
 
 **Checks.** Section 2's table to 0.006; mu_K = 1e-3 is the law to 1e-7; V_flat comes back (median size of the difference 1.0 per cent); planted A = 1 to 1e-12; mocks: the planted value is never put at 3. Sabotage: my first design did not turn the word (it planted a value inside the graded range; output kept); the second, the law planted with errors a tenth, turns GAP LEFT into SHUT.
+
+Part 2 (lensing) and the joint word: `RESULT.md`.
+
+Termination line: OPR6B; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

@@ -2,7 +2,9 @@
 """OPR6B, lensing and the joint word (criteria sections 4 and 6; PLAN.md steps 3 and 4).
   python3 -B oprb_lens.py tables  -> model ring tables, arms' added ESD, controls (oprb_lens_tables.out, oprb_lens_added.json; cache in scratch)
   python3 -B oprb_lens.py mocks   -> forecast and 400 mocks; the real profile is not fitted (oprb_lens_mocks.out)
-  python3 -B oprb_lens.py fit     -> known answer on the data, every row, the word (oprb_lens_fit.out, .json)
+  python3 -B oprb_lens.py known   -> NWT32R's law without an edge on the data (oprb_lens_known.out)
+  python3 -B oprb_lens.py cache canonical|alt -> rebuilds one footing's model table in scratch (OPRB_SCRATCH), about a minute
+  python3 -B oprb_lens.py fit     -> every row, the word (oprb_lens_fit.out, .json)
   python3 -B oprb_lens.py wrong   -> sabotage 2 (oprb_lens_planted_wrong.out)
 Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import json, os, sys, time
@@ -88,7 +90,7 @@ def judge(f, L, D, DSv, s, use_p=True):
 if __name__ == "__main__":
     mode = sys.argv[1]; LOG = []; J = {}
     def P(s): print(s, flush=True); LOG.append(s)
-    P(f"OPR6B lensing, step '{mode}'. Information only; adopts nothing; footings never pooled."); RR, DD, EE, CC = data(); cache = os.path.join(SCR, "oprb_lens_cache.npz")
+    P(f"OPR6B lensing, step '{mode}'. Information only; adopts nothing; footings never pooled."); RR, DD, EE, CC = data()
     IDX = [(b, i) for b in (0, 1) for i in range(7)]; cov = lambda idx: np.array([[CC[2 + a, i, 2 + b, j] for (b, j) in idx] for (a, i) in idx]); vec = lambda idx: np.array([DD[2 + b, i] for (b, i) in idx])
     if mode == "tables":
         e = np.abs(np.sqrt(np.einsum("aiai->ai", CC)) / EE - 1).max(); P(f"published row: covariance diagonal against the released errors, all 60 points, largest difference {e:.1e} -> {'PASS' if e < 0.02 else 'FAIL'}"); mid = np.sqrt(EDGE[1:] * EDGE[:-1]); P(f"ring centres against the released radii: {np.abs(RR / 1e-3 / mid - 1).max():.3f}")
@@ -96,7 +98,7 @@ if __name__ == "__main__":
         def m2(R): return M if R >= 100 else M / 100 * (100 - np.sqrt(1e4 - R * R) + R * np.arccos(R / 100))
         w2 = np.array([(2 * quad(lambda R: m2(R) / R, EDGE[i], EDGE[i + 1], points=[100] if EDGE[i] < 100 < EDGE[i + 1] else None, epsrel=1e-10)[0] - m2(EDGE[i + 1]) + m2(EDGE[i])) / (np.pi * (EDGE[i + 1] ** 2 - EDGE[i] ** 2)) / 1e6 for i in range(NR)])
         a, b = np.abs(e1 / want - 1).max(), np.abs(e2 / w2 - 1).max(); P(f"control 2: point mass {a:.1e}, cut isothermal sphere {b:.1e} -> {'PASS' if max(a, b) < 0.005 else 'FAIL'}")
-        lm = np.arange(10.17, 11.775, 0.02); out = {"lm": lm}; se, ml, n = counts(); sp = Spread(se, 400.0); q = np.zeros((90, 1)); q[np.searchsorted(se, 200.0) - 1] = 1; e3 = sp.esd(q, r[None] / 1e3, np.full((1, len(r)), M)); s_ = se[np.searchsorted(se, 200.0)]; far = EDGE[:NR] > s_
+        lm = np.arange(10.17, 11.775, 0.02); se, ml, n = counts(); sp = Spread(se, 400.0); q = np.zeros((90, 1)); q[np.searchsorted(se, 200.0) - 1] = 1; e3 = sp.esd(q, r[None] / 1e3, np.full((1, len(r)), M)); s_ = se[np.searchsorted(se, 200.0)]; far = EDGE[:NR] > s_
         P(f"neighbour projection, a point at 200 kpc: rings outside it {np.abs(e3[far] / want[far] - 1).max():.1e}, rings well inside {np.abs(e3[EDGE[1:NR + 1] < 180]).max() / want[4]:.1e}"); P(f"neighbours per lens (all distances, ordinary mass, Msun): bin 3 {(n[2] * 10 ** ml).sum():.2e}, bin 4 {(n[3] * 10 ** ml).sum():.2e}")
         add = {}
         for f in FOOTS:
@@ -108,13 +110,30 @@ if __name__ == "__main__":
             chk = [abs(CubicSpline(lm, T[j], axis=0)(x) / ring_esd(*H.solve(10 ** x, GRID[j], f)[:2])[0] - 1).max() for j in (0, 6, 12, 14) for x in (10.7777, 11.3131)]; P(f"control 4 {f}: table against a direct solution {max(chk):.1e} -> {'PASS' if max(chk) < 0.003 else 'FAIL'}")
             for b in (0, 1):
                 r_, m_, R_, inf = layout_extra(f, MASS["published"][b]); AE[b] = ring_esd(r_[None], m_[None])[0]; P(f"arm E {f} bin {b + 3}: R_3 {R_:.1f} kpc, layout's own {inf[0][0]:.1f} and {inf[1][0]:.1f} at its nodes, outer end {inf[0][1]:.0f} kpc, mass added {m_[-1] / 10 ** MASS['published'][b]:.1f} M_b")
-            add[f] = dict(N=AN.tolist(), E=AE.tolist()); out[f] = T; out[f + "_N"] = AN; out[f + "_E"] = np.repeat(AE[None], len(GRID), 0)
+            add[f] = dict(N=AN.tolist(), E=AE.tolist()); np.savez(os.path.join(SCR, f"oprb_lens_cache_{f}.npz"), lm=lm, T=T)
             for b in (0, 1):
                 er = EE[2 + b, :NR]; P(f"   {f} bin {b + 3}: added ESD over the point's error, 9 rings. N at 0: " + " ".join(f"{x:.2f}" for x in AN[0, b] / er) + " | N at 3.5: " + " ".join(f"{x:.2f}" for x in AN[9, b] / er) + " | N at 6.3: " + " ".join(f"{x:.2f}" for x in AN[12, b] / er) + " | E: " + " ".join(f"{x:.2f}" for x in AE[b] / er)); P(f"   {f} bin {b + 3}: model at d = 0 over the error. 0: " + " ".join(f"{x:.2f}" for x in CubicSpline(lm, T[0], axis=0)(MASS['published'][b]) / er) + " | 3.5: " + " ".join(f"{x:.2f}" for x in CubicSpline(lm, T[9], axis=0)(MASS['published'][b]) / er))
-        np.savez(cache, **out); json.dump(dict(units="Msun/pc^2; arm N: footing > mu_K on the grid > bin 3, 4 > ring; arm E: bin > ring", mu_K=GRID, edges_kpc=EDGE[:NR + 1].tolist(), **add), open(os.path.join(HERE, "oprb_lens_added.json"), "w")); stem = "oprb_lens_tables"
-    else:
-        Z_ = np.load(cache); z0 = np.zeros((len(GRID), 2, NR)); J25 = GRID.index(2.5)
+        json.dump(dict(units="Msun/pc^2; arm N: footing > mu_K on the grid > bin 3, 4 > ring; arm E: bin > ring", mu_K=GRID, edges_kpc=EDGE[:NR + 1].tolist(), **add), open(os.path.join(HERE, "oprb_lens_added.json"), "w")); stem = "oprb_lens_tables"
+    elif mode in ("mocks", "fit", "wrong"):
+        aj = json.load(open(os.path.join(HERE, "oprb_lens_added.json"))); Z_ = {}
+        for f in FOOTS: q = np.load(os.path.join(SCR, f"oprb_lens_cache_{f}.npz")); Z_.update({"lm": q["lm"], f: q["T"], f + "_N": np.array(aj[f]["N"]), f + "_E": np.repeat(np.array(aj[f]["E"])[None], len(GRID), 0)})
+        z0 = np.zeros((len(GRID), 2, NR)); J25 = GRID.index(2.5)
         def lens(f, idx=IDX, mass="published", add=None, prior=0.2, C=None): return Lens((Z_["lm"], Z_[f]), MASS[mass], z0 if add is None else Z_[f"{f}_{add}"], cov(idx) if C is None else C, idx, prior)
+    if mode == "known":                                                           # NWT32R row noE+0.0, law alone; its neighbours inside the lens's outer end are ordinary matter only
+        se, ml, n = counts(); mids = np.sqrt(np.maximum(se[:-1], se[1] / 4) * se[1:]); sp = Spread(se, 1e5, nrho=220); Ly = np.load(os.path.join(REPO, "closure_2026_11_29", "RGK1_kids_stack_rows_adopted_rule", "rgk1_layout.npz")); zi = int(np.abs(Ly["ZG"] - 0.3).argmin()); ML = (10.13, 10.57, 10.78, 10.96)
+        for fi, (f, want) in enumerate((("canonical", (0.133, 0.184, 0.192)), ("alt", (0.094, 0.145, 0.152)))):
+            r = np.geomspace(1e-2, 1e5, 3000); lw = lambda M: H.law(H.gm(M, f) / r ** 2) * r ** 2 / H.gm(1.0, f); own = ring_esd(np.tile(r, (4, 1)), np.array([lw(10 ** x) for x in ML])); hal = np.array([lw(10 ** (x + 0.095)) for x in ml]); pts = np.repeat(10 ** (ml + 0.095)[:, None], len(r), 1); rt = np.tile(r, (len(ml), 1))
+            for lab, near in (("near neighbours as ordinary matter only, as in the source", True), ("all neighbours with halos (first reading, wrong for this row)", False)):
+                nb = []
+                for b in range(4):
+                    k = int(np.abs(Ly["LMG"] - ML[b]).argmin()); rta = float(Ly["xta"][fi, 0, k, zi] * Ly["rM"][fi, 0, k, zi]) / H.KPC; ins = (mids < rta)[:, None] & near; nb.append(sp.esd(n[b] * ~ins, rt, hal) + sp.esd(n[b] * ins, rt, pts))
+                mod = own + np.array(nb); got = []
+                for lo, hi in ((0.08, 0.13), (0.15, 0.25), (0.28, 0.45)):
+                    ii = [(b, i) for b in range(4) for i in range(NR) if lo <= RR[i] <= hi]; C = np.array([[CC[a, i, b, j] for (b, j) in ii] for (a, i) in ii]); m = np.array([mod[b, i] for b, i in ii]); y = np.array([DD[b, i] for b, i in ii]); Ci = np.linalg.inv(C); got.append(float(np.log10((m @ Ci @ y) / (m @ Ci @ m))))
+                P(f"{f}, {lab}: " + " ".join(f"{g:+.3f} ({w:+.3f})" for g, w in zip(got, want)) + f" -> {'PASS' if all(abs(g - w) <= 0.03 for g, w in zip(got, want)) else 'FAIL'}")
+        stem = "oprb_lens_known"
+    if mode == "cache":                                                           # rebuilds the model table of one footing; the arms' added ESD is read from oprb_lens_added.json
+        f = sys.argv[2]; lm = np.arange(10.17, 11.775, 0.02); np.savez(os.path.join(SCR, f"oprb_lens_cache_{f}.npz"), lm=lm, T=np.array([ring_esd(*H.solve(10 ** lm, g, f)[:2]) for g in GRID])); print("cache written"); sys.exit(0)
     if mode == "mocks":
         cs = curves("oprb_curves_power")
         for f in FOOTS:
@@ -127,13 +146,6 @@ if __name__ == "__main__":
         stem = "oprb_lens_mocks"
     if mode in ("fit", "wrong"):
         cs = curves()
-        if mode == "fit":                                                         # NWT32R row noE+0.0, law alone, with neighbours
-            se, ml, n = counts(); ed = EDGE.copy(); sp = Spread(se, 1e5, nrho=220)
-            for f, want in (("canonical", (0.133, 0.184, 0.192)), ("alt", (0.094, 0.145, 0.152))):
-                r = np.geomspace(1e-2, 1e5, 3000); lw = lambda M: H.law(H.gm(M, f) / r ** 2) * r ** 2 / H.gm(1.0, f); own = ring_esd(np.tile(r, (4, 1)), np.array([lw(10 ** x) for x in (10.13, 10.57, 10.78, 10.96)])); nb = np.array([sp.esd(n[b], np.tile(r, (len(ml), 1)), np.array([lw(10 ** (x + 0.095)) for x in ml])) for b in range(4)]); mod = own + nb; got = []
-                for lo, hi in ((0.08, 0.13), (0.15, 0.25), (0.28, 0.45)):
-                    ii = [(b, i) for b in range(4) for i in range(NR) if lo <= RR[i] <= hi]; C = np.array([[CC[a, i, b, j] for (b, j) in ii] for (a, i) in ii]); m = np.array([mod[b, i] for b, i in ii]); y = np.array([DD[b, i] for b, i in ii]); Ci = np.linalg.inv(C); got.append(float(np.log10((m @ Ci @ y) / (m @ Ci @ m))))
-                P(f"known answer, NWT32R's law without an edge, {f}: " + " ".join(f"{g:+.3f} ({w:+.3f})" for g, w in zip(got, want)) + f" -> {'PASS' if all(abs(g - w) <= 0.03 for g, w in zip(got, want)) else 'FAIL'}")
         for f in FOOTS:
             s, dS = cs[f]["s"], cs[f]["DS"]
             if mode == "wrong":
