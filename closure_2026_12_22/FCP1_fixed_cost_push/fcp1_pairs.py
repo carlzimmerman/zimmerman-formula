@@ -57,5 +57,5 @@ if __name__ == "__main__":
         o = do((1e-5, 50.), ("main",), "known"); 
         for f, w in (("canonical", 6.00), ("alt", 6.36)): ck(abs(o[f"{f}|main"][0] - w) < .1, f"(b) {f}: a push that never ends {o[f'{f}|main'][0]:.2f}, CLF5 {w}"); P(f"    (b) as frozen, {f}: y0 50 reads {o[f'{f}|main'][1]:.2f}, asked 0 to 0.05 (DEPARTURES 1)")
     else:
-        assert "ALL PASS" in open(ME + "/fcp1_pairs_known.out").read(); YS = Y0 if _m == "run" else (.03, .04, .05, .065, .08, .10); P("" if _m == "run" else "rows at y0 " + " ".join(f"{y:g}" for y in YS)); out = do(YS, ("main",) if _m == "run" else tuple(SHAPE)[1:], "pairs"); json.dump(dict(y0=YS, S=out), open(f"{ME}/fcp1_pairs_{_m}.json", "w"), indent=0)
+        assert "ALL PASS" in open(ME + "/fcp1_pairs_known.out").read(); YS = Y0 if _m == "run" else (.03, .04, .05, .065, .08, .10, .13, .185); P("" if _m == "run" else "rows at y0 " + " ".join(f"{y:g}" for y in YS)); out = do(YS, ("main",) if _m == "run" else tuple(SHAPE)[1:], "pairs"); json.dump(dict(y0=YS, S=out), open(f"{ME}/fcp1_pairs_{_m}.json", "w"), indent=0)
     P("ALL PASS" if not BAD else f"{BAD} FAIL"); P("Termination line: FCP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"); open(f"{ME}/fcp1_pairs_{_m}.out", "w").write("\n".join(LG) + "\n"); sys.exit(BAD > 0)
