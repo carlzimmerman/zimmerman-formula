@@ -10,7 +10,7 @@ if __name__ == "__main__":
     mode = sys.argv[1]; rd = lambda x: open(os.path.join(ME, f"wfi16_checks_{x}.out")).read(); assert "FAIL" not in rd("made") + rd("power") + rd("prep"); w = np.load(ST("prep.npz"))["w"]; JF = os.path.join(ME, f"wfi16_sky_{mode}.json"); J = {}
     if mode == "main":
         D, _ = skydata(); z = three(D, nb=400); J["main"] = line("sky, main", z, w)
-        for c, q in enumerate(z): say(f"{NM[c]}: light, weighted by companions, Msun/pc^2 by ring to 1 Mpc {f3(q['Y'], 1)} +- {f3(q['var'] ** .5, 1)}; mean stars {math.log10(q['ms']):.2f}; halo of mean log mass {q['lm']:.2f}, spread 0.35, mass inside 100, 200, 300 kpc {f3(q['m'] / 1e12, 2)} e12; km/s by ring from light {f3(np.sqrt(q['s2']), 0)}, from speeds {f3(np.sqrt(q['s2'] * np.exp(q['av'][0])), 0)}; floors {f3(q['floor'], 2)}; number profile {f3(q['nu'], 2)} (chi-square {q['nc']:.1f}); concentrations {f3(q['p'], 2)}; pairs {q['pairs']}")
+        for c, q in enumerate(z): say(f"{NM[c]}: light, weighted by companions, Msun/pc^2 by ring to 1 Mpc {f3(q['Y'], 1)} +- {f3(q['var'] ** .5, 1)}; mean stars {math.log10(q['ms']):.2f}; halo of mean log mass {q['lm']:.2f}, spread 0.35, mass inside 100, 200, 300 kpc {f3(np.array(q['m']) / 1e12, 2)} e12; km/s by ring from light {f3(np.sqrt(q['s2']), 0)}, from speeds {f3(np.sqrt(q['s2'] * np.exp(q['av'][0])), 0)}; floors {f3(q['floor'], 2)}; number profile {f3(q['nu'], 2)} (chi-square {q['nc']:.1f}); concentrations {f3(q['p'], 2)}; pairs {q['pairs']}")
     if mode == "rows":
         D, _ = skydata()
         for r, o in ROWS.items():
