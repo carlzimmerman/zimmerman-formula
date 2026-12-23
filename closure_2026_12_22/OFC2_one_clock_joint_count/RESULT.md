@@ -48,9 +48,9 @@ The best stiffness for n = 1 is 4.2 / 3.7 per Mpc. There clusters, heavy galaxie
 
 **Several weaknesses together do.** Common error 0.3 with both other rows weakened by a quarter: 4.98 / 5.45. With the core mass 20 per cent lower on top: 4.51 / 4.93.
 
-- **What pushes when two galaxies fall together is an assumption.** The pairs' row lets all of a pair's measured weight push. For a related clock KWH1 (7bcd1aec38) finds that the pairs' objection falls from 3.4 / 4.1 to 1.9 / 2.2 errors if only each galaxy's own resting halo pushes and the rest falls freely. Nobody has shown that it can. This was not tried here.
-- **The pairs' floor is under test.** KTP1 checks it against pairs of known truth. If KTP1 lowers it, the row is redone and the milder word counts.
-- **For n of 1.5 and more the pairs carry nearly everything.** Without them X is 2.9, 1.7 and 0.8 at n = 1.5, 2, 3. So "no power works" is the pairs' old result, not a new one.
+- **What pushes when two galaxies fall together is an assumption.** The pairs' row lets all of a pair's measured weight push. For a related clock KWH1 (7bcd1aec38) finds that the pairs' objection falls from 3.4 / 4.1 to 1.9 / 2.2 errors if only each galaxy's own resting halo pushes and the rest falls freely. OPR10 has since shown that in this equation it cannot: loose cold dark energy pushes too (one program, streams that cross not covered). So the row stands as counted.
+- **The pairs' floor was tested and stands** (KTP1, 07ceb84f9f, FLOOR STANDS on both footings, both programs), so the row is not redone. It hangs on the lensing weight of the pairs: the fresh sky's weight alone would lift the floor. KTP1 also warns that its raw scores are chi-squares of four numbers; the row here takes off the same count without any push, so that does not touch it.
+- **For n of 1.5 and more the pairs carry nearly everything.** Without them X is 2.9, 1.7 and 0.8 at n = 1.5, 2, 3. So "no power works" is the pairs' old result, not a new one. A clock with n = 3 fits clusters and heavy galaxies together, and in the Bullet's scene its halo gets through in one case (CXC2); only the pairs shut it.
 - The order was broken once: the commit of the main programs failed on the shared lock and the count ran before it was repeated. By file times nothing changed in between, and the blind program does not depend on it.
 
 ## What it means
