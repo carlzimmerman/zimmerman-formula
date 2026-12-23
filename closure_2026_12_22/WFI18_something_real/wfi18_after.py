@@ -27,4 +27,8 @@ L0 = lit(("kids", "new"), 0.); sh = lambda k: f2([np.interp(k, K, L0["D"][:, i])
 P_(""); P_("3. Speeds inside over outside 150 kpc, ln, sky less box, mean of the classes, and what a candidate would give")
 for n in N3:
     d, e3, e1, bx = speeds_io(n); w = W[n]; z = {q: float(np.mean(d - v)) for q, v in bx.items()}; t = lambda k, x: float(np.mean(w.resp * np.log([np.interp(x, GRID[k], w.T[0][0]["Q"][k][:, i, 1]) / np.interp(x, GRID[k], w.T[0][0]["Q"][k][:, i, 2]) for i in range(3)]))); P_(f"   {n}: {z[.5]:+.3f} +- {e1:.3f} (orphans none {z[0.]:+.3f}, all {z[1.]:+.3f}); a core of 0.2 gives {t('C', .2):+.2f}, of 0.26 {t('C', .26):+.2f}; all gas out {t('G', 1.):+.3f}; edge at 0.2 {t('E', .2):+.2f}, at 0.4 {t('E', .4):+.2f}")
+P_(""); P_("4. The row with DECADE's far distance bins prints a core as favoured: the rings of that same row")
+Yf, Cf = sky_cov("new", farsky()); Y4 = np.concatenate([Ys[0], Yf]); C4 = Cs.copy(); C4[33:, 33:] = Cf; ri = np.arange(66) % NR
+for lab, sel in (("KiDS and the far bins", None), ("the far bins alone", np.arange(66) > 32), ("KiDS and the far bins, 60 to 300 kpc", ri < IN)):
+    p = Pat(o, C4, sel); c = {k: (x[0].min(), p.g[k][x[0].argmin()]) for k, x in p.chi(Y4).items()}; u = p.g["C"] <= .2 + 1e-9; P_(f"   {lab}, {int(p.sel.sum())} rings: " + ", ".join(f"{k} {v[0]:.1f} at {v[1]:.2f}" for k, v in c.items()) + f"; core of 0.2: {p.chi(Y4)['C'][0][np.abs(p.g['C'] - .2).argmin()]:.1f}")
 open(os.path.join(HERE, "wfi18_after.out"), "w").write("\n".join(OUT) + "\n")
