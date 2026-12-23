@@ -51,7 +51,7 @@ Chance is already small everywhere. What limits the answer is calibration: star 
 
 ## A pointer, not a result
 
-Other lanes see the same direction elsewhere: at equal star mass, blue galaxies bend light about half as much as red ones (WFI4 to WFI8), and inside single SPARC galaxies the gas-dominated parts ask for a lower a0 (p64). All three would follow if the extra pull went with the stars, or with what made them, rather than with all ordinary matter. This lane has not tested that. A law fed by stars with one fixed weight for gas is already out (OGW1): ultra-diffuse galaxies and tidal dwarfs turn too slowly even if gas counts for nothing.
+Other lanes see the same direction elsewhere: at equal star mass, blue galaxies bend light about half as much as red ones (WFI4 to WFI8), and inside single SPARC galaxies the gas-dominated parts ask for a lower a0 (p64). All three would follow if the extra pull went with the stars, or with what made them, rather than with all ordinary matter. This lane has not tested that. A law fed by stars with one fixed weight for gas is already out (OGW1): ultra-diffuse galaxies and tidal dwarfs turn too slowly even if gas counts for nothing. A law fed by stars and cold gas with a thin cold component beside it is closed too, by shear and lone lenses (SLQ1).
 
 ## Where the two still differ
 

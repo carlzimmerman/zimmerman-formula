@@ -263,6 +263,13 @@ form B excludes a pass for as long as it stands, and there is one on each, Brook
 that was already so when the rule was adopted on 21 December, and it was missed then. Another published DR4 value at 50 kpc that does not go against form B would turn the alt word back into NOT DECIDED. `README.md` still
 shows the card of 21 December.
 
+**19. Disc galaxies and the law on ordinary matter alone (entered 22 December 2026, information only; the card has not moved).** Closing page:
+[`CLOSING_discs.md`](closure_2026_12_22/DSC2_line_width_ladder/CLOSING_discs.md). The law still gives the mean speed of discs from dwarfs to giants with nothing adjusted to them, on canonical to within about 8 per cent, but ordinary halos in the
+Simba simulation do that as well. One thing speaks against the law acting on ordinary matter alone. At equal ordinary mass, gas-rich discs turn slower than it says, by 3.3 (canonical) and 3.4 (alt) errors on 8,523 discs, and the miss sits at their edge on
+164 galaxies with their own measured curves (3.5 and 3.1 errors; 2.7 and 2.5 with random star-mass errors taken out). Asked for speed, spread and gas share together, 7,904 discs come out nearer to ordinary halos on both footings ([THQ1](closure_2026_12_22/THQ1_three_questions_at_once/COMPARISON.md)). A blind second program
+gives the same words each time. All are FRAGILE: star masses and the sizes of the discs are not known well enough for proof. This is not a proof of halos either: the same simulation misses its own limit on discs by a little and bends light too much round lone galaxies. Form B as adopted has cold
+dark energy beside the law; this does not test that.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
@@ -1550,6 +1557,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   waits for Carl's decision; Revision 13 block, item 17.
 - **2026-12-22:** G12 reads FAILS on the alt footing, by Carl's decision; the card is 9 PASS / 4 FAILS / 4 NOT DECIDED on canonical and 9 / 5 / 3 on alt; the reachable
   maximum is 11/17 on the adopted rules and 10/17 with the present theory on each footing (12/17 and 11/17 were too high by one since item 16); Revision 13 block, item 18.
+- **2026-12-22, later:** discs, information only: at equal ordinary mass gas-rich discs turn slower than the law on ordinary matter alone says (3.3 / 3.4 errors, FRAGILE); no gate
+  word moves; Revision 13 block, item 19.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.
