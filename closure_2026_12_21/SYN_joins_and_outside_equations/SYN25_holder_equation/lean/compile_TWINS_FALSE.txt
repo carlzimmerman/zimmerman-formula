@@ -1,0 +1,326 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:143:51: error: unsolved goals
+a gb D E : ℝ
+ha : 0 < a
+hE : 0 < E
+hD : D = E / (1 + E / a)
+hrest : E = gb + D
+h : a + E ≠ 0
+e : E / (1 + E / a) = a * E / (a + E)
+g : gb = E - a * E / (a + E)
+⊢ E * a * (-E + a)⁻¹ + E ^ 2 * (-E + a)⁻¹ = E
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:152:32: error: unsolved goals
+a gb E : ℝ
+ha : 0 < a
+hE : 0 < E
+hlaw : E ^ 2 / (a + E) = gb
+h : a + E ≠ 0
+e : E / (1 + E / a) = a * E / (a + E)
+⊢ a + E = -a + E
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:162:85: error: unsolved goals
+X r D E : ℝ
+hr : 0 < r
+h : X < r ^ 2
+hE : 0 ≤ E
+hD : D = X / r ^ 2
+hpush : D = E / (1 + E)
+h1 : 1 + E ≠ 0
+h2 : 1 - D ≠ 0
+e : E = D / (1 - D)
+⊢ -1 + D + D ^ 2 * r ^ 2 = 1 - D - D ^ 2 * r ^ 2
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:180:2: error: linarith failed to find a contradiction
+X : ℝ
+hX : 0 < X
+a✝ : X ≤ X * (1 + X)
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:185:32: error: failed to prove positivity/nonnegativity/nonzeroness
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:186:30: error: linarith failed to find a contradiction
+case mp.h1
+X r : ℝ
+hX : 0 < X
+hr : 0 < r
+h : X < r ^ 2
+k : X * (1 + X) - r ^ 2 = 0
+a✝ : X * (1 - X) < r * r
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:186:30: error: linarith failed to find a contradiction
+case mpr.h1
+X r : ℝ
+hX : 0 < X
+hr : 0 < r
+h : X < r ^ 2
+k : X * (1 - X) = r * r
+a✝ : X * (1 + X) - r ^ 2 < 0
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:192:2: error: Type mismatch
+  div_pos
+    (lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                    (Mathlib.Tactic.Ring.Common.atom_pf r rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => r ^ Nat.rawCast 1 * Nat.rawCast 1 = r ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (r ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul r (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add (r ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.atom_pf r rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => r ^ Nat.rawCast 1 * Nat.rawCast 1 = r ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (r ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.atom_pf (√(X * (1 + X))) rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg
+                            (fun _a =>
+                              √(X * (1 + X)) ^ Nat.rawCast 1 * Nat.rawCast 1 = √(X * (1 + X)) ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (√(X * (1 + X)) ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul (√(X * (1 + X))) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (r ^ Nat.rawCast 1 * Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (√(X * (1 + X)) ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero r (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                          (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                      (√(X * (1 + X)) ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf (√(X * (1 + X))) rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg
+                          (fun _a =>
+                            √(X * (1 + X)) ^ Nat.rawCast 1 * Nat.rawCast 1 = √(X * (1 + X)) ^ Nat.rawCast 1 * _a)
+                          (Eq.symm rfl)))
+                      (Eq.refl (√(X * (1 + X)) ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.sub_pf Mathlib.Tactic.Ring.Common.neg_zero
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero (√(X * (1 + X)) ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (√(X * (1 + X))) (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+            (Mathlib.Tactic.Linarith.add_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt hr)
+              (Mathlib.Tactic.Linarith.sub_neg_of_lt hin))
+            (Mathlib.Tactic.Linarith.sub_nonpos_of_le a))))
+    (den_pos hr h)
+has type
+  0 < √(X * (1 + X)) / (r ^ 2 * (r ^ 2 - X))
+but is expected to have type
+  (X * (1 + X) - r ^ 2) / (r ^ 2 * (r ^ 2 - X)) < 0
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:198:34: error: linarith failed to find a contradiction
+X r : ℝ
+hr : 0 < r
+h : X < r ^ 2
+hout : √(X * (1 + X)) < r
+this : X * (1 + X) < r ^ 2
+a✝ : 0 ≤ ?m.50
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:201:76: error: unsolved goals
+X : ℝ
+hX : 0 < X
+hs : √(X * (1 + X)) ^ 2 = X * (1 + X)
+e : X ^ (5 / 2) = X ^ 2 * √X
+m : √(X * (1 + X)) = √X * √(X + 1)
+c : √(X * (1 + X)) ^ 3 = X * (1 + X) * (√X * √(X + 1))
+p : 0 < √X
+q : 0 < √(X + 1)
+⊢ -1 = 1
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:221:2: error: Type mismatch
+  mean_zero hm v
+has type
+  ∑ i, m i • (v i - mean m v) = 0
+but is expected to have type
+  ∑ i, m i • (v i + mean m v) = 0
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:225:2: error: Type mismatch
+  power_eq hm v γ
+has type
+  ∑ i, m i * inner ℝ (v i) (-(γ • (v i - mean m v))) = -γ * ∑ i, m i * ‖v i - mean m v‖ ^ 2
+but is expected to have type
+  ∑ i, m i * inner ℝ (v i) (-(γ • (v i - mean m v))) = γ * ∑ i, m i * ‖v i - mean m v‖ ^ 2
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:229:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, m i * inner ℝ (v i) (-(γ • (v i - mean m v)))
+in the target expression
+  ∑ i, m i * inner ℝ (v i) (γ • (v i - mean m v)) ≤ 0
+
+ι : Type u_1
+inst✝ : Fintype ι
+m : ι → ℝ
+hm : ∀ (i : ι), 0 < m i
+v : ι → EuclideanSpace ℝ (Fin 3)
+γ : ℝ
+hγ : 0 ≤ γ
+⊢ ∑ i, m i * inner ℝ (v i) (γ • (v i - mean m v)) ≤ 0
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:241:73: error: Application type mismatch: The argument
+  this
+has type
+  ‖v i - mean m v‖ ^ 2 = 0
+but is expected to have type
+  ‖v i - 0‖ ^ 2 = 0
+in the application
+  (pow_eq_zero_iff two_ne_zero).mp this
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:242:2: error: unsolved goals
+case mpr
+ι : Type u_1
+inst✝ : Fintype ι
+m : ι → ℝ
+hm : ∀ (i : ι), 0 < m i
+v : ι → EuclideanSpace ℝ (Fin 3)
+γ : ℝ
+hγ : 0 < γ
+h : ∀ (i : ι), v i = 0
+i : ι
+a✝ : i ∈ Finset.univ
+⊢ m i = 0 ∨ mean m v = 0
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:251:2: error: Type mismatch
+  HasDerivAt.deriv (w_deriv2 h1)
+has type
+  deriv (fun x => x / (1 - x)) s = 1 / (1 - s) ^ 2
+but is expected to have type
+  deriv (fun x => x / (1 - x)) s = 1 / (1 + s) ^ 2
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:256:2: error: linarith failed to find a contradiction
+s : ℝ
+h0 : 0 < s
+h1 : s < 1
+h2 : 0 < 1 - s
+a✝ : 1 ≤ 2 * (1 - s) ^ 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:259:57: error: unsolved goals
+s : ℝ
+h0 : 0 < s
+h1 : s < 1
+h2 : 0 < 1 - s
+⊢ s + s ^ 2 = s - s ^ 2
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:274:17: error: Type mismatch
+  ContinuousAt.continuousWithinAt (HasDerivAt.continuousAt (d x hx.right))
+has type
+  ContinuousWithinAt (fun s => w s - s ^ 2 / 2) ?m.223 x
+but is expected to have type
+  ContinuousWithinAt (fun s => w s - s ^ 2) (Set.Ico 0 1) x
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:283:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv^[2] (fun s => w s - s ^ 2 / 2) x
+in the target expression
+  0 < deriv^[2] (fun s => w s - s ^ 2) x
+
+d : ∀ x < 1, HasDerivAt (fun s => w s - s ^ 2 / 2) (x / (1 - x) - x) x
+x : ℝ
+hx : x ∈ Set.Ioo 0 1
+e : (deriv fun s => w s - s ^ 2 / 2) =ᶠ[𝓝 x] fun y => y / (1 - y) - y
+f : deriv^[2] (fun s => w s - s ^ 2 / 2) x = 1 / (1 - x) ^ 2 - 1
+⊢ 0 < deriv^[2] (fun s => w s - s ^ 2) x
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:291:52: error: unsolved goals
+X r : ℝ
+hX : 0 < X
+hr : r = √(X * (1 + X))
+h0 : 0 < r
+hs : r ^ 2 = X * (1 + X)
+⊢ 1 = 2
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:298:77: error: unsolved goals
+X r : ℝ
+hX : 0 < X
+hr : r = √(X * (1 + X))
+h0 : 0 < r
+hs : r ^ 2 = X * (1 + X)
+k : 0 < -(-2 * (1 + X) / (X * r ^ 3))
+e : r / ((1 + X) / r ^ 2) = (-(-2 * (1 + X) / (X * r ^ 3)) * (X / 2))⁻¹
+q : 0 < √(X / 2)
+hp : 0 < π
+A : ℝ
+k' : 0 < A
+⊢ √(X / 2) = √X
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:318:2: error: Type mismatch
+  w_lim
+has type
+  Tendsto (fun s => w s / (s ^ 2 / 2)) (𝓝[>] 0) (𝓝 1)
+but is expected to have type
+  Tendsto (fun s => (-s - log (1 - s)) / (s ^ 2 / 2)) (𝓝[>] 0) (𝓝 2)
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN25_holder_equation/lean/SYN25_TWINS_FALSE.lean:330:2: error: Type mismatch
+  Tendsto.congr' ?m.261 this
+has type
+  Tendsto ?m.258 (𝓝[>] 0) (𝓝 1)
+but is expected to have type
+  Tendsto (fun s => (s / (1 - s)) ^ 2 / 2 / w s) (𝓝[>] 0) (𝓝 2)
+'SYN25False.P1_rest_is_law_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P1_law_is_rest_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P2_force_is_eq4_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P2_rest_allowed_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P2_unique_rest_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P2_outward_inside_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P2_inward_outside_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P2_slope_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P3_momentum_kept_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P3_power_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P3_only_takes_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P3_none_iff_together_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P4_second_deriv_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P4_radial_gain_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P4_sideways_gain_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P4_strictly_convex_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P5_ratio_squared_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P5_time_ratio_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P6_tension_small_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN25False.P6_warm_over_tension_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
