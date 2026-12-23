@@ -2,6 +2,8 @@
 
 2026-12-22. Criteria: `FROZEN_CRITERIA.md`, committed alone (d4e04b6ad2). Departures: `DEPARTURES.md` (D1 to D11). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. The clock's charge is cold dark energy, never a particle. Form B as adopted carries no slow fall and is not touched.
 
+**A blind second program (OPR8B, 4387dad383) agrees on the pairs from 3.5 up and is milder at 2. By the rule that the milder word counts, the lone pairs' word is now: STRAINED from 2 to 6.3, ALLOWED from 10, both footings; ruled out at no stiffness on the grid.** Companions stay ALLOWED from 2 (this page's word is the milder one), but OPR8B's test, which is not blind, strains them up to 3.5. Comparison at the end.
+
 ## Words
 
 | mu_out per Mpc | Canonical | Alt |
@@ -130,5 +132,22 @@ Pairs: 2 ruled out (0.85), found. 3.5 ruled out (0.5), not found: strained. 6.3 
 2. exp(x)/(1 + x) >= 1 for x >= 0, equal only at 0: a shell's amplitude is never below its charge.
 3. g/(1 + m) <= a <= g for 0 <= push <= g and m >= 0.
 4. (1 + x) exp(-x) tends to 0: no push from outside as mu_out grows, at fixed distance and bounded A.
+
+## Comparison with the blind second program (OPR8B, 4387dad383)
+
+OPR8B was written from the criteria alone. It had not seen this page. Compared here after both were committed. Mildest theta, errors, canonical / alt:
+
+| mu_out per Mpc | 2 | 3.5 | 6.3 | 10 | 16 |
+|---|---|---|---|---|---|
+| **Pairs, this page** | 5.39 / 5.54 | 4.63 / 4.79 | 3.36 / 3.57 | 2.60 / 2.58 | 2.09 / 2.19 |
+| **Pairs, OPR8B** | 4.85 / 4.93 | 4.20 / 4.29 | 3.20 / 3.24 | 2.23 / 2.32 | 2.07 / 2.06 |
+| Word of both together (the milder) | STRAINED | STRAINED | STRAINED | ALLOWED | ALLOWED |
+| Companions, this page | 2.2 / 1.9 | 1.3 / 1.1 | 0.6 / 0.5 | 0.2 / 0.1 | - |
+| Companions, OPR8B | 4.4 / 4.1 | 3.3 / 3.1 | 1.9 / 1.7 | 1.0 / 0.9 | 0.3 / 0.2 |
+
+- **Pairs.** Same words from 3.5 up. OPR8B is lower by 0.02 to 0.6 at every step. At 2 that carries it under the line of 5, so "RULED OUT up to 2" does not stand; this page had marked it [FRAGILE]. OPR8B cuts overlapping halos at half the distance; with the charge kept whole it reads 5.7 at 2, RULED OUT again. The overlap decides the word at 2, as weak point 2 says.
+- **Companions.** The two differ by one reading. OPR8B takes the host's push over the whole pull of ordinary matter and halo, as CLF4 does; over the law's own pull it gets 2.0 to 2.7 at 2, this page's 2.2 to 2.5. The frozen text can be read both ways. OPR8B's sabotage changes every companion word, so its test is not blind, while this page's is.
+- **Both find the same reason and the same strip:** a soft inside does not help, and with CLF3's rotation curves about 7 to 10 per Mpc is left.
+- OPR8B did not grade weak point 1 (only the held charge pushes, then all is allowed). It is still open.
 
 OPR8; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
