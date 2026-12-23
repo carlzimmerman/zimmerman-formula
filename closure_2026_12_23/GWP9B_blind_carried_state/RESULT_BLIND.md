@@ -70,4 +70,53 @@ My own GWP2B, GWP3B and GWP4B numbers; what the frozen pages quote of GWP5, GWP6
 
 **Not run:** nodes 8 per cent apart; own motion pays first; the time a tenth; NEAR; groups at other histories; the slower time on canonical clusters at 0.25 and 0.6.
 
+## Second setting, NEAR
+
+Run after the page above, on request. s_c = 0.577 v* (canonical, 385.7 km/s today) and 0.5 v* (alt, 404.0), falling as H0/H(z). State law, time, tau, seed, shells and steps as for OWN. No program was changed: `near.py` sets the speed and another folder. Through it one stored OWN run comes back exactly. (The line "Not run: NEAR; groups at other histories" above is out of date with this section.)
+
+| footing | word | why |
+|---|---|---|
+| **canonical** | **NOT ALL** | 3e11 Msun holds in 9 of 12; groups miss at history 0.4 |
+| **alt** | **NOT ALL** | the same two |
+
+WEAK is a mark on ONE SETTING CARRIES ALL, so it is not asked here.
+
+**Galaxies on the law, of 12 (worst miss, dex)**
+
+| mass, Msun | canonical | alt |
+|---|---|---|
+| 1e9 | 12 (+0.062) | 12 (+0.059) |
+| 1e10 | 12 (+0.063) | 12 (+0.051) |
+| 1e11 | 12 (+0.088) | 12 (+0.056) |
+| 3e11 | **9** (+0.265) | **9** (+0.126) |
+| 3e11, second seed (no vote) | **9** (+0.276) | **9** (-0.123) |
+
+All misses at 3e11 are among the six histories with the large supply of cold charge (rat = 60). On canonical the same three miss with both seeds, clearly (+0.17 to +0.28, too heavy at R). On alt the misses are small (0.10 to 0.13) and two of the three change with the seed, so alt's 9 is close to the line of 10.
+
+**Clusters, C at 100 // 300 kpc, histories 0.4 / 0.25 / 0.6**
+
+| footing | C at 100 kpc | C at 300 kpc | reads |
+|---|---|---|---|
+| canonical | -1.02 / -0.00 / -4.26 | +1.13 / +1.78 / -0.77 | FITS |
+| alt | -1.32 / -0.12 / -4.28 | +0.45 / +1.55 / -0.96 | FITS |
+| second seed, 0.4 (no vote) | canonical -0.88, alt -1.05 | +1.02, +0.90 | both fit |
+
+Alt's miss at OWN (history 0.25, +5.86) is gone here; one seed only at that history. Both footings now stand near the control, that is, near ordinary halos.
+
+**Groups, measured over model, dex (stars equal to gas, to no stars; middle)**
+
+| history | canonical | alt | without a push, both |
+|---|---|---|---|
+| 0.4 | +0.117 to +0.206; +0.16; MISS | +0.125 to +0.187; +0.16; MISS | +0.151 to +0.222; +0.19; MISS |
+| 0.25 | +0.095 to +0.193; +0.14; AGREE | +0.144 to +0.118; +0.13; MISS | +0.120 to +0.211; +0.17; MISS |
+| 0.6 | +0.154 to +0.138; +0.15; MISS | +0.092 to +0.125; +0.11; AGREE | +0.065 to +0.171; +0.12; AGREE |
+
+- All misses are on the light side, by 0.01 to 0.05 dex beyond the line of 0.10.
+- **The groups' control fails too.** Ordinary halos in my program miss the same line at histories 0.4 and 0.25. By GWP7's rule for a failed control the groups' part would be NOT EVALUABLE, so the miss of the groups is no evidence against the switch. **The word does not hang on it: 3e11 Msun gives NOT ALL alone.**
+- My groups are three typical bodies (7 lightest, 7 middle, 6 heaviest), each with no stars and with stars equal to gas; I took "both bodies" as these two star cases. The three do not behave alike. At history 0.4 the lightest stays 0.1 to 0.2 dex below the law, the middle one is lifted by 0.4 to 0.6 dex at R2500. The mean over the groups hides that spread.
+
+**Failed or not run.** No run stopped. The first grading wrote an empty galaxy table, because the driver read the file before it was closed; the driver was mended and no run repeated. Not run: more shells, half steps, the slower time, a second seed for groups or for clusters at other histories, x 10 per cent up or down.
+
+**Not blind:** the setting was picked in GWP7, whose frozen page I read; I knew my own OWN numbers. I have not seen the first program's NEAR numbers. Outputs: `galaxies_NEAR.out`, `clusters_NEAR.out`, `groups_NEAR.out` (in them "own" means NEAR).
+
 GWP9B; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
