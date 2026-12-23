@@ -1,5 +1,13 @@
 # SYN15 RESULT: the galaxy law in its AQUAL form is RULED OUT BY THE DISCS, with any amount of cold halo; the QUMOND form has NO POWER
 
+> **Correction, 2026-12-22 (RGS1, `../../../closure_2026_12_22/RGS1_right_disc_sizes/RESULT.md`). "With any amount of cold halo" does not stand; without a reach limit and without a halo the word stands, with smaller numbers.** This page took the discs 1.4 to 1.8 times too large and allowed for no chance errors in masses and sizes. Both are put right in lane RGS1. Distance from the least bend allowed, canonical / alt, right sizes, then with chance errors counted too:
+> - AQUAL form, no reach limit, no halo: 10.0 / 11.2, then 5.6 / 6.3: **RULED OUT BY THE DISCS stands** (this page: 17.3 / 17.9).
+> - with a reach limit (n 8): 6.7 / 7.0, then 3.8 / 3.8: **STRAINED, FRAGILE.**
+> - with a cold halo: 3.9 / 4.6, then 1.4 / 1.8 in the kindest case: **not ruled out.**
+> - QUMOND form: NO POWER, as before.
+>
+> This is the static equation. A galaxy free to fall with its halo stays flat (CLF4). The text below is unchanged.
+
 | form of the law, reach | canonical | alt |
 |---|---|---|
 | **AQUAL type, no reach limit** (form B's static equation) | **RULED OUT BY THE DISCS**, 17.3 errors | **RULED OUT BY THE DISCS**, 17.9 errors |

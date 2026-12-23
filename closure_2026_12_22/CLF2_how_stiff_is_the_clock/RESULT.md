@@ -1,5 +1,7 @@
 # CLF2 result: today, in galaxies alone, one stiffness cannot hold up form B's halos and leave discs straight
 
+> **Second correction, 2026-12-22 (RGS1, `../RGS1_right_disc_sizes/RESULT.md`).** This page took the discs 1.4 to 1.8 times too large and allowed for no chance errors in masses and sizes. Both are put right in lane RGS1. Even for a galaxy held in place **the discs are silent** about the clock's stiffness, on both footings; this page said they rule out 0 to 6.3 per Mpc. With the right sizes alone they would rule out 0 to 1 (canonical) and 0 to 2 (alt). The ceiling of step 1 (3.52 / 3.35) uses no disc and stands.
+
 > **Correction, 2026-12-22 (CLF4, `../CLF4_moving_galaxy/RESULT.md`).** The disc forecast here holds each galaxy in place ("The disc's answer is a snapshot", below). A galaxy that falls together with its halo stays nearly flat under the same equation.
 > - **Withdrawn for free galaxies:** the word ONE STIFFNESS FAILS TODAY, every mu_K "the discs rule out", and the closing of CTS1's late window.
 > - **Stands:** the ceiling (step 1): the action itself makes rule 6's halo only up to 3.52 (canonical) and 3.35 per Mpc (alt).

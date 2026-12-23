@@ -29,7 +29,7 @@ That does not make any of these theories right. It takes away one reason against
 
 - CLF1's and CLF2's disc words had already been withdrawn for galaxies free to fall (CLF4). They are redone here only so that the numbers on their pages are right.
 - SYN15's QUMOND form stays NO POWER: smaller discs bend less.
-@@THIN@@
+- **SYN14 beside the word.** Without a reach limit: 8.3 / 8.5 errors, 4.0 / 4.2 with chance errors, STRAINED. With a thinner halo the discs see less: 70 or 50 per cent of the paper's halo has NO POWER once chance errors count (2.5 to 3.6 errors), 35 per cent and less has none even at 0.55.
 
 ## Does the word of other lanes hang on the wrong sizes?
 
@@ -54,7 +54,7 @@ Listed, not edited.
 ## Checks
 
 - **The old numbers come back.** With the old sizes and window every program returns the old lanes' fits on both footings, and the second programs do too (96 checks, `rgs1_check.out`, `rgs1_second.out`).
-- **Planted bends come back** in 251 of 259 made-up cases; the eight that do not have no word (`rgs1_mocks.out`). They come back slightly too strong, which is unkind to the theories, not kind.
+- **Planted bends come back** in 396 of 410 made-up cases; the 14 that do not have no word (`rgs1_mocks.out`). They come back slightly too strong, which is unkind to the theories, not kind.
 - **Sabotage:** a full bend planted in the real shapes changes every word of SYN14 and SYN15 (exit 1).
 - **Second programs, right sizes:** they agree for CLF1 and CLF2. **For SYN14 and SYN16 they are stronger:** SYN14 RULED OUT at 5.1 / 5.3 errors with chance errors, SYN16 RULED OUT at 8.9 / 8.7 for two readings of three. They use stronger pulls and their own noise. By the rule fixed first, the weaker word counts.
 - **One check missed its line:** SYN15 without a limit had to return SDA1's 10.7 / 11.1 and reads 10.0 / 11.2. The cause is how the noise is grouped; with SDA1's way it returns 10.6 / 10.9.

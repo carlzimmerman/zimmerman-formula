@@ -1,5 +1,11 @@
 # SYN16 RESULT: ending the outside pull at rule 6's edge reads RULED OUT INSIDE HALOS TOO, but FRAGILE; a galaxy whose whole standing halo falls with it stays flat
 
+> **Correction, 2026-12-22 (RGS1, `../../../closure_2026_12_22/RGS1_right_disc_sizes/RESULT.md`). Part A's word is now THE EDGE LEAVES ROOM, on both footings.** This page took the discs 1.4 to 1.8 times too large and allowed for no chance errors in masses and sizes. Both are put right in lane RGS1. With the right sizes none of the three readings can be tested any more: *own* fails its own test with planted bends, *either* and *group* have no power.
+> - This page's second program, run the same way, still rules out two readings of three (8.9 / 8.7 errors); the weaker word counts.
+> - Part B, least size of the falling part with no reach limit: 1.5 with the right sizes, 0.75 with chance errors counted too (this page: 1.5). With a reach limit 0.5 / 0.75 (this page: 2).
+>
+> The text below is unchanged.
+
 | | canonical | alt |
 |---|---|---|
 | **A. Outside pull only from halos that cover the disc** (three readings) | **RULED OUT INSIDE HALOS TOO, FRAGILE** | **RULED OUT INSIDE HALOS TOO, FRAGILE** |

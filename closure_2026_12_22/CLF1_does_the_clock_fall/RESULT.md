@@ -1,5 +1,9 @@
 # CLF1 result: a falling clock passes on no outside pull, and the discs say the clock falls; the action alone cannot do that and hold up the halos
 
+> **Second correction, 2026-12-22 (RGS1, `../RGS1_right_disc_sizes/RESULT.md`).** This page took the discs 1.4 to 1.8 times too large and allowed for no chance errors in masses and sizes. Both are put right in lane RGS1. Even for a galaxy held in place the disc words change (canonical / alt, right sizes and chance errors):
+> - B: NOT DECIDED / STRAINED (3.0 / 3.1 errors), not THE CLOCK FALLS. C: no limit on a neighbour's halo, not k_max = 2. D: only a clock that cancels none of the pull is ruled out, and only with no reach limit (this page: up to 0.9 / 0.95).
+> - The theorem (part A) uses no disc and stands.
+
 > **Correction, 2026-12-22 (CLF4, `../CLF4_moving_galaxy/RESULT.md`).** Parts B, C and D compare the discs with a forecast that holds each galaxy in place. A galaxy that falls together with its halo stays nearly flat under the same equation, so straight discs do not show that the clock falls.
 > - **Withdrawn for free galaxies:** B, THE CLOCK FALLS; C, k_max = 2; D, the ruled-out family.
 > - **Stands:** the theorem (part A), and the measurement itself: the discs show no bend of either sign.

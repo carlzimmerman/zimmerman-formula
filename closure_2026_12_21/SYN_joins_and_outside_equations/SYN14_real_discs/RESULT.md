@@ -1,5 +1,12 @@
 # SYN14 RESULT: RULED OUT BY THE DISCS, canonical and alt, with a rigid or a live halo
 
+> **Correction, 2026-12-22 (RGS1, `../../../closure_2026_12_22/RGS1_right_disc_sizes/RESULT.md`). The word RULED OUT BY THE DISCS does not stand.** This page took the discs 1.4 to 1.8 times too large and allowed for no chance errors in masses and sizes. Both are put right in lane RGS1. Distance from the least bend allowed, kindest case, canonical / alt:
+> - right sizes: 5.6 / 5.5 errors, RULED OUT but FRAGILE (this page: 15.5 / 15.5);
+> - chance errors counted too: 2.5 / 2.7, **NO POWER. That is the word now.** This page's second program, run the same way, still says RULED OUT (5.1 / 5.3); the weaker word counts.
+> - The discs still show no bend. They can no longer rule out one of the size forecast. With thinner halos they see even less.
+>
+> Do not quote 15.9 / 15.8, 15.5 or 12.1. The text below is unchanged.
+
 | | canonical | alt |
 |---|---|---|
 | **Frozen word** | **RULED OUT BY THE DISCS** | **RULED OUT BY THE DISCS** |
