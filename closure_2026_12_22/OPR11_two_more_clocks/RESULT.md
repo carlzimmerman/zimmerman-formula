@@ -37,6 +37,7 @@ Lines: below 3 OPEN, 3 to 5 STRAINED, from 5 SHUT.
 
 **What it does not do.**
 - Clusters at rest get the law and no more. Their measured cold mass inside R500 is 1.8 / 1.6 times the law's. That alone scores 2.9 / 2.4 (FCP1's count).
+- *(Added 2026-12-23, 01:10, lane TCL1, corrected after its review.)* **The middle of clusters is worse.** At 100 kpc real clusters hold about five times what a settled halo of this clock may hold: 9.4 / 8.7 errors, SHUT on both, FRAGILE at 50 kpc. In any state at all, settled or not, the flux limit gives 4.8 / 3.7 errors: CANNOT TELL. What is left is cold matter that never settles; lane TCL2 is testing that.
 - Clusters that have passed through each other: one speed at each place, so no help.
 - Early universe: the lumps' own pull is 11 a0 at redshift 1000, so with a fixed limit the push would be on everywhere. The limit has to have been higher then, by hand, as about (1 + z)^0.8. That is a second hand-made rule.
 - Nothing fixes y0.
@@ -60,6 +61,8 @@ Discs need at least 4.6 km/s if halos settle 1 Gyr after the start, 5.5 if 3 Gyr
 ## 4. What it is good for
 
 [FINAL] It is the first clock here that light and lone pairs both allow. Discs do not allow it at that setting, on few galaxies. Where discs do allow it (y0 up to about 0.08) it is strained like the others: one stiffness 4.5 / 4.7, soft inside 3.36 / 4.09, fixed cost 4.09 / 4.18, this one 4.09 / 3.96. **So it is no breakthrough.** At that setting its word depends on the simulated sky the pairs are measured against (OPR12, with WGH2's weight): 4.30 / 4.07 as it is, 3.42 / 3.04 with the lost halos' speeds raised, 2.48 / 2.06 without their pairs. What would settle the price: speeds beyond the let-go radius, at pulls below 0.13 a0, in some twenty galaxies.
+
+*(Added 2026-12-23, 01:10, lane LHL1, reviewed.)* The clock at y0 0.08 **would stand open on light and lone pairs if LHL1's mended sky holds**: 2.74 / 2.31. With the speeds DESI's faint companions show it reads 3.95 / 3.55. LHL1's own word is CANNOT TELL, so the word here stays ONLY STRAINED. Clusters are not in either number.
 
 Files: `opr11_joint.out` (all numbers), `blind/README.md`, `opr11_discs_by_galaxy.out`, `opr11_light_real.out`, `opr11_pairs_*.out`, `opr11_two.out`, `opr11_discs.out`, `opr11_early.out`, `compile.txt`, `DEPARTURES.md`.
 
