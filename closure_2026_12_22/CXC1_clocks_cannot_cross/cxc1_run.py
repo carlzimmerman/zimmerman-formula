@@ -18,6 +18,9 @@ def spec():
         for R in ((0.5, 1.0, 1.5) if n in (1.0, 3.0) else (0.5, 1.0)):
             for b in ((0.3, 0.15, 0.0) if n in (1.0, 3.0) else (0.3, 0.0)): add('n%g_R%g_b%d' % (n, R, 1000 * b), n, R, b, True)
     for n in (1.0, 3.0): add('macs_n%g_R1_b0' % n, n, 1.0, 0.0, True, pair='macs'); add('macs_n%g_R0.5_b300' % n, n, 0.5, 0.3, True, pair='macs')
+    for v in (1.3, 1.6):                                             # amendment A2: runs whose galaxies stay too close, started faster
+        for n, R, b in ((3.0, 1.0, 0.3), (3.0, 1.0, 0.0), (3.0, 1.0, 0.15), (3.0, 0.5, 0.3), (3.0, 0.5, 0.15), (3.0, 0.5, 0.0), (1.5, 0.5, 0.0), (3.0, 1.5, 0.3), (3.0, 1.5, 0.15), (3.0, 1.5, 0.0)): add('n%g_R%g_b%d_v%g' % (n, R, 1000 * b, v), n, R, b, True, vf=v)
+        for n, R, b in ((1.0, 0.5, 0.3), (3.0, 1.0, 0.0), (3.0, 0.5, 0.3)): add('macs_n%g_R%g_b%d_v%g' % (n, R, 1000 * b, v), n, R, b, True, pair='macs', vf=v)
     for n, R, b in ((1.0, 1.0, 0.3), (1.0, 0.5, 0.3), (3.0, 0.5, 0.3), (3.0, 1.0, 0.0), (1.0, 1.0, 0.0)): add('twin_n%g_R%g_b%d' % (n, R, 1000 * b), n, R, b, False, cold='bodies')
     for f in LAW:
         for n in (1.0, 3.0): add('law_%s_n%g' % (f, n), n, None, None, False, G=LAW[f])          # at the kindest run of that shape
@@ -44,7 +47,7 @@ def run(name, s, verbose=True):
         S.step(); x = np.array(S.x[:2]); sep = float(np.linalg.norm(x[1] - x[0]))
         if sep < dmin: dmin = sep; tp = S.t; vp = float(np.linalg.norm(np.array(S.v[1] - S.v[0])))
         passed = passed or (sep > dmin + 0.05 and dmin < 0.6)
-        if passed and sep >= 0.45 and S.t >= tnext:
+        if passed and sep >= 0.2 and S.t >= tnext:
             tnext = S.t + 0.01; Lc, Lg, X = S.maps(); lens = C.smooth(Lc + Lg, dx, 0.05); xr = C.smooth(X, dx, 0.03); pl, px = C.peaks(lens, dx), C.peaks(xr, dx); only = C.peaks(C.smooth(Lc, dx, 0.05), dx); wide = C.peaks(C.smooth(Lc + Lg, dx, 0.1), dx); r = []
             sw = np.array(S.x[2:2 + 2 * S.ns])[:, :2]
             for q in (0, 1):
@@ -52,7 +55,8 @@ def run(name, s, verbose=True):
                 aw = near(wide); w = sw[q * S.ns:(q + 1) * S.ns]; near3 = np.hypot(w[:, 0] - g[0], w[:, 1] - g[1]) < 0.3
                 r.append(dict(d=1000 * dl, s=1000 * dg, f=dl / dg if dg > 1e-6 else None, lens=[1000 * a[0], 1000 * a[1]], gas=[1000 * h[0], 1000 * h[1]], gal=[1000 * g[0], 1000 * g[1]], swarm_near=float(near3.mean()), d_wide=1000 * math.hypot(aw[0] - g[0], aw[1] - g[1])))
             rows.append(dict(t=(S.t - tp) * C.GYR, sep=1000 * sep, halves=r, npeaks=len(pl), npeaks_gas=len(px), npeaks_cold=len(only)))
-        if passed and (sep > 1.05 or (rows and sep < 0.45 and S.t > tp + 0.2)): break
+        if passed and (sep > 1.05 or (rows and sep < 0.45 and max(w['sep'] for w in rows) > 450 and S.t > tp + 0.2)): break
+        if passed and rows and sep < 0.2: break                       # fell back together after the first passage
         if S.t > tp + 1.6 and passed: break
         if not passed and S.t > 4: break
     m1, p1 = S.totals()
