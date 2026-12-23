@@ -48,7 +48,7 @@ t moves the simulation's lost galaxies from the recipe's speed (0) to their neig
 
 ## The scores in each sky
 
-Weight of lone pairs 0.878 +- 0.111 (WGH2). W1: light and pairs for the clock that is soft where it is held; below 3 OPEN AGAIN, from 5 SHUT. W2: one stiffness of 2 per Mpc everywhere; from 5 FLOOR STANDS. Blind numbers in brackets. **Every pair score carries 0.1 to 0.3 of noise from random viewing directions,** so W2 near 4.7 to 4.9 is on its line. Made again with 30 directions a draw in place of 6 (`lhl1_many.out`, no vote), W1, W2 and the count with clusters move by less than 0.1 and no word changes; the threshold clock moves by up to 0.16 at 0.08 and by up to 0.5 at 0.13, where it reads below 2.
+Weight of lone pairs 0.878 +- 0.111 (WGH2). W1: light and pairs for the clock that is soft where it is held; below 3 OPEN AGAIN, from 5 SHUT. W2: one stiffness of 2 per Mpc everywhere; from 5 FLOOR STANDS. Blind numbers in brackets. **Every pair score carries 0.1 to 0.3 of noise from random viewing directions,** so W2 near 4.7 to 4.9 is on its line. Made again with 30 directions a draw in place of 6 (`lhl1_many.out`, no vote), W1, W2 and the count with clusters move by less than 0.1. **One word changes:** with the speed from source C, W1 on canonical goes from 3.01 to 2.94, across the line of 3 (blind 3.00, and 2.97 in its second job). That row is on its line, and so is what the closing rule says there. The threshold clock moves by up to 0.16 at 0.08 and by up to 0.5 at 0.13, where it reads below 2.
 
 | sky | W1 canonical | W2 canonical | W1 alt | W2 alt | the closing rule would say |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Weight of lone pairs 0.878 +- 0.111 (WGH2). W1: light and pairs for the clock th
 | all lost ones kept | 2.01 (2.10) | 4.76 (4.77) | 2.83 (2.92) | 4.86 (4.93) | the same |
 | half of the count | 1.18 (1.06) | 4.37 (4.34) | 2.35 (2.10) | 4.55 (4.50) | the same |
 | speed of all satellites, 0.65 | 2.30 (2.24) | 4.89 (4.92) | 3.07 (3.03) | 5.11 (5.08) | canonical the same; alt closed, by a hair |
-| **speed from source C, -0.11** | **3.01** (3.00) | **5.53** (5.39) | **3.64** (3.64) | **5.66** (5.58) | **closed as far as the data go** |
+| **speed from source C, -0.11** | **3.01** (3.00) | **5.53** (5.39) | **3.64** (3.64) | **5.66** (5.58) | **closed as far as the data go; on canonical exactly on the line** |
 
 **The windows by name:** the clock that is soft where it is held, and one stiffness of 2 per Mpc everywhere, both for galaxies alone.
 
