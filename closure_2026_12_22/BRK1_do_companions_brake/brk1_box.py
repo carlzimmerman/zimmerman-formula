@@ -5,9 +5,9 @@ import os, sys, pickle; sys.dont_write_bytecode = True; HERE = os.path.dirname(o
 os.environ.setdefault("WFI5_CACHE", X); os.environ.setdefault("WFI5_CAT", os.path.join(os.path.dirname(C22), "_external_data", "wfi10", "ML", "bgs-groups-dr1-v1.0.fits")); sys.path.insert(0, os.path.join(C22, "WFI5_missing_companions"))
 import numpy as np; import wfi5_lib as L
 CB = np.array([9.5, 10.0, 10.3, 10.6, 10.9, 11.55]); NC = len(CB) - 1; ED, SM = L.ED, L.SM                     # companions' star mass bins; rings 30 60 100 150 250 500, background ring 700 to 1000
-def boxpairs(S, lm, s, seed=0, margin=.15):
+def boxpairs(S, lm, s, seed=0, margin=.15, up=0.):
     """as WFI5's simsample, but keeps the pairs: host number, line of sight, ring, companion's star-mass bin, distance in 3-D, peak mass over the host's halo, own satellite?, orphan?"""
-    ms = np.random.default_rng([5, seed]).random(len(lm)) < L.MEAS; host = S["host"]; lh = lm[host]; use = (lh >= L.MB[0]) & (lh < L.MB[-1]); H, Q = [], []
+    ms = np.random.default_rng([5, seed]).random(len(lm)) < L.MEAS; host = S["host"]; lh = lm[host] + up; use = (lh >= L.MB[0]) & (lh < L.MB[-1]); H, Q = [], []
     for a, P in enumerate(S["P"]):
         k = use[P["I"]]; I, J, R, dv = P["I"][k], P["J"][k], P["R"][k], P["dv"][k]; dm = lm[J] - lh[I]; near = np.zeros(len(host), bool); near[I[(dm > -margin) & ms[J]]] = True; near[I[(dm > 0) & ~ms[J] & (R < 300)]] = True
         rg = L.ringof(R); q = (rg >= 0) & (lm[J] >= L.LC[s]) & (np.abs(dv) < 1500) & ms[J] & ~near[I]; I, J, rg, r3 = I[q], J[q], rg[q], P["r3"][k][q]; u = np.flatnonzero(use & ~near); H.append(np.c_[np.full(len(u), a), u])
