@@ -1,6 +1,7 @@
 """GWP1 runs and grade, sections 2 to 4 of FROZEN_CRITERIA.md.
   python3 -W ignore -B gwp_grid.py clusters N [part of parts]   528 voting runs, 44 without a loss (no vote)
   python3 -W ignore -B gwp_grid.py galaxies N [part of parts]   only settings that clusters do not shut
+  python3 -W ignore -B gwp_grid.py gal N SETTING ...            the same for named settings (B250_t2_L2); big: 3e11 Msun, section 5
   python3 -W ignore -B gwp_grid.py grade | MUTATE               -> gwp_grade.out / .json, gwp_MUTATE.out (exit 1)
 Runs lie in _external_data/gwp1. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 from gwp_lib import *
@@ -41,12 +42,13 @@ def run(fn, J, n):
         for i, _ in enumerate(ex.map(fn, J)):
             if (i + 1) % 40 == 0: print(i + 1, "of", len(J), "%.0f s" % (time.time() - t), flush=True)
     print("done", len(J), "%.0f s" % (time.time() - t), flush=True)
-CJ = [(k, f, s, e, .35, "", {}) for e in EE for s in SET for k in KD for f in FT] + [(k, f, (r, x, 0, 1), .4, .35, "", {}) for r, x in RULES for k in KD for f in FT]
+CJ = sorted([(k, f, s, e, .35, "", {}) for e in EE for s in SET for k in KD for f in FT], key=lambda a: (a[2][3] == 1, a[2][0] == "A", EE.index(a[3])))  # order only: rule B with L2 first + [(k, f, (r, x, 0, 1), .4, .35, "", {}) for r, x in RULES for k in KD for f in FT]
 def cw(f, s): return word(f, lambda k, e: json.load(open(cpath(k, f, s, e))))
 if __name__ == "__main__":
-    md = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 8; pt = slice(int(sys.argv[3]), None, int(sys.argv[4])) if len(sys.argv) > 4 else slice(None)
+    md = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 8; pt = slice(int(sys.argv[3]), None, int(sys.argv[4])) if len(sys.argv) > 4 and md not in ("gal", "big") else slice(None)
     if md != "grade": assert "ALL PASS" in open(HERE + "/gwp_check.out").read()
     if md == "clusters": run(cjob, CJ[pt], n); sys.exit()
+    if md in ("gal", "big"): J = [(f, M, i, (x[0], float(x[1:].split("_")[0]), float(x.split("_t")[1].split("_")[0]), int(x[-1])), .35, "", {}) for x in sys.argv[3:] for M in ((3e11,) if md == "big" else (1e10, 1e9, 1e11)) for f in FT for i in range(12)]; run(gjob, J, n); sys.exit() # settings already known not to be SHUT (history 0.4 alone decides that)
     if md == "galaxies": J = [(f, M, i, s, .35, "", {}) for M in (1e11, 1e10, 1e9) for f in FT for s in SET if cw(f, s)[0] != "SHUT" for i in range(12)]; run(gjob, J[pt], n); sys.exit()
     ctl = {f: word(f, lambda k, e: json.load(open(T.BIG + "/runs/%s_%s_t0_j0.35_e%g_nopush.json" % (k, f, e)))) for f in FT}
     if md == "MUTATE": w = word("canonical", lambda k, e: json.load(open(T.BIG + "/runs/%s_canonical_t2_j0.35_e%g.json" % (k, e)))); P("the push never gives way (E_c 1e9 = TCL2's own runs, tau 2): C %s: %s; FITS is refused: exit 1" % (" ".join("%.2f" % x for x in w[1]), w[0])); P(END); open(HERE + "/gwp_MUTATE.out", "w").write("\n".join(LG) + "\n"); sys.exit(1 if w[0] != "FITS" else 0)

@@ -22,6 +22,13 @@ static double shape(const double *lr, const double *lm, int n, double x) {
     if (l <= lr[0]) i = 0; else { int a = 0, b = n - 1; while (b - a > 1) { int c = (a + b) / 2; if (lr[c] <= l) a = c; else b = c; } i = a; }
     return exp(lm[i] + (lm[i + 1] - lm[i]) * (l - lr[i]) / (lr[i + 1] - lr[i]));
 }
+static inline double shape_up(const double *lr, const double *lm, int n, double x, int *at) { /* as shape(), for radii that grow from call to call */
+    double l = log(x); int i = *at;
+    if (l >= lr[n - 1]) return 1.0;
+    while (i < n - 2 && lr[i + 1] <= l) i++; *at = i;
+    return exp(lm[i] + (lm[i + 1] - lm[i]) * (l - lr[i]) / (lr[i + 1] - lr[i]));
+}
+static inline double p8(double x) { x *= x; x *= x; return x * x; }
 static void sorti(const double *r, int *o, int n) { for (int k = 1; k < n; k++) { int q = o[k]; double x = r[q]; int l = k - 1; while (l >= 0 && r[o[l]] > x) { o[l + 1] = o[l]; l--; } o[l + 1] = q; } }
 typedef struct { const double *r; } Ctx; static const double *gr; static int cmp(const void *a, const void *b) { double x = gr[*(const int *)a], y = gr[*(const int *)b]; return x < y ? -1 : x > y; }
 
@@ -40,17 +47,17 @@ long gwp_run(const double *par, int nc, double *r, double *v, double *L, const d
         }
         A = aoft(p, t); H = p->still ? 0 : Hoft(p, A); sorti(r, o, nc); sorti(rb, q, nf);
         if (p->Mbfix <= 0) { Rb = 2000 * pow(fmax(Mj, .01 * p->Mt) / p->Mt, 1. / 3) * pow(p->Hobs / H, 2. / 3); int k = 0; while (k < nf && rb[q[k]] < Rb) { Mj += mb[q[k]]; k++; } if (k) { memmove(q, q + k, sizeof(int) * (nf - k)); nf -= k; } Rb = 2000 * pow(fmax(Mj, .01 * p->Mt) / p->Mt, 1. / 3) * pow(p->Hobs / H, 2. / 3); } else Rb = 2000;
-        double D0 = p->still ? p->D0 : p->D0 * H / p->H0, mean = p->still ? 0 : 4 * M_PI / 3 * p->rhoc0 / (A * A * A), lam = p->still ? 0 : p->H0 * p->H0 * p->OL, Mc = 0, Mo = 0, dmin = 1e30; int k = 0;
+        double D0 = p->still ? p->D0 : p->D0 * H / p->H0, mean = p->still ? 0 : 4 * M_PI / 3 * p->rhoc0 / (A * A * A), lam = p->still ? 0 : p->H0 * p->H0 * p->OL, Mc = 0, Mo = 0, dmin = 1e30; int k = 0, u1 = 0, u2 = 0;
         if (p->sc < 1e8) { /* random speed in one direction, from neighbours within 5 per cent */
             S[0] = W1[0] = W2[0] = W3[0] = 0; for (int s = 0; s < nc; s++) { int i = o[s]; S[s + 1] = S[s] + m[i]; W1[s + 1] = W1[s] + m[i] * v[i]; W2[s + 1] = W2[s] + m[i] * v[i] * v[i]; W3[s + 1] = W3[s] + m[i] * L[i] * L[i] / (r[i] * r[i]); }
             int lo = 0, hi = 0; for (int s = 0; s < nc; s++) { double x = r[o[s]]; while (r[o[lo]] < x * .95) lo++; while (hi < nc && r[o[hi]] <= x * 1.05) hi++; double w = S[hi] - S[lo], u = (W1[hi] - W1[lo]) / w, z = (W2[hi] - W2[lo]) / w - u * u + (W3[hi] - W3[lo]) / w; sg[o[s]] = sqrt(z > 0 ? z / 3 : 0); }
         }
         for (int s = 0; s < nc; s++) {
-            int i = o[s]; double x = r[i]; while (k < nf && rb[q[k]] <= x) { int jx = q[k]; double y = rb[jx]; ab[jx] = -G * (Mc + Mo + .5 * mb[jx] + Mj * shape(lr, lm, nt, y * 2000 / Rb)) / (y * y) + lam * y; Mo += mb[jx]; k++; }
-            double c = Mc + .5 * m[i], M = c + Mo + Mj * shape(lr, lm, nt, x * 2000 / Rb), D = G * (c - mean * x * x * x) / (p->a0 * x * x), E = p->push > 0 ? Epush(p, D, D0) * p->push : 0; if (E > p->Ec) E = p->Ec; if (p->sc < 1e8) E /= 1 + pow(sg[i] / p->sc, 8); hold[i] = p->form < 1.5 || (E > 0 && E < p->Ec * (1 - 1e-9) && sg[i] < p->sc); Mi[i] = M; if (E > Emax && x < 1000) Emax = E;
+            int i = o[s]; double x = r[i]; while (k < nf && rb[q[k]] <= x) { int jx = q[k]; double y = rb[jx]; ab[jx] = -G * (Mc + Mo + .5 * mb[jx] + Mj * shape_up(lr, lm, nt, y * 2000 / Rb, &u1)) / (y * y) + lam * y; Mo += mb[jx]; k++; }
+            double c = Mc + .5 * m[i], M = c + Mo + Mj * shape_up(lr, lm, nt, x * 2000 / Rb, &u2), D = G * (c - mean * x * x * x) / (p->a0 * x * x), E = p->push > 0 ? Epush(p, D, D0) * p->push : 0; if (E > p->Ec) E = p->Ec; if (p->sc < 1e8) E /= 1 + p8(sg[i] / p->sc); hold[i] = p->form < 1.5 || (E > 0 && E < p->Ec * (1 - 1e-9) && sg[i] < p->sc); Mi[i] = M; if (E > Emax && x < 1000) Emax = E;
             a[i] = -G * M / (x * x) + lam * x + L[i] * L[i] / (x * x * x) + p->a0 * E; double d1 = p->c1 * sqrt(x / fabs(a[i])), d2 = p->c2 * x / (fabs(v[i]) + 1e-9); if (d1 < dmin) dmin = d1; if (d2 < dmin) dmin = d2; Mc += m[i];
         }
-        while (k < nf) { int jx = q[k]; double y = rb[jx]; ab[jx] = -G * (Mc + Mo + .5 * mb[jx] + Mj * shape(lr, lm, nt, y * 2000 / Rb)) / (y * y) + lam * y; Mo += mb[jx]; k++; }
+        while (k < nf) { int jx = q[k]; double y = rb[jx]; ab[jx] = -G * (Mc + Mo + .5 * mb[jx] + Mj * shape_up(lr, lm, nt, y * 2000 / Rb, &u1)) / (y * y) + lam * y; Mo += mb[jx]; k++; }
         if (!first) {
             for (int i = 0; i < nc; i++) { v[i] += .5 * dt * a[i]; if (st[i] == 0 && v[i] <= 0) { st[i] = 1; if (p->j > 0) L[i] = p->j * sqrt(G * Mi[i] * r[i]); } else if (st[i] == 1 && v[i] > 0) st[i] = 2; }
             for (int kk = 0; kk < nf; kk++) vb[q[kk]] += .5 * dt * ab[q[kk]];
