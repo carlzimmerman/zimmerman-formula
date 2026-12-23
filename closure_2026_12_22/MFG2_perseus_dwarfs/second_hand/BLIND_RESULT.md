@@ -2,6 +2,8 @@
 
 2026-12-22. Written before the main lane's result, outputs or comparison programs were opened. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
+> **Correction, added after the blind commit:** column C below is wrong; my search grid was too coarse for it. Right values, L-S -7.0 / -6.6, E-S -5.4 / -4.3, L-H -3.5 / -3.9, E-H -1.9 / -1.6, H-S -3.4 / -2.7 (`refine2.txt`, `REVIEW.md`). B and Bc hold. Nothing else on this page was changed.
+
 **The 59 radii look as if clusters have hardly sunk. The stiff field (S) is ahead of the law, alone (L) or with Perseus's pull (E), on both footings and in every reading. If L were true, a lead this large would come up in 1 of 200 made-up samples at most; if S is true, in 20 to 36 of 200.
 Law against movable halo is not decided, but leans to the halo. The weak spot is the measurement: the real radii scatter less than my copy of the paper's fit makes them, so the lead is only as good as the published radii.**
 
