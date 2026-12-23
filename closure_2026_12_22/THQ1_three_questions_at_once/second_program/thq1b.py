@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """THQ1, blind second program: level, spread and gas share of the same discs at once. Rules: ../FROZEN_CRITERIA.md, choices: CHOICES.md
-  python3 -B thq1b.py skies | check | known | run | mutate | row t1 [t3 ...]
+  python3 -B thq1b.py skies | check | known | run | mutate | exact | row t1 [t3 ...]
 Information only. Adopts nothing; no gate word moves. kappa = 1/2 FITTED; not theory closed."""
 import sys, os, json, math, time
 sys.dont_write_bytecode = True
@@ -127,7 +127,7 @@ def surface(ms, mg):
     return np.stack([s(1, 0), s(0, 1)], -1), np.stack([s(2, 0), s(1, 1), s(0, 2)], -1)
 
 
-def discs(which="fashi", lo=45, hi=80, snr=15, mmin=9.5, mmax=11.5, zlight=False, blue=False, lean=True, shuffle=None, ring=1.0):
+def discs(which="fashi", lo=45, hi=80, snr=15, mmin=9.5, mmax=11.5, zlight=False, blue=False, lean=True, shuffle=None, ring=1.0, wide=False):
     if which == "both":
         a, b = (discs(w, lo, hi, snr, mmin, mmax, zlight, blue, lean, shuffle, ring) for w in ("fashi", "alfalfa")); return finish({k: np.concatenate([a[k], b[k]]) for k in a if k != "steps"})
     if which == "fashi":
@@ -142,6 +142,7 @@ def discs(which="fashi", lo=45, hi=80, snr=15, mmin=9.5, mmax=11.5, zlight=False
         rng = np.random.default_rng(shuffle); o = np.argsort(mb); p = np.arange(len(o))
         for a in range(0, len(o), 100): p[o[a:a + 100]] = rng.permutation(o[a:a + 100])
         q = (T["mg"] - T["ms"])[p]; T["ms"] = mb - L10(1 + 10 ** q); T["mg"] = T["ms"] + q; T["gr"] = T["gr"][p]; T["eg"] = T["eg"][p]
+    if wide: T["sw"] = np.maximum(T["sw"], np.interp(mb, [9.75, 10.25, 10.75, 11.25], [.040, .034, .029, .026]))          # FASHI against ALFALFA widths of the same galaxies, signal to noise above 15
     T["gf"], T["hf"] = surface(T["ms"], T["mg"]); T["mb"] = mb; T["x"] = T["mg"] - T["ms"] - usual(np.clip(mb, 8.5, 11.5)); T["xw"] = L10(T["W"] / 2 / np.sin(np.radians(T["inc"])) / 150); T["p1"] = np.full(len(mb), J["p1"])
     T["v"] = math.log10(150) + J["p0"] + J["p1"] * T["xw"] + (WJ["lean"] * T["x"] if lean else 0); T["ring"] = np.full(len(mb), math.log10(1.10 / 2 * ring) - 3.293); q = (mb >= mmin) & (mb < mmax); return finish({a: b[q] for a, b in T.items()})
 
@@ -222,7 +223,8 @@ ES = np.round(np.arange(0.04, 0.2001, 0.02), 3); EF = np.round(np.arange(0.04, 0
 
 class Fit:
     """one model and one set of discs: the three numbers as a function of the unknowns"""
-    def __init__(s, T, model, a0, mid=MID, sig=SIG, off=(), K=40, tl=3.0, floor=(.008, .008, .010), seed=77, Kj=None):
+    def __init__(s, T, model, a0, mid=MID, sig=SIG, off=(), K=40, tl=3.0, floor=(.008, .008, .010), seed=77, Kj=None, one=False):
+        s.one = one
         s.T, s.model, s.a0, s.tl, s.floor = T, model, a0, tl, floor; s.mid = zero(**mid); s.off = set(off) | ({"dm", "dc"} if model == "law" else {"a0"}) | ({"dc"} if model == "simba" else set()); s.sig = sig; s.keys = [k for k in KEYS if k in sig and k not in s.off]
         m, _ = behind(T, 0.12); s.ref = speed(T, model, a0, s.mid, m[0], m[1]); dr = Draws(T, K, seed); d2 = Draws(T, Kj, seed + 1) if Kj else dr; S = lambda e, dr=dr, **k: three(T, mock(T, dr, model, a0, dict(s.mid, **k), e, tl) - s.ref); s.S0 = np.array([S(e) for e in ES]); J, H = [], []; N = s.S0.shape[1]
         for e in EJ:
@@ -234,9 +236,9 @@ class Fit:
     def data(s, v, rng, R=400, add=None):
         y = v - s.ref; d = three(s.T, y); return (d if add is None else d + add), errors(s.T, y, rng, R)
 
-    def solve(s, d, C, mask=None, a0free=False, es=None, one=False):
+    def solve(s, d, C, mask=None, a0free=False, es=None, one=None):
         """least chi-square with penalties over all unknowns and the star-mass error. mask: which numbers count; one: spread charged only where the model spreads too much"""
-        n = len(d) // 3; F = np.repeat(np.array(s.floor) ** 2, n); mask = np.ones(3 * n, bool) if mask is None else mask; W = np.linalg.inv((C + np.diag(F))[np.ix_(mask, mask)]); use = [i for i, k in enumerate(s.keys) if k != "a0" or a0free]; pen = np.array([0.0 if s.keys[i] == "a0" else 1.0 for i in use]); best = None
+        one = s.one if one is None else one; n = len(d) // 3; F = np.repeat(np.array(s.floor) ** 2, n); mask = np.ones(3 * n, bool) if mask is None else mask; W = np.linalg.inv((C + np.diag(F))[np.ix_(mask, mask)]); use = [i for i, k in enumerate(s.keys) if k != "a0" or a0free]; pen = np.array([0.0 if s.keys[i] == "a0" else 1.0 for i in use]); best = None
         ih = [i for i, a in enumerate(use) if s.keys[a] == "h2"]; low = -s.mid["h2"] / s.sig["h2"] if ih else None; allc = []; sp = np.zeros(3 * n, bool); sp[n:2 * n] = True; sp = sp[mask]; dd = d[mask]
         for e in (EF if es is None else es):
             q = list(EF).index(e); S, J, H = s.S[q][mask], s.J[q][mask][:, use], s.H[q][mask][:, use]; t = np.zeros(len(use)); fix = False
@@ -257,7 +259,7 @@ class Fit:
 
     def direct(s, b, d, C, K=40, seed=901):
         """the same numbers from fresh skies at the best values, no short cut"""
-        S = three(s.T, mock(s.T, Draws(s.T, K, seed), s.model, s.a0, dict(s.mid, **b["value"]), b["e"], s.tl) - s.ref); n = len(d) // 3; r = d - S; return float(r @ np.linalg.solve(C + np.diag(np.repeat(np.array(s.floor) ** 2, n)), r) + b["pen"]), S
+        S = three(s.T, mock(s.T, Draws(s.T, K, seed), s.model, s.a0, dict(s.mid, **b["value"]), b["e"], s.tl) - s.ref); n = len(d) // 3; r = d - S; q = slice(n, 2 * n); r[q] = np.minimum(r[q], 0) if s.one else r[q]; return float(r @ np.linalg.solve(C + np.diag(np.repeat(np.array(s.floor) ** 2, n)), r) + b["pen"]), S
 
     def sample(s, rng):
         """a made-up sample with this model true and every unknown drawn"""
@@ -320,7 +322,7 @@ def describe(F, T, full=True, seed=21):
     say(f"  {len(T['v'])} discs; steps at log ordinary mass " + " ".join(f"{np.median(T['mb'][i]):.2f}" for i in T["steps"]) + "; discs " + " ".join(str(len(i)) for i in T["steps"]))
     for m, f in F.items():
         d, V = f.data(T["v"], np.random.default_rng(seed)); b = f.solve(d, V); C[m] = b["C"]; R[name(m)] = b
-        if not full: continue
+        if not full: b["direct"] = f.direct(b, d, V)[0]; continue
         dc, _ = f.direct(b, d, V); b["direct"] = dc; er = np.sqrt(np.diag(V)); al = {k: f.solve(d, V, part(*q))["C"] for k, q in (("level", (0,)), ("spread", (1,)), ("gas share", (2,)), ("level and spread", (0, 1)), ("level and gas share", (0, 2)), ("spread and gas share", (1, 2)))}; b["parts"] = al; b["one_sided"] = f.solve(d, V, one=True)["C"]
         say(f"  {name(m)}: C {b['C']:.1f} (penalties {b['pen']:.1f}; direct skies {dc:.1f}); star-mass error {b['e']:.2f}; over 0.04..0.20: " + " ".join(f"{a:.0f}" for a in b["over_e"][::2]))
         for i, k in enumerate(("level", "spread", "slope")): q = slice(i * n, (i + 1) * n); say(f"    {k:7s} measured {f3(d[q])} | forecast at the best {f3(b['fit'][q])} | error {f3(er[q])}")
@@ -330,7 +332,8 @@ def describe(F, T, full=True, seed=21):
     return C, R
 
 
-ROWS = dict(t1=("lean of the width rule not applied", dict(lean=False), {}), t3=("colour slope and molecular gas left out", {}, dict(mid={}, off=("col", "h2"))), t4=("both at the top of what is published", {}, dict(mid=dict(col=.4, h2=.2), off=("col", "h2"))), t5=("tilt 60 to 80", dict(lo=60), {}), t6=("signal to noise at least 30", dict(snr=30), {}), t7=("above 10^10", dict(mmin=10.0), {}), t8=("ring at 0.7", dict(ring=.7), {}), t9=("ring at 1.4", dict(ring=1.4), {}), t10=("star masses from z light", dict(zlight=True), {}), t11=("no halo freedom", {}, dict(off=("dm", "dc"))), t12=("error for what is not modelled doubled", {}, dict(floor=(.016, .016, .020))), t13=("red ones out", dict(blue=True), {}), t14=("ALFALFA alone", dict(which="alfalfa"), {}), t15=("both samples", dict(which="both"), {}))
+ROWS = dict(t1=("lean of the width rule not applied", dict(lean=False), {}), t3=("colour slope and molecular gas left out", {}, dict(mid={}, off=("col", "h2"))), t4=("both at the top of what is published", {}, dict(mid=dict(col=.4, h2=.2), off=("col", "h2"))), t5=("tilt 60 to 80", dict(lo=60), {}), t6=("signal to noise at least 30", dict(snr=30), {}), t7=("above 10^10", dict(mmin=10.0), {}), t8=("ring at 0.7", dict(ring=.7), {}), t9=("ring at 1.4", dict(ring=1.4), {}), t10=("star masses from z light", dict(zlight=True), {}), t11=("no halo freedom", {}, dict(off=("dm", "dc"))), t12=("error for what is not modelled doubled", {}, dict(floor=(.016, .016, .020))), t13=("red ones out", dict(blue=True), {}), t14=("ALFALFA alone", dict(which="alfalfa"), {}), t15=("both samples", dict(which="both"), {}),
+            t21=("NOT IN THE RULES: spread charged only where a model spreads too much", {}, dict(one=True)), t22=("NOT IN THE RULES: width error as the two telescopes differ on the same galaxies", dict(wide=True), {}), t23=("NOT IN THE RULES: both", dict(wide=True), dict(one=True)))
 
 
 def check():
@@ -377,6 +380,24 @@ def run(mutate=False):
     say("MUTATED: exit 1"); save("mutated", dict(models=R)); sys.exit(1)
 
 
+def exact():
+    """after the count: the least chi-square of the real discs without the short cut, every step from made-up skies"""
+    from scipy.optimize import least_squares
+    old = json.load(open(os.path.join(HERE, "run.json")))["models"]; T = discs(); n = len(T["steps"]); R = {}
+    for one in (False, True):
+        for m in (("law", "canonical"), ("law", "alt"), ("simba", ""), ("um", "")):
+            f = Fit.__new__(Fit); f.model, f.a0, f.mid = m[0], A0.get(m[1]), zero(**MID); keys = [k for k in KEYS if k != "a0" and k not in ({"dm", "dc"} if m[0] == "law" else {"dc"} if m[0] == "simba" else set())]; mm, _ = behind(T, .12); ref = speed(T, f.model, f.a0, f.mid, mm[0], mm[1]); y = T["v"] - ref; d = three(T, y); V = errors(T, y, np.random.default_rng(21)); L = np.linalg.cholesky(np.linalg.inv(V + np.diag(np.repeat(np.array((.008, .008, .010)) ** 2, n)))); dr = Draws(T, 25, 77); best = None
+            for e in ((.20, .16, .12, .08, .04) if one else (.20, .17)):
+                def res(t):
+                    q = d - three(T, mock(T, dr, f.model, f.a0, dict(f.mid, **{k: f.mid[k] + SIG[k] * a for k, a in zip(keys, t)}), e) - ref)
+                    if one: q[n:2 * n] = np.minimum(q[n:2 * n], 0)
+                    return np.r_[L.T @ q, t]
+                lo = np.full(len(keys), -12.0); lo[keys.index("h2")] = -MID["h2"] / SIG["h2"]; t0 = np.array([old[name(m)]["pull"][k] for k in keys]) * (0.3 if one else 1); o = least_squares(res, np.clip(t0, lo + 1e-3, 12), bounds=(lo, 12.0), diff_step=0.05, x_scale=1.0, ftol=1e-3, xtol=1e-3, max_nfev=12); c = 2 * o.cost
+                if best is None or c < best[0]: best = (c, e, o.x)
+            R[name(m) + (" one-sided" if one else "")] = dict(C=best[0], e=best[1], pull=dict(zip(keys, best[2]))); say(f"  {'spread charged from one side' if one else 'as in the rules'}: {name(m)} C {best[0]:.1f} (short cut {old[name(m)]['one_sided' if one else 'C']:.1f}), star-mass error {best[1]:.2f}; pulls " + "; ".join(f"{k} {a:+.1f}" for k, a in zip(keys, best[2])))
+    save("exact", R)
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "skies":
@@ -385,6 +406,7 @@ if __name__ == "__main__":
     elif c == "known": known()
     elif c == "run": run()
     elif c == "mutate": run(True)
+    elif c == "exact": exact()
     elif c == "row":
         for r in sys.argv[2:]:
-            t0 = time.time(); LINES.clear(); lab, kt, kf = ROWS[r]; T = discs(**kt); F = build(T, Kj=15, **kf); say(f"{r} {lab}"); C, R = describe(F, T, full=False); W = words(F, C, made_up(F, seed=100 + int(r[1:]))); tell(W); say("  star-mass error: " + "; ".join(f"{k} {b['e']:.2f}" for k, b in R.items())); print(f"{time.time() - t0:.0f} s", flush=True); save("row_" + r, dict(models=R, words=W))
+            t0 = time.time(); LINES.clear(); lab, kt, kf = ROWS[r]; T = discs(**kt); F = build(T, Kj=15, **kf); say(f"{r} {lab}"); C, R = describe(F, T, full=False); W = words(F, C, made_up(F, seed=100 + int(r[1:]))); tell(W); say("  star-mass error: " + "; ".join(f"{k} {b['e']:.2f}" for k, b in R.items()) + " | C from direct skies: " + "; ".join(f"{k} {b['direct']:.1f}" for k, b in R.items())); print(f"{time.time() - t0:.0f} s", flush=True); save("row_" + r, dict(models=R, words=W))
