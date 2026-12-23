@@ -1,6 +1,6 @@
 # LHL1 result: CANNOT TELL, by a veto frozen beforehand. If the lost galaxies move as a gas simulation says, lone pairs no longer object to the clock that is soft where it is held
 
-2026-12-23. First version 00:20 EST; this one is corrected after an independent review (`REVIEW_1.md`: stands with corrections). Criteria 92b2e692a1, committed alone; addendum A1 (no vote) 159508e7de; `DEPARTURES.md`. **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
+2026-12-23. First version 00:20 EST; this one is corrected after an independent review (`REVIEW_1.md`: stands with corrections). Criteria 92b2e692a1, committed alone; addenda without a vote A1 (159508e7de) and A2 (985e22aeb3); `DEPARTURES.md`. **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
 
 ## In plain words
 
@@ -9,6 +9,7 @@
 - **With that mended, lone pairs stop objecting to the soft clock on canonical:** 1.6 errors with light, where it was 3.5. **On alt it hangs on how slow the galaxies are that the gas simulation may lack:** 2.6 where it was 4.1, but up to 3.2 if those are as slow as galaxies that have lost most of their halo.
 - **Why the word is still CANNOT TELL.** I had frozen a veto: if DESI's faint companions gave another speed, no word. They do: slow. For faint companions the gas simulation says slow as well; only for heavy ones like the pairs' does it say fast. So the veto may compare unlike things. That was found afterwards and is not proven.
 - **An open window means "not excluded".** It is no evidence for a clock: ordinary halos fit the same pairs (1.8).
+- **And today's pairs had almost no chance of shutting the soft clock anyway** (addendum A2). If lone pairs fall in the ordinary way, they would typically read, together with today's light, about 2.3 to 2.5 errors against it on canonical and 3.0 to 3.4 on alt. Chance moves this by about one error, and fewer than 1 in 1,000 made-up skies reach 5, the line for shut. That holds in every simulated sky, and for this clock only.
 
 ## The words
 
@@ -47,7 +48,7 @@ t moves the simulation's lost galaxies from the recipe's speed (0) to their neig
 
 ## The scores in each sky
 
-Weight of lone pairs 0.878 +- 0.111 (WGH2). W1: light and pairs for the clock that is soft where it is held; below 3 OPEN AGAIN, from 5 SHUT. W2: one stiffness of 2 per Mpc everywhere; from 5 FLOOR STANDS. Blind numbers in brackets. **Every pair score carries 0.1 to 0.3 of noise from random viewing directions,** so W2 near 4.7 to 4.9 is on its line.
+Weight of lone pairs 0.878 +- 0.111 (WGH2). W1: light and pairs for the clock that is soft where it is held; below 3 OPEN AGAIN, from 5 SHUT. W2: one stiffness of 2 per Mpc everywhere; from 5 FLOOR STANDS. Blind numbers in brackets. **Every pair score carries 0.1 to 0.3 of noise from random viewing directions,** so W2 near 4.7 to 4.9 is on its line. Made again with 30 directions a draw in place of 6 (`lhl1_many.out`, no vote), W1, W2 and the count with clusters move by less than 0.1 and no word changes; the threshold clock moves by up to 0.16 at 0.08 and by up to 0.5 at 0.13, where it reads below 2.
 
 | sky | W1 canonical | W2 canonical | W1 alt | W2 alt | the closing rule would say |
 |---|---|---|---|---|---|
@@ -70,7 +71,34 @@ Beside, no vote:
 | mended with S | 4.45 / 4.81 | 2.74 / 2.31 | 1.28 / 0.80 |
 | speed from C | 5.14 / 5.38 | 3.95 / 3.55 | 2.65 / 1.87 |
 
+**W2 is on its line, not clearly below it.** The numbers above take the change of sky from one row and set it on KTP1's 5.87 / 6.07. KTP1's own direct recount in the mended sky (bdc6a8cab1, no vote) gives 4.81 / 4.95 with the push as planted there and 5.05 / 5.21 with a push changed as here. Counted directly on this lane's main row it is 4.69 / 4.72. KTP1 does not withdraw FLOOR STANDS.
+
 **Real pairs over the mended sky, ring by ring:** 15 +- 7 per cent slower in the nearest ring, equal in the next two, 10 +- 6 slower in the farthest. A clock would slow the second and third ring as well (17 and 11 per cent), which is not seen. This is no sign of a clock.
+
+## Addendum A2: what these pairs can say at all (no vote)
+
+Lost galaxies sit in 35, 15, 5 and 3 per cent of the pairs from the nearest ring to the farthest. So the pairs beyond 200 kpc hardly depend on the choice of the sky. And each score was made again with the data put exactly where ordinary fall puts them: that is what the test would read if no clock pushed at all. Lowest and highest of four skies (as it was, mended with S, speed from C, no lost galaxies):
+
+| clock | canonical: read | if pairs fall the ordinary way | alt: read | if pairs fall the ordinary way |
+|---|---|---|---|---|
+| soft where held, with light | 1.1 to 3.5 | **2.3 to 2.5** | 2.3 to 4.1 | **3.1 to 3.3** |
+| threshold clock at 0.08, with light | 2.4 to 4.5 | 3.3 to 3.6 | 2.0 to 4.0 | 3.0 to 3.2 |
+| threshold clock at 0.13, with light | 1.1 to 3.2 | 2.3 to 2.4 | 0 to 2.3 | 1.4 to 1.5 |
+| one stiffness of 3.5 per Mpc | 3.6 to 5.1 | 3.7 to 3.8 | 3.6 to 5.2 | 3.7 to 3.9 |
+| one stiffness of 2 per Mpc | 4.4 to 6.0 | 4.4 to 4.7 | 4.4 to 6.1 | 4.5 to 4.8 |
+| one stiffness of 0 | 5.8 to 7.5 | 5.9 to 6.1 | 6.0 to 7.7 | 6.1 to 6.4 |
+
+- **In every sky ordinary fall fits better than any clock, by about as much as such data can show.** Only a clock that never lets go (stiffness 0) is shut in every sky.
+- **Beyond 200 kpc alone** the pairs have no power against any clock but that one: they speak against stiffness 0 in every sky (3.6 to 4.2 / 3.7 to 4.3).
+- **So "open again" on canonical is what plain falling pairs would mostly give:** 14 to 22 per cent of made-up ordinary skies read above 3 there, on alt 42 to 52 per cent. The lines 3 and 5 were fixed without asking that.
+- **One stiffness of 2 is another matter:** the same pairs had a chance of 33 to 41 per cent (canonical) and 39 to 48 per cent (alt) of shutting it. It is counted directly here (6.01 / 6.08 in the sky as it was), while W2 above starts from KTP1's 5.87 / 6.07. Two counts, not to be mixed.
+- **Better pairs would not shut the soft clock either** (`lhl1_power.out`, an extra). With the pairs' errors and the weight's error halved it would read 4.0 / 4.1; with errors a third of today's 4.9 / 5.0. It can hide at high stiffness, where only bent light strains it. One stiffness of 2 would then read 7.4 / 7.6, the threshold clock at 0.08 5.4 / 4.5.
+
+**Blind check of A2** (`../LHL1B_blind_lost_halos/RINGS_BLIND.md`, numbers written before mine were opened): every "ordinary way" number agrees to 0.24 and every word of the main cut is the same. Eight of 448 numbers differ by more than 0.25, by up to 0.57, all of them scores in the skies "speed from C" and "none lost". It also found:
+- My first sentence said "could not have shut it" because the middle reading is below 5. A middle is no limit; the scatter is what shows it. The sentence at the top is its wording.
+- NO POWER beyond 200 kpc is right in full for the soft clock. For 2 per Mpc it is right by the letter only: about 40 per cent of ordinary skies would read above 3.
+- For stiffness 0 beyond 200 kpc the power sits on the line (2.8 to 3.2), so its word there could as well be NO POWER. With all rings it is shut in every sky.
+- It is not fully independent: data, weight, light and scoring functions are shared.
 
 ## What this does to other words
 
@@ -92,7 +120,7 @@ One clock over clusters, heavy galaxies and pairs together (OFC2's count, no vot
 
 - (a) **Missed as frozen, cause found.** OPR12's sky with fast lost galaxies comes back exactly; the other two miss the line of 0.1 by random viewing directions alone. With OPR12's own order all three come back with no difference at all (`lhl1_same.out`). The blind program found the same.
 - (b) Planted 0.60 comes back as 0.60 and 0.58 (S), planted 0.75 as 0.74 (C). (c) Outer bin, Simba over the other box: 1.00 +- 0.03 and 1.04 +- 0.01. (d) Simba keeps 0.33 of the lost galaxies nearest a centre, the real sky 0.32. (e) The wrong twin misses by 2.6 (blind 1.6).
-- **Blind program** (`../LHL1B_blind_lost_halos/`), from the frozen page alone: W1 and W2 agree to 0.15, in one row to 0.25.
+- **Blind program** (`../LHL1B_blind_lost_halos/`), from the frozen page alone: W1 and W2 agree to 0.15, in one row to 0.25. Its second job checked addendum A2 (above).
 - **Review** (`REVIEW_1.md`, programs in `review/`): all main numbers come back; twelve corrections, all made here.
 
 ## Against this result
@@ -102,6 +130,6 @@ One clock over clusters, heavy galaxies and pairs together (OFC2's count, no vot
 3. The number of heavy lost galaxies that really exist is taken from counts of fainter companions.
 4. DESI's reading would be slow also if a clock pushed galaxies apart in the real sky (D7).
 
-Files: `lhl1_simba_*.out` (S), `lhl1_sky_*.out` (C), `lhl1_steady.out` (A1), `lhl1_faint.out`, `lhl1_after.out`, `lhl1_score.out`, `lhl1_joint.out`, `lhl1_same.out`, `review/`.
+Files: `lhl1_simba_*.out` (S), `lhl1_sky_*.out` (C), `lhl1_steady.out` (A1), `lhl1_faint.out`, `lhl1_after.out`, `lhl1_score.out`, `lhl1_joint.out`, `lhl1_same.out`, `lhl1_many.out`, `lhl1_rings.out` and `lhl1_power.out` (A2), `review/`.
 
 Termination line: LHL1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
