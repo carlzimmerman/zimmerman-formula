@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""CNL1 checks before the sky is read. (a) the engine against LDR1's published needs, on LDR1's own pairs (already read); (b) nothing left when the count of companions is shuffled between hosts, in the halo world. python3 -W ignore -B cnl1_checks.py -> cnl1_checks.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing"""
+from cnl1_grade import *; O = []
+def P(s): print(s, flush=True); O.append(s)
+if __name__ == "__main__":
+    P(__doc__.split("python3")[0]); sys.path.insert(0, os.path.join(os.path.dirname(HC), "LDR1_weighed_ladder")); import ldr1_core as K; c, p, h = K.data(); T = K.pick(c, p, h); B = K.bins(T); ref = json.load(open(os.path.join(os.path.dirname(HC), "LDR1_weighed_ladder", "ldr1.json"))); ok = []
+    for b, u in enumerate(B):
+        k = u[T["i"]]; a = [need(T["i"][k], T["R"][k], T["dv"][k], T["lm"][T["i"][k]], f, nb=10, once=True, ze=0.) for f in FT]; n = K.need(T, u, nb=1, full=False)["N"][0]; d = np.log([np.exp(x["q"][0]) for x in a]) - np.log(n); ok.append(bool(np.all(np.abs(d) < max(.2, 2 * a[0]["q"][1:].std())))); P(f"LDR1 bin {K.BINS[b]:.1f}-{K.BINS[b + 1]:.1f}: need here {np.exp(a[0]['q'][0]):.2f} / {np.exp(a[1]['q'][0]):.2f} (+- {a[0]['q'][1:].std():.2f} in ln), LDR1's engine {n[0]:.2f} / {n[1]:.2f}: {'PASS' if ok[-1] else 'FAIL'}")
+    S = boxset(2); g = np.random.default_rng(1); q = np.flatnonzero(S["w"] > 0); N = S["N"].copy(); N[q] = N[g.permutation(q)]; L = ladder(dict(S, N=N, Np=N[S["i"]], reach=S["reach"] & False), foot=("canonical",), nb=10); v = np.array([L[x]["q"]["canonical"] for x in L]); e = np.array([np.hypot(L[x]["eq"], .05) for x in L]); m = np.average(v, weights=1 / e ** 2); x = float((((v - m) / e) ** 2).sum()); ok.append(x < 20); P(f"companion counts shuffled between hosts (halo world, class 2): need {np.round(np.exp(v), 1).tolist()}, chi-square of a flat line {x:.1f} for {len(v) - 1}: {'PASS' if ok[-1] else 'FAIL'}")
+    P(f"passed {sum(ok)} of {len(ok)}"); open(os.path.join(HC, "cnl1_checks.out"), "w").write("\n".join(O) + "\n")
