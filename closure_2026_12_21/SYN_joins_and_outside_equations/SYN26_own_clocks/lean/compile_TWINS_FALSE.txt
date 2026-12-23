@@ -1,0 +1,277 @@
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:95:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.61 ≤ ?m.62 / ?m.63
+in the target expression
+  D / (1 - D / a) < D
+
+a D : ℝ
+ha : 0 < a
+h0 : 0 ≤ D
+h1 : D < a
+h2 : D / a < 1
+h3 : 0 ≤ D / a
+⊢ D / (1 - D / a) < D
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.61 < ?m.62 / ?m.63
+in the target expression
+  D / (1 - D / a) < D
+
+a D : ℝ
+ha : 0 < a
+h0 : 0 < D
+h1 : D < a
+h2 : D / a < 1
+h3 : 0 < D / a
+⊢ D / (1 - D / a) < D
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:112:2: error: linarith failed to find a contradiction
+a gb D : ℝ
+ha : 0 < a
+h0 : 0 ≤ D
+h1 : D < a
+h2 : D / a < 1
+h3 : 0 ≤ D / a
+this : D ≤ D / (1 - D / a)
+a✝ : gb + D - D / (1 - D / a) ≤ gb
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:119:2: error: Type mismatch
+  Or.resolve_left (mul_eq_zero.mp (Eq.trans (Eq.symm hgauss) h)) this
+has type
+  Q = 0
+but is expected to have type
+  Q = 1
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:143:4: error: linarith failed to find a contradiction
+case h2
+G R : ℝ
+F ρ : ℝ → ℝ
+hG : 0 < G
+hR : 0 < R
+hF : ContinuousOn F (Set.Icc 0 R)
+hρ : ContinuousOn ρ (Set.Icc 0 R)
+hpos : ∀ r ∈ Set.Icc 0 R, 0 ≤ ρ r
+heq : ∀ r ∈ Set.Ioo 0 R, HasDerivAt (fun x => x ^ 2 * F x) (4 * π * G * ρ r * r ^ 2) r
+hend : F 0 = 0
+mono : MonotoneOn (fun x => x ^ 2 * F x) (Set.Icc 0 R)
+x : ℝ
+hx : x ∈ Set.Icc 0 R
+u : x ^ 2 * F x ≤ R ^ 2 * F R
+l : 0 ≤ x ^ 2 * F x
+a✝ : 0 < x ^ 2 * F x
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:141:15: warning: This simp argument is unused:
+  hend
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at u
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:163:19: error: Application type mismatch: The argument
+  hs.right
+has type
+  s < 1
+but is expected to have type
+  1 < s
+in the application
+  And.intro hs.right
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:173:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.95 / ↑n < ?m.94
+in the target expression
+  s < (↑n - 1) / ↑n
+
+n : ℕ
+y s : ℝ
+hn : 2 ≤ n
+hy : 0 < y
+h0 : 0 < s
+h1 : s < 1
+h : s / (1 - s) = y + ↑n * s
+hn' : 0 < ↑n
+this : ↑n - 1 < ↑n * s
+⊢ s < (↑n - 1) / ↑n
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:178:32: error: Application type mismatch: The argument
+  rest_low hy h0 h1 h
+has type
+  ↑n - 1 < ↑n * s
+but is expected to have type
+  ↑n * s < ↑n - 1
+in the application
+  mul_lt_mul_of_pos_right (rest_low hy h0 h1 h)
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:189:71: error: Application type mismatch: The argument
+  u
+has type
+  Tendsto (fun y => ↑n - 1 + y) (𝓝[>] 0) (𝓝 (↑n - 1))
+but is expected to have type
+  Tendsto ?m.190 (𝓝[>] 0) (𝓝 0)
+in the application
+  tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds u
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:202:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+n : ℕ
+y s g : ℝ
+hn : 2 ≤ n
+hy : 0 < y
+h0 : 0 < s
+h1 : s < 1
+h : s / (1 - s) = y + ↑n * s
+hg : g = y + ↑n * s
+hn' : 2 ≤ ↑n
+l : ↑n - 1 < ↑n * s
+g1 : y + 1 < g
+⊢ g ^ 2 / (1 + g) = y
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:211:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y
+in the target expression
+  (s / (1 - s)) ^ 2 / (1 / (1 - s)) = s / (1 - s)
+
+y s g : ℝ
+h1 : s < 1
+h : s / (1 - s) = y + s
+hg : g = y + s
+h2 : 1 - s ≠ 0
+e : y = s / (1 - s) - s
+f : 1 + g = 1 / (1 - s)
+⊢ (s / (1 - s)) ^ 2 / (1 / (1 - s)) = s / (1 - s)
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:220:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y + sb
+in the target expression
+  (sa / (1 - sa)) ^ 2 / (1 / (1 - sa)) = y
+
+y sa sb g : ℝ
+h1 : sa < 1
+h : sa / (1 - sa) = y + sb + sa
+hg : g = y + sb + sa
+h2 : 1 - sa ≠ 0
+e : y + sb = sa / (1 - sa) - sa
+f : 1 + g = 1 / (1 - sa)
+⊢ (sa / (1 - sa)) ^ 2 / (1 / (1 - sa)) = y
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:229:2: error: linarith failed to find a contradiction
+case h1
+ι : Type u_1
+inst✝ : Fintype ι
+y : ℝ
+s : ι → ℝ
+h1 : ∀ (i : ι), s i < 1
+h : ∀ (i : ι), s i / (1 - s i) = y + ∑ j, s j
+i j : ι
+e : s i * (1 - s j) = s j * (1 - s i)
+a✝ : s i < s j + y
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:241:2: error: linarith failed to find a contradiction
+x y : ℝ
+hx : 0 < x
+hy : 0 < y
+h : x + y < 1
+a : 0 < 1 - x
+b : 0 < 1 - y
+k : log (1 - (x + y)) < log (1 - x) + log (1 - y)
+a✝ : -x - log (1 - x) + (-y - log (1 - y)) ≤ -(x + y) - log (1 - (x + y))
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:248:2: error: Type mismatch
+  Tendsto.congr' ?m.74 k'
+has type
+  Tendsto ?m.71 atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => ↑n * w (D / ↑n)) atTop (𝓝 1)
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:269:7: error: invalid 'calc' step, left-hand side is
+  ↑m * w (D / ↑m) : ℝ
+but is expected to be
+  ↑n * w (D / ↑n) : ℝ
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:270:4: error: invalid 'calc' step, right-hand side is
+  ↑n * w (D / ↑n) : ℝ
+but is expected to be
+  ↑m * w (D / ↑m) : ℝ
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:338:2: error: linarith failed to find a contradiction
+k : ℕ
+U : (Fin k → ℝ) → ℝ
+x y : Fin k → ℝ
+hx : 0 ≤ x
+hy : 0 ≤ y
+hU : ∀ z ∈ Set.Icc 0 (x + y), ContDiffAt ℝ 2 U z
+hpp : ∀ z ∈ Set.Icc 0 (x + y), ∀ (i j : Fin k), 0 ≤ ((fderiv ℝ (fderiv ℝ U) z) (Pi.single i 1)) (Pi.single j 1)
+h0 : U 0 = 0
+box : ∀ s ∈ Set.Icc 0 1, ∀ t ∈ Set.Icc 0 1, s • x + t • y ∈ Set.Icc 0 (x + y)
+cross : ∀ z ∈ Set.Icc 0 (x + y), 0 ≤ ((fderiv ℝ (fderiv ℝ U) z) x) y
+dU : ∀ z ∈ Set.Icc 0 (x + y), HasFDerivAt U (fderiv ℝ U z) z
+ddU : ∀ z ∈ Set.Icc 0 (x + y), HasFDerivAt (fderiv ℝ U) (fderiv ℝ (fderiv ℝ U) z) z
+slope : ∀ t ∈ Set.Icc 0 1, (fderiv ℝ U (t • y)) y ≤ (fderiv ℝ U (x + t • y)) y
+d :
+  ∀ t ∈ Set.Icc 0 1,
+    HasDerivAt (fun t => U (x + t • y) - U (t • y)) ((fderiv ℝ U (x + t • y)) y - (fderiv ℝ U (t • y)) y) t
+m : MonotoneOn (fun t => U (x + t • y) - U (t • y)) (Set.Icc 0 1)
+this : U x ≤ U (x + y) - U y
+a✝ : U x + U y < U (x + y)
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:343:2: error: Type mismatch
+  w_gt h0 h1
+has type
+  s ^ 2 / 2 < w s
+but is expected to have type
+  w s < s ^ 2 / 2
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:353:2: error: linarith failed to find a contradiction
+α : Type u_1
+inst✝ : MeasurableSpace α
+μ : Measure α
+s : α → ℝ
+T U A : ℝ
+hs : ∀ (p : α), 0 ≤ s p ∧ s p < 1
+iA : Integrable (fun p => s p ^ 2 / 2) μ
+iU : Integrable (fun p => w (s p)) μ
+hA : A = ∫ (p : α), s p ^ 2 / 2 ∂μ
+hU : U = ∫ (p : α), w (s p) ∂μ
+hpos : 0 < A
+hvirial : T = A / 2
+this : A ≤ U
+a✝ : T ≤ U
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:358:2: error: linarith failed to find a contradiction
+T U A B : ℝ
+hAU : A ≤ U
+hB : B < A
+hvirial : T = (A + B) / 2
+a✝ : T ≤ U
+⊢ False
+failed
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:365:27: error: Application type mismatch: The argument
+  hcost
+has type
+  G * Q / r ≤ cost
+but is expected to have type
+  ?m.82 ≤ gain
+in the application
+  lt_of_lt_of_le ?m.84 hcost
+../../closure_2026_12_21/SYN_joins_and_outside_equations/SYN26_own_clocks/lean/SYN26_TWINS_FALSE.lean:377:77: error: unsolved goals
+G Mb Q r rta : ℝ
+hG : 0 < G
+hM : 0 < Mb
+hr : 0 < r
+ht : 0 < rta
+e : G * Q / r - G * (Mb + Q) * (1 / r - 1 / rta) = G * Mb / (r * rta) * ((1 + Q / Mb) * r - rta)
+p : 0 < G * Mb / (r * rta)
+⊢ rta < (1 + Q / Mb) * r ↔ (1 + Q / Mb) * r < rta
+'SYN26False.S1_push_at_least_pull_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S1_strict_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S1_net_pull_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S2_flux_law_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S2_round_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_rest_exists_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_share_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_extra_pull_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_extra_pull_limit_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_never_the_law_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_one_clock_law_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_foreign_charge_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S3_equal_shares_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S4_joining_costs_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S4_splitting_to_zero_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S4_splitting_pays_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S4_any_shape_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S5_push_over_self_pull_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S5_heat_cannot_pay_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S5_with_ordinary_matter_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S6_gain_below_cost_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SYN26False.S6_line_is_sharp_FALSE' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
