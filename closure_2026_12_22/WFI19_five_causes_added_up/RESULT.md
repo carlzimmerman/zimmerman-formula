@@ -56,4 +56,8 @@ Lane BRK1 finished after this page (`../BRK1_do_companions_brake/RESULT.md`, poi
 
 `../WFI20_one_halo_hosts_found_again/RESULT.md`, part 2, by a graft. With all causes put in the fit passes in all four pairings with room to spare (chances 0.32, 0.90, 0.28, 0.46; with strictly lone hosts 0.22, 0.87, 0.16, 0.40), where this page has 0.09, 0.8, 0.07, 0.4. The word still turns on light over motion, 1.97 to 2.004 errors where 2 are allowed: RESOLVED [FRAGILE] in one way of making halos lighter, PARTLY EXPLAINED in two. So this page's word stands as it is, and the companions' part of the misfit, point 2 of "What it means", weighs less.
 
+## Third addendum, 23 December 2026 (from WFI21)
+
+Point 1 of "What would decide" is done for DECADE (`../WFI21_decade_light_own_distances/RESULT.md`): with the survey's own distances its light is 0.628 +- 0.051. By WFI20's graft all causes together then give DECADE's pairings chances of 0.26 and 0.48 (strictly lone hosts 0.15 and 0.43); without them 0.0013 and 0.0009. The word does not change. WFI17's wide error on the light stays: it rests on sources at the lens or pointing at it, which these distances do not show.
+
 Termination line: WFI19; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

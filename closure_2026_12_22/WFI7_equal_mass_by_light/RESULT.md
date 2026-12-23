@@ -84,4 +84,8 @@ Links: [Mandelbaum et al. 2016](https://arxiv.org/abs/1509.06762), [Heydenreich 
 
 Files: `wfi7_kids_real.out`, `wfi7_new_real.out` (readings); `wfi7_*_forecast.out`, `_checks.out`, `_mutate.out`; `wfi7_new_excess.out`, `_extra.out`, `_repair.out`; post hoc `wfi7_rival.out`, `wfi7_all.out`, `wfi7_outside.out`.
 
+## Addendum, 23 December 2026 (WFI21: DECADE read again with its own source distances and all of its sky)
+
+`../WFI21_decade_light_own_distances/RESULT.md`. f_light on DECADE is 0.628 +- 0.051 with 47,345 lenses, where this page has 0.656 +- 0.064 with 33,628; the words are the same. The stretched DES Y3 distances used here move it by 0.004 only, so they were not why the near bins read low; those still do (0.50 against 0.73), and the new sky alone cannot say whether that is real. This page also used the north's shear bias in the south, worth less than 0.01. Quote WFI21's number for DECADE.
+
 Termination line: WFI7; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

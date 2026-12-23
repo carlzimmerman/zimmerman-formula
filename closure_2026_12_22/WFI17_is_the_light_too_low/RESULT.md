@@ -38,4 +38,8 @@ By star mass (10.6 to 10.9, 10.9 to 11.2, above 11.2): C 1.14, 1.04, 0.97 (+- 0.
 
 **Files.** `wfi17_sum.out` (budget and rows), `wfi17_faults_*`, `wfi17_near_*`, `wfi17_bins_*`, `wfi17_others_*`, `wfi17_sim.*`, `wfi17_offset.*`, `wfi17_anchor*`, `wfi17_members.*`, `wfi17_far.*`, `wfi17_after.*`; criteria and amendments A1 to A3.
 
+## Addendum, 23 December 2026 (from WFI21, nothing recomputed here)
+
+`../WFI21_decade_light_own_distances/RESULT.md`. DECADE's own redshift distributions are in hand now. They change the bending by 0 to 3 per cent in bins 2 to 4 and about 7 per cent in bin 1, and f_light by 0.004. So the borrowed shapes (third objection above) are not what makes DECADE's light low. To bring it to 1 all four mean redshifts would have to be 0.29 lower; the authors allow 0.016. Sources at the lens, or pointing at it, stay open, and so do the words of this page.
+
 Termination line: WFI17; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

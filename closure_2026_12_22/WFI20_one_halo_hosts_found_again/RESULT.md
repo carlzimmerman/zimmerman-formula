@@ -61,4 +61,8 @@ So light's halos would have about 1.4 to 2.2 times too few companions round the 
 
 Files: `wfi20_box.py`, `wfi20_light.py`, `wfi20_fit.py` (`wfi20_checks.out`, `wfi20_fit_desi.out`, `wfi20_fit_fresh.out`), part 2 `wfi20_sum.py` and its `.out`; post hoc `wfi20_strict.py`, `wfi20_old_way.py`; `blind_second_program/`; `DEPARTURES.md`.
 
+## Addendum, 23 December 2026 (from WFI21)
+
+DECADE's light was read again with its own source distances and 41 per cent more lenses (`../WFI21_decade_light_own_distances/RESULT.md`). In the row "DECADE's light" chi-square goes from 16.5 to 19.9 on DESI's galaxies and from 18.6 to 20.8 on the fresh sky: no one halo mass fits, on either. With all ordinary causes put in one still does (chances 0.26, 0.48). This page's words rest on KiDS's light and stay.
+
 Termination line: WFI20; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
