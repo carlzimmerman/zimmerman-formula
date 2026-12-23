@@ -227,6 +227,13 @@ off by hand. No theorem covers a galaxy that follows the law in the full equatio
 to be measured, unless a new statement that names a0, c, G and the vacuum's density together is added with a reason of
 its own. No row, word or number of this statement changes: kappa = 1/2 stays fitted. This note quotes nothing.
 
+**Note 2026-12-22, evening: the search for that new statement.** Lane TIE1
+(`closure_2026_12_22/TIE1_one_principle/RESULT.md`, on Carl's request) looked for one principle with a reason of its own
+along seven routes. None was found, on either footing. A rule that sees only the sum of all constant energies, and
+forbids adding to it, takes the law's own constant away as well; nothing known fixes that constant's size. This is a
+record of seven routes, not a proof that no principle exists. No row, word or number of this statement changes. This
+note quotes nothing.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it

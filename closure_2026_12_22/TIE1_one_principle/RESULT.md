@@ -41,7 +41,7 @@ One statement, with a reason, that
 - fixes the law's own: V = 100.5 / 68.9 for kappa = 1/2, about 121 / 121 for the measured values, in units a0^2/(8 pi G);
 - does not let a0 follow the horizon unless the factor comes with it.
 
-The first is possible on paper: sequestering with the law on gravity's side. Its price is massless particles in one form, a second free number in the other. For the second no reason is known. **That is the exact hole.**
+The first is possible on paper: sequestering with the law on gravity's side. Its price is massless particles in one form, a second free number in the other. For the second no reason is known. **That is the exact hole.** Another pair of lanes of the same day came to the same hole from the other side, without this one: they asked what fixes the size of the vacuum energy and found nothing (SXP1, SXP2; their s is V/2).
 
 The other way round is a rule blind to every constant, with a0 tied to what is left. The clearest picture found is by the reviewer of P2F: empty space sits slightly off its balance; a0 goes as the push, the energy as the push squared. That would explain why a0^2 and G rho are small together. But its stiffness (V = 100.5 / 68.9 for 1/2) is put in, and the square holds only while the vacuum swings freely, and then it thins out like cold matter. Held in a steady state, the push goes as the energy itself and kappa is not one number. TRADE at best.
 
