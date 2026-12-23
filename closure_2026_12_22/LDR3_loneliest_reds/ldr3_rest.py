@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LDR3 sample E: the unused faint companions on the rest of DESI's sky, built as D was (ldr3_new.py). With LDR3_DRIFT=0.055 the DESI star masses are first raised by 0.055 dex per 0.05 in redshift (addendum A4) and A, B, D, E are chosen anew. Without it A, B and D are made again and must equal the files on disk. Counts only, no companion speed. python3 -W ignore -B ldr3_rest.py <folder of csv slices> -> _external_data/ldr3/ (outside git), ldr3_rest<suffix>.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
+"""LDR3 sample E: the unused faint companions on the rest of DESI's sky, built as D was (ldr3_new.py). With LDR3_DRIFT=0.055 the DESI star masses are first raised by 0.055 dex per 0.05 in redshift (addendum A4) and A, B, D, E are chosen anew. Without it A, B and D are made again and must equal the files on disk (pairs in any order). Counts only, no companion speed. python3 -W ignore -B ldr3_rest.py <folder of csv slices> -> _external_data/ldr3/ (outside git), ldr3_rest<suffix>.out. kappa = 1/2, 5.41 and L* FITTED; footings never pooled"""
 from ldr3_new import *; import glob, csv
 def strip(ra, de): return (de > -4) & (de < 3) & (((ra > 128.5) & (ra < 141.5)) | ((ra > 155) & (ra < 237.5)))
 def slices(d):
@@ -12,7 +12,7 @@ if __name__ == "__main__":
     zc, lim = limits(c, h); H = p["h"]; S = pick(c, p, h, speed=False); near = np.bincount(p["i"][(np.abs(p["dv"]) < 1500) & (-p["dl"] < ISO)], minlength=len(H)) > 0; vis = np.interp(S["z"], zc, lim) < S["lm"] - ISO; base = S["ok"] & S["red"] & ~near & vis & (S["lm"] >= EB[0]) & (S["lm"] < EB[-1]); has = np.isfinite(h["S"])
     def put(nm, o):
         f = os.path.join(X3, nm + SUF + ".npz")
-        if not DRIFT and nm in ("A", "B", "D", "D_moved", "D_moved2"): d = np.load(f); same = all(np.array_equal(d[k], o[k], equal_nan=d[k].dtype.kind == "f") for k in o); P(f"   {nm} made again: {'the same as on disk' if same else 'DIFFERS'}"); assert same; return
+        if not DRIFT and nm in ("A", "B", "D", "D_moved", "D_moved2"): d = np.load(f); a_, b_ = [np.lexsort((x["dv"], x["R"], x["i"])) for x in (d, o)]; pr = ("i", "R", "dv", "dl"); same = all(len(d[k]) == len(o[k]) and np.array_equal(d[k][a_] if k in pr else d[k], o[k][b_] if k in pr else o[k], equal_nan=d[k].dtype.kind == "f") for k in o); P(f"   {nm} made again: {'the same as on disk' if same else 'DIFFERS'}"); assert same; return
         np.savez(f, **o)
     for nm, u in (("A", base & has), ("B", base & ~has)): k = u[S["i"]]; n = np.cumsum(u) - 1; o = {x: S[x][u] for x in ("lm", "z", "S")}; o.update(ok=np.ones(u.sum(), bool), i=n[S["i"][k]], R=S["R"][k].astype(np.float32), dv=S["dv"][k].astype(np.float32), dl=S["dl"][k].astype(np.float32)); put(nm, o); P(f"{nm}: hosts {u.sum():,}, pairs inside 300 kpc {(o['R'] < 300).sum():,}")
     with fits.open(os.path.join(os.path.dirname(Z3), "_external_data", "desi_dr1_bgs_groups_v1.0", "bgs-groups-dr1-v1.0.fits")) as f: d = f[1].data; RA, DE, ZZ = [np.array(d[x]).astype(float) for x in ("RA", "DEC", "Z")]; TID = np.array(d["TARGETID"]); fl = np.array(d["Z_ASSIGNED_FLAG"])
