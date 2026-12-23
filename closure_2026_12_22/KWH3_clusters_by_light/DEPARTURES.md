@@ -8,6 +8,6 @@
 - **D4. Two lines were added after the scores were seen,** marked "no part of the page": light bending alone with a common error of 0.3, and light bending alone with KiDS's light of galaxies.
 - **D5. Theta 0.95** was not run on the lensing clusters. In KWH2's sum it is never the best place.
 - **D6. A first run of the amendment gave the old scores again,** because the worker processes had started with the short table. It was seen because nothing had changed, and mended before anything was written down.
-- **D7. After the fact, on no page:** the rows of the amendment's sum beyond the two it names (`kwh3_outer.py`; the one with a shared error follows the blind program), and the count for the other candidate, one stiffness everywhere (`kwh3_one.py`). It was made because the lensing tables were at hand; that this candidate was in trouble was known.
+- **D7. After the fact, on no page:** the rows of the amendment's sum beyond the two it names (`kwh3_outer.py`; the one with a shared error follows the blind program), and the count for the other candidate, one stiffness everywhere (`kwh3_one.py`). It was made because the lensing tables were at hand; that this candidate was in trouble was known. The rows with an error shared by both kinds of clusters (`kwh3_shared.py`) were asked for by the independent reader of the closing page's addendum.
 
 Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
