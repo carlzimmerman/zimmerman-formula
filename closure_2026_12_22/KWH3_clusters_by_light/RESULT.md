@@ -39,7 +39,7 @@ Theta 0.8 gives the same picture (`kwh3_outer.out`). Read to 600 kpc only, gas b
 | lone galaxies with unseen company of any size (KWH2's soft spot) | 2.67 / 2.52 | 4.25 / 3.89 |
 | no light of lone galaxies at all | 2.33 / 1.90 | 3.84 / 3.44 |
 | starts of the Bullet up to 300 kpc off centre | 4.56 / 4.54 | 5.70 / 5.49 |
-| with the Bullet's start speed | 4.83 / 4.69 | 5.91 / 5.61 |
+| with the Bullet's start speed | 4.83 / 4.68 | 5.86 / 5.49 |
 
 ## The closing page's other candidate, one stiffness everywhere (`kwh3_one.py`, no page asked for it)
 
