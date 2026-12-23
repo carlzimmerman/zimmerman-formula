@@ -17,8 +17,12 @@ def pool(w, foot, var):
     """projected distribution (per bin in ln R) for every node of the grid"""
     k = (w, foot, var)
     if k not in _H:
-        z = np.load(os.path.join(D0, f"pool_{w}_{foot}_{var}.npz")); R = z["R"]; sh = R.shape[:-1]; R = R.reshape(-1, R.shape[-1]); H = np.empty((len(R), NB), dtype=np.float32); e = np.exp(EDGE)
-        for i in range(len(R)): q = np.clip(e[None] / np.maximum(R[i][:, None], 1e-3), 0, 1); c = 1 - np.sqrt(1 - q * q); H[i] = np.diff(c.mean(0))
+        z = np.load(os.path.join(D0, f"pool_{w}_{foot}_{'base' if var == 'merged' else var}.npz")); R = z["R"]; sh = R.shape[:-1]; R = R.reshape(-1, R.shape[-1]); H = np.empty((len(R), NB), dtype=np.float32); e = np.exp(EDGE)
+        core = np.broadcast_to(0.05 * 10 ** z["LR"][None, :, None, None], sh).ravel()                                   # "merged": clusters that end within 0.05 radii have become one nucleus and are taken out
+        for i in range(len(R)):
+            q = np.clip(e[None] / np.maximum(R[i][:, None], 1e-3), 0, 1); c = 1 - np.sqrt(1 - q * q)
+            if var == "merged": c = c * (R[i][:, None] > core[i])
+            c = c.mean(0); H[i] = np.diff(c); H[i, 0] += c[0]                                                            # clusters nearer than the first edge (3 pc) belong to the first bin
         H = H.reshape(*sh, NB); have = np.isfinite(z["R"][:, :, 0, 0, 0]); ok = np.argwhere(have)
         for i, j in np.argwhere(~have):                                                        # galaxies far from every sample galaxy were not run: the nearest one, in units of its radius
             a, b = ok[np.argmin(((ok - (i, j)) ** 2).sum(1))]; n = int(round((z["LR"][j] - z["LR"][b]) * np.log(10) / DL)); H[i, j] = np.roll(H[a, b], n, axis=-1)
@@ -44,7 +48,7 @@ class Test:
             for j, c in enumerate(s.cl):
                 g = G[c["gal"]]; a = np.exp(-0.5 * ((LM - g["logM"] - dM) / np.hypot(g["eM"], 0.15)) ** 2); b = np.exp(-0.5 * ((LR - np.log10(g["Re"]) - dR) / np.hypot(g["eR"], 0.08)) ** 2); q = np.clip((s.lm[j] + fl + fc - LC[0]) / (LC[1] - LC[0]), 0, len(LC) - 1.001); i = int(q); fr = q - i
                 h = H[:, :, :, i] * (1 - fr) + H[:, :, :, i + 1] * fr; T[j] = np.einsum("a,b,abst->st", a / a.sum(), b / b.sum(), h) @ rice(CEN * s.Re[j]) + 1e-6
-            s.full[w] = T * s.win[:, None]; t = T * (s.win * s.outside)[:, None]; s.q = getattr(s, "q", {}); s.q[w] = t.sum(2) / s.full[w].sum(2); t = t / t.sum(2, keepdims=True)
+            s.full[w] = T * s.win[:, None]; t = T * (s.win * s.outside)[:, None]; s.q = getattr(s, "q", {}); s.q[w] = t.sum(2) / (s.full[w].sum(2) + (np.clip(1 - T.sum(2), 0, 1) if var == "merged" else 0)); t = t / t.sum(2, keepdims=True)
             cj = np.array(cs)[None, None, :, None] * s.canc[:, None, None, None]; s.T[w] = np.log(np.maximum((1 - cj) * t[:, :, None] + cj * u[:, None, None], 1e-12)).reshape(s.n, -1, NB).astype(np.float32)
         s.x = np.log(RB[None] / s.Re[:, None]); s.rb = np.digitize(np.exp(s.x), (0.5, 1, 2)); s.mb = np.digitize(s.lm, (np.log10(1.5e5), np.log10(4e5)))
     def ll(s, w, idx, use=None):
@@ -124,7 +128,7 @@ def verdict(sample, foot, mutate=False, show=True, seed=11, **kw):
         for w in W: g = G[w]; print(f"  {w}: {out['world'][w]:8s} p {g['p']:.4f}, start size {g['s']:g}, stray share {g['c']:g}, -2 ln L {g['L']:.1f}; middle: {M[w]['word']} (p {M[w]['p']:.4f}; needs {M[w]['clusters']:.0f} clusters, {M[w]['galaxies']:.0f} galaxies)"); print("       expected light " + " ".join("%.1f" % x for x in g["E"][0]) + " | middle " + " ".join("%.1f" % x for x in g["E"][1]) + " | heavy " + " ".join("%.1f" % x for x in g["E"][2]))
         print("     counted light " + " ".join("%d" % x for x in G["L"]["O"][0]) + " | middle " + " ".join("%d" % x for x in G["L"]["O"][1]) + " | heavy " + " ".join("%d" % x for x in G["L"]["O"][2]) + "   (0.15 to 0.5, to 1, to 2, above 2 effective radii)"); print("  pairs:", "; ".join(f"{k[0]} against {k[1]}: {v[0]} ({v[1]:+.1f}, same sign in {v[2]:.3f} of redraws)" for k, v in out["pair"].items()))
     return out, sub, ix
-VARS = [("friction x 0.67", dict(var="ln0.67")), ("friction x 1.5", dict(var="ln1.5")), ("hydrogen added", dict(var="gas")), ("Sersic 0.6", dict(var="n0.6")), ("Sersic 1.1", dict(var="n1.1")), ("stellar masses x 2", dict(dM=0.3)), ("stellar masses / 2", dict(dM=-0.3)), ("radii x 1.25", dict(dR=0.097)), ("radii / 1.25", dict(dR=-0.097)), ("no strays", dict(cs=(0,))), ("M_V -7 or brighter", dict(vmax=-7.0)), ("lonely galaxies", dict(keep=lambda c, g: g["th"] < 1)), ("only Georgiev", dict(keep=lambda c, g: c["src"] == "G")), ("without UGCA 86", dict(keep=lambda c, g: "UGCA086" not in c["gal"].replace(" ", "")))]
+VARS = [("friction x 0.67", dict(var="ln0.67")), ("friction x 1.5", dict(var="ln1.5")), ("hydrogen added", dict(var="gas")), ("Sersic 0.6", dict(var="n0.6")), ("Sersic 1.1", dict(var="n1.1")), ("stellar masses x 2", dict(dM=0.3)), ("stellar masses / 2", dict(dM=-0.3)), ("radii x 1.25", dict(dR=0.097)), ("radii / 1.25", dict(dR=-0.097)), ("sunken clusters merged and taken out", dict(var="merged")), ("no strays", dict(cs=(0,))), ("M_V -7 or brighter", dict(vmax=-7.0)), ("lonely galaxies", dict(keep=lambda c, g: g["th"] < 1)), ("only Georgiev", dict(keep=lambda c, g: c["src"] == "G")), ("without UGCA 86", dict(keep=lambda c, g: "UGCA086" not in c["gal"].replace(" ", "")))]
 if __name__ == "__main__":
     feet = [a for a in sys.argv[1:] if a in ("canonical", "alt")] or ["canonical", "alt"]
     if "--power" in sys.argv:

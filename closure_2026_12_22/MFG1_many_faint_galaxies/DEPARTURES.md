@@ -21,3 +21,9 @@
 - **D7, leaner orbit program.** The computer ran short of memory with many other jobs on it. The remaining grids use `mfg_step.c`: the same equations, but the step length follows the orbit instead of being equal for all, and a cluster that has settled inside
   0.03 of the half-light radius is left there. Checked before the opening on three galaxies of a finished grid (`mfg_step_check.out`): medians agree within the noise of 160 orbits, and with friction off orbits keep their size.
   The stiff world's two main grids and the halo's alt grid were finished with equal steps and are kept.
+- **D8, a fault found by the second power check, before the opening.** In the comparison, clusters that end nearer than 3 pc to the middle fell below the first bin and were lost. With the centring error of the criteria (0.1 radii along each axis) a third of the
+  clusters in the exact middle should show up beyond 0.15 radii, so they have to be counted. The older orbit program puts sunken clusters at the exact middle and lost them; `mfg_step.c` leaves them at 0.03 radii and did not. That is how it was noticed: the
+  halo's two footings disagreed. Now they are counted in all worlds. **It lowers the power for law against halo**; the power check committed before (3be3b0480c, canonical) was too good and is replaced. One variation is added that counts for FRAGILE: clusters that
+  end within 0.05 radii have merged into one nucleus and are taken out.
+- **D9, what LOW POWER means here.** The criteria say "told apart in less than half of the cases". Taken as the mean over the eight made-up worlds of a pair (two truths, four start sizes), fixed before the opening. Canonical / alt: law against halo 0.54 / 0.60, law against stiff
+  0.91 / 0.95, halo against stiff 0.56 / 0.52. No pair is LOW POWER on average, but law against halo and halo against stiff are close to even odds, and below them for some start sizes.
