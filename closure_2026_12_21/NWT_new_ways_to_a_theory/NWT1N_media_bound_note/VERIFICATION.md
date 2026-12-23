@@ -1,7 +1,8 @@
 # NWT1N: what was checked for the note on the response bound
 
-**Status.** A note written from lane `NWT1_response_bound` and its review `NWT1R_blind_review`. Draft for Carl to read. Not
-deposited, not pushed. Information only: no gate word moves, nothing is adopted. kappa = 1/2 and 5.41 are FITTED. The canonical
+**Status.** A note written from lane `NWT1_response_bound` and its review `NWT1R_blind_review`. Version 1.0,
+23 December 2026, prepared for Zenodo as a new record on Carl's decision of that day (`NWT1N_publish.py`; once published,
+`NWT1N_record.json` holds the DOI). Information only: no gate word moves, nothing is adopted. kappa = 1/2 and 5.41 are FITTED. The canonical
 and alt values of a0 are computed separately and never pooled.
 
 **Bottom line.** The bound holds as stated, for its class of media. The proof in the note is new writing: it works at any finite
@@ -31,10 +32,22 @@ The three checking scripts and the certificate each have a deliberately broken r
 | Proof and numbers, second method (`nwt1n_check.py`) | 33 of 33, exit 0 | 19 of 33, exit 1 |
 | Lean certificate (Lean 4.34.0-rc2, Mathlib) | exit 0; 17 listed theorems on `propext`, `Classical.choice`, `Quot.sound` only | 17 of 17 altered statements fail, no unaltered one does |
 | Every number in the note, and the scalings it states in words (`trace_numbers.py`) | 129 of 129, exit 0 | 119 of 129, exit 1: the thirteen planted faults are caught |
-| The trace itself (`trace_every_digit.py`) | 6,685 single changes to the note, 6,685 reported | the unchanged text passes |
+| The trace itself (`trace_every_digit.py`) | 6,703 single changes to the note, 6,703 reported | the unchanged text passes |
 | Every reference (`refcheck.py`): title, authors, volume, page, year, and that each arXiv number is the same paper | 42 of 42, exit 0 | 35 of 42, exit 1: the seven spoiled entries are caught |
 | The lane's own script, rerun in a scratch folder | outputs identical to the committed ones | not rerun |
 | PDF build | exit 0, 5 pages | |
+
+## What version 1.0 changed (23 December 2026)
+
+No statement, formula or computed number of the note changed.
+
+- The author line gives the date and "version 1.0" instead of "draft for reading, not deposited". The flagship paper is cited in its
+  current version, 1.22 (10.5281/zenodo.25525305), instead of 1.21.
+- `numbers_fixed.tsv` and `refcheck.py` follow these two changes.
+- Rerun the same day: the numbers (33 of 33, output identical), the trace and its test, the references, the Lean certificate and its
+  altered twin (same theorems, same axioms, same failures), and the PDF build. The twins of the trace and the references fail as before.
+- A short fourth literature search (see `PRIOR_ART.md`) found nothing earlier.
+- The reviews below were made on the text of 21 December. No new review was made for these two changes.
 
 ## What differs from the lane, and why
 

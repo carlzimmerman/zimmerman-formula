@@ -12,7 +12,7 @@ DOI = {"SMM21": "10.1002/adma.202103946", "SS06": "10.1088/0022-3727/39/6/032", 
        "GT00": "10.1002/1522-2616(200010)218:1<61::AID-MANA61>3.0.CO;2-D", "R94": "10.1086/174569", "K63": "10.1098/rstl.1863.0028",
        "NT99": "10.1046/j.1365-8711.1999.02101.x", "B07": "10.1088/0264-9381/24/14/001", "BLT09": "10.1103/PhysRevD.80.023524", "ZL10": "10.1088/0004-637X/712/1/130", "BB15": "10.1103/PhysRevD.91.103536",
        "BK15": "10.1103/PhysRevD.92.103510", "Mis22": "10.1088/1475-7516/2022/11/008", "BM84": "10.1086/162570", "Mil10": "10.1111/j.1365-2966.2009.16184.x", "SZ21": "10.1103/PhysRevLett.127.161302"}
-ZEN = {"Z26": "1.21", "Ten26": "3", "Mar26": "2.0.2"}                         # entries whose source is a Zenodo record: the version cited
+ZEN = {"Z26": "1.22", "Ten26": "3", "Mar26": "2.0.2"}                         # entries whose source is a Zenodo record: the version cited
 DCT = {"Dom26": ("10.5281/zenodo.25507591", ""), "Pro26": ("10.6084/m9.figshare.35352124.v4", "4")}   # entries read at DataCite: DOI, and the version if the record gives one
 def get(u, n=4):
     for i in range(n):
@@ -28,7 +28,7 @@ tex = open(os.path.join(H, "media_response_bound_2026.tex"), encoding="utf-8").r
 bib = {k: " ".join(v.split()) for k, v in re.findall(r"\\bibitem\{(\w+)\}\s*(.*?)(?=\\bibitem|\\end\{thebib)", tex, flags=re.S)}
 if MUT:
     for k, a, b in (("SMM21", "textbf{33}", "textbf{34}"), ("R94", " 296 ", " 269 "), ("ALSS26", "A.~Longo, ", ""), ("BB15", "bimetric extension", "bimetric theory"),
-                    ("Mis22", "2103.16954", "2208.14308"), ("Ten26", "zenodo.25400254", "zenodo.25466771"), ("Pro26", "35352124.v4", "35352124.v3")):
+                    ("Mis22", "2103.16954", "2208.14308"), ("Ten26", "zenodo.25400254", "zenodo.25525305"), ("Pro26", "35352124.v4", "35352124.v3")):
         assert bib[k].count(a) == 1, (k, a); bib[k] = bib[k].replace(a, b)
 cited = {c for g in re.findall(r"\\cite\{([^}]*)\}", tex) for c in g.split(",")}
 out, bad = [], 0

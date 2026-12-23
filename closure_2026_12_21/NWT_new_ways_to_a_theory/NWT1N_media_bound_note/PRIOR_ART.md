@@ -1,6 +1,6 @@
 # NWT1N: what was known before, and how it was searched
 
-Searched on 2026-12-21, three times: while the note was written, by a separate AI reviewer with its own wordings, and once more
+Searched on 2026-12-21, three times, and briefly again on 2026-12-23 before the deposit. The three: while the note was written, by a separate AI reviewer with its own wordings, and once more
 at the end, in DataCite (the index behind Zenodo and figshare). Information only.
 
 ## Verdict
@@ -142,6 +142,15 @@ The reading was by title and abstract, and in full text for the two khronon pape
 
 Why the first two searches missed the khronon papers: both are preprints of the last days before the search, outside arXiv, and the
 DOI of one was registered on the day itself.
+
+Fourth search, 2026-12-23, before the deposit, limited to what is new since the third:
+
+- DataCite, records created since 19 December (hits): MOND + khronon 19 (the two known khronon papers and this programme's own records
+  among them), "dark matter" + "sum rule" 2, MOND + "linear response" 4, MOND + "response time" 4, "dark matter" + medium +
+  (causality, passivity or Kramers-Kronig) 1, "gravitational polarization" 6, "minimum density" + (MOND) 0 and + ("dark matter") 0,
+  "dynamical friction" + "sum rule" 0, "f-sum rule" + gravity 0, halo + moving + MOND 4.
+- arXiv, four queries for papers submitted since 15 December: 0 each.
+- Read by title only. No title points to a least density for a medium that has to follow a moving body.
 
 Not done: NASA ADS, Google Scholar, and Semantic Scholar (it refused nearly all requests).
 
