@@ -79,7 +79,7 @@ Star masses of the DESI group catalogue scatter by 0.12 dex (red) and 0.17 dex (
 - Any lane that picks galaxies by DESI's own star mass carries this noise.
 
 ## Checks
-- This program: 36 of 36 on both skies (`rbc1_checks_main.out`). Second program: every finished check passes, 61 of 61 with this program's (`rbc1_checks.out`). **One part was still running when this page was written:** its mocks of X on the DESI sky. They bear only on its X in word A, and that word needs both programs to say otherwise, so it cannot change (D7).
+- This program: 36 of 36 on both skies (`rbc1_checks_main.out`). Second program with this one: 66 of 66 (`rbc1_checks.out`). Its last mocks, X on the DESI sky, ended after its real numbers had been read (D7, D10); they pass.
 - KA4, two ways of reading the same need, fails on the new sky by a hair: 2.485 against 2.541 for red, where 0.05 is allowed. That is a fifth of the error (D8). It passes on DESI.
 - On the new sky X comes back 0.12 to 0.15 too high in ln in the mocks (D6). With 0.13 taken off it, X is 2.58 and 2.26 together; no word changes.
 - With MSS2's old DESI masses X together is 2.50 and 2.21 (second 2.55 and 2.25).
