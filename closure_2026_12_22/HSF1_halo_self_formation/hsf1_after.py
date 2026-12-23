@@ -1,4 +1,4 @@
-"""HSF1 section 7, after the word: what sets the amount, and two paper checks. python3 -B hsf1_after.py [dust]. With dust the 36 comparison runs (mu 1000 per Mpc all the time, so the medium falls as plain dust) are made first. Writes hsf1_after.out. No line is attached to anything here."""
+"""HSF1 section 7, after the word: what sets the amount, and three paper checks. python3 -B hsf1_after.py [dust]. With dust the 36 comparison runs (mu 1000 per Mpc all the time and no key, so the medium falls as plain dust) are made first. Writes hsf1_after.out. No line is attached to anything here."""
 import sys, json; sys.dont_write_bytecode = True
 import hsf1_lib as H
 from hsf1_lib import *
@@ -9,12 +9,12 @@ if "dust" in sys.argv:
     MUCASE["1000"] = (1000, 0, 0); D = []
     for m in (9, 10, 11):
         for a, b, s in HIST:
-            R = run(m, "canonical", "1000", a, b, s); row = dict(lgM=m, tg=a, Tg=b, start=s)
+            R = run(m, "canonical", "1000", a, b, s, key=0); row = dict(lgM=m, tg=a, Tg=b, start=s)
             for f in A0:
                 Rs = static(m, f, 6.3e-3)[0]
                 for n, t in list(T_SOFT.items()) + [("today", 13.7)]: o = R["out"][np.argmin(abs(R["t"] - t))]; row[f"{f} {n}"] = round(float(np.interp(Rs ** 3, np.append(0, o[:, 0]) ** 3, np.append(0, o[:, 2])) / 10.0 ** m), 4)
             D.append(row); open(FN, "w").write("[\n" + ",\n".join(map(json.dumps, D)) + "\n]\n")
-D = {(d["lgM"], d["tg"], d["Tg"], d["start"]): d for d in json.load(open(FN))}; V = json.load(open(f"{HERE}/hsf1_runs.json"))["vote"]
+D = {(d["lgM"], d["tg"], d["Tg"], d["start"]): d for d in json.load(open(FN))}; from hsf1_grade import V
 P("HSF1 after the word. Charge now inside R_s (in M_b) against what plain dust would have brought inside R_s by the time the medium turns soft, and by today.")
 for f in A0:
     for c in ("STEP", "POWER"):
@@ -32,6 +32,9 @@ def rate(lg, foot, mu, R, theta=0.8):
     rf = np.geomspace(0.3, 20000, 1601); q = qlaw(lg, np.minimum(rf, R), foot); q[0] = 0; s, u, S, X = hold(rf, q, foot, mu, theta); g = G * (H.body(lg, rf) + q) / rf ** 2; phi = -np.append(np.cumsum((0.5 * (g[1:] + g[:-1]) * np.diff(rf))[::-1])[::-1], 0) - G * (10.0 ** lg + q[-1]) / rf[-1]; ph = np.interp(R, rf, phi); return (ph + np.interp(R, rf, S) / mu * A0[foot]) / abs(ph)
 for f in A0:
     for lg in (9, 10, 11): Rs = static(lg, f, 6.3e-3)[0]; P(f"  {f} 1e{lg}: " + " ".join(f"{rate(lg, f, 6.3e-3, x * Rs):+.2f}" for x in (0.2, 0.4, 0.7, 1.0)))
+P("\nPaper check 3: charge the law needs out to R_s, in M_b, for mu 4, 6.3, 10, against the medium's own share of 5.41:")
+for f in A0:
+    for lg in (9, 10, 11): P(f"  {f} 1e{lg}: " + " ".join(f"{static(lg, f, q * 1e-3)[1]/10.0**lg:.1f}" for q in (4, 6.3, 10)))
 P("\nPaper check 2: a small excess of the medium inside 1/mu pushes itself apart theta/(1 - theta) = 4.0 times as hard as it pulls. Radius of the galaxy's region at redshift 20, 10, 5, 2 (X = 1), kpc, against 1/mu = 250, 159, 100 kpc for mu 4, 6.3, 10:")
 for lg in (9, 10, 11): x = (3 * 10.0 ** lg / (4 * np.pi * rb0)) ** (1 / 3); P(f"  1e{lg}: " + " ".join(f"{x/(1+z):.0f}" for z in (20, 10, 5, 2)))
 open(f"{HERE}/hsf1_after.out", "w").write("\n".join(OUT) + "\n")

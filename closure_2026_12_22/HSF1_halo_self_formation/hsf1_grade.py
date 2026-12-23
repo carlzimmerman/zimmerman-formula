@@ -7,7 +7,7 @@ def P(s=""): OUT.append(s); print(s)
 rnd = lambda v: None if v is None else round(v, 4) if isinstance(v, float) else [rnd(x) for x in v] if isinstance(v, list) else v
 if "collect" in sys.argv:
     D = {}
-    for w in ("vote", "H", "M", "fine", "brackets"):
+    for w in ("vote", "repeat", "H", "M", "fine", "fine11", "brackets"):
         D[w] = []; seen = set()
         for f in sorted(glob.glob(f"{SC}/{w}_[0-9].jsonl")):
             for l in open(f):
@@ -15,9 +15,10 @@ if "collect" in sys.argv:
                 except ValueError: continue                                       # a line cut off by a crash
                 k = json.dumps(d["job"], sort_keys=True)
                 if k not in seen: seen.add(k); D[w].append(d)
-         miss = [j for j in jobs(w) if json.dumps(j, sort_keys=True) not in seen]; print(w, len(D[w]), "missing", len(miss))
+        miss = [j for j in jobs(w) if json.dumps(j, sort_keys=True) not in seen]; print(w, len(D[w]), "missing", len(miss))
     open(FN, "w").write("{" + ",\n".join(f'"{w}": [\n' + ",\n".join(json.dumps({k: (v if k == "job" else rnd(v)) for k, v in d.items() if k != "cpu"}) for d in D[w]) + "]" for w in D) + "}\n")
-D = json.load(open(FN)); V = D["vote"]
+D = json.load(open(FN)); RP_ = {json.dumps({k: v for k, v in d["job"].items() if k != "maxit"}, sort_keys=True): d for d in D["repeat"]}; FIRST = {json.dumps(d["job"], sort_keys=True): d for d in D["vote"]}
+V = [dict(RP_.get(json.dumps(d["job"], sort_keys=True), d), job=d["job"]) for d in D["vote"]]       # a repeated run stands in for the first one
 def cell(rows, f, c, m): return [d for d in rows if d["job"]["foot"] == f and d["job"]["mu"] == c and d["job"]["lgM"] == m]
 def word(rows, f, c):
     """word of a stiffness case: the lines of section 5"""
@@ -56,6 +57,10 @@ if __name__ == "__main__":
             for c in ("6.3", "STEP"):
                 z = [d for d in cell(D[w], f, c, 10)]; g = [d for d in z if "stopped" not in d]; s = {json.dumps([d["job"][k] for k in ("tg", "Tg", "start_kind")]): d for d in cell(V, f, c, 10)}
                 P(f"{f} {c}: {sum(d['forms'] for d in g)} of {len(z)} form ({len(z)-len(g)} stopped); A with S in brackets: " + ", ".join(f"{d['job']['tg']}/{d['job']['Tg']}/{d['job']['start_kind']} {d['A']:.2f} ({s[json.dumps([d['job'][k] for k in ('tg', 'Tg', 'start_kind')])].get('A', float('nan')):.2f})" for d in g))
+    P("\n== runs repeated with 40 solver rounds (more than 20 per cent unsolved steps or outflow above 300 km/s): first -> repeated")
+    for k, d in RP_.items(): o = FIRST[k]; j = o["job"]; P(f"{j['foot']} 1e{j['lgM']} mu {j['mu']} {j['tg']}/{j['Tg']}/{j['start_kind']}: A {o['A']:.3f} -> {d['A']:.3f}, held {o['held']:.0f} -> {d['held']:.0f}, forms {o['forms']} -> {d['forms']}, unsolved {o['fail']/o['steps']:.2f} -> {d['fail']/d['steps']:.2f}, outflow {o['vout']:.0f} -> {d['vout']:.0f} km/s")
+    P("\n== twice the shells and field cells, STEP at 1e11 Msun, no line")
+    for d in D["fine11"]: j = {k: d["job"][k] for k in ("lgM", "foot", "mu", "tg", "Tg", "start_kind")}; o = next(x for x in V if x["job"] == j); P(f"{j['foot']} {j['tg']}/{j['Tg']}/{j['start_kind']}: A {o['A']:.3f} -> {d['A']:.3f}, held {o['held']:.0f} -> {d['held']:.0f}, M/M_b in 10, 20, 50, 100 kpc {np.round(o['M'][:4],2).tolist()} -> {np.round(d['M'][:4],2).tolist()}, forms {o['forms']} -> {d['forms']}, unsolved {d['fail']/d['steps']:.2f}")
     if D["fine"]:
         P("\n== known answer 5: twice the shells, twice the field cells, six voting runs (line: A and the three pulls within 5 per cent)"); bad = 0
         for d in D["fine"]:

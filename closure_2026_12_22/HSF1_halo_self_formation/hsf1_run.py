@@ -1,5 +1,5 @@
-"""HSF1 runs. python3 -B hsf1_run.py <set> <part> <of>. Sets: vote (360 runs, reading S), H, M, fine (six voting runs, twice the shells), brackets. One line of JSON per run, HSF1_SCRATCH/<set>_<part>.jsonl; a run already there is not repeated."""
-import sys, json, itertools, time; sys.dont_write_bytecode = True
+"""HSF1 runs. python3 -B hsf1_run.py <set> <part> <of>. Sets: vote (360 runs, reading S), repeat (those of them with many unsolved steps or a fast outflow, 40 solver rounds), H, M, fine (six voting runs, twice the shells), fine11 (the same for STEP at 1e11), brackets. One line of JSON per run, HSF1_SCRATCH/<set>_<part>.jsonl; a run already there is not repeated."""
+import sys, json, glob, time; sys.dont_write_bytecode = True
 from hsf1_lib import *
 HIST = [(tg, Tg, s) for tg in (1.5, 6.0) for Tg in (0.3, 2.5) for s in ("none", "X1", "X3")]; CASES = ["4", "6.3", "10", "STEP", "POWER"]
 def jobs(w):
@@ -11,6 +11,8 @@ def jobs(w):
     if w == "fine": return [dict(j, dl=0.015, coarse=0.04, ng=600) for j in six]
     st = [j for j in ten if j["mu"] == "STEP" and j["Tg"] == 0.3]; od = [j for j in st if j["start_kind"] == "X1"]
     if w == "brackets": return [dict(j, theta=0.5) for j in st] + [dict(j, X=10) for j in od] + [dict(j, zi=40.0) for j in st] + [dict(j, body=2.0) for j in st] + [dict(j, rmin=0.3) for j in st] + [dict(j, cfl=0.1) for j in od]
+    if w == "repeat": return [dict(d["job"], maxit=40) for f in sorted(glob.glob(f"{SC}/vote_*.jsonl")) for d in map(json.loads, open(f)) if d["fail"] > 0.2 * d["steps"] or d.get("vout", 0) > 300]      # DEPARTURES 15
+    if w == "fine11": return [dict(j, dl=0.015, coarse=0.04, ng=600, maxit=40) for h in ((1.5, 0.3, "X1"), (6.0, 0.3, "X1")) for j in pick("STEP", 11, h)]
     raise SystemExit(w)
 if __name__ == "__main__":
     w, i, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); fn = f"{SC}/{w}_{i}.jsonl"; done = set()
