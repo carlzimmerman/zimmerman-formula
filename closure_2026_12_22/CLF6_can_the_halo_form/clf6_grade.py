@@ -11,7 +11,7 @@ def cold(z, M, foot, R):
     for r in R:
         w = np.abs(x - math.log(r)) < 0.35; w &= K[0] > 0; N = K[0][w].sum() / 101
         if w.sum() < 4: out.append([np.nan] * 8 + [0, 1]); continue
-        X = x[w] - math.log(r); wt = np.sqrt(K[0][w]); p = np.polyfit(X, y[w], 2, w=wt)[1]; p1 = np.polyfit(X, y[w], 1, w=wt)[0]; f = lambda q: float(np.polyval(np.polyfit(X, q[w], 1, w=wt), 0)); s2, t2 = f(sr2), f(st2); b = 1 - t2 / s2; k = -s2 / r * (p + 2 * b) / A0[foot]; k1 = -s2 / r * (p1 + 2 * b) / A0[foot]; gb = G * M * float(body(1, r / hdisc(M))) / r ** 2 / A0[foot]
+        X = x[w] - math.log(r); wt = np.sqrt(K[0][w]); p = np.polyfit(X, y[w], 2, w=wt)[1]; p1 = np.polyfit(X, y[w], 1, w=wt)[0]; f = lambda q: float(np.polyval(np.polyfit(X, q[w], 1, w=wt), 0)); s2, t2 = f(sr2), max(f(st2), 0.0); s2 = s2 if s2 > 0 else np.nan; b = 1 - t2 / s2; k = -s2 / r * (p + 2 * b) / A0[foot]; k1 = -s2 / r * (p1 + 2 * b) / A0[foot]; gb = G * M * float(body(1, r / hdisc(M))) / r ** 2 / A0[foot]
         i = np.argmin(np.abs(x - math.log(r))); share = float(sh[max(i - 1, 0):i + 2].max()); Dp = math.log10((k + law(gb - k)) / law(gb)) if k <= gb and k + law(gb - k) > 0 else np.nan; out.append([k / gb, k1 / gb, b, p, math.sqrt(s2), math.sqrt(max(t2, 0)), f(K[1] / n), Dp, N, share])
     return np.array(out)
 def general(z, M, foot, R, kg):
