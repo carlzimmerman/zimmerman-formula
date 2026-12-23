@@ -38,4 +38,8 @@
 - **P is a difference of two squared counts** (push against no push), not the misfit itself, and so is H. A difference can favour the push, then it is put at 0.
 - **Taking the weakest of nine rows is kinder than any single row,** so P is a lower edge and not a fair middle value. The root of C + H + P is therefore not a plain number of standard errors.
 
+**Written after the count**
+- **The order was not kept.** The commit of programs, checks and this page before the first real X failed: the shared git lock was held by other sessions through all five tries, and the count started right after it in the same command. Nothing was changed between the failed commit and the count (file times: programs 20:02, this page 20:15:26, count 20:18:32), but git cannot prove it. They were committed at 20:23 as e12c6b82b8.
+- `ofc2_after.py` was written after the canonical numbers had been seen. Its rows have no vote.
+
 information only; adopts nothing; changes no gate word
