@@ -13,11 +13,11 @@
 | G11a | light bent by lone galaxies | fails | **passes, fragile, weak, and only inside 0.3 Mpc** | chi-square 20.5 / 21.5 for 16 points; all 48 points fail, 109 / 117 |
 | G16 | pulsar orbits | not decided | **passes, fragile, weak and thin** | 1.5 to 1.8 errors; on a second line 2.0 to 2.3 |
 | **G13a** | shear round heavy clusters | not decided | **strained** | 2.0 to 2.5 errors above the floor; all cluster rows together p 0.39 and 0.51 |
-| **G10c** | gas-rich, very faint discs | fails | **fails even so** | AGC 114905 is 4.9 / 5.2 errors low; the class 2.1 / 2.4 |
+| **G10c** | gas-rich, very faint discs | fails | **fails even so** | AGC 114905 is 4.9 / 5.2 errors low; the class 2.1 / 2.4. [TLT2](../TLT2_out_of_round_disc/RESULT.md), later the same day: 4.4 / 4.6 if its gas disc is as round as others, 2.4 / 2.5 if as uneven as dwarfs' stars |
 | **G0b** | the amount of cold dark energy from the action | fails | no measurement can move it | an equation is missing |
 | **G2** | a *forecast* of a boost for wide pairs | fails | no measurement can move it | form B forecasts none; the data are with form B |
 
-Weak: with these errors the gate could not have told form B from its rival. Thin: more than half of the counted error is needed. **Only G15 stands under every reading the blind reader tried.** The four fragile passes meet this page's lines, not the gates' own (D8).
+Weak: with these errors the gate could not have told form B from its rival. Thin: more than half of the counted error is needed. **G15 is the safest of the four;** only one swap moves it: with one team's pairs read by our own estimator it is 2.2 errors, strained. The four fragile passes meet this page's lines, not the gates' own (D8).
 
 ## Needed against evidenced
 
@@ -28,7 +28,7 @@ Weak: with these errors the gate could not have told form B from its rival. Thin
 | G11a, star masses | the fit takes +0.25 / +0.20 dex | 0.20 dex for all, 0.14 between red and blue | the KiDS team's paper; our lane ETM1 weighs the red ones +0.39 / +0.38 |
 | G16 | 0.74 / 0.85 of it | errors 1.5 to 1.8 times those printed | the timing teams' own scatter |
 | G13a | 0.058 and 0.071 dex | 0.053 and 0.058 dex | CLD06 and CLD07 measured them for this row |
-| G10c, AGC 114905 | 0.32 / 0.34 dex | 0.13 dex | five measured tilts, 31.7 +- 1.9 degrees; it would need 19 |
+| G10c, AGC 114905 | 0.32 / 0.34 dex | 0.13 dex; up to 0.24 if its disc is uneven (TLT2) | five measured tilts, 31.7 +- 1.9 degrees; it would need 19 |
 
 ## What to say with it, always
 

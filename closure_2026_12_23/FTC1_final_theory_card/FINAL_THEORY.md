@@ -49,6 +49,6 @@ With the measuring teams' own errors counted it passes 13 of 17, nine as written
 - Gaia DR5: a boost of 16 per cent or more in the speed of wide pairs.
 - A Milky Way speed at 20 kpc above 213 (canonical) or 220 km/s (alt), if two methods agree on it to 2 per cent (the top of the sealed band, 204.8 / 212.0, and two such errors).
 - More light bent beyond 0.5 Mpc round truly lone galaxies than it gives, once their companions are counted.
-- A gas-rich ultra-diffuse galaxy as slow as AGC 114905 whose tilt is measured beyond doubt. By today's numbers that one already speaks against it.
+- A gas-rich ultra-diffuse galaxy as slow as AGC 114905 whose tilt *and roundness* are measured beyond doubt. By today's numbers that one already speaks against it; how round its gas disc is, nobody has measured ([TLT2](../TLT2_out_of_round_disc/RESULT.md)).
 
 Termination line: FTC1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
