@@ -31,6 +31,22 @@ DOES NOT FORM means fewer than 6 of 12 at two or more masses.
 
 **Energy lost in collisions (HSF1's A1):** medians per cell of 1.3e3 to 3.0e3, 5e3 to 1.2e4 and 2.3e4 to 5.4e4 (km/s)^2 at 1e9, 1e10, 1e11, that is 0.4 to 0.85 of the infall energy with constant stiffness and about 1.05 in STEP and POWER, where shells meet more than once.
 
+## Beside HSF1 (opened after the words above were committed)
+
+**Same word on both footings, and in all ten stiffness cases** (`hsf1b_compare.out`).
+
+| | HSF1 | HSF1B |
+|---|---|---|
+| Runs that form, constant stiffness, of 216 | 7 | 0 |
+| Runs that form, STEP and POWER, of 144 | 36 | 41 |
+| Same answer run by run | 328 of 360 | |
+
+- Counting a run as formed when either program says so still gives DOES NOT FORM everywhere, but in STEP, canonical, by one run (4, 5, 6).
+- With constant stiffness the amounts differ by 0.002 of the law's halo (median).
+- **X = 3 with STEP or POWER differs in amount,** typically by a factor 7. Most of it is one choice the frozen page leaves open: ordinary matter that does not gather stays at the mean density in HSF1 and falls in with the medium here. With HSF1's choice my 48 runs come to within a factor 1.5 (median), and half of them closer than that; the ten words stay (`hsf1b_after.out`; no vote).
+- **Not explained:** heavy galaxies (1e11) at 10 per Mpc that start overdense at 1.5 Gyr. HSF1 finds about twice my charge there and 7 runs that form. HSF1's choice moves mine further away, finer shells do not move the charge, though with them one of three runs tried does form. The word at 10 per Mpc rests on 1e9 and 1e10, where neither program forms any.
+- **Both programs show a shell:** early X = 3 starts with a stiff young clock mostly end with a small core, a gap, and up to 36 M_b further out, mostly near rest. The core reaches 2 to 12 kpc with HSF1's choice.
+
 ## Known answers
 
 | Check | Outcome |

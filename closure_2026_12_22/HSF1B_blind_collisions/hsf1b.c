@@ -48,13 +48,13 @@ int solve(int ng,double rin,int n,const double*R,const double*m,const double*q,d
   for(i=0;i<n-1;i++){double l=log(R[i]/rin)/dl,I,S;int a;if(l<0){double f=pow(R[i]/rin,3),z=mu*rin,y=gQ[0]>0?q[i]/gQ[0]:f;z=z*z/(1+z*z);if(y>1)y=1;I=gI[0]*(f+z*(y-f));}else{a=(int)l;if(a>ng-2)a=ng-2;double f=(pow(R[i],3)-pow(gf[a],3))/(pow(gf[a+1],3)-pow(gf[a],3));{double z=mu*(gf[a+1]-gf[a]),y,dq=gQ[a+1]-gQ[a];z=z*z/(1+z*z);y=dq>0?(q[i]-gQ[a])/dq:f;if(y<0)y=0;if(y>1)y=1;f+=z*(y-f);}I=gI[a]+f*(gI[a+1]-gI[a]);}
     a=l<0?0:(int)l;if(a>ng-2)a=ng-2;if(a>0&&R[i]<gc[a])a--;else if(a<ng-2&&R[i]>gc[a+1])a++;{double f=(R[i]-gc[a])/(gc[a+1]-gc[a]);if(f<0)f=0;if(f>1)f=1;S=mu*fabs(xg[a]+f*(xg[a+1]-xg[a]));}u[i]=uof((G_a0*q[i]-I)/(R[i]*R[i]),S);}
   u[n-1]=0;return it;}
-typedef struct{double G,a0,Mb,ah,lam,ratio,X,rmin,sep,cdt,dtmax,tab0,dtab,push,box;int n,nmob,nreg,ntab,ng,pad;}Par;
+typedef struct{double G,a0,Mb,ah,lam,ratio,X,rmin,sep,cdt,dtmax,tab0,dtab,push,box,Om,H0,rb0,xR;int n,nmob,nreg,ntab,ng,pad;}Par;
 static double tab(const double*T,const Par*P,double t){double q=(t-P->tab0)/P->dtab;int i;if(q<0)q=0;if(q>P->ntab-1.001)q=P->ntab-1.001;i=(int)q;return T[i]+(q-i)*(T[i+1]-T[i]);}
 /* from ta to tb. lost: energy lost per border; vin: largest inward speed; first: time of the first sticking of region shells. returns steps, <0 bad */
 long advance(const Par*P,double ta,double tb,double*R,double*v,const double*m,const double*q,const double*Tmu,const double*Tw,double*x,double*u,double*lost,double*vin,double*first,double*info){
   static double ac[NM],b[NM],yy[NM],ww[NM],vv[NM],e2[NM],so[NM];static int cnt[NM];int i,k,n=P->n,M=P->nmob;double t=ta,h,mu,w;long st=0;
   for(i=0;i<M;i++)b[i]=.5*(m[i]+(i<n-1?m[i+1]:0));so[0]=1;for(i=1;i<n;i++)so[i]=so[i-1]*(1+P->sep);double qb=0;static double sb[NM],sr[NM];for(i=0;i<n;i++){qb+=m[i]/P->ratio;sb[i]=qb;if(i<P->nreg)sr[i]=qb;else sr[i]=i?sr[i-1]:0;}
-#define ACC {mu=tab(Tmu,P,t);w=tab(Tw,P,t);solve(P->ng,.2,n,R,m,q,mu,P->G/P->a0,x,u);for(i=0;i<M;i++){double f=R[i]/(R[i]+P->ah),B=(P->ratio<1e29?sb[i]-w/P->X*sr[i]:0)+w*P->Mb*f*f;ac[i]=P->push*P->a0*u[i]-P->G*(q[i]+B)/(R[i]*R[i])+P->lam*R[i];}}
+#define ACC {mu=tab(Tmu,P,t);w=tab(Tw,P,t);double at=P->pad?cbrt(P->Om/(1-P->Om))*pow(sinh(1.5*sqrt(1-P->Om)*P->H0*t),2./3):1;solve(P->ng,.2,n,R,m,q,mu,P->G/P->a0,x,u);for(i=0;i<M;i++){double f=R[i]/(R[i]+P->ah),B=(P->ratio<1e29?sb[i]-w/P->X*sr[i]:0)+w*P->Mb*f*f;if(P->pad){double c=R[i]/at,e=c/P->xR;B=4*M_PI/3*P->rb0*c*c*c-w*P->Mb*(e<1?e*e*e:1)+w*P->Mb*f*f;}ac[i]=P->push*P->a0*u[i]-P->G*(q[i]+B)/(R[i]*R[i])+P->lam*R[i];}}
   its=bad=0;ACC;
   while(t<tb-1e-12){h=P->dtmax;for(i=0;i<M;i++){double au=fabs(u[i]),F=au/(1+au)+eps*CP(au),om=sqrt(P->a0*2*F/(R[i]*(1/((1+au)*(1+au))+(au>UC?eps:0)))+2*P->G*(q[i]+P->Mb*(R[i]>P->ah?1:R[i]*R[i]/P->ah/P->ah))/(R[i]*R[i]*R[i])*(R[i]>P->ah));double z=P->cdt/om;if(z<h)h=z;z=.75*P->cdt*(R[i]+.5)/(fabs(v[i])+1e-9);if(z<h)h=z;}
     if(.004*t<h&&!P->box)h=.004*t;if(t+h>tb)h=tb-t;

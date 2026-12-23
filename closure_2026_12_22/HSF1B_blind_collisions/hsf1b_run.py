@@ -36,6 +36,11 @@ if __name__ == "__main__":
             if os.path.exists(p + ".npz"): continue
             try: one(p, *j, **FINE); print(name(*j), "done", time.strftime("%H:%M:%S"), flush=True)
             except RuntimeError as x: print(name(*j), "STOPPED", x, flush=True)
+    if a[1] == "spread":
+        SP = os.path.join(EXT, "spread"); os.makedirs(SP, exist_ok=True)
+        for j in [j for j in J if j[2] in ("STEP", "POWER") and HIST[j[3]][3] == 3.0 or (j[2], j[3], j[1]) == ("POWER", 1, 1e10)][int(a[2])::int(a[3])]:
+            p = os.path.join(SP, name(*j))
+            if not os.path.exists(p + ".npz"): one(p, *j, spread=1, **FINE); print(name(*j), "done", time.strftime("%H:%M:%S"), flush=True)
     if a[1] == "conv":
         for j, v in [(j, v) for v in V for j in CJ][int(a[2])::int(a[3])]:
             p = os.path.join(CO, name(*j) + "_" + v.replace(" ", "-"))

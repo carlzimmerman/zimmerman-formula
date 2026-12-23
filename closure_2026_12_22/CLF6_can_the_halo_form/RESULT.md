@@ -143,7 +143,7 @@ CLF5 and CLF6 are the two verdicts on the last written term. By light alone its 
 | the same with clusters, one clock for all | **SHUT**, FRAGILE, 5.35 | **SHUT**, FRAGILE, 5.6 |
 
 - **Colliding streams.** With one stiffness for all time almost nothing gathers: in the blind program 0 of 216 runs form, in the first program 7, all of them heavy galaxies at 10 per Mpc. A clock that was very stiff in the young universe lets some galaxies form a halo, 41 and 36 of 144 runs, but never most, and the amount follows history. So losing energy, one of the three things missing above, is not enough by itself: the right amount is still not supplied by anything.
-- **The two meet.** In regions with three times the ordinary matter, and a clock that was stiff early, both programs end with a small core, a gap and a shell nearly at rest: the shape KWH1 needs. There the law holds only in the core, 4 to 10 kpc for 1e10 and 1e11 Msun. No vote; not tested against light or rotation curves.
+- **The two meet.** In regions with three times the ordinary matter, and a clock that was stiff early, both programs end with a small core, a gap and a shell, in most of them nearly at rest: the shape KWH1 needs. There the law holds only in the core, out to 16 kpc at most for 1e10 and 1e11 Msun. No vote; not tested against light or rotation curves.
 
 Files: `clf6_lib.py`, `clf6_core.c`, `clf6_grid.py` (runs), `clf6_grade.py` and `clf6_grade.out` (words), `clf6_swing.py`, `clf6_same_start.py`, `clf6_compare_blind.py`, `clf6_why.py`, `clf6_outer.py` (where the charge ends up), `clf6_history.py`, `clf6_forest.py`, `blind/` (second program and its own page). Runs are kept outside git.
 
