@@ -22,3 +22,27 @@
 information only; adopts nothing; changes no gate word
 
 **Seen before the real run.** After the programs and the text above were finished, and before the first real number, I read `ADDENDUM_A1.md`, which quotes the blind program's words and mean D. Neither the programs nor any choice above was changed afterwards; the hashes of the commit that holds this file fix them. The addendum's Q1 and Q2 are not computed by these programs.
+
+# After the real run
+
+**`ofc1_real.out` was committed empty (5643b7acdf).** Not the reboot's doing: `ofc1_real.py` opened its output file already when it was imported, and `ofc1_after.py`, which imports it, emptied the file before the commit. `ofc1_real.json` in that commit is whole. The file is now opened only when the program is run, nothing else in it is changed, and the output is written again by a rerun with the same seeds, compared with the committed json.
+
+**A fault in P2.** Far out in A2319 and A644 the cold mass falls below zero; that made a false outermost passage, was refused, and the two clusters were lost from P2. `ofc1_p2fix.py` goes on inward to the true passage. The first output stays; the repaired numbers stand beside it.
+
+**P2's error is too small as made.** The made-up samples reach 1e15 near 210 kpc, the real clusters near 110 kpc, where the listed errors weigh more. Rows with each cluster's own error, and with the real scatter, are in `ofc1_after.out` and `ofc1_p2fix.out`, without a vote.
+
+# Addendum A1 in this program, settled after its checks and before its first real Q1 or Q2
+
+**Not blind on Q1.** The first line of the blind program's commit was shown to me by the git log: Q1 WINDOW, 2.3 and 2.0 errors. For Q2 I had seen nothing beyond the addendum itself. The folder of the blind program was not opened.
+
+**Weak again for Q1.** In the checks an NFW cluster of 1e15 and concentration 4 has Q1 of only 0.46 to 0.83, so even a halo that cannot be a standing clock would hardly reach 5 errors with the common 0.2 in. Q2 for the same halo is 1.5 to 1.6. A WINDOW from Q1 is therefore no support for a standing clock.
+
+1. M_c(R) <= 0: that R is left out. M_c(R500) <= 0, or R200 in the row: E = 0 (kind). No cold core: D = -5, so A = E (kind).
+2. The edge R starts at 0.15 Mpc, or 2 per cent outside the core radius when that is larger. A is followed in steps of 0.2 per cent in R.
+3. Errors: 400 draws of each planted halo; both readings of the errors along the radius (item 3 above); the one with the lower significance counts (kind). Offset and scatter are the mean and the spread of the mean of 12.
+4. A cluster's own error is its scatter in the planted draws and the common 0.2 (kind).
+5. Rows with other stars, mass column or core radius get their own planted halos. "Core mass 20 per cent lower" lowers only the real clusters, at the core radius (kind).
+6. CLASH: up to the largest radius given, D and E as on the page; for an edge beyond it, the comparison is made at the largest radius and E = 0 (kind). Planted halos round the same ordinary matter are read at the same radii with the same errors.
+7. Sabotage: the real clusters are replaced by their planted halos.
+
+information only; adopts nothing; changes no gate word

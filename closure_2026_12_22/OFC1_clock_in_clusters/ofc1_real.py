@@ -5,7 +5,7 @@ import sys, json, math
 import numpy as np
 from ofc1_core import *
 SAB = '--sabotage' in sys.argv; OUT = 'ofc1_sabotage' if SAB else 'ofc1_real'
-_f = open(os.path.join(HERE, OUT+'.out'), 'w')
+_f = open(os.path.join(HERE, OUT+'.out'), 'w') if __name__ == '__main__' else None      # opened only when run, not when imported (DEPARTURES, last part)
 def P(*a): s = ' '.join(str(x) for x in a); print(s); _f.write(s+'\n')
 SEED = 20261222
 
