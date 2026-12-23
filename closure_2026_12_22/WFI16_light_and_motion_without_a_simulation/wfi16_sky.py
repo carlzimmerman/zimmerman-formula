@@ -35,7 +35,7 @@ if __name__ == "__main__":
         def need(V, k, foot, comp, s=0., npair=None):
             u = np.zeros(V["n"], bool); u[k] = True; u = u[V["I"]]; wp = V["W"][V["I"]]; nu, _ = numberprofile(V["R"][u], V["v"][u], (wp / (V["cp"] if comp else 1.))[u]); H = histo(V, k, wp, np.ones((1, len(k)))); iu = u & (V["R"] < 300); neff = wp[iu].sum() ** 2 / (wp[iu] ** 2).sum(); H *= (neff if npair is None else npair) / H.sum(); ms = 10 ** np.average(V["lm"][V["I"][iu]], weights=wp[iu]); LL = []; U = np.diff(VE) / 1500; e, wq = mixture(s)
             for N in NS: s2 = ringmean(nu, L_.A.lawmass(RG, N * ms, L_.A.A0K[foot]), 0., V["R"][iu], wp[iu]); LL.append(sum(bestfloor(H[:, r], cdfs(s2[r] * e, 1500, 15., wq, np.ones(1)), U)[0][0, 0] for r in range(NV)))
-            LL = np.array(LL); P = np.exp(LL - LL.max()); P /= P.sum(); m = P @ np.log(NS); return np.exp(m), math.sqrt(max(P @ np.log(NS) ** 2 - m * m, 0)), LL.max()
+            LL = np.array(LL); j = int(np.clip(LL.argmax(), 1, len(NS) - 2)); q = LL[j - 1:j + 2]; h = q[0] - 2 * q[1] + q[2]; st = np.log(NS[1] / NS[0]); return np.exp(np.log(NS[j]) + st * .5 * (q[0] - q[2]) / h), st * abs(h) ** -.5, LL.max()
         blueB = np.zeros(B["n"], bool)
         for c in range(3):
             for s in range(3): k = np.flatnonzero((B["cl"] == c) & (B["shell"] == s)); a = np.flatnonzero((A["cl"] == c) & (A["shell"] == s)); blueB[k[B["ss"][k] > np.quantile(B["ss"][k], A["red"][a].mean())]] = True

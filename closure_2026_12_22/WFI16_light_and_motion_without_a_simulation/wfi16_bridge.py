@@ -8,7 +8,7 @@ def read(V, k, once, comp, npair=None):
     iu = u & (V["R"] < 300); H = np.zeros((1, NV, NBV)); np.add.at(H[0], (np.digitize(V["R"][iu], RV) - 1, np.clip(np.digitize(V["v"][iu], VE) - 1, 0, NBV - 1)), w[iu]); H *= (npair or w[iu].sum() ** 2 / (w[iu] ** 2).sum()) / H.sum(); ms = 10 ** np.average(V["lm"][V["I"][iu]], weights=w[iu]); U = np.diff(VE) / 1500
     for kind in ("bend", "power"):
         nu, _ = numberprofile(V["R"][u], V["v"][u], (w / (V["cp"] if comp else 1.))[u], kind)
-        for ft in (LL_.FT if kind == "bend" else LL_.FT[:1]): L = np.array([sum(bestfloor(H[:, r], cdfs(ringmean(nu, LL_.A.lawmass(RG, N * ms, LL_.A.A0K[ft]), 0., V["R"][iu], w[iu])[r:r + 1], 1500, 15., np.ones(1), np.ones(1)), U)[0][0, 0] for r in range(NV)) for N in NS]); P = np.exp(L - L.max()); P /= P.sum(); o.append(np.exp(P @ np.log(NS)))
+        for ft in (LL_.FT if kind == "bend" else LL_.FT[:1]): L = np.array([sum(bestfloor(H[:, r], cdfs(ringmean(nu, LL_.A.lawmass(RG, N * ms, LL_.A.A0K[ft]), 0., V["R"][iu], w[iu])[r:r + 1], 1500, 15., np.ones(1), np.ones(1)), U)[0][0, 0] for r in range(NV)) for N in NS]); j = int(np.clip(L.argmax(), 1, len(NS) - 2)); q = L[j - 1:j + 2]; o.append(np.exp(np.log(NS[j]) + np.log(NS[1] / NS[0]) * .5 * (q[0] - q[2]) / (q[0] - 2 * q[1] + q[2])))
     return m, o
 def show(lab, V, k, comp, npair=None):
     n = V["num"][k]; b = V["b"][k]
