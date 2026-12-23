@@ -8,7 +8,7 @@ Suppose form B's clock has one stiffness, the same everywhere today. Three kinds
 
 - **Every stiffness is strained or ruled out.** The least bad is about 2.5 per Mpc: 4.2 errors off on canonical, 4.7 on alt.
 - **It is not excluded at 5 errors** if the sum is counted fairly. Three tests are added up, so some of the total is only the number of tests.
-- **The pairs carry all of the strain.** Light and curves alone are content with any clock from 0 to 3.8 (canonical) or 3.15 per Mpc (alt). So this stands or falls with the pairs, which lane KTP1 is testing with planted answers.
+- **The pairs carry all of the strain.** Light and curves alone are content with any clock from 0 to 3.8 (canonical) or 3.15 per Mpc (alt). So this stands or falls with the pairs. Lane KTP1 has since tested them with planted answers: they stand (see below).
 
 | | Canonical | Alt |
 |---|---|---|
@@ -54,6 +54,15 @@ Each lane quotes the square root of a chi-square difference as "errors". That is
 ## What would decide it
 
 Pairs, by a second and independent measurement. Without them nothing here speaks against a soft clock; with them at their present strength, no soft clock is comfortable.
+
+## Added 22:32, after KTP1's word: the main line counts
+
+KTP1 (`../KTP1_known_truth_pairs/RESULT.md`, 07ceb84f9f) planted the slow fall in a whole simulated sky. **FLOOR STANDS on both footings, blind program the same:** the pairs' forecast was good enough, and clocks of 0 to 2 per Mpc stay ruled out by the pairs. So the table's first line is the one to read, not "Without the pairs". No number and no word on this page changes.
+
+What this does not do:
+- KTP1's word covers 0 to 2 per Mpc. The least bad places here (2.6 canonical, 2.3 alt) lie just above. At 3.5 it ran its main world only: strained, 4.98 / 4.91. The pair scores used here are still WGH1's; they were not counted again with KTP1's slow-down.
+- It hangs on the lensing weight. With the fresh sky's weight alone (1.20 +- 0.23) KTP1 would say FLOOR GONE. "Pairs, by a second and independent measurement" therefore still stands as what would decide it.
+- KTP1 notes that its own score is a chi-square of four numbers, so that 5 there is about 4.1 standard errors. That does not carry over to this page: CLF5's pair term is a difference, slow fall against none, and is counted here as one number.
 
 ## Checks
 
