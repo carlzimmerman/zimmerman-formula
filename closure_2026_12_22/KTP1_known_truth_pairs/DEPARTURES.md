@@ -10,3 +10,4 @@
 - **D8.** The error of a P whose kicks number only two or three is itself rough; check (c) is read with the same kick seeds on both sides.
 - **D9.** Row R4 used the wrong escape speed in both of my movers; the first grade (`ktp1_grade_R4_first.out`) said FLOOR GONE through that row alone. Amendment A4, made after seeing it.
 - **D10.** The box runs of the attack reader (`ATTACK.md`) and of the blind program are their own; none of them enters this lane's grade.
+- **D11.** `ktp1_mended.py` (2026-12-23) is a count after the fact: made after OPR12 and LHL1 had printed their own numbers for the mended sky, with no criteria of its own and no blind repeat. It has no vote and changes no word.
