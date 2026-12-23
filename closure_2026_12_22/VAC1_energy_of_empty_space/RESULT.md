@@ -24,7 +24,7 @@
 | GAP | a galaxy inside de Sitter space, full metric | NO SELECTION | solutions at every kappa tried, 0.01 to 1000 |
 | LIT | outside ideas (46 papers) | MISS / MISS | none without an input |
 
-All nine were attacked by reviewers who wrote their own programs. All were upheld with corrections; the corrections stand at the end of each page. No door was found that had been closed by mistake.
+All nine were attacked by reviewers, with programs of their own wherever numbers were at stake. Every word in the table held; the corrections stand at the end of each page. In EMG two sentences were overturned as worded, and for HOT no word of the frozen list fits. No door was found that had been closed by mistake.
 
 ## Why the equations cannot give it
 
