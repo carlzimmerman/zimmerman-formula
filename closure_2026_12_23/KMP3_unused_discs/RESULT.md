@@ -58,7 +58,7 @@ S3 does not repeat the slow tail OPC1 saw in the old radio discs.
 - **The lead was not chance in the old discs.** Discs in crowded places turn a few per cent slower at the same ordinary mass, as measured here. KMP1B's weak-signal row (-0.031 +- 0.070) was probably a low draw.
 - **It is not dark energy or cold dark energy seen to vary.** The sign is against cold dark energy piled round crowded discs, and an exact cosmological constant cannot do it. The law's own outside pull is far too small (KMP1: 0.0001 at most).
 - **Ordinary halos may do it.** OPC1's two simulated universes give -0.04 (UniverseMachine) and -0.17 (TNG300) for all radio discs in these units. TNG300 also wants slower companions, which are not seen.
-- **Against a law with one scale everywhere** it counts only if it stays among lone discs with line shape and size out, on distances nobody can fault. On cz/70 that is not shown.
+- **If it is real it speaks against a law with one scale everywhere, form B included:** there a slow galaxy's halo is the law's own and nothing pulls from outside, so like ordinary mass means like speed in any place (corrected after SND2; this line first asked for the lone discs only). It is a strain of 2 to 3 per cent in speed, not a verdict: star masses wrong with place would do the same.
 - **Known outside** (abstracts read, not the papers): 25,698 SDSS spirals show no significant dependence on environment (Mocz and others 2012, arXiv 1206.1662), nor do 81 GASP discs (arXiv 2611.10910). A trend of 3 per cent could hide there; it could also mean the fault is in this recipe.
 - Nothing of this is to be said outside.
 
@@ -68,7 +68,9 @@ Most discs come from one telescope, all light from one atlas, all width rules fr
 ## Tested the same day: SND1
 **The -0.146 above is too steep.** Supernovae back FASHI's listed distances about half way (0.49 +- 0.15 and 0.53 +- 0.17, joint word CANNOT TELL). On distances backed that far the other lane's slope (W20) is -0.088 +- 0.022 for all discs; counting the error of the supernova test too, that is 2.5 errors. The lone are not shown (2.1 errors): [SND1](../SND1_supernova_distances_in_crowds/RESULT.md). The word IT HOLDS is the frozen rule's, on the listed distances; quote it only with this.
 
-## Next, if wanted
+**Then [SND2](../SND2_discs_on_tested_distances/RESULT.md): the size to quote.** On a stream map that supernovae back, all fresh discs give -0.089 +- 0.021 and -0.078 +- 0.021 (two programs): HOLDS, 2.9 and 2.4 errors with the distance error left over. The lone, and line shape and size out: CANNOT TELL.
+
+## Next, as first written (done: SND1, SND2)
 **Distances that owe nothing to redshift or to line widths** (surface brightness, Cepheids, red giants, supernovae) for the big galaxies' groups, to say which of the two sets is right in crowds. No new galaxies are needed. Another reading of these discs with either set of distances would add nothing.
 
 ## The other session (added after this page was committed)
