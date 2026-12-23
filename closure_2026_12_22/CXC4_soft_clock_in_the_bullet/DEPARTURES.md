@@ -1,6 +1,6 @@
 # CXC4: where the work departs from the page, and what was seen while the program was made
 
-Written 2026-12-23, 03:36 EST, before the list of cases was run.
+Written 2026-12-23, 03:33 EST, before the list of cases was run.
 
 - **Tries of the program, seen before this commit** (cells of 40 kpc, kept outside the case folder, no vote): CXC2's clock at 300 kpc 254 (CXC2: 257), head on 422 (452); crossing streams at 300 kpc 3.8, WINDOW (CXC2: 3.7); **the soft clock at 5 per Mpc, theta 0.5, canonical, 300 kpc: 282, 285 and 290, SHUT.** So the outcome at the setting that matters most was known when the list was started.
 - **D1. Cells.** 30 kpc for halos with an edge of 0.42 Mpc or more, 26 kpc below. With 40 kpc the push at 100 kpc from the centre was 9.5 per cent low, more than the page allows.
