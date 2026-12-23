@@ -14,7 +14,7 @@ def kick(A, v, seed=11):
 def move(A, tag, foot="canonical", **k):
     A = A.copy(); A[:, 9] = ML.m6(A[:, 8], foot); fi, fo = f"{X}/{tag}.in", f"{X}/{tag}.out"
     with open(fi, "wb") as f: np.array([len(A)], "i8").tofile(f); A.tofile(f)
-    r = subprocess.run([X + "/ktp1_move", fi, fo, f"a0={ML.A0[foot]!r}"] + [f"{a}={b}" for a, b in k.items()], capture_output=True, text=True, check=True); os.remove(fi)
+    r = subprocess.run([X + "/ktp1_move2", fi, fo, f"a0={ML.A0[foot]!r}"] + [f"{a}={b}" for a, b in k.items()], capture_output=True, text=True, check=True); os.remove(fi)
     with open(fo, "rb") as f: n = np.fromfile(f, "i8", 1)[0]; B = np.fromfile(f, "f8").reshape(n, 12)
     os.remove(fo); return B[np.argsort(B[:, 11])], r.stdout.strip()
 def sky(B, a=A1, **k):

@@ -6,3 +6,5 @@
 - **D4.** Section 6: the made-up samples are drawn from all kicked worlds of a kind, not from one; the error of the comparison sky is that of one sky, as in MGP1. Changed before any score was computed.
 - **D5.** The time step of the box runs is 0.02 Gyr. The criteria name none.
 - **D6.** Extra kicks keep their speeds and pair tables only, not the full sky, to save space.
+- **D7.** Check (c) failed again with A2's averages: the step of D5 was too long for close pairs. Amendment A3, new mover `ktp1_move2.c`; `ktp1_move.c` stays for the record. D1's last sentence said it: pairs that pass through each other were not followed well at coarse steps. The box runs should not have been started at 0.02 Gyr.
+- **D8.** The error of a P whose kicks number only two or three is itself rough; check (c) is read with the same kick seeds on both sides.

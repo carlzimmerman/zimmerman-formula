@@ -47,7 +47,7 @@ def method(f, m, N=200):
 def lane(a, f, m): p = np.log(P("main", f, m)[0]); return np.array([score(r[14:18], r[18:22], p, r[22], r[23]) for r in a])
 def have(r, f, m): return os.path.exists(f"{O}/{r}_{f}_{m}.npz") and os.path.exists(f"{O}/{'main' if r in ('R1', 'R2') else r}_canonical_none.npz")
 def grade():
-    global DRAW
+    global DRAW; MUS = lambda f: [m for m in (0, WIN[f], 2, 3.5) if have('main', f, m)]      # amendment A3, point 7: 6.3 and R6 are not run
     L = []; J = {}; a, b = [P(r, "canonical", 0)[0] for r in ("main", "kick10")], [P(r, "canonical", 2)[0] for r in ("main", "kick10")]; K10 = max(np.abs(a[0] - a[1]).max(), np.abs(b[0] - b[1]).max()) > .05; L.append(f"main row with the 10 km/s kick {'votes as well' if K10 else 'has no vote'} (A1, 4)")
     for f in FT:
         i = FT.index(f); W = WIN[f]; L.append(f"== {f}: P per ring (50-100-200-350-500 kpc), with the errors of the main row")
