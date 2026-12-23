@@ -65,6 +65,9 @@ S3 does not repeat the slow tail OPC1 saw in the old radio discs.
 ## Limits
 Most discs come from one telescope, all light from one atlas, all width rules from one calibration; 96 per cent of T1's discs share crowds with old ones. A fault that goes with crowding in any of these would come back here.
 
+## Tested the same day: SND1
+**The -0.146 above is too steep.** Supernovae back FASHI's listed distances about half way (0.49 +- 0.15 and 0.53 +- 0.17, joint word CANNOT TELL). On distances backed that far the other lane's slope (W20) is -0.088 +- 0.022 for all discs; counting the error of the supernova test too, that is 2.5 errors. The lone are not shown (2.1 errors): [SND1](../SND1_supernova_distances_in_crowds/RESULT.md). The word IT HOLDS is the frozen rule's, on the listed distances; quote it only with this.
+
 ## Next, if wanted
 **Distances that owe nothing to redshift or to line widths** (surface brightness, Cepheids, red giants, supernovae) for the big galaxies' groups, to say which of the two sets is right in crowds. No new galaxies are needed. Another reading of these discs with either set of distances would add nothing.
 
