@@ -57,4 +57,8 @@ Files: `wfi10_box.py`, `wfi10_fit.py`, `wfi10_checks.out`, `wfi10_fit.out`; post
 
 Links: [Leauthaud et al. 2017](http://ui.adsabs.harvard.edu/abs/2017MNRAS.467.3024L/abstract), [Lange et al. 2021](https://arxiv.org/abs/2011.02377), [Amon et al. 2023](https://arxiv.org/abs/2202.07440), [Chaves-Montero et al. 2023](https://academic.oup.com/mnras/article/521/1/937/7028805), [UNIONS 2026](https://arxiv.org/abs/2606.23651). Read as search summaries and abstracts only.
 
+## Addendum, 23 December 2026 (WFI20: done again, two programs; the word stays, the size does not)
+
+`../WFI20_one_halo_hosts_found_again/RESULT.md`. Hosts of one star mass were weighted here; companions then fall too steeply. With the lone hosts found again chi-square is 17.3 on DESI (blind 17.9), not 28.9, and 14.8 (17.7) on the fresh sky, not 21.6: NO ONE HALO FITS stands, FRAGILE. The last row of the table above ("nearly none, about 2.6, about 3.2") becomes 2.0, 1.7, 1.8, and 2.8, 2.0, 2.2 if hosts are kept strictly alone. **Do not quote 2.6 and 3.2.**
+
 Termination line: WFI10; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

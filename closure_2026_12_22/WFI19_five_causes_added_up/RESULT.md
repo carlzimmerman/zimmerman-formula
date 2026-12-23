@@ -52,4 +52,8 @@ Files: `wfi19_sum.py`, `wfi19_sum_null.out`, `wfi19_sum_real.out`; after the wor
 
 Lane BRK1 finished after this page (`../BRK1_do_companions_brake/RESULT.md`, points 3 and 4). It found that the way halos are made lighter in WFI10, and so here, overstates how few companions light halos would have. Hosts of one star mass are weighted; companions then fall as about halo mass to the power 1.7. When the same galaxies are given lighter halos and the lone ones are found again, the power is 0.65 to 0.8. So the gap in companion numbers that is left on this page is probably overstated too. Whether the word would change is not known: it hangs on light against motion (2.004 errors where 2 were allowed), and the fit has not been done again that way.
 
+## Second addendum, 23 December 2026 (WFI20: the fit read again with hosts found again)
+
+`../WFI20_one_halo_hosts_found_again/RESULT.md`, part 2, by a graft. With all causes put in the fit passes in all four pairings with room to spare (chances 0.32, 0.90, 0.28, 0.46; with strictly lone hosts 0.22, 0.87, 0.16, 0.40), where this page has 0.09, 0.8, 0.07, 0.4. The word still turns on light over motion, 1.97 to 2.004 errors where 2 are allowed: RESOLVED [FRAGILE] in one way of making halos lighter, PARTLY EXPLAINED in two. So this page's word stands as it is, and the companions' part of the misfit, point 2 of "What it means", weighs less.
+
 Termination line: WFI19; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

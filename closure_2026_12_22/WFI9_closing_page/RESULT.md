@@ -50,4 +50,8 @@
 
 Comparisons at equal number of companions. Another speed test against UniverseMachine alone. Another run on these skies: they are read.
 
+## Addendum, 23 December 2026 (WFI20)
+
+WFI10 was done again with a better way of making halos lighter (`../WFI20_one_halo_hosts_found_again/RESULT.md`, two programs). The word in the table stands, FRAGILE: no one halo mass fits (chance 0.004 on DESI's galaxies, 0.011 on the fresh sky). Its size does not: light's halos would have 1.4 to 2.2 times too few companions round the two heavier classes, not 2.5 to 3.5. With known ordinary errors put in, one halo mass fits.
+
 Termination line: closing page of WFI1 to WFI13; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

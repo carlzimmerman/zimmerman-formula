@@ -45,4 +45,8 @@ Files: `brk1_orbit.c`, `brk1_orbits.py` (companions falling in), `brk1_box.py`, 
 
 Published inputs: Boylan-Kolchin, Ma & Quataert 2008; Fakhouri, Ma & Boylan-Kolchin 2010 (numbers seen in a summary only); Jiang et al. 2015; Jiang & van den Bosch 2016.
 
+## Addendum, 23 December 2026 (from WFI20, nothing recomputed here)
+
+The second way of making halos lighter (point 3 of "What to make of it") has a flaw of its own: the raised hosts are less and less alone, up to 18 in 100 of the heaviest class are then satellites of something heavier, and they bring companions along. Kept strictly alone, companions fall as halo mass to the power 1.2, 1.1, 0.95, between the first way (1.7) and the second (0.65 to 0.8). The words are the same in both ways, so they stand; "no longer fragile" in point 3 should not be quoted. WFI10 has been done again there.
+
 Termination line: BRK1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

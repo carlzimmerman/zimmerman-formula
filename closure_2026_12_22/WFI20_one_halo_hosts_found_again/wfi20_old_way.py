@@ -1,0 +1,7 @@
+"""WFI20: the same two numbers read from WFI10's own tables (hosts of one star mass weighted), for a like-for-like comparison: how companions and light go with halo mass, and the sky's companions over the forecast of the halo light alone asks for.
+python3 -W ignore -B wfi20_old_way.py. kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing; "cold" means cold dark energy, never a particle."""
+import os, sys; sys.dont_write_bytecode = True; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(H), "WFI10_one_halo_for_all")); from wfi10_fit import *; np.seterr(all="ignore"); f = lambda x, d=2: " ".join(f"{v:.{d}f}" for v in x); l = light(Sky("kids"), Sim()); out = []
+for nm in ("desi", "fresh"):
+    v = speeds(nm, boxes(nm)); J = Joint(l, v); J.use = ("light",); D = J.best(qs=[1.])[1]; i = [t for t in range(len(K)) if K[t] >= 0][:4]; pw = [np.polyfit(v["D"][i, c], -v["M"][i, -1, c], 1)[0] / np.log(10) for c in range(3)]; pl = [np.polyfit(l["D"][i, c], np.log(l["G"][i, c]), 1)[0] / np.log(10) for c in range(3)]; out.append(f"{nm}, WFI10's way: companions go as halo mass to the power {f(pw)}, light {f(pl)}; light's halo D {f(D)}")
+    for q in (0., .5, 1.): r = J.res(D, q); out.append(f"   orphans kept {q:g}: companions on the sky over its forecast {f(np.exp(r['number']))}; pull {f(np.exp(r['speed']))} (nan: forecast below nothing)")
+print("\n".join(out)); open(os.path.join(H, "wfi20_old_way.out"), "w").write("\n".join(out) + "\n")
