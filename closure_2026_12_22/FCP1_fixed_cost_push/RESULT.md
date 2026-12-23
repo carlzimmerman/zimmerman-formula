@@ -107,7 +107,11 @@ All pair scores divide by one simulated sky. In about a third of its closest pai
 - The galaxy word **LEANS** on the lost halos: it turns in one of the two skies, on both footings. With WGH2's new joined weight of lone pairs every word is the same (4.19 / 4.30, 3.52 / 3.54, 2.69 / 2.69).
 - **NOT BETTER stands** in every sky. KWH1 gains more from the change than this push does.
 - With clusters, canonical goes from SHUT to STRAINED in both skies. Nothing reaches below 3.
-- Which sky is nearer the truth is not known. Leaving the pairs out is too kind, since the real sky holds such galaxies. OPR12 has one program so far; its blind one is running.
+- Which sky is nearer the truth is not known. Leaving the pairs out is too kind, since the real sky holds such galaxies.
+
+**Added 2026-12-23.** OPR12 is final (9d27692ae6): its blind program gives the same words in all three skies, and the numbers above do not change.
+- **Which sky is right is still open.** OPR12's blind program puts the truth nearer the sky as it is. Lane LHL1 (another session, 20eb21628d) finds in a gas simulation that such galaxies move fast, but its own word is CANNOT TELL and it is under review.
+- **Noise.** LHL1 and its blind program find that the random viewing directions alone move a pair score by 0.1 to 0.3. So words within about 0.3 of a line should not be told apart. Here that touches "everything" in the sky as it is (5.04 SHUT and 4.82 STRAINED: read both as on the line) and the capped reading on alt (2.87). It does not touch the galaxy word (4.09 / 4.18), nor the words in the other two skies (3.37 / 3.38 and 2.60 / 2.59).
 
 ## Limits
 
