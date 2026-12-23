@@ -1,0 +1,75 @@
+# KMP3 RESULT: it holds. 5,392 discs nobody had read show the same crowding slope. Its size, and what is left once line shape and disc size are out, hang on the distances
+
+TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md, committed alone first; programs and controls committed before the reading.
+
+## Words
+
+| | canonical | alt |
+|---|---|---|
+| **word** | **IT HOLDS** | **IT HOLDS** |
+| T1, tilt 45 to 80 (2,687) | -0.192 +- 0.042 | -0.190 +- 0.041 |
+| T2, edge-on (2,076) | -0.117 +- 0.028 | -0.116 +- 0.028 |
+| T3, Cosmicflows-4 (629) | -0.206 +- 0.075 | -0.202 +- 0.074 |
+| **joined** | **-0.146 +- 0.022, z -6.7** | **-0.145 +- 0.022, z -6.7** |
+| second program (KMP1's own, FASHI's discs) | -0.133 +- 0.022, z -5.9 | -0.132 +- 0.022, z -6.0 |
+| the first program on the same discs | -0.146 +- 0.023 | -0.144 +- 0.023 |
+
+Slope of log kappa on log10(1 + n), n = big galaxies within 8 Mpc over their mean. Old discs: -0.133 +- 0.026. **Not fragile by the letter:** the ten voting rows lie between -0.123 and -0.198, all at z -4.6 or beyond. Controls K1 to K3 pass (planted slopes come back at 0.97 to 1.00; motions alone make -0.012). K4 passes narrowly: crowding read 25 Mpc nearer -0.043 (z -2.2), farther +0.056 (z +2.6).
+
+In plain size: from the emptiest sixth of the discs to the most crowded, speed at like ordinary mass falls by 3.3 per cent.
+
+## Side questions (canonical)
+
+| | reading | word |
+|---|---|---|
+| S1 line shape and disc size out | -0.092 +- 0.019 (old -0.063) | |
+| S2 lone discs | -0.130 +- 0.028 | IT HOLDS |
+| S2 step of companions, log speed | -0.0005 +- 0.0033 | no step |
+| S3 all alike or a slow tail | -0.159 pulled in at 3, -0.142 dropped at 2 | ALIKE |
+| S5 all radio discs, old and new | -0.135 +- 0.016 | |
+
+S3 does not repeat the slow tail OPC1 saw in the old radio discs.
+
+## The weak point, found after the fact: distances
+- FASHI's listed distances are corrected for streams. **Set against plain cz/70 they grow with crowding,** by 0.03 to 0.04 dex per unit of y. A farther disc counts as heavier, so it reads slower.
+- With cz/70 for every disc:
+
+| | listed distances | cz/70 |
+|---|---|---|
+| **joined** | -0.146 +- 0.022 | **-0.112 +- 0.026, z -4.3** |
+| lone discs | -0.130 +- 0.028 | **-0.062 +- 0.031, z -2.0** |
+| line shape and size out | -0.092 +- 0.019 | **-0.051 +- 0.027, z -1.9** |
+| 25 Mpc nearer / farther | -0.043 / +0.056 | -0.033 / +0.013 |
+| all radio discs, old and new | -0.137 +- 0.016 | -0.120 +- 0.023, z -5.3 |
+
+- The lean of K4 goes with cz/70, so part of the slope is probably the stream correction. **The slope itself outlives it; the words of S1 and S2 do not.** Neither set of distances is the truth.
+- To make all of it, distances would have to be 27 per cent too large per unit of y (1,500 km/s at 80 Mpc). To make what is left at cz/70 with line shape and size out, about 9 per cent, as much as the two sets differ.
+
+## What did not break it (after the fact, canonical)
+- **Star masses:** z light alone -0.148, WISE light alone -0.132, no colour at all -0.133, colour taken out -0.131. The masses would have to be too high by 0.17 dex per unit of y; WISE and colour masses agree to 0.006 +- 0.006.
+- **Gas:** crowded discs hold less (gas share down 0.18 dex per unit). It is taken out; its error hides a little more slope, not less.
+- **Selection at the faint edge:** the slope does not fall with a higher limit (-0.154 above 12.6).
+- **Chance on the sky:** the real galaxy sky turned by 300 random angles scatters by 0.021; none comes near (lowest -0.052).
+- **One place:** Coma, Virgo or Perseus-Pisces out: -0.139 to -0.146. All four quarters of the sky are negative.
+- **Old company:** the 1,411 new discs more than 5 Mpc from any old one give -0.23 +- 0.06.
+- Light and heavy, blue and red, gas-poor and gas-rich halves all show it, at 3.6 errors or more.
+
+## What it means
+- **The lead was not chance in the old discs.** Discs in crowded places turn a few per cent slower at the same ordinary mass, as measured here. KMP1B's weak-signal row (-0.031 +- 0.070) was probably a low draw.
+- **It is not dark energy or cold dark energy seen to vary.** The sign is against cold dark energy piled round crowded discs, and an exact cosmological constant cannot do it. The law's own outside pull is far too small (KMP1: 0.0001 at most).
+- **Ordinary halos may do it.** OPC1's two simulated universes give -0.04 (UniverseMachine) and -0.17 (TNG300) for all radio discs in these units. TNG300 also wants slower companions, which are not seen.
+- **Against a law with one scale everywhere** it counts only if it stays among lone discs with line shape and size out, on distances nobody can fault. On cz/70 that is not shown.
+- **Known outside** (abstracts read, not the papers): 25,698 SDSS spirals show no significant dependence on environment (Mocz and others 2012, arXiv 1206.1662), nor do 81 GASP discs (arXiv 2611.10910). A trend of 3 per cent could hide there; it could also mean the fault is in this recipe.
+- Nothing of this is to be said outside.
+
+## Limits
+Most discs come from one telescope, all light from one atlas, all width rules from one calibration; 96 per cent of T1's discs share crowds with old ones. A fault that goes with crowding in any of these would come back here.
+
+## Next, if wanted
+**Distances that owe nothing to redshift or to line widths** (surface brightness, Cepheids, red giants, supernovae) for the big galaxies' groups, to say which of the two sets is right in crowds. No new galaxies are needed. Another reading of these discs with either set of distances would add nothing.
+
+Another session read the same discs with W20 widths under rules of its own (`../KMP3_fresh_radio_discs`). This page was written before its numbers were opened.
+
+Odds written first: IT HOLDS 0.35, SMALLER 0.03, GONE 0.17, CANNOT TELL 0.45. Its size was a surprise: the error came out at 0.022 where 0.032 was expected, since edge-on discs scatter little.
+
+Termination line: KMP3; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
