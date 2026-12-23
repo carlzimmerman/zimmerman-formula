@@ -5,7 +5,7 @@ def Rlaw(M, a0, mu, th, sig):
     """largest R whose halo keeps the law's pull above the switch at every radius inside, S = own + host's"""
     m = mof(M, a0, mu); S0 = mu / 1e3 * 3 * (sig * 1e3) ** 2 / a0 / KPC; R0 = edge(M, a0, mu, th)[0] * mu / 1e3
     if R0 <= 0: return 0.0
-    for R in R0 * np.geomspace(1, 0.01, 70):
+    for R in R0 * np.geomspace(0.999, 0.01, 200):
         SR = L.SRt(R, m / law(m / R ** 2), th)
         if not SR > 0: continue
         x = np.geomspace(R, 0.02 * R, 60); u = law(m / x ** 2); S = SR + S0 + np.r_[0, np.cumsum(0.5 * (u[1:] + u[:-1]) * -np.diff(x))]
