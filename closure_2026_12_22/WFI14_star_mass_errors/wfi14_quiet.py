@@ -1,7 +1,7 @@
 """WFI14 step 4: do the halos themselves follow Wisconsin's mass where it differs from DESI's? Company and bent light of lone hosts as a function of (1 - w) A + w B. python3 -W ignore -B wfi14_quiet.py box | sky -> wfi14_quiet_<mode>.out, WFI14_STORE/quiet_box.npz
 box: planted LOW errors, nothing of the sky's company or light read. kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing; "cold" means cold dark energy, never a particle."""
 import os, sys; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); C22 = os.path.dirname(HERE); sys.path.insert(0, os.path.join(C22, "WFI10_one_halo_for_all"))
-import wfi10_box as B10; from wfi10_box import *; import wfi4_lib as L4; from wfi14_box import noisy, shapes; from wfi14_masses import diffs; from scipy.optimize import minimize as mini; S14 = os.environ["WFI14_STORE"]; OUT = []; HM = (10.9, 11.2, 11.7)
+import wfi10_box as B10; from wfi10_box import *; import wfi4_lib as L4; from wfi14_box import noisy, shapes; from wfi14_masses import diffs; from scipy.optimize import minimize as mini; HERE = os.path.dirname(os.path.abspath(__file__)); S14 = os.environ["WFI14_STORE"]; OUT = []; HM = (10.9, 11.2, 11.7)
 def P_(s): print(s, flush=True); OUT.append(s)
 zlim = lambda x: np.minimum(.11 + (x - .15 - 10.5) * .15, .16)
 def share(num, den, A, B, g, b, nblk):
