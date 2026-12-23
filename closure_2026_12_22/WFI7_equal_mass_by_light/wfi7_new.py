@@ -1,6 +1,6 @@
 """WFI7 on new sky (addendum A1): DECADE shapes round lone DESI galaxies outside KiDS. The shapes are those the lane SUP2 fetched (_external_data/sup2/raw, blocks of sky in random order); nothing is fetched here.
 python3 -W ignore -B wfi7_new.py known -> sign of the second shape number and the signal of crowded galaxies (none of them a lens of WFI7) on DECADE against KiDS, wfi7_new_known.out
-... lens -> STORE/lens_new.npz, wfi7_new_lens.out; ... shear -> STORE/sums_new.npz; ... plant -> STORE/plant_new.npz. None of them prints a tangential signal of the lone lenses."""
+... lens -> STORE/lens_new.npz, wfi7_new_lens.out; ... shear -> STORE/sums_new.npz; ... plant -> STORE/plant_new.npz. None of them prints a tangential signal of the lone lenses. ... excess -> sources round the lenses over round random points, bin by bin (counts only), wfi7_new_excess.out"""
 from wfi7_shear import *; import glob; from wfi7_lens import chance
 RAW = os.path.join(EXT, "sup2", "raw"); SC = (1e5, 1e5, 1e4, 1e4, 1e2); NEED = np.zeros(49152, bool); NEED[np.load(os.path.join(EXT, "sup1", "need.npy"))] = True; R0 = 95.; con = lambda r: R0 + (r - R0) % 360; NZ = os.path.join(os.path.dirname(REPO), "_external_data", "desi_dr1_lensing", "extracted", "covariances", "pzwei_sources_desy3_tom{}_zmax3.dat")
 RESP = {"n": np.array([.836, .771, .741, .621]), "s": np.array([.844, .778, .748, .626])}; MB = np.array([-.00923, -.01895, -.04004, -.03733])      # published response per distance bin and cap; shear bias from the authors' made-up images (arXiv 2502.17676, table 1)
@@ -47,6 +47,20 @@ def join(B, z, dz=.2, shape=0, bins=range(4)):
         if y.shape[1] > 5: y[:, 5] *= (k ** 2)[:, None]
         o = o + y
     return o
+def over(O, R, k, bins):
+    """sources round the lenses k over sources round random points, per ring; lenses for which the bin counts"""
+    return sum(O[b, k[b]][:, 2].sum(0) for b in bins) / (sum(R[:, b, k[b]][:, :, 2].sum((0, 1)) for b in bins) / NRD)
+def hidden(O, R, z, kl):
+    """share of far sources left round light galaxies (their own light hides some): distance bins 3 and 4, class light"""
+    return over(O, R, {b: np.flatnonzero((kl == 0) & (ZM[b] > z + .2)) for b in (2, 3)}, (2, 3))
+def repair(O, R, z, g, H):
+    """addendum A2: sources that belong to the lens carry no signal and thin it out; each bin's shear sums times (sources over random) / H, per group g of lenses and ring"""
+    O = O.copy(); E = {}
+    for u in np.unique(g):
+        for b in range(4):
+            k = np.flatnonzero((g == u) & (ZM[b] > z + .2))
+            if len(k): E[u, b] = over(O, R, {b: k}, (b,)) / H; O[np.ix_([b], k, [0, 1])] *= E[u, b]
+    return O, E
 def nback(L, Gs, q, pt, z, pts, rng):
     r, d = pts; k = np.clip(np.searchsorted(q, r, "right") - 1, 0, NP - 1); O = np.zeros((2, 4, len(z), 5, NR)); pool = [np.flatnonzero(k == p) for p in range(NP)]
     for i in range(NRD):
@@ -81,6 +95,37 @@ if __name__ == "__main__":
         Z = np.load(os.path.join(STORE, "lens_new.npz")); ra, de, z = Z["ra"], Z["de"], Z["z"]; x, nf = sources(float(open(SF).read())); ns = x.shape[1]; M, F, D0, A = sky(x); Gs = split(x); del x; P_(f"{nf} blocks, {ns:,} sources; lenses {len(z):,} ({time.time() - T0:.0f} s)")
         if mode == "plant": np.savez(os.path.join(STORE, "plant_new.npz"), P=join(allbins(L, Gs, ra, de, z, planted(Z)), z)[:, 5]); sys.exit()
         q, pt = patches(ra); q[0], q[-1] = R0 - 1, R0 + 361; pt = np.clip(np.searchsorted(q, ra, "right") - 1, 0, NP - 1); O = allbins(L, Gs, ra, de, z); P_(f"lenses done ({time.time() - T0:.0f} s)"); R = nback(L, Gs, q, pt, z, points(F, D0, np.random.default_rng(11), 6000000), np.random.default_rng(14)); out = dict(q=q, pt=pt)
+        np.savez(os.path.join(STORE, "bins_new.npz"), O=O, R=R)
         for tag, kw in (("2", {}), ("3", dict(dz=.3)), ("b", dict(shape=1)), ("f", dict(bins=(2, 3)))): out["O" + tag] = join(O, z, **kw); out["R" + tag] = np.array([join(R[i], z, **kw) for i in (0, 1)])
         np.savez(os.path.join(STORE, "sums_new.npz"), **out); P_(f"sources per lens within 300 kpc {out['O2'][:, 3, :IN].sum(1).mean():.0f} ({time.time() - T0:.0f} s)")
+    if mode == "excess":            # are there more sources round the lenses than round random points, bin by bin? counts only, no shear
+        Z, B = np.load(os.path.join(STORE, "lens_new.npz")), np.load(os.path.join(STORE, "bins_new.npz")); z, kl, red = Z["z"], Z["kl"], Z["red"]; rng = np.random.default_rng(5)
+        for i in range(NC):
+            for b in range(4):
+                k = np.flatnonzero((kl == i) & (ZM[b] > z + .2))
+                if len(k) < 500: continue
+                for lab, u in (("all", k), ("red", k[red[k]]), ("blue", k[~red[k]])): o, r = B["O"][b, u, 2], B["R"][:, b, u, 2].sum(0) / NRD; q = o.sum(0) / r.sum(0); n = [rng.integers(0, len(u), len(u)) for _ in range(200)]; e = np.std([o[m].sum(0) / r[m].sum(0) for m in n], 0); P_(f"{('light', 'middle', 'heavy')[i]:6s} bin {b + 1} (mean z {ZM[b]:.2f}) {lab:4s} {len(u):6d} lenses, sources over random " + " ".join(f"{v:.3f}" for v in q) + "   +- " + " ".join(f"{v:.3f}" for v in e))
+    if mode == "repair":            # addendum A2 on the lone lenses: sums_new.npz is written again from the bins, extra sources taken out; prints factors, no signal
+        Z, B, F0, K, KL = [np.load(os.path.join(STORE, n + ".npz")) for n in ("lens_new", "bins_new", "sums_new", "sums_kids", "lens_kids")]; z, kl, O, R = Z["z"], Z["kl"], B["O"], B["R"]; g = kl * 2 + Z["red"]; H = hidden(O, R, z, kl); HK = [K["O2"][KL["kl"] == i, 2].sum(0) / (K["R2"][:, KL["kl"] == i, 2].sum((0, 1)) / NRD) for i in range(NC)]; O2, E = repair(O, R, z, g, H); OK = O.copy()
+        for i in range(NC): k = np.flatnonzero(kl == i); OK[:, k] = repair(O[:, k], R[:, :, k], z[k], g[k], HK[i])[0]
+        out = dict(q=F0["q"], pt=F0["pt"]); P_("H, share of far sources left round light galaxies: " + " ".join(f"{v:.3f}" for v in H))
+        for i in range(NC): P_(f"H taken from KiDS, {('light', 'middle', 'heavy')[i]}: " + " ".join(f"{v:.3f}" for v in HK[i]))
+        for (u, b), e in E.items(): P_(f"{('light', 'middle', 'heavy')[u // 2]:6s} {('blue', 'red')[u % 2]:4s} bin {b + 1}: factor " + " ".join(f"{v:.3f}" for v in e))
+        for tag, S, kw in (("2", O2, {}), ("3", O2, dict(dz=.3)), ("b", O2, dict(shape=1)), ("f", O2, dict(bins=(2, 3))), ("n", O, {}), ("k", OK, {})): out["O" + tag] = join(S, z, **kw); out["R" + tag] = np.array([join(R[i], z, **kw) for i in (0, 1)])
+        np.savez(os.path.join(STORE, "sums_new.npz"), **out)
+    if mode == "extra":             # addendum A2 tried on crowded galaxies (no lens of WFI7): with and without the repair, near bins against far bins, DECADE against KiDS
+        c = cat(); ms = (c["fl"] == 0) | (c["fl"] == -1); h = np.flatnonzero(ms & (c["lm"] > 11.2) & (c["lm"] < 11.7) & (c["z"] > .05) & (c["z"] < .30)); h = h[~lone(c, h)]; x, nf = sources(float(open(SF).read())); M, F, D0, A = sky(x); D = h[on(M, D0, c["ra"][h], c["de"][h])]; km = np.load(os.path.join(EXT, "fsk1", "sky.npz")); km = km["FRESH"] | km["OLD"]; i, j = np.floor((c["ra"][h] - 120) / .1).astype(int), np.floor((c["de"][h] + 7) / .1).astype(int); w = (i >= 0) & (i < km.shape[0]) & (j >= 0) & (j < km.shape[1]); w[w] = km[i[w], j[w]]; Kd = h[w]
+        Gs = split(x); del x; ra, de, z, red = con(c["ra"][D]), c["de"][D], c["z"][D], c["q"][D] == 1; O = allbins(L, Gs, ra, de, z); q, pt = patches(ra); q[0], q[-1] = R0 - 1, R0 + 361; pt = np.clip(np.searchsorted(q, ra, "right") - 1, 0, NP - 1); R = nback(L, Gs, q, pt, z, points(F, D0, np.random.default_rng(21), 2000000), np.random.default_rng(24)); Z, B = np.load(os.path.join(STORE, "lens_new.npz")), np.load(os.path.join(STORE, "bins_new.npz")); H = hidden(B["O"], B["R"], Z["z"], Z["kl"]); P_("share of far sources left round light galaxies, bins 3 and 4: " + " ".join(f"{v:.3f}" for v in H))
+        O2, E = repair(O, R, z, red.astype(int), H)
+        for (u, b), e in E.items(): P_(f"crowded, {('blue', 'red')[u]:4s} bin {b + 1}: sources that belong to the lens, factor " + " ".join(f"{v:.2f}" for v in e))
+        k = run(L, kids(), c["ra"][Kd], c["de"][Kd], c["z"][Kd]); V = np.load(os.path.join(EXT, "lvm1", "light.npz")); ck = np.interp(c["z"][Kd], V["GR"], V["cal"]); lb = lambda i: np.clip(((c["lm"][i] - 11.2) / .1).astype(int), 0, 4) * 5 + np.clip(((c["z"][i] - .05) / .05).astype(int), 0, 4); rng = np.random.default_rng(3)
+        amp = lambda o, w_, cc, i: (w_[i, None] * o[i, 0] * cc[i, None]).sum(0) / (w_[i, None] * o[i, 2]).sum(0); nd, nk = [np.arange(len(D))] + [rng.integers(0, len(D), len(D)) for _ in range(300)], [np.arange(len(Kd))] + [rng.integers(0, len(Kd), len(Kd)) for _ in range(300)]; yk = np.array([amp(k, np.ones(len(Kd)), ck, i) for i in nk]); bad = []
+        for lab, o in (("extra sources left in", O), ("extra sources taken out", O2)):
+            y = {}
+            for bn, bs in (("all bins", range(4)), ("two near bins", (0, 1)), ("two far bins", (2, 3))):
+                s = join(o, z, bins=bs); w = (np.bincount(lb(Kd), k[:, 2, :IN].sum(1), 25) / np.maximum(np.bincount(lb(D), s[:, 2, :IN].sum(1), 25), 1e-30))[lb(D)]; y[bn] = np.array([amp(s, w, np.ones(len(D)), i) for i in nd]); wt = 1 / (y[bn][1:].var(0) + yk[1:].var(0)); wt[IN:] = 0; r = (wt * y[bn] * yk[0]).sum(1) / (wt * yk * yk[0]).sum(1); P_(f"{lab}, {bn}: crowded galaxies, DECADE over KiDS {r[0]:.3f} +- {r[1:].std():.3f}; DECADE {' '.join(f'{v:.0f}' for v in y[bn][0])}; KiDS {' '.join(f'{v:.0f}' for v in yk[0])}")
+                if bn == "all bins" and o is O2: bad.append(abs(r[0] - 1) > 3 * r[1:].std() or r[1:].std() > .2)
+            v = y["two near bins"], y["two far bins"]; wt = 1 / (v[0][1:].var(0) + v[1][1:].var(0)); wt[IN:] = 0; m = (v[0][0] + v[1][0]) / 2; r = (wt * v[0] * m).sum(1) / (wt * v[1] * m).sum(1); P_(f"{lab}: near bins over far bins {r[0]:.3f} +- {r[1:].std():.3f}")
+            if o is O2: bad.append(abs(r[0] - 1) > 3 * r[1:].std())
+        P_("ALL PASS" if not any(bad) else f"{sum(bad)} FAIL")
     open(os.path.join(HERE, f"wfi7_new_{mode}.out"), "w").write("\n".join(OUT) + "\n")

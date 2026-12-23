@@ -7,4 +7,8 @@
 5. **The loop check first printed FAIL** (`wfi7_shear_kids.out`): only the outermost ring differs, where FSK1's loop leaves out the corners of its square. The check was rewritten to judge the ten inner rings and to print the last one (`wfi7_shear_kids_loop.out`). Done before the reading; the sums did not change.
 6. **Written after the KiDS reading, so post hoc:** `wfi7_outside.py` (does this shear program give published lensing back?) and `wfi7_all.py` (the same comparison without the lone rule). Neither has a word.
 
+7. **After the restart the KiDS reading was run again on rebuilt files:** every line and digit the same.
+8. **Check (d) failed on the new sky** (extra sources round heavy red galaxies). Addendum A2, committed before the reading, says what they are, how they are taken out and what the failure costs. `wfi7_new.py excess`, `extra` and `repair` belong to it. Check (d) counts sources, so it still prints FAIL after the repair; that is how it should be.
+9. **The new sky is read on 324 blocks,** listed at 20:45, the first build with noise 0.05 or less. Blocks that came later are left out.
+
 Termination line: WFI7; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
