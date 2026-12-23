@@ -39,7 +39,8 @@ if __name__ == "__main__":
         fr = []
         for r in ("slow", "seed", "nodes", "own", "quick", "fine"):
             if have(g_(f, x, (1e11,), r) + c_(f, x, KD, (.4,), r)):
-                l2, w2, _, _, _, m = look(f, x, (1e11,), (.4,), r, False); v = word(l2, w2[0]); base = word([a for a in low if "1e+11" in a], w[0]); turn = v.split(" (")[0] != base.split(" (")[0]; fr += [NAME[r]] * (turn and r != "quick"); P("    %-28s C at history 0.4 %+.1f | %+.1f, %s; galaxies at 1e11 %s of 12: %s" % (NAME[r], w2[1][0], w2[2][0], w2[0], m, "TURNS IT" if turn else "stands"))
+                l2, w2, _, _, _, m = look(f, x, (1e11,), (.4,), r, False); v = word(l2, w2[0]); w1 = look(f, x, (1e11,), (.4,), "main", False)[1]; base = word([a for a in low if "1e+11" in a], w1[0]); turn = v.split(" (")[0] != base.split(" (")[0]; fr += [NAME[r]] * (turn and r != "quick"); P("    %-28s C at history 0.4 %+.1f | %+.1f, each way alone %+.1f %+.1f, %s; galaxies at 1e11 %s of 12: %s" % (NAME[r], w2[1][0], w2[2][0], w2[3][1], w2[3][2], w2[0], m, "TURNS IT" if turn else "stands"))
+        if fr or have(g_(f, x, (1e11,), "slow")): w1 = look(f, x, (1e11,), (.4,), "main", False)[1]; P("    (rows are held against the main run at history 0.4 alone: C %+.1f | %+.1f, each way alone %+.1f %+.1f, %s)" % (w1[1][0], w1[2][0], w1[3][1], w1[3][2], w1[0]))
         ONE = ""
         if WHAT == "NEAR": mid = np.mean(gm[0]); ONE = ("ONE SETTING CARRIES ALL" + ", WEAK" * (abs(gm[0][0] - gm[0][1]) > .3 or abs(mid) > .1)) if not low and not but and w[0] == "FITS" else "NOT ALL (%s)" % "; ".join(low + but + ["clusters " + w[0]] * (w[0] != "FITS")); P("  one setting for all: %s" % ONE)
         OUT[f] = dict(word=wd, but=but, one=ONE, x=XV(x), C100=w[1], C300=w[2], groups=gm, gal=n, fragile=fr); P("  WORD %s, %s: %s" % (f, WHAT, wd + "".join(", BUT " + b for b in but) * (not wd.startswith("NOT")) + (", FRAGILE (%s)" % "; ".join(fr) if fr else "") + ", one program"))
