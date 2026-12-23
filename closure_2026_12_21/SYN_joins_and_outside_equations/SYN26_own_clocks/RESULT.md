@@ -18,21 +18,21 @@
 | **B** clocks never join | **no**: off by 0.47 to 0.69 dex with 2 clocks, up to 1.15 with 10 | yes | yes | yes | FAILS |
 | **C** streams that meet share a clock, one rate for all | yes | yes | at the rate a halo needs: **no** on canonical, strained on alt (part 3) | **no**: 1e57 to 1.3e60 erg must be supplied | FAILS |
 | **D** clocks set by birthplace, one size of region | **no**: no size works | | | | FAILS |
-| **E** a push that ends at the halo's edge | **impossible** | | | | FAILS |
+| **E** a push that ends at the halo's edge | **impossible** in form B's action | | | | FAILS |
 | **F** as C, but only where the energy pays | **no**: up to 0.36 to 0.47 dex too strong | yes | not run | yes | FAILS |
 
 "Yes" for far pairs in B, C and F holds because each clock pushes only its own charge.
 
 **Not FRAGILE by the page's rule:** the 0.068 line, both other histories, half the step and half the shells change no word that decides.
 
-**Not judged here:** one clock with another stiffness term, soft where it is held (KWH1, OPR11). That is a different action and does without own clocks.
+**Not judged here: one clock with a changed action.** OPR11's threshold clock (`closure_2026_12_22/OPR11_two_more_clocks`, provisional when this was written) pushes only where the charge's flux is above a limit. There a push does end outside each halo, with one clock for all, and lone galaxies and lone pairs leave it open. That is the way around E, at the price of one number chosen by hand. Whether a companion inside its host's halo keeps its own charge there is not known: one clock still has one velocity at each place. KWH1's soft clock is of the same family and is strained.
 
 ## Part 1: on paper (Lean, `lean/`)
 
 22 theorems compile, none with a gap; their 22 false twins fail.
 
 - **One clock** pushes at least as hard as its charge pulls, so of a far galaxy's pull at most the ordinary matter's part is left.
-- **A push that ends** at a halo's edge needs zero charge inside. So way E is out.
+- **A push that ends** at a halo's edge needs zero charge inside, as long as no push means no flux. That is so in form B's action, and way E is out there.
 - **Several clocks in one halo:** charge of another clock counts as ordinary matter. For n equal clocks the extra pull goes to (n - 1) a0 where the ordinary pull vanishes, not to 0.
 - **Making two clocks one** always costs push energy. In Lean for round halos with one centre; by hand for any shape (the blind repeat), checked there on eight pairs that are not round.
 - **The heat of a halo cannot pay.** For the three galaxies the push costs 1.7 to 1.8 times the heat. My page said the heat is half the self-pull energy; with ordinary matter it is 0.56 to 0.65 of it. The conclusion stands for these galaxies, not for every halo: one with little charge for its ordinary matter could pay.
@@ -100,7 +100,7 @@ A second program, written from the frozen page alone.
 3. Say where the push energy comes from: 1e57 erg for a dwarf, 1e60 for a large galaxy.
 4. Stop a clock from splitting, which always sets energy free.
 
-Not found on the record or outside: a field equation that does this.
+Not found on the record or outside: a field equation that does all four. The threshold clock (OPR11) goes around the first two for halos that are apart.
 
 ## Limits
 
