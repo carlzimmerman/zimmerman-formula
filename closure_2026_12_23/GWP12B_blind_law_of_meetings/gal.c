@@ -1,0 +1,85 @@
+/* GWP12B galaxies: growing halo of crossing shells round a galaxy, everything calm at the start, meetings by meet.h. From GWP9B's gal.c (switch, loss, throws, pools taken out).
+   test=6: lone ball. test=7: gas at rest. Units kpc, Gyr, Msun. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#include "meet.h"
+#define NM 60001
+#define NR 11
+static const double G=4.49852e-6, FC=5.41, HUB=0.674, OB=0.0224, CM=2.0891e-10, KMS=1.022712;
+static double H0,OM,OL,A0,Y0=0.08,SL=0.003,EPS=0.1,MB=1e10,AH,RAT=20,AA=.5,TG=1.5,TAU=.3,J=.35,GR=1,FI=.85,RH=0;
+static int N=4000,TR=0,BAL=0;static XC X={.g=88172645463325252ULL,.wid=.05,.r0=.3,.wb=1e30};
+typedef struct{double r,v,m,L,a,f;int id;char st;}S; static S s[NM]; /* st 0: spreading, 1: turned, 2: passed the centre or changed by a meeting */
+static double Mc[NM],pl[NM],ee[NM],yy[NM],yo[NM];static int wi[NM];static BR wB[NM];
+static double sc(double t){return pow(OM/OL,1./3)*pow(sinh(1.5*sqrt(OL)*H0*t),2./3);}
+static double tofa(double a){return asinh(sqrt(OL/OM)*pow(a,1.5))/(1.5*sqrt(OL)*H0);}
+static double Hof(double a){return H0*sqrt(OM/(a*a*a)+OL);}
+static double lim(double a){double D=Y0/(1+Y0);return BAL?D:D*Hof(a)/H0;}
+static double w(double t){double x=(t-TG)/TAU+.5; if(x<=0)return 0; if(x>=1)return 1; return x*x*(3-2*x);}
+static double hern(double x){double u=x/(x+AH);return MB*u*u;}
+static double ordm(double R,double M,double wt,double mean){return wt*(G*hern(R)+OM/(1+FC)*mean)+(1-wt)*G*M/FC;}
+static double tturn(double d,double ti,double ai,double tmax){
+  double k=.5*H0*H0*OM*(1+d)/(ai*ai*ai),x=1,u=Hof(ai),t=ti,L=OL*H0*H0;
+#define F(x) (-k/((x)*(x))+L*(x))
+  while(t<tmax){double h=.002*t; if(u/x*h>.02)h=.02*x/u; double a1=F(x),x2=x+.5*h*u,u2=u+.5*h*a1,a2=F(x2),x3=x+.5*h*u2,u3=u+.5*h*a2,a3=F(x3),x4=x+h*u3,u4=u+h*a3,a4=F(x4);
+    double un=u+h*(a1+2*a2+2*a3+a4)/6; if(un<0) return t+h*u/(u-un); x+=h*(u+2*u2+2*u3+u4)/6;u=un;t+=h;} return tmax;}
+static double dfor(double tt,double ti,double ai){double lo=1e-3,hi=30;for(int k=0;k<45;k++){double c=sqrt(lo*hi);if(tturn(c,ti,ai,60)>tt)lo=c;else hi=c;}return sqrt(lo*hi);}
+static double lawy(double y){return .5*(y+sqrt(y*y+4*y));}
+static double itp(double x){int lo=0,hi=N-1;if(x<=s[0].r)return Mc[0];if(x>=s[N-1].r)return Mc[N-1];while(hi-lo>1){int c=(lo+hi)/2;if(s[c].r<=x)lo=c;else hi=c;}
+  return Mc[lo]+(x-s[lo].r)/(s[hi].r-s[lo].r+1e-30)*(Mc[hi]-Mc[lo]);}
+static void sortit(void){for(int i=1;i<N;i++){if(s[i-1].r<=s[i].r)continue;S x=s[i];int j=i-1;while(j>=0&&s[j].r>x.r){s[j+1]=s[j];j--;}s[j+1]=x;}}
+static double ar[NM],av_[NM],aL[NM],am[NM],af[NM],aC[NM];static char as[NM];
+static void setx(double an,double Dn){X.G=G;X.a0=A0;X.e2=EPS*EPS;X.bg=BAL?0:OM*FC/(1+FC)*.5*H0*H0/(an*an*an);X.D0=Dn;X.sl=SL;}
+static void accel(double an,double wn){double z=0,zf=0,L=BAL?0:OL*H0*H0;for(int i=0;i<N;i++){S*q=s+i;Mc[i]=z+.5*q->m;z+=q->m;double r2=q->r*q->r+EPS*EPS,mean=BAL?0:.5*H0*H0/(an*an*an)*q->r*q->r*q->r;
+    pl[i]=(G*Mc[i]+(BAL?0:ordm(q->r,Mc[i],wn,mean)))/r2;double e=A0*xEr(&X,zf+.5*q->m*q->f,q->r);zf+=q->m*q->f;ee[i]=e*q->f;q->a=-pl[i]+ee[i]+L*q->r+q->L*q->L*q->r/(r2*r2);}}
+static void xout(void){for(int i=0;i<N;i++){S*q=s+i;ar[i]=q->r;av_[i]=q->v;aL[i]=q->L;am[i]=q->m;af[i]=q->f;as[i]=q->st;}}
+static long meetall(double dt){if(X.k<=0)return 0;xout();long c=xmeet(&X,N,ar,av_,aL,am,af,as,dt,wi,wB,aC,yy,yo);
+  if(c)for(int i=0;i<N;i++){S*q=s+i;q->v=av_[i];q->L=aL[i];q->f=af[i];q->st=as[i];}return c;}
+static void energy(double*o){xout();xdepth(&X,N,ar,am,af,aC,yy);double k=0,g=0,z=0;for(int i=0;i<N;i++){double r=ar[i];k+=.5*am[i]*(av_[i]*av_[i]+aL[i]*aL[i]/(r*r+EPS*EPS));g-=G*am[i]*(z+.5*am[i])*(M_PI/2-atan(r/EPS))/EPS;z+=am[i];}o[0]=k;o[1]=g;o[2]=xfield(&X,N,ar,aC);o[3]=X.warm;}
+static double gau(void){return sqrt(-2*log(1-xrnd(&X)))*cos(2*M_PI*xrnd(&X));}
+int main(int c,char**av){double seed=1,RB=200,cm=0,kcg=0,wbk=1e27,cap=4e-4,tend=0,sg=100;int test=0,trial=200;char*prof=0;A0=9.3603e-11;
+  for(int i=1;i<c;i++){char*k=av[i],*e=strchr(k,'=');double z=e?atof(e+1):0;int hit=!strncmp(k,"prof=",5);
+#define P(n,var) if(!strncmp(k,n "=",sizeof(n))){var=z;hit=1;}
+   P("n",N)P("mb",MB)P("rat",RAT)P("aa",AA)P("tg",TG)P("tau",TAU)P("a0",A0)P("y0",Y0)P("sl",SL)P("eps",EPS)P("j",J)P("cap",cap)P("test",test)P("tend",tend)P("gr",GR)P("fi",FI)P("tr",TR)P("rh",RH)
+   P("seed",seed)P("rb",RB)P("cm",cm)P("k",kcg)P("wb",wbk)P("wid",X.wid)P("r0",X.r0)P("nohand",X.nohand)P("s",sg)P("trials",trial)
+   if(!hit){printf("unknown %s\n",k);return 3;} if(!strncmp(k,"prof=",5))prof=e+1;}
+  A0*=3.15576e16*3.15576e16/3.08568e19;X.k=kcg*CM;X.wb=wbk*KMS;H0=100*HUB*3.15576e16/3.08568e19;OM=OB*(1+FC)/HUB/HUB;OL=1-OM;
+  X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int k=0;k<20;k++)xrnd(&X);for(int i=0;i<NM;i++)s[i].f=1;
+  if(test==7){ /* gas at rest between 300 and 330.75 kpc, no forces: every trial a fresh gas and one short step. cm: its mass; half free with fi=.5 */
+    double S_=sg*KMS,B3=pow(330.75,3),V=4*M_PI/3*(B3-27e6),h=1e-3,want=0;X.D0=2;X.a0=A0;X.G=G;X.sl=SL;X.r0=300;long alt=0;int bad=0;
+    for(int t=0;t<trial;t++){for(int i=0;i<N;i++){double u=(i+xrnd(&X))/N;ar[i]=cbrt(27e6+u*(B3-27e6));am[i]=cm/N;af[i]=xrnd(&X)<FI;as[i]=2;av_[i]=S_*gau();aL[i]=S_*sqrt(-2*log(1-xrnd(&X)))*ar[i];}
+      double e0=0,e1=0;long a0=0,a1=0;for(int i=0;i<N;i++){e0+=.5*am[i]*(av_[i]*av_[i]+aL[i]*aL[i]/ar[i]/ar[i]);a0+=af[i]>0;}double wa=X.warm-X.freed;xmeet(&X,N,ar,av_,aL,am,af,as,h,wi,wB,aC,yy,yo);
+      for(int i=0;i<N;i++){e1+=.5*am[i]*(av_[i]*av_[i]+aL[i]*aL[i]/ar[i]/ar[i]);a1+=af[i]>0;}if(fabs(e0-e1-(X.warm-X.freed-wa))>1e-9*e0)bad++;want+=X.k*cm*a0/N/V*4*S_/sqrt(M_PI)*h*a0;alt+=a0-a1;}
+    double x=X.wb*X.wb/4/S_/S_;long al=X.soft+X.brk;printf("GAS meetings %ld: charges changed over textbook %.4f; warmth per soft meeting over 2 s^2 m %.4f; share breaking %.4f, textbook %.4f; lost calm %ld for %ld breakings; mean w^2 over 8 s^2 %.4f; steps whose books are off %d\n",al,2*al/want,X.soft?X.warm/X.soft/(2*S_*S_*cm/N):0,X.brk/(double)al,(1+x)*exp(-x),alt,X.brk,(X.wsoft+X.wbrk)/al/(8*S_*S_),bad);return 0;}
+  if(test==6){ /* lone ball at rest, no expansion */ BAL=1;for(int i=0;i<N;i++){double u0=pow(i/(double)N,GR),u1=pow((i+1.)/N,GR),r=RB*pow(.5*(u0+u1),2./3);s[i].m=cm*(u1-u0);s[i].r=r;s[i].v=0;s[i].st=1;s[i].id=i;s[i].L=J*sqrt(G*cm*.5*(u0+u1)*r);}
+    double t=0,o[5],E0=0,wm=0,dr=0;setx(1,lim(1));accel(1,1);energy(o);E0=o[0]+o[1]+o[2]+o[3];wm=o[2];double nx=0;
+    while(t<tend){if(t>=nx){energy(o);double d=o[0]+o[1]+o[2]+o[3]-E0,fs=0,ms=0;for(int i=0;i<N;i++){fs+=s[i].m*s[i].f;ms+=s[i].m;}if(o[2]>wm)wm=o[2];if(fabs(d)>dr)dr=fabs(d);if(TR&&fmod(nx+1e-9,.5)<.02)printf("  t %.2f motion %.4e gravity %.4e field %.4e warmth %.4e freed %.4e stray %.4e calm share %.3f\n",t,o[0],o[1],o[2],o[3],X.freed,d,fs/ms);nx+=.02;}
+      for(int i=0;i<N;i++){S*q=s+i;q->v+=.5*cap*q->a;q->r+=cap*q->v;if(q->r<0){q->r=-q->r;q->v=-q->v;}}sortit();accel(1,1);for(int i=0;i<N;i++){S*q=s+i;q->v+=.5*cap*q->a;}if(meetall(cap))accel(1,1);t+=cap;}
+    energy(o);double fs=0;for(int i=0;i<N;i++)fs+=s[i].f/N;printf("BALL stray %.5f of largest field energy %.4e plus warmth %.4e plus freed %.4e; soft %ld breaking %ld; calm at the end %.3f\n",dr/(wm+X.warm+X.freed),wm,X.warm,X.freed,X.soft,X.brk,fs);return 0;}
+  AH=(RH>0?RH:MB<3e9?2.:MB<3e10?4.:MB<2e11?8.:11.)/(1+sqrt(2.));double yR=Y0*Y0/(1+Y0),RL=1;for(int k=0;k<200;k++)RL=sqrt(G*hern(RL)/(A0*yR));
+  double fc=FC/(1+FC),ai=1./41,M0=RAT*MB/fc,ti=tofa(ai),t=ti,rho=.5*H0*H0*OM/(ai*ai*ai)/G;
+  int nt=300;static double ld[300];double d0=dfor(.5*tofa(1),ti,ai);for(int k=0;k<nt;k++)ld[k]=log(dfor(.5*tofa(1/(1+10.*k/(nt-1))),ti,ai));
+  int Ni=FI*N;for(int i=0;i<N;i++){double f0,f1;if(i<Ni){f0=M0*pow(i/(double)Ni,GR);f1=M0*pow((i+1)/(double)Ni,GR);}else{double g=(i-Ni)/(double)(N-Ni),h=(i+1-Ni)/(double)(N-Ni),q=GR*(N-Ni)/(double)Ni;f0=M0*(1+q*g+(4-q)*g*g);f1=M0*(1+q*h+(4-q)*h*h);}
+    double M=.5*(f0+f1),d;if(M>M0)d=d0*pow(M/M0,-.6);else{double z=log(M0/M)/AA;if(z>=10)d=exp(ld[nt-1]);else{double u=z/10*(nt-1);int k=u;d=exp(ld[k]+(u-k)*(ld[k+1]-ld[k]));}}
+    s[i].m=GR==1&&i<Ni&&X.k>0?M0/Ni*fc:(f1-f0)*fc;Mc[i]=M*fc;s[i].r=cbrt(M/(rho*(1+d)));s[i].v=Hof(ai)*s[i].r;s[i].id=i;}
+  if(tend<=0)tend=tofa(1);
+  double rm[NR],sp[NR]={0};for(int k=0;k<NR-1;k++)rm[k]=2*pow(RL/4,k/(double)(NR-2));rm[NR-1]=RL;
+  int ns=0;double calmR=0,nb=1;static char bs[4000];int bl=0;double next=tend-1;long st=0;
+  while(t<tend){double dt=fmin(.001*t,cap);if(t+dt>tend)dt=tend-t+1e-9;
+    for(int i=0;i<N;i++){S*q=s+i;q->v+=.5*dt*q->a;q->r+=dt*q->v;if(q->r<0){q->r=-q->r;q->v=-q->v;}}
+    sortit();double an=sc(t+dt),Dn=lim(an),wn=w(t+dt);setx(an,Dn);accel(an,wn);
+    for(int i=0;i<N;i++){S*q=s+i;q->v+=.5*dt*q->a;
+      if(q->st==0&&q->v<0){q->st=1;double mean=.5*H0*H0/(an*an*an)*q->r*q->r*q->r;q->L=J*sqrt((G*Mc[i]+ordm(q->r,Mc[i],wn,mean))*q->r);}
+      else if(q->st==1&&q->v>0)q->st=2;}
+    meetall(dt);accel(an,wn);t+=dt;st++;
+    if(t>=nb&&nb<14){double fs=0,ms=0;for(int i=0;i<N&&s[i].r<RL;i++){fs+=s[i].m*s[i].f;ms+=s[i].m;}bl+=snprintf(bs+bl,sizeof(bs)-bl,"%s%.3f",bl?",":"",ms>0?fs/ms:1);nb+=1;}
+    if(t>=next){next+=.01;ns++;double fs=0,ms=0;for(int i=0;i<N&&s[i].r<RL;i++){fs+=s[i].m*s[i].f;ms+=s[i].m;}calmR+=ms>0?fs/ms:1;
+      for(int k=0;k<NR;k++){double R=rm[k],R2=R*R+EPS*EPS,mean=.5*H0*H0/(an*an*an)*R*R*R,M=itp(R),y=lawy(G*hern(R)/(A0*R*R))*A0;sp[k]+=(G*M+ordm(R,M,wn,mean))/R2/y;}}
+  }
+  if(prof){FILE*g=fopen(prof,"w");for(int i=0;i<N;i++)fprintf(g,"%g %g %g %g %d %g %g\n",s[i].r,s[i].v,Mc[i],s[i].L,s[i].st,ee[i]/A0,s[i].f);fclose(g);}
+  double fh=0,mh=0;for(int i=0;i<N;i++)if(s[i].st){mh+=s[i].m;fh+=s[i].m*(1-s[i].f);}
+  int ok=1,iw=0;double lm[NR],wr=0;for(int k=0;k<NR;k++){lm[k]=log10(sp[k]/ns);if(!(fabs(lm[k])<=.1))ok=0;if(fabs(lm[k])>fabs(wr)){wr=lm[k];iw=k;}}
+  printf("RUN R=%.1f OK=%d worst=%.4f at=%.1f steps=%ld calm=%.4f freehalo=%.4f soft=%ld brk=%ld uneq=%.4f warm=%.3e freed=%.3e lm=",RL,ok,wr,rm[iw],st,calmR/ns,fh/mh,X.soft,X.brk,X.uneq/fmax(1,X.soft+X.brk),X.warm,X.freed);
+  for(int k=0;k<NR;k++)printf("%s%.9g",k?",":"",lm[k]);printf(" r=");for(int k=0;k<NR;k++)printf("%s%.1f",k?",":"",rm[k]);printf(" hist=%s\n",bs);
+}
