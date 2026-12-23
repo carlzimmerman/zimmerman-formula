@@ -67,3 +67,5 @@ Links: [DECADE release](https://dhayaaanbajagane.github.io/data_release/decade/)
 Files: `wfi21_real.out`, `wfi21_own_real.out`, `wfi21_rival.out` (readings); `wfi21_later_*.out` (Q5); `wfi21_checks.out`, `_mutate.out`, `_extra.out`, `_old.out`, `_repair.out`, `_excess.out`, `_forecast.out`; `DEPARTURES.md`; `blind_second_program/RESULT_BLIND.md`.
 
 Termination line: WFI21; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Pointer, 2026-12-23 (LSP1, `../../closure_2026_12_23/LSP1_light_against_spin/RESULT.md`).** The question left open here, light too weak or simulated halos too heavy, was put to lone star-forming galaxies with their spin as third witness. They bend 0.98 +- 0.14 / 0.95 +- 0.14 of the light their spin asks for and 0.57 +- 0.05 of the simulated halos': simulated halos too heavy, FRAGILE, two programs. Red galaxies were not asked. No number or word on this page changes. DECADE's near source bins read low there too.
