@@ -3,10 +3,10 @@ python3 -W ignore -B wfi10_box.py <desi|fresh> <noise> <draw> [law] -> STORE/box
 kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing; "cold" means cold dark energy, never a particle."""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), "WFI4_equal_mass_fresh_sky"))
 from wfi4_run import *
-STORE = os.environ["WFI10_STORE"]; K = np.arange(-1.5, 4.01, .5); Q = np.linspace(0, 1, 5); NL = (1.15, 2., 3., 5., 7., 10., 15.); n1 = len(L.edges(1000)) - 1
+STORE = os.environ["WFI10_STORE"]; K = np.round(np.arange(-1., 3.01, .4), 1); K = np.sort(np.r_[K, 0.]); Q = np.linspace(0, 1, 5); NL = (1.15, 2., 3., 5., 7., 10., 15.); n1 = len(L.edges(1000)) - 1
 CUT = dict(all=(30, 300, 1500), slow=(30, 300, 1000), inner=(30, 150, 1500), outer=(150, 300, 1500))
 OLD = (dict(near=(.02, .09), mid=(.09, .15), far=(.15, .20)), dict(near=9.5, mid=10., far=10.3))                    # WFI2's shells
-OS = dict(desi=dict(BASE, col=0., shells=OLD), fresh=BASE); OB = dict(desi=dict(OS["desi"], got=1., meas=.80, drop=True), fresh=BASE)
+OS = dict(desi=dict(BASE, col=0., shells=OLD), fresh=BASE); OB = dict(desi=dict(OS["desi"], got=1., meas=.80, drop=True, verr=15.), fresh=BASE)      # 15 km/s: amendment A2
 def orphans():
     """flag 8 for WFI4's list of simulated galaxies, same order"""
     p = os.path.join(STORE, "orph.npy")
@@ -16,22 +16,26 @@ def orphans():
         np.save(p, np.concatenate(o))
     return np.load(p)
 def lnfit(h, W): return np.log(L.fith(h[:n1] if W == 1000 else h, float(W))[0]) if h.sum() > 20 else np.nan
-def tilt(lm, Mv):
-    """x: log halo mass less its mean at that star mass (0.05 dex), over the scatter in that bin; and the bin"""
-    j = np.clip(((lm - MC[0]) / .05).astype(int), 0, 21); y = np.log10(Mv); n = np.maximum(np.bincount(j, minlength=22), 1); m = np.bincount(j, y, 22) / n; s = np.sqrt(np.bincount(j, (y - m[j]) ** 2, 22) / n); return (y - m[j]) / np.maximum(s[j], .05), j, y
+def tilt(lm, Mv, cen, wt=None, lo=MC[0], nbin=22):
+    """x: log halo mass less the centrals' median at that star mass (0.05 dex), over half their 16 to 84 per cent range, held within 2.5; satellites 0 (amendment A2); and the bin"""
+    j = np.clip(((lm - lo) / .05 + 1e-6).astype(int), 0, nbin - 1); y = np.log10(Mv); x = np.zeros(len(y))
+    for i in range(nbin):
+        u = np.flatnonzero((j == i) & cen)
+        if len(u) > 5: a, m, b = np.quantile(y[u], (.16, .5, .84)); x[u] = np.clip((y[u] - m) / max((b - a) / 2, .05), -2.5, 2.5)
+    return x, j, y
 def boxtable(nm, noise, draw, law):
     o = dict(OB[nm], noise=noise); den, _ = places(nm) if nm == "fresh" else (skypairs("desi", OS["desi"])[1], None); shells(o); keep = []; rm = L.remap; L.remap = lambda a, b: keep.append(rm(a, b)) or keep[-1]; B, _ = simpairs(den, o, draw); L.remap = rm; orph = orphans()[keep[-1] > min(LC.values()) - .15]; r = np.random.default_rng(1000 + draw)
     PS = [[prep(T, s, o, see(T, s, o, r)) for T in B] for s in SM]; Y = np.full((len(CUT), len(K), len(Q), 9), np.nan); NN = np.zeros((len(K), len(Q), 9)); DM = np.zeros((len(K), 9)); ES = np.zeros((len(K), 9)); LW = np.full((2, len(NL), len(Q), 9), np.nan); share = np.zeros(9)
     JK = np.full((27, 9), np.nan)
     for si, s in enumerate(SM):
-        ok = [P["ok"] for P in PS[si]]; lm, Mv = (np.concatenate([T[k][u] for T, u in zip(B, ok)]) for k in ("lm", "Mv")); x, j, y = tilt(lm, Mv); ib = np.concatenate([P["ib"][u] for P, u in zip(PS[si], ok)]); lost = o["got"]; n0 = np.maximum(np.bincount(j, minlength=22), 1)
+        ok = [P["ok"] for P in PS[si]]; lm, Mv, ce = (np.concatenate([T[k][u] for T, u in zip(B, ok)]) for k in ("lm", "Mv", "cen")); x, j, y = tilt(lm, Mv, ce); ib = np.concatenate([P["ib"][u] for P, u in zip(PS[si], ok)]); lost = o["got"]; n0 = np.maximum(np.bincount(j, minlength=22), 1)
         Ko, Kn, pb, po, ph, pR, pk, off = [], [], [], [], [], [], [], 0
         for T, P, u in zip(B, PS[si], ok):          # split every host's net company into orphans and the rest, as prep counts it
             idx = np.cumsum(u) - 1; oj = orph[T["J"]]; Po = net(T, s, o, P, oj); Ko.append(Po[u]); Kn.append((P["K"] - Po)[u]); pb.append(P["b"]); po.append(oj[P["k"]]); ph.append(idx[P["I"]] + off); pR.append(T["R"][P["k"]]); pk.append(P["blk"][P["I"]]); off += u.sum()
         Ko, Kn, pb, po, ph, pR, pk = map(np.concatenate, (Ko, Kn, pb, po, ph, pR, pk)); pc = ib[ph]
         for ki, k in enumerate(K):
             w = np.exp(-k * x); w *= (n0 / np.maximum(np.bincount(j, w, 22), 1e-9))[j]
-            for c in range(3): m = ib == c; DM[ki, 3 * si + c] = np.average(y[m], weights=w[m]) - y[m].mean(); ES[ki, 3 * si + c] = w[m].sum() ** 2 / (w[m] ** 2).sum() / m.sum()
+            for c in range(3): m = (ib == c) & ce; DM[ki, 3 * si + c] = np.average(y[m], weights=w[m]) - y[m].mean(); ES[ki, 3 * si + c] = w[m].sum() ** 2 / (w[m] ** 2).sum() / m.sum()
             for qi, q in enumerate(Q):
                 pw = w[ph] * np.where(po, q, 1.); NN[ki, qi, 3 * si:3 * si + 3] = np.bincount(ib, w * (Kn + q * Ko), 3) / np.bincount(ib, w, 3)
                 for ci, (a, b, W) in enumerate(CUT.values()):
