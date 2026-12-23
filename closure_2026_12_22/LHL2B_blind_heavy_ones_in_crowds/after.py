@@ -1,0 +1,24 @@
+"""LHL2B, after the fact, no vote: unmeasured companions near the middle, the two halves in redshift, Simba beside DESI.  python3 -B after.py
+Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import sys; sys.dont_write_bytecode = True
+import ana, sky; from ana import *; import real; from real import hp, patches, read
+def fibre():
+    """share of heavy galaxies without a measured redshift (theirs is a neighbour's), by distance from the measured centres of the crowds"""
+    sys.path.insert(0, UP + "/RBS1_red_blue_satellite_speeds"); from rbs1_lib import catalogue; c = catalogue(); d = np.load(OUT + "/desi_main.npz"); h = np.unique(d["host"]); k = np.flatnonzero((c["lm"] >= 10.6) & (c["z"] > .01) & (c["z"] < .21)); T = cKDTree(c["u"][k]); n = np.zeros((2, 5)); re = np.array([50., 100, 200, 350, 400, 800])
+    for a in range(0, len(h), 5000):
+        s = h[a:a + 5000]; nb = T.query_ball_point(c["u"][s], .8 / c["DA"][s]); i = np.repeat(s, [len(x) for x in nb]); j = k[np.concatenate([np.array(x, int) for x in nb])]; q = (i != j) & (np.abs(c["z"][j] - c["z"][i]) * 299792 / (1 + c["z"][i]) < 2000) & (c["lm"][j] <= c["lm"][i]) & (c["lm"][j] >= c["lm"][i] - .5); i, j = i[q], j[q]; R = np.sqrt(((c["u"][i] - c["u"][j]) ** 2).sum(1)) * c["DA"][i] * 1e3; b = np.digitize(R, re) - 1; b[R < 50] = -1; g = (b >= 0) & (b < 5); np.add.at(n, (c["meas"][j][g].astype(int), b[g]), 1)
+    s = n[0] / n.sum(0); return s[[0, 1, 2, 4]]
+def fview(v, extra):
+    """a view in which a companion near another heavy galaxy is missed more often (extra: chance by ring of the nearest one within 350 kpc, beyond that 0.2)"""
+    z = np.load(OUT + "/cat.npz"); c = {k: z[k] for k in z.files}; u = directions(NV)[v]; rng = np.random.default_rng(77 + v); e1 = np.cross(u, [1., 0, 0] if abs(u[0]) < .7 else [0, 1., 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1); n = len(c["lm"])
+    # nearest neighbour in space seen along u: true neighbours only, which are what matters within one crowd
+    T = cKDTree(c["P"] % 250, boxsize=250.); pr = T.query_pairs(2., output_type="ndarray"); D = c["P"][pr[:, 0]] - c["P"][pr[:, 1]]; D -= 250 * np.round(D / 250); r = np.hypot(D @ e1, D @ e2) * float(c["kpc"]); near = np.full(n, 1e9); np.minimum.at(near, pr[:, 0], r); np.minimum.at(near, pr[:, 1], r)
+    p = np.where(near < 100, extra[0], np.where(near < 200, extra[1], np.where(near < 350, extra[2], extra[3]))); gone = rng.random(n) < p; keep = np.flatnonzero(~gone); cc = dict(c, P=c["P"][keep], V=c["V"][keep], lm=c["lm"][keep], lost=c["lost"][keep], sat=c["sat"][keep], d=c["d"][keep], A=c["A"][keep]); A = sky.view(cc, u, 1000 + v, qn=("main",), miss=0.); A[:, 2] = keep[A[:, 2].astype(int)]; return A
+if __name__ == "__main__":
+    s = fibre(); P("(1) DESI: share of heavy companions without a measured redshift, rings 1 to 4: " + " ".join(f"{x:.2f}" for x in s)); X = np.load(OUT + "/cat.npz")["P"] / 250; Hs = np.zeros((6, 27, 4, 4, NB), "f4"); rm = np.minimum((X * 3).astype(int), 2) @ np.array([1, 3, 9])
+    for v in range(0, NV, 2): A = fview(v, s); Hs += hist(Hs.shape, A[:, 1].astype(int), rm[A[:, 2].astype(int)], clas(A[:, 3]), ring(A[:, 4]), bins(A[:, 5]))
+    hs()["fib_room"] = Hs[None]; D = {k: dict(np.load(f"{OUT}/desi_{k}.npz")) for k in ("main", "near", "far")}; H = {k: hp(d, patches(d)) for k, d in D.items()}; N = hs()["n"]; n = N["main"]; b = Hs[1].sum((0, -1)); P("    companions over this box's, scaled to the edge, by class: " + str(np.round((n / b) / (n / b)[:, 3:], 2).tolist()))
+    r = read(Reader(n, src="fib_room"), H["main"]); P(f"    read with such a box: t {r['t']:+.2f} ({r['lo']:+.2f} to {r['hi']:+.2f}), n0 {r['n0']:+.2f}, n1 {r['n1']:+.2f}, {r['word']}")
+    R = Reader(n); a, f = read(R, H["near"]), read(R, H["far"]); P(f"(2) z below and above 0.12 with the same weights: S {a['S']:+.3f} +- {a['eD']:.3f} and {f['S']:+.3f} +- {f['eD']:.3f}: {(a['S'] - f['S']) / math.hypot(a['eD'], f['eD']):.1f} sigma apart")
+    m = read(R, H["main"]); h = hs()["simba_room"][0, 0]; tot = h.sum(0); q = lambda x: float(w_(x).ravel() @ R.w); Ss = q(tot); es = math.sqrt(26 * np.var([q(tot - h[i]) for i in range(27)])); P(f"(3) DESI {m['S']:+.3f} +- {m['eD']:.3f}, Simba's crowds {Ss:+.3f} +- {es:.3f} by the same method: {(Ss - m['S']) / math.hypot(es, m['eD']):.1f} sigma apart. DESI from the box at t 1.56: {(m['S'] - R.at(1.56)) / m['e']:+.1f} sigma, at 1.25: {(m['S'] - R.at(1.25)) / m['e']:+.1f}, at 0.5: {(m['S'] - R.at(.5)) / m['e']:+.1f}")
+    w = 1 / m["eD"] ** 2, 1 / es ** 2; S = (w[0] * m["S"] + w[1] * Ss) / sum(w); e = math.hypot(sum(w) ** -.5, m["eB"]); P(f"    both joined: t {R.t(S):.2f} ({R.t(S - e):.2f} to {R.t(S + e):.2f}), n0 {(S - R.at(0)) / e:+.1f}, n1 {(S - R.at(1)) / e:+.1f}"); P("LHL2 blind; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"); open(HERE + "/after.out", "w").write("\n".join(LG) + "\n")

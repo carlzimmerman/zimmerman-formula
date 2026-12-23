@@ -1,7 +1,7 @@
 """LHL2: heavy companions in crowds, DESI against the box with its lost galaxies at t. FROZEN_CRITERIA.md (06cc3ebe3e).
   python3 -W ignore -B lhl2_crowds.py checks   known answers (a) to (d); of DESI only numbers of companions
   python3 -W ignore -B lhl2_crowds.py MUTATE   (e): other satellites moved in place of the lost ones; exit 1
-  python3 -W ignore -B lhl2_crowds.py real     the reading, once
+  python3 -W ignore -B lhl2_crowds.py real     the reading, once; word B is made by lhl2_words.py
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import sys, os, json, math; sys.dont_write_bytecode = True; A = sys.argv[1:]; sys.argv = ["x"]; import lhl2_core as L; sys.argv = ["x"] + A
 import numpy as np
@@ -56,10 +56,4 @@ if __name__ == "__main__":
         for i in range(3): r = reading(DP, bx, cls=CL, use=tuple(int(j in (i, 3)) for j in range(4))); P(f"   ring {('50 to 100', '100 to 200', '200 to 350')[i]:15s} t {r['t']:5.2f} ({r['lo']:5.2f} to {r['hi']:5.2f}); {r['n0']:+.1f} from 0, {r['n1']:+.1f} from 1")
         D = DP.sum(0); wd = lambda H: np.sqrt((H[..., :50] * L.MID[:50] ** 2).sum(-1) / H[..., :50].sum(-1)); P("   spread of speeds below 1,000 km/s, ring x class: DESI " + str(np.round(wd(D)).astype(int).tolist()) + "; box t 0 " + str(np.round(wd(bx.H[iT(0.)])).astype(int).tolist()) + "; t 1 " + str(np.round(wd(bx.H[iT(1.)])).astype(int).tolist()))
         nr = lambda N: N[:3, :3].sum(1) / N[3, :3].sum(); cp = L.measured_share(); P("   companions by ring over those at 400 to 800 kpc: DESI " + " ".join(f"{x:.3f}" for x in nr(D.sum(-1))) + ", mended for galaxies without a redshift " + " ".join(f"{x:.3f}" for x in nr(D.sum(-1)) * cp[3] / cp[:3]) + "; box with all lost ones " + " ".join(f"{x:.3f}" for x in nr(res and Box("one").H[2].sum(-1))) + ", main " + " ".join(f"{x:.3f}" for x in nr(bx.H[2].sum(-1))) + ", half " + " ".join(f"{x:.3f}" for x in nr(Box("half").H[2].sum(-1))))
-        P("\nWORD B, per footing (LHL1's scoring, weight 0.8821 +- 0.1078)"); sys.path.insert(0, L.UP + "/CLR1_closing_rule"); import clr1_rule as CR, lhl1_pairs as Q; WD = json.load(open(L.UP + "/CLR1_closing_rule/words.json")); AL = (("main", .8821, .1078), ("blindalpha", .861, .095)); K0 = {"canonical": 5.87, "alt": 6.07}; w1 = lambda x: "OPEN AGAIN" if x < 3 else "ONLY STRAINED" if x < 5 else "STAYS SHUT"; w2 = lambda x: "FLOOR STANDS" if x >= 5 else "FLOOR LOWERED"; B0 = Q.score("one", 0., AL); lim = lambda t: min(max(t, -.25), 2.)
-        pts = [("DESI's t", "main", main["t"]), ("one sigma slower", "main", main["lo"]), ("one sigma faster", "main", main["hi"])] + [(n, r["q"], r["t"]) for n, r in res.items()]; SC = {n: Q.score(q, lim(t), AL) for n, q, t in pts}
-        for ft in ("canonical", "alt"):
-            ln = {}; P(f"{ft}; the sky as it was, with this weight: W1 {Q.least(B0, ft, 'kwh', 'T')[0]:.2f}, W2 {K0[ft]:.2f} by definition")
-            for n, q, t in pts: s = SC[n]; a = Q.least(s, ft, "kwh", "T")[0]; c = K0[ft] + Q.one(s, ft, 2.) - Q.one(B0, ft, 2.); d = dict(WD[ft], KWH1=w1(a), KTP1=w2(c)); l1, l2 = CR.closing(d)[0], CR.closing(d, later=True)[0]; ln[n] = (l1, l2); OUT[f"{ft}|{n}"] = dict(t=t, q=q, W1=a, W2=c, line1=l1, line2=l2, clusters=Q.least(s, ft, "kwh", "J")[0]); P(f"   {n:36s} t {t:5.2f} q {q:4s}: W1 {a:.2f} {w1(a)}, W2 {c:.2f} {w2(c)}; with clusters {Q.least(s, ft, 'kwh', 'J')[0]:.2f}; line 1 {l1}; line 2 {l2}")
-            three = {ln[n] for n, _, _ in pts[:3]}; wB = "STILL OPEN" if wA == "CANNOT TELL" or len(three) > 1 else "SETTLED: " + ln[pts[0][0]][0]; f = [n for n, _, _ in pts[3:] if ln[n] != ln[pts[0][0]]]; OUT[ft] = dict(B=wB, fragile=f); P(f"WORD B {ft}: {wB}" + (", FRAGILE (" + "; ".join(f) + ")" if f else ", no row changes it"))
         OUT["rows"] = res; json.dump(OUT, open(L.HERE + "/lhl2_real.json", "w"), indent=0, default=float); save("lhl2_real.out")
