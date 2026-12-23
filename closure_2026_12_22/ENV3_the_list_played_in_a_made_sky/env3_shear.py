@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""ENV3 step 1: ring sums per galaxy for ALL unmasked KiDS bright galaxies with 0.1 < photometric z < 0.5 and star mass in the four bins, method F of NWT30 (photometric distances, calibrated redshift distribution of the sources, no random points). ENV2's pair counter (read only).
+The galaxies of list V8 are already in ENV2's cache (sh_V8all_0); this makes the rest. nice -n 10 python3 -B env3_shear.py i/n -> scratch shall_i.npz. No profile is printed. Information only; adopts nothing."""
+from env3_lib import *
+from env2_lib import k_table; from env3_lib import _p
+part, parts = map(int, sys.argv[1].split("/")); T0 = time.time(); p = E2.load("pool"); LIB = ctypes.CDLL(os.path.join(W2, "env2_pairs.so"))
+a = ~p["masked"] & (p["zp"] > .1) & (p["zp"] < .5) & (cb(np.nan_to_num(p["lm"])) >= 0) & ~p["V"]; rows = np.flatnonzero(a); rows = rows[np.argsort(np.floor(p["dec"][rows] / .5) * 1e4 + p["ra"][rows], kind="stable")]; rows = np.array_split(rows, parts)[part]; lra, ldec, lz = p["ra"][rows], p["dec"][rows], p["zp"][rows]
+x = np.load(os.path.join(NW, "NWT32_random_points", "cache", "src_D.npz")); k = (x["zb"] <= 1200) & (x["w"] > 0); ra, dec = x["ra"][k] / 1e7, x["dec"][k] / 1e7; e = x["e"][k]; e1, e2, w, zb = e[:, 0], e[:, 1], x["w"][k], x["zb"][k] / 1e3; del e
+kf = k_table(zb, w, om=OM); H = .1 * D2R; ra = shift(ra) * D2R; dec = dec * D2R; a0, d0 = ra.min() - 1e-6, dec.min() - 1e-6; na, nd = int((ra.max() - a0) / H) + 1, int((dec.max() - d0) / H) + 1
+c = ((dec - d0) / H).astype("i8") * na + ((ra - a0) / H).astype("i8"); o = np.argsort(c, kind="stable"); cell = np.searchsorted(c[o], np.arange(na * nd + 1)).astype("i8"); del c; z0 = np.zeros(len(ra), "f4")
+SE2 = float(np.average((e1.astype(float) ** 2 + e2 ** 2) / 2, weights=w.astype(float) ** 2)); A = [np.ascontiguousarray(v[o], t) for v, t in ((ra, "f8"), (dec, "f8"), (e1, "f4"), (e2, "f4"), (z0, "f4"), (z0, "f4"), (w, "f4"), (zb, "f4"))]; del ra, dec, e1, e2, w, zb
+l = [np.ascontiguousarray(v, "f8") for v in (shift(lra) * D2R, ldec * D2R, lz + .2 + 1e-6, 1 / DA(lz), EDGE)]; O = np.zeros((len(rows), NR, 6)); D8, L8 = ctypes.c_double, ctypes.c_long; print(f"{len(rows):,} positions [{time.time() - T0:.0f} s]", flush=True)
+for i in range(0, len(rows), 40000): LIB.rings(L8(i), L8(min(i + 40000, len(rows))), *map(_p, l), *map(_p, A), D8(-1.), D8(a0), D8(d0), D8(H), L8(na), L8(nd), _p(cell), _p(O)); print(f"   {i:,} [{time.time() - T0:.0f} s]", flush=True)
+kz = kf(lz)[:, None]; np.savez(os.path.join(W, f"shall_{part}.npz"), rows=rows, num=(O[..., 0] * kz).astype("f4"), x=(O[..., 1] * kz).astype("f4"), W=(O[..., 2] * kz ** 2).astype("f4"), W2=(O[..., 3] * kz ** 2).astype("f4"), n=O[..., 5].astype("f4"), SE2=SE2, zg=np.linspace(.05, .55, 251), kg=kf(np.linspace(.05, .55, 251))); print(f"done [{time.time() - T0:.0f} s]")
