@@ -4,7 +4,7 @@
 
 ## The question
 
-The third line of the closing page hangs on one cluster, the Bullet (`../CXC2_bullet_scene`): there form B's own clock leaves the mass at the gas, while the galaxies fly on. Do other colliding clusters say the same? Twelve halves of eight clusters have published or added-up places for galaxies, gas and lens peak. 300 collisions of the clock (296 count) and 54 of halos that pass through each other were computed and held against them, each cluster with the run, the moment and the tilt that suit it best.
+The third line of the closing page hangs on one cluster, the Bullet (`../CXC2_bullet_scene`): there form B's own clock leaves the mass at the gas, while the galaxies fly on (halos of 0.5 Mpc and more; see that page's correction of 2026-12-23). Do other colliding clusters say the same? Twelve halves of eight clusters have published or added-up places for galaxies, gas and lens peak. 300 collisions of the clock (296 count) and 54 of halos that pass through each other were computed and held against them, each cluster with the run, the moment and the tilt that suit it best.
 
 ## Answer
 

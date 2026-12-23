@@ -1,7 +1,29 @@
-# CXC2 result: in the Bullet's own scene form B's clock misses the measured masses and lens peaks (n = 1, halos of 0.35 to 1.5 Mpc, momentum kept). SHUT, FRAGILE, on both footings. A clock of another shape (n = 3) gets through in one fast case
+# CXC2 result, corrected 2026-12-23: in the Bullet's own scene form B's clock (n = 1, momentum kept) misses the measured masses and lens peaks with halos of 0.5 to 1.5 Mpc. **Its smallest halo, 0.35 Mpc, gets through when the pass is seen from the side.** By this page's own list, all seen from above: SHUT, FRAGILE, on both footings
 
 2026-12-22. Criteria 024a7ce233, committed alone; amendment A1 (fifteen repairs asked for by the hostile reviewer) and program 19a8fe404d, before any case of the list was run; `DEPARTURES.md`. Not blind: the outcome was expected from CXC1.
 Information only: adopts nothing, moves no gate word, has no vote on the closing page. kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
+
+## Correction, 2026-12-23, 05:40 EST
+
+**The fault is this page's own: it looked at every off-centre pass from above only,** as if the two clusters had missed each other sideways, in the plane of the sky. They may as well have missed each other in depth. Nobody knows how the orbit of the Bullet lies. Lane CXC4 looked from the side too (`../CXC4_soft_clock_in_the_bullet`, amendment A2: `cxc4_side.out`, `cxc4_side2.out`; no vote; same program, same lines):
+
+| form B's clock, 300 kpc off at the start | from above (this page), 2,700 / 4,740 km/s | from the side, 2,700 / 4,740 km/s |
+|---|---|---|
+| **0.35 Mpc** | 72.5 / 86.2, SHUT | **5.9 WINDOW** / 16.9 CANNOT TELL |
+| 0.5 Mpc | 257 / 297, SHUT | 217 / 222, SHUT |
+| 0.7 Mpc | 349 / 375, SHUT | 319 / 333, SHUT |
+| 1 Mpc | 217 / 308, SHUT | 213 / 315, SHUT |
+| 1.5 Mpc | no scene / 181, SHUT | not run / 207, SHUT |
+
+The blind second program (particles instead of a grid, `../CXC4B_blind_soft_clock`), asked for the same view, agrees: **9.8 WINDOW** at 0.35 Mpc (4,430 km/s), 205 SHUT at 0.5 (2,970 km/s). At 150 kpc the side view is SHUT at every size run (0.35 Mpc: 133 and 194; 0.5: 245 and 361; 0.7: 450; 1 Mpc: 334). Head on both views are the same.
+
+**What the word SHUT may be quoted for from now on:** halos of 0.5 Mpc and more, for starts up to 300 kpc off centre (published: 0 to 256), from either side. **Not for 0.35 Mpc:** there the Bullet alone gives no verdict. "0.35 to 1.5 Mpc" in the old title is withdrawn for the smallest size.
+
+**The second fault: wide passes.** The old limit said that at 450 and 600 kpc the clock is SHUT too. That rested on four runs at 2,700 km/s with halos of 0.5 and 1 Mpc. Wide passes that are faster, or have a smaller halo, can get through (CXC4, amendment A1, `cxc4_wide.out`): 0.5 Mpc from about 530 kpc of closest distance on (misfit 9 to 14), 0.35 Mpc from about 380 kpc on (4.3 from the side; from above 17 to 24, CANNOT TELL, and WINDOW from about 450 kpc on). The published fits start closer than that.
+
+**What still speaks against 0.35 Mpc is not the Bullet.** A clock that stiff pulls too hard far out in heavy galaxies: 18.5 / 22.4 errors in OFC2's count, 19.2 / 22.9 with clusters, no lone pair used. Asked by heavy galaxies, clusters and the Bullet's kindest view together, form B's clock stands at 8.5 / 10.2 errors or more at every size (`../CLR1_closing_rule/addendum2_own_clock.out`, after the fact, no vote). A clock that serves clusters alone, with a stiffness of its own there, may have halos of 0.35 to 0.5 Mpc (OFC1), and at the small end the Bullet no longer shuts it.
+
+**The words below are those of this page's own list and stand as they were printed.**
 
 ![The two halos in the scene](cxc2_figure.png)
 
@@ -77,9 +99,10 @@ In the table the clock carries galaxies of 1.5e12 solar masses, the streams none
 - Of the 54 clock cases with a reading, 30 (every halo of 0.35 and 0.5 Mpc, some of 0.7) need a start 2.5 to 4.9 times faster than free fall, and pass at 7,200 to 10,300 km/s. Without them the word is still SHUT (24 cases, smallest misfit 181).
 - Six cases of R = 1.5 Mpc at 2,700 km/s have no scene: even from rest they come out too fast.
 - **The kindest case is the smallest size run,** and at 300 kpc the misfit falls from 257 (0.5 Mpc) to 72.5 (0.35 Mpc). Below 0.35 Mpc this page says nothing.
-- One cluster, one distance, one set of published masses. The published offsets at the start are 0 to 256 kpc; at 450 and 600 kpc, run without a vote, the clock is SHUT too (misfit 88 to 211), while crossing streams of 0.5 Mpc fit at 450 kpc.
+- One cluster, one distance, one set of published masses. The published offsets at the start are 0 to 256 kpc; at 450 and 600 kpc, run without a vote at 2,700 km/s with halos of 0.5 and 1 Mpc, the clock is SHUT too (misfit 88 to 211), while crossing streams of 0.5 Mpc fit at 450 kpc. *Corrected 2026-12-23: not at every speed and size; see the top.*
+- **Later lanes, no vote here.** Eight other colliding clusters cannot decide this question at all (`../CXC3_other_collisions`). The clock that is soft where it is held was put into this scene by CXC4.
 - Of the error on the lens peaks, 0.195, a part of 0.15 is an earlier page's own. With 0.125 the word is still SHUT.
 
-**Form B as adopted is not touched:** it puts the halos of clusters in by hand (rule 5). Shut, for these sizes and with momentum kept, is the hope that its own equation (n = 1) makes them in the Bullet.
+**Form B as adopted is not touched:** it puts the halos of clusters in by hand (rule 5). Shut, for halos of 0.5 Mpc and more and with momentum kept, is the hope that its own equation (n = 1) makes them in the Bullet.
 
 Termination line: CXC2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

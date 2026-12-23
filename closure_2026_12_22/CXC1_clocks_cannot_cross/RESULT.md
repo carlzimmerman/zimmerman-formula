@@ -1,4 +1,4 @@
-# CXC1 result: colliding clusters against one clock. SHUT as frozen, but a hostile review broke the measure: after the repairs CANNOT TELL here and WINDOW in the blind second program, whose milder word counts. The clean version is CXC2, SHUT in both programs
+# CXC1 result: colliding clusters against one clock. SHUT as frozen, but a hostile review broke the measure: after the repairs CANNOT TELL here and WINDOW in the blind second program, whose milder word counts. The clean version is CXC2, SHUT in both programs for halos of 0.5 Mpc and more (corrected 2026-12-23: the smallest halo, 0.35 Mpc, gets through when seen from the side)
 
 2026-12-22. Criteria 02ae6bb91c, committed alone; amendments A1 (a87af1e8f5), A2 (2bf90f0c3a), A3 (cb2f526854), A4 (8c460fcb99); hostile review in `review/`; proofs in `CXC1.lean` and `CXC1_JUMP.lean`; `DEPARTURES.md`. Designed after the first results of OFC1.
 Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
