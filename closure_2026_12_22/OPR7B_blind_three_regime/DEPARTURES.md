@@ -1,0 +1,14 @@
+# OPR7B departures from the plan (BLIND_PLAN.md, 5d37ffe1d2)
+
+2026-12-22. Everything here was done without opening any script, output or result of OPR7, OPR6 or OPR8.
+
+1. **Field solver.** A first solver (a boundary-value routine) was far too slow and gave no number. It was replaced by outward shooting in C (`b7.c`), as the plan's table says. No halo number came from the first one.
+2. **Rotation curves, count (b), changed after its known answer was seen.** The first version gave 31 galaxies at theta 0.8, 10 per Mpc, canonical, where CLF3 has 35. It let a galaxy pass if no halo can end at its last point. Such galaxies now fail (b). After the change: 35 (35) canonical, 39 (39) alt. This count has no vote except in the strict word. Counts (a) and (c) were not touched.
+3. **KiDS known answer.** My program first asked for 0.03 on all six numbers at once, tighter than the plan's 0.3 errors and 0.03 in shape ratio, and missed it by 0.0005 on one chi2 (1.16 against 1.19). The program now uses the plan's lines; the miss is still printed.
+4. **Groups.** The switch is taken at the measured pull, as planned. The same bracket with the switch at the model's own pull is printed beside it and has no vote.
+5. **Stiff energy at 0.1 MeV.** My first run gave 0.129 of radiation because it set the redshift as if electrons and positrons were all still there. The redshift now comes from the entropy really left at that temperature. OPR7's rule reads mu itself, so no gate changed.
+6. **Shell program.** The first version read a shell's pull from the grid and left 84 per cent of the pull unbalanced in a halo at rest. The pull now comes from the charge inside each shell; what is left is below 0.02 per cent. The step was then made twice as long (0.1 of the shortest orbit time) to finish on a busy machine.
+7. **Growth program tidied after its run** (dead branches removed); run again with the final file.
+8. **Health check of the derivatives.** The first runs missed (largest 6.5, then 0.9) because the difference step in S jumped over the switch at S near 1e6. The step is now kept inside one branch. The closed derivatives were not changed.
+9. **Shell program, second repair.** A later version of the field step stopped too early: it could call a step settled when the line search had only stuck. The energy check of the plan caught it (field energy changed by 74 where the switch's work was 2). The step now ends only when the field equation itself is met to 1e-9 of the charge. The shell numbers in RESULT.md are from the repaired program; the energy check then holds to 1e-4.
+10. **G8, how the starts are read.** Start A is 2 w before the middle of the switch; start B is when the stiffness has come down to 30 per Mpc. A static halo has to stay at both masses for the same charge. This was fixed after the first three halos' histories had been seen, because the plan did not say how the starts combine.
