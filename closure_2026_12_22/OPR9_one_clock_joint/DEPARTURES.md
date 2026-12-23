@@ -1,0 +1,3 @@
+# OPR9 departures
+
+- **D1, after the first run.** The frozen check "the sums known by hand come back within 0.05" fails at 5 per Mpc: 6.65 against 6.6 (canonical) and 7.95 against 8.1 (alt). The hand sums were given to one decimal and were not made with the milder program at every place. The line was not loosened; the program still prints FAIL and exits 1. In its place a stricter check was added: the curves' term against the column "SPARC" that OPR6's own grading program printed (`../OPR6_heavy_galaxy_halo/opr6_grade.out`). Largest difference 0.0047 (canonical) and 0.0042 (alt). No score, rule or word was changed.
