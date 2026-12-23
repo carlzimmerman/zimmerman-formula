@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RBC1 step 4 (FROZEN_CRITERIA.md): the two skies added, words A to D, for both programs. Written before any need on the new sky was read. desi = the DESI sky on the common star mass and label (DEPARTURES D4), mss2 = as MSS2 left it (a row, no word). python3 -W ignore -B rbc1_join.py speeds <new|desi|mss2> | rows <k> | weigh | second <new|desi|mss2> | mix | join -> _external_data/rbc1/out/, rbc1_join.out, .json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing."""
+"""RBC1 step 4 (FROZEN_CRITERIA.md): the two skies added, words A to D, for both programs. Written before any need on the new sky was read. desi = the DESI sky on the common star mass and label (DEPARTURES D4), mss2 = as MSS2 left it (a row, no word). python3 -W ignore -B rbc1_join.py speeds <new|desi|mss2> | rows <k> | weigh | second <new|desi|mss2> | mix | join [main] -> _external_data/rbc1/out/, rbc1_join.out, .json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing."""
 import os, sys, json; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); C22 = os.path.dirname(HERE); REPO = os.path.dirname(C22); X = os.path.join(REPO, "_external_data"); OUT = os.path.join(X, "rbc1", "out"); os.makedirs(OUT, exist_ok=True); import numpy as np
 TA, TB, TC, TD = (os.path.join(X, "rbc1", t, "repo") for t in "abcd"); TREE = dict(new=TA, desi=TC, mss2=os.path.join(X, "mss2", "shadow", "repo")); CFG = dict(new="f0", desi="idx", mss2="main"); FEET = ("canonical", "alt"); BR = os.path.join("MSS2_all_repairs", "blind_repeat"); C = os.path.basename(C22); SKY = ("new", "desi")
 PREP = dict(new=os.path.join(TB, "_external_data", "mss2_blind"), desi=os.path.join(TD, "_external_data", "mss2_blind"), mss2=os.path.join(X, "mss2_blind")); part = sys.argv[1]; J = lambda n: os.path.join(OUT, n + ".json"); dump = lambda o, n: json.dump(o, open(J(n), "w"), indent=1, default=float)
@@ -54,9 +54,9 @@ def wordC(x0, xs, ed): a, b = xs[0] - 2 * xs[1] > 0, x0[0] - xs[0] - 2 * ed > 0;
 def wordD(v, e): return "FASTER" if v > 2 * e else "SLOWER" if v < -2 * e else "NOT SEEN"
 if part == "join":
     O = []; R = {}; P = lambda s="": (print(s), O.append(s)); rd = lambda n: json.load(open(J(n))); ex = lambda v: f"{np.exp(v[0]):.2f} [{np.exp(v[0] - 2 * v[1]):.2f}, {np.exp(v[0] + 2 * v[1]):.2f}]"; P("RBC1: the two skies added. X = need of red over blue at equal star mass; brackets are 2 errors. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing")
-    main, sec = ({s: rd(n + s) for s in TREE} for n in ("speeds_", "second_")); W = rd("weigh"); K = {s: np.load(os.path.join(t, "_external_data", "knd1", "real", "main.npz")) for s, t in TREE.items()}
-    KJ = {s: json.load(open(os.path.join(PREP[s], "knd1_" + CFG[s], "knd1_blind.json"))) for s in TREE}; KJ["mix"] = json.load(open(os.path.join(PREP["new"], "knd1_mix", "knd1_blind.json"))); sys.path.insert(0, os.path.join(TA, C, "KND1_what_kind")); from knd1_core import lnN, NS_
-    P(f"pairs red / blue: new sky {main['new']['pairs']}, DESI {main['desi']['pairs']} (MSS2 {main['mss2']['pairs']}); second program {sec['new']['pairs']}, {sec['desi']['pairs']}"); RED = "slope from red alone"
+    ONE = len(sys.argv) > 2; main, sec = ({s: rd(n + s) for s in TREE} if n[0] == "s" and n[1] == "p" or not ONE else None for n in ("speeds_", "second_")); W = rd("weigh"); K = {s: np.load(os.path.join(t, "_external_data", "knd1", "real", "main.npz")) for s, t in TREE.items()}
+    KJ = {} if ONE else {s: json.load(open(os.path.join(PREP[s], "knd1_" + CFG[s], "knd1_blind.json"))) for s in TREE}; KJ["mix"] = None if ONE else json.load(open(os.path.join(PREP["new"], "knd1_mix", "knd1_blind.json"))); sys.path.insert(0, os.path.join(TA, C, "KND1_what_kind")); from knd1_core import lnN, NS_
+    P(f"pairs red / blue: new sky {main['new']['pairs']}, DESI {main['desi']['pairs']} (MSS2 {main['mss2']['pairs']})" + ("" if ONE else f"; second program {sec['new']['pairs']}, {sec['desi']['pairs']}")); RED = "slope from red alone"
     def need(p, s, f, q):                                                 # ln N at own central speeds, KND1's hosts
         if p == "main": return sm(K[s][q + "0"][:, FEET.index(f)])
         h = KJ[s]["headline"][f]; i = ("blue", "red").index(q); return [np.log(h["N_blue_red"][i]), h["N_err"][i] / h["N_blue_red"][i]]
@@ -74,7 +74,7 @@ if part == "join":
         h = KJ["new"]["headline"][f]; return [h["slope_lnW_blue_red"][1], h["slope_lnW_err"][1]]
     for f in FEET:
         R[f] = {}; P(f"\n===== {f} =====")
-        for p, D in (("main", main), ("second", sec)):
+        for p, D in (("main", main), ("second", sec))[:1 if ONE else 2]:
             r = R[f][p] = {}; P(f"-- {'this program' if p == 'main' else 'second program'}"); x = {}; bad = []
             for nm in ("one", "own"): a, b = (D[s][f"{f}|{nm}"]["X"] for s in SKY); x[nm] = add(a, b); bad += [abs(x[nm][2]) > 2.5]; P(f"  A, {nm + ' slope' + ('s' if nm == 'own' else ''):10s}: X new sky {ex(a)}, DESI {ex(b)}, apart {x[nm][2]:+.1f} errors, together {ex(x[nm])}"); r["X_" + nm] = [a, b, x[nm][:3]]
             r["A_new"] = wordA([D["new"][f"{f}|{n}"]["X"] for n in x]); r["A"] = "SKIES DISAGREE" if any(bad) else wordA([v[:2] for v in x.values()]); P(f"  WORD A: {r['A']}   (new sky alone: {r['A_new']})"); lf = {}; bad = []
@@ -92,7 +92,8 @@ if part == "join":
             o = {n: (D["mss2"][f"{f}|{n}"]["X"], add(D["new"][f"{f}|{n}"]["X"], D["mss2"][f"{f}|{n}"]["X"])) for n in x}; g = [need(p, "mss2", f, q) for q in ("red", "blue")]; h = [need(p, "desi", f, q) for q in ("red", "blue")]; r["mss2"] = {n: [v[0], v[1][:3]] for n, v in o.items()}
             o2 = {n: add([D["new"][f"{f}|{n}"]["X"][0] - .13, D["new"][f"{f}|{n}"]["X"][1]], D["desi"][f"{f}|{n}"]["X"]) for n in x}; P("  row, 0.13 taken off the new sky's ln X (DEPARTURES D6, no word): X together " + "; ".join(f"{n} {ex(v)}" for n, v in o2.items()))
             P("  row, MSS2's DESI star masses (no word): " + "; ".join(f"X {n} {ex(v[0])}, with the new sky {ex(v[1])}" for n, v in o.items()) + f"; need red {np.exp(g[0][0]):.2f} -> {np.exp(h[0][0]):.2f}, blue {np.exp(g[1][0]):.2f} -> {np.exp(h[1][0]):.2f} on the common star mass")
+        if ONE: continue
         R[f]["final"] = {w: R[f]["main"][w] if R[f]["main"][w] == R[f]["second"][w] else "NOT DECIDABLE HERE (the programs differ)" for w in "ABCD"}; P(f"FINAL [{f}]: " + "; ".join(f"{w}: {v}" for w, v in R[f]["final"].items()))
     P("\nRows, new sky alone, this program, X with one slope / own slopes (no word)")
     for k in range(len(ROWS)): v = rd(f"row{k}"); P(f"  {v['name']:22s} pairs {v['pairs'][0]:5d} / {v['pairs'][1]:4d}   " + "   ".join(f"[{f}] {ex(v[f + '|one']['X'])} / {ex(v[f + '|own']['X'])}" for f in FEET))
-    open(os.path.join(HERE, "rbc1_join.out"), "w").write("\n".join(O) + "\n"); json.dump(R, open(os.path.join(HERE, "rbc1_join.json"), "w"), indent=1, default=float)
+    open(os.path.join(HERE, f"rbc1_join{'_main' if ONE else ''}.out"), "w").write("\n".join(O) + "\n"); json.dump(R, open(os.path.join(HERE, f"rbc1_join{'_main' if ONE else ''}.json"), "w"), indent=1, default=float)
