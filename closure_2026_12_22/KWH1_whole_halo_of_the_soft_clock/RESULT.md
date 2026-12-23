@@ -1,6 +1,6 @@
 # KWH1: the clock that is soft where it is held, with its whole halo, is no longer shut by lone galaxies. ONLY STRAINED.
 
-2026-12-22. Criteria frozen in f74a9e5985. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. **First program only: the blind second program is still being written, and the milder word counts.**
+2026-12-22. Criteria frozen in f74a9e5985. Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. **Final: a blind second program (KWH1B) gives the same words.**
 
 | | canonical | alt |
 |---|---|---|
@@ -14,7 +14,7 @@
 
 - **The old verdict came from where the halo was cut.** CLF5 found that this clock's halo bends far too little light (5.7 errors at 6.3 per Mpc, more above). That halo stopped where the stiffness sets in. The same equations also let charge rest further out: a core that keeps the law, an empty gap, and a shell of charge around it.
 - **With the shell, light stops objecting** at 3.5 and 5 per Mpc: 0.0 to 2.0 errors at theta 0.5, by each setting's kindest row.
-- **Now lone pairs object.** All that charge has to be pushed along when two galaxies fall towards each other, so they fall too slowly: 3.4 and 3.6 errors at 5 per Mpc, about 4.1 to 4.4 at 3.5. This objection is not firm: see test 2 below.
+- **Now lone pairs object.** All that charge has to be pushed along when two galaxies fall towards each other, so they fall too slowly: 3.4 and 3.6 errors at 5 per Mpc, about 4.1 to 4.4 at 3.5. Two other ways to count are in test 2 below; the kinder one is not this equation's.
 - **Rotation curves do not object** at the best setting. The shell squeezes the core, but only 2 per cent of the SPARC galaxies are measured beyond it. Inside the core the pull is the law's to better than 5 per cent (`kwh1_inside.out`).
 - **Clusters want about 6 to 8 per Mpc and never fit well:** 3.5 errors at best. One clock for galaxies and clusters stays shut, by a small margin.
 
@@ -34,9 +34,28 @@ This is not evidence for form B. Ordinary halos fit the same light as well or be
 
 Theta 0.8 and 0.95 do worse: 4.1 / 4.4 and 4.2 / 4.4 at best. All rows: `kwh1_joint.out`.
 
+## The blind second program
+
+KWH1B (`KWH1B_blind_whole_halo`) was written from the frozen criteria alone, with its own halos, light bending and cluster reading, and saw no number of this lane. It ran five settings, theta 0.5 at 3.5, 5 and 6.3 per Mpc and theta 0.8 at 6.3 and 10. Kindest row for light:
+
+| | canonical: this lane / blind | alt: this lane / blind |
+|---|---|---|
+| light, theta 0.5 at 3.5 | 0.0 / 0.0 | 0.0 / 0.0 |
+| light, theta 0.5 at 5 | 0.0 / 0.7 | 2.0 / 2.4 |
+| light, theta 0.5 at 6.3 | 3.0 / 2.7 | 3.6 / 3.3 |
+| light, theta 0.8 at 6.3 | 4.8 / 4.8 | 5.1 / 5.2 |
+| light, theta 0.8 at 10 | 4.8 / 4.9 | 4.5 / 4.6 |
+| clusters, all five settings | equal to 0.03 | equal to 0.03 |
+| **galaxies, best** (light with this lane's pairs) | **3.36 / 3.44** | **4.09 / 4.27** |
+| **everything, best** | **5.35 / 5.36** | **5.61 / 5.64** |
+
+- **Both words are the same on both footings,** with the best setting for galaxies again at 5 per Mpc, theta 0.5. For everything on alt this lane's best is at 8 per Mpc, which the blind program did not run; its own best is at 6.3.
+- At a softer push canonical turns to OPEN AGAIN with the blind light too (2.74), so FRAGILE stays.
+- The pairs with this halo have been counted by one program only. For one stiffness everywhere three programs agree to 0.7.
+
 ## What it hangs on
 
-- **The rows named beforehand.** With the push cut by (1 + mu d) exp(-mu d), canonical turns to OPEN AGAIN (2.65); alt stays (3.46). With 0.3 for the clusters' common error, "everything" turns to STRAINED on both (4.4 / 4.9). Theta 0.8 only and X up to 60 turn nothing.
+- **The rows named beforehand.** With the push cut by (1 + mu d) exp(-mu d), canonical turns to OPEN AGAIN (2.65); alt stays (3.46). OPR10 finds that softer push milder than this term's own equation gives. With 0.3 for the clusters' common error, "everything" turns to STRAINED on both (4.4 / 4.9). Theta 0.8 only and X up to 60 turn nothing.
 - **The kindest row.** The frozen rule takes the kindest of CLF5's seven rows for each setting. Each row alone gives the same word: 3.4 to 4.4 (canonical), 4.1 to 4.97 (alt). On alt the main row alone is a hair under the line of 5 (`kwh1_after.out`, no vote).
 - **How good the fits are.** Main row, chi-square for 44 rings: ordinary halos 48.7; this halo 57.0 / 60.8 at 5 per Mpc and 52.8 / 58.7 at 3.5; its core alone 113 to 175 at 6.3 to 16 (CLF5).
 - **What the galaxies must be.** At the best setting ordinary matter is 1.7 to 3.0 times the catalogue's stars, at the top of its range in one mass bin. The resting charge is 6 to 17 times the ordinary matter; the cosmic share is 5.41.
@@ -59,7 +78,9 @@ Both the whole halo and ordinary halos have 9 free numbers in this fit. The choi
 - frozen count: 3.4 / 4.1, ONLY STRAINED;
 - the pairs weigh only what their own halos hold: **4.9 / 5.5, STRAINED / SHUT**.
 
-The word stays the frozen one. Nobody has shown whether such free charge exists beside a resting halo. OPR8 found the same hinge on its own (its weak point 1): if only the held charge pushes, pairs allow every stiffness from 2 up.
+The word stays the frozen one. OPR8 found the same hinge on its own (its weak point 1): if only the held charge pushes, pairs allow every stiffness from 2 up.
+
+**Added later the same evening: the first of the three is not this equation's.** OPR10 (`OPR10_does_loose_charge_push`) shows that in the clock's equation charge that feels no push must lie perfectly even, held or not. Weight that lensing can find is not even, so it pushes. This lane looked for two ways out, a charge read off wrongly in the soft branch and a flux that stays when the pull is gone, and found neither (`kwh1_charge.out`). So 1.9 / 2.2 cannot be used, and the pairs' objection is firmer than this test first suggested. One gap is left: charge in several streams at one place, for which the equation has no single clock. The frozen count already has it this way: all charge pushes, and only what a galaxy holds takes part in the slowing.
 
 **3. The core keeps its charge, if it is a little smaller** (`kwh1_edge.out`). In the gap the clock's push and the pull nearly balance. A core that fills the whole soft zone sits on the edge: in the heaviest bin slipped charge would be driven out to the shell. A core that ends at 0.8 of the soft zone holds: slipped charge falls back, and it carries the same shell. It is about 15 to 20 per cent smaller. Then 5 to 6 per cent of the SPARC galaxies are measured beyond it at 5 per Mpc, on the line, and about 1 at 3.5 (`kwh1_price.out`). Only slow slipping of single bits of charge was tested, not the whole halo's swings.
 
