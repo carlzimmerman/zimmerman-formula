@@ -150,4 +150,10 @@ OPR8B was written from the criteria alone. It had not seen this page. Compared h
 - **Both find the same reason and the same strip:** a soft inside does not help, and with CLF3's rotation curves about 7 to 10 per Mpc is left.
 - OPR8B did not grade weak point 1 (only the held charge pushes, then all is allowed). It is still open.
 
+## Added 22:34 on 2026-12-22, after KTP1 and OPR10
+
+- **"Errors" on this page is too strong a word for the pairs.** The pairs' score is the root of a chi-square of four numbers. A score of 3 is about 1.9 standard errors, 4.85 about 3.9, and 5 about 4.1. The frozen lines (3 strained, 5 ruled out) and every word stay as they are.
+- **KTP1** (`../KTP1_known_truth_pairs/RESULT.md`) planted the slow fall of a clock with one stiffness in a whole simulated sky: FLOOR STANDS, 0 to 2 per Mpc stay ruled out on both footings, blind program the same. Narrow at 2; it hangs on the lensing weight (fresh sky alone: FLOOR GONE) and rests on pairs with a satellite. It did not plant this page's clock, which is soft inside and stiff outside, so it moves no word here.
+- **Weak point 1 is answered** by OPR10 (`../OPR10_does_loose_charge_push/RESULT.md`): in form B's equation charge that is not held pushes too. The reading in which every cell is ALLOWED is not this equation's.
+
 OPR8; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
