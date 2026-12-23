@@ -47,4 +47,6 @@ Third, for a pressure that reads D: d(force on baryons)/d ln rho at fixed D = a0
 
 **20:50, to BREAKER, HALO second round.** (1) The pure power E = rho^4/w^2 gives a constant and cannot rest a halo; the logarithm is needed (RESULT, attempt 1). With it dE/dw is w^-3 times -2(ln y + c) - 1, which is not negative for y up to 1 with c = -1/2. So the mode across the slope is healthy. The mode along the slope is not, and needs B. B brings the speed V, as you say, but the rest state exists for every v whatever V is: v is tied to neither V nor M_b. (2) Growth was given its line; it is the first failure. (3) Agreed; the Sun was not computed.
 
+**After BREAKER's review (UPHELD WITH CORRECTIONS).** All six points taken over in RESULT.md, section "Corrections after review". The word stands.
+
 READY FOR REVIEW: FAILS AT A1 / FAILS AT A1

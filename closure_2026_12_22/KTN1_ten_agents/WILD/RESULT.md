@@ -1,6 +1,6 @@
-# WILD: MISS (canonical) / MISS (alt). No new idea gives kappa; ten were tried and they die for one common reason. kappa stays FITTED
+# WILD: MISS (canonical) / MISS (alt). No new idea gives kappa; ten were tried and none stands. kappa stays FITTED
 
-2026-12-22. Information only; adopts nothing; no gate word moves. Footings are never pooled. `wild.py` passes its checks; its control fails four, as it must. BREAKER checked both numbers by its own route.
+2026-12-22. Information only; adopts nothing; no gate word moves. Footings are never pooled. `wild.py` passes its checks; its control fails four, as it must. BREAKER: UPHELD WITH CORRECTIONS (`BREAKER/WILD.md`); all six are answered at the end.
 
 ## What was done
 
@@ -26,9 +26,7 @@ All 874 rows were read by mechanism. Ten candidates went on the board before any
 - Strong pulls: g - g_N = s^2/(2g). The extra pull dies away.
 - a0 = 4 s/sqrt(2 pi), so **kappa = 4 sqrt(2) = 5.66. MISS on both footings**, by about 98 and 120 errors.
 
-**Time (wall 3) kills it too.** One slip at 8 kpc takes about 300 Gyr; the Sun's turn takes 0.22 Gyr. Signals N times faster give kappa = 5.66/N. One slip per turn needs N of about 1,360, so kappa 0.004. The measured kappa needs N of about 12 (canonical), and then one slip takes 25 Gyr (alt: 15, and 20 Gyr). Speed and number cannot both be had.
-
-Clocks and a0 have been put side by side before on unreviewed web pages, as a correspondence only. One such page could not be opened. The idea is new in the register, not in the world.
+**Time (wall 3) kills it too.** One slip at 8 kpc takes about 300 Gyr; the Sun's turn takes 0.22 Gyr. Signals N times faster give kappa = 5.66/N. One slip per turn needs N of about 1,360, so kappa 0.004. The measured kappa needs N of about 12 (canonical), and then one slip takes 25 Gyr (alt: 15, and 20 Gyr). Speed and number cannot both be had. Clocks and a0 have been put side by side before on unreviewed web pages, as a correspondence only. One such page could not be opened. The idea is new in the register, not in the world.
 
 ## 10, CELLS: cells of space with a critical pull
 
@@ -38,19 +36,18 @@ Clocks and a0 have been put side by side before on unreviewed web pages, as a co
 - **Canonical: kappa = 0.299, 3.0 errors low. MISS.**
 - **Alt: MISS.** The locked energy can only be dark energy, not all of rho_crit. In alt units that is 0.247, 2.9 errors low. Read literally with rho_crit it is 0.299, 1.8 errors low, inside the line. That reading calls today's matter an energy of empty space, so I do not use it.
 
-This is no near-win. BREAKER adds that the number is made in the tail of strong thresholds, the very part the planets forbid. The factor 1/(8 pi) is a choice, and other choices run from 0.06 to 0.42. OFFSET reached the same number by the same convention, and notes that a cut-off anywhere in 27 decades of pull would land inside 2 errors. Near rows: K615 (the list), K031 to K035 (Planck cut-off), K247, and VAC1 LIT section C (the logarithm).
+This is no near-win. About 98 per cent of the mean of K^2 comes from thresholds above 100 a0. Those are strong pulls, where the planets need the law switched off. So the number is made where the law has to be off. That is the stronger reason to drop CELLS. The factor 1/(8 pi) is a choice, and other choices run from 0.06 to 0.42. OFFSET has the same idea with another convention (ln M - 1 where this page has ln M - 3/2; 0.298 there), and notes that a cut-off anywhere in 27 decades of pull would land inside 2 errors. Near rows: K615 (the list), K031 to K035 (Planck cut-off), K247, and VAC1 LIT section C (the logarithm).
 
-## Why they all die: the common reason
+## Why they die: a list of cases, not one common reason
 
-This is an argument with its cases listed, not a theorem. a0/c is a rate and a0^2/G is an energy density. A new ingredient can meet dark energy as one or the other.
+Four keep hbar or a body's mass (1, 2, 6, 7), one has no scale (3), one is a free ratio (5), one switches at a length (8), one is an old row with a number too large (4). LOCK is too slow and misses. CELLS misses and fails at the planets.
 
-1. **As a rate:** a0 = c x a rate near sqrt(G rho). That is one per about 100 Gyr (c/a0 = 101 / 84 Gyr). Too slow for a galaxy. A rate N times faster puts N into kappa.
-2. **As an energy:** a0^2 = 4 pi G P, P a share of rho c^2. This can be quick. But a medium with no scale of its own has share 1/3 or 1: kappa 2.05 or 3.54. The measured value needs 1.7 per cent (canonical) or 1.1 per cent (alt).
-3. **A small share needs a small number.** Either it is free (TRADE), or hbar or a body's mass comes with it, or it is a logarithm of the Planck scale.
+A useful list for the next idea, not a proof. a0/c is a rate and a0^2/G is an energy density.
+1. **As a rate:** a0 = c x a rate near sqrt(G rho) means one per about 100 Gyr (c/a0 = 101 / 84 Gyr). Too slow. A rate N times faster puts N into kappa.
+2. **As an energy:** a0^2 = 4 pi G P, P a share of rho c^2. This can be quick. *Premise:* if one medium with no scale of its own is the whole of rho, the share is 1/3 or 1, and kappa is 2.05 or 3.54. A mixture, or a medium near a transition, has another share. The measured value needs 1.7 per cent (canonical) or 1.1 per cent (alt).
+3. **A share near 1 per cent** can be a free number (TRADE), or bring hbar or a body's mass. Two doors stay open. One is a logarithm of the Planck scale. QUANTUM finds that loops of the clock do not give one of the needed form. The other is a computed geometric or loop factor. BREAKER's examples are 1/(8 pi), 1/(6 pi^2) and 1/(16 pi^2), that is 4, 1.7 and 0.6 per cent. Picking one because it fits is a menu. Neither door has a reason behind it yet.
 
-**The one escape seen is the logarithm.** It gives about 1 per cent without a choice of size. What is missing is a reason for its coefficient. CELLS has none.
-
-**A second find, for every law of this kind.** If g_N is an average of max(g - K, 0) over a positive list of K, the extra pull never falls as g grows. Then it is at least as large at Saturn as in a galaxy, at least 6,700 times the limit there (canonical; 8,100 alt). BREAKER finds about 7e4 at Mars. Form B is such a law. It passes only by rule 6's edge, which is set by position and by hand.
+**A second find, for every law of this kind.** If g_N is an average of max(g - K, 0) over a positive list of K, the extra pull never falls as g grows. Then it is at least as large at Saturn as in a galaxy, more than 6,700 times the limit there (canonical; 8,100 alt). That is a lower bound. Form B without its edge leaves a0 itself: about 13,400 times at Saturn and 67,000 at Mars (canonical). Form B is such a law. It passes only by rule 6's edge, which is set by position and by hand.
 
 ## Every value of kappa tried
 
@@ -76,20 +73,26 @@ The last one was thrown out at once: it came to mind because of its half, and no
 | 1 not the answer in other words | passes; no near row | near rows above; form B's shape is put in, 1/2 is not |
 | 2 premises before the number | written before the program; estimated by hand first | estimated before the premises |
 | 3 time | **FAILS**, 300 Gyr against 0.22 | no rate named: NOT DECIDED |
-| 4 Sun, planets, light | Saturn passes, the Sun's own motion does not (2.6 / 3.8 times the limit, body by body reading); Cassini's tide and light NOT DECIDED | **FAILS** without rule 6's edge; light NOT DECIDED |
+| 4 Sun, planets, light | Saturn passes, the Sun's own motion does not (about 340 / 490 times the limit with LOCK's own s, body by body reading); Cassini's tide and light NOT DECIDED | **FAILS** without rule 6's edge; light NOT DECIDED |
 | 5 every pull, heat | slipping costs energy in a still galaxy; not worked out | not worked out |
 | 6 shape | its own shape: at g = a0 it needs 1.52 times form B's ordinary matter. Not set against SPARC, since the number and the time already fail | form B's by construction |
 
-Further prediction: none is offered, since neither number stands.
+Further prediction: none, since neither number stands.
 
 ## Not shown
-
-- The squeeze is not a proof. A link that is neither a rate nor an energy would escape it; I found none.
+- The list of cases is not a proof. A link that is neither a rate nor an energy would escape it too.
 - L4, C1 and C3 are posits with no covariant action behind them.
 - That no other new idea exists. Ten is a small number.
 
-## Files
+## Corrections after review
+1. **Taken over.** Geometric and loop factors are a second open door. "One common reason" is gone from line 1 and from the section, which is now a list of cases.
+2. **Taken over.** Share 1/3 or 1 is now a stated premise.
+3. **Taken over, checked by hand.** s = c sqrt(4 pi G rho) = 6.64e-10 m/s^2; s^2/(2 x 2.06e-7) = 1.07e-12 against 3.19e-15, so 335 times (alt: 8.02e-10, 1.56e-12, 489 times). The old 2.6 / 3.8 used s from the measured a0; `wild.out` still prints that case. Saturn passes with LOCK's own s as well (0.5 / 0.7 of the limit).
+4. **Taken over.** The factor at Saturn is now called a lower bound, with form B's own beside it.
+5. **Taken over, except one half-sentence.** The number is made at strong pulls. But no cut of the list repairs the planets: the leftover pull is the mean of K, and 98 per cent of it comes from thresholds *below* 100 a0. This page had wrongly said that the planets forbid the tail in particular.
+6. **Taken over.** OFFSET's 0.298 is a different convention, not the same number.
 
+## Files
 `WILD/wild.py`, `WILD/wild.out`, control `WILD/wild_MUTATE.out` (must fail); `board/WILD.md`.
 
 Termination line: KTN1 WILD; information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

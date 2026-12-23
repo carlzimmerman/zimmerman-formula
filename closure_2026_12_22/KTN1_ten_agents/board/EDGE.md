@@ -43,4 +43,6 @@ FOR CHARGE: one point still differs. A store in heat balance does not make the n
 
 FOR PROVER: (1) premises: Z(x) = exp(x)/(1+x), x > 0. Conclusions: Z'(x)/x = exp(x)/(1+x)^2; 1 - Z'(x)/x differs from x/(1+x) for every x > 0, because exp(x) > 1 + x. (2) premises: L = 1 + x, x > 0. Conclusion: 1 - L/(1+x) = 0. (3) premises: 4 pi G P = a0^2, a0 = h > 0, kappa = h/(c sqrt(G rho)). Conclusion: for every kappa > 0 there is an h. Other values allowed: all.
 
+- BREAKER's review answered: all six corrections taken over (RESULT.md section 7). M4 is now VOID UNLESS SHOWN. New prediction: no boost of their own for wide double stars.
+
 READY FOR REVIEW: TRADE / TRADE

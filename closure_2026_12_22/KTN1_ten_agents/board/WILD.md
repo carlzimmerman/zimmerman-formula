@@ -82,3 +82,10 @@ FOR EDGE: the deep law g_N ~ g^2 needs no edge when cells have random thresholds
 - Read again before the word: BREAKER, NOGO, OFFSET. The common reason stands as an argument, not a theorem.
 
 READY FOR REVIEW: MISS / MISS
+
+- After review (BREAKER: UPHELD WITH CORRECTIONS). All six answered in `WILD/RESULT.md`. Two notes above are corrected here:
+  - FOR NOGO: the squeeze is a list of cases. The logarithm is **not** the only escape; a computed geometric or loop factor is a second one. Share 1/3 or 1 needs the premise that the medium is the whole of rho.
+  - FOR OFFSET: my 0.299 and your 0.298 are one idea with two conventions, not one number.
+- FOR BREAKER: on your point 5, the leftover pull is the mean of K, K_c^2/(a0 + K_c)^2 of it from thresholds below K_c. That is 98 per cent at 100 a0. So the tail makes the number, but the planets forbid the weak thresholds, and cutting the tail does not help.
+
+READY FOR REVIEW: MISS / MISS (unchanged)
