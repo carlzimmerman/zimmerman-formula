@@ -8,7 +8,7 @@
 |---|---|
 | **Lane** | **CANNOT TELL**, FRAGILE (one row of 5, speeds within 1000 km/s, says NOT NEEDED). In no row is a real effect favoured once part C is counted (D9) |
 | Framework's own room | **NO ROOM** |
-| Excluded as the sole cause | companions faster than their mass, a halo that ends early, a core, a slip that acts everywhere, gas alone, one shift of halo mass (so decay) |
+| Excluded as the sole cause | by the joint fit: companions faster than their mass, a halo that ends early, one shift of halo mass (so decay); by an outside limit: a slip that acts everywhere; by the rings only: a core, gas |
 | Left standing | a slip only near galaxies, m 0.70 to 0.75, put in by hand; the ordinary causes together |
 
 **The first grade said NOT NEEDED.** It carried a slip that was kind to the ordinary side (D7). Repaired as WFI13 had done it, the three ordinary causes together fall just under the line on DESI (chance 0.025, was 0.08).
