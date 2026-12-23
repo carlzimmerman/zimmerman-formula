@@ -1,0 +1,17 @@
+"""TNG1, after the reading, no vote: LHL1's score with TNG300's OWN pair speeds by ring as the sky (tng1_pairs.json), so that neither t nor the recipe sets the speeds. Only how much a clock slows a pair still comes from UM's pairs; it is taken from three skies. TNG300's error: 200 draws from its 27 rooms. Rows of data and views as LHL1; the ratio TNG300 over UM is the main row's.
+  python3 -W ignore -B tng1_direct_sky.py -> tng1_direct_sky.out. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import sys, os, json; sys.dont_write_bytecode = True; ME = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(ME); sys.argv = ["x"]; sys.path[:0] = [UP + "/LHL1_lost_halos_in_the_pairs", UP + "/CLR1_closing_rule"]; import numpy as np, lhl1_pairs as Q, clr1_rule as CR
+WD = json.load(open(UP + "/CLR1_closing_rule/words.json")); AL = (("main", .8821, .1078), ("blindalpha", .861, .095)); FT = ("canonical", "alt"); J = json.load(open(ME + "/tng1_pairs.json")); at0 = Q.at; LG = []; P = lambda s="": (print(s, flush=True), LG.append(s)); w1 = lambda x: "OPEN AGAIN" if x < 3 else "ONLY STRAINED" if x < 5 else "STAYS SHUT"; K0 = {"canonical": 5.95, "alt": 6.15}
+r0 = np.log(np.array(J["tng"]) / np.array(J["um"]["one|0"])); jk = np.array(J["rooms"]); C = 26 / 27 * (jk - jk.mean(0)).T @ (jk - jk.mean(0)); CL = [c for c in Q.CL[1:] if c[0] == "kwh" or c == ("one", 2.)]
+def sky(r, q, t):
+    """score with the sky (one, 0) times exp(r); the clocks' slowing from the sky (q, t)"""
+    Q.at = lambda d, q_, t_: at0(d, "one", 0.) * np.exp(r); o = Q.score(q, t, AL, clocks=CL); Q.at = at0; return o
+b = Q.score("one", 0., AL, clocks=CL); a = sky(np.zeros(4), "one", 0.); x = max(abs(Q.least(a, f, "kwh", "T")[0] - Q.least(b, f, "kwh", "T")[0]) for f in FT); P(("PASS" if x < 1e-9 else "FAIL") + f" known answer: a sky unchanged gives LHL1's score back, {x:.1e}"); u = np.log(np.array(J["um"]["main|1.32"]) / np.array(J["um"]["one|0"])); c = sky(u, "main", 1.32); d = Q.score("main", 1.32, AL, clocks=CL); P("known answer: UM's own ring speeds at t 1.32 put in this way: soft clock " + " / ".join(f"{Q.least(c, f, 'kwh', 'T')[0]:.2f}" for f in FT) + ", LHL1's way " + " / ".join(f"{Q.least(d, f, 'kwh', 'T')[0]:.2f}" for f in FT))
+P(f"TNG300 over UM's sky as it was, ln by ring: {np.round(r0, 3).tolist()} +- {np.round(np.sqrt(np.diag(C)), 3).tolist()}"); rng = np.random.default_rng(5); DR = rng.multivariate_normal(r0, C, 200)
+for q, t in (("one", 0.), ("main", .54), ("main", 1.32)):
+    s = sky(r0, q, t); D = [sky(r, q, t) for r in DR] if t == .54 else []
+    for f in FT:
+        v, mu = Q.least(s, f, "kwh", "T"); w = K0[f] + Q.one(s, f, 2.) - Q.one(b, f, 2.); l = CR.closing(dict(WD[f], KWH1=w1(v), KTP1="FLOOR STANDS" if w >= 5 else "FLOOR LOWERED"))[0]; e = ""
+        if D: z = np.array([Q.least(k, f, "kwh", "T")[0] for k in D]); e = f"; over TNG300's error 16, 50, 84 per cent {np.round(np.percentile(z, [16, 50, 84]), 2).tolist()}, below 3 in {np.mean(z < 3):.2f} of the draws"
+        P(f"   slowing from UM (q {q}, t {t:g}) {f:9s}: soft clock {v:.2f} (at {mu:g}), 2 per Mpc about {w:.2f} (LHL1's indirect way), errors against no clock at all {s['none'][0]:.2f} | {l}{e}")
+P("TNG1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"); open(ME + "/tng1_direct_sky.out", "w").write("\n".join(LG) + "\n")

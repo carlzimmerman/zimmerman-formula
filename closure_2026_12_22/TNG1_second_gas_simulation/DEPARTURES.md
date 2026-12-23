@@ -14,4 +14,13 @@ Written before any speed of a TNG or EAGLE satellite was read, unless a line say
 - **D9. TNG100's neighbouring output** was not fetched; check (e) rests on the first reading (amendment A2).
 - **D10. TNG100 and EAGLE** came with the first download as small tables from the same server; the page names them.
 
+- **D11. After the reading, no vote:** `tng1_jumps.py` (centres that jump; the question came from the blind program's list), `tng1_free_words.py` (the line over the whole range of t), `tng1_joint.py` (OFC2's count), `tng1_pairs.py` with its two variants (`first`: listed velocities as they stand; `core`: every galaxy by its core's way).
+- **D12. The reading without a centre** is the blind program's own idea and program, asked for by me a second time after I had seen the mended numbers.
+- **D13. The blind program's second part** had read amendment A1, which names the t I expected (near 1).
+
+- **D14. TNG300's own pairs as the sky** (`tng1_direct_sky.py`): made after all readings were known, because the blind program showed that t credits the centres' motion to the lost galaxies. No vote. How much a clock slows a pair still comes from UM's pairs.
+
+- **D15. What was visible when A2 was committed.** The checks of A1 had printed how fast the centres of the main class swing, bin by bin (`tng1_mend_checks_first.out`). That nearly gives the mended speed. "Before any mended speed" is right by the letter only.
+- **D16. After the review** (`review/REVIEW.md`): `tng1_kept_words.py`; the page was rewritten. Taken back: "at any t from 0 up", "excluded in every row", "whatever the lost galaxies do", "well supported", "ground (c) is met".
+
 Termination line: TNG1 departures; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
