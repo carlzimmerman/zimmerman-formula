@@ -36,7 +36,7 @@ def get(b):
     for k in range(4):
         t = time.time(); door, r = ask(a, z); d = np.loadtxt(io.BytesIO(r), delimiter=",", skiprows=1, ndmin=2) if r.count(b"\n") > 1 else np.zeros((0, 6)); e = exp[a:z + 1].sum()
         if not (r.endswith(b"\n") and abs(len(d) - e) < 6 * np.sqrt(1000 * max(e, 3000)) + .05 * e): log(f"{a}_{z} {door}: {len(d)} rows against {e:.0f} expected, asked again"); time.sleep(20); continue
-        np.save(f + ".tmp.npy", np.round(d * SC).astype("i4"));                 # whole numbers: half the disk, nothing lost os.replace(f + ".tmp.npy", f)
+        np.save(f + ".tmp.npy", np.round(d * SC).astype("i4")); os.replace(f + ".tmp.npy", f)      # whole numbers: half the disk, nothing lost
         with LK: st["rows"] += len(d); st["bytes"] += len(r); st["done"] += 1; n = st["done"]
         log(f"{a}_{z} {door} rows {len(d)} (expected {e:.0f}) {len(r)} B {time.time() - t:.0f} s sha256 {hashlib.sha256(r).hexdigest()[:16]} | {n} blocks, {st['rows'] / 1e6:.2f} M rows, {time.time() - T0:.0f} s"); return
     with LK: st["fail"] += 1
