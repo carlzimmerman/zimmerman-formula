@@ -9,20 +9,26 @@ SHARED = ("R1", "R2", "mut")                                       # their run w
 def jobs():
     V = lambda f: (0, 2, WIN[f]); J = [("back", k, None, None) for k in BACK if k != "breach"] + [(r, "canonical", None, None) for r in ("exact", "main")] + [("main", f, m, None) for i in range(3) for f in FT for m in [V(f)[i]]] + [(r, "canonical", m, None) for r in ("half", "kick10") for m in (None, 0, 2)] + [("main", "canonical", 1000, None)] + [("mut", f, 0, None) for f in FT]
     J += [(r, "canonical", None, None) for r in ("R5", "R4", "R3")] + [(r, f, m, None) for i in range(3) for r in ("R5", "R1", "R4", "R3", "R2") for f in FT for m in [V(f)[i]]] + [(r, f, m, None) for m in (3.5, 6.3) for r in ("main", "R5", "R1", "R4", "R3", "R2") for f in FT]
+    V3 = J.index(("main", "canonical", 3.5, None)); more = []                      # amendment A2: more kicks for whatever votes, before the stiffnesses without a vote
+    for k in range(1, 6):
+        more += [("main", "canonical", None, k)] + [("main", f, m, k) for f in FT for m in V(f)]
+        if k < 3: more += [(r, "canonical", m, k) for r in ("half", "kick10") for m in (None, 0, 2)] + [(r, "canonical", None, k) for r in ("R5", "R4", "R3")] + [(r, f, V(f)[i], k) for i in range(3) for r in ("R5", "R1", "R4", "R3", "R2") for f in FT]
+    more += [("kick10", f, m, k) for k in (None, 1, 2) for f in FT for m in V(f) if (f, m) not in (("canonical", 0), ("canonical", 2))]
+    J = J[:V3] + more + J[V3:]
     return J + [("back", "breach", None, None), ("R6", "canonical", None, None)] + [("R6", f, m, None) for f in FT for m in MUS(f)]
-name = lambda j: f"{j[0]}_{j[1]}" + ("" if j[0] == "back" else "_none" if j[2] is None else f"_{j[2]}")
+name = lambda j: f"{j[0]}_{j[1]}" + ("" if j[0] == "back" else "_none" if j[2] is None else f"_{j[2]}") + (f"@{j[3]}" if j[3] else "")
 def desi_shape():
     p = X + "/desi.npz"
     if not os.path.exists(p): D = ML.desi(); np.savez(p + ".tmp.npz", **{k: v for k, v in D.items() if k != "W"}); os.replace(p + ".tmp.npz", p)
     z = np.load(p); return dict({k: z[k] for k in z.files}, W=1000.)
 def do(j, tag):
-    r, f, m, _ = j; fn = f"{O}/{name(j)}.npz"; t = time.time(); A = rows(ML.simbase())
+    r, f, m, kk = j; fn = f"{O}/{name(j)}.npz"; t = time.time(); A = rows(ML.simbase())
     if r == "back": B, s = move(A, tag, T=T8, back=1, **dict(dict(dt=DT), **BACK[f])); np.save(f"{O}/{name(j)}.npy", B); a = float(s.split()[1]); np.savez(fn, a=a); return f"{name(j)} {s} {time.time() - t:.0f} s"
     bk, kw = ROW[r]; kw = dict(dict(dt=DT), **kw); a0 = A1
     if bk: A = np.load(f"{O}/back_{bk}.npy"); a0 = float(np.load(f"{O}/back_{bk}.npz")["a"])
     if m is not None: kw["mu"] = m
-    A = kick(A, KICK.get(r, 1.)) if KICK.get(r, 1.) else A; B, s = move(A, tag, f, T=T8, astart=repr(a0), **kw); a = A1 if bk else float(s.split()[1]); D = desi_shape(); S = []; keep = {}
-    for k in range(1, NS + 1):
+    A = kick(A, KICK.get(r, 1.), 11 + (kk or 0)) if KICK.get(r, 1.) else A; B, s = move(A, tag, f, T=T8, astart=repr(a0), **kw); a = A1 if bk else float(s.split()[1]); D = desi_shape(); S = []; keep = {}
+    for k in range(1, (3 if kk else NS) + 1):
         q = sky(B, a, seed=k); S.append(ML.widths(q, ML.weights(q, D))[0][0])
         if k < 3: x = B[B[:, 10] > .5, 0]; keep.update({f"{c}{k}": q[c] for c in ("R", "dv", "l1", "l2", "d")}); keep[f"half{k}"] = x[q["a"]] % LBOX > LBOX / 2
     np.savez(fn, s=np.array(S), a=a, info=s, x=B[:, :6].astype("f4"), alive=B[:, 10] > .5, **keep); return f"{name(j)} {s}; widths " + " ".join(f"{v:.0f}" for v in np.mean(S, 0)) + f"; {time.time() - t:.0f} s"
