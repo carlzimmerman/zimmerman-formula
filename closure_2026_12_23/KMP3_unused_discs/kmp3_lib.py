@@ -34,7 +34,7 @@ def build():
             take |= set(d.k); o.append(d)
     d = pd.concat(o, ignore_index=True); d["shape"] = np.clip(np.log10(np.maximum(d.W20.astype(float).fillna(0), d.W) / d.W), 0, .6); d["table"] = np.where(d.tel == "C", "T3", np.where(d.steep, "T2", "T1")); d["own"] = np.where(d.tel == "C", d.steep, d.tel == "A").astype(float)
     os.makedirs(STORE, exist_ok=True); np.save(os.path.join(STORE, "used_rows.npy"), np.array(sorted(set(used) - {-1})))   # rows of the atlas table
-    ; d.to_pickle(os.path.join(STORE, "discs.pkl")); return d
+    d.to_pickle(os.path.join(STORE, "discs.pkl")); return d
 def discs():
     p = os.path.join(STORE, "discs.pkl"); d = pd.read_pickle(p) if os.path.exists(p) else build(); return {t: d[d.table == t].reset_index(drop=True) for t in NAMES}
 
