@@ -4,7 +4,7 @@
   python3 -W ignore -B gwp3.py grade S | MUTATE    -> gwp3_grade_S.out / .json, gwp3_MUTATE.out (exit 1)
 Runs lie in _external_data/gwp3. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import json, time; from concurrent.futures import ProcessPoolExecutor
-from gwp3_lib import *; import numpy as np, gwp_grid as G, gwp_groups as GG; EE, KD = (.4, .25, .6), ("xcop", "clash"); MG = (1e9, 1e10, 1e11); LG = []; FT = tuple(os.environ.get("GWP3_FOOT", " ".join(FT)).split())
+from gwp3_lib import *; import numpy as np, gwp_grid as G, gwp_groups as GG; EE, KD = (.4, .25, .6), ("xcop", "clash"); MG = (1e9, 1e10, 1e11); LG = []; FT = tuple(os.environ.get("GWP3_FOOT", " ".join(FT)).split()); SFX = "" if len(FT) > 1 else "_" + FT[0]
 def P(s=""): print(s, flush=True); LG.append(s)
 def cpath(k, f, e, s, x, tau, j, tag=""): return BIG + "/cl/%s_%s_e%g_%s_x%g_t%g_j%g%s.json" % (k, f, e, s, x, tau, j, tag)
 def gpath(f, M, i, s, x, tau, j, tag=""): return BIG + "/gal/%s_%.0e_%02d_%s_x%g_t%g_j%g%s.json" % (f, M, i, s, x, tau, j, tag)
@@ -57,4 +57,4 @@ if __name__ == "__main__":
             for e in EE: a, b = sorted(GG.miss(f, ld(cpath("group%d" % st, f, e, s, 1., TAU, .35))["q"], st) for st in (1, 2)); y = "GROUPS AGREE" if a <= .1 and b >= -.1 else "GROUPS MISS, too %s" % ("light" if a > 0 else "heavy"); OUT[f].setdefault("groups", y); P("    groups, history %.2f: measured over model %+.3f to %+.3f dex: %s" % (e, a, b, y))
             m, qq = gal(s, f, (3e11,)); OUT[f]["large"] = "LARGE GALAXIES " + ("HOLD" if m[0] >= 10 else "FAIL"); P("    3e11 Msun: %s of 12 on the law, middle miss %+.3f dex: %s" % (m, float(np.median([a["worst"] for a in qq[0]])), OUT[f]["large"]))
         OUT[f]["fragile"] = fr; bt = [v for v in (OUT[f].get("groups", ""), OUT[f].get("large", "")) if "MISS" in v or "FAIL" in v]; P("  WORD %s, %s: %s" % (s, f, wd) + (("%s%s%s" % (", NARROW" if OUT[f].get("narrow") else "", ", FRAGILE (%s)" % "; ".join(fr) if fr else "", ", BUT " + "; ".join(bt) if bt else "")) if wd == "WINDOW" else ""))
-    P("\n" + END); json.dump(OUT, open(HERE + "/gwp3_grade_%s.json" % s, "w"), indent=0); open(HERE + "/gwp3_grade_%s.out" % s, "w").write("\n".join(LG) + "\n")
+    P("\n" + END); json.dump(OUT, open(HERE + "/gwp3_grade_%s%s.json" % (s, SFX), "w"), indent=0); open(HERE + "/gwp3_grade_%s%s.out" % (s, SFX), "w").write("\n".join(LG) + "\n")
