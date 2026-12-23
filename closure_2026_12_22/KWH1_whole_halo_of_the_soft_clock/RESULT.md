@@ -14,7 +14,7 @@
 
 - **The old verdict came from where the halo was cut.** CLF5 found that this clock's halo bends far too little light (5.7 errors at 6.3 per Mpc, more above). That halo stopped where the stiffness sets in. The same equations also let charge rest further out: a core that keeps the law, an empty gap, and a shell of charge around it.
 - **With the shell, light stops objecting** at 3.5 and 5 per Mpc: 0.0 to 2.0 errors at theta 0.5, by each setting's kindest row.
-- **Now lone pairs object.** All that charge has to be pushed along when two galaxies fall towards each other, so they fall too slowly: 3.4 and 3.6 errors at 5 per Mpc, about 4.1 to 4.4 at 3.5.
+- **Now lone pairs object.** All that charge has to be pushed along when two galaxies fall towards each other, so they fall too slowly: 3.4 and 3.6 errors at 5 per Mpc, about 4.1 to 4.4 at 3.5. This objection is not firm: see test 2 below.
 - **Rotation curves do not object** at the best setting. The shell squeezes the core, but only 2 per cent of the SPARC galaxies are measured beyond it. Inside the core the pull is the law's to better than 5 per cent (`kwh1_inside.out`).
 - **Clusters want about 6 to 8 per Mpc and never fit well:** 3.5 errors at best. One clock for galaxies and clusters stays shut, by a small margin.
 
@@ -42,11 +42,34 @@ Theta 0.8 and 0.95 do worse: 4.1 / 4.4 and 4.2 / 4.4 at best. All rows: `kwh1_jo
 - **What the galaxies must be.** At the best setting ordinary matter is 1.7 to 3.0 times the catalogue's stars, at the top of its range in one mass bin. The resting charge is 6 to 17 times the ordinary matter; the cosmic share is 5.41.
 - **The dip.** In the gap the pull falls to 0.4 to 0.6 of the law's, between about 40 and 100 kpc, for the lightest (canonical) and the heaviest bin (both).
 
+## After the words, without a vote: four tests of this result
+
+**1. It is the shell that light likes, not the softer clock** (`kwh1_one_piece.out`). The same fit with halos in one piece only, kindest row, canonical / alt:
+
+| | 3.5 per Mpc | 5 per Mpc |
+|---|---|---|
+| one piece, theta 0.5 / 0.8 / 0.95 (canonical) | 5.1 / 4.8 / 4.7 | 5.9 / 5.3 / 5.1 |
+| the same (alt) | 5.1 / 4.8 / 4.6 | 6.0 / 5.3 / 5.1 |
+| with the shell, theta 0.5 | 0.0 / 0.0 | 0.0 / 2.0 |
+
+Both the whole halo and ordinary halos have 9 free numbers in this fit. The choice of theta is not charged for.
+
+**2. The lone pairs' objection hangs on what a pair is made of** (`kwh1_pairs_own.out`). The frozen count pushes all the charge of the simulated halos, at the weight WGH1 measured. The halos fitted here hold less: at 5 per Mpc 0.6 to 0.8 of the simulated weight. So there are two other ways to count, one on each side. Best together with light, canonical / alt:
+- each galaxy pushes only its own halo's charge, the rest of the measured weight falls freely: **1.9 / 2.2, OPEN AGAIN**;
+- frozen count: 3.4 / 4.1, ONLY STRAINED;
+- the pairs weigh only what their own halos hold: **4.9 / 5.5, STRAINED / SHUT**.
+
+The word stays the frozen one. Nobody has shown whether such free charge exists beside a resting halo.
+
+**3. The core keeps its charge, if it is a little smaller** (`kwh1_edge.out`). In the gap the clock's push and the pull nearly balance. A core that fills the whole soft zone sits on the edge: in the heaviest bin slipped charge would be driven out to the shell. A core that ends at 0.8 of the soft zone holds: slipped charge falls back, and it carries the same shell. It is about 15 to 20 per cent smaller. Then 5 to 6 per cent of the SPARC galaxies are measured beyond it at 5 per Mpc, on the line, and about 1 at 3.5 (`kwh1_price.out`). Only slow slipping of single bits of charge was tested, not the whole halo's swings.
+
+**4. Inside the core the pull stays the law's** (`kwh1_inside.out`), to better than 5 per cent. Charge further out makes the core smaller, not weaker.
+
 ## Not counted here
 
 - **Groups.** OPR7's group gate asks for about 2.1 to 3.2 per Mpc, below this lane's best. It was built on the core alone.
 - **How such a halo forms.** Nothing says how a core, a gap and a shell would come to rest. CLF6 finds that streams that pass through each other do not form even the core.
-- Whether the core's edge is stable; more than one shell; the early universe (CTS1's history is assumed); neighbours' depth.
+- Whether the whole halo is stable against swinging; more than one shell; the early universe (CTS1's history is assumed); neighbours' depth.
 - The clock pushes a little harder inside the gap than assumed. Leaving that out is mild.
 
 ## Checks
