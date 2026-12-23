@@ -2,7 +2,7 @@
   NPROC=9 python3 -W ignore -B lhl1_joint.py move    the stiffnesses OFC2 needs and lhl1_pairs.py did not run
   python3 -W ignore -B lhl1_joint.py count           -> lhl1_joint.out
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
-import sys; A = sys.argv[1:]; sys.argv = ["x"]; from lhl1_pairs import *; MU = (0., .5, .76, .95, 2., 3.5, 6.3, 10.)
+import sys; A_ = sys.argv[1:]; sys.argv = ["x"]; from lhl1_pairs import *; A = A_; MU = (0., .5, .76, .95, 2., 3.5, 6.3, 10.)
 J = [(f, n, ("one", m), 1.) for f in FT for n in WS.FR for m in (.5, .76, .95, 6.3, 10.)] + [(f, "main", ("one", m), .876) for f in FT for m in (6.3, 10.)]
 def rd(f, n, c, a, q, t):
     k = (f, n, c, a)
