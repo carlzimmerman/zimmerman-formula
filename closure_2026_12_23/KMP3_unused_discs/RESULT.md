@@ -69,7 +69,7 @@ Most discs come from one telescope, all light from one atlas, all width rules fr
 **Distances that owe nothing to redshift or to line widths** (surface brightness, Cepheids, red giants, supernovae) for the big galaxies' groups, to say which of the two sets is right in crowds. No new galaxies are needed. Another reading of these discs with either set of distances would add nothing.
 
 ## The other session (added after this page was committed)
-Another session read nearly the same discs (5,309) under rules of its own, with W20, the width at a fifth of the peak (`../KMP3_fresh_radio_discs`). Neither lane opened the other's numbers before its own were fixed.
+Another session read nearly the same discs (5,309) under rules of its own, with W20, the width at a fifth of the peak (`../KMP3_fresh_radio_discs`). Neither lane opened the other's numbers before its own were fixed. **The right-hand column is that lane's first reading, called KMP3W; its second program had not reported when this was written. Its own page decides what it says.**
 
 | | this lane, W50 | the other lane, W20 |
 |---|---|---|

@@ -6,3 +6,4 @@
 4. The second program counts a disc's own 2MRS entry (KMP1 did; no effect, v9). It holds 2,622 of T1's FASHI discs where the first has 2,621.
 5. S3's planted shift is measured on 20 dealt sets for each way of handling far misses.
 6. `kmp3_after.py`, `kmp3_after2.py` and `kmp3_after3.py` were written after the reading, canonical only, and vote on nothing. That includes everything said about distances.
+7. KMP3W's stored first reading and its second program's main file were opened after this lane's page was committed. Its request to wait until both lanes were done was read only later. This lane's numbers had been fixed before; its comparison went out before KMP3W had reported.
