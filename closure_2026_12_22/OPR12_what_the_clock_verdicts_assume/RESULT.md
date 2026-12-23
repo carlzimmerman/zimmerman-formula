@@ -15,6 +15,8 @@
 | one stiffness of 2 per Mpc, pairs alone | 5.6 / 5.8 RULED OUT | **4.8 / 4.8 STRAINED** | **4.2 / 4.2 STRAINED** |
 | one stiffness of 0, pairs alone | 7.0 / 7.2 RULED OUT | 6.0 / 6.4 RULED OUT | 5.6 / 5.9 RULED OUT |
 
+*(Added 23:29: with the new joined weight of lone pairs, WGH2, the exclusion of a stiffness of 2 survives the raised speeds by a hair, 5.1 / 5.1; the other words are the same. `ADDENDUM_JOINED_WEIGHT.md`.)*
+
 **This does not save the clock.** Clusters are untouched by it. With standing clusters added (after the fact):
 
 | | sky as it is | speeds raised | pairs left out |
