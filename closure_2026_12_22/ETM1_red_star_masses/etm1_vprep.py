@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""ETM1 route V, step 1 (ADDENDUM_A1.md): sizes and central speeds of the gate's own lenses, and of MaNGA's galaxies in KiDS. Prints counts and the size scale only. ETM1_TMP=... nice -n 10 python3 -W ignore -B etm1_vprep.py -> $ETM1_TMP/vprep.npz, etm1_vprep.out. Adopts nothing."""
+import io, contextlib, glob, os
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "etm1_prep.py")).read(); cut = src.index("# DESI's own masses"); NS = {"__file__": os.path.abspath(__file__), "__name__": "prep"}
+with contextlib.redirect_stdout(io.StringIO()): exec(compile(src[:cut], "etm1_prep.py", "exec"), NS)       # KiDS masses, Wisconsin's speeds: the same lines as step 1
+globals().update({k: NS[k] for k in ("np", "fits", "cKDTree", "U", "DL", "Y", "X", "TMP", "HERE", "kr", "kd", "kz", "zl", "msk", "pub", "ur", "rmag", "W", "lsig", "GL", "kml")}); OUT = []
+def P(s): print(s, flush=True); OUT.append(s)
+rec = [fits.open(f, memmap=True)[1].data for f in sorted(glob.glob(os.path.join(Y, "kids_dr4_structure", "strip_*.fits")))]; sr, sd, fr, fw = (np.concatenate([np.array(r[c], float) for r in rec]) for c in ("RAJ2000", "DECJ2000", "FLUX_RADIUS", "FWHM_IMAGE")); TS = cKDTree(U(sr, sd)); P(f"KiDS DR4.1 sizes: {len(sr):,} galaxies")
+def size(r, d, sep=1.0): e, i = TS.query(U(r, d), distance_upper_bound=np.radians(sep / 3600)); m = np.isfinite(e); return np.where(m, fr[np.where(m, i, 0)] * .2, np.nan)
+TK = cKDTree(U(kr, kd)); e, i = TK.query(U(W["RA"], W["DEC"]), distance_upper_bound=np.radians(1.5 / 3600)); a = np.isfinite(e); i = np.where(a, i, 0); a &= (msk[i] == 0) & (np.abs(kz[i] - W["Z"]) < .05) & np.isfinite(pub[i]) & (zl[i] > .002) & (W["Z"] > .04); j = np.flatnonzero(a); i = i[j]; iso = np.zeros(len(kr), bool); iso[GL["idx"]] = True
+o = dict(z=W["Z"][j], zp=kz[i], ls=lsig[j], es=(W["VDISP_ERR"] / np.maximum(W["VDISP_MEDIAN"], 1))[j], pub=pub[i], cor=pub[i] + 2 * np.log10(DL(W["Z"][j]) / DL(zl[i])), ur=ur[i], r=rmag[i], iso=iso[i], fr=size(kr[i], kd[i]), wis=W["MSTELLAR_MEDIAN"][j], boss=(W["PLATE"][j] > 3509), kml=kml[i]); P(f"KiDS galaxies with an SDSS spectrum {len(j):,}, with a KiDS size {np.isfinite(o['fr']).sum():,}; the gate's own lenses {iso[i].sum():,}, early {np.sum(iso[i] & (ur[i] > 2)):,}")
+J = fits.open(os.path.join(X, "lam1_dynpop_2026_11_03", "SDSSDR17_MaNGA_JAM_v2.fits"))[1].data; o["m_fr"] = size(np.array(J["obj_ra"], float), np.array(J["obj_dec"], float), 2.); P(f"MaNGA galaxies with a KiDS size {np.isfinite(o['m_fr']).sum()}")
+np.savez(os.path.join(TMP, "vprep.npz"), **o); open(os.path.join(HERE, "etm1_vprep.out"), "w").write("\n".join(OUT) + "\n")
