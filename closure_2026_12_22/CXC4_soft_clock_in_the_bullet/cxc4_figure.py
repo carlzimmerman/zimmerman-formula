@@ -5,7 +5,7 @@ Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings neve
 import json, os, sys
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import cxc4 as Q
-PAN = (("mu5_th0.5_canonical_b300_v2700", "The clock lone galaxies would allow: mass stays with the gas"), ("twin_b300", "Crossing streams: mass goes with the galaxies"))
+PAN = (("mu5_th0.5_canonical_b300_v2700", "The soft clock at 5 per Mpc: mass stays with the gas"), ("twin_b300", "Crossing streams: mass goes with the galaxies"))
 if sys.argv[1] == "run":
     for n, _ in PAN:
         o = json.load(open(Q.BIG + "/cases/%s.json" % n)); q = min(o["reads"], key=lambda q: abs(q["v"] - 2700)); r = Q.one(o["set"], q["vf"]); S = r["S"]; w, tot = Q.look(S); g = S.fl[-1][0][:S.N].reshape(S.sh).astype(float)

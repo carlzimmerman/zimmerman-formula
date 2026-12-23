@@ -53,7 +53,7 @@ Least misfit of each setting over all speeds between the two published ones, fir
 | 10, canonical | 24 cannot tell / 8.8 WINDOW | 0.2 WINDOW / 8.6 WINDOW | -; - |
 | 10, alt | 22 cannot tell / 10.5 WINDOW | 0.1 WINDOW / - | -; - |
 
-- Theta 0.8 from above: 297 / 290 at 5 per Mpc, 102 / 125 at 8. Theta hardly moves a halo's edge (0.01 to 0.02 Mpc from theta 0.95 to 0.25).
+- Theta 0.8 from above: 297 / 290 at 5 per Mpc, 102 / 99 at 8. Theta hardly moves a halo's edge (0.01 to 0.02 Mpc from theta 0.95 to 0.25).
 - **With lone galaxies** (light and pairs in the kindest simulated sky, the page's section 4, no vote; the Bullet from every view, starts up to 300 kpc off), added in squares: 17.4 / 17.5 at 3.5, 14.6 / 15.2 at 5, 13.6 / 14.3 at 6.3, 4.5 / 4.4 at 8, 4.3 / 4.3 at 10 per Mpc (`cxc4_table.out`).
 - Form B's own clock in this program gives back CXC2: 277 for 257 at 300 kpc, 406 for 452 head on. Streams that cross fit (4.0 and 1.6).
 
@@ -101,8 +101,8 @@ A clock's halo cannot let another one through: where they overlap, the overlappi
 - **The stiffness is taken as the same at all times.** If it grew with redshift as (1 + z)^1.5, which CLF5 lets it, the Bullet (redshift 0.296) would have 1.17 times the stiffness of the lone galaxies that were measured (0.14 to 0.18). Their 5 per Mpc would be 5.9 there. That was not run; it lies between 5 and 6.3, both shut up to 300 kpc off, and 6.3 lets itself through at 600.
 - **The two programs differ at 10 per Mpc from above** (22 to 31 against 9 to 39). There a halo is ten cells from centre to edge, two or three small lens peaks compete near a galaxy, and which is nearest decides. The mass part, the firmer of the two, agrees better: 5 to 12 against 3 to 13. Neither program reads SHUT there below 4,000 km/s.
 - **At 8 per Mpc from the side the blind program is less sure:** 10.2 and 12.0, WINDOW by the letter; with finer cells 13.4 and 16.0, with twice the particles 13.5, CANNOT TELL.
-- **Three known answers were missed by the letter,** D5 (the outermost ring of a resting halo) and D7 (the residue of the hold equation, up to 4 per cent where 2 are asked; momentum 2 to 6 per cent in head-on cases). Four starts were to be run again with a more exact solver; none ended in time, so what the residue does to the misfit is not measured. A reader who holds to the letter must read NOT EVALUABLE in place of the word.
-- Not finished when this page was written: twelve head-on cases of the list (3.5 per Mpc on alt, and on canonical at 2,700 km/s; 5 on alt; all four of 6.3; 8 on alt, and on canonical at 4,740) and theta 0.8 at 8 per Mpc, alt, 2,700 km/s. The blind program ran 3.5 and 5 head on on both footings and 6.3 and 8 on canonical: all SHUT. Of amendment A4 (theta 0.95 at 5, theta 0.8 at 3.5 and 10 per Mpc) one case of twelve was in: theta 0.95 at 5 per Mpc, canonical, SHUT (296). From the side 5.5 and 6 per Mpc were not run.
+- **Three known answers were missed by the letter,** D5 (the outermost ring of a resting halo) and D7 (the residue of the hold equation, up to 5 per cent where 2 are asked; momentum 2 to 6 per cent in head-on cases and 2 to 4 with theta 0.8 and 0.95 at 3.5 and 5 per Mpc). Four starts were to be run again with a more exact solver; none ended in time, so what the residue does to the misfit is not measured. A reader who holds to the letter must read NOT EVALUABLE in place of the word.
+- The list of the page, 60 cases, is complete. Of the twelve cases of amendment A4 four were run, all near the slower published speed: theta 0.95 at 5 per Mpc SHUT on both footings (296 / 294), theta 0.8 at 3.5 SHUT (360) and at 10 CANNOT TELL (28), both on canonical. The others were stopped to end the lane in time. From the side 5.5 and 6 per Mpc were not run.
 
 ## Checks
 
