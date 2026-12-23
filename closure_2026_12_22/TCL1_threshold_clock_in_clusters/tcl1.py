@@ -5,6 +5,7 @@ import os, sys, json, math, glob; sys.dont_write_bytecode = True
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ.setdefault(v, "1")
 HERE = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(HERE); sys.path.insert(0, UP + "/OFC1_clock_in_clusters")
 import numpy as np, ofc1_core as O
+trap = getattr(np, "trapezoid", None) or np.trapz
 G, X, A0 = O.G, O.X, O.A0; FT = ("canonical", "alt"); RS = (50, 100, 150, 200, 300, 500, 700, 1000); CE = .2; ND = 1000; LG = []
 END = "TCL1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"
 def P(*a): s = " ".join(str(x) for x in a); print(s, flush=True); LG.append(s)
@@ -65,5 +66,5 @@ if __name__ == "__main__":
             d = np.loadtxt(p, ndmin=2); r, v, ev, vg, vd, vb = d.T[:6]; bar = (np.abs(vg) * vg + .5 * vd ** 2 + .7 * vb ** 2) / r; g = v * v / r; e = 2 * v * ev / r; k = (g - bar) / a0; ek = e / a0; i = np.argmax(k); S.append((k[i], ek[i], (k - 2 * ek).max()))
         S = np.array(S); P(f"      SPARC, {len(S)} galaxies: largest (measured less ordinary pull)/a0 in each: median {np.median(S[:, 0]):.2f}, 90 per cent below {np.percentile(S[:, 0], 90):.2f}; above 1 by 2 errors at some radius: {int((S[:, 2] > 1).sum())}")
         for lab, ML in (("big half", 3.5e14), ("small half", 2.3e14)):
-            x = np.linspace(1e-3, 1, 4000); R = 500.; rho = np.sinc(x); s = np.linspace(0, .6, 400); z = np.linspace(-1, 1, 1601); pr = np.array([np.trapezoid(np.where(np.hypot(q, z) < 1, np.sinc(np.hypot(q, z)), 0), z) for q in s]); m2 = np.trapezoid(2 * np.pi * s * pr, s) if hasattr(np, "trapezoid") else 0; M3 = np.concatenate([[0], np.cumsum(.5 * (4 * np.pi * x[1:] ** 2 * rho[1:] + 4 * np.pi * x[:-1] ** 2 * rho[:-1]) * np.diff(x))]); Mr = ML / 1.17 / m2 * M3; k = G * Mr / (a0 * (x * R) ** 2); P(f"      the Bullet's {lab} as CXC2 made it (n = 1, 0.5 Mpc, light sees {ML:.1e} inside 300 kpc, gas 0.17 of the clock): largest K {k[20:].max():.2f} at {x[20:][k[20:].argmax()] * R:.0f} kpc")
+            x = np.linspace(1e-3, 1, 4000); R = 500.; rho = np.sinc(x); s = np.linspace(0, .6, 400); z = np.linspace(-1, 1, 1601); pr = np.array([trap(np.where(np.hypot(q, z) < 1, np.sinc(np.hypot(q, z)), 0), z) for q in s]); m2 = trap(2 * np.pi * s * pr, s); M3 = np.concatenate([[0], np.cumsum(.5 * (4 * np.pi * x[1:] ** 2 * rho[1:] + 4 * np.pi * x[:-1] ** 2 * rho[:-1]) * np.diff(x))]); Mr = ML / 1.17 / m2 * M3; k = G * Mr / (a0 * (x * R) ** 2); P(f"      the Bullet's {lab} as CXC2 made it (n = 1, 0.5 Mpc, light sees {ML:.1e} inside 300 kpc, gas 0.17 of the clock): largest K {k[20:].max():.2f} at {x[20:][k[20:].argmax()] * R:.0f} kpc")
     json.dump(J_, open(HERE + "/tcl1_real.json", "w"), indent=0); P("\n" + END); open(HERE + "/tcl1_real.out", "w").write("\n".join(LG) + "\n")

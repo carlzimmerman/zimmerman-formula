@@ -49,6 +49,50 @@ theorem law_root_lt_one {K b : ℝ} (hb : 0 ≤ b) (hK0 : 0 ≤ K) (h : K ^ 2 + 
 theorem mean_balance {ι : Type*} (s : Finset ι) (E g : ι → ℝ) (h : ∑ i ∈ s, (E i - g i) = 0) : ∑ i ∈ s, E i = ∑ i ∈ s, g i := by
   rw [Finset.sum_sub_distrib] at h; linarith
 
+/-- L6 (after the blind program's objection). for radial streams the balance reads rho (a0 E - g) = d(r^2 P)/dr / r^2: the bound needs r^2 P, not P, not to grow outward -/
+theorem push_le_pull_radial {rho a0 E K b dQ r : ℝ} (hr : 0 < rho) (ha : 0 < a0) (h : rho * (a0 * E - a0 * (K + b)) = dQ / r ^ 2) (hQ : dQ ≤ 0) : E ≤ K + b :=
+  push_le_pull hr ha h (div_nonpos_of_nonpos_of_nonneg hQ (by positivity))
+
+/-- L7. where the cold share is above the law's, the push beats the pull, whatever moves there -/
+theorem push_wins {D0 K b E : ℝ} (hK : D0 < K) (hE : 0 ≤ E) (hD : K = max D0 (E / (1 + E))) (h : b < K ^ 2 + b * K) : K + b < E := by
+  by_contra h1; push Not at h1
+  exact absurd (lasting hK hE hD h1) (not_le.mpr h)
+
+/-- L8. so nothing stays there: a piece of matter whose radius is always driven outward by at least c (turning adds to it) leaves every bounded region -/
+theorem nothing_stays {r v a : ℝ → ℝ} {c B : ℝ} (hc : 0 < c) (hr : ∀ t, HasDerivAt r (v t) t) (hv : ∀ t, HasDerivAt v (a t) t) (ha : ∀ t, c ≤ a t) : ¬ ∀ t, r t ≤ B := by
+  intro hB
+  have h1 : Monotone (fun t => v t - c * t) := by
+    apply monotone_of_hasDerivAt_nonneg (f' := fun t => a t - c)
+    · intro t
+      have h2 : HasDerivAt (fun t => v t - c * t) (a t - c * 1) t := (hv t).sub ((hasDerivAt_id t).const_mul c)
+      simpa using h2
+    · intro t; have := ha t; simp only [Pi.zero_apply]; linarith
+  have h3 : ∀ t, 0 ≤ t → v 0 + c * t ≤ v t := by
+    intro t ht; have := h1 ht; simp only [mul_zero, sub_zero] at this; linarith
+  have h4 : MonotoneOn (fun t => r t - (v 0 * t + c / 2 * t ^ 2)) (Set.Ici 0) := by
+    apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0) (f' := fun t => v t - (v 0 + c * t))
+    · exact fun t _ => (((hr t).continuousAt).sub (by fun_prop)).continuousWithinAt
+    · intro t _
+      have h5 : HasDerivAt (fun t : ℝ => v 0 * t + c / 2 * t ^ 2) (v 0 + c * t) t := by
+        have h6 : HasDerivAt (fun t : ℝ => v 0 * t + c / 2 * t ^ 2) (v 0 * 1 + c / 2 * ((2 : ℕ) * t ^ (2 - 1))) t := ((hasDerivAt_id t).const_mul (v 0)).add ((hasDerivAt_pow 2 t).const_mul (c / 2))
+        have h7 : v 0 * 1 + c / 2 * ((2 : ℕ) * t ^ (2 - 1)) = v 0 + c * t := by norm_num; ring
+        rwa [h7] at h6
+      exact ((hr t).sub h5).hasDerivWithinAt
+    · intro t ht; rw [interior_Ici] at ht; have := h3 t (le_of_lt ht); linarith
+  have hM : 0 ≤ |v 0| + |B| + |r 0| + 1 := by positivity
+  obtain ⟨T, hT1, hT2⟩ : ∃ T : ℝ, 1 ≤ T ∧ 2 * (|v 0| + |B| + |r 0| + 1) ≤ c * T := by
+    refine ⟨max 1 (2 * (|v 0| + |B| + |r 0| + 1) / c), le_max_left _ _, ?_⟩
+    have h7 := le_max_right (1 : ℝ) (2 * (|v 0| + |B| + |r 0| + 1) / c)
+    calc 2 * (|v 0| + |B| + |r 0| + 1) = c * (2 * (|v 0| + |B| + |r 0| + 1) / c) := by field_simp
+      _ ≤ c * _ := mul_le_mul_of_nonneg_left h7 hc.le
+  have hT0 : (0 : ℝ) ≤ T := by linarith
+  have h8 := h4 (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr hT0) hT0
+  simp only [mul_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero, sub_zero] at h8
+  have h9 := hB T
+  have a1 := neg_abs_le (v 0); have a2 := le_abs_self B; have a3 := neg_abs_le (r 0)
+  have h10 : (|v 0| + |B| + |r 0| + 1) * T ≤ c / 2 * T ^ 2 := by nlinarith
+  nlinarith [abs_nonneg (v 0), abs_nonneg B, abs_nonneg (r 0)]
+
 end TCL1A1
 #print axioms TCL1A1.push_le_pull
 #print axioms TCL1A1.lasting
@@ -56,3 +100,6 @@ end TCL1A1
 #print axioms TCL1A1.root_is_law
 #print axioms TCL1A1.law_root_lt_one
 #print axioms TCL1A1.mean_balance
+#print axioms TCL1A1.push_le_pull_radial
+#print axioms TCL1A1.push_wins
+#print axioms TCL1A1.nothing_stays
