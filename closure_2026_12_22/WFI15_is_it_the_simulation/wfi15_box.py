@@ -1,5 +1,5 @@
 """WFI15 step 1: boxes. Compact catalogues of UniverseMachine (all halos big enough to hold a companion) and Simba; star masses given anew by number; speeds, numbers and rings of companions with WFI4's rules; lone hosts for the light with WFI7's rule.
-python3 -W ignore -B wfi15_box.py prep | run <variant> <draw> | ...   variants: um | umshuf | a<alpha>_s<sigma>_q<share of orphans> | simbaN | simbaS
+python3 -W ignore -B wfi15_box.py prep | run <variant> <draw> | ...   variants: um | umshuf | a<alpha>_s<sigma>_q<share of orphans> | simbaN | simbaS | simbaN_n<extra scatter>
 WFI10_STORE, WFI7_STORE, WFI4_DESI, WFI7_CAT as in WFI10. Output in _external_data/wfi15. kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing; "cold" means cold dark energy, never a particle."""
 import os, sys, time; sys.dont_write_bytecode = True
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ.setdefault(v, "1")
@@ -29,7 +29,7 @@ def catalogue(name, draw):
     r = np.random.default_rng(100 * draw + 1)
     if name.startswith("simba"):
         Z = np.load(os.path.join(LN, "SBL1_simba_by_light", "cache", "simba.npz")); hid, cen = Z["hid"], Z["cen"]; h = SIB["H"]; ok = hid >= 0; M = np.where(ok, Z["M"][hid], 1e9) * h; R = np.where(ok, Z["R"][hid], 1.) * h / SIB["A"]; n = len(hid); c = np.full(len(Z["M"]), -1); q = np.flatnonzero(cen & ok); c[hid[q]] = q; up = np.where(cen, -1, np.where(ok, c[hid], -2))
-        return SIB, dict(id=np.arange(n), up=up, P=Z["pos"].astype(float), V=Z["vel"].astype(float), x=np.log10(Z["ms"]), cen=cen, orph=np.zeros(n, bool), m=M, r=R, c=np.where(ok, Z["c"][hid], 5.), hid=hid, dv=np.full(n, 1.))
+        return SIB, dict(id=np.arange(n), up=up, P=Z["pos"].astype(float), V=Z["vel"].astype(float), x=np.log10(Z["ms"]) + (float(name.split("_n")[1]) * r.standard_normal(n) if "_n" in name else 0.), cen=cen, orph=np.zeros(n, bool), m=M, r=R, c=np.where(ok, Z["c"][hid], 5.), hid=hid, dv=np.full(n, 1.))
     Z = np.load(os.path.join(OUT, "um.npz")); g = {k: Z[k] for k in Z.files}; P, V = g["pos"][:, :3].astype(float), g["pos"][:, 3:].astype(float)
     if name in ("um", "umshuf"): x = np.log10(np.maximum(g["obs_sm"].astype(float), 1.))
     else: a, s, q = (float(t[1:]) for t in name.split("_")); x = shamorder(g, a, s, q, r)
