@@ -105,6 +105,6 @@ def run(n, R, b, vf, ML, cold="clock", tmax=6., nmax=8000, **k):
         if go < 0 and q > prev + 1e-6: mt += 1; go = 1; vp = float(np.linalg.norm(s.v[1] - s.v[0])); tp = tp or s.t; ext.append([s.t, prev]); seen = None
         elif go > 0 and q < prev - 1e-6: go = -2; ext.append([s.t, prev]); seen = None
         prev = q
-        if mt >= 1 and (seen is None or abs(q - seen) >= DS): w = s.x[1] - s.x[0]; fr.append([s.t - tp, q, float(w @ (s.v[1] - s.v[0]) / q), mt, go] + sum(look(s), [])); seen = q
+        if mt >= 1 and (seen is None or abs(q - seen) >= DS): w = s.x[1] - s.x[0]; fr.append([s.t - tp, q, float(w @ (s.v[1] - s.v[0]) / q), mt, go] + sum(look(s), []) + [s.totals()[0] / s.M0]); seen = q
         if mt >= 3 or q > k.get("stop", 2.1) and mt: break
     m, p = s.totals(); return dict(n=n, R=R, b=b, vf=vf, ML=list(ML), cold=cold, mg=k.get("mg", .03), fgas=k.get("fgas", .17), dx=s.dx, v0=v0, near=ext[0][1] if ext else None, vpass=vp, ext=ext, steps=s.n, t=s.t, mass=m / s.M0, mom=float(np.abs(p - s.p0).max() / (s.M0 * v0 / 4)), frames=fr)
