@@ -23,7 +23,7 @@ for a, (name, title), (m, x, gal, gas, dx, o) in zip(ax, PAN, Z):
     a.scatter(gal[:, 0], gal[:, 1], s=95, facecolor='white', edgecolor=INK, linewidth=1.8, zorder=5)
     a.set_xlim(c[0] - 0.78, c[0] + 0.78); a.set_ylim(c[1] - 0.56, c[1] + 0.56); a.set_xticks([]); a.set_yticks([]); [s.set_visible(False) for s in a.spines.values()]
     a.plot([c[0] - 0.70, c[0] - 0.20], [c[1] - 0.45] * 2, color=INK, lw=2); a.text(c[0] - 0.45, c[1] - 0.425, '500 kpc', ha='center', va='bottom', fontsize=10, color=INK); a.set_title(title, fontsize=12.5, loc='left', pad=8, color=INK, fontweight='bold')
-fig.text(0.015, 0.045, 'Computed. White circles: central galaxies.  Orange lines: hot gas in X-rays.  Blue: all mass, as lensing would show it.  Measured values: Clowe et al. 2006.', fontsize=10.5, color=SOFT)
+fig.text(0.015, 0.045, 'One case of 54, not the kindest; computed, not observed.  White circles: central galaxies.  Orange: hot gas in X-rays.  Blue: all mass, as lensing would show it.  Measured: Clowe et al. 2006.', fontsize=10.5, color=SOFT)
 fig.text(0.015, 0.93, 'Two halos in the scene of the Bullet Cluster: galaxies 721 kpc apart, moving apart at 2,700 km/s', fontsize=14, color=INK, fontweight='bold')
 d = [[o['maps']['50']['k'][i] - o['maps']['50']['k'][i + 2] for i in range(2)] for *_, o in Z]; d = [[v / 31.0 for v in q] for q in d]
 rows = [('Measured, big half', 0.31, 0.085, INK), ('Crossing streams', d[1][0], 0, BLUE), ('One clock', d[0][0], 0, BLUE), None, ('Measured, small half', 0.18, 0.078, INK), ('Crossing streams', d[1][1], 0, BLUE), ('One clock', d[0][1], 0, BLUE)]
