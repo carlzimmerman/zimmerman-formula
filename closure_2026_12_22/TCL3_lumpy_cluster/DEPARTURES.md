@@ -13,4 +13,6 @@ Written 2026-12-23, 01:45 to 01:57 EST, before any voting run, unless a line say
 
 - **D9. One extra run without a vote, set at 03:49 EST, before any grade.** In the first voting runs the total momentum at the end is off by 0.065 to 0.073 of the sum of all (D6: the stand-in is not exactly the push of a field). `tcl3_nonet.py` makes one voting run again (X-COP like, canonical, no loss, seed 1) with the sum of all pushes on the cold matter taken away, as a real field would have it. Its k_run is printed beside the vote. Seen before: that vote, -1.28.
 
+- **D10. The rows without a vote move to start 2, set at 05:41 EST, after the grade and the review.** The review counted the points in the cores: in seven of the eight voting runs of start 1 most of the cold core is in points eight times heavier, because that cluster forms 6 to 11 Mpc from the finely sampled middle. Start 2 is clean there. So the row tau 0.5 and 4 Gyr, "on one start" on the page, is run on start 2 and not on start 1, and the finer run of known answer (d) is made again on start 2, without a loss and with 2 Gyr. Program `tcl3_extra.py`, written before those runs. None of it votes.
+
 Termination line: TCL3; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
