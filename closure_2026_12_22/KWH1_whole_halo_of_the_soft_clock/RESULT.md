@@ -42,7 +42,7 @@ Theta 0.8 and 0.95 do worse: 4.1 / 4.4 and 4.2 / 4.4 at best. All rows: `kwh1_jo
 - **What the galaxies must be.** At the best setting ordinary matter is 1.7 to 3.0 times the catalogue's stars, at the top of its range in one mass bin. The resting charge is 6 to 17 times the ordinary matter; the cosmic share is 5.41.
 - **The dip.** In the gap the pull falls to 0.4 to 0.6 of the law's, between about 40 and 100 kpc, for the lightest (canonical) and the heaviest bin (both).
 
-## After the words, without a vote: four tests of this result
+## After the words, without a vote: five tests of this result
 
 **1. It is the shell that light likes, not the softer clock** (`kwh1_one_piece.out`). The same fit with halos in one piece only, kindest row, canonical / alt:
 
@@ -65,9 +65,11 @@ The word stays the frozen one. Nobody has shown whether such free charge exists 
 
 **4. Inside the core the pull stays the law's** (`kwh1_inside.out`), to better than 5 per cent. Charge further out makes the core smaller, not weaker.
 
+**5. Galaxy groups object to the best setting** (`kwh1_groups.out`, OPR7's group gate unchanged, 20 groups). With charge at rest wherever a group can hold it, the clock pulls about 3.2 to 3.6 times too hard at 5 per Mpc and 1.4 to 2 times too hard at 3.5. The groups' mean is met only from 2.1 to 3.2 per Mpc, both footings and all theta together. There the galaxies' own word is strained or worse. A group that holds less charge than it can would escape this; nothing in the equations says it does.
+
 ## Not counted here
 
-- **Groups.** OPR7's group gate asks for about 2.1 to 3.2 per Mpc, below this lane's best. It was built on the core alone.
+- **Groups** have no vote in the frozen criteria: see test 5 above.
 - **How such a halo forms.** Nothing says how a core, a gap and a shell would come to rest. CLF6 finds that streams that pass through each other do not form even the core.
 - Whether the whole halo is stable against swinging; more than one shell; the early universe (CTS1's history is assumed); neighbours' depth.
 - The clock pushes a little harder inside the gap than assumed. Leaving that out is mild.
