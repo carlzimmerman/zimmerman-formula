@@ -8,5 +8,6 @@
 - **D4, the row at 50 kpc.** For A1 on canonical 9 of 12 X-COP clusters pass their own errors in my program and 8 in the blind one. The milder word counts: FRAGILE.
 - **D5, added without a vote:** `tcl1_extras.py` (the Bullet's halos from CXC2's own function, the thin sheet). `tcl1_real.out` prints the Bullet's halos from a rough copy of that profile (3.4 and 2.2 in place of 3.7 and 2.4); the page quotes the exact ones.
 - **D6.** The blind program put a main guard into `blind/tcl1b.py` after its first run so that it can be imported; its outputs are unchanged byte for byte.
+- **D7, after the first page.** The first version of `RESULT.md` (commit 725a3297a6) left out HEQ4's extra term 0.003 E, called the bound good for any motion inside, said that galaxies respect the ceiling and that a loss of energy does not help. The review found all of this. The corrected page replaces it; no word changed.
 
 Termination line: TCL1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
