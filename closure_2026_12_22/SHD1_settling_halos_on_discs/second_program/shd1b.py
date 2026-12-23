@@ -306,15 +306,19 @@ def job_exact(j):
     lo = np.full(len(keys), -12.0); lo[keys.index("h2")] = -w.mid["h2"] / w.SIG["h2"]; o = least_squares(res, np.clip([t0[k] for k in keys], lo + 1e-3, 12), bounds=(lo, 12.0), diff_step=.05, ftol=1e-3, xtol=1e-3, max_nfev=8); return dict(ft=ft, tau=tau, x=x, e=e, C=float(2 * o.cost), start=float((res(np.clip([t0[k] for k in keys], lo + 1e-3, 12)) ** 2).sum()), pull=dict(zip(keys, o.x)))
 
 
+ET = (0, 2, 3.5, 7, INF)
+
+
 def exact():
     main = json.load(open(os.path.join(HERE, "count.json"))); jobs = []; pool = get_context("spawn").Pool(NP, begin, ({}, os.path.join(CACHE, "grid_main.npz")))
     for ft in FT:
         for t in TAUS:
-            if t in (15, 50) or (t == INF and ft == "alt"): continue
-            b = main[ft]["models"][tn(t)]; jobs += [("" if t == INF else ft, t, x, min(.2, max(.04, b["e"] + de)), b["pull"], 20) for x in (.02, .04) for de in (0, -.03)]
+            if t not in ET or (t == INF and ft == "alt"): continue
+            b = main[ft]["models"][tn(t)]; jobs += [("" if t == INF else ft, t, x, min(.2, max(.04, b["e"] + de)), b["pull"], 20) for x, de in ((.04, 0), (.04, -.03)) + (((.06, -.05),) if t in (3.5, INF) else ())]
     R = pool.map(job_exact, jobs, chunksize=1); pool.terminate(); say("AFTER THE COUNT: least misfit without the short cut, 20 made-up skies a step; no word by itself")
     for ft in FT:
-        o = {t: min((r for r in R if r["tau"] == t and r["ft"] in ("", ft)), key=lambda r: r["C"]) for t in TAUS if t not in (15, 50)}; say(f"  [{ft}] " + "; ".join(f"{tn(t)} {b['C']:.1f} (x {b['x']}, star-mass error {b['e']:.2f}; short cut {main[ft]['models'][tn(t)]['C']:.1f})" for t, b in o.items()))
+      for xx in (.04, .06):
+        o = {t: min((r for r in R if r["tau"] == t and r["x"] == xx and r["ft"] in ("", ft)), key=lambda r: r["C"]) for t in (ET if xx == .04 else (3.5, INF))}; say(f"  [{ft}] " + f"x {xx}: " + "; ".join(f"{tn(t)} {b['C']:.1f} (star-mass error {b['e']:.2f}" + (f"; short cut {main[ft]['models'][tn(t)]['C']:.1f}" if xx == .04 else "") + ")" for t, b in o.items()))
     save("exact", R)
 
 
