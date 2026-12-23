@@ -47,8 +47,8 @@ def move(j):
 # ---------------------------------------------------------------- scores
 import tempfile; L_ = {}
 def at(d, q, t):
-    """ln speeds at any t, a smooth curve through the five"""
-    from scipy.interpolate import CubicSpline; y = np.log(np.array([d[f"{q}|{x:g}"] for x in TT])); return np.exp(CubicSpline(TT, y)(np.clip(t, TT[0], TT[-1])))
+    """ln speeds at any t, a smooth curve through the five (a little below 0 the same curve goes on)"""
+    from scipy.interpolate import CubicSpline; y = np.log(np.array([d[f"{q}|{x:g}"] for x in TT])); return np.exp(CubicSpline(TT, y)(np.clip(t, -.25, TT[-1])))
 def load():
     if not L_:
         L_["S"] = {(n, k): json.load(open(f"{SM}/sky_{i}_{k}.json")) for i, n in enumerate(WS.DR) for k in WS.SD}; L_["M"] = {j: json.load(open(f"{SM}/mv/{j[0]}_{j[1].replace(' ', '-')}_{j[2][0]}_{j[2][1]:g}_{j[3]:g}.json")) for j in JM if os.path.exists(f"{SM}/mv/{j[0]}_{j[1].replace(' ', '-')}_{j[2][0]}_{j[2][1]:g}_{j[3]:g}.json")}
@@ -64,7 +64,7 @@ def score(q, t, al=NEW, clocks=CL[1:]):
     """OPR12's score for the sky (q, t): dict clock -> pairs, with light, with clusters, raw main row"""
     L = load(); D = L["Z"]["D"].copy(); i0 = list(WS.DR); fac = 1 / .9909 if q == "none" else 1.
     s = np.array([[at(L["S"][n, k], q, t) for k in WS.SD] for n in WS.DR]); D[:, :, 0] += np.log(L["S0"][:, :, 0]) - np.log(s); R0 = lambda f, n, c, a: at2(L["M"][f, n, c, a], q, t)
-    def at2(d, q, t): from scipy.interpolate import CubicSpline; y = np.log(np.array([d[f"{q}|{x:g}"] for x in TT])); return np.exp(CubicSpline(TT, y)(np.clip(t, TT[0], TT[-1]))).tolist()
+    def at2(d, q, t): from scipy.interpolate import CubicSpline; y = np.log(np.array([d[f"{q}|{x:g}"] for x in TT])); return np.exp(CubicSpline(TT, y)(np.clip(t, -.25, TT[-1]))).tolist()
     p = np.array(L["Z"]["p"], float)
     for a, n in enumerate(WS.FR): p[:, a, 0] = np.array(R0("canonical", "back first" if n == "back first" else "main", ("none", 0), 1.))
     e0, a0 = KP.EXT, KP.ALPHA; d = tempfile.mkdtemp(); os.makedirs(d + "/wgh1"); np.savez(d + "/wgh1/score.npz", D=D, p=p); KP.EXT = d; KP.ALPHA = tuple((n, x * fac, e) for n, x, e in al); out = {}; a_, e_ = .5 * math.log(KP.ALPHA[0][1]), .5 * KP.ALPHA[0][2] / KP.ALPHA[0][1]; nn = [WS.score(D[0, k, 0], D[0, k, 1], np.zeros(4), a_, e_) for k in WS.SD]
@@ -88,3 +88,14 @@ if __name__ == "__main__":
         for s, q, t in (("ASIS", "one", 0.), ("FAST", "one", 1.), ("OUT", "none", 0.)):
             r = score(q, t, OLD, cs); v = [(abs(r["o"][f, c][k] - W[f"{s}|{f}|{c[0]}|{c[1]:g}"][k]), f, c, k) for f in FT for c in cs for k in ("S", "raw")]; b = max(v); big = max(big, b[0]); P(f"{s} as q {q}, t {t:g}: speeds {np.round(r['speeds']).astype(int).tolist()}; KWH1's clock least with light " + " ".join(f"{least(r, f, 'kwh', 'T')[0]:.2f}" for f in FT) + f"; largest difference from OPR12 {b[0]:.3f} ({b[1]} {b[2][0]} {b[2][1]:g} {b[3]})")
         ck(big < .1, f"(a) OPR12's three skies come back to 0.1: largest difference {big:.3f}"); P("LHL1; information only"); open(HERE + f"/lhl1_pairs_check{'_MUTATE' if MUT else ''}.out", "w").write("\n".join(LG) + "\n"); sys.exit(sum(BAD) > 0)
+    if md == "score":
+        R1, R2 = json.load(open(HERE + "/lhl1_simba_real.json")), json.load(open(HERE + "/lhl1_sky_real.json")); mc = R1["class"]; oc = "A" if mc == "P" else "P"; t_, e_ = R1[mc + "|main"]["t"], R1[mc + "|main"]["err"]; tc, ec = R2["desi|main"]["t"], R2["desi|main"]["err"]; z = abs(t_ - tc) / math.hypot(e_, ec)
+        rows = [("as is, the sky of all scores so far", "one", 0.), ("main", "main", t_), ("t less its error", "main", t_ - e_), ("t and its error", "main", min(t_ + e_, 2.)), ("all lost galaxies kept", "one", R1[mc + "|one"]["t"]), ("half of the main count", "half", min(R1[mc + "|half"]["t"], 2.)), ("t from source C", "main", tc), ("t from the other class", "main", R1[oc + "|main"]["t"]), ("beside: only the count mended", "main", 0.), ("beside: none of them", "none", 0.)]
+        P(f"source S, class {mc}: t {t_:.2f} +- {e_:.2f}; source C: t {tc:.2f} +- {ec:.2f}; they differ by {z:.1f} joint errors" + (": more than two, so the lane word is CANNOT TELL" if z > 2 else "")); K0 = {"canonical": 5.87, "alt": 6.07}; w1 = lambda x: "OPEN AGAIN" if x < 3 else "ONLY STRAINED" if x < 5 else "STAYS SHUT"; w2 = lambda x: "FLOOR STANDS" if x >= 5 else "FLOOR LOWERED"; SC = {n: score(q, t) for n, q, t in rows}; out = {}
+        sys.path.insert(0, UP + "/CLR1_closing_rule"); import clr1_rule as CR; WD = json.load(open(UP + "/CLR1_closing_rule/words.json"))
+        for f in FT:
+            P(f"\n{f}: W1 (light and pairs, least; stiffness), W2 (2 per Mpc) | beside: W1 with clusters, threshold clock at 0.08 and 0.13, stiffness 0 and 3.5 | closing word with these two words"); b0 = one(SC[rows[0][0]], f, 2.)
+            for n, q, t in rows:
+                r = SC[n]; a, m = least(r, f, "kwh", "T"); c = K0[f] + one(r, f, 2.) - b0; j = least(r, f, "kwh", "J")[0]; o1, o2 = r["o"][f, ("own", .08)]["T"], r["o"][f, ("own", .13)]["T"]; cw = CR.closing(dict(WD[f], KWH1=w1(a), KTP1=w2(c)))[0]; out[f"{f}|{n}"] = dict(q=q, t=t, W1=a, mu=m, W2=c, clusters=j, own08=o1, own13=o2, one0=one(r, f, 0.), one35=one(r, f, 3.5), close=cw, none=r["none"], speeds=list(r["speeds"])); P(f"   {n:38s} q {q:4s} t {t:5.2f}: {a:.2f} {w1(a)} ({m:g}), {c:.2f} {w2(c)} | {j:.2f}, {o1:.2f} {o2:.2f}, {one(r, f, 0.):.2f} {one(r, f, 3.5):.2f} | {cw}")
+            v = [(w1(out[f"{f}|{n}"]["W1"]), w2(out[f"{f}|{n}"]["W2"])) for n, _, _ in rows[1:8]]; same = len(set(v)) == 1; word = "CANNOT TELL" if z > 2 else "SETTLED" if same else "HANGS ON THE LOST GALAXIES"; out[f"{f}|word"] = word; P(f"   {f}: lane word {word}; the two words are {'the same' if same else 'not the same'} at t, t -+ its error and in all four rows; no clock at all, main sky: {SC['main']['none'][0]:.2f}, {SC['main']['none'][1]:.2f}")
+        P("\nspeeds of the simulated pairs by ring, km/s: " + "; ".join(f"{n} {np.round(SC[n]['speeds']).astype(int).tolist()}" for n, _, _ in rows)); json.dump(out, open(HERE + "/lhl1_score.json", "w"), indent=0); P("LHL1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"); open(HERE + "/lhl1_score.out", "w").write("\n".join(LG) + "\n")
