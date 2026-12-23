@@ -1,0 +1,5 @@
+# GWP2 departures from the frozen page
+
+- **D1, one footing at a time, 23 December 09:33.** After the first grade (13fb55afb2) `gwp2.py` got an environment variable, `GWP2_FOOT`, that runs and grades one footing. The follow-up of sections 3 and 4 is asked only of a footing that reads WINDOW; that is alt. No line, setting or formula changed; the first grade is untouched.
+- **D2, the order of the follow-up.** Groups and large galaxies ran first, then the voting runs of GWP3 (the same switch at the theory's own speed), then the rows of FRAGILE and the width. The computer was full, and a switch without a hand-made speed matters more to the theory. Nothing was left out for it.
+- **D3, words that say it wrongly.** The title says that stirred charge "neither pushes nor loses its motion". In the program it is not *pushed*, but it still makes push for others: the clock's flux counts all cold charge inside, as in GWP1's rule B. The formula of section 1 (the threshold push times F) is what was run. The other version is GWP4's.
