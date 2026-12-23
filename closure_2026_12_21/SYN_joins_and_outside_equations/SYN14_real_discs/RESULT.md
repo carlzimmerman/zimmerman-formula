@@ -5,6 +5,8 @@
 > - chance errors counted too: 2.5 / 2.7, **NO POWER. That is the word now.** This page's second program, run the same way, still says RULED OUT (5.1 / 5.3); the weaker word counts.
 > - The discs still show no bend. They can no longer rule out one of the size forecast. With thinner halos they see even less.
 >
+> - A second lane (RDS1, `../../../closure_2026_12_22/RDS1_real_discs_right_sizes/RESULT.md`) graded the same case on its own criteria: **NO POWER** too, on both footings. A sharper test of it, designed later and not blind, reads STRAINED, FRAGILE (3.9 / 4.1 errors). Both lanes use this page's pulls, image step and likelihood, so they do not check those.
+>
 > Do not quote 15.9 / 15.8, 15.5 or 12.1. The text below is unchanged.
 
 | | canonical | alt |

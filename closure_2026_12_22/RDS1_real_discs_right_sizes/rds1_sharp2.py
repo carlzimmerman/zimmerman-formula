@@ -1,18 +1,19 @@
 """RDS1, addendum A3: the sharper disc test with the tables held fixed and the truth behind them drawn. Uses the table of bends, the likelihood and the statistic of rds1_sharp.py (committed; run unedited up to its forecasts).
 python3 -B rds1_sharp2.py run   <foot> <halo> <live1|live2> <S|P> [h slope err [x1|i|plant]]  -> rds1_sharp2_*.out ; plant = control: a bend of the table's size on the real sky, must not be ruled out
                           check <foot> <halo> <live1|live2>                                  -> rds1_sharp2_check_*.out ; made-up skies only: truth first, then a table with errors
-                          word  <foot>                                                      -> rds1_sharp2_word_<foot>.out ; joins the runs ; RDS1_MUTATE=1 swaps real sky and skies with a bend, must give no RULED OUT (exit 1)
+                          word  <foot>                                                      -> rds1_sharp2_word_<foot>.out ; joins the runs ; RDS1_MUTATE=1 grades the real sky with a true bend put into it (the plant runs; table and c5) by the same lines: must give neither RULED OUT nor STRAINED (exit 1)
 halo = table, c1 .. c5. Rules: FROZEN_CRITERIA_ADDENDUM_3.md. Information only; footings never pooled; kappa = 1/2, 5.41 and L* FITTED."""
 import sys, os, json, time, re, glob; import numpy as np; t0 = time.time(); HERE = os.path.dirname(os.path.abspath(__file__)); mode, foot = sys.argv[1:3]; L = []; MUT = os.environ.get("RDS1_MUTATE") == "1"
 def P(*a): s = " ".join(map(str, a)); L.append(s); print(s, flush=True)
 def save(fn): open(os.path.join(HERE, fn), "w").write("\n".join(L) + "\n")
 if mode == "word":
     XD = os.path.join(HERE, "..", "..", "_external_data", "rds1"); J = lambda *k: json.load(open(os.path.join(XD, "sharp2_" + "_".join(map(str, k)) + ".json"))); RK = {"NO POWER": 0, "NOT DECIDED": 0, "STRAINED": 1, "RULED OUT": 2, "NOT USABLE": 3}
-    def grade(q): return "NOT USABLE" if not q["usable"] else "NO POWER" if q["power"] < 3 else "RULED OUT" if q["z"] >= 5 and q["top"] == 0 and not MUT else "STRAINED" if q["z"] >= 3 and not MUT else "NOT DECIDED"
-    def kindest(halo, *rest): c = [(RK[grade(q)], q["z"], grade(q), md, rd, q) for md in ("live1", "live2") for rd in "SP" for q in [J(foot, halo, md, *(rest[:3] or (0.2, 0.5, 1.0)), rd, *rest[3:])]]; return min(c, key=lambda x: x[:2])
+    def grade(q): return "NOT USABLE" if not q["usable"] and not MUT else "NO POWER" if q["power"] < 3 else "RULED OUT" if q["z"] >= 5 and q["top"] == 0 else "STRAINED" if q["z"] >= 3 else "NOT DECIDED"
+    def kindest(halo, *rest): c = [(RK[grade(q)], q["z"], grade(q), md, rd, q) for md in ("live1", "live2") for rd in "SP" for q in [J(foot, halo, md, *(rest[:3] or (0.2, 0.5, 1.0)), rd, *(rest[3:] or (("plant",) if MUT else ())))]]; return min(c, key=lambda x: x[:2])
     show = lambda k: f"{k[2]} ({k[3]}, reading {k[4]}: {k[1]:.1f} errors from the skies with 0.55 of the bend, {k[5]['z1']:.1f} from those with all of it; power {k[5]['power']:.1f}; T real {k[5]['T']:+.1f})"
-    P(f"RDS1 sharper test, words, {foot}{' MUTATED' if MUT else ''}. Least allowed bend 0.55 of the forecast; kindest of two live halos and two readings"); H_ = {h: kindest(h) for h in ("table", "c1", "c2", "c3", "c4", "c5")}
+    P(f"RDS1 sharper test, words, {foot}{' MUTATED' if MUT else ''}. Least allowed bend 0.55 of the forecast; kindest of two live halos and two readings"); HS = ("table", "c5") if MUT else ("table", "c1", "c2", "c3", "c4", "c5"); H_ = {h: kindest(h) for h in HS}
     for h, k in H_.items(): P(f"{h:6s}: {show(k)}")
+    if MUT: top_ = {h: max(grade(J(foot, h, md, 0.2, 0.5, 1.0, rd, "plant")) in ("RULED OUT", "STRAINED") for md in ("live1", "live2") for rd in "SP") for h in HS}; P(f"MUTATED, {foot}: a sky with a true bend is called strained or ruled out: {top_}"); save(f"rds1_sharp2_word_{foot}_MUTATE.out"); sys.exit(0 if any(top_.values()) else 1)
     kc = min((H_[f"c{i}"] for i in range(1, 6)), key=lambda x: x[:2]); at = [f"c{i}" for i in range(1, 6) if H_[f"c{i}"] is kc][0]; W1, W2 = H_["table"][2], kc[2]
     for nm, h, W in (("WORD A (the table's halos)", "table", W1), (f"WORD B (TTG1's written theory, kindest amount {at})", at, W2)):
         att = {}
@@ -20,11 +21,15 @@ if mode == "word":
             try: att[lab] = kindest(h, *r)
             except FileNotFoundError: P(f"   {lab}: not run")
         [P(f"   {h}, {lab}: {show(k)}") for lab, k in att.items()]; fr = [lab for lab in ("table errors x 1.5", "strongest 1 per cent out", "i band") if lab in att and att[lab][2] != W]; P(f"{nm}, {foot}: {W}{' [FRAGILE: changes with ' + ', '.join(fr) + ']' if fr else ''}")
-    save(f"rds1_sharp2_word_{foot}{'_MUTATE' if MUT else ''}.out"); sys.exit(1 if MUT and "RULED OUT" not in (W1, W2) and "STRAINED" not in (W1, W2) else 0)
+    save(f"rds1_sharp2_word_{foot}{'_MUTATE' if MUT else ''}.out"); sys.exit(0)
 halo, md = sys.argv[3:5]; a_ = sys.argv[5:]; RD = a_[0] if mode == "run" else "S"; ex = a_[1:4] if len(a_) >= 4 else ["0.2", "0.5", "1.0"]; cut = a_[4] if len(a_) > 4 else ""
 src = open(os.path.join(HERE, "rds1_sharp.py")).read(); src = src[:src.index("def errs(rng, n):")] + src[src.index("def blur(u):"):src.index("def forecasts(")] + src[src.index("class Sky:"):src.index('if mode == "mock":\n    c0')]
 g_ = {"__name__": "sharp", "__file__": os.path.join(HERE, "rds1_sharp.py")}; old = sys.argv; sys.argv = ["x", "mock" if mode == "check" else "real", foot, halo, md] + (["0", "1"] if mode == "check" else ["1"]) + ex + ([cut] if cut in ("x1", "i") else []); exec(compile(src, "rds1_sharp", "exec"), g_); sys.argv = old
 globals().update({k: g_[k] for k in "math w e wi ei tr med siz tb ob ix o rk nd k B0 S0 blur Sky EX NK NS Mb T50 fi h g kept y1 e1 PB".split()})
+# DEPARTURES 9: the quadratic in the logs runs away for a few discs of the first live halo; a bend is now held below twice the largest at the 31 sets of errors the table was made from
+_r5 = np.random.default_rng(5); _un = np.concatenate([np.zeros((4, 1)), _r5.uniform(-2.2, 2.2, (4, 30))], 1); _co, _po = g_["co"], g_["poly"]; TOPB = np.log(2) + (_po(_un).T @ _co).max(0); HIT = [0, 0]
+def blur(u): q = np.einsum("pd,pnd->nd", _co, _po(np.clip(u, -4, 4))); HIT[0] += int((q > TOPB)[:, kept0].sum()); HIT[1] += q.size; return np.exp(np.minimum(q, TOPB))
+kept0 = np.asarray(g_["k"], bool)
 def lam(sd, spread): return max(1 - (EX * sd / spread) ** 2, 0.05)
 lm = np.log10(Mb); cm = np.polyfit(lm, np.log10(T50), 1); dm, ds = lm - lm.mean(), np.log10(T50) - np.polyval(cm, lm); LM, LS = lam(0.2, dm.std()), lam(0.1, ds.std())
 s6, o1 = siz[ix], ob.mean(1); u6 = s6 > 0; ed = np.quantile(s6[u6], [0, 0.25, 0.5, 0.75, 1]); mid, sb, vo, ve = [], [], [], []
@@ -52,6 +57,7 @@ if mode == "check":
 # DEPARTURES 8: what the check still loses is taken off the bend that must be seen: factor = smallest (found - its error) of reading S over all checks
 cf = [float(a) - float(b) for f in glob.glob(os.path.join(HERE, "rds1_sharp2_check_*_1.0.out")) for a, b in re.findall(r"reading S, true A 1: found ([0-9.]+) \+- ([0-9.]+)", open(f).read())]; assert len(cf) >= 5; FC = min(1.0, *cf)
 rng = np.random.default_rng([62, fi, len(halo), int(md[-1])]); a, z = truth(rng, NK, tr, dm, ds, RD); G = (a * blur(z)).T; kk = kept(G); c0 = np.median(y1[kk]); a, z = truth(rng, NS, tr, dm, ds, RD); BT = np.nan_to_num(a * blur(z)); R = {}
+if os.environ.get("RDS1_COUNT"): print(f"COUNT {tag}_{RD}{'_' + cut if cut else ''}: {HIT[0]} of {HIT[1]} bends at the cap"); sys.exit(0)
 for A in (0.0, 0.55, 1.0): R[A] = np.array([Sky((y1 - c0) * rng.choice([-1, 1], nd) + A * FC * BT[r], e1, G, kk).T() for r in range(NS)])
 ys = y1 if cut != "plant" else (w - np.median(w)) * rng.choice([-1, 1], nd) + FC * BT[0]; T = Sky(ys, e1, G, kk).T(); s5, s1 = hw(R[0.55][:, 0]), hw(R[1.0][:, 1]); z5, zz1 = (T[0] - R[0.55][:, 0].mean()) / s5, (T[1] - R[1.0][:, 1].mean()) / s1; pw = (R[0.0][:, 0].mean() - R[0.55][:, 0].mean()) / s5; low = [float(np.mean(R[0.0][:, j] < T[j])) for j in (0, 1)]; top = int((R[0.55][:, 0] >= T[0]).sum())
 q = dict(z=z5, z1=zz1, power=pw, top=top, usable=all(0.01 <= x <= 0.99 for x in low), T=T[0], T1=T[1], n=int(kk.sum())); fn = f"{tag}_{RD}" + (f"_{cut}" if cut else ""); json.dump(q, open(os.path.join(g_["XD"], f"sharp2_{fn}.json"), "w"))
