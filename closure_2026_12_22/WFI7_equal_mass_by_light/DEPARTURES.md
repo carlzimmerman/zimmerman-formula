@@ -11,4 +11,7 @@
 8. **Check (d) failed on the new sky** (extra sources round heavy red galaxies). Addendum A2, committed before the reading, says what they are, how they are taken out and what the failure costs. `wfi7_new.py excess`, `extra` and `repair` belong to it. Check (d) counts sources, so it still prints FAIL after the repair; that is how it should be.
 9. **The new sky is read on 324 blocks,** listed at 20:45, the first build with noise 0.05 or less. Blocks that came later are left out.
 
+10. **A2 quotes a number for the pointing of satellites (-0.004 +- 0.003) from memory.** The abstract of Sifon et al. 2015 says only that none is found. RESULT.md uses the words, not the number. Nothing computed depends on it.
+11. **Written after both readings, so post hoc:** `wfi7_rival.py` (the same freedom for both sides; DECADE's near bins against its far ones).
+
 Termination line: WFI7; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
