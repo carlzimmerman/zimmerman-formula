@@ -41,6 +41,7 @@ def draws(i, nb, seed, hw=None):
     return (M if hw is None else M * hw[H])[:, p]
 def need(i, R, dv, lm, foot, nb=60, seed=11, hw=None, once=False, beta=0., rmin=30., rmax=300., ze=ZE, W=WW, npf=None):
     """ln (baryons needed / the host's DESI star mass): value and redraws; plain width in km/s; floor's share. i: host of each pair; lm: star mass of each pair's host"""
+    if npf is None and (rmin, rmax) != (30., 300.): npf = need(i, R, dv, lm, "canonical", nb=0, seed=seed, hw=hw, once=once, W=W)["npf"]      # a row on part of the distances keeps the number profile of all of them (DEPARTURES D2)
     k = (R >= rmin) & (R < rmax) & (np.abs(dv) < W); i, R, dv, lm = i[k], R[k].astype(float), dv[k].astype(float), lm[k]; w = draws(i, nb, seed, hw)
     if once: _, p, n = np.unique(i, return_inverse=True, return_counts=True); w = w / n[p]
     w = w * (len(i) / w.sum(1, keepdims=True)); rk = np.clip(np.searchsorted(RR4, R, side="right") - 1, 0, 3); s = np.geomspace(50, 900, 60); gs = lambda sg: np.exp(-.5 * (dv / sg) ** 2) / (sg * np.sqrt(2 * np.pi)) / erf(W / (sg * 2 ** .5)) * 2 * W

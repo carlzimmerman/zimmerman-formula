@@ -11,7 +11,7 @@ def held(i, C, foot, gas=None):
     e = np.sqrt((.12 * W) ** 2 + (.4 * 1.3 * 1.5 * C) ** 2 + .1 ** 2 + ((g[2] - lo_) / 4) ** 2) / H; return H, e, np.maximum(1.25 * W + .05 + 1.6 * 1.6 * C + .6 + g[2], 4.7)
 def grade(L, foot, i, PL, HL, gas=None):
     """L: ladder measured; PL: the same measurement with the law planted; HL: with ordinary halos. Rung words and ladder numbers for class i"""
-    n = [x for x in CN if x in L and L[x]["pairs"] >= 60 and x in PL and x in HL]; q, e = np.array([L[x]["q"][foot] for x in n]), np.array([L[x]["eq"] for x in n]); e = np.hypot(e, .05); C = [L[x]["sN"] for x in n]; k = [CN.index(x) for x in n]; H, eH, G = held(i, C, foot, None if gas is None else {a: np.asarray(b)[k] for a, b in gas.items()} if gas else None) if gas else held(i, C, foot, {a: np.asarray(b)[k] for a, b in GUESS.items()})
+    n = [x for x in CN if x in L and L[x]["pairs"] >= 60 and x in PL and x in HL]; q, e = np.array([L[x]["q"][foot] for x in n]), np.array([L[x]["eq"] for x in n]); e = np.hypot(e, .05); C = [L[x]["sN"] for x in n]; k = [CN.index(x) for x in n]; H, eH, G = held(i, C, foot, {a: np.asarray(gas[a], float)[k] for a in ("f", "lo", "hi")}) if gas else held(i, C, foot, {a: np.asarray(b)[k] for a, b in GUESS.items()})
     pr = np.array([PL[x]["q"][foot] - np.log(PL[x]["held"]) for x in n]); ep = np.array([np.hypot(PL[x]["eq"], .05) for x in n]); hq = np.array([HL[x]["q"][foot] for x in n]); eh = np.array([np.hypot(HL[x]["eq"], .10) for x in n]); R = []
     for a in range(len(n)):
         c = q[a] - max(pr[a], 0.); s = np.hypot(e[a], ep[a]); R.append("SHORT" if c - 2 * s > np.log(G[a]) else "HELD" if c - 2 * np.hypot(s, eH[a]) < np.log(H[a]) and c + 2 * s < np.log(2 * G[a]) else "OPEN")
