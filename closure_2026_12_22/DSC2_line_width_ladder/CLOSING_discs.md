@@ -1,12 +1,14 @@
 # Closing page: what the speeds of discs can and cannot say about form B's law
 
-Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
+Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1 with its addendum A2. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
+
+This concerns the law acting on ordinary matter ALONE. It does not test a version of the theory with a cold component beside it.
 
 ## The answer
 
 **1. How fast discs turn does not choose between the law and ordinary halos.** The law forecasts discs from dwarfs to giants with nothing adjusted to them, on canonical to within about 8 per cent in mean speed. A complete simulated sky of ordinary halos, Simba, describes the same line and the same thin spread as well.
 
-**2. One thing does separate them, and it leans against the law.** Discs of equal ordinary mass should turn equally fast, however much of it is gas. They do not: gas-rich ones are slower, by 0.05 to 0.07 dex per factor ten in gas over stars. By the frozen rules the law BREAKS (3.3 and 3.4 errors), a blind repeat says the same (3.2 and 3.4), and it is FRAGILE: the calibration of line widths and star masses could take it down to 2 to 3 errors, or in the worst case away. Halos whose mass goes with the STARS, and Simba, have the trend; halos whose mass goes with all ordinary matter miss as the law does.
+**2. One thing does separate them, and it leans against the law.** Discs of equal ordinary mass should turn equally fast, however much of it is gas. They do not: gas-rich ones are slower, by 0.05 to 0.07 dex per factor ten in gas over stars. By the frozen rules the law BREAKS (3.3 and 3.4 errors), a blind repeat says the same (3.2 and 3.4), and it is FRAGILE. **The miss lies at the edge of gas-rich discs, not inside them**, and repeats so on fresh galaxies with their own rotation curves (2.5 to 3.5 errors, same word blind). Line widths, tilts and distances therefore did not make it. Star masses, star sizes and disc size are not yet told apart well enough to call it proof. Halos whose mass goes with the STARS, and Simba, have the trend; halos whose mass goes with all ordinary matter miss as the law does.
 
 | test | galaxies | canonical | alt | blind repeat |
 |---|---|---|---|---|
@@ -16,6 +18,7 @@ Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1. INFORMATION ONLY: adopts noth
 | DSC2 A1: line and spread against four recipes | 3,638 | FAVOUR THE LAW, FRAGILE | FAVOUR THE LAW, FRAGILE | same words |
 | DSC2 A2: line and spread against two complete skies | 3,310 | NO CHOICE, FRAGILE | NO CHOICE, FRAGILE | same words |
 | **GSH1: gas share at equal ordinary mass** | 8,523 | **THE LAW BREAKS, FRAGILE** | **THE LAW BREAKS, FRAGILE** | same words |
+| **GSH1 A2: edge against inside, single galaxies** | 164 | **REPEATS, FRAGILE** | **REPEATS, FRAGILE** | same words |
 
 ## What stands
 
@@ -28,12 +31,12 @@ Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1. INFORMATION ONLY: adopts noth
 
 1. "Ordinary halos fail on discs." They do not.
 2. "The lead in DSC1 comes from fresh data." It comes from SPARC, where a0 was set. On fresh galaxies it is a tie.
-3. "Disc speeds depend on ordinary matter alone." At the present calibration they do not, at 2 to 3.4 errors.
+3. "Disc speeds depend on ordinary matter alone." At the present calibration they do not, at 2 to 3.5 errors.
 4. "Heavier stars would mend it." They would help the gas share and spoil the level: fresh discs already turn 6 to 8 per cent slower than the canonical forecast (alt: 10 to 13), and heavier stars raise the forecast further.
 
 ## Why more discs will not help
 
-Chance is already small everywhere. What limits the answer is calibration: a single galaxy's star mass, star masses of gas-poor against gas-rich discs (needed: 0.03 dex), and tilts and widths against gas share (needed: 0.005 dex). None of these shrinks with numbers.
+Chance is already small everywhere. What limits the answer is calibration: star masses of gas-poor against gas-rich discs (needed: 0.03 dex) and the sizes of their star discs (needed: 0.05 dex). Neither shrinks with numbers. What would settle it: some 50 discs of equal mass and equal size, half of them gas-rich, with deep images in the near infrared and hydrogen curves of six rings or more.
 
 ## A pointer, not a result
 

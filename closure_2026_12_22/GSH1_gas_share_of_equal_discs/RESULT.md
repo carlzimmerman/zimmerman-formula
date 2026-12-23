@@ -29,6 +29,8 @@ The law's middle miss in the gas-poor, middle and gas-rich third: -0.014 / -0.03
 2. **It is not a win for halos as such.** The record's counted halos follow ordinary mass and miss as badly as the law. So would the free halo that tied with the law in DSC2.
 3. By the meaning fixed beforehand, the record must say this wherever it uses disc speeds for the law. Gates are Carl's decision; this lane moves none.
 
+**Added the same evening:** the miss lies at the edge of gas-rich discs, not inside them, and repeats on fresh galaxies, so line widths, tilts and distances did not make it. RESULT_A2.md.
+
 ## How sure
 
 **That the trend is in the data: very sure.** It is about 20 chance errors, it is in ALFALFA's discs too (-0.074; blind -0.081), and two programs see it.
