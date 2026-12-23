@@ -22,7 +22,7 @@ At f = 0.3, where the ordinary discs agree, the ultra-diffuse galaxies stay 0.35
 
 **Doubts.**
 - The numbers of the first row were seen before this page was planned.
-- The first row hangs on GSH1's rule from line width to speed. GSH1's own blind repeat is still owed.
+- The first row hangs on GSH1's rule from line width to speed. GSH1's blind repeat, finished at 21:10 the same evening, gives the same word (-0.073 +- 0.023 / -0.075 +- 0.022), and both programs call it FRAGILE.
 - The slope is read with the listed star masses. Errors in them also make a lean; GSH1 puts that in its forecast, and so it is in the first row but not in the two resolved ones.
 - Speeds of ultra-diffuse galaxies hang on how far they are tipped, which is hard to measure when they are round and faint.
 - Median speeds were not used here to choose f.
