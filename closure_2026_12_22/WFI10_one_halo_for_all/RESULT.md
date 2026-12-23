@@ -7,7 +7,7 @@
 | | DESI's own galaxies (main) | fresh SDSS sky |
 |---|---|---|
 | light, speeds and numbers, one halo mass per class | **NO ONE HALO FITS** (chi-square 28.9 for 5, chance 3e-5) | **NO ONE HALO FITS** (21.6 for 5, 6e-4) |
-| rows that change it | only the one that leaves the numbers out | the same one |
+| rows that change it, of 8 | only the one that leaves the numbers out | the same one |
 | light over what the same halo does to matter | 0.97 +- 0.10, **LIGHT AND SPEEDS AGREE** | 0.69 +- 0.11, 2.5 errors, CANNOT TELL |
 
 **In plain words.** Three ways to weigh a lone galaxy were set against the same simulated galaxies. Light says the halos are about half as heavy as the simulation's. Speeds can live with that if the simulation's doubtful companions (orphans, followed by formula) are dropped. But halos that light would have far fewer companions than the sky shows.
@@ -39,6 +39,7 @@ Light counts every galaxy once; the speeds above count every companion once, so 
 ## Not settled
 
 - **RBS1 read less need from speeds without any simulation:** 2.7 star masses for red and 1.1 for blue lone galaxies of 10.9 to 11.3, with every companion taken to be bound to its host and on random orbits. Here only true satellites are moved by the law, and neighbours keep the box's speeds. The difference is one of method and is not resolved; RBS1's own range runs from 1.6 to 4.8 for red ones.
+- **A fourth scale, far neighbours at 3 to 12 Mpc (WFI12): CANNOT TELL**, leaning to the simulation's halos by the heavy galaxies.
 - One simulation carries all three forecasts. How many companions a halo of given mass has is its weakest part (WFI5).
 - The light comes from KiDS alone, by one program. A blind second one is running; DECADE is read by WFI7.
 - Range of halo masses reached: -0.43, -0.53, -0.71 dex. Beyond -0.3 dex few simulated hosts are left.

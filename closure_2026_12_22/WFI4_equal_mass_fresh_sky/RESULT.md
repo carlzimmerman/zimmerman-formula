@@ -2,6 +2,8 @@
 
 2026-12-22. Criteria 2d6c3aa83b, committed alone; programs 25150c2cea; `AMENDMENT_A1.md` b44391eb3e after the rehearsal and before the fresh sky was read; first output 997055210e. `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. "Cold" means cold dark energy, never a particle.
 
+**NOTE, the same day (lanes WFI5, WFI7, WFI10).** This page weighs galaxies by the speeds of companions alone. Bent light round galaxies chosen alike gives 0.65 +- 0.05 of the simulation's pull, not 0.93 (WFI7, first reading). The 0.93 also rests on the simulation's companions: with its doubtful ones thinned out or dropped it reads about 0.8 (WFI5, WFI10). **"Ordinary halos" may be said only with both numbers beside it.** Words and numbers below are unchanged.
+
 ## Answer
 
 | fresh sky, 451,727 SDSS galaxies, 8,054 companions | ours | blind second program |
