@@ -16,7 +16,7 @@ So [GWP4](../GWP4_switch_from_an_action/RESULT.md)'s halos do **not** follow fro
 
 ## What goes wrong
 
-- Halfway through the switch a charge's speed counts for less than its motion, so the stirred charge loses its pressure. That happens where the push is deeper than 0.68 of the switch speed squared (GWP4, section 3). Small galaxies never get that deep for long. In one of 1e11 Msun the push is 2 to 13 times that speed squared at 4 to 10 Gyr, because the switch speed was lower then.
+- Halfway through the switch a charge's speed counts for less than its motion, so the stirred charge loses its pressure. That happens where the push is deeper than 0.68 of the switch speed squared (GWP4, section 3). Galaxies of 1e10 Msun spend 1 to 4 billion years above that depth (four looked at), those of 1e11 Msun 6 to 13 (all 24). The switch speed was lower in the past, so the push was deep against it: up to 15 times its square.
 - On canonical, the six galaxies with the larger cold supply collapse in the middle: up to 19 times the law's pull at 10 kpc. The others come out too light at the edge.
 - The loss of motion, put in by hand, makes it worse: inside the band it takes motion away without letting anything leave.
 
