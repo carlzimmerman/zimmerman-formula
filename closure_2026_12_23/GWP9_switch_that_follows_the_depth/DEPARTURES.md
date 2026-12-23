@@ -9,3 +9,6 @@ Second try (each charge carries its state):
 - **S1, the hard ball without loss missed by little:** 0.0234 with 0.02 allowed ([first run](gwp9s_check_run1.out)). Its motion is 1,000 times the field energy, so a small error of step shows. Half the step gives 0.0023, a quarter 0.0008, another seed 0.0099. The check now takes half the step for this one case. Nothing else was changed.
 - **S2, one row more than the page asks:** nodes and steps half as wide, for galaxies of 1e11 Msun and clusters at history 0.4. It counts for FRAGILE like the others.
 - **S3, order.** Galaxies run first, then clusters and groups. The clusters' known answer (a) runs beside the vote and must pass before the grade.
+- **S4, a slip in the checker:** the clusters' part of `gwp9s_check.py` handed the grade a list where it wants a run, and stopped. One line mended, run again. The first galaxies' part is unchanged.
+- **S5, order of the rows:** the row with nodes 2.5 per cent apart is the slowest and runs last, by itself (`rows OWN N fine`). No row is dropped or changed.
+- **S6, the blind check of NEAR:** NEAR's word begins with FIXED too, so the blind program is asked to run NEAR as well. It is told the setting and no number of this lane.

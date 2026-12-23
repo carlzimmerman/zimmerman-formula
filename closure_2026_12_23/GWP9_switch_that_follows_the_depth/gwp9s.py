@@ -14,7 +14,7 @@ def job(a):
 c_ = lambda f, x, kinds=KD + GR, E=EE, r="main": [("c", f, x, k, e, r) for e in E for k in kinds]
 g_ = lambda f, x, MM=(1e11, 1e10, 1e9, 3e11), r="main": [("g", f, x, M, i, r) for M in MM for i in range(12)]
 def jobs(md, f):
-    x = CHO[f]; g = g_(f, x) if md == "main" else [a for r in list(ROW)[1:] for a in g_(f, x, (1e11,), r)]; c = c_(f, x) if md == "main" else [a for r in list(ROW)[1:] for a in c_(f, x, KD, (.4,), r)]; return g * ("cl" not in sys.argv) + c * ("gal" not in sys.argv)
+    x = CHO[f]; g = g_(f, x) if md == "main" else [a for r in (["fine"] if "fine" in sys.argv else [z for z in list(ROW)[1:] if z != "fine"]) for a in g_(f, x, (1e11,), r)]; c = c_(f, x) if md == "main" else [a for r in (["fine"] if "fine" in sys.argv else [z for z in list(ROW)[1:] if z != "fine"]) for a in c_(f, x, KD, (.4,), r)]; return g * ("cl" not in sys.argv) + c * ("gal" not in sys.argv)
 ld = lambda *a: json.load(open(path(a))); F_ = lambda v: " ".join("%+5.1f" % x for x in v); agree = lambda w: min(w) <= .1 and max(w) >= -.1; have = lambda J: all(os.path.exists(path(a)) for a in J)
 def ctl(f): return G.word(f, lambda k, e: json.load(open(T.BIG + "/runs/%s_%s_t0_j0.35_e%g_nopush.json" % (k, f, e))))
 def look(f, x, MM=MG, E=EE, r="main", grp=True):
