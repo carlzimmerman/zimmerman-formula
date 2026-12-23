@@ -1,0 +1,1 @@
+awk -F'|' '{k=$1" "$2" "$3; n[k]++; if($7 ~ /OK=1/) g[k]++; split($7,a," "); w=a[4]; sub("worst=","",w); if (w*w>m[k]*m[k]) m[k]=w} END{for(k in n) print k, g[k]+0, "of", n[k], "worst", m[k]}' ../../_external_data/gwp9b/gal_*.txt
