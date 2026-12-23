@@ -81,7 +81,7 @@ Selection check (105 galaxies with or without a radius, clusters inside 1.5 size
 
 ## Checks
 
-Chip against compiled code, friction off, MFG1's grid repeated: `mfg2_orbits_check.out`. Clusters at no distance are kept: `mfg2_check_zero.out`. C against Python: `mfg2_fast.out`. Known answers: `mfg2_known_answers.out`, with the real errors `mfg2_known_answers_real_errors.out`; one sample of each world through the whole
+Chip against compiled code, friction off, MFG1's grid repeated: `mfg2_orbits_check.out`. Where a small change of the start decides whether a cluster sinks, medians of 160 to 320 orbits differ by up to 1.7 times between the two grids; 3,000 orbits lie between them or on one of them, so it is chance. The 448-orbit check covers it. Clusters at no distance are kept: `mfg2_check_zero.out`. C against Python: `mfg2_fast.out`. Known answers: `mfg2_known_answers.out`, with the real errors `mfg2_known_answers_real_errors.out`; one sample of each world through the whole
 chain: `mfg2_plants.out`. Planted error (forecasts of dense and thin galaxies exchanged): L, when true, then loses to H in 0.43 and to S in 0.60 of the samples of the first row instead of 0.00: `mfg2_planted_error.out`.
 
 ## Odds written beforehand
