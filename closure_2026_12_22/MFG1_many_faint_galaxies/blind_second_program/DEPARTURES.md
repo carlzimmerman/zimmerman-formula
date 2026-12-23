@@ -9,3 +9,9 @@
 - **D5.** Hydrogen is added with the profile of the stars; for the 1.25 changes of radius the measured ratios are rescaled as well. Mixtures of start sizes are all pairs of two sizes in steps of 0.2.
 - **D6.** For starts shrinking as mass^-0.2 (information) sizes are held between 1 and 6.5.
 - **D7.** Full stalling and no stalling are graded as information beside the criteria's variations; they do not enter FRAGILE.
+
+Added after the distances were opened:
+
+- **D8.** Asked whether clusters that end at the very middle are lost: they are not (`bsp_middle_check.out`, committed before the distances were opened). Nothing was mended.
+- **D9.** `bsp_after.py` was written after the distances were opened. It prints where the best start size and stray share sit, the planted error on the real distances and which galaxies carry the lead. It carries no word. The grading
+  program was not changed.
