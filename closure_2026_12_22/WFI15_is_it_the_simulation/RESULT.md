@@ -7,7 +7,7 @@
 | | word |
 |---|---|
 | **Main reading, as frozen** | **THE SIMULATION EXPLAINS IT.** No counted row of 9 changes it. Read the next line with it |
-| The same with the scatter held at UniverseMachine's own (post hoc) | would be **A PART**: share 0.36 to 0.82, chance 0.01 at best, 1e-11 or less with DESI's galaxies |
+| The same with the scatter held at UniverseMachine's own (post hoc) | would be **A PART**: share 0.36 to 0.82, chance 0.01 at best, below 1e-10 with DESI's galaxies |
 | Any way of giving galaxies to halos, no penalty | ONE FITS (chance 0.17, 0.09, 0.27, 0.10), at the noisy end of the grid |
 | Simba, the one simulation here with gas | **DOES NOT** fit all three (chance 1e-4); CANNOT TELL for one pairing of four |
 
