@@ -7,7 +7,7 @@ def P(s=""): OUT.append(s); print(s)
 rnd = lambda v: None if v is None else round(v, 4) if isinstance(v, float) else [rnd(x) for x in v] if isinstance(v, list) else v
 if "collect" in sys.argv:
     D = {}
-    for w in ("vote", "repeat", "H", "M", "fine", "fine11", "brackets"):
+    for w in ("vote", "repeat", "H", "M", "fine", "fine11", "fine10", "trust", "brackets"):
         D[w] = []; seen = set()
         for f in sorted(glob.glob(f"{SC}/{w}_[0-9].jsonl")):
             for l in open(f):
@@ -58,9 +58,9 @@ if __name__ == "__main__":
                 z = [d for d in cell(D[w], f, c, 10)]; g = [d for d in z if "stopped" not in d]; s = {json.dumps([d["job"][k] for k in ("tg", "Tg", "start_kind")]): d for d in cell(V, f, c, 10)}
                 P(f"{f} {c}: {sum(d['forms'] for d in g)} of {len(z)} form ({len(z)-len(g)} stopped); A with S in brackets: " + ", ".join(f"{d['job']['tg']}/{d['job']['Tg']}/{d['job']['start_kind']} {d['A']:.2f} ({s[json.dumps([d['job'][k] for k in ('tg', 'Tg', 'start_kind')])].get('A', float('nan')):.2f})" for d in g))
     P("\n== runs repeated with 40 solver rounds (more than 20 per cent unsolved steps or outflow above 300 km/s): first -> repeated")
-    for k, d in RP_.items(): o = FIRST[k]; j = o["job"]; P(f"{j['foot']} 1e{j['lgM']} mu {j['mu']} {j['tg']}/{j['Tg']}/{j['start_kind']}: A {o['A']:.3f} -> {d['A']:.3f}, held {o['held']:.0f} -> {d['held']:.0f}, forms {o['forms']} -> {d['forms']}, unsolved {o['fail']/o['steps']:.2f} -> {d['fail']/d['steps']:.2f}, outflow {o['vout']:.0f} -> {d['vout']:.0f} km/s")
-    P("\n== twice the shells and field cells, STEP at 1e11 Msun, no line")
-    for d in D["fine11"]: j = {k: d["job"][k] for k in ("lgM", "foot", "mu", "tg", "Tg", "start_kind")}; o = next(x for x in V if x["job"] == j); P(f"{j['foot']} {j['tg']}/{j['Tg']}/{j['start_kind']}: A {o['A']:.3f} -> {d['A']:.3f}, held {o['held']:.0f} -> {d['held']:.0f}, M/M_b in 10, 20, 50, 100 kpc {np.round(o['M'][:4],2).tolist()} -> {np.round(d['M'][:4],2).tolist()}, forms {o['forms']} -> {d['forms']}, unsolved {d['fail']/d['steps']:.2f}")
+    for k, d in RP_.items(): o = FIRST[k]; j = o["job"]; P(f"{j['foot']} 1e{j['lgM']} mu {j['mu']} {j['tg']}/{j['Tg']}/{j['start_kind']}{' reading H' if d['job'].get('reading') == 'H' else ' short steps' if 'move' in d['job'] else ''}: A {o['A']:.3f} -> {d['A']:.3f}, held {o['held']:.0f} -> {d['held']:.0f}, forms {o['forms']} -> {d['forms']}, unsolved {o['fail']/o['steps']:.2f} -> {d['fail']/d['steps']:.2f}, outflow {o['vout']:.0f} -> {d['vout']:.0f} km/s")
+    P("\n== twice the shells and field cells, STEP at 1e11 Msun and POWER at 1e10 Msun (X = 3), then the same histories with short steps and 100 rounds, or in reading H; no line")
+    for d in D["fine11"] + D["fine10"] + D["trust"]: j = {k: d["job"][k] for k in ("lgM", "foot", "mu", "tg", "Tg", "start_kind")}; o = next(x for x in V if x["job"] == j); P(f"{j['foot']} 1e{j['lgM']} mu {j['mu']} {j['tg']}/{j['Tg']}/{j['start_kind']}{' reading H' if d['job'].get('reading') == 'H' else ' short steps' if 'move' in d['job'] else ''}: A {o['A']:.3f} -> {d['A']:.3f}, held {o['held']:.0f} -> {d['held']:.0f}, M/M_b in 10, 20, 50, 100 kpc {np.round(o['M'][:4],2).tolist()} -> {np.round(d['M'][:4],2).tolist()}, forms {o['forms']} -> {d['forms']}, unsolved {d['fail']/d['steps']:.2f}")
     if D["fine"]:
         P("\n== known answer 5: twice the shells, twice the field cells, six voting runs (line: A and the three pulls within 5 per cent)"); bad = 0
         for d in D["fine"]:
