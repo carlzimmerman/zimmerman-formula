@@ -1,7 +1,7 @@
 """WFI17 part 1b (amendment A1): are the surveys' near sources at fault? Shear sums per source bin round DESI galaxies that are no lens of WFI7 (and round the lone lenses, for sources in front), then one fault at a time with the true signal left free.
-python3 -W ignore -B wfi17_others.py <kids|new> -> WFI17_STORE/others_<sky>.npz (prints counts only); ... checks; ... real -> wfi17_others_<mode>.out"""
+python3 -W ignore -B wfi17_others.py <kids|new> -> WFI17_STORE/others_<sky>.npz (prints counts only); ... <kids|new> high -> galaxies at z 0.30 to 0.50 (amendment A2), others_<sky>_high.npz; ... checks; ... real -> wfi17_others_<mode>.out"""
 from wfi17_bins import *; import ctypes, subprocess, time; import wfi7_shear as WS; from concurrent.futures import ThreadPoolExecutor; HERE = os.path.dirname(os.path.abspath(__file__))
-ST17 = os.environ.get("WFI17_STORE", os.path.join(EXT, "wfi17")); MB5 = np.array([10., 10.3, 10.6, 10.9, 11.2, 12.]); ZB = np.arange(.05, .301, .025); NM_, NZ_, NPT = 8, len(ZB) - 1, 20; NRD = 6; NBT = 300
+ST17 = os.environ.get("WFI17_STORE", os.path.join(EXT, "wfi17")); MB5 = np.array([10., 10.3, 10.6, 10.9, 11.2, 12.]); HIGH = "high" in sys.argv; ZB = np.arange(.30, .501, .025) if HIGH else np.arange(.05, .301, .025); SUF = "_high" if HIGH else ""; NM_, NZ_, NPT = 8, len(ZB) - 1, 20; NRD = 6; NBT = 300
 def lib():
     p = os.path.join(ST17, "loop.so"); subprocess.run(["cc", "-O3", "-shared", "-fPIC", "-o", p, os.path.join(HERE, "wfi17_loop.c"), "-lm"], check=True); return ctypes.CDLL(p)
 def run(L, S, geo, ra, de, z, grp, ng, LOW, ed, NT=2):
@@ -26,10 +26,10 @@ def make(nm):
         t = np.zeros(len(h), int)
         for p in range(NPT): w = np.flatnonzero(pt == p); t[w] = rng.choice(pool[p], len(w))
         R = R + run(L, S, geo, pts[0][t], pts[1][t], c["z"][h], grp, ng, LOW, ed)
-    sh = (NPT, NM_, NZ_, 3 + len(LOW), NR, 5); np.savez(os.path.join(ST17, f"others_{nm}.npz"), O=O.reshape(sh), R=R.reshape(sh), n=n.reshape(sh[:3]), zm=zm.reshape(sh[:3])); print(f"random points done {time.time() - t0:.0f} s", flush=True)
+    sh = (NPT, NM_, NZ_, 3 + len(LOW), NR, 5); np.savez(os.path.join(ST17, f"others_{nm}{SUF}.npz"), O=O.reshape(sh), R=R.reshape(sh), n=n.reshape(sh[:3]), zm=zm.reshape(sh[:3])); print(f"random points done {time.time() - t0:.0f} s", flush=True)
 class Oth:
-    def __init__(s, nm):
-        F = np.load(os.path.join(ST17, f"others_{nm}.npz")); s.nm, s.O, s.R, s.n = nm, F["O"], F["R"], F["n"]; n = s.n.sum(0); s.z = (F["zm"] * s.n).sum(0) / np.maximum(n, 1)
+    def __init__(s, nm, suf=""):
+        F = np.load(os.path.join(ST17, f"others_{nm}{suf}.npz")); s.nm, s.O, s.R, s.n = nm, F["O"], F["R"], F["n"]; n = s.n.sum(0); s.z = (F["zm"] * s.n).sum(0) / np.maximum(n, 1)
         if nm == "kids": d = fits.open(os.path.join(REPO, "..", "_external_data", "kl1_kids_legacy_2026_11_10", "KiDS_Legacy_cosmic_shear_data_release", "data", "KiDS_Legacy_xipm.fits"))["NZ_SOURCE"].data; zz = np.array(d["Z_MID"], float); NZ = [np.array(d[f"BIN{b}"], float) for b in range(1, 7)]; s.m = np.array([-.023, -.016, -.011, .020, .030, .045])
         else: zz, q = N.nz(); NZ = [q[b, 0] for b in range(4)]; s.m = np.zeros(4)
         s.nb = len(NZ); s.zm = [float((zz * a).sum() / a.sum()) for a in NZ]; bt = np.array([betas(zz, a) for a in NZ]); s.b0 = np.array([np.interp(s.z, ZG, bt[b, 25]) for b in range(s.nb)]); s.g = np.array([[np.interp(s.z, ZG, bt[b, i]) for i in range(len(SG))] for b in range(s.nb)]) / np.maximum(s.b0, 1e-9)[:, None]; s.B = PF * DC(s.z)[None] / (1 + s.z[None]) * s.b0
@@ -40,7 +40,7 @@ class Oth:
         cn = (w.sum(1) / np.maximum(R[..., 2].sum(1) / NRD, 1e-30))[:, None]; f = cn / s.H if s.nm == "new" else 1.; m = 1 + s.m[None, None, :, None]; return Y * f / m / B, np.where(w > 0, v * (f / m / B) ** 2, 1e30), 1 / B * np.ones(NR), n, cn[:, 0]
 def solve(s, Y, v, iB, m, rings, x):
     """chi-square at fault x with the true signal of every group and ring free; ms: which mass groups"""
-    r = rings; mid = np.sqrt((ED[1:] ** 2 + ED[:-1] ** 2) / 2); g = np.moveaxis(np.array([[np.interp(x, SG, s.g[b, :, i, j]) for j in range(NZ_)] for b in range(s.nb) for i in range(Y.shape[0])]).reshape(s.nb, Y.shape[0], NZ_), 0, -1)[..., None] if m == 1 else (1 - x * .5 / np.array(s.zm))[None, None, :, None] if m == 2 else np.ones((1, 1, s.nb, 1)); A = -x * iB * (100 / mid) if m == 3 else 0.; y = (Y - A)[..., r]; w = 1 / v[..., r]; T = (w * g * y).sum(2, keepdims=True) / np.maximum((w * g * g).sum(2, keepdims=True), 1e-30); return float((w * (y - g * T) ** 2)[w > 1e-20].sum())
+    r = rings; mid = np.sqrt((ED[1:] ** 2 + ED[:-1] ** 2) / 2); g = np.moveaxis(np.array([[np.interp(x, SG, s.g[b, :, i, j]) for j in range(Y.shape[1])] for b in range(s.nb) for i in range(Y.shape[0])]).reshape(s.nb, Y.shape[0], Y.shape[1]), 0, -1)[..., None] if m == 1 else (1 - x * .5 / np.array(s.zm))[None, None, :, None] if m == 2 else np.ones((1, 1, s.nb, 1)); A = -x * iB * (100 / mid) if m == 3 else 0.; y = (Y - A)[..., r]; w = 1 / v[..., r]; T = (w * g * y).sum(2, keepdims=True) / np.maximum((w * g * g).sum(2, keepdims=True), 1e-30); return float((w * (y - g * T) ** 2)[w > 1e-20].sum())
 def best(s, t, m, rings, ms):
     X = {1: np.linspace(-.24, .24, 97), 2: np.linspace(-.6, .9, 151), 3: np.linspace(-.006, .006, 121)}[m]; q = np.array([solve(s, *t[:3], m, rings, x) for x in X]); i = int(np.clip(q.argmin(), 1, len(X) - 2)); a = np.polyfit(X[i - 1:i + 2], q[i - 1:i + 2], 2); return float(-a[1] / (2 * a[0])), float(a[0] ** -.5), float(q.min()), float(q[np.abs(X).argmin()])
 if __name__ == "__main__":

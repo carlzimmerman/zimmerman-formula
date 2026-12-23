@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))                              #
 BL = os.path.join(EXT, "wfi11_blind"); RG = np.r_[np.geomspace(60, 300, 8), np.geomspace(300, 1000, 5)[1:]]; OUT = []
 def P_(s=""): print(s, flush=True); OUT.append(s)
 PF = 4 * np.pi * 4.30091e-9 / C ** 2 * 1e12                                    # 1/Sigma_crit in pc^2/Msun = PF * D_l [Mpc] * beta
-ZG = np.linspace(.03, .32, 30); SG = np.linspace(-.25, .25, 51)
+ZG = np.linspace(.03, .55, 53); SG = np.linspace(-.25, .25, 51)
 def betas(zz, n):
     """mean of D_ls/D_s over a redshift distribution moved by s: [s, lens redshift]"""
     o = np.empty((len(SG), len(ZG)))
@@ -46,14 +46,15 @@ def pull(s, ce, m, x):
     """what a fault does to the amplitude of a cell of true amplitude 1 (factor), M3 apart"""
     return np.interp(x, SG, ce["g"]) if m == 1 else 1 - x * .5 / s.zm[ce["b"]] if m == 2 else 1.
 PRI = {1: {"kids": .01, "new": .015}, 2: {"kids": .03, "new": .03}, 3: {"kids": .0005, "new": .0005}}
-def fit(sv, A, m, prior=True, common=True):
-    """three amplitudes (one set for all surveys given) and one fault per survey; A: their amps(). -> f per class, faults, errors, chi-square"""
+def fit(sv, A, m, prior=True, pri=None):
+    """pri: {survey: (value, error)} of the fault as measured elsewhere (amendments A1, A2) in place of PRI. three amplitudes (one set for all surveys given) and one fault per survey; A: their amps(). -> f per class, faults, errors, chi-square"""
     def res(p):
         r = []
         for i, (s, a) in enumerate(zip(sv, A)):
             x = p[3 + i] if m else 0.
             for ce, (y, e, t) in zip(s.cells, a): r.append((y - p[ce["c"]] * pull(s, ce, m, x) - (-x * t if m == 3 else 0.)) / e)
-            if m and prior: r.append(x / PRI[m][s.nm])
+            if m and pri: r.append((x - pri[s.nm][0]) / pri[s.nm][1])
+            elif m and prior: r.append(x / PRI[m][s.nm])
         return np.array(r)
     sc = np.array([1.] * 3 + ([{1: .05, 2: .1, 3: .001}[m]] * len(sv) if m else [])); o = least_squares(res, np.r_[[.65] * 3, [1e-6] * (len(sv) if m else 0)], x_scale=sc, bounds=(np.r_[[-5] * 3, [-.24 if m == 1 else -5] * (len(sv) if m else 0)], np.r_[[9] * 3, [.24 if m == 1 else 1.2 if m == 2 else 5] * (len(sv) if m else 0)])); cv = np.linalg.inv(o.jac.T @ o.jac); g = np.zeros(len(o.x)); g[:3] = 1 / 3; return dict(f=o.x[:3], f0=o.x[:3].mean(), e=float(np.sqrt(g @ cv @ g)), x=o.x[3:], ex=np.sqrt(np.diag(cv))[3:], ef=np.sqrt(np.diag(cv))[:3], chi=2 * o.cost, n=sum(len(a) for a in A) - 3)
 NM = {0: "M0 no fault", 1: "M1 redshifts off by s", 2: "M2 share d at or before the lens (at mean z 0.5)", 3: "M3 shape error e at 100 kpc"}
