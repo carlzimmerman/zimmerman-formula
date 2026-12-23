@@ -80,7 +80,9 @@ for f in (*FT, "halo"):
     if f == "halo": RES["beside"]["halo|G12"] = dict(word=w, z={r: v[3] for r, v in o.items()}); P(f"  ordinary halos (predicted before the data) {txt} -> {w}"); continue
     tell = max(abs(newton(f, r) - np.clip(v[0], *BAND[r][f])) / v[1] for r, v in o.items()); fn = smallest(lambda k: worst(g12(f, k)) <= 2); need = {r: gap(v[0], *BAND[r][f]) / 2 for r, v in o.items()}
     put("G12", f, w, bool(tell < 2), fn, rows={r: v for r, v in o.items()}, z=z, tell=tell, needed=need["20"], counted=o["20"][1]); P(f"  {f:9s} {txt} -> {w}; ordinary matter alone would be {newton(f, '20'):.0f} at 20 kpc, {tell:.0f} errors away; smallest factor {fn}")
-    b = dict(dr4=worst(g12(f, only=DR4)), cited=worst(g12(f, swap=(182., 3., 7.))), **{f"without {k}": worst(g12(f, drop=k)) for k in ("Monari", "Khoperskov", "Dillamore", "Eilers", "Ou", "Brooks", "DESI")}); RES["beside"][f"G12|{f}"] = b
+    d2 = [MW["20"][k] for k in ("Monari", "Dillamore")]; m2, e2, _ = pm([v[0] for v in d2], [math.hypot(v[1], v[2]) for v in d2]); late = gap(m2, *BAND["20"][f]) / math.hypot(e2, 7.0)
+    b = dict(late=late, dr4=worst(g12(f, only=DR4)), cited=worst(g12(f, swap=(182., 3., 7.))), **{f"without {k}": worst(g12(f, drop=k)) for k in ("Monari", "Khoperskov", "Dillamore", "Eilers", "Ou", "Brooks", "DESI")}); RES["beside"][f"G12|{f}"] = b
+    P(f"            added after the numbers were seen, no vote: at 20 kpc the two DR4 teams alone with the 7 km/s that KTG1 measured for this kind of balance, common to both: {late:.2f}")
     P(f"            beside, largest distance in errors: Gaia DR4 teams alone {b['dr4']:.2f}; Brooks redone with the star counts it cites (182 +- 7) {b['cited']:.2f}; " + "; ".join(f"{k} {v:.2f}" for k, v in b.items() if k.startswith("without")))
 z0 = lambda v, s, b: gap(v, *b) / s
 check("G12 known answers, errors as printed", abs(z0(217.9, 2.8, BAND["20"]["canonical"]) - 4.7) < .06 and abs(z0(214.9, 3.5, BAND["20"]["canonical"]) - 2.9) < .06 and abs(z0(169.5, 3.0, BAND["50"]["alt"]) - 4.7) < .1)
@@ -135,11 +137,15 @@ P("\n== G11a, light bent by lone galaxies (KiDS) =="); LENS = {}
 for p in sorted(glob.glob(os.path.join(HERE, "lens_*_*_*.json"))):
     j = json.load(open(p)); LENS.setdefault((j["arm"], j["foot"]), {}).update({k: np.array(v) for k, v in j["m"].items()}); R, D, C = np.array(j["R"]), np.array(j["d"]), np.array(j["C"])
 if MUT: [d.update({k: v / 3 for k, v in d.items()}) for (a, _), d in LENS.items() if a == "B"]
-ix = lambda lo, hi: np.array([b * 15 + i for b in range(4) for i in np.where((R >= lo) & (R <= hi))[0]]); INN, ALL = ix(.08, .30), ix(.08, 9); GR = dict(G100=(.08, .13), G200=(.15, .25), G300=(.28, .45), G1M=(.5, 1.1), G3M=(1.3, 2.7)); FAR = np.tile(R > .30, 4); GRID = (-.2, 0., .2, .4, .6); nm = lambda x: f"{x:g}"
+ix = lambda lo, hi: np.array([b * 15 + i for b in range(4) for i in np.where((R >= lo) & (R <= hi))[0]]); INN, ALL = ix(.08, .30), ix(.08, 9); GR = dict(G100=(.08, .13), G200=(.15, .25), G300=(.28, .45), G1M=(.5, 1.1), G3M=(1.3, 2.7)); FAR = np.tile(R > .30, 4); GRID, GRIDL = (-.2, 0., .2, .4, .6), (-.4, -.2, 0., .2); nm = lambda x: f"{x:g}"; LENS["L", "alt"] = LENS["L", "canonical"]      # ordinary halos have no a0: one run for both footings
 class Model:
-    """light for a shift a of the red and b of the blue lenses' star masses (dex, from the published ones): red part + blue part, splines through the five computed shifts"""
-    def __init__(s, arm, foot, k=1.0): d = LENS[arm, foot]; s.o = k * d["0:0"]; s.r = CubicSpline(GRID, [k * d[f"{nm(x)}:0"] for x in GRID]); s.b = CubicSpline(GRID, [k * d[f"0:{nm(x)}"] for x in GRID])
-    def __call__(s, a, b): return s.r(a) + s.b(b) - s.o
+    """light for a shift a of the red and b of the blue lenses' star masses (dex, from the published ones): splines through the 5 x 5 computed shifts.
+    add=True: red part + blue part from the single shifts alone, which is exact inside 0.3 Mpc and not beyond 1 Mpc (DEPARTURES.md, D1). Ordinary halos want lower star masses, so their grid is 4 x 4 from -0.4 to +0.2"""
+    def __init__(s, arm, foot, k=1.0, add=False):
+        d = LENS[arm, foot]; s.g = g = GRIDL if arm == "L" else GRID; s.add = add
+        if s.add: s.o = k * d["0:0"]; s.r = CubicSpline(g, [k * d[f"{nm(x)}:0"] for x in g]); s.b = CubicSpline(g, [k * d[f"0:{nm(x)}"] for x in g])
+        else: s.r = CubicSpline(g, k * np.array([[d[f"{nm(x)}:{nm(y)}"] for y in g] for x in g]))
+    def __call__(s, a, b): return s.r(a) + s.b(b) - s.o if s.add else CubicSpline(s.g, s.r(a))(b)
 def amp(m, i, d): w = np.linalg.solve(C[np.ix_(i, i)], m[i]); n = m[i] @ w; return float(w @ d[i] / n), float(n ** -.5)
 def fit(M, i, d=None, pri=(.20, .14), far=0.0, etm=None):
     """star-mass shift of all lenses t0 and red minus blue t1 with their priors (in units of the priors), and a factor on the points beyond 0.3 Mpc"""
@@ -153,7 +159,9 @@ def word11(o): return PE if o["p"] >= .01 and o["z"] <= 2 else FE if o["p"] < LI
 def show(o, n): return f"chi-square {o['chi2']:.1f} for {n} (data {o['data']:.1f}), p {o['p']:.2g}, red masses {o['shift'][0]:+.2f}, blue {o['shift'][1]:+.2f} dex, groups " + ", ".join(f"{a:.2f}+-{e:.2f}" for a, e in o["groups"].values()) + (f", far factor {o['far']:.2f}" if o["far"] != 1 else "")
 c2 = lambda m, i: float((D - m)[i] @ np.linalg.solve(C[np.ix_(i, i)], (D - m)[i])); ETM = dict(canonical=((.391, .052), (.38, .22)), alt=((.375, .051), (.35, .22)))
 if not MUT: check("G11a known answers, 199.11 / 195.83 (48 points, stored masses) and 64.4 / 52.5 (16 points, published masses)", all(abs(c2(LENS["B", f]["stored"], ALL) - a) < .02 and abs(c2(LENS["B", f]["0:0"], INN) - b) < .06 for f, a, b in (("canonical", 199.11, 64.4), ("alt", 195.83, 52.5))), " ".join(f"{c2(LENS['B', f]['stored'], ALL):.2f} {c2(LENS['B', f]['0:0'], INN):.2f}" for f in FT))
-add = max(float(np.max(np.abs(Model("B", f)(a, b)[ALL] / LENS["B", f][f"{nm(a)}:{nm(b)}"][ALL] - 1))) for f in FT for a, b in ((.2, .2), (.4, .2))); check("G11a a mixed shift is the two single ones added (0.5 per cent)", add < .005, f"largest difference {100 * add:.3f} per cent")
+off = lambda i, add, pts: max(float(np.max(np.abs(Model("B", f, add=add)(a, b)[i] / LENS["B", f][f"{nm(a)}:{nm(b)}"][i] - 1))) for f, a, b in pts if f"{nm(a)}:{nm(b)}" in LENS["B", f]); MIX = [(f, a, b) for f in FT for a, b in ((.2, .2), (.4, .2))]; NEW = [(f, a, b) for f in FT for a, b in ((.3, .1), (.1, .3))]
+q = off(INN, True, MIX); check("G11a a mixed shift is the two single ones added (0.5 per cent), the 16 points that vote", q < .005, f"largest difference {100 * q:.3f} per cent"); P(f"        the same for all 48 points: {100 * off(ALL, True, MIX):.1f} per cent, so the 48-point rows use the full 5 x 5 grid (DEPARTURES.md, D1)")
+q = [(Model("B", f)(a, b) - LENS["B", f][f"{nm(a)}:{nm(b)}"])[ALL] for f, a, b in NEW if f"{nm(a)}:{nm(b)}" in LENS["B", f]]; q1 = max(float(np.max(np.abs(x) / np.sqrt(np.diag(C)[ALL]))) for x in q); q2 = max(float(x @ np.linalg.solve(C[np.ix_(ALL, ALL)], x)) for x in q); check("G11a the 5 x 5 grid gives two shifts computed apart (0.15 of a measurement error at every point, 0.1 in chi-square; DEPARTURES.md, D2)", q1 < .15 and q2 < .1, f"{q1:.3f} of an error, chi-square {q2:.3f}")
 for f in FT:
     M = Model("B", f); o = fit(M, INN); w = word11(o); far = fit(M, ALL, far=.30); ew, ewa = fit(M, INN, etm=ETM[f]), fit(M, ALL, far=.30, etm=ETM[f]); L = Model("law", f) if ("law", f) in LENS else None
     tell = math.sqrt(fit(L, INN, d=M(0, 0))["chi2"]) if L else float("nan"); fn = smallest(lambda k: word11(fit(M, INN, pri=(max(.20 * k, 1e-6), max(.14 * k, 1e-6)))) == PE) if w == PE else None
