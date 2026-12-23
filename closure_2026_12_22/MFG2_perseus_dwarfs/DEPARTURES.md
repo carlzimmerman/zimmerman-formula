@@ -14,3 +14,8 @@
 - **D6, 300 made-up samples** instead of 1,000 for a world's own word in the variations; the main words use 1,000.
 - **D7, clusters beyond the tidal radius taken out:** where no cluster is left at a wide start, the radius of the widest start that still has clusters is kept.
 - **D8, two loops in C** (`mfg2_fast.c`): the emulated radius and the fit of the start rule. They repeat the Python versions to 1e-5 in ln radius and to 1e-4 in -2 ln L (`mfg2_fast.py`, and 80 fits).
+- **D9, clusters that end at no distance at all.** MFG1 found that its comparison lost clusters whose end distance is 0. Checked here before opening (`mfg2_check_zero.py`): 2 to 11 per cent of the end distances lie below 3 pc, all are kept, and putting them at 0, at 1 pc
+  or at 0.02 effective radii changes an emulated radius by at most 0.7 per cent. No number changes.
+- **D10, the row "clusters pull on each other" follows later** (21:29 on 22 December). It is one of the variations of section 5 and counts only for FRAGILE. Its orbits are still running, with the program and the random numbers committed in cd3c71a4c0. The sealed columns are
+  opened before it is done. The words program now says so instead of printing a row. When the orbits are done the whole words program is run again; every other row must come out the same.
+- **D11, what was known at the opening.** At 21:30, after the programs were committed (cd3c71a4c0) and before the opening, MFG1's result became known here: L, H and S all hold, L against H cannot be told, S ahead by 10 to 13 but fragile. No choice was made after that.

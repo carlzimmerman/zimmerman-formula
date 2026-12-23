@@ -81,6 +81,7 @@ def chain(y, err, foot, quick=False):
     m = 2 * np.log10(2); V = [(v, dict(var=v)) for v in ("fr0.67", "fr1.5", "age8", "bright", "faint", "apart", "pair", "cut", "tide", "half")] + [("m2", dict(var="m2", brk=8 - np.log10(2))), ("m0.5", dict(var="m0.5", brk=8 + np.log10(2))), ("break at 6e7", dict(brk=np.log10(6e7))), ("break at 2e8", dict(brk=np.log10(2e8))), ("own scatter of the light", dict(two=True)), ("N 15 or more", dict(sel=np.where(N >= 15)[0])), ("flag 0", dict(sel=np.where(A("flag") == 0)[0])), ("without the two named", dict(sel=[i for i, g in enumerate(S) if g["id"] not in ("EDwC-0403", "EDwC-0791")]))]
     ch = {}; key = lambda o: {**{w: v[0] for w, v in o["world"].items()}, **{k: v[0] for k, v in o["pair"].items()}}; k0 = key(base)
     for nm, kw in V:
+        if "var" in kw and not any(f"{w}_{foot}_{kw['var']}" in Z.files for w in W): print(f"  {nm:26s}NOT YET COMPUTED: no row, not counted for FRAGILE"); continue
         o = words(y, err, foot, **kw); print(f"  {nm:26s}" + show(o), flush=True)
         for k, v in key(o).items():
             if v != k0[k]: ch.setdefault(k, []).append(nm)
