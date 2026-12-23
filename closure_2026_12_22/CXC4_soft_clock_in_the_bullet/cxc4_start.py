@@ -81,7 +81,7 @@ def read(V, Q):
         for r in ([json.loads(l) for l in open(f)] if os.path.exists(f) else []):
             if not r.get("scene") or not r["counts"] or (r["gas"], r["lens"], r["res"], r["dx"], r["mg"]) != (.17, 1., 1., .032, 1.5): continue
             m = r["read"]["map50"]; k = ("soft", float(r["mu"]), r["th"], r["ft"], None) if r["mode"] == "soft" else ("local", None, None, None, {8.77: .35, 6.09: .5}.get(r["mu"]))
-            if m["word"] in ("SHUT", "CANNOT TELL", "WINDOW") and k in C: R.append((k, "side" if "side" in fn else "above", r["b"], 1000 * r["smin"], r["v0"] / 1000, *C[k], math.hypot(2., r["b"] / 1000), m["chi2"], m["word"], r["speed"], "blind program"))
+            if m["word"] in ("SHUT", "CANNOT TELL", "WINDOW") and k in C: R.append((k, "side" if r.get("side") else "above", r["b"], 1000 * r["smin"], r["v0"] / 1000, *C[k], math.hypot(2., r["b"] / 1000), m["chi2"], m["word"], r["speed"], "blind program"))
     rows = []
     for k, w, b, near, v0, M, Mb, d, c, wd, v, who in R:
         u = max(fall(M, 2 * Mb, x, d) for x in ([Q.A0[k[3]]] if k[3] else Q.A0.values())); m = math.sqrt(max(v0 ** 2 - u ** 2, 0))
