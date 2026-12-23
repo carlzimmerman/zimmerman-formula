@@ -1,0 +1,45 @@
+../../closure_2026_12_22/CXC1_clocks_cannot_cross/CXC1_TWINS_FALSE.lean:54:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ‖x 0 - y 0‖ * rexp (-(↑K * t)) ≤ ‖x t - y t‖
+but is expected to have type
+  ‖x 0 - y 0‖ * rexp (↑K * t) ≤ ‖x t - y t‖
+../../closure_2026_12_22/CXC1_clocks_cannot_cross/CXC1_TWINS_FALSE.lean:62:12: error: Application type mismatch: The argument
+  stays_negative (fun s hs => HasDerivWithinAt.fun_sub (hx s hs) (hy s hs)) (fun s hs => ?m.110) (sub_neg.mpr h0) ht
+has type
+  x t - y t < 0
+but is expected to have type
+  y t - x t < 0
+in the application
+  sub_neg.mp
+    (stays_negative (fun s hs => HasDerivWithinAt.fun_sub (hx s hs) (hy s hs)) (fun s hs => ?m.110) (sub_neg.mpr h0) ht)
+../../closure_2026_12_22/CXC1_clocks_cannot_cross/CXC1_TWINS_FALSE.lean:72:62: error(lean.invalidField): Invalid field `dist_le_mul`: The environment does not contain `Continuous.dist_le_mul`, so it is not possible to project the field `dist_le_mul` from an expression
+  hv s hs
+of type `Continuous (v s)`
+../../closure_2026_12_22/CXC1_clocks_cannot_cross/CXC1_TWINS_FALSE.lean:87:14: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+../../closure_2026_12_22/CXC1_clocks_cannot_cross/CXC1_TWINS_FALSE.lean:105:95: error: unsolved goals
+ι : Type u_3
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+C n : ℝ
+hC : 0 < C
+hn : 0 < n
+h : ℝ → (ι → ℝ) → ℝ
+v : ℝ → (ι → ℝ) → ι → ℝ
+t : ℝ
+x : ι → ℝ
+hh : 0 < h t x
+ht : DifferentiableAt ℝ (fun s => h s x) t
+hx : ∀ (i : ι), DifferentiableAt ℝ (fun s => h t (Function.update x i s)) (x i)
+e1 : dt (fun s y => C * h s y ^ n) t x = C * n * h t x ^ (n - 1) * dt h t x
+e2 : ∀ (i : ι), dx (fun s y => C * h s y ^ n) i t x = C * n * h t x ^ (n - 1) * dx h i t x
+e3 : h t x ^ n = h t x ^ (n - 1) * h t x
+e5 : ∑ i, v t x i * dx (fun s y => C * h s y ^ n) i t x = C * n * h t x ^ (n - 1) * ∑ i, v t x i * dx h i t x
+⊢ n * (dt h t x + ∑ x_1, v t x x_1 * dx h x_1 t x) + h t x * dv v t x =
+    n * (dt h t x + ∑ x_1, v t x x_1 * dx h x_1 t x + h t x * dv v t x)
+exit 1
