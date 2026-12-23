@@ -31,6 +31,7 @@ def noisy(T, quiet, tag, seed):
     """star masses with errors. The measured errors are in dex of DESI's scale, so they are put on there (amendment A2); chk: the box's own 0.082 dex on the box's own scale"""
     r = np.random.default_rng(900 + seed)
     if tag == "chk": return T + .082 * r.standard_normal(len(T))
+    if tag.endswith("+blue"): t = tag[:-5]; D = scale(t)(T); return D + err(D, quiet, t, r) + .17 * ~quiet          # post hoc row: DESI's masses of blue galaxies too high by 0.17 dex, as the weighed masses say
     D = scale(tag)(T); return D + err(D, quiet, tag, r)
 def light(tag, seed=1):
     import wfi7_sim as S; from wfi7_lib import EB, NC, MEAS, RM; t0 = time.time(); g, h = S.base(); c = S.cat(); T = np.load(os.path.join(S14, "true7.npy")); assert np.array_equal(T[:, 1].astype(int), g["id"] % 100000); quiet = np.log10(np.maximum(g["obs_sfr"], 1e-6)) - np.log10(g["obs_sm"]) < -11; x = noisy(T[:, 0], quiet, tag, seed); a = np.sort(x)[::-1]; sc = S.scales(c, a, 2720.); Pos, Vel = g["pos"][:, :3].astype(float), g["pos"][:, 3:].astype(float); cen = g["upid"] == -1; K = {k: S.kernel(k) for k in (2.6, None)}
