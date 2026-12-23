@@ -1,0 +1,8 @@
+"""KTP1 section 9: P of this lane against the blind program's (numbers copied from blind/REPORT.md). python3 -B ktp1_compare.py. kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+from ktp1_grade import *
+t = lambda s: np.array([float(x) for x in s.split()]); L = []
+B = {("main", "canonical", 0): ".684 .587 .703 .870", ("main", "canonical", .95): ".647 .589 .650 .749", ("main", "canonical", 2): ".715 .597 .656 .739", ("main", "alt", 0): ".671 .583 .678 .882", ("main", "alt", .76): ".642 .558 .668 .771", ("main", "alt", 2): ".690 .600 .648 .729",
+     ("R1", "canonical", 0): ".602 .558 .668 .775", ("R1", "canonical", 2): ".683 .621 .658 .743", ("R2", "canonical", 0): ".606 .582 .709 .882", ("R2", "canonical", 2): ".647 .575 .673 .790", ("R3", "canonical", 0): ".601 .572 .659 .811", ("R3", "canonical", 2): ".668 .578 .634 .759", ("R4", "canonical", 0): ".573 .667 .688 .840", ("R4", "canonical", 2): ".658 .606 .652 .748", ("R5", "canonical", 0): ".601 .658 .678 .862", ("R5", "canonical", 2): ".634 .695 .768 .851",
+     ("R2", "alt", 0): ".592 .576 .665 .884", ("R2", "alt", 2): ".679 .561 .645 .805", ("R3", "alt", 0): ".587 .585 .664 .784", ("R3", "alt", 2): ".650 .570 .634 .774", ("R4", "alt", 0): ".598 .673 .672 .849", ("R4", "alt", 2): ".609 .609 .641 .746", ("R5", "alt", 0): ".566 .635 .677 .873", ("R5", "alt", 2): ".631 .700 .753 .855"}
+for k, v in B.items(): d = P(*k)[0] - t(v); L.append(f"{k[0]:5s}{k[1]:10s}mu_K {k[2]:<5}this lane {' '.join(f'{x:.3f}' for x in P(*k)[0])}  blind {v}  largest difference {np.abs(d).max():.3f}{'' if np.abs(d).max() <= .05 else '  ABOVE 0.05'}")
+print("\n".join(L)); open(HERE + "/ktp1_compare.out", "w").write("\n".join(L) + "\n")
