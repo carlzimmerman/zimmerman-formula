@@ -24,3 +24,5 @@
 - **D13, added after the opening, information only:** four times as many orbits in the forecasts (`mfg2_noise.py`), because the variations with 64 orbits looked noisier than the main case; a movable halo with friction 1.7, 2.4 and 4 times H's
   (`mfg2_action_row.py`), run at that friction instead of read off, so that no cluster falls off the grid; the list of the galaxies that weigh most. None of them changes a graded word.
 - **D14, the last pair blocks (alt)** were stepped with the compiled code instead of the graphics chip (`COMPILED=1`), with the same starts and masses.
+- **D15, words withdrawn after review.** The second hand (`second_hand/REVIEW.md`) found that the program takes the published radii at face value, while the paper's fit reads wide systems as too narrow. A third check with its own copy of that fit (`mfg2_squeeze_check.py`, 300 samples a case; its line of 0.05 was
+  written before the first run) confirms the direction, with a smaller size. By that line L against H is CANNOT TELL on both footings and E is not STRAINED. The words of the frozen rules stay in the table beside the ones that stand.

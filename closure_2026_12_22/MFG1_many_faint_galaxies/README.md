@@ -78,7 +78,7 @@ heavy clusters sitting closer in, and that S wants to start as compact as the st
 - **L's friction outside the stars.** Its formula lets the friction die there; mine is set by live runs, in which a cluster starting at 2.5 radii reaches 0.55 after 4 billion years and 0.14 after 6. The live runs speak for mine. It had said beforehand that it could tell law from halo only in a tenth of the cases, mine in half.
 
 
-**The next sample.** Lane MFG2 (`../MFG2_perseus_dwarfs/`) asks the same of 59 dwarfs in the Perseus cluster, with the published width of each cluster system instead of single clusters.
+**The next sample.** Lane MFG2 (`../MFG2_perseus_dwarfs/`) asks the same of 59 dwarfs in the Perseus cluster, with the published width of each cluster system instead of single clusters. It does not decide either: all pictures hold, the halo is ahead of the law, but the way those widths were measured gives such a lead by itself.
 
 ## Weak points
 
