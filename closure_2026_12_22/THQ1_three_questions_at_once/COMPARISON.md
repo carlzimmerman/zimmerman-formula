@@ -48,7 +48,7 @@ SBL1 found that Simba, as it stands, bends light too much. Here all its halos ar
 
 Two tests with different galaxies, telescopes and star-mass lists ask for the same number: Simba's halos about 0.6 of their mass at given star mass. With it light is fitted and discs are at their best.
 
-**It is not a complete sky.** WFI10 weighed lone galaxies a third way: halos as light as light asks for would have too few companions (NO ONE HALO FITS, chance 3e-5; blind 5e-4). That was found against UniverseMachine; nobody has asked Simba. Nor does the number come from anywhere: it is fitted.
+**It is not a complete sky.** WFI10 weighed lone galaxies a third way: halos as light as light asks for would have too few companions (NO ONE HALO FITS, chance 3e-5; blind 5e-4). That was found against UniverseMachine. Simba's own companions were counted in WFI3 and WFI5; they come out near the sky's, but WFI3 closes with the box being too small to be used for or against anything. With lighter halos it has not been asked, and the same small box would answer. Nor does the number come from anywhere: it is fitted.
 
 **The law beside it.** With heavier stars as its one number (WFI7: 1.55 to 1.85 times) the law fits light as well, 8.3 / 8.5. On discs it stays at 136 / 152, or at 56 / 64 with the kindest width error.
 
