@@ -1,8 +1,8 @@
 """OPR8B step 5: the companions of lone galaxies. Own Jeans integral and own sums for the light, on the corrected data of CLF4 part B (MSS1, 60 random points); speeds from the source lane's own first step, stored in scratch.
-python3 -B fall_companions.py field | grade [sabotage] -> fall_companions[_sabotage].out, .json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing."""
+python3 -B fall_companions.py field | known | grade [sabotage] -> fall_companions[_known|_sabotage].out, .json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing."""
 import sys, os, json, math; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import numpy as np
 SC = os.environ["OPR8B_SCRATCH"]; REPO = os.path.dirname(os.path.dirname(HERE)); TREE = REPO + "/_external_data/mss1/light60_new/_external_data/lvm1/"; TH = (.5, .8, .95); MU = (2., 3.5, 6.3, 10., 16.); FT = ("canonical", "alt"); A0 = dict(canonical=9.3603e-11, alt=1.1312e-10); G, MS, KPC = 6.6743e-11, 1.98841e30, 3.0857e19; GM = G * MS / KPC ** 2       # m/s^2 for Msun and kpc
-LMs = np.array([10.92, 11.02, 11.12, 11.25]); XN = np.exp(np.linspace(math.log(.8), math.log(60), 16)); SAB = "sabotage" in sys.argv; SG = -1. if SAB else 1.; NP = 20
+LMs = np.array([10.92, 11.02, 11.12, 11.25]); XN = np.exp(np.linspace(math.log(.8), math.log(60), 16)); SAB = "sabotage" in sys.argv; SG = -1. if SAB else 1.; NP = 20; KN = sys.argv[1] == "known"
 if sys.argv[1] == "field":                                                                      # x^2 F over Q round a halo of charge Q, on a grid
     from fall_core import Family; lQ, lx = np.linspace(math.log(3e-5), math.log(3.), 45), np.linspace(math.log(.02), math.log(60.), 220); Y = np.zeros((3, 45, 220)); xc = np.zeros((3, 45))
     for i, th in enumerate(TH):
@@ -14,7 +14,7 @@ def hostfield(i, Q, x):
     """u at x round a host with charge Q (arrays of one shape)"""
     a = np.clip(np.interp(np.log(Q), F_["lQ"], np.arange(45)), 0, 43.999); b = np.clip(np.interp(np.log(x), F_["lx"], np.arange(220)), 0, 218.999); j, k = a.astype(int), b.astype(int); a, b = a - j, b - k; L = F_["lY"][i]; y = np.exp((1 - a) * ((1 - b) * L[j, k] + b * L[j, k + 1]) + a * ((1 - b) * L[j + 1, k] + b * L[j + 1, k + 1])); v = np.minimum(y * Q / x ** 2, .999); return v / (1 - v)
 lawp = lambda gN, a0: gN / 2 + np.sqrt(gN * gN / 4 + gN * a0)
-CASES = [("none", 0, 0.)] + ([] if SAB else [("const", 0, m) for m in (0.,) + MU]) + [(r, t, m) for r in (("key",) if SAB else ("key", "law", "edge", "one", "can")) for t in TH for m in MU]
+CASES = [("none", 0, 0.)] + ([] if SAB else [("const", 0, m) for m in (0.,) + MU]) + [(r, t, m) for r in (() if KN else ("key",) if SAB else ("key", "law", "edge", "one", "can")) for t in TH for m in MU]
 def pulls(foot, r, qm):
     """pull on a companion [r, case, N, mass bin] and the share of host masses with a halo"""
     a0 = A0[foot]; Mb = XN[:, None] * 10 ** LMs; r_ = r[:, None, None]; gN = GM * Mb / r_ ** 2; g = lawp(gN, a0); R3 = 52.7 * (Mb / 1e10) ** (1 / 3); n3 = GM * Mb / R3 ** 2; m6 = lawp(n3, a0) / n3 - 1; o = []; has = {}
@@ -31,9 +31,9 @@ VAR = {"main": ("main", 0., False), "one number slope": ("single", 0., False), "
 def need(Z, PG, beta, tb):
     """star masses N' that the speeds need [draw, case]; PG = pull at RT [ring point, t, case, N, bin]"""
     q = float(Z["qm"]); s = Z["s"][:, None] if Z["s"].ndim == 1 else Z["s"][:, :1]; s = s[:, 0] / (math.sqrt(2 / 3 * (1 + q) / q * ((1 + q) ** 1.5 - 1 - q ** 1.5)) if tb else 1.); f = (1 - beta / ch ** 2) * ch ** (1 - 2 * beta); K = np.r_[0, np.cumsum(.5 * (f[1:] + f[:-1]) * dt)]; a1, a2, b = (Z["npf"][:, i][:, None, None] for i in range(3)); n = (RT / b) ** -a1 * (1 + RT / b) ** (a1 - a2); den = (n * RT * wt).sum(2); c = n * RT ** (2 * beta) * SX[:, None] ** (1 - 2 * beta) * K * SX[:, None] * np.sinh(tt) * wt * KPC / 1e6 / den[:, :, None]
-    il = np.abs(Z["lm"][:, None] - LMs).argmin(1); il = np.searchsorted(.5 * (LMs[1:] + LMs[:-1]), Z["lm"]); x = np.clip(np.interp(np.log(Z["R"]), np.log(SX), np.arange(len(SX))), 0, len(SX) - 1.000001); j = x.astype(int); u = x - j; W = np.zeros((len(SX), 4)); np.add.at(W, (j, il), Z["w"] * (1 - u)); np.add.at(W, (j + 1, il), Z["w"] * u); V2 = np.sqrt(GM * KPC ** 2 * 10 ** LMs * A0["canonical"]) / 1e6; W = W / Z["w"].sum() / V2; nc, nn = PG.shape[2:4]; S2 = np.zeros((len(s), nc * nn))
+    il = np.abs(Z["lm"][:, None] - LMs).argmin(1); il = np.searchsorted(.5 * (LMs[1:] + LMs[:-1]), Z["lm"]); x = np.clip(np.interp(np.log(Z["R"]), np.log(SX), np.arange(len(SX))), 0, len(SX) - 1.000001); j = x.astype(int); u = x - j; W = np.zeros((len(SX), 4)); np.add.at(W, (j, il), Z["w"] * (1 - u)); np.add.at(W, (j + 1, il), Z["w"] * u); V2 = np.sqrt(GM * KPC ** 2 * 10 ** LMs * A0["canonical"]) / 1e6; W = W / Z["w"].sum() / V2; nc, nn = PG.shape[2:4]; S2 = np.zeros((len(s), nc * nn)); np.seterr(all="ignore")                                    # the Accelerate library raises false flags in matrix products; the sums are checked finite below
     for k in range(len(SX)): S2 += c[:, k] @ np.einsum("tcnb,b->tcn", PG[k], W[k]).reshape(len(tt), -1)
-    S2 = S2.reshape(len(s), nc, nn); return np.array([[math.exp(np.interp(2 * math.log(s[d]), np.log(S2[d, c_]), np.log(XN))) for c_ in range(nc)] for d in range(len(s))])
+    S2 = S2.reshape(len(s), nc, nn); assert np.isfinite(S2).all() and (S2 > 0).all(); return np.array([[math.exp(np.interp(2 * math.log(s[d]), np.log(S2[d, c_]), np.log(XN))) for c_ in range(nc)] for d in range(len(s))])
 # ---------------------------------------------------------------- light
 def dsig(M, R, a0, rc=1000.):
     """the law's lensing signal, Msun/pc^2: the mass and its phantom halo out to 1000 kpc; density in closed form"""
@@ -63,4 +63,9 @@ if __name__ == "__main__":
             for i, c in enumerate(CASES): a = [f(N[q, v][:, i]) for f, q in zip(fs, ("red", "blue"))]; w = [1 / (x[1] ** 2 + x[2] ** 2) for x in a]; L = sum(y * x[0] for x, y in zip(a, w)) / sum(w); T[row, c] = (L, math.hypot(sum(w) ** -.5, .1 * L))
         rows = list(dict.fromkeys(k[0] for k in T)); sc = lambda r, c: (1 - T[r, c][0]) / T[r, c][1]
         for c in CASES: wk = min(rows, key=lambda r: sc(r, c)); R[f"{foot}|{c[0]}|{c[1]:g}|{c[2]:g}"] = dict(main=[*T["main", c], sc("main", c)], weak=[*T[wk, c], sc(wk, c)], row=wk, word=word(sc(wk, c))); P(f"   {c[0]:5s} theta {c[1]:4g} mu {c[2]:4g}: L main {T['main', c][0]:.3f} +- {T['main', c][1]:.3f} ({sc('main', c):.2f}); weakest {wk} {T[wk, c][0]:.3f} +- {T[wk, c][1]:.3f} ({sc(wk, c):.2f}) -> {word(sc(wk, c))}; N' red {N['red', 'main'][0, CASES.index(c)]:.1f} blue {N['blue', 'main'][0, CASES.index(c)]:.1f}")
-    sfx = "_sabotage" if SAB else ""; json.dump(R, open(f"{HERE}/fall_companions{sfx}.json", "w"), indent=0); open(f"{HERE}/fall_companions{sfx}.out", "w").write("\n".join(OUT) + "\n")
+    if KN:                                                                                      # CLF4 part B on the corrected data (MSS1, 60 random points): L and errors below 1, main and weakest
+        ST = {"canonical": {"none|0": (.88, 1.0, 1.07, -.4), "const|0": (.46, 8.8, .55, 4.4), "const|2": (.54, 6.4, .65, 2.9), "const|3.5": (.59, 5.1, .71, 2.1), "const|6.3": (.66, 3.7, .80, 1.3), "const|10": (.71, 3.0, .86, .8), "const|16": (.74, 2.5, .90, .6)}, "alt": {"const|2": (.55, 6.2, .66, 2.7), "const|3.5": (.60, 4.9, .73, 1.9), "const|6.3": (.68, 3.5, .82, 1.1), "const|10": (.73, 2.7, .88, .7), "const|16": (.76, 2.3, .93, .4)}}; ok = True; P("")
+        for f in ST:
+            for k, v in ST[f].items(): q = R[f"{f}|{k.split('|')[0]}|0|{k.split('|')[1]}"]; a = (q["main"][0], q["main"][2], q["weak"][0], q["weak"][2]); d = [abs(x - y) for x, y in zip(a, v)]; g = max(d[0], d[2]) <= .02 and max(d[1], d[3]) <= .15; ok &= g; P(f"{'PASS' if g else 'FAIL'} {f} {k}: mine {' '.join(f'{x:.2f}' for x in a)}; stored {v} (lines 0.02 in L, 0.15 in score)")
+        P("ALL PASS" if ok else "SOME FAIL")
+    sfx = "_known" if KN else "_sabotage" if SAB else ""; json.dump(R, open(f"{HERE}/fall_companions{sfx}.json", "w"), indent=0); open(f"{HERE}/fall_companions{sfx}.out", "w").write("\n".join(OUT) + "\n")
