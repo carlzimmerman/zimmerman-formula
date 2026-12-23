@@ -26,7 +26,7 @@ Every computed collision was brought into the real scene: afterwards the galaxie
 | | canonical | alt |
 |---|---|---|
 | **Form B's clock, n = 1** | **SHUT, FRAGILE** | **SHUT, FRAGILE** |
-| Blind second program | not in when this page was written; added below when it is | the same |
+| Blind second program | SHUT | SHUT |
 | The family, n = 0.5 to 3 | NOT EVALUABLE yet: the runs of the other shapes go on | the same |
 
 ## By size of the halo (n = 1)
@@ -46,6 +46,7 @@ Every computed collision was brought into the real scene: afterwards the galaxie
 - **At the kindest case** (0.35 Mpc, 300 kpc, 2,700 km/s), one change at a time: finer cells (misfit 93), heat kept in the gas (73), galaxies of 3e12 solar masses (67), 12 or 22 per cent gas (71, 73), a lighter halo (69), the law's own pull added, canonical and alt (71.5, 71.2), maps smoothed by 0 or 100 kpc (75, 62). All SHUT.
 - **One change turns it: that is why the word is FRAGILE.** With the mass read where the Bullet's gas really sits, not where the computed gas ends up, the misfit is 49.0 and its mass part 10.7, a little under the line of 11.8: CANNOT TELL.
 - With halos of 0.5 Mpc the same changes give 212 to 290, all SHUT (no vote).
+- **The blind second program** (`../CXC1_clocks_cannot_cross/blind/`, particles instead of a grid) reads SHUT on both footings: misfit 277 and 393 at 0.5 Mpc, 248 and 234 at 1 Mpc, 220 / 219 with the law's pull; its streams of 0.5 Mpc fit (4.7 and 2.7). There no check changes the word. It ran neither the smallest halos, where the kindest case of this page stands, nor 1.5 Mpc, nor the wide passages; so the mark FRAGILE and the smallest halos rest on one program.
 - The grader is fed crossing streams as if they were a clock: it reads WINDOW, as it must (exit 1).
 - In all 44 cases with two or more tries, a faster start gives a faster passage.
 
