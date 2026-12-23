@@ -27,3 +27,6 @@
   end within 0.05 radii have merged into one nucleus and are taken out.
 - **D9, what LOW POWER means here.** The criteria say "told apart in less than half of the cases". Taken as the mean over the eight made-up worlds of a pair (two truths, four start sizes), fixed before the opening. Canonical / alt: law against halo 0.54 / 0.60, law against stiff
   0.91 / 0.94, halo against stiff 0.56 / 0.52. No pair is LOW POWER on average, but law against halo and halo against stiff are close to even odds, and below them for some start sizes.
+- **D10, variation grids.** The eighteen variation grids were finished after the opening (22:10), with the settings committed before it, four threads per job and a slightly longer step (0.10 instead of 0.07 of the shorter of r/v and the free-fall time) for their 64 orbits. Threads
+  change nothing (largest difference 1e-6 kpc). None of the three late rows (hydrogen, Sersic 0.6, Sersic 1.1) changes a word.
+- **D11, added after the opening:** `mfg_posthoc.py` (centres, authors' distances, without KK 221). Information, no word.
