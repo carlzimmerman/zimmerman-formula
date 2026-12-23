@@ -38,7 +38,7 @@ Split by the speed of the stars in the centre, the shortfall is not spread evenl
 - The DESI group catalogue mixes two scales of star mass, 0.06 to 0.20 dex apart for red galaxies. Amendment A1 puts them on one, before any speed was read.
 - The catalogue's red or blue label is on two scales as well (lane MSS1, found after this lane was read): of the galaxies with SDSS redshifts that it calls blue, 32 per cent are red. Almost none called red are blue, so the hosts here are red, but some red ones are missing and those kept lean to older galaxies. Not repaired here.
 - The row "flag 0 only", which turns word 2 to IN STEP on canonical, leans to empty places (MSS1), because DESI misses galaxies in crowded spots. That fits the part played by company, below.
-- KND1's and LVM1's code also counts background pairs in the law's average, so their needs read about 5 per cent high.
+- KND1's and LVM1's code also counts background pairs in the law's average, so their needs read slightly high: about 2 per cent in their own samples, as lane MSS2 measured later the same day with planted needs (1.040 against 1.024 in red, 1.021 against 0.998 in blue). The 5 per cent first given here holds for this lane's bins.
 - This does not support the law for large red galaxies. With the right sky area ordinary halos do better than the law on the frozen ladder, on both footings.
 
 ## Second program, blind (`blind_repeat/REPORT.md`)
