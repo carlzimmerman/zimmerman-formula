@@ -36,7 +36,7 @@ Theta 0.8 and 0.95 do worse: 4.1 / 4.4 and 4.2 / 4.4 at best. All rows: `kwh1_jo
 
 ## The blind second program
 
-KWH1B (`KWH1B_blind_whole_halo`) was written from the frozen criteria alone, with its own halos, light bending and cluster reading, and saw no number of this lane. It ran five settings, theta 0.5 at 3.5, 5 and 6.3 per Mpc and theta 0.8 at 6.3 and 10. Kindest row for light:
+KWH1B (`KWH1B_blind_whole_halo`) was written from the frozen criteria alone, with its own halos, light bending and cluster reading, without opening this lane's files. A short note with this lane's words did reach its writer during the evening, at a moment it cannot name; its programs were fixed in e02dd00bb9, before any graded number, and did not change (its departure D10). It ran five settings, theta 0.5 at 3.5, 5 and 6.3 per Mpc and theta 0.8 at 6.3 and 10. Kindest row for light:
 
 | | canonical: this lane / blind | alt: this lane / blind |
 |---|---|---|
