@@ -91,11 +91,13 @@ The last column fails by coming out far too high. By the frozen rule its word is
 
 ## Blind repeat
 
-A separate program with its own code, written from the rules and short descriptions of the added versions. Its numbers were fixed before it opened any addendum or result of this lane (`repeat/RESULT_REPEAT.md`, sections 1 to 5). It averages several runs near the best start.
+A separate program with its own code, written from the rules and short descriptions of the added versions. Its numbers were fixed before it opened any addendum or result of this lane (`repeat/RESULT_REPEAT.md`, sections 1 to 5; its rows at 0.03 were added later, section 7). It averages several runs near the best start.
 
 | version | tau, Gyr | this lane, canonical / alt | repeat, canonical / alt |
 |---|---|---|---|
 | **form B's rules (m)** | 0.1 | **14.3** / 12.1 | **14.1** / not run |
+| (m) | 0.03 | 8.8 / 7.0 | 8.9 (not blind) / not run |
+| form B's rules, push spread over the whole halo (j) | 0.03 | 25.0 / 26.0 | 26.5 (no number for this row existed yet) / not run |
 | whole halo, gravity only (g) | 0.1 | 6.9 / 6.7 | 6.9 / not run |
 | (g) | 1 | 22.0 / 22.1 | 22.3 / not run |
 | whole galaxy takes the push (c) | 1 | 18.5 / 18.4 | 17.9 / not run |
@@ -105,8 +107,8 @@ A separate program with its own code, written from the rules and short descripti
 | the same | 3 | 6.6 / 7.0 | 5.0 / 7.1 |
 | never called back | | 27.6 / 26.4 | 28.1 / 29.0 |
 
-- **Every number agrees within 3 km/s** (line 5). The limit for (g), 0.21 here, is 0.3 to 0.4 there (line: a factor of 2); with this lane's forecast error it is 0.19. It bracketed no other limit, so the limits of version (m) rest on this program alone.
+- **Every number agrees within 3 km/s** (line 5). The limit for (g), 0.21 here, is 0.3 to 0.4 there (line: a factor of 2); with this lane's forecast error it is 0.19. It bracketed no other limit, so the limits of version (m) rest on this program, with its rows at 0.03 and 0.1 repeated.
 - **It first called (m) at 0.1 Gyr FAILS, narrowly,** because it had not read SYN23's forecast error. With it the word is STRAINED there too. It objects that this error is made for a drift of 27, and that "strained, not ruled out" says more than "does not limit it". The first page follows that.
 - **It confirms why the frozen version says so little:** if stars and gas alone pay for every returning piece of a halo 33 times heavier, they are dragged onto the halo within tau/33. That is a rule of bookkeeping, not a force. It adds that in (g) and (m) too the balance is a rule by hand: no force is named. That is right, and it is what is missing in form B.
-- **Not repeated:** the added versions on alt, the far stars that are pushed too, version (m) at any other tau, and the grain checks. Its method is of the same family as this one (multipoles), so a fault common to both would not show; SYN23's repeat used another method (a tree) for the free and stiff ends.
+- **Not repeated:** the added versions on alt, the far stars that are pushed too, versions (m) and (j) at 0.1 to 1 Gyr other than (m) at 0.1, and the grain checks. Its method is of the same family as this one (multipoles), so a fault common to both would not show; SYN23's repeat used another method (a tree) for the free and stiff ends.
 

@@ -114,3 +114,16 @@ With both of these my rows give: (g) 0.19 Gyr against 0.21; main version above 3
 4. **The change to (m) came after three rows of (j) had matched.** The page says so. The blind agreement here confirms the numbers, not the choice of version.
 5. Departure D1 (the ordinary matter gets the expected change, not the drawn one) is harmless: this program uses the drawn one and agrees within 2 km/s.
 6. Both programs use multipoles about each galaxy and the same halo tables. An error in either would be shared.
+
+## 7. Two more rows at 0.03 Gyr, canonical (22 December 2026, evening; asked for after section 6)
+
+| version, tau 0.03 Gyr | blind? | main fit | plain fit | line of sight | direction | off today's | n |
+|---|---|---|---|---|---|---|---|
+| (m): the push is taken only by the held part inside R_3 | **NO**, I had seen the main lane's 8.8 | **8.9 +- 0.2** | 5.8 | 12.1 | (-83, -69) | +1.9, -1.0 | 3 (1) |
+| (j): as (m), but every tracer of the halo that stays takes the push, also outside R_3 | **YES**, the main lane had no number either. I had seen its (j) at 0.1, 0.3 and 1 Gyr | **26.5 +- 0.7** | 20.5 | 28.3 | (-71, -77) | +1.4, -0.4 | 3 (1) |
+
+- (m) agrees with the main lane (8.8) and FAILS. (j) MATCHES 32 +- 4: 1.4 errors, even with no forecast error. By the plain fit it is STRAINED, right at the line with SYN23's forecast error of 4.1 (2.0 errors), clearly without it (2.9).
+- **What it says.** With the holder acting almost at once inside R_3, the drift is 9 or 26 depending only on which part of the halo takes the push. So the statement "form B fails if its halo is held almost at once" holds for (m) and not for (j). The adopted rules do not say which of the two is right (objection 3 of section 6). At 0.03 Gyr that choice counts for more than the return time does.
+- Checks: each version alone for 3 Gyr at 0.03 Gyr, drift 0.03 km/s, mass within 0.7 per cent: PASS. Momentum at most 0.36 per cent, centre of mass 0.20: PASS. Single runs scatter by 13 km/s outward, so the start is known to about 8. Reading at exactly today's speeds gives 8.8 and 26.5.
+- Same programs, with (j) added to `rs_run.py`. Table: `parts/rs_table_section7.out`. `parts/runs.jsonl` has six rows more than its fingerprint covers.
+- A correction to section 6's heading: after the numbers were fixed I put one line into section 3 (the versions programmed but not run). No number changed. The fingerprint of this file is of the text without that line.
