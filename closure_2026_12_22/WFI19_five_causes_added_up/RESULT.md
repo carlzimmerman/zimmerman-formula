@@ -34,7 +34,7 @@
 
 ## What would decide, by size of effect
 
-1. **Distances of the background galaxies** (WFI17's 15 per cent is the widest error in the sum): DECADE's own redshift distributions, public by the authors' account, size not known.
+1. **Distances of the background galaxies** (WFI17's 15 per cent is the widest error in the sum): DECADE's own redshift distributions for its four source bins. The survey's release page (dhayaaanbajagane.github.io/data_release/decade) puts them in a folder `n_of_z` on Globus and in a Google Drive folder, and gives errors of 0.010 to 0.016 on the mean redshifts; file names and sizes are not stated there. Not downloaded.
 2. **A quieter star mass for DESI's galaxies:** MaNGA DynPop's star masses (229 MB); PROVABGS or CIGALE masses for DESI's bright survey (size not known).
 3. **Whether the simulation's companions are real** (orphans): a simulation with gas in a box of 300 Mpc or more, such as TNG300 (public; size not known here).
 
