@@ -28,3 +28,16 @@ An exact expanding universe with Lambda and a lump as large as the horizon (Lema
 - A **lumpy** cold part carried by the clock pushes the clock, so P is not exactly 0. Estimated push for a contrast of 1: at most 2e-8 a0 for 1/mu_K = 5050 pc and lumps of 1 Mpc or more. For 1/mu_K = 10 Mpc it is 0.06 a0 on 1 Mpc and 2e-5 a0 at horizon size.
 - Lean certifies that this follows from the equations as written, not that they are the right ones, nor that they were copied correctly.
 - It is what one expects of a classical action: a coupling in it is free. Here that is shown, not assumed.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as written before review. Where the two differ, this section rules. Review: `../REVIEW_E/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS; no error in the copied equations; also passed the reviewer's own test on a spinning black hole and a strong gravitational wave.
+
+1. **The world of point 2 has no cold part in the clock.** Rate 1 means no clock charge. "All in this one world" holds without the cold part, or with cold matter put in by hand as ordinary matter. `pull_off` does allow a charge, but only assumes a solution: with P = 0 the charge and the expansion must be even, and ordinary lumps break that. With lumps in the clock's own cold part there is only the estimate, for a contrast of 1; for a contrast of 1e5 on 10 kpc the push is about 0.16 a0 at 5050 pc.
+2. **"Would tie a0 to the vacuum" is too strong.** An energy s a0^2/K at zero pull only shifts Lambda. While the bare Lambda is free, every a0 still fits the same metric. `altered_offset` is true because it holds Lambda fixed. So that energy ties the two only if something also forbids adding a constant to the vacuum (wall 4).
+3. `flat_example` has Lambda = 0. The example with dark energy is numerical (`fre.py`) or on paper (BHS1), not in Lean. The file contains a0, not kappa.
+4. `fre.py` does not compute the stiffness terms. In the control (E3) is not evaluated and mu_K = 0 only, though its printed line says otherwise. The control fails through (E4).
+5. **It is a weak kind of statement.** It shows that the equations do not imply a value. It does not exclude "if a galaxy follows the law, then kappa = ...". For that see IND and GAP.
+6. The clock is allowed by the action. The later rules made by hand (P16, rule 6) want the law at work around galaxies. So this is about the action, not about form B with all its rules.

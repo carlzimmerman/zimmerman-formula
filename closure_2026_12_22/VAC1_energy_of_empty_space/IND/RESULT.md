@@ -84,3 +84,4 @@ The text above stays as handed in. Where the two differ, this section rules. Rev
 7. `with_H`: H is the rate of the footing's density alone, not today's rate, on canonical.
 8. `must_name_all_four` is about a0, c, G and one density. The action also has mu_K and L*.
 9. Nearest rows also: K136 has theorems named `every_kappa` and `half_not_derivable`, on algebraic premises.
+10. `altered_offset` holds Lambda fixed. While the bare Lambda is free, an energy kept at zero pull only shifts it, and one universe still serves every a0 (review E, for the same statement in FRE).
