@@ -1,6 +1,6 @@
 """RGS1: from the fits (rgs1_*_real_*.out) to one word per lane, by each lane's own rules. For the least allowed value 0.55 and for the value with chance errors; the weaker is the lane's word. python3 -B rgs1_words.py -> rgs1_words.out"""
 import os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); O = open(H + "/rgs1_words.out", "w"); RK = ["CLOSED", "SEEN", "NOT DECIDED", "NO POWER", "STRAINED", "RULED OUT"]; weak = lambda w: min(w, key=RK.index); VN = ("0.55", "chance errors counted"); U = {"canonical": 3.52, "alt": 3.35}
+H = os.path.dirname(os.path.abspath(__file__)); O = open(H + "/rgs1_words.out", "w"); RK = ["CLOSED", "SEEN", "NOT DECIDED", "NO POWER", "STRAINED", "RULED OUT"]; weak = lambda w: min([x for x in w if x != "CLOSED"] or ["CLOSED"], key=RK.index); VN = ("0.55", "chance errors counted"); U = {"canonical": 3.52, "alt": 3.35}
 def P(*a): print(*a); print(*a, file=O)
 def read(lane, foot):
     """case -> [(A, E, height, value/E, distance, word) for each value], and fragile flags"""
@@ -22,13 +22,13 @@ for foot in ("canonical", "alt"):
             op = {c: r for c, r in d.items() if r["w"][k] != "CLOSED"}; c = min(op, key=lambda c: (RK.index(op[c]["w"][k]), op[c]["d"][k])); r = op[c]; P(f"   WORD {foot} {ln}, {VN[k]}: {r['w'][k]}{' [FRAGILE]' if r['fr'][k] else ''} (kindest open case {c}: {r['A'][k]:+.3f} +- {r['E'][k]:.3f}, {r['d'][k]} errors; {len(d)-len(op)} of {len(d)} closed)")
     P("-- SYN14, thinner halos (n 8), kindest over slopes and halo kinds")
     for i, s in enumerate((0.7, 0.5, 0.35, 0.2, 0.1)):
-        d = read(f"syn14t{i}", foot); P(f"   share {s}: " + "; ".join(f"{VN[k]} {weak([r['w'][k] for r in d.values()])} ({min((r['d'][k] for r in d.values() if 'd' in r), default=float('nan'))} errors)" for k in (0, 1)))
+        d = read(f"syn14t{i}", foot); P(f"   share {s} ({sum(v['w'][0] == 'CLOSED' for v in d.values())} of {len(d)} closed): " + "; ".join(f"{VN[k]} {weak([r['w'][k] for r in d.values()])} ({min((r['d'][k] for r in d.values() if 'd' in r), default=float('nan'))} errors)" for k in (0, 1)))
     P("-- SYN15 with a cold halo (AQUAL form), kindest over slopes and halo kinds"); D = {}
     for j in range(3): D.update(read(f"syn15h{j}", foot))
     al = [[], []]
     for n in ("0", "8"):
         for s in ("0.003", "0.01", "0.02", "0.04", "0.08", "0.15", "0.3", "1.0"):
-            r = [v for c, v in D.items() if f"share {s} n {n}" in c]; w = [weak([v["w"][k] for v in r]) for k in (0, 1)]; [al[k].append(w[k]) for k in (0, 1)]; P(f"   {'no limit' if n == '0' else 'n 8'} share {s}: " + "; ".join(f"{VN[k]} {w[k]} ({min((v['d'][k] for v in r if 'd' in v), default=float('nan'))} errors)" for k in (0, 1)))
+            r = [v for c, v in D.items() if f"share {s} n {n}" in c]; w = [weak([v["w"][k] for v in r]) for k in (0, 1)]; [al[k].append(w[k]) for k in (0, 1)]; P(f"   {'no limit' if n == '0' else 'n 8'} share {s} ({sum(v['w'][0] == 'CLOSED' for v in r)} of {len(r)} closed): " + "; ".join(f"{VN[k]} {w[k]} ({min((v['d'][k] for v in r if 'd' in v), default=float('nan'))} errors)" for k in (0, 1)))
     P(f"   WORD {foot}: 'ruled out with any amount of cold halo' " + "; ".join(f"{VN[k]}: {'STANDS' if all(x == 'RULED OUT' for x in al[k]) else 'FALLS (weakest ' + weak(al[k]) + ')'}" for k in (0, 1)))
     d = read("syn16", foot); P("-- SYN16 A"); [P(f"   {c}: {r['t']}") for c, r in d.items()]
     for cut in ("frozen", "fair"):
