@@ -20,3 +20,4 @@ Written 2026-12-22 18:47:26 (`date`), after the controls and mocks, before any t
 - **D13. TERM rows against what.** S_light of TERM, and of TERM + REST, is taken against the smaller of that family's own best and ORDINARY's (section 5).
 - **D14. Extra control.** `clf5_fit.py dry` runs the whole of stage 2 on ordinary halos with the cross shear as noise. It touches no tangential sum of the lenses.
 - **D15. ADDENDUM_A1.** Each bin's mean redshift; main row only; both powers also in the pairs (`clf5_pairs_history.out`).
+- **D16 (19:21, after both readings).** `clf5_joint.py` joins the two programs by section 8: per stiffness the milder light score of the two counts, with the pair scores of `clf5_pairs.json` for both. The second program had only WGH1's rounded "2.0" for the score without slow fall and no pair runs above 3.5; its own table therefore reads up to 0.2 lower. Its light scores are used as they stand.

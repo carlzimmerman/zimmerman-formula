@@ -1,0 +1,70 @@
+# CLF5 result: lone galaxies leave no good stiffness for form B's clock today, only strained ones; the halos of the term that is soft inside and stiff outside are far too light
+
+2026-12-22. Criteria: `FROZEN_CRITERIA.md`, committed alone before any script (f987f8fa21); addendum A1, committed alone before any shear was read (53f9e9875e); programs and controls committed before the reading (abd22fea1c). Departures: `DEPARTURES.md`. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
+
+## In plain words
+
+Form B's equation has one free number besides the law: how stiff the clock is. A soft clock lets halos follow the law far out, but then two galaxies fall towards each other too slowly. A stiff clock lets them fall properly, but cuts their halos short. The pairs of WGH1 asked for a stiff clock. This lane asks 22,031 real lone galaxies, by the light they bend, how much halo they have.
+
+- **One stiffness today: nothing fits well.** Every value from 0 to 10 per Mpc is RULED OUT or STRAINED by pairs and lone galaxies together. The best that is left is 4.5 errors off (canonical, near 6) and 4.7 (alt, near 5). 5 is the line for RULED OUT.
+- **CLF3's term, soft where the clock is held and stiff outside, is RULED OUT by light alone:** its own halos hold too little. It lives only if other cold dark energy lies around them, and that is put in by hand.
+- **Ordinary halos fit the same light.** Nothing here is evidence for form B.
+
+## Words
+
+| | Canonical | Alt |
+|---|---|---|
+| One stiffness today | **ONLY STRAINED LEFT, 1.9 to 8.7 per Mpc** | **ONLY STRAINED LEFT, 3.4 to 6.9 per Mpc** |
+| Main program alone | ONLY STRAINED LEFT, 1.9 to 6.9 | NOTHING LEFT |
+| Blind second program alone | ONLY STRAINED LEFT, 1.9 to 8.7 | ONLY STRAINED LEFT, 3.4 to 6.9 |
+| The term's own halos, 6.3 / 10 / 16 per Mpc, light alone | **5.7 / 7.4 / 8.8, RULED OUT: TERM IS TOO LIGHT** | **5.8 / 7.4 / 8.7, RULED OUT: TERM IS TOO LIGHT** |
+| The term with the rest put in by hand | ALLOWED by light | ALLOWED by light |
+
+The milder of the two programs counts, as frozen. On alt they differ about the word: 5.15 to 5.22 against 4.72 to 4.96 between 3.5 and 6.3 per Mpc.
+
+## Scores in errors (weakest of seven voting rows; milder program)
+
+| Stiffness per Mpc | Light, can. | Pairs, can. | Joint, can. | Light, alt | Pairs, alt | Joint, alt |
+|---|---|---|---|---|---|---|
+| 0 | 2.0 | 6.0 | 6.3 | 1.9 | 6.4 | 6.6 |
+| 0.95 | 0.0 | 5.7 | 5.7 | 0.0 | 5.9 | 5.9 |
+| 1.5 | 0.0 | 5.3 | 5.3 | 0.0 | 5.5 | 5.5 |
+| 2 | 0.0 | 4.9 | 4.9 | 0.8 | 5.1 | 5.2 |
+| 2.6 | 1.2 | 4.6 | 4.7 | 1.8 | 4.8 | 5.1 |
+| 3.5 | 2.4 | 4.0 | 4.7 | 2.6 | 4.2 | 5.0 (4.96) |
+| 5 | 3.1 | 3.2 | 4.5 | 3.4 | 3.3 | 4.7 |
+| 6.3 | 3.8 | 2.4 | 4.5 | 4.2 | 2.5 | 4.9 |
+| 10 | 5.1 | 1.5 | 5.3 | 5.4 | 1.5 | 5.6 |
+
+Light wants about 1.5 per Mpc, the pairs want 10 or more. Neither has the other's value.
+
+- **On the main row alone every stiffness is RULED OUT**, both footings, both programs (lowest joint 5.1). The word is kept from NOTHING LEFT by rows that throw data away: without the rings beyond 400 kpc, and the stricter rule for lone.
+- **Forecast, written before the reading:** with ordinary halos as truth the joint score was to sit near 5 from 2 to 6.3 per Mpc. It does. More data of this kind would decide; these cannot.
+- **Fits, main row, chi-square for 44 rings:** ordinary halos 48.7; one stiffness 29.8 at best, at 1.5; at 3.5 per Mpc 44.8 (canonical), 48.7 (alt); the term's own halos 113 to 175. Blind: 37.4; 24.1; 39.6 and 42.9; 150 and more.
+- **The better fit at 1.5 is no evidence for form B.** The pairs rule that value out, only the heaviest bin asks for it, blue galaxies do not, and the sky not used before does not (all within 1.1 errors of each other from 0.95 to 3.5).
+- **The term with its history** (A1, no vote): 8 per Mpc today and (1+z)^1.5 or (1+z)^2 before: 10.0 and 10.3 (canonical), 10.1 and 10.3 (alt) by light on the main row. With the rest put in by hand 1.8 and 1.9, 2.0 and 2.1: allowed.
+
+## Controls
+
+- Halos: the law comes back at 0; CLF2's ceilings and CLF3's edges within 1 per cent.
+- Sky: cross shear chi-square 41 for 44; random points give 0.00 +- 0.01 of a halo; a signal planted source by source comes back within 0.2 per cent.
+- 800 made-up skies: the truth is allowed in 97 to 100 of 100.
+- Sabotage: halos of the wrong footing planted 3 times too heavy change the word on both footings.
+- Blind second program from the frozen text alone: own lens sample, own shear sums, own halo solver. Signals agree; so does every word but the one named.
+- Lean: 7 theorems on the edge of the halo, the share and the stiffness, standard axioms only; all 7 false twins fail.
+
+## What could be wrong
+
+- **One share per bin with a sharp edge** is unkind to stiff clocks. With 0.3 dex of scatter in the halo the blind program finds 3.5 per Mpc easier for light (main row 2.8 and 3.2 instead of 3.9 and 4.3; after the reading, no word). With the pairs that is still 4.9 and 5.3.
+- **Weakest of seven rows** is kind to every stiffness.
+- The star mass factor N sits on its limits (0.7 and 3) in the lightest bin and for ordinary halos.
+- Pairs and lone galaxies share 4.8 per cent of the sources. The pair scores rest on WGH1; a session is testing them with planted answers (KTP1).
+- Simulated halos with nothing free are too heavy for the heaviest bin (0.67 +- 0.05 of them, blind program, after the reading). Not chased.
+
+## What it means
+
+OPR5 left one window for form B's equation with one clock. That window is now STRAINED from end to end, and nothing better opens above it. It is not closed at 5 errors. Adopted form B, whose halos are put in by rule, is not touched: but no stiffness of its own equation makes those halos and lets galaxies fall properly without strain. The way round, a term that is soft inside, makes halos that are too light; whether anything could gather around them is CLF6's question.
+
+Expected, written before: NOTHING LEFT 0.45, ONLY STRAINED LEFT 0.4, WINDOW 0.15; TERM IS TOO LIGHT 0.8 (it is); the term with rest as good as ordinary halos 0.7 (it is).
+
+Files: `clf5_real.out` (fit), `clf5_joint.out` (words), `clf5_checks.out`, `clf5_mocks.out`, `clf5_pairs.out`, `clf5_planted_heavy.out`, `blind/RESULT_BLIND.md`, `CLF5.lean`. Lens tables and shear sums stay outside the repository.
