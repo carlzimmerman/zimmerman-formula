@@ -1,8 +1,8 @@
 import FEX4_Smooth
 import Mathlib
 
-/-! FEX5, how smooth: one derivative of the potential is all there is. At the centre of a round smooth body with matter there, the field is continuous but not
-differentiable (its size goes like the square root of the distance), so the potential is C^1 and never C^2. -/
+/-! FEX5, how smooth: C^2 is not true in general. At the centre of a round smooth body with matter there, the field is continuous but not differentiable,
+so the potential of such a body is C^1 and not C^2. (On paper the field's size goes like the square root of the distance there; that is not stated in Lean.) -/
 noncomputable section
 open MeasureTheory Metric Filter Topology
 open scoped ContDiff

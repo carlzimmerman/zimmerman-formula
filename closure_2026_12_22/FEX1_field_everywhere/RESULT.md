@@ -1,5 +1,7 @@
 # FEX1 to FEX4 RESULT: PROVED in Lean. Under the law's equation every isolated body whose matter is spread continuously and ends somewhere has exactly one field on all of space; if the body is round and smooth, that field is the law
 
+> **Note added later on 2026-12-22:** the named gap `InteriorC1` of this page is now proved in Lean, with no cited theorem: `../FEX5_field_smooth/RESULT.md`. Where this page says that the smoothness of bodies that are not round is open, read that page instead. The rest stands as written.
+
 2026-12-22. Information only: adopts nothing, moves no gate word, edits no gate file and no word of the derivation spine. kappa = 1/2, 5.41 and L* are FITTED. The statements hold for every a0 > 0, so for both footings alike.
 Statements were committed alone before any proof (d5a16f6d7b, 5240be2179, 203254c890, b9cab2dd7e). `DEPARTURES.md` lists what the reviews changed.
 

@@ -12,3 +12,5 @@ Checklist of A22 for S2b, proposed text:
   Round smooth bodies need no premise (`FEX4.roundSmooth`). On paper `InteriorC1` is Lieberman's theorem together with the boundedness of weak solutions. Neither has been read at equation level, so by A22's own rule the word PROVED MODULO NAMED CLASSICAL THEOREM does not apply yet.
 
 Whether S2b's word changes is DRV1's grading.
+
+Later on 2026-12-22: item 8 is done, see `../FEX5_field_smooth/FEX5_SPINE_PATCH.md`.

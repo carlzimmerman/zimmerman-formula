@@ -1,0 +1,50 @@
+closure_2026_12_22/FEX5_field_smooth/FEX5_MUTATE.lean:11:141: error: Type mismatch
+  FEX5.interiorC1 K
+has type
+  FEX4.InteriorC1 K
+but is expected to have type
+  ∀ (f u : Space → ℝ) (g : Space → Space),
+    Continuous f →
+      HasCompactSupport f →
+        FEX1.Potential u g →
+          ∀ (R : ℝ),
+            0 < R → ∃ φ, ContDiffOn ℝ 1 φ (ball 0 R) ∧ ∀ᵐ (x : Space), x ∈ ball 0 R → φ x = u x ∧ gradient φ x = g x
+closure_2026_12_22/FEX5_field_smooth/FEX5_MUTATE.lean:14:160: error: Type mismatch
+  FEX5.oneSmoothField K
+has type
+  FEX4.OneSmoothField K
+but is expected to have type
+  ∀ (f : Space → ℝ),
+    Continuous f →
+      HasCompactSupport f →
+        (∀ (x : Space), 0 ≤ f x) →
+          ∃ g,
+            FEX2.Isolated K f g ∧
+              Continuous g ∧
+                (∃ u, ContDiff ℝ 2 u ∧ ∀ (x : Space), gradient u x = g x) ∧
+                  ∀ (g' : Space → Space), FEX2.Isolated K f g' → Continuous g' → g' = g
+closure_2026_12_22/FEX5_field_smooth/FEX5_MUTATE.lean:17:62: error: Type mismatch
+  FEX5.stiffnessAlgebra
+has type
+  FEX5.StiffnessAlgebra
+but is expected to have type
+  ∀ (s : FEX5.Mat) (n : Space) (m τ : ℝ),
+    (∀ (i j : Fin 3), (s i).ofLp j = (s j).ofLp i) →
+      ‖n‖ = 1 → 0 ≤ τ → τ ≤ 3 * m → FEX5.Good fun i => m • s i + (τ * inner ℝ (s i) n) • n
+closure_2026_12_22/FEX5_field_smooth/FEX5_MUTATE.lean:22:2: error: Type mismatch
+  FEX5.radialFluxSmooth FEX5.sphereGap
+has type
+  FEX5.RadialFluxSmooth
+but is expected to have type
+  ∀ (V : Space → Space),
+    ContDiff ℝ ∞ V →
+      ∀ (z : Space) (ρ : ℝ) (Ψ : ℝ → ℝ),
+        ContDiff ℝ ∞ Ψ →
+          (∀ (t : ℝ), ρ ^ 2 ≤ t → Ψ t = 0) →
+            ∫ (x : Space), Ψ (‖x - z‖ ^ 2) * (FEX5.tr2 (FEX5.jac V x) - FEX5.dv (FEX5.jac V x) ^ 2) ≤
+              1 / 2 *
+                ∫ (x : Space),
+                  |deriv Ψ (‖x - z‖ ^ 2)| *
+                    (‖x - z‖ ^ 2 * FEX5.hs (FEX5.jac V x) - ‖FEX5.along (FEX5.jac V x) (x - z)‖ ^ 2 +
+                      ‖FEX5.normal (FEX5.jac V x) (x - z) - FEX5.dv (FEX5.jac V x) • (x - z)‖ ^ 2)
+FEX5_MUTATE.lean exit 1

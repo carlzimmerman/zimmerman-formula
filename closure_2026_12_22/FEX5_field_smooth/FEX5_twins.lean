@@ -1,6 +1,7 @@
 import FEX5_Statement
 
-/-! FEX5, tests of the statements: each constant is needed. Changed a little, the statement is false. -/
+/-! FEX5, two tests of the pointwise inequality: its constant 4/5 is reached at a stiffness ratio of two, and it fails at a ratio of four.
+The other constants of FEX5 are not tested here; 289/400 and 17/20 are known not to be sharp. -/
 noncomputable section
 open MeasureTheory Metric
 open scoped ContDiff

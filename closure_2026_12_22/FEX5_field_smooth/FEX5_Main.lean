@@ -24,7 +24,7 @@ theorem FEX5.fluxDecay_all (K : SOB1.Coef) : FEX5.FluxDecay K :=
 theorem FEX5.interiorC1 (K : SOB1.Coef) : FEX4.InteriorC1 K :=
   FEX5.join K (FEX5.fluxDecay_all K) FEX5.continuousVersion (FEX5.readBack K) FEX5.classicalPotential
 
-/-- target 2: an isolated body of any shape has exactly one continuous field, at every point the gradient of a C^1 potential -/
+/-- target 2: an isolated body (continuous density >= 0 of compact support, round or not) has exactly one continuous field, at every point the gradient of a C^1 potential -/
 theorem FEX5.oneSmoothField (K : SOB1.Coef) : FEX4.OneSmoothField K := FEX4.smoothFromOneTheorem K (FEX5.interiorC1 K)
 
 /-- target 2 with G and a0 written out: div ( |g| g / (a0 + |g|) ) = 4 pi G rho. The acceleration of a star is -g. -/
