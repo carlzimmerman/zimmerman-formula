@@ -59,7 +59,7 @@ Both the whole halo and ordinary halos have 9 free numbers in this fit. The choi
 - frozen count: 3.4 / 4.1, ONLY STRAINED;
 - the pairs weigh only what their own halos hold: **4.9 / 5.5, STRAINED / SHUT**.
 
-The word stays the frozen one. Nobody has shown whether such free charge exists beside a resting halo.
+The word stays the frozen one. Nobody has shown whether such free charge exists beside a resting halo. OPR8 found the same hinge on its own (its weak point 1): if only the held charge pushes, pairs allow every stiffness from 2 up.
 
 **3. The core keeps its charge, if it is a little smaller** (`kwh1_edge.out`). In the gap the clock's push and the pull nearly balance. A core that fills the whole soft zone sits on the edge: in the heaviest bin slipped charge would be driven out to the shell. A core that ends at 0.8 of the soft zone holds: slipped charge falls back, and it carries the same shell. It is about 15 to 20 per cent smaller. Then 5 to 6 per cent of the SPARC galaxies are measured beyond it at 5 per Mpc, on the line, and about 1 at 3.5 (`kwh1_price.out`). Only slow slipping of single bits of charge was tested, not the whole halo's swings.
 
