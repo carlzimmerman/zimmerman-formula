@@ -3,7 +3,7 @@
   python3 -W ignore -B gwp4.py grade canonical:OWN alt:FIXED | MUTATE   -> gwp4_grade.out / .json, gwp4_MUTATE.out (exit 1)
 Runs lie in _external_data/gwp4. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import json, time; from concurrent.futures import ProcessPoolExecutor
-from gwp4_lib import *; import gwp_grid as G; EE, KD, MG = (.4, .25, .6), ("xcop", "clash"), (1e9, 1e10, 1e11); LG = []
+from gwp4_lib import *; import gwp_grid as G; EE, KD, MG = (.4, .25, .6), ("xcop", "clash"), (1e9, 1e10, 1e11); LG = []; OUTN = os.environ.get("GWP4_OUT", "gwp4_grade")
 def P(s=""): print(s, flush=True); LG.append(s)
 def cpath(k, f, e, s, x=1.): return BIG + "/cl/%s_%s_e%g_%s_x%g.json" % (k, f, e, s, x)
 def gpath(f, M, i, s): return BIG + "/gal/%s_%.0e_%02d_%s.json" % (f, M, i, s)
@@ -42,4 +42,4 @@ if __name__ == "__main__":
         for t in (1., 2., 3., 5., 8., 13.): P("    at %4.1f Gyr: share of the galaxies' own charge in the band, middle (largest) of 12: %s" % (t, "  ".join("%.3f (%.3f)" % (np.median(v), max(v)) for v in [[min(a["band"], key=lambda b: abs(b[0] - t))[4] for a in y] for y in q])))
         for tx, key, ce in (("weighed at 150 kpc", 150., .2), ("weighed at 200 kpc", 200., .2), ("masses 20 per cent lower", "low", .2), ("stars twice as heavy", "stars", .2), ("common error 0.3", 100., .3)): b = cw(s, f, key, ce); P("    %-26s C %s | %s: %s" % (tx, F_(b[1]), F_(b[2]), b[0]))
         wd = "NOT EVALUABLE" if not T12 or t4 == "NOT EVALUABLE" else "AN ACTION GIVES THE SWITCH" if t3 == "HOLDS" and t4 == "WINDOW" else "NOT THIS ONE" if t3 == "BREAKS UP" or t4 == "NO WINDOW" else "CANNOT TELL"; OUT[f] = dict(setting=s, word=wd, T3=t3, T4=t4, C100=w[1], C300=w[2], alone=w[3][1:3], gal=n, holds=h); P("  WORD %s: %s" % (f, wd))
-    P("\n" + END); json.dump(OUT, open(HERE + "/gwp4_grade.json", "w"), indent=0); open(HERE + "/gwp4_grade.out", "w").write("\n".join(LG) + "\n")
+    P("\n" + END); json.dump(OUT, open(HERE + "/%s.json" % OUTN, "w"), indent=0); open(HERE + "/%s.out" % OUTN, "w").write("\n".join(LG) + "\n")
