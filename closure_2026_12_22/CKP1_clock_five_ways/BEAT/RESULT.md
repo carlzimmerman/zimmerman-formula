@@ -86,4 +86,11 @@ The halo's rate must follow its depth about 200 times more strongly than a clock
 
 Files: `beat_window.py`, `beat_twins.py`, `beat_pairs.py`, `beat_after.py` (section 4, no vote), their `.out`, `run.sh`.
 
+## After review (added by the lead)
+
+`../BREAKER/BEAT.md`: UPHELD WITH CORRECTIONS. The word stays on both footings, by more than this page says. What changes:
+- This page sets the swinging field to zero at the halo's edge. Joined to the halo's own outgoing wave, the largest frequency halves: 0.9 to 1.9 per Mpc for the law out to 100 kpc. The pairs then read 7.0 to 7.9 / 7.2 to 8.0 errors.
+- The loophole of a push that turns round as a wave closes: from 5 per Mpc up the law does not hold even to 50 kpc (largest there 2.5 to 4.9).
+- The missing control that must fail is made (`../BREAKER/beat_pairs_control.py`, exit 1).
+
 Termination line: CKP1 BEAT; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

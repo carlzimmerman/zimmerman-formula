@@ -81,4 +81,14 @@ The pairs' side of (b). How much of the push a galaxy feels is WGH1's rule (held
 
 Nearest rows: KWH1 test 2, NOGO E1, CLF5 (term plus rest), OPR10, OVL1.
 
+## After review (added by the lead)
+
+`../BREAKER/ROOM.md`: UPHELD WITH CORRECTIONS. All words stay by the letter. **Read row (a) first: if all charge pushes, as OPR10 finds for form B's equation, and the push has no end of its own, there is NO ROOM, 6.0 / 6.4.** A push with a short reach is not row (a): KWH1's clock (5 per Mpc) is ONLY STRAINED, 3.4 / 4.1. Row (b) is not form B. What changes:
+- **The simulated sky behind the pairs** (OPR12, found the same evening; read off its stored scores, after the fact): with the lost galaxies' speeds raised, row (a) reads 5.3 / 5.5, still NO ROOM; with those pairs left out, which is too kind, 4.7 / 4.9, STRAINED. Row (b) was not scored again; it should only gain.
+- A premise was used and not named: **the outer charge never enters the core.** If its orbits go in every direction, the best fit at 100 kpc pulls up to 75 per cent too hard there, and the law holds only to about 30 kpc in two of four mass bins, where rotation curves ask for 63.
+- NO ROOM for halos that just end at 170 or 300 kpc is FRAGILE (about 4.5 when light is measured from ordinary halos).
+- "Best at 100 kpc" should read "60 to 170 kpc": the two skies disagree.
+- If the core drags its outskirts along, row (b) reads 1.5 / 1.5 in pairs instead of 2.1 / 2.1. No word turns.
+- In clusters the plain statement is: no law core of 30 kpc or more.
+
 Termination line: CKP1 ROOM; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

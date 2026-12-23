@@ -85,4 +85,13 @@ Two things by hand: a second state of the charge that neither pushes nor feels t
 
 Files: `melt_waves.py`, `melt_core.py`, `melt_light.py`, `melt_pairs.py`, their `.out` and `_MUTATE` / `_mutate` files.
 
+## After review (added by the lead)
+
+`../BREAKER/MELT.md`: UPHELD WITH CORRECTIONS. The route fails on both footings. What changes:
+- The frozen action itself is healthy (it passes F1), but it contradicts its own premise that stirred charge pushes nothing: **VOID as frozen**. FAILS AT F1 belongs to the row in which the fading is put in by hand.
+- Extra energy in the ripples does not help either.
+- The calm edge alone does not refute the route: on the kindest rule it falls short by 1.7 at every mass. The other two points do (the push does not fade; ordinary outskirts dive through the core).
+- The 2.1 / 2.1 of the hand-made row is ROOM's row (b) again, not a second witness. An ordinary core fits the light as well.
+- The pair runs lie in `_external_data/ckp1_melt`; a copy is in `pairs/`.
+
 Termination line: CKP1 MELT; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

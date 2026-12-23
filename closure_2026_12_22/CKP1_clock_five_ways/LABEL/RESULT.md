@@ -97,4 +97,12 @@ So of the two rules put in by hand, this route derives **neither**.
 **Nearest rows:** HEQ2 (direction conserved; this row lets it turn), SYN25, OPR10 (one clock), WGH1 (pairs), CXC2.
 **Files:** `label_modes.py/.out` (`_mutate`), `label_pairs.py/.out`, `parts/`, `label_early.py/.out`, `LABEL.lean`, `compile.txt`, `run.sh`, `compile.sh`.
 
+## After review (added by the lead)
+
+`../BREAKER/LABEL.md`: UPHELD WITH CORRECTIONS. The word stays on both footings. What changes:
+- The word holds for directions that can turn. Directions that cannot turn are the case of HEQ2 (`../../HEQ2_charge_of_two_signs`), which is SHUT; this page did not cite it as the judge of that row.
+- "Loses all of its hold" is read from the energy, not shown. The right words are "leaves the law".
+- The gap of "5 to 25 times in length" in the early universe holds only for a weak pull. With push and stiffness on since redshift 3000 it is about 3e4.
+- One rescue is not refuted: directions, softness and stiffness that all start late (redshift 10 to 20). It needs two switches in time and the stiffness by hand, and LATE's blow-up stands before it.
+
 Termination line: CKP1 LABEL; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
