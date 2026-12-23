@@ -1,5 +1,7 @@
 # BUILD: **EXISTS WITHOUT ORDINARY MATTER on canonical, EXISTS WITHOUT ORDINARY MATTER on alt.** The full action can be written, a0 is constant everywhere, and form B comes back exactly. With ordinary matter it still works, but masses and hbar break the symmetry, so nothing then forbids a separate vacuum energy
 
+**After review (BREAKER2, `../../SXP2_five_other_premises/BREAKER/BUILD.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. The symmetry allows endlessly many more terms, such as R^2/(K A^2), so this action is a choice inside a large class and s is one of its free numbers; an alt kappa contains today's dark energy share 0.685, so no value of s alone can give it; two of the adopted rules (the hot branch and rule 6) stay outside the action, so "form B comes back exactly" holds for the law, not for the whole adopted set of rules.
+
 2026-12-22. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* stay FITTED; footings never pooled. Not blind. No value of s is chosen or suggested. Plan: `../board/BUILD.md`. Classical theory; units c = 1, K = 4 pi G.
 
 ## 1. The action

@@ -1,6 +1,8 @@
 # CONFORMAL: **NO SELECTION on canonical, NO SELECTION on alt.** The two symmetries are the same group but not the same map; an action can carry both, and then the cube and the vacuum energy are two separate terms with two free sizes
 
-2026-12-22. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Not blind: window and record were known, and some values were estimated on paper while the plan was written. Not yet reviewed. Plan: `../board/CONFORMAL.md`.
+**After review (BREAKER2, `../BREAKER/CONFORMAL.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. With a field that lets scales in, the group allows any law at all, not only any s; one natural value was left out, s = 3/8 (kappa 5.79 / 4.79, a MISS); the argument against fusing pull and expansion covers energies, not forces; "s = 0" for the strict group should read "s has no meaning".
+
+2026-12-22. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Not blind: window and record were known, and some values were estimated on paper while the plan was written. Plan: `../board/CONFORMAL.md`.
 
 ## 1. Premises
 C1. The deep law's energy is g^3/(3 K a0), K = 4 pi G. C2. Empty expanding space has the conformal group of three-space as its symmetry. C3. The whole action respects the group in one common form. C4. No other vacuum energy. Then rho_DE c^2 = s a0^2/K and s = (3/2)(c H/a0)^2, H the rate of the empty space.

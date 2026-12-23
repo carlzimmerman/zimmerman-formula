@@ -1,5 +1,7 @@
 # Does the theory fix s? Independent answer
 
+**After review (BREAKER2, `../BREAKER/BLIND.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. 26.57 is not a floor, the 5 per cent premise allows 6.6; the area rule leaves out a constant the symmetry allows (s = area + c), so it is s in other words; it does not forbid a separate vacuum constant; a fading pull is a ghost along the pull for short waves; form B's extra pull near the Sun is already hidden by L*, so the planets do not make the area finite. Not blind, so not the second reader the criteria ask for; the short proof that s is free was found again by the reviewer and stands.
+
 **Not fully blind.** The session context shown to me before the task named a wanted value, 16 pi (with "kappa = 1/2"). It is not used below. No file was opened. All work is by hand; no program was run.
 
 **Answer: no. Nothing inside the theory fixes s.** Ordinary energy conditions and an expanding empty space ask only for s > 0. Every number found below needs a choice.

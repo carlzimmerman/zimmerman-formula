@@ -1,6 +1,8 @@
 # TURN: **NO SELECTION on canonical, NO SELECTION on alt.** A second well can be drawn for every depth s, and no demand made here is an equation for s. As a state of the clock's own polarization the second phase is also unhealthy, for every s
 
-2026-12-22. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Not blind: target, window and the SHO numbers were known. Not reviewed. The lead's area rule is a **new row, section 7: TRADE / TRADE, and an old idea**.
+**After review (BREAKER2, `../BREAKER/TURN.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. The area rule of section 7 is this route's own premise again, not a new row: the symmetry allows a further term, s = area + c, and c = 0 is the whole premise; the chance of a lucky hit is about one in five from the true floor 6.6, not one in four from 26.6; the instability of a fading pull is shown for short waves once the dust term is there. The growth time quoted from SHO9 was not redone.
+
+2026-12-22. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Not blind: target, window and the SHO numbers were known. The lead's area rule is a **new row, section 7: TRADE / TRADE, and an old idea**.
 Units: energy a0^2/K, K = 4 pi G; x = K|P|/a0; pull y = g/a0 = w'(x). kappa = sqrt(4 pi/s) canonical, sqrt(4 pi 0.685/s) alt. Window s = 40 to 103.
 
 **Premises:** as frozen. **Nearest row, almost the same premise:** SHO27 candidate C1 (law phase as a false vacuum above a phase of zero energy): "free", depth put in by hand. New here: sections 1, 2 (second part), 3 and the proof for every s.

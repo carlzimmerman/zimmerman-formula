@@ -1,5 +1,7 @@
 # MADE: **NOT DECIDED on canonical, NOT DECIDED on alt.** No solvable theory was found that makes its own scale, gives the law's cubic energy at weak pull and has a positive vacuum energy. The one solvable family with the right cubic gives a negative s that moves with its cut
 
+**After review (BREAKER2, `../BREAKER/MADE.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. One kind was missing from the table, the pull squared on a scalar operator of dimension 4/3; the reviewer closes it (wrong sign of the cube); equally plain cuts spread far wider than the three listed, so any size from 1/3 up can be had, always negative; bosons alone do not help. The sine-Gordon line stays from memory.
+
 2026-12-22. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* stay FITTED; footings never pooled. Not blind: the window 40 to 103 was known. Plan: `../board/MADE.md`, written after paper work and before the program.
 
 ## 1. Premises and the ratio

@@ -21,14 +21,14 @@
 
 1. **One free number under four names.** Rest energy s, edge number L, pressure share P/(rho c^2) and rate f/q are each kappa written differently (three of the four proved in Lean, `PROVER/ROUTES.lean` and `CLASS.lean`). kappa = 1/2 and s = 16 pi are the same sentence. Four routes that end there are one result, not four.
 2. **Why the search kept coming back empty.** In empty space, in linear growth and in slow weak fields, a vacuum constant of its own leaves kappa free. This is proved for those three regimes and for no more.
-3. **A single clock constant does not help.** A working galaxy joins expanding space at nearly every kappa tried. The runs show that such states exist; the scaling, not the runs, shows that none is preferred.
+3. **A single clock constant does not help.** A working galaxy joins expanding space at every kappa tried, as long as its speed stays under the limit of point 4. The runs show that such states exist; the scaling, not the runs, shows that none is preferred.
 4. **At the adopted mu_K = 1e9 per Mpc no steady galaxy is at work at all**, for a reason that does not contain kappa: the largest speed is about 83 km/s divided by mu_K in 1/Mpc, good to about 10 per cent at low speeds and rising with speed. The same trouble the halos have, reached without lensing or pairs.
 5. **A steady one-clock halo that reaches the pairs is excluded on its line** (6.2 / 6.6 errors against 5), FRAGILE: fresh sky alone gives 4.9 canonical. Halos that end between about 170 kpc and the pairs, rings that orbit, halos that breathe and halos still being fed escape. Adopted form B is not touched.
 
 ## Two doors that stay open, by name
 
-- A pure number from a loop or from geometry WITH a reason for its size. s near 50 is wanted; ordinary cuts give 0.006 to 158, so a hit without a reason means nothing. Lanes SXP1 and SXP2 took this up.
-- A law at work at horizon strength (V H/a0 or V/c of order one). No route of this lane computed it. SXP1's route SIZE took it up; see its page for what it covers.
+- A pure number from a loop or from geometry WITH a reason for its size. s near 50 is wanted; ordinary cuts give 0.006 to 158, so a hit without a reason means nothing. Lanes SXP1 and SXP2 took this up and found none (`../SXP1_sixteen_pi/RESULT.md`, `../SXP2_five_other_premises/RESULT.md`).
+- A law at work at horizon strength (V H/a0 or V/c of order one). No route of this lane computed it. SXP1's route SIZE then did, for round, steady bodies with mu_K = 0 and 14 sizes of the vacuum energy: none is marked. Numbers, not a proof; rotation, collapse and a changing universe stay open.
 
 ## Against what was expected
 

@@ -1,6 +1,8 @@
 # SHEETS: VOID (canonical) / VOID (alt). Sheets that carry the flux give either the wrong mass law or no even pull; the one version that gives both is form B with other names, where a0 and the vacuum energy stay two free numbers
 
-2026-12-22. Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Not reviewed. Stopped at hurdle 2, as the brief asks. Numbers: `sheets.out`. Algebra: `Sheets.lean`. Premises and the three readings S1 to S3: `../board/SHEETS.md`.
+**After review (BREAKER2, `../BREAKER/SHEETS.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. The factor 1 + ln(R_o/r) is not fixed by Gauss's law, it is the pull across the sheets; without that part the pull is Newton's exactly and falls short by 35 / 39 at 300 kpc instead of 3.3 to 11.7, so both readings fail; a leak to name: sheets already in place that only shift or bend need no threshold and could carry energy, a TRADE near HCM1; with form B's own share instead of the deep law the one value of s has no finite partner.
+
+2026-12-22. Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Stopped at hurdle 2, as the brief asks. Numbers: `sheets.out`. Algebra: `Sheets.lean`. Premises and the three readings S1 to S3: `../board/SHEETS.md`.
 
 ## In plain words
 

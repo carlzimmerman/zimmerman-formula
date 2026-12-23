@@ -1,5 +1,7 @@
 **NO SELECTION canonical / NO SELECTION alt.** Given S1 to S4, none of the five ways fixes s. The reason is short: in the unit that empty space itself sets, s is only the strength of the law's cubic term, so nothing about empty space can know it.
 
+**After review (BREAKER2, `../../SXP2_five_other_premises/BREAKER/SIZE.md`): UPHELD WITH CORRECTIONS.** Added by the lead; where this page differs, the review holds. In way 4 the running of xi is missing; with it s runs as well, d ln s/d ln mu = -al/(4 pi^2 xi), and no value is picked, which strengthens the word; in way 5 cuts of 8.9 to 11.3 k0 land in the window, so the three listed cuts step over it; ripples of third order do see s, together with hbar; NO SELECTION is the lane's word and TRADE is the word of the row H = 2 pi A. The strong-field joins of way 1 were not redone by the reviewer.
+
 SXP1, route SIZE, 2026-12-22. Not blind: 16 pi was known, and part of the algebra was done by hand before the plan was on the board. Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Units c = 1, K = 4 pi G.
 
 ## 1. The general reason

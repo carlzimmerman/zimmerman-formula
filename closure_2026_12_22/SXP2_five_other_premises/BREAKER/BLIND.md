@@ -1,0 +1,17 @@
+# BLIND: UPHELD WITH CORRECTIONS
+
+**The no stands: nothing inside the theory fixes s. The area rule is no derivation. It is s once more: the area plus a constant that is set to zero by decree.**
+
+My own derivation. P removed, the a0 part of the Lagrangian is (A^2/K)[f(y) - s], f' = extra pull x, y = g/A. A constant: s stands only as Lambda = 2 s A^2. The flux equation is always solvable for open time. So s is free. Same as section 4.
+
+1. **The demand behind the area rule has no reason of its own.** Best case for it: if x falls faster than 1/y, then f = s at strong pull makes the flux source 2f - y f' - 2s vanish there, so Einstein comes back without any memory of a0. But Einstein also comes back for A -> 0 at fixed g with **any** s, since A^2 (f - s) -> 0. The rule asks more: that no term c A^2 is left. The symmetry of SXP1 allows that term. So s = area + c, and c = 0 is the whole premise. It is TURN's "energy zero in the lower phase" in other words.
+2. **It does not forbid a separate cosmological constant.** The scaling symmetry does that, for a fixed Lambda only, and not for c A^2 or a second flux.
+3. **The floor 26.57 is too high.** It takes form B as exact up to 30 a0. The frozen premise is 5 per cent in the total pull. At 19 a0 the extra pull is itself only 5 per cent of the total, so it may be gone by 18 to 19 a0. Floor: 16.0 for a sharp end at 19, **6.6** along the edge of the 5 per cent band.
+4. **Every other simple fade gives another number** (`brk.out`, 29 laws): 0.68 to 85, 7 inside the window. Tails y^-n from 30: inside for n = 1.38 to 3.16. A fade that starts at Y gives s of order Y. So s is then the fade point in other words, and the window is hit easily once Y = 30 is put in. The same laws from Y = 19 hit once in 13.
+5. **A fading pull is not healthy in the bare theory.** On an expanding background the clock's momentum equation gives lapse ripple = -(d zeta/dt)/H, so its kinetic term is f''(y) along the pull and f'(y)/y across. Where the pull falls, f'' < 0: a ghost along the pull. BLIND's "adds no ghost" holds only for form B itself. The dust term adds + mu_K^2: then only waves shorter than about 0.21 to 0.31 of 1/mu_K are ghosts (about 50 AU at 1e9 per Mpc). A stiffness that is switched on can turn the sign at short lengths, at the price of a pole. Locally shown, for high wave numbers; no growth rate found. The static equation stays sound (1 - f'' > 1), and w becomes many valued, as BLIND says.
+6. **Sun and planets: right in direction, useless as a test.** 30 a0 lies at 1450 / 1320 AU from the Sun. n >= 1 passes Mars and Saturn (Saturn 0.56 / 0.81 of the limit at n = 1). If the Sun's own motion reads the whole pull, n must exceed 2.4 / 2.5. **Cassini's tide is not cured**: 3.2e-26 / 3.4e-26 per s^2 with or without the fade, data 1.6e-27 +- 1.8e-27. Rule 6 is still needed, and it hides the fade.
+7. Count: 11 values of s, 3 in the window (59.2, 55.6, 41.1). BLIND lists them all.
+
+**What it is worth.** It had seen 16 pi, so it cannot be the "second reader who sees only the premises". Its no keeps its value: it is a short proof that anyone can check, I got it again, and knowing the target pulls towards a yes. Its section 3 has little worth as independent evidence, and it says itself that a hit there means nothing.
+
+Termination line: BREAKER2; information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
