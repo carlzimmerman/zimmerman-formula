@@ -49,8 +49,10 @@ static void nearf(double a,int on){ double g=grw(a),D22=D2*D2; memset(NM,0,n*24)
 static inline double qof(long i,int on){ if(!on)return 0; double m=held; if(held<0){double g2=0;for(int k=0;k<3;k++){double v=FQ[i][k]+NQ[i][k];g2+=v*v;}double gg=sqrt(g2);m=p[i].m6;if(gg>0){double lim=sqrt(a0/gg);if(lim<m)m=lim;}} return m/(1+m); }
 static void kickf(double w,int on){ for(long i=0;i<n;i++){double qq=sgn*qof(i,on);for(int k=0;k<3;k++)p[i].v[k]+=w*(FM[i][k]-(on?qq*FH[i][k]:0));} }
 static void kickn(double w,double lh,int on){ for(long i=0;i<n;i++){double qq=sgn*qof(i,on);for(int k=0;k<3;k++)p[i].v[k]+=w*(NM[i][k]-(on?qq*NH[i][k]:0))+lh*p[i].x[k];} }
+/* amendment A4: escape speed squared at d from the halo's own mass, NFW with concentration 9 out to 6 radii, nothing beyond */
+static inline double vesc2(const P*o,double d){double x=(d+1e-6)/o->R,in=x<6?log1p(9*x)/x-log(55.)/6:0;return 2*G*o->M/o->R*(in+mm(54)/(x<6?6:x))/nf9;}
 /* R4: read at every short step, from the list of near pairs */
-static long merge_near(double a){ long c=0; for(long q_=0;q_<nn;q_++){ long i=np_[q_].i,j=np_[q_].j; if(p[i].alive<.5||p[j].alive<.5||p[i].M==p[j].M)continue; if(p[j].M<p[i].M){long t=i;i=j;j=t;} double d2=0,v2=0;for(int k=0;k<3;k++){double r=p[j].x[k]-p[i].x[k];if(r>L/2)r-=L;else if(r<-L/2)r+=L;d2+=r*r;} double d=sqrt(d2)*a; if(d>=.1*p[j].R)continue; for(int k=0;k<3;k++){double v=(p[j].v[k]-p[i].v[k])/a;v2+=v*v;} if(v2<2*G*menc(p+j,d,1)/(d+5)){p[i].alive=0;c++;} } return c; }
+static long merge_near(double a){ long c=0; for(long q_=0;q_<nn;q_++){ long i=np_[q_].i,j=np_[q_].j; if(p[i].alive<.5||p[j].alive<.5||p[i].M==p[j].M)continue; if(p[j].M<p[i].M){long t=i;i=j;j=t;} double d2=0,v2=0;for(int k=0;k<3;k++){double r=p[j].x[k]-p[i].x[k];if(r>L/2)r-=L;else if(r<-L/2)r+=L;d2+=r*r;} double d=sqrt(d2)*a; if(d>=.1*p[j].R)continue; for(int k=0;k<3;k++){double v=(p[j].v[k]-p[i].v[k])/a;v2+=v*v;} if(v2<vesc2(p+j,d)){p[i].alive=0;c++;} } return c; }
 int main(int c,char**v){ H0=100*h_/1e3; nf9=mm(9); tables(); L=250000/h_; for(int i=3;i<c;i++){char*e=strchr(v[i],'=');*e=0;double x=atof(e+1);
 #define K(s,t) if(!strcmp(v[i],#s))t=x;
  K(a0,a0)K(mu,mu)K(held,held)K(T,T)K(dt,dt)K(back,back)K(lag,lag)K(grow,grow)K(merge,merge)K(reach,reach)K(sign,sgn)K(astart,astart)K(iso,iso)K(nsub,nsub)K(D1,D1)K(D2,D2)}
