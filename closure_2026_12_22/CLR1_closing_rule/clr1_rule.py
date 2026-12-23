@@ -1,4 +1,4 @@
-"""CLR1_closing_rule: turns the lanes' words into the page's words, exactly as FROZEN_CRITERIA.md section 3 and 4 and AMENDMENT_A2.md say.
+"""CLR1_closing_rule: turns the lanes' words into the page's words, exactly as FROZEN_CRITERIA.md section 3 and 4, AMENDMENT_A2.md and AMENDMENT_A3.md say.
   python3 clr1_rule.py test            every combination of words, before any lane reports
   python3 clr1_rule.py test MUTATE     wrong twin (NOT IN read as SHUT, a later test allowed to shut): must be caught, exit 1
   python3 clr1_rule.py close words.json   the page's words
@@ -9,10 +9,11 @@ NI = 'NOT IN'
 W = {
  'KTP1': ['FLOOR STANDS', 'FLOOR LOWERED', 'FLOOR GONE', 'UNSAFE', 'NOT EVALUABLE', NI],
  'OPR6': ['HEAVY GALAXIES SHUT IT', 'STRAINED', 'GAP LEFT', 'GAP LEFT [NO TEST THERE]', 'CANNOT TELL', 'NO POWER', NI],
- 'OPR7': ['FAILS AT A GATE', 'SURVIVES EVERY GATE TRIED', 'NOT EVALUABLE', NI],
+ 'OPR7': ['FAILS AT A GATE', 'FAILS AT G5 TO G8', 'SURVIVES EVERY GATE TRIED', 'NOT EVALUABLE', NI],   # G5 to G8 use the short halo, amendment A3
  'OPR8': ['RULED OUT TO 10', 'LEAVES SOME OF WHAT SURVIVES', 'LEAVES NONE OF WHAT SURVIVES', NI],
  'OPR7A1': ['FAILS AT A GATE', 'SURVIVES EVERY GATE TRIED', 'NOT EVALUABLE', NI],      # later history, amendment A2
  'CLF5': ['NOTHING LEFT', 'ONLY STRAINED LEFT', 'WINDOW', 'NOT EVALUABLE', NI],          # bound later, result on disk, unread
+ 'KWH1': ['OPEN AGAIN', 'OPEN AGAIN [ROTATION CURVES AGAINST]', 'ONLY STRAINED', 'STAYS SHUT', 'NOT EVALUABLE', NI],   # whole halo, amendment A3
  'OFC1': ['SHUT', 'WINDOW', 'CANNOT TELL', NI],
  'DOR1': ['NO DOOR REOPENS', 'A ROAD WITH AN EQUATION REOPENS', 'OTHER DOORS REOPEN', 'NOT COMPLETE', NI]}
 WB = {
@@ -36,16 +37,19 @@ def a1(d, clf5=True):
     if shut: return 'SHUT' if o != NI else NI          # OPR6 could still say GAP LEFT
     return NI if NI in (k, o) else 'CANNOT TELL'
 def a2(d):
-    s, f, h = pick(d, 'OPR7', W['OPR7']), pick(d, 'OPR8', W['OPR8']), pick(d, 'OPR7A1', W['OPR7A1'])
-    if MUT and h == 'FAILS AT A GATE': return 'SHUT'
+    s, f, h, k = pick(d, 'OPR7', W['OPR7']), pick(d, 'OPR8', W['OPR8']), pick(d, 'OPR7A1', W['OPR7A1']), pick(d, 'KWH1', W['KWH1'])
+    if MUT and (h == 'FAILS AT A GATE' or k == 'STAYS SHUT'): return 'SHUT'
     if f == 'RULED OUT TO 10': return 'SHUT'
-    if s == 'FAILS AT A GATE' and h != 'SURVIVES EVERY GATE TRIED': return 'SHUT'
+    softened = s == 'FAILS AT G5 TO G8' and k in ('OPEN AGAIN', 'OPEN AGAIN [ROTATION CURVES AGAINST]', 'ONLY STRAINED')
+    if s in ('FAILS AT A GATE', 'FAILS AT G5 TO G8') and h != 'SURVIVES EVERY GATE TRIED' and not softened: return 'SHUT'
     if MUT and NI in (s, f): return 'SHUT'
     if NI in (s, f): return NI
-    return 'WINDOW' if 'SURVIVES EVERY GATE TRIED' in (s, h) and f == 'LEAVES SOME OF WHAT SURVIVES' else 'CANNOT TELL'
+    lives = 'SURVIVES EVERY GATE TRIED' in (s, h) or (s == 'FAILS AT G5 TO G8' and k == 'OPEN AGAIN')
+    return 'WINDOW' if lives and f == 'LEAVES SOME OF WHAT SURVIVES' else 'CANNOT TELL'
 def wordA(d, later=False):
     p1, p2, p3 = a1(d), a2(d), pick(d, 'OFC1', W['OFC1'])
     if later and d.get('OFC2') == 'SHUT': p1 = 'SHUT'          # second line of the page only (amendment A2, 4)
+    if later and d.get('CXC1') == 'SHUT': p3 = 'SHUT'          # second line of the page only (amendment A3, 2)
     if MUT and p3 == NI: p3 = 'SHUT'
     gal = 'SHUT' if p1 == p2 == 'SHUT' else 'WINDOW' if 'WINDOW' in (p1, p2) else NI if NI in (p1, p2) else 'CANNOT TELL'
     if p3 == 'SHUT' or gal == 'SHUT': w = 'NO EQUATION'
@@ -77,28 +81,47 @@ def closing(d, later=False):
     if A == 'ONE WINDOW LEFT': return 'NOT CLOSED, ONE NAMED WINDOW', A, parts
     return 'CLOSED AS FAR AS THE DATA GO', A, parts
 
+A1REP = [('FLOOR STANDS', 'HEAVY GALAXIES SHUT IT', NI), ('FLOOR GONE', 'CANNOT TELL', NI), ('FLOOR STANDS', 'CANNOT TELL', NI), (NI, NI, NI)]
+def check(d, OLD, tally, old):
+    bad = 0; w, A, parts = closing(d); tally[w] = tally.get(w, 0) + 1
+    if w == 'CLOSED AS FAR AS THE DATA GO' and NI in (parts['A1'], parts['A2'], parts['A3']): bad += 1
+    if A == 'NO EQUATION' and parts['A3'] != 'SHUT' and not (parts['A1'] == parts['A2'] == 'SHUT'): bad += 1
+    # a word that hangs on a lane that is NOT IN must be NOT FINISHED, unless every word of that lane gives the same A
+    for k in ('KTP1', 'OPR6', 'OPR7', 'OPR8', 'OFC1'):
+        if d[k] == NI and w.startswith('CLOSED'):
+            if len({wordA(dict(d, **{k: v}))[0] for v in W[k] if v != NI}) > 1: bad += 1
+    # one more SHUT may never open anything
+    for k, v in (('OFC1', 'SHUT'), ('OPR7', 'FAILS AT A GATE'), ('OPR8', 'RULED OUT TO 10')):
+        if A == 'NO EQUATION' and wordA(dict(d, **{k: v}))[0] != 'NO EQUATION': bad += 1
+    # amendments A2 and A3: a later test may never shut; with the new lanes out, nothing changes; a window never closes
+    if parts['A2'] == 'SHUT' and d['OPR7A1'] != NI and a2(dict(d, OPR7A1=NI)) != 'SHUT': bad += 1
+    if parts['A2'] == 'SHUT' and d['KWH1'] != NI and a2(dict(d, KWH1=NI)) != 'SHUT': bad += 1
+    if parts['A2'] == 'WINDOW' and d['OPR8'] != 'LEAVES SOME OF WHAT SURVIVES': bad += 1
+    if parts['A1'] == 'SHUT' and d['CLF5'] == 'WINDOW': bad += 1
+    if parts['A1'] == 'SHUT' and d['KTP1'] != 'FLOOR STANDS': bad += 1
+    # second line: CXC1 or OFC2 may shut there, never on the first line, and may open nothing on either
+    for k in ('CXC1', 'OFC2'):
+        if closing(dict(d, **{k: 'SHUT'}))[0] != w: bad += 1
+        if A == 'NO EQUATION' and closing(dict(d, **{k: 'SHUT'}), later=True)[1] != 'NO EQUATION': bad += 1
+    if wordA(dict(d, CXC1='SHUT'), later=True)[0] != 'NO EQUATION': bad += 1
+    if OLD and d['KWH1'] == NI:
+        o = dict(d, OPR7='FAILS AT A GATE') if d['OPR7'] == 'FAILS AT G5 TO G8' else d
+        old[0] += 1
+        if closing(d)[0] != OLD.closing(o)[0]: bad += 1; old[1] += 1
+    return bad
 def test():
     bad = 0; tally = {}; keys = list(W); old = [0, 0]; OLD = None
     if len(sys.argv) > 2 and sys.argv[2].endswith('.py'):
         import importlib.util as u; sp = u.spec_from_file_location('old', sys.argv[2]); OLD = u.module_from_spec(sp); sp.loader.exec_module(OLD)
-    for combo in itertools.product(*W.values()):
-        d = dict(zip(keys, combo)); w, A, parts = closing(d); tally[w] = tally.get(w, 0) + 1
-        if w == 'CLOSED AS FAR AS THE DATA GO' and NI in (parts['A1'], parts['A2'], parts['A3']): bad += 1
-        if A == 'NO EQUATION' and parts['A3'] != 'SHUT' and not (parts['A1'] == parts['A2'] == 'SHUT'): bad += 1
-        # a word that hangs on a lane that is NOT IN must be NOT FINISHED, unless every word of that lane gives the same A
-        for k in ('KTP1', 'OPR6', 'OPR7', 'OPR8', 'OFC1'):
-            if d[k] == NI and w.startswith('CLOSED'):
-                if len({wordA(dict(d, **{k: v}))[0] for v in W[k] if v != NI}) > 1: bad += 1
-        # one more SHUT may never open anything
-        for k, v in (('OFC1', 'SHUT'), ('OPR7', 'FAILS AT A GATE'), ('OPR8', 'RULED OUT TO 10')):
-            if A == 'NO EQUATION' and wordA(dict(d, **{k: v}))[0] != 'NO EQUATION': bad += 1
-        # amendment A2: a later test may never shut; with the new lanes out, nothing changes; a window never closes
-        if parts['A2'] == 'SHUT' and d['OPR7A1'] != NI and a2(dict(d, OPR7A1=NI)) != 'SHUT': bad += 1
-        if parts['A1'] == 'SHUT' and d['CLF5'] == 'WINDOW': bad += 1
-        if parts['A1'] == 'SHUT' and d['KTP1'] != 'FLOOR STANDS': bad += 1
-        if OLD and d['CLF5'] == NI == d['OPR7A1'] and closing(d)[0] != OLD.closing(d)[0]: bad += 1; old[1] += 1
-        if OLD and d['CLF5'] == NI == d['OPR7A1']: old[0] += 1
-    if OLD: print('compared with the first program, new lanes NOT IN: %d combinations, %d differ' % tuple(old))
+    part = [a for a in sys.argv if a.startswith('part=')]; part = part[0][5:] if part else 'all'
+    if part in ('all', '1'):
+        for combo in itertools.product(*[[NI] if k == 'KWH1' else v for k, v in W.items()]): bad += check(dict(zip(keys, combo)), OLD, tally, old)
+    if part in ('all', '2'):
+        rest = ['OPR7', 'OPR8', 'OPR7A1', 'KWH1', 'OFC1', 'DOR1']
+        for r in A1REP:
+            for combo in itertools.product(*[W[k] for k in rest]):
+                bad += check(dict(zip(rest, combo), KTP1=r[0], OPR6=r[1], CLF5=r[2]), OLD, tally, old)
+    if OLD: print('compared with the program of amendment A2, KWH1 NOT IN: %d combinations, %d differ' % tuple(old))
     nb = sum(1 for c in itertools.product(*WB.values()) if wordB(dict(zip(WB, c)))[0])
     nc = sum(1 for c in itertools.product(*WC.values()) if wordC(dict(zip(WC, c))))
     print('A and closing word: %d combinations, each exactly one word' % sum(tally.values()))
@@ -113,5 +136,5 @@ if __name__ == '__main__':
         d = D[foot]; w, A, parts = closing(d)
         print('== %s: %s' % (foot, w)); print('   A %s  %s' % (A, parts)); print('   B %s' % wordB(d)[0]); print('   C %s' % wordC(d))
         print('   D %s   E %s' % (d['VAC1'], d['DOR1']))
-        print('   A1 without CLF5: %s' % a1(d, clf5=False))
+        print('   A1 without CLF5: %s   A2 without KWH1: %s' % (a1(d, clf5=False), a2(dict(d, KWH1=NI))))
         w2, A_2, p2 = closing(d, later=True); print('   if the later tests were allowed to vote (Carl\'s decision): %s   A %s  %s' % (w2, A_2, p2))
