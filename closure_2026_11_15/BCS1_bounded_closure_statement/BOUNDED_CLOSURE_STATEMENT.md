@@ -218,6 +218,15 @@ amplitude (row 25), where the reference alone fails one of the two failing gates
 level (row 21, the older gate). It adds no pass with power: the two new passes on canonical (rows 21 and 24) are
 neither blind nor hits. Rule 6 is still not derived. This note quotes nothing.
 
+**Note 2026-12-22: kappa, what sets the energy of empty space.** Lane VAC1
+(`closure_2026_12_22/VAC1_energy_of_empty_space/RESULT.md`, on Carl's request) worked out nine ideas for what sets the
+energy of empty space. None gives kappa without a number put in. Its word is CLOSED AS A CONSTANT, on both footings and
+within limits: the classical equations of the adopted action have a solution for every kappa, at full strength where the
+law is silent (Lean), and in weak or round static fields where the law works, there with the clock's constant switched
+off by hand. No theorem covers a galaxy that follows the law in the full equations with one clock constant. So kappa has
+to be measured, unless a new statement that names a0, c, G and the vacuum's density together is added with a reason of
+its own. No row, word or number of this statement changes: kappa = 1/2 stays fitted. This note quotes nothing.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it
