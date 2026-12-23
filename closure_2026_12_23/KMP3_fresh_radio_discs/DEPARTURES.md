@@ -5,3 +5,4 @@
 4. The second program's slope loses 4 to 8 per cent of a planted effect in the pulling in to 3 spreads. Not corrected.
 5. The other lane's result page was opened only after both of this lane's programs had reported.
 6. After-the-fact programs: `kmp3_after*.py`. `kmp3_after_halo.py` failed once on empty bins of star mass (TNG300) and was mended; `kmp3_after_pull.py` was run first with the pull added in quadrature, then straight on, which is the larger and is the one kept.
+7. Checked afterwards from the second writer's own record of commands: it opened none of the other lane's pages, no index page and no result page, and ran no git command. (The other lane's page was public while it finished its attacks.)

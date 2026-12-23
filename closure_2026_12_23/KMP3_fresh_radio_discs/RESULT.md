@@ -2,6 +2,8 @@
 
 TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone first; programs, controls and one amendment committed before the reading. Lane name KMP3W, to keep it apart from another session's KMP3 (`../KMP3_unused_discs`).
 
+**Note added later the same day.** Supernovae back the listed distances only half way ([SND1](../SND1_supernova_distances_in_crowds/RESULT.md)). On distances from a stream map they do back ([SND2](../SND2_discs_on_tested_distances/RESULT.md)) all discs still hold, at -0.089 +- 0.021 and -0.078 +- 0.021, but the lone, and line shape and size out, say CANNOT TELL. Those two words below rest on the listed distances and are not to be quoted. And if the slope is real it strains form B as well, whose galaxies have the law's own halo.
+
 ## Words
 | | first program | second program (started before the reading) |
 |---|---|---|
