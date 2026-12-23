@@ -19,7 +19,7 @@ The planted controls failed at the sizes frozen first; the lane speaks of 0.06 d
 1. **The gauge works, but it reads kappa^2 times dark energy, not either alone.** One speed per disc cannot say which, nor tell either from unseen mass.
 2. **There is no map to draw from it yet.** FASHI's pattern runs mostly north to south and ALFALFA does not see it. That points to the telescope or the pictures, not to the sky. The cause was not found.
 3. **ALFALFA alone, where it looks:** kappa differs by less than 4.5 per cent (rms, 95 per cent) over 2 to 20 Mpc, so dark energy by R1 by less than 9 per cent; tilt below 12.5 per cent. SPARC's tilt limit was 43 per cent (CFG182). ALFALFA's own planted test was not run.
-4. **The lead:** discs with no big neighbour within 8 Mpc read 5 to 9 per cent high, those with 20 to 30 read 7 to 17 per cent low. In speed that is about 5 per cent from end to end.
+4. **The lead:** discs with no big neighbour within 8 Mpc read 5 to 9 per cent high, those with 20 to 30 read 7 to 17 per cent low. In speed that is about 4 to 5 per cent from end to end.
 
 ## Trying to break the lead (after the fact, `kmp1_after_*.out`, canonical)
 
@@ -37,7 +37,7 @@ The rules named no test for Q3 alone, so this moves no word. Errors here are lar
 Both telescopes: -0.133 +- 0.028. They share the atlas pictures, the width rule and part of the volume, so they are not fully independent.
 - **Not an accident of the direction on the sky:** both placebos read zero.
 - **Streams are not favoured:** they fade as 1/distance, the slope does not. The errors by distance are wide, so they are not excluded.
-- **Not the law's own outside pull:** as estimated from the big galaxies within 60 Mpc it gives a slope below 0.0001, also three times as strong.
+- **Not the law's own outside pull:** as estimated from the big galaxies within 60 Mpc it gives a slope of at most 0.0001, also three times as strong.
 - **Against it:** SPARC gave +0.05 +- 0.04 on crowding, with another count, and Ursa Major against the field no step (EV1). With SDSS star masses the slope falls by a third.
 
 ## Which of the two would it be?
