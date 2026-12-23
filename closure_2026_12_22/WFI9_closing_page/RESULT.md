@@ -2,6 +2,8 @@
 
 2026-12-22. One page over the lanes WFI1 to WFI13; every number is from the lane named beside it. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. "Cold" means cold dark energy, never a particle.
 
+**Continued the same night (WFI14 to WFI19, five possible causes, `../WFI19_five_causes_added_up/RESULT.md`): the misfit of point 3 is PARTLY EXPLAINED by ordinary causes, star-mass errors the largest.** The word sits on its line, and the pass is partly bought with wider errors. What stays is the number of companions. No new effect is needed or favoured. RBS1's lower need (2.7 star masses) belongs to lonelier hosts, each counted once (WFI16).
+
 ## Verdict
 
 1. **The puzzle we set out from is closed: "red galaxies pull too hard, blue ones do not" came from comparing them at equal number of companions.** At equal star mass nothing pulls harder than an ordinary halo. That blue galaxies pull less than red ones is a known fact.
