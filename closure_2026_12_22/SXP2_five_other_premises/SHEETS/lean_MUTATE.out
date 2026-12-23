@@ -1,0 +1,48 @@
+Sheets_MUTATE.lean:13:51: error: Application type mismatch: The argument
+  hc
+has type
+  f s₂ ≤ f s₁
+but is expected to have type
+  ?m.82 < ?m.81
+in the application
+  sub_pos.mpr hc
+Sheets_MUTATE.lean:43:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.266 / ?m.267 ≤ ?m.268 / ?m.269
+in the target expression
+  g₁ / (a0 + g₁) < g₂ / (a0 + g₂)
+
+S : Type u_1
+f e : S → ℝ
+c a0 g₁ g₂ : ℝ
+hc : 0 < c
+h0 : 0 < a0
+hg₁ : 0 < g₁
+hg : g₁ < g₂
+s₁ s₂ : S
+h₁ : ∀ (s : S), c * g₁ ^ 2 * f s₁ + e s₁ ≤ c * g₁ ^ 2 * f s + e s
+h₂ : ∀ (s : S), c * g₂ ^ 2 * f s₂ + e s₂ ≤ c * g₂ ^ 2 * f s + e s
+b₁ : f s₁ = g₁ / (a0 + g₁)
+b₂ : f s₂ = g₂ / (a0 + g₂)
+hlt : c * g₁ ^ 2 < c * g₂ ^ 2
+h : g₁ / (a0 + g₁) < g₂ / (a0 + g₂)
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Sheets_MUTATE.lean:49:59: error: unsolved goals
+GM Ro r : ℝ
+hr : 0 < r
+hl : HasDerivAt (fun x => -(GM * (Real.log Ro - Real.log x))) (GM / r) r
+h :
+  HasDerivAt (fun x => -(GM * (Real.log Ro - Real.log x)) / x)
+    ((GM / r * r - -(GM * (Real.log Ro - Real.log r)) * 1) / r ^ 2) r
+⊢ GM * Real.log Ro * r⁻¹ ^ 2 - GM * Real.log r * r⁻¹ ^ 2 + GM * r⁻¹ ^ 2 =
+    GM * Real.log Ro * r⁻¹ ^ 2 - GM * Real.log r * r⁻¹ ^ 2 + GM * r⁻¹ ^ 2 * 2
+'SXP2Sheets.share_falls' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SXP2Sheets.response_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SXP2Sheets.pull_at_least_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SXP2Sheets.not_form_B' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SXP2Sheets.mean_pull' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
