@@ -30,16 +30,17 @@ static double u1of(double S) {                                                /*
   if (x > NL-1) x = NL-1;
   int i = (int)x; return exp(TL[i] + (x-i)*(TL[i+1]-TL[i])); }
 /* flux f, slopes f_u and f_S; E = eta_S, slopes E_u and E_S; at pull u >= 0 and depth S. EPS u: a small guard against the flux cap */
-static void term(double u, double S, double *f, double *fu, double *fS, double *E, double *Eu, double *ES) {
+static void term1(double u, double S, double u1, double *f, double *fu, double *fS, double *E, double *Eu, double *ES) {
   double q = 1+u, s = 0, su = 0, sS = 0; *E = 0; *ES = 0;
   if (!KEY) { *E = S; *ES = 1; }
   else {
-    double u1 = u1of(S), ux = u1*u1/(1+u1);
+    double ux = u1*u1/(1+u1);
     if (u < ux) { s = TH*u/q; su = TH/(q*q); *E = S; *ES = 1; }
     else if (u < u1) {
       double W = (1+u1)*(1-u/u1), d1 = S*(1+u1)*(1+u1)*(1+u1)/(TH*u1*u1*(2+u1));   /* d1 = du1/dS */
       s = TH*(Jp(u1)-Jp(u)); su = -TH*u*(2+u)/(q*q); sS = S*(1+u1)/u1; *E = S*W; *ES = W + S*(1+u/(u1*u1))*d1; } }
   *f = u/q - s + EPS*u; *fu = 1/(q*q) - su + EPS; *fS = -sS; *Eu = -sS; }
+static void term(double u, double S, double *f, double *fu, double *fS, double *E, double *Eu, double *ES) { term1(u, S, KEY ? u1of(S) : 0, f, fu, fS, E, Eu, ES); }
 static double etaf(double u, double S) {
   if (!KEY) return S*S/2;
   double a = u1of(S), X = a*a/(1+a);
@@ -59,40 +60,42 @@ static double finv(double f, double S) {                                      /*
 /* ---- hold equation: (r^2 f)' + mu r^2 eta_S = (G/a0) M', faces rf[0..n], enclosed charge Mf[0..n], no flux through the end faces ----
    X[0..n-1] start and answer; P[0..n] = (G/a0) M - r^2 f, the part of the charge that the stiffness takes. Returns steps, or -1 */
 static double *W1 = 0; static int NW = 0;
-static int solve_hold(int n, const double *rf, const double *Mf, double a0, double mu, double *X, double *P, double tol) {
-  if (NW < n+2) { NW = n+2; W1 = realloc(W1, 10*NW*sizeof(double)); }
-  double *lo = W1, *di = W1+NW, *up = W1+2*NW, *R = W1+3*NW, *V = W1+4*NW, *D = W1+5*NW, *dX = W1+6*NW, *Xn = W1+7*NW, *cp = W1+8*NW, *F = W1+9*NW;
-  double g = G/a0, best = 1e300; int it;
+static int solve_hold(int n, const double *rf, const double *Mf, double a0, double mu, double *X, double *P, double tol, int maxit) {
+  if (NW < n+2) { NW = n+2; W1 = realloc(W1, 13*NW*sizeof(double)); }
+  double *lo = W1, *di = W1+NW, *up = W1+2*NW, *R = W1+3*NW, *V = W1+4*NW, *D = W1+5*NW, *dX = W1+6*NW, *Xn = W1+7*NW, *cp = W1+8*NW, *F = W1+9*NW, *X0 = W1+10*NW, *F0 = W1+11*NW, *U1 = W1+12*NW;
+  double g = G/a0, best = 1e300, last = 1e300; int it, okF = 0;
   for (int j = 0; j < n; j++) V[j] = (rf[j+1]*rf[j+1]*rf[j+1] - rf[j]*rf[j]*rf[j])/3;
   for (int i = 1; i < n; i++) D[i] = (V[i-1]+V[i])/(2*rf[i]*rf[i]);
-  memcpy(Xn, X, n*sizeof(double));
-  for (it = 0; it < 80; it++) {
-    double lam = 1;
-    for (int half = 0; half < 30; half++) {
+  memcpy(Xn, X, n*sizeof(double)); memcpy(X0, X, n*sizeof(double));
+  for (it = 0; it < maxit; it++) {
+    double lam = 1, err = 0;
+    for (int half = 0; ; half++) {
       memset(lo, 0, n*sizeof(double)); memset(di, 0, n*sizeof(double)); memset(up, 0, n*sizeof(double)); F[0] = F[n] = 0;
-      for (int j = 0; j < n; j++) R[j] = -g*(Mf[j+1]-Mf[j]);
+      for (int j = 0; j < n; j++) { R[j] = -g*(Mf[j+1]-Mf[j]); U1[j] = KEY ? u1of(mu*fabs(Xn[j])) : 0; }
       for (int i = 0; i <= n; i++) {                                          /* face i lies between cells i-1 and i */
         int in = i > 0 && i < n; double u = in ? (Xn[i-1]-Xn[i])/D[i] : 0, sg = u < 0 ? -1 : 1, au = fabs(u), f, fu, fS, E, Eu, ES, r2 = rf[i]*rf[i];
         if (in) {
           term(au, mu*(fabs(Xn[i-1])+fabs(Xn[i]))/2, &f, &fu, &fS, &E, &Eu, &ES); F[i] = r2*sg*f; R[i-1] += F[i]; R[i] -= F[i];
           double a = r2*(fu/D[i] + sg*fS*mu/2), b = r2*(-fu/D[i] + sg*fS*mu/2); di[i-1] += a; up[i-1] += b; lo[i] -= a; di[i] -= b; }
         for (int c = i-1; c <= i; c++) if (c >= 0 && c < n) {
-          double sx = Xn[c] < 0 ? -1 : 1, w = mu*V[c]/2; term(au, mu*fabs(Xn[c]), &f, &fu, &fS, &E, &Eu, &ES); R[c] += w*sx*E; di[c] += w*ES*mu;
+          double sx = Xn[c] < 0 ? -1 : 1, w = mu*V[c]/2; term1(au, mu*fabs(Xn[c]), U1[c], &f, &fu, &fS, &E, &Eu, &ES); R[c] += w*sx*E; di[c] += w*ES*mu;
           if (in) { double h = w*sx*Eu*sg/D[i]; if (c == i-1) { di[c] += h; up[c] -= h; } else { lo[c] += h; di[c] -= h; } } } }
-      double cum = 0, err = 0;
+      double cum = 0; err = 0;
       for (int j = 0; j < n; j++) { cum += R[j]; double e = fabs(cum)/(g*(fabs(Mf[j+1])+1e2)); if (!(e < 1e200)) e = 1e200; if (e > err) err = e; }
-      if (err < best || it == 0 || half == 29) { best = err; memcpy(X, Xn, n*sizeof(double)); break; }
+      if (err < last || it == 0 || half == 5) break;                          /* after five halvings without gain the step is taken all the same: the solution may have to jump (the end of a held region) */
       lam *= 0.5; for (int j = 0; j < n; j++) Xn[j] = X[j] - lam*dX[j]; }
+    last = err; memcpy(X, Xn, n*sizeof(double)); if (err < best) { best = err; memcpy(X0, X, n*sizeof(double)); memcpy(F0, F, (n+1)*sizeof(double)); okF = 1; }
     if (best < tol) break;
     cp[0] = up[0]/di[0]; dX[0] = R[0]/di[0];
     for (int j = 1; j < n; j++) { double m = di[j]-lo[j]*cp[j-1]; cp[j] = up[j]/m; dX[j] = (R[j]-lo[j]*dX[j-1])/m; }
     for (int j = n-2; j >= 0; j--) dX[j] -= cp[j]*dX[j+1];
     for (int j = 0; j < n; j++) Xn[j] = X[j] - dX[j]; }
+  if (okF) { memcpy(X, X0, n*sizeof(double)); memcpy(F, F0, (n+1)*sizeof(double)); }          /* the best state seen */
   if (P) for (int i = 0; i <= n; i++) P[i] = g*Mf[i] - F[i];
   return best < 1e-3 ? it : -1; }
 
 /* ---- the universe and the ordinary matter ---- */
-typedef struct { double a0, theta, mu0, mue, zs, zw, npow, muk, H0, OL, Om, rhob0, Mb, ah, XR, xR, share, tg, Tg, rmin, reading, expand, cfl, eps, key, mutf, dtmax, gap, drag, move; } Par;
+typedef struct { double a0, theta, mu0, mue, zs, zw, npow, muk, H0, OL, Om, rhob0, Mb, ah, XR, xR, share, tg, Tg, rmin, reading, expand, cfl, eps, key, mutf, dtmax, gap, drag, move, maxit; } Par;
 static double aof(const Par *p, double t) { return p->expand == 1 ? pow(p->Om/p->OL, 1./3)*pow(sinh(1.5*sqrt(p->OL)*p->H0*t), 2./3) : 1; }
 static double muof(const Par *p, double a) {
   double z = 1/a - 1;
@@ -120,9 +123,9 @@ static void tomesh(int N, double *const *ix, const double *r, const double *M, i
 /* N shells: r, v, M (enclosed charge), m (own charge). out[no][N][9] = r, v, M, u, u1, pull/a0, S, loss per unit mass, largest inward speed; diag[no+1][8] */
 int run(const Par *p, int N, double *r, double *v, double *M, double *m, int ng, double t, const double *tout, int no, double *out, double *diag, double *X, long maxstep) {
   TH = p->theta; EPS = p->eps; KEY = p->key > 0.5; table(); int cross = p->reading == 2;
-  double *B = malloc((3*(ng+1) + 9*N)*sizeof(double)), *rf = B, *Mf = B+ng+1, *P = B+2*(ng+1), *acc = B+3*(ng+1), *uu = acc+N, *gg = acc+2*N, *SS = acc+3*N, *los = acc+4*N, *vin = acc+5*N, *rs = acc+6*N, *wt = acc+7*N, *rn = acc+8*N;
+  double *B = malloc((3*(ng+1) + 12*N)*sizeof(double)), *rf = B, *Mf = B+ng+1, *P = B+2*(ng+1), *acc = B+3*(ng+1), *uu = acc+N, *gg = acc+2*N, *SS = acc+3*N, *los = acc+4*N, *vin = acc+5*N, *rs = acc+6*N, *wt = acc+7*N, *rn = acc+8*N, *ap = acc+9*N, *rp = acc+10*N, *wk = acc+11*N;
   double **ix = malloc(N*sizeof(double *)); int *cnt = malloc(N*sizeof(int));
-  for (int i = 0; i < N; i++) { ix[i] = &r[i]; los[i] = 0; vin[i] = 0; }
+  for (int i = 0; i < N; i++) { ix[i] = &r[i]; los[i] = 0; vin[i] = 0; wk[i] = v[i]*v[i]/2; }          /* wk: start energy plus the work of all forces along the path actually moved; what v^2/2 falls short of it is lost in collisions */
   double Ed = 0, dt = 0, tc = -1, rc1 = -1, tcore = -1; long step, fail = 0, nit = 0; int io = 0, rc = 0;
   for (step = 0; step < maxstep; step++) {
     double a = aof(p, t), mu = muof(p, a);
@@ -133,7 +136,7 @@ int run(const Par *p, int N, double *r, double *v, double *M, double *m, int ng,
     for (int i = 0; i <= ng; i++) rf[i] = p->rmin*exp(i*lr);
     tomesh(N, ix, r, M, ng, rf, Mf);
     if (step == 0) for (int j = 0; j < ng; j++) if (!(X[j] > 0)) X[j] = 3*(G/p->a0)*(Mf[ng]-Mf[ng-1])/(pow(rf[ng], 3)-pow(rf[ng-1], 3))/(mu*mu);
-    int s = solve_hold(ng, rf, Mf, p->a0, mu, X, P, 1e-6); if (s < 0) fail++; else nit += s;
+    int s = solve_hold(ng, rf, Mf, p->a0, mu, X, P, 1e-5, step ? (int)p->maxit : 80); if (s < 0) fail++; else nit += s;
     double w2 = 0, dtn = p->dtmax; if (p->expand == 1 && 0.02*t < dtn) dtn = 0.02*t;
     for (int k = 0; k < N; k++) {                                             /* pulls at the shells */
       int i = ix[k]-r; double ri = r[i], x = log(ri/p->rmin)/lr; int j = (int)x; j = j < 0 ? 0 : j > ng-1 ? ng-1 : j;
@@ -143,9 +146,10 @@ int run(const Par *p, int N, double *r, double *v, double *M, double *m, int ng,
       double u = finv((G/p->a0)*M[i]/(ri*ri) - pp*ri, SS[i]), au = fabs(u); uu[i] = u; gg[i] = G*(Mbar(p, ri, M[i], t, a)+M[i])/(ri*ri)/p->a0;
       acc[i] = p->a0*(p->mutf*u - gg[i]) + (p->expand == 1 ? p->OL*p->H0*p->H0*ri : p->expand == 2 ? 4*PI/3*G*p->share*p->rhob0*ri : 0);
       if (k < N-1 && (ri > p->rmin*1.02 || acc[i] > 0)) { double o2 = 2*p->a0*(au*(1+au) + gg[i])/ri; if (o2 > w2) w2 = o2; double z = p->move*ri/((fabs(v[i])+1)*(1+(au < 50 ? au : 50))); if (z < dtn) dtn = z; } }                  /* f goes as 1/r^2 and u = f/(1-f): a step may not change f by more than about 2 move (1-f) */
-    if (step) for (int i = 0; i < N-1; i++) { v[i] += acc[i]*dt/2; if (p->drag > 0) v[i] /= 1+p->drag*dt; if (-v[i] > vin[i]) vin[i] = -v[i]; if (r[i] <= p->rmin*1.02 && v[i] < 0 && !cross) v[i] = 0; }
+    if (step) for (int i = 0; i < N-1; i++) { v[i] += acc[i]*dt/2; wk[i] += 0.5*(ap[i]+acc[i])*(r[i]-rp[i]); if (p->drag > 0) v[i] /= 1+p->drag*dt; if (-v[i] > vin[i]) vin[i] = -v[i]; if (r[i] <= p->rmin*1.02 && v[i] < 0 && !cross) v[i] = 0; los[i] = wk[i]-v[i]*v[i]/2; }
     while (io < no && t >= tout[io]-1e-12) {
-      double Ek = 0, Eg = 0, Ec = 0; memset(diag + (long)io*8, 0, 8*sizeof(double));
+      double Ek = 0, Eg = 0, Ec = 0; Ed = 0; for (int i = 0; i < N-1; i++) Ed += m[i]*los[i];
+      memset(diag + (long)io*8, 0, 8*sizeof(double));
       for (int k = 0; k < N; k++) { int i = ix[k]-r; double *o = out + ((long)io*N+k)*NC; o[0] = r[i]; o[1] = v[i]; o[2] = M[i]; o[3] = uu[i]; o[4] = KEY ? u1of(SS[i]) : 0; o[5] = gg[i]; o[6] = SS[i]; o[7] = los[i]; o[8] = vin[i];
         Ek += 0.5*m[i]*v[i]*v[i]; Eg -= m[i]*G*(p->Mb/(r[i]+p->ah)); }
       for (int j = 0; j < ng; j++) {
@@ -156,7 +160,7 @@ int run(const Par *p, int N, double *r, double *v, double *M, double *m, int ng,
     if (io >= no) break;
     double z = p->cfl/sqrt(w2+1e-30); if (z < dtn) dtn = z; if (step && dtn > 1.3*dt && dt > 1e-9) dtn = 1.3*dt; if (tout[io]-t < dtn) dtn = tout[io]-t+1e-13;
     dt = dtn; if (!(dt > 1e-12)) { rc = 2; break; }
-    for (int i = 0; i < N-1; i++) { v[i] += acc[i]*dt/2; rs[i] = r[i] + v[i]*dt; }
+    for (int i = 0; i < N-1; i++) { ap[i] = acc[i]; rp[i] = r[i]; v[i] += acc[i]*dt/2; rs[i] = r[i] + v[i]*dt; }
     double an = aof(p, t+dt); rs[N-1] = r[N-1]*an/a; t += dt;
     if (cross) { for (int i = 0; i < N-1; i++) { r[i] = rs[i]; if (r[i] < p->rmin) { r[i] = 2*p->rmin-r[i]; v[i] = fabs(v[i]); } } r[N-1] = rs[N-1]; }
     else {                                                                    /* closest ordered positions in the charge-weighted sense: shells that would cross share their momentum */
@@ -165,7 +169,7 @@ int run(const Par *p, int N, double *r, double *v, double *M, double *m, int ng,
       int i = 0;
       for (int b = 0; b < nb; b++) for (int c = 0; c < cnt[b]; c++, i++) {
         double y = (rn[b] > p->rmin ? rn[b] : p->rmin) + p->gap*p->rmin*i;
-        if (cnt[b] > 1 || y != rs[i]) { double vn = cnt[b] > 1 || rn[b] <= p->rmin ? (y-r[i])/dt : v[i], e = 0.5*(v[i]*v[i]-vn*vn); los[i] += e; Ed += m[i]*e; if (tc < 0 && cnt[b] > 1 && y > 2) { tc = t; rc1 = y; } if (tcore < 0 && rn[b] <= p->rmin) tcore = t; v[i] = vn; }
+        if (cnt[b] > 1 || y != rs[i]) { double vn = cnt[b] > 1 || rn[b] <= p->rmin ? (y-r[i])/dt : v[i]; if (tc < 0 && cnt[b] > 1 && y > 2) { tc = t; rc1 = y; } if (tcore < 0 && rn[b] <= p->rmin) tcore = t; v[i] = vn; }
         r[i] = y; }
       r[N-1] = rs[N-1]; }
     if (p->expand == 1) v[N-1] = p->H0*sqrt(p->Om/(an*an*an)+p->OL)*r[N-1];
@@ -181,7 +185,7 @@ int run_h(const Par *p, int N, double *r, double *v, double *M, double t, const 
   for (step = 0; step < maxstep; step++) {
     double A = aof(p, t), mu = muof(p, A), w2 = 0, dtn = 0.02*t < p->dtmax ? 0.02*t : p->dtmax, m0 = M[0]; M[0] = 0;
     if (step == 0) for (int j = 0; j < ng; j++) X[j] = 3*(G/p->a0)*(M[ng]-M[ng-1])/(pow(r[ng], 3)-pow(r[ng-1], 3))/(mu*mu);
-    int s = solve_hold(ng, r, M, p->a0, mu, X, P, 1e-6); if (s < 0) fail++; else nit += s;
+    int s = solve_hold(ng, r, M, p->a0, mu, X, P, 1e-5, step ? (int)p->maxit : 80); if (s < 0) fail++; else nit += s;
     M[0] = m0;
     for (int i = 0; i < N; i++) {
       double ri = r[i], pp = i ? P[i] : P[1]*ri*ri*ri/(r[1]*r[1]*r[1]); SS[i] = mu*fabs(i == 0 ? X[0] : i == ng ? X[ng-1] : 0.5*(X[i-1]+X[i]));
@@ -212,4 +216,4 @@ double c_finv(double f, double S, double th) { TH = th; KEY = 1; table(); return
 double c_u1(double S, double th) { TH = th; table(); return u1of(S); }
 double c_eta(double u, double S, double th) { TH = th; KEY = 1; table(); return etaf(u, S); }
 void c_term(double u, double S, double th, double *o) { double e = EPS; TH = th; KEY = 1; EPS = 0; table(); term(u, S, o, o+1, o+2, o+3, o+4, o+5); EPS = e; }
-int c_hold(int n, const double *rf, const double *Mf, double a0, double mu, double th, int key, double eps, double *X, double *P) { TH = th; KEY = key; EPS = eps; table(); return solve_hold(n, rf, Mf, a0, mu, X, P, 1e-9); }
+int c_hold(int n, const double *rf, const double *Mf, double a0, double mu, double th, int key, double eps, double *X, double *P) { TH = th; KEY = key; EPS = eps; table(); return solve_hold(n, rf, Mf, a0, mu, X, P, 1e-9, 80); }

@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); SC = os.environ.get("HSF1_SCR
 G = 4.300917270e-6; TU = 0.9777922; A0 = dict(canonical=9.3603e-11 * 3.0856775814913673e13, alt=1.1312e-10 * 3.0856775814913673e13)   # kpc (km/s)^2/Msun; Gyr per kpc/(km/s); (km/s)^2/kpc
 h = 0.674; H0 = 0.1 * h; Ob = 0.0224 / h ** 2; SHARE = 5.41; Om = Ob * (1 + SHARE); OL = 1 - Om; rb0 = 3 * (H0) ** 2 / (8 * np.pi * G) * Ob                          # H0 in km/s/kpc; mean ordinary density today
 HALF = {9: 2.0, 10: 4.0, 11: 8.0}; dbl = np.ctypeslib.ndpointer(float, flags="C")
-PAR = "a0 theta mu0 mue zs zw npow muk H0 OL Om rhob0 Mb ah XR xR share tg Tg rmin reading expand cfl eps key mutf dtmax gap drag move".split(); NC = 9
+PAR = "a0 theta mu0 mue zs zw npow muk H0 OL Om rhob0 Mb ah XR xR share tg Tg rmin reading expand cfl eps key mutf dtmax gap drag move maxit".split(); NC = 9
 class Par(C.Structure): _fields_ = [(k, C.c_double) for k in PAR]
 def lib():
     src = open(f"{HERE}/hsf1_core.c", "rb").read(); so = f"{SC}/hsf1_{hashlib.sha256(src).hexdigest()[:12]}.so"
@@ -40,9 +40,9 @@ def start(lgM, X, delta, zi, dl=0.03, coarse=0.08, xout=None, rmin=0.3):
     while g[-1] < Mx(xout): m = g[-1]; g.append(m * np.exp(dl if 0.003 * Mb * SHARE < m < 40 * Mb * SHARE else coarse))
     M = np.array(g); x = (M / (4 * np.pi / 3 * rc)) ** (1 / 3); d = delta * np.minimum(1, (xR / x) ** 3); H = H0 * np.sqrt(Om / a ** 3 + OL); r = a * x * (1 - d / 3); v = H * a * x * (1 - 2 * d / 3); v[-1] = H * r[-1]; return r, v, M, xR
 MUCASE = {"4": (4, 0, 0), "6.3": (6.3, 0, 0), "10": (10, 0, 0), "STEP": (6.3, 1, 0), "POWER": (6.3, 2, 4), "2": (2, 0, 0)}; TODAYMU = lambda mu: MUCASE[mu][0] * 1e-3; RP = np.array([10.0, 20.0, 50.0])
-def run(lgM, foot, mu, tg, Tg, start_kind, reading="S", theta=0.8, zi=20.0, X=None, dl=0.03, coarse=0.08, ng=300, cfl=0.3, body=1.0, nout=137, key=1, mutf=1.0, maxstep=6_000_000, half_delta=1.0, drag=0.0, gap=1e-4, eps=1e-4, xout=None, rmin=0.3, move=0.1):
+def run(lgM, foot, mu, tg, Tg, start_kind, reading="S", theta=0.8, zi=20.0, X=None, dl=0.03, coarse=0.08, ng=300, cfl=0.3, body=1.0, nout=137, key=1, mutf=1.0, maxstep=6_000_000, half_delta=1.0, drag=0.0, gap=1e-4, eps=1e-4, xout=None, rmin=1.0, move=0.1, maxit=15):
     X = X or {"none": 1, "X1": 1, "X3": 3}[start_kind]; ti = float(tofa(1 / (1 + zi))); d = 0.0 if start_kind == "none" else half_delta * dust_delta(tg / TU, ti); r, v, M, xR = start(lgM, X, d, zi, dl, coarse, xout, rmin); m0, muk, npow = MUCASE[mu]
-    p = Par(a0=A0[foot], theta=theta, mu0=m0 * 1e-3, mue=1.0, zs=2.0, zw=0.5, npow=npow, muk=muk, H0=H0, OL=OL, Om=Om, rhob0=rb0, Mb=10.0 ** lgM, ah=body * HALF[lgM] / (1 + np.sqrt(2)), XR=X, xR=xR, share=SHARE, tg=tg / TU, Tg=Tg / TU, rmin=rmin, reading={"S": 0, "H": 1, "M": 2}[reading], expand=1, cfl=cfl, eps=eps, key=key, mutf=mutf, dtmax=0.02, gap=gap, drag=drag, move=move)
+    p = Par(a0=A0[foot], theta=theta, mu0=m0 * 1e-3, mue=1.0, zs=2.0, zw=0.5, npow=npow, muk=muk, H0=H0, OL=OL, Om=Om, rhob0=rb0, Mb=10.0 ** lgM, ah=body * HALF[lgM] / (1 + np.sqrt(2)), XR=X, xR=xR, share=SHARE, tg=tg / TU, Tg=Tg / TU, rmin=rmin, reading={"S": 0, "H": 1, "M": 2}[reading], expand=1, cfl=cfl, eps=eps, key=key, mutf=mutf, dtmax=0.02, gap=gap, drag=drag, move=move, maxit=maxit)
     m = 0.5 * (np.append(M[1:], M[-1]) - np.append(0, M[:-1])) if reading == "S" else np.diff(np.append(0, M))
     tout = np.linspace(ti + 1e-9, TODAY, nout)
     if reading == "H":                                                            # the same start put on a fixed mesh that ends in the mean universe

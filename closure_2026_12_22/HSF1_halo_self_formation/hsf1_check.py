@@ -5,14 +5,15 @@ which = sys.argv[1]; OUT = []; bad = 0; sys.path.insert(0, f"{HERE}/../CLF3_soft
 def P(s): OUT.append(s); print(s, flush=True)
 def ck(ok, s):
     global bad; bad += not ok; P(("PASS " if ok else "FAIL ") + s)
-def par(foot, mu, lgM=10, expand=0, reading="S", key=1, theta=0.8, mutf=1.0, Mb=None, OLx=None, Omx=None, rb=None, cfl=0.3, rmin=0.3, eps=1e-4, dtmax=0.02, XR=1, xR=1e3, tg=1.5, Tg=0.3):
-    return Par(a0=A0[foot], theta=theta, mu0=mu, mue=1, zs=2, zw=.5, npow=0, muk=0, H0=H0, OL=OL if OLx is None else OLx, Om=Om if Omx is None else Omx, rhob0=rb0 if rb is None else rb, Mb=10.0 ** lgM if Mb is None else Mb, ah=HALF[lgM] / (1 + np.sqrt(2)), XR=XR, xR=xR, share=SHARE, tg=tg / TU, Tg=Tg / TU, rmin=rmin, reading=dict(S=0, M=2)[reading], expand=expand, cfl=cfl, eps=eps, key=key, mutf=mutf, dtmax=dtmax, gap=1e-4, drag=0, move=0.1)
+def par(foot, mu, lgM=10, expand=0, reading="S", key=1, theta=0.8, mutf=1.0, Mb=None, OLx=None, Omx=None, rb=None, cfl=0.3, rmin=1.0, eps=1e-4, dtmax=0.02, XR=1, xR=1e3, tg=1.5, Tg=0.3):
+    return Par(a0=A0[foot], theta=theta, mu0=mu, mue=1, zs=2, zw=.5, npow=0, muk=0, H0=H0, OL=OL if OLx is None else OLx, Om=Om if Omx is None else Omx, rhob0=rb0 if rb is None else rb, Mb=10.0 ** lgM if Mb is None else Mb, ah=HALF[lgM] / (1 + np.sqrt(2)), XR=XR, xR=xR, share=SHARE, tg=tg / TU, Tg=Tg / TU, rmin=rmin, reading=dict(S=0, M=2)[reading], expand=expand, cfl=cfl, eps=eps, key=key, mutf=mutf, dtmax=dtmax, gap=1e-4, drag=0, move=0.1, maxit=15)
 def own(M, reading): return 0.5 * (np.append(M[1:], M[-1]) - np.append(0, M[:-1])) if reading == "S" else np.diff(np.append(0, M))
-def halo_start(lgM, foot, mu, stretch=1.0, n=200):
-    Rs, Qs = static(lgM, foot, mu); r = np.geomspace(0.4, Rs, n); M = qlaw(lgM, r, foot); r = np.append(r * stretch, 5000.0); M = np.append(M, M[-1]); rf = np.geomspace(0.3, 5000, 301); Mf = np.interp(rf ** 3, r ** 3, M); Mf[0] = 0; s, u, S, X = hold(rf, Mf, foot, mu); return Rs, Qs, r, M, X
+# the charge that belongs inside the wall (1 kpc) rests on it as 25 thin shells; as one lump it spoils the energy sum by 3 per cent
+def halo_start(lgM, foot, mu, stretch=1.0, n=200, k=25):
+    Rs, Qs = static(lgM, foot, mu); r = np.geomspace(1.05, Rs, n); M = qlaw(lgM, r, foot); r = np.append(1.0 + 0.05 * np.arange(k) / max(k, 1), r * stretch); M = np.append(M[0] * (np.arange(k) + 0.5) / max(k, 1), M); r = np.append(r, 5000.0); M = np.append(M, M[-1]); rf = np.geomspace(1.0, 5000, 301); Mf = np.interp(rf ** 3, r ** 3, M); Mf[0] = 0; s, u, S, X = hold(rf, Mf, foot, mu); return Rs, Qs, r, M, X
 def still(lgM, foot, mu, key=1, mutf=1.0, reading="S", gyr=5.0):
-    Rs, Qs, r, M, X = halo_start(lgM, foot, mu)
-    if reading == "M": m = np.diff(np.append(0, M)); Mm = np.cumsum(m) - 0.5 * m; r[:-1] = np.interp(Mm[:-1], np.append(0, M[:-1]), np.append(0.3, r[:-1]))   # shells carry half their own charge inside themselves
+    Rs, Qs, r, M, X = halo_start(lgM, foot, mu, k=0 if reading == "M" else 25)
+    if reading == "M": m = np.diff(np.append(0, M)); Mm = np.cumsum(m) - 0.5 * m; r[:-1] = np.interp(Mm[:-1], np.append(0, M[:-1]), np.append(1.0, r[:-1]))   # shells carry half their own charge inside themselves
     R = go(par(foot, mu, lgM, key=key, mutf=mutf, reading=reading, cfl=0.1 if reading == "M" else 0.3), r, 0 * r, M, own(M, reading), 300, 0.0, np.linspace(0, gyr / TU, 26), X0=X); o = R["out"][: R["n"]]
     if len(o) < 26: return Rs, 9.0, 9.0
     e = o[:, -2, 0]; j = o[..., 0] > 2; j[:, -1] = False; w = np.abs(o[..., 1]) / np.sqrt(o[..., 5] * A0[foot] * o[..., 0]); return Rs, float(np.max(np.abs(e / e[0] - 1))), float(np.max(np.where(j, w, 0)))
@@ -43,7 +44,8 @@ if which in ("3", "all"):
         f = (lambda q: np.cos(q * tt)) if w2 > 0 else (lambda q: np.cosh(q * tt)); g = np.linspace(0.7 * w, 1.3 * w, 6001); q = g[np.argmin([np.sum((f(z) - y) ** 2) for z in g])]; ck(abs(q / w - 1) < 0.02 and R["n"] == 61, f"3 {name}: k {k:.4f}, mu {mu} per kpc, omega^2/(4 pi G N) = {w2/KN:+.3f}; rate measured over formula {q/w:.4f}")
 if which in ("4", "all"):
     for f in A0:
-        Rs, Qs, r, M, X = halo_start(10, f, 6.3e-3, stretch=1.0); r = r.copy(); r[:-1] *= 1.25; R = go(par(f, 6.3e-3, 10), r, 0 * r, M, own(M, "S"), 1200, 0.0, np.linspace(0, 6 / TU, 121), X0=None); d = R["diag"]; E = d[:, 1] + d[:, 2] + d[:, 3] + d[:, 4]; ex = np.max(d[:, 1]) + d[-1, 4]; ck(np.max(np.abs(E - E[0])) < 0.02 * ex and R["n"] == 121, f"4 energy, halo started 25 per cent too large, {f}, 6 Gyr: largest drift {np.max(np.abs(E-E[0]))/ex:.4f} of the energy exchanged; lost in collisions {d[-1,4]/ex:.3f} of it; edge ends at {R['out'][-1,-2,0]/Rs:.3f} of the static edge")
+        Rs, Qs, r, M, X = halo_start(10, f, 6.3e-3, stretch=1.0); r = np.maximum.accumulate(np.where((np.arange(len(r)) < 25) | (r > 4999), r, 1.25 * r)); R = go(par(f, 6.3e-3, 10), r, 0 * r, M, own(M, "S"), 1200, 0.0, np.linspace(0, 6 / TU, 121), X0=None); d = R["diag"]; E = d[:, 1] + d[:, 2] + d[:, 3] + d[:, 4]; ex = np.max(d[:, 1]) + d[-1, 4]; ck(np.max(np.abs(E - E[0])) < 0.02 * ex and R["n"] == 121, f"4 energy, halo started 25 per cent too large, {f}, 6 Gyr: largest drift {np.max(np.abs(E-E[0]))/ex:.4f} of the energy exchanged; lost in collisions {d[-1,4]/ex:.3f} of it; edge ends at {R['out'][-1,-2,0]/Rs:.3f} of the static edge")
+    Rs, Qs, r, M, X = halo_start(10, "canonical", 6.3e-3, k=0); r = np.where(r > 4999, r, 1.25 * r); R = go(par("canonical", 6.3e-3, 10, reading="M", cfl=0.1), r, 0 * r, M, own(M, "M"), 1200, 0.0, np.linspace(0, 6 / TU, 121)); d = R["diag"]; E = d[:, 1] + d[:, 2] + d[:, 3]; P(f"     reading M (no vote), the same start: nothing is lost, so the sum of motion and field must stay; it drifts by {np.max(np.abs(E-E[0]))/np.max(d[:,1]):.3f} of the largest motion energy; charge inside R_s at the end {np.mean([np.interp(Rs, np.sort(o[:,0]), np.sort(o[:,2])) for o in R['out'][-20:]])/Qs:.3f} Q_s")
 if which in ("6", "all"):
     Rs, e, w = still(10, "canonical", 6.3e-3, mutf=0.9); ck(not (e < 0.02 and w < 0.02), f"6 MUTATE, clock's push 10 per cent weaker: check 1 must fail; edge {e:.2f}, speed {w:.2f}")
     Rs, e, w = still(10, "canonical", 6.3e-3, key=0); ck(not (e < 0.02 and w < 0.02), f"6 MUTATE, key left out of the hold equation: check 1 must fail; edge {e:.2f}, speed {w:.2f}")
