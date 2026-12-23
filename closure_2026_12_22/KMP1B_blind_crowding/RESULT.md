@@ -36,7 +36,7 @@ Slope of log kappa on log10(1 + n), n = big galaxies within 8 Mpc over their mea
 - KMP1's lane word (CANNOT TELL, FRAGILE) stands. Nothing of this is to be said outside.
 
 ## Next, if wanted
-**Counted 2026-12-23: 3,166 unused discs pass the same cuts, 5,326 with edge-on ones, most on disk ([KMP2](../../closure_2026_12_23/KMP2_count_of_fresh_discs/RESULT.md)).**
+**Counted 2026-12-23: 3,166 unused discs pass the same cuts, 5,326 with edge-on ones, most on disk ([KMP2](../../closure_2026_12_23/KMP2_count_of_fresh_discs/RESULT.md)). Read the same day: they show the slope too, its size hangs on the distances ([KMP3](../../closure_2026_12_23/KMP3_unused_discs/RESULT.md)).**
 **Fresh discs.** About 3,000 as good as FASHI's main ones, at 20 to 120 Mpc, would show -0.13 at 3 errors; about 5,000 would show -0.10. That comes before rotation curves by crowding: a few hundred curves would be too few if they scatter like these discs.
 
 Odds written first: REPEATED 0.60, WEAKER 0.25, NOT REPEATED 0.10, CANNOT TELL 0.05.

@@ -5,4 +5,4 @@
 3. Row v3 is applied to edge-on discs too where an SDSS shape exists. Cosmicflows-4 lists no signal to noise; its discs stay in v2 and S4 above 30, and are left out of S4 below 30.
 4. The second program counts a disc's own 2MRS entry (KMP1 did; no effect, v9). It holds 2,622 of T1's FASHI discs where the first has 2,621.
 5. S3's planted shift is measured on 20 dealt sets for each way of handling far misses.
-6. `kmp3_after.py` and `kmp3_after2.py` were written after the reading, canonical only, and vote on nothing. That includes everything said about distances.
+6. `kmp3_after.py`, `kmp3_after2.py` and `kmp3_after3.py` were written after the reading, canonical only, and vote on nothing. That includes everything said about distances.

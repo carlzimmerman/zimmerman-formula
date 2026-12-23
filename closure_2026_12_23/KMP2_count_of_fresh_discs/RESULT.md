@@ -38,6 +38,7 @@ TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.
 4. WALLABY's full survey is not public (pilot only, about 2,400 galaxies). DESI's own Tully-Fisher table could not be found on 19 November; a rebuilt one was counted. Most DESI galaxies lie beyond 120 Mpc.
 
 ## Next, if wanted
+**Done 2026-12-23: [KMP3](../KMP3_unused_discs/RESULT.md).**
 One run on the 5,326, rules frozen first: the slope with and without line shape and disc size, edge-on discs apart and together, and the word fixed beforehand. If the slope is absent there, the lead is dead.
 
 Guess written first: ENOUGH 0.35, FULL SLOPE ONLY 0.35, TOO FEW 0.30.

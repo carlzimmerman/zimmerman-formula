@@ -43,7 +43,7 @@ S3 does not repeat the slow tail OPC1 saw in the old radio discs.
 | all radio discs, old and new | -0.137 +- 0.016 | -0.120 +- 0.023, z -5.3 |
 
 - The lean of K4 goes with cz/70, so part of the slope is probably the stream correction. **The slope itself outlives it; the words of S1 and S2 do not.** Neither set of distances is the truth.
-- To make all of it, distances would have to be 27 per cent too large per unit of y (1,500 km/s at 80 Mpc). To make what is left at cz/70 with line shape and size out, about 9 per cent, as much as the two sets differ.
+- To make all of it, distances would have to be 16 per cent too large per unit of y by the law alone, 21 to 27 per cent with the whole fit made again (`kmp3_after3.out`): 900 to 1,500 km/s at 80 Mpc. To make what is left at cz/70 with line shape and size out, 5 to 9 per cent; the two sets of distances differ by 8 to 10.
 
 ## What did not break it (after the fact, canonical)
 - **Star masses:** z light alone -0.148, WISE light alone -0.132, no colour at all -0.133, colour taken out -0.131. The masses would have to be too high by 0.17 dex per unit of y; WISE and colour masses agree to 0.006 +- 0.006.
@@ -68,7 +68,18 @@ Most discs come from one telescope, all light from one atlas, all width rules fr
 ## Next, if wanted
 **Distances that owe nothing to redshift or to line widths** (surface brightness, Cepheids, red giants, supernovae) for the big galaxies' groups, to say which of the two sets is right in crowds. No new galaxies are needed. Another reading of these discs with either set of distances would add nothing.
 
-Another session read the same discs with W20 widths under rules of its own (`../KMP3_fresh_radio_discs`). This page was written before its numbers were opened.
+## The other session (added after this page was committed)
+Another session read nearly the same discs (5,309) under rules of its own, with W20, the width at a fifth of the peak (`../KMP3_fresh_radio_discs`). Neither lane opened the other's numbers before its own were fixed.
+
+| | this lane, W50 | the other lane, W20 |
+|---|---|---|
+| word | IT HOLDS | HOLDS |
+| slope | -0.146 +- 0.022 | -0.121 +- 0.019 (with W50 -0.148) |
+| own cz/70 for every disc | -0.112 +- 0.026 | -0.089 +- 0.025 |
+| lone, cz/70 | -0.062 +- 0.031 | -0.053 +- 0.026 |
+| group mean cz/70, big galaxies too | not run | -0.084 +- 0.023 |
+
+Two lanes, one answer and one weak point. They share the discs and catalogues, so together they are not twice the evidence.
 
 Odds written first: IT HOLDS 0.35, SMALLER 0.03, GONE 0.17, CANNOT TELL 0.45. Its size was a surprise: the error came out at 0.022 where 0.032 was expected, since edge-on discs scatter little.
 
