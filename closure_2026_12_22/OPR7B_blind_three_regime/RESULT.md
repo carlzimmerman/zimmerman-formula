@@ -13,6 +13,8 @@
 
 **In plain words.** The switch in time does its job: the early universe, growth, the forest and rotation curves all leave room. The clock's own held halos are then too small to bend light as lone galaxies do. No member passes, and lensing empties the region alone.
 
+**Added the same evening:** ordinary halos fail G6 as well (4.1 errors with neighbours, both footings), so this word is not a mark against this clock in particular. See the addition near the end.
+
 ## The numbers that decide
 
 | Gate | Members of 144 that pass, canonical / alt | Deciding numbers |
@@ -68,5 +70,30 @@ Neighbours help by 0.2 to 0.5 errors and rescue none of the four.
 ## Not covered
 
 Pairs and round hosts (OPR8), clusters, the CMB's own spectra, health beyond leading order, crossing shells, halos that are not round. My stiff energy at 0.1 MeV is 0.075 of radiation, KD1's 0.067 at the same mu; the vote reads mu alone.
+
+## Addition of 2026-12-22, evening: ordinary halos through the same gate G6
+
+**Ordinary halos fail my G6 too, by about as much as this clock.** The frozen word stays FAILS AT G6. It still says that this clock misses the line. It no longer says anything against this clock in particular: the gate turns away ordinary halos as well.
+
+**Choices, named before any number** (6a234a4b34, `DEPARTURES.md` 17). NFW halos; halo mass from star mass by Moster and others 2013 at redshift 0 with 0.15 scatter, weighed with the record's halo counts; concentration of Dutton and Maccio 2014. This is the link DSC1, DSC2 and GSH1 already use. Halos end at R200. Same lenses, data, free mass factor and line of 2 errors.
+
+| Largest number of errors, canonical / alt | own halo only | with neighbours |
+|---|---|---|
+| **Ordinary halos** | **4.5 / 4.5** | **4.1 / 4.1** |
+| the same, own halo without an end | 3.1 / 3.1 | not run |
+| the same, small galaxies inside a larger one's halo given none | | 4.2 / 4.2 |
+| This clock, theta 0.95, mu_L 1 (its best) | 4.3 / 4.4 | 3.8 / 3.9 |
+| This clock, theta 0.8, mu_L 2 | 4.9 / 4.9 | 4.5 / 4.6 |
+| This clock, theta 0.95, mu_L 3 | 5.0 / 5.1 | 4.7 / 4.8 |
+| This clock, theta 0.8, mu_L 6.3 | 5.3 / 5.3 | 5.0 / 5.1 |
+| No halo at all (sabotage, must fail) | 5.4 | |
+
+- With neighbours, ordinary halos miss by +3.9 (all), -0.3 (late), +4.1 (early); chi2 16.1 against 9.49. Outer over inner light bending is 0.26; the sky has 0.81. Red galaxies decide, as for the clock.
+- The inner points are met with a mass factor of 0.86, so ordinary halos are right inside and short outside. The clock needs 2.3 to 7.2 there. The gate has no line on that.
+- All 24 runs fail (12 on each footing). The other reading of the mass factor, the link at redshift 0.25 and a scatter of 0.25 move the answer with neighbours only between 3.9 and 4.2.
+
+**What this means.** What is missing lies outside the halos of the catalogued galaxies. Neither this clock's halos nor ordinary ones supply it when only those are counted. A constant share of 42 (canonical) or 50 (alt) M_b per galaxy does pass (see above), so the gate is not impossible. If G6 is set aside for this reason, my word would be NOT EVALUABLE AT G8 on both footings, because theta 0.95 at 3 per Mpc passes G1 to G5 and G7. That is a reading after the fact, not a new word.
+
+**Not covered.** Matter in no catalogued galaxy's halo, such as groups of faint galaxies and matter between halos; a full simulated sky, which would be the fair test of ordinary halos; separate star-to-halo links for red and blue. Checks passed: closed forms to 3e-5, the neighbour program to 1 per cent, made-up data returned. Files `b7_nfw.py`, `b7_nfw.c`, `b7_nfw_check.out`, `b7_nfw.out/.json`.
 
 Termination line: OPR7B; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
