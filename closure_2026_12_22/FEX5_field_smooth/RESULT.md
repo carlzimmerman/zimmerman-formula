@@ -49,6 +49,8 @@ Four altered statements are refused by Lean (`compile_MUTATE.txt`). A refusal al
 - Several bodies are covered only if all of them are in the one density. A pull from far outside is excluded by "isolated"; only `interiorC1` reaches such solutions.
 - How fast the field falls off, flat rotation curves, V^4 = G M a0, the Newtonian limit, a Holder exponent, the square-root growth at a centre: none is a theorem here.
 
+**Later the same day** `../FEX6_every_shape/RESULT.md` proved, for every bounded body, the parts of this list on jumps and sharp edges, the flat rotation curve and V^4 = G M a0. The rest of the list stands.
+
 ## 6. What it means for the derivation chain
 
 Row S2b of the spine (DRV1) asks for existence, uniqueness and smoothness of the field on all of space. All three now have Lean proofs with no cited theorem, uniqueness in the finite-energy class. Whether the row's word changes is DRV1's grading (`FEX5_SPINE_PATCH.md`). The other open rows, S12d, S14b and S18, are untouched, so **the spine as a whole is not closed.**

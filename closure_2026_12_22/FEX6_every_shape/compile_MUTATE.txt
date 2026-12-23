@@ -1,0 +1,46 @@
+closure_2026_12_22/FEX6_every_shape/FEX6_MUTATE.lean:13:111: error: Type mismatch
+  FEX6.flatFarAway_all K
+has type
+  FEX6.FlatFarAway K
+but is expected to have type
+  ∀ (f : Space → ℝ) (g : Space → Space),
+    FEX6.Body f →
+      (∀ (x : Space), 0 ≤ f x) →
+        Isolated K f g →
+          Continuous g →
+            Tendsto (fun x => ‖x‖ • g x - FEX6.flat K (2 * ∫ (y : Space), f y) • ‖x‖⁻¹ • x) (cocompact Space) (𝓝 0)
+closure_2026_12_22/FEX6_every_shape/FEX6_MUTATE.lean:16:28: error: Type mismatch
+  FEX6.noSelfForce_all K
+has type
+  FEX6.NoSelfForce K
+but is expected to have type
+  ∀ (f : Space → ℝ) (g : Space → Space),
+    FEX6.Body f →
+      (∀ (x : Space), 0 ≤ f x) → (∃ u, Potential u g) ∧ Solves K f g → Continuous g → ∫ (x : Space), f x • g x = 0
+closure_2026_12_22/FEX6_every_shape/FEX6_MUTATE.lean:20:105: error: Type mismatch
+  FEX6.virial_all K
+has type
+  FEX6.Virial K
+but is expected to have type
+  ∀ (f : Space → ℝ) (g : Space → Space),
+    FEX6.Body f →
+      (∀ (x : Space), 0 ≤ f x) →
+        Isolated K f g →
+          Continuous g →
+            Integrable (fun x => FEX6.excess K (g x)) volume ∧
+              (∀ (x : Space), 0 ≤ FEX6.excess K (g x)) ∧
+                ∫ (x : Space), f x * inner ℝ (g x) x =
+                  (1 * ∫ (y : Space), f y) * FEX6.flat K (∫ (y : Space), f y) + ∫ (x : Space), FEX6.excess K (g x)
+closure_2026_12_22/FEX6_every_shape/FEX6_MUTATE.lean:23:124: error: Type mismatch
+  FEX6.fluxFar_all K
+has type
+  FEX6.FluxFar K
+but is expected to have type
+  ∀ (f : Space → ℝ) (g : Space → Space),
+    FEX6.Body f →
+      (∀ (x : Space), 0 ≤ f x) →
+        Isolated K f g →
+          Continuous g →
+            Tendsto (fun x => ‖x‖ ^ 3 • K.Df (g x) - ((∫ (y : Space), f y) / (4 * Real.pi)) • ‖x‖⁻¹ • x)
+              (cocompact Space) (𝓝 0)
+FEX6_MUTATE.lean exit 1
