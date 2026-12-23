@@ -1,0 +1,62 @@
+# OPR11: two more clocks. The threshold clock stays open for galaxies; the slow clock fails
+
+2026-12-22, 23:21. **PROVISIONAL: a blind second program is running and may overturn section 1.** Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Canonical / alt, never pooled. Ordinary halos suit the same data, so nothing here is evidence for form B.
+
+## The words
+
+| | canonical | alt |
+|---|---|---|
+| **THRESHOLD**, as frozen (halo and push borrowed from FCP1) | ONLY STRAINED, 4.08 | ONLY STRAINED, 4.31 |
+| **THRESHOLD**, with its own halo and its own push [AFTER THE FACT, amendment A1] | **OPEN, 2.81, FRAGILE** | **OPEN, 2.25** |
+| the same, with standing clusters added | ONLY STRAINED, 4.06 | ONLY STRAINED, 3.30 |
+| its equation (Lean) | HEALTHY AND SWITCHES ITSELF, on finitely many places | same |
+| early universe | NEEDS A THRESHOLD THAT RISES AS (1 + z)^0.8 | same |
+| **SLOW** | **NO WINDOW, FRAGILE** (misses by 1.39 or 1.65) | same |
+
+Lines: below 3 OPEN, 3 to 5 STRAINED, from 5 SHUT.
+
+## 1. THRESHOLD: no push until the charge's flux is too large
+
+**What it is.** The push of the cold dark energy stays at zero while its flux is below a limit D0. At the limit it switches on; above it form B's rule holds. One number, y0, is chosen by hand: the pull at which it lets go.
+
+**What a halo looks like.** Inside, the law. Beyond the place where the law's pull has fallen to y0 a0, the flux stays at its limit and the halo goes on, with a pull of ordinary matter plus D0 a0. Two halos push each other only when their zones nearly touch: 0.96 of the full push at half of R1 + R2, 0.54 at contact, 0.03 at 1.25.
+
+**Against galaxies, y0 = 0.13:**
+
+| | light, lone galaxies | lone pairs | together | SPARC galaxies beyond the let-go radius |
+|---|---|---|---|---|
+| canonical | 1.05 | 2.60 | 2.81 | 2.0 per cent |
+| alt | 0.00 | 2.25 | 2.25 | 3.3 per cent |
+
+- Light likes it: chi-square 40.6 / 38.9 on 44 rings, against 48.7 for ordinary halos with a fixed concentration and 44.1 / 42.7 for the law out to the end. Ordinary halos with a free concentration would probably do as well (OPR12's reader).
+- The room is narrow. Below about 0.12 (canonical) or 0.10 (alt) the pairs strain it. Above about 0.145 or 0.135 more than 5 per cent of SPARC's galaxies lie beyond the let-go radius.
+- FRAGILE on canonical: with R 15 per cent larger the pairs give 3.12 and the whole 3.29.
+
+**What it does not do.**
+- Clusters at rest get the law and no more. Their measured cold mass inside R500 is 1.8 / 1.6 times the law's. That alone scores 2.9 / 2.4 (FCP1's count).
+- Clusters that have passed through each other: one speed at each place, so no help.
+- Early universe: the lumps' own pull is 11 a0 at redshift 1000, so with a fixed limit the push would be on everywhere. The limit has to have been higher then, by hand, as about (1 + z)^0.8. That is a second hand-made rule.
+- Nothing fixes y0.
+
+**Health, Lean** (`OPR11.lean`, standard axioms only): the energy is convex; uneven charge with no push exists, so the loophole in OPR10's proof is real; the push stays off exactly when some flux with that charge keeps below the limit; above it, switching on lowers the energy from the first step. For finitely many places and links, not the continuum.
+
+**Against its near relative.** FCP1 (a push with a fixed cost) lets go at the same flux and scores 4.09 / 4.18. The difference is the halo beyond the rim: FCP1's must end there, this one goes on. With FCP1's halo this clock scores the same as FCP1. The pair scores of the two lanes, made apart, agree to 0.3 at every y0 (my step against FCP1's curve).
+
+## 2. SLOW: the push travels at a small fixed speed
+
+Discs need at least 4.6 km/s if halos settle 1 Gyr after the start, 5.5 if 3 Gyr. The forest allows at most 3.3 km/s. Pairs allow all of it (0 to 2.0). So there is no speed that does both. The gap is small, and at 1 Gyr a factor of 1.5 in either line would close it: FRAGILE. It is not run again on these premises.
+
+## 3. How far to trust it
+
+1. The good word comes from a count made after the frozen one was known. The amendment gives two reasons why the frozen count did not describe this clock. The frozen word stands as printed.
+2. The pair scores divide by one simulated sky in which some galaxies have invented speeds. Lane OPR12 (amendment A1) is making them again.
+3. The two-body push is solved for equal halos and weak pull, and used for unequal ones.
+4. How much charge each galaxy holds is free here, as in every clock before.
+
+## 4. What it is good for
+
+It is the first clock on record that light, lone pairs and discs all allow at one setting. Before it: one stiffness 4.5 / 4.7, soft inside 3.36 / 4.09, fixed cost 4.09 / 4.18. If the blind program agrees, two questions are worth asking next: what would set y0, and what holds the extra mass in clusters.
+
+Files: `opr11_joint.out` (all numbers), `opr11_light_real.out`, `opr11_pairs_*.out`, `opr11_two.out`, `opr11_discs.out`, `opr11_early.out`, `compile.txt`, `DEPARTURES.md`.
+
+Termination line: OPR11; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
