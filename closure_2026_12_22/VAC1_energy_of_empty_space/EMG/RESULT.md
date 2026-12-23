@@ -75,3 +75,20 @@ A reason why star share and concentration together remove slope and scatter.
 Nearest rows: K135 (0.737 / 0.612, published relations), K869 (WND1).
 [Kaplinghat](https://arxiv.org/abs/astro-ph/0107284), [Ludlow](https://arxiv.org/abs/1601.02624), [Dutton](https://arxiv.org/abs/1402.7073), [Mo](https://arxiv.org/abs/astro-ph/9707093), [Moster](https://arxiv.org/abs/1205.5807), [gas](https://arxiv.org/abs/1608.00007), [Desmond 2017](https://arxiv.org/abs/1607.01800), [2023](https://arxiv.org/abs/2303.11314), [Stone and Courteau](https://arxiv.org/abs/1908.06105), [MUSE-DARK III](https://arxiv.org/abs/2604.22613).
 Rerun: `bash run_all.sh`, `bash compile.sh`. Six theorems, four false copies.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../EMG_REVIEW/REVIEW.md`. Verdict: the word TRADE is CONFIRMED; two sentences are OVERTURNED as worded.
+
+1. **Only reading C uses ripples alone.** With counted stars this route's own output (`emg3.out`, part 4) gives reading F kappa 1.459 / 1.207 and no value for E. The page left that out.
+2. **"The size comes out right with no number tuned" holds within about 30 per cent.** Over eight published relations and three concentrations a0 is 0.70 to 1.09 of the sky's for untouched halos and 1.04 to 1.51 if the disc squeezes them. The choice made here gives 0.96 and lies in the upper half.
+3. **"The law must go" is withdrawn.** Adding both counts twice, but OVL1 has an equation in which the stronger pull wins and nothing is counted twice. Beside a full halo the law then has little left to do.
+4. **The lens objection is weaker than written.** 429 is for bare halos; OVL1's most realistic set-up gives 226, form B misses the line of 74 too (199 / 196), and ENV2 finds that most of these lenses are not alone.
+5. **The slope with mass marks nothing:** it runs from -0.07 to +0.07 with the relation chosen.
+6. **Untouched halos fail in the inner discs** by 8 to 10 errors in the mean (blurred beams were not modelled).
+7. Disc by disc, untouched halos and one exact law are level (difference in -2 ln L: 1 +- 105), and neither is right. Halos reshaped by outflows lead by 851 +- 134; that recipe comes from simulations with outflows, not from ripples, and depends on the listed errors and on the law's round form. DSC1, LNG1 and PA7 lean the other way.
+8. The power 0.76 belongs to the ripples' amplitude squared (A_s); in sigma8 it is about 1.5. How well galaxies make stars sets a0 as well.
+
+The lead's own program gives 1.12e-10 for the halos and 1.06e-10 for the measured speeds.

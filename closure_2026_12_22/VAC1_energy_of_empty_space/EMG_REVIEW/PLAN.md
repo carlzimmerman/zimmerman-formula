@@ -1,0 +1,7 @@
+# EMG_REVIEW plan, written before any halo a0 of this review and before emg.py, emg2.py, emg3.py were opened (2026-12-22)
+
+Not blind: RESULT.md and PREMISES.md of EMG were read, and the records LNG1, PA7, DSC1, LCT1, SHO7, SHO15, OVL1.
+Part 1: seven relations of star mass to halo mass (Moster 2013, Behroozi 2013, Behroozi 2019 all and star-forming centrals, Kravtsov 2018, Girelli 2020, Rodriguez-Puebla 2015 blue, Mandelbaum 2016 blue lensing), three of concentration, contraction off or on (Cautun 2020), star-light weight 0.4, 0.5, 0.6. Halo mass read two ways: mean relation turned round, and averaged over scatter with the halo counts (the fair one). a0 from one fit, least squares in log g on form B, same points, for sky and halos.
+Part 2: marginal likelihood per galaxy; distance, inclination, disc and bulge weight integrated out in both; halos add halo mass and concentration with published scatter; a speed floor fitted in both. Pairs with equal freedom: none free; one global number each (a0, or shift of halo mass); one global number and one spread each.
+Part 3: residual against form B at fixed ordinary mass with (a) disc size, (b) ordinary mass, (c) place inside the galaxy. Expected signals from made-up skies of both sides are written to disk before the sky is read (`rev3_expected.json`).
+Part 4: powers from colossus (Ludlow 2016, Diemer and Joyce 2019) with early universe held fixed.

@@ -68,3 +68,19 @@ No value is given, so no wall applies; no new prediction. The word changes if a 
 - **Numbers tried for kappa: none.** The two in the altered copies were given.
 
 **Nearest rows:** K077 (named premises only), K136 (not compiled), K267 (even universe and second order, on paper), K612 (one family of actions). Parts used: SHO32 (scaling), SHO33 (expansion blind), SHO18 (health), FEX2 (one field), KDL1 C1, C2, C4. CWJ1 is another model that selects nothing. New: these sectors in one certified structure, and the form of a statement that could fix kappa.
+
+---
+
+## Corrections after review, 2026-12-22
+
+The text above stays as handed in. Where the two differ, this section rules. Review: `../REVIEW_D/REVIEW.md`. Verdict: UPHELD WITH CORRECTIONS; NO SELECTION stands.
+
+1. **"The action's equations are one Lean structure" is too much.** The galaxy and the sheet lack the term -mu_K^2 (Phi - Phi_0) that a clock at rest gets from the action. The same structure keeps mu_K > 0 for the expansion and the ripples. At the adopted mu_K the missing term is about 1e13 times the local matter. So the galaxy part is the action **with mu_K set to zero there by hand** (BHS1, FPC1 A5). The reviewer solved the round case with the term: a solution for every kappa tried (30 of 30, mu_K 0.5 to 50 per Mpc), but at large mu_K it is no galaxy.
+2. **It is not one world but four problems with the same constants**: expansion, ripples, a body, a sheet. Read: *each listed limit has a solution for every kappa, with the same constants, expansion and ripples.* Route FRE, added after this review was asked for, treats one world with one mu_K everywhere, at full strength; there the law is silent.
+3. **Ripples and sound hold for Q - 1 much smaller than 1.** The formula for the speed of sound lacks a factor Q, and a term of size 3 H (Q - 1) is dropped. Today Q - 1 is about 2e-26, so no number moves.
+4. **"Exact" is exact without radiation**, which is missing from the expansion. FRE includes it.
+5. **Stiffness:** the sheet is chosen after kappa. For given matter the reviewer solved a ball at five kappas from 0.05 to 30: numerical, not proved.
+6. Of the five altered copies only `altered_offset` tests the theorem. Two fail by definition, two are about units and hiding.
+7. `with_H`: H is the rate of the footing's density alone, not today's rate, on canonical.
+8. `must_name_all_four` is about a0, c, G and one density. The action also has mu_K and L*.
+9. Nearest rows also: K136 has theorems named `every_kappa` and `half_not_derivable`, on algebraic premises.
