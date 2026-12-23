@@ -2,6 +2,8 @@
 
 2026-12-22, 23:24 EST. Rules frozen first (8bd0979ad8), amendment A1 and all programs committed before the reading (f08ed8dae7), one reading at 23:18. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
 
+> **Added 2026-12-23:** repeated on the whole of DECADE (`../WGH3_pairs_weighed_on_the_whole_sky/`): 0.891 +- 0.162, joined 0.882 +- 0.108. The same words.
+
 ## In plain words
 
 The closing page named one measurement that decides: how heavy lone pairs of galaxies are, by the light they bend. The old answer rested on one survey (KiDS), and that sky was split: its old part said 0.73 of the simulated halos, its fresh part 1.20. Here the same kind of pairs is weighed on another survey's sky (DECADE), where nobody in this project had done it.
