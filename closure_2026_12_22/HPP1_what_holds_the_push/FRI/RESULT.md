@@ -58,7 +58,7 @@ Form B's energy depends on a0, so x is pulled: lap(d) - m^2 d = -(kappa^2 m^2/8 
 
 H3 passes by eight powers of ten or more. A gradient so small makes no fifth force that matters.
 
-**For the other routes:** this success comes from lightness. A holder that is stiff over a galaxy shifts by kappa^2 h/(8 pi), whatever its mass: 0.1 per cent at 1 a0, 6 / 9 per cent at 10 a0, **24 / 35 per cent at 30 a0**. It fails H3 above 8.7 / 6.6 a0, if its energy is a plain square and a0 is proportional to it.
+**For the other routes:** this success comes from lightness. A holder that can move at each place by itself (its reach is shorter than a galaxy; corrected wording 2026-12-22, it said "stiff over a galaxy") shifts by kappa^2 h/(8 pi), whatever its mass: 0.1 per cent at 1 a0, 6 / 9 per cent at 10 a0, **24 / 35 per cent at 30 a0**. It fails H3 above 8.7 / 6.6 a0, if its energy is a plain square and a0 is proportional to it.
 
 ## (d) The number
 
