@@ -1,0 +1,16 @@
+"""OPL1 step 1: how much of the light bending round a LONE galaxy, ring by ring, comes from its surroundings (other galaxies' matter, and the emptiness that 'lone' selects)? Simulated universe only; no sky data. Two worlds: ordinary halos (all of them), and a stand-in for the law: every galaxy carries a halo of m times its stars, m from the law with an outside pull g_e, ending softly (NFW shape scaled to that mass inside the radius where the law's own pull equals g_e). python3 -B opl1_company.py -> opl1_company.out, .json. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing."""
+import os, sys, json; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import opl1_box as O; import numpy as np; from opl1_box import G, B, K2, A0, KMS2, Gk, W, nfw, flat, cKDTree, ProcessPoolExecutor; T0 = O.time.time(); OUT = []
+def P(s): print(s, flush=True); OUT.append(s)
+if __name__ == "__main__":
+    g = G.simbase(); lm = g["lm"].astype(float); X3 = g["P"].astype(float) % B; M, Rv, cen = g["M"].astype(float), g["Rv"].astype(float), g["cen"]; R = np.load(os.path.join(W, "box.npz")); wrap = lambda x: x - B * np.round(x / B); J = {}
+    rng = np.random.default_rng(4); k = np.flatnonzero((R["lm"] > 10.6) & (R["lm"] < 11.3)); k = rng.choice(k, 15000, replace=False); L, ax = R["i"][k], R["ax"][k]; P(f"{len(k):,} lone galaxies, mean log star mass {R['lm'][k].mean():.2f}")
+    def lawhalo(ge, ft): a = A0[ft] / KMS2; mb = 1.3 * 10 ** lm; r = np.sqrt(Gk * mb * a) / (ge * a); gn = Gk * mb / r ** 2; return mb * (np.sqrt(1 + a / gn)), r        # total mass inside the radius where the law's own pull has sunk to g_e
+    worlds = [("ordinary halos", M, Rv, cen & (M > 10 ** 11.3))] + [(f"law, {ft}, outside pull {ge} a0", *lawhalo(ge, ft), lm > 9.95) for ft in ("canonical", "alt") for ge in (.02, .04)]
+    with ProcessPoolExecutor(5) as ex:
+        for nm, MM, RR, H in worlds:
+            own, oth, H = np.zeros((len(k), 5)), np.zeros((len(k), 5)), np.flatnonzero(H)
+            for x in range(3):
+                e = [0, 1, 2]; e.remove(x); q = np.flatnonzero(ax == x); X = X3[:, e]; a, m = flat(cKDTree(X[H], boxsize=B).query_ball_point(X[L[q]], 2400 / K2, workers=4)); m = H[m]; zz = np.abs(wrap(X3[m, x] - X3[L[q[a]], x])) < 25; a, m = a[zz], m[zz]; of = np.hypot(*wrap(X[m] - X[L[q[a]]]).T) * K2; ch = np.array_split(np.arange(len(m)), 40); v = np.concatenate(list(ex.map(nfw, [(MM[m[c]], RR[m[c]], of[c]) for c in ch]))); s = m == L[q[a]]
+                for i in range(5): own[q, i] = np.bincount(a, v[:, i] * s, len(q)); oth[q, i] = np.bincount(a, v[:, i] * ~s, len(q))
+            c = lm[L] * 0 + 1 if nm != "ordinary halos" else (cen[L]).astype(float); jk = np.array([oth[np.arange(len(k)) % 20 != p].mean(0) for p in range(20)]); er = np.sqrt(19 / 20 * ((jk - jk.mean(0)) ** 2).sum(0)); J[nm] = dict(own=own.mean(0).tolist(), others=oth.mean(0).tolist(), e=er.tolist()); P(f"{nm}: own {np.round(own.mean(0), 2)}, surroundings {np.round(oth.mean(0), 2)} +- {np.round(er, 2)} Msun/pc^2 ({O.time.time() - T0:.0f} s)")
+    open(os.path.join(HERE, "opl1_company.out"), "w").write("\n".join(OUT) + "\n"); json.dump(J, open(os.path.join(HERE, "opl1_company.json"), "w"), indent=0)
