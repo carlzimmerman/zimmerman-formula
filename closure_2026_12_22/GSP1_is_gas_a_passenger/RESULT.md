@@ -1,6 +1,7 @@
 # GSP1: is gas share the cause of slower spin, or a passenger? Leans PASSENGER. After the fact, one program, no blind repeat, so no verdict
 
 2026-12-22, saved and rerun 2026-12-23. **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are computed apart, never pooled.
+**Corrected 2026-12-23: the last column for FASHI and ALFALFA and colour's own slope are too kind, see the note at the end.**
 There was no frozen page before these numbers. They look again at lane GSH1's discs after its result was known. Read them as a lead.
 
 ## The question
@@ -36,3 +37,16 @@ Ages from spectra in place of colour, since they hang less on the star masses, w
 ## Files
 
 `gsp1_driver.py` (FASHI, with the planted controls), `gsp1_alfalfa.py`, `gsp1_resolved.py` (measured curves), `gsp1_star_mass_slope.py`; one `.out` each. They read the programs and tables of GSH1, DSC1, DSC2 and APF1 beside this folder; about 100 seconds together.
+
+## Correction, 2026-12-23, after lane GSP2
+
+The numbers above are kept as they were. The false trends taken off them miss a part: of two discs with one listed star mass, the redder one is more often the truly heavier one, and so the faster. That gives colour a slope of its own when the law is true. The blind program of [GSP2](../../closure_2026_12_23/GSP2_ages_from_spectra/RESULT.md) found it. Put right on the same discs (`gsp2_gsp1_corrected.py` there), canonical (alt in brackets):
+
+| sample | beside star size and colour, as printed above | put right | colour's own slope, put right |
+|---|---|---|---|
+| FASHI | -5.4 per cent (-6.0) | **-7.5 (-7.9)** | +0.117 (+0.117), not +0.188 |
+| ALFALFA | -7.3 (-8.6) | **-10.3 (-10.7)** | +0.068 (+0.069), of its own colour g - i |
+
+So size and colour take away a little under half of the gas effect on FASHI and about a third on ALFALFA, not most of it. The measured curves, the halo line and the star-mass lines above were not done again.
+
+**The test asked for under "What would decide" has been done: GSP2, CANNOT TELL** on both footings. Whether gas share is only a passenger is neither shown nor excluded.
