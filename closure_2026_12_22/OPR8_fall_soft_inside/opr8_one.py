@@ -1,0 +1,6 @@
+"""OPR8, for comparison only (no word): one stiffness everywhere at 6.3, 10 and 16 per Mpc with WGH1's weight, and the row mu_out infinity again. Same score as opr8_grade.py (its own lines). python3 -B opr8_one.py -> opr8_one.out"""
+import os, json, math, numpy as np; HERE = os.path.dirname(os.path.abspath(__file__)); SC = os.environ["OPR8_SCRATCH"]; z = np.load(os.path.join(HERE, "..", "..", "_external_data", "wgh1", "score.npz")); src = open(HERE + "/opr8_grade.py").read(); J = json.load(open(HERE + "/opr8_grade.json")); L = []
+g = dict(np=np, math=math, D=z["D"], p0=z["p"], FT=("canonical", "alt"), a=.5 * math.log(.876), s=.5 * .127 / .876, R=["main", "held 3", "lag 0.5 Gyr", "back first", "halos times alpha"], ld=lambda n: np.load(f"{SC}/pairs/{n}.npy")); exec(src[src.index("def score("):src.index("def three(")], g)
+for f in g["FT"]:
+    for m in ("one_%s_6.3", "one_%s_10", "one_%s_16", "inf_%s"): lp = np.log(g["ld"](m % f) / g["base"](f, "main")); v = g["data"](lp); L.append(f"[{f}] {'one stiffness everywhere ' + m[7:] if m[0] == 'o' else 'mu_out infinity, halos by rule 6 (stored before the restart: %.6f, %.6f)' % tuple(J[f + '|inf'])}: p " + " ".join(f"{x:.2f}" for x in np.exp(lp[0])) + f"; main {v[0,0]:.6f}, weakest data row {g['mild'](v):.6f}")
+print("\n".join(L)); open(HERE + "/opr8_one.out", "w").write("\n".join(L) + "\n")
