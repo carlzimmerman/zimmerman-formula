@@ -57,14 +57,14 @@ Light wants about 1.5 per Mpc, the pairs want 10 or more. Neither has the other'
 
 - **One share per bin with a sharp edge** is unkind to stiff clocks. With 0.3 dex of scatter in the halo the blind program finds 3.5 per Mpc easier for light (main row 2.8 and 3.2 instead of 3.9 and 4.3; after the reading, no word). With the pairs that is still 4.9 and 5.3.
 - **Weakest of seven rows** is kind to every stiffness.
-- **Two tests are added, and the frozen score counts them as one** (pointed out after the reading by the session of OPR9). Each part is measured from its own best value, so for a true stiffness the sum scatters with two degrees of freedom. Counted so, the lowest scores are 4.1 (canonical) and 4.3 (alt) instead of 4.5 and 4.7, and the strained range is wider: from 1.4 to beyond 10, and 1.7 to 8.9. Still nothing is ALLOWED; the words stand.
+- **How two added tests count.** For the question asked here, "does any stiffness fit?", the lowest joint score has one degree of freedom: two data sets, one shared stiffness. So 4.5 (canonical) and 4.7 (alt) stand. For one stiffness named beforehand the count is two, and its score is lower than printed: read so, the strained range is wider, from 1.4 to beyond 10 and 1.7 to 8.9. Nothing is ALLOWED either way. (An earlier version of this page, a few minutes old, gave 4.1 and 4.3 for the lowest scores; that was the wrong count for this question.)
 - The star mass factor N sits on its limits (0.7 and 3) in the lightest bin and for ordinary halos.
 - Pairs and lone galaxies share 4.8 per cent of the sources. The pair scores rest on WGH1; a session is testing them with planted answers (KTP1).
 - Simulated halos with nothing free are too heavy for the heaviest bin (0.67 +- 0.05 of them, blind program, after the reading). Not chased.
 
 ## What it means
 
-**Joined with the outer curves of heavy galaxies** (OPR9, `../OPR9_one_clock_joint/RESULT.md`, designed after its inputs were seen): still ONLY STRAINED LEFT, near 2.5 per Mpc, lowest 4.2 and 4.7. All of the strain comes from the pairs; light and curves alone allow 0 to 3.8 and 0 to 3.15.
+**Joined with the outer curves of heavy galaxies** (OPR9, `../OPR9_one_clock_joint/RESULT.md`, designed after its inputs were seen): still ONLY STRAINED LEFT, near 2.5 per Mpc; at the best point 4.5 errors (canonical) and 5.0 (alt, on the line of ruled out), by that page's corrected count. All of the strain comes from the pairs; light and curves alone allow 0 to 3.8 and 0 to 3.15.
 
 OPR5 left one window for form B's equation with one clock. That window is now STRAINED from end to end, and nothing better opens above it. It is not closed at 5 errors. Adopted form B, whose halos are put in by rule, is not touched: but no stiffness of its own equation makes those halos and lets galaxies fall properly without strain. The way round, a term that is soft inside, makes halos that are too light; whether anything could gather around them is CLF6's question.
 
