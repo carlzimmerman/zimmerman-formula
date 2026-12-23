@@ -1,0 +1,6 @@
+# GWP7 departures and notes
+
+- **D1, the scan of step A started before its program was committed** (11:15 EST; the rules were committed at 11:14). It has no vote; its rule of choice is on the frozen page and was not touched. Four parts of it were looked at while it ran.
+- **D2, what the pool gets.** The two lanes were joined line by line, as the page says. The pool gets the lost energy of motion, half the mass times speed squared. In the whole action the field energy also hangs on the speed while matter is in the band, so the books there are off by a little: the lone ball strays by 0.0161 of the field energy plus what was handed over, and by 0.0155 with finer nodes and steps (0.02 allowed). Outside the band it is 0.0002.
+- **D3, nodes and steps** are those of GWP6 with its amendment A1: 5 per cent apart for galaxies, 3 for clusters and groups, steps finer by as much.
+- **D4, a weak line, seen while the scan ran:** groups AGREE if zero lies between the two bodies (no stars, stars equal to gas) or within 0.10 dex of them. When one body settles and the other does not, the two stand far apart (on canonical at x 0.577: -0.24 and +0.47) and the line still says AGREE. It is kept, since it is on the page; such a pass is a weak one and is named where it happens.
