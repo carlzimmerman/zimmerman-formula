@@ -33,11 +33,14 @@ def spec():
             for b in (0.3, 0.0): add('twin', 1.0, R, b, v, 0.015)
     for f, g in LAW.items(): add('clock', 1.0, None, None, None, None, name='law_' + f, G=g, vote=False)              # at the kindest n = 1 case
     for k, a in dict(finer=dict(dx=1 / 1.5), heat=dict(cold='clock_heat'), gal3e12=dict(m=0.03), gas12=dict(fgas=0.12), gas22=dict(fgas=0.22), light=dict(ml=0.8)).items(): add('clock', 1.0, None, None, None, a.pop('m', None), name='check_' + k, vote=False, **a)
+    for k, a in dict(finer=dict(dx=1 / 1.5), heat=dict(cold='clock_heat'), gal3e12=dict(m=0.03), gas12=dict(fgas=0.12), gas22=dict(fgas=0.22), light=dict(ml=0.8), canonical=dict(G=1.15), alt=dict(G=1.18)).items(): add('clock', 1.0, 0.5, 0.3, 2700, a.pop('m', 0.015), name='r05_' + k, vote=False, **a)      # departure D6: the same checks where the control is good; no vote
+    for R in (0.5, 1.0):
+        for b in (0.45, 0.6): add('clock', 1.0, R, b, 2700, 0.015, name='wide_R%g_b%d' % (R, 1000 * b), vote=False); add('twin', 1.0, R, b, 2700, 0.0, name='widetwin_R%g_b%d' % (R, 1000 * b), vote=False)      # wider than any published model; no vote
     return r
 def cell(s):
-    R, n = s['R'], s['n']; d = 0.05 if R >= 1.5 else 0.045 if R >= 1.0 else 0.04 if R >= 0.5 else 0.025
+    R, n = s['R'], s['n']; d = 0.05 if R >= 1.5 else 0.045 if R >= 1.0 else 0.04 if R >= 0.5 else 0.028      # departure D1: R = 0.35 with as many cells across the halo as R = 0.5
     if 1.5 <= n < 3: d = min(d, 0.03 if R >= 1 else 0.025)
-    if n >= 3: d = min(d, R / 30.0, 0.03) if R < 1.5 else 0.035
+    if n >= 3: d = min(d, max(R / 30.0, 0.025), 0.03) if R < 1.5 else 0.035      # departure D1: 25 kpc for R = 0.5, not 17
     return d * s['dx']
 
 def one(s, vf):
@@ -82,15 +85,17 @@ def look(r, G=1.0):
         out['maps']['%d' % (1000 * sig)] = dict(k=v, d=[float(math.hypot(p[0] - q[0], p[1] - q[1])) for p, q in zip(x, lens)], npeaks=len(pl))
     out['npeaks_gas'] = len(px); return out, tot, x2
 def do(name, s):
-    import mlx.core as mx; mx.set_cache_limit(1 << 30); t0 = time.time(); want = s['v'] / 1000.0; tried = []; lo, hi = None, None; vf = 1.0 if want < 3.5 else 1.4; best = None
+    import mlx.core as mx; mx.set_cache_limit(1 << 30); t0 = time.time(); want = s['v'] / 1000.0; tried = []; lo, hi = None, None; vf = (1.0 if want < 3.5 else 1.4) * (2.5 if s['n'] >= 1.5 and s['cold'] != 'bodies' else 1.0); best = None
+    if s['R'] and s['R'] < 0.5: vf = 3.2 if s['cold'] != 'bodies' else 2.2        # small halos need a faster start (departure D1)
     near = [o for o in load().values() if o['scene'] and all(o['set'][q] == s[q] for q in ('n', 'R', 'v', 'cold'))]        # first guess: the start speed of a finished neighbour, to save tries
     if near: vf = min(near, key=lambda o: abs(o['set']['b'] - s['b']) + abs(o['set']['m'] - s['m']))['vf']                 # vf: start speed in units of free fall
     for it in range(12):                                          # v^2 at the scene against vf^2: first step with the slope of free fall, then the line through the two nearest tries
-        r = one(s, vf); v = r['v'] if r['S'] else -1.0; tried.append((vf, v if r['S'] else -r['top'])); vff2 = (r['v0'] / vf) ** 2
+        r = one(s, vf); v = r['v'] if r['S'] else -1.0; tried.append((vf, v if r['S'] else -r['top'])); print('   try %d of %s: start x%.2f -> %s, %.0f s' % (it + 1, name, vf, '%.0f km/s' % (1000 * v) if r['S'] else 'turns round at %.0f kpc' % (1000 * r['top']), time.time() - t0), flush=True); vff2 = (r['v0'] / vf) ** 2
         if r['S'] and abs(v / want - 1) <= TOL: best = r; break
         if v < want: lo = vf if lo is None else max(lo, vf)
         else: hi = vf if hi is None else min(hi, vf)
         if lo is not None and lo >= VFMAX: break
+        if hi is not None and hi <= 0.23: break                   # departure D5: too fast although it started nearly from rest
         good = sorted((p for p in tried if p[1] > 0), key=lambda p: abs(p[1] - want))[:2]
         if v < 0 and not good: new = 1.35 * vf
         elif len(good) == 1: new = math.sqrt(max(0.05, good[0][0] ** 2 + (want ** 2 - good[0][1] ** 2) / vff2))
@@ -152,13 +157,15 @@ if __name__ == '__main__':
             if n == 1.0:
                 frag = []
                 for f in LAW:
-                    q = D.get('law_' + f); z = score(q) if q else None; foot[f] = w if not z else min((w, z['word']), key=lambda y: ORD.index(y) if y in ORD else -1); print('   %s: with the law\'s pull %s -> %s' % (f, 'chi2 %.1f' % z['c'] if z else 'not run' if not q else 'no scene', foot[f]))
+                    q = D.get('law_' + f); q = q if q and all(q['set'][x] == D[j[0]]['set'][x] for x in ('R', 'b', 'v', 'm')) else None; z = score(q) if q else None; foot[f] = w if not z else min((w, z['word']), key=lambda y: ORD.index(y) if y in ORD else -1); print('   %s: with the law\'s pull %s -> %s' % (f, 'chi2 %.1f' % z['c'] if z else 'not run' if not q else 'no scene', foot[f]))
                 def row(lab, z): frag.append(lab) if not z or z['word'] != j[1]['word'] else None; print('   check %-34s %s%s' % (lab, 'chi2 %.1f (mass %.1f) %s' % (z['c'], z['mass'], z['word']) if z else 'no scene', '' if z and z['word'] == j[1]['word'] else '  <- FRAGILE'))
                 for sig in ('0', '100'): row('map smoothed by %s kpc' % sig, score(D[j[0]], sig))
                 row('gas where the Bullet\'s is', score(D[j[0]], place=True))
                 for k in SP:
-                    if k.startswith('check_'): row(k[6:], score(D[k])) if k in D else print('   check %s not run' % k[6:])
+                    if k.startswith('check_'): row(k[6:], score(D[k])) if k in D and all(D[k]['set'][x] == D[j[0]]['set'][x] for x in ('R', 'b', 'v')) else print('   check %s not run at the kindest case' % k[6:])
                 print('   all cases with the gas where the Bullet\'s is: %s (smallest chi2 %.1f, smallest mass part %.1f)' % (pick(read, place=True), min(score(D[k], place=True)['c'] for k in read), min(score(D[k], place=True)['mass'] for k in read)))
+                for k in SP:
+                    if k[:4] in ('r05_', 'wide'): z = score(D[k]) if k in D else None; print('   no vote: %-22s %s' % (k, 'not run' if k not in D else 'no scene' if not z else 'chi2 %.1f (mass %.1f, peaks %.1f) %s' % (z['c'], z['mass'], z['peaks'], z['word'])))
                 print('   %s' % ('FRAGILE: ' + ', '.join(frag) if frag else 'not FRAGILE'))
         fam = 'WINDOW' if 'WINDOW' in W.values() else 'NOT EVALUABLE' if 'NOT EVALUABLE' in W.values() else 'SHUT' if set(W.values()) == {'SHUT'} else 'CANNOT TELL'
         print('\nform B\'s clock, n = 1: canonical %s, alt %s\nthe family 0.5 to 3: %s' % (foot.get('canonical', W[1.0]), foot.get('alt', W[1.0]), fam))

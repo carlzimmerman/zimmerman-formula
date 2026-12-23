@@ -1,0 +1,63 @@
+# CXC2 result: in the Bullet's own scene one clock leaves its mass with the gas, not with the galaxies. SHUT, FRAGILE, on both footings
+
+2026-12-22. Criteria 024a7ce233, committed alone; amendment A1 (fifteen repairs asked for by the hostile reviewer) and program 19a8fe404d, before any case of the list was run; `DEPARTURES.md`. Not blind: the outcome was expected from CXC1.
+Information only: adopts nothing, moves no gate word, has no vote on the closing page. kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
+
+![The two halos in the scene](cxc2_figure.png)
+
+The picture: halos of 0.5 Mpc passing at 300 kpc, once as one clock and once as streams that cross, the galaxies without mass of their own in both.
+
+## Answer
+
+In the Bullet Cluster two clusters have flown through each other. The hot gas was stopped in the middle; the galaxies and most of the mass went on. Form B's equation makes the cold halo out of one field, a clock. Can such a halo do that?
+
+Every computed collision was brought into the real scene: afterwards the galaxies are 721 kpc apart and move apart at 2,700 km/s (or 4,740, the speed of the shock). Then one look, at two things: how much more mass sits at each galaxy than at its gas, and how far the lens peaks lag behind.
+
+| R = 0.5 Mpc, 2,700 km/s, n = 1 | mass at galaxy minus gas, big half (in 3.1e9 solar masses per square kpc) | small half | misfit (chi2; 34.6 is 5 errors) |
+|---|---|---|---|
+| **Measured** | **+0.31 +- 0.09** | **+0.18 +- 0.08** | |
+| One clock, passing at an offset / head on | -0.42 / -0.79 | -0.47 / -1.01 | **257 / 452** |
+| The same halo made of streams that cross | +0.50 / +0.53 | +0.27 / +0.32 | **3.7 / 1.7** |
+
+**With the clock, the mass ends up with the gas.** All 54 clock cases that reach the scene read SHUT. The kindest, the smallest halo (0.35 Mpc) passing at 300 kpc, stands at 72.5.
+
+## Words
+
+| | canonical | alt |
+|---|---|---|
+| **Form B's clock, n = 1** | **SHUT, FRAGILE** | **SHUT, FRAGILE** |
+| Blind second program | not in when this page was written; added below when it is | the same |
+| The family, n = 0.5 to 3 | NOT EVALUABLE yet: the runs of the other shapes go on | the same |
+
+## By size of the halo (n = 1)
+
+| halo size R | one clock: misfit over all offsets and both speeds | the same halo as crossing streams, 2,700 km/s |
+|---|---|---|
+| 0.35 Mpc | 72 to 486 | 17 at an offset; head on, the gas hardly lags: no reading |
+| **0.5 Mpc** | **257 to 627** | **1.7 to 3.7: fits** |
+| 0.7 Mpc | 349 to 632 | 28 to 35 |
+| 1 Mpc | 217 to 396 | 137 to 141 |
+| 1.5 Mpc | 181 to 203, only at 4,740 km/s | no scene |
+
+"Cannot pass" may be said only where the control is good, at R = 0.5 Mpc. Elsewhere the clock fails too, but there the crossing streams do not meet the measured numbers either: too broad, or too tight for the gas to lag behind.
+
+## Checks
+
+- **At the kindest case** (0.35 Mpc, 300 kpc, 2,700 km/s), one change at a time: finer cells (misfit 93), heat kept in the gas (73), galaxies of 3e12 solar masses (67), 12 or 22 per cent gas (71, 73), a lighter halo (69), the law's own pull added, canonical and alt (71.5, 71.2), maps smoothed by 0 or 100 kpc (75, 62). All SHUT.
+- **One change turns it: that is why the word is FRAGILE.** With the mass read where the Bullet's gas really sits, not where the computed gas ends up, the misfit is 49.0 and its mass part 10.7, a little under the line of 11.8: CANNOT TELL.
+- With halos of 0.5 Mpc the same changes give 212 to 290, all SHUT (no vote).
+- The grader is fed crossing streams as if they were a clock: it reads WINDOW, as it must (exit 1).
+- In all 44 cases with two or more tries, a faster start gives a faster passage.
+
+## Limits
+
+- **An assumption, said aloud:** the clock keeps its mass and its momentum at shocks. Its own equation, mass and momentum cannot all be kept there (`../CXC1_clocks_cannot_cross/CXC1_JUMP.lean`). A clock that turns into many waves after the shock is no longer one clock; that case was graded in November (CLOSE2).
+- Of the 54 clock cases with a reading, 30 (every halo of 0.35 and 0.5 Mpc, some of 0.7) need a start 2.5 to 4.9 times faster than free fall. Without them the word is still SHUT (24 cases, smallest misfit 181).
+- Six cases of R = 1.5 Mpc at 2,700 km/s have no scene: even from rest they come out too fast.
+- Halos smaller than 0.35 Mpc were not run. They could slip past each other, but then the gas does too, and clusters are larger.
+- One cluster, one distance, one set of published masses. The published offsets at the start are 0 to 256 kpc; at 450 and 600 kpc, run without a vote, the clock is SHUT too (misfit 88 to 211), while crossing streams of 0.5 Mpc fit at 450 kpc.
+- Of the error on the lens peaks, 0.195, a part of 0.15 is an earlier page's own. With 0.125 the word is still SHUT.
+
+**Form B as adopted is not touched:** it puts the halos of clusters in by hand (rule 5). What is shut is the hope that its own equation could make them in clusters that collide.
+
+Termination line: CXC2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
