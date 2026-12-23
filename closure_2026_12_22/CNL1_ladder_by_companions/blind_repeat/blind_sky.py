@@ -48,8 +48,8 @@ def show(Q, arm, res, W):
 def words(Q, W, name):
     for f in FT: o = W[f]; c = o["chi"]; Q(f"{name} {f}: WORD 1 {o.get('word1_2', o.get('word1_1'))} | WORD 2 {o['word2']} (chi2 law {c['law']:.1f} p {c['p_law']:.3g} level {c['level_law']:.2f}; halos {c['halos']:.1f} p {c['p_halos']:.3g} level {c['level_halos']:.2f}; with 0.10 on both sides {o['word2_both']} {o['chi_both']['law']:.1f} / {o['chi_both']['halos']:.1f})" + (f" | WORD 3 {o['word3']} (slope raw {o['raw3'][1]:.2f} +- {o['raw3'][2]:.2f} {o['raw3'][0]}; ratio off {o['cor3'][1]:.2f} +- {o['cor3'][2]:.2f} {o['cor3'][0]})" if "raw3" in o else ""))
 GAS = json.load(open(os.path.join(HERE, "gas_input.json")))
-def one(Z, arm, cl, tabs, nd=300, host=None, rlo=30., rhi=300., rsf=1., **kw):
-    P = make(Z, cl, arm, host=host, **kw); r = measure(P, tabs, nd, rlo=rlo, rhi=rhi, rsf=rsf); r.pop("D"); r["stars"], r["mass"] = stars(Z, cl, arm, host); r["arm"] = arm; return r
+def one(Z, arm, cl, tabs, nd=300, host=None, rlo=30., rhi=300., rsf=1., rsfix=None, **kw):
+    P = make(Z, cl, arm, host=host, **kw); r = measure(P, tabs, nd, rlo=rlo, rhi=rhi, rsf=rsf, rsfix=rsfix); r.pop("D"); r["stars"], r["mass"] = stars(Z, cl, arm, host); r["arm"] = arm; return r
 if __name__ == "__main__":
     mode = sys.argv[1]; OUT = []
     def Q(s): print(s, flush=True); OUT.append(s)
@@ -62,13 +62,20 @@ if __name__ == "__main__":
         for arm in J: res = {int(c): r for c, r in J[arm].items()}; res = {c: {**r, "rs": {int(a): b for a, b in r["rs"].items()}} for c, r in res.items()}; W = grade(res, GAS); Wd[arm] = W; show(Q, arm, res, W); Q(""); words(Q, W, arm)
         if mode == "main": json.dump(dict(res=J, words=Wd), open(os.path.join(HERE, "blind_sky_main.json"), "w"), indent=1, default=float)
     else:
-        Z = sky(); tabs = {f: table(f) for f in FT}; red = Z["h_red"].astype(bool); z = Z["h_z"]; de, ra = Z["h_de"], Z["h_ra"]; md = np.median(de[Z["cl"] == 2]); mr = np.median(ra[Z["cl"] == 2])
-        R = {"50 to 300 kpc": dict(rlo=50.), "30 to 200 kpc": dict(rhi=200.), "window 1000 km/s": dict(win=1000.), "each host once": dict(once=True), "red hosts": dict(host=red), "blue hosts": dict(host=~red), "redshift below 0.10": dict(host=z < .1), "redshift above 0.10": dict(host=z >= .1), "declination above median": dict(host=de >= md), "declination below median": dict(host=de < md), "right ascension above median": dict(host=ra >= mr), "right ascension below median": dict(host=ra < mr), "background 1000 to 1500": dict(back="near"), "background 1500 to 3000": dict(back="wing"), "k 1.5": dict(k=1.5), "k 3": dict(k=3.), "rs x 0.7": dict(rsf=.7), "rs x 1.4": dict(rsf=1.4)}; J = {}
+        # rows: each graded with its own planted ratio and simulated ladder (blind_rowsims) where the row changes the estimator, the distances, the speeds or the redshifts
+        Z = sky(); tabs = {f: table(f) for f in FT}; red = Z["h_red"].astype(bool); z = Z["h_z"]; de, ra = Z["h_de"], Z["h_ra"]; md = np.median(de[Z["cl"] == 2]); mr = np.median(ra[Z["cl"] == 2]); RS_ = {cl: json.load(open(os.path.join(HERE, f"blind_rowsims_{cl}.json"))) for cl in (1, 2)}; M0 = json.load(open(os.path.join(HERE, "blind_sky_main.json")))["res"]["catalogue"]
+        R = {"as it is": {}, "50 to 300 kpc": dict(rlo=50.), "30 to 200 kpc": dict(rhi=200.), "window 1000 km/s": dict(win=1000.), "each host once": dict(once=True), "red hosts": dict(host=red), "blue hosts": dict(host=~red), "redshift below 0.10": dict(host=z < .1), "redshift above 0.10": dict(host=z >= .1), "declination above median": dict(host=de >= md), "declination below median": dict(host=de < md), "right ascension above median": dict(host=ra >= mr), "right ascension below median": dict(host=ra < mr), "background 1000 to 1500, k 2": dict(back="near", k=2.), "background 1500 to 3000, k 1.5": dict(back="wing", k=1.5), "background 1500 to 3000, k 2 (the plan's)": dict(back="wing", k=2.), "background moved by 6000, k 2": dict(back="far", k=2.), "rs x 0.7": dict(rsf=.7), "rs x 1.4": dict(rsf=1.4), "profile of the catalogue arm": None}; J = {}
         for arm in ("fresh", "catalogue"):
             for nm, kw in R.items():
-                if arm == "catalogue" and nm not in ("50 to 300 kpc", "window 1000 km/s", "red hosts", "blue hosts", "redshift below 0.10", "redshift above 0.10", "each host once"): continue
-                res = {cl: one(Z, arm, cl, tabs, 60, **kw) for cl in (2, 1)}; W = grade(res, GAS, drop=60); Q(f"\n[{arm}: {nm}] pairs class 2 {res[2]['n']}, class 1 {res[1]['n']}; width class 2 {fm([a[0] if a else None for a in res[2]['sd']], 0)}")
-                for f in FT: Q(f"  {f:9s} need raw class 2 {fm(pick(res[2], f)[0])} | class 1 {fm(pick(res[1], f)[0])} | grades {W[f]['grades_2']}")
-                words(Q, W, "  "); J[f"{arm}|{nm}"] = {f: {k: v for k, v in W[f].items() if k.startswith("word")} for f in FT}
+                if kw is None and arm == "catalogue": continue
+                for cl in (1, 2):
+                    if f"{arm}|{nm}" in RS_[cl]: SIM[arm, cl] = {k: np.array(v, float) for k, v in RS_[cl][f"{arm}|{nm}"].items()}
+                    else: SIM[arm, cl] = simtab()[arm, cl]
+                res = {cl: one(Z, arm, cl, tabs, 100, **(kw if kw is not None else dict(rsfix=[M0[str(cl)]["rs"][str(g)][0] for g in range(3)]))) for cl in (2, 1)}; W = grade(res, GAS, drop=60); Q(f"\n[{arm}: {nm}] pairs class 2 {res[2]['n']}, class 1 {res[1]['n']}; width class 2 {fm([a[0] if a else None for a in res[2]['sd']], 0)}")
+                for f in FT: Q(f"  {f:9s} need, ratio off, class 2 {fm(pick(res[2], f)[0] / np.maximum(SIM[arm, 2][f], 1))} err {fm(pick(res[2], f)[1])} | class 1 {fm(pick(res[1], f)[0] / np.maximum(SIM[arm, 1][f], 1))} | grades {', '.join(W[f]['grades_2'])}; class 1 alone {W[f]['word1_1']}")
+                words(Q, W, "  "); J[f"{arm}|{nm}"] = {f: {k: v for k, v in W[f].items() if k.startswith(("word", "grades", "raw3", "cor3"))} for f in FT}
+        m = J["fresh|as it is"]; mc = J["catalogue|as it is"]
+        for f in FT:
+            for w in ("word1_2", "word2", "word3"): Q(f"{f} {w}: {m[f][w]}; other words in rows: " + "; ".join(f"{k} -> {v[f][w]}" for k, v in J.items() if v[f][w] != m[f][w]))
         json.dump(J, open(os.path.join(HERE, "blind_sky_rows.json"), "w"), indent=1, default=float)
     open(os.path.join(HERE, f"blind_sky_{mode}.out"), "w").write("\n".join(OUT) + "\n")

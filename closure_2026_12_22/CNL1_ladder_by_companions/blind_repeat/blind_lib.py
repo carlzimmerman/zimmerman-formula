@@ -89,12 +89,13 @@ def counts(P, grp, W, vmax=700.):
     """ring counts within vmax km/s and expected background, for each draw of hosts (rows of W): arrays [draw, ring]"""
     a = np.isin(P.rg, grp) & (P.v < vmax) & (P.R >= RE[0]) & (P.R < RE[-1]); b = np.isin(P.brg, grp) & (P.bR >= RE[0]) & (P.bR < RE[-1]); nb = len(RE) - 1; ia, ib = np.digitize(P.R[a], RE) - 1, np.digitize(P.bR[b], RE) - 1; H = np.zeros((P.nh, nb)); B = np.zeros((P.nh, nb)); np.add.at(H, (P.h[a], ia), 1.); np.add.at(B, (P.bh[b], ib), P.bl[b] * 2 * vmax); return W @ (H * P.hw[:, None]), W @ (B * P.hw[:, None])
 def draws(nh, n, seed): r = np.random.default_rng(seed); return np.array([np.bincount(r.integers(0, nh, nh), minlength=nh) for _ in range(n)], "f4")
-def measure(P, tabs, ndraw=300, seed=1, rlo=30., rhi=300., rsf=1., rungs=range(NR), refit=True, minpairs=1):
+def measure(P, tabs, ndraw=300, seed=1, rlo=30., rhi=300., rsf=1., rungs=range(NR), refit=True, minpairs=1, rsfix=None):
     """need per rung on each footing (keys of tabs) with errors; dict"""
     W = np.vstack([np.ones((1, P.nh), "f4"), draws(P.nh, ndraw, seed)]); out = {"rs": {}, "sd": [None] * NR, "n": [0] * NR, "need": {f: [None] * NR for f in tabs}, "D": {f: [None] * NR for f in tabs}}; ir = {}
     for g in range(3):
         n, b = counts(P, np.flatnonzero(GROUP == g), W); lamr = .5; ir[g] = np.array([fit_rs(n[d], b[d], lamr) for d in range(len(W))]) + np.log(rsf) / np.log(RS[1] / RS[0]); ir[g] = np.clip(ir[g], 0, len(RS) - 1.001)
         if not refit: ir[g][:] = ir[g][0]
+        if rsfix: ir[g][:] = np.interp(np.log(rsfix[g]), np.log(RS), np.arange(len(RS)))
         out["rs"][g] = [float(np.exp(np.interp(x, np.arange(len(RS)), np.log(RS)))) for x in (ir[g][0], *np.percentile(ir[g][1:], [16, 84]))]
     for q in rungs:
         m = (P.rg == q) & (P.R >= rlo) & (P.R < rhi) & (P.v < P.win); out["n"][q] = int(m.sum())
