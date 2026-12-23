@@ -1,6 +1,6 @@
 # SBL1 departures, and choices the criteria leave open (first program)
 
-## Before the count (22 December, 21:33 to 21:55), no Simba signal beside the data yet
+## Before the count (22 December, 21:33 to 21:50), no Simba signal beside the data yet
 
 1. **Seen by the writer before the count:** WFI7's result, forecast and rows; the title of THQ1's main count (commit 284b94f507: halos nearer, Simba itself beyond its 99 per cent limit); and, through control 3, Simba's mean halo mass at 10^11 star masses. No line or choice was changed after these.
 2. **Lengths and masses.** Simba's catalogue gives comoving kpc and solar masses with h 0.68 put in. As WFI7 does for its own box, both are brought to H0 = 70 (factor 0.68 / 0.70, or 0.013 dex). Star masses are taken as they come, also as the point in the middle.
@@ -15,7 +15,7 @@
 11. The published numbers of control 3 are formulas written from memory.
 
 
-## After the count (22 December, 21:51 to 22:10)
+## After the count (22 December, from 21:50)
 
 12. `sbl1_after.py` was written after count and rows: other random draws, other shifts of the star masses, reading N with the published concentration. No vote.
 13. Nothing in `sbl1.py`, and no choice above, was changed after the first count.
