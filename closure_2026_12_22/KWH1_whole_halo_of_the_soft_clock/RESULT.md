@@ -91,7 +91,7 @@ The word stays the frozen one. OPR8 found the same hinge on its own (its weak po
 ## Not counted here
 
 - **Groups** have no vote in the frozen criteria: see test 5 above.
-- **How such a halo forms.** Nothing says how a core, a gap and a shell would come to rest. CLF6 finds that streams that pass through each other do not form even the core.
+- **How such a halo forms.** The equation does not bring it about by itself. CLF6 finds that streams that pass through each other do not settle into the halo; HSF1 and its blind twin HSF1B find the same for streams that collide and lose energy, on both footings. In a few starts that were already overdense, with a clock that was stiff early, both programs do show a small core, a gap and a shell of about 23 to 37 times the ordinary mass, at rest in some and still swinging in others. But in a galaxy of 1e10 Msun that core reaches only 4 to 16 kpc, and 45 to 100 per cent of the SPARC galaxies near that mass are measured further out than that. So what forms is not what the light and the rotation curves need.
 - Whether the whole halo is stable against swinging; more than one shell; the early universe (CTS1's history is assumed); neighbours' depth.
 - The clock pushes a little harder inside the gap than assumed. Leaving that out is mild.
 
