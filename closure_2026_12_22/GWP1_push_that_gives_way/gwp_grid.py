@@ -42,7 +42,7 @@ def run(fn, J, n):
         for i, _ in enumerate(ex.map(fn, J)):
             if (i + 1) % 40 == 0: print(i + 1, "of", len(J), "%.0f s" % (time.time() - t), flush=True)
     print("done", len(J), "%.0f s" % (time.time() - t), flush=True)
-CJ = sorted([(k, f, s, e, .35, "", {}) for e in EE for s in SET for k in KD for f in FT], key=lambda a: (a[2][3] == 1, a[2][0] == "A", EE.index(a[3])))  # order only: rule B with L2 first + [(k, f, (r, x, 0, 1), .4, .35, "", {}) for r, x in RULES for k in KD for f in FT]
+CJ = sorted([(k, f, s, e, .35, "", {}) for e in EE for s in SET for k in KD for f in FT], key=lambda a: (a[2][3] == 1, a[2][0] == "A", EE.index(a[3]))) + [(k, f, (r, x, 0, 1), .4, .35, "", {}) for r, x in RULES for k in KD for f in FT]  # order only: rule B with L2 first, the rows without a loss last
 def cw(f, s): return word(f, lambda k, e: json.load(open(cpath(k, f, s, e))))
 if __name__ == "__main__":
     md = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 8; pt = slice(int(sys.argv[3]), None, int(sys.argv[4])) if len(sys.argv) > 4 and md not in ("gal", "big") else slice(None)

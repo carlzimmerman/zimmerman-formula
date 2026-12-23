@@ -1,0 +1,16 @@
+# GWP1 departures and additions
+
+2026-12-23. What differs from `FROZEN_CRITERIA.md` (cb38fd54eb) or was added to it. None changes a line, a rule or a word.
+
+1. **"No limit" is 1e30 in the programs,** not 1e9 as section 6 has it. The known answers were run with 1e9 as frozen and give the stored runs back.
+2. **Some runs were seen before the grid was complete.** The first cluster runs (rule A, E_c = 1) were read to time them. After that the order was changed: rule B with loss form L2 first, then the rest. The list of settings, the lines and the grade are as frozen; only the order moved.
+3. **The cluster program was made about twice as fast** after the first seven runs (no search in the body's table, eighth power by squaring). A first fast version differed by rounding only and gave 1.8 per cent at one radius against a line of 0.1 per cent; it was changed until it repeats the first program to the last digit. Moving one starting radius by one part in 1e12 in the first program moves the mass at 100 kpc by up to 1 per cent and at 50 kpc by up to 40 per cent, so **single runs at 50 kpc are not trustworthy** and 100 kpc is good to about 1 per cent.
+4. **Momentum under L2.** The loss rule keeps the momentum of a place if all matter there loses alike (Lean). With L2 neighbours can differ in whether the push still holds them; then it is kept only nearly.
+5. **Galaxy radii** also include R/4 and R/2 (R is the let-go radius). More radii can only make "on the law" harder.
+6. **3e11 Msun** (section 5) needs a scale radius, which HEQ4 does not give: 11 kpc, chosen by hand, the row's own trend continued.
+7. **Added, no vote:** runs without a loss at history 0.4 for all 11 numbers.
+8. **Added, no vote:** `gwp_stir.py`, a known answer for rule B's random speed. The program's own lines, cut out as they stand, read 300 km/s as 299.5, two streams at +-400 as 230.9 (wanted 230.9), and a smooth fall as 2.
+9. **Resolution** is TCL2's D2: 24,000 + 8,000 shells and half steps. Section 2 did not name it.
+10. **The control on the FRAGILE rows** is printed beside the settings. Without a push the clusters read CANNOT TELL at 50 kpc and with sideways motion 0.2, both by being too heavy, so on those two rows no setting can be asked to do better than that.
+
+Termination line: GWP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
