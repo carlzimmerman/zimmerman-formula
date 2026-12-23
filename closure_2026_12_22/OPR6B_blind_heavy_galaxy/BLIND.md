@@ -6,7 +6,7 @@
 
 **Word: GAP LEFT [NO TEST THERE] on both footings.** Below about 4 per Mpc these curves cannot tell. Above about 5 (canonical) and 4 (alt) they turn against the extra pull.
 
-36 heavy galaxies, 30 with three usable points (370 / 383 points). Last point at a median of 0.41 of R_3; the farthest is UGC09133 at 0.78. At mu_K = 2.5 the extra pull adds 0.2 to 5.3 per cent to the speed at the last point.
+36 heavy galaxies, 30 with three usable points (370 / 383 points). Last point at a median of 0.40 of R_3; the farthest is UGC09133 at 0.78. At mu_K = 2.5 the extra pull adds 0.2 to 5.3 per cent to the speed at the last point.
 
 | mu_K | canonical A +- s | D_S | Z | Zf | alt A +- s | D_S | Z | Zf |
 |---|---|---|---|---|---|---|---|---|
