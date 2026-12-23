@@ -11,7 +11,7 @@ def skies(sky, ra, de):
     """in the sky wanted; and a label (fresh KiDS cells, or DECADE north)"""
     k = dict(np.load(os.path.join(X, "fsk1", "sky.npz"))); k["wrap"] = 0.; F, O = cells(k, k["FRESH"], ra, de), cells(k, k["OLD"], ra, de); ki = (F | O) & (ra > 120) & (ra < 245) & (np.abs(de) < 6.9)
     if sky.startswith("kids"): return ki, F
-    n = dict(np.load(os.path.join(W, "sky.npz"))); return cells(n, n["M"], ra, de) & ~(F | O), (ra > 95) & (ra < 285)
+    n = dict(np.load(os.path.join(W, "sky_C.npz" if sky in ("sdss", "deep") else "sky_A.npz"))); return cells(n, n["M"], ra, de) & ~(F | O), (ra > 95) & (ra < 285)
 def main(part, sky):
     if part == "C": D = np.load(os.path.join(W, "sdss.npz")); ra, de, z, lm, q = (D[k].astype(float) for k in ("ra", "dec", "z", "lm", "red")); fl = ap = np.zeros(len(z))
     else: ra, de, z, lm, q, fl, ap = load(sky == "kidsold")

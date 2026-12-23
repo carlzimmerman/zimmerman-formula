@@ -1,6 +1,6 @@
-"""SUP2 step 0: DECADE's selected shapes round DESI's lone galaxies, from NOIRLab Astro Data Lab (table delve_dr3.decade_shear, anonymous), by HEALPix cell. Six columns: ra, dec, g1, g2, weight, distance bin. Resumable: a finished block is a file and is skipped. No signal is computed here. python3 -B sup2_fetch.py <threads> <block size> [order] (order = the list of sup2_order.py, addendum A3) -> _external_data/sup2/raw/<first cell>_<last cell>.npy, fetch.log"""
+"""SUP2 step 0: DECADE's selected shapes round DESI's lone galaxies, from NOIRLab Astro Data Lab (table delve_dr3.decade_shear, anonymous), by HEALPix cell. Six columns: ra, dec, g1, g2, weight, distance bin. Resumable: a finished block is a file and is skipped. No signal is computed here. python3 -B sup2_fetch.py <threads> <block size> [order] (order = the list of sup2_order.py, addendum A3) -> _external_data/sup2/raw/<first cell>_<last cell>.npy, fetch.log. Stored as whole numbers: ra and dec times 1e5, shapes times 1e4, weight times 100, bin."""
 import shutil; import os, sys, time, io, json, hashlib, threading, urllib.request, urllib.parse, urllib.error; import numpy as np; from concurrent.futures import ThreadPoolExecutor
-HERE = os.path.dirname(os.path.abspath(__file__)); X = os.path.join(HERE, "..", "..", "_external_data"); W = os.path.join(X, "sup2"); RAW = os.path.join(W, "raw"); URL = "https://datalab.noirlab.edu/query/query"; NT = int(sys.argv[1]); BL = int(sys.argv[2]) if len(sys.argv) > 2 else 4; LK = threading.Lock(); T0 = time.time(); st = dict(rows=0, bytes=0, done=0, fail=0)
+HERE = os.path.dirname(os.path.abspath(__file__)); X = os.path.join(HERE, "..", "..", "_external_data"); W = os.path.join(X, "sup2"); RAW = os.path.join(W, "raw"); URL = "https://datalab.noirlab.edu/query/query"; NT = int(sys.argv[1]); BL = int(sys.argv[2]) if len(sys.argv) > 2 else 4; LK = threading.Lock(); T0 = time.time(); SC = np.array([1e5, 1e5, 1e4, 1e4, 1e2, 1]); st = dict(rows=0, bytes=0, done=0, fail=0)
 COL = "round(ra::numeric,5) AS ra,round(dec::numeric,5) AS dec,round(mcal_g_1_noshear::numeric,4) AS g1,round(mcal_g_2_noshear::numeric,4) AS g2,round(mcal_w_noshear::numeric,2) AS w,mcal_sel_noshear AS b"; CUT = "mcal_sel_noshear>0 AND mcal_flags=0 AND flags_footprint=1 AND flags_foreground=0"
 need = np.load(os.path.join(X, "sup1", "need.npy")); m = np.genfromtxt(os.path.join(X, "sup1", "map.csv"), delimiter=",", skip_header=1).astype(int); exp = np.zeros(12 * 64 ** 2); exp[m[:, 0]] = m[:, 1] * 1000.
 def log(s):
@@ -28,11 +28,15 @@ def ask(a, z):
 def get(b):
     a, z = b; f = os.path.join(RAW, f"{a}_{z}.npy")
     if os.path.exists(f): return
-    if shutil.disk_usage(RAW).free < 5e9: log('DISK below 5 GB free, stopped'); os._exit(3)
+    for w in range(61):                              # swap comes and goes: wait for room, up to an hour
+        if shutil.disk_usage(RAW).free > 4e9: break
+        if w % 10 == 0: log('DISK below 4 GB free, waiting')
+        time.sleep(60)
+    else: log('DISK still full, stopped'); os._exit(3)
     for k in range(4):
         t = time.time(); door, r = ask(a, z); d = np.loadtxt(io.BytesIO(r), delimiter=",", skiprows=1, ndmin=2) if r.count(b"\n") > 1 else np.zeros((0, 6)); e = exp[a:z + 1].sum()
         if not (r.endswith(b"\n") and abs(len(d) - e) < 6 * np.sqrt(1000 * max(e, 3000)) + .05 * e): log(f"{a}_{z} {door}: {len(d)} rows against {e:.0f} expected, asked again"); time.sleep(20); continue
-        np.save(f + ".tmp.npy", d.astype("f8")); os.replace(f + ".tmp.npy", f)
+        np.save(f + ".tmp.npy", np.round(d * SC).astype("i4"));                 # whole numbers: half the disk, nothing lost os.replace(f + ".tmp.npy", f)
         with LK: st["rows"] += len(d); st["bytes"] += len(r); st["done"] += 1; n = st["done"]
         log(f"{a}_{z} {door} rows {len(d)} (expected {e:.0f}) {len(r)} B {time.time() - t:.0f} s sha256 {hashlib.sha256(r).hexdigest()[:16]} | {n} blocks, {st['rows'] / 1e6:.2f} M rows, {time.time() - T0:.0f} s"); return
     with LK: st["fail"] += 1

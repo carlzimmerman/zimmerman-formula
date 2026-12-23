@@ -18,10 +18,11 @@ for f in glob.glob(W+"raw/*_*.npy"):
 T=E.sum(0); print("already on disk: share of information DESI %.2f SDSS %.2f"%tuple((E*have).sum(1)/E.sum(1)))
 todo=np.setdiff1d(np.union1d(need,need2),np.flatnonzero(have)); todo=todo[n[todo]>0]
 # quads of neighbouring cells, most information per row first
-qd=todo//4; uq=np.unique(qd); B=[]
-for s in uq:
-    v=todo[qd==s]
-    for c in np.split(v,np.flatnonzero(np.diff(v)>1)+1): B.append((T[c].sum()/max(n[c].sum(),8),c))    # a gap splits a run, so no cell is fetched twice
+miss=~have&(n>0); # parents of 16 cells
+qd=todo//16; uq=np.unique(qd); B=[]
+for s_ in uq:
+    v=todo[qd==s_]; cutat=[i+1 for i in range(len(v)-1) if have[v[i]:v[i+1]+1].any() or v[i+1]-v[i]>3]     # small gaps are fetched along; a cell on disk or a wide gap splits a run
+    for c in np.split(v,cutat): c=np.arange(c.min(),c.max()+1); B.append((T[c].sum()/(12+.15*n[c].sum()),c))   # information per second: a request costs about 12 s and 0.15 s per thousand rows
 B.sort(key=lambda v:-v[0]); cum=np.cumsum([T[c].sum() for _,c in B])+ (T*have).sum(); rows=np.cumsum([n[c].sum() for _,c in B])/1e3
 for f in (.5,.6,.7,.75,.8,.85,.9,.95,.99): i=np.searchsorted(cum/T.sum(),f); s=np.isin(np.arange(49152),np.concatenate([c for _,c in B[:i+1]]))|have; print("information %.2f: %d more blocks, %.1f M rows; DESI %.2f SDSS %.2f"%(f,i+1,rows[i],*((E*s).sum(1)/E.sum(1))))
 np.save(W+"order.npy",np.array([[c.min(),c.max()] for _,c in B])); np.save(W+"info_map.npy",E)

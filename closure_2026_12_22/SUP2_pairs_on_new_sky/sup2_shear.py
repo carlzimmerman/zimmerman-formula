@@ -3,7 +3,8 @@ import os, sys, time, ctypes; sys.dont_write_bytecode = True; HERE = os.path.dir
 from fsk1_shear import np, run, legacy, grid, randoms, patches, DC, KG2SUN, W as WF, NP
 W = os.path.join(HERE, "..", "..", "_external_data", "sup2"); T0 = time.time(); nm, k = sys.argv[1:3]; far = len(sys.argv) > 3; O_ = os.path.join(W, nm); m = np.load(os.path.join(O_, "mem.npz")); LIB = ctypes.CDLL(os.path.join(WF, f"loop_0.{k}.so")); kids = nm.split("_")[1].startswith("kids"); RA0 = 95.; con = (lambda r: r) if kids else (lambda r: RA0 + (r - RA0) % 360); ND, nm_, K = m["fra"].shape
 if kids: G_ = legacy(); sky = np.load(os.path.join(WF, "sky.npz")); mask = sky["FRESH"] | sky["OLD"]
-else: x = np.load(os.path.join(W, "sources.npy")); x = x[:, x[5] > .6] if far else x; G_ = grid(x); del x; sky = np.load(os.path.join(W, "sky.npz")); mask = sky["M"]
+else:
+    c_ = "C" if nm[0] == "C" else "A"; x = np.load(os.path.join(W, f"sources_{c_}.npy"), mmap_mode="r"); I_ = np.load(os.path.join(W, f"grid_{c_}.npz")); G_ = grid(np.array(x[:, x[5] > .6])) if far else (np.asarray(x), I_["i"], *(int(I_[k_]) for k_ in ("nx", "ny")), *(float(I_[k_]) for k_ in ("r0", "d0"))); sky = np.load(os.path.join(W, f"sky_{c_}.npz")); mask = sky["M"]
 def rnd(q, pt, rng, NR):
     if kids: return randoms(mask, sky, q, pt, rng, NR)
     F = sky["F"]; c = float(sky["c"]); a, b = np.nonzero(F); dc = np.cos(np.radians(float(sky["D0"]) + (b + .5) * c)); rr = float(sky["R0"]) + a * c; pp = np.tile(pt, NR); out = np.zeros((len(pp), 2)); kk = np.clip(np.searchsorted(q, rr, side="right") - 1, 0, NP - 1)
