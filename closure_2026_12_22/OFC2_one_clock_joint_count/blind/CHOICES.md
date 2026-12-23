@@ -1,0 +1,17 @@
+# Choices of the blind second program of OFC2, written before any joint count, row C, or table P of this lane was computed
+
+**Already seen:** this writer's own OFC1 numbers (D against R, Q1, Q2 = 5.06 / 4.97 errors), the published outputs of OPR6, WGH1 and MGP1 (so rows H and P are roughly known), and the hand estimates in the frozen page. Not seen: anything of OFC2's first program or OFC1's first program.
+
+1. **P** is scanned from 2e5 to 1e8 (km/s)^2 in steps of 4 per cent. n = 1 is described by mu = (4 pi G x 1e15/P)^(1/2).
+2. **Row C, real clusters.** The constant P(R) is the one that gives the measured cold mass inside R. If several R give the asked P, the one with the smallest A counts (kind). If none does, the R with the nearest P is taken. R from 0.15 Mpc to R200 in steps of 4 per cent, straight lines between. Core radius 100 kpc.
+3. **Row C, offset and scatter.** Planted standing halos with the same n and the same P as asked, each cluster's own gas and stars, depth set by the measured cold mass inside R500; 300 skies with the real errors (OFC1 blind draws). Done at 10 values of P for each n, straight lines in ln P between. The error is the scatter and the common 0.2 in squares. Planted halos are searched for R within a factor 2.5 of their true edge, to save time.
+4. **Row H.** T(curves, mu) - T(curves, 0) from opr6_grade.json (T less chi2 of the lensing). Its smallest value is at mu 0.
+5. **Row P.** WGH1's score per voting row and per draw, squared, minus the square of the same data row and draw with no push. The forward rows (held 3, lag, back first, halos times alpha) use the main data, so their zero is the main row's. Smallest over the rows, for the published draw and for the mean over the twelve other draws of each draw's smallest; the smaller of these two counts, as in WGH1. The scores are recomputed from WGH1's stored table; it must give back WGH1's published numbers.
+6. **Pairs at mu 6.3 and 10:** new forward runs with MGP1's own library, 3.8 Gyr, same draws, on the simulated pairs already stored by another lane, used only if they give back WGH1's stored forecasts at 3.5. If not: MGP1's 4.2 Gyr forecasts, scaled to agree at 3.5.
+7. **Other shapes in galaxies.** Ordinary matter as a point, starting at 0.01 R_3; inside R_3 the clock's charge adds to the source, outside only the clock's own depth screens, depth to zero far away. The pull is continuous at R_3. For n = 3 the charge near the centre depends weakly on the starting radius.
+8. **Push of a neighbour:** rule 6's halo charge of a galaxy of 1e11 Msun, spread inside R_3 as the law says, no ordinary matter, the clock responding everywhere (CLF2's control 2). Push left over at d = the charge seen at d over the halo charge inside d. The average over the four distances is matched to that of n = 1 in the same setting.
+9. If a shape gives less extra pull or less screening than the softest n = 1 clock solved (mu 0.3), that softest mu is taken; stiffer than the stiffest solved (about 16): that one.
+10. **Rows.** Core mass 20 per cent lower as in OFC1's blind program (the planted halos do not change, because the mass inside R500 does not). Push matched at 200 to 500 kpc: the average of 275 and 425 kpc.
+11. **X with a row left out:** the constant is chosen anew.
+12. **Check (b):** 20 made-up skies; the tables H and P are lowered by their value at mu 4 and cut at zero.
+13. **Check (c):** the sabotage replaces the real clusters' cold mass by a standing clock of mu 3 with the same mass inside R500, no errors; rows H and P stay.
