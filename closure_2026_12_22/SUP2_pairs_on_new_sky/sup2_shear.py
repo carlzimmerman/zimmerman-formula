@@ -17,4 +17,4 @@ for d in range(ND):
     a, b, z = (np.concatenate([v[d][::2], v[d][1::2]], 1).ravel() if two else v[d].ravel() for v in (m["fra"], m["fde"], m["fz"])); a = con(a); t = pt(a); o = run(LIB, G_, a, b, z, ch(z)); r = one(a, b, z, t, 2, 11 + d); back = lambda v: (lambda y: np.stack([y[:, :K], y[:, K:]], 1).reshape(nm_, K, *v.shape[1:]))(v.reshape(nm_ // 2, 2 * K, *v.shape[1:])) if two else v.reshape(nm_, K, *v.shape[1:]); S.append(back(o)); SR.append(back(r)); SP.append(back(t)); print(nm, k, "draw", d, f"{time.time() - T0:.0f} s", flush=True)
 S, SR, SP = np.concatenate(S, 1), np.concatenate(SR, 1), np.concatenate(SP, 1)            # member, 100 singles, 5 sums, rings
 for v in (p, pr, S, SR): v[..., :2, :] *= KG2SUN
-np.savez(os.path.join(O_, f"sums{k}{'far' if far else ''}.npz"), p=p, pr=pr, ppatch=pt(rs), pNR=10 * ND, s=S, sr=SR, spatch=SP, sNR=2)
+np.savez(os.path.join(O_, f"sums{k}{'far' if far else ''}.npz"), p=p, pr=pr, ppatch=pt(rs), pNR=10 * ND, s=S.astype('f8' if kids else 'f4'), sr=SR.astype('f8' if kids else 'f4'), spatch=SP, sNR=2)
