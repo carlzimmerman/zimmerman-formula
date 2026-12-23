@@ -4,9 +4,9 @@ def P_(s): print(s, flush=True); OUT.append(s)
 def within(c, k, ra, de, z):
     """rows k of the catalogue that are in a list of positions (1 arcsec, 0.001 in redshift)"""
     d, i = cKDTree(uv(ra, de)).query(uv(c["ra"][k], c["de"][k])); return (d * 206265 < 1) & (np.abs(z[i] - c["z"][k]) < .001)
-def chance(c, k):
+def chance(c, k, all_=False):
     """share of targets like this one that have a measured redshift: 0.5 magnitudes in r, and as many other targets within 3 arcmin (cut at the edges of eight equal shares)"""
-    s = np.flatnonzero((np.abs(c["de"]) < 9) & (c["ra"] > 118) & (c["ra"] < 247)); u = uv(c["ra"][s], c["de"][s]); n = cKDTree(u).query_ball_point(u, np.radians(.05), return_length=True, workers=3) - 1; q = np.quantile(n, np.linspace(0, 1, 9)[1:-1]); b = np.searchsorted(q, n, "right") + 8 * np.clip(((c["ap"][s] - 15) / .5).astype(int), 0, 9); ms = (c["fl"][s] == 0) | (c["fl"][s] == -1); p = np.bincount(b, ms, 80) / np.maximum(np.bincount(b, minlength=80), 1); f = np.full(len(c["z"]), np.nan); f[s] = p[b]; return f[k]
+    s = np.arange(len(c["z"])) if all_ else np.flatnonzero((np.abs(c["de"]) < 9) & (c["ra"] > 118) & (c["ra"] < 247)); u = uv(c["ra"][s], c["de"][s]); n = cKDTree(u).query_ball_point(u, np.radians(.05), return_length=True, workers=3) - 1; q = np.quantile(n, np.linspace(0, 1, 9)[1:-1]); b = np.searchsorted(q, n, "right") + 8 * np.clip(((c["ap"][s] - 15) / .5).astype(int), 0, 9); ms = (c["fl"][s] == 0) | (c["fl"][s] == -1); p = np.bincount(b, ms, 80) / np.maximum(np.bincount(b, minlength=80), 1); f = np.full(len(c["z"]), np.nan); f[s] = p[b]; return f[k]
 if __name__ == "__main__":
     c = cat(); S = np.load(os.path.join(EXT, "fsk1", "sky.npz")); F, H = S["FRESH"], S["FRESH"] | S["OLD"]; i, j = np.floor((c["ra"] - 120) / .1).astype(int), np.floor((c["de"] + 7) / .1).astype(int); on = (i >= 0) & (i < 1250) & (j >= 0) & (j < 140); fr = np.zeros(len(i), bool); fr[on] = F[i[on], j[on]]; on[on] = H[i[on], j[on]]
     ms = (c["fl"] == 0) | (c["fl"] == -1); h = np.flatnonzero(on & ms & (klass(c["z"], c["lm"]) >= 0)); ok = lone(c, h); st = lone(c, h, .5); k = h[ok]; z, lm, red, fresh = c["z"][k], c["lm"][k], c["q"][k] == 1, fr[k]; kl = klass(z, lm)
