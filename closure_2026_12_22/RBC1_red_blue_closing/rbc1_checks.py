@@ -14,7 +14,7 @@ for sky, a, b, cf in (("new sky", "a", "b", "f0"), ("DESI sky", "c", "d", "idx")
         z = np.load(os.path.join(A, "knd1", "chk", tr + ".npz")); r, nb = z["r"], int(z["nb"]); sg = r[:nb, 5:].mean(0); be, bx = r[:, 0] - z["e"], r[:, 2] - z["lX"][0]; P(f"  KND1 KA1 {tr}: slope back less planted {judge(f'{sky} {tr} e', be.mean(), be.std(), len(r), .05)}, {cov(f'{sky} {tr} e cover', np.mean(np.abs(be) < sg[0]), .55, .8)}; ln X_S {judge(f'{sky} {tr} XS', bx.mean(), bx.std(), len(r), .10)}, {cov(f'{sky} {tr} XS cover', np.mean(np.abs(bx) < sg[2]), .55, .8)}; error of ln X_S {sg[2]:.2f}")
     z = np.load(os.path.join(A, "knd1", "chk", "SHUFFLE2.npz"))["r"][:, 0]; P(f"  KND1 KA2, central speeds shuffled: slope {judge(f'{sky} KA2 shuffle', z.mean(), z.std(), len(z), .05)}")
     if PART == "main": continue
-    P(f"{sky}, second program"); J = json.load(open(os.path.join(M, "rbs1_" + cf, "mocks.json")))
+    P(f"{sky}, second program"); mj = os.path.join(M, "rbs1_" + cf, "mocks.json"); J = json.load(open(mj)) if os.path.exists(mj) else (P("  RBS1 mocks: STILL RUNNING, see DEPARTURES D7; they can touch only the second program's X in word A"), {})[1]
     for k, v in J.items():
         if not isinstance(v, dict): continue
         for q in ("red", "blue"):

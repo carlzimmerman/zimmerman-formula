@@ -2,6 +2,8 @@
 
 2026-12-22. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. No pull is computed, so the two footings share one word.
 
+**Note, the same day (lane RBC1, `../RBC1_red_blue_closing/CLOSING.md`).** The gas this page looked for may be needed more than KND1 said: among red galaxies the need climbs with central speed faster than the weighed stars do, in two programs and on both footings (power +1.05 +- 0.39, second program +1.38 +- 0.39; fragile, not seen for the loneliest hosts). The words here do not change.
+
 ## Answer
 **DOES NOT CLIMB [FRAGILE]**, on 140 nearby galaxies, in both programs. In plain words: no climb is shown, and over the whole sample the climb that KND1's gas would ask for is just excluded. **In galaxies as big as KND1's, or with the X-rays of ordinary stars taken off, the needed climb is still allowed.** So this gives the law no support here, and it does not rule the gas out.
 
