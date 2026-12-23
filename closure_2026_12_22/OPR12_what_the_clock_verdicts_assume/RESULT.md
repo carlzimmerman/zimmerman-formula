@@ -1,6 +1,6 @@
 # OPR12: what the verdicts on the clock assume
 
-2026-12-22, 23:26. Audit of pages, programs and printed outputs by three readers, checked by the lead, plus one new count (amendment A1). Information only; adopts nothing; moves no gate word; no lane's own word is changed here. kappa = 1/2, 5.41 and L* are FITTED. Canonical / alt, never pooled.
+2026-12-22, 23:26; **final after the blind program, 2026-12-23, 00:16 (section at the end).** Audit of pages, programs and printed outputs by three readers, checked by the lead, plus one new count (amendment A1). Information only; adopts nothing; moves no gate word; no lane's own word is changed here. kappa = 1/2, 5.41 and L* are FITTED. Canonical / alt, never pooled.
 
 ## The answer
 
@@ -26,7 +26,7 @@
 
 For the threshold clock the cluster number is one radius (R500, FCP1); the cores are not counted, and they are where a law alone does worst.
 
-**Which sky is right is not decided.** Leaving the pairs out is too kind: the sky does hold such galaxies, about half of them near the centre (WFI15). Some of the slowness may be real, since galaxies that have sunk by friction do move slower. The truth probably lies between the first and the last column. One program, not blind; the reader's first rough numbers point the same way.
+**Which sky is right is not decided.** Leaving the pairs out is too kind: the sky does hold such galaxies, about half of them near the centre (WFI15). Some of the slowness may be real, since galaxies that have sunk by friction do move slower. The truth probably lies between the first and the last column. The blind second program gives the same words in all three skies; it thinks the truth lies nearer the first column than I wrote here (last section).
 
 ## The verdicts
 
@@ -73,6 +73,23 @@ OFC1 takes the clusters' core masses from hot gas and assumes a common error of 
 - A1 has one program. One check failed as written: DESI over the sky as it is returns WGH1's stored ratios to 0.003 in 244 of 260 numbers, but 7 differ by more than 0.01 and one by 0.048 (the width fit reads its answer off a grid). The scores on record come back to 0.01.
 - Many numbers of the readers are their own quick runs, marked so in their reports and not repeated. The words above use printed numbers or A1's, except CLF3's, which the lead checked in the program: the velocity error is indeed not used.
 - Not audited: the published papers behind the Bullet, the shear pipelines, the pair programs' code beyond the parts that make the score.
+
+## The blind second program
+
+`blind/README.md`, written from the amendment alone. It found the orphans, their speeds and the moves with its own code.
+
+| light and pairs, KWH1's clock | sky as it is | speeds raised | pairs left out | half of the pairs left out |
+|---|---|---|---|---|
+| canonical, main / blind | 3.36 / 3.54 | 2.27 / 2.46 | 0.49 / 0.73 | not run / 2.62 |
+| alt, main / blind | 4.09 / 4.17 | 3.02 / 3.14 | 2.08 / 1.87 | not run / 3.35 |
+
+- **Every word is the same in all three skies.** With clusters too: 5.46 / 5.61, 4.83 / 5.16, 4.22 / 4.60 against my 5.35 / 5.61, 4.74 / 5.07, 4.19 / 4.57. The orphans' shares and speeds agree.
+- **Its view of which sky is right:** between the sky as it is and the one with half of the orphans' pairs left out. Real galaxies do sink by friction, and survivors that lost most of their mass are slow too in part of the range. There KWH1's clock on canonical sits on the line of 3. Its word: cannot tell.
+- **Lane LHL1 leans the other way.** In a simulation with gas and stars, galaxies like the pairs' move at least as fast as their neighbours, which would put the truth near "speeds raised" or past it. Its own word is CANNOT TELL as well, by a veto fixed beforehand, and it is under review. So the two disagree on where the truth lies, and **which sky is right stays open.**
+- **Its slips, named by itself:** a first pass used the wrong star masses and its scores were seen before the repair; KWH1's pair score on canonical at 3.5 and 5 per Mpc comes back 0.23 and 0.18 too high, outside the asked 0.15. It traces that to the record's time step, which is too long for close passages and flatters the clock by up to 0.2.
+- It scores a stiffness of 2 beyond "no clock" (4.92 / 5.16 as it is), the table above without that step (5.6 / 5.8). Where I scored it the same way the two agree (4.95 / 5.14).
+- **A flaw in "speeds raised", found by LHL1:** the factors come from companions of all masses. For galaxies as heavy as the pairs' the lost ones are slower by the same factor, 1.7 to 1.9, out to the halo's edge, while the table falls below 1 far out in light halos. Few orphans sit there.
+- Every pair score carries a noise of 0.1 to 0.3 from the random directions of view alone (LHL1).
 
 Files: `opr12_score.out`, `opr12_clusters.out`, `opr12_pairs_sky.out`, `opr12_pairs_prep.out`.
 
