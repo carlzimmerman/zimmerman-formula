@@ -2,6 +2,8 @@
 """OPR6B, rotation curves (criteria section 5; PLAN.md steps 1 and 2).
   python3 -B oprb_curves.py power   -> galaxies, points, s(mu_K), curve mocks. Prints NO A.   (oprb_curves_power.out)
   python3 -B oprb_curves.py fit     -> A per mu_K, D_S, the curves-alone word                 (oprb_curves_fit.out, .json)
+  python3 -B oprb_curves.py info    -> the same with all radii inside R_3 (information only)   (oprb_curves_info.out)
+  python3 -B oprb_curves.py wrong0  -> sabotage 1b (DEPARTURES.md, 3): Vobs = the law, errors a tenth (oprb_curves_planted_wrong0.out)
   python3 -B oprb_curves.py wrong   -> sabotage 1: Vobs = model at A = 1, mu_K = 3.5, errors a tenth (oprb_curves_planted_wrong.out)
 Information only; adopts nothing; changes no gate word; kappa = 1/2 FITTED; footings never pooled."""
 import json, os, sys, time
@@ -42,13 +44,13 @@ def prepare(f, allpoints=False):
 def model2(q, th, dV, f):
     A, yd, yb, d = th; gb = (q["vg"] * np.abs(q["vg"]) + YD * 10 ** yd * q["vd"] ** 2 + YB * 10 ** yb * q["vb"] ** 2) / q["c"]
     return (1 + d) * q["c"] * H.law(np.maximum(gb, 0)) + A * dV
-def fitA(q, j, f, V=None, e=None):
+def fitA(q, j, f, V=None, e=None, more=()):
     V = q["V"] if V is None else V; e = q["e"] if e is None else e; dV = q["dV"][j]
     ci = V / np.tan(np.radians(q["inc"])) * np.radians(q["einc"]) * (1.0 if e is q["e"] else 0.1); L = np.linalg.cholesky(np.diag(e ** 2) + np.outer(ci, ci)); Li = np.linalg.inv(L); sd = q["eD"] / q["D"]
     def res(th): return np.concatenate([Li @ (V - np.sqrt(np.maximum(model2(q, th, dV, f), 1.0))), [th[1] / 0.1, th[2] / 0.1, th[3] / sd]])
     best = None; sc = np.median(q["V02"]) / np.median(dV)                         # A in units that make the pull double
-    for a0 in (0.0, 1.0, -0.2 * sc, 0.5 * sc):
-        s = least_squares(res, [a0, 0, 0, 0], x_scale=[max(0.1 * sc, 1e-6), 0.1, 0.1, sd], method="trf", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=400)
+    for st in [[a0, 0, 0, 0] for a0 in (0.0, 1.0, -0.2 * sc, 0.5 * sc)] + [list(m) for m in more]:
+        s = least_squares(res, st, x_scale=[max(0.1 * sc, 1e-6), 0.1, 0.1, sd], method="trf", xtol=1e-12, ftol=1e-12, gtol=1e-12, max_nfev=400)
         if best is None or s.cost < best.cost - 1e-9: best = s
     cf = lambda th: 0.5 * np.sum(res(th) ** 2); JJ = best.jac.T @ best.jac; gn = np.linalg.inv(JJ); h = 0.05 * np.sqrt(np.diag(gn)); x = best.x; Hs = np.zeros((4, 4))
     for a in range(4):
@@ -62,6 +64,15 @@ def together(A, s):
 def DS(A, s): return np.array([0.0] + [(1 - 2 * a) / x ** 2 for a, x in zip(A, s)])
 def run_all(f, qs, V=None, e=None):
     fits = [[None] + [fitA(q, j, f, None if V is None else V[i], None if e is None else e[i]) for j in range(1, len(GRID))] for i, q in enumerate(qs)]
+    for i, q in enumerate(qs):                                                     # restarts from the other mu_K's minima, A scaled by the size of dV2 (DEPARTURES.md, 4)
+        z = [None] + [float(np.median(q["dV"][j])) for j in range(1, len(GRID))]; old = fits[i]; mult = [None] + [np.array(x["th"]) * [z[j], 1, 1, 1] for j, x in enumerate(old) if x is not None]
+        dist = [mult[1]]
+        for m in mult[2:]:
+            if all(np.any(np.abs(m - d) > 0.02 * np.abs(d) + 1e-3) for d in dist): dist.append(m)
+        if len(dist) > 1:
+            for j in range(1, len(GRID)):
+                new = fitA(q, j, f, None if V is None else V[i], None if e is None else e[i], more=[m / [z[j], 1, 1, 1] for m in dist])
+                if new["c2"] < old[j]["c2"] - 1e-6: fits[i][j] = new
     co = [together([x[j]["A"] for x in fits], [x[j]["s"] for x in fits]) for j in range(1, len(GRID))]; return fits, co
 def ratio25(qs, fits, co):
     """mean A at each mu_K if mu_K = 2.5 is true: size of dV2(2.5) over dV2(mu_K), weighted over galaxies"""
@@ -76,7 +87,7 @@ def ratio25(qs, fits, co):
 if __name__ == "__main__":
     mode = sys.argv[1]; L = []; J = {}
     def P(s): print(s, flush=True); L.append(s)
-    stem = {"power": "oprb_curves_power", "fit": "oprb_curves_fit", "wrong": "oprb_curves_planted_wrong", "info": "oprb_curves_info"}[mode]
+    stem = {"power": "oprb_curves_power", "fit": "oprb_curves_fit", "wrong": "oprb_curves_planted_wrong", "info": "oprb_curves_info", "wrong0": "oprb_curves_planted_wrong0"}[mode]
     P(f"OPR6B rotation curves, step '{mode}'. Information only; adopts nothing; footings never pooled.")
     if mode == "power":
         tb = table(); dv = []
@@ -94,6 +105,7 @@ if __name__ == "__main__":
         Vs = es = None
         if mode == "wrong":
             j = GRID.index(3.5); Vs = [np.sqrt(model2(q, (1, 0, 0, 0), q["dV"][j], f)) for q in qs]; es = [q["e"] / 10 for q in qs]
+        if mode == "wrong0": Vs = [np.sqrt(np.maximum(q["V02"], 1.0)) for q in qs]; es = [q["e"] / 10 for q in qs]
         fits, co = run_all(f, qs, Vs, es); s = np.array([c[1] for c in co]); A = np.array([c[0] for c in co])
         P("   s(mu_K): " + " ".join(f"{g:g}:{x:.3f}" for g, x in zip(GRID[1:], s))); P(f"   curvature not positive in {sum(not x[j]['hess_ok'] for x in fits for j in range(1, len(GRID)))} of {len(qs) * (len(GRID) - 1)} fits; curves too short (s > 1/3 at every mu_K up to 6.3): {bool(np.all(s[:I63] > 1 / 3))}")
         Tf = np.array([0.0] + list(1 / s ** 2))
@@ -113,7 +125,7 @@ if __name__ == "__main__":
                 c2 = [together([x[j]["A"] for k, x in enumerate(fits) if k != i], [x[j]["s"] for k, x in enumerate(fits) if k != i]) for j in range(1, len(GRID))]; a2 = [c[0] for c in c2]; s2 = np.array([c[1] for c in c2]); loo[qs[i]["name"]] = dict(A=a2, s=s2.tolist())
                 w2 = word(DS(a2, s2), [0] + list(1 / s2 ** 2), f); loo[qs[i]["name"]]["word"] = w2["word"]
             P("   curves alone, one galaxy out, word changes for: " + (", ".join(f"{k} ({v['word']})" for k, v in loo.items() if v["word"] != w["word"]) or "none"))
-            if mode != "wrong":
+            if mode in ("fit", "info"):
                 for j in (GRID.index(2.5), GRID.index(3.5), I63): P(f"   per galaxy at mu_K {GRID[j]:g}: " + ", ".join(f"{q['name']} {x[j]['A']:+.2f}+-{x[j]['s']:.2f} ({x[j]['c2']:.0f}/{x[j]['n']})" for q, x in zip(qs, fits)))
             J[f] = dict(A=A.tolist(), s=s.tolist(), tau=[c[2] for c in co], DS=D.tolist(), Z=w["Z"].tolist(), Zf=w["Zf"].tolist(), word=w["word"], tag=w["tag"], tie=w["tie"], allowed=w["allowed"], loo=loo, names=[q["name"] for q in qs], per=[[None if x is None else dict(A=x["A"], s=x["s"], c2=x["c2"], n=x["n"]) for x in y] for y in fits])
     P(f"done [{time.time() - T0:.0f} s]"); open(os.path.join(HERE, stem + ".out"), "w").write("\n".join(L) + "\n"); json.dump(J, open(os.path.join(HERE, stem + ".json"), "w"), indent=1)
