@@ -20,6 +20,8 @@ for foot in A0:                                   # planted galaxies: known star
 rng = np.random.default_rng(3)
 for t, nm in ((1, "early"), (0, "late")):
     ref = np.nanmean([scale("WG", t), scale("WK", t)], axis=0); y = ref + .15 + .1 * rng.standard_normal(NG); o = shift(y, t, q1 & (RED if t else ~RED)); P(f"KA5b planted +0.15 on the Wisconsin routes, {nm}: {o['WG']:+.3f} {o['WK']:+.3f}, mean {(o['WG'] + o['WK']) / 2:+.3f}: {verdict('KA5b', abs((o['WG'] + o['WK']) / 2 - .15) < .015)}")
+for t, nm in ((1, "early"), (0, "late")):       # addendum A1: planted on each Wisconsin route apart
+    for r in ("WG", "WK"): o = shift(scale(r, t) + .15 + .1 * rng.standard_normal(NG), t, q1 & (RED if t else ~RED)); P(f"KA5c (addendum A1) planted +0.15 on {r} alone, {nm}: {o[r]:+.3f}: {verdict('KA5c', abs(o[r] - .15) < .015)}")
 P("\nthe ties: gate's scale less the catalogue at log mass 10.8 and z 0.06; slope in mass; change per 0.05 in z; scatter; galaxies")
 for t, nm in ((1, "early"), (0, "late")):
     for r in ("WG", "WK", "DG", "DK"): c0, cb, n, s = tie(r, t); e = cb.std(0); P(f"  {nm:5s} {r}: {c0[0]:+.3f} +- {e[0]:.3f}; {c0[1]:+.3f}; {c0[2] * .05:+.3f} +- {e[2] * .05:.3f}; {s:.3f}; {n:,}")
