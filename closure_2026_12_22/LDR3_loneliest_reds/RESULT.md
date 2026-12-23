@@ -1,6 +1,6 @@
 # LDR3 result: the loneliest red galaxies lean to one curve of the law, but do not decide
 
-2026-12-22. Criteria 7c6a627261 (alone, first); addenda A1 (c14f098b7c, before the new companions were read), A2 and A3 (before the rest of the sky exists on disk); `DEPARTURES.md`. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
+2026-12-22. Criteria 7c6a627261 (alone, first); addenda A1 (c14f098b7c, before the new companions were read), A2 to A4 (before the rest of the sky exists on disk); `DEPARTURES.md`. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
 **In plain words.** A galaxy that obeys the law should need the same multiple of what it holds at every size. Ordinary halos need more and more as galaxies grow. We looked at red galaxies with nothing near their own size around them, and used the speeds of about 3,600 small companions that had not been read for this. Their pull hardly grows with size, as the law says. The simulated halos we had picked as rival fit badly. But other published halo recipes are flatter than that simulation, and against the flattest of them the law's lead is too small. **By the fair rule nobody can tell yet.**
 
@@ -40,14 +40,14 @@ Level 1 = weighed stars, 0.05 of companions, 0.9 star masses of gas. Stars alone
 2. **That simulation has the wrong companions there.** With one mass cut on both sides it has about 1.6 times too many round lonely reds of every size, more than twice too many round the heaviest (second program: 0.42 +- 0.11 of the simulated number). Halos weighted to the real numbers give flatter lines (+0.2 to +1.3 here, +1.1 there).
 3. **Without the lightest galaxies (10.3 to 10.6) the word goes** to CANNOT TELL, in both programs, with b = +0.83 +- 0.33.
 4. **A looser lone rule (0.7 dex) gives NEITHER:** b = +0.85 +- 0.23. Company still breaks the law.
-5. **A trend neither model predicts:** at equal star mass farther hosts need more than nearer ones, 0.33 +- 0.08 in ln per 0.05 in redshift (second program); ours shows it in A, B and D, not C. Until it is understood no level here is safe.
-6. **The level asks for almost no hot gas.** With 0.9 star masses of gas the law would sit at 1. Lane LGX1 tests this.
+5. **A trend neither model predicts:** at equal star mass farther hosts need more than nearer ones, 0.33 +- 0.08 in ln per 0.05 in redshift (second program); ours shows it in A, B and D, not C. A third to a half of it is a drift of DESI's star masses with redshift (`ldr3_drift.out`, ADDENDUM_A4); the rest is open. Until it is understood no level here is safe.
+6. **The level asks for almost no hot gas.** With 0.9 star masses of gas the law would sit at 1. Lane LGX1 looked in X-rays: about half the usual gas, 0.52 [0.09, 0.70] star masses, inside the room the law leaves on both footings (alt FRAGILE). That is a passed test, but 173 heavy galaxies carry it, and ordinary halos expect less gas round lonelier galaxies too.
 
 ## Star-mass noise, measured on the way (`ldr3_noise.out`)
 DESI 0.120 +- 0.007 dex, Wisconsin 0.073 +- 0.013, GAMA 0.139 +- 0.007 for the same red galaxies. An error shared by all three would not show. FastSpecFit's masses are the DESI catalogue's own (they differ by 0.003 dex), so they are no third opinion.
 
 ## What would decide
-The same faint companions on the rest of DESI's sky (E, about 3,300 pairs). Rule locked in A2 and A3. Forecast: if the law is true, 64 per cent of skies say so and 35 cannot tell; if ordinary halos are true, 92 to 99.8 per cent say so and none says the law.
+The same faint companions on the rest of DESI's sky (E, about 3,300 pairs). Rule locked in A2 to A4. Forecast: if the law is true, 64 per cent of skies say so and 35 cannot tell; if ordinary halos are true, 92 to 99.8 per cent say so and none says the law.
 
 ## Limits
 Hosts of A and B appear again in D with other companions. The chance of being lonely comes from one simulation. One survey dominates.
