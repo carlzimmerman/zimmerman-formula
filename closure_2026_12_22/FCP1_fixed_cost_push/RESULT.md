@@ -14,6 +14,8 @@ BLQ1's one new piece does not remove the conflict. Dropping the fixed length and
 
 One thing could soften this. If the galaxies in a pair push no more than light allows them to hold, the two come within reach of each other (2.67 / 2.87). The equation as written does not say so; see below.
 
+*(Added the same night: the word leans on some simulated pairs with doubtful speeds. With those pairs left out it would be OPEN, 2.60 / 2.59; with their speeds raised it stays ONLY STRAINED, 3.37 / 3.38. In neither is this push better than KWH1. See "The simulation's lost halos".)*
+
 ## Why it fails
 
 The equation has one number, y0: the pull, in units of a0, at which the push lets go. It also sets the most a galaxy can hold, 1/y0 times its ordinary mass.
@@ -90,9 +92,25 @@ Written from the frozen page alone, by a second solver that had not seen this on
 
 OPR11 grades a near relative: a push that stays off until the pull of the cold charge passes the same limit, with no jump. Its own pair program gives scores within 0.3 of mine at all six y0 it shares with this page, and with this page's light it gets 4.08 / 4.31, ONLY STRAINED. Only when its halo may go on past the rim, which this push does not allow, does it find room for light and pairs together, in a count made after the first was known (6f94108769). That is OPR11's to settle.
 
+## The simulation's lost halos (added after the word; no vote)
+
+All pair scores divide by one simulated sky. In about a third of its closest pairs one galaxy has lost its halo in the simulation, and its speed comes from a recipe. Lane OPR12 (another session) made two other skies: those galaxies as fast as their neighbours, or their pairs left out. This page's pairs were scored again in both, by rules committed first (`ADDENDUM_LOST_HALOS.md`, ebc66f8358; its header says 23:35, the commit is of 23:28).
+
+| light and pairs together, least over y0 | sky as it is | speeds raised | pairs left out |
+|---|---|---|---|
+| this push, canonical | 4.09 ONLY STRAINED | 3.37 ONLY STRAINED | 2.60 OPEN |
+| this push, alt | 4.18 ONLY STRAINED | 3.38 ONLY STRAINED | 2.59 OPEN |
+| only charge inside a zone pushed | 3.91 / 3.85 | 3.28 / 3.27 | 2.37 / 2.40 |
+| KWH1, for comparison (OPR12) | 3.36 / 4.09 | 2.27 / 3.02 | 0.49 / 2.08 |
+| this push with clusters | 5.04 / 4.82 | 4.47 / 4.15 | 3.92 / 3.54 |
+
+- The galaxy word **LEANS** on the lost halos: it turns in one of the two skies, on both footings. With WGH2's new joined weight of lone pairs every word is the same (4.19 / 4.30, 3.52 / 3.54, 2.69 / 2.69).
+- **NOT BETTER stands** in every sky. KWH1 gains more from the change than this push does.
+- With clusters, canonical goes from SHUT to STRAINED in both skies. Nothing reaches below 3.
+- Which sky is nearer the truth is not known. Leaving the pairs out is too kind, since the real sky holds such galaxies. OPR12 has one program so far; its blind one is running.
+
 ## Limits
 
-- All pair scores divide by one simulated sky. OPR11's session warns that about a third of its closest pairs hold galaxies whose own halo is lost in the simulation and whose speeds come from a recipe. It is scoring the pairs again without them (OPR12 amendment A1). The scores here could move with that.
 
 - Only the static equation is used. Its action, its health and what switches the push on belong to HEQ3. HEQ3 reports that in the early universe, above redshift 83 / 101, the equation has no answer at all.
 - That the push is on wherever that is the lower state is a rule taken from BLQ1; the action does not give it.
@@ -110,6 +128,6 @@ OPR11 grades a near relative: a push that stays off until the pull of the cold c
 
 ## Files
 
-`fcp1_two.py` (two bodies), `fcp1_light.py`, `fcp1_pairs.py` (known, run, rows, strict, capped), `fcp1_rest.py` (clusters, groups), `fcp1_joint.py` (the words), `fcp1_own.py` (no vote), `fcp1_facts.py`, `fcp1_compare.py`, `DEPARTURES.md`; the blind program is in `../FCP1B_blind_fixed_cost/`.
+`fcp1_two.py` (two bodies), `fcp1_light.py`, `fcp1_pairs.py` (known, run, rows, strict, capped), `fcp1_rest.py` (clusters, groups), `fcp1_joint.py` (the words), `fcp1_own.py` (no vote), `fcp1_facts.py`, `fcp1_compare.py`, `fcp1_orphans.py` (the lost halos, no vote), `DEPARTURES.md`; the blind program is in `../FCP1B_blind_fixed_cost/`.
 
 Termination line: FCP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
