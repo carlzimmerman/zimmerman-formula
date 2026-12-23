@@ -48,4 +48,8 @@
 
 Files: `wfi19_sum.py`, `wfi19_sum_null.out`, `wfi19_sum_real.out`; after the word `wfi19_margin.py`, `.out`; tests `wfi19.py`. Mishaps: `DEPARTURES.md`.
 
+## Addendum, 23 December 2026 (nothing recomputed, no word changes)
+
+Lane BRK1 finished after this page (`../BRK1_do_companions_brake/RESULT.md`, points 3 and 4). It found that the way halos are made lighter in WFI10, and so here, overstates how few companions light halos would have. Hosts of one star mass are weighted; companions then fall as about halo mass to the power 1.7. When the same galaxies are given lighter halos and the lone ones are found again, the power is 0.65 to 0.8. So the gap in companion numbers that is left on this page is probably overstated too. Whether the word would change is not known: it hangs on light against motion (2.004 errors where 2 were allowed), and the fit has not been done again that way.
+
 Termination line: WFI19; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
