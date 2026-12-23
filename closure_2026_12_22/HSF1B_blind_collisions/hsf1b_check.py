@@ -18,7 +18,7 @@ if part == "2":
         n = 300; m = np.full(n, 6.41 * M / 200); q = np.cumsum(m); Mt = 6.41 * M; vol = np.where(q <= Mt * (1 + 1e-9), q / de, Mt / de + q - Mt) / rho; R = (3 * vol / 4 / math.pi) ** (1 / 3); s = Run("canonical", 1.0, R, m, lambda t: 1e5, lambda t: 0.0, theta=1e-6, v=H * R, a=1.0, dtmax=1.0, tab=(0.0, 3.0)); r = R[199]; E = 0.5 * (H * r) ** 2 - G * Mt / r; A = -G * Mt / 2 / E; B = math.sqrt(A ** 3 / G / Mt); th = math.acos(1 - r / A); want = t0 + B * (math.pi - (th - math.sin(th))); t = t0; prev = None
         while s.v[199] > 0: prev = (t, s.v[199]); s.go(t, t + 0.003 * want); t += 0.003 * want
         got = prev[0] + 0.003 * want * prev[1] / (prev[1] - s.v[199]); P(f"2 ball 1+delta {de}: edge turns round at {got*TU:.4f} Gyr, textbook {want*TU:.4f}; radius {s.R[199]:.2f} against {2*A:.2f} kpc", abs(got / want - 1) < 0.005)
-    n = 500; g = 1.022; m = 2e8 * g ** np.arange(n); q = np.cumsum(m); R = (3 * q / rho / 4 / math.pi) ** (1 / 3); s = Run("canonical", 1e11, R, m, lambda t: 1e5, lambda t: 1.0, theta=1e-6, v=H * R, a=1.0, dtmax=2.0, tab=(0.0, 3.0)); t = t0; T, X = [], []
+    n = 500; g = 1.022; m = 2e8 * g ** np.arange(n); q = np.cumsum(m); R = (3 * q / rho / 4 / math.pi) ** (1 / 3); s = Run("canonical", 1e11, R, m, lambda t: 1e5, lambda t: 1.0, theta=1e-6, v=H * R, a=1.0, dtmax=2.0, tab=(0.0, 3.0)); s.p.rmin = 5.0; t = t0; T, X = [], []
     for tt in np.geomspace(0.3, 13, 60) / TU:
         s.go(t, tt); t = tt; k = np.where(s.v <= 0)[0]
         if not len(k): continue
