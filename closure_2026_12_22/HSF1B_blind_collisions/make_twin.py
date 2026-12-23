@@ -1,0 +1,14 @@
+"""HSF1B_LOOSE_MUTATE.lean: the true file, then every theorem again with one thing in its statement made false and the proof left alone; all of those must fail. python3 -B make_twin.py ; python3 -B make_twin.py check TRUE.txt TWIN.txt"""
+import re, sys, os
+HERE = os.path.dirname(os.path.abspath(__file__)); s = open(HERE + "/HSF1B_LOOSE.lean").read()
+SW = [("rest_quadratic", "(N + t) * y - (1 - t) * N = 0 := by", "(N - t) * y - (1 - t) * N = 0 := by"), ("rest_exists", "Rest t N y ∧ 0 < y := by", "Rest t N y ∧ y < 0 := by"), ("rest_unique", ": y = z := by", ": y = z + 1 := by"), ("law_at_zero", "N * (1 + (y + N)) := by", "N * (2 + (y + N)) := by"), ("loose_at_most", ": t * y ≤ (1 - t) * N := by", ": y ≤ t * (1 - t) * N := by"),
+      ("a_quarter", ": y ≤ N / 4 := by", ": y ≤ N / 5 := by"), ("loose_at_least", ": t * (1 - t) * N ≤ (N + t ^ 2) * y := by", ": (1 - t) * N ≤ (N + t ^ 2) * y := by"), ("more_theta_less", ": y < z := by", ": z < y := by"), ("loose_below_law", ": y < z :=\n", ": z < y :=\n")]
+if len(sys.argv) > 1:
+    c, m = open(sys.argv[2]).read(), open(sys.argv[3]).read(); ax = re.findall(r"'HSF1BLoose\.(\w+)' depends on axioms: \[(.*?)\]", c, re.S); good = "error" not in c and "sorry" not in c and len(ax) == len(SW) and all(set(x.strip() for x in a.split(",")) <= {"propext", "Classical.choice", "Quot.sound"} for _, a in ax)
+    L = open(HERE + "/HSF1B_LOOSE_MUTATE.lean").read().split("\n"); st = [(i + 1, re.match(r"theorem (\w+)_WRONG", l).group(1)) for i, l in enumerate(L) if re.match(r"theorem \w+_WRONG", l)]; er = [int(x) for x in re.findall(r"MUTATE\.lean:(\d+):\d+: error", m)]; first = st[0][0]
+    out = [f"certificate: no error, no sorry, {len(ax)} theorems, standard axioms only: {good}"]; bad = sum(e < first for e in er)
+    for (a, n), b in zip(st, [x for x, _ in st[1:]] + [len(L) + 1]): f = any(a <= e < b for e in er); bad += not f; out.append(f"  {n:16s} {'fails, as it must' if f else 'COMPILES'}")
+    out.append(f"twin: {sum('as it must' in o for o in out)} of {len(SW)} false statements fail, the true ones before them still compile: {not any(e < first for e in er)}"); print("\n".join(out)); open(HERE + "/check_lean.out", "w").write("\n".join(out) + "\n"); sys.exit(not (good and bad == 0))
+s = s[:s.index("end HSF1BLoose")]; k = s.index("theorem rest_quadratic"); parts = [p for p in re.split(r"(?m)^(?=theorem )", s[k:]) if p.strip()]; assert [re.match(r"theorem (\w+)", p).group(1) for p in parts] == [n for n, _, _ in SW]
+for i, (n, a, b) in enumerate(SW): assert parts[i].count(a) == 1, (n, parts[i].count(a)); parts[i] = parts[i].replace(a, b).replace(f"theorem {n}", f"theorem {n}_WRONG", 1)
+open(HERE + "/HSF1B_LOOSE_MUTATE.lean", "w").write(s.replace("# HSF1B addendum B1:", "# HSF1B addendum B1, WITH ITS WRONG TWIN BELOW (every statement ending in _WRONG is false):") + "/-! ## the wrong twin -/\n\n" + "".join(parts) + "end HSF1BLoose\n"); print(len(SW), "false statements written")
