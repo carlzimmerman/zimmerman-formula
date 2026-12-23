@@ -1,0 +1,110 @@
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:26:4: error: not a positivity goal
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:30:11: error(lean.unknownIdentifier): Unknown identifier `pushes_apart`
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:29:13: error: unsolved goals
+a b X k : ℝ
+ha : 0 < a
+h1 : X < 1
+hk : b - a * X ^ 2 / (1 - X) = k
+⊢ b < k
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:37:13: error(lean.unknownIdentifier): Unknown identifier `pushes_apart`
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:40:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b + a * X - k
+in the target expression
+  Law a (b - k) (b + a * X + k)
+
+a b X k : ℝ
+ha : 0 < a
+h0 : 0 ≤ X
+h1 : X < 1
+hk : b - a * X ^ 2 / (1 - X) = k
+h : 0 < 1 - X
+e : b + a * X - k = a * X / (1 - X)
+f : b - k = a * X ^ 2 / (1 - X)
+⊢ Law a (b - k) (b + a * X + k)
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:47:10: error(lean.unknownIdentifier): Unknown identifier `cold_rule`
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:46:64: error: unsolved goals
+a b X : ℝ
+ha : 0 < a
+h0 : 0 ≤ X
+h1 : X < 1
+hk : b - a * X ^ 2 / (1 - X) = 0
+⊢ Law a b (b - a * X)
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:55:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:61:35: error: linarith failed to find a contradiction
+a b k g L : ℝ
+ha : 0 < a
+hk : 0 < k
+hkb : k ≤ b
+g0 : 0 ≤ g - k
+g1 : (g - k) ^ 2 = (b - k) * (a + (g - k))
+l0 : 0 ≤ L
+l1 : L ^ 2 = b * (a + L)
+hn : g ≤ L
+hb : 0 < b
+s : (g - k + k) ^ 2 - b * (a + (g - k + k)) = -(k * (a + (b - k))) + k * (g - k)
+a✝ : g - k + k < L
+⊢ False
+failed
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:64:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:70:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:80:2: error: linarith failed to find a contradiction
+b k c a : ℝ
+ha : 0 < a
+hc : c ^ 2 * (a * b) ≤ a * (b - k)
+this✝ : a * (c ^ 2 * b) ≤ a * (b - k)
+this : c ^ 2 * b ≤ b - k
+a✝ : (1 - 2 * c ^ 2) * b < k
+⊢ False
+failed
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:82:60: error: unsolved goals
+⊢ False
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:89:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b - k - a * e
+in the target expression
+  Law a (b - k + a * e) (a * u)
+
+a b X e u k : ℝ
+ha : 0 < a
+hu : 0 ≤ u
+hf : u / (1 + u) = X + e
+hk : b + a * X - a * u = k
+h : 1 + u ≠ 0
+e1 : b + a * X - k = a * u
+e2 : b - k - a * e = a * u - a * (u / (1 + u))
+⊢ Law a (b - k + a * e) (a * u)
+../../closure_2026_12_22/CLF6_can_the_halo_form/CLF6_COLD_MUTATE.lean:102:32: error: linarith failed to find a contradiction
+a b k e g L : ℝ
+ha : 0 < a
+hk : 0 ≤ k
+he : 0 ≤ e
+hp : 0 < k + e
+hb : k + a * e ≤ b
+g0 : 0 ≤ g - k
+g1 : (g - k) ^ 2 = (b - k - a * e) * (a + (g - k))
+l0 : 0 ≤ L
+l1 : L ^ 2 = b * (a + L)
+ae : 0 ≤ a * e
+hb0 : 0 ≤ b
+hn : ¬L < g
+a✝ : g - k + k < L
+⊢ False
+failed
+exit 1
