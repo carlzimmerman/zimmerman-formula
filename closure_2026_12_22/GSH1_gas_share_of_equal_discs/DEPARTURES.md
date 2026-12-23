@@ -12,3 +12,4 @@
 10. Addendum A2: its rules forgot that errors in the star mass of single galaxies fake part of the slope (-0.016), though GSH1's own resolved check takes them out. Found by the blind reader; both numbers are given in RESULT_A2.md. The rules also have the sign of the smearing by the beam wrong for this sample.
 11. The rules of A2 quote 132 and 32 galaxies; the made-up test was still printing its last lines when they were written (both samples: planted 0 came back as 0.000, -0.06 as -0.050, scatter 0.015).
 12. By its rules A2 is REPEATS and not FRAGILE. It is called FRAGILE in the result because the forgotten error, once counted, moves variant e3 to CANNOT TELL in the blind program.
+13. The outside pull of the law's own action was left out of GSH1's and A2's rules without a word. It was put in afterwards (`gsh1_outside.py`, RESULT_A2.md) and changes nothing.

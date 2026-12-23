@@ -33,13 +33,27 @@ The blind reader's made-up samples, judged by the law: -0.016 if the law is true
 
 ## What it does not settle
 
-1. **Disc size.** Gas-rich discs are larger at the same mass. With disc length in the fit, the fresh edge minus inside falls to -0.030 +- 0.017, and with star-mass errors taken out to -0.01 (formula) or -0.02 (field equation) +- 0.017. SPARC, with its own photometry, keeps -0.044 +- 0.016. For the law neither size nor gas share should matter, so a trend with size is a miss too, unless the atlas's sizes are off. A second size, from the 26 mag isophote, gives -0.053 +- 0.016 in place of -0.072. This is the most serious open point.
+1. **Disc size.** Gas-rich discs are larger at the same mass. With disc length in the fit, the fresh edge minus inside falls to -0.030 +- 0.017, and with star-mass errors taken out to -0.01 (formula) or -0.02 (field equation) +- 0.017. SPARC, with its own photometry, keeps -0.044 +- 0.016. For the law neither size nor gas share should matter, so a trend with size is a miss too, unless the atlas's sizes are off. A second size, from the 26 mag isophote, gives -0.053 +- 0.016 in place of -0.072. On the 8,504 discs with line widths lane OGW1 finds the same: the half-mass radius takes half of the gas-share miss, -0.063 to -0.030, no measure of packing takes all. This is the most serious open point.
 2. **Star-mass errors of single galaxies** (found by the blind reader): they fake -0.016. The rules counted only shifts shared by all. This is why the word is called FRAGILE here.
 3. **Distance:** with it in the fit the blind slope is -0.052 +- 0.017; cause unknown.
 4. **WALLABY alone** gives +0.02 +- 0.07: no information. The fresh result is Apertif's.
 5. "Inside" is a single ring in half the fresh galaxies.
 
 **The edge alone** needs no star sizes: -0.047 +- 0.018 fresh, -0.055 +- 0.012 SPARC, -0.069 and -0.063 with star-mass errors taken out. At equal size: -0.043 +- 0.019 and -0.045 +- 0.014. It is what star masses could mend. Halos tied to star mass miss there a little as well once star-mass errors are taken out (-0.039 +- 0.019 and -0.027 +- 0.014).
+
+## Could an outside pull make it? No (`gsh1_outside.out`, after the fact)
+
+No disc lane had counted the outside pull (external field) of the law's own action. Form B's adopted rules have none; its static equation has. It slows a disc at the edge and spares the inside, which is what is seen, and gas-rich discs have the weaker pull of their own at the edge (-0.59 dex per factor ten). So it was put in, the same for every disc, e = Newtonian outside pull over a0.
+
+| | canonical | alt |
+|---|---|---|
+| e that takes the gas-share miss of the 8,523 discs away | 0.06 to 0.08 (an actual pull of 0.3 a0); it takes the level miss away too | the same |
+| e the edges of 283 measured curves allow, 2 errors | up to 0.020 | up to 0.032 |
+| fit of those edges against the plain law, -2 ln L: outside pull / gas share, level fixed | -4 / -19 | -27 / -18 |
+| the same with a free level | -1 / -19 | -1 / -21 |
+| what surroundings supply (SPARC galaxies in Chae et al. 2021, the larger reading) | about 0.006 | the same |
+
+At e = 0.06 the edges of the measured curves would turn 6 to 8 per cent faster than forecast (canonical). An actual pull of 0.3 a0 needs a neighbour like the Milky Way within about 40 kpc of every disc. On alt a weaker outside pull (0.025) helps the level, not the gas share. **So the outside pull is not the way out.** Limits: one strength for all discs; the law's function with the pulls added in quadrature (the mean over directions gives the same within 0.015).
 
 ## All corrections together (`gsh1_edge_all.out`, chance errors only, canonical)
 

@@ -1,10 +1,16 @@
 # Closing page: what the speeds of discs can and cannot say about form B's law
 
-Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1 with its addendum A2. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
+Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1 with its addendum A2; amended the same night, about 22:45 EST, with the sister lanes THQ1, OGW1 and SBL1 and the outside pull. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
 This concerns the law acting on ordinary matter ALONE. It does not test a version of the theory with a cold component beside it.
 
-## The answer
+## The answer in three lines
+
+- **Asked one at a time, level and spread do not choose. Asked together with gas share, discs come out nearer to ordinary halos** (THQ1, 7,904 discs: HALOS NEARER, FRAGILE, both footings, both programs). To answer all three the law wants half of the measured gas to be missing.
+- **No small repair found so far saves the law on ordinary matter alone:** not another law of the same point-by-point kind, not its own field equation, not an outside pull (GSH1 A2), not one weight for gas (OGW1).
+- **Ordinary halos are not proved by it.** Simba misses its own limit on discs by a little and bends light too much round lone galaxies (SBL1, FRAGILE). No complete sky on this record holds on both as it comes. Halos 0.2 dex lighter would serve Simba on both, but companions object (THQ1, after the fact).
+
+## The answer, question by question
 
 **1. How fast discs turn does not choose between the law and ordinary halos.** The law forecasts discs from dwarfs to giants with nothing adjusted to them, on canonical to within about 8 per cent in mean speed. A complete simulated sky of ordinary halos, Simba, describes the same line and the same thin spread as well.
 
@@ -19,6 +25,7 @@ This concerns the law acting on ordinary matter ALONE. It does not test a versio
 | DSC2 A2: line and spread against two complete skies | 3,310 | NO CHOICE, FRAGILE | NO CHOICE, FRAGILE | same words |
 | **GSH1: gas share at equal ordinary mass** | 8,523 | **THE LAW BREAKS, FRAGILE** | **THE LAW BREAKS, FRAGILE** | same words |
 | **GSH1 A2: edge against inside, single galaxies** | 164 | **REPEATS, FRAGILE** | **REPEATS, FRAGILE** | same words |
+| **THQ1: level, spread and gas share at once** (another session) | 7,904 | **HALOS NEARER, FRAGILE** | **HALOS NEARER, FRAGILE** | same words |
 
 ## What stands
 
@@ -34,13 +41,17 @@ This concerns the law acting on ordinary matter ALONE. It does not test a versio
 3. "Disc speeds depend on ordinary matter alone." At the present calibration they do not, at 2 to 3.5 errors.
 4. "Heavier stars would mend it." They would help the gas share and spoil the level: fresh discs already turn 6 to 8 per cent slower than the canonical forecast (alt: 10 to 13), and heavier stars raise the forecast further.
 
+## An outside pull is not the way out
+
+The law's own action has one, form B's rules have none, and no disc lane had counted it. To remove the gas-share miss it would have to be about 0.3 a0 for every disc. The edges of 283 measured curves allow at most half to two thirds of that, and real surroundings give 0.01 to 0.08 a0 (GSH1, RESULT_A2.md).
+
 ## Why more discs will not help
 
 Chance is already small everywhere. What limits the answer is calibration: star masses of gas-poor against gas-rich discs (needed: 0.03 dex) and the sizes of their star discs (needed: 0.05 dex). Neither shrinks with numbers. What would settle it: some 50 discs of equal mass and equal size, half of them gas-rich, with deep images in the near infrared and hydrogen curves of six rings or more.
 
 ## A pointer, not a result
 
-Other lanes see the same direction elsewhere: at equal star mass, blue galaxies bend light about half as much as red ones (WFI4 to WFI8), and inside single SPARC galaxies the gas-dominated parts ask for a lower a0 (p64). All three would follow if the extra pull went with the stars, or with what made them, rather than with all ordinary matter. This lane has not tested that.
+Other lanes see the same direction elsewhere: at equal star mass, blue galaxies bend light about half as much as red ones (WFI4 to WFI8), and inside single SPARC galaxies the gas-dominated parts ask for a lower a0 (p64). All three would follow if the extra pull went with the stars, or with what made them, rather than with all ordinary matter. This lane has not tested that. A law fed by stars with one fixed weight for gas is already out (OGW1): ultra-diffuse galaxies and tidal dwarfs turn too slowly even if gas counts for nothing.
 
 ## Where the two still differ
 
