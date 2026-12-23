@@ -9,7 +9,7 @@
 - **The equation.** The clock's field energy depends on the calm part of the charge only. Then stirred charge neither is pushed nor pushes. Energy and momentum are kept.
 - **Does the calm matter hold together?** Yes, where the push is shallower than 0.68 of the switch speed squared, and wherever the random speed is well below the switch. In all model galaxies it holds at every place read. A particle program confirms the formula to 2 per cent.
 - **The answer: yes, for galaxies and for clusters, on both footings,** with the switch at form B's own dividing speed over the root of 2 (472.7 / 571.3 km/s today, falling with time). No number was chosen for it. Galaxies stay on the law in 36 of 36 runs on canonical and 35 of 36 on alt. Clusters get the mass of real ones. A blind second program finds the same on both.
-- **Alt was a second try.** The page's own rule sent alt to another setting first (0.31 of that speed), and there 9 of 12 galaxies at 1e11 Msun held where 10 were asked. The two are always quoted together.
+- **Alt was a second try.** The page's own rule sent alt to another setting first (0.31 of the dividing speed itself, 250 km/s today), and there 9 of 12 galaxies at 1e11 Msun held where 10 were asked. The two are always quoted together.
 - **What it misses: groups of galaxies,** the size between. In these runs they stay calm, rest on the law, and hold about half the mass measured. Ordinary halos in the same runs come out right.
 - **What is still missing.** The loss of motion within about 2 billion years. No equation of this kind can give it, because it keeps its energy. So **G0b still fails.**
 
@@ -17,7 +17,7 @@
 
 | | canonical | alt |
 |---|---|---|
-| first try | OWN speed: AN ACTION GIVES THE SWITCH | 0.31 of it: NOT THIS ONE |
+| first try | OWN speed: AN ACTION GIVES THE SWITCH | 0.31 of the dividing speed: NOT THIS ONE |
 | OWN speed on alt (second try, amendment A1) | | AN ACTION GIVES THE SWITCH |
 | blind program, OWN speed | the same word | the same word |
 | stress rows, width | not fragile, not narrow | not fragile, not narrow |
@@ -35,7 +35,7 @@ C is real minus run in errors, for the histories 0.4, 0.25, 0.6. Plus: the run i
 | canonical, blind | -0.9, +0.6, -4.3 | +0.7, +1.6, -1.3 | 12, 12, 12 | +0.091 |
 | alt | -0.5, +0.1, -3.3 | +0.2, +1.3, -1.0 | 12, 11, 12 | +0.102 |
 | alt, blind | -1.0, +0.2, -4.6 | +0.1, +1.4, -1.6 | 12, 12, 12 | +0.077 |
-| alt, 0.31 of the speed (first try) | -0.5, +1.1, -2.9 | +1.2, +2.9, -0.3 | 12, 12, **9** | +0.238 |
+| alt, 0.31 of the dividing speed (first try) | -0.5, +1.1, -2.9 | +1.2, +2.9, -0.3 | 12, 12, **9** | +0.238 |
 
 - **Does calm matter hold together?** In the last billion years at every radius read, in 36 of 36 galaxies on each footing: their random speed is at most 0.19 of the switch. **While they form it does not always:** the blind program finds up to 27 per cent of the charge of a 1e11 Msun halo in the band that does not hold together at 4 billion years on canonical, up to 6 on alt, and none from 5 on.
 
