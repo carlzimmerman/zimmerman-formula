@@ -3,9 +3,9 @@ from hsf1b_lib import *
 part = sys.argv[1]; L = []; ok = True
 def P(t, good=None):
     global ok; t = ("" if good is None else "PASS " if good else "FAILED ") + t; L.append(t); print(t, flush=True); ok &= good is not False
-def rest(M, foot, mu, share, a, n=240, nout=160, push=1.0, start=1.0, **kw):
+def rest(M, foot, mu, share, a, n=240, nout=160, push=1.0, start=1.0, fine=1.0, **kw):
     """the law's halo as shells at rest, out to share of the largest edge; empty fixed cells outside"""
-    Re, Qe = edge(M, foot, mu); rr = np.geomspace(1e-3, share * Re, 20000); gb = G * M * (rr / (rr + a)) ** 2 / rr ** 2; qq = (law(gb / A0[foot]) * A0[foot] - gb) * rr ** 2 / G; Q = qq[-1]; m = np.full(n, Q / n); R = np.interp(np.arange(1, n + 1) / n * Q, qq, rr) * start; out = np.geomspace(R[-1] * 1.02, 30e3 / mu, nout)
+    Re, Qe = edge(M, foot, mu); rr = np.geomspace(1e-3, share * Re, 20000); gb = G * M * (rr / (rr + a)) ** 2 / rr ** 2; qq = (law(gb / A0[foot]) * A0[foot] - gb) * rr ** 2 / G; Q = qq[-1]; m = cut(Q, n, fine); R = np.interp(np.cumsum(m), qq, rr) * start; out = np.geomspace(R[-1] * 1.02, 30e3 / mu, nout)
     return Run(foot, M, np.append(R, out), np.append(m, np.zeros(nout)), lambda t: mu, lambda t: 1.0, nmob=n, box=1.0, push=push, a=a, tab=(0.0, 1.05), **kw), R.copy(), Q
 if part in ("1", "6"):
     for foot, M in [(f, M) for f in (A0 if part == "1" else ("canonical",)) for M in MS]:

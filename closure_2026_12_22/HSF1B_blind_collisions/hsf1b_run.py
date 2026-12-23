@@ -1,6 +1,6 @@
 """HSF1B voting runs: one file per run outside git; finished runs are skipped. python3 -B hsf1b_run.py run k n | list | conv k n | convshow"""
 from hsf1b_lib import *
-OUT = os.path.join(EXT, "runs"); CO = os.path.join(EXT, "conv"); [os.makedirs(q, exist_ok=True) for q in (OUT, CO)]
+OUT = os.path.join(EXT, "runs"); CO = os.path.join(EXT, "conv"); FI = os.path.join(EXT, "fine"); [os.makedirs(q, exist_ok=True) for q in (OUT, CO, FI)]; FINE = dict(n1=360, fine=100.0)
 def jobs(): return [(f, M, mu, i) for M in (1e10, 1e11, 1e9) for i in range(12) for mu in MUS for f in A0]
 name = lambda f, M, mu, i: f"{f}_{M:.0e}_{mu}_{i:02d}"
 def one(path, f, M, mu, i, **kw):
@@ -29,6 +29,12 @@ if __name__ == "__main__":
             p = os.path.join(OUT, name(*j))
             if os.path.exists(p + ".npz"): continue
             try: one(p, *j); print(name(*j), "done", time.strftime("%H:%M:%S"), flush=True)
+            except RuntimeError as x: print(name(*j), "STOPPED", x, flush=True)
+    if a[1] == "fine":
+        for j in [j for j in J if j[2] in ("STEP", "POWER")][int(a[2])::int(a[3])][::-1 if "back" in a else 1]:
+            p = os.path.join(FI, name(*j))
+            if os.path.exists(p + ".npz"): continue
+            try: one(p, *j, **FINE); print(name(*j), "done", time.strftime("%H:%M:%S"), flush=True)
             except RuntimeError as x: print(name(*j), "STOPPED", x, flush=True)
     if a[1] == "conv":
         for j, v in [(j, v) for v in V for j in CJ][int(a[2])::int(a[3])]:

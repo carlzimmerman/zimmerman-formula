@@ -50,11 +50,14 @@ def ball(Mtot, tc, zi):
     return 1 + math.sqrt(lo * hi)
 MUS = {"4": lambda t: 4.0, "6.3": lambda t: 6.3, "10": lambda t: 10.0, "STEP": lambda t: 6.3 + 993.7 * 0.5 * (1 + math.tanh((float(z_of_t(t)) - 2) / 0.5)), "POWER": lambda t: 6.3 * (1 + float(z_of_t(t))) ** 4}; TODAY = {"4": 4.0, "6.3": 6.3, "10": 10.0, "STEP": 6.3 + 993.7 * 0.5 * (1 + math.tanh(-4)), "POWER": 6.3}
 HIST = [(tc, dt, d, X) for tc in (1.5, 6.0) for dt in (0.3, 2.5) for d, X in (("flat", 1.0), ("dense", 1.0), ("dense", 3.0))]
-def history(foot, M, mu, hist, n1=240, n2=100, zi=20.0, big=10.0, **kw):
-    tc, dt, d, X = hist; ti = float(t_of_z(zi)); tc, dt = tc / TU, dt / TU; Mt = (1 + RAT) * X * M; de = ball(Mt, tc, zi) if d == "dense" else 1.0; rho = RHO0 * (1 + zi) ** 3; m1 = np.full(n1, RAT * X * M / n1); g = 1.0; tot = (big - 1) * RAT * X * M
+def cut(Q, n, fine):
+    """Q in n shells: equal, or growing outwards with the last fine times the first"""
+    w = fine ** (np.arange(n) / (n - 1)); return Q * w / w.sum()
+def history(foot, M, mu, hist, n1=240, n2=100, zi=20.0, big=10.0, fine=1.0, **kw):
+    tc, dt, d, X = hist; ti = float(t_of_z(zi)); tc, dt = tc / TU, dt / TU; Mt = (1 + RAT) * X * M; de = ball(Mt, tc, zi) if d == "dense" else 1.0; rho = RHO0 * (1 + zi) ** 3; m1 = cut(RAT * X * M, n1, fine); g = 1.0; tot = (big - 1) * RAT * X * M
     lo, hi = 1.0, 1.5
-    for _ in range(80): g = 0.5 * (lo + hi); lo, hi = (g, hi) if m1[0] * g * (g ** n2 - 1) / max(g - 1, 1e-12) < tot else (lo, g)
-    m = np.concatenate([m1, m1[0] * g ** np.arange(1, n2 + 1)]); q = np.cumsum(m) * (1 + RAT) / RAT; vol = np.where(q <= Mt * (1 + 1e-9), q / de, Mt / de + (q - Mt)) / rho; R = (vol * 3 / (4 * math.pi)) ** (1 / 3)
+    for _ in range(80): g = 0.5 * (lo + hi); lo, hi = (g, hi) if m1[-1] * g * (g ** n2 - 1) / max(g - 1, 1e-12) < tot else (lo, g)
+    m = np.concatenate([m1, m1[-1] * g ** np.arange(1, n2 + 1)]); q = np.cumsum(m) * (1 + RAT) / RAT; vol = np.where(q <= Mt * (1 + 1e-9), q / de, Mt / de + (q - Mt)) / rho; R = (vol * 3 / (4 * math.pi)) ** (1 / 3)
     w = lambda t: 0.0 if t < tc - dt / 2 else 1.0 if t > tc + dt / 2 else 0.5 * (1 - math.cos(math.pi * (t - tc + dt / 2) / dt)); return Run(foot, M, R, m, MUS[mu], w, nreg=n1, X=X, ratio=RAT, lam=H0 ** 2 * OL, v=Hz(zi) * R, tab=(0.9 * ti, 1.01), **kw), ti
 def sample(s, rr, t):
     """at fixed radii: u/u1, |v| over circular, push over pull, pull (km/s)^2/kpc, charge inside"""
