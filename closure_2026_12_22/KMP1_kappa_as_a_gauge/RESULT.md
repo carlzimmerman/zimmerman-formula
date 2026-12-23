@@ -1,6 +1,6 @@
 # KMP1 RESULT: kappa read as a gauge. No trustworthy map: the pattern in FASHI is not seen by ALFALFA. One lead: discs with many big neighbours read LOWER, in both telescopes
 
-TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md, ADDENDUM_A1.md (both before the real count). One program; no blind repeat yet.
+TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md, ADDENDUM_A1.md (both before the real count). One program for Q1 and Q2. **Added 2026-12-23: the lead (Q3) was repeated by a second program, blind to size but not to sign: REPEATED, FRAGILE, -0.133 +- 0.026; a quarter to a half of it goes with line shape and disc size, and the few fresh discs do not show it ([KMP1B](../KMP1B_blind_crowding/RESULT.md)).** No word below changes.
 
 ## Words
 
