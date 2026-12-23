@@ -25,14 +25,14 @@ def finepart(k, s, wide=0):
     return np.load(p)["q"]
 def clean(k, f, t, s, tag="", **kw):
     """a run whose core is finely sampled; if not, the fine part is made larger and the run made again"""
-    for w in range(4):
+    for w in range(5):
         o = go(Q.start(k, s, finepart(k, s, w))[0], k, f, t, s, tag + ("_w%d" % w if w else ""), **kw); o.pop("_raw", None)
         if o["core"]["heavy"] < .02: return o
         print("  heavy share %.3f, line 0.02: does not count" % o["core"]["heavy"], flush=True)
     raise SystemExit("no clean core for %s %d" % (k, s))
 def get(k, f, t, s, tag=""):
     ff = "canonical" if tag.startswith("_nopush") else f
-    for w in range(4):
+    for w in range(5):
         p = nm(k, ff, t, s, tag + ("_w%d" % w if w else "")) + ".json"
         if os.path.exists(p):
             o = json.load(open(p))
