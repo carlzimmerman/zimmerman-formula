@@ -39,7 +39,7 @@ J = light and pairs (CLF5, milder of two programs). D = curves, chi-square again
 
 ## Why the fair score
 
-Each lane quotes the square root of a chi-square difference as "errors". That is right for one number. Here three differences are added, each measured from its own best value, so a true stiffness would already give about 3 by chance. The fair score reads the sum as a chi-square with three degrees of freedom. The same remark applies to CLF5's joint score, which adds two: its lowest 4.46 / 4.72 become 4.1 / 4.3. Its word does not change.
+Each lane quotes the square root of a chi-square difference as "errors". That is right for one number. Here three differences are added, each measured from its own best value, so even for the true stiffness the sum of squares would be about 3 by chance, which the usual score would call 1.7 errors. The fair score reads the sum as a chi-square with three degrees of freedom. The same remark applies to CLF5's joint score, which adds two: its lowest 4.46 / 4.72 become 4.1 / 4.3. Its word does not change.
 
 ## Weak points
 
@@ -55,7 +55,7 @@ Pairs, by a second and independent measurement. Without them nothing here speaks
 
 ## Checks
 
-- **One frozen check FAILS as worded:** sums made by hand in another session come back within 0.03 at five of six places, but not within 0.05 at 5 per Mpc (canonical 6.65 against 6.6 rounded; alt 7.95 against 8.1). See D1.
+- **One frozen check FAILS as worded:** sums made by hand in another session come back within 0.02 at four of six places, but not within 0.05 at 5 per Mpc (canonical 6.65 against 6.6 rounded; alt 7.95 against 8.1). See D1.
 - Added for that reason: the curves' term agrees with the column OPR6 itself printed to 0.005, at 11 stiffnesses on both footings.
 - At mu 0 the curves add nothing; 9 with one degree of freedom is 3 errors.
 - Sabotage (`opr9_turned_round.out`): the curves' term with its sign turned round moves what is left to 10 per Mpc on both footings and changes the canonical usual word; exit 1.
