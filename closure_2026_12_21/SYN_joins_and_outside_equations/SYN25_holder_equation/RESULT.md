@@ -69,7 +69,7 @@ Measured: 32 +- 4 km/s. Forecast error 4.1 / 4.9 km/s. The other two columns are
 ## The blind repeat
 
 A second program, written from the frozen page alone (`repeat/`), did part 2 for 2e10 Msun and part 3 at alpha 1 on canonical.
-- **Part 2:** the same word in 12 of 12 cells on canonical, and in the same cells on alt. At alpha 1 its pulls agree with mine within 0.02 dex for A and C.
+- **Part 2:** where both programs used the same start (A, B, C) the word is the same in 9 of 9 cells on each footing, and the pulls differ by at most 0.04 dex. Start D also gave the same words, but it was not the same start (below), so it does not count as agreement.
 - **Part 3:** 26.8 km/s (three runs) against 27.6: 0.9 errors from the measured drift, MATCHES. Its plain fit gives 20.7, 2.0 errors off, right on the line of STRAINED; mine is 1.8 off.
 - **It found that my page can be read in two ways.** Start D says "at the law's radii with twice the charge". I took the radii at which the doubled charge rests; the repeat took the radii of the single charge. In its reading the halo's own field is up to 1.8 a0 at the start, so the equation has no solution there, and the halo is blown out. I ran that reading too: **no D cell settles, and the count at alpha 3, 10 and 100 becomes 6 of 12** on both footings. That is the lowest count that still reads IN PART.
 - **Its main objection is fair:** part 3 starts from a halo already at rest on the law. It shows that the equation carries such a halo through the passage, not that it put it there.
