@@ -1,7 +1,7 @@
 """WFI10 step 2: light, speeds and numbers against one halo mass per star-mass class and one share of orphans. python3 -W ignore -B wfi10_fit.py checks | fit [new]  (WFI10_STORE, WFI7_STORE, WFI7_CAT: folders and file outside git)
 kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing; "cold" means cold dark energy, never a particle."""
 import os, sys, json; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), "WFI7_equal_mass_by_light"))
-from wfi7_grade import *; from scipy.optimize import minimize
+from wfi7_grade import *; from scipy.optimize import minimize; HERE = os.path.dirname(os.path.abspath(__file__))      # the import sets its own
 ST = os.environ["WFI10_STORE"]; K = np.round(np.arange(-1., 3.01, .4), 1); K = np.sort(np.r_[K, 0.]); Q = np.linspace(0, 1, 5); QF = np.linspace(0, 1, 21); NL = np.array((1.15, 2., 3., 5., 7., 10., 15.)); CUTS = ("all", "slow", "inner", "outer")
 N5 = np.array([-.03, -.04, -.40, .06, -.04, -.42, .11, -.09, -.37]); E5 = np.array([.04, .04, .04, .03, .02, .03, .04, .02, .03])          # WFI5, all hosts (amendment A1)
 jv = lambda j: (len(j) - 1) / len(j) * ((j - np.nanmean(j, 0)) ** 2).sum(0)
@@ -75,7 +75,8 @@ if __name__ == "__main__":
     else:
         R = {}
         for nm in ("desi", "fresh"):
-            B = boxes(nm); rows = {"as graded": (l, speeds(nm, B), {}), "0.1 dex more scatter in the box": (light(sky, Sim("2720_0.1")), speeds(nm, boxes(nm, .1, (1, 2) if nm == "desi" else (1,))), {}), "light without 60 to 95 kpc": (light(sky, sim, rings=slice(2, IN)), speeds(nm, B), {}), "speeds within 1000 km/s": (l, speeds(nm, B, "slow"), {}), "speeds inside 150 kpc": (l, speeds(nm, B, "inner"), {}), "speeds beyond 150 kpc": (l, speeds(nm, B, "outer"), {}), "other recipe for the halo": (light(sky, sim, "N", 9.), speeds(nm, B), {}), "common errors halved": (l, speeds(nm, B), dict(half=.5)), "no numbers": (l, speeds(nm, B), dict(use=("light", "speed")))}
+            B = boxes(nm); rows = {"as graded": (l, speeds(nm, B), {}), "light without 60 to 95 kpc": (light(sky, sim, rings=slice(2, IN)), speeds(nm, B), {}), "speeds within 1000 km/s": (l, speeds(nm, B, "slow"), {}), "speeds inside 150 kpc": (l, speeds(nm, B, "inner"), {}), "speeds beyond 150 kpc": (l, speeds(nm, B, "outer"), {}), "other recipe for the halo": (light(sky, sim, "N", 9.), speeds(nm, B), {}), "common errors halved": (l, speeds(nm, B), dict(half=.5)), "no numbers": (l, speeds(nm, B), dict(use=("light", "speed")))}
+            if os.path.exists(os.path.join(STORE, "sim_2720_0.1.npz")): rows["0.1 dex more scatter in the box"] = (light(sky, Sim("2720_0.1")), speeds(nm, boxes(nm, .1, (1, 2) if nm == "desi" else (1,))), {})
             for r, (a, v, kw) in rows.items():
                 J = Joint(a, v, **kw); b = J.best(); dof = 5 if "use" not in kw else 2; w, p = word(b[0], dof); m, e, n, *_ = J.slip(); R[nm, r] = (w, sword(m, n)); c = J.chi(b[1], b[2], parts=True); P_(f"[{nm}] {r}: chi-square {b[0]:.1f} for {dof} (chance {p:.2g}) {w}; D {f(b[1])}, orphans kept {b[2]:.2f}; parts " + " ".join(f"{k} {x:.1f}" for k, x in c.items()) + f"; light over what matter feels {m:.2f} +- {e:.2f}, {n:.1f} errors: {sword(m, n)}")
                 if r == "as graded":
@@ -85,5 +86,5 @@ if __name__ == "__main__":
                     for fi, ft in enumerate(FT):
                         t = 2 * (S["y_all"] - lw[fi]).reshape(len(NL), len(Q), 3, 3); t = (t * vv).sum(2); P_(f"     law on {ft}: star masses needed from speeds " + " | ".join(f"orphans kept {q:g}: " + " ".join(f"{np.exp(np.interp(0, -t[:, list(Q).index(q), i], np.log(NL))):.1f}" for i in range(3)) for q in (0., .5, 1.)))
         for nm in ("desi", "fresh"):
-            for t in (0, 1): ch = [r for (n_, r), w in R.items() if n_ == nm and w[t] != R[nm, "as graded"][t]]; P_(f"[{nm}] rows that change '{R[nm, 'as graded'][t]}': {len(ch)} of 8{': ' + ', '.join(ch) if ch else ''}")
+            for t in (0, 1): ch = [r for (n_, r), w in R.items() if n_ == nm and w[t] != R[nm, "as graded"][t]]; P_(f"[{nm}] rows that change '{R[nm, 'as graded'][t]}': {len(ch)} of {sum(n_ == nm for n_, _ in R) - 1}{': ' + ', '.join(ch) if ch else ''}")
     open(os.path.join(HERE, f"wfi10_{tag}.out"), "w").write("\n".join(OUT) + "\n")
