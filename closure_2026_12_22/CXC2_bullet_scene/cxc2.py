@@ -36,6 +36,8 @@ def spec():
     for k, a in dict(finer=dict(dx=1 / 1.5), heat=dict(cold='clock_heat'), gal3e12=dict(m=0.03), gas12=dict(fgas=0.12), gas22=dict(fgas=0.22), light=dict(ml=0.8), canonical=dict(G=1.15), alt=dict(G=1.18)).items(): add('clock', 1.0, 0.5, 0.3, 2700, a.pop('m', 0.015), name='r05_' + k, vote=False, **a)      # departure D6: the same checks where the control is good; no vote
     for R in (0.5, 1.0):
         for b in (0.45, 0.6): add('clock', 1.0, R, b, 2700, 0.015, name='wide_R%g_b%d' % (R, 1000 * b), vote=False); add('twin', 1.0, R, b, 2700, 0.0, name='widetwin_R%g_b%d' % (R, 1000 * b), vote=False)      # wider than any published model; no vote
+    for n, R, b, v in ((3.0, 0.5, 0.3, 2700), (3.0, 0.5, 0.15, 2700), (3.0, 0.5, 0.0, 2700), (3.0, 0.5, 0.15, 4740), (3.0, 0.5, 0.0, 4740), (2.0, 0.5, 0.0, 2700), (2.0, 0.5, 0.0, 4740)): add('clock', n, R, b, v, 0.015, name='patient_n%g_R%g_b%d_v%d' % (n, R, 1000 * b, v), vote=False, patient=True)      # departure D8
+    add('clock', 3.0, 0.5, 0.3, 4740, 0.015, name='n3_finer', vote=False, dx=1 / 1.5)      # departure D9: the one case that passes, on cells 1.5 times finer; no vote
     return r
 def cell(s):
     R, n = s['R'], s['n']; d = 0.05 if R >= 1.5 else 0.045 if R >= 1.0 else 0.04 if R >= 0.5 else 0.028      # departure D1: R = 0.35 with as many cells across the halo as R = 0.5
@@ -65,7 +67,8 @@ def one(s, vf):
             else: top = max(top, sep)
             if S.t > tp and sep > dmin + 0.05 and dmin < 0.6:
                 if sep >= DIST: return dict(S=S, x=x, sep=sep, v=w, near=dmin, t=(S.t - tp) * C.GYR, kept=S.totals()[0] / m0, v0=v0, vp=vp, M=(A['Mc'], B['Mc']), dx=dx)
-                if w < 0: return dict(S=None, top=top, near=dmin, v0=v0)                       # turned round before it got there
+                if w < 0 and not s.get('patient'): return dict(S=None, top=top, near=dmin, v0=v0)                       # turned round before it got there
+                if s.get('patient') and (sep < 0.5 * top or (S.t - tp) * C.GYR > 3): return dict(S=None, top=top, near=dmin, v0=v0)      # departure D8: galaxies may swing back towards their own cores and still get there
         return dict(S=None, top=top, near=dmin, v0=v0)
     finally: C.Sim._force = of
 one.H = {}
@@ -139,6 +142,9 @@ if __name__ == '__main__':
     if cmd == 'grade':
         D = load(); MUT = 'MUTATE' in sys.argv; print('scene: galaxies 721 kpc apart, moving apart at 2700 or 4740 km/s. SHUT from %.1f, WINDOW below %.1f (four measured numbers)\n' % (L5, L3))
         for k in SP: print(line(D[k]) if k in D else '%-34s not run' % k)
+        for k in [k for k in D if k.startswith('patient_')]:      # departure D8: where the early stop hid a scene, the mended run takes the place of the case
+            c = k.replace('patient_', 'clock_') + '_m1.5'
+            if D[k]['scene'] and not D[c]['scene']: D[c] = dict(D[k], name=c); print('departure D8: %s has a scene after all; read from %s' % (c, k))
         up = [(k, o) for k, o in D.items() if len([1 for q in o['tried'] if q[1] > 0]) > 1]; down = [k for k, o in up if any(b[1] < a[1] - 0.02 for a, b in zip(sorted(q for q in o['tried'] if q[1] > 0), sorted(q for q in o['tried'] if q[1] > 0)[1:]))]
         print('\nspeed in the scene rises with the start speed: %d of %d cases with two or more tries%s' % (len(up) - len(down), len(up), '; NOT in ' + ' '.join(down) if down else ''))
         W, foot = {}, {}
@@ -154,6 +160,7 @@ if __name__ == '__main__':
             for R in Rs:
                 a = [score(D[k]) for k in read if SP[k]['R'] == R]; b = [t for v in SPEEDS for t in tw(R, v) if t]; g = lambda z, q: '%.0f to %.0f' % (min(x[q] for x in z), max(x[q] for x in z)) if z else 'none'
                 print('   R %.2f: clocks chi2 %s, mass part %s | bodies chi2 %s, mass part %s   %s' % (R, g(a, 'c'), g(a, 'mass'), g(b, 'c'), g(b, 'mass'), 'good twin' if R in good else 'twin fails at 2700: too broad or too dense, passing or not'))
+            if n == 3.0 and 'n3_finer' in D: z = score(D['n3_finer']); print('   no vote: n3_finer, the R 0.5, b 300, 4740 km/s case on cells 1.5 times finer: %s' % ('no scene' if not z else 'chi2 %.1f (mass %.1f, peaks %.1f) %s, start x%.2f' % (z['c'], z['mass'], z['peaks'], z['word'], D['n3_finer']['vf'])))
             if n == 1.0:
                 frag = []
                 for f in LAW:

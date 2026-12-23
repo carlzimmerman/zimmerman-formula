@@ -1,4 +1,4 @@
-# CXC2 result: in the Bullet's own scene form B's clock misses the measured masses and lens peaks (n = 1, halos of 0.35 to 1.5 Mpc, momentum kept). SHUT, FRAGILE, on both footings
+# CXC2 result: in the Bullet's own scene form B's clock misses the measured masses and lens peaks (n = 1, halos of 0.35 to 1.5 Mpc, momentum kept). SHUT, FRAGILE, on both footings. A clock of another shape (n = 3) gets through in one fast case
 
 2026-12-22. Criteria 024a7ce233, committed alone; amendment A1 (fifteen repairs asked for by the hostile reviewer) and program 19a8fe404d, before any case of the list was run; `DEPARTURES.md`. Not blind: the outcome was expected from CXC1.
 Information only: adopts nothing, moves no gate word, has no vote on the closing page. kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
@@ -29,7 +29,7 @@ In the table the clock carries galaxies of 1.5e12 solar masses, the streams none
 |---|---|---|
 | **Form B's clock, n = 1** | **SHUT, FRAGILE** | **SHUT, FRAGILE** |
 | Blind second program | SHUT | SHUT |
-| The family, n = 0.5 to 3 | NOT EVALUABLE yet: the runs of the other shapes go on | the same |
+| The family, n = 0.5 to 3 | **WINDOW**, through one case with n = 3 (see below); n = 0.5, 1.5 and 2 are SHUT | the same |
 
 ## By size of the halo (n = 1)
 
@@ -43,6 +43,24 @@ In the table the clock carries galaxies of 1.5e12 solar masses, the streams none
 
 "Cannot pass" may be said only at R = 0.5 Mpc, where the control is good (run at 0 and 300 kpc), and for a clock that keeps its momentum. Elsewhere the clock fails too, but there the crossing streams do not meet the measured numbers either: too broad, or too tight for the gas to lag behind.
 
+## Other shapes of the clock
+
+| shape | word | kindest case | misfit |
+|---|---|---|---|
+| n = 0.5 | SHUT | 1 Mpc, head on, 4,740 km/s | 162 |
+| **n = 1, form B's** | **SHUT** | 0.35 Mpc, 300 kpc, 2,700 km/s | 72.5 |
+| n = 1.5 | SHUT | 0.5 Mpc, 300 kpc, 2,700 km/s | 172 |
+| n = 2 | SHUT | 0.5 Mpc, 300 kpc, 2,700 km/s | 102 |
+| **n = 3** | **WINDOW** | 0.5 Mpc, 300 kpc, 4,740 km/s | **3.8** |
+
+**So the page may not say that no clock can pass.** With n = 3 half of a halo's mass sits in a small dense core, inside 0.28 of its edge (n = 1: 0.61). In the one case that passes, the two dense cores miss each other by 261 kpc.
+
+- **It takes extreme speed:** a start 4.4 times faster than free fall, 8,540 km/s when they pass, and the higher of the two published speeds afterwards (4,740 km/s, the speed of the shock). At 2,700 km/s the same halo is SHUT (85), though not if the mass is read where the Bullet's gas really sits (15, WINDOW). At 0 and 150 kpc it gets there too slowly or not at all with any start up to 5 times free fall (the mended search for these is still running). At 1 and 1.5 Mpc all twelve cases are SHUT (296 and more).
+- **The size is not far-fetched:** 0.5 Mpc is close to what clusters ask of an n = 3 clock (edges of 0.54 to 0.76 Mpc on canonical, 0.52 to 0.72 on alt, `../OFC2_one_clock_joint_count`).
+- **What shuts n = 3 elsewhere is the lone pairs alone** (OFC2: 6.05 / 6.39; without them 0.76 / 0.71).
+- **It hangs on one run.** On cells 1.5 times finer the halo still gets through, but the gas of its big half trails the galaxy by only 71 kpc (measured: 209). Below 100 the rule allows no reading; without that demand the misfit would be 5.3, WINDOW. Were the case struck out, n = 3 and the whole family would read SHUT.
+- It is another equation than form B's. The crossing streams of this size give no reading (their gas hardly lags), so nothing checks this case from the other side.
+
 ## Checks
 
 - **At the kindest case** (0.35 Mpc, 300 kpc, 2,700 km/s), one change at a time: finer cells (misfit 93), heat kept in the gas (73), galaxies of 3e12 solar masses (67), 12 or 22 per cent gas (71, 73), a lighter halo (69), the law's own pull added, canonical and alt (71.5, 71.2), maps smoothed by 0 or 100 kpc (75, 62). All SHUT.
@@ -50,7 +68,8 @@ In the table the clock carries galaxies of 1.5e12 solar masses, the streams none
 - With halos of 0.5 Mpc the same changes give 212 to 290, all SHUT (no vote), and with the mass read where the Bullet's gas really sits they stay SHUT (291 to 319).
 - **The blind second program** (`../CXC1_clocks_cannot_cross/blind/`, particles instead of a grid) reads SHUT on both footings: misfit 277 and 393 at 0.5 Mpc, 248 and 234 at 1 Mpc, 220 / 219 with the law's pull; its streams of 0.5 Mpc fit (4.7 and 2.7). There no check changes the word. It ran neither the smallest halos, where the kindest case of this page stands, nor 1.5 Mpc, nor the wide passages; so the mark FRAGILE and the smallest halos rest on one program.
 - The grader is fed crossing streams as if they were a clock: it reads WINDOW, as it must (exit 1).
-- In all 55 cases with two or more tries, a faster start gives a faster passage.
+- In 96 of 97 cases with two or more tries a faster start gives a faster passage. The exception is the n = 3 case that passes, so other starts could fit there too.
+- **A fault of the search, found after the words and mended** (`DEPARTURES.md`, D8): it gave up as soon as the galaxies first came closer again. For n = 3 they can swing back towards their own cores and still get there. Mended, one more n = 3 case has a scene (2,700 km/s, SHUT). For form B's clock eight slower starts were followed to the end: six never reach 721 kpc, two arrive too slowly (1,000 and 1,800 km/s). No kinder scene was missed.
 
 ## Limits
 
@@ -61,6 +80,6 @@ In the table the clock carries galaxies of 1.5e12 solar masses, the streams none
 - One cluster, one distance, one set of published masses. The published offsets at the start are 0 to 256 kpc; at 450 and 600 kpc, run without a vote, the clock is SHUT too (misfit 88 to 211), while crossing streams of 0.5 Mpc fit at 450 kpc.
 - Of the error on the lens peaks, 0.195, a part of 0.15 is an earlier page's own. With 0.125 the word is still SHUT.
 
-**Form B as adopted is not touched:** it puts the halos of clusters in by hand (rule 5). Shut, for these sizes and with momentum kept, is the hope that its own equation makes them in the Bullet.
+**Form B as adopted is not touched:** it puts the halos of clusters in by hand (rule 5). Shut, for these sizes and with momentum kept, is the hope that its own equation (n = 1) makes them in the Bullet.
 
 Termination line: CXC2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
