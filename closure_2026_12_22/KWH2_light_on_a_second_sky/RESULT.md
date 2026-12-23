@@ -120,3 +120,5 @@ Light and lone pairs together, least over 2 to 16 per Mpc, theta 0.5, in LHL1's 
 Files: `kwh2_sky.py` (lenses, shear sums), `kwh2_light.py` (checks, fits, planted skies), `kwh2_sum.py`, `kwh2_line1.py`, `kwh2_nolight.py`, their `.out` and `.json`; big files in `_external_data/kwh2`.
 
 Termination line: KWH2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: NO POWER as before; the sum without a vote is 4.66 / 4.58 (4.59 / 4.46 here; blind 4.60 / 4.56). Another draw of random points moves it by about 0.3.

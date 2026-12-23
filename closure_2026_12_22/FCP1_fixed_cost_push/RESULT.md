@@ -135,3 +135,5 @@ All pair scores divide by one simulated sky. In about a third of its closest pai
 `fcp1_two.py` (two bodies), `fcp1_light.py`, `fcp1_pairs.py` (known, run, rows, strict, capped), `fcp1_rest.py` (clusters, groups), `fcp1_joint.py` (the words), `fcp1_own.py` (no vote), `fcp1_facts.py`, `fcp1_compare.py`, `fcp1_orphans.py` (the lost halos, no vote), `DEPARTURES.md`; the blind program is in `../FCP1B_blind_fixed_cost/`.
 
 Termination line: FCP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: 4.27 / 4.34 for galaxies (4.09 / 4.18 here), 5.19 / 4.96 with clusters (5.04 / 4.82). No word changes.

@@ -66,3 +66,5 @@ CANNOT TELL is firm: no counted row and no attack reaches 6 either way. The leve
 **What would settle it:** about twice as many lenses of the same kind would bring the right word in roughly 9 of 10 skies, if the star masses carry no more than 0.1 dex of extra noise. That means new sky (for example the DECADE shapes that WFI7 and SUP2 prepare), not another cut of this one. Do not rerun on KiDS.
 
 LGL1; information only; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: halos less law +1.6 / +2.0 (+0.7 / +1.1 here; 6 needed). CANNOT TELL as before.

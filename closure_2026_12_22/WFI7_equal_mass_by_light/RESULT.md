@@ -89,3 +89,5 @@ Files: `wfi7_kids_real.out`, `wfi7_new_real.out` (readings); `wfi7_*_forecast.ou
 `../WFI21_decade_light_own_distances/RESULT.md`. f_light on DECADE is 0.628 +- 0.051 with 47,345 lenses, where this page has 0.656 +- 0.064 with 33,628; the words are the same. The stretched DES Y3 distances used here move it by 0.004 only, so they were not why the near bins read low; those still do (0.50 against 0.73), and the new sky alone cannot say whether that is real. This page also used the north's shear bias in the south, worth less than 0.01. Quote WFI21's number for DECADE.
 
 Termination line: WFI7; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: the shape to 1 Mpc reads 45 for 63 for halos (51 here) and 97 / 94 for the law (101 / 98). It had no vote.

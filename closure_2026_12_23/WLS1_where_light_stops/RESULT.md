@@ -68,6 +68,8 @@ These were made after the reading and have no vote.
 
 Light inside 300 kpc is not touched. Lanes whose rings go farther out and that set lone DESI galaxies beside simulated ones without this hole: **CLF5, KWH2 (and its blind repeat), RBC1, WFI2, WFI7, WFI15, WFI17, WFI21.** Real light there was read too low beyond 300 kpc, by a few tenths of the law's light for star-forming galaxies; for red ones not measured. Not redone here. LSP1's page and WFI21's carry a note.
 
+**Correction, 2026-12-23 ([OLR1](../OLR1_outer_light_again/RESULT.md)).** This list was partly wrong. WFI2 and RBC1 read no bent light, WFI15 reads it to 300 kpc only, WFI7 and WFI21 use far light without a vote. Missing were KWH1, OPR11, FCP1, ROOM, LGL1, OPR9, OPR12 and the closing page's count. All have been read again: two words change, both narrowly (CLF5 on alt, and WFI19 through WFI17's factor).
+
 ## Checks
 
 Planted light back within 0.7 per cent in every ring; made-up skies give the right word every time; plain random points +0.01 +- 0.02; cross shear of the empty places +0.04 +- 0.03 far out. The blind program's planted light came back within 0.5 per cent; its empty places give -0.44 +- 0.02 (new) and -0.20 +- 0.03 (old) for part 2 of the rule, against -0.36 and -0.22 here.

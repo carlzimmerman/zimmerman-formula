@@ -43,3 +43,5 @@ By star mass (10.6 to 10.9, 10.9 to 11.2, above 11.2): C 1.14, 1.04, 0.97 (+- 0.
 `../WFI21_decade_light_own_distances/RESULT.md`. DECADE's own redshift distributions are in hand now. They change the bending by 0 to 3 per cent in bins 2 to 4 and about 7 per cent in bin 1, and f_light by 0.004. So the borrowed shapes (third objection above) are not what makes DECADE's light low. To bring it to 1 all four mean redshifts would have to be 0.29 lower; the authors allow 0.016. Sources at the lens, or pointing at it, stay open, and so do the words of this page.
 
 Termination line: WFI17; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: light that fades with distance is seen at 1.8 errors (2.3 here), below this lane's own line of 2, so c_near is 1 and C 1.17 +- 0.17: light 0.77 +- 0.12 (0.69 +- 0.11 here). CANNOT TELL, FRAGILE as before. Only about a quarter of the fading was the fault.

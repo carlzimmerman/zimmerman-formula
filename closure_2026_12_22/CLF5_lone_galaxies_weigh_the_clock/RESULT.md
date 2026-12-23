@@ -85,3 +85,5 @@ With the shell, light stops objecting (0.0 to 2.4 errors at 3.5 and 5 per Mpc, t
 Expected, written before: NOTHING LEFT 0.45, ONLY STRAINED LEFT 0.4, WINDOW 0.15; TERM IS TOO LIGHT 0.8 (it is); the term with rest as good as ordinary halos 0.7 (it is).
 
 Files: `clf5_real.out` (fit), `clf5_joint.out` (words), `clf5_checks.out`, `clf5_mocks.out`, `clf5_pairs.out`, `clf5_planted_heavy.out`, `blind/RESULT_BLIND.md`, `CLF5.lean`. Lens tables and shear sums stay outside the repository.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: canonical keeps ONLY STRAINED LEFT (1.9 to 6.8 per Mpc, lowest 4.74); **alt becomes NOTHING LEFT, lowest 5.08, on the line of 5**, in both programs. The mass term stays too light. The page above is as it was.

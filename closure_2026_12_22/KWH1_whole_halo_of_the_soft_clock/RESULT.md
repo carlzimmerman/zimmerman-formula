@@ -109,3 +109,5 @@ The programs were committed after the first cluster numbers and before any light
 Expected, written before: galaxies OPEN AGAIN 0.4, ONLY STRAINED 0.35, STAYS SHUT 0.25; everything SHUT 0.45; rotation curves against 0.5.
 
 Termination line: KWH1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: 3.68 / 4.25 for galaxies (3.36 / 4.09 here), 5.55 / 5.74 with clusters (5.35 / 5.61). No word changes.

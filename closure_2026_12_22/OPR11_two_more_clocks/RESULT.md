@@ -68,3 +68,5 @@ Discs need at least 4.6 km/s if halos settle 1 Gyr after the start, 5.5 if 3 Gyr
 Files: `opr11_joint.out` (all numbers), `blind/README.md`, `opr11_discs_by_galaxy.out`, `opr11_light_real.out`, `opr11_pairs_*.out`, `opr11_two.out`, `opr11_discs.out`, `opr11_early.out`, `compile.txt`, `DEPARTURES.md`.
 
 Termination line: OPR11; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: light and pairs 2.60 / 2.43 (2.81 / 2.25 here), with the discs' price 3.90 / 3.74 (4.09 / 3.96). No word changes.

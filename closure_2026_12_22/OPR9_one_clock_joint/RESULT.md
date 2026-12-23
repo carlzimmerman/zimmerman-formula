@@ -74,3 +74,5 @@ What this does not do:
 Adopted form B puts its halos in by rule and is not touched by any of this.
 
 Termination line: OPR9; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: 1.1 to 4.35 / 1.45 to 3 per Mpc (1.1 to 4.75 / 1.45 to 3.3 here). No word changes; alt's best point stands at 4.97, on the line of 5.

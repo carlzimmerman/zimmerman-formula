@@ -68,3 +68,5 @@ Clusters want about 6 per Mpc, heavy galaxies less than 3. So form B's own clock
 Files: `kwh3.c`, `kwh3.py`, `kwh3_sum.py` (frozen page), `kwh3_outer.py` (A1), `kwh3_one.py` (the other candidate), `kwh3_shared.py` (a shared error), their outputs.
 
 Termination line: KWH3; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+**Note, 2026-12-23 ([OLR1](../../closure_2026_12_23/OLR1_outer_light_again/RESULT.md)).** The rule for lone galaxies hid some light beyond 300 kpc. With that repaired: the sum without a vote, light of clusters to R500, is 5.30 / 5.08 if the two kinds of clusters err independently (5.24 / 4.97 here) and 4.46 / 4.39 if they share their error (4.39 / 4.26).
