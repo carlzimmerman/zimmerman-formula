@@ -1,0 +1,54 @@
+1. What each exact map does (computed on a de Sitter pair with opposite waves b(t,z))
+PASS  g -> -g: R changes sign
+PASS  g -> -g on both metrics: Upsilon changes sign
+PASS  g -> -g: det g, so every volume term, is unchanged in four dimensions
+   map                action  needs        M(z)            law?   M(0)     free volume term
+   swap              -1      alpha=-beta  zero            False  0        difference
+   swap              +1      alpha=beta   any             True   free     sum
+   reversal          -1      any          odd in z        True   0        none
+   reversal          +1      no gravity   even in z       False  free     both
+   swap+reversal     -1      alpha=beta   odd in z        True   0        difference
+   swap+reversal     +1      alpha=-beta  even in z       True   free     sum
+PASS  plain energy-flipping swap: no M at equal volumes, difference term allowed (page confirmed)
+PASS  COUNTEREXAMPLE: energy-flipping reversal of both metrics KEEPS the law and forbids EVERY volume term
+PASS  energy-flipping swap+reversal: law kept, alpha=beta, M(0)=0, difference term allowed
+PASS  (kappa-1/kappa) Mbar(z) is legal under the odd swap and not zero when kappa is not 1
+
+2. Does health on DE SITTER see M(0)? Even swap, alpha=beta=1, argument Upsilon; s=0 strong pull, s->1 deep law
+   from R + R-hat : -24*H*Derivative(b(t, z), t) - 8*Derivative(b(t, z), (t, 2)) + 8*exp(-2*H*t)*Derivative(b(t, z), (z, 2))
+   from Upsilon   : -96*H**2*b(t, z) - 48*H*Derivative(b(t, z), t) - 16*Derivative(b(t, z), (t, 2)) + 16*exp(-2*H*t)*Derivative(b(t, z), (z, 2))
+   kinetic factor 8*(s - 1) ; mass^2 = 6*H**2*s/(s - 1)
+PASS  difference wave has mass^2 = -6 s H^2/(1-s): negative on de Sitter for every 0<s<1
+PASS  kinetic factor goes as (1-s), as BMX1 has
+   H^2 = Lambda/3 = -a0^2 M(0)/6 (c=1), so mass^2 = + s a0^2 M(0)/(1-s)
+
+3. Conditions on M(0) for the even swap: V and kappa
+   both flat, M(0)=0: V = 0, no kappa.  Equal de Sitter radii: automatic for g-hat = g, V free
+   M(infinity)=0, exponential kernel                          V =   12.988  kappa =  1.391 canonical,  1.151 alt
+   ends opposite, exponential kernel                          V =    6.494  kappa =  1.967 canonical,  1.628 alt
+   de Sitter pull cH = a0                                     V =    3.000  kappa =  2.894 canonical,  2.395 alt
+   de Sitter pull cH = 2 pi a0 (put in)                       V =  118.435  kappa =  0.461 canonical,  0.381 alt
+   vacuum energy = field energy at a0                         V =    1.000  kappa =  5.013 canonical,  4.148 alt
+   no constant above b = a0, form B                           V =    0.465  kappa =  7.355 canonical,  6.086 alt
+   same, exponential kernel                                   V =    0.450  kappa =  7.477 canonical,  6.187 alt
+   no constant above handover g=2b, form B (b=a0/2)           V =    0.182  kappa = 11.756 canonical,  9.728 alt
+   same, exponential kernel (b=0.480 a0)                      V =    0.170  kappa = 12.173 canonical, 10.073 alt
+   form B: I - 2Y + 2 ln Y at Y = 1e2, 1e3, 1e4: [0.96, 0.996, 1.0]
+PASS  form B has a logarithm too, so no finite part free of the choice of unit
+   9 conditions with a value; in the canonical window: [0.461]
+   form B edge for kappa=1/2: 104.7 a0 canonical, 72.6 a0 alt; measured +-1 error: canonical 101 to 159, alt 101 to 160
+PASS  the page's 105 a0 is canonical only
+
+4. Regulators
+   sharp, Gaussian, exponential: [1.1284, 0.7979, 0.4607] alt: [0.9337, 0.6602, 0.3812]
+PASS  page's three values confirmed
+   any cut between 0 and 1 has I3 >= I1^2, so 2/sqrt(pi) = 1.128 is a ceiling; there is no floor
+   Lorentz-invariant heat-kernel cut (two massless modes): leftover -mu^4/(32 pi^2), NEGATIVE; size of ratio 1.128
+
+5. Loop counting, power of (M/mu) in kappa^2
+   pull and energy from the same order L, G put in: exponent 6*L
+PASS  same order alone does not cancel unless L=0
+PASS  WAY OUT: energy, 1/G and the g^3 term all from ONE loop of N kinds: kappa^2 free of mu, hbar and N
+   price: mu = sqrt(rho)/M = 4.1e-34 eV, length 16 Gpc, N = 9e+122
+
+ALL PASS
