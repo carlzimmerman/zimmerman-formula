@@ -1,6 +1,6 @@
 # WGH2 result: on a second sky lone pairs weigh the same as on the first, and the closing word stays
 
-2026-12-22, 23:30 EST. Rules frozen first (8bd0979ad8), amendment A1 and all programs committed before the reading (f08ed8dae7), one reading at 23:18. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
+2026-12-22, 23:24 EST. Rules frozen first (8bd0979ad8), amendment A1 and all programs committed before the reading (f08ed8dae7), one reading at 23:18. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings canonical and alt are graded apart, never pooled. Cold dark energy, never a particle.
 
 ## In plain words
 
@@ -23,6 +23,16 @@ The closing page named one measurement that decides: how heavy lone pairs of gal
 | **closing word (`clr1_rule.py`)** | **CLOSED AS FAR AS THE DATA GO** | **CLOSED AS FAR AS THE DATA GO** | |
 
 **Lane word: THE CLOSING WORD STAYS.** Not fragile: the seven rows named before the reading give joined weights of 0.76 to 0.87 and the same words.
+
+> **Added 23:32, after the reading: these words hold for the simulated sky as it is.** Lane OPR12, finished this evening by another session, found that some of the simulated pairs all these scores are measured against hold a galaxy whose halo the simulation lost (35, 15, 5 and 3 per cent of the pairs from near to far); its speed there comes from a recipe and is about half its neighbours'. Scored again with this lane's joined weight (`../OPR12_what_the_clock_verdicts_assume/ADDENDUM_JOINED_WEIGHT.md`; no vote, not repeated blind):
+>
+> | canonical / alt | sky as it is | lost galaxies given their neighbours' speed | their pairs left out |
+> |---|---|---|---|
+> | W1, light and pairs | 3.52 / 4.23 | 2.44 **open** / 3.15 | 0.68 / 2.14 **open** |
+> | W1 with clusters | 5.45 / 5.65 | 4.82 / 5.14 | 4.22 / 4.60 |
+> | W2, 2 per Mpc (WGH1's sky, not KTP1's) | 5.9 / 6.1 | 5.1 / 5.1 | 4.5 / 4.5 |
+>
+> The weight itself hardly depends on it (0.991 of before). So the number of this lane stands, and what it means for the clocks waits on which simulated sky is right. Lane LHL1 asks that.
 
 ## How far away the doors are now (`wgh2_turn.out`, after the reading, no vote)
 
@@ -61,6 +71,8 @@ So the nearest door is a little further shut than this evening, and on canonical
 
 DECADE alone between 0.6 and 1.05: given 0.75, came. Joined error about 0.09: came out 0.11. Both words as they are: given 0.85 each, came. The closing word stays: given 0.88, came.
 
-Files: `wgh2_grade_real.out`, `wgh2_words_real.out`, `wgh2_blind.out`, `wgh2_turn.out`, `wgh2_jack.out`; checks `wgh2_grade_kids.out`, `wgh2_grade_checks.out`, `wgh2_grade_mutate.out`; blind program `../WGH2B_blind_pairs_on_new_sky/`.
+Added 23:32, no vote: OPR11's threshold clock with this weight, its own program run again (`wgh2_threshold.out`; known answer back to 0.000): light and pairs 2.95 / 2.38 at its best allowed limit 0.13, with standing clusters 4.16 / 3.39.
+
+Files: `wgh2_grade_real.out`, `wgh2_words_real.out`, `wgh2_blind.out`, `wgh2_turn.out`, `wgh2_jack.out`, `wgh2_threshold.out`; checks `wgh2_grade_kids.out`, `wgh2_grade_checks.out`, `wgh2_grade_mutate.out`; blind program `../WGH2B_blind_pairs_on_new_sky/`.
 
 Termination line: WGH2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
