@@ -39,12 +39,13 @@ def solve_f(Gd, w, c, f, nc, U=1/(2*V)):
         q = (U - Gd)/(Gd + f[c]*(U - Gd)); d1 = np.bincount(c, w*q, nc); d2 = np.bincount(c, w*q*q, nc) + 1e-30; fn = f + d1/d2; fn = np.where(fn < 1e-5, f/5, np.where(fn > .9999, (f + 1)/2, fn)); done = np.abs(fn - f).max() < 2e-5; f = fn
         if done: break
     return np.maximum(f, 1e-9)
-def fit(x, m, H, h, TT, c, e2=0., pw=None, mult=None, start=(-.3, 0.), full=False, line=True, nc=12, vmax=V):
-    """x speeds, m log star mass, H held star masses, h host index 0.., TT rows(), c cells, mult: times each host is drawn (bootstrap); pw: extra host weight. Returns a, b"""
+def fit(x, m, H, h, TT, c, e2=0., pw=None, mult=None, start=(-.3, 0.), full=False, line=True, nc=12, vmax=V, u=None):
+    """x speeds, m log star mass, H held star masses, h host index 0.., TT rows(), c cells, mult: times each host is drawn (bootstrap); pw: extra host weight; u: shape of the floor at each pair (1 = flat). Returns a, b"""
+    u = np.ones(len(x)) if u is None else u
     n = np.bincount(h); w = 1./n[h]
     if pw is not None: w = w*pw
-    if mult is not None: w = w*mult[h]; k = w > 0; x, m, H, TT, c, w = x[k], m[k], H[k], TT[k], c[k], w[k]; e2 = e2 if np.ndim(e2) == 0 else e2[k]
-    l0 = m + np.log10(H); mm = (m - 11)/np.log(10); idx = np.arange(len(x)); x2 = x*x; U = 1/(2*vmax); st = [np.full(nc, .2)]
+    if mult is not None: w = w*mult[h]; k = w > 0; x, m, H, TT, c, w, u = x[k], m[k], H[k], TT[k], c[k], w[k], u[k]; e2 = e2 if np.ndim(e2) == 0 else e2[k]
+    l0 = m + np.log10(H); mm = (m - 11)/np.log(10); idx = np.arange(len(x)); x2 = x*x; U = u/(2*vmax); st = [np.full(nc, .2)]
     def dens_(p):
         y = np.clip((l0 + p[0]/np.log(10) + p[1]*mm - LM[0])/.05, 0, len(LM) - 1.001); j = y.astype(int); fy = y - j; s2 = np.exp(2*((1 - fy)*TT[idx, j] + fy*TT[idx, j + 1])) + e2; s = np.sqrt(s2); return np.exp(-x2/2/s2)/(np.sqrt(2*np.pi)*s*erf(vmax/np.sqrt(2)/s)), s2
     def nll(p):

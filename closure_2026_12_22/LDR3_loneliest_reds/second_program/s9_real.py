@@ -7,14 +7,14 @@ from numpy.random import default_rng as RNG
 ROWS = dict(main={}, paironce=dict(pw=True), r30_200=dict(rr=(30., 200.)), r75_300=dict(rr=(75., 300.)), gas0=dict(gas=0.), iso07=dict(iso=.7),
             onepower=dict(prof="onepower"), bymass=dict(prof="bymass"), noerr=dict(e2=0.), p95=dict(limit="p95"), p50=dict(limit="p50"), unmeas=dict(unm=True), zlow=dict(half="low"), zhigh=dict(half="high"),
             betaplus=dict(beta=.25), betaminus=dict(beta=-.25), W21=dict(one=2.1), Wdesi=dict(tag="desi"), Wt2=dict(tag="t2"), v1000=dict(vmax=1000.), wide55=dict(sep=60.), pure95=dict(pure=.95), pure99=dict(pure=.99), pureloose=dict(pure=.3),
-            redcomp=dict(comp_red=True), bluecomp=dict(comp_red=False), catlabel=dict(catlabel=True), clight=dict(dm=(-9., -1.6)), cheavy=dict(dm=(-1.6, 0.)), likeC=dict(likeC=True), likeC07=dict(likeC=True, iso=.7), no103=dict(mmin=10.6), err10=dict(e2=100.), err35=dict(e2=1225.), hostsA=dict(part="A"), hostsB=dict(part="B"))
+            redcomp=dict(comp_red=True), bluecomp=dict(comp_red=False), catlabel=dict(catlabel=True), clight=dict(dm=(-9., -1.6)), cheavy=dict(dm=(-1.6, 0.)), likeC=dict(likeC=True), likeC07=dict(likeC=True, iso=.7), no103=dict(mmin=10.6), err10=dict(e2=100.), err35=dict(e2=1225.), hostsA=dict(part="A"), hostsB=dict(part="B"), gas45=dict(gas=.45))
 MEDZ = {}
 
 
 def sample_row(nm, ft, o):
     import sample
     sample.D_PART = o.get("part")
-    if nm == "D":
+    if nm in "DE":
         o = {k: v for k, v in o.items() if k not in ("dm", "likeC", "unm", "pure")}
     kw = {k: o[k] for k in ("rr", "iso", "limit", "unm", "catlabel") if k in o}
     if nm == "C":
@@ -81,7 +81,7 @@ def sim(nm, ft, o, var):
     """the simulated line under the same row"""
     if "iso" in o:
         var = dict(n0="iso7", n1="iso7n1")[var]
-    fn = os.path.join(CACHE, "sim_%s%s.npz" % ("D" if nm == "D" else "", var))
+    fn = os.path.join(CACHE, "sim_%s%s.npz" % (nm if nm in "DE" else "", var))
     if not os.path.exists(fn):
         return np.array([np.nan, np.nan])
     S = np.load(fn)
@@ -123,7 +123,8 @@ def sim(nm, ft, o, var):
 if __name__ == "__main__":
     row, nb = sys.argv[1], int(sys.argv[2])
     names = sys.argv[3] if len(sys.argv) > 3 else "BCA"
-    P = Log("s9_%s_%s" % (row, names))
+    TAG = "drift%s%s" % (DR, "w" if os.environ.get("LDR3_WAGAIN") else "") if DR else row     # star masses raised with redshift: rows of their own
+    P = Log("s9_%s_%s" % (TAG, names))
     o = ROWS[row]
     out = {}
     for ft in FEET:
@@ -136,11 +137,11 @@ if __name__ == "__main__":
                 out["%s_%s_bins" % (nm, ft)] = r["bins"]
             for k in ("p", "bt"):
                 out["%s_%s_%s" % (nm, ft, k)] = r[k]
-            if nm in "BCD" and "likeC" not in o:
+            if nm in "BCDE" and "likeC" not in o:
                 for var in ("n0", "n1", "n2"):
                     if "iso" in o and var == "n2":
                         continue
                     q = sim(nm, ft, o, var)
                     out["%s_%s_%s" % (nm, ft, var)] = q
                     P("      simulated %s: level %.3f, slope %+.3f" % (var, np.exp(q[0]), q[1]))
-    np.savez(os.path.join(CACHE, "row_%s_%s.npz" % (row, names)), **out)
+    np.savez(os.path.join(CACHE, "row_%s_%s.npz" % (TAG, names)), **out)

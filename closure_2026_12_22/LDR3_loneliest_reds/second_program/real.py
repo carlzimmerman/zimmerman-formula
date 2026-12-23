@@ -5,7 +5,7 @@ WG = dict(np.load(os.path.join(CACHE, "weigh.npz")))
 _pf = os.path.join(CACHE, "prof.npz")
 PF = dict(np.load(_pf)) if os.path.exists(_pf) else {}
 # km/s, error of a pair's speed difference (SDSS against DESI: robust sd 13.8 for one of each; so about 14 DESI-DESI, 20 SDSS-SDSS)
-EP = dict(A=18., B=14., C=20., O=20., W=18., M=18., D=20.)
+EP = dict(A=18., B=14., C=20., O=20., W=18., M=18., D=20., E=20.)
 
 
 def Wh(vd, m, foot, tag="main", draw=None):
@@ -23,10 +23,14 @@ def meanW(m, foot, tag="main", iso=1.0):
 def held(nm, vd, m, foot, tag="main", gas=.9, comp_=.05, iso=1.0, one=None):
     if one is not None:
         return np.full(len(m), one) + gas + comp_
+    up = 0.
+    if os.environ.get("LDR3_WAGAIN"):      # star masses raised with redshift: the weighed galaxies are near (median z 0.065), so theirs fall by 0.04 dex and W rises
+        up = -.04
+        m = m - up
     w = Wh(np.where(np.isfinite(vd), vd, 200.), m, foot, tag) if nm != "B" else meanW(m, foot, tag, iso)
-    if nm == "D":                         # hosts of B have no central speed
+    if nm in "DE":                        # hosts of B have no central speed
         w = np.where(np.isfinite(vd), w, meanW(m, foot, tag, iso))
-    return w + gas + comp_
+    return w*10**(-up) + gas + comp_
 
 
 def ready(nm, foot, prof="break", tag="main", gas=.9, one=None, beta=0., law=None, **kw):

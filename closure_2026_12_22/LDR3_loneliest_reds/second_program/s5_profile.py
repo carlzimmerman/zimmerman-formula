@@ -5,13 +5,13 @@ from core import RINGS, cells
 from scipy.spatial import cKDTree
 from scipy.optimize import minimize
 _p = os.path.join(CACHE, "profile.npz"); TC = dict(np.load(_p)) if os.path.exists(_p) else {}
-CUT = dict(B=(10.9, 11.2), A=(10.9, 11.2), C=(10.95, 11.2), O=(10.95, 11.2), W=(10.9, 11.2), M=(10.9, 11.2), D=(10.9, 11.2)); wide = np.r_[np.exp(np.linspace(np.log(30), np.log(300), 11)), 400, 550, 750, 1000]
-def comp(sv, R, da): th = np.degrees(R/1e3/da)*3600; t, c = (TC["tn"], TC["cn"]) if sv == "strip" else (TC["td"], TC["cd"]) if sv[:4] == "desi" else (TC["ts"], TC["cs"]); return c[np.clip(np.searchsorted(t, th, "right") - 1, 0, len(c) - 1)]
+CUT = dict(B=(10.9, 11.2), A=(10.9, 11.2), C=(10.95, 11.2), O=(10.95, 11.2), W=(10.9, 11.2), M=(10.9, 11.2), D=(10.9, 11.2), E=(10.9, 11.2)); wide = np.r_[np.exp(np.linspace(np.log(30), np.log(300), 11)), 400, 550, 750, 1000]
+def comp(sv, R, da): th = np.degrees(R/1e3/da)*3600; t, c = (TC["tn"], TC["cn"]) if sv == "strip" else (TC["tE"], TC["cE"]) if sv == "E" else (TC["td"], TC["cd"]) if sv[:4] == "desi" else (TC["ts"], TC["cs"]); return c[np.clip(np.searchsorted(t, th, "right") - 1, 0, len(c) - 1)]
 FE = np.exp(np.linspace(np.log(30), np.log(300), 11))
 def counts(s, edges, cut=None):
     """companions per ring with each host once: |dv|<2000 less 0.4 of 3000<|dv|<8000; host weight 1 (all hosts), completeness corrected"""
-    V = np.abs(speeds(s)); near, far = V < 2000, (V > 3000) & (V < 8000); w = 1/comp(s["sv"], s["R"], s["da"]); w = w if cut is None else w*cut
-    a, b = np.histogram(s["R"][near], edges, weights=w[near])[0], np.histogram(s["R"][far], edges, weights=w[far])[0]; e = np.sqrt(np.histogram(s["R"][near], edges, weights=w[near]**2)[0] + .16*np.histogram(s["R"][far], edges, weights=w[far]**2)[0]); return a - .4*b, np.maximum(e, 1.), a, .4*b
+    V = np.abs(speeds(s)); near, far = V < 2000, (V > 3000) & (V < 8000); w = 1/comp(s["sv"], s["R"], s["da"]); w = w if cut is None else w*cut; wf = w*s.get("fw", 1.)
+    a, b = np.histogram(s["R"][near], edges, weights=w[near])[0], np.histogram(s["R"][far], edges, weights=wf[far])[0]; e = np.sqrt(np.histogram(s["R"][near], edges, weights=w[near]**2)[0] + .16*np.histogram(s["R"][far], edges, weights=wf[far]**2)[0]); return a - .4*b, np.maximum(e, 1.), a, .4*b
 def powfit(y, e, edges):
     """projected slope: counts in ring ~ int R^(1-b) dR"""
     def c2(p): m = np.exp(p[0])*(edges[1:]**(2 - p[1]) - edges[:-1]**(2 - p[1]))/(2 - p[1])*100**p[1]/1e4; return (((y - m)/e)**2).sum()

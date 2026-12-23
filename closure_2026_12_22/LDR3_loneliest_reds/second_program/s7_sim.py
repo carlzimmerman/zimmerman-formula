@@ -141,7 +141,7 @@ def make(var, iso=1.0, seed=11, name=None, only="BC"):
             lone = mx < -iso
             nz = .22*rng.normal(size=len(J))
             seen = ok & (lm[J] > lim[I] + nz)
-            if nm == "D":                                    # the new redshifts: up to 0.5 dex below the catalogue's limit, none above it
+            if nm in "DE":                                   # the new redshifts: up to 0.5 dex below the catalogue's limit, none above it
                 seen = (lm[J] <= lim[I] + nz) & (lm[J] > lim[I] - .5 + nz)
             s_ = lone[I] & seen & (dm < -iso) & (R >= 30) & (R < 1000)
             A.append(np.c_[off + I[s_], R[s_], dv[s_], lm[H[I[s_]]], lm[J[s_]], zt[I[s_]]])
@@ -165,8 +165,8 @@ if __name__ == "__main__":
         dens()
     else:
         v = sys.argv[2]
-        if v[0] == "D":                                      # sample D: Dn0, Dn1, Dn2, Ds0a ...
-            make("n" + v[2], 1., 11 if v[1] == "n" else 100 + ord(v[3]), v, "D")
+        if v[0] in "DE":                                     # samples D and E: Dn0, En0, Dn1, Ds0a ...
+            make("n" + v[2], 1., 11 if v[1] == "n" else 100 + ord(v[3]), v, v[0])
         elif v == "iso7":
             make("n0", .7, name="iso7")
         elif v == "iso7n1":

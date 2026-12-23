@@ -1,4 +1,4 @@
-"""Step 3: lone red hosts and the galaxies round them. Speeds go to a file of their own (dv_*.npz); no speed is printed. usage: s3_pairs.py desi|sdss|old|desiw|desim"""
+"""Step 3: lone red hosts and the galaxies round them. Speeds go to a file of their own (dv_*.npz); no speed is printed. usage: s3_pairs.py desi|sdss|old|desiw|desim|desidr|sdssdr"""
 from lib import *
 from scipy.spatial import cKDTree
 import time
@@ -6,11 +6,13 @@ arg = sys.argv[1]; sv = "sdss" if arg == "old" else arg[:4]; P = Log("s3_" + arg
 if arg == "old": D["fresh"] = ~D["fresh"]
 if arg in ("desiw", "desim"):          # star masses of matched galaxies from the SDSS catalogue, moved to DESI's scale, or the mean of the two
     c = {True: (-.1498, .0480, -.4517), False: (-.0866, .0222, -.4891)}; w = D["mw"]; z_ = np.clip(D["z"], .02, .16); f = lambda b: w + b[0] + b[1]*(w - 11) + b[2]*(z_ - .08); y = np.where(D["red"], f(c[True]), f(c[False])); ok = np.isfinite(w) & (w > 8); D["lm"] = np.where(ok, y if arg == "desiw" else (y + D["lm"])/2, D["lm"])
+if arg[4:] == "dr": D["lm"] = D["lm"] + 1.1*(D["z"] - .1)          # final look: star masses raised by 0.055 dex per 0.05 in redshift
 z, lm, u = D["z"], D["lm"], unit(D["ra"], D["de"]); shift = 0. if sv == "desi" else .08          # SDSS: my limit is 17.75 in DESI's r, but SDSS is only complete to about 17.55
 lim = {k: np.interp(z, q["zc"], q[sv][:, i] + shift) for i, k in enumerate(("p50", "p90", "p95"))}
 seen = D["meas"] if sv == "desi" else np.ones(len(z), bool)
 base = seen & D["red"] & (z > .02) & (z < .16) & (lm >= 10.2) & (lm < 11.9) if sv == "desi" else D["fresh"] & D["red"] & (z > .02) & (z < .16) & (lm >= 10.2) & (lm < 11.9) & (D["warn"] == 0)
 near = np.flatnonzero(seen & (z > .005) & (z < .2)); T = cKDTree(u[near]); H = np.flatnonzero(base); da = dang(z[H]); P(sv, "red candidates", len(H))
+if arg[4:] == "dr": lim = {k: v + 1.1*(z - .1) for k, v in lim.items()}
 if sv == "desi": U = np.flatnonzero(~D["meas"]); TU = cKDTree(u[U])
 mx = np.full(len(H), -9.); un = np.full(len(H), 99.); I, J, R, V = [], [], [], []
 for a in range(0, len(H), 4000):
