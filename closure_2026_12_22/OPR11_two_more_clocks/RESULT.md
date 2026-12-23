@@ -49,9 +49,10 @@ Discs need at least 4.6 km/s if halos settle 1 Gyr after the start, 5.5 if 3 Gyr
 ## 3. How far to trust it
 
 1. The good word comes from a count made after the frozen one was known. The amendment gives two reasons why the frozen count did not describe this clock. The frozen word stands as printed.
-2. The pair scores divide by one simulated sky in which some galaxies have invented speeds. Lane OPR12 (amendment A1) is making them again.
+2. The pair scores divide by one simulated sky in which some galaxies have invented speeds. Lane OPR12 (amendment A1) is making them again. *(Added 23:31: done, provisional. The word OPEN stays in all three versions of that sky: 2.81, 2.06, 1.05 canonical and 2.25, 1.55, 0.00 alt. With the new weight of lone pairs, WGH2, 2.94 / 2.37 in the sky as it is.)*
 3. The two-body push is solved for equal halos and weak pull, and used for unequal ones.
 4. How much charge each galaxy holds is free here, as in every clock before.
+5. The pairs push the simulated halo, light uses a halo of its own, and nothing makes the two the same (found by FCP1's blind program for its own clock, and true here too). *(Added 23:31.)*
 
 ## 4. What it is good for
 
