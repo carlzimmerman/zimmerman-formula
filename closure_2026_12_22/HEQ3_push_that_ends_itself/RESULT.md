@@ -84,6 +84,8 @@ Something must say **when the push starts**, and the page can name what it has t
 
 OPR11 (another lane, provisional, blind program running) puts the limit in the flux instead of a cost per volume. Its J has no second valley (proved for finitely many places, not the continuum), so it switches itself on and does not get stuck. It lets go at the same pull, so the early row above bears on it too: its page finds that the limit must rise as (1 + z)^0.8, by hand. That is the same missing rule as here. Lane HEQ4 (criteria frozen) asks whether that clock's halo forms by itself.
 
+**Note, 2026-12-23.** OPR11 is final since: its clock suits light and lone pairs at y0 = 0.13, but discs are against that setting; at 0.08 discs allow it and it is ONLY STRAINED. HEQ4 is done: that clock's halo forms on the law only if what meets sticks (`../HEQ4_threshold_halo_forms/RESULT.md`).
+
 ## What it does not cover
 
 Anything measured (FCP1). Three or more bodies. Zones out of round at rest. Crossing streams: one clock still has one speed at each place, so colliding clusters stay a problem. The full curved theory; radiation before redshift 3400.
