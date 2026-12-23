@@ -12,13 +12,18 @@ def catalogue():
     with fits.open(D + "KiDS_DR4_brightsample_LePhare.fits", memmap=True) as h: m = np.array(h[1].data["MASS_MED"], float) + 0.15
     g = (r < 20) & (z >= 0.02) & (z <= 0.8) & np.isfinite(m) & (m > 7); return ra[g], de[g], z[g], m[g]
 def lonely(fac=1.6):
+    """no galaxy at least 0.3 dex heavier in stars within fac R_h on the sky and 230 Mpc in depth. Searched in slices of lens mass against the galaxies heavy enough to matter for that slice."""
     f = f"{SC}/lonely_{fac}.npz"
     if os.path.exists(f): return np.load(f)["ok"]
-    ra, de, z, m = catalogue(); c = chi_of(z); T = cKDTree(uv(ra, de)); x = uv(l["ra"], l["dec"]); RH = np.minimum(3, np.sqrt(Go * ML * Mo / 1e-15) / Mp); th = fac * RH * (1 + l["z"]) / l["chi"]; ok = np.ones(len(x), bool)
-    for a in range(0, len(x), 2000):
-        s = slice(a, a + 2000)
-        for i, n in enumerate(T.query_ball_point(x[s], 2 * np.sin(th[s] / 2))):
-            n = np.array(n); j = a + i; ok[j] = not np.any((m[n] >= l["logM"][j] + 0.3) & (np.abs(c[n] - l["chi"][j]) < 230) & ~((ra[n] == l["ra"][j]) & (de[n] == l["dec"][j])))
+    ra, de, z, m = catalogue(); c = chi_of(z); X = uv(ra, de); x = uv(l["ra"], l["dec"]); RH = np.minimum(3, np.sqrt(Go * ML * Mo / 1e-15) / Mp); th = fac * RH * (1 + l["z"]) / l["chi"]; ok = np.ones(len(x), bool); lm = l["logM"]
+    for b in np.arange(np.floor(lm.min() * 10) / 10, lm.max() + 0.1, 0.1):
+        L_ = np.where((lm >= b) & (lm < b + 0.1))[0]; H_ = np.where(m >= b + 0.3 - 1e-6)[0]
+        if not len(L_) or not len(H_): continue
+        T = cKDTree(X[H_])
+        for a in range(0, len(L_), 2000):
+            q = L_[a:a + 2000]; Ls = T.query_ball_point(x[q], 2 * np.sin(th[q] / 2)); n = np.array([len(v) for v in Ls])
+            if n.sum() == 0: continue
+            k = np.repeat(q, n); h = H_[np.concatenate([np.array(v, int) for v in Ls if v])]; bad = (m[h] >= lm[k] + 0.3) & (np.abs(c[h] - l["chi"][k]) < 230) & ~((ra[h] == l["ra"][k]) & (de[h] == l["dec"][k])); ok[k[bad]] = False
     np.savez(f, ok=ok); return ok
 OK = lonely(); MG = np.arange(lM.min() - 0.01, lM.max() + 0.03, 0.01); idx = np.where(OK)[0]
 R2 = (3 * Mp) ** 2; lo = Go * Mo * 10 ** MG[:, None] / E[[b + 1 for b in BINS]][None]; hi = np.minimum(Go * Mo * 10 ** MG[:, None] / E[BINS][None], R2); good = hi > lo; xg, wg = np.polynomial.legendre.leggauss(24); GB = Go * Mo * 10 ** MG[:, None, None] / (lo[..., None] + (hi - lo)[..., None] * (xg + 1) / 2)
