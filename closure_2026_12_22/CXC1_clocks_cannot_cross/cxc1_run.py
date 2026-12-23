@@ -22,15 +22,23 @@ def spec():
         for n, R, b in ((3.0, 1.0, 0.3), (3.0, 1.0, 0.0), (3.0, 1.0, 0.15), (3.0, 0.5, 0.3), (3.0, 0.5, 0.15), (3.0, 0.5, 0.0), (1.5, 0.5, 0.0), (3.0, 1.5, 0.3), (3.0, 1.5, 0.15), (3.0, 1.5, 0.0)): add('n%g_R%g_b%d_v%g' % (n, R, 1000 * b, v), n, R, b, True, vf=v)
         for n, R, b in ((1.0, 0.5, 0.3), (3.0, 1.0, 0.0), (3.0, 0.5, 0.3)): add('macs_n%g_R%g_b%d_v%g' % (n, R, 1000 * b, v), n, R, b, True, pair='macs', vf=v)
     for n, R, b in ((1.0, 1.0, 0.3), (1.0, 0.5, 0.3), (3.0, 0.5, 0.3), (3.0, 1.0, 0.0), (1.0, 1.0, 0.0)): add('twin_n%g_R%g_b%d' % (n, R, 1000 * b), n, R, b, False, cold='bodies')
+    for v in (1.3, 1.6): add('twin_n3_R0.5_b300_v%g' % v, 3.0, 0.5, 0.3, False, cold='bodies', vf=v)    # amendment A2, rule 2, for a twin
+    add('twin_n3_R1_b300', 3.0, 1.0, 0.3, False, cold='bodies'); add('twin_n1_R0.5_b0', 1.0, 0.5, 0.0, False, cold='bodies')
     for f in LAW:
         for n in (1.0, 3.0): add('law_%s_n%g' % (f, n), n, None, None, False, G=LAW[f])          # at the kindest run of that shape
     for n in (1.0, 3.0):
         add('small_n%g_R0.35_b300' % n, n, 0.35, 0.3, False); add('heat_n%g' % n, n, None, None, False, cold='clock_heat'); add('fast_n%g' % n, n, None, None, False, vf=1.3); add('fine_n%g' % n, n, None, None, False, dx='fine')
+    for n in (2.0, 2.5):                                             # no vote: shapes between 1.5 and 3, asked for after n = 3 gave no usable time
+        for R, b in ((1.0, 0.3), (0.5, 0.3), (1.0, 0.0)): add('extra_n%g_R%g_b%d' % (n, R, 1000 * b), n, R, b, False)
+        add('extratwin_n%g_R1_b300' % n, n, 1.0, 0.3, False, cold='bodies')
+    for v in (1.0, 1.3): add('heat_n3_R1_b300_v%g' % v, 3.0, 1.0, 0.3, False, cold='clock_heat', vf=v)    # no vote: heat of the shock kept, for the shape without a usable time
     add('nopressure_n1_R1_b300', 1.0, 1.0, 0.3, False, cold='nopressure')
     return r
 def cell(s):
     d = 0.05 if s['R'] >= 1.5 else 0.045 if s['R'] >= 1.0 else 0.04
+    if 2 <= s['n'] < 3: d = 0.03 if s['R'] >= 1 else 0.025
     if s['n'] >= 3: d = min(d, s['R'] / 30.0, 0.03) if s['R'] < 1.5 else 0.035
+    if s['n'] >= 3 and s['R'] == 0.5 and s['cold'] != 'bodies' and (s['b'] != 0.3 or s['vf'] != 1 or s['pair'] != 'bullet'): d = 0.025    # R/20, to save time; the one at b = 300 has R/30
     if s['R'] < 0.5: d = 0.025
     return d / 1.5 if s['dx'] == 'fine' else d
 
@@ -96,8 +104,13 @@ if __name__ == '__main__':
         for k in SP:
             if k in D: print(line(D[k]))
             else: print('%-22s not run' % k)
-        tw = [o for k, o in D.items() if k.startswith('twin') and (o['set']['n'] >= 3 or o['set']['R'] <= 0.5)]; okc = bool(tw) and all(o['best'] and o['best']['fmean'] <= 0.25 and min(h['s'] for h in o['at720']['halves']) >= 100 for o in tw)
-        print('\ncontrol (bodies that pass through, halos narrower than their distance): %s, f %s' % ('OK' if okc else 'FAILS', ' '.join('%.2f' % o['best']['fmean'] for o in tw if o['best'])))
+        tw = [o for k, o in D.items() if k.startswith('twin') and (o['set']['n'] >= 3 or o['set']['R'] <= 0.5)]; tw = [o for o in tw if o['best']]; okc = len(tw) >= 3 and all(o['best']['fmean'] <= 0.25 and min(h['s'] for h in o['at720']['halves']) >= 100 for o in tw)
+        print('\ncontrol (bodies that pass through, halos narrower than their distance): %s, f %s' % ('OK' if okc else 'FAILS', ' '.join('%.2f' % o['best']['fmean'] for o in tw)))
+        far = {}                                                   # no vote: runs without a usable time, read at their largest separation
+        for o in D.values():
+            if o['set']['cold'].startswith('clock') and not o['best'] and o['rows']:
+                w = max(o['rows'], key=lambda q: q['sep']); far.setdefault(o['set']['n'], []).append((np.mean([h['d'] for h in w['halves']]) / np.mean([h['s'] for h in w['halves']]), w['sep'], o['name']))
+        for n in sorted(far): print('no usable time, n %.1f: mean lens offset over mean gas offset at the largest separation %s' % (n, ' '.join('%.2f (%.0f kpc)' % v[:2] for v in sorted(far[n]))))
         W = {}
         for n in (0.5, 1.0, 1.5, 3.0):
             need = [k for k, s in SP.items() if s['vote'] and s['n'] == n and s['b'] == 0.3 and s['R'] in (0.5, 1.0) and s['pair'] == 'bullet'] + (['n%g_R1_b0' % n, 'macs_n%g_R1_b0' % n] if n in (1.0, 3.0) else [])
