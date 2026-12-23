@@ -1,4 +1,4 @@
-"""WFI20 step 3: light, speeds and numbers against one halo mass per star-mass class, hosts found again. WFI10's joint fit, words and rows, with this lane's tables put in. python3 -W ignore -B wfi20_fit.py light <kids|new> | checks | fit
+"""WFI20 step 3: light, speeds and numbers against one halo mass per star-mass class, hosts found again. WFI10's joint fit, words and rows, with this lane's tables put in. python3 -W ignore -B wfi20_fit.py light <kids|new> | checks | fit [desi|fresh]
 (WFI10_STORE, WFI7_STORE, WFI7_CAT, WFI20_STORE: outside git). kappa = 1/2, 5.41 and L* are FITTED; footings never pooled; adopts nothing; "cold" means cold dark energy, never a particle."""
 import os, sys, pickle; sys.dont_write_bytecode = True; H20 = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H20, os.path.join(os.path.dirname(H20), "WFI10_one_halo_for_all")]
 import wfi20_box as BX; import wfi10_fit as F; from wfi10_fit import *; import wfi7_grade as G7; UPS = BX.UPS; i0 = UPS.index(0.); F.K = np.array(UPS); E20 = os.environ["WFI20_STORE"]; H20 = os.path.dirname(os.path.abspath(BX.__file__))
@@ -60,8 +60,8 @@ if __name__ == "__main__":
         # the graft of part 2, tried on the box with 0.1 dex more scatter, on made data only here: size of the difference of the tables
         l0, l1 = light20("kids"), light20("kids", .1); P_("changes with D in the box with 0.1 dex more scatter less those in the untouched one, at the same D, ln light " + " | ".join(fm(np.log(np.interp((-.2, -.4), l1["D"][::-1, i], l1["G"][::-1, i]) / np.interp((-.2, -.4), l0["D"][::-1, i], l0["G"][::-1, i])), 3) for i in range(3)) + " (at D -0.2 and -0.4)")
     if mode == "fit":
-        R = {}; L0 = light20("kids")
-        for nm in ("desi", "fresh"):
+        R = {}; L0 = light20("kids"); NMS = sys.argv[2:] or ["desi", "fresh"]; mode = "_".join(["fit"] + sys.argv[2:])          # one sky at a time, so that both can run side by side
+        for nm in NMS:
             rows = {"as graded": (L0, speeds20(nm), {}), "light without 60 to 95 kpc": (light20("kids", rings=slice(2, IN)), speeds20(nm), {}), "speeds within 1000 km/s": (L0, speeds20(nm, "slow"), {}), "speeds inside 150 kpc": (L0, speeds20(nm, "inner"), {}), "speeds beyond 150 kpc": (L0, speeds20(nm, "outer"), {}), "other recipe for the halo": (light20("kids", kern="N"), speeds20(nm), {}), "common errors halved": (L0, speeds20(nm), dict(half=.5)), "no numbers": (L0, speeds20(nm), dict(use=("light", "speed"))), "0.1 dex more scatter in the box": (light20("kids", .1), speeds20(nm, n=.1), {}), "all galaxies raised (way C)": (light20("kids", way="C"), speeds20(nm, way="C"), {}), "(no vote) DECADE's light": (light20("new"), speeds20(nm), {}), "(no vote) tables smoothed": (*smooth(L0, speeds20(nm)), {}), "(no vote) way C, DECADE's light": (light20("new", way="C"), speeds20(nm, way="C"), {})}
             for r, (a, v, kw) in rows.items():
                 J = Joint(a, v, **kw); b = J.best(); dof = 5 if "use" not in kw else 2; w, p = word(b[0], dof); m, e, n, *_ = J.slip(); R[nm, r] = (w, sword(m, n)); c = J.chi(b[1], b[2], parts=True); P_(f"[{nm}] {r}: chi-square {b[0]:.1f} for {dof} (chance {p:.2g}) {w}; D {fm(b[1])}, orphans kept {b[2]:.2f}; parts " + " ".join(f"{k} {x:.1f}" for k, x in c.items()) + f"; light over what matter feels {m:.2f} +- {e:.2f}, {n:.1f} errors: {sword(m, n)}")
@@ -70,6 +70,6 @@ if __name__ == "__main__":
                     for u in ("light", "speed", "number"): J.use = (u,); P_(f"     {u} alone asks for D " + " | ".join(f"q {q:g}: {fm(J.best(qs=[q])[1])}" for q in ((1.,) if u == "light" else (0., .5, 1.))))
                     J.use = ("light",); DL = J.best(qs=[1.])[1]; J.use = ("light", "speed", "number")
                     for q in (0., .5, 1.): x, y = need(J, DL, q); P_(f"     light's halo (D {fm(DL)}), orphans kept {q:g}: companions on the sky over its forecast {fm(x)}; pull on the sky over its {fm(y)}")
-        for nm in ("desi", "fresh"):
+        for nm in NMS:
             for t in (0, 1): V = [r for (n_, r) in R if n_ == nm and r != "as graded" and not r.startswith("(")]; ch = [r for r in V if R[nm, r][t] != R[nm, "as graded"][t]]; P_(f"[{nm}] counted rows that change '{R[nm, 'as graded'][t]}': {len(ch)} of {len(V)}{': ' + ', '.join(ch) if ch else ''}")
     open(os.path.join(H20, f"wfi20_{mode}.out"), "w").write("\n".join(OUT) + "\n")
