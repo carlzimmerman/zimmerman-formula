@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include "meet.h"
 typedef struct {double G,a0,OmL,H0,Om,rhoc0,eps,d0fac,d0const,j,rmin,Mt,Rb0,Hobs,eta,t0,t1,dtmax,k,wb,wid,seed,q,s,b2,cf;
-  int push,body,cosmo,grav,nohand,st0,law,cancel,rdir,both0,allfree,form,iso,soft;} P;
+  int push,body,cosmo,grav,nohand,st0,law,cancel,rdir,both0,allfree,form,iso,soft,bl,fs;} P;
 typedef struct {double r;int i;} KEY;
 #define NT 16000
 static int kc(const void*a,const void*b){double x=((KEY*)a)->r,y=((KEY*)b)->r;return (x>y)-(x<y);}
@@ -20,7 +20,7 @@ static inline double fb(const double*f,double x){if(x>=2000)return 1;double u=x*
 /* per snapshot and radius: K, b ; mb: body mass ; tt: first turn time ; stat: steps, largest E, ordinary shells left, body */
 int run(const P*p,int n,double*r,double*v,double*m,double*L,int no,double*ro,double*vo,double*mo,const double*f,
         int ns,const double*ts,int nr,const double*R,double*outK,double*outb,double*mb,double*tt,double*stat,double*eng,double*ff,double*hh){
-  static XC X;memset(&X,0,sizeof X);X.g=88172645463325252ULL*(2*(uint64_t)p->seed+1);for(int i=0;i<20;i++)xrnd(&X);X.k=p->k;X.wb=p->wb;X.wid=p->wid;X.r0=p->rmin;X.nohand=p->nohand;X.law=p->law;X.q=p->q;X.cancel=p->cancel;X.rdir=p->rdir;X.both0=p->both0;X.s=p->s;X.b2=p->b2;X.cf=p->cf;X.form=p->form;X.iso=p->iso;X.soft_thr=p->soft;X.v200=200*1.0227121;Fok=0;char*got=calloc(n,1);
+  static XC X;memset(&X,0,sizeof X);X.g=88172645463325252ULL*(2*(uint64_t)p->seed+1);for(int i=0;i<20;i++)xrnd(&X);X.k=p->k;X.wb=p->wb;X.wid=p->wid;X.r0=p->rmin;X.nohand=p->nohand;X.law=p->law;X.q=p->q;X.cancel=p->cancel;X.rdir=p->rdir;X.both0=p->both0;X.s=p->s;X.b2=p->b2;X.cf=p->cf;X.form=p->form;X.iso=p->iso;X.soft_thr=p->soft;X.bl=p->bl;X.fs=p->fs;X.v200=200*1.0227121;Fok=0;char*got=calloc(n,1);
   double*f1=malloc(n*8),*yy=calloc(n+1,8),*xr=malloc(n*8),*xv=malloc(n*8),*xL=malloc(n*8),*xm=malloc(n*8),*xf=malloc(n*8),*xC=malloc(n*8);int*wi=malloc(n*4);BR*wB=malloc(n*sizeof(BR));double*yo=malloc(n*8);char*xs=malloc(n);for(int i=0;i<n;i++)f1[i]=!p->allfree;
   KEY*k=malloc(n*sizeof(KEY)),*q=malloc((no+1)*sizeof(KEY));
   double*a=calloc(n,8),*ao=calloc(no+1,8),*pm=malloc((n+1)*8),*rt=calloc(n,8);

@@ -2,7 +2,7 @@
 PA23 known answers and the sabotage. python3 known.py -> known.out"""
 import os, re, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
-HERE = os.path.dirname(os.path.abspath(__file__)); X = os.path.join(HERE, '..', '..', '_external_data'); GAL = os.path.join(X, 'pa23', 'gal2')
+HERE = os.path.dirname(os.path.abspath(__file__)); X = os.path.join(HERE, '..', '..', '_external_data'); GAL = os.path.join(X, 'pa23', 'gal3')
 def gal(a): return subprocess.run(['nice', '-n', '10', GAL] + a.split(), capture_output=True, text=True).stdout.strip()
 H = ['rat=%d aa=%g tg=%g tau=%g' % (q, a, g, t) for q in (20, 60) for a in (.5, 1) for g, t in ((1.5, .3), (3, 1.5), (6, 2.5))]
 def F(w, form, s, b2):
@@ -25,7 +25,7 @@ def ka2(c):
 def ka3(a):
     o = gal('test=6 mb=1e10 n=4000 rb=200 cm=1e12 k=500 eps=.5 tend=4 law=3 iso=1 soft=1 ' + a); s = float(re.search(r'stray (\S+)', o).group(1)); bad = 'bad=1' in a
     return (s > .01) if bad else (s < .01), ('SABOTAGE refused if stray > 0.01, ' if bad else 'lone ball with bounce, ') + a + ': ' + o[:210]
-J = [(ka1, ())] + [(ka2, (c,)) for c in ((1, 1., 1, 300.), (1, 2 / 3, 1, 300.), (1, 4 / 3, 0, 300.), (2, 1., 1, 300.), (1, 0., 0, 1e9), (3, 7., 1, 400.))] + [(ka3, (a,)) for a in ('form=1 s=1 wb=1e27', 'form=1 s=1 wb=150', 'form=2 b2=5 wb=150', 'form=3 s=7 wb=200 iso=0', 'form=1 s=1 wb=1e27 bad=1')]
+J = [(ka1, ())] + [(ka2, (c,)) for c in ((1, 1., 1, 300.), (1, 2 / 3, 1, 300.), (1, 4 / 3, 0, 300.), (2, 1., 1, 300.), (1, 0., 0, 1e9), (3, 7., 1, 400.))] + [(ka3, (a,)) for a in ('form=1 s=1 wb=1e27', 'form=1 s=1 wb=150', 'form=2 b2=5 wb=150', 'form=3 s=7 wb=200 iso=0', 'form=3 s=7 wb=200 iso=0 bl=0 fs=0', 'form=1 s=1 wb=1e27 bad=1')]
 if __name__ == '__main__':
     with ThreadPool(6) as p: Z = p.map(lambda j: j[0](*j[1]), J)
     with open(os.path.join(HERE, 'known.out'), 'w') as g:

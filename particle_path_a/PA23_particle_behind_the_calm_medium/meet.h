@@ -1,7 +1,7 @@
 /* PATH A, a quarantined lane: the no-particle rule is lifted here only (owner decision 2026-11-30). Nothing here is the framework's theory. */
 /* GWP14B: the push (functions of GWP9B's xch.h, unchanged) and the law of meetings. Arrays are in order of radius; f = 1 calm, 0 free. */
 #include <stdint.h>
-typedef struct{double G,a0,e2,bg,D0,sl,k,wb,wid,r0;double q,heat,broke;int nohand,law,cancel,rdir,both0;uint64_t g;double warm,freed,wsoft,wbrk;long soft,brk,uneq,alt,bfree;double s,b2,cf,v200;int form,iso,soft_thr,bad;}XC;
+typedef struct{double G,a0,e2,bg,D0,sl,k,wb,wid,r0;double q,heat,broke;int nohand,law,cancel,rdir,both0;uint64_t g;double warm,freed,wsoft,wbrk;long soft,brk,uneq,alt,bfree;double s,b2,cf,v200;int form,iso,soft_thr,bad,bl,fs;}XC;
 static double xrnd(XC*x){x->g^=x->g<<13;x->g^=x->g>>7;x->g^=x->g<<17;return (x->g>>11)*(1./9007199254740992.);}
 static double xE(double D,double D0,double e){if(D<=D0)return 0;double E=(D-D0)/e;if(D0>=1||E<=D0*(1+E))return E;double B=1+e-D,S=sqrt(B*B+4*e*D);return B>0?2*D/(B+S):(S-B)/(2*e);}
 static inline double xD(const XC*x,double C,double r){return (x->G*C-x->bg*r*r*r)/(x->a0*(r*r+x->e2));}
@@ -119,12 +119,12 @@ static long xmeetP(XC*x,int n,const double*r,double*v,double*L,const double*m,do
       double Ri=sqrt(r[i]*r[i]+x->e2),Rj=sqrt(r[j]*r[j]+x->e2),ui=L[i]/Ri,uj=L[j]/Rj,c=cos(2*M_PI*xrnd(x)),dv=v[i]-v[j],w2=dv*dv+ui*ui+uj*uj-2*ui*uj*c;if(w2<0)w2=0;double w=sqrt(w2);
       if(xrnd(x)*mm*FM>=m[j]*Fof(x,w)*(ci&&cj?1:x->cf))continue;
       int fast;if(x->form==3){double B=Bof(x,w);fast=xrnd(x)*(1+B)<B;}else fast=w>=x->wb&&(!x->soft_thr||xrnd(x)>x->wb*x->wb/w2);
-      int both=m[i]==m[j]||xrnd(x)*m[j]<m[i];nm++;if(m[j]>m[i]*(1+1e-6))x->uneq++;
-      double vc=.5*(v[i]+v[j]),t2=ui*ui+uj*uj+2*ui*uj*c,tc=.5*sqrt(t2>0?t2:0),vi,vj,ti,tj,wn=.5*(1-x->q)*w;
+      if(!fast&&!x->fs&&!(ci&&cj))continue;int both=m[i]==m[j]||xrnd(x)*m[j]<m[i];nm++;if(m[j]>m[i]*(1+1e-6))x->uneq++;
+      if(!fast||x->bl){double vc=.5*(v[i]+v[j]),t2=ui*ui+uj*uj+2*ui*uj*c,tc=.5*sqrt(t2>0?t2:0),vi,vj,ti,tj,wn=.5*(1-x->q)*w;
       if(x->iso){double k=2*xrnd(x)-1,sn=sqrt(1-k*k),ph=2*M_PI*xrnd(x),a1=wn*sn*cos(ph),a2=wn*sn*sin(ph);if(x->bad)tc*=.9;
         vi=vc+wn*k;vj=vc-wn*k;ti=(tc+a1)*(tc+a1)+a2*a2;tj=(tc-a1)*(tc-a1)+a2*a2;}
       else{double qa=1-.5*x->q,qb=.5*x->q,a=qa*ui,b=qb*uj,d=qa*uj,g=qb*ui;ti=a*a+b*b+2*a*b*c;tj=d*d+g*g+2*d*g*c;vi=qa*v[i]+qb*v[j];vj=qa*v[j]+qb*v[i];if(ti<0)ti=0;if(tj<0)tj=0;}
-      double lost=x->q*(2-x->q)*w2/8;v[i]=vi;L[i]=sqrt(ti)*Ri;x->warm+=m[i]*lost;if(both){v[j]=vj;L[j]=sqrt(tj)*Rj;x->warm+=m[j]*lost;}
+      double lost=x->q*(2-x->q)*w2/8;v[i]=vi;L[i]=sqrt(ti)*Ri;x->warm+=m[i]*lost;if(both){v[j]=vj;L[j]=sqrt(tj)*Rj;x->warm+=m[j]*lost;}}
       if(!fast){x->soft++;x->wsoft+=w2;}
       else{x->brk++;if(!(ci&&cj))x->bfree++;x->wbrk+=w2;if(ci){f[i]=2;bi[nb++]=i;}if(cj&&both){f[j]=2;bi[nb++]=j;}}}}
   if(nb){for(int s=0;s<nb;s++)f[bi[s]]=1;xdepth(x,n,r,m,f,C,yo);for(int s=0;s<nb;s++)f[bi[s]]=0;xdepth(x,n,r,m,f,C,y);

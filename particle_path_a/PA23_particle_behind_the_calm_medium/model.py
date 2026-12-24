@@ -5,7 +5,7 @@ import numpy as np
 from scipy.integrate import quad
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXT = os.path.join(HERE, '..', '..', '_external_data', 'pa23')
-LIB, SRC = os.path.join(EXT, 'shell2.so'), os.path.join(HERE, 'shell.c')
+LIB, SRC = os.path.join(EXT, 'shell3.so'), os.path.join(HERE, 'shell.c')
 if not os.path.exists(LIB) or os.path.getmtime(LIB) < max(os.path.getmtime(SRC), os.path.getmtime(os.path.join(HERE, 'meet.h'))):
     subprocess.check_call(['/usr/bin/clang', '-O3', '-mcpu=native', '-shared', '-o', LIB, SRC])
 lib = C.CDLL(LIB)
@@ -13,7 +13,7 @@ lib = C.CDLL(LIB)
 
 class P(C.Structure):
     _fields_ = [(n, C.c_double) for n in 'G a0 OmL H0 Om rhoc0 eps d0fac d0const j rmin Mt Rb0 Hobs eta t0 t1 dtmax k wb wid seed q s b2 cf'.split()] + \
-               [(n, C.c_int) for n in 'push body cosmo grav nohand st0 law cancel rdir both0 allfree form iso soft'.split()]
+               [(n, C.c_int) for n in 'push body cosmo grav nohand st0 law cancel rdir both0 allfree form iso soft bl fs'.split()]
 
 
 KPC, GYR, MS = 3.0856776e19, 3.15576e16, 1.98841e30
@@ -71,7 +71,7 @@ def edges(M0, n):
     a = int(.75 * n); return np.concatenate([M0 * (np.arange(a + 1) / a), np.linspace(M0, 6 * M0, n - a + 1)[1:]])
 
 
-def cluster(kind, foot, e, k=0., wb=1e30, j=.35, push=1, eps=.003, y0=.08, d0const=0., n=20000, no=4000, eta=.05, full=False, table=None, Mt=None, R=RAD, z=None, ts=None, seed=1, wid=.05, nohand=0, rawm=0, law=2, q=.15, cancel=0, rdir=0, both0=0, allfree=0, s=1., b2=5., cf=1., form=1, iso=1, soft=1, Rb0=None, dtmax=.02, rmin=10.):
+def cluster(kind, foot, e, k=0., wb=1e30, j=.35, push=1, eps=.003, y0=.08, d0const=0., n=20000, no=4000, eta=.05, full=False, table=None, Mt=None, R=RAD, z=None, ts=None, seed=1, wid=.05, nohand=0, rawm=0, law=2, q=.15, cancel=0, rdir=0, both0=0, allfree=0, s=1., b2=5., cf=1., form=1, iso=1, soft=1, bl=1, fs=1, Rb0=None, dtmax=.02, rmin=10.):
     """k in cm^2/g, w_b in km/s. Returns K, b (snapshots x radii), body mass, turn times, stats."""
     z = KIND[kind][0] if z is None else z; Rb0 = Rb0 if Rb0 else 2000. if Mt is None else 2000 * (Mt / KIND['XCOP'][2][-1]) ** (1 / 3); Mt = KIND[kind][2][-1] if Mt is None else Mt; M0 = 6.41 * Mt; t0, t1 = age(30), age(z); fac = grow(30) / grow(z)
     def mk(n, share):
@@ -80,7 +80,7 @@ def cluster(kind, foot, e, k=0., wb=1e30, j=.35, push=1, eps=.003, y0=.08, d0con
         if not rawm: m[:a] = m[0]; m[a:] = m[-1]   # equal to the last digit
         return r, v, m
     r, v, m = mk(n, 5.41 / 6.41); ro, vo, mo = mk(no, 1 / 6.41); L = np.zeros(n)
-    p = P(G, A0[foot], OL, H0, Om, RC * Ob * 5.41, eps, y0 / (1 + y0), d0const, j, rmin, Mt, Rb0, H(z), eta, t0, t1, dtmax, rate(k, law), wb * VK, wid, seed, q, s, b2, cf, push, 1, 1, 1, nohand, 0, law, cancel, rdir, both0, allfree, form, iso, soft)
+    p = P(G, A0[foot], OL, H0, Om, RC * Ob * 5.41, eps, y0 / (1 + y0), d0const, j, rmin, Mt, Rb0, H(z), eta, t0, t1, dtmax, rate(k, law), wb * VK, wid, seed, q, s, b2, cf, push, 1, 1, 1, nohand, 0, law, cancel, rdir, both0, allfree, form, iso, soft, bl, fs)
     o = call(p, r, v, m, L, ro, vo, mo, body_table(kind) if table is None else table, np.linspace(t1 - 2, t1, 101) if ts is None else ts, R)
     return o + ((r, v, m, L),) if full else o
 
@@ -88,5 +88,5 @@ def cluster(kind, foot, e, k=0., wb=1e30, j=.35, push=1, eps=.003, y0=.08, d0con
 def ball(foot='canonical', M=100., Rb=700., k=0., wb=1e30, n=4000, T=8., eta=.05, j=.35, seed=1, dt=.02, wid=.05, nohand=0, law=2, q=.15):
     """lone ball at rest, no expansion, no ordinary matter; rmin 1 kpc; shells of equal charge"""
     x = np.arange(n + 1) / n; u = .5 * (x[1:] + x[:-1]); m = np.full(n, M / n); r = Rb * u ** (2 / 3); L = j * np.sqrt(G * M * u * r)
-    p = P(G, A0[foot], OL, H0, Om, 0., .003, 0., .08 / 1.08, j, 1., 1., 0., H0, eta, 0., T, dt, rate(k, law), wb * VK, wid, seed, q, 1., 5., 1., 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0, 1, 1, 1)
+    p = P(G, A0[foot], OL, H0, Om, 0., .003, 0., .08 / 1.08, j, 1., 1., 0., H0, eta, 0., T, dt, rate(k, law), wb * VK, wid, seed, q, 1., 5., 1., 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0, 1, 1, 1, 1, 1)
     call(p, r, np.zeros(n), m, L, np.zeros(1) + 1e7, np.zeros(1), np.zeros(1), np.zeros(16001), np.linspace(0, T, 401)); return call.eng.copy(), call.led.copy()

@@ -28,29 +28,29 @@ static long xmeetP(XC*x,int n,const double*r,double*v,double*L,const double*m,do
       double Ri=sqrt(r[i]*r[i]+x->e2),Rj=sqrt(r[j]*r[j]+x->e2),ui=L[i]/Ri,uj=L[j]/Rj,c=cos(2*M_PI*xrnd(x)),dv=v[i]-v[j],w2=dv*dv+ui*ui+uj*uj-2*ui*uj*c;if(w2<0)w2=0;double w=sqrt(w2);
       if(xrnd(x)*mm*FM>=m[j]*Fof(x,w)*(ci&&cj?1:x->cf))continue;
       int fast;if(x->form==3){double B=Bof(x,w);fast=xrnd(x)*(1+B)<B;}else fast=w>=x->wb&&(!x->soft||xrnd(x)>x->wb*x->wb/w2);
-      int both=m[i]==m[j]||xrnd(x)*m[j]<m[i];nm++;if(m[j]>m[i]*(1+1e-6))x->uneq++;
-      double vc=.5*(v[i]+v[j]),t2=ui*ui+uj*uj+2*ui*uj*c,tc=.5*sqrt(t2>0?t2:0),vi,vj,ti,tj,wn=.5*(1-x->q)*w;
+      if(!fast&&!x->fs&&!(ci&&cj))continue;int both=m[i]==m[j]||xrnd(x)*m[j]<m[i];nm++;if(m[j]>m[i]*(1+1e-6))x->uneq++;
+      if(!fast||x->bl){double vc=.5*(v[i]+v[j]),t2=ui*ui+uj*uj+2*ui*uj*c,tc=.5*sqrt(t2>0?t2:0),vi,vj,ti,tj,wn=.5*(1-x->q)*w;
       if(x->iso){double k=2*xrnd(x)-1,sn=sqrt(1-k*k),ph=2*M_PI*xrnd(x),a1=wn*sn*cos(ph),a2=wn*sn*sin(ph);if(x->bad)tc*=.9;
         vi=vc+wn*k;vj=vc-wn*k;ti=(tc+a1)*(tc+a1)+a2*a2;tj=(tc-a1)*(tc-a1)+a2*a2;}
       else{double qa=1-.5*x->q,qb=.5*x->q,a=qa*ui,b=qb*uj,d=qa*uj,g=qb*ui;ti=a*a+b*b+2*a*b*c;tj=d*d+g*g+2*d*g*c;vi=qa*v[i]+qb*v[j];vj=qa*v[j]+qb*v[i];if(ti<0)ti=0;if(tj<0)tj=0;}
-      double lost=x->q*(2-x->q)*w2/8;v[i]=vi;L[i]=sqrt(ti)*Ri;x->warm+=m[i]*lost;if(both){v[j]=vj;L[j]=sqrt(tj)*Rj;x->warm+=m[j]*lost;}
+      double lost=x->q*(2-x->q)*w2/8;v[i]=vi;L[i]=sqrt(ti)*Ri;x->warm+=m[i]*lost;if(both){v[j]=vj;L[j]=sqrt(tj)*Rj;x->warm+=m[j]*lost;}}
       if(!fast){x->soft_++;x->wsoft+=w2;}
       else{x->brk++;if(!(ci&&cj))x->bfree++;x->wbrk+=w2;if(ci){f[i]=2;bi[nb++]=i;}if(cj&&both){f[j]=2;bi[nb++]=j;}}}}
   if(nb){for(int s=0;s<nb;s++)f[bi[s]]=1;xdepth(x,n,r,m,f,C,yo);for(int s=0;s<nb;s++)f[bi[s]]=0;xdepth(x,n,r,m,f,C,y);
     for(int s=0;s<nb;s++){int i=bi[s];x->broke+=m[i];x->heat+=m[i]*.5*(y[i]+yo[i]);}}
   return nm;}
 '''
-t = rd('meet.h'); t = sub(t, 'long soft,brk,uneq,alt,bfree;}XC;', 'long soft,brk,uneq,alt,bfree;double s,b2,cf,v200;int form,iso,soft_thr,bad;}XC;')
+t = rd('meet.h'); t = sub(t, 'long soft,brk,uneq,alt,bfree;}XC;', 'long soft,brk,uneq,alt,bfree;double s,b2,cf,v200;int form,iso,soft_thr,bad,bl,fs;}XC;')
 NEW = NEW.replace('x->soft||', 'x->soft_thr||').replace('x->soft_++', 'x->soft++')
 wr('meet.h', '/* ' + BAN + ' */\n' + t.rstrip('\n') + '\n' + NEW)
 t = rd('shell.c')
-t = sub(t, 't0,t1,dtmax,k,wb,wid,seed,q;', 't0,t1,dtmax,k,wb,wid,seed,q,s,b2,cf;'); t = sub(t, 'cancel,rdir,both0,allfree;} P;', 'cancel,rdir,both0,allfree,form,iso,soft;} P;')
-t = sub(t, 'X.both0=p->both0;', 'X.both0=p->both0;X.s=p->s;X.b2=p->b2;X.cf=p->cf;X.form=p->form;X.iso=p->iso;X.soft_thr=p->soft;X.v200=200*1.0227121;Fok=0;')
+t = sub(t, 't0,t1,dtmax,k,wb,wid,seed,q;', 't0,t1,dtmax,k,wb,wid,seed,q,s,b2,cf;'); t = sub(t, 'cancel,rdir,both0,allfree;} P;', 'cancel,rdir,both0,allfree,form,iso,soft,bl,fs;} P;')
+t = sub(t, 'X.both0=p->both0;', 'X.both0=p->both0;X.s=p->s;X.b2=p->b2;X.cf=p->cf;X.form=p->form;X.iso=p->iso;X.soft_thr=p->soft;X.bl=p->bl;X.fs=p->fs;X.v200=200*1.0227121;Fok=0;')
 t = sub(t, 'if(!(p->law==2?', 'if(!(p->law==3?xmeetP(&X,n,xr,xv,xL,xm,xf,xs,dt,wi,xC,yy,yo):p->law==2?')
 wr('shell.c', '/* ' + BAN + ' */\n' + t)
 t = rd('gal.c'); t = sub(t, 'long c=X.law==2?', 'long c=X.law==3?xmeetP(&X,N,ar,av_,aL,am,af,as,dt,wi,aC,yy,yo):X.law==2?')
-t = sub(t, 'P("trials",trial)', 'P("trials",trial)P("s",X.s)P("b2",X.b2)P("cf",X.cf)P("form",X.form)P("iso",X.iso)P("soft",X.soft_thr)P("bad",X.bad)')
-t = sub(t, 'P("s",sg)', 'P("sg",sg)'); t = sub(t, '.law=2,.q=.15}', '.law=2,.q=.15,.s=1,.b2=5,.cf=1,.v200=200*1.022712}')
+t = sub(t, 'P("trials",trial)', 'P("trials",trial)P("s",X.s)P("b2",X.b2)P("cf",X.cf)P("form",X.form)P("iso",X.iso)P("soft",X.soft_thr)P("bad",X.bad)P("bl",X.bl)P("fs",X.fs)')
+t = sub(t, 'P("s",sg)', 'P("sg",sg)'); t = sub(t, '.law=2,.q=.15}', '.law=2,.q=.15,.s=1,.b2=5,.cf=1,.bl=1,.fs=1,.v200=200*1.022712}')
 t = sub(t, '  if(test==8){', r'''  if(test==9){ /* PA23: gas at rest, counts over .5 N (N-1) k m h / V */
     double S_=sg*KMS,B3=pow(330.75,3),V=4*M_PI/3*(B3-27e6),h=1e-3,nn=0;X.D0=2;X.a0=A0;X.G=G;X.sl=SL;X.r0=300;int bad=0;
     for(int t=0;t<trial;t++){for(int i=0;i<N;i++){double u=(i+xrnd(&X))/N;ar[i]=cbrt(27e6+u*(B3-27e6));am[i]=cm/N;af[i]=1;as[i]=2;av_[i]=S_*gau();aL[i]=S_*sqrt(-2*log(1-xrnd(&X)))*ar[i];}
@@ -59,8 +59,8 @@ t = sub(t, '  if(test==8){', r'''  if(test==9){ /* PA23: gas at rest, counts ove
     printf("GASP all %.5f fast %.5f warm %.5f off %d n %ld\n",(X.soft+X.brk)/nn,X.brk/nn,X.warm/(cm/N)/nn/(KMS*KMS),bad,X.soft+X.brk);return 0;}
   if(test==8){''')
 wr('gal.c', '/* ' + BAN + ' */\n' + t)
-t = rd('model.py'); t = sub(t, "'gwp14b'", "'pa23'"); t = sub(t, "'shell.so'", "'shell2.so'"); t = sub(t, 'k wb wid seed q', 'k wb wid seed q s b2 cf'); t = sub(t, "cancel rdir both0 allfree'", "cancel rdir both0 allfree form iso soft'")
-t = sub(t, 'rdir=0, both0=0, allfree=0, Rb0=None', 'rdir=0, both0=0, allfree=0, s=1., b2=5., cf=1., form=1, iso=1, soft=1, Rb0=None')
-t = sub(t, 'wb * VK, wid, seed, q, push,', 'wb * VK, wid, seed, q, s, b2, cf, push,'); t = sub(t, 'law, cancel, rdir, both0, allfree)\n    o =', 'law, cancel, rdir, both0, allfree, form, iso, soft)\n    o =')
-t = sub(t, "wb * VK, wid, seed, q, 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0)", "wb * VK, wid, seed, q, 1., 5., 1., 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0, 1, 1, 1)")
+t = rd('model.py'); t = sub(t, "'gwp14b'", "'pa23'"); t = sub(t, "'shell.so'", "'shell3.so'"); t = sub(t, 'k wb wid seed q', 'k wb wid seed q s b2 cf'); t = sub(t, "cancel rdir both0 allfree'", "cancel rdir both0 allfree form iso soft bl fs'")
+t = sub(t, 'rdir=0, both0=0, allfree=0, Rb0=None', 'rdir=0, both0=0, allfree=0, s=1., b2=5., cf=1., form=1, iso=1, soft=1, bl=1, fs=1, Rb0=None')
+t = sub(t, 'wb * VK, wid, seed, q, push,', 'wb * VK, wid, seed, q, s, b2, cf, push,'); t = sub(t, 'law, cancel, rdir, both0, allfree)\n    o =', 'law, cancel, rdir, both0, allfree, form, iso, soft, bl, fs)\n    o =')
+t = sub(t, "wb * VK, wid, seed, q, 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0)", "wb * VK, wid, seed, q, 1., 5., 1., 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0, 1, 1, 1, 1, 1)")
 wr('model.py', '"""' + BAN + '"""\n' + t)

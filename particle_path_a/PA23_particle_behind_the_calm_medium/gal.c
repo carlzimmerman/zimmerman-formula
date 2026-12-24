@@ -10,7 +10,7 @@
 #define NR 11
 static const double G=4.49852e-6, FC=5.41, HUB=0.674, OB=0.0224, CM=2.0891e-10, KMS=1.022712;
 static double H0,OM,OL,A0,Y0=0.08,SL=0.003,EPS=0.1,MB=1e10,AH,RAT=20,AA=.5,TG=1.5,TAU=.3,J=.35,GR=1,FI=.85,RH=0;
-static double TF=1e-3;static int N=4000,TR=0,BAL=0;static XC X={.g=88172645463325252ULL,.wid=.05,.r0=.3,.wb=1e30,.law=2,.q=.15,.s=1,.b2=5,.cf=1,.v200=200*1.022712};
+static double TF=1e-3;static int N=4000,TR=0,BAL=0;static XC X={.g=88172645463325252ULL,.wid=.05,.r0=.3,.wb=1e30,.law=2,.q=.15,.s=1,.b2=5,.cf=1,.bl=1,.fs=1,.v200=200*1.022712};
 typedef struct{double r,v,m,L,a,f;int id;char st,got;}S; static S s[NM]; /* st 0: spreading, 1: turned, 2: passed the centre or changed by a meeting */
 static double Mc[NM],pl[NM],ee[NM],yy[NM],yo[NM];static int wi[NM];static BR wB[NM];static int FREE=0;
 static double sc(double t){return pow(OM/OL,1./3)*pow(sinh(1.5*sqrt(OL)*H0*t),2./3);}
@@ -45,7 +45,7 @@ int main(int c,char**av){double seed=1,RB=200,cm=0,kcg=0,wbk=1e27,cap=4e-4,tend=
   for(int i=1;i<c;i++){char*k=av[i],*e=strchr(k,'=');double z=e?atof(e+1):0;int hit=!strncmp(k,"prof=",5);
 #define P(n,var) if(!strncmp(k,n "=",sizeof(n))){var=z;hit=1;}
    P("n",N)P("mb",MB)P("rat",RAT)P("aa",AA)P("tg",TG)P("tau",TAU)P("a0",A0)P("y0",Y0)P("sl",SL)P("eps",EPS)P("j",J)P("cap",cap)P("test",test)P("tend",tend)P("gr",GR)P("fi",FI)P("tr",TR)P("rh",RH)
-   P("seed",seed)P("rb",RB)P("cm",cm)P("k",kcg)P("wb",wbk)P("wid",X.wid)P("r0",X.r0)P("nohand",X.nohand)P("law",X.law)P("q",X.q)P("ad",AD)P("cancel",X.cancel)P("rdir",X.rdir)P("both0",X.both0)P("free",FREE)P("tf",TF)P("sg",sg)P("trials",trial)P("s",X.s)P("b2",X.b2)P("cf",X.cf)P("form",X.form)P("iso",X.iso)P("soft",X.soft_thr)P("bad",X.bad)
+   P("seed",seed)P("rb",RB)P("cm",cm)P("k",kcg)P("wb",wbk)P("wid",X.wid)P("r0",X.r0)P("nohand",X.nohand)P("law",X.law)P("q",X.q)P("ad",AD)P("cancel",X.cancel)P("rdir",X.rdir)P("both0",X.both0)P("free",FREE)P("tf",TF)P("sg",sg)P("trials",trial)P("s",X.s)P("b2",X.b2)P("cf",X.cf)P("form",X.form)P("iso",X.iso)P("soft",X.soft_thr)P("bad",X.bad)P("bl",X.bl)P("fs",X.fs)
    if(!hit){printf("unknown %s\n",k);return 3;} if(!strncmp(k,"prof=",5))prof=e+1;}
   A0*=3.15576e16*3.15576e16/3.08568e19;X.k=kcg*CM*(X.law?200*KMS:1);X.wb=wbk*KMS;H0=100*HUB*3.15576e16/3.08568e19;OM=OB*(1+FC)/HUB/HUB;OL=1-OM;
   X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int k=0;k<20;k++)xrnd(&X);for(int i=0;i<NM;i++)s[i].f=!FREE;
