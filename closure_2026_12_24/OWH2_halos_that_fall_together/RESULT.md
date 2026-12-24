@@ -6,7 +6,7 @@
 
 <!-- counts -->
 
-| state at 11:54 EST | canonical | alt |
+| state at 12:01 EST | canonical | alt |
 |---|---|---|
 | **merger vote,** two equal halos, 1e9 Msun: on the law, worst miss in dex (line 0.10) | 8 of 8, worst +0.051 | 8 of 8, worst +0.037 |
 | 1e10 Msun | 8 of 8, worst +0.071 | 8 of 8, worst +0.087 |
@@ -14,8 +14,8 @@
 | 3e11 Msun | 7 of 7, worst +0.086 | 8 of 8, worst +0.076 |
 | control: the same energy, one halo (1e10, 1e11) | 16 of 16 run on the law | 16 of 16 run on the law |
 | **satellites, first reading** (addendum A, each halo's own line of rest) | 14 of 22 run broken | 11 of 20 run broken |
-| **satellites, second reading** (addendum B, the line of the two together) | 0 of 20 run broken | 1 of 18 run broken: Leo I |
-| their size at the end over the start | 0.80 to 1.60 | 0.95 to 2.57 |
+| **satellites, second reading** (addendum B, the line of the two together) | 0 of 22 run broken | 1 of 21 run broken: Leo I |
+| their size at the end over the start | 0.80 to 1.60 | 0.92 to 2.57 |
 | least share of its own charge a satellite keeps | 0.91 | 0.24 |
 
 <!-- end -->
@@ -33,6 +33,7 @@ A mass holds with 7 of 8, so all four hold on both footings whatever the one mis
 **What is by hand, and what is open**
 - The rule itself, the line of rest (a sixth), and in the merger test the energy, given evenly to every bit. Whether two real bodies on an orbit shake each other enough is not shown.
 - Round and concentric only. Unequal lumps, groups grown from galaxies, a true merger in three dimensions and the rows of the page are owed.
+- The merger program lets two bits that both still spread pass each other, as GWP14B's own vote does. The law's letter would let them meet. Not run here in that reading; for the law on record it decides 3e11 Msun on canonical ([STO1B](../STO1B_blind_streams/RESULT_BLIND.md): 12 of 12 on the law, worst 0.0994, against 9 of 12).
 - **No evidence over ordinary halos.** They need no such rule. This takes troubles away; it does not speak for the theory.
 
 Expected before: THE TWO BECOME ONE 0.45; satellites ALLOW 0.55 in the first reading (wrong), 0.65 in the second.
