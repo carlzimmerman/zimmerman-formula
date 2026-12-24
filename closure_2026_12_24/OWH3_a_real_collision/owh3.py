@@ -1,0 +1,143 @@
+"""OWH3: two halos on a real orbit in three dimensions, under OWH2's law, no energy given by hand. FROZEN_CRITERIA.md and DEPARTURES.md.
+
+    python3 -B owh3.py build
+    python3 -B owh3.py run SETS [WORKERS]     SETS: known,control,sabotage,vote,cold,bits,rest,gas (joined by commas); runs already in are left alone
+    python3 -B owh3.py grade                  writes owh3.out
+
+Runs are kept in _external_data/owh3/runs, one text file each. Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled."""
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+E = os.path.join(HERE, "..", "..", "_external_data", "owh3")
+RUNS = os.path.join(E, "runs")
+EXE = os.path.join(E, "owh3_vote")
+FT = {"canonical": "9.3603e-11", "alt": "1.1312e-10"}
+MASS = ["1e10", "1e11"]
+ORB = {"head_on": "rp=0 seed=1", "tenth_1": "rp=.1 seed=2", "tenth_2": "rp=.1 seed=3", "fifth": "rp=.2 seed=4"}
+ROWS = {"cold": "uf=0", "bits": "nc=8000 ns=8000", "rest": "rest=.333333"}
+
+
+def jobs(s):
+    o = {}
+    if s == "gas":
+        for n in (4000, 8000, 16000):
+            o["gas_%d" % n] = "test=1 nc=%d" % n
+        o["slope"] = "test=2 mb=1e11 nc=4000"
+        return o
+    for f, a in FT.items():
+        for m in MASS:
+            b = "tend=6.5 tr=.25 mb=%s a0=%s " % (m, a)
+            t = "%s_%s" % (f, m)
+            if s == "vote" or s in ROWS:
+                for q, r in ORB.items():
+                    o["%s_%s_%s" % (s, t, q)] = b + r + (" " + ROWS[s] if s in ROWS else "")
+            elif s == "control":
+                o["control_" + t] = b + "one=1"
+            elif f == "canonical":
+                o["%s_%s" % (s, t)] = b + ORB["tenth_1"] + (" notouch=1" if s == "known" else " nojoin=1")
+    return o
+
+
+def one(j):
+    n, a = j
+    p = os.path.join(RUNS, n + ".txt")
+    if os.path.exists(p) and re.search(r"^(RUN|GAS|SLOPE)", open(p).read(), re.M):
+        return
+    with open(p, "w") as g:
+        subprocess.run([EXE] + a.split(), stdout=g, stderr=subprocess.STDOUT)
+    print(n, "in", flush=True)
+
+
+def load(n):
+    p = os.path.join(RUNS, n + ".txt")
+    s = open(p).read() if os.path.exists(p) else ""
+    q = re.search(r"^RUN R=(\S+) OK=(\d) worst=(\S+) at=(\S+) edge=(\S+) minor=(\S+) joins=(\d+) cross=(\d+) soft=(\d+) brk=(\d+) stray=(\S+) lm=(\S+)", s, re.M)
+    if not q:
+        return None
+    L = [l for l in s.split("\n") if l.startswith("t ")]
+    st = [abs(float(re.search(r"strays (\S+)", l)[1])) for l in L]
+    mo = [float(re.search(r"momentum (\S+)", l)[1]) for l in L]
+    lm = [float(z) for z in q[12].split(",")]
+    w = max(lm[:10], key=abs)
+    return dict(ok=all(abs(z) <= .1 for z in lm[:10]), worst=w, at=float(q[4]), edge=lm[10], lm=lm, stray=max(st + [abs(float(q[11]))]), mom=max(mo), broke=int(q[10]), joins=int(q[7]), minor=float(q[6]),
+                left=re.search(r"marks (\d+) (\d+)", L[-1]).groups())
+
+
+def grade():
+    O = []
+    say = lambda s: (O.append(s), print(s))
+    say("OWH3: two halos on a real orbit in three dimensions. Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled")
+    good = True
+    for n in jobs("gas"):
+        p = os.path.join(RUNS, n + ".txt")
+        s = open(p).read().strip().split("\n")[-1] if os.path.exists(p) else "not run"
+        q = re.search(r"textbook (\S+)", s) or re.search(r"worst (\S+?),", s)
+        ok = bool(q) and (abs(float(q[1]) - 1) < .03 if n != "slope" else float(q[1]) < 1e-3)
+        good &= ok
+        say("known  %-22s %s  %s" % (n, "PASS" if ok else "FAIL", s))
+    for n in jobs("known"):
+        r = load(n)
+        ok = bool(r) and r["stray"] < .03 and r["mom"] < 1
+        good &= ok
+        say("known  %-22s %s  %s" % (n + ", no touches", "PASS" if ok else "FAIL", "energy strays %.4f, momentum %.4f km/s" % (r["stray"], r["mom"]) if r else "not run"))
+    for n in jobs("sabotage"):
+        r = load(n)
+        ok = bool(r) and not r["ok"]
+        good &= ok
+        say("sabotage %-20s %s  %s" % (n[9:], "OFF, as it must" if ok else "FAIL", "worst %+.3f at %.0f kpc" % (r["worst"], r["at"]) if r else "not run"))
+    for f in FT:
+        ctl = True
+        for m in MASS:
+            r = load("control_%s_%s" % (f, m))
+            ok = bool(r) and max(abs(z) for z in r["lm"][:10]) <= .05
+            ctl &= ok
+            say("%-9s control %s %s  %s" % (f, m, "PASS" if ok else "FAIL", "worst %+.3f at %.0f kpc, energy strays %.4f" % (r["worst"], r["at"], r["stray"]) if r else "not run"))
+
+        def word(s):
+            h = {}
+            full = True
+            for m in MASS:
+                k = 0
+                T = []
+                for q in ORB:
+                    r = load("%s_%s_%s_%s" % (s, f, m, q))
+                    if not r:
+                        full = False
+                        T.append("%s: not run" % q)
+                        continue
+                    k += r["ok"]
+                    T.append("%s %+.3f at %.0f%s (edge %+.2f, strays %.3f, broke %d, left %s/%s)" % (q, r["worst"], r["at"], "" if r["ok"] else " OFF", r["edge"], r["stray"], r["broke"], *r["left"]))
+                    if r["stray"] >= .05:
+                        T[-1] += " ENERGY LOST"
+                        if s == "vote":
+                            h["bad"] = 1
+                h[m] = k >= 3
+                say("%-9s %-5s %s  %d of 4 on the law  %s" % (f, s, m, k, "; ".join(T)))
+            w = "A REAL COLLISION MAKES ONE HALO" if all(h[m] for m in MASS) else "IT DOES NOT" if not any(h[m] for m in MASS) else "ONE MASS ONLY (%s)" % [m for m in MASS if h[m]][0]
+            return ("NO WORD" if "bad" in h else w) if full else "not all run"
+        w = word("vote")
+        turn = []
+        for s in ROWS:
+            z = word(s)
+            if z == "not all run":
+                turn.append(s + " not all run")
+            elif z != w:
+                turn.append("%s: %s" % (s, z))
+        say("WORD %s: %s%s; one program" % (f, w if good and ctl else "NO WORD (a known answer or the control fails or is not in; the vote alone would say: %s)" % w, ", rows that differ: " + "; ".join(turn) if turn else ""))
+    open(os.path.join(HERE, "owh3.out"), "w").write("\n".join(O) + "\n")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "build":
+        os.makedirs(RUNS, exist_ok=True)
+        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", EXE, os.path.join(HERE, "owh3.c"), "-lm"], check=True)
+    elif sys.argv[1] == "run":
+        J = [j for s in sys.argv[2].split(",") for j in jobs(s).items()]
+        with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 8) as p:
+            list(p.map(one, J))
+    else:
+        grade()
