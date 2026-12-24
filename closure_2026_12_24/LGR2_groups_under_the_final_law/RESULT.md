@@ -1,6 +1,16 @@
 # LGR2 result: groups that form from galaxies falling together, under the final law of meetings
 
-2026-12-24, on Carl's request. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 are FITTED. Footings canonical and alt are graded apart, never pooled. Cold dark energy, never a particle. The law is that of the calm-charge form ([GWP14](../GWP14_drag_and_breaking/FROZEN_CRITERIA.md), section 2).
+2026-12-24, on Carl's request. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 are FITTED. Footings canonical and alt are graded apart, never pooled. Cold dark energy, never a particle. The law is that of the calm-charge form ([GWP14](../../closure_2026_12_23/GWP14_drag_and_breaking/FROZEN_CRITERIA.md), section 2).
+
+## The word, both programs
+
+| | first program, 3 starts | blind second program, 2 starts ([page](../LGR2B_blind_groups_under_the_final_law/RESULT_BLIND.md)) | **counts** |
+|---|---|---|---|
+| canonical | AGREE, WEAK: +0.396, -0.141 | AGREE, WEAK: +0.413, -0.210 | **GROUPS FROM GALAXIES AGREE, WEAK** |
+| alt | AGREE, WEAK: +0.221, -0.133 | AGREE, WEAK: +0.297, -0.181 | **GROUPS FROM GALAXIES AGREE, WEAK** |
+| ordinary halos, the control | +0.122, -0.059 | +0.123, -0.070 | agree, and stand nearer |
+
+Average miss in dex, gas alone and stars equal to gas; plus is too light. **Hardly any single group is right:** in the blind program none of 8 is within 0.10 of the measured weight, in the first 3 of 12 are. They agree because the measured weight lies between a group that is too light and one that is too heavy. The misses of all 20 voting runs were worked out again from the stored masses with a third piece of code and came out the same to 0.001. The rest of this page is the first program's.
 
 ## The word, first program
 
@@ -8,7 +18,7 @@
 |---|---|
 | **GROUPS FROM GALAXIES AGREE, WEAK** (3 of 3 starts) | **GROUPS FROM GALAXIES AGREE, WEAK** (3 of 3 starts) |
 
-No row that was run turns it, so it is not marked FRAGILE. Row (b) is missing on both footings and row (f) on alt, so that mark was not fully tested. **The blind second program has not given its word yet;** if it differs, both are said and the lower one counts.
+No row that was run turns it, so it is not marked FRAGILE. Row (b) is missing on both footings and row (f) on alt, so that mark was not fully tested. The blind second program was graded without knowledge of these numbers, and this page was written without knowledge of its numbers.
 
 **How little this AGREE says.** The line asks only that zero, give or take 0.10, lies between the misses of the two bodies. That is easier to pass the farther apart they stand, an objection also made to the groups' line in [STO2](../STO2_stronger_touch_between_streams/RESULT.md). Here they stand 0.54 (canonical) and 0.35 dex (alt) apart, which is why the word is WEAK; on canonical their middle, +0.127, is over its line too. With the doubled body where it is, the gas-alone body could be too light by any amount and still pass.
 
