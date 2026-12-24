@@ -7,3 +7,9 @@
 **The repair.** Every sky is made again with the cut (`wbj1_cut.py`), same seeds, same cases, same frozen rules and rows. The word that comes out replaces the one in `RESULT.md`, whatever it is.
 
 **What I expect:** Newton's value falls, so the pairs move away from Newton's sky and nearer to the boosted one.
+
+## What came out
+
+The word changes: canonical from LEANS NEWTON to **LEANS BOOST** (on the line), alt from LEANS NEWTON to **NEITHER**, both FRAGILE. Numbers in `RESULT.md`; new files carry `_A`; the first ones are kept as they were (`wbj1_skies.json`, `wbj1_grade.json`, `wbj1_grade.out`, `wbj1_second_route.out`). The expectation above was right in direction.
+
+With the cut, hidden stars raise the value about half as much: at share 0.179 by 0.017 canonical instead of 0.033 (joint number). TRIP1's own number (Newton's value 1.032 at that share) lacks the cut too and stands too high; its page gets a pointer here.
