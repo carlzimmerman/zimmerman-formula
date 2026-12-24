@@ -29,7 +29,7 @@ The frozen rules were held against the theory's own programs ([lcc1_match.out](l
 ## What this does not say
 
 - **Not that the theory is right.** It says what follows if the action and the law of meetings are taken as given. Nothing here bears on kappa, 5.41, D0, eps, q or 900 km/s.
-- **It starts from the slow, static form of the action.** The step from the relativistic action to that form is still RFM3's computer algebra.
+- **It starts from the slow, static form of the action.** The step from the relativistic action to that form is still RFM3's computer algebra. *(Added later on 2026-12-24: [LCC2](../LCC2_from_the_relativistic_action/RESULT.md) now proves that step in Lean, for fields at rest.)*
 - **It does not say that halos settle onto the law.** T3 and T4 hold where calm charge is at rest. That it comes to rest rests on the runs of round bodies.
 - **Below the edge the law does not hold,** the very centre of a round body included.
 - **Pull and flux are bounded in T2 to T4,** so a point mass is not covered. The body of T6 has the same pull everywhere and no end; it shows that the premises are not empty, it is not a galaxy.
