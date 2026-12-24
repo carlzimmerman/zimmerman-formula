@@ -58,9 +58,13 @@ def starts():
             ok = bool(len(b2) == 2 and min(b2.values()) >= .6 and max(b2.values()) <= 1.6 and min(n.values()) >= 3); L["tried"][str(s)] = dict(coarse=b, body=list(b2.values()), lumps=list(n.values()), ok=ok); L["good"] += [s] * ok
         print("seed %d: %s" % (s, L["tried"][str(s)]), flush=True); json.dump(L, open(p, "w"))
     return L
+def densest(x, m, cold, c0, reach=500., h=100.):
+    """TCL4's densest cold place (most cold mass within h, looked for within reach), counted with a tree"""
+    from scipy.spatial import cKDTree
+    r = np.sqrt(((x - c0) ** 2).sum(1)); k = cold & (r < reach + h + 1); X, w = x[k], m[k]; near = X[((X - c0) ** 2).sum(1) < reach ** 2]; W = sum(u * cKDTree(X[w == u]).query_ball_point(near, h, return_length=True) for u in np.unique(w)); return near[np.argmax(W)], float(W.max())
 def dense(o, kind, foot, s, tag=""):
     """q round the densest cold place at the end"""
-    z = np.load(path(kind, foot, s, tag)[:-5] + "_end.npz"); x, m, c, b = z["x"].astype(float), z["m"].astype(float), z["cold"], z["body"]; y, _ = Q4.densest(x, m, c, b[:3]); d = float(np.linalg.norm(y - b[:3])); r = np.sqrt(((x - y) ** 2).sum(1)); sc = 2000 / Q4.body_radius(kind, o["last"][-1]["t"], b[6]); K = np.array([m[c & (r < R)].sum() for R in RAD]); B = np.array([m[~c & (r < R)].sum() + b[6] * Q4.share_off(kind, d, R, sc) for R in RAD]); R2 = A0[foot] * RAD ** 2; return (G * K / R2 / KL(G * B / R2)).tolist(), d
+    z = np.load(path(kind, foot, s, tag)[:-5] + "_end.npz"); x, m, c, b = z["x"].astype(float), z["m"].astype(float), z["cold"], z["body"]; y, _ = densest(x, m, c, b[:3]); d = float(np.linalg.norm(y - b[:3])); r = np.sqrt(((x - y) ** 2).sum(1)); sc = 2000 / Q4.body_radius(kind, o["last"][-1]["t"], b[6]); K = np.array([m[c & (r < R)].sum() for R in RAD]); B = np.array([m[~c & (r < R)].sum() + b[6] * Q4.share_off(kind, d, R, sc) for R in RAD]); R2 = A0[foot] * RAD ** 2; return (G * K / R2 / KL(G * B / R2)).tolist(), d
 agree = lambda a: min(a) <= .1 and max(a) >= -.1; side = lambda a: "agree" if agree(a) else "miss, too light" if min(a) > .1 else "miss, too heavy"
 if __name__ == "__main__":
     md, A = sys.argv[1], sys.argv[2:]; FO = [f for f in FT if f in A] or list(FT); KO = [k for k in KD if k in A] or list(KD)

@@ -16,4 +16,7 @@
 - **D6, the law under test has a successor.** After this page was frozen, GWP13's clusters were found to hang on their growth history, and [GWP14](../GWP14_drag_and_breaking/FROZEN_CRITERIA.md) changes the law (touches in place of stops, no kick). This was read on 2026-12-24 at 00:52, after the lines and the way of choosing starts were fixed and before any voting run. LGR1 goes on as frozen, with GWP13's law. Nothing here is a word on GWP14's law.
 - **D7, voting runs begin while the search for the third start still runs.** Seeds 21 and 31 have passed and are the first two whatever follows.
 
+- **D8, the search for the densest cold place** (row c) is counted with a tree in place of TCL4's pair by pair loop, for speed. Same place and same mass in a direct comparison (seed 21, gas alone, canonical).
+- **D9, the third start's voting runs** were made by a second process beside the first, with the same function and settings.
+
 LGR1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled
