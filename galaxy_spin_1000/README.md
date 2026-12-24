@@ -6,11 +6,11 @@
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 550 |
+| now | data or tools for a first check should be at hand or public | 548 |
 | calculate | needs a calculation first | 229 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
-| run | tested in a lane since the list was written | 4 |
+| run | tested in a lane since the list was written | 6 |
 
 States are quick judgements, not votes.
 
@@ -45,7 +45,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 | order | ideas | question | why first |
 |---|---|---|---|
 | 1, **run** | 934, 935, 946, 1000 | Is the law an upper limit: do misses fall to one side, and scatter more in gas-rich discs? | **[ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md), 2026-12-24: CANNOT TELL by its rules, leaning no.** With tilt cancelled the misses are even and scatter does not grow with gas share |
-| 2 | 514, 284 | Compare rings at equal pull. Does the trend go away? | an hour; if so, the law fails at low pull and gas is a bystander |
+| 2, **run** | 514, 511 | Compare rings at equal pull. Does the trend go away? | **[EQP1](../closure_2026_12_24/EQP1_rings_at_equal_pull/RESULT.md), 2026-12-24: GOES AWAY by its rule, FRAGILE, but the rule asked too little.** The trend by place in the disc stays, so a new curve in pull does not mend the law. After the word: at equal pull, rings further out are slow in all discs, and beside that gas share does nothing in these 276 discs. Line widths and companions do not agree (CAR1) |
 | 3 | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | could remove the line-width witness, though not the edges |
 | 4 | 1, 2, 42, 932, 949 | Does the missing pull follow spin, and with which run in radius? | the front-runner |
 | 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; could kill the front-runner |

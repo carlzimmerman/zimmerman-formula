@@ -590,10 +590,10 @@ Self-pull, waves and balance inside the disc set where stars and gas can be.
 | 508 | **Gas inflow along bars** | Bars drive gas in, making stars: bars cause star-rich discs. | Then bar presence should carry the trend: one table. | now |
 | 509 | **Rings of resonance** | Gas piles in outer rings where the orbit is steady. | Local ring mass at the edge raises speed inside it and lowers it outside. | now |
 | 510 | **Edge truncation bump** | A sharp gas edge gives a bump in the pull just there. | Known: a few per cent of the gas part. Depends on gas share! In real mass maps, not in FASHI's model discs. | now |
-| 511 | **Hydrogen extends beyond stars** | In gas-rich discs the last ring lies at more disc lengths. | Compare at equal disc lengths and equal pulls. | now |
+| 511 | **Hydrogen extends beyond stars** | In gas-rich discs the last ring lies at more disc lengths. | EQP1, after the word: at equal pull and equal disc lengths gas share does nothing in 276 measured curves. Line widths disagree (CAR1). | run |
 | 512 | **Same radius in kpc** | Compare all discs at 15 kpc. | The trend at one fixed radius: does it stay? | now |
 | 513 | **Same number of turns** | Compare rings of different discs that have made equally many turns since the disc formed. | If the trend goes, memory is the cause; if it stays, pull or mass is. | now |
-| 514 | **Same pull** | Compare rings at equal ordinary pull. | If the trend goes, a low-pull failure is to blame. The cheapest strong test in this list. | now |
+| 514 | **Same pull** | Compare rings at equal ordinary pull. | EQP1: goes away by its rule, but the trend by place in the disc stays; a curve in pull alone does not mend it. | run |
 | 515 | **Asymmetric curves** | One side turns faster. | Average hides a pull from outside; lopsided size against share. | now |
 | 516 | **Edge gas in tidal arms** | Spiral arms of gas beyond the stars are often tidal. | Streaming of 10 km/s along arms biases a ring. | now |
 | 517 | **Streaming along arms** | Gas slows on the outer side of arms. | Mean over the ring is lowered at second order in arm strength. | now |
