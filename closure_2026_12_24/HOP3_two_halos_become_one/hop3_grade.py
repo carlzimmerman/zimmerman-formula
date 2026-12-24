@@ -20,12 +20,13 @@ for f in FT:
     say('== %s ==' % f); bad, full = [], known
     for m in MS: v = V.get((f, m), {}); full &= len(v) == 8; bad += [] if v and show(f, m, v) >= 7 else [m]
     W[f] = bad if full else None; say('  THE WORD, %s: %s' % (f, word(W[f])))
-KV = gal('kick')
-if KV:
+for vt, ct, head, lead in (('kick', 'kick1', 'addendum A, the merger brings its energy', 'WITH THE ENERGY OF A MERGER '), ('own', 'own1', "addendum B, OWH1's rule with that energy", "UNDER OWH1'S RULE ")):
+    KV, C = gal(vt), gal(ct)
+    if not KV: continue
     for f in FT:
-        say('== addendum A, the merger brings its energy, %s ==' % f); n = {m: show(f, m, KV[f, m]) for m in MS if (f, m) in KV}; full = all(len(KV.get((f, m), {})) == 8 for m in MS); C = gal('kick1'); ck = [sum(on(d) for d in C.get((f, m), {}).values()) for m in ('1e10', '1e11')]; cf = all(len(C.get((f, m), {})) == 8 for m in ('1e10', '1e11')); bad = [m for m in MS if n.get(m, 0) < 7]
-        say('  control %d and %d of 8 on the law; THE WORD OF THE ADDENDUM, %s: %s' % (ck[0], ck[1], f, 'not all run yet' if not (full and cf) else 'NO WORD, the control fails' if min(ck) < 7 else 'WITH THE ENERGY OF A MERGER ' + word(bad)))
-for tag, name in (('quarter', '(a) one to three'), ('late', '(b) merger at 10 Gyr'), ('seed2', '(c) another seed'), ('mixed', '(d) mixed from the beginning'), ('rub', 'beside: without the clause'), ('kickhalf', 'addendum A, half the kick'), ('kick2', 'addendum A, twice the 0.29 part'), ('kick1', 'addendum A, CONTROL: kick, one mark'), ('help', 'beside, D6: the partner helps to pay'), ('helprub', 'beside, D6: the same without the clause')):
+        say('== %s, %s ==' % (head, f)); n = {m: show(f, m, KV[f, m]) for m in MS if (f, m) in KV}; full = all(len(KV.get((f, m), {})) == 8 for m in MS); ck = [sum(on(d) for d in C.get((f, m), {}).values()) for m in ('1e10', '1e11')]; cf = all(len(C.get((f, m), {})) == 8 for m in ('1e10', '1e11')); bad = [m for m in MS if n.get(m, 0) < 7]
+        say('  control %d and %d of 8 on the law; THE WORD OF THE ADDENDUM, %s: %s' % (ck[0], ck[1], f, 'not all run yet' if not (full and cf) else 'NO WORD, the control fails' if min(ck) < 7 else lead + word(bad)))
+for tag, name in (('quarter', '(a) one to three'), ('late', '(b) merger at 10 Gyr'), ('seed2', '(c) another seed'), ('mixed', '(d) mixed from the beginning'), ('rub', 'beside: without the clause'), ('kickhalf', 'addendum A, half the kick'), ('kick2', 'addendum A, twice the 0.29 part'), ('kick1', 'addendum A, CONTROL: kick, one mark'), ('own2', 'addendum B, row a: moving charge touches across'), ('ownq', 'addendum B, row b: one to three'), ('own0', 'addendum B, no kick, beside'), ('own1', 'addendum B, CONTROL: kick, one mark'), ('ownnj', 'addendum B, SABOTAGE: joining off'), ('help', 'beside, D6: the partner helps to pay'), ('helprub', 'beside, D6: the same without the clause')):
     R = gal(tag)
     for f in FT:
         P = []; bad = [m for m in W[f] or () if m not in ('1e10', '1e11')]; full = True

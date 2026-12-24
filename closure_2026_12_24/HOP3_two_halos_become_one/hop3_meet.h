@@ -1,11 +1,12 @@
 /* HOP3; information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
    HOP2's law of meetings for any number of marks. kk: 0 no mark, 1.. NK-1 the mark; negative: goes over to -kk at the end of the step. ym[m][i]: depth of mark m's push at charge i.
    In a touch between marks the one whose own push is the shallower at its place (S) gets all lost motion as warmth and may go over to the other's push. Price: ym[to]-ym[from] at its place, mean of before and after the step.
+   OWN 1 (addendum B): slow touches only inside one mark; charge at rest where the other mark is the greater part goes over if its own purse pays. OWN 2, its row (a): moving charge touches across marks too.
    HELP 1 (DEPARTURES D6, beside): the partner's purse helps in every case.
    Inside its own push it pays alone; where it has none, from its own purse and then its partner's. */
 #define NK 3
 typedef struct{int purse,nopay,strict;double paid,least;long joins;}HP;
-static double ym[NK][60001],ye[NK][60001],REST2=0,NOJOIN=0,HELP=0;static long nrest=0;static int NM_=1; /* NM_: marks in use */
+static double ym[NK][60001],ye[NK][60001],REST2=0,NOJOIN=0,HELP=0,OWN=0;static long nrest=0;static int NM_=1; /* NM_: marks in use */
 static void depths(const XC*x,int n,const double*r,const double*m,const double*f,const double*kk,double*w,double*C,double Y[NK][60001]){
   for(int k=1;k<=NM_;k++){for(int i=0;i<n;i++)w[i]=(f[i]>0)*(kk[i]==k);xdepth(x,n,r,m,w,C,Y[k]);}}
 static long xmeetH(XC*x,HP*hp,int n,const double*r,double*v,double*L,const double*m,double*f,double*kk,double*u_,double*w,char*st,double h,int*bi,double*C,double*y,double*yo){
@@ -18,7 +19,7 @@ static long xmeetH(XC*x,HP*hp,int n,const double*r,double*v,double*L,const doubl
       if(m[i]>m[j]){int c=i;i=j;j=c;c=ci;ci=cj;cj=c;}
       if(m[j]<mm&&xrnd(x)*mm>=m[j])continue;
       double Ri=sqrt(r[i]*r[i]+x->e2),Rj=sqrt(r[j]*r[j]+x->e2),ui=L[i]/Ri,uj=L[j]/Rj,c=cos(2*M_PI*xrnd(x)),dv=v[i]-v[j],w2=dv*dv+ui*ui+uj*uj-2*ui*uj*c;if(w2<0)w2=0;
-      int slow=w2<x->wb*x->wb;if(slow&&!(ci&&cj))continue;if(slow&&REST2>0&&(v[i]*v[i]+ui*ui<REST2||v[j]*v[j]+uj*uj<REST2)){nrest++;continue;}
+      int slow=w2<x->wb*x->wb;if(slow&&!(ci&&cj))continue;if(slow&&OWN>0){if(fabs(kk[i])!=fabs(kk[j])&&(OWN<2||v[i]*v[i]+ui*ui<REST2||v[j]*v[j]+uj*uj<REST2)){nrest++;continue;}}else if(slow&&REST2>0&&(v[i]*v[i]+ui*ui<REST2||v[j]*v[j]+uj*uj<REST2)){nrest++;continue;}
       int both=m[i]==m[j]||xrnd(x)*m[j]<m[i];nm++;if(m[j]>m[i]*(1+1e-6))x->uneq++;if(x->cancel){if(!st[i])st[i]=2;if(both&&!st[j])st[j]=2;}
       if(slow){double a=qa*ui,b=qb*uj,d=qa*uj,g=qb*ui,ti=a*a+b*b+2*a*b*c,tj=d*d+g*g+2*d*g*c,vi=qa*v[i]+qb*v[j],vj=qa*v[j]+qb*v[i];if(ti<0)ti=0;if(tj<0)tj=0;
         double ei=.5*(v[i]*v[i]+ui*ui-vi*vi-ti),ej=.5*(v[j]*v[j]+uj*uj-vj*vj-tj),e=m[i]*ei,E=.5*x->q*(2-x->q)*.5*w2; /* E: warmth of the pair per unit charge of one */
@@ -31,7 +32,9 @@ static long xmeetH(XC*x,HP*hp,int n,const double*r,double*v,double*L,const doubl
         if(S>=0&&!(NOJOIN>0)&&(S==i||both)){int t=S==i?j:i,ko=kk[S],kt=kk[t]<0?-kk[t]:kk[t];if(kt>0&&kt!=ko){if(!have_y){depths(x,n,r,m,f,kk,w,C,ym);have_y=1;}
           double Y=ym[kt][S]-ym[ko][S];int alone=ym[ko][S]>0&&!(HELP>0);double have=u_[S]+(!alone?u_[t]:0);
           if(Y>=0&&have>=Y){jo[nj]=ko;jt[nj]=kt;kk[S]=-kt;ji[nj]=S;jp[nj++]=alone?-1:t;}}}}
-      else{x->brk++;if(!(ci&&cj))x->bfree++;x->wbrk+=w2;if(ci){f[i]=2;bi[nb++]=i;}if(cj&&both){f[j]=2;bi[nb++]=j;}}}}
+      else{x->brk++;if(!(ci&&cj))x->bfree++;x->wbrk+=w2;if(ci){f[i]=2;bi[nb++]=i;}if(cj&&both){f[j]=2;bi[nb++]=j;}}}
+    if(OWN>0&&NM_>1&&!(NOJOIN>0)){double M1[NK]={0};for(int i=s;i<p;i++)if(f[i]==1&&kk[i]>0)M1[(int)kk[i]]+=m[i];int g=M1[1]>=M1[2]?1:2,l=3-g;if(M1[l]>0&&M1[g]>M1[l])for(int i=s;i<p;i++)if(f[i]==1&&kk[i]==l){double R2=r[i]*r[i]+x->e2;if(v[i]*v[i]+L[i]*L[i]/R2>=REST2)continue;
+        if(!have_y){depths(x,n,r,m,f,kk,w,C,ym);have_y=1;}double Y=ym[g][i]-ym[l][i];if(Y>=0&&u_[i]>=Y){jo[nj]=l;jt[nj]=g;kk[i]=-g;ji[nj]=i;jp[nj++]=-1;}}}}
   /* whoever cannot pay the mean price after all stays where it was, the worst first, until all the rest can; after 40 rounds all that lack at once */
   if(nj){for(int s=0;s<nj;s++)kk[ji[s]]=jt[s];for(int go=0;go<200;go++){depths(x,n,r,m,f,kk,w,C,ye);if(hp->nopay)break;
       int bad=-1,many=0;double worst=0;for(int s=0;s<nj;s++){int i=ji[s],t=jp[s];if(kk[i]!=jt[s])continue;int a=jo[s],b=jt[s];double Y=.5*(ye[b][i]+ym[b][i]-ye[a][i]-ym[a][i]),lack=Y-u_[i]-(t>=0?fmax(u_[t],0):0);if(lack>0&&go>=40){kk[i]=jo[s];many++;}else if(lack>worst){worst=lack;bad=s;}}

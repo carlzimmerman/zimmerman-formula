@@ -5,7 +5,7 @@ def rep(a, b):
     global g
     assert g.count(a) == 1, (g.count(a), a); g = g.replace(a, b)
 rep('#include "hop2_meet.h"', '#include "hop3_meet.h"\nstatic double SHARE=0,TM=7,KICK=0,PART=.29;static int merged=0;')
-rep('P("rest",REST)', 'P("rest",REST)P("share",SHARE)P("tm",TM)P("help",HELP)P("kick",KICK)P("part",PART)')
+rep('P("rest",REST)', 'P("rest",REST)P("share",SHARE)P("tm",TM)P("help",HELP)P("kick",KICK)P("part",PART)P("own",OWN)')
 rep('double z=0,zf=0,L=BAL', 'double z=0,zk[NK]={0},L=BAL')
 rep('double fk=q->f*q->k,e=A0*xEr(&X,zf+.5*q->m*fk,q->r);zf+=q->m*fk;ee[i]=e*fk;', 'int kq=q->k;double fk=q->f*(kq>0),e=A0*xEr(&X,zk[kq]+.5*q->m*fk,q->r);zk[kq]+=q->m*fk;ee[i]=e*fk;')
 rep('aw[i]=q->f*q->k;', 'aw[i]=q->f*(q->k==1);')
