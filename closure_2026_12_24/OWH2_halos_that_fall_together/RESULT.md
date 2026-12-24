@@ -6,7 +6,7 @@
 
 <!-- counts -->
 
-| state at 12:01 EST | canonical | alt |
+| state at 12:03 EST | canonical | alt |
 |---|---|---|
 | **merger vote,** two equal halos, 1e9 Msun: on the law, worst miss in dex (line 0.10) | 8 of 8, worst +0.051 | 8 of 8, worst +0.037 |
 | 1e10 Msun | 8 of 8, worst +0.071 | 8 of 8, worst +0.087 |
@@ -14,7 +14,7 @@
 | 3e11 Msun | 7 of 7, worst +0.086 | 8 of 8, worst +0.076 |
 | control: the same energy, one halo (1e10, 1e11) | 16 of 16 run on the law | 16 of 16 run on the law |
 | **satellites, first reading** (addendum A, each halo's own line of rest) | 14 of 22 run broken | 11 of 20 run broken |
-| **satellites, second reading** (addendum B, the line of the two together) | 0 of 22 run broken | 1 of 21 run broken: Leo I |
+| **satellites, second reading** (addendum B, the line of the two together) | 0 of 22 run broken | 1 of 22 run broken: Leo I |
 | their size at the end over the start | 0.80 to 1.60 | 0.92 to 2.57 |
 | least share of its own charge a satellite keeps | 0.91 | 0.24 |
 
@@ -24,7 +24,7 @@ A mass holds with 7 of 8, so all four hold on both footings whatever the one mis
 
 **The satellites are not all run** (26 on each footing; the smallest and slowest come last), so addendum B has no word yet. Leo I on alt breaks with nothing around it too and is left out by name. Known answer: if the Galaxy's moving charge may touch everything, Tucana 4 breaks again on both footings, as it must.
 
-**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/RESULT.md) (011f31adc7), where the one that goes over pays alone, reads **THEY DO NOT** on both footings: on the law 8, 5, 3, 4 of 8 at 1e9, 1e10, 1e11, 3e11 Msun on canonical; 8, 5, 4 of 8 and 2 of 7 run on alt. A rest of the losing halo stays in the middle without the warmth to pay. So what makes the difference is that the pair pays, together with rule 5.
+**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/RESULT.md) (011f31adc7), where the one that goes over pays alone, reads **THEY DO NOT** on both footings: on the law 8, 5, 3, 4 of 8 at 1e9, 1e10, 1e11, 3e11 Msun on canonical; 8, 5, 4 of 8 and 2 of 7 run on alt. A rest of the losing halo stays in the middle without the warmth to pay. Three things differ here: the pair pays, charge of one halo always touches its own, and what falls in later joins the stronger halo. In the looks before the page (1,500 shells, histories 4 and 5) the paying did most of it; rows (a) and (b) test the other two.
 
 **The two readings.** "Moves" needs a line. With each halo's own (a sixth of its own round speed, 0.5 to 4 km/s for a satellite) one kick is enough, and the Galaxy takes the satellite's charge over: BREAK on both footings. With the line of the two together (29 / 31 km/s in the Galaxy), which is also the one that the merger program has used from the start, a satellite's charge stays its own. **Quote both.** The second was chosen after the first had failed.
 
