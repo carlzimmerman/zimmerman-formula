@@ -25,7 +25,7 @@ for vt, ct, head, lead in (('kick', 'kick1', 'addendum A, the merger brings its 
     if not KV: continue
     for f in FT:
         say('== %s, %s ==' % (head, f)); n = {m: show(f, m, KV[f, m]) for m in MS if (f, m) in KV}; full = all(len(KV.get((f, m), {})) == 8 for m in MS); ck = [sum(on(d) for d in C.get((f, m), {}).values()) for m in ('1e10', '1e11')]; cf = all(len(C.get((f, m), {})) == 8 for m in ('1e10', '1e11')); bad = [m for m in MS if n.get(m, 0) < 7]
-        say('  control %d and %d of 8 on the law; THE WORD OF THE ADDENDUM, %s: %s' % (ck[0], ck[1], f, 'not all run yet' if not (full and cf) else 'NO WORD, the control fails' if min(ck) < 7 else lead + word(bad)))
+        say('  control %d and %d of 8 on the law; THE WORD OF THE ADDENDUM, %s: %s' % (ck[0], ck[1], f, 'not all run yet' if not ((full or (vt == 'own' and all(len(KV.get((f, m), {})) == 8 and n.get(m, 0) < 7 for m in ('1e10', '1e11')))) and cf) else 'NO WORD, the control fails' if min(ck) < 7 else lead + word([m for m in bad if (f, m) in KV])))
 for tag, name in (('quarter', '(a) one to three'), ('late', '(b) merger at 10 Gyr'), ('seed2', '(c) another seed'), ('mixed', '(d) mixed from the beginning'), ('rub', 'beside: without the clause'), ('kickhalf', 'addendum A, half the kick'), ('kick2', 'addendum A, twice the 0.29 part'), ('kick1', 'addendum A, CONTROL: kick, one mark'), ('own2', 'addendum B, row a: moving charge touches across'), ('ownq', 'addendum B, row b: one to three'), ('own0', 'addendum B, no kick, beside'), ('own1', 'addendum B, CONTROL: kick, one mark'), ('ownnj', 'addendum B, SABOTAGE: joining off'), ('help', 'beside, D6: the partner helps to pay'), ('helprub', 'beside, D6: the same without the clause')):
     R = gal(tag)
     for f in FT:
