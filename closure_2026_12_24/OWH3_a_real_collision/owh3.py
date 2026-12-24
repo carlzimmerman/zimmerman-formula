@@ -142,6 +142,13 @@ def grade():
         far = [float(re.search(r" far=(\S+)", open(os.path.join(RUNS, "vote_%s_1e11_%s.txt" % (f, q))).read())[1]) for q in ORB if load("vote_%s_1e11_%s" % (f, q))]
         say("%-9s heavy pair, distance of the two galaxies over the last billion years: %s kpc" % (f, ", ".join("%.0f" % z for z in far)))
         say("%-9s of %d runs off the law, in %d more than half of the worst miss is weight of bits that never went over" % (f, len(off), sum(r["others"][r["lm"].index(r["worst"])] > .5 * abs(r["worst"]) for r in off)))
+        for b in ("warm", "grown"):  # D12, D13: beside, no vote
+            q = [(o, load("%s_%s_1e10_%s" % (b, f, o))) for o in ORB]
+            if any(r for _, r in q):
+                say("%-9s beside %-5s 1e10: %d on the law of %d in; %s" % (f, b, sum(r["ok"] for _, r in q if r), sum(bool(r) for _, r in q), "; ".join("%s %+.3f at %.0f, left %s/%s, strays %.4f" % (o, r["worst"], r["at"], *r["left"], r["stray"]) if r else o + ": not in" for o, r in q)))
+        r = load("growncontrol_%s_1e10" % f)
+        if r:
+            say("%-9s beside grown, one halo of 5e9 alone: worst %+.3f at %.0f kpc" % (f, r["worst"], r["at"]))
         if load("free_%s_1e10_head_on" % f):
             fc = [load("freecontrol_%s_%s" % (f, m)) for m in MASS]
             fk = all(r and max(abs(z) for z in r["lm"][:10]) <= .05 for r in fc)
