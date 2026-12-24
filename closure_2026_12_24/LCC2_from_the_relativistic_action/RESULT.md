@@ -32,7 +32,7 @@ With [LCC1](../LCC1_calm_charge_in_lean/RESULT.md) the chain in Lean now runs, f
 
 - **Not that the theory is right.** Nothing here touches kappa, 5.41, the threshold, eps, K, q or 900 km/s, or the Milky Way, where the calm-charge form fails.
 - **It is a limit of the action, not of its solutions.** That exact relativistic solutions lie near the slow ones is not proved.
-- **Fields at rest.** One bit may move (U8). Waves, the expanding universe and fields that change in time are still RFM3's computer algebra.
+- **Fields at rest.** One bit may move (U8). Waves, the expanding universe and fields that change in time are still RFM3's computer algebra. *(Added later on 2026-12-24: [LCC3](../LCC3_expanding_universe/RESULT.md) now proves the expanding universe in Lean, for uniform space. The rest of this line stands.)*
 - **nu and kap are given numbers.** U7 is for an isolated body, with nu = 0 and Lambda = 0. How the means over a slice fix them is not treated.
 - **Lean checks the proofs, not the reading.** `rel` in the statement was written by hand from RFM3's action, for fields at rest in the clock's own time. Whoever doubts it should compare those lines.
 - **What is old:** U1 is Einstein's own form of his action, and Newton's gravity as the slow limit is textbook. What is ours is only that the push, the clock and the calm charge go through with it.
