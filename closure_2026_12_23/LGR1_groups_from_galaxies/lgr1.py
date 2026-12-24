@@ -45,13 +45,18 @@ def nopush(kind, foot, s):
     c, b = np.array([z["c"] for z in o["last"]]), np.array([z["o"] for z in o["last"]]); R2 = A0[foot] * RAD ** 2; q = G * c / R2 / KL(G * b / R2); return dict(o, q=q.mean(0).tolist(), qlast=q[len(q) // 2:].mean(0).tolist())
 def starts():
     p = BIG + "/starts.json"; L = json.load(open(p)) if os.path.exists(p) else dict(tried={}, good=[])
-    for s in range(21, 31):
+    for s in [26, 27, 29, 30] + list(range(31, 51)):                       # AMENDMENT_A1.md; 21 to 25 and 28 are done
         if len(L["good"]) >= 3: break
-        if str(s) in L["tried"]: continue
+        if "body" in L["tried"].get(str(s), {}): continue
         z = {k: blocks(k, s, 128, 0) for k in KD}; b = [float(z[k]["body"]) for k in KD]
-        if min(b) < .45 or max(b) > 2.: L["tried"][s] = dict(coarse=b, ok=False, why="body, coarse run")
-        else: o = [go(k, "canonical", s, "_nopush") for k in KD]; b2, n = [a["body"] for a in o], [len(a["fell"]) for a in o]; ok = min(b2) >= .6 and max(b2) <= 1.6 and min(n) >= 3; L["tried"][s] = dict(coarse=b, body=b2, lumps=n, ok=ok); L["good"] += [s] * ok
-        print("seed %d: %s" % (s, L["tried"][s]), flush=True); json.dump(L, open(p, "w"))
+        if min(b) < .45 or max(b) > 2.: L["tried"][str(s)] = dict(coarse=b, ok=False, why="body, coarse run")
+        else:
+            b2, n = {}, {}                                                       # the body farther from 1 first; if it fails the other is not run
+            for k in sorted(KD, key=lambda k: -abs(math.log(b[KD.index(k)]))):
+                o = go(k, "canonical", s, "_nopush"); b2[k], n[k] = o["body"], len(o["fell"])
+                if not (.6 <= b2[k] <= 1.6 and n[k] >= 3): break
+            ok = bool(len(b2) == 2 and min(b2.values()) >= .6 and max(b2.values()) <= 1.6 and min(n.values()) >= 3); L["tried"][str(s)] = dict(coarse=b, body=list(b2.values()), lumps=list(n.values()), ok=ok); L["good"] += [s] * ok
+        print("seed %d: %s" % (s, L["tried"][str(s)]), flush=True); json.dump(L, open(p, "w"))
     return L
 def dense(o, kind, foot, s, tag=""):
     """q round the densest cold place at the end"""
