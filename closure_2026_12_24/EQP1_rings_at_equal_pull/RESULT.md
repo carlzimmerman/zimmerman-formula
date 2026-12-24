@@ -2,6 +2,8 @@
 
 2026-12-24. TEST lane, idea 514 of [galaxy_spin_1000](../../galaxy_spin_1000/README.md). Rules, program and made-up skies committed before the reading (77602be324). Not blind: an earlier look pointed the other way. One program, no repeat. Information only; adopts nothing; no gate word moves. kappa = 1/2, 5.41 and L* are FITTED. Pairs are canonical / alt, never pooled.
 
+**Note added later the same day.** The lead below, that rings further out are slow in every kind of disc, was tested on 82 discs never read for it, in [RGO1](../RGO1_rings_further_out/RESULT.md): NOT SHOWN, two programs. The smallest discs do not do it, and "in disc lengths" should read "with distance". The frozen word of this page stands; the lead is not to be quoted in the form below.
+
 ## Frozen word, both footings: GOES AWAY, FOLLOWS THE PLACE, FRAGILE
 276 discs, 3,705 rings of SPARC, Apertif and WALLABY. Speed against the law, log10, per factor ten more gas over stars and per factor ten of pull lost:
 
