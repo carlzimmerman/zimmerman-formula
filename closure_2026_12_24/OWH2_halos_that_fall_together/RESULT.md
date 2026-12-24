@@ -1,0 +1,38 @@
+# OWH2 result: when the pair pays, two equal halos that fall together become one halo on the law, at every mass and on both footings. The satellites are lost in the first reading of the rule and hold in the second
+
+2026-12-24. [Page](FROZEN_CRITERIA.md) 6ef8c4c082 (alone), program and known answers 9fd506970d, [addendum A](ADDENDUM_A.md) 7d24545b5f, [addendum B](ADDENDUM_B.md) ce3c35704d, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. A blind second one is owed.**
+
+**The rule.** Calm charge pushes and touches only charge of its own halo; gravity is common. Two halos touch each other only where the charge of both is on the move, and in such a touch the pair pays for going over from one halo to the other. The money is there: a merger always sets free 0.29 of the joined halo's binding, because a0 is the only scale.
+
+<!-- counts -->
+
+| state at 11:52 EST | canonical | alt |
+|---|---|---|
+| **merger vote,** two equal halos, 1e9 Msun: on the law, worst miss in dex (line 0.10) | 8 of 8, worst +0.051 | 8 of 8, worst +0.037 |
+| 1e10 Msun | 8 of 8, worst +0.071 | 8 of 8, worst +0.087 |
+| 1e11 Msun | 8 of 8, worst +0.080 | 8 of 8, worst +0.086 |
+| 3e11 Msun | 7 of 7, worst +0.086 | 8 of 8, worst +0.076 |
+| control: the same energy, one halo (1e10, 1e11) | 14 of 14 run on the law | 14 of 14 run on the law |
+| **satellites, first reading** (addendum A, each halo's own line of rest) | 14 of 22 run broken | 11 of 20 run broken |
+| **satellites, second reading** (addendum B, the line of the two together) | 0 of 17 run broken | 0 of 7 run broken |
+| their size at the end over the start | 0.86 to 1.60 | 0.97 to 1.02 |
+| least share of its own charge a satellite keeps | 0.91 | 0.97 |
+
+<!-- end -->
+
+A mass holds with 7 of 8. Known answers and sabotage pass (`owh2_check.out`).
+
+**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/ADDENDUM_A.md), where the one that goes over pays alone, leaves a rest of the losing halo in the middle and loses half of the histories at 1e10 to 3e11 Msun (its word is that lane's to give).
+
+**The two readings.** "Moves" needs a line. With each halo's own (a sixth of its own round speed, 0.5 to 4 km/s for a satellite) one kick is enough, and the Galaxy takes the satellite's charge over: BREAK on both footings. With the line of the two together (29 / 31 km/s in the Galaxy), which is also the one that the merger program has used from the start, a satellite's charge stays its own. **Quote both.** The second was chosen after the first had failed.
+
+**What it would mean for the theory on record,** if it stands: the Milky Way's cold part sets in time and may stay round ([OBY1](../OBY1_each_halo_is_one_body/RESULT.md), with JLY1's firm shape: STRAINED / ONE MILKY WAY DOES IT), lone galaxies, groups and clusters stay as GWP14 made them, and most satellites keep their halos.
+
+**What is by hand, and what is open**
+- The rule itself, the line of rest (a sixth), and in the merger test the energy, given evenly to every bit. Whether two real bodies on an orbit shake each other enough is not shown.
+- Round and concentric only. Unequal lumps, groups grown from galaxies, a true merger in three dimensions and the rows of the page are owed.
+- **No evidence over ordinary halos.** They need no such rule. This takes troubles away; it does not speak for the theory.
+
+Expected before: THE TWO BECOME ONE 0.45; satellites ALLOW 0.55 in the first reading (wrong), 0.65 in the second.
+
+Termination line: OWH2; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

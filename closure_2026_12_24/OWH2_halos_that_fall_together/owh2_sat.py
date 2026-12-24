@@ -40,4 +40,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "grade":
         for f in FT:
           for S in ("main", "joint"):
-            m, e, k = load(f, S), {**w1.load(f, "empty1"), **load(f, "empty1")}, load(f, "all"); B = [n for n in m if m[n]["broken"]]; print("%-9s " + S + " %d of 26 run, broken: %s | alone broken: %s (%d run) | known answer, second wind touches everything: %s" % (f, len(m), ", ".join("%s (size %.2f, own %.2f)" % (n, m[n]["size"], m[n]["own"]) for n in B) or "none", ", ".join(n for n in e if e[n]["broken"]) or "none", len(e), ", ".join("%s %s" % (n, "broken" if k[n]["broken"] else "holds") for n in k) or "not run"))
+            m, e, k = load(f, S), {**w1.load(f, "empty1"), **load(f, "empty1")}, load(f, "all"); B = [n for n in m if m[n]["broken"]]; print(("%-9s " + S + " %d of 26 run, broken: %s | alone broken: %s (%d run) | known answer, second wind touches everything: %s") % (f, len(m), ", ".join("%s (size %.2f, own %.2f)" % (n, m[n]["size"], m[n]["own"]) for n in B) or "none", ", ".join(n for n in e if e[n]["broken"]) or "none", len(e), ", ".join("%s %s" % (n, "broken" if k[n]["broken"] else "holds") for n in k) or "not run"))
