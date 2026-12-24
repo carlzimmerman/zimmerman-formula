@@ -1,4 +1,4 @@
-"""GWP13 known answers (FROZEN_CRITERIA.md section 4).  python3 -W ignore -B gwp13_check.py N -> gwp13_check.out   |   MUTATE -> gwp13_MUTATE.out, exit 1: what breaks frees nothing
+"""GWP13 known answers (FROZEN_CRITERIA.md section 4).  python3 -W ignore -B gwp13_check.py N -> gwp13_check.out   |   MUTATE -> gwp13_MUTATE.out, exit 1: what breaks frees nothing; a meeting before the first turn cancels the sideways motion
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import time, json, math; from concurrent.futures import ProcessPoolExecutor
 from gwp13_lib import *; import gwp12_check as K; LG = []; bad = 0; HERE = os.path.dirname(os.path.abspath(__file__)); W0 = 200.; F0 = K.C6.field; K.C6.field = lambda r, q, a0, D0, e: F0(r, q, a0, D0, e) if math.sqrt(Q.G * q[-1] / (a0 * D0)) > r[0] else 0.  # no calm charge left: no field energy
@@ -15,12 +15,16 @@ def one(k):
     t = time.time(); a = k.split("_")
     if a[0] == "ball": o = K.ball(**BALL[a[1]])
     elif a[0] == "gas": z = [gas(seed=i, **GAS[a[1]]) for i in range(200 if a[1] != "long" else 40)]; o = {q: float(np.mean([y[q] for y in z])) for q in z[0]}
-    else: z = galaxy("canonical", 1e11, 0, equal=1, pow=0., k=50., wb=800., chain=0.); d = json.load(open(T.ROOT + "/_external_data/gwp12/gal/canonical_1e+11_0_main.json")); o = dict(off=max(abs(p - q) for p, q in zip(z["d"], d["d"])))
+    elif a[0] == "side": z = galaxy("canonical", 1e11, 0, equal=1, fix=float(a[2])) if a[1] == "gal" else cluster("xcop", "canonical", .25, fix=float(a[2])); o = dict(got=z["got"], turned=z["turned"])
+    else: z = galaxy("canonical", 1e11, 0, equal=1, pow=0., k=50., wb=800., chain=0., fix=0.); d = json.load(open(T.ROOT + "/_external_data/gwp12/gal/canonical_1e+11_0_main.json")); o = dict(off=max(abs(p - q) for p, q in zip(z["d"], d["d"])))
     return o, time.time() - t
 if __name__ == "__main__":
     if sys.argv[1] == "MUTATE":
-        o = one("ball_mutate")[0]; ok(o["stray"] < .01, "SABOTAGE, what breaks frees nothing: energy strays by %.4f of field + warmth + freed (0.01 allowed); %.2f of the charge broke" % (o["stray"], 1 - o["calm"])); s = "refused, exit 1" if bad else "NOT REFUSED"; print(s); open(HERE + "/gwp13_MUTATE.out", "w").write("\n".join(LG + [s, END]) + "\n"); sys.exit(1 if bad else 0)
-    J = ["old"] + ["ball_" + x for x in ("dense", "half", "brk", "soft", "still")] + ["gas_" + x for x in GAS]
+        o = one("ball_mutate")[0]; ok(o["stray"] < .01, "SABOTAGE, what breaks frees nothing: energy strays by %.4f of field + warmth + freed (0.01 allowed); %.2f of the charge broke" % (o["stray"], 1 - o["calm"]))
+        with ProcessPoolExecutor(2) as ex: z = list(ex.map(one, ("side_gal_0", "side_cl_0")))
+        for (o, _), tx in zip(z, ("a galaxy of 1e11 Msun", "the X-COP-like cluster that grows late")): ok(o["got"] > .999, "SABOTAGE, a meeting before the first turn cancels the sideways motion, %s: share of the fallen charge that got it %.4f (0.999 needed)" % (tx, o["got"]))
+        s = "all three refused, exit 1" if bad == 3 else "NOT REFUSED"; print(s); open(HERE + "/gwp13_MUTATE.out", "w").write("\n".join(LG + [s, END]) + "\n"); sys.exit(1 if bad == 3 else 0)
+    J = ["old", "side_gal_1", "side_cl_1"] + ["ball_" + x for x in ("dense", "half", "brk", "soft", "still")] + ["gas_" + x for x in GAS]
     with ProcessPoolExecutor(int(sys.argv[1])) as ex: R = dict(zip(J, ex.map(one, J)))
     g = lambda k: R["gas_" + k][0]; s = 150.; near = lambda a, b, tol: abs(a / b - 1) < tol
     a = g("soft"); ok(near(a["soft"], a["cc"], .02), "(a) gas at rest: meetings over the textbook number, density x k x 200 km/s / 2: %.4f (within 0.02)" % (a["soft"] / a["cc"])); w = a["heat"] / (a["soft"] * 1.5 * s * s); ok(near(w, 1, .02), "    warmth per meeting over 1.5 m s^2: %.4f (within 0.02)" % w); ok(near(-a["dE"], a["heat"], .02), "    motion lost over warmth gained: %.4f (within 0.02)" % (-a["dE"] / a["heat"]))
@@ -33,4 +37,5 @@ if __name__ == "__main__":
     a = g("long"); LG.append("     for information: after 0.6 meetings a charge in 20 steps the gas has lost %.3f of its motion" % (-a["dE"] / a["e0"])); print(LG[-1])
     for k, tx in (("still", "no meetings"), ("soft", "soft meetings only"), ("brk", "soft and breaking meetings"), ("half", "the same, nodes and steps half as wide"), ("dense", "the same, four times as many meetings")): o = R["ball_" + k][0]; ok(o["stray"] < .01, "(b) lone ball, %s: energy strays by %.4f of field + warmth + freed (0.01 allowed); calm at the end %.2f; soft meetings a charge %.2f, breaking %.2f; warmth %.2f, freed %.2f of the field energy; odds of a meeting in one step up to %.2f" % (tx, o["stray"], o["calm"], o["soft"], o["brk"], o["warm"], o["gain"], o["odds"]))
     o = R["old"][0]; ok(o["off"] < 1e-9, "(c) with odds that grow with speed and no breaking on free charge, GWP12's voting run comes back (canonical, 1e11 Msun, history 0): worst %.1e dex (1e-9 allowed)" % o["off"])
+    for k, tx in (("side_gal_1", "a galaxy of 1e11 Msun"), ("side_cl_1", "the X-COP-like cluster that grows late")): o = R[k][0]; ok(o["got"] > .999, "(d) %s: share of the charge that fell in and turned that got its sideways motion there: %.4f (0.999 needed)" % (tx, o["got"]))
     LG.append("seconds: " + ", ".join("%s %.0f" % (k, R[k][1]) for k in J)); LG.append("ALL PASS" if not bad else "%d FAILED" % bad); print("\n".join(LG[-2:])); open(HERE + "/gwp13_check.out", "w").write("\n".join(LG + [END]) + "\n"); sys.exit(1 if bad else 0)
