@@ -59,7 +59,7 @@ def one(j):
 def load(n):
     p = os.path.join(RUNS, n + ".txt")
     s = open(p).read() if os.path.exists(p) else ""
-    q = re.search(r"^RUN R=(\S+) OK=(\d) worst=(\S+) at=(\S+) edge=(\S+) minor=(\S+) .*?joins=(\d+) cross=(\d+) soft=(\d+) brk=(\d+) stray=(\S+) lm=(\S+)(?: others=(\S+))?", s, re.M)
+    q = re.search(r"^RUN R=(\S+) OK=(\d) worst=(\S+) at=(\S+) edge=(\S+) .*?minor=(\S+) .*?joins=(\d+) cross=(\d+) soft=(\d+) brk=(\d+) stray=(\S+) lm=(\S+)(?: others=(\S+))?", s, re.M)
     if not q:
         return None
     L = [l for l in s.split("\n") if l.startswith("t ")]
@@ -133,6 +133,8 @@ def grade():
                 turn.append("%s: %s" % (s, z))
         L3 = [load("vote_%s_%s_%s" % (f, m, q)) for m in MASS for q in ORB]
         off = [r for r in L3 if r and not r["ok"] and r["others"]]
+        far = [float(re.search(r" far=(\S+)", open(os.path.join(RUNS, "vote_%s_1e11_%s.txt" % (f, q))).read())[1]) for q in ORB if load("vote_%s_1e11_%s" % (f, q))]
+        say("%-9s heavy pair, distance of the two galaxies over the last billion years: %s kpc" % (f, ", ".join("%.0f" % z for z in far)))
         say("%-9s of %d runs off the law, in %d more than half of the worst miss is weight of bits that never went over" % (f, len(off), sum(r["others"][r["lm"].index(r["worst"])] > .5 * abs(r["worst"]) for r in off)))
         if load("free_%s_1e10_head_on" % f):
             fc = [load("freecontrol_%s_%s" % (f, m)) for m in MASS]
