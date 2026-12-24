@@ -21,7 +21,7 @@ for j in J:
     if os.path.exists(p): t = open(p).read(); l = [x for x in t.split('\n') if x.startswith('RUN')]; R[j] = dict(re.findall(r'(\S+?)=(\S+)', l[0])) if l else t
 for f in A0:
     if (f, 'round') in R:
-        t = R[f, 'round']; h = float(re.search(r' h (\S+);', t)[1]); q = [tuple(map(float, x)) for x in re.findall(r'r (\S+) gravity (\S+) of round.*off (\S+) of gravity', t)]; q = [x for x in q if x[0] >= 3 * h * .999 and x[0] < 104 * h]
+        t = R[f, 'round']; h = float(re.search(r' h (\S+);', t)[1]); q = [tuple(map(float, x)) for x in re.findall(r'r (\S+) gravity (\S+) of round.*off (\S+) of gravity', t)]; q = [x for x in q if x[0] >= 3 * h * .99 and x[0] < 104 * h]
         say(max(max(abs(a - 1), abs(b)) for r, a, b in q) <= .03, '(1) round body, %s: from %.1f kpc to R gravity within %.4f of the round formula, push within %.4f of gravity' % (f, q[0][0], max(abs(a - 1) for r, a, b in q), max(abs(b) for r, a, b in q)))
     if (f, 'alone') in R: d = R[f, 'alone']; say(d['OK'] == '1' and abs(float(d['stray'])) < .03, '(2) one halo alone for 6 billion years, %s: worst %s at %s, books %s' % (f, d['worst'], d['at'], d['stray']))
     for n in ('rule', 'one'):
