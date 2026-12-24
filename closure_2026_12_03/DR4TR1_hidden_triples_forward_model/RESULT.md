@@ -1,5 +1,7 @@
 # DR4TR1 result: can ordinary unresolved inner binaries, with Newtonian gravity, reproduce the DR4 wide-binary excess?
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the lift of gamma by hidden stars does not stand (skies without the cut on fast pairs); NO WORD stays.
+
 **POST HOC. Information only.** No registered word changes: the 250 pc DR4 wide-binary labels and DR4CS1 stay UNDECIDED on both
 footings. Nothing is adopted. kappa = 1/2 and 5.41 FITTED. Footings never pooled. No a0 enters the companion population or any r_b
 row; a0 enters only the gamma-hat fit, per footing. Statistical errors only. Nothing here says the data confirm, support, rule out

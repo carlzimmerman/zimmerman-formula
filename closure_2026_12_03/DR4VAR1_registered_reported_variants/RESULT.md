@@ -1,5 +1,7 @@
 # DR4VAR1 result: the registration's reported sample variants on Gaia DR4
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** "not build noise alone" does not stand: the registered draw is itself a high one.
+
 Information only. Criteria `FROZEN_CRITERIA.md` (2bbf645891); code and outputs 0f54175a53; departures D1-D3 in
 `DEPARTURES.md`. The registered result is unchanged: 1.1375 +- 0.0475 (canonical) / 1.1575 +- 0.0487 (alt), 7,416
 pairs, label UNDECIDED on both footings. No row below is substituted for it and none carries a verdict word.

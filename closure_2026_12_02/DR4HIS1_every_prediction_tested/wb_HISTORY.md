@@ -1,5 +1,7 @@
 # DR4HIS1, wide-binary rows: every Gaia DR4 wide-binary prediction of the record, classified and ready to score as history
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** rows P4 (killed), P7 (direction split) and S5 (window excluded) do not stand.
+
 Written 2026-12-02 under `FROZEN_CRITERIA.md` (this folder) and owner decision 2026-12-02g. Nothing here has been run on
 Gaia DR4: the registered DR4 wide-binary catalogue did not exist when this was written. Everything below that carries a
 number was run on the Gaia DR3 catalogue as a code-path rehearsal (NON-SCORING, evidence for nothing).

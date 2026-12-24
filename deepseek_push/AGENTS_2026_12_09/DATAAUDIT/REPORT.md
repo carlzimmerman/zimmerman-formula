@@ -1,5 +1,7 @@
 # DATAAUDIT (2026-12-09): independent evidence re-audit of G10c, G11a, G13a, G15, G16
 
+**Checked again on 2026-12-23 ([WBM1](../../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** section 4 on companions of wide pairs does not stand.
+
 **Word: NO GATE WORD MOVES.** This lane adopts nothing and changes no gate word. It audits the data side of five
 rows: whether the graded word rests on a measurement choice that a justified correction could move. kappa = 1/2
 and 5.41 are FITTED; the footings are never pooled. No network. Every number below comes from a script in this

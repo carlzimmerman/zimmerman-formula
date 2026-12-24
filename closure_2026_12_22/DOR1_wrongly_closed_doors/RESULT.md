@@ -1,5 +1,7 @@
 # DOR1 result: NO DOOR REOPENS. Two walls are weaker than written, and three roads wait for the disc regrade
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** row R40 (wide pairs) does not stand once the full error is used.
+
 2026-12-22. Criteria: `FROZEN_CRITERIA.md` (e6da9a1d9b, alone, first). Changes: `DEPARTURES.md`. An audit of the record, not a new measurement. kappa = 1/2, 5.41 and L* are FITTED. Footings (canonical / alt) graded apart, never pooled. Not reviewed.
 
 ## In plain words

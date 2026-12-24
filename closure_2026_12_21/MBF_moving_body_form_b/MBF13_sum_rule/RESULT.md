@@ -1,5 +1,7 @@
 # MBF13 RESULT: the co-falling sum rule, checked step by step, and what follows from it
 
+**Checked again on 2026-12-23 ([WBM1](../../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the comparison with the DR4 pairs does not stand once the full error is used.
+
 2026-12-22. Information only.
 - mu_K = 0 only; P9 is not evaluated.
 - kappa = 1/2, 5.41 and L* are FITTED.

@@ -1,5 +1,7 @@
 # DP2: DR4 sample-size / sigma_fit forecast and mock-triple injection (INFORMATION ONLY)
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the hidden-star table does not stand (skies without the cut on fast pairs).
+
 **Status: information only, no verdict weight** (owner decision `OWNER_DECISION_2026-11-05b_DR4_D7_D8.md` D8: sigma_sys(b)
 stays frozen; a triple injection can never change sigma_sys, a band or a verdict). Criteria frozen first (`FROZEN_CRITERIA.md`,
 commit c9d368f7e4). Mock numbers are MOCKS; DR3 numbers are NON-SCORING. kappa = 1/2 FITTED; footings never pooled; not theory closed.

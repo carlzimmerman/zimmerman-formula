@@ -1,5 +1,7 @@
 # DR4TD1 result: does the ordinary-companion model predict the distance climb, and what is left at zero distance?
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** NO WORD does not stand: the second path lacked the cut on fast pairs; with it the lane's own rule gives PREDICTS PART OF IT, 44 +- 8 per cent.
+
 **POST HOC, not blind. Information only. No registered label changes** (the registered DR4 wide-binary labels and DR4CS1's
 word stay UNDECIDED on both footings). kappa = 1/2 and 5.41 FITTED. Footings never pooled. The data statistics are ratios of
 velocities against Newton skies and do not depend on the footing; a footing enters only through a planted template (TP6,

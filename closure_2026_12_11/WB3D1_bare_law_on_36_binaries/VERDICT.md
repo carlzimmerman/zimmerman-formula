@@ -1,5 +1,7 @@
 # WB3D1 VERDICT: the bare law on the public 36-binary sample with 3-D velocities
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the combination with the 7,416 pairs does not stand: at least 15 of the 36 pairs are among them.
+
 Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
 Criteria `FROZEN_CRITERIA.md` (commit ee0bbd1050, unchanged). Numbers `wb3d1.py`, `wb3d1_forecast.out`, `wb3d1.out`,
 `wb3d1_MUT.out`, `NUM_RESULT.md`. Footings never pooled. POST HOC with respect to the paper's combined values.

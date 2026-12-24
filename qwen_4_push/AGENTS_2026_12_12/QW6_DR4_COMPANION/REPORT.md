@@ -1,5 +1,7 @@
 # QW6_DR4_COMPANION — the G2 retirement gate: the record's frozen DR4 statistic under the Devine multiplicity tiers, and whether sigma_b can fall to 0.020
 
+**Checked again on 2026-12-23 ([WBM1](../../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the direction split does not stand: it was made in two sky frames; in one frame it is zero.
+
 Lane QW6_DR4_COMPANION, wave 2026-12-12. Criteria `FROZEN_CRITERIA.md`, committed alone first (`0ed5993037`), before any
 script, number or capture existed in this folder. **Information only: adopts nothing, changes no gate word.** kappa = 1/2;
 the share 5.41 and L* are FITTED. Footings never pooled: canonical a0 = 9.3603e-11 m/s^2, alt a0 = 1.1312e-10 m/s^2.

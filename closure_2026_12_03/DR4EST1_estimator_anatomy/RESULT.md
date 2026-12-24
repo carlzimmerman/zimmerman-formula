@@ -1,5 +1,7 @@
 # DR4EST1 result: the anatomy of the two wide-binary estimators, gamma-hat and r_b
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the hidden-star rows do not stand (their made-up skies lack the catalogue's cut on fast pairs); the overall NO WORD stays.
+
 **Word, both footings: NO WORD (twin failed).** The mutated-group twin TW-M fell short of its frozen 80 % (D-EST1-04). The
 frozen rule alone reads **DISAGREEMENT NOT EXPLAINED** on both footings: fixing the fit's normalisation puts the two samples in
 r_b's order but 2.3-3.5 sigma apart, and no planted input mix reproduced all four data numbers.

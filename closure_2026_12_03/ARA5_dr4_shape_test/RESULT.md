@@ -1,5 +1,7 @@
 # ARA5 result: which separation-dependence the DR4 wide binaries allow (POST HOC, information only)
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** with a free scale "Newton disfavoured" does not stand; with the full error it reads MARGINAL.
+
 Criteria: `FROZEN_CRITERIA.md` (commit 8e9cb98433, committed alone before any code). Code `ara5.py`; output `ara5.out` / `ara5.json`; mutant `ara5_MUTATE.out` / `.json`; post-result K2 diagnostic `ara5_k2_diag.py` / `.out`. Wall time 64 s for the main run.
 
 **Status.** POST HOC. Information only. Statistical errors only. No registered weight in either direction. The registered systematic error does not exist yet. These words are not theory verdicts, and nothing here says the data confirm or support a theory. Contamination by unseen companions can only raise the velocity ratio. kappa = 1/2 FITTED. Footings never pooled. Rule 6 stays ADOPTED. Adopts nothing.

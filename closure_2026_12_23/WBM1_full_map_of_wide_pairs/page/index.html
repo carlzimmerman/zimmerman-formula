@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wide star pairs map</title>
+<meta name="claude:search" content="A map of 20,472 wide star pairs from Gaia DR4 on the sky, with every one of 273 results drawn from such pairs checked again. You filter the sky map, compare measured speeds with Newton and with a boosted law, see which choices change the answer, and search the full table. It looks like a printed star atlas. Other names: wide binary dashboard, audit map, gravity test overview.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f14);--ink:light-dark(#12161d,#eef0f4);--soft:light-dark(#566070,#a3abb8);--line:light-dark(#cfd6df,#2c3441);--milky:light-dark(#d4e6f7,#182740);--sky:light-dark(#f3f8fd,#11161f);--newton:light-dark(#257de0,#338ced);--law:light-dark(#f47230,#e76624);--weak:light-dark(#6a4ce2,#9887ef);--star:light-dark(#3a4452,#8d97a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{--halo:var(--bg);margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,button,select,input,th{font-family:Jost,"Futura",Arial,sans-serif}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04;font-weight:600;margin:0 0 14px;max-width:16ch;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:600;margin:0 0 10px;max-width:26ch;text-wrap:balance}
+h3{font-size:19px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.top{padding-block:clamp(22px,3vw,40px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.note{font-size:14px;color:var(--soft)}
+.sky{background:var(--sky);margin-top:26px;border-block:1px solid var(--line)}
+#sky{display:block;width:100%;touch-action:pan-y}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font-size:16px;min-height:44px;padding:6px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--weak);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 36px}
+.big{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:500;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 44px;margin-top:18px}
+svg{display:block;width:100%;overflow:visible}svg text{font:14px "Libre Franklin",Arial,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-size:13px}svg text{paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round}
+.tint{--halo:var(--sky);background:var(--sky);border-block:1px solid var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:6px 0}.key i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}.key b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-right:7px}
+.bars{display:grid;gap:9px;margin-top:14px}.bars button{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px;gap:12px;align-items:center;text-align:start;width:100%}
+.bars span{height:14px;background:currentColor;opacity:.75;border-radius:0 3px 3px 0}
+.steps div{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:4px 14px;padding:9px 0;border-top:1px solid var(--line)}.steps u{grid-column:1/-1;height:12px;background:var(--ink);border-radius:0 3px 3px 0;text-decoration:none}.steps em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.42;margin-top:14px}th,td{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}th{font-weight:600;font-size:15px}td:first-child{font-weight:600}td small{display:block;font-weight:400;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:7px 11px;border-radius:4px;display:none;max-width:260px;z-index:3}
+ul{margin:0;padding-inline-start:20px;max-width:72ch}li{margin-bottom:8px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:400;color:var(--soft)}.stack td:empty{display:none}.bars button{grid-template-columns:minmax(0,130px) minmax(0,1fr) 36px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in head">
+<h1>Gaia's wide star pairs lean towards Newton</h1>
+<div><p>Two stars far apart pull on each other so weakly that some laws of gravity expect them to circle faster than Newton says. This is every pair we measured, and every result we drew from such pairs, each one checked again.</p>
+<p class="note">Working notes of an AI-assisted project, 23 December 2026, not peer reviewed. All of this was done after the first look, so the registered word stays UNDECIDED.</p></div>
+</div></header>
+<section class="sky" aria-label="Map of the pairs on the sky"><div class="in" style="position:relative">
+<canvas id="sky" role="img" aria-label="Sky map in the Galaxy's own coordinates. Pairs fill both halves of the sky; the band of the Milky Way was left out."></canvas><div id="tip"></div>
+<div class="row" style="padding:4px 16px 18px"><button id="f-all" aria-pressed="true">All pairs</button><button id="f-n" aria-pressed="false">Within 250 pc</button><button id="f-f" aria-pressed="false">250 to 500 pc</button><button id="f-w" aria-pressed="false">Only weak pull</button><span class="note" id="cnt">Loading the pairs…</span></div>
+</div></section>
+<section class="band"><div class="in figs">
+<div><span class="big">0.13 ± 0.25</span>of the expected boost is there, with the standard value of a0. 0 would be Newton, 1 the law we test.</div>
+<div><span class="big">0.14 ± 0.21</span>with the other value of a0 that we carry. The two are never averaged.</div>
+<div><span class="big">3.5 and 4.0</span>errors lie between the pairs and that law. From Newton it is 0.5 and 0.7.</div>
+<div><span class="big">Fragile</span>If the widest orbits have the shapes published by others, the same pairs cannot tell.</div>
+</div></section>
+<section class="band tint"><div class="in">
+<h2>Speeds rise a little towards weak pull, and so do Newton's</h2>
+<p>Middle speed of the pairs in each step of pull, compared with pairs that pull strongly on each other. The widest pairs have rounder orbits, and rounder orbits have a higher middle speed. That lifts Newton's own line.</p>
+<div class="row"><button id="a-c" aria-pressed="true">Standard a0</button><button id="a-a" aria-pressed="false">Other a0</button></div>
+<div class="key"><span><b></b>pairs</span><span><i style="border-color:var(--newton)"></i>Newton</span><span><i style="border-color:var(--law);border-top-style:dashed"></i>the law with its boost</span></div>
+<div class="two"><div><h3>Within 250 pc</h3><svg id="p-U"></svg></div><div><h3>250 to 500 pc</h3><svg id="p-R"></svg></div></div>
+<p class="note" style="margin-top:14px">Each model line is the average of 32 made-up skies with measured orbit shapes and sizes, noise, hidden stars and all cuts. Bars are one standard error. The verdict comes from a fit to all pairs, not from these steps.</p>
+</div></section>
+<section class="band"><div class="in">
+<h2>The answer hangs on the widest orbits</h2>
+<p>The same measurement with one choice changed at a time. Shapes come from the directions in which the stars move, sizes from how many pairs there are at each distance. Neither uses a speed.</p>
+<svg id="forest" role="img" aria-label="Share of the boost for each choice"></svg>
+</div></section>
+<section class="band tint"><div class="in two" style="margin-top:0">
+<div><h2>Where the registered excess went</h2><p>Pairs within 250 pc. The first number is the excess over 1 that our method, registered before the release, gave on 2 December.</p><div class="steps" id="steps"></div></div>
+<div><h2>What others find</h2><p>Same scale, 0 is Newton and 1 each team's own full boost. Many of these use the same stars, so they are not separate votes. Our second route was written blind; the measured orbit sizes were put in afterwards.</p><svg id="others" role="img" aria-label="Results of other teams"></svg>
+<ul class="note" style="margin-top:14px"><li>36 pairs with full space motions: a pull of <a href="https://arxiv.org/abs/2601.21728">1.60 of Newton's</a>; the same 36 read by another team: <a href="https://arxiv.org/abs/2603.11015">1.00</a>. One of the 36 has since been seen to bend, as if an unseen star pulls on it.</li><li>27 weak pairs with repeated radial speeds: <a href="https://arxiv.org/abs/2610.28220">0.98</a> (0.93 to 1.03).</li><li>New notes on DR4 give speeds of <a href="https://doi.org/10.5281/zenodo.25443409">1.07</a>, <a href="https://doi.org/10.5281/zenodo.25432606">1.07</a> and <a href="https://doi.org/10.5281/zenodo.25240680">1.13</a> times Newton's. None is peer reviewed.</li></ul></div>
+</div></section>
+<section class="band"><div class="in">
+<h2>273 results, checked again one by one</h2>
+<p>Nineteen do not stand. Most of those used made-up skies that lacked one of the catalogue's cuts, or quoted an error without its systematic part. Choose a word to filter the table.</p>
+<div class="bars" id="bars"></div>
+<div class="row" style="margin-top:18px"><input id="q" type="search" placeholder="Search lane, question or reason" aria-label="Search the table" style="flex:1 1 260px"><select id="ang" aria-label="Kind of test"><option value="">Every kind of test</option></select></div>
+<table class="stack"><thead><tr><th>Lane</th><th>Question</th><th>Numbers</th><th>Now</th><th>Why</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="row" style="margin-top:14px"><button id="prev">Previous</button><button id="next">Next</button><span class="note" id="pg"></span></div>
+</div></section>
+<section class="band tint"><div class="in">
+<h2>What would settle it</h2>
+<ul><li><b>The shapes of the widest orbits, measured by someone else.</b> Our directions speak against the published trend (chi2 40 against 13 for 16 bins), but it is one method on one set of pairs.</li><li><b>Hidden slow stars, found one by one.</b> The positions Gaia took at each visit could show them bending the paths. The files for almost all near pairs are on disk; the control stars are not.</li><li><b>Sharp pictures of the brightest suspects.</b> A telescope with adaptive optics sees about one hidden star in five.</li></ul>
+<p class="note" style="margin-top:16px">Newton for wide pairs is what our own best theory predicts, so this is no win for it. The law tested here is the one without that theory's screening. Its strength (kappa = 1/2) is fitted, not derived. Shares are read as in the lanes WBM2 and WBM3 of the project's repository.</p>
+</div></section>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),col=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const paint=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+/* sky map */
+const cv=$('sky');let P=[],show=new Set(['n','f']),weak=false,pts=[],G={};
+const proj=(l,b)=>{const L=((l+180)%360+360)%360-180,B=b*Math.PI/180;let t=B;for(let i=0;i<9;i++)t-=(2*t+Math.sin(2*t)-Math.PI*Math.sin(B))/(2+2*Math.cos(2*t)+1e-9);return[-L/180*Math.cos(t),Math.sin(t)]};
+const XY=(l,b)=>{const[x,y]=proj(l,b);return[G.cx+x*G.rx,G.cy-y*G.ry]};
+function sky(){const w=cv.clientWidth,h=Math.min(w*.5,560),d=devicePixelRatio||1;cv.style.height=h+'px';cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.scale(d,d);
+ const rx=Math.min(w/2-14,h-28);G={cx:w/2,cy:h/2,rx,ry:rx/2};const ink=paint('--star'),wk=paint('--weak'),ln=paint('--line');
+ c.fillStyle=paint('--bg');c.beginPath();c.ellipse(G.cx,G.cy,rx,rx/2,0,0,7);c.fill();c.strokeStyle=ln;c.stroke();
+ c.fillStyle=paint('--milky');c.beginPath();for(let b=-15;b<=15;b+=1.5)c.lineTo(...XY(-180,b));for(let b=15;b>=-15;b-=1.5)c.lineTo(...XY(179.999,b));c.fill();
+ c.lineWidth=.7;for(const b of[-60,-30,30,60]){c.beginPath();for(let l=-179.9;l<=180;l+=4)c.lineTo(...XY(l,b));c.stroke()}for(let l=-120;l<=120;l+=60){c.beginPath();for(let b=-89;b<=89;b+=4)c.lineTo(...XY(l,b));c.stroke()}
+ pts=[];for(const p of P){if(!show.has(p.s)||weak&&p.y>=1)continue;const[x,y]=XY(p.l,p.b);pts.push([x,y,p])}
+ const r=w<500?.7:1;c.globalAlpha=weak?1:.42;c.fillStyle=ink;for(const[x,y,p]of pts)if(p.y>=1)c.fillRect(x-r/2,y-r/2,r,r);
+ c.globalAlpha=.9;c.fillStyle=wk;for(const[x,y,p]of pts)if(p.y<1){c.beginPath();c.arc(x,y,r*1.25,0,7);c.fill()}c.globalAlpha=1;
+ c.fillStyle=paint('--soft');c.font='14px "Libre Franklin",Arial';c.textAlign='center';c.fillText(w<560?'Milky Way, left out':'Band of the Milky Way, left out: too many stars that only seem to be pairs',G.cx,G.cy+5);
+ if(P.length)$('cnt').textContent=`${pts.length.toLocaleString('en')} pairs shown. Violet: ${pts.filter(q=>q[2].y<1).length.toLocaleString('en')} with a pull below a0, where the laws differ.`}
+const near=(x,y)=>{let k=null,m=196;for(const q of pts){const e=(q[0]-x)**2+(q[1]-y)**2;if(e<m){m=e;k=q}}return k};
+const tip=$('tip'),hide=()=>tip.style.display='none';
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),k=near(e.clientX-r.left,e.clientY-r.top);if(!k)return hide();const p=k[2];tip.innerHTML=`${esc(p.d)} pc away<br>${esc((p.sep*1000).toLocaleString('en'))} au apart<br>pull ${esc(p.y)} × a0`;tip.style.display='block';tip.style.left=Math.min(k[0]+14,r.width-190)+'px';tip.style.top=k[1]+12+'px'});cv.addEventListener('pointerleave',hide);
+const press=(on,off)=>{on.setAttribute('aria-pressed','true');off.forEach(b=>b.setAttribute('aria-pressed','false'))};
+const F=['all','n','f'];F.forEach(k=>$('f-'+k).onclick=()=>{show=new Set(k==='all'?['n','f']:[k]);press($('f-'+k),F.filter(j=>j!==k).map(j=>$('f-'+j)));sky()});
+$('f-w').onclick=()=>{weak=!weak;$('f-w').setAttribute('aria-pressed',weak);sky()};
+/* speeds */
+let C=null,A='canonical';
+function prof(id,s){const v=$(id),w=v.clientWidth;if(!C||!w)return;const D=C.profile[s+' '+A],h=290,L=44,R=10,T=14,B=48,ix=[1,2,3,4,5,6,7],mid=ix.map(j=>(Math.max(D.edges[j],-1.1)+Math.min(D.edges[j+1],1.6))/2);
+ const base=a=>(a[6]*D.n[6]+a[7]*D.n[7])/(D.n[6]+D.n[7]),bd=base(D.real),bn=base(D.newton),bl=base(D.law),X=q=>L+(q+1.2)/2.7*(w-L-R),Y=q=>T+(1.26-q)/.44*(h-T-B),ln=(a,b)=>ix.map((j,i)=>`${i?'L':'M'}${X(mid[i]).toFixed(1)},${Y(a[j]/b).toFixed(1)}`).join('');
+ let o='';for(const g of[.9,1,1.1,1.2])o+=`<line x1="${L}" x2="${w-R}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/><text class="s" x="${L-8}" y="${Y(g)+4}" text-anchor="end">${g.toFixed(1)}</text>`;
+ for(const[q,t]of[[-1,'0.1'],[-.5,'0.3'],[0,'1'],[.5,'3'],[1,'10']])o+=`<text class="s" x="${X(q)}" y="${h-B+20}" text-anchor="middle">${t}</text>`;
+ o+=`<text class="s" x="${(L+w-R)/2}" y="${h-6}" text-anchor="middle">pull between the two stars, in units of a0</text><path d="${ln(D.law,bl)}" fill="none" stroke="var(--law)" stroke-width="2.5" stroke-dasharray="7 5"/><path d="${ln(D.newton,bn)}" fill="none" stroke="var(--newton)" stroke-width="2.5"/>`;
+ ix.forEach((j,i)=>{const y=D.real[j]/bd,e=D.err[j]/bd,x=X(mid[i]);o+=`<g><title>${D.n[j]} pairs: ${y.toFixed(3)} ± ${e.toFixed(3)}. Newton ${(D.newton[j]/bn).toFixed(3)}, the law ${(D.law[j]/bl).toFixed(3)}</title><rect x="${x-14}" y="${T}" width="28" height="${h-T-B}" fill="transparent"/><line x1="${x}" x2="${x}" y1="${Y(Math.min(y+e,1.26))}" y2="${Y(Math.max(y-e,.82))}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${Y(y)}" r="4.5" fill="var(--ink)" stroke="var(--sky)" stroke-width="2"/></g>`});
+ v.setAttribute('height',h);v.innerHTML=o}
+/* ranges on the scale Newton to law */
+function range(id,rows,ends){const v=$(id),w=v.clientWidth;if(!w)return;const nar=w<620,L=nar?8:Math.min(330,w*.42),R=nar?8:16,rh=nar?46:30,h=rows.length*rh+44,X=q=>L+(q+.65)/2.05*(w-L-R);
+ let o=[[0,'--newton','Newton'],[1,'--law',ends]].map(([q,c,t])=>`<line x1="${X(q)}" x2="${X(q)}" y1="22" y2="${h-14}" stroke="var(${c})" stroke-width="2.5"/><text x="${X(q)}" y="14" text-anchor="middle">${t}</text>`).join('');
+ rows.forEach((r,i)=>{const y=38+i*rh+(nar?14:0),lo=Math.max(r.v-r.m,-.65),hi=Math.min(r.v+r.p,1.4);o+=`<g><title>${esc(r.n)}: ${r.v.toFixed(2)}, ${(r.v-r.m).toFixed(2)} to ${(r.v+r.p).toFixed(2)}. ${esc(r.w||'')}</title><rect x="0" y="${y-rh/2}" width="${w}" height="${rh}" fill="transparent"/><text x="${nar?L:0}" y="${nar?y-14:y+5}" ${r.b?'font-weight="600"':''}>${esc(r.n)}</text><line x1="${X(lo)}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="${r.b?3:2}"/><circle cx="${X(r.v)}" cy="${y}" r="${r.b?6.5:5}" fill="var(--ink)" stroke="var(--halo)" stroke-width="2"/></g>`});
+ v.setAttribute('height',h);v.innerHTML=o}
+const NM=[['a: measured law, measured shapes','Everything measured (our reading)',1],['b: one error steeper, measured shapes','Wide orbits one error rarer'],['a: measured law, published shapes','Orbit shapes published by others'],['b: one error steeper, published shapes','Both of these at once'],['WBM2 main','Orbit sizes as assumed before'],['near alone','… pairs within 250 pc alone'],['far alone','… pairs from 250 to 500 pc alone'],['no hidden stars','… no hidden stars'],['hidden stars in 0.373','… twice as many hidden stars'],['slow hidden stars only','… only slow hidden stars'],['second mass relation','… other star masses'],['systematic errors doubled','… systematic errors doubled'],['no parallax correction',"… without Gaia's parallax offset"]];
+const OT=[["This map, everything measured",.13,.25,.25,1],["Our second, blind route",.35,.28,.28,1],["Banik and others 2024, older data",-.021,.045,.065],["Eckert, draft",-.015,.116,.116],["Fung, note",-.0025,.0746,.0746],["Kupferberg, code page",.15,.053,.061],["Bayraktar, note",.15,.208,.208]].map(([n,v,m,p,b])=>({n,v,m,p,b}));
+const ST={canonical:[['As registered',.139],['Motions and distances mended',.092],['The last, partly random cut averaged',.071],["Newton's own sky shows",.054],['Left over',.017,.060]],alt:[['As registered',.154],['Motions and distances mended',.121],['The last, partly random cut averaged',.103],["Newton's own sky shows",.057],['Left over',.047,.053]]};
+function charts(){prof('p-U','U');prof('p-R','R');if(C){range('forest',NM.map(([k,n,b])=>{const c=C.choices.find(c=>c.name===k),[v,e]=c[A];return{n,v,m:e,p:e,b,w:c.word.toLowerCase()}}),'the law')}range('others',OT,'full boost');
+ $('steps').innerHTML=ST[A].map(([t,v,e])=>`<div><span>${esc(t)}</span><em>${v.toFixed(3)}${e?' ± '+e.toFixed(3):''}</em><u style="width:${v/.16*100}%"></u></div>`).join('')}
+$('a-c').onclick=()=>{A='canonical';press($('a-c'),[$('a-a')]);charts()};$('a-a').onclick=()=>{A='alt';press($('a-a'),[$('a-c')]);charts()};
+/* table */
+const WD=[['STANDS','Stands'],['STANDS WITH A NOTE','Stands, with a note'],['CORRECTED','Corrected later'],['DOES NOT STAND','Does not stand'],['NOT DATA','Forecast or theory']];let W=[],sel='',pg=0;const N=25;
+function table(){const q=$('q').value.toLowerCase(),a=$('ang').value,L=W.filter(r=>(!sel||r.word===sel)&&(!a||r.angle===a)&&(!q||(r.lane+r.question+r.why+r.numbers+r.path).toLowerCase().includes(q)));pg=Math.min(pg,Math.max(0,Math.ceil(L.length/N)-1));
+ $('bars').innerHTML=WD.map(([k,t])=>{const n=W.filter(r=>r.word===k).length;return`<button data-k="${k}" aria-pressed="${sel===k}">${t}<span style="width:${n/98*100}%"></span>${n}</button>`}).join('');
+ $('tb').innerHTML=L.slice(pg*N,pg*N+N).map(r=>`<tr><td>${r.on?`<a href="https://github.com/carlzimmerman/zimmerman-formula/tree/main/${esc(r.path)}">${esc(r.lane)}</a>`:esc(r.lane)}<small>${esc(r.date)}, ${esc(r.angle)}</small></td><td>${esc(r.question)}</td><td>${esc(r.numbers)}</td><td>${WD.find(w=>w[0]===r.word)[1]}</td><td>${esc(r.why)}</td></tr>`).join('')||'<tr><td colspan="5">No result matches. Clear the search or the filter.</td></tr>';
+ $('pg').textContent=L.length?`${pg*N+1} to ${Math.min(L.length,pg*N+N)} of ${L.length}`:'';$('prev').disabled=!pg;$('next').disabled=(pg+1)*N>=L.length}
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b){sel=sel===b.dataset.k?'':b.dataset.k;pg=0;table()}};$('q').oninput=$('ang').onchange=()=>{pg=0;table()};$('prev').onclick=()=>{pg--;table()};$('next').onclick=()=>{pg++;table()};
+const get=(u,f)=>fetch(u).then(r=>r.ok?r.text():Promise.reject(r.status)).then(f);
+get('pairs.csv',t=>{P=t.trim().split(/\r?\n/).slice(1).map(l=>{const[s,a,b,d,sep,y]=l.split(',');return{s,l:+a,b:+b,d,sep:+sep,y:+y}});sky()}).catch(()=>$('cnt').textContent='The list of pairs did not load. Reload the page.');
+get('charts.json',t=>{C=JSON.parse(t);charts()}).catch(()=>{});
+get('rows.json',t=>{W=JSON.parse(t);$('ang').insertAdjacentHTML('beforeend',[...new Set(W.map(r=>r.angle))].sort().map(a=>`<option>${esc(a)}</option>`).join(''));table()}).catch(()=>$('pg').textContent='The table did not load. Reload the page.');
+let tm;const again=()=>{clearTimeout(tm);tm=setTimeout(()=>{sky();charts()},60)};const ro=new ResizeObserver(again);ro.observe(cv);const mo=new MutationObserver(again);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',again);document.fonts?.ready.then(again);
+}</script>
+</body>
+</html>

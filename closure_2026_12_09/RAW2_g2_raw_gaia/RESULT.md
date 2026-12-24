@@ -1,5 +1,7 @@
 # RAW2 RESULT: G2 and G15 rebuilt from raw Gaia DR4 astrometry with our own analytic steps
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** finding F14 does not stand: too many chance pairs were taken away; the value rises by about 0.03.
+
 Written 2026-12-09. Criteria `FROZEN_CRITERIA.md` (local a9621ca71c, origin 597881387c, committed alone before any
 read); departures D1-D4 in `DEPARTURES.md` (all before any fit). Not blind (the registered gamma-hat was known). By
 PRX1 section 2 (a) a DR4-built sample is post hoc: **information only**. Adopts nothing, changes no gate word. kappa = 1/2

@@ -1,5 +1,7 @@
 # DR4TIA1 result: hidden companions injected into Newtonian DR4 skies and run through the registered pipeline
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** rows P-HI and T2 do not stand (skies without the cut on fast pairs); no hidden-star sky reaches the registered value.
+
 **POST HOC, information only. The registered Gaia DR4 wide-binary label stays UNDECIDED on both footings whatever this
 lane reads** (canonical 1.1375, fit error 0.0475, total 0.0629; alt 1.1575, 0.0487, 0.0572; 7,416 pairs). The registration
 says of this test (D8): information only; it changes no sigma_sys, band or verdict. kappa = 1/2 and 5.41 FITTED. Footings
