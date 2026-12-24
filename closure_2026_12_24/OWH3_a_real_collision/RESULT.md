@@ -1,6 +1,6 @@
-# OWH3 result: in a real collision the light halos nearly become one, but a last 1 to 3 per cent of the charge stays separate and sinks to the middle. The heavy galaxies join their halos and fly apart. IT DOES NOT, on both footings
+# OWH3 result: in a real collision the light halos nearly become one, but a last 1 to 3 per cent of the charge stays separate and sinks to the middle. The heavy galaxies join their halos and fly apart. IT DOES NOT on canonical; on alt NO WORD by the letter, for one run lost energy, though the other seven leave no room for a good word
 
-2026-12-24, state of 15:45 EST. [Page](FROZEN_CRITERIA.md) 9d1986230e (alone), [departures D1 to D10](DEPARTURES.md), program b18a41b06b, [output](owh3.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program, third version. **All known answers pass:** lone halos, touches, slopes, the pair without touches (energy to 0.0008), and the sabotage is off the law by 0.47 dex or more, as it must be. Still computing: the two head-on collisions of the heavy pair (repeated, D10); they cannot change the word.
+2026-12-24, state of 17:20 EST. [Page](FROZEN_CRITERIA.md) 9d1986230e (alone), [departures D1 to D10](DEPARTURES.md), program b18a41b06b, [output](owh3.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program, third version. **All known answers pass:** lone halos, touches, slopes, the pair without touches (energy to 0.0008), and the sabotage is off the law by 0.47 dex or more, as it must be. **One run fails a known answer:** head on, 1e11 Msun, alt, strays by 0.42 of the binding from 4.25 billion years on, in its second try too (D10 cured only the canonical one, 0.033). By the page that makes alt's word NO WORD. An earlier state of this page said that these two repeats could not change the word; by the letter that was wrong. What they could not change is that it is not a good one: the light pair misses in 4 of 4 clean runs, and the heavy pair can reach 2 of 4 at most.
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md)'s rule makes two halos one when the merger's energy is shared out evenly by hand. Does a true collision do it, with nothing given by hand?
 
@@ -8,10 +8,12 @@
 |---|---|---|
 | one halo alone (line 0.05) | +0.031, +0.015: PASS | +0.033, +0.022: PASS |
 | **pair of 1e10 Msun** | **0 of 4** (+0.21, +0.19, +0.15, +0.15, all at 2 to 3 kpc) | **0 of 4** (+0.26, +0.19, +0.18, +0.15, all at 2 kpc) |
-| **pair of 1e11 Msun** | **0 of 3**, one to come (-0.12, -0.11, -0.17, all at R/2) | **1 of 3**, one to come (-0.04 on the law, -0.13, -0.14 at R/2) |
-| **word** | **IT DOES NOT** | **IT DOES NOT** |
+| **pair of 1e11 Msun** | **0 of 4** (-0.12, -0.11, -0.17 at R/2; head on -0.17 at R/7) | **1 of 3** (-0.04 on the law, -0.13, -0.14 at R/2); head on does not count, energy lost |
+| **word** | **IT DOES NOT** | **NO WORD** by the letter; no good word possible |
 
 The second version of the program had said the same for the light pair, 0 of 4 on each footing, before its energy faults were found. The two versions agree there.
+
+**Read this with [OWH6](../OWH6_halos_that_never_join/RESULT.md),** made after it: equal pairs may not be the test that counts. What the sky shows to lie on the law are discs that swallowed a small galaxy; what two equal galaxies leave is an elliptical, and nobody has shown those to lie on the law. The word above stays as it is. The small halo is [OWH7](../OWH7_a_small_halo_falls_in/FROZEN_CRITERIA.md).
 
 ## Why, for the light pair
 
