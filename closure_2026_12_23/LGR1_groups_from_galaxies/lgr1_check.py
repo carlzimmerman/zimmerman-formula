@@ -1,0 +1,28 @@
+"""LGR1 known answers (a) to (d) and the sabotages (FROZEN_CRITERIA.md section 5).
+  python3 -W ignore -B lgr1_check.py        -> lgr1_check.out        python3 -W ignore -B lgr1_check.py MUTATE give|half -> lgr1_MUTATE_give|half.out, exit 1
+Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import time; from lgr1_lib import *
+from math import erfc
+MU = sys.argv[2] if "MUTATE" in sys.argv else ""; LG, BAD = [], []; OUT = HERE + ("/lgr1_MUTATE_%s.out" % MU if MU else "/lgr1_check.out"); t0 = time.time()
+def P(s): print(s, flush=True); LG.append(s)
+def ok(c, s): P(("PASS " if c else "FAIL ") + s); BAD.append(s) if not c else None
+kw = dict(give=0. if MU == "give" else 1., half=MU == "half")
+def gas(s, wb, half=False, N=2000000, P0=.03, seed=3):
+    """N charges of 1e9 Msun in a box, speeds s in each direction; those well inside may meet, once, with odds near P0"""
+    g = np.random.default_rng(seed); m = 1e9; rho = 1e6; L = (N * m / rho) ** (1 / 3); x = g.random((N, 3)) * L; v = g.normal(size=(N, 3)) * s; calm = np.ones(N, bool); calm[g.permutation(N)[:N // 2]] = not half; law = Law(wb=wb, seed=seed, **kw); at = np.flatnonzero(((x > .1 * L) & (x < .9 * L)).all(1) & calm); r, nb = law.density(x, m, at); dt = P0 / (law.kx * rho); c0, v0 = calm.copy(), v.copy(); law.meet(x, v, calm, m, at, r, nb, dt, lambda i: np.full(len(i), 3e4)); return law, at, P0, c0, v0, v, calm
+law, at, p, c0, v0, v, calm = gas(300., 1e9); per = 2 * law.n["soft"] / len(at); w = law.n["warm"] / max(law.n["soft"], 1) / 300. ** 2
+ok(abs(per / p - 1) < .03, "(a) a gas at rest, all calm: meetings per charge %.4f, density x k x 200 km/s x time %.4f (0.03 allowed)" % (per, p)); ok(abs(w / 1.5 - 1) < .03, "(a) warmth of a soft meeting of two unit charges %.3f s^2, textbook 1.5 (0.03)" % w)
+e = float(((v0 ** 2).sum() - (v ** 2).sum()) / 2); ok(abs(e / max(law.n["warm"], 1e-9) - 1) < 1e-6, "(b) motion lost over warmth written down %.6f; largest change of a pair's sum of speeds %.1e km/s; of the whole gas %.1e" % (e / law.n["warm"], law.n["dp"], np.abs((v - v0).sum(0)).max())); ok(max(law.n["dp"], np.abs((v - v0).sum(0)).max()) < 1e-6, "(b) momentum is kept at each soft meeting and by the whole gas (1e-6 km/s allowed)")
+for s, half in ((300., False), (420., False), (420., True)):
+    law, at, p, c0, v0, v, calm = gas(s, 800., half); q = 800 / (2 * s); th = erfc(q) + 2 * q * math.exp(-q * q) / math.sqrt(math.pi); a = law.n; al = a["soft"] + a["broke"] + a["passed"]; fr = .5 if half else 1.
+    per = ((2 - 0) * a["soft"] + 2 * a["broke"]) / len(at) if not half else None; ok(abs(a["broke"] / al - th) < .01, "(a) speeds %.0f km/s%s: share of meetings at w_b or faster %.4f, textbook %.4f (0.01)" % (s, ", half the charge free" if half else "", a["broke"] / al, th))
+    if half: n = al - 0; z = n / len(at) / p; ok(abs(z / .75 - 1) < .03, "(a) half the charge free: drawn meetings per calm charge %.4f of the odds, 1/2 + 1/4 = 0.75 (0.03)" % z); ok(abs(a["soft"] / max(a["soft"] + a["passed"], 1) / (1 / 3) - 1) < .03, "(a) of its slow ones %.4f are with calm charge, 1/3 (0.03)" % (a["soft"] / (a["soft"] + a["passed"])))
+    else: ok(abs(per / p - 1) < .03, "(a) speeds %.0f km/s: meetings per charge over the odds %.4f (0.03)" % (s, per / p))
+    e = float(((v ** 2).sum() - (v0 ** 2).sum()) / 2) + a["warm"]; ok(abs(e / a["ysum"] - 1) < 1e-6, "(b) breakings: motion gained over the push's energy freed %.6f; momentum of the gas changed by %.1e km/s" % (e / a["ysum"], np.abs((v - v0).sum(0)).max())); ok(np.abs((v - v0).sum(0)).max() < 1e-6 and (calm != c0).sum() == a["ny"], "(b) momentum kept at each breaking; every calm charge in one is free afterwards, %d" % a["ny"])
+if not MU:
+    g = np.random.default_rng(5); n = 120000; a0 = A0["canonical"]; D0 = .08 / 1.08; B1 = BODY["group1"]; R_ = np.geomspace(2, 700, 4000); Mb = np.exp(np.interp(np.log(R_), np.log(B1["r"]), np.log(B1["m"]))); Mb = np.where(R_ < 20, B1["m"][0] * (R_ / 20) ** 1.7, Mb); Mh = np.maximum.accumulate(a0 * R_ ** 2 / G * KL(G * Mb / (a0 * R_ ** 2)))   # a calm halo on the law round the group's gas, out to 700 kpc
+    m = Mh[-1] / n; r = np.interp((np.arange(n) + .5) / n * Mh[-1], Mh, R_); u = g.normal(size=(n, 3)); u /= np.linalg.norm(u, axis=1)[:, None]; x = r[:, None] * u; Z = L3.Points(np.full(n, m), np.ones(n, bool), np.ones(n)); Z.place(x, np.zeros(3)); rr = np.geomspace(3, 4000, 6000); M = m * np.searchsorted(np.sort(r), rr); E = a0 * L3.push(G * M * rr / (rr * rr + 25.) ** 1.5 / a0, D0); y = np.r_[np.cumsum((.5 * (E[1:] + E[:-1]) * np.diff(rr))[::-1])[::-1], 0.]; d = []
+    for R in (20., 50., 100., 200.): q = g.normal(size=(200, 3)); q *= R / np.linalg.norm(q, axis=1)[:, None]; d.append(float(ray(Z, q, np.zeros(3), 0., D0, a0, 5.).mean() / np.interp(R, rr, y)))
+    ok(max(abs(z - 1) for z in d) < .03, "(c) depth of the push in a round halo, along the line over shell by shell, at 20, 50, 100, 200 kpc: %s (0.03); depth there %s (km/s)^2" % (" ".join("%.4f" % z for z in d), " ".join("%.0f" % np.interp(R, rr, y) for R in (20., 50., 100., 200.))))
+    S, _ = Q4.start("xcop", 12); L3.RAD, keep = RAD, L3.RAD; A = L3.run(S, "xcop", "canonical", tau=0); L3.RAD = keep; B = run(S, "xcop", "canonical", Law(k=0.), eps=10.); z = np.log(np.array(B["q"]) / np.array(A["q"])); ok(np.abs(z[1:6]).max() < .02, "(d) TCL3 comes back with the law in place and nothing meeting: ln q differs by %s at 50 to 1000 kpc (0.02 at 100 to 500); %.0f and %.0f s" % (" ".join("%+.4f" % a for a in z), A["sec"], B["sec"]))
+P("ALL PASS" if not BAD else "%d FAILED%s" % (len(BAD), ": refused, exit 1" if MU else "")); P("%.0f s" % (time.time() - t0)); P(END); open(OUT, "w").write("\n".join(LG) + "\n"); sys.exit(1 if BAD else 0)
