@@ -12,8 +12,8 @@
 ## In plain words
 
 - **The question.** The hydrogen in front of distant quasars shows how lumpy matter was 10 to 12 billion years ago. The final law makes halos that are softer than ordinary ones. Does that smooth the young universe more than DESI allows?
-- **The answer: no, but it comes near the line.** The new halos change the forest by 2.6 / 2.3 units where 4 are allowed. Most of it comes from redshift 2.2 to 3.2.
-- **Counted at the level of matter itself the change is far too big,** 324 / 42. That older count takes every percent of power as if hydrogen showed it one to one. It does not. This row has used the light since December for that reason, and the same split was seen before ([CCF1](../../closure_2026_12_21/CCF1_cooling_ceiling_forest/RESULT.md)).
+- **The answer: no, but it comes near the line.** The new halos change the forest by 2.6 / 2.3 units of chi-square where 4 are allowed. Most of it comes from redshift 2.2 to 3.2.
+- **Counted at the level of matter itself the change is far too big,** 324 / 42. That older count takes every percent of power as if hydrogen showed it one to one. It does not. This row has used the light since FRZ4 for that reason, and the same split was seen before ([CCF1](../../closure_2026_12_21/CCF1_cooling_ceiling_forest/RESULT.md)).
 
 ## Rows
 

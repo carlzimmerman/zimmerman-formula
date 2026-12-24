@@ -1,5 +1,7 @@
 # The theory in one place (form B), 23 December 2026
 
+> **24 December:** there is now a relative of form B in which rules 5 and 6 are gone and the halos come out of an action and a law of meetings: [THE_WHOLE_THEORY](../../closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md). Form B stays the theory on record until Carl decides.
+
 It adds nothing to the six rules adopted on 29 November ([FORM6](../../closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md)); it only puts them, their numbers and their standing on one page. kappa = 1/2, 5.41 and L* are FITTED. Numbers in pairs are the two footings, canonical / alt, never pooled. Cold dark energy, never a particle.
 
 ## 1. The claim

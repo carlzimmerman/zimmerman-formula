@@ -1,5 +1,7 @@
 # The direct path to closure, 23 December 2026
 
+> **24 December: step 1 has its equation.** A law of meetings that keeps charge, momentum and energy at every meeting makes the halos of round galaxies, groups and clusters with one setting ([GWP14](../GWP14_drag_and_breaking/RESULT.md): canonical ALL BUT ONE, 3e11 Msun, by a hair in one of two programs; alt ONE LAW CARRIES ALL THREE SIZES). The whole theory from start to finish: [THE_WHOLE_THEORY](../../closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md). What is left of step 1 is Carl's ruling. The text below is that of 23 December, but for one sentence that was too strong.
+
 **In one line: one job is ours, an equation that makes the cold halos. The other open gates wait for other people's telescopes or for a decision of Carl's.**
 
 It goes with [`FINAL_THEORY.md`](FINAL_THEORY.md) (the theory on one page) and [`RESULT.md`](RESULT.md) (the card). Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L\* are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle.
@@ -43,7 +45,7 @@ What is left, in this order:
 2. **Groups and galaxies of 3e11 Msun with the same setting.** The two pull the switch in opposite directions. Every run so far has one round body that grows quietly; real groups grow out of several galaxies that fall together. That has not been tried.
 3. **What sets** the switch speed, the threshold of the push (0.08) and how sharp the switch is.
 
-**Tried and out:** a switch that reads the random speed inside the action loses large galaxies ([GWP6](../GWP6_the_whole_action/RESULT.md), [GWP7](../GWP7_everything_on/RESULT.md), [GWP10](../GWP10_straight_switch/RESULT.md)); a push with a greatest depth loses groups and galaxies of 3e11 Msun ([GWP11](../GWP11_ceiling_on_the_push/RESULT.md)); a dividing speed that never changes fails the clumping of matter by far, as a rule for whole halos ([CCF1](../../closure_2026_12_21/CCF1_cooling_ceiling_forest/RESULT.md)).
+**Tried and out:** a switch that reads the random speed inside the action loses large galaxies ([GWP6](../GWP6_the_whole_action/RESULT.md), [GWP7](../GWP7_everything_on/RESULT.md), [GWP10](../GWP10_straight_switch/RESULT.md)); a push with a greatest depth loses groups and galaxies of 3e11 Msun ([GWP11](../GWP11_ceiling_on_the_push/RESULT.md)); a dividing speed that never changes, as a rule for whole halos, fails the clumping of matter by far when the matter is weighed, and holds when the forest's own light is computed ([CCF1](../../closure_2026_12_21/CCF1_cooling_ceiling_forest/RESULT.md); the sentence here said only the first half until 24 December).
 
 If 1 has no answer, form B's halos stay a rule, and the word of the [closing page](../../closure_2026_12_22/CLR1_closing_rule/ADDENDUM_2.md) stands. Ordinary halos fit clusters with none of this, so even a full success here would close a hole, not prove the theory.
 

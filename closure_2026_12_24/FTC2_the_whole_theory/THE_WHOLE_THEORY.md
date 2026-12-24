@@ -1,0 +1,198 @@
+# The whole theory, from start to finish
+
+24 December 2026, on Carl's request. This page explains; the lanes it links to did the tests. **Information only: it adopts nothing and moves no gate word.** Adopting the new form, and what gate G0b then reads, is Carl's decision. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are the two footings, canonical (a0 9.36e-11 m/s^2) / alt (1.131e-10), never pooled. Cold dark energy, never a particle.
+
+## 1. In short
+
+There is ordinary matter, there is gravity as Einstein wrote it, and there is one more thing: **cold dark energy**, 5.41 parts for every part of ordinary matter. It is not a new force on stars and it does not change gravity. It is a cold fluid with one special property: **as long as it is calm it pushes itself apart, and the strength of that push is set by the energy of empty space.**
+
+- **In a galaxy** the fluid sinks in, loses its motion in many soft touches, and comes to rest where its own push balances gravity. That resting shape *is* the galaxy law. Stars turn as they do because of the weight of a fluid at rest.
+- **In a cluster** it falls in so fast that a meeting breaks its calm for good. Broken charge no longer pushes. It is then plain cold matter, and clusters have the heavy middles that are seen.
+- **Between stars, and in the Solar System,** nothing can come to rest, so nothing differs from Newton and Einstein.
+
+One action says how it pushes. One law of meetings says how it settles and how it breaks. Together they leave nothing to a rule about halos, and with one setting they make the halos of model galaxies, groups and clusters (section 7; on canonical one size of galaxy sits on the line).
+
+## 2. What there is
+
+| | what it is | what it feels |
+|---|---|---|
+| **space-time** | Einstein's metric, with Lambda | everything that has energy |
+| **ordinary matter and light** | as always | the metric, nothing else |
+| **the clock** | a field that says which events happen "now"; it cuts space-time into slices | almost no weight of its own (its one number, lam, is at most 0.001) |
+| **cold dark energy** | a conserved charge that flows in many streams at once, so two streams can cross. Each bit is **calm** (state f = 1) or **free** (f = 0), and it can hold **warmth** u inside | the metric; and, if calm, the push |
+| **the push** | a flux P that starts on calm charge, and its potential y | made by calm charge, felt by calm charge |
+
+## 3. The action
+
+Units c = 1, signs (- + + +); n is the clock's direction, D the slope along a slice, theta = div n ([RFM3](../../closure_2026_12_23/RFM3_relativistic_form_with_a_carried_state/RESULT.md)):
+
+    S = Int sqrt(-g) [ (R - 2 Lambda - lam theta^2)/(16 pi G)                          gravity, Lambda, the clock
+                       + P^m D_m y - W(|P|; mu)                                        the push and its energy
+                       + y nu + kap mu + Q^m D_m kap + zeta^m D_m nu + xi^m D_m mu     means over a slice
+                       + (chi P^m + om Q^m) n_m ]                                      the flux lies in the slice
+      + sum over streams of Int [ (p_m + m (f y + kap) n_m) dx^m - m j f dphi - (e/2)(g^mn p_m p_n + M^2) ds ]
+      + S_matter[g]                                      M = m (1 + u)
+
+The one function in it is the energy W of the push. With D = 4 pi G |P| / a0 it is given by dW/d|P| = a0 E(D):
+
+    E = 0                                    for D below the threshold D0
+    max(D0, E/(1 + E)) + eps E = D           above it;      D0 = 0.0741 H(z)/H0,  eps = 0.003
+
+and
+
+    a0 = kappa c sqrt(G rho),   kappa = 1/2,   rho = the density of dark energy (canonical) or the critical density (alt).
+
+In every run so far a0 is held at today's value at all times.
+
+**This function was chosen so that the law comes out.** The law is derived from the action; the function in the action is not derived from anything deeper. Every theory of this kind has such a function.
+
+## 4. From the action to the law of galaxies, in five lines
+
+1. Calm charge is the source of the flux P, as electric charge is the source of an electric field. So round a body D is the pull of the calm charge alone, in units of a0: D = g_c/a0.
+2. Vary the place of a stream: at rest, gravity's whole pull g on a calm bit is balanced by the push: g = a0 E(D).
+3. Put both into the function above, over the threshold: g_c = a0 g/(a0 + g), so calm charge at rest never pulls with more than about a0.
+4. The whole pull is ordinary matter's plus that: g = g_N + g_c.
+5. So **g_N = g^2/(a0 + g)** (less eps g, 4 per cent at most). For strong pulls that is Newton; for weak ones g = sqrt(a0 g_N): flat rotation curves, and the fourth power of the speed goes with the ordinary mass.
+
+Nobody told the stars. They feel plain gravity of what is there.
+
+**Where it ends.** Where the calm charge's own pull falls to D0 a0, today 0.074 a0, the push lets go. Beyond that place the fluid is ordinary falling cold matter. The threshold is higher in the young universe.
+
+**The universe at large.** Evenly spread charge has no flux. So space as a whole expands as with cold matter and Lambda, small ripples grow as in the standard picture to 0.6 per cent, and gravity waves move at the speed of light. All of this is derived in RFM3.
+
+## 5. The law of meetings
+
+An action like this says how a stream moves between meetings. Every gas needs a second law for what happens *at* a meeting. The action only asks that a meeting keep the charge and the momentum pi_m = p_m + m (f y + kap) n_m. This is the law that was missing until 24 December ([GWP14](../../closure_2026_12_23/GWP14_drag_and_breaking/RESULT.md)):
+
+1. **How often.** A calm bit meets other charge at the same place with the odds K x 200 km/s x density x time, whatever the speed. Density and time are the clock's.
+2. **A touch,** if the two are calm and slower against each other than w_b: they lose the share q of that motion, along its own line. It stays inside them as warmth.
+3. **A breaking,** if they are faster: every calm bit in the meeting is free from then on. No speed changes. The energy y that the push had lent it stays inside as warmth.
+4. **Free charge** neither pushes nor is pushed. It passes through everything with its motion unchanged (a fast one breaks the calm charge it meets), and it never becomes calm again.
+
+**K = 500 cm^2/g, q = 0.15, w_b = 900 km/s,** the same everywhere, at all times and on both footings.
+
+In a picture: a calm bit is a loaded spring. A soft touch warms it. A hard one is the spark that lets it snap, and the spring's energy turns to heat. The way back would need that heat to gather itself again into a loaded spring, and heat does not do that. So the law runs one way, like every other law of heat. Checked at any speed up to 0.95 of light, seen from any frame: charge and momentum kept to rounding, warmth never falls.
+
+## 6. Why that closes the set
+
+| what has to be known | what fixes it |
+|---|---|
+| the metric | Einstein's equations with every piece above as source |
+| the clock | its own equation (vary tau) |
+| the push: P and y | one equation on each slice; for any spread of calm charge the potential y has exactly one answer |
+| the means mu, nu, kap | their own equations |
+| where a bit goes, how fast | the stream's equation between meetings, the law of meetings at them |
+| its state f and its warmth u | nothing changes them between meetings; the law of meetings changes them at one |
+
+Metric and clock can only agree with each other if each meeting keeps pi_m, and it does. **So nothing is left to a rule about halos.** Form B needed two such rules, "counted once" (5) and "the joint" (6), with a dividing speed v\*(z), a radius R3 and a whole number k = 3. All of them go. So does the screening length L\* = 24 pc: the new form does not contain it (section 7).
+
+**The whole set at everyday speeds.** F_c and F_f say how much calm and free charge there is at a place, with which speed v and which warmth u; rho_c and rho_f are their sums, rho_b is ordinary matter, <> is the mean over the slice, w = |v - v'|, B = K x 200 km/s.
+
+    gravity     g = -grad Phi,   div g = -4 pi G (rho_b + rho_c + rho_f) + Lambda c^2
+    the push    h = -grad y,     h = a0 E(D) P/|P|,   D = 4 pi G |P|/a0,   div P = rho_c - <rho_c>
+    calm        (d/dt + v.grad + (g + h).d/dv) F_c = B ( touches in - touches out - breakings )
+    free        (d/dt + v.grad + g.d/dv) F_f       = B ( breakings )
+    ordinary    moves in g alone, as always
+
+    touches out  F_c(v,u) x Int over w < w_b of F_c(v',u')
+    touches in   the same pairs again, each at v - q (v - v')/2 and u + q (2 - q) w^2/8
+    breakings    F_c(v,u) x Int over w >= w_b of (F_c + F_f)(v',u');  they come back in F_f at the same v and at u + y
+
+Five equations for five unknowns (Phi, y, F_c, F_f and ordinary matter). Give it a young universe with all charge calm and at rest in the expansion, and the rest follows. The programs of GWP14 solve just this for round bodies. (They take the mean of all cold charge in the push's equation; while most charge is calm that is the same.)
+
+## 7. What it makes, from small to large
+
+**The Solar System, pairs of stars, star clusters.** Stars run through the calm charge at some 200 km/s, far too fast for it to settle on them. All the cold mass within 0.05 parsec of the Sun is about 4e-6 of the Sun's. So gravity there is Newton's and Einstein's with nothing added, and wide pairs of stars should show no boost at all. That is the side the Gaia pairs lean to ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/RESULT.md), FRAGILE). Form B needed its length L\* for this.
+
+**Near the Sun** the law puts 0.0077 / 0.0085 solar masses of cold dark energy into a cubic parsec, about 0.3 GeV per cubic centimetre. That is the usual figure from the motions of stars. (A sum on paper; not a test.)
+
+**Galaxies.** The charge falls in, runs through itself, loses its motion in touches within a few billion years, and stops on the law. Of 48 model galaxies between 1e9 and 3e11 Msun with twelve ways of growing, 46 / 47 end within 26 per cent of the law's pull at every radius read (0.10 dex); the usual worst miss is 4 to 10 per cent, a little too heavy at the edge. In the blind program it is 45 / 48. Without meetings none settles.
+
+**Every galaxy has an edge.** The push lets go at 48 / 44 kpc for 1e10 Msun of ordinary matter and at 155 / 141 kpc for 1e11; it goes with the square root of the mass. Beyond that the pull falls faster than the law. **Lone galaxies show just that:** their bent light falls to 0.37 +- 0.10 beyond 300 kpc. Form B's rule missed it by 4.9 errors; the new form's own halos give 0.42 / 0.38 at 20 times the ordinary mass ([GWP16](../../closure_2026_12_23/GWP16_light_of_lone_galaxies/RESULT.md): THE LIGHT ALLOWS IT, on both footings, no row changes it).
+
+**The law needs charge.** At rest the cold mass inside any radius is a0/g times the ordinary mass. So a galaxy whose region brought in X times its ordinary mass can follow the law only down to the pull a0/X. The light of lone galaxies asks for X between 14 and 34 / 14 and 42. A galaxy that kept every bit of its ordinary matter has only 5.41, and its edge must turn too slowly.
+
+**The heaviest galaxies and groups.** Where random speeds in one direction pass about 225 km/s, one meeting in twenty reaches w_b and the calm begins to break. That happens near 7e11 to 8e11 Msun of ordinary matter. Groups stand just there. They agree with what is measured at all seven ways of growing, loosely: the lighter and the heavier group body lie up to 0.55 / 0.40 dex apart, with ordinary halos up to 0.24. The lighter one keeps 84 / 9 per cent of its charge calm, the heavier one nothing.
+
+**The heaviest galaxies come in two kinds.** Of 48 model galaxies of 6e11 and 1e12 Msun, 36 stay calm and stand within 0.07 dex of the law at 20 and 100 kpc. In the other 12 the middle starts to break, nearly all the charge goes with it, and they end 2 to 5 times above the law. None stands in between. (Heavy spirals and ellipticals are indeed reported to sit in different halos at equal star mass, [Posti and Fall 2021](https://arxiv.org/abs/2102.11282). Not compared here.)
+
+**Clusters.** Meetings are fast, the calm breaks, and 99.8 per cent of the cold charge inside 300 kpc is free by today (blind program). It is ordinary cold matter there. At 100 kpc clusters that grew the usual way stand 0.9 / 0.4 errors from what is measured, too heavy, and ordinary halos of the same program 0.5. If the calm never broke they would be 9 errors too light.
+
+**Colliding clusters.** Free charge passes through free charge, so the cold parts of two clusters go through each other, as in the Bullet Cluster, while the gas is held up. By reasoning; not run with this law. Form B's own clock could not do that for large halos ([CXC2](../../closure_2026_12_22/CXC2_bullet_scene/RESULT.md)).
+
+## 8. The young universe
+
+**Before there were galaxies** the charge was dense and met often, a few hundred times by the moment the microwave background set out. But it all moved together, and a touch can only take motion that two bits have against each other. So nothing happened. The push was silent too, because the ripples lay below its threshold (0.19 / 0.15 of it, RFM3). The cold part was plain cold matter then, and the microwave background should look as it does with cold matter. (RFM3 has the growth, 0.6 per cent more. Nobody has run the microwave background itself with the new form.)
+
+**The first halos** fall in, touch and settle like today's, and sooner, because everything was denser. In looks without a lane a galaxy of 1e11 Msun stands on the law within a few per cent, 3 to 20 kpc from its centre, from redshift 3 on. One of 1e10 Msun that grew very early stands above it for a while, by up to half or more at 10 to 20 kpc at redshift 1.
+
+**Settled halos are puffier than ordinary ones,** so matter is less lumpy on small scales. The hydrogen gas in front of distant quasars measures that. With the final law's own halos that light changes by 2.6 / 2.3 units of chi-square, where DESI's measurement allows 4 ([GWP15](../../closure_2026_12_23/GWP15_clumping_under_the_final_law/RESULT.md): THE CLUMPING OF MATTER ALLOWS THE FINAL LAW, FRAGILE). Halos that grew more slowly, or gas half as smooth, would take it over the line. An older and cruder count, of the matter itself, refuses it (324 / 42).
+
+## 9. The 17 gates
+
+**No gate has been graded for the new form.** The official card is form B's: 9 met, 4 failed, 4 not decided on canonical; 9, 5, 3 on alt; 13 of 17 on each when the measuring teams' own errors are counted ([FTC1](../../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)). What changes, by reasoning and by today's lanes:
+
+| gate | form B | new form |
+|---|---|---|
+| G1, G3 to G9, G14: Solar System, speed of gravity waves, light and matter alike, star clusters, no particle, health, preferred frame, microwave background | met | should stay met. Two need a look: "no particle" (section 11, point 8) and "health", of which RFM3 checked parts |
+| **G0b**, the cold part from the action and not from a rule | fails | **the missing equation is there. Whether that meets the gate is Carl's ruling** |
+| G11a, light bent by lone galaxies | fails; passes, fragile, with errors counted | the fall beyond 300 kpc that broke rule 6 is now met (GWP16). The gate's own test has not been run |
+| G12, the Milky Way's speeds | not decided / fails; passes, fragile | the same law inside the edge, so the same |
+| G15, wide pairs of stars | not decided; passes, fragile | the same, now without L\* |
+| G16, pulsar orbits | not decided; passes, fragile | no new pull on ordinary matter, no new waves; to be done again |
+| G13a, shear round heavy clusters | not decided; strained | free charge is ordinary cold matter, so the same |
+| G10c, very faint gas-rich discs | fails | a halo may be missing its charge; not explained |
+| G2, a forecast of a boost for wide pairs | fails | fails for good. G2 and G15 can never both be met, so 16 is the most any theory can reach |
+
+## 10. What is put in by hand
+
+| number | value | role | why this value |
+|---|---|---|---|
+| kappa | 1/2 | strength of the push | fitted to galaxies; 799 tries to derive it have failed |
+| cold share | 5.41 | how much there is | fitted to the microwave background |
+| threshold | 0.08 (D0 = 0.0741), rising as H(z) | where the push lets go | discs allow no more than about 0.08; the early universe needs the rise |
+| eps | 0.003 | keeps the push's equation solvable for any charge | small enough not to matter |
+| K | 500 cm^2/g at 200 km/s | how often charge meets | chosen in development runs |
+| q | 0.15 | how much motion a touch takes | the same; what galaxies feel is q K = 75 |
+| w_b | 900 km/s | the speed that breaks | the same: galaxies stay below it, clusters above |
+
+Ordinary cold matter with Lambda needs one of these, the cold share. It buys clusters and groups for free and gets the galaxy law only through the way galaxies form. This theory buys the galaxy law for the first four and the halos for the last three.
+
+## 11. Where it strains
+
+1. **The Milky Way's small satellites.** Calm charge that moves through calm charge is slowed. At the frozen strength 15 of the 41 satellites with a published orbit would sink within 2 billion years; a steady stream would lose about 10. With a third less drag galaxies of 3e11 Msun leave the law, and with a third of it small ones no longer settle in time. It is no trouble if many of them came in within the last 2 billion years, as one team reads their speeds ([Hammer and others 2021](https://arxiv.org/abs/2109.11557)); another reads them as having been inside before ([Barmentloo and Cautun 2022](https://arxiv.org/abs/2206.07419)). This is the tightest place in the theory.
+2. **Gas-rich discs turn slower at their edge** than others of the same mass. A shortage of charge gives the right sign but only a sixth to a third of the size. It turns "broken" into "strained", 2.8 and 2.9 errors in two samples ([GWP17](../../closure_2026_12_23/GWP17_when_the_charge_runs_out/RESULT.md), NOT EVALUABLE by its letter). Ordinary halos do better here.
+3. **It stands on the line in places.** Galaxies of 3e11 Msun on canonical: 12 of 12 in one program, 9 in the blind one, where 10 are asked. A drag a third smaller loses them; a breaking speed 100 km/s off loses them or the groups. Clusters that grew very early come out too heavy in the middle, by 3 to 4.5 errors; so do ordinary halos.
+4. **Matter in the young universe is a little too smooth.** The forest allows it, but the law stands near the line there (section 8).
+5. **The very slow disc AGC 114905** still speaks against the law ([TLT2](../../closure_2026_12_23/TLT2_out_of_round_disc/RESULT.md)). It may simply lack its calm charge. That is allowed, not explained.
+6. **No evidence over ordinary halos.** They make groups and clusters without any of this, and fit the light of lone galaxies too. What the new form has over them is where the galaxy law comes from: from charge at rest, not from how stars happened to form.
+7. **Only round bodies have been run.** Mergers, spinning discs and lumps falling in are still to do.
+8. **The charge must have an inside** that can hold warmth, so it cannot be a smallest building block. Written down, it is a gas of lumps that meet. Whether that still counts as "no particle" is Carl's call.
+
+## 12. What would break it
+
+- **A boost in wide pairs of stars.** The new form has no way to make one. If Gaia DR5 shows it, the form is dead.
+- **Thin halos in clusters.** When a cluster's charge breaks a galaxy's calm, the halo loses its push and must fall together. So galaxies inside clusters should have *denser* halos than lone galaxies of the same stars.
+- **The law beyond its edge.** Lone galaxies must drop off the law near 155 / 141 kpc times the root of (mass / 1e11 Msun). One that keeps the law to 500 kpc breaks it.
+- **The law in hot systems.** Above about 225 km/s of random speed in one direction the law must fade; below it must hold. Slow groups that lie clearly off the law, or fast ones that lie on it, break it.
+- **A smooth spread among the heaviest galaxies.** From about 6e11 Msun of ordinary matter on, a galaxy should stand on the law or 2 to 5 times above it, and nowhere between.
+- **Old small satellites.** Proof that dwarfs like Segue 1 have circled where they are for 8 billion years with their halos on.
+- **Gas-rich discs once more.** If fresh discs show the full trend however late they grew, a shortage cannot be the reason, and the law of galaxies itself is in trouble.
+
+## 13. What is known from elsewhere
+
+Two states of cold matter, calm in galaxies and stirred in clusters, are in print since 2015 (Berezhiani and Khoury, [1507.01019](https://arxiv.org/abs/1507.01019)). A halo that settles onto the galaxy law under plain gravity by losing motion is in Famaey, Khoury and Penco ([1712.01316](https://arxiv.org/abs/1712.01316)). A clock with a theta^2 term is khronometric gravity and the cuscuton. Matter that meets itself is a field of its own. What a search on 23 December did not find is the four together: a push from an action that only calm charge makes and feels, a halo that settles on the law under gravity alone, a one-way breaking by speed, and plain cold matter in clusters ([GWP4N](../../closure_2026_12_23/GWP4N_prior_art/PRIOR_ART.md)). **Not found is not new.** Before anything is published it needs a search of its own.
+
+## 14. What is closed, and what is not
+
+**Closed, as a set of equations.** Every quantity in the theory has its equation. Form B's hole, a halo put in by a rule, is filled: the halos of model galaxies, groups and clusters now come out of one action and one law of meetings with one setting, in two programs written apart. Alt passes in both programs. Canonical passes in one; in the other, galaxies of 3e11 Msun miss by one run of twelve ([GWP14](../../closure_2026_12_23/GWP14_drag_and_breaking/RESULT.md)).
+
+**Not closed:**
+
+- **Its numbers.** Seven are set by hand, and nothing yet says why.
+- **Its proof.** Ordinary halos fit most of the same things. What could tell the two apart is in section 12.
+- **Its reach.** Round bodies only. Mergers, spinning discs, colliding clusters and lone pairs have not been run. That the full equations always have a solution is not proved. (That a calm halo is stable follows on paper: a small lump of calm charge pushes harder than it pulls, along the flux and across it.)
+- **Its weak places.** Satellites, gas-rich discs, a young universe that is a little too smooth, and AGC 114905 (section 11).
+- **Its standing.** It is a relative of form B, not form B. Until Carl decides, form B is the theory on record and G0b stays FAILED.
+
+Termination line: FTC2; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
