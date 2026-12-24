@@ -214,12 +214,12 @@ def run(sat,foot,kind='H',lam=1.,Mb=6.6e10,N=63,nc=40000,ns=4000,dtf=.1,Tcap=2.,
         if k+1>=ncap and k+1<nst: end='cut';break
     k1=k+1; out.update(R=R,S=S,left=left,off=off_,tmesh=t,thalf=thalf,end=end,its=float(np.mean(its)),leftRh=float((r2<Rh**2).sum()/max(cin0,1)))
     if end=='bare':          # stars alone in the host to today
-        gb=b.GMb/(3*b2)**1.5 if b.GMb else 0; dt2=min(.1/np.sqrt(b.GMb/b.a**3)*2,1e-3); n2=int(np.ceil((T-k1*dt)/dt2)); n2=min(n2,60000)
+        gb=b.GMb/(3*b2)**1.5 if b.GMb else 0; dt2=min(.1/np.sqrt(b.GMb/b.a**3)*2,1e-3); n2=int(np.ceil((T-k1*dt)/dt2)); n2=min(n2,12000)
         if n2>0:
             dt2=(T-k1*dt)/n2; xb_=xb.reshape(1,3).copy()
             def F():
                 a=np.zeros_like(xs); H.add(xs,a); plum(xs,a,xb_[0],b.GMb,b2); q=np.zeros((1,3)); H.add(xb_,q); return a,q[0]
-            a,q=F(); nx=max(1,n2//400)
+            a,q=F(); nx=max(1,n2//150)
             for j in range(n2):
                 vs+=.5*dt2*a; xs+=dt2*vs; vb=vb+.5*dt2*q; xb_[0]+=dt2*vb; a,q=F(); vs+=.5*dt2*a; vb=vb+.5*dt2*q
                 if tb is None and j%nx==0:
