@@ -20,7 +20,7 @@
 
 [The page of the whole theory](../FTC2_the_whole_theory/THE_WHOLE_THEORY.md) lists this among the things that would break it (section 12, "Thin halos in clusters"). **So the calm-charge form as it is written on record is broken here**, at that clause.
 
-**What does not fall.** The law of galaxies, the push, and the way lone halos settle: none of them is touched. The smallest change that answers it: settled charge does not break when fast charge runs through it. That is a change after the fact, and whether it joins the theory on record is Carl's ruling. Whether clusters still get their heavy middles without that clause is the next page's question.
+**What does not fall.** The law of galaxies, the push, and the way lone halos settle: none of them is touched. The smallest change that answers it: settled charge does not break when fast charge runs through it. That is a change after the fact, and whether it joins the theory on record is Carl's ruling. Whether clusters still get their heavy middles without that clause was the next page's question: they do, in round bodies fed with smooth charge ([DHC2](../DHC2_law_of_meetings_once_more/RESULT.md), one program).
 
 **No point over ordinary halos, and none for them** beyond this: they expect about no difference, and there is none.
 
