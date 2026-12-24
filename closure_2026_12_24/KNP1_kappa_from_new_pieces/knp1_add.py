@@ -46,7 +46,7 @@ if __name__ == "__main__":
                 T_ = []; ok = True; seen = False
                 for m, H in ((3e11, FEW), (1e9, SMALL)):
                     z = [json.load(open(path((f, m, i, r)))) for i in H if os.path.exists(path((f, m, i, r)))]
-                    if z: seen = True; k = sum(a["on"] for a in z); ok &= k >= 3; T_.append("%.0e: %d of %d on the law, at R %s, worst %s" % (m, k, len(z), " ".join("%+.3f" % a["d"][-1] for a in z), " ".join("%+.3f" % a["worst"] for a in z))); ok = ok and (len(z) == 4 or None)
+                    if z: seen = True; k = sum(a["on"] for a in z); ok = None if ok is None else ok and k >= 3; T_.append("%.0e: %d of %d on the law, at R %s, worst %s" % (m, k, len(z), " ".join("%+.3f" % a["d"][-1] for a in z), " ".join("%+.3f" % a["worst"] for a in z))); ok = ok if len(z) == 4 else None
                 if seen: w[r] = ok; L.append("  %-24s %s | %s" % (NM[r], {True: "HOLDS", False: "FAILS", None: "not all run"}[ok], " | ".join(T_)))
             word = "not all run" if None in (w.get("p1"), w.get("p05")) else "a0 MAY FOLLOW H" if w["p1"] else "a0 MAY FALL, BUT SLOWER THAN H" if w["p05"] else "a0 MUST STAND STILL"; OUT[f] = dict(rows=w, word=word); L.append("  word, one program: " + word)
         L.append("\n" + END); print("\n".join(L)); open(HERE + "/knp1_add_grade.out", "w").write("\n".join(L) + "\n"); json.dump(OUT, open(HERE + "/knp1_add_grade.json", "w"), indent=0)
