@@ -21,7 +21,7 @@ H = a'/a. The wave gam bends the shape of space alone, g_ij = a^2 (delta_ij + ga
 ## What this changes for RFM3's claim C5
 
 - **C5 stands and now covers more.** RFM3 checked one wave shape along one direction by computer algebra. Here it is any shape, in any universe of the theory, with all fields varied.
-- **Of RFM3's claims on ripples, C6 (no new waves) is still computer algebra.** [LCC4](../LCC4_small_ripples/RESULT.md) has the growth of density ripples (C8, its second half).
+- **Of RFM3's claims on ripples, C6 (no new waves) is still computer algebra.** (Added later the same day: it is now proved to first order in [LCC6](../LCC6_no_new_waves/RESULT.md).) [LCC4](../LCC4_small_ripples/RESULT.md) has the growth of density ripples (C8, its second half).
 
 ## Checks
 
@@ -38,7 +38,7 @@ H = a'/a. The wave gam bends the shape of space alone, g_ij = a^2 (delta_ij + ga
 - **Small means infinitely small,** to first order in the wave's height. A wave meets the push and moving matter at higher order, and that is not computed.
 - **The universe is uniform** apart from ripples of first order. Waves through a galaxy or a cluster, past a black hole or through a lens are not covered.
 - **"Exactly" is proved for the packets of W4, in three universes;** "never faster" for every wave in every universe. In general a part of a gravity wave in an expanding universe falls behind the light, in ordinary gravity too, and nothing here denies that.
-- **How waves are made is not touched,** nor how strong they are. Whether there are other kinds of waves (C6) is not proved, and swirls of the metric are left out.
+- **How waves are made is not touched,** nor how strong they are. Whether there are other kinds of waves (C6) is not proved, and swirls of the metric are left out. (Added later the same day: both are in [LCC6](../LCC6_no_new_waves/RESULT.md).)
 - **Matter is dust** without random motion, and there is no radiation.
 - **Lean checks the proofs, not the reading.** The action in the statement was written by hand from RFM3's; LCC3's X1 ties it to LCC2's.
 
