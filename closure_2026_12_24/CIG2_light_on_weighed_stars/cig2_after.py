@@ -1,0 +1,14 @@
+"""CIG2 after the fact, no vote. 1: which catalogue treats the colours as the motions do, by the way the weighed galaxies are picked (CIG1's page, after the fact, had said the old one). 2: both colours joined. python3 -W ignore -B cig2_after.py -> cig2_after.out"""
+import sys; sys.argv = ["x", "none"]; import cig2_run as R; from cig2_run import *
+O = []; P = lambda s="": (print(s, flush=True), O.append(s)); D = manga(); T = np.load(os.path.join(EXT, "wfi14", "masses.npz")); a = FEET["canonical"]; med = lambda x: (np.median(x), 1.25 * 1.4826 * np.median(np.abs(x - np.median(x))) / math.sqrt(len(x)))
+P("CIG2 after the fact (no vote)"); P("1. weighed less catalogue mass, dex, median, blue / red, and red less blue; canonical")
+J = np.full(len(C["lm"]), np.nan); J[T["row"]] = T["J"]; k = np.isfinite(J) & np.isfinite(NEW) & (C["fl"] == 0) & (C["z"] < .15); wh = dict(old=C["lm"][k], new=NEW[k], tot=J[k], red=C["q"][k] == 1); wh["law"] = None
+S = {"CIG1's table: total mass from light x M/L (dark matter in it)": (wh["tot"], wh["old"], wh["new"], wh["red"]), "this lane: stars alone, the law's pull and the gas taken off": (weigh(D, a), D["old"], D["new"], D["red"])}
+for nm, (w, o, n, red) in S.items():
+    P(f" {nm}")
+    for lab, x, lo, hi in (("picked by the weighed mass, 10.4 to 11.7 (CIG1's way)", w, 10.4, 11.7), ("picked by the old mass, 10.6 to 11.7 (as the lenses are)", o, 10.6, 11.7), ("picked by the new mass, 10.5 to 11.7", n, 10.5, 11.7)):
+        g = (x > lo) & (x < hi) & np.isfinite(w); q = {(c, t): med((w - y)[g & (red == (c == "red"))]) for c in COLS for t, y in (("old", o), ("new", n))}; P(f"   {lab:58s} blue {(g & ~red).sum():4d}, red {(g & red).sum():4d} | " + " | ".join(f"{t}: {q['blue', t][0]:+.2f} / {q['red', t][0]:+.2f}, red less blue {q['red', t][0] - q['blue', t][0]:+.3f} +- {math.hypot(q['blue', t][1], q['red', t][1]):.3f}" for t in ("old", "new")))
+P("2. both colours joined (their own errors weighed, scale of the motions and shear shared)"); j = json.load(open(os.path.join(ME, "cig2_final.json")))
+for f in FEET:
+    b, r = j[f]["blue"], j[f]["red"]; own = [math.sqrt(x["light"] ** 2 + x["weigh"] ** 2 + x["go"] ** 2) for x in (b, r)]; w = np.array([1 / e ** 2 for e in own]); m = (w * [b["la"], r["la"]]).sum() / w.sum(); sh = math.hypot(np.mean([b["scale"], r["scale"]]), b["cal"]); e = math.sqrt(1 / w.sum() + sh ** 2); e2 = math.sqrt(1 / (sum(1 / math.sqrt(x["light"] ** 2 + x["weigh"] ** 2) ** 2 for x in (b, r))) + sh ** 2 + np.mean([b["go"], r["go"]]) ** 2); P(f"   {f}: log A {m:+.3f} +- {e:.3f} ({m / e:+.1f} errors); go-between shared too: +- {e2:.3f} ({m / e2:+.1f})")
+P(); P("CIG2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."); open(os.path.join(ME, "cig2_after.out"), "w").write("\n".join(O) + "\n")
