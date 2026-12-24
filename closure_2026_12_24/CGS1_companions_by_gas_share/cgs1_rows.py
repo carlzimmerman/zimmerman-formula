@@ -1,0 +1,14 @@
+"""CGS1: the rows of FROZEN_CRITERIA.md section 6"""
+from cgs1 import *
+D_ = lambda s: s.H["Dm"][s.i]
+def _cols(kind):
+    def f(s): m = s.mb - 10.5; return np.c_[np.ones(len(m)), m, s.x] if kind == "slope" else np.c_[s.steps, np.log10(D_(s) / 120), s.x]
+    return f
+one_w = lambda s: 1 / np.bincount(s.inv)[s.inv]
+ROWS = [("beyond 1.5 arcmin", dict(beam=90.), {}), ("beyond 4 arcmin", dict(beam=240.), {}), ("lone out to 300 kpc", dict(iso=300.), {}), ("lone out to 700 kpc", dict(iso=700.), {}), ("lone margin 0.3 dex", dict(small=.3), {}), ("lone margin 0.7 dex", dict(small=.7), {}), ("signal to noise 5", dict(snr=5.), {}), ("signal to noise 10", dict(snr=10.), {}), ("window 700 km/s", dict(W=700.), {}), ("window 1,500 km/s", dict(W=1500.), {}), ("out to 200 kpc", dict(R=(30., 200.)), {}), ("out to 400 kpc", dict(R=(30., 400.)), {}), ("FASHI alone", dict(src=0), {}), ("hosts with an optical redshift", {}, dict(sub=lambda s: s.H["has"][s.i])), ("15 km/s of error", {}, dict(ev=15.)), ("40 km/s of error", {}, dict(ev=40.)), ("one weight per host", {}, dict(w=one_w)), ("one floor share per ring", {}, dict(ce=lambda s: np.digitize(s.R, RINGS))), ("a level and a slope with mass", {}, dict(X=_cols("slope"))), ("a slope with distance added", {}, dict(X=_cols("dist")))]
+def _col(s):
+    """colour less its middle trend with star mass, for all hosts"""
+    H = s.H; k = np.isfinite(H["gr"]); c = np.polyfit(H["ms"][k], H["gr"][k], 2); return np.nan_to_num(H["gr"] - np.polyval(c, H["ms"]), nan=9.)[s.i]
+SHOWN = [("30 to 150 kpc", dict(R=(30., 150.)), {}), ("150 to 300 kpc", dict(R=(150., 300.)), {}), ("near half", {}, dict(sub=lambda s: D_(s) < np.median(D_(s)))), ("far half", {}, dict(sub=lambda s: D_(s) >= np.median(D_(s)))), ("ordinary mass below 10.5", dict(mb=(9.7, 10.5)), {}), ("ordinary mass above 10.5", dict(mb=(10.5, 11.3)), {}), ("the bluer half at their star mass", {}, dict(sub=lambda s: _col(s) < np.median(_col(s)))), ("the redder half", {}, dict(sub=lambda s: _col(s) >= np.median(_col(s)))), ("a slope with colour added", {}, dict(X=lambda s: np.c_[s.steps, np.clip(_col(s), -.4, .4), s.x])), ("companions with a DESI redshift", {}, dict(sub=lambda s: s.Q["src"] < 2)), ("companions with an SDSS redshift", {}, dict(sub=lambda s: s.Q["src"] == 2))]
+def one(n):
+    name, o, k = (ROWS + SHOWN)[n]; s = Sky(**o); k = {a: (v(s) if callable(v) else v) for a, v in k.items()}; w = k.pop("w", None); sub = k.get("sub"); b = s.b(w=w, **k); rg = np.random.default_rng(1); nh = len(s.u); q = [s.b(w=(np.bincount(rg.integers(0, nh, nh), minlength=nh)[s.inv] + 1e-9) * (1 if w is None else w), **k) for _ in range(80)]; O = json.load(open(os.path.join(OUT, "cgs1_word.json"))); return b, max(np.std(q), 1e-3) * max(1., O["e"] / O["e_hosts"] if "e_hosts" in O else 1.), forecasts(s, O["F"], sub), len(s.i) if sub is None else int(np.sum(sub)), nh, 0
