@@ -2,6 +2,7 @@
 """WBJ1 grading (rules: FROZEN_CRITERIA.md, 9bd5cd9fed). Written before any sky of the main case was made.
   python3 -B wbj1_grade.py collect OUT     gathers the parts of `wbj1.py sky` into wbj1_skies.json
   python3 -B wbj1_grade.py                 grades wbj1_data.json and wbj1_skies.json, prints, writes wbj1_grade.json
+  WBJ1_TAG=_A before either: the same with wbj1_skies_A.json and wbj1_grade_A.json (ADDENDUM_A)
 Two readings the page leaves open, fixed here beforehand:
  (a) SAMPLES DISAGREE: the error of the difference has the two scatters independent and the systematic errors fully shared, so they
      enter as |s_U - s_R|;
@@ -15,6 +16,7 @@ SYS = {"U": {"canonical": .0412, "alt": .0300}, "R": {"canonical": .0200, "alt":
 K1 = {"U_cor": {"canonical": 1.1100, "alt": 1.1450}, "R_raw": {"canonical": 1.0525, "alt": 1.0450}}
 K2 = {"U": {"canonical": .9931, "alt": .9971}, "R": {"canonical": .9793, "alt": .9788}}
 LO, HI = .95, 1.05
+TAG = os.environ.get("WBJ1_TAG", "")
 
 
 def collect(out):
@@ -23,7 +25,7 @@ def collect(out):
         s, name, tag = os.path.basename(p)[4:-5].split("_", 2); R = json.load(open(p))
         J["%s|%s|%s" % (s, name, tag)] = dict(left=max(r["left"] for r in R), hidden=round(float(np.mean([r["hidden"] for r in R])), 4),
             **{f: {sub: [[round(r[f][sub][0], 4), round(r[f][sub][2], 4)] for r in R] for sub in R[0][f]} for f in FOOTS if f in R[0]})
-    json.dump(J, open(os.path.join(HERE, "wbj1_skies.json"), "w")); print(len(J), "parts")
+    json.dump(J, open(os.path.join(HERE, "wbj1_skies%s.json" % TAG), "w")); print(len(J), "parts")
 
 
 def word(zn, zb, disagree=False):
@@ -58,7 +60,7 @@ def read(g, kap, N, B, f, k=1.0, rule=True, only=None):
 
 
 def main():
-    D = json.load(open(os.path.join(HERE, "wbj1_data.json"))); S = json.load(open(os.path.join(HERE, "wbj1_skies.json"))); fits = D["fits"]
+    D = json.load(open(os.path.join(HERE, "wbj1_data.json"))); S = json.load(open(os.path.join(HERE, "wbj1_skies%s.json" % TAG))); fits = D["fits"]
     arr = lambda s, name, tag, f, sub="all": np.array(S["%s|%s|%s" % (s, name, tag)][f][sub])
     ms = lambda a: (float(a[:, 0].mean()), float(a[:, 0].std(ddof=1)))
     J = dict(checks={}, main={}, rows={}, shown={}, per_sample={}, final={})
@@ -115,7 +117,7 @@ def main():
             show(n, r)
         print("  K4 %s; words of mock skies read as data: %s" % (ck["K4_" + f], cnt))
         print("  WORD: %s%s" % (J["final"][f]["word"], "; FRAGILE by " + ", ".join(fr) if fr else ""))
-    json.dump(J, open(os.path.join(HERE, "wbj1_grade.json"), "w"), indent=1)
+    json.dump(J, open(os.path.join(HERE, "wbj1_grade%s.json" % TAG), "w"), indent=1)
 
 
 if __name__ == "__main__":
