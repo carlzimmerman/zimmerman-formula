@@ -26,7 +26,9 @@ def jobs(s):
     if s == "gas":
         for n in (4000, 8000, 16000):
             o["gas_%d" % n] = "test=1 nc=%d" % n
-        o["slope"] = "test=2 mb=1e11 nc=4000"
+        o["slope_one"] = "test=2 mb=1e11 one=1 nc=1000"
+        o["slope_two"] = "test=2 mb=1e11 rp=1 nc=1000"
+        o["slope_far"] = "test=2 mb=1e11 rp=4 nc=1000"
         return o
     for f, a in FT.items():
         for m in MASS:
@@ -76,7 +78,7 @@ def grade():
         p = os.path.join(RUNS, n + ".txt")
         s = open(p).read().strip().split("\n")[-1] if os.path.exists(p) else "not run"
         q = re.search(r"textbook (\S+)", s) or re.search(r"worst (\S+?),", s)
-        ok = bool(q) and (abs(float(q[1]) - 1) < .03 if n != "slope" else float(q[1]) < 1e-3)
+        ok = bool(q) and (abs(float(q[1]) - 1) < .03 if n[:5] != "slope" else float(q[1]) < 1e-3)
         good &= ok
         say("known  %-22s %s  %s" % (n, "PASS" if ok else "FAIL", s))
     for n in jobs("known"):

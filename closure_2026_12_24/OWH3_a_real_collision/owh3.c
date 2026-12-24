@@ -1,6 +1,5 @@
 /* OWH3 (FROZEN_CRITERIA.md): two galaxies with calm halos at rest fall together on an orbit, three dimensions, OWH2's rules 1 to 4 and 6. Units kpc, Gyr, Msun.
-   Bits: t 0 ordinary, 1 calm, 2 broken. The calm charge of halo k is laid on shells about its own middle, in spherical harmonics up to LM. Its pull d on itself and
-   the energy of its push, the sum of a0^2/(4 pi G) U(|d|/a0) over space, are both functions of those numbers, and its bits feel the exact slope of the two. Every other pull goes through a tree.
+   Bits: t 0 ordinary, 1 calm, 2 broken. Pulls from and on ordinary and broken matter go through a tree; pulls and pushes among calm bits come from one energy (below).
    Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled */
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,7 +26,7 @@ static void pull(const TR*r,const double*z,double*o,double*ph){if(!r->n)return;d
     else if(d->n){float A=0,B=0,C=0,F=0;const int j1=d->a+d->n;for(int j=d->a;j<j1;j++){float ex=px[j]-X0,ey=py[j]-Y0_,ez=pz[j]-Z0,q2=ex*ex+ey*ey+ez*ez,w=1.f/(q2+e2),h=pm[j]*sqrtf(w);h=q2>0?h:0;F+=h;h*=w;A+=h*ex;B+=h*ey;C+=h*ez;}a+=A;b+=B;g+=C;f+=F;i=d->skip;}
     else i++;}
   o[0]+=G*a;o[1]+=G*b;o[2]+=G*g;if(ph)*ph-=G*f;}
-static void slowf(void){for(int q=0;q<3;q++)mk(T+q,q,LF);for(int i=0;i<N;i++){ae[i][0]=ae[i][1]=ae[i][2]=0;for(int q=0;q<3;q++)if(!(t[i]==1&&q==k[i]))pull(T+q,x[i],ae[i],0);}}
+static void slowf(void){mk(T,0,LF);mk(T+1,3,LF);for(int i=0;i<N;i++){ae[i][0]=ae[i][1]=ae[i][2]=0;pull(T,x[i],ae[i],0);if(t[i]!=1)pull(T+1,x[i],ae[i],0);}}
 /* ---- round part of each halo */
 static int ord[3][NM],no[3];
 static void lists(void){no[1]=no[2]=0;for(int i=0;i<N;i++)if(t[i]==1)ord[k[i]][no[k[i]]++]=i;}
@@ -36,69 +35,105 @@ static void inv3(double A[3][3],const double*b,double*o){double d=A[0][0]*(A[1][
   o[0]=(b[0]*(A[1][1]*A[2][2]-A[1][2]*A[2][1])-A[0][1]*(b[1]*A[2][2]-A[1][2]*b[2])+A[0][2]*(b[1]*A[2][1]-A[1][1]*b[2]))/d;
   o[1]=(A[0][0]*(b[1]*A[2][2]-A[1][2]*b[2])-b[0]*(A[1][0]*A[2][2]-A[1][2]*A[2][0])+A[0][2]*(A[1][0]*b[2]-b[1]*A[2][0]))/d;
   o[2]=(A[0][0]*(A[1][1]*b[2]-b[1]*A[2][1])-A[0][1]*(A[1][0]*b[2]-b[1]*A[2][0])+b[0]*(A[1][0]*A[2][1]-A[1][1]*A[2][0]))/d;}
-static double AA[3][3][3];
-static void middle(int q){int n=no[q],*o=ord[q];double h2=HC*HC,W[3]={0},w=0;for(int g=0;g<8;g++){double b[3]={0},A[3][3]={{0}},z[3];int last=g==7;for(int j=0;j<n;j++){int i=o[j];double e[3],r2=h2;for(int d=0;d<3;d++){e[d]=x[i][d]-c[q][d];r2+=e[d]*e[d];}double y=m[i]/r2,f=2*y/r2;for(int d=0;d<3;d++){b[d]+=y*e[d];A[d][d]+=y;for(int l=0;l<3;l++)A[d][l]-=f*e[d]*e[l];}}
+static double AA[3][3][3];static int sl[3][NM],nsl[3];
+static void middle(int q){int n=nsl[q],*o=sl[q];double h2=HC*HC,W[3]={0},w=0;for(int g=0;g<8;g++){double b[3]={0},A[3][3]={{0}},z[3];int last=g==7;for(int j=0;j<n;j++){int i=o[j];double e[3],r2=h2;for(int d=0;d<3;d++){e[d]=x[i][d]-c[q][d];r2+=e[d]*e[d];}double y=m[i]/r2,f=2*y/r2;for(int d=0;d<3;d++){b[d]+=y*e[d];A[d][d]+=y;for(int l=0;l<3;l++)A[d][l]-=f*e[d]*e[l];}}
     inv3(A,b,z);double s=0;for(int d=0;d<3;d++)s+=z[d]*z[d];double L=sqrt(s),cut=L>2*HC?2*HC/L:1;memcpy(AA[q],A,sizeof(A));for(int d=0;d<3;d++)c[q][d]+=cut*z[d];if(L<1e-7)break;}
   for(int j=0;j<n;j++){int i=o[j];double r2=h2;for(int d=0;d<3;d++){double e=x[i][d]-c[q][d];r2+=e*e;}double y=m[i]/r2;w+=y;for(int d=0;d<3;d++)W[d]+=y*v[i][d];}for(int d=0;d<3;d++)V[q][d]=W[d]/w;}
-/* ---- a halo's own part. A[s][b]: charge on shell s times harmonic b; I, J the moments inside and outside the space between shells s and s+1 */
-#define LMX 8
-#define NB ((LMX+1)*(LMX+1))
-#define NSH 80
-#define NQ 512
-static int LM=4,nb_=25,nq=0,ns_=37;static double RS=1,LB=.2,rs[NSH],rl[NSH][LMX+2],ri[NSH][LMX+3],rm_[NSH],vm[NSH],ml[NSH][LMX+3],mi_[NSH][LMX+3],NL[LMX+1][LMX+1];
-static double Yr[NB][NQ],Yt[NB][NQ],Yp[NB][NQ],wq[NQ];static int bl[NB];static double psi[3][NB][NSH],psF[3][NB][NSH],eP[3],eF[3];
-/* solid harmonics r^l Y and their slopes at a point */
-static inline void solid(const double*z,double*R,double(*D)[3]){double P[LMX+2][LMX+3],c[LMX+2],e[LMX+2],r2=z[0]*z[0]+z[1]*z[1]+z[2]*z[2];memset(P,0,sizeof(P));c[0]=1;e[0]=0;for(int a=1;a<=LM;a++){c[a]=c[a-1]*z[0]-e[a-1]*z[1];e[a]=c[a-1]*z[1]+e[a-1]*z[0];}
-  double q=1;for(int a=0;a<=LM;a++){P[a][a]=q;q*=2*a+1;if(a<LM)P[a+1][a]=(2*a+1)*z[2]*P[a][a];for(int l=a+2;l<=LM;l++)P[l][a]=((2*l-1)*z[2]*P[l-1][a]-(l+a-1)*r2*P[l-2][a])/(l-a);}
-  for(int l=0;l<=LM;l++)for(int a=0;a<=l;a++){double n=NL[l][a],p=P[l][a],g=l&&a+1<=l-1?P[l-1][a+1]:0,h=l&&a<=l-1?(l+a)*P[l-1][a]:0;int b=l*l+(a?2*a-1:0);
-    R[b]=n*p*c[a];if(D){D[b][0]=n*(-z[0]*g*c[a]+(a?p*a*c[a-1]:0));D[b][1]=n*(-z[1]*g*c[a]-(a?p*a*e[a-1]:0));D[b][2]=n*h*c[a];}
-    if(a){R[b+1]=n*p*e[a];if(D){D[b+1][0]=n*(-z[0]*g*e[a]+p*a*e[a-1]);D[b+1][1]=n*(-z[1]*g*e[a]+p*a*c[a-1]);D[b+1][2]=n*h*e[a];}}}}
-static void setup(void){nb_=(LM+1)*(LM+1);for(int l=0;l<=LM;l++)for(int a=0;a<=l;a++){double f=1;for(int i=l-a+1;i<=l+a;i++)f*=i;NL[l][a]=sqrt((2*l+1)/(4*M_PI)/f*(a?2:1));for(int g=0;g<2*l+1;g++)bl[l*l+g]=l;}
-  int nt=LM+4,np=2*LM+6;nq=0;for(int i=0;i<nt;i++){double z=cos(M_PI*(i+.75)/(nt+.5)),d=1;for(int g=0;g<50;g++){double p0=1,p1=z;for(int l=2;l<=nt;l++){double p2=((2*l-1)*z*p1-(l-1)*p0)/l;p0=p1;p1=p2;}d=nt*(z*p1-p0)/(z*z-1);z-=p1/d;}double w=2/((1-z*z)*d*d),sn=sqrt(1-z*z);
-    for(int j=0;j<np;j++){double f=2*M_PI*(j+.5*(i&1))/np,q[3]={sn*cos(f),sn*sin(f),z},R[NB],D[NB][3];solid(q,R,D);for(int b=0;b<nb_;b++){Yr[b][nq]=R[b];Yt[b][nq]=D[b][0]*z*cos(f)+D[b][1]*z*sin(f)-D[b][2]*sn;Yp[b][nq]=-D[b][0]*sin(f)+D[b][1]*cos(f);}wq[nq++]=w*2*M_PI/np;}}
-  for(int s=0;s<ns_;s++)rs[s]=RS*exp(LB*(s-1));for(int s=0;s<ns_;s++){for(int l=0;l<=LM+1;l++)rl[s][l]=pow(rs[s],l);for(int l=0;l<=LM+2;l++)ri[s][l]=pow(rs[s],-l);rm_[s]=rs[s]*exp(.5*LB);double a=rs[s],b=a*exp(LB);vm[s]=(b*b*b-a*a*a)/3;for(int l=0;l<=LM+2;l++){ml[s][l]=pow(rm_[s],l-1);mi_[s][l]=pow(rm_[s],-l);}}}
-static inline int place(double r2,double*w,double*g,double*q){double z=sqrt(r2+RS*RS),a=log(z/RS)/LB+1;int s=(int)(a+.5);if(s>ns_-2)return -1;double d=a-s;w[0]=.5*(.5-d)*(.5-d);w[1]=.75-d*d;w[2]=.5*(.5+d)*(.5+d);g[0]=d-.5;g[1]=-2*d;g[2]=d+.5;*q=z;return s-1;}
+/* ---- the calm charge's own part. Every calm bit is shared between the middles c_a of the two galaxies' stars (shares p_a, smooth, sum 1) and laid on shells about each, in spherical
+   harmonics up to LM. d_q, the pull of halo q's calm charge, is summed from both. Energy: sum over space of a0^2/(4 pi G) [U(|d_1|/a0) + U(|d_2|/a0)] - |d_1+d_2|^2/(8 pi G).
+   All of it is a function of the bits' places and the two middles; the bits feel its exact slope */
+#ifndef LM
+#define LM 4
+#endif
+#define NB ((LM+1)*(LM+1))
+#define NSH 37
+#define NG 33
+#define NQ 256
+typedef double v8 __attribute__((ext_vector_type(8)));
+static int nq=0,NCT=1;static double RS=1,LB=.2,HP=4,rs[NSH],rl[NSH][LM+2],ri[NSH][LM+3],rm_[NSH],vm[NSH],ml[NSH][LM+3],mi_[NSH][LM+3],NL[LM+1][LM+1],Rend;
+static double Yr[NB][NQ],Yt[NB][NQ],Yp[NB][NQ],wq[NQ],uv[3][3][NQ];static int bl[NB];
+typedef double SH[NB][NSH];static SH Aq[3][3],Ii[3][3],Jj[3][3],Ph[3][3],GI[3][3],GJ[3][3],Gp[3][3],Ps[3][3],Pt[3][3];static double eP=0,eF[3];
+static inline __attribute__((always_inline)) void solid(const v8*z,v8*R,v8(*D)[3]){v8 P[LM+2][LM+3],c[LM+2],e[LM+2],r2=z[0]*z[0]+z[1]*z[1]+z[2]*z[2];c[0]=1;e[0]=0;for(int a=1;a<=LM;a++){c[a]=c[a-1]*z[0]-e[a-1]*z[1];e[a]=c[a-1]*z[1]+e[a-1]*z[0];}
+  double q=1;for(int a=0;a<=LM;a++){P[a][a]=q;q*=2*a+1;if(a<LM)P[a+1][a]=(2.*a+1)*z[2]*P[a][a];for(int l=a+2;l<=LM;l++)P[l][a]=((2.*l-1)*z[2]*P[l-1][a]-(l+a-1.)*r2*P[l-2][a])*(1./(l-a));}
+  for(int l=0;l<=LM;l++)for(int a=0;a<=l;a++){double n=NL[l][a];v8 p=P[l][a]*n;int b=l*l+(a?2*a-1:0);R[b]=p*c[a];if(a)R[b+1]=p*e[a];
+    if(D){v8 g=0,h=0;if(a+1<=l-1)g=P[l-1][a+1]*n;if(a<=l-1)h=P[l-1][a]*(n*(l+a));D[b][0]=-z[0]*g*c[a];D[b][1]=-z[1]*g*c[a];D[b][2]=h*c[a];if(a){D[b][0]+=p*c[a-1]*(double)a;D[b][1]-=p*e[a-1]*(double)a;D[b+1][0]=-z[0]*g*e[a]+p*e[a-1]*(double)a;D[b+1][1]=-z[1]*g*e[a]+p*c[a-1]*(double)a;D[b+1][2]=h*e[a];}}}}
+static void setup(void){for(int l=0;l<=LM;l++)for(int a=0;a<=l;a++){double f=1;for(int i=l-a+1;i<=l+a;i++)f*=i;NL[l][a]=sqrt((2*l+1)/(4*M_PI)/f*(a?2:1));for(int g=0;g<2*l+1;g++)bl[l*l+g]=l;}
+  int nt=LM+4,np=2*LM+8;nq=0;for(int i=0;i<nt;i++){double z=cos(M_PI*(i+.75)/(nt+.5)),d=1;for(int g=0;g<50;g++){double p0=1,p1=z;for(int l=2;l<=nt;l++){double p2=((2*l-1)*z*p1-(l-1)*p0)/l;p0=p1;p1=p2;}d=nt*(z*p1-p0)/(z*z-1);z-=p1/d;}double w=2/((1-z*z)*d*d),sn=sqrt(1-z*z);
+    for(int j=0;j<np;j++){double f=2*M_PI*(j+.5*(i&1))/np,C=cos(f),S=sin(f);v8 q[3],R[NB],D[NB][3];q[0]=sn*C;q[1]=sn*S;q[2]=z;solid(q,R,D);double U[3][3]={{sn*C,sn*S,z},{z*C,z*S,-sn},{-S,C,0}};for(int o=0;o<3;o++)for(int d=0;d<3;d++)uv[o][d][nq]=U[o][d];
+      for(int b=0;b<NB;b++){Yr[b][nq]=R[b][0];Yt[b][nq]=D[b][0][0]*z*C+D[b][1][0]*z*S-D[b][2][0]*sn;Yp[b][nq]=-D[b][0][0]*S+D[b][1][0]*C;}wq[nq++]=w*2*M_PI/np;}}
+  if(nq%8){printf("nq %d\n",nq);exit(3);}
+  for(int s=0;s<NSH;s++)rs[s]=RS*exp(LB*(s-1));Rend=rs[NG];for(int s=0;s<NSH;s++){for(int l=0;l<=LM+1;l++)rl[s][l]=pow(rs[s],l);for(int l=0;l<=LM+2;l++)ri[s][l]=pow(rs[s],-l);rm_[s]=rs[s]*exp(.5*LB);double a=rs[s],b=a*exp(LB);vm[s]=(b*b*b-a*a*a)/3;for(int l=0;l<=LM+2;l++){ml[s][l]=pow(rm_[s],l-1);mi_[s][l]=pow(rm_[s],-l);}}}
+/* place on the shells: three weights and their slopes; -1 beyond the last */
+static inline int place(double r2,double*w,double*g,double*iz){double z=sqrt(r2+RS*RS),a=log(z/RS)/LB+1;int s=(int)(a+.5);*iz=1/z;if(s>NSH-2)return -1;double d=a-s;w[0]=.5*(.5-d)*(.5-d);w[1]=.75-d*d;w[2]=.5*(.5+d)*(.5+d);g[0]=(d-.5)/LB;g[1]=-2*d/LB;g[2]=(d+.5)/LB;return s-1;}
 static double Ueng(double D){double E=xE(D,D0,SL);if(E<=0)return 0;double E0=D0/(1-D0),w=.5*SL*E*E;if(E<=E0)w+=D0*E;else w+=D0*E0+(E-E0)-log((1+E)/(1+E0));return E*D-w;}
-static void own(int q,int want){static double A[NB][NSH],I[NB][NSH],J[NB][NSH],GI[NB][NSH],GJ[NB][NSH];int n=no[q];memset(A,0,sizeof(A));
-  for(int j=0;j<n;j++){int i=ord[q][j];double e[3],w[3],g[3],z,R[NB],pw=1;for(int d=0;d<3;d++)e[d]=x[i][d]-c[q][d];int s=place(e[0]*e[0]+e[1]*e[1]+e[2]*e[2],w,g,&z);if(s<0)continue;solid(e,R,0);double iz=1/z;for(int l=0;l<=LM;l++){for(int b=l*l;b<(l+1)*(l+1);b++){double y=m[i]*R[b]*pw;A[b][s]+=w[0]*y;A[b][s+1]+=w[1]*y;A[b][s+2]+=w[2]*y;}pw*=iz;}}
-  for(int b=0;b<nb_;b++){int l=bl[b];double y=0;for(int s=0;s<ns_;s++){y+=A[b][s]*rl[s][l];I[b][s]=y;}y=0;for(int s=ns_-1;s>=0;s--){J[b][s]=y;y+=A[b][s]*ri[s][l+1];}}
-  double F=0;for(int s=0;s<ns_;s++){double dr[NQ]={0},dt[NQ]={0},dp[NQ]={0},ga[NQ];for(int b=0;b<nb_;b++){int l=bl[b];double k4=G*4*M_PI/(2*l+1),a=k4*mi_[s][l+2]*I[b][s],o=k4*ml[s][l]*J[b][s],u1=l*o-(l+1)*a,u2=a+o;const double*y=Yr[b],*yt=Yt[b],*yp=Yp[b];for(int j=0;j<nq;j++){dr[j]+=u1*y[j];dt[j]+=u2*yt[j];dp[j]+=u2*yp[j];}}
-    double top=0;for(int j=0;j<nq;j++){double d=sqrt(dr[j]*dr[j]+dt[j]*dt[j]+dp[j]*dp[j])+1e-30;if(d>top)top=d;ga[j]=d;}
-    if(top<=A0*D0){for(int b=0;b<nb_;b++)GI[b][s]=GJ[b][s]=0;continue;}
-    for(int j=0;j<nq;j++){double d=ga[j];if(want)F+=vm[s]*wq[j]*A0*A0/(4*M_PI*G)*Ueng(d/A0);double g=vm[s]*wq[j]*A0*xE(d/A0,D0,SL)/(4*M_PI*G*d);dr[j]*=g;dt[j]*=g;dp[j]*=g;}
-    for(int b=0;b<nb_;b++){int l=bl[b];double a=0,o=0;const double*y=Yr[b],*yt=Yt[b],*yp=Yp[b];for(int j=0;j<nq;j++){a+=dr[j]*y[j];o+=dt[j]*yt[j]+dp[j]*yp[j];}double k4=G*4*M_PI/(2*l+1);GI[b][s]=k4*mi_[s][l+2]*(o-(l+1)*a);GJ[b][s]=k4*ml[s][l]*(o+l*a);}}
-  double P=0;for(int b=0;b<nb_;b++){int l=bl[b];double k4=G*4*M_PI/(2*l+1),y=0;for(int s=ns_-1;s>=0;s--){y+=GI[b][s];psF[q][b][s]=rl[s][l]*y;}y=0;for(int s=0;s<ns_;s++){psF[q][b][s]+=ri[s][l+1]*y;y+=GJ[b][s];double f=-k4*(ri[s][l+1]*I[b][s]+rl[s][l]*J[b][s]);P+=.5*A[b][s]*f;psi[q][b][s]=psF[q][b][s]+f;}}
-  eP[q]=P;eF[q]=F;}
+/* calm bits in order, and where each sits about each middle */
+static int cb[NM],ncb=0;static double be[3][3][NM+8],bw[3][3][NM+8],bg[3][3][NM+8],bz[3][NM+8],bp[3][NM+8];static int bs[3][NM+8];
+static void spots(void){ncb=0;for(int q=1;q<3;q++)for(int j=0;j<no[q];j++)cb[ncb++]=ord[q][j];
+  for(int j=0;j<ncb;j++){int i=cb[j],out=0;double r2[3];for(int a=1;a<=NCT;a++){r2[a]=0;for(int d=0;d<3;d++){double e=x[i][d]-c[a][d];be[a][d][j]=e;r2[a]+=e*e;}double w[3],g[3];bs[a][j]=place(r2[a],w,g,&bz[a][j]);if(bs[a][j]<0)out=1;for(int o=0;o<3;o++){bw[a][o][j]=w[o];bg[a][o][j]=g[o];}}
+    if(NCT==1)bp[1][j]=1;else{double A=r2[1]+HP*HP,B=r2[2]+HP*HP;A*=A;B*=B;bp[1][j]=B/(A+B);bp[2][j]=A/(A+B);}if(out)for(int a=1;a<=NCT;a++){bs[a][j]=-1;}}
+  for(int j=ncb;j<((ncb+7)&~7);j++)for(int a=1;a<=NCT;a++){bs[a][j]=-1;bz[a][j]=1;for(int d=0;d<3;d++)be[a][d][j]=0;}}
+#define LD(p) (*(const v8 __attribute__((aligned(8)))*)(p))
+static void own_(int only){spots();memset(Aq,0,sizeof(Aq));memset(GI,0,sizeof(GI));memset(GJ,0,sizeof(GJ));memset(Gp,0,sizeof(Gp));memset(Ps,0,sizeof(Ps));
+  for(int a=1;a<=NCT;a++)for(int j=0;j<ncb;j+=8){v8 e[3]={LD(be[a][0]+j),LD(be[a][1]+j),LD(be[a][2]+j)},R[NB],pw=1,iz=LD(bz[a]+j);solid(e,R,0);double y[NB][8];for(int l=0;l<=LM;l++){for(int b=l*l;b<(l+1)*(l+1);b++){v8 z=R[b]*pw;memcpy(y[b],&z,64);}pw*=iz;}
+    for(int o=0;o<8&&j+o<ncb;o++){int g=j+o,s=bs[a][g];if(s<0)continue;int i=cb[g];double M=m[i]*bp[a][g],w0=M*bw[a][0][g],w1=M*bw[a][1][g],w2=M*bw[a][2][g];SH*A=&Aq[k[i]][a];for(int b=0;b<NB;b++){double*f=(*A)[b]+s;f[0]+=w0*y[b][o];f[1]+=w1*y[b][o];f[2]+=w2*y[b][o];}}}
+  double k4[NB],M=0;for(int b=0;b<NB;b++)k4[b]=G*4*M_PI/(2*bl[b]+1);
+  for(int q=1;q<3;q++)for(int a=1;a<=NCT;a++)for(int b=0;b<NB;b++){int l=bl[b];double y=0;for(int s=0;s<NSH;s++){y+=Aq[q][a][b][s]*rl[s][l];Ii[q][a][b][s]=y;}if(!b)M+=y*sqrt(4*M_PI);y=0;for(int s=NSH-1;s>=0;s--){Jj[q][a][b][s]=y;y+=Aq[q][a][b][s]*ri[s][l+1];Ph[q][a][b][s]=-k4[b]*(ri[s][l+1]*Ii[q][a][b][s]+rl[s][l]*Jj[q][a][b][s]);}}
+  eP=eF[1]=eF[2]=0;const double iG=1/(4*M_PI*G);
+  for(int a=1;a<=NCT;a++){int z=3-a;double off[3]={0};if(NCT==2)for(int d=0;d<3;d++)off[d]=c[a][d]-c[z][d];
+    for(int s=0;s<NG;s++){static double v[3][3][NQ],gv[3][3][NQ];double W[NQ];v8 XB[NQ/8][NB],XD[NQ/8][NB][3],XE[NQ/8][3];static double tw[3][NQ],tg[3][NQ];static int ts[NQ];
+      for(int q=1;q<3;q++){double u[3][NQ];memset(u,0,sizeof(u));if(no[q])for(int b=0;b<NB;b++){int l=bl[b];double i4=k4[b]*mi_[s][l+2]*Ii[q][a][b][s],o4=k4[b]*ml[s][l]*Jj[q][a][b][s],u1=l*o4-(l+1)*i4,u2=i4+o4;const double*y=Yr[b],*yt=Yt[b],*yp=Yp[b];for(int j=0;j<nq;j++){u[0][j]+=u1*y[j];u[1][j]+=u2*yt[j];u[2][j]+=u2*yp[j];}}
+        for(int d=0;d<3;d++)for(int j=0;j<nq;j++)v[q][d][j]=u[0][j]*uv[0][d][j]+u[1][j]*uv[1][d][j]+u[2][j]*uv[2][d][j];}
+      if(NCT==1)for(int j=0;j<nq;j++)W[j]=vm[s]*wq[j];
+      else{double ez[3][NQ],iz[NQ];for(int j=0;j<nq;j++){double r=0,w[3],g[3];for(int d=0;d<3;d++){ez[d][j]=off[d]+rm_[s]*uv[0][d][j];r+=ez[d][j]*ez[d][j];}double A=rm_[s]*rm_[s]+HP*HP,B=r+HP*HP;A*=A;B*=B;W[j]=vm[s]*wq[j]*B/(A+B);ts[j]=place(r,w,g,iz+j);if(ts[j]<0){printf("node out\n");exit(4);}for(int o=0;o<3;o++){tw[o][j]=w[o];tg[o][j]=g[o];}}
+        for(int j=0;j<nq;j+=8){v8 e[3]={LD(ez[0]+j),LD(ez[1]+j),LD(ez[2]+j)},R[NB],pw=1,I=LD(iz+j);v8(*D)[3]=XD[j/8];solid(e,R,D);for(int d=0;d<3;d++)XE[j/8][d]=e[d]*I*I;for(int l=0;l<=LM;l++){for(int b=l*l;b<(l+1)*(l+1);b++){XB[j/8][b]=R[b]*pw;for(int d=0;d<3;d++)D[b][d]*=pw;}pw*=I;}
+          for(int q=1;q<3;q++)if(no[q]){v8 A[3]={0},rad=0;for(int b=0;b<NB;b++){v8 Q,Q1;double l=bl[b];for(int o=0;o<8;o++){const double*f=Ph[q][z][b]+ts[j+o];Q[o]=tw[0][j+o]*f[0]+tw[1][j+o]*f[1]+tw[2][j+o]*f[2];Q1[o]=tg[0][j+o]*f[0]+tg[1][j+o]*f[1]+tg[2][j+o]*f[2];}for(int d=0;d<3;d++)A[d]+=Q*D[b][d];rad+=XB[j/8][b]*(Q1-l*Q);}
+            for(int d=0;d<3;d++){v8 t=A[d]+rad*XE[j/8][d];for(int o=0;o<8;o++)v[q][d][j+o]-=t[o];}}}}
+      int on[3]={1,0,0};for(int j=0;j<nq;j++){double t[3],y=0;for(int d=0;d<3;d++){t[d]=v[1][d][j]+v[2][d][j];y+=t[d]*t[d];gv[0][d][j]=-W[j]*iG*t[d];}eP-=.5*W[j]*iG*y;}
+      for(int q=1;q<3;q++)if(no[q])for(int j=0;j<nq;j++){double y=sqrt(v[q][0][j]*v[q][0][j]+v[q][1][j]*v[q][1][j]+v[q][2][j]*v[q][2][j])+1e-30,E=xE(y/A0,D0,SL),f=W[j]*iG*A0*E/y;if(E>0){on[q]=1;eF[q]+=W[j]*iG*A0*A0*Ueng(y/A0);}for(int d=0;d<3;d++)gv[q][d][j]=f*v[q][d][j];}
+      if(!only)for(int p=0;p<3;p++)if(on[p]){double u[3][NQ];for(int o=0;o<3;o++)for(int j=0;j<nq;j++)u[o][j]=gv[p][0][j]*uv[o][0][j]+gv[p][1][j]*uv[o][1][j]+gv[p][2][j]*uv[o][2][j];
+        for(int b=0;b<NB;b++){int l=bl[b];double A=0,O=0;const double*y=Yr[b],*yt=Yt[b],*yp=Yp[b];for(int j=0;j<nq;j++){A+=u[0][j]*y[j];O+=u[1][j]*yt[j]+u[2][j]*yp[j];}GI[p][a][b][s]=k4[b]*mi_[s][l+2]*(O-(l+1)*A);GJ[p][a][b][s]=k4[b]*ml[s][l]*(O+l*A);}
+        if(NCT==2)for(int j=0;j<nq;j+=8){v8 g[3]={LD(gv[p][0]+j),LD(gv[p][1]+j),LD(gv[p][2]+j)},ge=g[0]*XE[j/8][0]+g[1]*XE[j/8][1]+g[2]*XE[j/8][2];for(int b=0;b<NB;b++){double l=bl[b];v8*D=XD[j/8][b],be_=-XB[j/8][b]*ge,al=-(g[0]*D[0]+g[1]*D[1]+g[2]*D[2])-l*be_;for(int o=0;o<8;o++){double*f=Gp[p][z][b]+ts[j+o];f[0]+=al[o]*tw[0][j+o]+be_[o]*tg[0][j+o];f[1]+=al[o]*tw[1][j+o]+be_[o]*tg[1][j+o];f[2]+=al[o]*tw[2][j+o]+be_[o]*tg[2][j+o];}}}}}}
+  eP-=.5*G*M*M/Rend;if(only)return;
+  for(int p=0;p<3;p++)for(int a=1;a<=NCT;a++)for(int b=0;b<NB;b++){int l=bl[b];double y=0,t=0;for(int s=NSH-1;s>=0;s--){y+=GI[p][a][b][s];Ps[p][a][b][s]=rl[s][l]*(y-k4[b]*t);t+=ri[s][l+1]*Gp[p][a][b][s];}y=0;t=0;for(int s=0;s<NSH;s++){t+=rl[s][l]*Gp[p][a][b][s];Ps[p][a][b][s]+=ri[s][l+1]*(y-k4[b]*t);y+=GJ[p][a][b][s];if(!p&&!b)Ps[p][a][b][s]-=G*M/Rend*sqrt(4*M_PI);}}
+  for(int q=1;q<3;q++)for(int a=1;a<=NCT;a++)for(int b=0;b<NB;b++)for(int s=0;s<NSH;s++)Pt[q][a][b][s]=Ps[0][a][b][s]+Ps[q][a][b][s];}
+static void own(void){own_(0);}
+/* slope of the energy with the first middle's place, bits held (the second's follows, for the energy knows no absolute place) */
+static double Gc[3]={0};static void lean(void){if(NCT<2)return;const double e=.02;for(int d=0;d<3;d++){double z=c[1][d];c[1][d]=z+e;own_(1);double p=eP+eF[1]+eF[2];c[1][d]=z-e;own_(1);double o=eP+eF[1]+eF[2];c[1][d]=z;Gc[d]=(p-o)/(2*e);}}
 /* the push's potential of halo q at a bit */
-static double dep(int q,int i){if(!no[q])return 0;double e[3],w[3],g[3],z,R[NB],o=0,pw=1;for(int d=0;d<3;d++)e[d]=x[i][d]-c[q][d];int s=place(e[0]*e[0]+e[1]*e[1]+e[2]*e[2],w,g,&z);if(s<0)return 0;solid(e,R,0);for(int l=0;l<=LM;l++){for(int b=l*l;b<(l+1)*(l+1);b++){const double*f=psF[q][b]+s;o+=pw*R[b]*(w[0]*f[0]+w[1]*f[1]+w[2]*f[2]);}pw/=z;}return o;}
-static void fastf(void){for(int q=1;q<3;q++){int n=no[q];if(!n)continue;middle(q);own(q,0);double S[3]={0},L[3];
-    for(int j=0;j<n;j++){int i=ord[q][j];double e[3],w[3],g[3],z,R[NB],D[NB][3],a[3]={0},rad=0,pw=1;for(int d=0;d<3;d++)e[d]=x[i][d]-c[q][d];double r2=e[0]*e[0]+e[1]*e[1]+e[2]*e[2];int s=place(r2,w,g,&z);
-      if(s<0){double M=n*m[i],y=G*M/(r2*sqrt(r2));for(int d=0;d<3;d++)as_[i][d]=-y*e[d];}
-      else{solid(e,R,D);for(int l=0;l<=LM;l++){double x0=0;for(int b=l*l;b<(l+1)*(l+1);b++){const double*f=psi[q][b]+s;double Q=w[0]*f[0]+w[1]*f[1]+w[2]*f[2],Q1=(g[0]*f[0]+g[1]*f[1]+g[2]*f[2])/LB;for(int d=0;d<3;d++)a[d]+=pw*Q*D[b][d];x0+=R[b]*(Q1-l*Q);}rad+=pw*x0;pw/=z;}
-        for(int d=0;d<3;d++)as_[i][d]=-(a[d]+rad*e[d]/(z*z));}
-      for(int d=0;d<3;d++)S[d]+=m[i]*as_[i][d];}
-    inv3(AA[q],S,L);double h2=HC*HC;for(int j=0;j<n;j++){int i=ord[q][j];double e[3],r2=h2,a=0;for(int d=0;d<3;d++){e[d]=x[i][d]-c[q][d];r2+=e[d]*e[d];a+=e[d]*L[d];}for(int d=0;d<3;d++)as_[i][d]-=L[d]/r2-2*e[d]*a/(r2*r2);}}}
-static void middles(void){for(int q=1;q<3;q++)if(no[q])middle(q);}
+static double dep(int q,int i){if(!no[q])return 0;double o=0,r2[3],E[3][3];for(int a=1;a<=NCT;a++){r2[a]=0;for(int d=0;d<3;d++){E[a][d]=x[i][d]-c[a][d];r2[a]+=E[a][d]*E[a][d];}}
+  for(int a=1;a<=NCT;a++){double p=1,w[3],g[3],iz,pw=1;if(NCT==2){double A=r2[a]+HP*HP,B=r2[3-a]+HP*HP;A*=A;B*=B;p=B/(A+B);}int s=place(r2[a],w,g,&iz);if(s<0)return 0;v8 e[3],R[NB];for(int d=0;d<3;d++)e[d]=E[a][d];solid(e,R,0);for(int l=0;l<=LM;l++){for(int b=l*l;b<(l+1)*(l+1);b++){const double*f=Ps[q][a][b]+s;o+=p*pw*R[b][0]*(w[0]*f[0]+w[1]*f[1]+w[2]*f[2]);}pw*=iz;}}return o;}
+static void fastf(void){own();for(int i=0;i<N;i++)as_[i][0]=as_[i][1]=as_[i][2]=0;static double pot[3][NM+8];double S[3]={0};
+  for(int a=1;a<=NCT;a++)for(int j=0;j<ncb;j+=8){v8 e[3]={LD(be[a][0]+j),LD(be[a][1]+j),LD(be[a][2]+j)},R[NB],D[NB][3],pw=1,iz=LD(bz[a]+j),A[3]={0},rad=0,po=0;solid(e,R,D);
+    for(int l=0;l<=LM;l++){v8 x0=0,B[3]={0},p0=0;for(int b=l*l;b<(l+1)*(l+1);b++){v8 Q=0,Q1=0;for(int o=0;o<8&&j+o<ncb;o++){int g=j+o,s=bs[a][g];if(s<0)continue;const double*f=Pt[k[cb[g]]][a][b]+s;Q[o]=bw[a][0][g]*f[0]+bw[a][1][g]*f[1]+bw[a][2][g]*f[2];Q1[o]=bg[a][0][g]*f[0]+bg[a][1][g]*f[1]+bg[a][2][g]*f[2];}
+        for(int d=0;d<3;d++)B[d]+=Q*D[b][d];p0+=R[b]*Q;x0+=R[b]*(Q1-(double)l*Q);}for(int d=0;d<3;d++)A[d]+=pw*B[d];rad+=pw*x0;po+=pw*p0;pw*=iz;}
+    for(int o=0;o<8&&j+o<ncb;o++){int g=j+o,i=cb[g];pot[a][g]=po[o];for(int d=0;d<3;d++)as_[i][d]-=bp[a][g]*(A[d][o]+rad[o]*e[d][o]*iz[o]*iz[o]);}}
+  double Mc=0;for(int j=0;j<ncb;j++)Mc+=m[cb[j]];
+  for(int j=0;j<ncb;j++){int i=cb[j];if(bs[1][j]<0){double r2=0;for(int d=0;d<3;d++)r2+=be[1][d][j]*be[1][d][j];double y=G*Mc/(r2*sqrt(r2));for(int d=0;d<3;d++)as_[i][d]=-y*be[1][d][j];}
+    else if(NCT==2){double r1=HP*HP,r2=HP*HP;for(int d=0;d<3;d++){r1+=be[1][d][j]*be[1][d][j];r2+=be[2][d][j]*be[2][d][j];}double f=4*bp[1][j]*bp[2][j]*(pot[1][j]-pot[2][j]);for(int d=0;d<3;d++)as_[i][d]+=f*(be[1][d][j]/r1-be[2][d][j]/r2);}
+    for(int d=0;d<3;d++)S[d]+=m[i]*as_[i][d];}
+  /* the whole force must vanish: what is left belongs to the middles, and through them to the stars that carry them */
+  for(int a=1;a<=NCT;a++){double L[3],T_[3],h2=HC*HC;for(int d=0;d<3;d++)T_[d]=NCT==1?S[d]:a==1?Gc[d]:S[d]-Gc[d];inv3(AA[a],T_,L);for(int j=0;j<nsl[a];j++){int i=sl[a][j];double e[3],r2=h2,y=0;for(int d=0;d<3;d++){e[d]=x[i][d]-c[a][d];r2+=e[d]*e[d];y+=e[d]*L[d];}for(int d=0;d<3;d++)as_[i][d]-=L[d]/r2-2*e[d]*y/(r2*r2);}}}
+static void middles(void){for(int q=1;q<=NCT;q++)middle(q);}
 static double itp(const double*r,const double*y,int n,double z){if(z<=r[0])return y[0];if(z>=r[n-1])return y[n-1];int a=0,b=n-1;while(b-a>1){int s=(a+b)/2;if(r[s]<=z)a=s;else b=s;}return y[a]+(y[b]-y[a])*(z-r[a])/(r[b]-r[a]+1e-30);}
 /* ---- touches between near neighbours */
 static int moves(int i){double w=0;for(int d=0;d<3;d++){double e=v[i][d]-V[k[i]][d];w+=e*e;}return w>=LINE*LINE;}
-static long pairs=0;static void touch(double h){if(NOTOUCH)return;mk(&Q,3,12);if(Q.n<2)return;double mm=0;int ch=0;
+/* going over and breaking change the push's energy; what the first-order price leaves open is taken from (or given to) the warmth of those who changed, so the books close */
+static long pairs=0;static int chg[NM],nch=0;static double paid=0,owed=0;static void touch(double h){if(NOTOUCH)return;mk(&Q,3,12);if(Q.n<2)return;nch=0;paid=0;const double F0=eF[1]+eF[2];double mm=0;int ch=0;
   for(int e=0;e<Q.nd;e++){ND*d=Q.d+e;int n=d->n;if(n<4)continue;int*ix=Q.ix+d->a;double lo[3]={1e30,1e30,1e30},hi[3]={-1e30,-1e30,-1e30};for(int j=0;j<n;j++)for(int q=0;q<3;q++){double z=x[ix[j]][q];if(z<lo[q])lo[q]=z;if(z>hi[q])hi[q]=z;}
     double f=(n-2.)/n,iv=f*f*f/((hi[0]-lo[0])*(hi[1]-lo[1])*(hi[2]-lo[2])),w=.5*n*(n-1)*(1+CAL/n)*X.k*m[ix[0]]*h*iv;long J=(long)w;if(U01()<w-J)J++;if(J>40*n)J=40*n;
     while(J-->0){int a=(int)(U01()*n),b=(int)(U01()*(n-1));if(b>=a)b++;int i=ix[a],j=ix[b];if(t[i]!=1||t[j]!=1)continue;double w2=0,dv[3];for(int q=0;q<3;q++){dv[q]=v[i][q]-v[j][q];w2+=dv[q]*dv[q];}pairs++;
-      if(w2>=X.wb*X.wb){u[i]+=dep(k[i],i);u[j]+=dep(k[j],j);t[i]=t[j]=2;brk++;ch=1;continue;}
+      if(w2>=X.wb*X.wb){double a=dep(k[i],i),o=dep(k[j],j);u[i]+=a;u[j]+=o;paid-=m[i]*a+m[j]*o;chg[nch++]=i;chg[nch++]=j;t[i]=t[j]=2;brk++;ch=1;continue;}
       int ot=k[i]!=k[j];if(ot&&!(moves(i)&&moves(j))){rests++;continue;}
       for(int q=0;q<3;q++){v[i][q]-=.5*X.q*dv[q];v[j][q]+=.5*X.q*dv[q];}double E=.25*X.q*(2-X.q)*w2;soft++;warmth+=m[i]*E;
       if(!ot){u[i]+=.5*E;u[j]+=.5*E;continue;}cross++;
       double Yi=dep(k[j],i)-dep(k[i],i),Yj=dep(k[i],j)-dep(k[j],j);int S=Yi>Yj?i:j,P=S==i?j:i;double Y=S==i?Yi:Yj;u[S]+=E;
-      if(!NOJOIN&&Y>=0&&u[S]+u[P]>=Y){if(u[S]>=Y)u[S]-=Y;else{u[P]-=Y-u[S];u[S]=0;}warmth-=m[S]*Y;k[S]=k[P];joins++;ch=1;}}
-    if(!NOJOIN){int z[3]={0};for(int j=0;j<n;j++)if(t[ix[j]]==1)z[k[ix[j]]]++;int g=z[1]>=z[2]?1:2,l=3-g;if(z[l]&&z[g]>z[l])for(int j=0;j<n;j++){int i=ix[j];if(t[i]!=1||k[i]!=l||moves(i))continue;double Y=dep(g,i)-dep(l,i);if(Y>=0&&u[i]>=Y){u[i]-=Y;warmth-=m[i]*Y;k[i]=g;joins++;ch=1;}}}}
-  if(ch)lists();}
+      if(!NOJOIN&&Y>=0&&u[S]+u[P]>=Y){if(u[S]>=Y)u[S]-=Y;else{u[P]-=Y-u[S];u[S]=0;}warmth-=m[S]*Y;paid+=m[S]*Y;chg[nch++]=S;k[S]=k[P];joins++;ch=1;}}
+    if(!NOJOIN){int z[3]={0};for(int j=0;j<n;j++)if(t[ix[j]]==1)z[k[ix[j]]]++;int g=z[1]>=z[2]?1:2,l=3-g;if(z[l]&&z[g]>z[l])for(int j=0;j<n;j++){int i=ix[j];if(t[i]!=1||k[i]!=l||moves(i))continue;double Y=dep(g,i)-dep(l,i);if(Y>=0&&u[i]>=Y){u[i]-=Y;warmth-=m[i]*Y;paid+=m[i]*Y;chg[nch++]=i;k[i]=g;joins++;ch=1;}}}}
+  if(ch){lists();own();double F1=eF[1]+eF[2];
+    double o=F1-F0-paid+owed;for(int g=0;g<nch&&fabs(o)>0;g++){int i=chg[g];double y=o/(nch-g)/m[i];if(y>u[i])y=u[i];u[i]-=y;o-=m[i]*y;}owed=o;}}
 /* ---- books */
-static void books(double*o){double K=0,P=0,F=0,W=0;for(int q=0;q<3;q++)mk(T+q,q,LF);for(int i=0;i<N;i++){double a[3]={0},p=0,p2=0;K+=.5*m[i]*(v[i][0]*v[i][0]+v[i][1]*v[i][1]+v[i][2]*v[i][2]);W+=m[i]*u[i];
-    pull(T,x[i],a,t[i]==1?&p:&p2);for(int q=1;q<3;q++)if(!(t[i]==1&&q==k[i]))pull(T+q,x[i],a,t[i]==1?&p2:&p);P+=m[i]*(p+p2)*.5;}
-  for(int q=1;q<3;q++)if(no[q]){middle(q);own(q,1);P+=eP[q];F+=eF[q];}
-  o[0]=K;o[1]=P;o[2]=F;o[3]=W;}
+static void books(double*o){double K=0,P=0,W=0;mk(T,0,LF);for(int i=0;i<N;i++){double a[3]={0},p=0;K+=.5*m[i]*(v[i][0]*v[i][0]+v[i][1]*v[i][1]+v[i][2]*v[i][2]);W+=m[i]*u[i];pull(T,x[i],a,&p);P+=m[i]*p*(t[i]==1?1:.5);}
+  own();o[0]=K;o[1]=P+eP;o[2]=eF[1]+eF[2];o[3]=W;}
 /* ---- a galaxy at rest on the law */
 static double hern(double M,double a,double r){double z=r/(r+a);return M*z*z;}
 static double calmD(double gN){double lo=D0,hi=50;for(int g=0;g<80;g++){double D=.5*(lo+hi);if(xE(D,D0,SL)-D-gN/A0>0)hi=D;else lo=D;}return .5*(lo+hi);}
@@ -110,29 +145,33 @@ static double galaxy(double M,double a,int nc,int ns,double u0,int mark){double 
     v[N][0]=v[N][1]=v[N][2]=0;m[N]=Mc/nc;u[N]=u0;t[N]=1;k[N]=mark;N++;}
   double fR=sqrt(Ms/M);for(int i=0;i<ns;i++){if(i%2==0){double z=fR*sqrt((i/2+U01())/(ns/2)),r=a*z/(1-z),ph=2*M_PI*U01(),w=2*U01()-1,q=sqrt(1-w*w);double S=itp(tr,sg,nt+1,r);x[N][0]=r*q*cos(ph);x[N][1]=r*q*sin(ph);x[N][2]=r*w;for(int d=0;d<3;d++)v[N][d]=S*fmax(-2.2,fmin(2.2,gau()));}else for(int d=0;d<3;d++){x[N][d]=-x[N-1][d];v[N][d]=-v[N-1][d];}
     m[N]=Ms/ns;u[N]=0;t[N]=0;k[N]=mark;N++;}
-  c[mark][0]=c[mark][1]=c[mark][2]=0;(void)n0;return Mc+Ms;}
+  c[mark][0]=c[mark][1]=c[mark][2]=0;for(int i=n0;i<N;i++)if(t[i]==0)sl[mark][nsl[mark]++]=i;return Mc+Ms;}
 static double lawy(double y){return .5*(y+sqrt(y*y+4*y));}
 int main(int ac,char**av){double seed=1,rp=0,tend=6.5,h=5e-4,kc=500,wb=900,q=.15,one=0,nc=4000,ns=4000,uf=.5,tr=0,test=0,ah=0,resp=4,tq=0;
   for(int i=1;i<ac;i++){char*s=av[i],*e=strchr(s,'=');if(!e){printf("unknown %s\n",s);return 3;}double z=atof(e+1);*e=0;
 #define P_(n,w) else if(!strcmp(s,n))w=z;
-    if(0);P_("mb",MB)P_("a0",A0)P_("rp",rp)P_("seed",seed)P_("tend",tend)P_("h",h)P_("k",kc)P_("wb",wb)P_("q",q)P_("one",one)P_("nc",nc)P_("ns",ns)P_("uf",uf)P_("tr",tr)P_("test",test)P_("nojoin",NOJOIN)P_("notouch",NOTOUCH)P_("rest",REST)P_("ah",ah)P_("resp",resp)P_("es",ES)P_("hc",HC)P_("th",TH)P_("lf",LF)P_("cal",CAL)P_("lm",LM)P_("rs",RS)P_("lb",LB)P_("calm0",tq)else{printf("unknown %s\n",s);return 3;}}
+    if(0);P_("mb",MB)P_("a0",A0)P_("rp",rp)P_("seed",seed)P_("tend",tend)P_("h",h)P_("k",kc)P_("wb",wb)P_("q",q)P_("one",one)P_("nc",nc)P_("ns",ns)P_("uf",uf)P_("tr",tr)P_("test",test)P_("nojoin",NOJOIN)P_("notouch",NOTOUCH)P_("rest",REST)P_("ah",ah)P_("resp",resp)P_("es",ES)P_("hc",HC)P_("th",TH)P_("lf",LF)P_("cal",CAL)P_("rs",RS)P_("lb",LB)P_("calm0",tq)else{printf("unknown %s\n",s);return 3;}}
   A0*=3.15576e16*3.15576e16/3.08568e19;setup();X.k=kc*CM*200*KMS;X.wb=wb*KMS;X.q=q;X.G=G;X.a0=A0;X.e2=EP2;X.bg=0;X.D0=D0;X.sl=SL;LINE=REST*pow(G*MB*A0,.25);X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int i=0;i<20;i++)U01();
-  if(test==2){galaxy(MB,8/(1+sqrt(2.)),(int)nc,2,0,1);lists();for(int i=0;i<N;i++)if(t[i]==1){x[i][0]*=1.3;x[i][1]+=.004*x[i][0]*x[i][0];x[i][2]*=.8;}middles();fastf();double worst=0;for(int g=0;g<12;g++){int i=ord[1][(int)(U01()*no[1])];double a[3],b[3],nn=0,dd=0;memcpy(a,as_[i],24);double e=1e-3*sqrt(x[i][0]*x[i][0]+x[i][1]*x[i][1]+x[i][2]*x[i][2]);
-      for(int d=0;d<3;d++){double z=x[i][d];x[i][d]=z+e;middle(1);own(1,1);double p=eP[1]+eF[1];x[i][d]=z-e;middle(1);own(1,1);double o=eP[1]+eF[1];x[i][d]=z;b[d]=-(p-o)/(2*e*m[i]);dd+=(a[d]-b[d])*(a[d]-b[d]);nn+=b[d]*b[d];}double q=sqrt(dd/nn);if(q>worst)worst=q;printf("  r %.2f force/slope off by %.1e, force %.3e\n",e*1e3,q,sqrt(nn));}double S[3]={0};for(int i=0;i<N;i++)if(t[i]==1)for(int d=0;d<3;d++)S[d]+=as_[i][d];printf("SLOPE worst %.2e, whole force %.1e of one bit's\n",worst,(fabs(S[0])+fabs(S[1])+fabs(S[2]))/fabs(as_[ord[1][50]][0]));return 0;}
-  if(test==1){N=(int)nc;double L=100,M=1e11,S=50*KMS,P0[3]={0},P1[3]={0};LINE=0;for(int i=0;i<N;i++){t[i]=1;k[i]=1;m[i]=M/N;u[i]=0;for(int d=0;d<3;d++)v[i][d]=S*gau();}NOJOIN=1;double want=0;for(int g=0;g<600;g++){for(int i=0;i<N;i++)for(int d=0;d<3;d++)x[i][d]=L*(U01()-.5);lists();if(!g)for(int i=0;i<N;i++)for(int d=0;d<3;d++)P0[d]+=v[i][d];double dt=2e-2;want+=.5*N*X.k*M/(L*L*L)*dt;touch(dt);}
+  if(test==2){NCT=one?1:2;double off=one?0:rp*20;galaxy(MB,8/(1+sqrt(2.)),(int)nc,200,0,1);if(!one){int n1=N;galaxy(MB*.6,8/(1+sqrt(2.)),(int)nc,200,0,2);for(int i=n1;i<N;i++){x[i][0]+=off;x[i][1]-=.3*off;}c[2][0]=off;c[2][1]=-.3*off;for(int i=0;i<N;i++)if(t[i]==1&&U01()<.3)k[i]=3-k[i];}
+    lists();for(int i=0;i<N;i++)if(t[i]==1){x[i][0]*=1.1;x[i][1]+=.002*x[i][0]*x[i][0];x[i][2]*=.8;}middles();fastf();double worst=0,wy=0,Sx[3]={0};for(int i=0;i<N;i++)for(int d=0;d<3;d++)Sx[d]+=m[i]*as_[i][d];
+    for(int g=0;g<12;g++){int i=cb[(int)(U01()*ncb)];double a[3],b[3],nn=0,dd=0;fastf();memcpy(a,as_[i],24);double y1=dep(1,i),y2=dep(2,i),e=1e-3*sqrt(x[i][0]*x[i][0]+x[i][1]*x[i][1]+x[i][2]*x[i][2]);
+      for(int d=0;d<3;d++){double z=x[i][d];x[i][d]=z+e;own();double p=eP+eF[1]+eF[2];x[i][d]=z-e;own();double o=eP+eF[1]+eF[2];x[i][d]=z;b[d]=-(p-o)/(2*e*m[i]);dd+=(a[d]-b[d])*(a[d]-b[d]);nn+=b[d]*b[d];}double q=sqrt(dd/nn);if(q>worst)worst=q;
+      double M=m[i],w1,w2;m[i]=M*1.001;own();w1=eF[k[i]];m[i]=M*.999;own();w2=eF[k[i]];m[i]=M;double yy=(w1-w2)/(.002*M),yo=k[i]==1?y1:y2,qy=fabs(yy/yo-1);if(qy>wy)wy=qy;printf("  r %.1f force/slope off by %.1e, push's potential by %.1e\n",e*1e3,q,qy);}
+    fastf();books((double[4]){0});printf("SLOPE worst %.2e, potential %.1e, whole force %.1e of one bit's\n",worst,wy,(fabs(Sx[0])+fabs(Sx[1])+fabs(Sx[2]))/m[cb[50]]/fabs(as_[cb[50]][0]));return 0;}
+  if(test==1){N=(int)nc;double L=100,M=1e11,S=50*KMS,P0[3]={0},P1[3]={0};LINE=0;for(int i=0;i<N;i++){t[i]=1;k[i]=1;m[i]=M/N;u[i]=0;for(int d=0;d<3;d++)v[i][d]=S*gau();}NOJOIN=1;double want=0;for(int g=0;g<600;g++){for(int i=0;i<N;i++)for(int d=0;d<3;d++)x[i][d]=L*(U01()-.5);lists();if(!g){for(int i=0;i<N;i++)for(int d=0;d<3;d++)P0[d]+=v[i][d];sl[1][0]=0;nsl[1]=1;}double dt=2e-2;want+=.5*N*X.k*M/(L*L*L)*dt;touch(dt);}
     for(int i=0;i<N;i++)for(int d=0;d<3;d++)P1[d]+=v[i][d];printf("GAS touches over textbook %.4f (%ld) momentum kept to %.1e of one bit's speed\n",pairs/want,pairs,(fabs(P1[0]-P0[0])+fabs(P1[1]-P0[1])+fabs(P1[2]-P0[2]))/S);return 0;}
   double AH=(ah>0?ah:MB<3e9?2.:MB<3e10?4.:MB<2e11?8.:11.)/(1+sqrt(2.)),RL=edge(MB,AH);
   if(one){galaxy(MB,AH,nc,ns,uf*sqrt(G*MB*A0),1);}
-  else{two=1;double Mh=MB/2,ha=(ah>0?ah:Mh<3e9?2.:Mh<3e10?4.:Mh<2e11?8.:11.)/(1+sqrt(2.)),u0=uf*sqrt(G*Mh*A0),Mt=galaxy(Mh,ha,nc,ns,u0,1);int n1=N;galaxy(Mh,ha,nc,ns,u0,2);double d0=2*edge(Mh,ha),R0=rp*RL,vv=sqrt(2*G*2*Mt/d0),vt=sqrt(2*G*2*Mt*R0)/d0,vr=sqrt(vv*vv-vt*vt);
+  else{two=1;NCT=2;double Mh=MB/2,ha=(ah>0?ah:Mh<3e9?2.:Mh<3e10?4.:Mh<2e11?8.:11.)/(1+sqrt(2.)),u0=uf*sqrt(G*Mh*A0),Mt=galaxy(Mh,ha,nc,ns,u0,1);int n1=N;galaxy(Mh,ha,nc,ns,u0,2);double d0=2*edge(Mh,ha),R0=rp*RL,vv=sqrt(2*G*2*Mt/d0),vt=sqrt(2*G*2*Mt*R0)/d0,vr=sqrt(vv*vv-vt*vt);
     for(int i=0;i<N;i++){double s=i<n1?-.5:.5;x[i][0]+=s*d0;v[i][0]-=s*vr;v[i][1]+=s*vt;}c[1][0]=-.5*d0;c[2][0]=.5*d0;}
-  lists();middles();slowf();fastf();static int st[NM];int nst=0;double sc[3]={0},o[4],E0=0,emax=0;
+  lists();middles();slowf();lean();fastf();static int st[NM];int nst=0;double sc[3]={0},o[4],E0=0,emax=0;
   double rm[11],sp[11]={0};for(int g=0;g<10;g++)rm[g]=2*pow(RL/4,g/9.);rm[10]=RL;int cnt=0;double tt=-tq,nb=0,P0[3]={0};long step=0;books(o);E0=o[0]+o[1]+o[2]+o[3];double bind=fabs(o[1]+o[2]);double mnr=0;for(int i=0;i<N;i++)for(int d=0;d<3;d++)P0[d]+=m[i]*v[i][d];
   int sub=(int)resp;double H=h*sub;
   while(tt<tend){for(int i=0;i<N;i++)for(int d=0;d<3;d++)v[i][d]+=.5*H*ae[i][d];
-    for(int g=0;g<sub;g++){for(int i=0;i<N;i++){int s=t[i]==1;for(int d=0;d<3;d++){if(s)v[i][d]+=.5*h*as_[i][d];x[i][d]+=h*v[i][d];}}for(int q=1;q<3;q++)for(int d=0;d<3;d++)c[q][d]+=h*V[q][d];
-      fastf();for(int i=0;i<N;i++)if(t[i]==1)for(int d=0;d<3;d++)v[i][d]+=.5*h*as_[i][d];if(g%2){touch(2*h);fastf();}}
+    for(int g=0;g<sub;g++){for(int i=0;i<N;i++){for(int d=0;d<3;d++){v[i][d]+=.5*h*as_[i][d];x[i][d]+=h*v[i][d];}}for(int q=1;q<3;q++)for(int d=0;d<3;d++)c[q][d]+=h*V[q][d];
+      middles();if(g==sub-1||g==sub/2-1)lean();fastf();for(int i=0;i<N;i++)for(int d=0;d<3;d++)v[i][d]+=.5*h*as_[i][d];if(g%2)touch(2*h);}
     middles();slowf();for(int i=0;i<N;i++)for(int d=0;d<3;d++)v[i][d]+=.5*H*ae[i][d];tt+=H;step++;
-    int late=tt>tend-1&&step%8==0,show=tr>0&&tt>=nb;if(late||show){nst=0;for(int i=0;i<N;i++)if(t[i]==0)st[nst++]=i;int big=no[1]>=no[2]?1:2;if(!cnt&&!(tt>nb&&nb>0&&0))for(int d=0;d<3;d++)sc[d]=c[big][d];mid(st,nst,sc,0,1,4);double ms[11]={0},ma[11]={0},mi[2]={0};int sm=3-big;
+    int late=tt>tend-1&&step%8==0,show=tr>0&&tt>=nb;if(late||show){nst=0;for(int i=0;i<N;i++)if(t[i]==0)st[nst++]=i;int big=no[1]>=no[2]?1:2;if(!cnt&&!(tt>nb&&nb>0&&0))for(int d=0;d<3;d++)sc[d]=c[1][d];mid(st,nst,sc,0,1,4);double ms[11]={0},ma[11]={0},mi[2]={0};int sm=3-big;
       for(int i=0;i<N;i++){double r2=0;for(int d=0;d<3;d++){double e=x[i][d]-sc[d];r2+=e*e;}for(int g=0;g<11;g++)if(r2<rm[g]*rm[g]){ma[g]+=m[i];if(t[i]==0)ms[g]+=m[i];}if(t[i]==1&&r2<RL*RL)mi[k[i]==sm]+=m[i];}
       double mis[11];for(int g=0;g<11;g++){double R2=rm[g]*rm[g];mis[g]=log10(G*ma[g]/R2/(A0*lawy(G*ms[g]/R2/A0)));}if(late){cnt++;for(int g=0;g<11;g++)sp[g]+=mis[g];mnr+=mi[1]/MB;}
       if(show){books(o);double E=o[0]+o[1]+o[2]+o[3],p=0,Mt=0,dd=0;for(int i=0;i<N;i++)Mt+=m[i];for(int d=0;d<3;d++){double z=0;for(int i=0;i<N;i++)z+=m[i]*v[i][d];p+=fabs(z-P0[d])/Mt;double e=c[1][d]-c[2][d];dd+=e*e;}if(fabs(E-E0)>emax)emax=fabs(E-E0);
