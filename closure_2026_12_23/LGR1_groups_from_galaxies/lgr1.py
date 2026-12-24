@@ -6,7 +6,7 @@
   python3 -W ignore -B lgr1.py grade                -> lgr1_grade.out / .json
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import json, time; from lgr1_lib import *
-LG = []; ROW = dict(draw=dict(seed=2), k140=dict(k=140.), k280=dict(k=280.), w750=dict(wb=750.), w850=dict(wb=850.)); FINE = 164
+LG = []; ROW = dict(draw=dict(seed=2), k140=dict(k=140.), k280=dict(k=280.), w750=dict(wb=750.), w850=dict(wb=850.), fell=dict(fell=5.55)); FINE = 164
 def P(s=""): print(s, flush=True); LG.append(s)
 path = lambda kind, foot, s, tag="": "%s/%s_%s_s%s%s.json" % (RUNS, kind, foot, s, tag)
 def heavy(o, reach):
@@ -72,6 +72,7 @@ if __name__ == "__main__":
     if md == "round": [go(k, f, e, law={}) for e in ("e0.4", "e0.25") for k in KO for f in FO]; [go(k, "canonical", "e0.4", "_nopush") for k in KO]
     if md == "starts": print(starts())
     if md == "vote": assert known(); g = json.load(open(BIG + "/starts.json"))["good"][:3]; assert len(g) >= 2; [go(k, f, s, law={}) for s in g for f in FO for k in KO]
+    if md == "fell": assert known(); [go(k, f, s, "_fell", law=ROW["fell"]) for f in FO for s in json.load(open(BIG + "/starts.json"))["good"][:3] for k in KO]   # DEPARTURES D10, no vote
     if md == "rows":
         assert known(); s = json.load(open(BIG + "/starts.json"))["good"][0]; R_ = [r for r in list(ROW) + ["half"] if r in A] or ["draw", "half"]
         for r in R_: [go(k, f, s, "_" + r, law=ROW.get(r, {}), n=FINE if r == "half" else 128) for f in FO for k in KO]
@@ -87,8 +88,10 @@ if __name__ == "__main__":
             av, S, O, M = W["the law of meetings"]; cav, cS = W["no push"][:2]; wd = "NOT EVALUABLE (%s)" % ("known answer" if not known() else "control") if not known() or not agree(cav) else "GROUPS FROM GALAXIES AGREE" + (", WEAK" if abs(av[0] - av[1]) > .3 or abs(np.mean(av)) > .1 else "") if agree(av) and S.count("agree") * 3 >= 2 * len(g) else "GROUPS FROM GALAXIES MISS, " + side(av)[6:].upper() if not agree(av) and S.count(side(av)) * 3 >= 2 * len(g) else "CANNOT TELL"
             fr = []; base = agree(av); D = {k: [dense(O[k, s], k, f, s) for s in g] for k in KD}
             for r, a in (("read round the densest cold place", [float(np.mean([miss(f, z[0], k) for z in D[k]])) for k in KD]), ("the last 1 Gyr", [float(np.mean([miss(f, O[k, s]["qlast"], k) for s in g])) for k in KD]), ("measured masses 20 per cent lower", [z + math.log10(.8) for z in av])): t = agree(a) != base; fr += [r] * t; P("    %-36s %+.3f %+.3f: %s%s" % (r, *a, side(a), ", TURNS IT" if t else ""))
-            for r, nmr in (("draw", "another draw of the meetings"), ("half", "points of half the weight"), ("k140", "k 140"), ("k280", "k 280"), ("w750", "w_b 750"), ("w850", "w_b 850")):
+            for r, nmr in (("draw", "another draw of the meetings"), ("half", "points of half the weight"), ("k140", "k 140"), ("k280", "k 280"), ("w750", "w_b 750"), ("w850", "w_b 850"), ("fell", "only fallen charge meets")):
                 if all(os.path.exists(path(k, f, g[0], "_" + r)) for k in KD): a = [miss(f, go(k, f, g[0], "_" + r)["q"], k) for k in KD]; b = [M[k][0] for k in KD]; t = agree(a) != agree(b); fr += [nmr] * (t and r in ("draw", "half")); P("    first seed, %-24s %+.3f %+.3f: %s%s (main %+.3f %+.3f)" % (nmr, *a, side(a), ", TURNS IT" if t else "", *b))
+            if all(os.path.exists(path(k, f, s, "_fell")) for k in KD for s in g):
+                Mf = {k: [miss(f, go(k, f, s, "_fell")["q"], k) for s in g] for k in KD}; a = [float(np.mean(Mf[k])) for k in KD]; Sf = [side([Mf[k][i] for k in KD]) for i in range(len(g))]; P("    BESIDE, all starts, only fallen charge meets (D10): gas alone %s | stars equal to gas %s | averages %+.3f %+.3f, middle %+.3f: %s; seed by seed: %s" % (" ".join("%+.3f" % z for z in Mf[KD[0]]), " ".join("%+.3f" % z for z in Mf[KD[1]]), *a, np.mean(a), side(a), ", ".join(Sf)))
             for s in g:
                 for k in KD: o = O[k, s]; P("    seed %s %s: q %s | calm share %s | body %.2f, M200 %.2e, %d galaxies fell in: %s 1e11 Msun | densest %.0f kpc off | soft %d, breakings %d, mean y1 + y2 (%.0f km/s)^2" % (s, k, " ".join("%.2f" % z for z in o["q"]), " ".join("%.2f" % z for z in o["calm"]), o["body"], o["M200"], len(o["fell"]), " ".join("%.0f" % (z / 1e11) for z in o["fell"][:8]), D[k][g.index(s)][1], o["meetings"]["soft"], o["meetings"]["broke"], math.sqrt(o["meetings"]["ysum"] / max(o["meetings"]["broke"], 1))))
             for e in ("e0.4", "e0.25"):

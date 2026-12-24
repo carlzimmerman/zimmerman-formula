@@ -23,9 +23,9 @@ def miss(f, q, kind, low=1.):
 box = lambda kind: 81. * (BODY[kind]["Mt"] / BODY["xcop"]["Mt"]) ** (1 / 3)
 # ---------------------------------------------------------------- the law of meetings
 class Law:
-    """k cm^2/g at w0 km/s, wb km/s. give: share of the push's energy a breaking hands over; half: a soft meeting stops one only (both for the sabotages)"""
-    def __init__(s, k=200., wb=800., seed=1, w0=200., give=1., half=False):
-        s.kx, s.wb, s.g, s.give, s.half = k * CM2G * w0, wb, np.random.default_rng(seed), give, half; s.n = dict(soft=0, broke=0, passed=0, warm=0., handed=0., odds=0., most=0., dp=0., ysum=0., ny=0)
+    """k cm^2/g at w0 km/s, wb km/s. give: share of the push's energy a breaking hands over; half: a soft meeting stops one only (both for the sabotages). fell: charge meets only where the cold density is more than this many times the mean (0: everywhere, the voting law)"""
+    def __init__(s, k=200., wb=800., seed=1, w0=200., give=1., half=False, fell=0.):
+        s.kx, s.wb, s.g, s.give, s.half, s.fell = k * CM2G * w0, wb, np.random.default_rng(seed), give, half, fell; s.n = dict(soft=0, broke=0, passed=0, warm=0., handed=0., odds=0., most=0., dp=0., ysum=0., ny=0)
     def density(s, x, m, at, k=32):
         """density of the k nearest others round each place of the list, and who they are"""
         t = cKDTree(x); d, j = t.query(x[at], k + 1, workers=3); return (k - 1) * m / (4 / 3 * math.pi * np.maximum(d[:, -1], 1e-6) ** 3), j[:, 1:]
@@ -50,9 +50,9 @@ class Law:
 class Meetings:
     """when who may meet: each calm point at its own pace, so that its odds per round stay under a quarter; densities are taken afresh at each round"""
     def __init__(s, law): s.law = law; s.lv = None; s.rate = None
-    def plan(s, x, calm, one, m, top):
+    def plan(s, x, calm, one, m, top, mean=0.):
         """once a common step: density and pace of every calm point"""
-        s.who = np.flatnonzero(one); c = np.flatnonzero(calm[s.who]); r, _ = s.law.density(x[s.who], m, c); s.at = s.who[c]; s.rho = r; s.lv = np.clip(np.ceil(np.log2(np.maximum(s.law.kx * r * top / .25, 1e-9))), 0, 6).astype(int); s.at, s.lv, s.rho = s.at[s.law.kx * r * top > 1e-4], s.lv[s.law.kx * r * top > 1e-4], r[s.law.kx * r * top > 1e-4]
+        s.who = np.flatnonzero(one); c = np.flatnonzero(calm[s.who]); r, _ = s.law.density(x[s.who], m, c); r = np.where(r > s.law.fell * mean, r, 0.); s.at = s.who[c]; s.rho = r; s.lv = np.clip(np.ceil(np.log2(np.maximum(s.law.kx * r * top / .25, 1e-9))), 0, 6).astype(int); s.at, s.lv, s.rho = s.at[s.law.kx * r * top > 1e-4], s.lv[s.law.kx * r * top > 1e-4], r[s.law.kx * r * top > 1e-4]
     def due(s, n, x, v, calm, m, top, depth):
         """n: number of this 1/64 of the common step, 1 to 64"""
         low = 6 - ((n & -n).bit_length() - 1); e = np.flatnonzero((s.lv >= low) & calm[s.at])
@@ -80,7 +80,7 @@ CHANGES = [("log=None, body=None, fixed=False):", "log=None, body=None, fixed=Fa
     ("x, v, mt, cold, ef, a = x[k], v[k], mt[k], cold[k], ef[k], a[k]; new = True", "x, v, mt, cold, ef, a, calm, one = x[k], v[k], mt[k], cold[k], ef[k], a[k], calm[k], one[k]; new = True"),
     ("if new: Z = Points(mt, cold, ef)", "if new: Z = Points(mt, calm, ef)"),
     ("return dict(t=t * TU, c=c.tolist(),", "return dict(t=t * TU, calm=[float(mt[calm & (r < R)].sum() / max(mt[cold & (r < R)].sum(), 1.)) for R in RAD], c=c.tolist(),"),
-    ("s = 0; tt = t; tops += 1\n", "s = 0; tt = t; tops += 1; last = 0\n        if mee: mee.plan(x, calm, one, mc, top)\n"),
+    ("s = 0; tt = t; tops += 1\n", "s = 0; tt = t; tops += 1; last = 0\n        if mee: mee.plan(x, calm, one, mc, top, RCOLD / aoft(t) ** 3)\n"),
     ("            if move and LB >= low: ab = bodypull(t)", """            if mee:
                 for n_ in range(last // (NS // 64) + 1, s // (NS // 64) + 1):
                     H_, D_, bc_, _, e_ = env(t); Z.place(x, b.x if seeded else np.zeros(3)); br = mee.due(n_, x, v, calm, mc, top, lambda i_: ray(Z, x[i_], b.x if seeded else np.zeros(3), bc_, D_, a0, e_, eta))
