@@ -1,6 +1,6 @@
 # OWH3 result: in a real collision the light halos nearly become one, but a last 1 to 3 per cent of the charge stays separate and sinks to the middle. The heavy galaxies join their halos and fly apart. IT DOES NOT, on both footings
 
-2026-12-24, state of 15:05 EST. [Page](FROZEN_CRITERIA.md) 9d1986230e (alone), [departures D1 to D10](DEPARTURES.md), program b18a41b06b, [output](owh3.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program, third version. **Still computing:** the two head-on collisions of the heavy pair (repeated, D10), the pair without touches, the sabotage. The first two cannot change the word. The word holds only if the last two pass.
+2026-12-24, state of 15:45 EST. [Page](FROZEN_CRITERIA.md) 9d1986230e (alone), [departures D1 to D10](DEPARTURES.md), program b18a41b06b, [output](owh3.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program, third version. **All known answers pass:** lone halos, touches, slopes, the pair without touches (energy to 0.0008), and the sabotage is off the law by 0.47 dex or more, as it must be. Still computing: the two head-on collisions of the heavy pair (repeated, D10); they cannot change the word.
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md)'s rule makes two halos one when the merger's energy is shared out evenly by hand. Does a true collision do it, with nothing given by hand?
 
