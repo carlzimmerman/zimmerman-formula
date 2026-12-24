@@ -17,7 +17,7 @@ The second version of the program had said the same for the light pair, 0 of 4 o
 
 ## Beside the other program, and what the start does (after the vote, no vote)
 
-[HOP4](../HOP4_two_halos_collide/RESULT.md), another session's, has the full field equation, head on only, and halos that grew by themselves. **There the light pair ends on the law in 7 of 8 falls. So 0 of 4 at 1e10 Msun here must not be quoted alone.** What was tried to find out why ([departures](DEPARTURES.md) D11 to D13, each written before its runs):
+[HOP4](../HOP4_two_halos_collide/RESULT.md), another session's, has the full field equation, head on only, and halos that grew by themselves. **There falls of the light mass end on the law in 7 of 8 cases, four of them equal pairs (3 of 4) and four one to three. So 0 of 4 at 1e10 Msun here must not be quoted alone.** What was tried to find out why ([departures](DEPARTURES.md) D11 to D13, each written before its runs):
 
 | light pair, canonical / alt | left separate, head on | worst miss, head on | on the law, all four orbits |
 |---|---|---|---|
