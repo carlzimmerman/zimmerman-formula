@@ -4,7 +4,7 @@ Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never po
 import os, sys, json, time, re, math; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..", "OBY1_each_halo_is_one_body")]
 import oby1_again as g; import numpy as np; from concurrent.futures import ProcessPoolExecutor, as_completed
 h, b, o, y1, FT = g.h, g.b, g.o, g.y1, g.FT; ROOT = os.path.join(HERE, "..", "..", "_external_data"); E = os.path.join(ROOT, "owh1"); os.makedirs(E, exist_ok=True)
-SETS = dict(main={}, d_seed=dict(seed=2), a_gift=dict(gift=1), t_ten=dict(times=5.), h_eight=dict(T=8., N=1000)); NAME = dict(t_ten="ten times the unattached charge of the runs", d_seed="another seed", a_gift="the measured weight as a gift", h_eight="inside for 8 billion years")
+SETS = dict(empty1=dict(alone=1), empty2=dict(alone=1, seed=2), main={}, d_seed=dict(seed=2), a_gift=dict(gift=1), t_ten=dict(times=5.), h_eight=dict(T=8., N=1000)); NAME = dict(t_ten="ten times the unattached charge of the runs", d_seed="another seed", a_gift="the measured weight as a gift", h_eight="inside for 8 billion years")
 def share(f, _c={}):
     """HOP1's voting runs at 1e11 Msun: unattached over cold charge inside R/2 and from R/2 to R; the largest of twelve histories"""
     if f not in _c:
@@ -22,6 +22,7 @@ def one(a):
     q = y1.path(z, H, rho, k.get("T"))
     if q is None: return a, dict(name=z["name"], broken=False, kind="not touched")
     tab, m, T, kind, near = q; hh = np.linalg.norm(tab[:, 8:11], axis=1); I = (H.r > 10) & (H.gc > 0); r = np.where(hh > 0, np.interp(-hh, -H.gc[I], H.r[I]), H.edge); y = np.concatenate([np.cumsum((.5 * (H.gc[1:] + H.gc[:-1]) * np.diff(H.r))[::-1])[::-1], [0]]); t = np.c_[tab, np.interp(r, H.r, y)]
+    if k.get("alone"): t[:, 1] = 0; t[:, 5:] = 0      # DEPARTURES D1: nothing around it, for the time that this page's orbit has been inside
     b.gift = g.GIFT if k.get("gift") else (lambda *x: h.A0[f]); d = h.body(z["Ms"], z["Rh"], z["sig"], t, f, N=k.get("N", 2000), seed=k.get("seed", 1), keep=1., uh=1.1 * np.sqrt(h.G * 6.6e10 * h.A0[f]))
     d.update(name=z["name"], kind=kind, met=m, gyr=T, near=near, sec=time.time() - t0, broken=bool(b.broken(d, d["start"]))); return a, {x: float("%.5g" % v) if isinstance(v, float) else v for x, v in d.items()}
 if __name__ == "__main__":
@@ -37,7 +38,7 @@ if __name__ == "__main__":
     def P(s=""): print(s, flush=True); L.append(s)
     P("OWH1: calm charge pushes and touches only charge of its own halo. The satellites; HOP1's mended program; wind: the Galaxy's unattached charge")
     for f in FT:
-        e1, e2, sb, m, e8 = g.load(f, "empty1"), g.load(f, "empty2"), g.load(f, "sabotage"), load(f, "main"), load(f, "h_eight"); out = [n for n in Z if e1.get(n, {}).get("broken") or e2.get(n, {}).get("broken")]; C = [n for n in Z if n not in out]; cnt = lambda q: [n for n in C if q.get(n, {}).get("broken")]; fat = lambda q: [n for n in C if "sig" in q.get(n, {}) and not q[n]["broken"] and q[n]["sig"] > q[n]["start"] / .6]
+        e1, e2, sb, m, e8 = load(f, "empty1"), load(f, "empty2"), g.load(f, "sabotage"), load(f, "main"), load(f, "h_eight"); out = [n for n in Z if e1.get(n, {}).get("broken") or e2.get(n, {}).get("broken")]; C = [n for n in Z if n not in out]; cnt = lambda q: [n for n in C if q.get(n, {}).get("broken")]; fat = lambda q: [n for n in C if "sig" in q.get(n, {}) and not q[n]["broken"] and q[n]["sig"] > q[n]["start"] / .6]
         def word(q): c = len(cnt(q)); return "BREAK" if c >= 5 and c >= len(C) / 4 else "STRAIN" if c >= 2 or len(cnt(e8)) >= len(C) / 2 else "ALLOW"
         ok = len(e1) == len(e2) == len(sb) == len(Z) and len(out) <= 4 and word(sb) != "ALLOW"
         P("\n%s: unattached over cold charge, largest of twelve, inside R/2 %.3f, outside %.3f (doubled in the vote); left out, broken with nothing around them (%d and %d run): %s; counted %d" % ((f,) + share(f)[:2] + (len(e1), len(e2), ", ".join(out) or "none", len(C))))
