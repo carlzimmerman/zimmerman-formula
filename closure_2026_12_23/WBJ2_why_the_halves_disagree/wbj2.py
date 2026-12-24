@@ -10,7 +10,8 @@ import csv, json, os, time
 import multiprocessing as mp
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "WBJ1_two_samples_ordinary_causes"))
-import wbj1 as W  # noqa: E402
+import wbj1 as W, wbj1_cut  # noqa: E402
+wbj1_cut.patch(W.M)                                                     # the builder's cut on fast pairs (WBJ1, ADDENDUM_A; departure 3)
 H, M, nz, wbp, FOOTS = W.H, W.M, W.nz, W.wbp, W.FOOTS
 SPLITS = ["distance", "G bright", "G faint", "colour", "total mass", "mass ratio", "|b|", "to the centre", "declination", "|ecl. latitude|", "RUWE", "motion error", "sideways speed", "position angle"]
 EDGES = {"U": [0, 125, 190, 250], "R": [250, 310, 375, 440, 500]}

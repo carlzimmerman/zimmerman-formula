@@ -45,7 +45,7 @@ def hidden(D, sky, f):
 
 def main():
     global S
-    D = json.load(open(os.path.join(HERE, "wbj2_data.json"))); S = json.load(open(os.path.join(HERE, "wbj2_skies.json"))); S1 = json.load(open(os.path.join(W1, "wbj1_skies.json"))); D1 = json.load(open(os.path.join(W1, "wbj1_data.json")))
+    D = json.load(open(os.path.join(HERE, "wbj2_data.json"))); S = json.load(open(os.path.join(HERE, "wbj2_skies.json"))); S1 = json.load(open(os.path.join(W1, "wbj1_skies_A.json"))); D1 = json.load(open(os.path.join(W1, "wbj1_data.json")))
     J = {}
     for f in FOOTS:
         cor = D["splits"][f]["cor"]; g = lambda k: np.array([a[0] - b[0] for a, b in D["splits"][f][k]]); real = g("cor"); q = J[f] = {}
