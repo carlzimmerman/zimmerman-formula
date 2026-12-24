@@ -1,6 +1,6 @@
 # FWT1 result: the push's threshold gives the small satellites most of their weight, with no new number. But 8 / 10 of 26 still break under the drag, so by the page's letter the weight is STILL A GIFT on both footings
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) ec7d4318e5, alone, before any program; [departures](DEPARTURES.md); [blind second program for question 1](../FWT1B_blind_weight/RESULT_BLIND.md). **Adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled.
+2026-12-24. [Page](FROZEN_CRITERIA.md) ec7d4318e5, alone, before any program; [departures](DEPARTURES.md); [blind second program for question 1](../FWT1B_blind_weight/RESULT_BLIND.md). **[Addendum A](ADDENDUM_A.md): up to two of the broken satellites on each footing are the program's doing; without them 6 / 8.** **Adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled.
 
 ## The words
 
