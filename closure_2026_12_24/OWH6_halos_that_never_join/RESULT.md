@@ -2,6 +2,7 @@
 
 2026-12-24. [Page](FROZEN_CRITERIA.md) b639f411af and [addendum A](ADDENDUM_A.md) ead9c3852a, each committed alone before its program; [departure D1](DEPARTURES.md). Outputs [owh6.out](owh6.out), [owh6a.out](owh6a.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program.
 
+**Added 24 December, 18:55 EST.** The question this page raises, whether OWH2's rule joins halos quickly enough for Andromeda, is answered in real collisions: yes, on both footings, head on ([HOP4 addendum B](../HOP4_two_halos_collide/RESULT_ADDENDUM_B.md); the second program, [OWH7](../OWH7_a_small_halo_falls_in/DEPARTURES.md) D5, agrees as far as its runs have come). Halos that never join end +0.31 to +0.37 dex off, 3 to 4 errors from Andromeda, a little more than the sum on paper here. The law on record passes as well.
 **The idea.** If each halo keeps to itself for good, no rule for merging is needed. Then anything that swallowed a few per cent of itself carries two halos in one place, and must lie above the law by an amount that no free number touches.
 
 | | asked by two halos | seen, canonical | seen, alt | word |
