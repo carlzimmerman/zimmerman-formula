@@ -18,7 +18,7 @@ if __name__ == '__main__':
                 if r['books'] > .03:
                     if os.path.exists(name(j, True)): r = read(name(j, True)); w = ' (half the step)'
                     else: w = ' (books: repeat owed)'
-                ok = abs(r['e2']) <= .1 if r['books'] <= .03 else None; on[one].append((j[1], j[2], ok)); m.append(r['e2'])
+                ok = bool(abs(r['e2']) <= .1) if r['books'] <= .03 else None; on[one].append((j[1], j[2], ok)); m.append(r['e2'])
                 say('  %-13s share %s history %-2d %s: 1, 2, 3 billion years after the crash %+.3f %+.3f %+.3f; at 15, 20, 27, 40 kpc %s; losing mark %.3f; crash at %.2f; books %.3f%s' % ('law on record' if one else 'the rule', j[1], j[2], {True: 'IN TIME', False: 'OFF', None: 'NO READING'}[ok], r['e1'], r['e2'], r['e3'], ' '.join('%+.3f' % q for q in r['four']), r['les'], r['crash'], r['books'], w))
             say('  %-13s mean of the four %+.3f; Andromeda is seen at %+.3f +- 0.12, so %+.1f errors apart' % ('law on record' if one else 'the rule', np.mean(m), SEEN[f], (np.mean(m) - SEEN[f]) / .12))
         bad = ['share %s history %d' % q[:2] for q in on[0] if q[2] is False]
