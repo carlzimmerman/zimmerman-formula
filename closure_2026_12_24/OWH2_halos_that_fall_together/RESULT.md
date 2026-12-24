@@ -6,21 +6,23 @@
 
 <!-- counts -->
 
-| state at 11:52 EST | canonical | alt |
+| state at 11:54 EST | canonical | alt |
 |---|---|---|
 | **merger vote,** two equal halos, 1e9 Msun: on the law, worst miss in dex (line 0.10) | 8 of 8, worst +0.051 | 8 of 8, worst +0.037 |
 | 1e10 Msun | 8 of 8, worst +0.071 | 8 of 8, worst +0.087 |
 | 1e11 Msun | 8 of 8, worst +0.080 | 8 of 8, worst +0.086 |
 | 3e11 Msun | 7 of 7, worst +0.086 | 8 of 8, worst +0.076 |
-| control: the same energy, one halo (1e10, 1e11) | 14 of 14 run on the law | 14 of 14 run on the law |
+| control: the same energy, one halo (1e10, 1e11) | 16 of 16 run on the law | 16 of 16 run on the law |
 | **satellites, first reading** (addendum A, each halo's own line of rest) | 14 of 22 run broken | 11 of 20 run broken |
-| **satellites, second reading** (addendum B, the line of the two together) | 0 of 17 run broken | 0 of 7 run broken |
-| their size at the end over the start | 0.86 to 1.60 | 0.97 to 1.02 |
-| least share of its own charge a satellite keeps | 0.91 | 0.97 |
+| **satellites, second reading** (addendum B, the line of the two together) | 0 of 20 run broken | 1 of 18 run broken: Leo I |
+| their size at the end over the start | 0.80 to 1.60 | 0.95 to 2.57 |
+| least share of its own charge a satellite keeps | 0.91 | 0.24 |
 
 <!-- end -->
 
-A mass holds with 7 of 8. Known answers and sabotage pass (`owh2_check.out`).
+A mass holds with 7 of 8, so all four hold on both footings whatever the one missing run gives. **Word on alt: THE TWO BECOME ONE.** On canonical the word waits for that run. Known answers and sabotage pass (`owh2_check.out`).
+
+**The satellites are not all run** (26 on each footing; the smallest and slowest come last), so addendum B has no word yet. Leo I on alt breaks with nothing around it too and is left out by name. Known answer: if the Galaxy's moving charge may touch everything, Tucana 4 breaks again on both footings, as it must.
 
 **Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/ADDENDUM_A.md), where the one that goes over pays alone, leaves a rest of the losing halo in the middle and loses half of the histories at 1e10 to 3e11 Msun (its word is that lane's to give).
 
