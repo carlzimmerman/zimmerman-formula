@@ -1,6 +1,6 @@
 # HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos do become one
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D23. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program, no blind second one.
+2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D24. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md) is the one rule left for halos with a push of their own: when charge on the move touches, the pair pays for one bit to go over to the other halo. It passes with both halos laid in one place and the merger's energy shared out by hand, in two programs ([blind one](../OWH2B_blind_pair_pays/RESULT_BLIND.md)). Here two finished halos fall into each other from far away, head on, with the full field equation, and nothing is handed out.
 
@@ -45,7 +45,18 @@
 | 1e11 Msun | 0 of 4, 1 of 3; from the side the two galaxies end 140 to 680 kpc apart | 4 of 4 on both; at 6 billion years only 2 of 4 |
 | 3e11 Msun | not run | breaks, 1 of 4 on both |
 
-**They agree** that the rule fails somewhere on canonical, that nearly all the charge goes over, and that at 1e11 Msun some 6 billion years are not enough. **They do not agree on the light pair,** and the reason is not known. One guess, the number of bits, is being tested (D22). Until that is settled, neither reading of 1e10 Msun should be quoted alone.
+**Why they differ at 1e10 Msun: the start, not the programs** (D22, D24; found afterwards, no vote). OWH3 lays down a halo that ends at R with a warmth set by hand. The halos here are grown by the theory's own law of meetings. They hold about 1.6 times that warmth over most of the halo, and more charge falls in from outside. The same fall here, equal, 6.5 billion years, read out to R/2:
+
+| start | never went over | worst miss |
+|---|---|---|
+| grown halos, as in the vote | 0.07 / 0.01 per cent | -0.044 / +0.019 |
+| **OWH3's start in this program** | **2.6 / 3.3** | **+0.225 / +0.264 at 2.6 kpc** |
+| OWH3's own program | 2.4 / 3.0 | +0.211 / +0.264 at 2 to 3 kpc |
+| OWH3's start, 1.6 times the warmth | 0.5 / 0.7 | +0.077 / +0.116 |
+| grown halos without what lies beyond R | 0.1 / 0.7 | -0.051 / +0.118 |
+
+- **Given the same start, two programs written apart, with different equations for the push, agree to 0.02 dex.** With 8,000 bits in place of 80,000 nothing changes ([output](hop4a_grain.out)).
+- **What it means for the rule:** it makes one halo of two light ones only if they come warm enough. Grown halos do, with little to spare on alt. A halo with a third less heat leaves a few per cent behind, and those spoil the middle. So the 1e10 column above holds for halos with these histories, not for every halo.
 
 **Expected, written before:** first box ONE 0.3, ALL BUT ONE 0.2, IT DOES NOT 0.35, NO WORD 0.15; addendum ONE 0.4, ALL BUT ONE 0.2, IT DOES NOT 0.2, NO WORD 0.2. It came out worse than I expected.
 
