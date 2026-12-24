@@ -1,6 +1,6 @@
 # OWH1 result: with each halo keeping to itself all but one or two of 26 satellites hold, but by the letter two halos that merge do not become one, and that shuts it. The rule goes on in OWH2, where the pair pays
 
-2026-12-24, state of 12:52 EST. [Page](FROZEN_CRITERIA.md) 96a9bdb94c (alone), program 501ee2f229, [departure D1](DEPARTURES.md) 21c512d278. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program. **The main set is all in.** Still computing: the second control on alt (nothing around the satellite, 24 of 26). Not run: three rows (ten times the unattached charge, another seed, the measured weight as a gift); they could only have added FRAGILE to a rule that is shut already.
+2026-12-24. [Page](FROZEN_CRITERIA.md) 96a9bdb94c (alone), program 501ee2f229, [departure D1](DEPARTURES.md) 21c512d278. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program. The main set and both controls are in. Not run: three rows (ten times the unattached charge, another seed, the measured weight as a gift); they could only have added FRAGILE to a rule that is shut already.
 
 **The rule:** calm charge pushes and touches only charge of its own halo. Gravity is common.
 
@@ -10,7 +10,7 @@
 | broken | Fornax, Leo I | Ursa Minor |
 | broken with nothing around it too, so left out by name | Leo I, Sculptor | Leo I |
 | **counted** | **1 of 24: ALLOW** | **1 of 25: ALLOW** |
-| inside for 8 billion years | Fornax and Leo II break: still ALLOW | Leo II breaks (24 of 26 run) |
+| inside for 8 billion years | Fornax and Leo II break: still ALLOW | Leo II breaks: still ALLOW |
 | under [OBY1](../OBY1_each_halo_is_one_body/RESULT_ADDENDUM_A.md)'s rule | 5 of 25, STRAIN | 5 of 25, STRAIN |
 
 Tucana 4, Reticulum 2 and Pegasus 4 hold here on both footings; the first two break under OBY1's rule. Fornax swells to 1.8 times its size with nothing around it (broken is over 2), so its loss is partly the program's.
