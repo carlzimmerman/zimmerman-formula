@@ -1,7 +1,7 @@
 """OWH7: a small halo (share f = 0.15) falls into a big one, under two rules. FROZEN_CRITERIA.md.
 
-    python3 -B owh7.py build
-    python3 -B owh7.py run SETS [WORKERS]     SETS: alone,sabotage,M,P
+    python3 -B owh7.py build [grown]
+    python3 -B owh7.py run SETS [WORKERS]     SETS: alone,sabotage,M,P,Pg,alonePg
     python3 -B owh7.py grade                  writes owh7.out
 
 The program is OWH3's owh3.c with one start added at build time (owh7.c is written out, so that it can be read). Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled."""
@@ -18,7 +18,9 @@ import owh3
 E = os.path.join(HERE, "..", "..", "_external_data", "owh7")
 RUNS = os.path.join(E, "runs")
 EXE = os.path.join(E, "owh7")
-RULE = {"M": " motion=1", "P": ""}
+EXG = os.path.join(E, "owh7_grown")  # D3: built after owh3.c learnt prof=1
+RULE = {"M": " motion=1", "P": "", "Pg": " prof=1"}
+SAY = {"M": "only motion pays", "P": "the pair pays", "Pg": "the pair pays, warmth of grown halos; row, no vote"}
 FINE = {"1e10": "", "1e11": " resp=1"}
 F = .15
 
@@ -46,8 +48,8 @@ def jobs(s):
             if s in RULE:
                 for q, r in owh3.ORB.items():
                     o["%s_%s_%s_%s" % (s, f, m, q)] = b + r + RULE[s]
-            elif s == "alone":
-                o["alone_%s_%s" % (f, m)] = "tend=6.5 tr=.25 mb=%g a0=%s one=1 nc=1200 ns=1200%s" % (float(m) * F, a, FINE[m])
+            elif s in ("alone", "alonePg"):
+                o["%s_%s_%s" % (s, f, m)] = "tend=6.5 tr=.25 mb=%g a0=%s one=1 nc=1200 ns=1200%s%s" % (float(m) * F, a, FINE[m], RULE["Pg"] if s != "alone" else "")
             elif f == "canonical":
                 o["sabotage_%s_%s" % (f, m)] = b + owh3.ORB["tenth_1"] + " nojoin=1"
     return o
@@ -58,7 +60,7 @@ def one(j):
     if os.path.exists(p) and "\nRUN" in open(p).read():
         return
     with open(p, "w") as g:
-        subprocess.run([EXE] + j[1].split(), stdout=g, stderr=subprocess.STDOUT)
+        subprocess.run([EXG if "prof=1" in j[1] else EXE] + j[1].split(), stdout=g, stderr=subprocess.STDOUT)
     print(j[0], "in", flush=True)
 
 
@@ -83,7 +85,7 @@ def grade():
     O = []
     say = lambda s: (O.append(s), print(s))
     say("OWH7: a small halo, share %.2f, falls into a big one. Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled" % F)
-    for n in jobs("alone"):
+    for n in {**jobs("alone"), **jobs("alonePg")}:
         r = load(n)
         say("known    %-24s %s" % (n, "%s worst %+.3f at %.1f kpc, energy strays %.4f" % ("PASS" if max(abs(z) for z in r["lm"][:10]) <= .05 else "FAIL", r["worst"], r["at"], r["stray"]) if r else "not run"))
     for n in jobs("sabotage"):
@@ -112,7 +114,7 @@ def grade():
                 say("  %s %-9s %s: %d on the law, %d off, %d open: %s" % (s, f, m, yes, no, open_, {True: "HOLDS", False: "DOES NOT", None: "not settled"}[h[m]]))
             v = list(h.values())
             w = "NO WORD" if None in v and full else "not settled" if None in v else "SMALL HALOS JOIN" if all(v) else "THEY DO NOT" if not any(v) else "ONE MASS ONLY (%s)" % [m for m in h if h[m]][0]
-            say("WORD rule %s (%s) %s: %s%s; one program" % (s, "only motion pays" if s == "M" else "the pair pays", f, w, "" if full else " (not all run)"))
+            say("WORD rule %s (%s) %s: %s%s; one program" % (s, SAY[s], f, w, "" if full else " (not all run)"))
     open(os.path.join(HERE, "owh7.out"), "w").write("\n".join(O) + "\n")
 
 
@@ -121,7 +123,7 @@ if __name__ == "__main__":
         os.makedirs(RUNS, exist_ok=True)
         c = os.path.join(HERE, "owh7.c")
         open(c, "w").write(source())
-        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", EXE, c, "-lm"], check=True)
+        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", EXG if sys.argv[2:] == ["grown"] else EXE, c, "-lm"], check=True)
     elif sys.argv[1] == "run":
         J = [j for s in sys.argv[2].split(",") for j in jobs(s).items()]
         with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 8) as p:
