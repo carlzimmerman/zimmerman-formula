@@ -21,6 +21,7 @@ MASS = ["1e10", "1e11"]
 ORB = {"head_on": "rp=0 seed=1", "tenth_1": "rp=.1 seed=2", "tenth_2": "rp=.1 seed=3", "fifth": "rp=.2 seed=4"}
 ROWS = {"cold": "uf=0", "bits": "nc=8000 ns=8000", "rest": "rest=.333333"}
 FREE = {"free": "free=1"}
+WARM = "uf=.8"  # D12, a row beside, the light pair only
 
 
 def jobs(s):
@@ -32,6 +33,8 @@ def jobs(s):
         o["slope_two"] = "test=2 mb=1e11 rp=1 nc=1000"
         o["slope_far"] = "test=2 mb=1e11 rp=4 nc=1000"
         return o
+    if s == "warm":
+        return {n.replace("vote", "warm", 1): z + " " + WARM for n, z in jobs("vote").items() if "_1e10_" in n}
     for f, a in FT.items():
         for m in MASS:
             b = "tend=6.5 tr=.25 mb=%s a0=%s " % (m, a)

@@ -47,3 +47,11 @@
 Read like this, set down before any of it is in: the share that never goes over, and the worst miss, against the number of calm bits.
 - Both fall clearly from half to twice the bits (the share by a factor of 2 or more): **the light pair's miss is grain, at least in part.** Then the row is run on the other three orbits too, the page's first lines say so, and 0 of 4 at 1e10 Msun is not to be quoted without it.
 - Neither falls: grain is not the reason, and the two programs differ for another one (the push without curl, the core, the time).
+
+**D12.** Written 24 December, 17:25 EST, before any run of it. The other program (HOP4) now has its light pair with 8,000 calm bits too, and it still ends on the law with 0.01 to 0.15 per cent left. So grain is not its reason, and here, too, half the bits leave about the same share so far (2.7 per cent at 1.25 billion years). What does differ is the warmth at the start: here it was set by hand, half the square of the flat round speed (`uf` 0.5). In HOP4's grown halos, which got theirs from their own growth, it is 1.4 to 1.8 times that from 2 kpc out to R, and 0.55 times inside 2 kpc. Warmth is what pays.
+So a row is added, **`warm`: `uf` 0.8** (1.6 times), the light pair on all four orbits, both footings. It is the better start, for it is measured in halos that grew, but it is known from the other program, and it is chosen after my vote missed. So:
+- The vote and its word stay as they are.
+- 3 of 4 on the law on a footing: the light pair's miss **hangs on the start that I set by hand,** and the first lines of the page say so. 0 of 4 at 1e10 Msun is then not to be quoted without it.
+- Fewer: the start is not the reason, or not alone.
+- Inside 2 kpc this start is warmer than the grown halos by about 3. That helps the middle, where the miss is. A good reading is therefore an upper bound on what warmth does.
+The runs with twice the bits (D11) sleep meanwhile; if they are not finished, the page says that D11 was read on half the bits alone.
