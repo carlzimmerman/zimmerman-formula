@@ -2,6 +2,8 @@
 
 TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: FROZEN_CRITERIA.md (committed before any forecast was set beside a speed of this sample); ADDENDUM_A1.md.
 
+> **Note, 2026-12-24 ([LWT1](../../closure_2026_12_24/LWT1_line_width_reading/RESULT.md)):** the word below may no longer be quoted alone. It turned every line width into an edge speed by one rule. The law itself asks for narrower lines in gas-rich discs, because stars lie close in and gas far out. With each line built and compared as a line, these same discs give -0.007 to -0.039 (canonical) and -0.011 to -0.043 (alt) in two programs, which do not agree on how much is left; the law HOLDS on them in both, by full errors of 0.023 and 0.041. Halos tied to star mass hold as well. The slow edges in measured curves (resolved check, A2) use no widths and stay. The frozen word below is left as it was.
+
 ## Words
 
 | | canonical | alt |

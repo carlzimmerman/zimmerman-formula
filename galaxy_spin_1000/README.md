@@ -1,16 +1,16 @@
 # galaxy_spin_1000: a thousand ideas for one puzzle
 
-**The puzzle.** At equal ordinary mass (stars + gas), discs with more gas turn slower: about 13 per cent in speed for each tenfold rise of gas over stars, 3.3 errors, fragile ([GSH1](../closure_2026_12_22/GSH1_gas_share_of_equal_discs/RESULT.md)). The law on ordinary matter alone says they should turn alike. The effect sits at the disc's edge, not inside, and small companions far out show it as well ([CGS1](../closure_2026_12_24/CGS1_companions_by_gas_share/RESULT.md)).
+**The puzzle.** At equal ordinary mass (stars + gas), discs with more gas turn slower: about 13 per cent in speed for each tenfold rise of gas over stars, 3.3 errors, fragile ([GSH1](../closure_2026_12_22/GSH1_gas_share_of_equal_discs/RESULT.md)). **Corrected 2026-12-24 ([LWT1](../closure_2026_12_24/LWT1_line_width_reading/RESULT.md)): that number came from line widths, and the way they were read adds about 0.055 dex to it. Read as lines, 2 to 13 per cent is left, depending on how stray discs and mass errors are treated, and widths no longer break the law. The lag at the measured edges and in the companions stays.** The law on ordinary matter alone says they should turn alike. The effect sits at the disc's edge, not inside, and small companions far out show it as well ([CGS1](../closure_2026_12_24/CGS1_companions_by_gas_share/RESULT.md)).
 
 **What this is.** [IDEAS.md](IDEAS.md) holds 1,000 ideas in 20 families of 50. **They are ideas, not results, and none is a solution.** Families 1 to 8, 11, 14, 15, 17 and 18 are mostly possible causes. Families 9, 10, 12 and 13 are ways the trend could be a reading error. Families 16, 19 and 20 are witnesses, proofs and tests that would tell causes apart. They were written in one sitting by one AI session and not judged by a second one. They were set against this project's own lanes, by memory of the record and spot searches, **not against the published literature**: many surely have relatives in print. "New" here means "not run here as far as we know".
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 548 |
+| now | data or tools for a first check should be at hand or public | 544 |
 | calculate | needs a calculation first | 229 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
-| run | tested in a lane since the list was written | 6 |
+| run | tested in a lane since the list was written | 10 |
 
 States are quick judgements, not votes.
 
@@ -46,7 +46,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 |---|---|---|---|
 | 1, **run** | 934, 935, 946, 1000 | Is the law an upper limit: do misses fall to one side, and scatter more in gas-rich discs? | **[ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md), 2026-12-24: CANNOT TELL by its rules, leaning no.** With tilt cancelled the misses are even and scatter does not grow with gas share |
 | 2, **run** | 514, 511 | Compare rings at equal pull. Does the trend go away? | **[EQP1](../closure_2026_12_24/EQP1_rings_at_equal_pull/RESULT.md), 2026-12-24: GOES AWAY by its rule, FRAGILE, but the rule asked too little.** The trend by place in the disc stays, so a new curve in pull does not mend the law. Its lead, that rings further out are slow in all discs, was tested on 82 never-read discs in **[RGO1](../closure_2026_12_24/RGO1_rings_further_out/RESULT.md): NOT SHOWN**, two programs. The smallest discs do not do it. Above 10^9 suns gas share does nothing beside distance outward; line widths and companions do not agree (CAR1) |
-| 3 | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | could remove the line-width witness, though not the edges |
+| 3, **run** | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | **[LWT1](../closure_2026_12_24/LWT1_line_width_reading/RESULT.md), 2026-12-24: NOT REPEATED, the two programs got different words.** Both agree that the reading adds about 0.055 to the slope (the law itself asks for narrower lines in gas-rich discs, because stars lie close in and gas far out), that tilts and blur do not make the trend, and that widths then do not break the law. How much is left, -0.01 to -0.06, is open. Edges and companions stay |
 | 4 | 1, 2, 42, 932, 949 | Does the missing pull follow spin, and with which run in radius? | the front-runner |
 | 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; could kill the front-runner |
 | 6 | 152, 192, 193 | Has the charge not yet answered to late gas? | the chief rival; needs star ages, 888 discs on disk |

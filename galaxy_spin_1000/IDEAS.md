@@ -637,7 +637,7 @@ A hydrogen line is a sum over a disc, a tilt and a beam.
 
 | no. | idea | how it would work | first check | state |
 |---|---|---|---|---|
-| 551 | **Line width follows gas profile** | A single-dish width weighs speeds by gas. Wide gas discs give more weight to the outer part, star-rich ones to the inner peak. | Star-rich curves peak inside and decline: width reads the peak. Right sign. Build widths from SPARC curves with each disc's own gas. | now |
+| 551 | **Line width follows gas profile** | A single-dish width weighs speeds by gas. Wide gas discs give more weight to the outer part, star-rich ones to the inner peak. | LWT1: in part. The law itself asks for narrower lines in gas-rich discs, since stars lie close in and gas far out; reading widths as lines takes about 0.055 off the slope. What is left, -0.01 to -0.06, two programs do not agree on. Edges and companions untouched. | run |
 | 552 | **Peak speed against edge speed** | Width at 20 per cent follows the fastest gas. | Read the slope from both widths; FASHI lists both. | now |
 | 553 | **Gas motion counted as turning** | Random gas motion widens the line of slow discs and passes for speed. | Lifts gas-rich dwarfs, the wrong sign: taking it out makes the puzzle a little worse. | leans dead |
 | 554 | **Horns lost in noise** | At low signal, the width is cut at the noise. | Gas-poor discs have weaker signal: widths cut short. Wrong sign. | leans dead |
@@ -648,9 +648,9 @@ A hydrogen line is a sum over a disc, a tilt and a beam.
 | 559 | **Bulge makes discs look round** | Bulge light lowers the seen flattening. | Tilt underrated, speed overrated in star-rich discs: right sign. Use disc-only shapes. | now |
 | 560 | **Tilt from outer contours** | A star-rich disc's half-light shape is ruled by its bulge, its outer contour by the disc. | Swap the shape source in GSH1's table; the Siena atlas has both. | now |
 | 561 | **Bars fake a tilt** | A bar stretches the shape. | Star-rich discs have more bars. Tilt overrated: speed underrated, wrong sign. | leans dead |
-| 562 | **Arms fake a tilt** | Open arms in gas-rich discs stretch the shape. | Tilt overrated, speed underrated in gas-rich discs: right sign! Test: does the trend shrink in edge-on discs? | now |
-| 563 | **Trend against tilt** | Any tilt error dies toward edge-on. | Split GSH1 at 60, 70, 75 degrees. | now |
-| 564 | **Blur rounds small discs** | Image blur lowers the tilt of small discs and so raises their speed. Star-rich discs are smaller on the sky: right sign. | Cut by disc size over blur and watch the slope. | now |
+| 562 | **Arms fake a tilt** | Open arms in gas-rich discs stretch the shape. | LWT1: no. The trend of the widths is the same at every viewing angle, edge-on too; picture and gas tilts agree on 157 discs. | run |
+| 563 | **Trend against tilt** | Any tilt error dies toward edge-on. | LWT1: it does not die; the widths' own slope is -0.05 to -0.06 from 30 degrees to edge-on. | run |
+| 564 | **Blur rounds small discs** | Image blur lowers the tilt of small discs and so raises their speed. Star-rich discs are smaller on the sky: right sign. | LWT1: no. The trend is weaker in small discs, not stronger. | run |
 | 565 | **Bent gas against stars** | Gas and stars at different tilts. | Second order bias: compute mean of the ratio over random 5 to 10 degree offsets. | now |
 | 566 | **Light's axis is not the gas axis** | Arms and dust turn the axis of light, so slits read low. | Compare slit-based with map-based curves of the same discs. | now |
 | 567 | **Steepness of the line's edges** | A falling outer curve piles gas near the peak speed and makes steep line edges, a rising one soft edges. | Measures the outer curve for 8,500 discs without a single map. | now |

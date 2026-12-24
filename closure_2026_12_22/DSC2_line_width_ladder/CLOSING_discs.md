@@ -27,6 +27,8 @@ This concerns the law acting on ordinary matter ALONE. It does not test a versio
 | **GSH1 A2: edge against inside, single galaxies** | 164 | **REPEATS, FRAGILE** | **REPEATS, FRAGILE** | same words |
 | **THQ1: level, spread and gas share at once** (another session) | 7,904 | **HALOS NEARER, FRAGILE** | **HALOS NEARER, FRAGILE** | same words |
 
+> **Note, 2026-12-24:** GSH1's row on 8,523 line widths may no longer be quoted alone. Reading widths as lines and not as edge speeds takes about 0.055 off its slope, and the law then holds; how much is left, two programs do not agree on ([LWT1](../../closure_2026_12_24/LWT1_line_width_reading/RESULT.md)). THQ1's gas-share part read widths the same way and was not run again. GSH1 A2 and the measured curves stay.
+
 ## What stands
 
 1. The law needs no number for any disc; every halo model here needs a halo mass and a concentration, from a recipe or a simulation.
