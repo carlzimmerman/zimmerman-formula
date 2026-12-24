@@ -14,9 +14,11 @@ for f in ("canonical", "alt"):
         say("  %s: size now/measured, spread now/measured, charge inside the half-light radius now/start, own charge left, met per charge, change of speed per touch at arrival speed over the speed that frees, Gyr since entry" % c)
         for n in NAMES:
             if CL[n] == c and n in m: x = m[n]; say("    %-17s %.2f %.2f %.2f %.2f  %.1f  %.1f  %.2f  %s" % (n, x["size"], x["sig"] / x["start"], x["Min"], x["own"], x["met"], .075 * x["vin"] / x["vesc"], x["gyr"], "BROKEN" if x["broken"] else ""))
-    for r in "a_Mb5 b_Mb8 c_LMC d_half e_K333 f_deep g_compact h_light i_sigma j_fine".split():
+    for r in "a_Mb5 b_Mb8 c_LMC d_half e_K333 f_deep g_compact h_light i_sigma j_fine x_K167".split():
         q = load(f, r)
-        if q: say("  row %-10s %d of %d run, broken %d: %s%s; %s" % (r, len(q), len(NAMES), sum(x["broken"] for x in q.values()), word(q), "" if word(q) == word(m) else "  <- TURNS", ", ".join(n for n in q if q[n]["broken"])))
+        e = load(f, "early_" + r); ne = sum(x.get("broken", False) for x in e.values())
+        if e: say("  row %-10s early arrivals: %d of %d run, broken %d of %d with an early date" % (r, len(e), len(NAMES), ne, sum("broken" in x for x in e.values())))
+        if q: say("  row %-10s %d of %d run, broken %d: %s%s; %s" % (r, len(q), len(NAMES), sum(x["broken"] for x in q.values()), word(q), "" if word(q) == word(m) else "  (not all run)" if len(q) < len(NAMES) else "  <- TURNS", ", ".join(n for n in q if q[n]["broken"])))
     for t in ("push", "push_K0"):
         q = load(f, t)
         if q:

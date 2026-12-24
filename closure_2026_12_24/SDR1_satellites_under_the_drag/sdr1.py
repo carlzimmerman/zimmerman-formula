@@ -18,7 +18,7 @@ def one(z, foot, row, push=False, early=False):
         q = o.latest(z, H, .15 * K * w, K * w, lmc)
         if q is None: return dict(name=z["name"], kind="not touched", broken=False)
         tab, m, T, kind = q
-    t0 = time.time(); kw.setdefault("N", 5000 if row in ({}, ROWS["j_fine"]) or push or early else 2000)
+    t0 = time.time(); kw.setdefault("N", 5000 if row in ({}, ROWS["j_fine"]) or push or (early and not row) else 2000)
     if kw.get("light"): kw["N"] = 1000
     r = b.run(z["Ms"], z["Rh"], sig, tab, foot, a=a, push=push, **kw); s0 = r["start"] if kw.get("light") else sig
     r.update(name=z["name"], kind=kind, met=m, gyr=T, vin=float(np.linalg.norm(tab[0, 2:5])), sec=time.time() - t0, broken=bool(b.broken(r, s0))); return {k: (float("%.5g" % v) if isinstance(v, float) else v) for k, v in r.items()}
@@ -69,4 +69,5 @@ if __name__ == "__main__":
         for z in o.satellites(): print("%-18s %s Rh %.3f kpc, spread %.1f +- %.1f, stars %.1e Msun, now at %.0f kpc, orbit without drag %.0f to %.0f" % (z["name"], "classical" if z["classical"] else "faint    ", z["Rh"], z["sig"], z["esig"], z["Ms"], np.linalg.norm(z["X"]), z["peri"], z["apo"]))
     if c[0] == "run": [job(f, r) for r in c[2].split(",") for f in c[1].split(",")]
     if c[0] == "early": [job(f, "early", early=True) for f in c[1].split(",")]
+    if c[0] == "earlyrow": ROWS["early_" + c[2]] = ROWS[c[2]]; job(c[1], "early_" + c[2], early=True)
     if c[0] == "push": [job(f, "push", push=True) for f in c[1].split(",")]
