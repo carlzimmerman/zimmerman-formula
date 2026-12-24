@@ -1,10 +1,11 @@
 /* HOP3; information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
    HOP2's law of meetings for any number of marks. kk: 0 no mark, 1.. NK-1 the mark; negative: goes over to -kk at the end of the step. ym[m][i]: depth of mark m's push at charge i.
    In a touch between marks the one whose own push is the shallower at its place (S) gets all lost motion as warmth and may go over to the other's push. Price: ym[to]-ym[from] at its place, mean of before and after the step.
+   HELP 1 (DEPARTURES D6, beside): the partner's purse helps in every case.
    Inside its own push it pays alone; where it has none, from its own purse and then its partner's. */
 #define NK 3
 typedef struct{int purse,nopay,strict;double paid,least;long joins;}HP;
-static double ym[NK][60001],ye[NK][60001],REST2=0,NOJOIN=0;static long nrest=0;static int NM_=1; /* NM_: marks in use */
+static double ym[NK][60001],ye[NK][60001],REST2=0,NOJOIN=0,HELP=0;static long nrest=0;static int NM_=1; /* NM_: marks in use */
 static void depths(const XC*x,int n,const double*r,const double*m,const double*f,const double*kk,double*w,double*C,double Y[NK][60001]){
   for(int k=1;k<=NM_;k++){for(int i=0;i<n;i++)w[i]=(f[i]>0)*(kk[i]==k);xdepth(x,n,r,m,w,C,Y[k]);}}
 static long xmeetH(XC*x,HP*hp,int n,const double*r,double*v,double*L,const double*m,double*f,double*kk,double*u_,double*w,char*st,double h,int*bi,double*C,double*y,double*yo){
@@ -28,7 +29,7 @@ static long xmeetH(XC*x,HP*hp,int n,const double*r,double*v,double*L,const doubl
           if(S>=0)si=S==i;}
         u_[i]+=si*E;if(both)u_[j]+=(1-si)*E;
         if(S>=0&&!(NOJOIN>0)&&(S==i||both)){int t=S==i?j:i,ko=kk[S],kt=kk[t]<0?-kk[t]:kk[t];if(kt>0&&kt!=ko){if(!have_y){depths(x,n,r,m,f,kk,w,C,ym);have_y=1;}
-          double Y=ym[kt][S]-ym[ko][S];int alone=ym[ko][S]>0;double have=u_[S]+(!alone?u_[t]:0);
+          double Y=ym[kt][S]-ym[ko][S];int alone=ym[ko][S]>0&&!(HELP>0);double have=u_[S]+(!alone?u_[t]:0);
           if(Y>=0&&have>=Y){jo[nj]=ko;jt[nj]=kt;kk[S]=-kt;ji[nj]=S;jp[nj++]=alone?-1:t;}}}}
       else{x->brk++;if(!(ci&&cj))x->bfree++;x->wbrk+=w2;if(ci){f[i]=2;bi[nb++]=i;}if(cj&&both){f[j]=2;bi[nb++]=j;}}}}
   /* whoever cannot pay the mean price after all stays where it was, the worst first, until all the rest can; after 40 rounds all that lack at once */

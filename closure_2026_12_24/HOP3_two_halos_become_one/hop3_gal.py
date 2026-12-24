@@ -8,7 +8,7 @@ NS = {'1e9': 6000, '1e10': 6000, '1e11': 6000, '3e11': 8000}
 H = ['rat=%d aa=%g tg=%g tau=%g' % (q, a, g, t) for q in (20, 34, 60) for a in (.5, 1) for g, t in ((1.5, .3), (3, 1.5), (6, 2.5))]   # 0 to 5: X 20; 6 to 11: X 34; 12 to 17: X 60, beside
 def run(j):
     f, m, i = j; n = [] if any(x.startswith('n=') for x in ex) else ['n=%d' % NS[m]]
-    try: o = subprocess.run(['nice', '-n', '8', os.path.join(E, 'gal'), 'mb=' + m] + n + SET[f].split() + H[i].split() + ex, capture_output=True, text=True, preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CPU, (LIMIT, LIMIT))).stdout.strip()
+    try: o = subprocess.run(['nice', '-n', '8', os.path.join(E, 'gal_help' if any(x.startswith('help=') for x in ex) else 'gal'), 'mb=' + m] + n + SET[f].split() + H[i].split() + ex, capture_output=True, text=True, preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_CPU, (LIMIT, LIMIT))).stdout.strip()
     except subprocess.TimeoutExpired: o = 'STOP'
     return '|'.join([tag, f, m, str(i), o or 'STOP'])
 if __name__ == '__main__':

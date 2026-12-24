@@ -17,7 +17,7 @@ for f in FT:
         v = V.get((f, m), {}); w = O.get((f, m), {}); full &= len(v) == 8; n = sum(on(d) for d in v.values()); bad += [] if n >= 7 else [m]; g = [d for d in v.values() if d]
         if not g: say('  %-5s Msun: not run' % m); continue
         x = max(g, key=lambda d: abs(float(d['worst']))); mid = lambda k: sorted(float(d[k]) for d in g)[len(g) // 2]
-        say('  %-5s Msun: %d of %d on the law: %s; worst %s dex at %s kpc of R %s; at R %s; at R/2 %s' % (m, n, len(v), 'holds' if n >= 7 else 'DOES NOT HOLD', e(x, 'worst'), x['at'], x['R'], ' '.join(e(v[i], 'edge') for i in sorted(v)), ' '.join(e(v[i], 'half') for i in sorted(v))))
+        say('  %-5s Msun: %d of %d on the law: %s; worst %s dex at %s kpc of R %s; at R %s; at R/2 %s' % (m, n, len(v), 'holds' if n >= 7 else 'not all run yet' if len(v) < 8 else 'DOES NOT HOLD', e(x, 'worst'), x['at'], x['R'], ' '.join(e(v[i], 'edge') for i in sorted(v)), ' '.join(e(v[i], 'half') for i in sorted(v))))
         say('        strangers over ordinary matter, middle run: inside R %.3f, R/2 %.3f, R/10 %.4f. HOP1 without the clause, beside: %d of %d on the law; at R %s' % (mid('loose'), mid('looseh'), mid('loosec'), sum(on(d) for d in w.values()), len(w), ' '.join(e(w[i], 'edge') for i in sorted(w))))
     W[f] = bad if full else None; say('  THE WORD, %s: %s' % (f, word(W[f])))
 for tag, name in (('all', '(a) all strangers'), ('quarter', '(b) a quarter strangers'), ('twelfth', '(c) at rest below a twelfth'), ('third', '(d) at rest below a third'), ('seed2', '(e) another seed'), ('none', 'beside: no strangers')):

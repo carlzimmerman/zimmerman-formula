@@ -20,7 +20,7 @@ for f in FT:
     say('== %s ==' % f); bad, full = [], known
     for m in MS: v = V.get((f, m), {}); full &= len(v) == 8; bad += [] if v and show(f, m, v) >= 7 else [m]
     W[f] = bad if full else None; say('  THE WORD, %s: %s' % (f, word(W[f])))
-for tag, name in (('quarter', '(a) one to three'), ('late', '(b) merger at 10 Gyr'), ('seed2', '(c) another seed'), ('mixed', '(d) mixed from the beginning'), ('rub', 'beside: without the clause')):
+for tag, name in (('quarter', '(a) one to three'), ('late', '(b) merger at 10 Gyr'), ('seed2', '(c) another seed'), ('mixed', '(d) mixed from the beginning'), ('rub', 'beside: without the clause'), ('help', 'beside, D6: the partner helps to pay'), ('helprub', 'beside, D6: the same without the clause')):
     R = gal(tag)
     for f in FT:
         P = []; bad = [m for m in W[f] or () if m not in ('1e10', '1e11')]; full = True
