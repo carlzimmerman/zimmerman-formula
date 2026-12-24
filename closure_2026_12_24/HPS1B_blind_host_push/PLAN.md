@@ -1,0 +1,25 @@
+# HPS1B plan: the choices the frozen page leaves open
+
+2026-12-24. Second program for [HPS1](../HPS1_host_push_on_satellites/FROZEN_CRITERIA.md), written blind from that page. Committed before any satellite is run with the host's push. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; footings never pooled. Cold dark energy, never a particle.
+
+**Read:** the frozen page; the theory page, sections 2 to 7; GWP14's page, section 2; SDR1's frozen page and list; the satellite table. Nothing else of SDR1, no commit messages. The session's own start screen showed a few recent commit subjects and an index of older lanes; none spoke of the outcome of this question.
+
+## Choices
+
+1. **One equation, one a0.** y is solved for satellite and host together: div D(h) = 4 pi G rho_c / a0, D(e) = max(D0, e/(1+e)) + eps e along h, e = |h|/a0, D anything up to D0 where h = 0. This is the page's E(D) read backward. a0 is the true one everywhere, in the satellite too.
+2. **Mesh.** A three-dimensional box (63^3 inner points; 95^3 in row d) that rides with the satellite's stars, 5 times the satellite's edge wide (at least 8 half-light radii). The host enters through the even field h_ext = -(host's pull at the box's middle) and through the wall: y there is the even field plus the far field of the satellite's charge in the medium as the host sets it. The equation is a convex minimum; it is solved by split steps (linear solve by sine transforms, then the exact root at each cell) until the two halves agree. The satellite's gravity is solved on the same mesh, open far field.
+3. **Forces.** Everything is followed in the host's frame. Stars: host's pull at their own place + satellite's pull. Calm charge: the same + satellite's part of the push (solved field less h_ext) + host's push at its own place (inside the edge -pull, beyond it none). So the change of the host's field across the body is in the motion; only the field equation uses one even value for the box.
+4. **The host.** SDR1's section 1, held still, except in row (e).
+5. **Body H.** With the true a0, a body at rest carries g_c = a0 D(e), e - D(e) = g_N/a0: it needs ordinary matter to hold more than D0 a0. So the gift is given as weight: ordinary matter of the satellite counted w times (same shape as the stars), w fixed so that the stars' spread inside the half-light radius is the measured one; charge at rest on the law out to where D falls to D0. This is SDR1's gift of a0 in other clothes (in weak fields only w x a0 counts) but keeps one a0 in the one equation. The added weight stays with the stars, which is **kind** to holding. If the bare stars (w = 1) already give too large a spread, the charge is cut off at the radius that gives the measured one. **Beside,** a row with the gift put differently: no added weight, the box has its own a0', charge at D = D0 as needed (row g').
+6. **Body L.** w = 1, true a0, charge out to 12.5 times the ordinary mass (what the law gives at its edge).
+7. **Stars:** 4,000 test bodies, Plummer ball, speeds by Eddington's formula in the body's own pull. **Charge:** 40,000 equal bits on quiet shells, at rest.
+8. **Start.** Orbit without drag backward from today. Start = last crossing into the edge. If the orbit was never outside in 10 Gyr, the time inside is 10 Gyr. The host's push is there at once at the start.
+9. **Step** 0.1 of sqrt(R_h/g at R_h). Full mesh runs until the end, or until under 2 per cent of the charge is left inside the satellite's edge round its stars (then the stars go on to today as test bodies in the host and their own ordinary weight), or until the stars are over 10 kpc from their orbit (then the lump goes on as one body, pulled in the share of its ordinary matter, and only its place is read today). If neither comes, the mesh run is cut at 2 Gyr (1 Gyr in the control and the runs with a weaker push) and read there.
+10. **Read-out.** Half-light radius seen from outside, mean of three sides, round the stars' middle (median); spread of stars seen inside the measured radius, one direction, mean of three; place = stars' middle against the orbit without drag. Broken by the page's line at the end; the first time it is broken is kept.
+11. **Row (b)** starts the stars at half the size with the same spread asked. **Row (c)** wind of host charge at rest and touches inside the satellite by GWP14's law. **Row (e)** a wider box in which the host's charge is made of bits too, starting at rest on the law, new bits at rest where the box moves on; both charges in one density, one gravity, one push. **Row (f)** start at half the time.
+12. **Known answer (1)** a small body held in an even field, the force summed over its charge, against 1; light and heavy; mesh 31, 63, 95 and two box widths. Because the wall is not periodic the answer is not forced by the box.
+13. NOT EVALUABLE if (1) is not good to 0.02 with mesh and box, or (2), (3), (4) fail.
+
+Rows are run on all inside satellites if time allows, else what was left out is named.
+
+Termination line: HPS1B; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
