@@ -1,7 +1,7 @@
 """OWH3: two halos on a real orbit in three dimensions, under OWH2's law, no energy given by hand. FROZEN_CRITERIA.md and DEPARTURES.md.
 
-    python3 -B owh3.py build
-    python3 -B owh3.py run SETS [WORKERS]     SETS: known,control,sabotage,vote,cold,bits,rest,gas (joined by commas); runs already in are left alone
+    python3 -B owh3.py build [free]
+    python3 -B owh3.py run SETS [WORKERS]     SETS: known,control,sabotage,vote,cold,bits,rest,gas,free,freecontrol (joined by commas); runs already in are left alone
     python3 -B owh3.py grade                  writes owh3.out
 
 Runs are kept in _external_data/owh3/runs, one text file each. Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled."""
@@ -14,11 +14,13 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.path.join(HERE, "..", "..", "_external_data", "owh3")
 RUNS = os.path.join(E, "runs")
-EXE = os.path.join(E, "owh3_vote")
+EXE = os.path.join(E, "owh3_vote")  # built from commit b18a41b06b; the vote and its rows
+EXF = os.path.join(E, "owh3_free")  # addendum A: the same with heat that runs freely
 FT = {"canonical": "9.3603e-11", "alt": "1.1312e-10"}
 MASS = ["1e10", "1e11"]
 ORB = {"head_on": "rp=0 seed=1", "tenth_1": "rp=.1 seed=2", "tenth_2": "rp=.1 seed=3", "fifth": "rp=.2 seed=4"}
 ROWS = {"cold": "uf=0", "bits": "nc=8000 ns=8000", "rest": "rest=.333333"}
+FREE = {"free": "free=1"}
 
 
 def jobs(s):
@@ -34,11 +36,11 @@ def jobs(s):
         for m in MASS:
             b = "tend=6.5 tr=.25 mb=%s a0=%s " % (m, a)
             t = "%s_%s" % (f, m)
-            if s == "vote" or s in ROWS:
+            if s == "vote" or s in ROWS or s in FREE:
                 for q, r in ORB.items():
-                    o["%s_%s_%s" % (s, t, q)] = b + r + (" " + ROWS[s] if s in ROWS else "")
-            elif s == "control":
-                o["control_" + t] = b + "one=1"
+                    o["%s_%s_%s" % (s, t, q)] = b + r + (" " + {**ROWS, **FREE}.get(s, "") if s != "vote" else "")
+            elif s in ("control", "freecontrol"):
+                o[s + "_" + t] = b + "one=1" + (" free=1" if s == "freecontrol" else "")
             elif f == "canonical":
                 o["%s_%s" % (s, t)] = b + ORB["tenth_1"] + (" notouch=1" if s == "known" else " nojoin=1")
     return o
@@ -50,7 +52,7 @@ def one(j):
     if os.path.exists(p) and re.search(r"^(RUN|GAS|SLOPE)", open(p).read(), re.M):
         return
     with open(p, "w") as g:
-        subprocess.run([EXE] + a.split(), stdout=g, stderr=subprocess.STDOUT)
+        subprocess.run([EXF if "free=1" in a else EXE] + a.split(), stdout=g, stderr=subprocess.STDOUT)
     print(n, "in", flush=True)
 
 
@@ -115,7 +117,7 @@ def grade():
                     T.append("%s %+.3f at %.0f%s (edge %+.2f, of it from bits that never went over %s, strays %.3f, broke %d, left %s/%s)" % (q, r["worst"], r["at"], "" if r["ok"] else " OFF", r["edge"], "%+.3f" % r["others"][r["lm"].index(r["worst"])] if r["others"] else "not printed", r["stray"], r["broke"], *r["left"]))
                     if r["stray"] >= .05:
                         T[-1] += " ENERGY LOST"
-                        if s == "vote":
+                        if s in ("vote", "free"):
                             h["bad"] = 1
                 h[m] = k >= 3
                 say("%-9s %-5s %s  %d of 4 on the law  %s" % (f, s, m, k, "; ".join(T)))
@@ -129,6 +131,14 @@ def grade():
                 turn.append(s + " not all run")
             elif z != w:
                 turn.append("%s: %s" % (s, z))
+        L3 = [load("vote_%s_%s_%s" % (f, m, q)) for m in MASS for q in ORB]
+        off = [r for r in L3 if r and not r["ok"] and r["others"]]
+        say("%-9s of %d runs off the law, in %d more than half of the worst miss is weight of bits that never went over" % (f, len(off), sum(r["others"][r["lm"].index(r["worst"])] > .5 * abs(r["worst"]) for r in off)))
+        if load("free_%s_1e10_head_on" % f):
+            fc = [load("freecontrol_%s_%s" % (f, m)) for m in MASS]
+            fk = all(r and max(abs(z) for z in r["lm"][:10]) <= .05 for r in fc)
+            z = word("free")
+            say("ADDENDUM A %s: %s; lone halos with free heat %s" % (f, {"A REAL COLLISION MAKES ONE HALO": "WITH FREE HEAT ONE HALO", "IT DOES NOT": "NOT EVEN THEN"}.get(z, z) if fk or z == "not all run" else "NO WORD (lone halos)", ", ".join("%+.3f" % r["worst"] if r else "not run" for r in fc)))
         say("WORD %s: %s%s; one program" % (f, w if good and ctl else "NO WORD (a known answer or the control fails or is not in; the vote alone would say: %s)" % w, ", rows that differ: " + "; ".join(turn) if turn else ""))
     open(os.path.join(HERE, "owh3.out"), "w").write("\n".join(O) + "\n")
 
@@ -136,7 +146,7 @@ def grade():
 if __name__ == "__main__":
     if sys.argv[1] == "build":
         os.makedirs(RUNS, exist_ok=True)
-        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", EXE, os.path.join(HERE, "owh3.c"), "-lm"], check=True)
+        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", EXF if sys.argv[2:] == ["free"] else EXE, os.path.join(HERE, "owh3.c"), "-lm"], check=True)
     elif sys.argv[1] == "run":
         J = [j for s in sys.argv[2].split(",") for j in jobs(s).items()]
         with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 8) as p:

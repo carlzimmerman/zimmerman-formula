@@ -133,6 +133,8 @@ static long pairs=0;static int chg[NM],nch=0;static double paid=0,owed=0,lent=0;
     if(!NOJOIN){int z[3]={0};for(int j=0;j<n;j++)if(t[ix[j]]==1)z[k[ix[j]]]++;int g=z[1]>=z[2]?1:2,l=3-g;if(z[l]&&z[g]>z[l])for(int j=0;j<n;j++){int i=ix[j];if(t[i]!=1||k[i]!=l||moves(i))continue;double Y=dep(g,i)-dep(l,i);if(Y>=0&&u[i]>=Y){u[i]-=Y;warmth-=m[i]*Y;paid+=m[i]*Y;chg[nch++]=i;k[i]=g;joins++;ch=1;}}}}
   if(ch){lists();own();double F1=eF[1]+eF[2];
     double o=F1-F0-paid+owed;for(int g=0;g<nch&&fabs(o)>0;g++){int i=chg[g];double y=o/(nch-g)/m[i];if(y>u[i])y=u[i];u[i]-=y;o-=m[i]*y;}lent+=o;if(COLL&&o>0){double w=0;for(int i=0;i<N;i++)if(t[i]==1)w+=m[i]*u[i];double f=o<w?o/w:1;for(int i=0;i<N;i++)if(t[i]==1)u[i]*=1-f;o-=f*w;}owed=o;}}
+/* addendum A: heat runs freely, the warmth of each halo is spread evenly over its own calm charge */
+static int FREE=0;static void even(void){for(int q=1;q<3;q++)if(no[q]){double w=0,M=0;for(int j=0;j<no[q];j++){int i=ord[q][j];w+=m[i]*u[i];M+=m[i];}for(int j=0;j<no[q];j++)u[ord[q][j]]=w/M;}}
 /* ---- books */
 static void books(double*o){double K=0,P=0,W=0;P=direct(1);for(int i=0;i<N;i++){K+=.5*m[i]*(v[i][0]*v[i][0]+v[i][1]*v[i][1]+v[i][2]*v[i][2]);W+=m[i]*u[i];}
   own();o[0]=K;o[1]=P+eP;o[2]=eF[1]+eF[2];o[3]=W;}
@@ -152,7 +154,7 @@ static double lawy(double y){return .5*(y+sqrt(y*y+4*y));}
 int main(int ac,char**av){double seed=1,rp=0,tend=6.5,h=5e-4,kc=500,wb=900,q=.15,one=0,nc=4000,ns=4000,uf=.5,tr=0,test=0,ah=0,resp=2,tq=0;
   for(int i=1;i<ac;i++){char*s=av[i],*e=strchr(s,'=');if(!e){printf("unknown %s\n",s);return 3;}double z=atof(e+1);*e=0;
 #define P_(n,w) else if(!strcmp(s,n))w=z;
-    if(0);P_("mb",MB)P_("a0",A0)P_("rp",rp)P_("seed",seed)P_("tend",tend)P_("h",h)P_("k",kc)P_("wb",wb)P_("q",q)P_("one",one)P_("nc",nc)P_("ns",ns)P_("uf",uf)P_("tr",tr)P_("test",test)P_("nojoin",NOJOIN)P_("notouch",NOTOUCH)P_("rest",REST)P_("ah",ah)P_("resp",resp)P_("es",ES)P_("hc",HC)P_("th",TH)P_("lf",LF)P_("cal",CAL)P_("coll",COLL)P_("core",CORE)P_("eta",ETA)P_("hmin",HMIN)P_("rs",RS)P_("lb",LB)P_("calm0",tq)else{printf("unknown %s\n",s);return 3;}}
+    if(0);P_("mb",MB)P_("a0",A0)P_("rp",rp)P_("seed",seed)P_("tend",tend)P_("h",h)P_("k",kc)P_("wb",wb)P_("q",q)P_("one",one)P_("nc",nc)P_("ns",ns)P_("uf",uf)P_("tr",tr)P_("test",test)P_("nojoin",NOJOIN)P_("notouch",NOTOUCH)P_("rest",REST)P_("ah",ah)P_("resp",resp)P_("es",ES)P_("hc",HC)P_("th",TH)P_("lf",LF)P_("cal",CAL)P_("coll",COLL)P_("core",CORE)P_("eta",ETA)P_("free",FREE)P_("hmin",HMIN)P_("rs",RS)P_("lb",LB)P_("calm0",tq)else{printf("unknown %s\n",s);return 3;}}
   A0*=3.15576e16*3.15576e16/3.08568e19;setup();X.k=kc*CM*200*KMS;X.wb=wb*KMS;X.q=q;X.G=G;X.a0=A0;X.e2=EP2;X.bg=0;X.D0=D0;X.sl=SL;LINE=REST*pow(G*MB*A0,.25);X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int i=0;i<20;i++)U01();
   if(test==2){NCT=one?1:2;double off=one?0:rp*20;galaxy(MB,8/(1+sqrt(2.)),(int)nc,200,0,1);if(!one){int n1=N;galaxy(MB*.6,8/(1+sqrt(2.)),(int)nc,200,0,2);for(int i=n1;i<N;i++){x[i][0]+=off;x[i][1]-=.3*off;}c[2][0]=off;c[2][1]=-.3*off;for(int i=0;i<N;i++)if(t[i]==1&&U01()<.3)k[i]=3-k[i];}
     lists();for(int i=0;i<N;i++)if(t[i]==1){x[i][0]*=1.1;x[i][1]+=.002*x[i][0]*x[i][0];x[i][2]*=.8;}middles();fastf();double worst=0,wy=0,Sx[3]={0};for(int i=0;i<N;i++)for(int d=0;d<3;d++)Sx[d]+=m[i]*as_[i][d];
@@ -173,7 +175,7 @@ int main(int ac,char**av){double seed=1,rp=0,tend=6.5,h=5e-4,kc=500,wb=900,q=.15
     /* the inner step follows the stiffest place of the push: where a halo's own pull comes near a0 the push is a wall */
     double left=H;while(left>1e-9*H){double hs=ETA/sqrt(stiff+1e-9);if(hs>h)hs=h;if(hs<HMIN)hs=HMIN;int n=(int)ceil(left/hs-1e-9);hs=left/n;left=n>1?left-hs:0;nstep++;
       for(int i=0;i<N;i++){for(int d=0;d<3;d++){v[i][d]+=.5*hs*as_[i][d];x[i][d]+=hs*v[i][d];}}
-      middles();owedt+=hs;fastf();for(int i=0;i<N;i++)for(int d=0;d<3;d++)v[i][d]+=.5*hs*as_[i][d];if(owedt>=1.99*h||!left){int j0=joins+brk;touch(owedt);owedt=0;if(joins+brk!=j0)fastf();}}
+      middles();owedt+=hs;fastf();for(int i=0;i<N;i++)for(int d=0;d<3;d++)v[i][d]+=.5*hs*as_[i][d];if(owedt>=1.99*h||!left){int j0=joins+brk;touch(owedt);owedt=0;if(FREE)even();if(joins+brk!=j0)fastf();}}
     middles();slowf();for(int i=0;i<N;i++)for(int d=0;d<3;d++)v[i][d]+=.5*H*ae[i][d];tt+=H;step++;
     int late=tt>tend-1&&step%8==0,show=tr>0&&tt>=nb;if(late||show){nst=0;for(int i=0;i<N;i++)if(t[i]==0)st[nst++]=i;int big=no[1]>=no[2]?1:2;if(!cnt&&!(tt>nb&&nb>0&&0))for(int d=0;d<3;d++)sc[d]=c[1][d];mid(st,nst,sc,0,1,4);double ms[11]={0},ma[11]={0},mi[2]={0},mn[11]={0};int sm=3-big;
       for(int i=0;i<N;i++){double r2=0;for(int d=0;d<3;d++){double e=x[i][d]-sc[d];r2+=e*e;}for(int g=0;g<11;g++)if(r2<rm[g]*rm[g]){ma[g]+=m[i];if(t[i]==0)ms[g]+=m[i];else if(k[i]==sm)mn[g]+=m[i];}if(t[i]==1&&r2<RL*RL)mi[k[i]==sm]+=m[i];}
