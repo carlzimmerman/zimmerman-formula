@@ -3,6 +3,8 @@
 2026-12-24. **Information only: adopts nothing, moves no gate word; the registered label stays UNDECIDED.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone first (d5459ddeea); departures: `DEPARTURES.md`.
 **Not new evidence** for or against a boost: the pairs of WBM2 to WBM11. Form B predicts Newton for wide pairs, so Newton is no win for it.
 
+> **Note added after WBM13, the same day.** Two sentences below are too strong. (1) "The red stars look like two stars seen as one": judged by the partner's colour this holds for about half of the stars more than 0.1 too red; in the rest the partner is red as well. (2) "Such a reading is not on the record": WBM9 had rows without stars odd in colour, and the gap stayed. [WBM13](../WBM13_without_the_double_looking_stars/RESULT.md) made the reading: without the double-looking pairs the two readings still disagree. No number or word of this lane changes.
+
 | part | question | word |
 |---|---|---|
 | A | Is redness mass? | **NOT MASS ALONE**, FRAGILE |
