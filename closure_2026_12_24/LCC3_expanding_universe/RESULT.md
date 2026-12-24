@@ -33,7 +33,7 @@ N is the clock rate, a the size, H = a'/(a N), rho = rest mass over a^3.
 - **Not that the theory is right.** Nothing here touches kappa, 5.41, the threshold, eps, K, q or 900 km/s, or the Milky Way, where the calm-charge form fails.
 - **Nothing new comes out for the expansion.** These are the ordinary equations of cold matter and Lambda. The lane shows that the push, the clock and the calm charge leave them standing. A lam above zero only makes G and Lambda look smaller here, both by the factor 1/(1 + 3 lam/2).
 - **Uniform space is assumed,** with flat slices, and with every field that points somewhere set to zero. Radiation is left out.
-- **Small ripples, gravity waves and the absence of new waves** (RFM3's C8, C5, C6) are still computer algebra. (Added later the same day: the growth of small ripples is now proved in [LCC4](../LCC4_small_ripples/RESULT.md); the rest is not.)
+- **Small ripples, gravity waves and the absence of new waves** (RFM3's C8, C5, C6) are still computer algebra. (Added later the same day: the growth of small ripples is now proved in [LCC4](../LCC4_small_ripples/RESULT.md) and gravity waves in [LCC5](../LCC5_gravity_waves/RESULT.md); the absence of new waves is not.)
 - **The states f are given constants,** matter is dust without random motion, and what changes a state (meetings) is outside the action.
 - **The threshold's rise with the expansion is put in by hand.** X5 shows that the rule RFM3 uses for it is H^2/H0^2 for matter and Lambda. It does not show that the threshold must follow it: X4 holds for every positive threshold function.
 - **Lean checks the proofs, not the reading.** `dens` in the statement was written by hand from RFM3's action. X1 ties it to LCC2's, which was also written by hand.
