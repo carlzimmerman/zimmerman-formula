@@ -25,7 +25,7 @@ rep('printf("BALL stray %.5f of', 'printf("BALL joins %ld paid %.4e least purse 
 rep('calm at the end %.3f\\n",dr/(wm', 'calm at the end %.3f\\n",HX.joins,HX.paid,HX.least*s[0].m/(HX.paid+1e-30),dr/(wm')
 # the lone ball: strangers laid down inside a push never fell into it, so they bring the warmth that falling to their place would have left them (D2)
 rep('energy(o);E0=o[0]+o[1]+o[2]+o[3];', 'energy(o);for(int i=0;i<N;i++)if(s[i].k==0)s[i].u=BP*yy[i];E0=o[0]+o[1]+o[2]+o[3];')
-rep('static double LOOSE=1;', 'static double LOOSE=1,BP=1.2;')
+rep('static double LOOSE=1;', 'static double LOOSE=.5,BP=1.2;')
 rep('P("loose",LOOSE)', 'P("loose",LOOSE)P("bp",BP)')
 rep('s[i].st,ee[i]/A0,s[i].f);', 's[i].st,ee[i]/A0,s[i].f+2*(1-s[i].k));')
 open(E + '/hop1_gal.c', 'w').write(s)

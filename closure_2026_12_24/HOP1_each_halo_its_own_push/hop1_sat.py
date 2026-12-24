@@ -7,7 +7,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + "/../SDR1_satellites_under_the_drag"); E = HERE + "/../../_external_data/hop1"; BIN = E + "/sim"
 import sdr1_orbits as o, sdr1_body as b
 from sdr1_body import G, CM, D0, A0, EPS
-ROWS = dict(main={}, seed2=dict(seed=2), f_Mb8=dict(Mb=8e10, N=2000), g_half=dict(half=1, N=2000), h_light=dict(light=1, N=1000), i_K333=dict(K=333., N=2000), main2000=dict(N=2000), letter=dict(push=1., N=2000), nomarks_free=dict(N=2000, uh=0.))
+ROWS = dict(main={}, seed2=dict(seed=2), f_Mb8=dict(Mb=8e10, N=2000), g_half=dict(half=1, N=2000), h_light=dict(light=1, N=1000), i_K333=dict(K=333., N=2000), main2000=dict(N=2000), letter=dict(push=1., N=2000), keep=dict(N=2000, keep=1.), fine=dict(N=8000, fine=2., seed=3), poorhost=dict(N=2000, uh=0.))
 def build(): subprocess.run(["cc", "-O3", "-march=native", "-Wno-unused-result", "-o", BIN, HERE + "/hop1_sim.c", "-lm"], check=True)
 def latest(z, H, qK, K):
     """SDR1's arrival that has met less, with the depth of the host's push along it as twelfth column"""
@@ -18,13 +18,13 @@ def latest(z, H, qK, K):
         if P is not None: B.append((o.met(P, H, K), k, P))
     m, k, P = min(B, key=lambda q: q[0]); y = np.concatenate([np.cumsum((.5 * (H.gc[1:] + H.gc[:-1]) * np.diff(H.r))[::-1])[::-1], [0]]); r = np.linalg.norm(P[::-1, 1:4], axis=1)
     return np.c_[o.table(P, H, k), np.interp(r, H.r, y)], m, P[-1, 0] * o.TU
-def body(Ms, Rh, sig, tab, foot, K=500., q=.15, N=5000, ns=1500, seed=1, a=None, light=0, push=0., uh=0., u0=None):
+def body(Ms, Rh, sig, tab, foot, K=500., q=.15, N=5000, ns=1500, seed=1, a=None, light=0, push=0., uh=0., u0=None, keep=0., fine=1.):
     """SDR1's body and header, word for word where it can be, with marks and purses"""
     a = a or Rh; np.random.seed(seed); rh = 1.3048 * a; a0s = A0[foot] if light else b.gift(Ms, a, sig); B = b.body(Ms, a, a0s, 0. if light else 3.); r, Mc, g, re, s2, nu = B; e = np.argmax(Mc >= Mc[-1]) + 1
     m = Mc[-1] / N; rc = np.interp((np.arange(N) + .5) / N * Mc[-1], Mc[:e], r[:e]); C = np.c_[b.ball(rc, 0), np.zeros((N, 3))]
     u = np.random.rand(ns) * .985; rs = a / np.sqrt(u ** (-2 / 3) - 1); S = np.c_[b.ball(rs, 0), np.random.randn(ns, 3) * np.sqrt(np.interp(rs, r, s2))[:, None]]
-    rr = min(rh, re); vc = np.sqrt(rr * np.interp(rr, r, g)); dt = min(.04 * rr / vc, .3 * rr / 250); Rb = 1.1 * re; u0 = 1.1 * np.sqrt(G * Ms * a0s) if u0 is None else u0
-    H = [m, K * CM * 200, q, a0s, D0, EPS, Ms, a, rh, Rb, 3 * Rb, dt, re, 0., Rh, push, 0., u0, uh] + [0.] * 5; fd, p = tempfile.mkstemp(prefix="hop1_"); os.close(fd)
+    rr = min(rh, re); vc = np.sqrt(rr * np.interp(rr, r, g)); dt = min(.04 * rr / vc, .3 * rr / 250) / fine; Rb = 1.1 * re; u0 = 1.1 * np.sqrt(G * Ms * a0s) if u0 is None else u0
+    H = [m, K * CM * 200, q, a0s, D0, EPS, Ms, a, rh, Rb, 3 * Rb, dt, re, 0., Rh, push, 0., u0, uh, keep] + [0.] * 4; fd, p = tempfile.mkstemp(prefix="hop1_"); os.close(fd)
     with open(p, "wb") as f: f.write(struct.pack("3i", N, ns, len(tab)) + np.array(H).tobytes() + C.tobytes() + S.tobytes() + np.ascontiguousarray(tab).tobytes())
     out = subprocess.run(["nice", "-n", "10", BIN, p, str(seed)], capture_output=True, text=True).stdout.split(); os.remove(p); d = dict(zip("t size sig Min own touch dv off thalf tsize bp be steps over taken least".split(), map(float, out)))
     d.update(a0s=a0s, re=re, Mc=Mc[-1], start=float(b.spread(B, a)), T=tab[-1, 0], u0=u0, vesc=float(np.sqrt(2 * G * (Mc[-1] + Ms) / re))); return d

@@ -14,14 +14,14 @@ static inline double U(void){return (nx()>>11)*0x1.0p-53;}
 static int poi(double l){int k=0;if(l>30){double g=sqrt(-2*log(U()+1e-300))*cos(6.283185307*U());k=(int)floor(l+sqrt(l)*g+.5);return k<0?0:k;}double L=exp(-l),p=U();while(p>L){k++;p*=U();}return k;}
 typedef struct{double x[3],v[3];double u;int o,n,b;}P;  /* o 1: on the satellite's push, 0: on the host's; b 1: came with the satellite; u: purse; n touches between marks */
 static P*c;static int N,NMAX=3000000;static double Kf,q,m;static long touches;static int SAB;
-static double books_p,books_e;static double Yh,yt[401],yr0,yr1,CC[3],least,paidall;static long over,taken;
+static double books_p,books_e;static double Yh,yt[401],yr0,yr1,CC[3],least,paidall;static long over,taken;static int MEND=1,KEEP; /* KEEP 1, beside: charge inside its own push never goes over */
 /* depth of the satellite's own push at the charge */
 static double ysat(P*a){double d=0;for(int k=0;k<3;k++){double y=a->x[k]-CC[k];d+=y*y;}d=sqrt(d);if(d>=yr1)return 0;if(d<yr0)return yt[0];double z=log(d/yr0)/log(yr1/yr0)*400;int i=z;if(i>399)i=399;return yt[i]+(z-i)*(yt[i+1]-yt[i]);}
 static void touch(P*a,P*b){double w2=0,e=0,e1=0;for(int k=0;k<3;k++){double w=b->v[k]-a->v[k];w2+=w*w;double o=a->v[k]+b->v[k];e+=a->v[k]*a->v[k]+b->v[k]*b->v[k];
   a->v[k]+=.5*q*w;if(!SAB)b->v[k]-=.5*q*w;e1+=a->v[k]*a->v[k]+b->v[k]*b->v[k];double d=fabs(a->v[k]+b->v[k]-o);if(d>books_p)books_p=d;}
   double du=q*(2-q)*w2/8,b0=a->u+b->u+2*du,pay=0;if(a->o==b->o){a->u+=du;b->u+=du;}else{P*S=a->o?a:b,*H=a->o?b:a;double ys=ysat(S),Y=Yh-ys; /* the shallower gets the warmth and may go over */
-    if(Y>=0){S->u+=2*du;if(S->u>=Y){S->u-=Y;pay=Y;S->o=0;if(S->b)over++;else taken--;}else if(ys<=0){pay=Y;double lack=Y-S->u;S->u=0;H->u-=lack;S->o=0;if(S->b)over++;else taken--;if(H->u<least)least=H->u;}}
-    else{H->u+=2*du;if(H->u>=-Y){H->u+=Y;pay=-Y;H->o=1;if(H->b)over--;else taken++;}}paidall+=pay;}double d=fabs(.5*e1+2*du-.5*e)/(.5*e+1e-30);if(d>books_e)books_e=d;d=fabs(a->u+b->u+pay-b0)/(b0+pay+1e-30);if(d>books_e)books_e=d;touches++;}
+    if(Y>=0){S->u+=2*du;if(S->u>=Y&&!(KEEP&&ys>0)){S->u-=Y;pay=Y;S->o=0;if(S->b)over++;else taken--;}else if(ys<=0){pay=Y;double lack=Y-S->u;S->u=0;H->u-=lack;S->o=0;if(S->b)over++;else taken--;if(H->u<least)least=H->u;}}
+    else{H->u+=2*du;if(H->u>=-Y&&!KEEP){H->u+=Y;pay=-Y;H->o=1;if(H->b)over--;else taken++;}}paidall+=pay;}double d=fabs(.5*e1+2*du-.5*e)/(.5*e+1e-30);if(d>books_e)books_e=d;d=fabs(a->u+b->u+pay-b0)/(b0+pay+1e-30);if(d>books_e)books_e=d;touches++;}
 static void cell(int lo,int hi,double*a,double*b,double dt,int dep){int n=hi-lo;if(n<2)return;
   if(n>8&&dep<60){int k=0;for(int j=1;j<3;j++)if(b[j]-a[j]>b[k]-a[k])k=j;double M=.5*(a[k]+b[k]);int i=lo,j=hi-1;while(i<=j){if(c[i].x[k]<M)i++;else{P t=c[i];c[i]=c[j];c[j]=t;j--;}}
     double a2[3]={a[0],a[1],a[2]},b2[3]={b[0],b[1],b[2]};b2[k]=M;cell(lo,i,a,b2,dt,dep+1);a2[k]=M;cell(i,hi,a2,b,dt,dep+1);return;}
@@ -31,7 +31,7 @@ static double Eof(double D,double D0,double ep){if(D<=D0)return 0;double e=(D-D0
 int main(int ac,char**av){ /* args: infile seed [sab] */
   FILE*f=fopen(av[1],"rb");uint64_t z=strtoull(av[2],0,10)*0x9E3779B97F4A7C15ULL+1;for(int i=0;i<4;i++){z^=z>>12;z^=z<<25;z^=z>>27;s[i]=z*2685821657736338717ULL;}
   SAB=ac>3&&av[3][0]==115;int tr=ac>3&&av[3][0]==116;double h[24];int nc,ns,nt;fread(&nc,4,1,f);fread(&ns,4,1,f);fread(&nt,4,1,f);fread(h,8,24,f);
-  m=h[0];Kf=h[1];q=h[2];double a0=h[3],D0=h[4],ep=h[5],Ms=h[6],as=h[7],rh=h[8],Rb=h[9],Rout=h[10],dt=h[11],re=h[12],Mx=h[13],Rh=h[14];int push=h[15]>0,mode=h[16];double u0=h[17],uh=h[18];
+  m=h[0];Kf=h[1];q=h[2];double a0=h[3],D0=h[4],ep=h[5],Ms=h[6],as=h[7],rh=h[8],Rb=h[9],Rout=h[10],dt=h[11],re=h[12],Mx=h[13],Rh=h[14];int push=h[15]>0,mode=h[16];double u0=h[17],uh=h[18];KEEP=h[19]>0;MEND=h[20]<=0;
   double*buf=malloc(8*6*(nc>ns?nc:ns)+8);c=malloc(sizeof(P)*NMAX);P*st=calloc(ns+1,sizeof(P));
   fread(buf,8,6*nc,f);for(int i=0;i<nc;i++){for(int k=0;k<3;k++){c[i].x[k]=buf[6*i+k];c[i].v[k]=buf[6*i+3+k];}c[i].u=u0;c[i].o=c[i].b=1;c[i].n=0;}N=nc;
   fread(buf,8,6*ns,f);for(int i=0;i<ns;i++)for(int k=0;k<3;k++){st[i].x[k]=buf[6*i+k];st[i].v[k]=buf[6*i+3+k];}
@@ -57,17 +57,21 @@ int main(int ac,char**av){ /* args: infile seed [sab] */
       if(c[i].o){double hh=a0*Eof(G*ENO(r)/(d+eps2)/a0,D0,ep)/(r+1e-12);nh++;for(int k=0;k<3;k++)FH[k]+=hh*y[k];}}}if(nf)for(int k=0;k<3;k++)FS[k]/=nf;if(nh)for(int k=0;k<3;k++)FH[k]/=nh;
     /* depth of the satellite's own push */
     yr0=.01*re;yr1=6*re;yt[400]=0;{double p=0,rp=yr1;for(int i=400;i>=0;i--){double r=yr0*pow(yr1/yr0,i/400.),e=a0*Eof(G*ENO(r)/(r*r+eps2)/a0,D0,ep);if(i<400)yt[i]=yt[i+1]+.5*(e+p)*(rp-r);p=e;rp=r;}}
+    /* DEPARTURES D7: charge pulls stars about its own middle and stars pull charge about theirs, so the two pulls do not cancel and a heavy body would run off by itself: what is left over is taken off charge (inside its edge) and stars alike */
+    double RS[3]={0,0,0},SS[3]={0,0,0};if(MEND){double ws=Ms/nst,W=0;for(int i=0;i<N;i++){double z_[3],e=0,d=0;for(int k=0;k<3;k++){z_[k]=c[i].x[k]-sc[k];e+=z_[k]*z_[k];double y=c[i].x[k]-cc[k];d+=y*y;}if(d<re*re){double gs=G*Ms/pow(e+asn*asn,1.5);W+=m;for(int k=0;k<3;k++)RS[k]-=m*gs*z_[k];}}
+      for(int i=0;i<nst;i++){double y[3],d=0;for(int k=0;k<3;k++){y[k]=st[i].x[k]-cc[k];d+=y[k]*y[k];}double r=sqrt(d),gg=G*ENC(r)/(d+eps2)/(r+1e-12);W+=ws;for(int k=0;k<3;k++)RS[k]-=ws*gg*y[k];double z_[3],e=0;for(int k=0;k<3;k++){z_[k]=st[i].x[k]-sc[k];e+=z_[k]*z_[k];}double gs=G*Ms/pow(e+asn*asn,1.5);for(int k=0;k<3;k++)SS[k]-=gs*z_[k]/nst;/* and the stars' own pull on themselves, which is taken about their median */}
+      for(int k=0;k<3;k++)RS[k]/=W+1e-30;}
     int o=0;for(int i=0;i<N;i++){double y[3],z_[3],d=0,e=0;for(int k=0;k<3;k++){y[k]=c[i].x[k]-cc[k];d+=y[k]*y[k];z_[k]=c[i].x[k]-sc[k];e+=z_[k]*z_[k];}double r=sqrt(d),es=sqrt(e);
       double Mc=ENC(r),gg=G*(Mc+MX(r))/(d+eps2)/(r+1e-12),gc=G*Mc/(d+eps2);double A[3];
       double gs=G*Ms/pow(e+asn*asn,1.5);(void)es;
       double hh=c[i].o?a0*Eof(G*ENO(r)/(d+eps2)/a0,D0,ep)/(r+1e-12):0;(void)gc;
       for(int k=0;k<3;k++)A[k]=(hh-gg)*y[k]-gs*z_[k]-L[5+k]+(c[i].o&&!push?0:L[8+k]); /* push 1, the sabotage: the host's push acts on the satellite's own charge too */
       if(r<re&&c[i].o)for(int k=0;k<3;k++)A[k]-=FH[k];
-      if(r<re)for(int k=0;k<3;k++)A[k]-=FS[k];
+      if(r<re)for(int k=0;k<3;k++)A[k]-=FS[k]+RS[k];
       for(int k=0;k<3;k++){c[i].v[k]+=A[k]*dt;c[i].x[k]+=c[i].v[k]*dt;}
       if(r<Rout)c[o++]=c[i];}
     N=o;
-    for(int i=0;i<nst;i++){double y[3],d=0,e=0,z_[3];for(int k=0;k<3;k++){y[k]=st[i].x[k]-cc[k];d+=y[k]*y[k];z_[k]=st[i].x[k]-sc[k];e+=z_[k]*z_[k];}double r=sqrt(d),gg=G*(ENC(r)+MX(r))/(d+eps2)/(r+1e-12),gs=G*Ms/pow(e+asn*asn,1.5);for(int k=0;k<3;k++){st[i].v[k]+=(-gg*y[k]-gs*z_[k]-L[5+k])*dt;st[i].x[k]+=st[i].v[k]*dt;}}
+    for(int i=0;i<nst;i++){double y[3],d=0,e=0,z_[3];for(int k=0;k<3;k++){y[k]=st[i].x[k]-cc[k];d+=y[k]*y[k];z_[k]=st[i].x[k]-sc[k];e+=z_[k]*z_[k];}double r=sqrt(d),gg=G*(ENC(r)+MX(r))/(d+eps2)/(r+1e-12),gs=G*Ms/pow(e+asn*asn,1.5);for(int k=0;k<3;k++){st[i].v[k]+=(-gg*y[k]-gs*z_[k]-L[5+k]-RS[k]-SS[k])*dt;st[i].x[k]+=st[i].v[k]*dt;}}
     /* wind */
     double W[3],W2=0;for(int k=0;k<3;k++){W[k]=-L[2+k]-vc[k];W2+=W[k]*W[k];}W2=sqrt(W2)+1e-9;int nw=gone?0:poi(L[1]*W2*M_PI*Rb*Rb*dt/m);
     double e1[3],e2[3],ax=fabs(W[0])<.7*W2?1:0,ay=1-ax,n0[3]={W[0]/W2,W[1]/W2,W[2]/W2};e1[0]=-ay*n0[2];e1[1]=ax*n0[2];e1[2]=ay*n0[0]-ax*n0[1];double en=sqrt(e1[0]*e1[0]+e1[1]*e1[1]+e1[2]*e1[2]);for(int k=0;k<3;k++)e1[k]/=en;

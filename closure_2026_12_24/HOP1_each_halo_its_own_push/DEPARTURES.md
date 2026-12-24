@@ -10,3 +10,11 @@
 Files kept out of the repo: every run, in `_external_data/hop1`.
 
 HOP1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled
+
+**D7. The satellite program pushed heavy bodies about by itself; mended after a first vote had been read.** The vote of part B was run once on both footings and read: 19 of 26 broken on canonical, 20 on alt. Then another lane (OBY1) warned that SDR1's satellite program, from which `hop1_sim.c` is made, breaks some satellites with nothing around them. Cause: charge is pulled about the middle of the stars and stars about the middle of the charge, and the stars pull each other about their median; none of these three adds up to zero. What is left over is now taken off (the pair: off charge inside the edge and stars alike; the stars' own: off the stars). In empty space the middle of Leo II ran off at 33 km/s before and at 1 after, Fornax 24 and 0.5, Leo I 23 and 4, Sculptor 8 and 0.03. The mend was chosen on bodies in empty space only. The old runs are kept beside (`before_mend`), are printed on the result page, and do not vote.
+
+**D8. A satellite that falls apart with nothing around it is left out of the count, by name.** Written before the vote was run again. Control (`hop1_empty.py`): all 26, their own charge meeting itself, for the time each has been inside, two seeds; one broken seed is enough to leave it out. The line of the frozen page (5 and a quarter) is then taken over those that are left. Leo I does this: with its own touches switched off it holds (size 1.01); with them its dense middle wanders off the point that the program takes for the centre. That is a limit of the program, which lays charge in round shells, and says nothing on the law.
+
+**D9. Voting runs of the galaxies were first started with all charge as strangers in a mode in which nobody could go over** (a default that was not set). No run had ended and none was read. Stopped, and started again with half the charge as strangers, as the frozen page says.
+
+**D10. Beside, not on the frozen page, no vote:** (i) `keep`: charge inside its own push never goes over; (ii) `hop1_beside.py`: a satellite's charge meets only the host's loose charge (OBY1's rule 3).
