@@ -15,4 +15,9 @@
 - **D13, the middle that is read** is that of the stars: a window that starts at R of the joined galaxy round the mean place of all stars and shrinks to where they are thickest. If the two bodies of stars have not come together, it is the middle of the thicker one, and the law is asked for the stars that are inside r there, as the page says. (In the program from the start; written down here only after the trial falls showed that the stars can fly on through while the calm charge stops.)
 - **D14, momentum,** looked at after the trial falls ended far from the common middle and before any run of the vote was read: a copy of the program that adds it up shows total momentum along the fall kept to 0.0005 of (mass x speed of the fall) up to the first passage and to 0.005 by 1.5 billion years. The body that is far out is one of the two bodies of stars with charge round it; the other is on the other side. The vote was paused for four minutes meanwhile and went on unchanged.
 
+**Addendum A** ([page](ADDENDUM_A.md))
+- **D15, two programs.** hop4.c is the first box; hop4a.c is the same with four switches (box, middle, length, share of the time that is read) and one line more in the output. With the switches off a short fall comes back to every printed digit. Grid, step, charges and smoothing as in D2 to D7.
+- **D16, a slip on the addendum's page.** It says that the law on record comes inside the line "after 7 to 11" billion years at 3e11 Msun. The [table](hop4a_pilot.out) says after 6 to 9, and one of the four is outside once more at 13 by a hair (0.104).
+- **D17, control and known answers run side by side;** the vote waits for all known answers.
+
 HOP4; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

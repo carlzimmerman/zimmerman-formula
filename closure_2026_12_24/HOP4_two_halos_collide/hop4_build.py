@@ -16,3 +16,4 @@ if __name__ == '__main__':
     cc = ['/usr/bin/clang', '-O3', '-mcpu=native', '-ffast-math', '-w']
     subprocess.check_call(cc + ['-I', H + '/../../closure_2026_12_23/GWP14B_blind_drag_and_breaking', '-I', H + '/../HOP3_two_halos_become_one', '-o', E + '/halo.new', E + '/halo.c', '-lm']); os.replace(E + '/halo.new', E + '/halo')
     subprocess.check_call(cc + ['-DACCELERATE_NEW_LAPACK', '-o', E + '/hop4.new', H + '/hop4.c', '-framework', 'Accelerate', '-lm']); os.replace(E + '/hop4.new', E + '/hop4')   # runs under way keep the old one
+    subprocess.check_call(cc + ['-DACCELERATE_NEW_LAPACK', '-o', E + '/hop4a.new', H + '/hop4a.c', '-framework', 'Accelerate', '-lm']); os.replace(E + '/hop4a.new', E + '/hop4a')   # addendum A
