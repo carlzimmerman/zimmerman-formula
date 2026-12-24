@@ -1069,8 +1069,8 @@ Before a cause is named, prove what any cause must look like.
 | 931 | **Any support does it** | Turning, pressure, waves, contact push: all enter as one term in the balance. | Fit that single term per disc and radius without naming it. | now |
 | 932 | **Support against radius** | Its run with radius names it: turning r, pressure steep, drag at gas. | Read from 119 curves. | now |
 | 933 | **Sign theorem** | Extra support always slows the disc. | So gas-rich discs have more support; star-rich ones are nearer to rest. The law is the upper limit! | now |
-| 934 | **Law as an upper limit** | If rest is the limit, no disc may lie above the law. | Look at the upper edge of the scatter: sharp? Skewed misses? A strong test in minutes. | now |
-| 935 | **Skewness test** | Misses should have a tail to low speeds only. | SPARC and FASHI: skew after known errors. | now |
+| 934 | **Law as an upper limit** | If rest is the limit, no disc may lie above the law. | ULM1: cannot tell by its rules; the cleaner view reads even, against wide losses. | run |
+| 935 | **Skewness test** | Misses should have a tail to low speeds only. | ULM1: no tail to low speeds once tilt cancels (skew about +0.26 in both samples). | run |
 | 936 | **Raise a0 to the upper edge** | If all real discs lie below, true a0 is higher than the mean fit. | Upper edge value against kappa 1/2 and alt. | now |
 | 937 | **Light under support** | Less charge, less light: gas-rich discs bend less by twice the speed share. | Fixed ratio of light to speed trend: 2 to 1 in log. | new data |
 | 938 | **Companions under support** | Gain is larger far out, so support must fall with radius as one over pull ratio. | Run of support beyond the edge from one line of algebra. | now |
@@ -1081,7 +1081,7 @@ Before a cause is named, prove what any cause must look like.
 | 943 | **The all-gas end** | Follow the trend to a disc with no stars at all. | It predicts how slow a star-free gas disc must turn; a few candidates exist. | new data |
 | 944 | **Minimum support** | Star-rich discs also have some. | a0 underrated by a common few per cent. | now |
 | 945 | **Theorem on averages** | Mean over many histories. | Gives relation between scatter and mean shift: both must fit. | now |
-| 946 | **Scatter against shift** | Support varies, so scatter must rise with gas share. | Spread of misses in gas-rich against star-rich thirds. Data on disk, minutes. | now |
+| 946 | **Scatter against shift** | Support varies, so scatter must rise with gas share. | ULM1: scatter does not grow with gas share (+0.11 where +0.37 was the line). | run |
 | 947 | **One-sided or two-sided** | Compare two models of the misses: scatter to both sides, or only downward from the law. | One ratio of likelihoods on SPARC. | now |
 | 948 | **Counterexample hunt** | One clean gas-rich disc on or above the law kills simple versions. | List best 10 discs with exact distance and tilt. | now |
 | 949 | **Two traits, one support** | If spin makes both long discs and support, the slopes on length and gas share must keep a fixed ratio. | Ratio from spin theory against -0.075 and -0.049 from SPARC. | now |
@@ -1142,6 +1142,6 @@ One clean object can settle what a thousand noisy ones cannot.
 | 997 | **Water tank model** | Turning tank with a floating layer. | Shows the gain at the edge. A teaching picture. | new data |
 | 998 | **Contest** | Post the misses of 119 discs without names; ask others to predict with any model. | Best held-out score wins; cheap. | now |
 | 999 | **Blind cross-test of spin and age** | Two sessions, one builds each model, scored on hidden discs. | Frozen rules, one evening. | now |
-| 1000 | **The one test I would run first** | Law as an upper limit: skew, scatter with gas share, disc length and hydrogen map support, all on SPARC. | Four yes or no answers, one hour. Fails if misses are even on both sides. | now |
+| 1000 | **The one test I would run first** | Law as an upper limit: skew, scatter with gas share, disc length and hydrogen map support, all on SPARC. | ULM1 ran skew and scatter: cannot tell by its rules, leaning even. Disc length not repeated. | run |
 
 Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

@@ -6,10 +6,11 @@
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 554 |
+| now | data or tools for a first check should be at hand or public | 550 |
 | calculate | needs a calculation first | 229 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
+| run | tested in a lane since the list was written | 4 |
 
 States are quick judgements, not votes.
 
@@ -20,7 +21,7 @@ For a given layout of ordinary matter, and with enough cold charge, there is onl
 2. **It runs short** (family 3). SNS1 shows that this helps far out and not at the edge.
 3. **The masses or speeds are read wrong** (families 9, 10, 12, 13). SWJ1 makes star masses in step with gas share unlikely.
 
-Any motion or pressure in the charge takes part of its weight, so it needs less mass to stand, and it pulls less. At the edge, where the law makes most of the pull, a small motion makes a large loss; inside it hardly shows. That is where the trend sits. **Then the law is an upper limit, and gas-rich discs fall short of it because their charge still moves.**
+Any motion or pressure in the charge takes part of its weight, so it needs less mass to stand, and it pulls less. At the edge, where the law makes most of the pull, a small motion makes a large loss; inside it hardly shows. That is where the trend sits. **Then the law is an upper limit, and gas-rich discs fall short of it because their charge still moves.** [ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md) has since looked for the one-sided misses this implies and found no sign of them.
 
 ## The front-runner, sized (`front_runner.py`, no vote)
 Let the charge turn slowly at a part b of the disc's own speed, in step with gas share (119 SPARC discs, canonical / alt):
@@ -33,6 +34,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 | longer discs miss more, beside gas share | expected if spin is the cause | seen at 2 errors: -0.075 +- 0.037 |
 
 **Against it, all open:**
+- **Tested since ([ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md)):** losses that differ from disc to disc as widely as spins squared do not fit the cleaner view. The turning would have to follow gas share closely.
 - The strength was set by hand to match the edge.
 - The turning must fade beyond the edge, or speeds at 100 kpc come out far too low.
 - A calm fluid may be unable to turn this way at all without threads or broken charge (idea 921).
@@ -42,7 +44,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 ## Where to start
 | order | ideas | question | why first |
 |---|---|---|---|
-| 1 | 934, 935, 946, 1000 | Is the law an upper limit: do misses fall to one side, and scatter more in gas-rich discs? | an hour on SPARC; tests the sorting thought itself |
+| 1, **run** | 934, 935, 946, 1000 | Is the law an upper limit: do misses fall to one side, and scatter more in gas-rich discs? | **[ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md), 2026-12-24: CANNOT TELL by its rules, leaning no.** With tilt cancelled the misses are even and scatter does not grow with gas share |
 | 2 | 514, 284 | Compare rings at equal pull. Does the trend go away? | an hour; if so, the law fails at low pull and gas is a bystander |
 | 3 | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | could remove the line-width witness, though not the edges |
 | 4 | 1, 2, 42, 932, 949 | Does the missing pull follow spin, and with which run in radius? | the front-runner |

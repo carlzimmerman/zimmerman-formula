@@ -1,6 +1,6 @@
 """Reads ideas/*.txt (title | how | check | mark), checks them and writes IDEAS.md. python3 build.py"""
 import glob, re, sys
-M = {"1": "now", "2": "calculate", "3": "new data", "4": "leans dead"}; out, seen, n, C, fam = [], {}, 0, {k: 0 for k in M}, []
+M = {"1": "now", "2": "calculate", "3": "new data", "4": "leans dead", "5": "run"}; out, seen, n, C, fam = [], {}, 0, {k: 0 for k in M}, []
 for f in sorted(glob.glob("ideas/*.txt")):
     k = 0
     for l in open(f):
