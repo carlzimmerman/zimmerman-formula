@@ -1,0 +1,39 @@
+# HOP1 result: a push of its own for every halo leaves the galaxies nearly as they were, and does not save the satellites: their charge goes over to the Galaxy. NO REPAIR on both footings
+
+2026-12-24. [Page](FROZEN_CRITERIA.md) be2582d02c, committed alone before any program; [departures](DEPARTURES.md) D1 to D10. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand. Footings canonical (a0 9.3603e-11) / alt (1.1312e-10), never pooled. **One program. A blind second one is running and has not given its word.**
+
+**The rule tested.** Every bit of calm charge carries the mark of its halo and is pushed only by charge of that mark. All calm charge still touches all other. A bit goes over to the deeper push only in a touch, and only if its stored warmth pays.
+
+| | canonical | alt |
+|---|---|---|
+| galaxies fed half by strangers, on the law, 1e9 / 1e10 / 1e11 / 3e11 Msun | 12 / 12 / 12 / **6** of 12 | 12 / 12 / 12 / 10 of 12 |
+| the misses at 3e11 Msun, at the edge R (line 0.10 dex) | six, +0.105 to +0.116 | two, +0.105 and +0.107 |
+| **word on galaxies** | ALL BUT ONE (3e11 Msun, by a hair) | GALAXIES HOLD |
+| satellites broken, of 26 | **21** | **19** |
+| the same without Leo I, which falls apart with nothing around it | 20 of 25 | 18 of 25 |
+| **word on satellites** (line: a quarter) | SATELLITES BREAK | SATELLITES BREAK |
+| **THE WORD** | **NO REPAIR** | **NO REPAIR** |
+
+**Why the satellites go.** Their own push does hold their charge. But the Galaxy's charge blows through at 200 km/s and more; the touches leave warmth, and with it the satellite's charge pays its way over to the Galaxy's deeper push. In nearly all broken ones none of their own is left. The five that hold on canonical were inside for less than 0.7 billion years.
+
+**Attempts to turn the word**
+- Control, the same 26 with nothing around them, two seeds: only Leo I breaks.
+- The theory's own body in place of the measured one: 24 of 26 broken on both.
+- Beside, no vote: if charge inside its own push may never go over, 7 of 26 still break on both (word there: STRAIN). They are rubbed apart, not taken over.
+- Galaxies with all charge as strangers: 3e11 Msun holds in 4 of 8 on both; with a quarter, 7 of 8 and 8 of 8.
+- Satellites of half the size at the start: 20 of 26 broken on canonical; on alt 19 of the 24 run.
+- Not complete: rows (c), (d), (e) of part A, which cannot turn the word, since it needs both parts; and rows (f), a lighter Galaxy, and (i), K = 333, of part B, which could still mark it FRAGILE. Of (f) six are in on canonical, all six broken.
+
+**Known answers:** all pass, and both sabotages are refused.
+
+**Limits**
+- The satellite program was mended after a first vote had been read (D7: it pushed heavy bodies about by itself). The first count was 19 and 20 of 26; the word is the same.
+- Round host field, no ordinary tides, latest arrival times as on the page.
+- The rule is by hand. Ordinary halos need none of it.
+- Dwarfs that turn out slower than the law because they sit in an outer pull (Crater II) are an open cost of any rule in which each halo has its own push. Not tested here.
+
+**What follows.** Own pushes alone do not repair the theory on record. The touch between halos has to go too; that is what [HOP2](../HOP2_own_push_and_streams/RESULT.md), [OWH1](../OWH1_each_halo_keeps_to_itself/FROZEN_CRITERIA.md) and [OWH2](../OWH2_halos_that_fall_together/RESULT.md) try, and mergers ([HOP3](../HOP3_two_halos_become_one/FROZEN_CRITERIA.md)) are where such rules have to prove themselves.
+
+Expected before: REPAIRS 0.35.
+
+HOP1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
