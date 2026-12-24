@@ -32,7 +32,7 @@ static double itp(double x){int lo=0,hi=N-1;if(x<=s[0].r)return Mc[0];if(x>=s[N-
 static void sortit(void){for(int i=1;i<N;i++){if(s[i-1].r<=s[i].r)continue;S x=s[i];int j=i-1;while(j>=0&&s[j].r>x.r){s[j+1]=s[j];j--;}s[j+1]=x;}}
 static double ar[NM],av_[NM],aL[NM],am[NM],af[NM],aC[NM];static char as[NM];
 /* KNP1B: scale of the push a0 e^p, threshold flux as before (its share divided by e^p), meetings K/e with rate=1; e = H/H0 */
-static double PP=0,K0=0;static int RATE=0,SAB=0;
+static double PP=0,K0=0,ZA=0;static int RATE=0,SAB=0;
 static void setx(double an,double Dn){double e=BAL?1:Hof(an)/H0,sc_=pow(e,PP);X.G=G;X.a0=A0*sc_;if(!SAB)Dn/=sc_;if(RATE)X.k=K0/e;X.e2=EPS*EPS;X.bg=BAL?0:OM*FC/(1+FC)*.5*H0*H0/(an*an*an);X.D0=Dn;X.sl=SL;}
 static void accel(double an,double wn){double z=0,zf=0,L=BAL?0:OL*H0*H0;for(int i=0;i<N;i++){S*q=s+i;Mc[i]=z+.5*q->m;z+=q->m;double r2=q->r*q->r+EPS*EPS,mean=BAL?0:.5*H0*H0/(an*an*an)*q->r*q->r*q->r;
     pl[i]=(G*Mc[i]+(BAL?0:ordm(q->r,Mc[i],wn,mean)))/r2;double e=X.a0*xEr(&X,zf+.5*q->m*q->f,q->r);zf+=q->m*q->f;ee[i]=e*q->f;q->a=-pl[i]+ee[i]+L*q->r+q->L*q->L*q->r/(r2*r2);}}
@@ -47,14 +47,14 @@ int main(int c,char**av){double seed=1,RB=200,cm=0,kcg=0,wbk=1e27,cap=4e-4,tend=
   for(int i=1;i<c;i++){char*k=av[i],*e=strchr(k,'=');double z=e?atof(e+1):0;int hit=!strncmp(k,"prof=",5);
 #define P(n,var) if(!strncmp(k,n "=",sizeof(n))){var=z;hit=1;}
    P("n",N)P("mb",MB)P("rat",RAT)P("aa",AA)P("tg",TG)P("tau",TAU)P("a0",A0)P("y0",Y0)P("sl",SL)P("eps",EPS)P("j",J)P("cap",cap)P("test",test)P("tend",tend)P("gr",GR)P("fi",FI)P("tr",TR)P("rh",RH)
-   P("seed",seed)P("rb",RB)P("cm",cm)P("k",kcg)P("wb",wbk)P("wid",X.wid)P("r0",X.r0)P("nohand",X.nohand)P("law",X.law)P("q",X.q)P("ad",AD)P("cancel",X.cancel)P("rdir",X.rdir)P("both0",X.both0)P("free",FREE)P("tf",TF)P("s",sg)P("trials",trial)P("p",PP)P("rate",RATE)P("sab",SAB)
+   P("seed",seed)P("rb",RB)P("cm",cm)P("k",kcg)P("wb",wbk)P("wid",X.wid)P("r0",X.r0)P("nohand",X.nohand)P("law",X.law)P("q",X.q)P("ad",AD)P("cancel",X.cancel)P("rdir",X.rdir)P("both0",X.both0)P("free",FREE)P("tf",TF)P("s",sg)P("trials",trial)P("p",PP)P("rate",RATE)P("sab",SAB)P("za",ZA)
    if(!hit){printf("unknown %s\n",k);return 3;} if(!strncmp(k,"prof=",5))prof=e+1;}
   A0*=3.15576e16*3.15576e16/3.08568e19;K0=X.k=kcg*CM*(X.law?200*KMS:1);X.wb=wbk*KMS;H0=100*HUB*3.15576e16/3.08568e19;OM=OB*(1+FC)/HUB/HUB;OL=1-OM;
   X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int k=0;k<20;k++)xrnd(&X);for(int i=0;i<NM;i++)s[i].f=!FREE;
   if(test==9){ /* the push out of accel() for one shell: a, r, charge inside (Msun) -> push (kpc/Gyr^2), strength of meetings */
     double a_,r_,C_;N=1;while(scanf("%lf %lf %lf",&a_,&r_,&C_)==3){s[0].r=r_;s[0].v=s[0].L=0;s[0].f=1;s[0].m=2*C_;setx(a_,lim(a_));accel(a_,1);printf("%.17g %.17g\n",ee[0],X.k);}return 0;}
   if(test==7){ /* gas at rest between 300 and 330.75 kpc, no forces: every trial a fresh gas and one short step. cm: its mass; half free with fi=.5 */
-    double S_=sg*KMS,B3=pow(330.75,3),V=4*M_PI/3*(B3-27e6),h=1e-3,want=0;X.D0=X.law==2?.003:2;X.a0=A0;X.G=G;X.sl=SL;X.r0=300;long alt=0;int bad=0;double dU=0,dH=0,sN=0,fN=0,gN=0,wcc=0,wcf=0;
+    double S_=sg*KMS,B3=pow(330.75,3),V=4*M_PI/3*(B3-27e6),h=1e-3,want=0;X.D0=X.law==2?.003:2;X.a0=A0;X.G=G;X.sl=SL;X.r0=300;if(ZA>0){XC k_=X;setx(ZA,1);k_.k=X.k;X=k_;}long alt=0;int bad=0;double dU=0,dH=0,sN=0,fN=0,gN=0,wcc=0,wcf=0;
     for(int t=0;t<trial;t++){for(int i=0;i<N;i++){double u=(i+xrnd(&X))/N;ar[i]=cbrt(27e6+u*(B3-27e6));am[i]=cm/N;af[i]=xrnd(&X)<FI;as[i]=2;av_[i]=S_*gau();aL[i]=S_*sqrt(-2*log(1-xrnd(&X)))*ar[i];}
       double e0=0,e1=0;long a0=0,a1=0;for(int i=0;i<N;i++){e0+=.5*am[i]*(av_[i]*av_[i]+aL[i]*aL[i]/ar[i]/ar[i]);a0+=af[i]>0;}double wa=X.warm-X.freed;long s0=X.soft,b0=X.brk-X.bfree,c0=X.bfree;if(X.law==2){int fl=t<150;double U=0,b0=X.heat;if(fl){xdepth(&X,N,ar,am,af,aC,yy);U=xfield(&X,N,ar,aC);}xmeet14(&X,N,ar,av_,aL,am,af,as,h,wi,aC,yy,yo);if(fl){xdepth(&X,N,ar,am,af,aC,yy);dU+=U-xfield(&X,N,ar,aC);dH+=X.heat-b0;}}else if(X.law)xmeet13(&X,N,ar,av_,aL,am,af,as,h,wB,aC,yy,yo);else xmeet(&X,N,ar,av_,aL,am,af,as,h,wi,wB,aC,yy,yo);sN+=X.soft-s0;fN+=X.brk-X.bfree-b0;gN+=X.bfree-c0;{double u=X.k*cm/N/V*h;wcc+=.5*u*a0*(a0-1.);wcf+=u*a0*(N-a0);}
       for(int i=0;i<N;i++){e1+=.5*am[i]*(av_[i]*av_[i]+aL[i]*aL[i]/ar[i]/ar[i]);a1+=af[i]>0;}if(fabs(e0-e1-(X.warm-X.freed-wa))>1e-9*e0)bad++;want+=X.k*cm*a0/N/V*4*S_/sqrt(M_PI)*h*a0;alt+=a0-a1;}
