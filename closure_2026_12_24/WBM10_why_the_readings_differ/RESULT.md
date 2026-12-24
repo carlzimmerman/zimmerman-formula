@@ -1,6 +1,7 @@
 # WBM10 result: the two readings disagree because our Newton skies are wrong for some strong pairs. Word: KIND, FRAGILE. Found afterwards: the excess grows with the error of motion measured against the orbital speed
 
 2026-12-24. **Information only: adopts nothing, moves no gate word; the registered label stays UNDECIDED.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are never pooled. Rules: `FROZEN_CRITERIA.md`, `ADDENDUM_A.md`, `ADDENDUM_B.md`, each committed alone first.
+**Corrected the same day** (section 3, never-used pairs; `wbm10_correct.py`): the first version measured them against a formula for Newton's speeds that left out part of the noise at large errors, and gave a rise three times too steep.
 **Not new evidence** for or against a boost: the pairs of WBM2 to WBM9. Form B predicts Newton for wide pairs, so Newton is no win for it.
 
 ## 1. The walk from one reading to the other
@@ -40,18 +41,20 @@ The matched comparison paired stars alike in the error of motion. But what blurs
 |---|---|---|---|---|---|---|
 | old wide pairs, far | +0.01 | +0.01 | +0.06 | +0.10 | +0.14 +- 0.04 | |
 | old close pairs | +0.05 | +0.03 | +0.07 | +0.08 | +0.12 +- 0.07 | |
-| wide pairs never used before (WBM7) | +0.08 +- 0.04 | +0.07 | +0.06 | +0.11 | +0.16 +- 0.01 | +0.25 +- 0.01 |
-| close pairs never used before | +0.01 | +0.05 | +0.06 | +0.10 | +0.15 +- 0.01 | +0.24 +- 0.01 |
+| wide pairs never used before (WBM7) | +0.06 +- 0.04 | +0.08 | +0.05 | +0.09 | +0.10 +- 0.01 | +0.13 +- 0.01 |
+| close pairs never used before | -0.01 | +0.04 | +0.05 | +0.08 | +0.10 +- 0.01 | +0.13 +- 0.01 |
 
 - **It explains the clash:** the partners have a small ratio and so are slow; the weak pairs have a large one and so are fast; the comparison takes the difference for a boost.
 - **Freed of what strong pairs teach,** with every made-up sky sent through the same steps, the weak pairs keep (kind of star and ratio) **-0.17 +- 0.31 / -0.10 +- 0.25**: 0.6 / 0.4 errors from Newton, 3.8 / 4.4 from the law. Freed of the kind of star alone: 0.33 / 0.34. Of the ratio alone: -0.26 / -0.09.
 - On a made-up Newton sky the ratio teaches nothing (it makes the fit worse).
 
-**The test on pairs never used before (addendum B).** Predicted from the old wide pairs: a slope of +0.064 +- 0.022. Found: **+0.128 +- 0.015**, 8 errors above 0, but 2.4 errors steeper than predicted, where 2 were allowed. **By the letter: CANNOT TELL.** The rise is there beyond doubt; it is not the same straight line. In equal steps of the ratio (table) old and new pairs lie on one curve that bends upward; that comparison was made afterwards.
+**The test on pairs never used before (addendum B).** Predicted from the old wide pairs: a slope of +0.064 +- 0.022. The frozen program gave +0.128 +- 0.015 (CANNOT TELL by the letter, too steep). **That program was wrong:** its formula for Newton's middle speed, learned from the old pairs, gives a slope of +0.086 on the new pairs' own Newton skies, where it should give 0.
+Taken off: **+0.043 +- 0.016**, 2.7 errors above 0 and 0.8 errors from the prediction. The words laid down would then say IT CARRIES OVER; but this was put right after the reading, so it counts as a repair, not as a passed test. Close pairs: +0.048 +- 0.012.
+Without red stars the wide pairs give +0.035 +- 0.036, and +0.000 +- 0.013 if the kind of star is not taken out.
 
 **The cause is open.**
 
-- It looks like noise beyond the stated errors: the rise goes up with the error in km/s (+0.14 +- 0.02) and down with the orbital speed (-0.08 +- 0.04; new wide pairs), and all parts of the speed spread shift as they would if the errors of motion were a little over twice the stated ones.
+- It could be noise beyond the stated errors: all parts of the speed spread shift by about as much, as they would if the errors of motion were about 1.5 times the stated ones. (The first version said a little over twice, from the faulty formula; the split into error and orbital speed in `wbm10_cause.out` has the same fault for the new pairs.)
 - Against that: the parallaxes of the same stars show nothing like it. Their stated errors are too small by at most 9 per cent for the old pairs, by up to 37 per cent for the new wide ones (75 for the new close ones), and least where the ratio is largest. And for the old pairs, at ratios of 3 to 7 per cent, the factor would have to be 3 to 4.
 - Hidden stars that also spoil Gaia's fit would raise both the speed and the stated error. Not tested here.
 - DR4NZ1 (3 December) had already found that only errors of motion about 5 times the stated ones would remove its excess at some separations.

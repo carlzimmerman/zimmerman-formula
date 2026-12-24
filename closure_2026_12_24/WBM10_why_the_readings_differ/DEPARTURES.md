@@ -18,3 +18,8 @@
 10. `wbm10_model2.py gain` was run for canonical only.
 
 **Second program:** its author saw the subjects of recent commits, among them this lane's criteria, but no result. It widened its error rule once, before real speeds.
+
+**Correction, the same day, after the result was committed**
+
+11. `wbm10_predict.py` and `wbm10_cause.py` read the never-used pairs against a cubic formula fitted to the skies of the old pairs. The old lists hold few strong pairs with a large ratio, and there the formula is too low by 0.05 (7 to 12 per cent) and 0.11 to 0.12 (12 to 20 per cent). Found at the start of WBM11 by reading the new pairs' own skies. `wbm10_correct.py` takes it off;
+    result, map and page were changed, the faulty outputs are kept as they were. The old pairs were read against their own skies pair by pair (or inside the formula's range) and do not change.
