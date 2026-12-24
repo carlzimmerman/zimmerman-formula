@@ -1,0 +1,48 @@
+A. The tide in a round cell. Clump m in the middle, tide T: D(r) = m/r^2 + T r/3 (three dimensions). Zero push at the edge R:
+   E(D) = 0 only at D = 0, so T = -3m/R^3 = -(4 pi G/a0) x mean calm density, whatever W and a0 are.
+   m = 0.01, R = 0.5, law   : T =  -0.24000, -3m/R^3 =  -0.24000
+   m = 0.01, R = 0.5, linear: T =  -0.24000, -3m/R^3 =  -0.24000
+   m = 0.01, R = 0.5, cubic : T =  -0.24000, -3m/R^3 =  -0.24000
+   m = 0.05, R = 1.0, law   : T =  -0.15000, -3m/R^3 =  -0.15000
+   m = 0.05, R = 1.0, linear: T =  -0.15000, -3m/R^3 =  -0.15000
+   m = 0.05, R = 1.0, cubic : T =  -0.15000, -3m/R^3 =  -0.15000
+   m = 0.20, R = 3.0, law   : T =  -0.02222, -3m/R^3 =  -0.02222
+   m = 0.20, R = 3.0, linear: T =  -0.02222, -3m/R^3 =  -0.02222
+   m = 0.20, R = 3.0, cubic : T =  -0.02222, -3m/R^3 =  -0.02222
+   Other reading, mean stress of the push zero: its trace 3w - 2ED at D = .01 .1 .5 .9: -0.0001 -0.0061 -0.4206 -11.9922 - never zero but at D = 0
+   A tide left over inside a lattice of cells: flux T x over N cells of size 1, one dimension, T = 0.05; mean energy per length:
+   N = 1: 0.0001; N = 4: 0.0018; N = 16: 0.0338; N = 32: 0.1976; N = 39: 0.4179; no rest state beyond N = 40. No average exists.
+
+B. One dimension, exact: the charge fixes the flux, so W_next(D) = mean of W(D + p), p even on [-d/2, d/2] (sheets on an even background).
+   Repeat, with d a fixed share del = 0.2 of the largest flux allowed, and rescale that largest flux to 1: factor B = 1 - del/2 each time.
+   constant added at the start 0.0:
+     step  0: W =  0.0006 + 4.084e-01 D^2 +  7.112e-01 |D|^3;  constant/(D^2 term) =  1.456e-03
+     step  1: W =  0.0022 + 3.652e-01 D^2 +  4.712e-01 |D|^3;  constant/(D^2 term) =  6.029e-03
+     step  2: W =  0.0036 + 3.189e-01 D^2 +  3.116e-01 |D|^3;  constant/(D^2 term) =  1.123e-02
+     step  5: W =  0.0065 + 1.947e-01 D^2 +  8.920e-02 |D|^3;  constant/(D^2 term) =  3.362e-02
+     step 10: W =  0.0089 + 7.457e-02 D^2 +  1.092e-02 |D|^3;  constant/(D^2 term) =  1.197e-01
+     step 20: W =  0.0101 + 9.453e-03 D^2 +  1.619e-04 |D|^3;  constant/(D^2 term) =  1.069e+00
+     step 40: W =  0.0103 + 1.405e-04 D^2 +  3.538e-08 |D|^3;  constant/(D^2 term) =  7.310e+01
+   constant added at the start 0.3:
+     step  0: W =  0.3006 + 4.084e-01 D^2 +  7.112e-01 |D|^3;  constant/(D^2 term) =  7.360e-01
+     step  1: W =  0.3022 + 3.652e-01 D^2 +  4.712e-01 |D|^3;  constant/(D^2 term) =  8.274e-01
+     step  2: W =  0.3036 + 3.189e-01 D^2 +  3.116e-01 |D|^3;  constant/(D^2 term) =  9.520e-01
+     step  5: W =  0.3065 + 1.947e-01 D^2 +  8.920e-02 |D|^3;  constant/(D^2 term) =  1.575e+00
+     step 10: W =  0.3089 + 7.457e-02 D^2 +  1.092e-02 |D|^3;  constant/(D^2 term) =  4.143e+00
+     step 20: W =  0.3101 + 9.453e-03 D^2 +  1.619e-04 |D|^3;  constant/(D^2 term) =  3.280e+01
+     step 40: W =  0.3103 + 1.405e-04 D^2 +  3.538e-08 |D|^3;  constant/(D^2 term) =  2.208e+03
+   Shapes D^n + lower come back times B^n: the constant never shrinks, D^2 shrinks by B^2, and the |D|^3 that makes the galaxy law fades against D^2.
+   del = 0.05: the shape D^2 -0.0042 comes back times B^2 (check 1.1e-16); its constant is negative and follows del.
+   del = 0.20: the shape D^2 -0.0175 comes back times B^2 (check 0.0e+00); its constant is negative and follows del.
+   del = 0.50: the shape D^2 -0.0476 comes back times B^2 (check -1.2e-15); its constant is negative and follows del.
+   del = 1.00: the shape D^2 -0.1111 comes back times B^2 (check -1.5e-14); its constant is negative and follows del.
+
+C. Two dimensions, the full cell problem: div D(E0 + grad y) = clump - mean, periodic, solved by its minimum principle
+   strength = mean calm density x cell size x 4 pi G/a0.  1 - D/E must fall like E in the galaxy law.
+   strength 0.0: 1 - D/E at E = .003 .01 .03 .1 .3: 0.0030 0.0099 0.0291 0.0909 0.2308 | W(E=.003) = 0.00000, two ways differ 1e-19, largest flux 0.003
+   strength 0.3: 1 - D/E at E = .003 .01 .03 .1 .3: 0.1060 0.1064 0.1098 0.1395 0.2514 | W(E=.003) = 0.00387, two ways differ 2e-12, largest flux 0.159
+   strength 1.0: 1 - D/E at E = .003 .01 .03 .1 .3: 0.3455 0.3456 0.3463 0.3548 0.4081 | W(E=.003) = 0.05505, two ways differ 3e-11, largest flux 0.517
+   strength 1.5: 1 - D/E at E = .003 .01 .03 .1 .3: 0.5047 0.5047 0.5051 0.5097 0.5422 | W(E=.003) = 0.16287, two ways differ 2e-10, largest flux 0.768
+   finer grid, strength 1, E = .01: 0.3456 -> 0.3455; energy 0.05508 -> 0.05504
+   check dW/dD = E on the averaged law at E = 0.1: 0.09989
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.

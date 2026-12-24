@@ -1,0 +1,28 @@
+A. Error function asked for: I = w(E), snr = E^2  ->  mmse = 2 dw/d(E^2) = 1/(1+E)^2
+   E =  0.01: slope 0.980296, formula 0.980296, upper bound for a signal of variance 1: 0.999900
+   E =  1.00: slope 0.250000, formula 0.250000, upper bound for a signal of variance 1: 0.500000
+   E = 30.00: slope 0.001041, formula 0.001041, upper bound for a signal of variance 1: 0.001110
+   Other choices fail at once: snr = E gives 2E/(1+E)^2, snr = D gives 2D/(1-D), snr = D^2 gives 1/(1-D): all grow from zero load, an error never does.
+   The partner E - ln(1+E) with snr = E^2 gives 1/(1+E), above the bound 1/(1+E^2) for E > 1.
+   Smoothed signal (noise s = 1/snr, q = sqrt(s)): Fisher information (q+2)/(q(1+q)^2); entropy power concave in s, as Costa's theorem asks: True
+
+B. A signal built by hand to have that error: even density, straight lines between nodes plus steps, all weights >= 0
+   variance 1.000000; worst relative miss of the error function over snr 1e-4 to 1e4 (pulls 0.01 to 100 a0): 6.2e-06
+   density at x = .05 .2 .5 1 2 5 20 100: 6.94e-01 6.56e-01 7.46e-02 2.01e-02 9.50e-03 6.51e-04 1.17e-05 3.40e-08
+   steps kept (place: height): 0.03: 0.017; 0.04: 0.016; 0.06: 0.016; 0.08: 0.016; 0.12: 0.016; 0.17: 0.016; 0.23: 0.016; 0.33: 0.017; 0.46: 0.016; 0.65: 0.008;
+   second way, by drawing: 300,000 signals and noises, best guess from direct sums over the density
+     E =  0.10: 0.81982 +- 0.01944   asked for 0.82645
+     E =  0.30: 0.59081 +- 0.00667   asked for 0.59172
+     E =  1.00: 0.24953 +- 0.00131   asked for 0.25000
+     E =  3.00: 0.06240 +- 0.00021   asked for 0.06250
+     E = 10.00: 0.00824 +- 0.00002   asked for 0.00826
+
+C. Energy that stays in the vacuum: readings, in units a0^2/(4 pi G), and the kappa of each
+   error left in the pull, E^2 mmse/2 = D^2/2, at zero load    0.0  kappa none
+   the same at full load                                       0.5  kappa 5.01
+   error per unit of signal-to-noise, mmse/2, at zero load     0.5  kappa 5.01
+   the spread of the signal, mmse, at zero load                1.0  kappa 3.54
+   information short of a bell-curve signal's, at full load    1.0  kappa 3.54
+   check of the last line at E = 1e7: 1.00000
+D. The noise: a steady pull read for a time T with noise density N0 has snr = g^2 T/N0, so a0^2 = N0/T.  a0 after 1, 4, 16 times T: 1.00 0.50 0.25
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.
