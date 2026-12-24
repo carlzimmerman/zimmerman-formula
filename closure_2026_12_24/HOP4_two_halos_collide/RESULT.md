@@ -1,6 +1,6 @@
 # HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos do become one
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D24. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
+2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D27. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md) is the one rule left for halos with a push of their own: when charge on the move touches, the pair pays for one bit to go over to the other halo. It passes with both halos laid in one place and the merger's energy shared out by hand, in two programs ([blind one](../OWH2B_blind_pair_pays/RESULT_BLIND.md)). Here two finished halos fall into each other from far away, head on, with the full field equation, and nothing is handed out.
 
@@ -25,7 +25,8 @@
 - **Energy books of the heavy falls.** Seven of the 24 falls under the rule strayed by more than 3 per cent and were run again with smaller steps (D18 to D20). All five in which much breaks do so again with a quarter of the step, 35 to 73 per cent within 3 billion years. **One depends on the step:** canonical, one to three, history 10 breaks 2 per cent with the vote's step and 22 with a quarter of it. It misses the law both ways.
 - **The break speed, 900 km/s, is set by hand.** It was chosen so that one setting serves galaxies, groups and clusters. A higher one might spare the heavy galaxies here; that was not tried.
 - **Only head on.** Real pairs come from the side. [OWH3](../OWH3_a_real_collision/RESULT.md) has orbits, with a simpler push.
-- **Attempts to break it (rows) are still running** and will be added. They concern 1e11 Msun only, so they cannot change canonical's word; on alt a row that fails there would make it IT DOES NOT.
+- **FRAGILE at 1e11 Msun.** The row in which "moves" is measured against a bit's own stream, not the middle of its halo, holds only 2 of 4 falls on each footing (the misses +0.10 to +0.16 dex at 4 to 7 kpc). With it alt's word would be IT DOES NOT; canonical's does not change. Measured against the whole, all 8 falls hold (books of one 5 per cent). **Seven rows are still running** and will be added; sabotage is refused.
+- **[Addendum B](RESULT_ADDENDUM_B.md), Andromeda's clock:** two billion years after a galaxy of 1e11 Msun swallowed a smaller one it is back on the law from 15 to 40 kpc, JOINED IN TIME on both footings. The law on record does the same.
 - **Single moments wobble.** The word reads the mean over the last fifth; at the very last moment 3 of 4 falls at 1e11 Msun are inside the line on each footing.
 
 ## What stands against the rule on paper
@@ -56,7 +57,8 @@
 | grown halos without what lies beyond R | 0.1 / 0.7 | -0.051 / +0.118 |
 
 - **Given the same start, two programs written apart, with different equations for the push, agree to 0.02 dex.** With 8,000 bits in place of 80,000 nothing changes ([output](hop4a_grain.out)).
-- **What it means for the rule:** it makes one halo of two light ones only if they come warm enough. Grown halos do, with little to spare on alt. A halo with a third less heat leaves a few per cent behind, and those spoil the middle. So the 1e10 column above holds for halos with these histories, not for every halo.
+- **On a second start they agree less well.** OWH3 laid in the warmth of these grown halos radius by radius, at rest and ending at R: 1.4 / 1.7 per cent left head on, +0.170 / +0.174 dex at 2 kpc, off the law. The nearest run here, the grown halos cut at R, which still move inward, gives 0.1 / 0.7 per cent and -0.051 / +0.118. OWH3's lone halo is itself 0.045 dex high at 2 kpc with that start. So how much the light pair hangs on motion and on what lies beyond R, and how much on the programs, is open.
+- **What it means for the rule:** it makes one halo of two light ones only if they come warm enough and more charge falls in from outside. Grown halos do, with little to spare on alt. With a third less heat a few per cent stay behind, and those spoil the middle. So the 1e10 column above holds for halos with these histories, not for every halo.
 
 **Expected, written before:** first box ONE 0.3, ALL BUT ONE 0.2, IT DOES NOT 0.35, NO WORD 0.15; addendum ONE 0.4, ALL BUT ONE 0.2, IT DOES NOT 0.2, NO WORD 0.2. It came out worse than I expected.
 
