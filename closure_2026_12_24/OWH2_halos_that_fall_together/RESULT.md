@@ -1,6 +1,6 @@
 # OWH2 result: when the pair pays, two equal halos that fall together become one halo on the law, at every mass and on both footings. The satellites are lost in the first reading of the rule and hold in the second
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) 6ef8c4c082 (alone), program and known answers 9fd506970d, [addendum A](ADDENDUM_A.md) 7d24545b5f, [addendum B](ADDENDUM_B.md) ce3c35704d, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. A blind second one is owed.**
+2026-12-24. [Page](FROZEN_CRITERIA.md) 6ef8c4c082 (alone), program and known answers 9fd506970d, [addendum A](ADDENDUM_A.md) 7d24545b5f, [addendum B](ADDENDUM_B.md) ce3c35704d, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. A second one is owed.** It cannot be fully blind: the pages it starts from state the four looks taken before the law was fixed, and why the first reading for the satellites was dropped.
 
 **The rule.** Calm charge pushes and touches only charge of its own halo; gravity is common. Two halos touch each other only where the charge of both is on the move, and in such a touch the pair pays for going over from one halo to the other. The money is there: a merger always sets free 0.29 of the joined halo's binding, because a0 is the only scale.
 

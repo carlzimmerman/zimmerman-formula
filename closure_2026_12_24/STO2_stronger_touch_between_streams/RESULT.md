@@ -15,6 +15,7 @@
 | **word of the page** | **NOT ALL RUN** | **NOT ALL RUN** |
 | **the Milky Way**: share of the disc's pull the cold part has given way to | **0.41**; by the last touch 0.44 (0.16 under the law on record) | **0.47**; by the last touch 0.43 (0.14) |
 | the fit, chi-square for 46 | **LATE**; FAILS, 54.9 | **LATE**, FRAGILE (15 km/s: TOO LATE); STRAINED, 52.3 |
+| the same by the last touch (`sto2_last_touch.out`, checks 4 of 4) | LATE; FAILS, 55.5 | LATE; STRAINED, 51.1 |
 
 [JLY1](../JLY1_calm_charge_that_holds_its_shape/RESULT.md)'s fit of the Milky Way keeps its word only up to a share of about 0.20 / 0.14. So the stronger touch helps (0.57 / 0.60 at q 0.15) and does not reach. Streams that stick outright (q = 1) lose galaxies and groups (departure D1).
 
