@@ -40,7 +40,7 @@ static void sol(double*ab,double*b){int N_=n,k=kd,l=kd+1,o=1,info;dpbtrs_("L",&N
 static float*AF,*bF;static int fsolve(const double*ab,double*b){int N_=n,k=kd,l=kd+1,o=1,info;if(!AF){AF=malloc((size_t)n*l*4);bF=malloc(n*4);}size_t m=(size_t)n*l;for(size_t i=0;i<m;i++)AF[i]=ab[i];for(int i=0;i<n;i++)bF[i]=b[i];
   spbtrf_("L",&N_,&k,AF,&l,&info);if(info)return 0;spbtrs_("L",&N_,&k,&o,AF,&l,bF,&N_,&info);for(int i=0;i<n;i++)b[i]=bF[i];return 1;}
 static double dot(const double*a,const double*b){double s=0;for(int i=0;i<n;i++)s+=a[i]*b[i];return s;}
-static long newtons=0;static int SP=0;static double lastdec=0;
+static long newtons=0;static int SP=0;static double NJ=.0002;static double lastdec=0;
 /* lowest point of J from the last Y; returns the push's energy U = sum m Y - Int V */
 static double push(double*Y,const double*rho,int itmax,double tol){static double*g=0,*d,*T;if(!g){g=malloc(n*8);d=malloc(n*8);T=malloc(n*8);}double m=0;for(int i=0;i<n;i++)m+=rho[i];if(m<=0){memset(Y,0,n*8);return 0;}double J=0,F=0;
   for(int it=0;it<itmax;it++){F=field(Y,g,AB,0);J=F-dot(rho,Y);for(int i=0;i<n;i++)d[i]=rho[i]-g[i];for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)if(bnd(i,j))d[j*nr+i]=0;memcpy(T,d,n*8);if(!SP||!fsolve(AB,d)){fac(AB);sol(AB,d);}newtons++;double dec=dot(T,d),a=1;
@@ -56,7 +56,7 @@ static double at(const double*Q,int p){int c=cell[p];double a=fr[p],b=fz[p];retu
 static double UG;static double *b_;
 static void gravity(void){double M=0,Z=0;for(int i=0;i<n;i++){M+=rh[0][i];Z+=rh[0][i]*zn[i/nr];}Z/=M;for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)if(bnd(i,j))PH[j*nr+i]=-G*M/sqrt(Rn[i]*Rn[i]+(zn[j]-Z)*(zn[j]-Z));
   field(PH,b_,0,1);for(int i=0;i<n;i++)b_[i]=-rh[0][i]-b_[i];for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)if(bnd(i,j))b_[j*nr+i]=0;sol(GB,b_);for(int i=0;i<n;i++)PH[i]+=b_[i];UG=.5*dot(rh[0],PH);}
-static int ITM=6;static double TOL=1e-5;static double*Yo[3];static int XT=0;
+static int ITM=6;static double DET=0,sj=0,ss=0;static double TOL=1e-5;static double*Yo[3];static int XT=0;
 #include <time.h>
 static double tk[8];static double now(void){struct timespec q;clock_gettime(CLOCK_THREAD_CPUTIME_ID,&q);return q.tv_sec+1e-9*q.tv_nsec;}
 static void guess(void){if(!XT)return;for(int q=1;q<(ONE?2:3);q++){double*a=Y[q],*b=Yo[q];for(int i=0;i<n;i++){double x=a[i];a[i]=2*x-b[i];if(a[i]<0)a[i]=0;b[i]=x;}}}
@@ -86,7 +86,7 @@ static void tree(int lo,int hi,double Ra,double Rb,double za,double zb){int m=hi
   float a=-1e30;for(int s=lo;s<mid;s++)if(KEY(s)>a)a=KEY(s);double cut=.5*((double)a+KEY(mid));if(ax){tree(lo,mid,Ra,Rb,za,cut);tree(mid,hi,Ra,Rb,cut,zb);}else{tree(lo,mid,Ra,cut,za,zb);tree(mid,hi,cut,Rb,za,zb);}}
 static void meet(double dt){int m=0;double Rx=0,zl=1e30,zh=-1e30;for(int p=0;p<N;p++)if(k[p]&&home[p]>=0){kp[m].R=R[p];kp[m].z=z[p];kp[m++].p=p;if(R[p]>Rx)Rx=R[p];if(z[p]<zl)zl=z[p];if(z[p]>zh)zh=z[p];}
   dtm=dt;nj=0;tree(0,m,0,Rx*1.0001,zl,zh);
-  if(nj>.002*m){deposit();pushes(2);for(int s=0;s<nj;s++){int p=jl[s],t=jo_[s];double g=k[p]==1?at(Y[1],p)-at(Y[2],p):at(Y[2],p)-at(Y[1],p),e=.5*(g-jpay[s]);u[p]-=e;warm-=mc*e;paid+=mc*e;if(u[p]<0&&t>=0){u[t]+=u[p];u[p]=0;if(u[t]<0)unp-=0;}}}
+  if(nj>NJ*m){deposit();pushes(2);for(int s=0;s<nj;s++){int p=jl[s],t=jo_[s];double g=k[p]==1?at(Y[1],p)-at(Y[2],p):at(Y[2],p)-at(Y[1],p),e=.5*(g-jpay[s]);u[p]-=e;warm-=mc*e;paid+=mc*e;if(u[p]<0&&t>=0){u[t]+=u[p];u[p]=0;if(u[t]<0)unp-=0;}}}
   for(int s=0;s<nj;s++)fl[jl[s]]=0;}
 /* ---- */
 static double hern(double M,double a,double x){double q=x/(x+a);return M*q*q;}static double lawy(double y){return .5*(y+sqrt(y*y+4*y));}
@@ -97,7 +97,7 @@ int main(int c,char**v){double M1=5e10,M2=5e10,a0=9.3603e-11,K=500,wb=900,rest=1
   for(int i=1;i<c;i++){char*q=v[i],*e=strchr(q,'=');if(!e){printf("? %s\n",q);return 3;}double x=atof(e+1);int hit=0;
 #define P(s,var) if(!strncmp(q,s "=",sizeof(s))){var=x;hit=1;}
 #define W(s,var) if(!strncmp(q,s "=",sizeof(s))){var=e+1;hit=1;}
-    P("m1",M1)P("m2",M2)P("a0",a0)P("k",K)P("q",QQ)P("wb",wb)P("rest",rest)P("t",T)P("h",h)P("dt",dt)P("seed",seed)P("nc",nc)P("ns",nst)P("start",start)P("orb",orb)P("one",ONE)P("nogo",NOGO)P("alone",ALONE)P("read",READ)P("tr",tr)P("cut",cut)P("test",test)P("gr",gr)P("tol",TOL)P("itm",ITM)P("del",DEL)P("xt",XT)P("cold",cold)P("sp",SP)
+    P("m1",M1)P("m2",M2)P("a0",a0)P("k",K)P("q",QQ)P("wb",wb)P("rest",rest)P("t",T)P("h",h)P("dt",dt)P("seed",seed)P("nc",nc)P("ns",nst)P("start",start)P("orb",orb)P("one",ONE)P("nogo",NOGO)P("alone",ALONE)P("read",READ)P("tr",tr)P("cut",cut)P("test",test)P("gr",gr)P("tol",TOL)P("itm",ITM)P("del",DEL)P("xt",XT)P("cold",cold)P("sp",SP)P("nj",NJ)P("det",DET)
     W("f1",F1)W("f2",F2)W("prof",prof)if(!hit){printf("unknown %s\n",q);return 3;}}
   A0=a0*3.15576e16*3.15576e16/3.08568e19;D0=Y0/(1+Y0);E0=D0/(1-D0);for(int i=0;i<(int)seed*7+20;i++)rn();gs^=(uint64_t)(seed*1e9);for(int i=0;i<20;i++)rn();
   double MB=M1+M2,RL=Rlim(MB);RR[1]=Rlim(M1);RR[2]=M2>0?Rlim(M2):RR[1];REST2=rest*rest*sqrt(G*MB*A0);WB2=wb*KMS*wb*KMS;KR=K*CM*200*KMS;if(h<=0)h=RL/104;if(dt<=0)dt=.0015*pow(MB/1e11,.25);
@@ -128,8 +128,8 @@ int main(int c,char**v){double M1=5e10,M2=5e10,a0=9.3603e-11,K=500,wb=900,rest=1
   double zS=0;
   while(t<T){double cl=now();for(int p=0;p<N;p++){if(home[p]<0)continue;vR[p]+=.5*dt*aR[p];vz[p]+=.5*dt*az[p];double x=R[p]+dt*vR[p],y=dt*vp[p],r=sqrt(x*x+y*y)+1e-12,a=(vR[p]*x+vp[p]*y)/r,b=(vp[p]*x-vR[p]*y)/r;R[p]=r;vR[p]=a;vp[p]=b;z[p]+=dt*vz[p];if(r>=Rout||fabs(z[p])>=zout){home[p]=-1;lostm+=k[p]?mc:ms;}}
     double c0=now(),c1;tk[0]+=c0-cl;locate();deposit();c1=now();tk[1]+=c1-c0;gravity();c0=now();tk[2]+=c0-c1;guess();pushes(ITM);c1=now();tk[3]+=c1-c0;force();c0=now();tk[4]+=c0-c1;for(int p=0;p<N;p++){vR[p]+=.5*dt*aR[p];vz[p]+=.5*dt*az[p];}
-    if(K>0){depth();if(!ONE)frames();c1=now();tk[5]+=c1-c0;meet(dt);tk[6]+=now()-c1;}t+=dt;
-    if(t>=nx){nx+=.05;double E=kin()+UG+UK[1]+UK[2]+warm+freed-Ein;if(fabs(E)>fabs(str))str=E;if(tr>0&&fmod(nx+1e-9,tr)<.05)printf("  t %.2f middles %.1f %.1f speeds %.0f %.0f motion %.3e gravity %.3e push %.3e %.3e warmth %.3e paid %.3e stray %.2e joins %ld (rest %ld) cross %ld soft %ld broken %ld its %.2f dec %.0e out %.1e\n",t,Zk[1],Zk[2],Vk[1]/KMS,Vk[2]/KMS,kin(),UG,UK[1],UK[2],warm,paid,E,joins,rested,cross,soft,nbrk,newtons/(2*t/dt),lastdec,lostm),fflush(stdout);}
+    double e1=0;if(DET>0){e1=kin()+UG+UK[1]+UK[2]+warm+freed;}if(K>0){depth();if(!ONE)frames();c1=now();tk[5]+=c1-c0;meet(dt);tk[6]+=now()-c1;if(DET>0){deposit();pushes(12);double e2=kin()+UG+UK[1]+UK[2]+warm+freed;sj+=e2-e1;}}t+=dt;
+    if(t>=nx){nx+=.05;double E=kin()+UG+UK[1]+UK[2]+warm+freed-Ein;if(fabs(E)>fabs(str))str=E;if(tr>0&&fmod(nx+1e-9,tr)<.05)printf("  t %.2f middles %.1f %.1f speeds %.0f %.0f motion %.3e gravity %.3e push %.3e %.3e warmth %.3e paid %.3e stray %.2e joins %ld (rest %ld) cross %ld soft %ld broken %ld its %.2f dec %.0e out %.1e meets %.2e\n",t,Zk[1],Zk[2],Vk[1]/KMS,Vk[2]/KMS,kin(),UG,UK[1],UK[2],warm,paid,E,joins,rested,cross,soft,nbrk,newtons/(2*t/dt),lastdec,lostm,sj),fflush(stdout);}
     if(t>=nh||t>=nb){ /* middle of the stars: a window that shrinks */double w=RL;zS=0;{double s=0;long m=0;for(int p=0;p<N;p++)if(!k[p]&&home[p]>=0){s+=z[p];m++;}zS=s/m;}for(int it=0;it<14;it++){double s=0;long m=0;for(int p=0;p<N;p++)if(!k[p]&&home[p]>=0){double d_=z[p]-zS;if(R[p]*R[p]+d_*d_<w*w){s+=z[p];m++;}}if(m<200)break;zS=s/m;w*=.75;}
       double A[11]={0},B[11]={0},L[3]={0};for(int p=0;p<N;p++){if(home[p]<0)continue;double d_=z[p]-zS,r=sqrt(R[p]*R[p]+d_*d_);if(r>=RL)continue;double m=k[p]?mc:ms;for(int i=10;i>=0&&r<rm[i];i--){A[i]+=m;if(!k[p])B[i]+=m;}if(k[p]&&f[p])L[(int)k[p]]+=m;}
       double q=fmin(L[1],L[2])/fmax(L[1]+L[2],1);if(t>=nh){hl+=snprintf(hs+hl,sizeof hs-hl,"%s%.3f",hl?",":"",q);nh+=.5;}

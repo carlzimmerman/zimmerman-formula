@@ -14,5 +14,6 @@ if __name__ == '__main__':
     J = []
     for s in sys.argv[1].split(','):
         fn = E + '/run_%s.txt' % s; have = {tuple(l.split('|')[:4]) for l in open(fn)} if os.path.exists(fn) else set(); J += [(s, j) for j in SETS[s][0] if (*j[:3], str(j[3])) not in have]
+    J.sort(key=lambda x: ('1e11', '1e10', '3e11').index(x[1][1]))
     with ThreadPool(int(sys.argv[2])) as p:
         for s, l in p.imap_unordered(run, J): open(E + '/run_%s.txt' % s, 'a').write(l + '\n')
