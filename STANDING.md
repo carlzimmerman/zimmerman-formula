@@ -77,6 +77,8 @@ revision block here; the theory's November changes (the action, the form, the cl
 in dated decision files, and item 1 collects them. Nothing in this block is a new result: every statement is taken from a lane,
 a decision file or a deposit that is named beside it.
 
+**Changed since: from 24 December 2026 the theory on record is the calm-charge form, by Carl's decision; see the addendum of that day at the end.**
+
 **1. The form the record closes on is form B (owner decision 2026-11-09), bounded by the closure statement of 2026-11-15.** The
 law g²/(a₀ + g) = g_Newton with a₀ = ½ c √(G ρ_DE), and cold dark energy at 5.41 times the baryons, counted once: a gravitating
 field component with w close to 0, not a particle and not a second force. Two constants are fitted (κ = ½, and the share 5.41 to
@@ -1617,3 +1619,5 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
 > **Addendum 2026-11-04, later (owner's decision, supersedes the FN1 "no action" call above):** v3s is adopted as the action for the a0 law, scoped to isolated galaxies, the Solar System, galaxy lensing and gravitational waves (AX1, C6P, V3W, V3X). Clusters, growth/CMB, the radiation era, hosted dwarfs and the Milky Way joint fit stay open, and the 10-24 v3s failures there stand. a0 is put in by hand; kappa = 1/2 is fitted. Weak spots carried: V3X W2 and W4c(b) UNDECIDED on numerics, constraints act instantaneously. PAPER67 v1.1 still says no action is selected; a v1.2 needs the owner's go. Decision file: `finish_2026_11_04/FN1_action_call/OWNER_DECISION_2026-11-04_ADOPT_V3S_SCOPED.md`.
 
 > **Addendum 2026-11-07 (owner's decision):** the Pi^6 blend (AC21 iter_6; b = rho_DE for v3s) is adopted as the stiffness of the action. Well-posed across the switch local in time, curved 2D and spherical 3D tested, non-radial untested, folds unchanged; no graded number moves. Scope of v3s unchanged. Decision file: `closure_2026_11_07/OWNER_DECISION_2026-11-07_ADOPT_PI6_BLEND.md`.
+
+> **Addendum 2026-12-24 (Carl's decision):** the theory on record is the calm-charge form, a relative of form B whose halos come out of one relativistic action and one law of meetings (`closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md`); gate G0b counts as met. Decision file: `closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_NEW_FORM_ON_RECORD.md`. Graded after the decision (`CRD1`): 9 gates met, 5 failed, 3 open on both footings, against form B's 9, 4, 4 / 9, 5, 3. **It loses the Milky Way** (G12, G16): beside a flat disc its cold part must lie on the disc (`MWF1`). kappa = 1/2 and 5.41 stay FITTED.

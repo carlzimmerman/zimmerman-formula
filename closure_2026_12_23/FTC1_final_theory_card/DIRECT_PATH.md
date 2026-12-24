@@ -1,6 +1,6 @@
 # The direct path to closure, 23 December 2026
 
-> **24 December: step 1 has its equation.** A law of meetings that keeps charge, momentum and energy at every meeting makes the halos of round galaxies, groups and clusters with one setting ([GWP14](../GWP14_drag_and_breaking/RESULT.md): canonical ALL BUT ONE, 3e11 Msun, by a hair in one of two programs; alt ONE LAW CARRIES ALL THREE SIZES). The whole theory from start to finish: [THE_WHOLE_THEORY](../../closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md). What is left of step 1 is Carl's ruling. The text below is that of 23 December, but for one sentence that was too strong.
+> **24 December: step 1 has its equation.** A law of meetings that keeps charge, momentum and energy at every meeting makes the halos of round galaxies, groups and clusters with one setting ([GWP14](../GWP14_drag_and_breaking/RESULT.md): canonical ALL BUT ONE, 3e11 Msun, by a hair in one of two programs; alt ONE LAW CARRIES ALL THREE SIZES). The whole theory from start to finish: [THE_WHOLE_THEORY](../../closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md). **Carl ruled the same day:** the new form is on record and G0b counts as met. **Then it was graded, and it loses the Milky Way** ([CRD1](../../closure_2026_12_24/CRD1_card_of_the_calm_charge_form/RESULT.md), [MWF1](../../closure_2026_12_24/MWF1_milky_way_with_free_ordinary_matter/RESULT.md)): beside a flat disc its cold part must lie on the disc, and the Milky Way allows at most about a third of that. So step 1 is done for round bodies only. **What is missing now: something that keeps the cold part round beside a disc.** The text below is that of 23 December, but for one sentence that was too strong.
 
 **In one line: one job is ours, an equation that makes the cold halos. The other open gates wait for other people's telescopes or for a decision of Carl's.**
 
@@ -74,6 +74,6 @@ kappa hunts; disc speeds and edge-on discs; lone pairs of galaxies; dwarf pairs;
 
 - AGC 114905's gas disc turns out round, and FRIDA's discs turn as slowly as their line widths say: then the law fails in the faintest discs, whatever the halos do.
 - Gaia DR5 shows a boost of 16 per cent or more in wide pairs.
-- No action can carry the halos (step 1): then form B stays a law with rules by hand, and G0b stays failed.
+- No action can carry the halos (step 1): then form B stays a law with rules by hand, and G0b stays failed. (24 December: one does, for round bodies. Beside a flat disc its halo has the wrong shape.)
 
 Termination line: FTC1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

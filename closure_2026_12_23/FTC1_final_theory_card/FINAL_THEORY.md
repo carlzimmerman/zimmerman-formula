@@ -1,6 +1,6 @@
 # The theory in one place (form B), 23 December 2026
 
-> **24 December:** there is now a relative of form B in which rules 5 and 6 are gone and the halos come out of an action and a law of meetings: [THE_WHOLE_THEORY](../../closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md). Form B stays the theory on record until Carl decides.
+> **24 December:** there is now a relative of form B in which rules 5 and 6 are gone and the halos come out of an action and a law of meetings: [THE_WHOLE_THEORY](../../closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md). By [Carl's decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_NEW_FORM_ON_RECORD.md) of that day it is the theory on record. Graded after the decision, it wins the halo gate and **loses the Milky Way**, which form B keeps ([CRD1](../../closure_2026_12_24/CRD1_card_of_the_calm_charge_form/RESULT.md)). This page stays form B's.
 
 It adds nothing to the six rules adopted on 29 November ([FORM6](../../closure_2026_11_29/FORM6_form_b_six_rules_adopted/FORM_B_SIX_RULES.md)); it only puts them, their numbers and their standing on one page. kappa = 1/2, 5.41 and L* are FITTED. Numbers in pairs are the two footings, canonical / alt, never pooled. Cold dark energy, never a particle.
 

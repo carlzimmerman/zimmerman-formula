@@ -1,12 +1,12 @@
 # The whole theory, from start to finish
 
-24 December 2026, on Carl's request. This page explains; the lanes it links to did the tests. **Information only: it adopts nothing and moves no gate word.** Adopting the new form, and what gate G0b then reads, is Carl's decision. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are the two footings, canonical (a0 9.36e-11 m/s^2) / alt (1.131e-10), never pooled. Cold dark energy, never a particle.
+24 December 2026, on Carl's request. This page explains; the lanes it links to did the tests. **On record since 24 December by [Carl's decision](CARLS_DECISION_2026-12-24_NEW_FORM_ON_RECORD.md), with gate G0b counted as met; working name: the calm-charge form.** Graded the same day, after the decision ([CRD1](../CRD1_card_of_the_calm_charge_form/RESULT.md)): **it loses the Milky Way** (sections 9 and 11). The page itself moves no gate word. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are the two footings, canonical (a0 9.36e-11 m/s^2) / alt (1.131e-10), never pooled. Cold dark energy, never a particle.
 
 ## 1. In short
 
 There is ordinary matter, there is gravity as Einstein wrote it, and there is one more thing: **cold dark energy**, 5.41 parts for every part of ordinary matter. It is not a new force on stars and it does not change gravity. It is a cold fluid with one special property: **as long as it is calm it pushes itself apart, and the strength of that push is set by the energy of empty space.**
 
-- **In a galaxy** the fluid sinks in, loses its motion in many soft touches, and comes to rest where its own push balances gravity. That resting shape *is* the galaxy law. Stars turn as they do because of the weight of a fluid at rest.
+- **In a galaxy** the fluid sinks in, loses its motion in many soft touches, and comes to rest where its own push balances gravity. (Round a flat disc it must then lie on the disc, and that is where the theory is in trouble: section 11, point 1.) That resting shape *is* the galaxy law. Stars turn as they do because of the weight of a fluid at rest.
 - **In a cluster** it falls in so fast that a meeting breaks its calm for good. Broken charge no longer pushes. It is then plain cold matter, and clusters have the heavy middles that are seen.
 - **Between stars, and in the Solar System,** nothing can come to rest, so nothing differs from Newton and Einstein.
 
@@ -56,6 +56,8 @@ In every run so far a0 is held at today's value at all times.
 
 Nobody told the stars. They feel plain gravity of what is there.
 
+**For a body of any shape** the same steps give div[ mu(g/a0) g ] = -4 pi G rho_ordinary with mu(x) = x/(1 + x) - eps. That is AQUAL's equation with ordinary matter alone as its source; the cold part is the density left over. So the shape of the cold part is not free: where ordinary matter is a flat disc, most of the cold part near it lies on that disc. Form B left this shape open.
+
 **Where it ends.** Where the calm charge's own pull falls to D0 a0, today 0.074 a0, the push lets go. Beyond that place the fluid is ordinary falling cold matter. The threshold is higher in the young universe.
 
 **The universe at large.** Evenly spread charge has no flux. So space as a whole expands as with cold matter and Lambda, small ripples grow as in the standard picture to 0.6 per cent, and gravity waves move at the speed of light. All of this is derived in RFM3.
@@ -104,7 +106,7 @@ Five equations for five unknowns (Phi, y, F_c, F_f and ordinary matter). Give it
 
 **The Solar System, pairs of stars, star clusters.** Stars run through the calm charge at some 200 km/s, far too fast for it to settle on them. All the cold mass within 0.05 parsec of the Sun is about 4e-6 of the Sun's. So gravity there is Newton's and Einstein's with nothing added, and wide pairs of stars should show no boost at all. That is the side the Gaia pairs lean to ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/RESULT.md), FRAGILE). Form B needed its length L\* for this.
 
-**Near the Sun** the law puts 0.0077 / 0.0085 solar masses of cold dark energy into a cubic parsec, about 0.3 GeV per cubic centimetre. That is the usual figure from the motions of stars. (A sum on paper; not a test.)
+**Near the Sun** the cold part hugs the disc: 0.056 / 0.064 solar masses in a cubic parsec in the plane, a tenth of that 2 to 3 kpc up ([CRD1](../CRD1_card_of_the_calm_charge_form/RESULT.md)). The usual figure from the motions of stars is about 0.01 for a round halo. (This page first gave 0.0077 / 0.0085. That is the value for a round cold part and was wrong for this theory.)
 
 **Galaxies.** The charge falls in, runs through itself, loses its motion in touches within a few billion years, and stops on the law. Of 48 model galaxies between 1e9 and 3e11 Msun with twelve ways of growing, 46 / 47 end within 26 per cent of the law's pull at every radius read (0.10 dex); the usual worst miss is 4 to 10 per cent, a little too heavy at the edge. In the blind program it is 45 / 48. Without meetings none settles.
 
@@ -130,18 +132,19 @@ Five equations for five unknowns (Phi, y, F_c, F_f and ordinary matter). Give it
 
 ## 9. The 17 gates
 
-**No gate has been graded for the new form.** The official card is form B's: 9 met, 4 failed, 4 not decided on canonical; 9, 5, 3 on alt; 13 of 17 on each when the measuring teams' own errors are counted ([FTC1](../../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)). What changes, by reasoning and by today's lanes:
+**The card of the calm-charge form** ([CRD1](../CRD1_card_of_the_calm_charge_form/RESULT.md)), the same on both footings: by the gates' own rules 9 met, 5 failed, 3 open. With the measuring teams' own errors counted 11 met, 1 strained, 4 failed, 1 open. Form B has 9, 4, 4 (canonical) and 9, 5, 3 (alt), and 13, 1, 3 with errors counted ([FTC1](../../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)).
 
-| gate | form B | new form |
+| gate | form B | calm-charge form |
 |---|---|---|
-| G1, G3 to G9, G14: Solar System, speed of gravity waves, light and matter alike, star clusters, no particle, health, preferred frame, microwave background | met | should stay met. Two need a look: "no particle" (section 11, point 8) and "health", of which RFM3 checked parts |
-| **G0b**, the cold part from the action and not from a rule | fails | **the missing equation is there. Whether that meets the gate is Carl's ruling** |
-| G11a, light bent by lone galaxies | fails; passes, fragile, with errors counted | the fall beyond 300 kpc that broke rule 6 is now met (GWP16). The gate's own test has not been run |
-| G12, the Milky Way's speeds | not decided / fails; passes, fragile | the same law inside the edge, so the same |
+| G1, G3 to G6, G8, G9, G14: Solar System, gravity waves, light and matter alike, star clusters, health, preferred frame, microwave background | met | met |
+| **G0b**, halos from the theory and not from a rule | fails | **met**, by Carl's decision |
+| **G12**, the Milky Way's speeds | not decided / fails; passes, fragile | **fails** both ways: 207 to 224 / 213 to 229 km/s at the Sun, measured 234.6 +- 1.7 |
+| **G16**, pulsar orbits | not decided; passes, fragile | **fails** both ways; a weak witness, far from every model |
+| G11a, light bent by lone galaxies | fails; passes, fragile, inside 0.3 Mpc | the same words; farther out it gives still less light than form B |
+| G7, no particle species | met | open: section 11, point 9, is Carl's ruling |
 | G15, wide pairs of stars | not decided; passes, fragile | the same, now without L\* |
-| G16, pulsar orbits | not decided; passes, fragile | no new pull on ordinary matter, no new waves; to be done again |
-| G13a, shear round heavy clusters | not decided; strained | free charge is ordinary cold matter, so the same |
-| G10c, very faint gas-rich discs | fails | a halo may be missing its charge; not explained |
+| G13a, shear round heavy clusters | not decided; strained | the same: broken charge is ordinary cold matter |
+| G10c, very faint gas-rich discs | fails | fails; a halo may lack its charge, not explained |
 | G2, a forecast of a boost for wide pairs | fails | fails for good. G2 and G15 can never both be met, so 16 is the most any theory can reach |
 
 ## 10. What is put in by hand
@@ -158,16 +161,17 @@ Five equations for five unknowns (Phi, y, F_c, F_f and ordinary matter). Give it
 
 Ordinary cold matter with Lambda needs one of these, the cold share. It buys clusters and groups for free and gets the galaxy law only through the way galaxies form. This theory buys the galaxy law for the first four and the halos for the last three.
 
-## 11. Where it strains
+## 11. Where it fails, and where it strains
 
-1. **The Milky Way's small satellites.** Calm charge that moves through calm charge is slowed. At the frozen strength 15 of the 41 satellites with a published orbit would sink within 2 billion years; a steady stream would lose about 10. With a third less drag galaxies of 3e11 Msun leave the law, and with a third of it small ones no longer settle in time. It is no trouble if many of them came in within the last 2 billion years, as one team reads their speeds ([Hammer and others 2021](https://arxiv.org/abs/2109.11557)); another reads them as having been inside before ([Barmentloo and Cautun 2022](https://arxiv.org/abs/2206.07419)). This is the tightest place in the theory.
-2. **Gas-rich discs turn slower at their edge** than others of the same mass. A shortage of charge gives the right sign but only a sixth to a third of the size. It turns "broken" into "strained", 2.8 and 2.9 errors in two samples ([GWP17](../../closure_2026_12_23/GWP17_when_the_charge_runs_out/RESULT.md), NOT EVALUABLE by its letter). Ordinary halos do better here.
-3. **It stands on the line in places.** Galaxies of 3e11 Msun on canonical: 12 of 12 in one program, 9 in the blind one, where 10 are asked. A drag a third smaller loses them; a breaking speed 100 km/s off loses them or the groups. Clusters that grew very early come out too heavy in the middle, by 3 to 4.5 errors; so do ordinary halos.
-4. **Matter in the young universe is a little too smooth.** The forest allows it, but the law stands near the line there (section 8).
-5. **The very slow disc AGC 114905** still speaks against the law ([TLT2](../../closure_2026_12_23/TLT2_out_of_round_disc/RESULT.md)). It may simply lack its calm charge. That is allowed, not explained.
-6. **No evidence over ordinary halos.** They make groups and clusters without any of this, and fit the light of lone galaxies too. What the new form has over them is where the galaxy law comes from: from charge at rest, not from how stars happened to form.
-7. **Only round bodies have been run.** Mergers, spinning discs and lumps falling in are still to do.
-8. **The charge must have an inside** that can hold warmth, so it cannot be a smallest building block. Written down, it is a gas of lumps that meet. Whether that still counts as "no particle" is Carl's call.
+1. **The Milky Way, and flat galaxies as a whole. This one is a failure.** Calm charge at rest lies on the disc. It then pulls too little inward and too much downward. With the stars and gas of the Milky Way left free inside what is counted, the calm-charge form still misses the speeds and the vertical pulls together, by 28 / 26 in chi-square against an ordinary halo. The same law with a **round** cold part fits as well as the halo does ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)). Two programs agree. The miss itself is just past 3 errors, so failing and strained cannot be told apart; if the measuring team's 43 pulls share one error of 5 per cent, which its own tests make fair, it shrinks to strained on canonical and to the line on alt. The lead of the round shape stays in every case, 3.5 to 5 errors. So the law is not what fails, but the resting shape, and the Milky Way allows at most a third of it. Other discs lean the same way ([SHO39](../../closure_2026_12_21/SHO_shutoff_swing/SHO39_disc_equation/RESULT.md)). Nothing in the theory keeps the cold part round: touches take any motion away in some 40 million years. Forces of this kind are known to have this trouble ([Lisanti and others 2019](https://arxiv.org/abs/1812.08169)). One way out is left on paper: a push whose lines resist being bent. If they are stiff enough the cold part is a ball, and the Milky Way then fits, 44.9 / 41.5 (MWF1, after the fact). No equation of it has been solved.
+2. **The Milky Way's small satellites.** Calm charge that moves through calm charge is slowed. At the frozen strength 15 of the 41 satellites with a published orbit would sink within 2 billion years; a steady stream would lose about 10. With a third less drag galaxies of 3e11 Msun leave the law, and with a third of it small ones no longer settle in time. It is no trouble if many of them came in within the last 2 billion years, as one team reads their speeds ([Hammer and others 2021](https://arxiv.org/abs/2109.11557)); another reads them as having been inside before ([Barmentloo and Cautun 2022](https://arxiv.org/abs/2206.07419)). This is the tightest place in the law of meetings.
+3. **Gas-rich discs turn slower at their edge** than others of the same mass. A shortage of charge gives the right sign but only a sixth to a third of the size. It turns "broken" into "strained", 2.8 and 2.9 errors in two samples ([GWP17](../../closure_2026_12_23/GWP17_when_the_charge_runs_out/RESULT.md), NOT EVALUABLE by its letter). Ordinary halos do better here.
+4. **It stands on the line in places.** Galaxies of 3e11 Msun on canonical: 12 of 12 in one program, 9 in the blind one, where 10 are asked. A drag a third smaller loses them; a breaking speed 100 km/s off loses them or the groups. Clusters that grew very early come out too heavy in the middle, by 3 to 4.5 errors; so do ordinary halos.
+5. **Matter in the young universe is a little too smooth.** The forest allows it, but the law stands near the line there (section 8).
+6. **The very slow disc AGC 114905** still speaks against the law ([TLT2](../../closure_2026_12_23/TLT2_out_of_round_disc/RESULT.md)). It may simply lack its calm charge. That is allowed, not explained.
+7. **No evidence over ordinary halos.** They make groups and clusters without any of this, and fit the light of lone galaxies too. What the new form has over them is where the galaxy law comes from: from charge at rest, not from how stars happened to form.
+8. **Only round bodies have been run forward in time.** For flat ones the resting state is known (point 1). Mergers, spinning discs and lumps falling in are still to do.
+9. **The charge must have an inside** that can hold warmth, so it cannot be a smallest building block. Written down, it is a gas of lumps that meet. Whether that still counts as "no particle" is Carl's call.
 
 ## 12. What would break it
 
@@ -185,14 +189,15 @@ Two states of cold matter, calm in galaxies and stirred in clusters, are in prin
 
 ## 14. What is closed, and what is not
 
-**Closed, as a set of equations.** Every quantity in the theory has its equation. Form B's hole, a halo put in by a rule, is filled: the halos of model galaxies, groups and clusters now come out of one action and one law of meetings with one setting, in two programs written apart. Alt passes in both programs. Canonical passes in one; in the other, galaxies of 3e11 Msun miss by one run of twelve ([GWP14](../../closure_2026_12_23/GWP14_drag_and_breaking/RESULT.md)).
+**Closed, as a set of equations.** Every quantity in the theory has its equation. Form B's hole, a halo put in by a rule, is filled for round bodies: the halos of model galaxies, groups and clusters now come out of one action and one law of meetings with one setting, in two programs written apart. Alt passes in both programs. Canonical passes in one; in the other, galaxies of 3e11 Msun miss by one run of twelve ([GWP14](../../closure_2026_12_23/GWP14_drag_and_breaking/RESULT.md)).
 
 **Not closed:**
 
+- **The Milky Way** (section 11, point 1). A theory that is to pass everything needs something that keeps the cold part round beside a disc. This one has nothing that does.
 - **Its numbers.** Seven are set by hand, and nothing yet says why.
 - **Its proof.** Ordinary halos fit most of the same things. What could tell the two apart is in section 12.
-- **Its reach.** Round bodies only. Mergers, spinning discs, colliding clusters and lone pairs have not been run. That the full equations always have a solution is not proved. (That a calm halo is stable follows on paper: a small lump of calm charge pushes harder than it pulls, along the flux and across it.)
+- **Its reach.** Forward in time, round bodies only. Mergers, spinning discs, colliding clusters and lone pairs have not been run. That the full equations always have a solution is not proved. (That a calm halo is stable follows on paper: a small lump of calm charge pushes harder than it pulls, along the flux and across it.)
 - **Its weak places.** Satellites, gas-rich discs, a young universe that is a little too smooth, and AGC 114905 (section 11).
-- **Its standing.** It is a relative of form B, not form B. Until Carl decides, form B is the theory on record and G0b stays FAILED.
+- **Its standing.** It is a relative of form B, not form B. It is on record by Carl's decision of 24 December, made before the Milky Way was graded.
 
-Termination line: FTC2; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+Termination line: FTC2; an explanation; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
