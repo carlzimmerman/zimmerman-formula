@@ -22,7 +22,7 @@ static void touch(P*a,P*b){double w2=0,e=0,e1=0;for(int k=0;k<3;k++){double w=b-
 static void cell(int lo,int hi,double*a,double*b,double dt,int dep){int n=hi-lo;if(n<2)return;
   if(n>8&&dep<60){int k=0;for(int j=1;j<3;j++)if(b[j]-a[j]>b[k]-a[k])k=j;double M=.5*(a[k]+b[k]);int i=lo,j=hi-1;while(i<=j){if(c[i].x[k]<M)i++;else{P t=c[i];c[i]=c[j];c[j]=t;j--;}}
     double a2[3]={a[0],a[1],a[2]},b2[3]={b[0],b[1],b[2]};b2[k]=M;cell(lo,i,a,b2,dt,dep+1);a2[k]=M;cell(i,hi,a2,b,dt,dep+1);return;}
-  double V=(b[0]-a[0])*(b[1]-a[1])*(b[2]-a[2]);int np=poi(Kf*m/V*dt*.5*n*(n-1));for(int z=0;z<np;z++){int i=lo+(int)(U()*n),j=lo+(int)(U()*(n-1));if(j>=i)j++;touch(c+i,c+j);}}
+  double V=(b[0]-a[0])*(b[1]-a[1])*(b[2]-a[2]);int np=poi(Kf*m/V*dt*.5*n*(n-1));if(np>50*n)np=50*n;for(int z=0;z<np;z++){int i=lo+(int)(U()*n),j=lo+(int)(U()*(n-1));if(j>=i)j++;touch(c+i,c+j);}}
 static int cmp(const void*a,const void*b){double x=*(double*)a,y=*(double*)b;return (x>y)-(x<y);}
 static double Eof(double D,double D0,double ep){if(D<=D0)return 0;double e=(D-D0)/ep;if(e/(1+e)<=D0)return e;/* e/(1+e)+ep e=D */double B=1+ep-D;return (-B+sqrt(B*B+4*ep*D))/(2*ep);}
 int main(int ac,char**av){ /* args: infile seed [sab] */
@@ -36,7 +36,7 @@ int main(int ac,char**av){ /* args: infile seed [sab] */
   if(mode==1){ /* closed box known answers: Rb = side; meetings, then drag between two groups by sign of o */
     double t=0,Tm=T[11*(nt-1)];for(int i=0;i<N;i++)c[i].o=c[i].v[0]!=0;while(t<Tm){for(int i=0;i<N;i++)for(int k=0;k<3;k++){c[i].x[k]+=c[i].v[k]*dt;c[i].x[k]-=Rb*floor(c[i].x[k]/Rb);}double a[3]={0,0,0},b[3]={Rb,Rb,Rb};cell(0,N,a,b,dt,0);t+=dt;}
     double v=0,V=0;int n=0;for(int i=0;i<N;i++){V+=c[i].v[0]/N;if(c[i].o){v+=c[i].v[0];n++;}}v/=n?n:1;printf("%.6f %.6f %.3e %.3e\n",2.*touches/N,(v-V)/(1-(double)n/N),books_p,books_e);return books_p>1e-9||books_e>1e-9;}
-  double cc[3]={0,0,0},vc[3]={0,0,0},sc[3]={0,0,0},sr=rh;double*rs=malloc(8*NMAX);double t=0,Tm=T[11*(nt-1)];int it=0;double M0in=-1,tl=-1,thalf=-1;long step=0;int stop=0;double eps2=.0016*rh*rh;
+  double cc[3]={0,0,0},vc[3]={0,0,0},sc[3]={0,0,0},sr=rh;double*rs=malloc(8*NMAX);double t=0,Tm=T[11*(nt-1)];int it=0;double M0in=-1,tl=-1,thalf=-1;long step=0;int stop=0,gone=0;/* letter runs only: once under 1 per cent of the charge is left, the stars go on alone */double eps2=.0016*fmin(rh,re)*fmin(rh,re);
   double Rs=0,sg=0,Min=0,Mown=0,Mownall=0;int nst=ns;double*pr=malloc(8*3*ns+8);double*ac_=0;(void)ac_;
   while(1){while(it<nt-2&&T[11*(it+1)]<t)it++;double w=(t-T[11*it])/(T[11*(it+1)]-T[11*it]+1e-300);if(w>1)w=1;double L[11];for(int k=0;k<11;k++)L[k]=T[11*it+k]*(1-w)+T[11*(it+1)+k]*w;
     /* middle of the charge */
@@ -64,7 +64,7 @@ int main(int ac,char**av){ /* args: infile seed [sab] */
     N=o;
     for(int i=0;i<nst;i++){double y[3],d=0,e=0,z_[3];for(int k=0;k<3;k++){y[k]=st[i].x[k]-cc[k];d+=y[k]*y[k];z_[k]=st[i].x[k]-sc[k];e+=z_[k]*z_[k];}double r=sqrt(d),gg=G*(ENC(r)+MX(r))/(d+eps2)/(r+1e-12),gs=G*Ms/pow(e+asn*asn,1.5);for(int k=0;k<3;k++){st[i].v[k]+=(-gg*y[k]-gs*z_[k]-L[5+k])*dt;st[i].x[k]+=st[i].v[k]*dt;}}
     /* wind */
-    double W[3],W2=0;for(int k=0;k<3;k++){W[k]=-L[2+k]-vc[k];W2+=W[k]*W[k];}W2=sqrt(W2)+1e-9;int nw=poi(L[1]*W2*M_PI*Rb*Rb*dt/m);
+    double W[3],W2=0;for(int k=0;k<3;k++){W[k]=-L[2+k]-vc[k];W2+=W[k]*W[k];}W2=sqrt(W2)+1e-9;int nw=gone?0:poi(L[1]*W2*M_PI*Rb*Rb*dt/m);
     double e1[3],e2[3],ax=fabs(W[0])<.7*W2?1:0,ay=1-ax,n0[3]={W[0]/W2,W[1]/W2,W[2]/W2};e1[0]=-ay*n0[2];e1[1]=ax*n0[2];e1[2]=ay*n0[0]-ax*n0[1];double en=sqrt(e1[0]*e1[0]+e1[1]*e1[1]+e1[2]*e1[2]);for(int k=0;k<3;k++)e1[k]/=en;
     e2[0]=n0[1]*e1[2]-n0[2]*e1[1];e2[1]=n0[2]*e1[0]-n0[0]*e1[2];e2[2]=n0[0]*e1[1]-n0[1]*e1[0];
     for(int i=0;i<nw&&N<NMAX;i++){double r=Rb*sqrt(U()),p=6.283185307*U(),b=-1.2*Rb-U()*W2*dt;P*a=c+N++;for(int k=0;k<3;k++){a->x[k]=cc[k]+b*n0[k]+r*cos(p)*e1[k]+r*sin(p)*e2[k];a->v[k]=-L[2+k];}a->u=0;a->o=0;a->n=0;}
@@ -73,7 +73,7 @@ int main(int ac,char**av){ /* args: infile seed [sab] */
     if(step%20==0||t>=Tm){ /* reading */
       double R=0,S=0;for(int p=0;p<3;p++){int a=(p+1)%3,b=(p+2)%3;double sv=0,sv2=0;int n=0;for(int i=0;i<nst;i++){double d=hypot(st[i].x[a]-sc[a],st[i].x[b]-sc[b]);pr[i]=d;if(d<Rh){n++;sv+=st[i].v[p];sv2+=st[i].v[p]*st[i].v[p];}}qsort(pr,nst,8,cmp);R+=pr[nst/2]/3;if(n>2)S+=(sv2/n-sv*sv/n/n)/3;}
       Rs=R;sg=sqrt(S);Min=Mown=Mownall=0;for(int i=0;i<N;i++){double d=0;for(int k=0;k<3;k++)d+=pow(c[i].x[k]-sc[k],2);d=sqrt(d);if(d<rh){Min+=m;if(c[i].o)Mown+=m;}if(c[i].o&&d<re)Mownall+=m;}
-      if(M0in<0)M0in=Min;if(thalf<0&&Min<.5*M0in)thalf=t;if(tl<0&&Rs>1.5*Rh)tl=t;if(tr)printf("%.4f %.3f %.2f %.3f %.3f %d off %.3f %.3f %.3f v %.1f %.1f %.1f\n",t,Rs/Rh,sg,Min/M0in,Mownall/(m*nc),N,cc[0]-sc[0],cc[1]-sc[1],cc[2]-sc[2],vc[0],vc[1],vc[2]);if(Rs>4*Rh){stop=1;}}
+      if(M0in<0)M0in=Min;if(thalf<0&&Min<.5*M0in)thalf=t;if(tl<0&&Rs>1.5*Rh)tl=t;if(tr)printf("%.4f %.3f %.2f %.3f %.3f %d off %.3f %.3f %.3f v %.1f %.1f %.1f\n",t,Rs/Rh,sg,Min/M0in,Mownall/(m*nc),N,cc[0]-sc[0],cc[1]-sc[1],cc[2]-sc[2],vc[0],vc[1],vc[2]);if(push&&Min<.01*M0in&&Mownall<.01*m*nc){gone=1;N=0;}if(Rs>4*Rh){stop=1;}}
     if(t>=Tm||stop)break;}
   double nn=0;int no=0;for(int i=0;i<N;i++)if(c[i].o){no++;nn+=c[i].n;}
   /* end time, size/measured, spread, charge inside half-light now/start, own charge left inside edge, touches with host per own charge left, change of velocity of the middle, offset, time charge halved, time size 1.5 */

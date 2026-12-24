@@ -10,3 +10,5 @@ Written with the programs, before any voting run.
 - **D6, known answer (5)** is run on the first four chosen satellites. **D7:** the bodies' trouble with ordinary tides is left out (kind).
 - Development runs used mock satellites (5e5 and 3e3 Msun of stars, on a made-up orbit) only. On the mock a heavy body was dragged along whole and lived.
 - **D8, early arrivals are not run** if both footings have 2 or more broken in the vote: the page needs them only for 0 or 1 broken.
+- **D9, letter runs (beside).** Once under 1 per cent of a satellite's charge is left, inside its edge and inside its half-light radius, the stars go on alone; two runs with nearly no charge left had hung before. Lines stored before this change were kept.
+- **D10, step of body L.** The theory's own body is far smaller than the stars' half-light radius for the faintest satellites; the first letter runs used a step set by the stars and hung there. The step and the softening now follow the smaller of the two sizes. Body H, and so the vote, is untouched by this (its edge is always farther out). All letter runs were run again from the start; row (h) had not been run.

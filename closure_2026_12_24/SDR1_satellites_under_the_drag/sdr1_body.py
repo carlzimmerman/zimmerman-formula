@@ -43,7 +43,7 @@ def run(Ms, Rh, sig, tab, foot, K=500., q=.15, N=5000, ns=1500, seed=1, a=None, 
     a0s = A0[foot] if light else gift(Ms, a, sig); b = body(Ms, a, a0s, 0. if light else 3.); r, Mc, g, re, s2, nu = b
     m = Mc[-1] / N; rc = np.interp((np.arange(N) + .5) / N * Mc[-1], Mc[:np.argmax(Mc >= Mc[-1]) + 1], r[:np.argmax(Mc >= Mc[-1]) + 1]); C = np.c_[ball(rc, 0), np.zeros((N, 3))]
     u = np.random.rand(ns) * .985; rs = a / np.sqrt(u ** (-2 / 3) - 1); S = np.c_[ball(rs, 0), np.random.randn(ns, 3) * np.sqrt(np.interp(rs, r, s2))[:, None]]
-    vc = np.sqrt(rh * np.interp(rh, r, g)); dt = min(.04 * rh / vc, .3 * rh / 250) / fine; Rb = 1.1 * re; tab = tab.copy(); tab[:, 1] *= wind
+    rr = min(rh, re); vc = np.sqrt(rr * np.interp(rr, r, g)); dt = min(.04 * rr / vc, .3 * rr / 250) / fine; Rb = 1.1 * re; tab = tab.copy(); tab[:, 1] *= wind
     Mx = (34 / 13.5 - 1) * (Mc[-1] + Ms) if deep else 0.
     H = [m, K * CM * 200, q, a0s, D0, EPS, Ms, a, rh, Rb, max(3 * Rb, 6 * re if deep else 0), dt, re, Mx, Rh, float(push), 0.] + [0.] * 7
     fd, p = tempfile.mkstemp(prefix="sdr1_"); os.close(fd)
