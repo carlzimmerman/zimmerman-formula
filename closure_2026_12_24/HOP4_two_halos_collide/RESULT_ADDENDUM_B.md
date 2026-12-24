@@ -12,7 +12,7 @@
 | **Andromeda as seen** | -0.06 +- 0.12 | -0.08 +- 0.12 | |
 
 ## What it says
-- **The rule is quick enough for the merger that is seen.** One billion years after the crash every fall is already inside the line. The small halo's mark is then down to a few per cent, at two billion years to 0.3 to 1.5 per cent.
+- **The rule is quick enough for the merger that is seen.** One billion years after the crash every fall is already inside the line. The losing mark is then down to 1 to 6.5 per cent, at two billion years to 0.3 to 1.5.
 - **Two halos that stay apart are 3 to 4 errors away from Andromeda.** OWH6 had this from a sum on paper (+0.24 / +0.26); in a real collision it is a little more. A theory in which every halo has its own push needs a rule for joining.
 - **No evidence for the rule over the law on record, nor over ordinary halos.** The law on record passes as well, and ordinary halos merge without any rule.
 
