@@ -1,5 +1,5 @@
 """kappa_1000: reads ideas/*.jsonl, works out every formula, finds look-alikes, and asks what luck gives.
-python3 -B check.py numbers|alike|list   (numbers -> numbers.out/json; alike -> alike.json; list -> needs marks/*.json, writes kappa_1000.csv and the pages)"""
+python3 -B check.py numbers|alike|pairs   (numbers -> numbers.out, numbers.json; alike -> alike.json, each row's nearest rows by wording; pairs -> pairs.txt, the closest pairs of the list by wording and by topic, for the reader who looks for repeats)"""
 import csv, glob, json, math, os, re, sys
 import numpy as np
 from scipy.special import zeta, gamma
@@ -39,3 +39,15 @@ if __name__ == "__main__":
         for i, r in enumerate(R): j = np.argsort(-S[i])[:3]; k = np.argsort(-O[i])[:3]; res[r["id"]] = dict(own=[(R[a]["id"], round(float(S[i, a]), 2)) for a in j], old=[(old[a][:150], round(float(O[i, a]), 2)) for a in k])
         json.dump(res, open(os.path.join(HERE, "alike.json"), "w"), indent=0); m = S.max(1); print("closest pair of its own, share above .5 .4 .3:", [(m > c).mean().round(3) for c in (.5, .4, .3)]); P = sorted([(S[i, j], R[i]["id"], R[j]["id"], R[i]["t"], R[j]["t"]) for i in range(len(R)) for j in range(i) if S[i, j] > .3], reverse=True)
         for p in P[:60]: print("%.2f %s %s | %s | %s" % p)
+    if what == "pairs":
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.decomposition import TruncatedSVD
+        from sklearn.preprocessing import normalize
+        A = TfidfVectorizer(sublinear_tf=True, stop_words="english", ngram_range=(1, 2), max_df=.12, min_df=2).fit_transform([f"{r['t']} {r['t']} {r['p']} {r['p']}" for r in R]); B = TfidfVectorizer(sublinear_tf=True, stop_words="english", ngram_range=(1, 1), max_df=.12, min_df=2).fit_transform([f"{r['t']} {r['p']} {r['c']}" for r in R]); L = normalize(TruncatedSVD(150, random_state=1).fit_transform(B)); S1 = (A @ A.T).toarray(); np.seterr(all="ignore"); S2 = L @ L.T; iu = np.triu_indices(len(R), 1); par = lambda r: set(re.findall(r"[A-Z]+-\d{3}", r["c"].split(")")[0])) if r["n"] > 65 else set(); pick = {}
+        for S, n in ((S1, int(sys.argv[2]) if len(sys.argv) > 2 else 300), (S2, int(sys.argv[2]) if len(sys.argv) > 2 else 300)):
+            for k in np.argsort(-S[iu])[:3 * n]:
+                i, j = iu[0][k], iu[1][k]
+                if R[i]["id"] in par(R[j]) or R[j]["id"] in par(R[i]) or (i, j) in pick: continue
+                pick[(i, j)] = (S1[i, j], S2[i, j]); n -= 1
+                if not n: break
+        used = sorted({i for p in pick for i in p}); T = ["PAIRS, closest first (by wording, by topic)"] + [f"{R[i]['id']} {R[j]['id']} {a:.2f} {b:.2f}" for (i, j), (a, b) in sorted(pick.items(), key=lambda t: -max(t[1][0] * 1.6, t[1][1]))] + ["", "ROWS"] + [f"{R[i]['id']} {R[i]['t']} | {R[i]['p']} | {R[i]['c'][:230]}" for i in used]; open(os.path.join(HERE, "pairs.txt"), "w").write("\n".join(T)); print(len(pick), "pairs,", len(used), "rows,", sum(map(len, T)), "characters")

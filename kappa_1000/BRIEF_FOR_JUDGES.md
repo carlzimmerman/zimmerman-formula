@@ -12,6 +12,11 @@ For each row give one mark:
 
 And a **worth** from 0 to 3: how much you would like to see it worked on, whatever number it gives. 3 is rare (at most 1 row in 40): a real reason why the push and the vacuum energy are one thing, a definite calculation, and nothing obvious against it. Closeness to 1/2 must not enter; do not work out kappa.
 
+And the **tie**: in what way the chain makes the push and the vacuum energy one thing. One word:
+SAME (both are one field, one constant or one term of an action), SYMM (a symmetry, a duality or an identity links them), TOPO (an integer, a winding, an index, a quantised flux), BOUND (a limit is reached), EDGE (a threshold: just stable, just unstable, just formed), BALANCE (two energies, pressures or flows are equal), RATE (a rate equals the rate of expansion), UNIV (a universal ratio: critical point, random ensemble, average), BEST (an optimum), MATCH (a boundary condition, a join, a whole history).
+
+**Repeats across fields.** You see only your own fields in full. Order of the fields: QINF FOUND SOFT ELAST FLUID NONEQ CRIT QMAT CHANCE GEOM GAUGE GRAV QGRAV PART COSMO GLOBAL OPT SELF OWN MATH. If a row of yours repeats a row of another field, mark yours D only when that other field stands earlier in this order; if it stands later, leave yours: the other judge will mark theirs. Look the other row up before you decide (`ideas/FIELD.jsonl`, line number). A **joint** row (numbers after the first 65 of a field, files `ideas/FIELD_joint.jsonl`, counted on from the first file) names two parents. It is a repeat only if one parent already holds the whole chain; if it closes something the parents left free, it stands on its own.
+
 Be fair and unmoved: a high share of R, D or X is fine if true, a low one too.
 
-Write `marks/<name>.json`: {"ID": ["mark", worth, "row named or short reason or empty"], ...}, every row exactly once. IDs are FIELD-NNN by line number in `ideas/FIELD.jsonl` (first line = 001). `alike.json` lists for every row its three nearest rows of the new list and of the record by wording: a help for finding repeats, not a verdict. Commit nothing, change no idea.
+Write `marks/<name>.json`: {"ID": ["mark", worth, "row named or short reason or empty", "TIE"], ...}, every row exactly once. IDs are FIELD-NNN by line number in `ideas/FIELD.jsonl` (first line = 001). `alike.json` lists for every row its three nearest rows of the new list and of the record by wording: a help for finding repeats, not a verdict. Commit nothing, change no idea.
