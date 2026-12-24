@@ -1,6 +1,6 @@
 # HOP1 result: a push of its own for every halo leaves the galaxies nearly as they were, and does not save the satellites: their charge goes over to the Galaxy. NO REPAIR on both footings
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) be2582d02c, committed alone before any program; [departures](DEPARTURES.md) D1 to D10. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand. Footings canonical (a0 9.3603e-11) / alt (1.1312e-10), never pooled. **One program. A blind second one is running and has not given its word.**
+2026-12-24. [Page](FROZEN_CRITERIA.md) be2582d02c, committed alone before any program; [departures](DEPARTURES.md) D1 to D10. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand. Footings canonical (a0 9.3603e-11) / alt (1.1312e-10), never pooled. **Two programs, and they agree on the word:** a [blind second one](../HOP1B_blind_own_push/RESULT_BLIND.md), written from the page alone, says NO REPAIR on both footings.
 
 **The rule tested.** Every bit of calm charge carries the mark of its halo and is pushed only by charge of that mark. All calm charge still touches all other. A bit goes over to the deeper push only in a touch, and only if its stored warmth pays.
 
@@ -13,6 +13,8 @@
 | the same without Leo I, which falls apart with nothing around it | 20 of 25 | 18 of 25 |
 | **word on satellites** (line: a quarter) | SATELLITES BREAK | SATELLITES BREAK |
 | **THE WORD** | **NO REPAIR** | **NO REPAIR** |
+
+**The blind program beside this one.** Satellites broken: 14 / 15 of 26 (here 21 / 19), the same word, SATELLITES BREAK. Galaxies: ALL BUT ONE (3e11 Msun) on both, with 2 and 4 of 12 on the law there (here 6 and 10), and some of its runs miss by up to 0.9 dex because most of their charge breaks; so on alt this page's GALAXIES HOLD is not confirmed. With nothing around them all its satellites hold, Leo I too. It ran none of the rows, and its author calls single runs at 3e11 Msun a matter of the seed.
 
 **Why the satellites go.** Their own push does hold their charge. But the Galaxy's charge blows through at 200 km/s and more; the touches leave warmth, and with it the satellite's charge pays its way over to the Galaxy's deeper push. In nearly all broken ones none of their own is left. The five that hold on canonical were inside for less than 0.7 billion years.
 
