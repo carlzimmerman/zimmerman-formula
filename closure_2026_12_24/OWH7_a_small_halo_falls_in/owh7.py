@@ -19,7 +19,7 @@ E = os.path.join(HERE, "..", "..", "_external_data", "owh7")
 RUNS = os.path.join(E, "runs")
 EXE = os.path.join(E, "owh7")
 EXG = os.path.join(E, "owh7_grown")  # D3: built after owh3.c learnt prof=1
-RULE = {"M": " motion=1", "P": "", "Pg": " prof=1"}
+RULE = {"M": " motion=1", "P": "", "Pg": " prof=2"}
 SAY = {"M": "only motion pays", "P": "the pair pays", "Pg": "the pair pays, warmth of grown halos; row, no vote"}
 FINE = {"1e10": "", "1e11": " resp=1"}
 F = .15
@@ -60,7 +60,7 @@ def one(j):
     if os.path.exists(p) and "\nRUN" in open(p).read():
         return
     with open(p, "w") as g:
-        subprocess.run([EXG if "prof=1" in j[1] else EXE] + j[1].split(), stdout=g, stderr=subprocess.STDOUT)
+        subprocess.run([EXG if "prof=2" in j[1] else EXE] + j[1].split(), stdout=g, stderr=subprocess.STDOUT)
     print(j[0], "in", flush=True)
 
 
