@@ -8,3 +8,6 @@
 - **P6.** The error of the joint a0 is that of log A on canonical, divided by the slope of log A with log a0.
 
 Termination line: CIG2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+
+Added after the blind program's report, before the reading:
+- **P7. A fault of this program, found by the blind one:** the JAM table's radii and masses were taken as they are, on H0 67.77, where the page asks for H0 70. Mended (amendment A2, 1). The outputs of `checks` and `planted` were made anew; the 1.23 of P2 became 1.20.

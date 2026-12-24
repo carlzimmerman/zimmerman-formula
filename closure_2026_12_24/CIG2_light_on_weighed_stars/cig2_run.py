@@ -16,7 +16,8 @@ def manga():
     U = lambda r, d: np.c_[np.cos(np.radians(d)) * np.cos(np.radians(r)), np.cos(np.radians(d)) * np.sin(np.radians(r)), np.sin(np.radians(d))]; e, i = cKDTree(U(C["ra"], C["de"])).query(U(f(j, "obj_ra"), f(j, "obj_dec"))); z = f(j, "z")
     g = u & (np.array(j["Qual"]) >= 1) & (e * 206265 < 1.5) & (np.abs(C["z"][i] - z) < .002) & (C["fl"][i] == 0) & (C["lm"][i] > 10.4) & (C["lm"][i] < 11.8) & np.isfinite(NEW[i]); k = np.flatnonzero(g); i = i[k]; sat = np.array(fits.getdata(os.environ["WFI7_CAT"], 1)["P_SAT"], float)
     o = dict(old=C["lm"][i].astype(float), new=NEW[i], wis=WIS[i], red=C["q"][i] == 1, z=z[k], psat=sat[i])
-    for h in (2, 4, 5): t = F[h].data; o[f"M{h}"] = 10 ** f(t, "log_Mt_rhalf")[k]; o[f"r{h}"] = f(t, "rhalf_arcsec")[k] / 206265 * f(j, "DA")[k] * 1e3
+    q = dl(z[k], 70., .3) / (1 + z[k]) ** 2 / f(j, "DA")[k]; o["dist"] = q                     # the table is on H0 67.77 (amendment A2, 1)
+    for h in (2, 4, 5): t = F[h].data; o[f"M{h}"] = 10 ** f(t, "log_Mt_rhalf")[k] * q; o[f"r{h}"] = f(t, "rhalf_arcsec")[k] / 206265 * f(j, "DA")[k] * 1e3 * q
     return o
 def gas(new, red): return np.where(red, 10 ** hot(new), 10 ** cold(new))                          # over the star mass as catalogued (new)
 def weigh(D, a0, h=4, gi=GI):
@@ -102,10 +103,10 @@ def reading(L, D, name):
     return J
 
 # ---------------------------------------------------------------- planted truth
-def plant(D, a0, up={"red": .30, "blue": .20}, noise=0., rg=None):
+def plant(D, a0, up={"red": .30, "blue": .20}, noise=0., rg=None, onmass=False):
     """the same galaxies and lenses with known star masses: log M = new + up + 0.2 (old - new) by colour; motions from the law"""
     E = dict(D); y = D["new"] + np.where(D["red"], up["red"], up["blue"]) + .2 * (D["old"] - D["new"])
-    for h in (2, 4, 5): b = 10 ** (y + (0 if rg is None else rg.normal(0, noise, len(y)))) / 2 + np.where(D["red"], 0., GI * gas(D["new"], D["red"]) * 10 ** D["new"]); gb = GN * b / D[f"r{h}"] ** 2; g = gb / 2 + np.sqrt(gb ** 2 / 4 + gb * a0 * A1K); E[f"M{h}"] = g * D[f"r{h}"] ** 2 / GN
+    for h in (2, 4, 5): b = 10 ** (y + (0 if rg is None or onmass else rg.normal(0, noise, len(y)))) / 2 + np.where(D["red"], 0., GI * gas(D["new"], D["red"]) * 10 ** D["new"]); gb = GN * b / D[f"r{h}"] ** 2; g = gb / 2 + np.sqrt(gb ** 2 / 4 + gb * a0 * A1K); E[f"M{h}"] = g * D[f"r{h}"] ** 2 / GN * (10 ** rg.normal(0, noise, len(y)) if onmass else 1.)
     return E
 def planted_light(a0, noise, up={"red": .30, "blue": .20}):
     put = {}
@@ -114,11 +115,11 @@ def planted_light(a0, noise, up={"red": .30, "blue": .20}):
         for c in COLS: s = LENS[c]; p = np.log10(10 ** (s.new[nm] + up[c] + .2 * (s.old[nm] - s.new[nm])) + gas(s.new[nm], s.red) * 10 ** s.new[nm]); put[nm][s.k[nm]] = np.column_stack([light_of(None, p, None, math.log10(a0), r, table())[:, 0] for r in RINGS])
     return Light("made", put, noise)
 def checks():
-    D = manga(); P(f"CIG2 checks. Weighed galaxies: blue {(~D['red']).sum()}, red {D['red'].sum()} (both masses, old mass 10.4 to 11.8)"); ok = True
+    D = manga(); P(f"the table's radii and masses times {np.median(D['dist']):.4f} (H0 70, matter 0.3)"); P(f"CIG2 checks. Weighed galaxies: blue {(~D['red']).sum()}, red {D['red'].sum()} (both masses, old mass 10.4 to 11.8)"); ok = True
     for foot, a in FEET.items():
-        E = plant(D, a); L = planted_light(a, False); rg = np.random.default_rng(3); N = [plant(D, a, noise=.15, rg=rg) for _ in range(120)]
+        E = plant(D, a); L = planted_light(a, False); rg = np.random.default_rng(3); N = [plant(D, a, noise=.15, rg=rg) for _ in range(120)]; NM = [plant(D, a, noise=.15, rg=rg, onmass=True) for _ in range(120)]
         for c in COLS:
-            s = LENS[c]; t = np.mean(np.concatenate([s.new[nm] + dict(red=.30, blue=.20)[c] + .2 * (s.old[nm] - s.new[nm]) for nm in SKIES])); d = np.array([s.mean(line(F, weigh(F, a), s.red)[0][0]) - t for F in N]); x = read(L, E, foot, c); l, _ = joint(L, E, c); ok &= ck(abs(d.mean()) < .01, f"(a) {foot} {c}: planted stars come back {d.mean():+.4f} dex off (120 draws of 0.15 dex; single draws scatter {d.std():.3f})"); ok &= ck(abs(x["la"]) < .005 and abs(l - math.log10(a)) < .01, f"(a) {foot} {c}: planted light gives log A {x['la']:+.4f}, joint a0 off by {l - math.log10(a):+.4f} dex")
+            s = LENS[c]; t = np.mean(np.concatenate([s.new[nm] + dict(red=.30, blue=.20)[c] + .2 * (s.old[nm] - s.new[nm]) for nm in SKIES])); d = np.array([s.mean(line(F, weigh(F, a), s.red)[0][0]) - t for F in N]); x = read(L, E, foot, c); l, _ = joint(L, E, c); ok &= ck(abs(d.mean()) < .01, f"(a) {foot} {c}: planted stars come back {d.mean():+.4f} dex off (120 draws of 0.15 dex; single draws scatter {d.std():.3f})"); w = np.array([s.mean(line(F, weigh(F, a), s.red)[0][0]) - t for F in NM]); P(f"     (a) {foot} {c}: with the noise on the mass the motions show {w.mean():+.4f} +- {w.std() / len(w) ** .5:.4f} dex (amendment A2, 2)"); ok &= ck(abs(x["la"]) < .005 and abs(l - math.log10(a)) < .01, f"(a) {foot} {c}: planted light gives log A {x['la']:+.4f}, joint a0 off by {l - math.log10(a):+.4f} dex")
     X = Light("cross")
     for c in COLS:
         s = LENS[c]; a = FEET["canonical"]; B = line(D, weigh(D, a), s.red)[0][0]; T = stack(s, B, a); v = np.concatenate([s.v[nm] for nm in SKIES]); q, e = spread(amp(np.concatenate(rows_of([s.light(X)[nm] for nm in SKIES]), 1), T, v), 2); ok &= ck(abs(q) < 2.5 * e, f"(b) cross shear, {c}: {q:+.3f} +- {e:.3f}")
