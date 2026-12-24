@@ -16,3 +16,8 @@ Part B, before its voting runs.
 - **D9, a control added while the lane was running,** on the word of the coordinating session, before any voting run of part B and without any number of the first program. SDR1's way of pulling (charge pulls stars about the charge's middle, stars pull charge about the stars' middle, stars pull each other about their median) does not add up to zero, and mine did the same. The left-over is now taken off: the pair's from charge and stars alike, the stars' own from the stars. Checked: in empty space the whole body stays where it is.
 - **D10, the empty-space control.** All 26 are also run with no charge, pull or push of the host, their own charge meeting itself, for the time each has been inside, two seeds. One that breaks there with either seed is left out of the count, by name. The page's line (5, and a quarter) is then taken over those left. The count with them is printed as well.
 - **D11, a quiet start:** charge starts in sixes at one radius, along plus and minus three axes turned at random. The stars' mean speed is taken off.
+
+Found after the vote.
+
+- **D12, a switch not set back.** The places of touches shift by half a place from pass to pass, and the switch for it is not set back at the start of a run. So a stored galaxy depends on which run its process did before. It is scatter of the kind another seed gives, not a change of the law. Checked: started with the right half, a stored run comes back to the last digit (HOP2B, known answer 1). Nothing was rerun for it.
+- **D13, rows.** None of the rows a to i were run; the time went to later lanes, in the order the coordinating session asked for.
