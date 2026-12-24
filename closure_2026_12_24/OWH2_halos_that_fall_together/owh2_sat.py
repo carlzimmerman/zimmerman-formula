@@ -1,9 +1,9 @@
 """OWH2 addendum A: the satellites under the whole rule. HOP1's mended program (read only) with rule 2 and 3 added by named replacements; path and unattached charge as in OWH1, the Galaxy's own moving charge from OBY1's table.
-  python3 -W ignore -B owh2_sat.py run <set,set> N [foot,foot] | grade      sets: main, empty1 (nothing around), all (known answer: the second wind touches everything, Tucana 4 and Reticulum 2 only)
+  python3 -W ignore -B owh2_sat.py run <set,set> N [foot,foot] | grade      sets: main (addendum A, own line), joint (addendum B, the line of the two together), empty1 (nothing around), all (known answer: the second wind touches everything, Tucana 4 and Reticulum 2 only)
 Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled"""
 import os, sys, json, time, subprocess, inspect; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + "/../OWH1_each_halo_keeps_to_itself"]
 import owh1 as w1; import numpy as np; from concurrent.futures import ProcessPoolExecutor, as_completed
-h, b, o, y1, g, FT = w1.h, w1.b, w1.o, w1.y1, w1.g, w1.FT; E = HERE + "/../../_external_data/owh2"; BIN = E + "/sim"; SETS = dict(main={}, empty1=dict(alone=1), all=dict(all=1))
+h, b, o, y1, g, FT = w1.h, w1.b, w1.o, w1.y1, w1.g, w1.FT; E = HERE + "/../../_external_data/owh2"; BIN = E + "/sim"; SETS = dict(main={}, joint=dict(joint=1), empty1=dict(alone=1), all=dict(all=1))
 def build():
     s = open(HERE + "/../HOP1_each_halo_its_own_push/hop1_sim.c").read()
     def rep(a, c):
@@ -25,7 +25,8 @@ def one(a):
     q = y1.path(z, H, rho, None)
     if q is None: return a, dict(name=z["name"], broken=False, kind="not touched")
     tab, m, T, kind, near = q; hh = np.linalg.norm(tab[:, 8:11], axis=1); I = (H.r > 10) & (H.gc > 0); r = np.where(hh > 0, np.interp(-hh, -H.gc[I], H.r[I]), H.edge); y = np.concatenate([np.cumsum((.5 * (H.gc[1:] + H.gc[:-1]) * np.diff(H.r))[::-1])[::-1], [0]]); t = np.c_[tab, np.interp(r, H.r, y)]
-    A = y1.loose(f); mv = y1.dens(A, r, (tab[-1, 0] - tab[:, 0]) * o.TU); un = t[:, 1].copy(); t[:, 1] = un + mv; line = (h.G * z["Ms"] * h.A0[f]) ** .25 / 6; sha = float(un.sum() / max(t[:, 1].sum(), 1e-30))
+    A = y1.loose(f); mv = y1.dens(A, r, (tab[-1, 0] - tab[:, 0]) * o.TU); un = t[:, 1].copy(); t[:, 1] = un + mv; line = (h.G * (z["Ms"] + (6.6e10 if k.get("joint") else 0.)) * h.A0[f]) ** .25 / 6;      # joint: addendum B, the line of the two together
+    sha = float(un.sum() / max(t[:, 1].sum(), 1e-30))
     if k.get("alone"): t[:, 1] = 0; t[:, 5:] = 0
     NS["XX"] = [sha, 0. if k.get("all") else line, 1.]; b.gift = lambda *x: h.A0[f]; d = NS["body"](z["Ms"], z["Rh"], z["sig"], t, f, N=2000, seed=1, keep=1., uh=1.1 * np.sqrt(h.G * 6.6e10 * h.A0[f]))
     d.update(name=z["name"], kind=kind, met=m, gyr=T, near=near, sec=time.time() - t0, line=line, unattached=sha, more=float(t[:, 1].sum() / max(un.sum(), 1e-30)), broken=bool(b.broken(d, d["start"]))); return a, {x: float("%.5g" % v) if isinstance(v, float) else v for x, v in d.items()}
@@ -38,4 +39,5 @@ if __name__ == "__main__":
                 (f, s, i), r = x.result(); open(pth(f, s), "a").write(json.dumps(r) + "\n")
     if sys.argv[1] == "grade":
         for f in FT:
-            m, e, k = load(f, "main"), {**w1.load(f, "empty1"), **load(f, "empty1")}, load(f, "all"); B = [n for n in m if m[n]["broken"]]; print("%-9s main %d of 26 run, broken: %s | alone broken: %s (%d run) | known answer, second wind touches everything: %s" % (f, len(m), ", ".join("%s (size %.2f, own %.2f)" % (n, m[n]["size"], m[n]["own"]) for n in B) or "none", ", ".join(n for n in e if e[n]["broken"]) or "none", len(e), ", ".join("%s %s" % (n, "broken" if k[n]["broken"] else "holds") for n in k) or "not run"))
+          for S in ("main", "joint"):
+            m, e, k = load(f, S), {**w1.load(f, "empty1"), **load(f, "empty1")}, load(f, "all"); B = [n for n in m if m[n]["broken"]]; print("%-9s " + S + " %d of 26 run, broken: %s | alone broken: %s (%d run) | known answer, second wind touches everything: %s" % (f, len(m), ", ".join("%s (size %.2f, own %.2f)" % (n, m[n]["size"], m[n]["own"]) for n in B) or "none", ", ".join(n for n in e if e[n]["broken"]) or "none", len(e), ", ".join("%s %s" % (n, "broken" if k[n]["broken"] else "holds") for n in k) or "not run"))
