@@ -176,10 +176,12 @@ Ordinary cold matter with Lambda needs one of these, the cold share. It buys clu
 8. **Only round bodies have been run forward in time.** For flat ones the resting state is known (point 1). Mergers, spinning discs and lumps falling in are still to do.
 9. **The charge must have an inside** that can hold warmth, so it cannot be a smallest building block. Written down, it is a gas of lumps that meet. Whether that still counts as "no particle" is Carl's call.
 
+10. **Galaxies inside clusters. This one is a failure of the law of meetings as written** (added 24 December). By rule 3 of section 5 a cluster's fast charge breaks the settled halo of a galaxy that runs through it, about three times per billion years. The halo must then fall together, and the galaxies seen inside clusters should hold 2.4 / 2.6 times more mass inside their half-light radius than lone ones of the same light, size and colour; the reading kindest to the theory asks for 1.5 / 1.6. They hold the same, +0.011 +- 0.009 dex, and +0.000 +- 0.012 in a blind second program: **RULED OUT on both footings** ([DHC1](../DHC1_denser_halos_in_clusters/RESULT.md)). It rests on halos breaking charge by charge, as rule 3 says; if one broke at a stroke the word would be strained. The smallest change that answers it, not on record: settled charge does not break. Whether clusters keep their heavy middles without it is being run.
+
 ## 12. What would break it
 
 - **A boost in wide pairs of stars.** The new form has no way to make one. If Gaia DR5 shows it, the form is dead.
-- **Thin halos in clusters.** When a cluster's charge breaks a galaxy's calm, the halo loses its push and must fall together. So galaxies inside clusters should have *denser* halos than lone galaxies of the same stars.
+- **Thin halos in clusters.** When a cluster's charge breaks a galaxy's calm, the halo loses its push and must fall together. So galaxies inside clusters should have *denser* halos than lone galaxies of the same stars. **Looked at on 24 December, and it has happened:** they do not have them ([DHC1](../DHC1_denser_halos_in_clusters/RESULT.md), two programs, both footings). See section 11, point 10.
 - **The law beyond its edge.** Lone galaxies must drop off the law near 155 / 141 kpc times the root of (mass / 1e11 Msun). One that keeps the law to 500 kpc breaks it.
 - **The law in hot systems.** Above about 225 km/s of random speed in one direction the law must fade; below it must hold. Slow groups that lie clearly off the law, or fast ones that lie on it, break it.
 - **A smooth spread among the heaviest galaxies.** From about 6e11 Msun of ordinary matter on, a galaxy should stand on the law or 2 to 5 times above it, and nowhere between.

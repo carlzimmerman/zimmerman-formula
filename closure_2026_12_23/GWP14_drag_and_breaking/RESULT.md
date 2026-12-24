@@ -85,4 +85,6 @@ Expected before: ONE LAW CARRIES ALL THREE SIZES 0.75 on each; the blind program
 
 Files: `gwp14.py`, `gwp14_lib.py`, `gwp14_check.py`, `gwp14_form.py`, `gwp14_grade.out/.json`, `gwp14_satellites.py`, `gwp14_after.py/.out`.
 
+**Addendum, 24 December: the prediction of the page's section 4 fails.** "Galaxies inside clusters have denser halos than lone galaxies of the same stars": they do not, by 16.5 / 18.3 errors on the plain reading and 7.5 / 8.7 on the kindest, in two programs ([DHC1](../../closure_2026_12_24/DHC1_denser_halos_in_clusters/RESULT.md)). So the clause that a settled halo breaks when fast charge runs through it is ruled out. The words above, for galaxies, groups and clusters, are not touched by that.
+
 Termination line: GWP14; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
