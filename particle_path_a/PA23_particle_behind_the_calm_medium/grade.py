@@ -37,4 +37,6 @@ if __name__ == '__main__':
             G = [e for e in (.4, .25) if all(os.path.exists(groups.fn(v, s, f, e)) for s in (1, 2))]
             for e in G if st == 'vote' else []:
                 a, b = groups.miss(v, 1, f, e)[0], groups.miss(v, 2, f, e)[0]; lo, hi = sorted((a, b)); print(f"   groups {e}: {a:+.3f}, {b:+.3f} {'AGREE' if lo <= .1 and hi >= -.1 else 'MISS'}")
+            x = gline(v, f, '3e11', (2, 4, 6, 8))
+            if st == 'vote' and x: print(f'   galaxies 3e11 at histories nothing had touched: {x[0]} of {x[1]} | {x[2]} | broken {x[3]:.3f}')
             if st == 'vote': print('   galaxies hold at every mass:', len(allg) == 4 and all(allg))
