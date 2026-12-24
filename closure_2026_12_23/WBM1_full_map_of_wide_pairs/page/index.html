@@ -95,6 +95,7 @@ ul{margin:0;padding-inline-start:20px;max-width:72ch}li{margin-bottom:8px}
 </div></section>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>{
+const REPO='../../../'; /* the hosted copy puts the repository's address here */
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),col=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
 const paint=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 /* sky map */
@@ -141,7 +142,7 @@ $('a-c').onclick=()=>{A='canonical';press($('a-c'),[$('a-a')]);charts()};$('a-a'
 const WD=[['STANDS','Stands'],['STANDS WITH A NOTE','Stands, with a note'],['CORRECTED','Corrected later'],['DOES NOT STAND','Does not stand'],['NOT DATA','Forecast or theory']];let W=[],sel='',pg=0;const N=25;
 function table(){const q=$('q').value.toLowerCase(),a=$('ang').value,L=W.filter(r=>(!sel||r.word===sel)&&(!a||r.angle===a)&&(!q||(r.lane+r.question+r.why+r.numbers+r.path).toLowerCase().includes(q)));pg=Math.min(pg,Math.max(0,Math.ceil(L.length/N)-1));
  $('bars').innerHTML=WD.map(([k,t])=>{const n=W.filter(r=>r.word===k).length;return`<button data-k="${k}" aria-pressed="${sel===k}">${t}<span style="width:${n/98*100}%"></span>${n}</button>`}).join('');
- $('tb').innerHTML=L.slice(pg*N,pg*N+N).map(r=>`<tr><td>${r.on?`<a href="https://github.com/carlzimmerman/zimmerman-formula/tree/main/${esc(r.path)}">${esc(r.lane)}</a>`:esc(r.lane)}<small>${esc(r.date)}, ${esc(r.angle)}</small></td><td>${esc(r.question)}</td><td>${esc(r.numbers)}</td><td>${WD.find(w=>w[0]===r.word)[1]}</td><td>${esc(r.why)}</td></tr>`).join('')||'<tr><td colspan="5">No result matches. Clear the search or the filter.</td></tr>';
+ $('tb').innerHTML=L.slice(pg*N,pg*N+N).map(r=>`<tr><td>${r.on?`<a href="${REPO}${esc(r.path)}">${esc(r.lane)}</a>`:esc(r.lane)}<small>${esc(r.date)}, ${esc(r.angle)}</small></td><td>${esc(r.question)}</td><td>${esc(r.numbers)}</td><td>${WD.find(w=>w[0]===r.word)[1]}</td><td>${esc(r.why)}</td></tr>`).join('')||'<tr><td colspan="5">No result matches. Clear the search or the filter.</td></tr>';
  $('pg').textContent=L.length?`${pg*N+1} to ${Math.min(L.length,pg*N+N)} of ${L.length}`:'';$('prev').disabled=!pg;$('next').disabled=(pg+1)*N>=L.length}
 $('bars').onclick=e=>{const b=e.target.closest('button');if(b){sel=sel===b.dataset.k?'':b.dataset.k;pg=0;table()}};$('q').oninput=$('ang').onchange=()=>{pg=0;table()};$('prev').onclick=()=>{pg--;table()};$('next').onclick=()=>{pg++;table()};
 const get=(u,f)=>fetch(u).then(r=>r.ok?r.text():Promise.reject(r.status)).then(f);
