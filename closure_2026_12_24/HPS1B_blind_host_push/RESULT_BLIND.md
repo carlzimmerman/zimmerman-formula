@@ -89,7 +89,7 @@ The satellites that were "never outside" in 10 Gyr do not need that long: all br
 | (d) mesh 95, twice the points, half the step (Draco, Sextans, Ursa Major II) | 3 of 3 | 3 of 3 | no; times and sizes within a few per cent of the vote (charge gone within 11 Myr of it) |
 | (f) half the time inside (those that came in less than 1.7 Gyr ago) | 8 of 9 | 7 of 8 | no; the others have 5 Gyr left, and none in the vote needed more than 0.31 |
 | (e) host's charge free, both in one run (Draco, Reticulum II) | both lose their charge | both lose their charge | no |
-| (g') the gift as the satellite's own a0, no added weight (8 satellites) | running | running | open |
+| (g') the gift as the satellite's own a0, no added weight (8 satellites) | 8 of 8 | 8 of 8 | no |
 
 What holds in (a) and (f) are satellites that came in so recently that there was no time yet. **Not run, for want of time:** the rest of the satellites in (b), (c), (d), (f) and (g').
 
