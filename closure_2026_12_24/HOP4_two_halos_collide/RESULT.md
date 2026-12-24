@@ -1,0 +1,52 @@
+# HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos do become one
+
+2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D23. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program, no blind second one.
+
+**The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md) is the one rule left for halos with a push of their own: when charge on the move touches, the pair pays for one bit to go over to the other halo. It passes with both halos laid in one place and the merger's energy shared out by hand, in two programs ([blind one](../OWH2B_blind_pair_pays/RESULT_BLIND.md)). Here two finished halos fall into each other from far away, head on, with the full field equation, and nothing is handed out.
+
+| falls that end on the law, of 4 (line 0.10 dex) | 1e10 | 1e11 | 3e11 Msun | word |
+|---|---|---|---|---|
+| OWH2's rule, canonical | 3 (the miss by a hair, -0.110) | 4 | **1** | **IT DOES NOT** (1e10, 3e11) |
+| OWH2's rule, alt | 4 | 4 | **1** | **ALL BUT ONE** (3e11) |
+| control, the law on record, both footings | 4 | 4 | 4 | passes |
+
+**The frozen page itself: NO WORD on both footings,** and that stays. Its box was too short and too small for its own control. Addendum A gave the rule and the control alike more time, more room and a safer middle; the words above are the addendum's. It was written after most of the first box had been seen, so it is a second look, not a blind one.
+
+## What was found
+
+1. **At 3e11 Msun three falls of four break, on both footings.** Halos that do not push each other fall deeper into one another: at the first crash of one equal fall (canonical, history 4) the energy of motion is 1.7 times the control's. There 3 to 4 per cent of the calm charge breaks. Broken charge has no push and sinks, the well gets deeper, and on the second fall inward the breaking runs on. At the end of the vote's runs 76 to 90 per cent is broken in five of the six falls that miss, and somewhere between 8 and 53 kpc the galaxy is 0.37 to 0.45 dex too heavy. Under the law on record less than 0.2 per cent breaks. Only the falls of one to three on history 4 hold.
+2. **Up to 1e11 Msun the rule works in a real collision.** 15 of 16 falls end on the law, at 1e11 Msun all eight, the worst by 0.05 (canonical) and 0.07 dex (alt). The losing halo is down to 0.5 per cent of the calm charge or less. The one miss, canonical, equal, history 10 at 1e10 Msun, is at the innermost radius (2 kpc), where single readings jump between -0.29 and +0.07 dex.
+3. **It is slower than the law on record.** At 1e11 Msun all four falls are inside the line after 6 (canonical) and 5 (alt) billion years under the law on record, and for good only after about 11 under the rule. The universe is 13.8 billion years old.
+4. **It throws out more.** Beyond 2 R lie 7 to 24 per cent of all mass at 1e11 Msun, under the law on record 6 to 12. **Strangest is a dark body:** in the equal fall of history 10 at 1e10 Msun, on both footings, some 30 per cent of all calm charge leaves in one lump with only 2 per cent of the stars. At the end it is 260 (canonical) and 110 kpc (alt) from the galaxy, which recoils the other way, and it is falling back. The law on record does nothing of the kind, nor do the falls of history 4. The miss of this fall on canonical is not that the two galaxies never met: their stars end in one place. ([program](hop4a_apart.py))
+
+## How far to trust it
+
+- **Known answers:** all pass on both footings (round body; one halo alone for 15 billion years, worst 0.031; books; nobody may go over: refused at 0.56 and 0.57 dex).
+- **Energy books of the heavy falls.** Seven of the 24 falls under the rule strayed by more than 3 per cent and were run again with smaller steps (D18 to D20). All five in which much breaks do so again with a quarter of the step, 35 to 73 per cent within 3 billion years. **One depends on the step:** canonical, one to three, history 10 breaks 2 per cent with the vote's step and 22 with a quarter of it. It misses the law both ways.
+- **The break speed, 900 km/s, is set by hand.** It was chosen so that one setting serves galaxies, groups and clusters. A higher one might spare the heavy galaxies here; that was not tried.
+- **Only head on.** Real pairs come from the side. [OWH3](../OWH3_a_real_collision/RESULT.md) has orbits, with a simpler push.
+- **Attempts to break it (rows) are still running** and will be added. They concern 1e11 Msun only, so they cannot change canonical's word; on alt a row that fails there would make it IT DOES NOT.
+- **Single moments wobble.** The word reads the mean over the last fifth; at the very last moment 3 of 4 falls at 1e11 Msun are inside the line on each footing.
+
+## What stands against the rule on paper
+
+- **Heat would have to load a push.** A merger of equal halves sets free 0.30 of the joined halo's binding and one push costs 0.32 more than two in the same place ([sums](hop4_paper.out)). So the rule pays with half of all the heat the pair has. The theory's own page says that heat does not do that.
+- **By order alone** a mark would have to carry at least 1.8 k per bit to pay for that, and 4 to 14 k to keep a finished halo of one mark ([sums](hop4_order.out)). Nothing in the action supplies it.
+- **No energy between unlike marks can do it either:** another session's [OWH4](../OWH4_can_an_energy_do_it/RESULT.md), where the satellites lose their halos.
+
+## Beside the other collision program
+
+[OWH3](../OWH3_a_real_collision/RESULT.md), another session's, was opened only after this vote was graded and committed (c1bda24df9). It has real orbits and 6.5 billion years, a push without curl and fewer bits; this one has the full field equation, head on only, and more time.
+
+| | OWH3 | here |
+|---|---|---|
+| word | IT DOES NOT / NO WORD by the letter | IT DOES NOT / ALL BUT ONE |
+| 1e10 Msun | 0 of 4 on both: 1 to 3 per cent of the charge stays separate, sinks, and the middle is 0.15 to 0.26 dex too heavy | 7 of 8 at the end (8.4 billion years). After 6: of the four equal falls, the like of OWH3's, 3 are on the law; 0.2 per cent or less stays separate |
+| 1e11 Msun | 0 of 4, 1 of 3; from the side the two galaxies end 140 to 680 kpc apart | 4 of 4 on both; at 6 billion years only 2 of 4 |
+| 3e11 Msun | not run | breaks, 1 of 4 on both |
+
+**They agree** that the rule fails somewhere on canonical, that nearly all the charge goes over, and that at 1e11 Msun some 6 billion years are not enough. **They do not agree on the light pair,** and the reason is not known. One guess, the number of bits, is being tested (D22). Until that is settled, neither reading of 1e10 Msun should be quoted alone.
+
+**Expected, written before:** first box ONE 0.3, ALL BUT ONE 0.2, IT DOES NOT 0.35, NO WORD 0.15; addendum ONE 0.4, ALL BUT ONE 0.2, IT DOES NOT 0.2, NO WORD 0.2. It came out worse than I expected.
+
+HOP4; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
