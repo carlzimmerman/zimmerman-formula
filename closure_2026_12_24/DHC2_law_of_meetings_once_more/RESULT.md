@@ -2,6 +2,8 @@
 
 2026-12-24. [Page](FROZEN_CRITERIA.md), sealed before any voting run ([SEAL](SEAL.md), 2141adfe1a) and opened unchanged at 090a6ca263. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Footings canonical / alt, never pooled. Cold dark energy, never a particle. **One program.**
 
+> **Added 24 December:** a second program, by another author, gives the same word on both footings, on alt FRAGILE because its groups stand on the line ([DHC2B](../DHC2B_second_program/RESULT.md)). It also runs the case this page left to a hand estimate, charge that arrives inside galaxies: no price if each halo keeps to itself; under one push for all a weak miss on canonical at a quarter. The text below stands as written.
+
 ## The word
 
 | | canonical | alt |
