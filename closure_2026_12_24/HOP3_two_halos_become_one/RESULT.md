@@ -20,7 +20,7 @@
 
 **What goes wrong**
 - The losing half shrinks fast, from 50 per cent to between 0 and 15 per cent of the charge inside R, and then stops. The rest sits in the middle without the warmth to pay.
-- With the energy 25 of the 64 runs miss. 24 miss by 0.104 to 0.166 dex, all in the middle (2 to 13 kpc), 21 of them in histories 4, 5, 10 and 11; at R and at R/2 they are inside the line. The last one to end (alt, 3e11 Msun, history 8) falls together in the middle: 0.62 dex at 2 kpc, 0.20 at R.
+- With the energy 25 of the 64 runs miss. 24 miss by 0.104 to 0.166 dex, all in the middle (2 to 13 kpc), 21 of them in histories 4, 5, 10 and 11; at R and at R/2 they are inside the line. The last one to end (alt, 3e11 Msun, history 11) falls together in the middle: 0.62 dex at 2 kpc, 0.20 at R.
 - Without the energy the worst runs are 0.22 to 0.24 dex off at 1e10 and 1e11 Msun, and at 3e11 Msun the middle of several runs falls together (0.80 to 1.05 dex at 2 kpc).
 
 **Attempts to turn it** (beside, no vote)
@@ -34,7 +34,7 @@
 - **It does not shut own pushes as such.** Another rule for who pays is another law. OWH2 is one; its word is its own lane's, from one program so far.
 - Round and concentric. The energy is given evenly to every bit by hand; whether two bodies on a real orbit share it out like that is not shown. Unequal mergers, groups and three dimensions are owed.
 - Rows of the frozen page (one to three; merger at 10; another seed; marks mixed from the start) were not run, nor addendum A's rows. The word is therefore not tested for FRAGILE.
-- Addendum B's sabotage (joining off) is off the law in 2 of 2; its rows (b), one to three, are not on the law in any of the 24 runs that are in.
+- Addendum B's sabotage (joining off) is off the law in 2 of 2; its rows (b), one to three, are not on the law in any of the 30 runs that are in.
 - Ordinary halos merge without any such rule. Nothing here speaks for the theory over them.
 
 Expected before: THEY DO NOT 0.65 on the page, 0.6 in addendum A.
