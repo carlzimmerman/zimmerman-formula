@@ -2,7 +2,7 @@
 PA23 known answers and the sabotage. python3 known.py -> known.out"""
 import os, re, subprocess, numpy as np
 from multiprocessing.pool import ThreadPool
-HERE = os.path.dirname(os.path.abspath(__file__)); X = os.path.join(HERE, '..', '..', '_external_data'); GAL = os.path.join(X, 'pa23', 'gal3')
+HERE = os.path.dirname(os.path.abspath(__file__)); X = os.path.join(HERE, '..', '..', '_external_data'); GAL = os.path.join(X, 'pa23', 'gal5')
 def gal(a): return subprocess.run(['nice', '-n', '10', GAL] + a.split(), capture_output=True, text=True).stdout.strip()
 H = ['rat=%d aa=%g tg=%g tau=%g' % (q, a, g, t) for q in (20, 60) for a in (.5, 1) for g, t in ((1.5, .3), (3, 1.5), (6, 2.5))]
 def F(w, form, s, b2):
