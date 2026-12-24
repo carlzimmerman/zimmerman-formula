@@ -2,7 +2,7 @@
 import numpy as np, os, struct, subprocess, tempfile
 from sdr1_orbits import G, CM, D0, A0, TZ
 HERE = os.path.dirname(os.path.abspath(__file__)); EPS = .05   # eps inside the satellite, smeared for the program (DEPARTURES.md)
-BIN = os.path.join(tempfile.gettempdir(), "sdr1_sim_%d" % os.getuid())
+BIN = os.environ.get("SDR1_BIN") or os.path.join(tempfile.gettempdir(), "sdr1_sim_%d" % os.getuid())
 
 
 def build():

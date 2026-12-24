@@ -18,8 +18,8 @@ def one(z, foot, row, push=False, early=False):
         q = o.latest(z, H, .15 * K * w, K * w, lmc)
         if q is None: return dict(name=z["name"], kind="not touched", broken=False)
         tab, m, T, kind = q
-    t0 = time.time(); kw.setdefault("N", 5000 if row in ({}, ROWS["j_fine"]) or push or early else 3000)
-    if kw.get("light"): kw["N"] = 1500
+    t0 = time.time(); kw.setdefault("N", 5000 if row in ({}, ROWS["j_fine"]) or push or early else 2000)
+    if kw.get("light"): kw["N"] = 1000
     r = b.run(z["Ms"], z["Rh"], sig, tab, foot, a=a, push=push, **kw); s0 = r["start"] if kw.get("light") else sig
     r.update(name=z["name"], kind=kind, met=m, gyr=T, vin=float(np.linalg.norm(tab[0, 2:5])), sec=time.time() - t0, broken=bool(b.broken(r, s0))); return {k: (float("%.5g" % v) if isinstance(v, float) else v) for k, v in r.items()}
 

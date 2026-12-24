@@ -49,7 +49,10 @@ int main(int ac,char**av){ /* args: infile seed [sab] */
     #define ENC(r) ({int lo=0,hi=N;while(lo<hi){int M=(lo+hi)/2;if(rs[M]<(r))lo=M+1;else hi=M;}double e=m*lo-4.18879*L[1]*pow(fmin(r,Rb),3);e>0?e:0;})
     #define MX(d) (Mx>0&&(d)>re?Mx*((d)<5*re?((d)-re)/(4*re):1.):0.)
     /* a round field on a lumpy body pulls on itself a little: that net self force is taken off, so the body keeps its momentum */
-    double FS[3]={0,0,0};int nf=0;for(int i=0;i<N;i++){double y[3],d=0;for(int k=0;k<3;k++){y[k]=c[i].x[k]-cc[k];d+=y[k]*y[k];}double r=sqrt(d);if(r<re){double gc=G*ENC(r)/(d+eps2),F=(a0*Eof(gc/a0,D0,ep)-gc)/(r+1e-12);nf++;for(int k=0;k<3;k++)FS[k]+=F*y[k];}}if(nf)for(int k=0;k<3;k++)FS[k]/=nf;
+    double FS[3]={0,0,0};int nf=0;for(int i=0;i<N;i++){double y[3],d=0;for(int k=0;k<3;k++){y[k]=c[i].x[k]-cc[k];d+=y[k]*y[k];}double r=sqrt(d);if(r<re){double gc=G*ENC(r)/(d+eps2),F=(a0*Eof(gc/a0,D0,ep)-gc)/(r+1e-12);nf++;
+      if(push){/* letter runs: the host's push too; the mean push on the body is the host's own (surface argument, sdr1_push.py field) */
+        double hm=sqrt(L[8]*L[8]+L[9]*L[9]+L[10]*L[10])+1e-12,x=hm/a0,Dh=fmax(D0,x/(1+x))+ep*x,Dv[3],DD=0;for(int k=0;k<3;k++){Dv[k]=gc/a0*y[k]/(r+1e-12)+Dh*L[8+k]/hm;DD+=Dv[k]*Dv[k];}DD=sqrt(DD);double E=a0*Eof(DD,D0,ep)/(DD+1e-12);for(int k=0;k<3;k++)FS[k]+=E*Dv[k]-gc*y[k]/(r+1e-12)-(hm>1e-9?L[8+k]:0);}
+      else for(int k=0;k<3;k++)FS[k]+=F*y[k];}}if(nf)for(int k=0;k<3;k++)FS[k]/=nf;
     int o=0;for(int i=0;i<N;i++){double y[3],z_[3],d=0,e=0;for(int k=0;k<3;k++){y[k]=c[i].x[k]-cc[k];d+=y[k]*y[k];z_[k]=c[i].x[k]-sc[k];e+=z_[k]*z_[k];}double r=sqrt(d),es=sqrt(e);
       double Mc=ENC(r),gg=G*(Mc+MX(r))/(d+eps2)/(r+1e-12),gc=G*Mc/(d+eps2);double A[3];
       double gs=G*Ms/pow(e+asn*asn,1.5);(void)es;

@@ -50,7 +50,7 @@ def follow(x, v, host, k=0., T=10., lmc=None):
     t, R = 0., []
     while t < T / TU:
         r = math.sqrt(Y[0] @ Y[0]); R.append(np.r_[t, Y[0], Y[1]])
-        if r > 550: break
+        if r > 550 or r < 5: break
         h = -.01 * r / max(math.sqrt(Y[1] @ Y[1]), 60.)
         a = F(Y); b = F([y + .5 * h * q for y, q in zip(Y, a)]); c = F([y + .5 * h * q for y, q in zip(Y, b)]); d = F([y + h * q for y, q in zip(Y, c)])
         Y = [y + h / 6 * (p + 2 * q + 2 * s + u) for y, p, q, s, u in zip(Y, a, b, c, d)]; t -= h
