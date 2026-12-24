@@ -148,6 +148,8 @@ static void books(double*o){double K=0,P=0,W=0;P=direct(1);for(int i=0;i<N;i++){
 static double hern(double M,double a,double r){double z=r/(r+a);return M*z*z;}
 static double calmD(double gN){double lo=D0,hi=50;for(int g=0;g<80;g++){double D=.5*(lo+hi);if(xE(D,D0,SL)-D-gN/A0>0)hi=D;else lo=D;}return .5*(lo+hi);}
 static double edge(double M,double a){double y=.08*.08/1.08,R=1;for(int g=0;g<300;g++)R=sqrt(G*hern(M,a,R)/(A0*y));return R;}
+/* D13: the warmth by radius that halos have which grew in HOP4's program, 5e9 Msun; radii go with the root of the mass */
+static int PROF=0;static double A0RAW=0;static const double PRr[10]={.35,1.1,2,3.25,5,7.5,11,16,22.5,30},PRu[2][10]={{.17,.24,.43,.71,.76,.82,.89,.89,.74,.70},{.18,.24,.40,.73,.80,.81,.92,.93,.74,.79}};
 static double galaxy(double M,double a,int nc,int ns,double u0,int mark){double R=edge(M,a),Ms=hern(M,a,R),Mc=0;static double tr[4001],tc[4001],sg[4001];int nt=4000;
   for(int j=0;j<=nt;j++){double r=R*pow(1e-4,1-j/(double)nt),g=G*hern(M,a,r)/(r*r+EP2);tr[j]=r;tc[j]=calmD(g)*A0*(r*r+EP2)/G;}Mc=tc[nt];double s=0;sg[nt]=0;
   for(int j=nt-1;j>=0;j--){double r=.5*(tr[j]+tr[j+1]),g=G*(hern(M,a,r)+.5*(tc[j]+tc[j+1]))/(r*r),ro=1/(r*pow(r+a,3));s+=ro*g*(tr[j+1]-tr[j]);sg[j]=sqrt(s*tr[j]*pow(tr[j]+a,3));}
@@ -155,13 +157,13 @@ static double galaxy(double M,double a,int nc,int ns,double u0,int mark){double 
     v[N][0]=v[N][1]=v[N][2]=0;m[N]=Mc/nc;u[N]=u0;t[N]=1;k[N]=mark;N++;}
   double fR=sqrt(Ms/M);for(int i=0;i<ns;i++){if(i%2==0){double z=fR*sqrt((i/2+U01())/(ns/2)),r=a*z/(1-z),ph=2*M_PI*U01(),w=2*U01()-1,q=sqrt(1-w*w);double S=itp(tr,sg,nt+1,r);x[N][0]=r*q*cos(ph);x[N][1]=r*q*sin(ph);x[N][2]=r*w;for(int d=0;d<3;d++)v[N][d]=S*fmax(-2.2,fmin(2.2,gau()));}else for(int d=0;d<3;d++){x[N][d]=-x[N-1][d];v[N][d]=-v[N-1][d];}
     m[N]=Ms/ns;u[N]=0;t[N]=0;k[N]=mark;N++;}
-  c[mark][0]=c[mark][1]=c[mark][2]=0;for(int i=n0;i<N;i++)if(t[i]==0)m[i]*=1-CORE;anc[mark]=N;for(int d=0;d<3;d++)x[N][d]=v[N][d]=0;m[N]=CORE*Ms;u[N]=0;t[N]=0;k[N]=mark;N++;return Mc+Ms;}
+  c[mark][0]=c[mark][1]=c[mark][2]=0;for(int i=n0;i<N;i++)if(t[i]==0)m[i]*=1-CORE;anc[mark]=N;for(int d=0;d<3;d++)x[N][d]=v[N][d]=0;m[N]=CORE*Ms;u[N]=0;t[N]=0;k[N]=mark;N++;if(PROF)for(int i=n0;i<N;i++)if(t[i]==1)u[i]=sqrt(G*M*A0)*itp(PRr,PRu[A0RAW>1.03e-10],10,sqrt((x[i][0]*x[i][0]+x[i][1]*x[i][1]+x[i][2]*x[i][2])*5e9/M));return Mc+Ms;}
 static double lawy(double y){return .5*(y+sqrt(y*y+4*y));}
 int main(int ac,char**av){double seed=1,rp=0,tend=6.5,h=5e-4,kc=500,wb=900,q=.15,one=0,nc=4000,ns=4000,uf=.5,tr=0,test=0,ah=0,resp=2,tq=0;
   for(int i=1;i<ac;i++){char*s=av[i],*e=strchr(s,'=');if(!e){printf("unknown %s\n",s);return 3;}double z=atof(e+1);*e=0;
 #define P_(n,w) else if(!strcmp(s,n))w=z;
-    if(0);P_("mb",MB)P_("a0",A0)P_("rp",rp)P_("seed",seed)P_("tend",tend)P_("h",h)P_("k",kc)P_("wb",wb)P_("q",q)P_("one",one)P_("nc",nc)P_("ns",ns)P_("uf",uf)P_("tr",tr)P_("test",test)P_("nojoin",NOJOIN)P_("notouch",NOTOUCH)P_("rest",REST)P_("ah",ah)P_("resp",resp)P_("es",ES)P_("hc",HC)P_("th",TH)P_("lf",LF)P_("cal",CAL)P_("coll",COLL)P_("core",CORE)P_("eta",ETA)P_("free",FREE)P_("motion",MOTION)P_("hmin",HMIN)P_("rs",RS)P_("lb",LB)P_("calm0",tq)else{printf("unknown %s\n",s);return 3;}}
-  A0*=3.15576e16*3.15576e16/3.08568e19;setup();X.k=kc*CM*200*KMS;X.wb=wb*KMS;X.q=q;X.G=G;X.a0=A0;X.e2=EP2;X.bg=0;X.D0=D0;X.sl=SL;LINE=REST*pow(G*MB*A0,.25);X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int i=0;i<20;i++)U01();
+    if(0);P_("mb",MB)P_("a0",A0)P_("rp",rp)P_("seed",seed)P_("tend",tend)P_("h",h)P_("k",kc)P_("wb",wb)P_("q",q)P_("one",one)P_("nc",nc)P_("ns",ns)P_("uf",uf)P_("tr",tr)P_("test",test)P_("nojoin",NOJOIN)P_("notouch",NOTOUCH)P_("rest",REST)P_("ah",ah)P_("resp",resp)P_("es",ES)P_("hc",HC)P_("th",TH)P_("lf",LF)P_("cal",CAL)P_("coll",COLL)P_("core",CORE)P_("eta",ETA)P_("free",FREE)P_("motion",MOTION)P_("hmin",HMIN)P_("rs",RS)P_("lb",LB)P_("calm0",tq)P_("prof",PROF)else{printf("unknown %s\n",s);return 3;}}
+  A0RAW=A0;A0*=3.15576e16*3.15576e16/3.08568e19;setup();X.k=kc*CM*200*KMS;X.wb=wb*KMS;X.q=q;X.G=G;X.a0=A0;X.e2=EP2;X.bg=0;X.D0=D0;X.sl=SL;LINE=REST*pow(G*MB*A0,.25);X.g=88172645463325252ULL*(2*(uint64_t)seed+1);for(int i=0;i<20;i++)U01();
   if(test==2){NCT=one?1:2;double off=one?0:rp*20;galaxy(MB,8/(1+sqrt(2.)),(int)nc,200,0,1);if(!one){int n1=N;galaxy(MB*.6,8/(1+sqrt(2.)),(int)nc,200,0,2);for(int i=n1;i<N;i++){x[i][0]+=off;x[i][1]-=.3*off;}c[2][0]=off;c[2][1]=-.3*off;for(int i=0;i<N;i++)if(t[i]==1&&U01()<.3)k[i]=3-k[i];}
     lists();for(int i=0;i<N;i++)if(t[i]==1){x[i][0]*=1.1;x[i][1]+=.002*x[i][0]*x[i][0];x[i][2]*=.8;}middles();fastf();double worst=0,wy=0,Sx[3]={0};for(int i=0;i<N;i++)for(int d=0;d<3;d++)Sx[d]+=m[i]*as_[i][d];
     for(int g=0;g<12;g++){int i=cb[(int)(U01()*ncb)];double a[3],b[3],nn=0,dd=0;fastf();memcpy(a,as_[i],24);double y1=dep(1,i),y2=dep(2,i),e=1e-3*sqrt(x[i][0]*x[i][0]+x[i][1]*x[i][1]+x[i][2]*x[i][2]);

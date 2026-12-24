@@ -55,3 +55,8 @@ So a row is added, **`warm`: `uf` 0.8** (1.6 times), the light pair on all four 
 - Fewer: the start is not the reason, or not alone.
 - Inside 2 kpc this start is warmer than the grown halos by about 3. That helps the middle, where the miss is. A good reading is therefore an upper bound on what warmth does.
 The runs with twice the bits (D11) sleep meanwhile; if they are not finished, the page says that D11 was read on half the bits alone.
+
+**D13.** Written 24 December, 17:27 EST, before any run of it and before any result of D12's row. The other session has sent the warmth by radius of its grown halos (halves of the light pair, 5e9 Msun, one growth history), so it can be laid in as it is. **Row `grown`:** u over the root of G M a0 at 0 to 0.7, 0.7 to 1.5, 1.5 to 2.5, 2.5 to 4, 4 to 6, 6 to 9, 9 to 13, 13 to 19, 19 to 26 kpc and from there to R: canonical 0.17, 0.24, 0.43, 0.71, 0.76, 0.82, 0.89, 0.89, 0.74, 0.70; alt 0.18, 0.24, 0.40, 0.73, 0.80, 0.81, 0.92, 0.93, 0.74, 0.79; straight lines between the middles of the bins; radii go with the root of the mass. The light pair, four orbits, both footings.
+- **This row takes the place of `warm` as the one to be read by D12's rule** (3 of 4 on the law on a footing: the light miss hangs on the start set by hand). `warm` stays beside it as the upper bound; its eight runs sleep until these are through.
+- Still left out: grown halos are not at rest further out, and about 4 times their ordinary mass lies beyond R and falls in later. The other session tests that with its row "cut".
+- Known answer: one lone halo with this start stays within 0.05 dex (both footings).

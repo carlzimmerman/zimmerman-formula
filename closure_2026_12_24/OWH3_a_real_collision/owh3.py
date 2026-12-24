@@ -1,6 +1,6 @@
 """OWH3: two halos on a real orbit in three dimensions, under OWH2's law, no energy given by hand. FROZEN_CRITERIA.md and DEPARTURES.md.
 
-    python3 -B owh3.py build [free]
+    python3 -B owh3.py build [free|grown]
     python3 -B owh3.py run SETS [WORKERS]     SETS: known,control,sabotage,vote,cold,bits,rest,gas,free,freecontrol (joined by commas); runs already in are left alone
     python3 -B owh3.py grade                  writes owh3.out
 
@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.path.join(HERE, "..", "..", "_external_data", "owh3")
 RUNS = os.path.join(E, "runs")
 EXE = os.path.join(E, "owh3_vote")  # built from commit b18a41b06b; the vote and its rows
+EXG = os.path.join(E, "owh3_grown")  # D13: the same with the warmth of grown halos laid in
 EXF = os.path.join(E, "owh3_free")  # addendum A: the same with heat that runs freely
 FT = {"canonical": "9.3603e-11", "alt": "1.1312e-10"}
 MASS = ["1e10", "1e11"]
@@ -33,6 +34,8 @@ def jobs(s):
         o["slope_two"] = "test=2 mb=1e11 rp=1 nc=1000"
         o["slope_far"] = "test=2 mb=1e11 rp=4 nc=1000"
         return o
+    if s == "grown":
+        return {**{n.replace("vote", "grown", 1): z + " prof=1" for n, z in jobs("vote").items() if "_1e10_" in n}, **{"growncontrol_%s_1e10" % f: "tend=6.5 tr=.25 mb=5e9 a0=%s one=1 prof=1" % a for f, a in FT.items()}}
     if s == "warm":
         return {n.replace("vote", "warm", 1): z + " " + WARM for n, z in jobs("vote").items() if "_1e10_" in n}
     for f, a in FT.items():
@@ -55,7 +58,7 @@ def one(j):
     if os.path.exists(p) and re.search(r"^(RUN|GAS|SLOPE)", open(p).read(), re.M):
         return
     with open(p, "w") as g:
-        subprocess.run([EXF if "free=1" in a else EXE] + a.split(), stdout=g, stderr=subprocess.STDOUT)
+        subprocess.run([EXG if "prof=1" in a else EXF if "free=1" in a else EXE] + a.split(), stdout=g, stderr=subprocess.STDOUT)
     print(n, "in", flush=True)
 
 
@@ -151,7 +154,7 @@ def grade():
 if __name__ == "__main__":
     if sys.argv[1] == "build":
         os.makedirs(RUNS, exist_ok=True)
-        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", EXF if sys.argv[2:] == ["free"] else EXE, os.path.join(HERE, "owh3.c"), "-lm"], check=True)
+        subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w", "-I", os.path.join(HERE, "..", "..", "closure_2026_12_23", "GWP14B_blind_drag_and_breaking"), "-o", {"free": EXF, "grown": EXG}.get(sys.argv[2] if len(sys.argv) > 2 else "", EXE), os.path.join(HERE, "owh3.c"), "-lm"], check=True)
     elif sys.argv[1] == "run":
         J = [j for s in sys.argv[2].split(",") for j in jobs(s).items()]
         with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 8) as p:
