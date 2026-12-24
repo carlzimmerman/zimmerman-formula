@@ -1,0 +1,7 @@
+"""CAR1 look: sizes of the samples, spreads and links between the candidates, and that GSH1's slope on gas share alone comes back. No speed is set beside any other candidate."""
+from car1_lib import *; import time; t=time.time()
+d = discs(); print("discs", d["n0"], len(d["v"]), "%.0fs" % (time.time() - t)); U = d["U"]; m, z, s = cands(U); y = d["v"] - law(U[:, 0], U[:, 1]); X = np.c_[steps(m), z["gas"] * s["gas"]]; p = fit_t(X, y); print("gas share alone, listed masses: %+.3f, scatter %.3f" % (p[0][-1], p[1]))
+V, C = shrink(U); mh, zh, sh = cands(V); print("spreads listed", {k: round(float(v), 3) for k, v in s.items()}); print("spreads freed of noise", {k: round(float(v), 3) for k, v in sh.items()}); print("links with gas share", {k: round(float(np.corrcoef(z["gas"], z[k])[0, 1]), 2) for k in CAND})
+c = Comp(); print("companions", len(c.i), "hosts", len(c.U), "of", c.nh0, "%.0fs" % (time.time() - t)); m, z, s = cands(c.U); print("links with gas share", {k: round(float(np.corrcoef(z["gas"], z[k])[0, 1]), 2) for k in CAND}); print("spreads", {k: round(float(v), 3) for k, v in s.items()})
+s0 = c.s0(c.U[:, 0], c.U[:, 1]); st = np.eye(10)[np.clip(np.digitize(m[c.i], L.MB) - 1, 0, 9)]; st = st[:, st.any(0)]
+for lab, ce in (("floor by gas share", c.cells(m, z["gas"] * s["gas"])), ("floor blind to gas share", c.cells(m))): q = time.time(); ce = np.unique(ce, return_inverse=True)[1]; th = fit_c(c.dv, s0, np.c_[st, (z["gas"] * s["gas"])[c.i]], ce, c.W)[0]; print(lab, "gas share alone: %+.3f" % th[-1], "%.2fs" % (time.time() - q))

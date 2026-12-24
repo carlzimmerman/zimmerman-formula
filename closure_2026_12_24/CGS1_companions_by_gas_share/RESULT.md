@@ -44,6 +44,11 @@ Counted, 20: **one changes the word here** (companions beyond 4 arcmin, -0.029 +
 ## Shown, no word: the level
 Read speeds are 1.05 to 1.11 times the law's own at every ordinary mass (`cgs1_after_level.out`). Planted in Simba and read the same way: the law 1.31 to 1.14, lensing halos 0.79 to 1.25, the calm-charge form at eta 2 0.54 to 1.05. The even level is what the law's fourth-power rule gives, and the calm-charge form looks too slow round light discs. But about a third of the companions there are strangers with like speeds, and Simba's sky is not this one, so the level grades nothing. It is a pointer for a lane of its own.
 
+## Added the same day, after eleven more lanes ([GPN1](../GPN1_gas_puzzle_many_ways/RESULT.md))
+- **Doubt 1 has grown.** Fresh hosts with gas share told from light and a big galaxy 300 to 1,000 kpc away give -0.261 +- 0.039, more than any model can make: probably the neighbour's own companions, counted as the host's (LPG1). In this lane's own sample nearness of a big neighbour takes 18 +- 8 per cent of the trend (CAR1). The fresh loneliest discs give -0.020 +- 0.035 and decide nothing.
+- **Doubt 2 has shrunk.** Stars weighed by motion show no error in step with gas share: -0.08 +- 0.10 where 0.41 would be needed (SWJ1; canonical, FRAGILE; alt cannot tell).
+- **The level is no hint against the calm-charge form** (CSL1): on four simulated skies a perfect law does not read 1 either.
+
 ## What would settle it
 - Loneliest discs with three to four times as many companions (DESI's later releases).
 - Star masses good to 0.05 dex between gas-poor and gas-rich discs, by a way that does not use colour.
