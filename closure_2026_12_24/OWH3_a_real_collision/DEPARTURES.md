@@ -2,7 +2,7 @@
 
 2026-12-24. Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
-**D1. The push is no longer taken as round.** The page says that a halo's own pull and push are taken as round about its own middle. Two programs built that way or close to it were thrown out before anything voted:
+**D1. The push is no longer taken as round.** The page says that a halo's own pull and push are taken as round about its own middle. Three programs built that way or close to it were thrown out before anything voted:
 
 - *Round about the middle:* a lone halo's middle slid several kpc off its stars and grew 0.2 to 0.6 dex too heavy at 2 kpc.
 - *The push along the true local pull, a0 E(|d|):* a lone halo held, but in trial collisions the energy grew by 0.15 of the binding without touches and by 0.65 to 0.9 with them. Away from round shapes that push is not the slope of any energy, so it works like a motor.
