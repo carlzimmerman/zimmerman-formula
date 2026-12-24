@@ -1,0 +1,110 @@
+FWT1B, blind second program for question 1 of FWT1; information only; adopts nothing
+  read sdr1_orbits.py 8aab625e1b43
+  read sdr1_runs_canonical_main.jsonl 064905166a29
+  read sdr1_runs_alt_main.jsonl 240d80ef0cdf
+
+KNOWN ANSWERS
+  PASS  (1) stars alone, one integral: worst of 26 against the closed form 7.9e-11
+  PASS  (1) stars alone, drawn stars: +0.0005; mass back 1.0001; share with f < 0 0.0e+00
+  PASS  (1b) pull growing as radius, s^2 = ln 2: +4.1e-11
+  PASS  (2) D0 = 0 gives the law back: pull 7.0e-14, spread 2.2e-16
+  PASS  (3) push against pull: worst 5.3e-16 over all radii, 26 satellites, both footings
+  PASS  grid twice as fine: worst 4.1e-08
+  PASS  constant pull, f at the centre: -0.1245, closed form -0.1245: below zero, so strictly no such ball exists; the share of stars this touches is under route B
+
+ROUTE B, 400,000 drawn stars for each satellite, against route A
+  PASS  threshold, canonical: worst 0.0040, mean +0.0000, mass back within 0.0006
+        share of stars where f < 0 at most 5.3e-05; with those places left empty: spread -0.0041 to +0.0032, half-light radius x 0.9954 to 1.0031
+  PASS  threshold, alt: worst 0.0043, mean +0.0001, mass back within 0.0004
+        share of stars where f < 0 at most 5.3e-05; with those places left empty: spread -0.0044 to +0.0039, half-light radius x 0.9953 to 1.0029
+  PASS  law, canonical: worst 0.0031, mean -0.0005, mass back within 0.0002
+        share of stars where f < 0 at most 9.2e-06; with those places left empty: spread -0.0031 to +0.0032, half-light radius x 0.9963 to 1.0033
+  PASS  law, alt: worst 0.0034, mean +0.0007, mass back within 0.0002
+        share of stars where f < 0 at most 9.9e-06; with those places left empty: spread -0.0033 to +0.0030, half-light radius x 0.9961 to 1.0041
+  PASS  route C, orbits, bootes_1: drawn +0.0029, after 12 to 24 crossings +0.0023 of route A (line here 2 per cent)
+  PASS  route C, orbits, segue_1: drawn +0.0029, after 12 to 24 crossings +0.0007 of route A (line here 2 per cent)
+
+TABLE (km/s; off = (measured - predicted)/error, error = measured one and 10 per cent of the prediction)
+name              Rh pc       measured  canon    alt  off c  off a |  law c  law a  off c  off a |  halo   off
+segue_1              24    3.97 +- 0.92   1.54   1.69    2.6    2.4 |   0.83   0.87    3.4    3.4 |  3.23   0.8
+willman_1            27    4.70 +- 1.40   1.66   1.82    2.2    2.0 |   1.09   1.14    2.6    2.5 |  3.45   0.9
+pictor_2             36    3.50 +- 1.00   1.90   2.09    1.6    1.4 |   1.12   1.18    2.4    2.3 |  3.93  -0.4
+pegasus_4            42    3.33 +- 1.02   2.05   2.25    1.2    1.0 |   1.61   1.69    1.7    1.6 |  4.20  -0.8
+reticulum_2          58    3.60 +- 0.85   2.39   2.63    1.4    1.1 |   1.25   1.32    2.7    2.7 |  4.87  -1.3
+hydrus_1             59    2.70 +- 0.47   2.44   2.68    0.5    0.0 |   1.79   1.88    1.8    1.6 |  4.93  -3.3
+eridanus_4           65    6.10 +- 1.05   2.55   2.80    3.3    3.0 |   1.39   1.46    4.5    4.4 |  5.14   0.8
+coma_berenices_1     69    3.33 +- 0.52   2.62   2.88    1.2    0.8 |   1.63   1.71    3.1    2.9 |  5.28  -2.6
+carina_2             94    3.40 +- 1.00   3.06   3.36    0.3    0.0 |   1.75   1.84    1.6    1.5 |  6.03  -2.3
+leo_4               111    3.29 +- 0.78   3.33   3.65   -0.0   -0.4 |   1.91   2.01    1.7    1.6 |  6.47  -3.2
+tucana_4            126    4.30 +- 1.35   3.53   3.88    0.6    0.3 |   1.29   1.36    2.2    2.2 |  6.80  -1.7
+ursa_major_2        139    6.30 +- 1.00   3.71   4.07    2.4    2.1 |   1.72   1.81    4.5    4.4 |  7.07  -0.6
+leo_2*              153    7.53 +- 0.38   5.44   5.70    3.2    2.7 |   5.42   5.67    3.2    2.7 |  7.60  -0.1
+aquarius_2          159    4.70 +- 1.50   3.96   4.35    0.5    0.2 |   1.71   1.80    2.0    1.9 |  7.45  -1.6
+tucana_2            209    3.80 +- 0.90   4.54   4.99   -0.7   -1.2 |   1.55   1.64    2.5    2.4 |  8.25  -3.6
+hercules_1          213    2.25 +- 0.64   4.59   5.05   -3.0   -3.4 |   2.34   2.47   -0.1   -0.3 |  8.32  -5.8
+ursa_major_1        234    7.16 +- 1.12   4.81   5.29    1.9    1.5 |   2.05   2.16    4.5    4.4 |  8.60  -1.0
+draco_1*            257    9.55 +- 0.26   5.16   5.65    7.6    6.3 |   4.65   4.88    9.2    8.5 |  8.95   0.6
+sculptor_1*         273    9.20 +- 1.10   7.33   7.67    1.4    1.1 |   7.30   7.64    1.4    1.2 |  9.43  -0.2
+leo_1*              274    9.29 +- 0.26   9.49   9.90   -0.2   -0.6 |   9.48   9.90   -0.2   -0.6 | 10.02  -0.7
+bootes_1            284    4.00 +- 0.35   5.30   5.82   -2.0   -2.7 |   2.48   2.61    3.5    3.2 |  9.18  -5.3
+carina_1*           304    6.60 +- 1.20   5.65   6.17    0.7    0.3 |   5.25   5.50    1.0    0.8 |  9.48  -1.9
+ursa_minor_1*       373    8.86 +- 0.26   6.14   6.74    4.1    3.0 |   4.65   4.88    7.9    7.2 | 10.03  -1.1
+canes_venatici_1*   436    7.66 +- 0.42   6.61   7.26    1.3    0.5 |   4.52   4.75    5.1    4.6 | 10.47  -2.5
+sextans_1*          569    7.90 +- 1.30   7.52   8.26    0.3   -0.2 |   4.53   4.76    2.4    2.3 | 11.18  -1.9
+fornax_1*           825   12.10 +- 0.20  13.42  14.04   -1.0   -1.4 |  13.39  14.00   -1.0   -1.3 | 13.07  -0.7
+  * = one of the classical nine
+
+CANONICAL   (G, N3 with the threshold | G, N3 of the law without it)
+  THE PAGE                +0.093   4  |+0.299  10   half 0.150   PART OF THE WEIGHT
+  stars 1 per light       +0.095   4  |+0.370  10   half 0.185   PART OF THE WEIGHT
+  stars 4 per light       +0.068   3  |+0.226   7   half 0.113   THE THRESHOLD GIVES THE WEIGHT
+  D0 at arrival           +0.083   5  |+0.299  10   half 0.150   PART OF THE WEIGHT
+  edge at 3 Rh            +0.097   4  |+0.301  10   half 0.151   PART OF THE WEIGHT
+  speeds one error lower  +0.035   3  |+0.220   6   half 0.110   THE THRESHOLD GIVES THE WEIGHT
+  classical nine          +0.068   3  |+0.143   4   half 0.071   THE THRESHOLD GIVES THE WEIGHT
+  faint seventeen         +0.103   1  |+0.439   6   half 0.220   PART OF THE WEIGHT
+  WORD: PART OF THE WEIGHT, FRAGILE: turned by stars 4 per light; speeds one error lower
+  D0 at arrival: 0.0751 to 0.0834
+  3 errors or more off: draco_1 +7.6, ursa_minor_1 +4.1, eridanus_4 +3.3, leo_2 +3.2
+  nearest to the 3 error line: hercules_1 -2.975, leo_2 +3.161, eridanus_4 +3.290, segue_1 +2.620, ursa_major_2 +2.423
+  the word turns if every prediction is moved by -12.35 per cent (NO HELP, N3 4) or by +9.30 per cent (THE THRESHOLD GIVES THE WEIGHT, N3 3)
+  threshold rules at every radius in 21 of 26
+  leave one out: G +0.086 to +0.099; words: PART OF THE WEIGHT, THE THRESHOLD GIVES THE WEIGHT
+  slope of log(measured/predicted) with log Rh, threshold: -0.247 +- 0.067
+  slope of log(measured/predicted) with log Rh, law: -0.325 +- 0.080
+  PASS  sabotage, D0 = 0.741: G -0.358, N3 21, word NO HELP
+  other reading, edge row against the law with no edge: PART OF THE WEIGHT
+  other reading, spread of the whole ball, not only inside Rh: G +0.014, N3 3, G_law +0.305, THE THRESHOLD GIVES THE WEIGHT; off: draco_1 +5.1, hercules_1 -3.9, bootes_1 -3.3
+  other reading, D0 as H squared at arrival: G +0.074, N3 4, PART OF THE WEIGHT
+
+ALT   (G, N3 with the threshold | G, N3 of the law without it)
+  THE PAGE                +0.054   3  |+0.278   8   half 0.139   THE THRESHOLD GIVES THE WEIGHT
+  stars 1 per light       +0.058   5  |+0.348  10   half 0.174   PART OF THE WEIGHT
+  stars 4 per light       +0.038   3  |+0.206   6   half 0.103   THE THRESHOLD GIVES THE WEIGHT
+  D0 at arrival           +0.044   3  |+0.278   8   half 0.139   THE THRESHOLD GIVES THE WEIGHT
+  edge at 3 Rh            +0.060   4  |+0.279   8   half 0.140   PART OF THE WEIGHT
+  speeds one error lower  -0.006   3  |+0.199   6   half 0.099   THE THRESHOLD GIVES THE WEIGHT
+  classical nine          +0.029   1  |+0.123   3   half 0.062   THE THRESHOLD GIVES THE WEIGHT
+  faint seventeen         +0.063   2  |+0.416   5   half 0.208   THE THRESHOLD GIVES THE WEIGHT
+  WORD: THE THRESHOLD GIVES THE WEIGHT, FRAGILE: turned by stars 1 per light; edge at 3 Rh
+  D0 at arrival: 0.0749 to 0.0819
+  3 errors or more off: draco_1 +6.3, hercules_1 -3.4, eridanus_4 +3.0
+  nearest to the 3 error line: eridanus_4 +3.040, ursa_minor_1 +2.950, bootes_1 -2.685, leo_2 +2.683, hercules_1 -3.433
+  the word turns if every prediction is moved by -0.45 per cent (PART OF THE WEIGHT, N3 4) or by not within 20 per cent
+  threshold rules at every radius in 22 of 26
+  leave one out: G +0.045 to +0.063; words: THE THRESHOLD GIVES THE WEIGHT
+  slope of log(measured/predicted) with log Rh, threshold: -0.240 +- 0.067
+  slope of log(measured/predicted) with log Rh, law: -0.324 +- 0.080
+  PASS  sabotage, D0 = 0.741: G -0.398, N3 21, word NO HELP
+  other reading, edge row against the law with no edge: PART OF THE WEIGHT
+  other reading, spread of the whole ball, not only inside Rh: G -0.022, N3 3, G_law +0.282, THE THRESHOLD GIVES THE WEIGHT; off: hercules_1 -4.3, draco_1 +3.9, bootes_1 -3.8
+  other reading, D0 as H squared at arrival: G +0.036, N3 3, THE THRESHOLD GIVES THE WEIGHT
+
+BESIDE, NO VOTE: ordinary halo of 1e9 Msun, concentration 21, plus the stars: G -0.116, N3 5; slope -0.086 +- 0.076
+  3 errors or more off: hercules_1 -5.8, bootes_1 -5.3, tucana_2 -3.6, hydrus_1 -3.3, leo_4 -3.2
+  the same halo without the pull of the stars: G -0.115, N3 5
+  classical nine: G -0.033, N3 0
+  faint seventeen: G -0.199, N3 5
+
+CHECKS: all passed
+FWT1B; information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled
