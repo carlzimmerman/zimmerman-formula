@@ -1,0 +1,65 @@
+# galaxy_spin_1000: a thousand ideas for one puzzle
+
+**The puzzle.** At equal ordinary mass (stars + gas), discs with more gas turn slower: about 13 per cent in speed for each tenfold rise of gas over stars, 3.3 errors, fragile ([GSH1](../closure_2026_12_22/GSH1_gas_share_of_equal_discs/RESULT.md)). The law on ordinary matter alone says they should turn alike. The effect sits at the disc's edge, not inside, and small companions far out show it as well ([CGS1](../closure_2026_12_24/CGS1_companions_by_gas_share/RESULT.md)).
+
+**What this is.** [IDEAS.md](IDEAS.md) holds 1,000 ideas in 20 families of 50. **They are ideas, not results, and none is a solution.** Families 1 to 8, 11, 14, 15, 17 and 18 are mostly possible causes. Families 9, 10, 12 and 13 are ways the trend could be a reading error. Families 16, 19 and 20 are witnesses, proofs and tests that would tell causes apart. They were written in one sitting by one AI session and not judged by a second one. They were set against this project's own lanes, by memory of the record and spot searches, **not against the published literature**: many surely have relatives in print. "New" here means "not run here as far as we know".
+
+| state in the list | meaning | how many |
+|---|---|---|
+| now | data or tools for a first check should be at hand or public | 554 |
+| calculate | needs a calculation first | 229 |
+| new data | needs data we do not have | 70 |
+| leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
+
+States are quick judgements, not votes.
+
+## The thought that sorts them
+For a given layout of ordinary matter, and with enough cold charge, there is only one resting state. So if the trend is real there are three ways out:
+
+1. **The charge is not at rest** (families 1, 2, 4, 18).
+2. **It runs short** (family 3). SNS1 shows that this helps far out and not at the edge.
+3. **The masses or speeds are read wrong** (families 9, 10, 12, 13). SWJ1 makes star masses in step with gas share unlikely.
+
+Any motion or pressure in the charge takes part of its weight, so it needs less mass to stand, and it pulls less. At the edge, where the law makes most of the pull, a small motion makes a large loss; inside it hardly shows. That is where the trend sits. **Then the law is an upper limit, and gas-rich discs fall short of it because their charge still moves.**
+
+## The front-runner, sized (`front_runner.py`, no vote)
+Let the charge turn slowly at a part b of the disc's own speed, in step with gas share (119 SPARC discs, canonical / alt):
+
+| | needed or seen | if the turning grows outward up to the edge |
+|---|---|---|
+| b at the edge, gas-poor and gas-rich third | | 0.17 and 0.36 / 0.16 and 0.34 |
+| slope at the edge | -0.055 / -0.058 | set to match |
+| **edge less inside** | about **-0.071** | **-0.051 / -0.053, not fitted** |
+| longer discs miss more, beside gas share | expected if spin is the cause | seen at 2 errors: -0.075 +- 0.037 |
+
+**Against it, all open:**
+- The strength was set by hand to match the edge.
+- The turning must fade beyond the edge, or speeds at 100 kpc come out far too low.
+- A calm fluid may be unable to turn this way at all without threads or broken charge (idea 921).
+- Nobody has shown what would spin it.
+- The size hint is weak, and in line widths and companions disc size did not beat gas share (CAR1).
+
+## Where to start
+| order | ideas | question | why first |
+|---|---|---|---|
+| 1 | 934, 935, 946, 1000 | Is the law an upper limit: do misses fall to one side, and scatter more in gas-rich discs? | an hour on SPARC; tests the sorting thought itself |
+| 2 | 514, 284 | Compare rings at equal pull. Does the trend go away? | an hour; if so, the law fails at low pull and gas is a bystander |
+| 3 | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | could remove the line-width witness, though not the edges |
+| 4 | 1, 2, 42, 932, 949 | Does the missing pull follow spin, and with which run in radius? | the front-runner |
+| 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; could kill the front-runner |
+| 6 | 152, 192, 193 | Has the charge not yet answered to late gas? | the chief rival; needs star ages, 888 discs on disk |
+| 7 | 726, 840, 876 | Does the theory's own settling rate leave gas-rich edges unsettled? | no free number |
+| 8 | 756, 776 | Mask every big neighbour's companions; compare host by host with line widths | the companions' weakest point (LPG1) |
+| 9 | 234, 236 | Do exploding stars break calm charge, so that star-rich discs pull more? | one number, three tests |
+| 10 | 441, 442 | Are outer stars heavier for their light? | the one star-mass error that mends the edge and might spare the inside |
+| 11 | 906, 908 | Which kind of scale does the run with mass and radius point to: length, time, density or speed? | algebra plus numbers on disk |
+| 12 | 961 | Do the diffuse gas-rich discs lie on the same line? | would join two puzzles |
+
+**A warning on numbers.** With a thousand ideas and one trend of about 3 errors, several will fit by luck. A fit to the trend alone is therefore no evidence. An idea counts only if its rules are fixed first and it gets something right that it was not built for: the inside, the companions, bent light, or discs nobody has used.
+
+## Lanes named in the list
+[GSH1](../closure_2026_12_22/GSH1_gas_share_of_equal_discs/RESULT.md) (the trend), [CGS1](../closure_2026_12_24/CGS1_companions_by_gas_share/RESULT.md) (companions), [SWI2](../closure_2026_12_23/SWI2_star_discs_from_images/RESULT.md) (edges on images), [SWI3](../closure_2026_12_23/SWI3_edge_rings_from_gas_maps/RESULT.md) (edges on gas maps), [OPC1](../closure_2026_12_23/OPC1_optical_discs_in_crowds/RESULT.md) (discs in crowds), [GWP14](../closure_2026_12_23/GWP14_drag_and_breaking/RESULT.md) (law of meetings), [GWP18](../closure_2026_12_24/GWP18_late_growth_and_gas_share/RESULT.md) (late growth and gas share), [CIG1](../closure_2026_12_23/CIG1_light_a0_by_colour/RESULT.md) (light by colour), [CIG2](../closure_2026_12_24/CIG2_light_on_weighed_stars/RESULT.md) (light on weighed stars), [MWF1](../closure_2026_12_24/MWF1_milky_way_with_free_ordinary_matter/RESULT.md) (the Milky Way), [RFS1](../closure_2026_12_23/RFS1_speed_through_the_cosmos/RESULT.md) (speed through the universe), [GPN1](../closure_2026_12_24/GPN1_gas_puzzle_many_ways/RESULT.md) (the eleven of today: SNS1, UGS1, FSA1, SWJ1, DGT1, HTG1, CAR1, WOG1, LPG1, LBG1, CSL1). Others are on [the lanes page](../closure_2026_12_22/ALL_LANES_2026-12-23.md).
+
+Files: `ideas/` (sources, one file per family), `build.py` (checks and writes IDEAS.md), `front_runner.py` and `.out`.
+
+Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L* are FITTED; footings never pooled. Cold dark energy, never a particle.
