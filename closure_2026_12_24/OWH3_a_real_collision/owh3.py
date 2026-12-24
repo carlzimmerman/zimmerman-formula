@@ -38,7 +38,7 @@ def jobs(s):
             t = "%s_%s" % (f, m)
             if s == "vote" or s in ROWS or s in FREE:
                 for q, r in ORB.items():
-                    o["%s_%s_%s" % (s, t, q)] = b + r + (" " + {**ROWS, **FREE}.get(s, "") if s != "vote" else "")
+                    o["%s_%s_%s" % (s, t, q)] = b + r + (" resp=1" if m == "1e11" and (q == "head_on" or s in FREE) else "") + (" " + {**ROWS, **FREE}.get(s, "") if s != "vote" else "")
             elif s in ("control", "freecontrol"):
                 o[s + "_" + t] = b + "one=1" + (" free=1" if s == "freecontrol" else "")
             elif f == "canonical":

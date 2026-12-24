@@ -19,7 +19,7 @@ E = os.path.join(HERE, "..", "..", "_external_data", "owh5")
 RUNS = os.path.join(E, "runs")
 EXE = os.path.join(E, "owh5")
 SETS = {"vote": " motion=1", "touch": " motion=1 rest=0"}
-FINE = {"1e10": "", "1e11": ""}
+FINE = {"1e10": "", "1e11": " resp=1"}  # OWH3, D10
 
 
 def jobs(s):

@@ -38,3 +38,7 @@
 **D8. Settings, chosen on energy and momentum only.** The step is at most 0.0005 Gyr and follows the stiffest place of the push (0.3 over the swing rate there; a halo whose own pull nears a0 is a wall). Pulls between ordinary and calm every 0.001 Gyr. 43 shells in place of 37. In trials the energy now strays by 0.003 or less where it strayed by 0.02 to 0.2.
 
 **D9. Printed besides, no vote:** how much of the miss comes from bits that never went over; how far apart the two cores are in the last billion years. The page's grading does not change.
+
+## Third repair, two runs of the vote
+
+**D10.** Written after the light pair had been read (five of the eight runs, all off the law) and two heavy ones. In the head-on collisions of the 1e11 pair the energy still strayed, by 0.33 on alt and 0.17 on canonical, from about 1 Gyr on. Every other run of the vote keeps it to 0.01. There about 5 per cent of the bits never go over and pack into the innermost kpc, where a bit swings faster than the time between two pulls from ordinary matter (0.001 Gyr). With 0.0005 Gyr the same run strays by 0.0013 at 1.75 Gyr in place of 0.078. These two runs are done again with 0.0005 Gyr and only the new ones count; the old ones are kept (`_external_data/owh3/runs_leaked`). The heavy runs of addendum A and of [OWH5](../OWH5_only_motion_pays) take the shorter time from the start.
