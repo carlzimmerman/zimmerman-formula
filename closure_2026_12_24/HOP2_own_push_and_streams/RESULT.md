@@ -13,7 +13,7 @@
 
 - **Known answers:** with the clause at zero speed a stored HOP1 run comes back to every printed digit; with the line above every speed there is no slow touch; nobody going over is refused (1.16 dex at 2 kpc).
 - **3e11 Msun stands on the line without the clause too** (HOP1: 6 and 10 of 12 there). It is not the clause that puts it there.
-- **The hair hangs on a choice** ([D1](DEPARTURES.md)): two shells that both still spread do not meet here, as in GWP14B's vote. A row beside in which they may (D2) is running.
+- **The hair hangs on a choice** ([D1](DEPARTURES.md)): two shells that both still spread do not meet here, as in GWP14B's vote. **In the row beside in which they may (D2), 3e11 Msun holds in 8 of 8 on both footings** (worst at R +0.084 / +0.074), and the word would be GALAXIES HOLD.
 - **Not run:** rows (b) to (e). HOP3 asks the harder question, and the machine was full.
 
 **What it does not say**

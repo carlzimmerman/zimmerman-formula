@@ -21,8 +21,8 @@
 - The theory's own body in place of the measured one: 24 of 26 broken on both.
 - Beside, no vote: if charge inside its own push may never go over, 7 of 26 still break on both (word there: STRAIN). They are rubbed apart, not taken over.
 - Galaxies with all charge as strangers: 3e11 Msun holds in 4 of 8 on both; with a quarter, 7 of 8 and 8 of 8.
-- Satellites of half the size at the start: 20 of 26 broken on canonical; on alt 19 of the 24 run.
-- Not complete: rows (c), (d), (e) of part A, which cannot turn the word, since it needs both parts; and rows (f), a lighter Galaxy, and (i), K = 333, of part B, which could still mark it FRAGILE. Of (f) six are in on canonical, all six broken.
+- Satellites of half the size at the start: 20 of 26 broken on both. A lighter Galaxy (8e10 Msun): 21 / 20. K = 333: 19 / 18. No row turns the word.
+- Not complete: rows (c), (d), (e) of part A, which cannot turn the word, since it needs both parts.
 
 **Known answers:** all pass, and both sabotages are refused.
 
