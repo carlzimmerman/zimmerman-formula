@@ -38,7 +38,11 @@ if __name__ == "__main__":
             XX = sorted({1., X_ALT} | {float(os.path.basename(p).split("_")[0][3:]) for p in glob.glob(BIG + "/gal/a0x*_%s.json" % v)}); ok = {}; P_("\nB*, q = %g. a0 over canonical's | N, kappa against the density of empty space | on the law of its own a0, of 4: 3e11, 1e9 | worst miss of each" % K.LAWS[v]("canonical")["graze"])
             for x in XX:
                 f = foot(x); J = GAL(f, v); z = [ld(*a) for a in J if os.path.exists(path(a))]
-                if len(z) < 8: P_("  %6.3f  not all run (%d of 8)" % (x, len(z))); continue
+                if len(z) < 8:   # departure D5: closed all the same if two of one mass are off, whatever the missing runs say
+                    k = [[ld(*c)["on"] for c in q if os.path.exists(path(c))] for q in (J[:4], J[4:])]; shut = max(q.count(False) for q in k) >= 2
+                    P_("  %6.3f  N %6.2f  kappa %.3f  | %s | %s" % (x, NC / x, .5 * x, ", ".join("%d on, %d off, %d not finished" % (q.count(True), q.count(False), 4 - len(q)) for q in k), "NOT allowed" if shut else "cannot tell")); 
+                    if shut: ok[x] = False
+                    continue
                 a, b = z[:4], z[4:]; k = [sum(o["on"] for o in q) for q in (a, b)]; ok[x] = min(k) >= 3; w = lambda q: " ".join("%+.3f@%.2fR" % (o["worst"], o["at"] / o["R"]) for o in q)
                 P_("  %6.3f  N %6.2f  kappa %.3f  | %d, %d %s | %s | %s" % (x, NC / x, .5 * x, *k, "allowed    " if ok[x] else "NOT allowed", w(a), w(b)))
             X_ = sorted(ok); A_ = [x for x in X_ if ok[x]]

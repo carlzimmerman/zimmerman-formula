@@ -33,7 +33,7 @@ if __name__ == "__main__":
         import knp1_check as KC; K.LAWS["Bq1"] = lambda f: dict(k=500., graze=1., wb=900., afol=1., bfol=1.); a, b = KC.gas("Bq1"), KC.gas("Bq1", e=2.); ok = abs(a[0] - 1) < .03 and abs(b[0] / a[0] / .5 - 1) < .03 and max(a[1], b[1]) < 1e-6
         s = "%s gas at rest, B* at q = 1: meetings against the textbook number %.4f today, at twice the expansion %.4f of that (0.5); motion lost over warmth gained off by %.1e" % ("PASS" if ok else "FAIL", a[0], b[0] / a[0], max(a[1], b[1])); print(s); open(HERE + "/knp1_add_gas.out", "w").write(s + "\n"); sys.exit(not ok)
     if md == "run":
-        assert open(HERE + "/knp1_add_check.out").read().startswith("PASS"); J = [a for x in sys.argv[3:] for a in jobs(x) if not os.path.exists(path(a))]; t = time.time(); n = 0
+        assert open(HERE + "/knp1_add_check.out").read().startswith("PASS"); FO = [f for f in FT if f in sys.argv] or list(FT); J = [a for x in sys.argv[3:] if x not in FT for a in jobs(x) if a[0] in FO and not os.path.exists(path(a))]; t = time.time(); n = 0
         with ProcessPoolExecutor(int(sys.argv[2])) as ex:
             for z in as_completed([ex.submit(job, a) for a in J]):
                 a, s = z.result(); n += 1; o = json.load(open(path(a))); print("%3d of %d, %5.0f s | %-34s %4.0f s  %s worst %+.3f at %.0f of %.0f kpc" % (n, len(J), time.time() - t, "%s %.0e %d %s" % a, s, "on " if o["on"] else "OFF", o["worst"], o["at"], o["R"]), flush=True)
