@@ -1,0 +1,6 @@
+"""step 11 (no vote): eclipsing against astrometric masses at equal brightness and colour; one factor per system from its light together"""
+from s1_lib import *
+np.seterr(all="ignore"); D, _, al = load_systems(); mg, lr, sg, ix = B1.system_light(al); hw = al["how"][ix]; ec = np.char.startswith(hw.astype(str), "ECLIPS"); ast = np.isin(hw, ("ORBITAL_SB2", "ASTROSPECTROSB2")); k = (ec | ast) & (mg > .8) & (mg < 4.5); print("first star M_G: eclipsing 16/50/84", np.quantile(mg[ec & k], [.16, .5, .84]).round(2), "astrometric", np.quantile(mg[ast & k], [.16, .5, .84]).round(2), "n", (ec & k).sum(), (ast & k).sum())
+X = np.stack([np.ones(k.sum()), ec[k].astype(float), mg[k] - 3], 1); y = lr[k]; g = np.random.default_rng(3); I = g.integers(0, len(y), (400, len(y)))
+for nm, f in (("middle", lambda i: middle_reg(y[i], X[i])[1]), ("plain mean", lambda i: np.linalg.lstsq(X[i], y[i], rcond=None)[0][1])): print("eclipsing minus astrometric, brightness slope free, %s: %+.3f +- %.3f" % (nm, f(np.arange(len(y))), np.std([f(i) for i in I])))
+print("middle parallax error over parallax, per cent: eclipsing %.2f, astrometric %.2f; stated ln m1 error: %.3f, %.3f" % (*(100 * np.median((al["eplx"] / al["plx"])[ix][q & k]) for q in (ec, ast)), *(np.median(al["sl1"][ix][q & k]) for q in (ec, ast))))
