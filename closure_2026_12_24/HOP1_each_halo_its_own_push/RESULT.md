@@ -29,6 +29,7 @@
 **Limits**
 - The satellite program was mended after a first vote had been read (D7: it pushed heavy bodies about by itself). The first count was 19 and 20 of 26; the word is the same.
 - Round host field, no ordinary tides, latest arrival times as on the page.
+- Two shells of charge that both still spread do not meet here, as in GWP14B's vote ([HOP2, D1](../HOP2_own_push_and_streams/DEPARTURES.md)). That can matter at 3e11 Msun, not for NO REPAIR.
 - The rule is by hand. Ordinary halos need none of it.
 - Dwarfs that turn out slower than the law because they sit in an outer pull (Crater II) are an open cost of any rule in which each halo has its own push. Not tested here.
 
