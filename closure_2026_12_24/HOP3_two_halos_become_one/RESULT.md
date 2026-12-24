@@ -1,6 +1,6 @@
 # HOP3 result: two equal halos, each with its own push, do not settle back onto the law when they merge, not even with the energy that a merger brings. THEY DO NOT on both footings; as these rules are written, own pushes are shut as a repair
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) 5ae190422a, committed alone before the program; [addendum A](ADDENDUM_A.md) b76a2feabe and [addendum B](ADDENDUM_B.md) bd75163e0e, each alone before its program; [departures](DEPARTURES.md) D1 to D9. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. **One program. A blind second one is running and has not given its word.**
+2026-12-24. [Page](FROZEN_CRITERIA.md) 5ae190422a, committed alone before the program; [addendum A](ADDENDUM_A.md) b76a2feabe and [addendum B](ADDENDUM_B.md) bd75163e0e, each alone before its program; [departures](DEPARTURES.md) D1 to D9. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. **The frozen page has two programs, and they agree:** a [blind second one](../HOP3B_blind_two_halos/RESULT_BLIND.md), written from the page alone, says THEY DO NOT on both. Addenda A and B have one program.
 
 **The question.** Under [HOP2](../HOP2_own_push_and_streams/RESULT.md)'s rules every halo has its own push. Two pushes in one place have no common rest below a0, so when two halos merge nearly all charge of the one must go over to the other, in touches, each paid from its own warmth. Does it?
 
@@ -15,6 +15,8 @@
 | control, the same energy, one mark: canonical / alt | | 8 / 8 | 8 / 8 | | holds |
 
 **Addendum B, OWH1's rule by the letter with the same energy: UNDER OWH1'S RULE THEY DO NOT, both footings:** 0 of 8 at 1e10 and at 1e11 Msun on both, worst 0.35 / 0.32 dex; control 16 of 16 on both. (1e9 and 3e11 Msun not run, by D9.) Its row (a), moving charge touches across: 0 and 1 of 8 / 1 and 2 of 8. So letting them touch is not enough; what [OWH2](../OWH2_halos_that_fall_together/RESULT.md) adds is that the pair pays.
+
+**The blind program beside this one, frozen page, runs on the law of 8 at 1e9, 1e10, 1e11, 3e11 Msun:** canonical 8, 4, 0, 0 (here 8, 2, 0, 0); alt 8, 4, 1, 0 (here 8, 4, 0, 0). Worst misses 1.02 and 1.09 dex at 2 kpc for 3e11 Msun. It too finds a rest of 2 to 14 per cent that keeps the losing mark.
 
 **Why addendum A.** The frozen page lays the second mark on charge at rest. Another session (the one that holds OWH1 and OWH2) objected, and the sum was done again here: a0 is the only scale, so a halo's energy goes as mass^(3/2), and two halves from far away set free 1 - 2^(-1/2) = 0.29 of the joined halo's binding. The page gave the pair none of it. Addendum A gives all calm charge inside R just that energy, as random motion, plus the push energy that the split takes away. **It is the fair test; quote it, not the frozen page alone.**
 
