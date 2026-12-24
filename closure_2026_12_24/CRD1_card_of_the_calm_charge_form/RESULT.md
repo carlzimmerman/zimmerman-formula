@@ -1,0 +1,40 @@
+# CRD1 result: the calm-charge form meets 9 of 17 gates by their own rules and 11 with the teams' errors counted, against form B's 9 and 13. It gains the halo gate and loses the Milky Way
+
+2026-12-24. [Page](FROZEN_CRITERIA.md) 39831c1f84 (alone, before the programs), [departures](DEPARTURES.md). **Moves no gate word; that is Carl's.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. The blind second reading of the Milky Way rows is under way ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
+
+## The card, the same on both footings
+
+| gate | A, its own rule | B, errors counted | form B (A; B) | why |
+|---|---|---|---|---|
+| **G0b** halos from the theory | **met**, by Carl's decision | met | fails; fails | RFM3 and GWP14, round bodies |
+| G1, G3 Solar System | met | met | met | the cold part's tide is 1,600 / 1,400 times under the line, its pull 4,000 times and more |
+| G2 boost in wide pairs | fails | fails | fails; fails | there is none |
+| G4, G5 waves, light and matter | met | met | met | RFM3 |
+| G6 outer star clusters | met | met | met | 9 Msun of cold part inside 30 pc |
+| **G7** no particle species | **not decided** | not decided | met | the charge has a size and an inside that holds warmth: Carl's ruling |
+| G8, G9, G14 health, frame, microwave background | met | met | met | below |
+| G10c faint gas-rich discs | fails | fails | fails; fails | AGC 114905 leaves room for 0.4 of its ordinary mass in cold part, the law asks for 6.4 / 7.1 |
+| G11a light of lone galaxies | fails | passes, fragile, only inside 0.3 Mpc | fails; passes, fragile | 48 points: 463 / 456, form B 199 / 196. The 16 inside 0.3 Mpc: 23.3 / 26.7 |
+| **G12** the Milky Way's speeds | **fails** | **fails even so** | not decided / fails; passes, fragile | 207 to 224 / 213 to 229 km/s at the Sun, 234.6 +- 1.7 measured: 6.5 / 3.4 errors |
+| G13a heavy clusters | not decided | strained | the same | carried: broken charge is plain cold matter |
+| G15 wide pairs | not decided | passes, fragile | the same | carried: forecast 1.000 |
+| **G16** pulsars | **fails** | **fails even so**, weak | not decided; passes, fragile | 2.9 and 3.6 / 3.3 and 4.1 errors from the exact field |
+| **count** | **9 met, 5 fail, 3 open** | **11 met, 1 strained, 4 fail, 1 open** | 9, 4, 4 / 9, 5, 3; 13 met, 1 strained, 3 fail | |
+
+**Why the Milky Way is lost.** Calm charge at rest obeys AQUAL's equation for a body of any shape, so round a flat galaxy the cold part lies on the disc: near the Sun 0.056 / 0.064 Msun per cubic parsec in the plane, beside 0.10 of ordinary matter, and a tenth of that 2 to 3 kpc up. It then pulls less inward and more downward than a round one: 71 to 85 / 75 to 90 at 1.1 kpc on the four star-count rows against 66.4 +- 2.2, nearest row 2.1 / 4.0 errors. **Form B never fixed that shape and could be read as round. The new form cannot.** With the ordinary matter free the miss stays ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
+
+**G16 is a weak witness.** Pulsars are far from every model, ordinary halos too; it only says that this field lies on the wrong side.
+
+## Short sums
+
+- **Health (G8).** A small lump of calm charge pushes harder than it pulls at every pull from 0.08 to 100 a0 and in every direction (1.08 times at least). Beside ordinary matter nothing grows faster than plain cold matter does. Two calm streams that cross do tangle, at 0.354 of the push's own frequency at most, and not at short lengths. One global time as for form B; read by light cones it fails, as before.
+- **Frame (G9).** The clock's action has a theta^2 term only: alpha1 = alpha2 = 0. Drag on the Sun 1.6e-19 / 1.8e-19 m/s^2.
+- **Microwave background (G14).** At lam = 0.001: gravity in the expansion 0.15 per cent lower, growth 0.6 per cent higher, chi-square about 0.06, or 0.26 against the lensing map itself.
+
+## Rows and controls
+
+G11a on the 16 points passes for supply 20 and 30 and for both ways of growing, and **fails for supply 12.5**, so it is FRAGILE. G12 and G16 are the same with eps 0. All eight checks of the field and six of the short sums pass; form B's card comes back through the same program. Sabotage is caught: ordinary matter alone fails G12, and the round reading put in the place of the exact field gives G16 its pass back.
+
+Expected before: A 9, 5, 3 (right); B 11 (right).
+
+Termination line: CRD1; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
