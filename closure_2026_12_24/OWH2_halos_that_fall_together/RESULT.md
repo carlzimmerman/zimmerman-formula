@@ -1,8 +1,15 @@
 # OWH2 result: when the pair pays, two equal halos laid into one another become one halo on the law, at every mass and on both footings, but only if the merger's energy reaches the middle. THE TWO BECOME ONE, FRAGILE. The satellites hold in the second reading of the rule
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) 6ef8c4c082 (alone), program and known answers 9fd506970d, [addendum A](ADDENDUM_A.md) 7d24545b5f, [addendum B](ADDENDUM_B.md) ce3c35704d, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. A second one is owed.** It cannot be fully blind: the pages it starts from state the four looks taken before the law was fixed, and why the first reading for the satellites was dropped.
+2026-12-24. [Page](FROZEN_CRITERIA.md) 6ef8c4c082 (alone), program and known answers 9fd506970d, [addendum A](ADDENDUM_A.md) 7d24545b5f, [addendum B](ADDENDUM_B.md) ce3c35704d, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **A second, blind program confirms the merging vote** ([OWH2B](../OWH2B_blind_pair_pays/RESULT_BLIND.md)); the satellites rest on one. It cannot be fully blind: the pages it starts from state the four looks taken before the law was fixed, and why the first reading for the satellites was dropped.
 
 **The rule.** Calm charge pushes and touches only charge of its own halo; gravity is common. Two halos touch each other only where the charge of both is on the move, and in such a touch the pair pays for going over from one halo to the other. The money is there: a merger always sets free 0.29 of the joined halo's binding, because a0 is the only scale.
+
+**What real collisions say (added 24 December, 18:35 EST; they stand above the vote below, where halos are laid into one another by hand).**
+- **At 3e11 Msun the rule breaks galaxies,** on both footings, 3 of 4 falls: most of the calm charge breaks and sinks ([HOP4](../HOP4_two_halos_collide/RESULT.md)). Its words: IT DOES NOT on canonical, ALL BUT ONE (3e11) on alt.
+- **Up to 1e11 Msun** HOP4 finds 15 of 16 head-on falls on the law, with halos that grew by themselves. [OWH3](../OWH3_a_real_collision/RESULT.md), with orbits and a simpler start, finds 0 of 8 light pairs on the law, 0.12 to 0.26 dex off, also with the warmth of grown halos. The two agree on the same cold start; why they differ on the warmer one is open.
+- **The 1e11 result hangs on a choice of mine.** HOP4's session reports that if "on the move" is measured against the bit's own stream in place of its own galaxy's middle (addendum B here), only 2 of 4 hold on both footings, 0.10 to 0.16 dex too heavy at 4 to 7 kpc.
+- **The sky asks for the small merger:** Andromeda swallowed about 15 per cent and lies on the law ([OWH6](../OWH6_halos_that_never_join/RESULT.md)). That is being run, [OWH7](../OWH7_a_small_halo_falls_in/FROZEN_CRITERIA.md) and HOP4's addendum B.
+- Heat that turns back into push: that objection stands ([OWH4](../OWH4_can_an_energy_do_it/RESULT.md)).
 
 <!-- counts -->
 
