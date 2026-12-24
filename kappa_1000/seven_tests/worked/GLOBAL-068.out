@@ -1,0 +1,66 @@
+A. Weak-pull cloud WITHOUT vacuum: closed form u = 4.5/(1+x^-1.5), rho = rho0/(1+x^1.5)^3
+  x=    1  u^2 stepped   5.0625  closed form   5.0625
+  x=   10  u^2 stepped  19.0276  closed form  19.0276
+  x=  100  u^2 stepped  20.2096  closed form  20.2096
+  x= 1000  u^2 stepped  20.2487  closed form  20.2487
+  G M a0/s^4 only rises towards 20.25 = 81/4: no greatest value at finite contrast, so no loss of balance without the vacuum.
+
+B. Weak-pull cloud WITH vacuum; edge where pull = repulsion (u=y)
+  contrast   edge/mean density   y_edge   (c/s)^2=y   A=edge/mean   kappa   dlnM/dlnrho0 at fixed wall
+       2.13      0.9000      3.024      3.024      0.9000     2.605      0.4311
+       23.8      0.6087      5.306      5.306      0.6087     1.762      0.0434
+        430      0.3392      5.233      5.233      0.3392     0.982     -0.0419
+   9.56e+03      0.1576      4.894      4.894      0.1576     0.456     -0.0458
+   2.47e+05      0.0624      4.673      4.673      0.0624     0.181     -0.0274
+   7.07e+06      0.0221      4.567      4.567      0.0221     0.064     -0.0124
+   2.14e+08      0.0073      4.524      4.524      0.0073     0.021     -0.0048
+   6.64e+09      0.0024      4.508      4.508      0.0024     0.007     -0.0017
+   2.08e+11      0.0008      4.503      4.503      0.0008     0.002     -0.0006
+  Balance is lost (speed spread held) where the last column is 0: contrast 60.2, a0/(cH) 0.5117, kappa 1.481
+  second way, greatest (c/s)^2 at fixed mass and wall:            contrast 60.2, a0/(cH) 0.5117, kappa 1.481
+  Energy held: no turning point for contrasts up to 1e12 or so: never loses balance.
+  With edge density rho_L instead of 2 rho_L each a0/(cH) is halved.
+  Pull at the edge is cH = a0 x (cH/a0) > a0: never weak.
+
+C. Whole law g_N = g^2/(a0+g) at the edge g = cH, R = c/H:
+   mean density/(2 rho_L) = cH/(a0+cH) < 1; edge density/(2 rho_L) = 1. Density falls outward, so mean >= edge: only a0 = 0.
+   Second reading, edge density = rho_L (not 2 rho_L): mean/edge = 2/(1+A), allowed for any A in 0..1:
+     kappa 0.3: mean/edge = 1.812
+     kappa 0.5: mean/edge = 1.705
+     kappa 0.8: mean/edge = 1.567
+     kappa 2.0: mean/edge = 1.183
+
+D. Clouds stepped with the whole law, wall at R = c/H, edge density rho_L (units c=H=1)
+  vacuum's repulsion BESIDE the law (added to the law's pull): sweep of centre/edge
+    centre/edge      1.100: kappa  2.8212, s/c 1.1370, dlnM/dlnrho0  0.8191
+    centre/edge      2.686: kappa  2.1068, s/c 0.4834, dlnM/dlnrho0  0.1704
+    centre/edge      6.557: kappa  1.4121, s/c 0.4506, dlnM/dlnrho0 -0.0021
+    centre/edge     16.007: kappa  0.8294, s/c 0.4666, dlnM/dlnrho0 -0.0792
+    centre/edge     39.080: kappa  0.4398, s/c 0.5029, dlnM/dlnrho0 -0.1060
+    centre/edge     95.410: kappa  0.2465, s/c 0.5430, dlnM/dlnrho0 -0.1003
+    centre/edge    232.934: kappa  0.2073, s/c 0.5755, dlnM/dlnrho0 -0.0761
+    centre/edge    568.687: kappa  0.2835, s/c 0.5940, dlnM/dlnrho0 -0.0411
+    centre/edge   1388.395: kappa  0.4314, s/c 0.5967, dlnM/dlnrho0 -0.0035
+    centre/edge   1735.494: kappa  0.4731, s/c 0.5952, dlnM/dlnrho0  0.0050
+    centre/edge   3389.637: kappa  0.5943, s/c 0.5868, dlnM/dlnrho0  0.0256
+    centre/edge   8275.480: kappa  0.7166, s/c 0.5708, dlnM/dlnrho0  0.0374
+    centre/edge  20203.809: kappa  0.7686, s/c 0.5558, dlnM/dlnrho0  0.0320
+    centre/edge  49325.706: kappa  0.7567, s/c 0.5464, dlnM/dlnrho0  0.0175
+    centre/edge 120424.087: kappa  0.7097, s/c 0.5434, dlnM/dlnrho0  0.0029
+    centre/edge 150530.108: kappa  0.6962, s/c 0.5435, dlnM/dlnrho0 -0.0001
+    centre/edge 294004.118: kappa  0.6572, s/c 0.5452, dlnM/dlnrho0 -0.0069
+    first loss of balance, solved with RK45: centre/edge 6.45, kappa 1.424
+    first loss of balance, solved with LSODA: centre/edge 6.45, kappa 1.424
+    balance changes at centre/edge 6.458, kappa 1.423 (between steps)
+    balance changes at centre/edge 1522, kappa 0.449 (between steps)
+    balance changes at centre/edge 1.498e+05, kappa 0.696 (between steps)
+  vacuum's repulsion INSIDE the law (law acts on pull minus repulsion; then mean = 2 rho_L exactly): sweep of a0
+    not followed past kappa 0.238
+    kappa   0.3405: s/c 0.5853, centre/edge  111.858, dlnM/dlnrho0 -0.1012
+    kappa   0.9928: s/c 0.5861, centre/edge   43.745, dlnM/dlnrho0 -0.0926
+    kappa   2.8944: s/c 0.6468, centre/edge   28.711, dlnM/dlnrho0 -0.0431
+    kappa   8.4385: s/c 0.7663, centre/edge   23.474, dlnM/dlnrho0  0.0129
+    kappa  24.6020: s/c 0.9474, centre/edge   21.243, dlnM/dlnrho0  0.0554
+    kappa  71.7261: s/c 1.1997, centre/edge   20.160, dlnM/dlnrho0  0.0831
+    kappa 209.1139: s/c 1.5396, centre/edge   19.590, dlnM/dlnrho0  0.1001
+Adopts nothing. kappa = 1/2 FITTED; not theory closed.

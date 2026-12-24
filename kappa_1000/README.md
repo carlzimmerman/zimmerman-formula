@@ -1,6 +1,6 @@
 # kappa_1000: 1,000 new routes to kappa
 
-**NO DERIVATION FOUND.** Here are 1,000 routes by which kappa might be derived from first principles, on top of the 1,052 earlier attempts and suggestions on record. None of them derives it. The 24 most promising were worked through to the end: 17 fail, 4 give a wrong number, 3 hold but leave something open.
+**NO DERIVATION FOUND.** Here are 1,000 routes by which kappa might be derived from first principles, on top of the 1,052 earlier attempts and suggestions on record. None of them derives it. The 24 most promising were worked through to the end: 17 fail, 4 give a wrong number, 3 hold but leave something open. *Later the same day:* all 1,000 were put to the seven quick tests below. 394 fail one, 594 leave one open, 12 got past all seven, and those 12 are dead too ([seven_tests/](seven_tests/README.md)).
 
 24 December 2026, on Carl's request. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; the two footings (canonical and alt) are never pooled. The rules were fixed before the first idea was written ([FROZEN_CRITERIA.md](FROZEN_CRITERIA.md)).
 
@@ -11,6 +11,7 @@ The law of galaxies has one pull in it, a0. Dark energy has one density, rho_DE.
 - **[KAPPA_1000.md](KAPPA_1000.md)**: all 1,000 titles on one page, by field, each linked to its text.
 - **[list/](list/)**: 20 pages. Every route has its premise, its chain, what is left to work out, what is still chosen by hand, the quickest way to kill it, and how it stands to the earlier attempts.
 - **[worked/](worked/)**: the 24 that were worked through, with their programs.
+- **[seven_tests/](seven_tests/README.md)**: the seven quick tests over all 1,000, and the 12 routes that got past them, worked through.
 - [all_rows.csv](all_rows.csv): every row that was written, kept or not, with its mark and the reason.
 
 ## What is in the list
@@ -63,7 +64,7 @@ All 6 that a judge rated 3 out of 3, all 12 with a definite calculation, and 6 o
 DEAD: the chain fails. MISS: it gives a number, and the number is wrong. FREE: it holds, but something stays open. Four more rows, two ideas in all, had already ended on paper before the judging ([quick_kills.out](worked/quick_kills.out)).
 
 ## What the work taught: seven quick tests for any route to kappa
-The same few things killed most of what was tried. Anyone with an idea for kappa can put it to these first ([program for 1 to 3](worked/shape_facts.py)).
+The same few things killed most of what was tried. Anyone with an idea for kappa can put it to these first ([program for 1 to 3](worked/shape_facts.py)). They throw out, they do not recommend: read off a route's words alone they catch only 9 of the 21 that failed above, and all 12 routes that got past them failed as well ([how it was checked](seven_tests/README.md)).
 
 1. **Size.** With kappa = 1/2 the vacuum holds 50 units of the push's own energy scale, a0^2/(4 pi G). A chain that ends with "about one unit" gives kappa 3.5, whatever its details. Most that end in a number do something like that. A large pure number has to come from somewhere.
 2. **Odd power.** The push's energy has a term in the third power of the flux's size. Expanding any smooth action about empty space gives even powers only. Something without a gap, or a hard switch, must sit exactly at zero push.
