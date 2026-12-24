@@ -1,0 +1,36 @@
+"""GWP13 known answers (FROZEN_CRITERIA.md section 4).  python3 -W ignore -B gwp13_check.py N -> gwp13_check.out   |   MUTATE -> gwp13_MUTATE.out, exit 1: what breaks frees nothing
+Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import time, json, math; from concurrent.futures import ProcessPoolExecutor
+from gwp13_lib import *; import gwp12_check as K; LG = []; bad = 0; HERE = os.path.dirname(os.path.abspath(__file__)); W0 = 200.; F0 = K.C6.field; K.C6.field = lambda r, q, a0, D0, e: F0(r, q, a0, D0, e) if math.sqrt(Q.G * q[-1] / (a0 * D0)) > r[0] else 0.  # no calm charge left: no field energy
+def ok(c, s):
+    global bad; bad += not c; s = ("PASS " if c else "FAIL ") + s; print(s, flush=True); LG.append(s); return c
+def gas(n=4000, s=150., k=200., wb=1e9, rest=0., mix=0, steps=1, odds=.03, seed=1, y=0., free=0., frees=1.):
+    """GWP12's gas at rest in one place, with odds that do not ask for the speed. odds: meetings a charge would have if all charge counted"""
+    x = NEW[1]; g = np.random.default_rng(seed); b = int(math.log(100 / .02) / math.log(1.1)); lo, hi = .02 * 1.1 ** b, .02 * 1.1 ** (b + 1); r = g.uniform(lo ** 3, hi ** 3, n) ** (1 / 3); m = np.full(n, 1e7); m[: n // 2 if mix else 0] = 1.5e8; vol = 4 / 3 * math.pi * (hi ** 3 - lo ** 3)
+    v = g.normal(0, s, n); l2 = r * r * s * s * -2 * np.log(1 - g.random(n)); cf = np.ones(n); cf[g.random(n) < free] = 0; law(x, dict(k=k, wb=wb, rest=rest, frees=frees)); x.books_reset(C.c_ulonglong(seed)); Mc, Ma = (m * cf).sum(), m.sum(); h = odds / (k * CM2G * W0 * Ma / vol); ptr = lambda a: a.ctypes.data_as(C.POINTER(C.c_double)); Y = np.full(n, y); E = lambda: .5 * (m * (v * v + l2 / r ** 2)).sum(); e0 = E()
+    x.box.argtypes = [C.c_int] + [C.POINTER(C.c_double)] * 6 + [C.c_double, C.c_long]; x.box.restype = None; x.box(n, ptr(r), ptr(v), ptr(l2), ptr(m), ptr(cf), ptr(Y), h / steps, steps); hit = arr(x, "wmx", n) > 0; A = m > 2e7
+    return dict(cc=.5 * odds * Mc * Mc / Ma, cf=odds * Mc * (Ma - Mc) / Ma, soft=num(x, "NSOFT"), brk=num(x, "NBRK"), heat=num(x, "HEAT"), gain=num(x, "GAIN"), dE=E() - e0, e0=e0, heavy=float(hit[A].mean() / (1 - math.exp(-odds))) if mix else 0., light=float(hit[~A].mean() / (1 - math.exp(-odds))))
+GAS = dict(soft={}, brk=dict(wb=450.), mix=dict(mix=1), long=dict(steps=20, odds=.6), push=dict(wb=450., y=2e4), some=dict(free=.5), chain=dict(free=.5, wb=0., y=2e4), spring=dict(rest=.3)); HARD = dict(Mc=5e11, M=5e11, R0=100., L_=.1, T_=2., wb=400.); BALL = dict(still=dict(k=0.), soft=dict(wb=1e9), brk=HARD, half=dict(HARD, h=2.5), dense=dict(HARD, k=800.), mutate=dict(HARD, frees=0.))
+def one(k):
+    t = time.time(); a = k.split("_")
+    if a[0] == "ball": o = K.ball(**BALL[a[1]])
+    elif a[0] == "gas": z = [gas(seed=i, **GAS[a[1]]) for i in range(200 if a[1] != "long" else 40)]; o = {q: float(np.mean([y[q] for y in z])) for q in z[0]}
+    else: z = galaxy("canonical", 1e11, 0, equal=1, pow=0., k=50., wb=800., chain=0.); d = json.load(open(T.ROOT + "/_external_data/gwp12/gal/canonical_1e+11_0_main.json")); o = dict(off=max(abs(p - q) for p, q in zip(z["d"], d["d"])))
+    return o, time.time() - t
+if __name__ == "__main__":
+    if sys.argv[1] == "MUTATE":
+        o = one("ball_mutate")[0]; ok(o["stray"] < .01, "SABOTAGE, what breaks frees nothing: energy strays by %.4f of field + warmth + freed (0.01 allowed); %.2f of the charge broke" % (o["stray"], 1 - o["calm"])); s = "refused, exit 1" if bad else "NOT REFUSED"; print(s); open(HERE + "/gwp13_MUTATE.out", "w").write("\n".join(LG + [s, END]) + "\n"); sys.exit(1 if bad else 0)
+    J = ["old"] + ["ball_" + x for x in ("dense", "half", "brk", "soft", "still")] + ["gas_" + x for x in GAS]
+    with ProcessPoolExecutor(int(sys.argv[1])) as ex: R = dict(zip(J, ex.map(one, J)))
+    g = lambda k: R["gas_" + k][0]; s = 150.; near = lambda a, b, tol: abs(a / b - 1) < tol
+    a = g("soft"); ok(near(a["soft"], a["cc"], .02), "(a) gas at rest: meetings over the textbook number, density x k x 200 km/s / 2: %.4f (within 0.02)" % (a["soft"] / a["cc"])); w = a["heat"] / (a["soft"] * 1.5 * s * s); ok(near(w, 1, .02), "    warmth per meeting over 1.5 m s^2: %.4f (within 0.02)" % w); ok(near(-a["dE"], a["heat"], .02), "    motion lost over warmth gained: %.4f (within 0.02)" % (-a["dE"] / a["heat"]))
+    a = g("brk"); q = 450. / (2 * s); f = a["brk"] / (a["brk"] + a["soft"]); e = math.erfc(q) + 2 * q / math.sqrt(math.pi) * math.exp(-q * q); ok(near(f, e, .03), "    share of meetings at 450 km/s or more: %.4f, textbook erfc(q) + 2 q exp(-q^2) / root pi with q = w / 2 s: %.4f (within 0.03)" % (f, e))
+    a = g("mix"); ok(near(a["heavy"], 1, .03) and near(a["light"], 1, .03), "    half the shells 15 times heavier: share of heavy and of light shells that met over the expected one: %.4f, %.4f (within 0.03)" % (a["heavy"], a["light"])); ok(near(-a["dE"], a["heat"], .03), "    motion lost over warmth gained there, in the mean: %.4f (within 0.03)" % (-a["dE"] / a["heat"]))
+    a = g("some"); ok(near(a["soft"], a["cc"], .03) and a["brk"] == 0, "    half the charge free, all meetings slow: only calm meets calm: %.4f of the expected number (within 0.03)" % (a["soft"] / a["cc"]))
+    a = g("chain"); ok(near(a["brk"], a["cc"] + a["cf"], .03) and a["soft"] == 0, "    half the charge free, all meetings fast: calm charge breaks on calm and on free charge: %.4f of the expected number (within 0.03)" % (a["brk"] / (a["cc"] + a["cf"]))); ok(near(a["dE"], a["gain"], .02), "    motion gained there over the push's energy freed: %.4f (within 0.02)" % (a["dE"] / a["gain"]))
+    a = g("push"); ok(near(a["dE"] + a["heat"], a["gain"], .02), "    soft and breaking at a push of 2e4 (km/s)^2: motion gained plus warmth over the push's energy freed: %.4f (within 0.02)" % ((a["dE"] + a["heat"]) / a["gain"]))
+    a = g("spring"); w = a["heat"] / (a["soft"] * 1.5 * s * s * (1 - .09)); ok(near(w, 1, .02), "    meetings that give back 0.3 of the speed: warmth over 1.5 m s^2 (1 - 0.09): %.4f (within 0.02)" % w)
+    a = g("long"); LG.append("     for information: after 0.6 meetings a charge in 20 steps the gas has lost %.3f of its motion" % (-a["dE"] / a["e0"])); print(LG[-1])
+    for k, tx in (("still", "no meetings"), ("soft", "soft meetings only"), ("brk", "soft and breaking meetings"), ("half", "the same, nodes and steps half as wide"), ("dense", "the same, four times as many meetings")): o = R["ball_" + k][0]; ok(o["stray"] < .01, "(b) lone ball, %s: energy strays by %.4f of field + warmth + freed (0.01 allowed); calm at the end %.2f; soft meetings a charge %.2f, breaking %.2f; warmth %.2f, freed %.2f of the field energy; odds of a meeting in one step up to %.2f" % (tx, o["stray"], o["calm"], o["soft"], o["brk"], o["warm"], o["gain"], o["odds"]))
+    o = R["old"][0]; ok(o["off"] < 1e-9, "(c) with odds that grow with speed and no breaking on free charge, GWP12's voting run comes back (canonical, 1e11 Msun, history 0): worst %.1e dex (1e-9 allowed)" % o["off"])
+    LG.append("seconds: " + ", ".join("%s %.0f" % (k, R[k][1]) for k in J)); LG.append("ALL PASS" if not bad else "%d FAILED" % bad); print("\n".join(LG[-2:])); open(HERE + "/gwp13_check.out", "w").write("\n".join(LG + [END]) + "\n"); sys.exit(1 if bad else 0)
