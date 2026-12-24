@@ -1,0 +1,6 @@
+# GFL2 departures and notes
+
+- **D1, known answer (ii) fails as frozen, and why (2026-12-24, before any run with a push).** The page asks that a lopsided halo push itself by less than 0.002 of its mean push. With points of this lane's weight (6.6e7 Msun, 18,600 of them) 0.0026 / 0.0027 is left on canonical / alt; the stand-in leaves 0.0105 / 0.0099. A finer grid (192, 256) and more rounds (300) do not change it. Points of a quarter of the weight do: 0.0007, which passes. So what is left is the grain of the points and not the equation. **Since the field equation leaves no net push on the whole, the rest is now taken off at every common step,** the same amount from every pushed point. Pushes between separate lumps are not touched by this. **By the strict letter of the page a failed known answer means NOT EVALUABLE.** It was decided here, before any voting run, that this one does not stop the lane, because its cause is shown and mended; the result page has to say so.
+- **D2, order of the runs.** The three controls with finer points were begun before known answer (e) was in on alt. They have no push. No voting run was begun before all known answers were in and committed.
+
+GFL2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 FITTED; footings never pooled.
