@@ -2,6 +2,8 @@
 
 2026-12-23. Criteria d57fa8ca7c and amendment A1 f5eeacf8ea, each alone and before any CIGALE mass was on disk; programs cb34c86957 (blind) and ce3cc8ea7c; reading b312f5df02, stored before anything after the fact. **TEST lane. Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. "Cold" means cold dark energy, never a particle.
 
+**CORRECTED 2026-12-24 (lane CIG2, `../../closure_2026_12_24/CIG2_light_on_weighed_stars/RESULT.md`).** One line below, after the fact and without a vote, was wrong: weighed galaxies do NOT side with the old masses. They had been picked by their weighed mass and still held their dark part. Picked as the lenses are, with that part taken off, they treat blue against red as CIGALE does (-0.02 +- 0.06 dex) and not as the old masses do (+0.22 +- 0.06). CIG2 also finds both catalogues too light in total, CIGALE by a factor of about 2.4 in both colours; on weighed stars the light asks for an a0 near 0.6e-10, not 1.5. No word of this page changes.
+
 ## Answer
 
 | 60 to 300 kpc, both skies, a0 in 1e-10 m/s^2 | blue, 20,229 lenses | red, 50,070 lenses | red less blue, dex |
@@ -35,9 +37,9 @@ The light does not choose between alt and SPARC. Both sets of masses fit in shap
 |---|---|---|
 | GAMA, 642 and 1,662 of our lenses | -0.22 | **+0.04** |
 | Wisconsin, 4,631 and 12,707 of our lenses | -0.09 | +0.17 |
-| weighed galaxies (MaNGA), 184 and 420, not our lenses | **+0.01** | +0.19 |
+| weighed galaxies (MaNGA), 184 and 420, not our lenses: **WRONG, see the correction above** | ~~+0.01~~ -0.22 | ~~+0.19~~ +0.02 |
 
-   GAMA sides with CIGALE, weighed galaxies with the old masses, Wisconsin lies between. The weighed masses hold the dark matter inside a half-light radius; if blue galaxies have more of it there, they would look too light in CIGALE without being so. So this is no proof against CIGALE.
+   GAMA sides with CIGALE, ~~weighed galaxies with the old masses~~ (corrected: weighed galaxies too), Wisconsin lies between. The weighed masses hold the dark matter inside a half-light radius; if blue galaxies have more of it there, they would look too light in CIGALE without being so. So this is no proof against CIGALE.
 3. **The height of a0 moves by a factor of two with the star masses.** On the lenses with a Wisconsin mass: blue 1.43 with CIGALE, 0.76 with the old, 0.65 with Wisconsin; red 1.34, 1.31, 0.78. All three marks lie inside that spread.
 4. **The FRAGILE row is not about masses.** Blue lenses in the lower half of CHI2 give 2.50, in the upper half 0.72, 2.3 errors apart; on the old masses the same gap (1.34 and 0.39). Chance, or something about the galaxies that the lane does not know.
 
