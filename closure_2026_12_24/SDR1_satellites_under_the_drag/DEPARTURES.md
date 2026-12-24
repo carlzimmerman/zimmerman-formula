@@ -1,0 +1,11 @@
+# SDR1 departures and choices the page left open
+
+Written with the programs, before any voting run.
+
+- **D1, the edge of body H.** At rest the law lets a small body hold 12.5 times its ordinary mass inside its edge. The faintest satellites are measured to be far heavier than that, so a gift of a0 alone cannot give them their weight. Body H therefore reaches out to 3 of its (three-dimensional) half-light radii if its law's edge lies nearer in. This gives it more charge than the theory does: kind to the satellite. Body L stops where the charge is 12.5 times the stars.
+- **D2, eps inside the satellite is 0.05, not 0.003.** With single charges the small number makes the push jump from one charge to the next. It changes the charge at rest by a few per cent.
+- **D3, the field is round** about the middle of the charge inside the edge. A round field on a lumpy body pulls a little on itself; that net force is taken off, so that the body keeps its momentum. (Before this was done, a mock satellite shook itself apart; seen on a mock only.)
+- **D4, numbers of charges:** 5,000 in the voting runs, 3,000 in the rows, 1,500 for body L, 10,000 in row (j). Stars 1,500.
+- **D5, the page's "today" for early arrivals.** A satellite sent in earlier on the orbit without drag is slowed in the run and is then not where it is today. The page's line asks only for its size and spread. The letter is kept for the word; the other question is answered beside.
+- **D6, known answer (5)** is run on the first four chosen satellites. **D7:** the bodies' trouble with ordinary tides is left out (kind).
+- Development runs used mock satellites (5e5 and 3e3 Msun of stars, on a made-up orbit) only. On the mock a heavy body was dragged along whole and lived.
