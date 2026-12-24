@@ -1,5 +1,7 @@
 # SDR1 result: the law of meetings strains the Milky Way's satellites. The host's push, beside the vote, takes them apart
 
+**Read with [addendum 1](ADDENDUM_1.md):** the satellite program had a fault; four satellites carry no word any more. The words stay, the vote with more doubt.
+
 2026-12-24. [Page](FROZEN_CRITERIA.md) 60c338ea39 (alone), programs and known answers 1ff0cd284f, voting runs f34c54b96f, letter runs 6068b2423e, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand. Footings canonical / alt, never pooled. One program. The theory is the calm-charge form on record.
 
 ## The word (law of meetings only)
