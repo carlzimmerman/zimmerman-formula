@@ -5,7 +5,7 @@ import numpy as np
 from scipy.integrate import quad
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXT = os.path.join(HERE, '..', '..', '_external_data', 'pa23')
-LIB, SRC = os.path.join(EXT, 'shell.so'), os.path.join(HERE, 'shell.c')
+LIB, SRC = os.path.join(EXT, 'shell2.so'), os.path.join(HERE, 'shell.c')
 if not os.path.exists(LIB) or os.path.getmtime(LIB) < max(os.path.getmtime(SRC), os.path.getmtime(os.path.join(HERE, 'meet.h'))):
     subprocess.check_call(['/usr/bin/clang', '-O3', '-mcpu=native', '-shared', '-o', LIB, SRC])
 lib = C.CDLL(LIB)

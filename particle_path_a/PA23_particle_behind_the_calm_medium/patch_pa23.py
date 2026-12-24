@@ -13,7 +13,8 @@ NEW = r'''
    cf: how strongly a calm one meets a broken one. Two broken ones never meet. bad: sabotage, the pair's own motion is not kept. */
 #define NF 600
 static double Ft[NF],Fm_[NF];static int Fok=0;
-static double Fof(const XC*x,double w){double u=w/x->v200;if(x->form==2){if(u<1e-3)u=1e-3;double b=x->b2/(u*u),c=x->b2;return u*(b*b/(1+1.5*pow(b,1.65)))/(c*c/(1+1.5*pow(c,1.65)));}if(u<.1)u=.1;return pow(u,1-x->s);}
+static double Bof(const XC*x,double w){double B=pow(w/x->wb,x->s);return B>10?10:B;} /* form 3, ATOM: stripping, over a touch; s is the power */
+static double Fof(const XC*x,double w){double u=w/x->v200;if(x->form==3)return 1+Bof(x,w);if(x->form==2){if(u<1e-3)u=1e-3;double b=x->b2/(u*u),c=x->b2;return u*(b*b/(1+1.5*pow(b,1.65)))/(c*c/(1+1.5*pow(c,1.65)));}if(u<.1)u=.1;return pow(u,1-x->s);}
 static void Fset(const XC*x){double m=0;for(int i=0;i<NF;i++){Ft[i]=Fof(x,x->v200*exp((i-300)*.02));if(Ft[i]>m)m=Ft[i];Fm_[i]=m;}Fok=1;}
 static inline double Fmx(const XC*x,double w){int i=300+(int)ceil(log(w/x->v200+1e-9)*50);return Fm_[i<0?0:i>=NF?NF-1:i];}
 static long xmeetP(XC*x,int n,const double*r,double*v,double*L,const double*m,double*f,char*st,double h,int*bi,double*C,double*y,double*yo){
@@ -26,7 +27,7 @@ static long xmeetP(XC*x,int n,const double*r,double*v,double*L,const double*m,do
       if(m[i]>m[j]){int c=i;i=j;j=c;c=ci;ci=cj;cj=c;}
       double Ri=sqrt(r[i]*r[i]+x->e2),Rj=sqrt(r[j]*r[j]+x->e2),ui=L[i]/Ri,uj=L[j]/Rj,c=cos(2*M_PI*xrnd(x)),dv=v[i]-v[j],w2=dv*dv+ui*ui+uj*uj-2*ui*uj*c;if(w2<0)w2=0;double w=sqrt(w2);
       if(xrnd(x)*mm*FM>=m[j]*Fof(x,w)*(ci&&cj?1:x->cf))continue;
-      int fast=w>=x->wb&&(!x->soft||xrnd(x)>x->wb*x->wb/w2);
+      int fast;if(x->form==3){double B=Bof(x,w);fast=xrnd(x)*(1+B)<B;}else fast=w>=x->wb&&(!x->soft||xrnd(x)>x->wb*x->wb/w2);
       int both=m[i]==m[j]||xrnd(x)*m[j]<m[i];nm++;if(m[j]>m[i]*(1+1e-6))x->uneq++;
       double vc=.5*(v[i]+v[j]),t2=ui*ui+uj*uj+2*ui*uj*c,tc=.5*sqrt(t2>0?t2:0),vi,vj,ti,tj,wn=.5*(1-x->q)*w;
       if(x->iso){double k=2*xrnd(x)-1,sn=sqrt(1-k*k),ph=2*M_PI*xrnd(x),a1=wn*sn*cos(ph),a2=wn*sn*sin(ph);if(x->bad)tc*=.9;
@@ -58,7 +59,7 @@ t = sub(t, '  if(test==8){', r'''  if(test==9){ /* PA23: gas at rest, counts ove
     printf("GASP all %.5f fast %.5f warm %.5f off %d n %ld\n",(X.soft+X.brk)/nn,X.brk/nn,X.warm/(cm/N)/nn/(KMS*KMS),bad,X.soft+X.brk);return 0;}
   if(test==8){''')
 wr('gal.c', '/* ' + BAN + ' */\n' + t)
-t = rd('model.py'); t = sub(t, "'gwp14b'", "'pa23'"); t = sub(t, 'k wb wid seed q', 'k wb wid seed q s b2 cf'); t = sub(t, "cancel rdir both0 allfree'", "cancel rdir both0 allfree form iso soft'")
+t = rd('model.py'); t = sub(t, "'gwp14b'", "'pa23'"); t = sub(t, "'shell.so'", "'shell2.so'"); t = sub(t, 'k wb wid seed q', 'k wb wid seed q s b2 cf'); t = sub(t, "cancel rdir both0 allfree'", "cancel rdir both0 allfree form iso soft'")
 t = sub(t, 'rdir=0, both0=0, allfree=0, Rb0=None', 'rdir=0, both0=0, allfree=0, s=1., b2=5., cf=1., form=1, iso=1, soft=1, Rb0=None')
 t = sub(t, 'wb * VK, wid, seed, q, push,', 'wb * VK, wid, seed, q, s, b2, cf, push,'); t = sub(t, 'law, cancel, rdir, both0, allfree)\n    o =', 'law, cancel, rdir, both0, allfree, form, iso, soft)\n    o =')
 t = sub(t, "wb * VK, wid, seed, q, 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0)", "wb * VK, wid, seed, q, 1., 5., 1., 1, 0, 0, 1, nohand, 1, law, 0, 0, 0, 0, 1, 1, 1)")
