@@ -1,5 +1,7 @@
 # KND1 result: most of the red-blue gap goes with how fast the stars move in the middle; whether weighed stars and known gas meet the law's need outside cannot be told
 
+**Note, 2026-12-24 (lane CIG2, `../../closure_2026_12_24/CIG2_light_on_weighed_stars/DEPARTURES.md`, P2).** 12 of the 74 blue galaxies weighed here carry a redshift borrowed from a neighbour. Their star masses and colour labels are worthless; they are ellipticals. They raised the blue factor of 1.42; without them it is about 1.2. Lane RBC1, which replaced word 2, had left them out.
+
 2026-12-22. Criteria 5f2a1a67c0 (alone, first); programs and checks dd16b82478 and 5fad754217 (before any real split); `DEPARTURES.md` D1 to D8. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
 **CLOSED the same day (lane RBC1, `../RBC1_red_blue_closing/CLOSING.md`).** Word 1 stands, also on new sky by itself. Word 2 is replaced by a rule that can close: **on canonical weighed stars and known gas meet the average need within the errors; on alt the stars inside blue galaxies are too heavy (fragile)**. New, and leaning against the law, but fragile: among red galaxies the need climbs with central speed faster than the weighed stars do, by the power +1.05 +- 0.39 (not seen for the loneliest hosts). Noise in DESI's own star masses had hidden that here.

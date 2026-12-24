@@ -1,5 +1,7 @@
 # WFI7 result: light round lone galaxies is bent about 0.65 times as hard as round simulated ones of equal star mass, the same on two skies. The frozen word goes to the law on plain stars, but it is no win for the law
 
+**Note, 2026-12-24 (lane CIG2, `../../closure_2026_12_24/CIG2_light_on_weighed_stars/RESULT.md`).** The gap between red (2.4 star masses) and blue (1.0) in this page rests on the old star masses. On stars weighed by their motions, with the known gas, both colours fit one law (red less blue +0.01 +- 0.06 dex in light). No word of this page changes.
+
 2026-12-22. Criteria dbfc133dd7 (alone), addenda A1 5c6097ce26 and A2 e41e24a8fc (alone), checks 9f9b8abca3 and 7dbb6c3131, all before the readings they concern. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* are FITTED. Footings are never pooled. "Cold" means cold dark energy, never a particle.
 
 ## Words
