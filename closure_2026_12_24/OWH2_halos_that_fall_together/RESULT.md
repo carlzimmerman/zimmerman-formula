@@ -24,7 +24,7 @@ A mass holds with 7 of 8, so all four hold on both footings whatever the one mis
 
 **The satellites are not all run** (26 on each footing; the smallest and slowest come last), so addendum B has no word yet. Leo I on alt breaks with nothing around it too and is left out by name. Known answer: if the Galaxy's moving charge may touch everything, Tucana 4 breaks again on both footings, as it must.
 
-**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/ADDENDUM_A.md), where the one that goes over pays alone, leaves a rest of the losing halo in the middle and loses half of the histories at 1e10 to 3e11 Msun (its word is that lane's to give).
+**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/RESULT.md) (011f31adc7), where the one that goes over pays alone, reads **THEY DO NOT** on both footings: on the law 8, 5, 3, 4 of 8 at 1e9, 1e10, 1e11, 3e11 Msun on canonical; 8, 5, 4 of 8 and 2 of 7 run on alt. A rest of the losing halo stays in the middle without the warmth to pay. So what makes the difference is that the pair pays, together with rule 5.
 
 **The two readings.** "Moves" needs a line. With each halo's own (a sixth of its own round speed, 0.5 to 4 km/s for a satellite) one kick is enough, and the Galaxy takes the satellite's charge over: BREAK on both footings. With the line of the two together (29 / 31 km/s in the Galaxy), which is also the one that the merger program has used from the start, a satellite's charge stays its own. **Quote both.** The second was chosen after the first had failed.
 
