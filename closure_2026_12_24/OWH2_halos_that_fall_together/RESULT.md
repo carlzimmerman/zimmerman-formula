@@ -1,4 +1,4 @@
-# OWH2 result: when the pair pays, two equal halos that fall together become one halo on the law, at every mass and on both footings. The satellites are lost in the first reading of the rule and hold in the second
+# OWH2 result: when the pair pays, two equal halos laid into one another become one halo on the law, at every mass and on both footings, but only if the merger's energy reaches the middle. THE TWO BECOME ONE, FRAGILE. The satellites hold in the second reading of the rule
 
 2026-12-24. [Page](FROZEN_CRITERIA.md) 6ef8c4c082 (alone), program and known answers 9fd506970d, [addendum A](ADDENDUM_A.md) 7d24545b5f, [addendum B](ADDENDUM_B.md) ce3c35704d, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. A second one is owed.** It cannot be fully blind: the pages it starts from state the four looks taken before the law was fixed, and why the first reading for the satellites was dropped.
 
@@ -6,25 +6,37 @@
 
 <!-- counts -->
 
-| state at 12:03 EST | canonical | alt |
+| state at 12:36 EST | canonical | alt |
 |---|---|---|
 | **merger vote,** two equal halos, 1e9 Msun: on the law, worst miss in dex (line 0.10) | 8 of 8, worst +0.051 | 8 of 8, worst +0.037 |
 | 1e10 Msun | 8 of 8, worst +0.071 | 8 of 8, worst +0.087 |
 | 1e11 Msun | 8 of 8, worst +0.080 | 8 of 8, worst +0.086 |
-| 3e11 Msun | 7 of 7, worst +0.086 | 8 of 8, worst +0.076 |
+| 3e11 Msun | 7 of 8, worst +0.665 | 8 of 8, worst +0.076 |
 | control: the same energy, one halo (1e10, 1e11) | 16 of 16 run on the law | 16 of 16 run on the law |
 | **satellites, first reading** (addendum A, each halo's own line of rest) | 14 of 22 run broken | 11 of 20 run broken |
-| **satellites, second reading** (addendum B, the line of the two together) | 0 of 22 run broken | 1 of 22 run broken: Leo I |
+| **satellites, second reading** (addendum B, the line of the two together) | 0 of 26 run broken | 1 of 26 run broken: Leo I |
 | their size at the end over the start | 0.80 to 1.60 | 0.92 to 2.57 |
-| least share of its own charge a satellite keeps | 0.91 | 0.24 |
+| least share of its own charge a satellite keeps | 0.56 | 0.24 |
 
 <!-- end -->
 
-A mass holds with 7 of 8, so all four hold on both footings whatever the one missing run gives. **Word on alt: THE TWO BECOME ONE.** On canonical the word waits for that run. Known answers and sabotage pass (`owh2_check.out`).
+A mass holds with 7 of 8. **Words: THE TWO BECOME ONE on both footings, FRAGILE on both** (rows d and e). Satellites, addendum B: **ALLOW on both.** Leo I on alt breaks with nothing around it too and is left out by name. Known answers and sabotage pass (`owh2_check.out`); if the Galaxy's moving charge may touch everything, Tucana 4 and Reticulum 2 break again on both footings, as they must.
 
-**The satellites are not all run** (26 on each footing; the smallest and slowest come last), so addendum B has no word yet. Leo I on alt breaks with nothing around it too and is left out by name. Known answer: if the Galaxy's moving charge may touch everything, Tucana 4 breaks again on both footings, as it must.
+**One run of 64 went badly wrong:** at 3e11 Msun on canonical, history 8, the middle fell together (0.67 dex too heavy at 2 kpc).
 
-**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/RESULT.md) (011f31adc7), where the one that goes over pays alone, reads **THEY DO NOT** on both footings: on the law 8, 5, 3, 4 of 8 at 1e9, 1e10, 1e11, 3e11 Msun on canonical; 8, 5, 4 of 8 and 2 of 7 run on alt. A rest of the losing halo stays in the middle without the warmth to pay. Three things differ here: the pair pays, charge of one halo always touches its own, and what falls in later joins the stronger halo. In the looks before the page (1,500 shells, histories 4 and 5) the paying did most of it; rows (a) and (b) test the other two.
+| rows, on the law of 8 | canonical, 1e10 / 1e11 | alt, 1e10 / 1e11 |
+|---|---|---|
+| (a) the clause inside a halo too | 8 / 8 | 8 / 8 |
+| (b) half of what falls in later belongs to the losing halo | 8 / 8 | 8 / 8 |
+| (c) one to three | 8 / 7 | 8 / 8 |
+| **(d) no energy of the merger** | **1 / 1** | **2 / 0** |
+| **(e) merger at 10 Gyr, read 2 Gyr later** | 8 / **6** | 8 / **6** |
+| **addendum C: half of the energy, evenly** | **5 / 5** | **5 / 5** |
+| **addendum C: all of it, but less towards the middle** (a tenth of R gets a seventh of the even share) | **4 / 0** | **1 / 3** |
+
+**Words of [addendum C](ADDENDUM_C.md): HALF IS NOT ENOUGH; IT MUST REACH THE MIDDLE, on both footings** (`owh2_energy.out`; expected 0.4 and 0.25 for the other answers). So this vote does not settle the question. It passes it on: does a real collision shake the middle as hard as the even share does by hand? That is [OWH3](../OWH3_a_real_collision/FROZEN_CRITERIA.md)'s test and [HOP4](../HOP4_two_halos_collide)'s.
+
+**Against what was tried before,** with the same energy given and the same eight histories: [HOP3's addendum A](../HOP3_two_halos_become_one/RESULT.md) (011f31adc7), where the one that goes over pays alone, reads **THEY DO NOT** on both footings: on the law 8, 5, 3, 4 of 8 at 1e9, 1e10, 1e11, 3e11 Msun on canonical; 8, 5, 4 of 8 and 2 of 7 run on alt. A rest of the losing halo stays in the middle without the warmth to pay. Three things differ here: the pair pays, charge of one halo always touches its own, and what falls in later joins the stronger halo. In the looks before the page (1,500 shells, histories 4 and 5) the paying did most of it; rows (a) and (b) show that the other two do not matter for the word. Rule 5 could be dropped.
 
 **The two readings.** "Moves" needs a line. With each halo's own (a sixth of its own round speed, 0.5 to 4 km/s for a satellite) one kick is enough, and the Galaxy takes the satellite's charge over: BREAK on both footings. With the line of the two together (29 / 31 km/s in the Galaxy), which is also the one that the merger program has used from the start, a satellite's charge stays its own. **Quote both.** The second was chosen after the first had failed.
 
@@ -32,7 +44,7 @@ A mass holds with 7 of 8, so all four hold on both footings whatever the one mis
 
 **What is by hand, and what is open**
 - The rule itself, the line of rest (a sixth), and in the merger test the energy, given evenly to every bit. Whether two real bodies on an orbit shake each other enough is not shown.
-- Round and concentric only. Unequal lumps, groups grown from galaxies, a true merger in three dimensions and the rows of the page are owed.
+- Round and concentric only. Lumps on orbits, groups grown from galaxies and a true merger in three dimensions are owed.
 - The merger program lets two bits that both still spread pass each other, as GWP14B's own vote does. The law's letter would let them meet. Not run here in that reading; for the law on record it decides 3e11 Msun on canonical ([STO1B](../STO1B_blind_streams/RESULT_BLIND.md): 12 of 12 on the law, worst 0.0994, against 9 of 12).
 - **No evidence over ordinary halos.** They need no such rule. This takes troubles away; it does not speak for the theory.
 
