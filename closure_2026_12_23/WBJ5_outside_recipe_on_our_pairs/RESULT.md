@@ -1,5 +1,7 @@
 # WBJ5 result: NO FIT, and the recipe hides a real boost: it reads 1.06 / 1.04 on our pairs, and would read little more if the law were true
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the outside draft has been read in full; two corrections in [ADDENDUM_A.md](ADDENDUM_A.md); no word changes.
+
 2026-12-23. **Information only: adopts nothing, moves no gate word, changes no registered label.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone before any program.
 
 An outside draft ([D. Eckert, alphaXiv, December 2026](https://www.alphaxiv.org/abs/2612.gaia-wide-binaries-newtonian-gravity)) finds the pull in the weak regime to be 0.99 +- 0.055 of Newton's. Only its abstract could be read. This lane builds a recipe after that description and runs it on our pairs: free hidden-star kicks of five sizes, unrelated pairs, free eccentricities and mass scale, and one factor G on the pull below a0. **It is not a copy of theirs.**

@@ -1,5 +1,7 @@
 # WBJ6 result: no false boost among close pairs; the recipe finds a false lack instead: STRAINED near, FAILS far, both FRAGILE
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** the row with published hidden stars now has its errors ([ADDENDUM_A.md](ADDENDUM_A.md)); no word changes.
+
 2026-12-23. **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Rules: `FROZEN_CRITERIA.md`, committed alone before any program.
 
 Pairs 300 to 2,000 au apart pull on each other far above a0. Newton, the law and every rival say the same there. Whatever a recipe finds "new" among them is its own error.

@@ -97,7 +97,7 @@ def fits():
 
 
 # ------------------------------------------------------------------ WBM2's skies with this law
-def sky(out, nproc):
+def install():
     import wbm2 as X, read_wbm2 as V
     F = json.load(open(os.path.join(HERE, "wbm3_fit.json")))["main"]; x = np.array(F["x"]); e = np.sqrt(np.diag(F["cov"])); LAW = {"measured": x, "steeper": x + e * np.array([0, 1, 1])}; old = X.draw_sized
 
@@ -112,7 +112,12 @@ def sky(out, nproc):
                 break
             o[todo] = X.draw(pool, s[todo], alpha[todo], rng, lo)
         return o
-    X.draw_sized = sized; NEW = {"a: measured law, measured shapes": dict(size="measured"), "b: one error steeper, measured shapes": dict(size="steeper"), "a: measured law, published shapes": dict(size="measured", shape="published"), "b: one error steeper, published shapes": dict(size="steeper", shape="published")}
+    X.draw_sized = sized; return X, V, LAW
+
+
+def sky(out, nproc):
+    X, V, LAW = install()
+    NEW = {"a: measured law, measured shapes": dict(size="measured"), "b: one error steeper, measured shapes": dict(size="steeper"), "a: measured law, published shapes": dict(size="measured", shape="published"), "b: one error steeper, published shapes": dict(size="steeper", shape="published")}
     X.CASES.update(NEW); Z = X.setup(out, ("U", "R")); X.GL["J"] = json.load(open(os.path.join(W2, "wbm2_shapes.json"))); G, J = {}, {"law": {k: v.tolist() for k, v in LAW.items()}}
     for s in "UR":
         G[s] = X.gammas(*X.W.arr({k: Z["%s_main|%s" % (s, k)] for k in X.W.COLS}), 32)

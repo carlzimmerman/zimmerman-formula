@@ -1,5 +1,7 @@
 # WBJ1 result, corrected: the pairs lie halfway between Newton and the law; canonical LEANS BOOST on the line, alt NEITHER, both FRAGILE
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** three notes in [ADDENDUM_B.md](ADDENDUM_B.md). The pairs were read again with every repair in [WBM2](../WBM2_every_repair_at_once/RESULT.md) and [WBM3](../WBM3_orbit_sizes_from_positions/RESULT.md): they stand with Newton there.
+
 **Corrected the same evening ([ADDENDUM_A.md](ADDENDUM_A.md)).** This page first said LEANS NEWTON on both. The mock skies lacked one of the catalogue's cuts, which made hidden stars too strong. The skies were made again with the cut; the words and numbers below replace the first ones.
 
 2026-12-23. **Information only: adopts nothing, moves no gate word, changes no registered label (both stay UNDECIDED).** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone before any program. Not blind to earlier readings; that page lists what was seen.

@@ -1,5 +1,7 @@
 # WBJ4 result: FEWER THAN ASSUMED, both samples: the motions of our pairs change far too rarely
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** **the shares are now 0.054 +- 0.011 near and 0.085 +- 0.025 far** ([ADDENDUM_A.md](ADDENDUM_A.md)); the word stays.
+
 2026-12-23. **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Rules: `FROZEN_CRITERIA.md`, committed alone before any program.
 
 A hidden star that circles within a few decades bends its host's path. Gaia's motion over 34 months (DR3) then differs from that over 66 months (DR4).

@@ -1,5 +1,7 @@
 # WBJ2 result: why the far sample's halves disagree: chance is strained but nothing better is found
 
+**Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** two sentences made exact in [ADDENDUM_A.md](ADDENDUM_A.md); no word changes.
+
 2026-12-23. **Information only: adopts nothing, moves no gate word, changes no registered label.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone before any program. Not blind to the gap itself.
 
 [WBJ1](../WBJ1_two_samples_ordinary_causes/RESULT.md) found that the near half of the far sample (250 to 375 pc) reads like the law and the far half (375 to 500 pc) like Newton.
