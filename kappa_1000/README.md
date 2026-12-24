@@ -1,6 +1,6 @@
 # kappa_1000: 1,000 new routes to kappa
 
-**NO DERIVATION FOUND.** Here are 1,000 routes by which kappa might be derived from first principles, on top of the 1,052 earlier attempts and suggestions on record. None of them derives it. The 24 most promising were worked through to the end: 17 fail, 4 give a wrong number, 3 hold but leave something open. *Later the same day:* all 1,000 were put to the seven quick tests below. 394 fail one, 594 leave one open, 12 got past all seven, and those 12 are dead too ([seven_tests/](seven_tests/README.md)).
+**NO DERIVATION FOUND.** Here are 1,000 routes by which kappa might be derived from first principles, on top of the 1,052 earlier attempts and suggestions on record. None of them derives it. The 24 most promising were worked through to the end: 17 fail, 4 give a wrong number, 3 hold but leave something open. *Later the same day:* all 1,000 were put to the seven quick tests below. 394 fail one, 594 leave one open, 12 got past all seven, and those 12 are dead too ([seven_tests/](seven_tests/README.md)). The 25 others that say where a large number could come from were then worked through as well: 24 dead, one leaves a size open ([last25/](seven_tests/last25/README.md)).
 
 24 December 2026, on Carl's request. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; the two footings (canonical and alt) are never pooled. The rules were fixed before the first idea was written ([FROZEN_CRITERIA.md](FROZEN_CRITERIA.md)).
 
@@ -11,7 +11,7 @@ The law of galaxies has one pull in it, a0. Dark energy has one density, rho_DE.
 - **[KAPPA_1000.md](KAPPA_1000.md)**: all 1,000 titles on one page, by field, each linked to its text.
 - **[list/](list/)**: 20 pages. Every route has its premise, its chain, what is left to work out, what is still chosen by hand, the quickest way to kill it, and how it stands to the earlier attempts.
 - **[worked/](worked/)**: the 24 that were worked through, with their programs.
-- **[seven_tests/](seven_tests/README.md)**: the seven quick tests over all 1,000, and the 12 routes that got past them, worked through.
+- **[seven_tests/](seven_tests/README.md)**: the seven quick tests over all 1,000, and the 12 routes that got past them, worked through; then [25 more](seven_tests/last25/README.md).
 - [all_rows.csv](all_rows.csv): every row that was written, kept or not, with its mark and the reason.
 
 ## What is in the list
@@ -57,7 +57,7 @@ All 6 that a judge rated 3 out of 3, all 12 with a definite calculation, and 6 o
 | [Threshold that reads expansion](worked/OWN-004.md) | DEAD | empty space has no push, so nothing pushes back |
 | [Calm bits see a flat world](worked/OWN-053.md) | DEAD | a smooth curvature gives only even powers of the pull |
 | [Charge that must carry its string to infinity](worked/QGRAV-077.md) | MISS | the best-built chain here: everything free cancels, but kappa is 10 |
-| [Hollow calm shell of cosmic size](worked/OWN-079.md) | MISS | such shells can rest, but only if kappa is about 4.8 or more |
+| [Hollow calm shell of cosmic size](worked/OWN-079.md) | MISS | such shells can rest, but only if kappa is about 4.8 or more. *Later: their layers cannot rest one by one, so rather DEAD* |
 | [Growing quantity on the levels of the deep law](worked/GEOM-089.md) | DEAD | it grows for every vacuum energy, and a0 drops out |
 | [Relabelled clocks leave a Schwarzian behind](worked/FOUND-085.md) | DEAD | one of the two symmetries it mixes is not a symmetry of the action |
 

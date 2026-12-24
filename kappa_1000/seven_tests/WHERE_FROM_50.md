@@ -1,4 +1,6 @@
-# Routes that name a source for a number near 50, and were not worked through
+# Routes that name a source for a number near 50, and were not worked through in the first round
+
+**All 25 have been worked through since: 24 DEAD, one FREE, no derivation ([last25/](last25/README.md)).** The page below is as it was before that.
 
 25 of the 1,000. They fail none of the seven tests in the first reading and name something that could give a large pure number. All twelve of this kind that also passed the other tests turned out dead ([README.md](README.md)), so this is a list of what is left to try, not of good prospects. Tests left open are named; a second reader saw only some of them.
 

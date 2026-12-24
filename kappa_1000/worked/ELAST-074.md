@@ -36,4 +36,6 @@ The ceiling settles it. The law's pull never exceeds one unit, and Int L^-3 dL =
 
 **What carries the row:** the assumption that new space brings new unstretched fibres for free, each with the law's one unit of energy; grant it, and the answer is wrong by a factor 17 in kappa.
 
+**Added later on 24 December.** A second worker, who did not know this page, gets the same 1/6 and 8.7 but says FREE ([page](../seven_tests/last25/hidden/ELAST-074.md)): the row takes for granted that a stretch of 100 per cent means a pull a0. If a stretch of 2 to 10 per cent does, kappa lands in the window. That is a choice.
+
 Adopts nothing. kappa = 1/2 FITTED; not theory closed.

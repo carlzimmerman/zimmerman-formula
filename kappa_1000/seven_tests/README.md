@@ -1,6 +1,6 @@
 # The seven quick tests over all 1,000 routes
 
-**NO DERIVATION FOUND.** 394 of the 1,000 routes fail a test. 594 fail none, but their text leaves at least one test open. 12 get past all seven for two readers. Those 12 were then worked through: **all 12 are DEAD.**
+**NO DERIVATION FOUND.** 394 of the 1,000 routes fail a test. 594 fail none, but their text leaves at least one test open. 12 get past all seven for two readers. Those 12 were then worked through: **all 12 are DEAD.** *Later the same day* the 25 others that name a source for a large number were worked through too: 24 DEAD, one FREE ([last25/](last25/README.md)).
 
 24 December 2026, on Carl's request. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; footings never pooled. The rules were fixed and committed before any row was tested ([RULES.md](RULES.md)). The tests themselves are on the [front page](../README.md).
 
@@ -16,7 +16,7 @@
 | 6 does it last? | 57 | 71 | 211 | 661 |
 | 7 where is c? | 250 | 616 | 134 | 0 |
 
-- **The first test is the one that matters.** Of the 606 routes that fail nothing, 569 do not say where a number near 50 would come from. Only 37 name a source. 12 of those were worked through here; the other 25 are [listed](WHERE_FROM_50.md).
+- **The first test is the one that matters.** Of the 606 routes that fail nothing, 569 do not say where a number near 50 would come from. Only 37 name a source. 12 of those were worked through here, the [other 25](WHERE_FROM_50.md) [later the same day](last25/README.md).
 - **Most routes that go out lack light speed**: 167 fail on test 7 alone. They fix the size of some object, never a0 against the vacuum.
 - Every route is in [results.csv](results.csv), with its marks and the reason.
 
