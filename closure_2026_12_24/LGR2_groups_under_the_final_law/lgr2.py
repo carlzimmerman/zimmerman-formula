@@ -1,9 +1,9 @@
 """LGR2 runs and grade (FROZEN_CRITERIA.md 5c227e0e34, sections 3 to 5). Starts 21, 31, 32 and the runs without a push are LGR1's, only read.
-  python3 -W ignore -B lgr2.py one KIND FOOTING START [ROW]   -> one run, stored; ROW: draw half all draw_half ("" is the voting run)
+  python3 -W ignore -B lgr2.py one KIND FOOTING START [ROW]   -> one run, stored; ROW: draw half all, mend (ADDENDUM_A.md) ("" is the voting run)
   python3 -W ignore -B lgr2.py grade                          -> lgr2_grade.out / .json
 Information only; adopts nothing; kappa = 1/2, 5.41 FITTED; footings never pooled."""
 from lgr2_lib import *
-LG = []; ROW = {"": {}, "draw": dict(seed=2), "all": dict(fell=0.), "half": {}}; SEEDS = (21, 31, 32)
+LG = []; ROW = {"": {}, "draw": dict(seed=2), "all": dict(fell=0.), "half": {}, "mend": {}}; SEEDS = (21, 31, 32)
 def P(s=""): print(s, flush=True); LG.append(s)
 known = lambda: all(os.path.exists(HERE + "/" + f) and w in open(HERE + "/" + f).read() for f, w in (("lgr2_check.out", "ALL PASS"), ("lgr2_MUTATE_half.out", "refused, exit 1")))
 tag = lambda r: "_" + r if r else ""
@@ -47,5 +47,5 @@ def grade():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "one":
-        assert known(), "known answers first"; k, f, s = a[1:4]; r = a[4] if len(a) > 4 else ""; s = s if s[0] == "e" else int(s); go(k, f, s, tag(r), law=ROW[r], n=M.FINE if r == "half" else 128)
+        assert known(), "known answers first"; k, f, s = a[1:4]; r = a[4] if len(a) > 4 else ""; s = s if s[0] == "e" else int(s); usemend() if r == "mend" else None; go(k, f, s, tag(r), law=ROW[r], n=M.FINE if r == "half" else 128)
     if a[0] == "grade": grade()

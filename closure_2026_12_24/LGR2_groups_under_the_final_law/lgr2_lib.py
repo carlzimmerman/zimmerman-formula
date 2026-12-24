@@ -43,6 +43,27 @@ M.RUNS, M.Law = RUNS, Law; _blocks = M.blocks
 def blocks(kind, s, n, wide):
     """LGR1's fine part if it is stored, else made here"""
     M.BIG = OLD if os.path.exists("%s/fine_%s_s%s_n%d_w%d.npz" % (OLD, kind, s, n, wide)) else BIG; return _blocks(kind, s, n, wide)
+# ---------------------------------------------------------------- ADDENDUM_A.md: GFL1's mend, beside, no vote
+CELL = 25.                                                                                  # kpc, GFL1's 8 in the spacing of these points
+def bodies(x, h=CELL):
+    """GFL1's connected bodies: points in cells of h kpc that touch"""
+    from scipy.spatial import cKDTree; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    u, b = np.unique(np.floor(x / h).astype(np.int64), axis=0, return_inverse=True); p = cKDTree(u.astype(float)).query_pairs(1.8, output_type="ndarray"); return connected_components(coo_matrix((np.ones(len(p)), (p[:, 0], p[:, 1])), shape=(len(u),) * 2), directed=False)[1][np.ravel(b)]
+MEND = [("cold = np.r_[np.ones(n, bool), np.zeros(n, bool)]; ef", "cold = np.r_[np.ones(n, bool), np.zeros(n, bool)]; hp, corr, done = (np.zeros((2 * n, 3)) for _ in range(3)); ef"),
+    ("ac[ci] -= (a0 * push(q / a0, D, eta) / q)[:, None] * ge", "h_ = -(a0 * push(q / a0, D, eta) / q)[:, None] * ge; hp[i] = 0.; done[i] = 0.; hp[i[ci]] = h_; done[i[ci]] = corr[i[ci]]; ac[ci] += h_ - corr[i[ci]]"),
+    ("nonlocal x, v, mt, cold, ef, a, Z, calm, one", "nonlocal x, v, mt, cold, ef, a, Z, calm, one, hp, corr, done"),
+    ("a[k], calm[k], one[k]; new = True", "a[k], calm[k], one[k]; hp, corr, done = hp[k], corr[k], done[k]; new = True"),
+    ("        lv = lev(top / pec(np.arange(len(x)), a, t));", """        corr[:] = 0.; k_ = np.flatnonzero((hp * hp).sum(1) > 0)
+        if len(k_): g_ = bodies(x[k_]); W_ = np.bincount(g_, mt[k_]); corr[k_] = np.stack([np.bincount(g_, mt[k_] * hp[k_, j_]) / W_ for j_ in range(3)], 1)[g_]
+        a += done - corr; done[:] = corr
+        lv = lev(top / pec(np.arange(len(x)), a, t));""")]
+def mended():
+    """LGR1's run with the mend in it; each line replaced is found exactly once"""
+    import inspect; s = inspect.getsource(L3.run)
+    for a, b in O1.CHANGES + MEND: assert s.count(a) == 1, (a, s.count(a)); s = s.replace(a, b)
+    ns = dict(vars(L3)); ns.update(RAD=RAD, Meetings=O1.Meetings, ray=O1.ray, bodies=bodies, __name__="lgr2_mended"); exec(compile(s, "lgr2_mended", "exec"), ns); return ns["run"]
+def usemend():
+    r = mended(); M.run = lambda S, kind, foot, law=None, eps=5., **kw: r(S, kind, foot, tau=0, pushon=law is not None, eps=eps, law=law, **kw)
 M.blocks = blocks; go, path, dense = M.go, M.path, M.dense
 old = lambda kind, foot, s, tag="": json.load(open("%s/%s_%s_s%s%s.json" % (OLDRUNS, kind, foot, s, tag)))
 def nopush(kind, foot, s, tag=""):
