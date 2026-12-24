@@ -1,0 +1,3 @@
+# OWH7 departures
+- **D1, seen before the voting runs.** To see that the program starts, one tiny trial was run for each rule (canonical, 1e10 Msun, 0.1 of R, 600 bits in place of 8,000, seed 9, 1 billion years). It prints the miss as well, so I have seen it: rule P 176 of the small halo's 180 bits went over, worst miss 0.026 dex; rule M 71 of 180 went over, worst 0.30 dex on the way and 0.09 in the mean. Energy strayed by 0.003. Nothing was changed after it.
+- **D2.** The equal mass of all bits makes the small halo a little heavier or lighter than laid out (1.4 per cent in the trial, about 0.1 per cent expected with 8,000 bits); each run prints it.
