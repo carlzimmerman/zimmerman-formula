@@ -3,7 +3,7 @@ python3 -B sdr1.py check [sabotage] | list | run <foot> <row> | early <foot> | p
 import numpy as np, sys, os, json, struct, subprocess, tempfile, time
 import sdr1_orbits as o, sdr1_body as b
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROWS = dict(main={}, a_Mb5={"Mb": 5e10}, b_Mb8={"Mb": 8e10}, c_LMC={"lmc": 1}, d_half={"wind": .5}, e_K333={"K": 333.}, f_deep={"deep": True}, g_compact={"half": 1}, h_light={"light": True}, i_sigma={"low": 1}, j_fine={"N": 10000, "fine": 2., "seed": 2})
+ROWS = dict(main={}, x_K167={"K": 167.}, a_Mb5={"Mb": 5e10}, b_Mb8={"Mb": 8e10}, c_LMC={"lmc": 1}, d_half={"wind": .5}, e_K333={"K": 333.}, f_deep={"deep": True}, g_compact={"half": 1}, h_light={"light": True}, i_sigma={"low": 1}, j_fine={"N": 10000, "fine": 2., "seed": 2})
 BC = dict(aquarius_2=5.5, bootes_1=6.5, canes_venatici_1=5.6, carina_1=5.1, carina_2=0., coma_berenices_1=4.6, draco_1=7.0, fornax_1=5.5, hercules_1=0., hydrus_1=0., leo_1=1.0, leo_2=1.0, leo_4=6.0, reticulum_2=3.9, sculptor_1=6.5, segue_1=4.4, sextans_1=0., tucana_2=0., tucana_4=4.8, ursa_major_1=7.0, ursa_major_2=4.3, ursa_minor_1=7.0, willman_1=4.4)  # Gyr, near end of 68 per cent, arXiv:2206.07419 Table 3
 
 
