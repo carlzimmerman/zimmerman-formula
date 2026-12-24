@@ -10,4 +10,6 @@ What was changed: that line, in both programs (`gwp13_lib.py`, `change`). No num
 
 Section 6 of the page (438 development runs) was written from runs with this fault. Its sentences on clusters, groups and galaxies describe the faulty program, and k and w_b were chosen with it.
 
+**D2. The side runs were stopped at 53 of 78** (23 December 2026, late), after the vote and all rows were in and the clusters' miss was plain, when the next form of the law took their place. All controls were done. Of the galaxies of 6e11 Msun 23 of 24 were done; none of 1e12 Msun. `gwp13.py grade` prints this block only when all 78 are there, so `gwp13_controls.py` grades what exists, with the same lines (`gwp13_controls.out`). The control that must not fit does not fit (+9.4 and +8.6 errors at 100 kpc without breaking), on both footings.
+
 GWP13; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled
