@@ -23,3 +23,18 @@
 **D6. "Moves" is measured** against the middle of the halo's own galaxy's stars.
 
 **Seen before the vote:** trial collisions of the thrown-out programs up to 1.5 Gyr, and of the present program with 1,500 bits to a halo up to 1 Gyr (the halos become one within 0.5 to 1.25 Gyr of touching edges and are then still 0.1 to 0.3 dex too heavy, falling). No reading of the last billion years of any run.
+
+## Second repair, after some of the voting runs had been read
+
+**What had been read.** The second version ran its set from 13:02. Its lone halos hold (worst 0.043 dex, line 0.05). In most collisions of the 1e11 pair the energy strays past the page's 5 per cent (up to 0.078), so known answer 3 fails there, and I stopped the ones still going. The 1e10 runs keep their energy (0.012 to 0.029), and I have read them all: **0 of 4 on the law on canonical and 0 of 4 on alt**, seven of the eight 0.16 to 0.35 dex too heavy at 2 kpc, one (alt, 0.2 of R) 0.20 too light at 22 kpc. These runs are kept (`_external_data/owh3/runs_second_version`) and go on the result page whatever the third version says. If the two versions differ at 1e10, the result page says so in its first lines.
+
+**D7. Four faults, all found in energy and momentum alone, on trials with 1,500 bits to a halo.**
+
+- *The tree's pulls are not the same on both sides.* Whole momentum drifted by 1 to 3 km/s per bit (the session of HOP4 had warned of this). The tree is gone; pulls from and on ordinary matter are summed pair by pair, so momentum is exact.
+- *The slope with the middles' places was worked out only at every second step.* A spring that acts late pumps energy in: 5 per cent of the binding in 1.25 Gyr, only after the two galaxies had met, only with touches. It is now worked out at every step.
+- *A galaxy's middle was a weighted mean of its stars.* With the two galaxies in one another that mean can jump; one trial gained 1.1 of the binding in 0.25 Gyr. Now each galaxy has a core, one heavy ordinary body at the middle that takes this slope. It weighs 0.1 of the galaxy's ordinary mass, taken out of the stars, so the whole is as before.
+- *What the changed bits could not pay of the rest in D5 was carried as a debt and never collected.* It is taken from the warmth of all calm charge, each bit by its share. The sum lent is printed.
+
+**D8. Settings, chosen on energy and momentum only.** The step is at most 0.0005 Gyr and follows the stiffest place of the push (0.3 over the swing rate there; a halo whose own pull nears a0 is a wall). Pulls between ordinary and calm every 0.001 Gyr. 43 shells in place of 37. In trials the energy now strays by 0.003 or less where it strayed by 0.02 to 0.2.
+
+**D9. Printed besides, no vote:** how much of the miss comes from bits that never went over; how far apart the two cores are in the last billion years. The page's grading does not change.

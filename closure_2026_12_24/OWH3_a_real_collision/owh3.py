@@ -57,7 +57,7 @@ def one(j):
 def load(n):
     p = os.path.join(RUNS, n + ".txt")
     s = open(p).read() if os.path.exists(p) else ""
-    q = re.search(r"^RUN R=(\S+) OK=(\d) worst=(\S+) at=(\S+) edge=(\S+) minor=(\S+) joins=(\d+) cross=(\d+) soft=(\d+) brk=(\d+) stray=(\S+) lm=(\S+)", s, re.M)
+    q = re.search(r"^RUN R=(\S+) OK=(\d) worst=(\S+) at=(\S+) edge=(\S+) minor=(\S+) .*?joins=(\d+) cross=(\d+) soft=(\d+) brk=(\d+) stray=(\S+) lm=(\S+)(?: others=(\S+))?", s, re.M)
     if not q:
         return None
     L = [l for l in s.split("\n") if l.startswith("t ")]
@@ -65,7 +65,7 @@ def load(n):
     mo = [float(re.search(r"momentum (\S+)", l)[1]) for l in L]
     lm = [float(z) for z in q[12].split(",")]
     w = max(lm[:10], key=abs)
-    return dict(ok=all(abs(z) <= .1 for z in lm[:10]), worst=w, at=float(q[4]), edge=lm[10], lm=lm, stray=max(st + [abs(float(q[11]))]), mom=max(mo), broke=int(q[10]), joins=int(q[7]), minor=float(q[6]),
+    return dict(ok=all(abs(z) <= .1 for z in lm[:10]), worst=w, at=float(q[4]), edge=lm[10], lm=lm, stray=max(st + [abs(float(q[11]))]), mom=max(mo), broke=int(q[10]), joins=int(q[7]), minor=float(q[6]), others=[float(z) for z in q[13].split(",")] if q[13] else None,
                 left=re.search(r"marks (\d+) (\d+)", L[-1]).groups())
 
 
@@ -112,7 +112,7 @@ def grade():
                         T.append("%s: not run" % q)
                         continue
                     k += r["ok"]
-                    T.append("%s %+.3f at %.0f%s (edge %+.2f, strays %.3f, broke %d, left %s/%s)" % (q, r["worst"], r["at"], "" if r["ok"] else " OFF", r["edge"], r["stray"], r["broke"], *r["left"]))
+                    T.append("%s %+.3f at %.0f%s (edge %+.2f, of it from bits that never went over %s, strays %.3f, broke %d, left %s/%s)" % (q, r["worst"], r["at"], "" if r["ok"] else " OFF", r["edge"], "%+.3f" % r["others"][r["lm"].index(r["worst"])] if r["others"] else "not printed", r["stray"], r["broke"], *r["left"]))
                     if r["stray"] >= .05:
                         T[-1] += " ENERGY LOST"
                         if s == "vote":
