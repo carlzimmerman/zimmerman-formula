@@ -74,6 +74,7 @@ def store():
     np.savez(STORE, **D); print("stored", {K: len(G[K]) for K in "SF"})
 def get(K, ft="canonical", cut=None):
     Z = np.load(STORE); T = {q.split("|")[2]: Z[q] for q in Z.files if q.startswith(f"{K}|{ft}|")}; T = {q: v[cut(T)] for q, v in T.items()} if cut else T; T["kind"] = K; return T
+VIEWS = ("edge", "diff", "inside")
 JOBS = [(K, v, t) for K in "SF" for v in ("diff", "edge") for t in ("EVEN", "LIMIT", "TIGHT", "TAILS")] + [(K, "inside", t) for K in "SF" for t in ("EVEN", "NONE")]
 def plan(seed, M):
     R = {}; rng = np.random.default_rng(seed)
