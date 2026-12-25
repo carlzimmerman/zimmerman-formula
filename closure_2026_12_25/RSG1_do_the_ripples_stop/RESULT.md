@@ -12,7 +12,7 @@ For ripples much shorter than the galaxy the full equations are short, with noth
 
     N P(s) = Q,   d theta/dt = N'',   ds/dt = -(lam/(8 pi G Q)) (N^2 theta')'
 
-**One quantity can only rise:** the sum of theta times s over the ripple. Its rate is a sum of two squares with positive factors, and is zero only at rest. A ripple that rings would have to bring it back; one that stands still would have to hold it. Both are impossible at every size, in every direction to the push. The only other way is a ripple that dies out exactly, and the smallest touch throws it off. The algebra is checked by computer; the second worker found another quantity that does the same.
+**One quantity can only rise:** the sum of theta times s over the ripple. Its rate is a sum of two squares with positive factors, and is zero only at rest. A ripple that rings would have to bring it back; one that stands still would have to hold it. Both are impossible at every size, in every direction to the push. The only other way is a ripple that dies out exactly, and the smallest touch throws it off. The algebra is checked by computer; the second worker found another quantity that does the same. *(25 December, later: that the quantity cannot fall, and that nothing rings, stands or travels, is now [proved in Lean](../LCC7_ripples_of_any_size/RESULT.md), for plane ripples that repeat, in the limit of short ones, and for rings of cells. That the smallest touch throws a dying ripple off is not.)*
 
 **On any grid the end comes in a finite time.** That is shown by hand for every start in which the quantity is positive, and seen in all runs.
 
