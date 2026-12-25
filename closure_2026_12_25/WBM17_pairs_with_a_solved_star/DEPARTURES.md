@@ -22,3 +22,9 @@ Written 2026-12-25 before any speed was read, unless a line says otherwise. Info
 ## How it was built
 
 Power was measured on made-up skies before the rules, with eight sets of cuts (`wbm17_power.out`), then with short orbits and fainter partners added (three runs, printed only: 2.5, 2.4 and 3.2 errors with the registered gamma on canonical); the choice was made on counts, errors and distances. The finder's own speed cut was applied by the finder; no speed or direction of a real pair was printed or looked at.
+
+## After the first pass (2026-12-25)
+
+10. **G3 failed,** so the shapes were fitted to these pairs as `ADDENDUM_A.md` lays down (`wbm17_shapes.out`): alpha 0.78 +- 0.15, 1.26 +- 0.23, 1.25 +- 0.36 at 2.5, 8 and 20 thousand au; ordinary pairs have 1.60, 1.01, 0.84. They fit the directions (chance 0.60). With 0.09 hidden stars instead of 0.18: 0.75, 1.19, 1.26.
+11. **G4 on alt in the far half** fails (3.5 errors; canonical 2.4). The rules ask G4 of the whole sample, where it passes (1.4 on both). It is printed and named in the result.
+12. The first pass finds more hidden stars (h about 0.2) than its skies held (0.09). The second pass uses 0.18.

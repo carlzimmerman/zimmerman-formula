@@ -1,9 +1,10 @@
 """WBM17: the reading by the frozen rules. Steps: templates ROW FOOT BOOST | cal ROW FOOT TRUTH n SEED | read (once; opens the real motions) . Rows as numbered in the rules."""
-import json, sys
+import json, os, sys
 from scipy.stats import chi2
 from wbm17_fit import *
 ROWS = {"main": {}, "near": dict(far=False), "far": dict(far=True), "p1500": dict(pmax=1500.), "err10": dict(errmax=.10), "g17": dict(g=17.), "kind1": dict(kind=1), "pubshape": dict(shape="pub"), "size16": dict(size=(1.6, 1.6, 1.6)), "eh14": dict(eh=1.4), "alike": dict(alike=True), "close": dict(smin=.3)}
-CAL = OUT / "cal"; CAL.mkdir(exist_ok=True); FIT8 = json.loads((OLD / "wbm8_fit.json").read_text())["main"]
+OWN = os.environ.get("WBM17_SHAPES") == "own"; TAG = "own_" if OWN else ""; FH = .18 if OWN else .09      # second pass: addendum A
+CAL = OUT / (TAG + "cal"); CAL.mkdir(exist_ok=True); FIT8 = json.loads((OLD / "wbm8_fit.json").read_text())["main"]
 
 
 def setup(row):
@@ -16,6 +17,7 @@ def setup(row):
 def shape(D, o, seed):
     """alpha of every pair; seed None = the middle values"""
     if o.get("shape") == "pub": c = np.array([1.30, 1.32, 1.17]); c = c if seed is None else np.random.default_rng([5, seed]).normal(c, [.05, .07, .15]); return W.alpha_pub(D["s"], c)
+    if OWN: j = json.loads((OUT / "own_shapes.json").read_text())["size16" if "size" in o else "main"]; c = np.array(j["c"]) if seed is None else W.draw_corners(np.array(j["c"]), np.array(j["V"]), 1, 7000 + seed)[0]; return W.alpha_of(D["s"], np.r_[c[0], c])
     c = np.array(FIT8["c"]) if seed is None else W.draw_corners(np.array(FIT8["c"]), np.array(FIT8["V"]), 1, 7000 + seed)[0]; return W.alpha_of(D["s"], c)
 
 
@@ -31,7 +33,7 @@ def weights(D, o, ft):
 def extra(o): return dict(size=o.get("size", SIZE), eh=o.get("eh", 1.))
 
 
-def tfile(row, ft, j): return OUT / ("t_%s_%s_%d.npy" % (row, ft, j))
+def tfile(row, ft, j): return OUT / (TAG + "t_%s_%s_%d.npy" % (row, ft, j))
 
 
 def template(row, ft, jb, nrep=36):
@@ -67,7 +69,7 @@ MOD = W.model_medians()
 
 def cal(row, ft, tr, n, seed):
     D, o = setup(row); F = Fit2(row, ft); w = weights(D, o, ft); R = list(ROWS).index(row); r = []
-    for i in range(n): s = 10 ** 8 + 10 ** 6 * R + 10 ** 5 * (ft == "alt") + 10 ** 4 * int(tr) + 1000 * seed + i; r.append(numbers(D, made(D, shape(D, o, s), s, lawof(ft, tr), **extra(o)), F, w, ft))
+    for i in range(n): s = 10 ** 8 + 10 ** 6 * R + 10 ** 5 * (ft == "alt") + 10 ** 4 * int(tr) + 1000 * seed + i; r.append(numbers(D, made(D, shape(D, o, s), s, lawof(ft, tr), f=FH, **extra(o)), F, w, ft))
     np.save(CAL / ("%s_%s_%d_%d.npy" % (row, ft, tr, seed)), np.array(r))
 
 
@@ -79,6 +81,7 @@ half = lambda b: .5 * (np.quantile(b, .84) - np.quantile(b, .16))
 
 def forecast():
     for row in ROWS:
+        if OWN and row == "pubshape": continue
         for ft in ("can", "alt"):
             N, L = got(row, ft, 0), got(row, ft, 1); eN, eL = np.hypot(half(N[:, 0]), .1), np.hypot(half(L[:, 0]), .1); print("%-9s %s pairs %d | Newton skies beta %.2f, error %.2f, h %.3f; law's skies %.2f, %.2f | if Newton holds %.1f errors from the law, if the law holds %.1f from Newton | gamma %.3f / %.3f" % (row, ft, len(setup(row)[0]["s"]), N[:, 0].mean(), eN, N[:, 2].mean(), L[:, 0].mean(), eL, (L[:, 0].mean() - N[:, 0].mean()) / eL, (L[:, 0].mean() - N[:, 0].mean()) / eN, N[:, 4].mean(), L[:, 4].mean()))
 
@@ -109,14 +112,15 @@ def word(o, gates=True):
 
 
 def read():
-    need = [(r, f, t) for r in ROWS for f in ("can", "alt") for t in (0, 1)]; assert all(len(got(*k)) >= (100 if k[0] == "main" else 40) for k in need), "calibration not complete"
+    need = [(r, f, t) for r in ROWS if not (OWN and r == "pubshape") for f in ("can", "alt") for t in (0, 1)]; assert all(len(got(*k)) >= (100 if k[0] == "main" else 40) for k in need), "calibration not complete"
     Z = np.load(OUT / "locked_motion.npz"); T = np.load(OUT / "table.npz"); assert np.array_equal(Z["id1"], T["id1"]) and np.array_equal(Z["id2"], T["id2"]); M = Z["dv"]; R = {}
     for row in ROWS:
+        if OWN and row == "pubshape": continue
         o = R[row] = judge(row, M); print("\n%-9s %d pairs   %s" % (row, o["can"]["n"], word(o, row == "main")))
         for ft, q in o.items():
             print("   %s beta %.2f  (Newton skies %.2f +- %.2f, law's %.2f +- %.2f)  %.1f errors from Newton, %.1f from the law | scale %.3f, h %.3f | gamma %.4f = share %.2f +- %.2f, against beta %.1f errors" % (ft, q["beta"], q["base"][0], q["eN"], q["base"][1], q["eL"], q["zN"], q["zL"], q["scale"], q["h"], q["gamma"], q["share"], q["sharerr"], q["zg"]))
             if row in ("main", "near", "far"): print("      G2: %.2f of the skies fit worse %s | G3: directions %s, skies %s, chi2 %.1f for 5, chance %.3f %s | G4: %.3f, skies %.3f, %.1f errors %s" % (q["likelier"], "PASS" if q["likelier"] >= .01 else "FAIL", q["q"], q["qs"], q["chi2"], q["pdir"], "PASS" if q["pdir"] > .01 else "FAIL", q["g4raw"], q["g4sky"], q["g4"], "PASS" if abs(q["g4"]) < 2.5 else "FAIL"))
-    (OUT / "read.json").write_text(json.dumps(R, indent=1, default=float))
+    (OUT / (TAG + "read.json")).write_text(json.dumps(R, indent=1, default=float))
 
 
 if __name__ == "__main__":
