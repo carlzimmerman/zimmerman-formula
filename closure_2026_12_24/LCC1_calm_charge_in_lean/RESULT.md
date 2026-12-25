@@ -42,4 +42,6 @@ Expected beforehand 0.85, 0.8 and 0.9 for the three groups; all came out.
 
 `./build.sh` (Lean v4.34.0-rc2 and the pinned Mathlib of `fable_independent_2026/lean_2026`, already built), then `python3 -B lcc1_match.py`, and with `MUTATE`, which must fail.
 
+**Added 2026-12-24:** what is proved here is about galaxies at rest, and it stands. Whether a galaxy stays at rest is another question: in the full relativistic action it does not ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md), by computation).
+
 Termination line: LCC1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

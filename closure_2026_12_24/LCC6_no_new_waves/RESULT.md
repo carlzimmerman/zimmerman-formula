@@ -39,7 +39,7 @@
 - **Nothing new comes out.** That a term lam theta^2 alone adds no wave is known from work on other theories with a clock (cuscuton, khronometric gravity).
 - **Small means infinitely small,** to first order. The push meets a ripple only at higher order, and there P and y do work. Whether anything waves there is open.
 - **One wave number at a time** in N3, N4 and the second half of N5. Sums follow by adding; a ripple of any other shape is an endless sum, and that last step is not written. N1, N2 and the swirls hold for every shape.
-- **The universe is uniform** apart from the ripple and below the threshold. Around a galaxy, where the push works, ripples are not covered, and an extra wave there is not ruled out.
+- **The universe is uniform** apart from the ripple and below the threshold. Around a galaxy, where the push works, ripples are not covered, and an extra wave there is not ruled out. (Added later the same day: there is one, and it grows. [EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md), by computation, not in Lean. What is proved here stands.)
 - **Matter is dust** without random motion, and there is no radiation.
 - For lam = 0 the slices are free, so N4 then asks for one thing more at the starting time, the lengthwise shear of the slice. That it is needed is not shown. N3 leaves out 1 + 3 lam/2 = 0, where the expansion law itself breaks.
 - **Lean checks the proofs, not the reading.** The action in the statement was written by hand from RFM3's; LCC3's X1 ties it to LCC2's.

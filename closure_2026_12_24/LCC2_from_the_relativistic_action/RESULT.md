@@ -39,4 +39,6 @@ With [LCC1](../LCC1_calm_charge_in_lean/RESULT.md) the chain in Lean now runs, f
 
 Changes against the criteria: [DEPARTURES.md](DEPARTURES.md).
 
+**Added 2026-12-24:** what is proved here is about galaxies at rest, and it stands. Whether a galaxy stays at rest is another question: in the full relativistic action it does not ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md), by computation).
+
 Termination line: LCC2; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
