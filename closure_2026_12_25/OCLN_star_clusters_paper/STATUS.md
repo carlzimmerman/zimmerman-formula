@@ -16,6 +16,9 @@ Draft 1 said that measuring errors and double stars make the report's agreement,
 OCL3 (709 and 723 small clusters not read before, Gaia DR4, two programs) came out **CANNOT TELL** by its own rules: speeds 5 to 6 errors below the relation, but one of two safeguards fails. The paper says so in a section of its own and in the plain words, with what speaks the other way (the weak fall of speed with size) and with the trend with age. Title and main verdict rest on OCL1 and are unchanged.
 `ocln_check.py` covers the new section. Changing its 52 numbers one at a time, 44 changes are caught; the other 8 are the two scales in the table's head, the line 0.95, the two textbook powers and the distance 1.5 kpc, checked by eye.
 
+## Draft 4: a wrong sentence taken back
+Drafts 2 and 3 said the rules had been recorded in a *public* repository before the readings. They had been committed before (OCL1 07:19, read 07:20; OCL2 09:54, read 09:56), but went public with the results (07:37 and 10:02). The paper now says so.
+
 ## Before it could be published
 1. Lean files for the algebra used (Newton's and the deep law's width of a Plummer ball, the strength A), as in earlier records.
 2. A clean archive with rules, programs, outputs and the second writers' reports.
