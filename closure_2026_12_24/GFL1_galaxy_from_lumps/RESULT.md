@@ -70,4 +70,6 @@ SETTLE 0.55 on each footing; DO NOT, too light 0.12, too heavy 0.10; CANNOT TELL
 
 Files: `gfl1_lib.py`, `gfl1_check.py/.out`, `gfl1.py`, `gfl1_grade.out/.json`, `gfl1_beside.py/.out`, `gfl1_after.py/.out`, two refused sabotages. Runs in `_external_data/gfl1/`, not in git.
 
+**Note, 25 December.** The proper repeat asked for above has been run, with quiet starts, three times the supply and the push from the field equation: [GFL2](../GFL2_galaxy_from_lumps_again/RESULT.md). Nothing on this page changes.
+
 Termination line: GFL1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 FITTED; footings never pooled.
