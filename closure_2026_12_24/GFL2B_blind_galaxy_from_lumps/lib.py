@@ -42,7 +42,12 @@ for (int j=0;j<n;j++){ float4 q=X[j]; float3 d=q.xyz-p; float k=rsqrt(dot(d,d)+e
 o[6*i]=a.x;o[6*i+1]=a.y;o[6*i+2]=a.z;o[6*i+3]=b.x;o[6*i+4]=b.y;o[6*i+5]=b.z;
 """)
 class Sources:
-    def __init__(s, x, m, mc, eps, c): s.X = mx.array(np.c_[x - c, m].astype(np.float32)); s.S = mx.array(np.c_[.5 * eps ** 2, mc].astype(np.float32)); s.n = mx.array([len(x)], dtype=mx.int32); s.c = c
+    def __init__(s, x, m, mc, eps, c):
+        if len(x) < 16: k = 16 - len(x); x, m, mc, eps = np.r_[x, np.zeros((k, 3)) + c], np.r_[m, np.zeros(k)], np.r_[mc, np.zeros(k)], np.r_[np.broadcast_to(eps, len(m)), np.ones(k)]      # very short lists are handed over in another way
+        A = np.empty((len(x), 4), np.float32); A[:, :3] = x - c; A[:, 3] = m; B = np.empty((len(x), 2), np.float32); B[:, 0] = eps; B[:, 0] *= B[:, 0]; B[:, 0] *= .5; B[:, 1] = mc; s.X, s.S, s.n, s.c = mx.array(A), mx.array(B), mx.array([len(x)], dtype=mx.int32), c
+    def onball(s, xb):
+        """pull of all points on the ball, per unit of its mass: the counterpart of Run.fball"""
+        d = s.X[:, :3] - mx.array((xb - s.c).astype(np.float32)); r = mx.sqrt((d * d).sum(1)); return np.array(((s.X[:, 3] / ((r + AH) ** 2 * mx.sqrt(r * r + .01)))[:, None] * d).sum(0)).astype(float) * G
     def pull(s, xt, et, chunk=8192):
         """pull of everything and of the calm charge alone; softening^2 is half the sum of both squares"""
         T = np.c_[xt - s.c, .5 * np.broadcast_to(et, len(xt)) ** 2].astype(np.float32); A = []
@@ -87,13 +92,13 @@ class Cube:
         D = [-(a + mx.array((o[..., k] + mean * X[k]).astype(np.float32))) / a0 for k, a in enumerate(g)]
         if start is not None: w = start
         else: w = None
-        hh, s.w, s.n, s.err = F.solve(D, thr, w, tol=tol, nmax=nmax); r = mx.sqrt(D[0] ** 2 + D[1] ** 2 + D[2] ** 2) + 1e-12; E = Epush(r, thr, xp=mx) / r
-        s.dh = a0 * np.stack([np.array(a - E * b) for a, b in zip(hh, D)], -1); return s
+        s.early = thr > EARLY; hh, s.w, s.n, s.err = F.solve(D, thr, w, tol=tol, nmax=nmax); r = mx.sqrt(D[0] ** 2 + D[1] ** 2 + D[2] ** 2) + 1e-12; E = Epush(r, thr, xp=mx) / r
+        s.dh = np.stack([np.array(a - b) for a, b in zip(s.w[0], D)], -1) if s.early else a0 * np.stack([np.array(a - E * b) for a, b in zip(hh, D)], -1); return s
     def at(s, x): return read3(s.dh, s.nodes(x))
     def inside(s, x): return (np.abs(x - s.c) < s.hw - s.d).all(1)
 
 # ---------- the run
-KMAX = 6; NT = 2 ** KMAX
+KMAX = 6; NT = 2 ** KMAX; STIFF = .4; EARLY = .4
 class Run:
     """x, v, m: cold points only, light ones first. foot None: ordinary halo, no push, no meetings.
     solver True: the field equation; False: the stand-in with each body's mean push taken off."""
@@ -112,21 +117,25 @@ class Run:
     def fball(s, x): d = x - s.xb; r = np.sqrt((d * d).sum(1)); return -(G * MB / ((r + AH) ** 2 * np.sqrt(r * r + .01)))[:, None] * d
     def standin(s, gc, x): D = -(gc + s.meanc() * x) / s.a0; r = np.sqrt((D * D).sum(1)) + 1e-30; return (s.a0 * Epush(r, s.thr()) / r)[:, None] * D
     def acc(s, i):
-        x = s.x[i]; e = s.eps0 * s.fac(); w = s.wt(); S = Sources(s.x, s.m, s.m * s.calm, e * s.es, s.cen); a, gc = S.pull(x, e * s.es[i]); a *= 1 + (1 - w) / 5.41; pec = a.copy()
+        x = s.x[i]; e = s.eps0 * s.fac(); w = s.wt(); S = s.src = Sources(s.x, s.m, s.m * s.calm, e * s.es, s.cen); a, gc = S.pull(x, e * s.es[i]); a *= 1 + (1 - w) / 5.41; pec = a.copy()
         if s.cosmo: q = 4 * np.pi * G / 3 * RHO * (1 + s.z()) ** 3; a += (OL * H0 ** 2 - w * (1 - FC) * q) * x; pec += (1 - w * (1 - FC)) * q * x
         if s.xb is not None and w > 0: f = w * s.fball(x); a += f; pec += f
         p = np.zeros_like(a)
         if s.a0:
             k = s.calm[i] > 0
             if s.cosmo: k &= (x * x).sum(1) < (s.R0 / (1 + s.z())) ** 2
-            p[k] = s.standin(gc[k], x[k]); s.pushed[i] = (p != 0).any(1); k = np.where(k)[0]
+            p[k] = s.standin(gc[k], x[k]); s.Dp[i] = -(gc + s.meanc() * x) / s.a0; s.slope[i] = s.stiff(np.sqrt(((gc + s.meanc() * x) ** 2).sum(1)) / s.a0) * k; s.pushed[i] = (p != 0).any(1); k = np.where(k)[0]
             if s.lab is not None: p[k] += s.mend(i[k], x[k], s.pushed[i[k]])
         return a, p, np.sqrt(((pec + p) ** 2).sum(1))
+    def stiff(s, D):
+        """how fast the push grows with D: 1/eps at and just under the threshold and up to where the law's own part begins"""
+        t = s.thr(); E = Epush(D, t); y = t / (1 - t) if t < 1 else 1e30; return np.where(D < .7 * t, 0, np.where(E <= y, 1 / F.EPSP, 1 / ((1 + E) ** -2 + F.EPSP)))
     def forces(s):
+        s.slope = np.zeros(len(s.x)); s.Dp = np.zeros_like(s.x)
         s.pushed = np.zeros(len(s.x), bool); s.lab = None; al = np.arange(len(s.x)); s.a, s.p, s.pa = s.acc(al); s.setfield(); s.p += s.mend(al, s.x, s.pushed) if s.a0 else 0.; s.accball()
     def accball(s):
         if s.xb is None: return
-        s.ab = -(s.m[:, None] * s.fball(s.x)).sum(0) / MB * (1 + (1 - s.wt()) / 5.41)
+        s.ab = s.src.onball(s.xb) * (1 + (1 - s.wt()) / 5.41)
         if s.cosmo: s.ab += (OL * H0 ** 2 - s.wt() * (1 - FC) * 4 * np.pi * G / 3 * RHO * (1 + s.z()) ** 3) * s.xb
     # ----- the push: bodies, cubes, what is added to the stand-in
     def bodies(s):
@@ -159,6 +168,7 @@ class Run:
         o = np.zeros_like(x); k = np.where(l >= 0, s.own[l], -1)
         for j in range(len(s.cubes)):
             q = np.where((k == -1) | (k == j))[0]; q = q[s.cubes[j].inside(x[q])]; k[q] = j; o[q] = s.cubes[j].at(x[q])
+            if s.cubes[j].early: D0 = s.Dp[i[q]]; f = lambda D: (Epush(np.sqrt((D * D).sum(1)), s.thr()) / (np.sqrt((D * D).sum(1)) + 1e-30))[:, None] * D; o[q] = s.a0 * (f(D0 + o[q]) - f(D0))       # high threshold: the flux is mended, not the push, which jumps there
         return o
     def mend(s, i, x, on):
         """to be added to the stand-in at the points i, which stand at x: cubes (moved along with their bodies) and the bodies' mean push"""
@@ -169,10 +179,13 @@ class Run:
             for k in s.cubes: k.c = k.keep
         o += np.where(((l >= 0) & on)[:, None], s.off[l], 0); return o
     # ----- steps
-    def want(s, i, dt): w = .25 * np.sqrt(s.eps0 * s.fac() * s.es[i] / (s.pa[i] + 1e-30)); return np.clip(np.ceil(np.log2(np.maximum(dt / w, 1e-9))), 0, KMAX).astype(int)
+    def want(s, i, dt):
+        w = .25 * np.sqrt(s.eps0 * s.fac() * s.es[i] / (s.pa[i] + 1e-30))
+        if s.a0: w = np.minimum(w, STIFF / np.sqrt(4 * np.pi * G * np.where(i < s.nl, s.rho[np.minimum(i, s.nl - 1)], 0) * s.slope[i] + 1e-30))     # the push is a stiff spring just over the threshold
+        return np.clip(np.ceil(np.log2(np.maximum(dt / w, 1e-9))), 0, KMAX).astype(int)
     def step(s, tend):
         s.cen = s.xb.copy() if s.xb is not None else np.zeros(3); dt = min(s.dtmax, .025 * s.t if s.cosmo else 1); left = tend - s.t; dt = left / np.ceil(left / dt - 1e-9); al = np.arange(len(s.x)); u = dt / NT; t0 = s.t
-        per = NT >> s.want(al, dt); end = per.copy(); s.v += (.5 * u * per)[:, None] * (s.a + s.p); now = 0
+        per = NT >> s.want(al, dt); end = per.copy(); s.v += (.5 * u * per)[:, None] * (s.a + s.p); now = 0; s.kick = (.5 * u * per)[:, None] * s.p
         if s.turn: s.inner()
         while now < NT:
             nx = int(end.min()); d = (nx - now) * u
@@ -181,13 +194,21 @@ class Run:
             if sync and s.a0: s.lab = None                                      # at the end of the common step: stand-in alone, then the field anew, then its part
             s.a[i], s.p[i], s.pa[i] = s.acc(i)
             if sync and s.a0: s.p0 = s.p; s.setfield(); s.p = s.p0 + s.mend(i, s.x, s.pushed) * (s.calm > 0)[:, None]; s.p0 = None
-            s.v[i] += (.5 * u * per[i])[:, None] * (s.a[i] + s.p[i])
+            s.v[i] += (.5 * u * per[i])[:, None] * (s.a[i] + s.p[i]); s.kick[i] += (.5 * u * per[i])[:, None] * s.p[i]
+            if sync and s.a0: s.even()
             if s.xb is not None: s.accball(); s.vb = s.vb + .5 * d * s.ab
             if s.turn: s.sideways(i)
             if s.meetings: s.meet(i, sync)
             if not sync:
-                g = s.want(i, dt); w = np.minimum(per[i], NT >> g); w = np.where(now % (NT // 2) == 0, np.minimum(NT >> g, NT // 2), w); w = np.where(now % np.maximum(2 * per[i], 1) == 0, np.maximum(w, np.minimum(NT >> g, 2 * per[i])), w); w = np.minimum(w, NT - now); per[i] = w; end[i] = now + w; s.v[i] += (.5 * u * w)[:, None] * (s.a[i] + s.p[i])
+                g = s.want(i, dt); w = np.minimum(per[i], NT >> g); w = np.where(now % (NT // 2) == 0, np.minimum(NT >> g, NT // 2), w); w = np.where(now % np.maximum(2 * per[i], 1) == 0, np.maximum(w, np.minimum(NT >> g, 2 * per[i])), w); w = np.minimum(w, NT - now); per[i] = w; end[i] = now + w; s.v[i] += (.5 * u * w)[:, None] * (s.a[i] + s.p[i]); s.kick[i] += (.5 * u * w)[:, None] * s.p[i]
         s.n += 1
+    def even(s):
+        """what the push gave each body as a whole in this common step is taken back: in the field equation it is nothing"""
+        l = s.lab; q = np.where((s.kick != 0).any(1))[0]; k = l[q].copy()
+        for j, c in enumerate(s.cubes): k[(k < 0) & c.inside(s.x[q])] = int(np.where(s.own == j)[0][0])
+        q, k = q[k >= 0], k[k >= 0]
+        if not len(q): return
+        n = k.max() + 1; M = np.bincount(k, s.m[q], n) + 1e-30; dv = np.stack([np.bincount(k, s.m[q] * s.kick[q, a], n) for a in range(3)], -1) / M[:, None]; dv[M < 20 * s.ml] = 0; s.v[q] -= dv[k]; s.book['even'] = np.sqrt((dv[0] ** 2).sum()) / VK
     # ----- the round start only: sideways motion at the first turn
     def inner(s): r = np.sqrt((s.x ** 2).sum(1)); o = np.argsort(r); s.rs, s.ms = r[o], np.cumsum(s.m[o])
     def sideways(s, i):
@@ -200,9 +221,11 @@ class Run:
         cut = 5.55 * RHO * FC * (1 + s.z()) ** 3 if s.cosmo else 0.; full = sync and (s.n % 5 == 0 or s.last is None); act = act[act < s.nl]; pool = np.arange(s.nl) if full else np.where(s.rho > .4 * cut)[0]
         if len(pool) < 40: return
         q = pool if sync else act[s.rho[act] > .4 * cut]
-        if not sync: q = q[RATE * s.rho[q] * (s.t - s.tm[q]) > .05]
+        if not sync: q = q[.5 * RATE * s.rho[q] * (s.t - s.tm[q]) > .2]
         if not len(q): return
-        X = s.x[pool]; T = cKDTree(X); d, nb = T.query(s.x[q], 33); r = 31 * s.ml / (4 / 3 * np.pi * d[:, 32] ** 3); e = s.eps0 * s.fac(); k = np.where(d[:, 32] < e)[0]
+        if not sync: pool = np.where(s.rho > max(.4 * cut, .1 * s.rho[q].min()))[0]        # neighbours of dense places are dense themselves
+        if len(pool) < 40: return
+        X = s.x[pool]; T = cKDTree(X); d, nb = T.query(s.x[q], 33, workers=2 if sync else 1); r = 31 * s.ml / (4 / 3 * np.pi * d[:, 32] ** 3); e = s.eps0 * s.fac(); k = np.where(d[:, 32] < e)[0]
         if len(k): r[k] = (T.query_ball_point(s.x[q[k]], e, return_length=True) - 1) * s.ml / (4 / 3 * np.pi * e ** 3)       # closer together than the softening
         old = s.rho[q]; s.rho[q] = r; on = r > cut; dt = s.t - s.tm[q]; s.tm[q] = s.t; od = np.where(on, .5 * RATE * r * dt, 0)
         if sync:                                                                 # a count that knows nothing of the draw
@@ -227,16 +250,16 @@ class Run:
                 if go < .05: break
             j = T.query_ball_point(p, R); best = max(best, (M[j].sum(), tuple(p)))
         return np.array(best[1])
-    def startball(s): s.xb = s.densest(); q = ((s.x - s.xb) ** 2).sum(1) < 900; s.vb = (s.m[q, None] * s.v[q]).sum(0) / s.m[q].sum(); s.ab = np.zeros(3); s.cen = s.xb.copy(); s.accball()
+    def startball(s): s.xb = s.densest(); q = ((s.x - s.xb) ** 2).sum(1) < 900; s.vb = (s.m[q, None] * s.v[q]).sum(0) / s.m[q].sum(); s.ab = np.zeros(3); s.cen = s.xb.copy(); s.src = Sources(s.x, s.m, s.m * s.calm, s.eps0 * s.es, s.cen); s.accball()
     def read(s, c, R=RAD):
         r = np.sqrt(((s.x - c) ** 2).sum(1)); w = lambda q: np.array([s.m[q & (r < y)].sum() for y in R]); return np.array([w(s.calm > 0), w(s.calm == 0), w(~s.light)])
     def m200(s):
         r = np.sort(np.sqrt(((s.x - s.xb) ** 2).sum(1))); o = np.argsort(np.sqrt(((s.x - s.xb) ** 2).sum(1))); M = np.cumsum(s.m[o]); k = np.where((M + ball(r)) / (4 / 3 * np.pi * r ** 3) > 200 * RC)[0]; k = k[r[k] > 5]; return (M[k[-1]], r[k[-1]]) if len(k) else (0., 0.)
     def save(s, path, extra):
-        d = {k: v for k, v in s.__dict__.items() if k not in ('cubes',)}; cu = [(k.c, k.hw, k.N, k.v, k.t0, k.dh) for k in s.cubes]; pickle.dump((d, cu, extra), open(path + '.new', 'wb')); os.replace(path + '.new', path)
+        d = {k: v for k, v in s.__dict__.items() if k not in ('cubes', 'src')}; cu = [(k.c, k.hw, k.N, k.v, k.t0, k.dh, k.early) for k in s.cubes]; pickle.dump((d, cu, extra), open(path + '.new', 'wb')); os.replace(path + '.new', path)
     def load(s, path):
         d, cu, extra = pickle.load(open(path, 'rb')); s.__dict__.update(d); s.cubes = []
-        for c, hw, N, v, t0, dh in cu: k = Cube(c, hw, N); k.v, k.t0, k.dh = v, t0, dh; s.cubes.append(k)
+        for c, hw, N, v, t0, dh, ea in cu: k = Cube(c, hw, N); k.v, k.t0, k.dh, k.early = v, t0, dh, ea; s.cubes.append(k)
         return extra
 def lumps(x, m, link, least=10):
     p = cKDTree(x).query_pairs(link, output_type='ndarray'); lab = connected_components(coo_matrix((np.ones(len(p), np.int8), (p[:, 0], p[:, 1])), shape=(len(x),) * 2), directed=False)[1]; n = np.bincount(lab); o = np.argsort(-n)[:300]; r = np.argsort(lab, kind='stable'); st = np.r_[0, np.cumsum(n)]
