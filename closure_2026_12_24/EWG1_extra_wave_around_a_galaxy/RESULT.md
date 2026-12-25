@@ -61,7 +61,7 @@ Other theories with a clock carry a term c_a (D ln N)^2/(16 pi G): the clock's r
 
 ## What this does not say
 
-- **What happens once the ripples are large.** They may stop growing at some size. Not computed. A ripple of one part in a million of the push already bends time as much as the whole galaxy does, by hand.
+- **What happens once the ripples are large.** They may stop growing at some size. Not computed. *(Computed on 25 December: [they do not stop](../../closure_2026_12_25/RSG1_do_the_ripples_stop/RESULT.md), two programs.)* A ripple of one part in a million of the push already bends time as much as the whole galaxy does, by hand.
 - At lam = 0 the terms that decide are a millionth of the density. The slow change of a real galaxy and the expansion of the universe are left out, and could matter there. At lam = 0.001 they cannot.
 - E2 has round ripples of a galaxy without stirred charge. Other directions rest on the formula for short ripples.
 - Not a finding of a new kind. Gravity with a preferred slicing and a helper field without motion of its own is known to have, in general, three free motions instead of two (Gao, Yamaguchi, Yoshida, [1810.07434](https://arxiv.org/abs/1810.07434)).

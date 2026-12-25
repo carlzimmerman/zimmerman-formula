@@ -6,7 +6,7 @@
 2. **The Milky Way:** its cold part must lie on the disc, and speeds and vertical pulls then cannot be met together; it fails by a hair against strained ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md); section 11, point 1).
 3. **Galaxies inside clusters** should be 2.4 / 2.6 times heavier in their middles than lone ones, and are not ([DHC1](../DHC1_denser_halos_in_clusters/RESULT.md); section 11, point 10).
 
-**And the action is not stable:** a galaxy at rest does not stay at rest when it is touched. Even the slowest ripple of a galaxy of 1e11 Msun grows by e in 1.35 / 1.34 years ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md), two programs), and the health gate G8 fails ([CRD1 A1](../CRD1_card_of_the_calm_charge_form/RESULT_A1_G8.md)). Where this page says that a galaxy comes to rest on the law and stays there, it speaks of the slow limit, with the clock held still.
+**And the action is not stable:** a galaxy at rest does not stay at rest when it is touched. Even the slowest ripple of a galaxy of 1e11 Msun grows by e in 1.35 / 1.34 years ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md), two programs), and the health gate G8 fails ([CRD1 A1](../CRD1_card_of_the_calm_charge_form/RESULT_A1_G8.md)). The ripples do not stop once they are large: they run on until the equations have no further answer ([RSG1](../../closure_2026_12_25/RSG1_do_the_ripples_stop/RESULT.md), two programs, 25 December). Where this page says that a galaxy comes to rest on the law and stays there, it speaks of the slow limit, with the clock held still.
 
 **No complete theory is on record.** This page keeps its file name, so that links to it hold. It describes the form as a whole, with what it was meant to do and where that breaks.
 

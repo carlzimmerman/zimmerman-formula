@@ -28,7 +28,7 @@ No measurement enters G8, so counting the teams' errors changes nothing in it.
 - Known answers 1 to 4 come out. Full action and formula agree on all 72 patches to 1e-8; between them the formula says "grows" at all 108,000 places of the grid, on each footing.
 - **The control reads MET:** with the term c_a (D ln N)^2 at 1e-9, tested in [CCT1](../CCT1_can_one_term_steady_the_action/RESULT.md), all 72 patches ring with positive energy. So the test can tell health from illness. **That action is not on record, and this is no word of the card.** Its other gates have not been graded.
 - Four programs by two sessions see the growth: EWG1, its second program, CCT1 and its second program. No Lean proof.
-- Not covered: whether ripples stop growing once they are large.
+- Not covered: whether ripples stop growing once they are large. *(Added on 25 December: [they do not](../../closure_2026_12_25/RSG1_do_the_ripples_stop/RESULT.md).)*
 
 Expected before: FAILS by H2 alone (0.97). So it is.
 

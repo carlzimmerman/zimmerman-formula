@@ -1,0 +1,41 @@
+RSG1, plane ripples of any size, lam = 0.001
+
+R1, smooth starts of 1 per cent. Time to the end in growth times of the small ripple
+  pull  angle |  8 cells  16       24      | what ends it (24 cells)   N largest  slope least/most  | N passes 2, 10, 100, 1e3, 1e4 at          | bound on the time   10 kpc: growth time and time to the end, days, canonical / alt
+  0.3   0     | 1.976    1.060    0.720   | push lets go              3.13       9.9e-06 / 1.62        | 0.7147                                   | 683        1.3 / 1.58 and 0.939 / 1.13
+  0.3   45    | 1.930    1.038    0.707   | N to infinity             1e+04      9.3e-05 / 1.61        | 0.7026  0.7070  0.7071  0.7071  0.7071   | 1.01e+03   0.86 / 1.04 and 0.608 / 0.735
+  0.3   80    | 1.914    1.030    0.702   | N to infinity             1.04e+04   9.6e-05 / 1.60        | 0.6963  0.7016  0.7017  0.7017  0.7017   | 2.9e+03    0.199 / 0.241 and 0.14 / 0.169
+  1     0     | 2.038    1.095    0.743   | push lets go              6.79       9.5e-06 / 1.63        | 0.7402                                   | 244        4.34 / 5.25 and 3.22 / 3.9
+  1     45    | 1.948    1.048    0.713   | N to infinity             1.04e+04   8.2e-05 / 1.61        | 0.7095  0.7132  0.7133  0.7133  0.7133   | 476        2.51 / 3.03 and 1.79 / 2.16
+  1     80    | 1.915    1.030    0.702   | N to infinity             1.03e+04   9.6e-05 / 1.60        | 0.6965  0.7019  0.7020  0.7020  0.7020   | 2.18e+03   0.539 / 0.651 and 0.378 / 0.457
+  10    0     | 2.248    1.197    0.807   | push lets go              12.7       9.8e-06 / 1.67        | 0.8064  0.8068                           | 52.4       38.4 / 46.4 and 31 / 37.4
+  10    45    | 1.971    1.060    0.721   | N to infinity             1.05e+04   7.1e-05 / 1.62        | 0.7177  0.7206  0.7207  0.7207  0.7207   | 166        12.6 / 15.2 and 9.06 / 10.9
+  10    80    | 1.916    1.031    0.702   | N to infinity             1.02e+04   9.7e-05 / 1.60        | 0.6975  0.7023  0.7024  0.7024  0.7024   | 1.52e+03   2.34 / 2.83 and 1.64 / 1.99
+PASS KA(a) small ripples  grid at 24 cells grows at 0.9943 of EWG1's rate, the runs' first growth agrees with the grid's to 3.8e-05
+PASS KA(a) against EWG1's days  1.30, 0.860, 0.199 days at 0.3 a0, 10 kpc: to 2.9e-03
+PASS KA(b) kept quantities  largest drift 2.9e-07 until N passes 100
+MISSED KA(c) of the page, 16 against 24 cells within 5 per cent (A1: cannot hold)  differences up to 48 per cent; the finer the grid the sooner the end: True
+  three ways to cut space, time to the end:  8 cells, 0 degrees: product 1.976 (push lets go), squares 1.946 (push lets go), waves 1.449 (push lets go);  8 cells, 45 degrees: product 1.930 (N to infinity), squares 1.899 (N to infinity), waves 1.429 (N to infinity);  16 cells, 0 degrees: product 1.060 (push lets go), squares 1.052 (push lets go), waves 0.635 (push lets go);  16 cells, 45 degrees: product 1.038 (N to infinity), squares 1.030 (N to infinity), waves 0.627 (N to infinity)
+PASS KA(c') three ways  all end, none settles
+PASS KA(d) half the step  to 1.8e-06
+PASS claim B  the sum of theta s rises at every step of every run, and every run ends before its bound
+PASS R1  no smooth start goes on
+  left out, at the largest of all runs, 10 kpc, alt: tilt of the slices 2.0e-06, squared 4e-12; the metric's answer lam = 1e-3 of the ripple; terms of the tilt against the lam term 4 a0^2 D x/(lam k^2) = 2e-10 at 10 a0; gravity of the push's energy 2 a0^2 D x/k^2 = 8e-14
+
+R2, rough starts of 1e-3, 200 each, ordinary digits
+  pull 0.3 a0,  0 degrees,  8 cells: 0 last 100 growth times; time to the end: middle 1.12, longest 1.53 growth times of the longest ripple; 104 of 200 began with a positive value, it rose at every step in 200
+  pull 0.3 a0, 45 degrees,  8 cells: 0 last 100 growth times; time to the end: middle 1.1, longest 1.38 growth times of the longest ripple; 102 of 200 began with a positive value, it rose at every step in 200
+  pull 1   a0,  0 degrees,  8 cells: 0 last 100 growth times; time to the end: middle 1.11, longest 1.6 growth times of the longest ripple; 96 of 200 began with a positive value, it rose at every step in 200
+  pull 1   a0, 45 degrees,  8 cells: 0 last 100 growth times; time to the end: middle 1.1, longest 1.59 growth times of the longest ripple; 94 of 200 began with a positive value, it rose at every step in 200
+  pull 0.3 a0,  0 degrees, 16 cells: 0 last 100 growth times; time to the end: middle 0.278, longest 0.327 growth times of the longest ripple; 107 of 200 began with a positive value, it rose at every step in 200
+  pull 0.3 a0, 45 degrees, 16 cells: 0 last 100 growth times; time to the end: middle 0.275, longest 0.332 growth times of the longest ripple; 102 of 200 began with a positive value, it rose at every step in 200
+  pull 1   a0,  0 degrees, 16 cells: 0 last 100 growth times; time to the end: middle 0.28, longest 0.334 growth times of the longest ripple; 101 of 200 began with a positive value, it rose at every step in 200
+  pull 1   a0, 45 degrees, 16 cells: 0 last 100 growth times; time to the end: middle 0.275, longest 0.318 growth times of the longest ripple; 85 of 200 began with a positive value, it rose at every step in 200
+  pull 0.3 a0,  0 degrees, 32 cells: 0 last 100 growth times; time to the end: middle 0.0686, longest 0.0802 growth times of the longest ripple; 102 of 200 began with a positive value, it rose at every step in 200
+  pull 0.3 a0, 45 degrees, 32 cells: 0 last 100 growth times; time to the end: middle 0.0675, longest 0.0744 growth times of the longest ripple; 101 of 200 began with a positive value, it rose at every step in 200
+  pull 1   a0,  0 degrees, 32 cells: 0 last 100 growth times; time to the end: middle 0.0686, longest 0.0763 growth times of the longest ripple; 106 of 200 began with a positive value, it rose at every step in 200
+  pull 1   a0, 45 degrees, 32 cells: 0 last 100 growth times; time to the end: middle 0.0681, longest 0.0806 growth times of the longest ripple; 87 of 200 began with a positive value, it rose at every step in 200
+PASS R2  no rough start lasts
+
+ALL AS WANTED
+Termination line: RSG1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

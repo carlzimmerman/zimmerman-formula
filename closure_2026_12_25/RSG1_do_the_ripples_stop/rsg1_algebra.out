@@ -1,0 +1,17 @@
+PASS A1 theta  theta = d/dz sinh(tilt), tanh(tilt) = dT/dz: no speed of the slices stands in it, however large the ripple
+PASS A1 clock's rate  N = (dT/dt)/sqrt(1 - tilt^2); volume N sqrt(h) = dT/dt
+PASS A2 push  from y: d/dz(N P) + rho N = 0
+PASS A2 clock  from T: d/dz( N P dy/dt + 2 Lambda N^2 dtheta/dz ) = 0, once y's equation holds; Lambda = lam/(16 pi G); nothing small in N or the slope
+PASS A2 left out  the tilt enters the action only through its square; leading extra terms (P s - rho y) V^2/2 and Lambda theta d/dz(V^3)
+PASS B1 energy  d/dt (F - Lambda theta^2) = -d^2/dz^2 (2 Lambda N theta): its sum stays
+PASS B1 rises  d/dt (theta s) = -N' s' + (2 Lambda/Q) N^2 theta'^2 + d/dz(...); -N' s' = N p'(s)/p(s) s'^2 >= 0
+PASS B2 sums  sum of slopes and sum of theta stay
+PASS B2 energy  sum of F - theta^2/2 (scaled units, c = 1/Q, dF = P ds = Q ds/N) stays exactly
+PASS B2 rises  d/dt sum(theta s) = sum over faces of -(dN)(ds) + c N N (dtheta)^2, each part >= 0 when N falls with s
+
+Why a start with a positive value I = sum (theta - mean)(s - mean) cannot last on a grid (by hand): 0 <= s_i <= S = sum s, which stays; so F is bounded, so by the energy theta is, so I is.
+  N >= Nm = Q/P(S), -dN/ds >= c1 > 0 on [0, S]; so dI/dt >= c1 sum(ds)^2/h^2 + (Nm^2/Q) sum(dtheta)^2/h^2 >= 2 sqrt(c1 Nm^2/Q) l1 I, l1 = (2/h)^2 sin^2(pi/n).
+  I then passes its bound in a finite time: the solution must have ended before. Checked against the runs in rsg1_plane.py.
+
+ALL AS WANTED
+Termination line: RSG1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
