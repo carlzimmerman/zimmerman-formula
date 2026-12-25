@@ -14,13 +14,13 @@ SETS = {
  'scan': [job(f, 20, 1, tag='scan', k=k, dt=.00025) for f in FT for k in (0, 1, 5, 15, 50)],
  'spin': [job(f, 20, 1, tag='spin', spin=x) for f in FT for x in (.3, 1)],
  'twin': [job(f, 20, 1, tag='twin', k=0, dt=.00025) for f in FT],
- 'fine': [job('canonical', 20, 1, tag='fine', k=0, dt=.000125), job('canonical', tag='restk0', nc=40000, rest=1, k=0, dt=.00025), job('canonical', tag='restk0', nc=40000, rest=1, k=0, dt=.000125)]}  # the blind program's own case without meetings: same shells, full meetings until 3 billion years; D13: half the step wherever meetings are few or absent
+ 'fine': [job('canonical', 20, 1, tag='fine', k=0, dt=.000125), job('canonical', tag='restk0', nc=40000, rest=1, k=0, dt=.00025), job('canonical', tag='restk0', nc=40000, rest=1, k=0, dt=.000125), job('canonical', 20, 1, tag='thirdhalf', k=500 / 3, dt=.00025)]}  # the blind program's own case without meetings: same shells, full meetings until 3 billion years; D13: half the step wherever meetings are few or absent
 def done(): return {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(LOG)} if os.path.exists(LOG) else {}
 def one(j):
     k = key(j)
     if k in done(): return
     t = time.time(); a = [E + '/fds1', B.A0[j['foot']], 'matter=' + E + '/matter.txt', 'nc=%d' % j['nc'], 'rat=%g' % j['rat'], 'tg=%g' % j['tg'], 'tau=%g' % j['tau']] + ['%s=%.10g' % x for x in j['o'].items()]
-    if not j['o'].get('rest'): a.append('shells=' + B.shells(j['foot'], j['rat'], j['aa'], j['tg'], j['tau'], k=j['o'].get('k', 500) if j['tag'] in ('third', 'scan') else 500))
+    if not j['o'].get('rest'): a.append('shells=' + B.shells(j['foot'], j['rat'], j['aa'], j['tg'], j['tau'], k=j['o'].get('k', 500) if j['tag'] in ('third', 'thirdhalf', 'scan') else 500))
     p = subprocess.run(a, capture_output=True, text=True, env=dict(os.environ, VECLIB_MAXIMUM_THREADS='1')); r = [l for l in p.stdout.splitlines() if l.startswith('RUN ')]
     if len(r) != 1: print('NOTHING FROM', k, p.returncode, p.stdout[-300:], flush=True); return
     with open(LOG, 'a') as f: fcntl.flock(f, 2); f.write(k + '\t' + r[0] + '\n')
