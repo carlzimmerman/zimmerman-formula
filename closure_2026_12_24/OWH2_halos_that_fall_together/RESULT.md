@@ -4,7 +4,7 @@
 
 **The rule.** Calm charge pushes and touches only charge of its own halo; gravity is common. Two halos touch each other only where the charge of both is on the move, and in such a touch the pair pays for going over from one halo to the other. The money is there: a merger always sets free 0.29 of the joined halo's binding, because a0 is the only scale.
 
-**What real collisions say (added 24 December, 18:35 EST, small mergers 20:05; they stand above the vote below, where halos are laid into one another by hand).**
+**What real collisions say (added 24 December, 18:35 EST, small mergers 19:58; they stand above the vote below, where halos are laid into one another by hand).**
 - **At 3e11 Msun the rule breaks galaxies,** on both footings, 3 of 4 falls: most of the calm charge breaks and sinks ([HOP4](../HOP4_two_halos_collide/RESULT.md)). Its words: IT DOES NOT on canonical, ALL BUT ONE (3e11) on alt.
 - **Up to 1e11 Msun** HOP4 finds 15 of 16 head-on falls on the law, with halos that grew by themselves. [OWH3](../OWH3_a_real_collision/RESULT.md), with orbits and a simpler start, finds 0 of 8 light pairs on the law, 0.12 to 0.26 dex off, also with the warmth of grown halos. The two agree on the same cold start; why they differ on the warmer one is open.
 - **The 1e11 result hangs on a choice of mine.** HOP4's session reports that if "on the move" is measured against the bit's own stream in place of its own galaxy's middle (addendum B here), only 2 of 4 hold on both footings, 0.10 to 0.16 dex too heavy at 4 to 7 kpc.
