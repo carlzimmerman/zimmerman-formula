@@ -13,6 +13,7 @@ The law of galaxies has one pull in it, a0. Dark energy has one density, rho_DE.
 - **[worked/](worked/)**: the 24 that were worked through, with their programs.
 - **[seven_tests/](seven_tests/README.md)**: the seven quick tests over all 1,000, and the 12 routes that got past them, worked through; then [25 more](seven_tests/last25/README.md).
 - **[the_569/](the_569/README.md)**: short workings of the 569 that were left, what breaks them, and which numbers they give.
+- **[two_scales/](two_scales/README.md)**: the closest derivation (cH/6, kappa 0.482), repaired and put to galaxies: it needs two scales, galaxies want one. Still no derivation.
 - [all_rows.csv](all_rows.csv): every row that was written, kept or not, with its mark and the reason.
 
 ## What is in the list
