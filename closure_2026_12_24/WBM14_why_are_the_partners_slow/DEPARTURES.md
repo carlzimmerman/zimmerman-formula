@@ -1,0 +1,11 @@
+# WBM14: what was done differently, and what the rules got wrong
+
+2026-12-24. Information only; adopts nothing; no gate word moves.
+
+1. **How often each word comes.** The rules said "about 8 of 10" and "about 7 of 10, tested on made-up speeds". When they were committed I had worked these shares out from the errors and had run only two made-up skies. The real count was made right after, before any real speed: KIND 84 of 96 if it is true, LUCK 73 of 96 if that is true, KIND never when nothing was there (`wbm14_kind_words.out`). The statement holds.
+2. **T has three values here, and more in the second program.** The rules quote about -0.032 (WBM13's numbers, joined with the skies' errors). Part A gives -0.025 / -0.019, because there the lists are joined with the larger resampled errors, which gives the near list more weight. Part C gives -0.029 / -0.025 (skies' errors). Same pairs, same contrast; list by list they agree.
+3. **Part D is badly built.** The feature "angle apart" was meant for blended images. In the middle pairs it also follows the pull, so it soaks up part of the rise the law itself asks for. The scale from Newton to the law shrinks, and all shares after teaching are stretched (fit and matched near or above 1, errors twice as large). Taught by middle pairs alone the shares mean nothing (3 to 30, errors as large). The made-up skies did show the larger errors before the reading; I did not ask why. The words are given as the rules say; `wbm14_CD.out` has the repeat without that feature, afterwards and without a vote.
+4. **Brightness and mass ratio are one thing told twice.** Two brightnesses fix the mass ratio. The fit gives them large slopes of opposite sign, so their two rows in part C must be read together.
+5. **Afterwards, no vote:** `wbm14_halves.py` (are the skies' errors large enough?), `wbm14_level.py`, the rows "angle apart not taught".
+6. The rows of C and D have 32 skies, the main case 64. The rules did not say so.
+7. **Words that the rules let come too easily.** "IT IS NOT THERE" needs a gap under one error, and a larger error earns that. "Balanced to the mix" and "taught" were left open; the two programs did them differently. Found by the second program; I accept it.
