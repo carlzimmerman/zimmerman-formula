@@ -50,7 +50,7 @@ def grade():
         a, b = os.path.join(owh8.RUNS, n + ".txt"), os.path.join(owh8.owh7.RUNS, n[6:] + ".txt")
         A = open(a).read().split("\n") if os.path.exists(a) else []
         B = open(b).read().split("\n")
-        cut = lambda L: [re.sub(r" back=\S+ held=\S+ fells=\S+", "", l) for l in L if l]
+        cut = lambda L: [re.sub(r" undone=\S+ back=\S+ held=\S+ fells=\S+", "", l) for l in L if l]
         k = len(cut(A)) - (0 if any(l.startswith("RUN") for l in A) else 1)
         say("known    %-24s %s" % (n, "not run" if k < 2 else "%s: %d of %d printed lines the same as OWH7's" % ("PASS" if cut(A)[:k] == cut(B)[:k] else "FAIL", sum(x == y for x, y in zip(cut(A)[:k], cut(B))), len(cut(B)))))
     for n in owh8.jobs("lone"):

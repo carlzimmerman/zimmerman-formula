@@ -5,7 +5,7 @@
     python3 -B owh8.py run SETS [WORKERS]     SETS: lone,known,sabotage,size,joint,a1.5,a6
     python3 -B owh8.py grade                  writes owh8.out
 
-The program is OWH3's owh3.c with OWH7's start and the changes named in patch() (owh8.c is written out, so that it can be read). size=1 turns the energy of size on, joint=1 gives all calm charge one push (the law on record), vf=0 lets the halos go from rest.
+The program is OWH3's owh3.c with OWH7's start and the changes named in patch() (owh8.c is written out, so that it can be read). size=1 turns the energy of size on, joint=1 gives all calm charge one push (the law on record), vf=0 lets the halos go from rest, eps is the step for the force on the cores (D7).
 Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled."""
 import os
 import re
@@ -32,6 +32,13 @@ static double csz(double n){return n>0?2./3*ALPHA*sqrt(G*A0)*n*sqrt(n):0;}
 static void masses(void){MN_[1]=MN_[2]=0;for(int i=0;i<N;i++)if(t[i]==1)MN_[k[i]]+=m[i];}
 static double dcs(int a,int b,double q){return (csz(MN_[b]+q)+csz(MN_[a]-q)-csz(MN_[b])-csz(MN_[a]))/q;}
 static double lone_(int a,double q){return (csz(MN_[a])-csz(MN_[a]-q))/q;}
+"""
+
+
+GOES = r"""/* what is set free if bit i goes over to halo q, its own push included; y: what the push's energy costs. Undone if nothing is */
+static long undone=0,joins;
+static double goes(int i,int q,double*y){static SH P_s[3][3];const double F[4]={eP,eF[1],eF[2],stiff};const int l=k[i];double z=m[i]*dcs(l,q,m[i]);memcpy(P_s,Ps,sizeof(Ps));k[i]=q;lists();own_(1);*y=eF[1]+eF[2]-F[1]-F[2];z-=*y;
+  if(z>0){own();MN_[l]-=m[i];MN_[q]+=m[i];joins++;return z;}k[i]=l;lists();memcpy(Ps,P_s,sizeof(Ps));eP=F[0];eF[1]=F[1];eF[2]=F[2];stiff=F[3];undone++;return 0;}
 """
 
 
@@ -62,6 +69,18 @@ def patch(s):
     rep("  lists();middles();slowf();fastf();static int st[NM];", "  if(JOINT)for(int i=0;i<N;i++)if(t[i]==1)k[i]=1;\n  lists();middles();slowf();fastf();static int st[NM];")
     rep(' cross=%ld soft=%ld brk=%ld stray=%.4f lm="', ' cross=%ld soft=%ld brk=%ld back=%ld held=%ld fells=%.5f stray=%.4f lm="')
     rep("joins,cross,soft,brk,(o[0]", "joins,cross,soft,brk,back,held,fells/bind,(o[0]")
+    # D7: the force on the cores is a slope taken by a small step; with 0.002 kpc its error was some 0.1 a0, always the same way
+    rep("static void fastf(void){double q_[3];const double e_=.002;", "static double EPS=2e-5;static void fastf(void){double q_[3];const double e_=EPS;")
+    rep('P_("size",SIZE)', 'P_("size",SIZE)P_("eps",EPS)')
+    # D7: a bit goes over only if the whole energy, its own push included, is lower afterwards: the push is solved with the bit gone over, and undone if nothing is set free
+    rep("static long pairs=0;static int chg[NM]", GOES + "static long pairs=0;static int chg[NM]")
+    rep("if(!NOJOIN&&g>0){u[S]+=.5*g;u[P]+=.5*g*m[S]/m[P];paid+=m[S]*(S==i?Yi:Yj);chg[nch++]=S;MN_[k[S]]-=m[S];MN_[k[P]]+=m[S];k[S]=k[P];joins++;ch=1;}continue;}",
+        "if(!NOJOIN&&g>0){double y,z=goes(S,k[P],&y);if(z>0){u[S]+=.5*z/m[S];u[P]+=.5*z/m[P];paid+=y;chg[nch++]=S;ch=1;}}continue;}")
+    rep("if(w<LINE*LINE&&z_>0){u[i]+=z_;paid+=m[i]*Y;chg[nch++]=i;MN_[l]-=m[i];MN_[g]+=m[i];k[i]=g;joins++;ch=1;}continue;}",
+        "if(w<LINE*LINE&&z_>0){double y,z=goes(i,g,&y);if(z>0){u[i]+=z/m[i];paid+=y;chg[nch++]=i;ch=1;}}continue;}")
+    rep("t[i]=t[j]=2;brk++;ch=1;continue;}", "t[i]=t[j]=2;brk++;ch=1;if(SIZE){lists();own();}continue;}")
+    rep(" back=%ld held=%ld fells", " undone=%ld back=%ld held=%ld fells")
+    rep("joins,cross,soft,brk,back,held,", "joins,cross,soft,brk,undone,back,held,")
     return s
 
 
@@ -82,7 +101,7 @@ def jobs(s):
                 o["sabotage_%s_%s" % (f, M)] = "%s %s f=.15%s size=1 alpha=0" % (b, FALL["tenth_1"], BITS)
             elif s == "known" and M == "1e10":
                 n = "P_%s_1e10_fifth" % f
-                o["known_%s" % n] = owh7.jobs("P")[n]
+                o["known_%s" % n] = owh7.jobs("P")[n] + " eps=.002"  # OWH7's own step for the force on the cores
     return o
 
 
