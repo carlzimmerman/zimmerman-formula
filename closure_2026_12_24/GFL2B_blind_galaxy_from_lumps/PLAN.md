@@ -1,0 +1,36 @@
+# GFL2B: blind second program for GFL2. Plan, written before any run with a push
+
+2026-12-24. Cold dark energy, never a particle. kappa = 1/2, 5.41 FITTED; K, q, w_b by hand. Footings canonical and alt graded apart, never pooled. Information only.
+
+**Read:** GFL2's frozen page and nothing else in its folder; GFL1's frozen page and departures; FTC2's page, sections 2 to 6; GWP14's program and its stored round galaxies at 1e11 Msun, history 7; GWP14B, LGR1B, LGR2B with their results.
+
+**Not blind to:** what GFL2's page lists in its section 7 and expects; GFL1's departures, some numbers of its known answers among them. An index of the repo's notes and the last commit subjects were put before me unasked: nothing in them on GFL1 or GFL2; they say that the form is on record as the law of a lone galaxy at rest, and that its action is not stable. Two lines of the request that led to this lane were shown to me too: they speak of a result on the lone galaxy that is to be checked, not of what it is. From the list of running programs I saw that the first program is at its rows (names only), so its votes are in. I do not know what they say.
+
+## Choices where the page is open
+
+1. *Units and constants:* kpc, Gyr, 1e12 Msun; h 0.674, ordinary matter 0.0224/h^2, cold 5.41 times that, flat; sigma8 0.81, slope 0.965 (LGR1B's). a0 at today's value always. K x 200 km/s and w_b as on the page.
+2. *Starts:* box 16.0 Mpc, 128 places a side, 6.6e7 Msun (cold) a point. Waves are drawn on 160 places a side and cut down, so that 128, 160 and the coarse run are the same galaxy. The two conditions (1.686 in the ball of 7.11e12 Msun with ordinary matter, 2.84 in an eighth of it) hold for growth to today. Displacements in a straight line from redshift 30. Only cold points: ordinary matter that rides with them is 1/5.41 more weight in their pull.
+3. *Kept:* six times the region's mass, a ball that spreads with the universe. One point per 8 places outside the fine part, one per 64 beyond three times the region's mass. Heavy points are softer (3 and 6 kpc) and never meet.
+4. *Fine part:* blocks of 8 places that end within 650 kpc of the ball in the coarse run (one point per block, softening 3 kpc), and their neighbours.
+5. *Ordinary matter:* ramp x^2 (3 - 2x) from 2.25 to 3.75 Gyr. The ball's pull on a point is M / ((r + a)^2), a = 8/(1 + root 2) kpc, and the points pull it back with the same force. It starts at the place with most cold mass within 30 kpc, with the mean speed there, moves with the shortest step in use. The rest of the ordinary matter pulls like an even background once gathered.
+6. *Forces:* direct sums over all points, softening^2 the mean of both squares; 1.5 kpc, and up to redshift 2 1.5 x 3/(1+z).
+7. *Steps:* common step the least of 0.05 Gyr and 0.025 t; a point's own step is that halved up to 6 times, by 0.25 root(softening / pull).
+8. *The push* on a calm point = stand-in at the point (direct sum over calm points, less the mean) + what the field equation adds + what then is left of its body's push on itself, taken off.
+   - Pushed charge is sorted into bodies (cells of 20 kpc that touch, smaller early on as (H0/H)^(2/3)). Between two bodies the push is nothing and y is flat, so each body can be solved on a cube of its own; and the push of such a body on itself adds up to nothing exactly.
+   - Each body of 300 light points or more, the eight largest, gets its own cube, 1.2 times the body's width and 12 kpc more: 128 places a side for the largest, 64 for the others. So the cells follow the body: about 3 kpc for the galaxy at the end. Made anew each common step, moved with the body in between.
+   - Pull on the nodes: calm charge in the cube laid on the nodes and folded by waves with the pull of a point softened by half a cell, on a mesh twice as wide (nothing comes round); charge outside by direct sum on 17 places a side, straight between them. (The first program sums directly on all nodes.)
+   - *Solver* (`field.py`): D = D0 + Q, D0 the plain pull, Q without divergence, h without curl. Goes to and fro between the rule at each node (closed form) and the rule in waves until both hold (Douglas and Rachford's way, pace 0.2, 0.05, 0.0125 by turns). Stops when h changes by less than 0.0015 of its size over 45 rounds, 225 rounds at most; begins from the last step's answer.
+   - The solver's h less the stand-in on the same nodes is read straight between nodes and added.
+   - Bodies too small for a cube keep the stand-in, their mean push taken off if they have 20 points or more.
+9. *Meetings:* as LGR2B (each point starts meetings with half the odds, partner drawn from its 32 nearest light points, worked off one after the other in random order), with these: density and its cut (5.55 times the mean cold density) by the page, D1 of GFL1 for places closer together than the softening. A point whose odds since its last turn pass 0.05 is worked off at the end of its own step, all at the end of each common step; odds over one ask for several meetings in the same turn, drawn anew one by one, so none is lost.
+10. *The spreading of the universe* is taken out by the page's cut in density alone: w is the plain difference of the two speeds. (LGR2B took H x distance off.) Below the cut nothing meets.
+11. *Lost meetings (f):* drawn, over a separate count from all densities once in a common step.
+12. *Choice of starts:* seeds from 1001 upward in order; 60 at most. Coarse run by the page's looser lines, then the fine run without a push by the page's six. Stored every 0.1 Gyr over the last 3 Gyr. M200: cold mass inside the radius where ball and cold mass have 200 times the critical density. "Densest place": most cold mass within 30 kpc. I print none of the pulls against the law while choosing.
+13. *Points of half the weight:* 160 places a side with the waves that belong to it; the fine part is the same region.
+14. *Known answer (i)* by hand-made push: three flattened bells that lie well inside the cube. *(ii)* The rest that is taken off (choice 8) makes this nothing by itself, so the line is read before it is taken off. Tried already: 0.0013 to 0.0029 at this lane's weight, by draw, 0.0012 to 0.0014 with points of an eighth of it (the stand-in alone: 0.009 to 0.010). The rest comes from the few cells in the middle. I hold the line against the finer points and print the other. *(iii)* as on the page. Tried already on resting halos: the field equation changes the mean push by under 0.001 up to R/2, and by 0.005 near the edge.
+15. *(d)* charge at rest on the law, out to R (GFL1's D2), 3 Gyr. *(e)* GWP14's history 7 laid on the places of the grid; light points inside 1.5 times the region's mass; sideways motion 0.35 of the circular speed in a direction drawn at random, when a point first turns inward. Compared with GWP14's stored numbers, straight in log r.
+16. *(g)* on the three controls.
+17. *Order:* known answers; starts; votes canonical, then alt; grade committed; rows a, b, c, d on both footings as time allows.
+18. *Another draw* is another seed of the draws, same start. *Stand-in row:* the push without cubes, each body's mean push taken off.
+
+GFL2B; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 FITTED; footings never pooled
