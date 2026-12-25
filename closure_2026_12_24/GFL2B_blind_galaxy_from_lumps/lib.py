@@ -35,25 +35,33 @@ RAD = np.unique(np.r_[5, 7, np.concatenate([vote_r(f) for f in A0]), 100, 120, 1
 def dmiss(foot, r, M): return np.log10(G * (ball(r) + M) / (A0[foot] * r * r) / law(G * ball(r) / (A0[foot] * r * r)))
 
 # ---------- direct sums on the graphics processor
-KER = mx.fast.metal_kernel(name='gfl2b', input_names=['T', 'xm', 's', 'nn'], output_names=['o'], source="""
-uint i = thread_position_in_grid.x; float3 p = float3(T[4*i],T[4*i+1],T[4*i+2]); float e = T[4*i+3]; const device float4* X=(const device float4*)xm;
-float3 a = 0, b = 0; int n = nn[0];
-for (int j=0;j<n;j++){ float4 q=X[j]; float3 d=q.xyz-p; float k=rsqrt(dot(d,d)+e+s[2*j]); k=k*k*k; d*=k; a+=q.w*d; b+=s[2*j+1]*d; }
-o[6*i]=a.x;o[6*i+1]=a.y;o[6*i+2]=a.z;o[6*i+3]=b.x;o[6*i+4]=b.y;o[6*i+5]=b.z;
+KER = mx.fast.metal_kernel(name='gfl2b4', input_names=['T', 'xm', 'cl', 'nc'], output_names=['o'], source="""
+uint i=thread_position_in_grid.x; float3 p=float3(T[4*i],T[4*i+1],T[4*i+2]); float e0=T[4*i+3]; const device float4* X=(const device float4*)xm; float3 a=0; int j=0;
+for(int c=0;c<nc[0];c++){ float e=e0+cl[2*c+1]; int J=int(cl[2*c]);
+ for(;j+3<J;j+=4){ float4 q0=X[j],q1=X[j+1],q2=X[j+2],q3=X[j+3]; float4 dx=float4(q0.x,q1.x,q2.x,q3.x)-p.x,dy=float4(q0.y,q1.y,q2.y,q3.y)-p.y,dz=float4(q0.z,q1.z,q2.z,q3.z)-p.z; float4 k=fast::rsqrt(dx*dx+dy*dy+dz*dz+e); k=k*k*k*float4(q0.w,q1.w,q2.w,q3.w); a+=float3(dot(k,dx),dot(k,dy),dot(k,dz)); }
+ for(;j<J;j++){ float4 q=X[j]; float3 d=q.xyz-p; float k=fast::rsqrt(dot(d,d)+e); a+=(q.w*k*k*k)*d; } }
+o[3*i]=a.x;o[3*i+1]=a.y;o[3*i+2]=a.z;
 """)
+def _pack(x, m, eps, c):
+    """four sources at a time; sources stand in runs of one softening each"""
+    if len(x) < 16: k = 16 - len(x); x, m, eps = np.r_[x, np.zeros((k, 3)) + c], np.r_[m, np.zeros(k)], np.r_[np.broadcast_to(eps, len(m)), np.ones(k)]      # very short lists are handed over in another way
+    A = np.empty((len(x), 4), np.float32); A[:, :3] = x - c; A[:, 3] = m; eps = np.broadcast_to(eps, len(x)); e = np.r_[np.flatnonzero(np.diff(eps)) + 1, len(x)]; cl = np.zeros((max(len(e), 8), 2), np.float32); cl[:len(e), 0] = e; cl[:len(e), 1] = .5 * eps[e - 1] ** 2; return mx.array(A), mx.array(cl.ravel()), mx.array([len(e)], dtype=mx.int32)
 class Sources:
     def __init__(s, x, m, mc, eps, c):
-        if len(x) < 16: k = 16 - len(x); x, m, mc, eps = np.r_[x, np.zeros((k, 3)) + c], np.r_[m, np.zeros(k)], np.r_[mc, np.zeros(k)], np.r_[np.broadcast_to(eps, len(m)), np.ones(k)]      # very short lists are handed over in another way
-        A = np.empty((len(x), 4), np.float32); A[:, :3] = x - c; A[:, 3] = m; B = np.empty((len(x), 2), np.float32); B[:, 0] = eps; B[:, 0] *= B[:, 0]; B[:, 0] *= .5; B[:, 1] = mc; s.X, s.S, s.n, s.c = mx.array(A), mx.array(B), mx.array([len(x)], dtype=mx.int32), c
+        """mc: calm charge. What is not calm is summed once more and taken off"""
+        s.X, s.cl, s.n = _pack(x, m, eps, c); s.c = c; f = np.flatnonzero(mc != m) if (mc > 0).any() else []; s.free = _pack(x[f], m[f], np.broadcast_to(eps, len(x))[f], c) if len(f) else None
     def onball(s, xb):
         """pull of all points on the ball, per unit of its mass: the counterpart of Run.fball"""
         d = s.X[:, :3] - mx.array((xb - s.c).astype(np.float32)); r = mx.sqrt((d * d).sum(1)); return np.array(((s.X[:, 3] / ((r + AH) ** 2 * mx.sqrt(r * r + .01)))[:, None] * d).sum(0)).astype(float) * G
     def pull(s, xt, et, chunk=8192):
         """pull of everything and of the calm charge alone; softening^2 is half the sum of both squares"""
-        T = np.c_[xt - s.c, .5 * np.broadcast_to(et, len(xt)) ** 2].astype(np.float32); A = []
-        for i in range(0, len(T), chunk):
-            t = T[i:i + chunk]; o = KER(inputs=[mx.array(t), s.X, s.S, s.n], grid=(len(t), 1, 1), threadgroup=(min(64, len(t)), 1, 1), output_shapes=[(len(t), 6)], output_dtypes=[mx.float32])[0]; mx.async_eval(o); A.append(o)
-        A = G * np.concatenate([np.array(o) for o in A]).astype(float); return A[:, :3], A[:, 3:]
+        T = np.empty((len(xt), 4), np.float32); T[:, :3] = xt - s.c; T[:, 3] = .5 * np.broadcast_to(et, len(xt)) ** 2; R = []
+        for S in ((s.X, s.cl, s.n), s.free):
+            if S is None: R.append(0.); continue
+            A = []
+            for i in range(0, len(T), chunk): t = T[i:i + chunk]; o = KER(inputs=[mx.array(t), *S], grid=(len(t), 1, 1), threadgroup=(min(256, len(t)), 1, 1), output_shapes=[(len(t), 3)], output_dtypes=[mx.float32])[0]; mx.async_eval(o); A.append(o)
+            R.append(G * np.concatenate([np.array(o) for o in A]).astype(float))
+        return R[0], R[0] - R[1]
 
 # ---------- cubes of nodes on which the field equation is solved, one for each big body of pushed charge
 _GR = {}
@@ -263,8 +271,10 @@ class Run:
         for c, hw, N, v, t0, dh, ea in cu: k = Cube(c, hw, N); k.v, k.t0, k.dh, k.early = v, t0, dh, ea; s.cubes.append(k)
         return extra
 def lumps(x, m, link, least=10):
-    p = cKDTree(x).query_pairs(link, output_type='ndarray'); lab = connected_components(coo_matrix((np.ones(len(p), np.int8), (p[:, 0], p[:, 1])), shape=(len(x),) * 2), directed=False)[1]; n = np.bincount(lab); o = np.argsort(-n)[:300]; r = np.argsort(lab, kind='stable'); st = np.r_[0, np.cumsum(n)]
-    return [(r[st[k]:st[k + 1]], n[k] * m) for k in o if n[k] >= least]
+    """friends of friends, largest first: (points, mass)"""
+    x = np.asarray(x, float); c = np.floor((x - x.min(0)) / (link / 3 ** .5)).astype(np.int64) + 3; N = int(c.max()) + 6; k = (c[:, 0] * N + c[:, 1]) * N + c[:, 2]; o = np.argsort(k, kind='stable'); u, first = np.unique(k[o], return_index=True); st = np.r_[first, len(x)].astype(np.int32); X = np.ascontiguousarray(x[o]); lab = np.zeros(len(u), np.int32); p = lambda a, t: a.ctypes.data_as(C.POINTER(t))
+    CL.fof(len(u), p(u, C.c_longlong), p(st, C.c_int), p(X, C.c_double), C.c_double(link), C.c_longlong(N), p(lab, C.c_int)); g = np.empty(len(x), int); g[o] = np.repeat(lab, np.diff(st)); lab = np.unique(g, return_inverse=True)[1].ravel(); n = np.bincount(lab); top_ = np.argsort(-n)[:300]; r = np.argsort(lab, kind='stable'); st = np.r_[0, np.cumsum(n)]
+    return [(r[st[j]:st[j + 1]], n[j] * m) for j in top_ if n[j] >= least]
 
 # ---------- starts
 NM = 160; X60 = 6. / 5.41; M0 = 6. / FC; BOX = 81000. * (X60 / 144.) ** (1 / 3); top = lambda y: 3 * (np.sin(y) - y * np.cos(y)) / y ** 3

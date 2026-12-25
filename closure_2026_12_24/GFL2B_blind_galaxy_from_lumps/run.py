@@ -57,6 +57,11 @@ if __name__ == '__main__':
     if a[1] == 'coarse':
         for s in range(int(a[2]), int(a[3]) + 1):
             o = coarse(s); q = quiet(o); W = o['m200'][-1][0] * 10; print(f"{s}: M200 {W:.1f} times the ordinary mass, strays {q[0]:.2f} {q[1]:.2f}, densest {float(o['off']):.0f} kpc off, fine blocks {o['fine'].sum()} | {'stays in' if 28 <= W <= 110 and max(q) <= .35 else 'left out'}", flush=True)
+    elif a[1] == 'auto':                                                        # coarse run, then the clean fine one if the seed stays in; nothing if three starts are taken already
+        import pick; s = int(a[2])
+        if len(pick.starts()) < 3:
+            o = coarse(s); q = quiet(o); W = o['m200'][-1][0] * 10; ok = 28 <= W <= 110 and max(q) <= .35; print(s, 'stays in' if ok else 'left out', flush=True)
+            if ok: control(s)
     elif a[1] == 'control': control(int(a[2]))
     elif a[1] == 'widen': widen(int(a[2]))
     else: main(int(a[1]), a[2], a[3], int(a[4]))
