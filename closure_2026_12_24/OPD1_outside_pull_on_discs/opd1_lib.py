@@ -49,7 +49,7 @@ RULES = {"A20": ("c20", lambda e: e), "M21": ("c20", lambda e: toA(FB * e)), "N2
 def ready(ft="canonical", how="W20", **kw):
     Q = fill(sets(ft, how=how, **kw)); z = np.load(PUB1 + "/pull.npz"); T = np.concatenate
     for q in Q:
-        q.gA = z[q.tag] if len(z[q.tag]) == len(q.e) else np.full((len(q.e), 3), .01)   # samples cut otherwise get their pull from set_pull; q.eA = np.linalg.norm(q.gA, axis=1); q.z = own(q)
+        q.gA = z[q.tag] if len(z[q.tag]) == len(q.e) else np.full((len(q.e), 3), .01); q.eA = np.linalg.norm(q.gA, axis=1); q.z = own(q)
     m = np.median(T([q.eA for q in Q]))
     for q in Q:
         q.le = np.log10(q.eA / m)
@@ -74,3 +74,4 @@ def set_pull(Q, e, how="W20"):
         for n, (r, f) in RULES.items(): setattr(q, n, (effect(r, q.d.lms.values, q.d.lmhi.values, f(q.eA), how) - effect(r, q.d.lms.values, q.d.lmhi.values, f(np.full(len(q.eA), m)), how)) / q.S)
     return Q
 def soft_pull(k): z = np.load(PUB1 + ("/pull.npz" if k == .7 else f"/pull_soft{k:.0f}.npz")); return {t: np.linalg.norm(z[t], axis=1) for t in z.files}
+def save(name): open(os.path.join(HERE, name), "w").write("\n".join(OUT) + "\n")   # added after the reading: the borrowed one wrote into SUR1's folder
