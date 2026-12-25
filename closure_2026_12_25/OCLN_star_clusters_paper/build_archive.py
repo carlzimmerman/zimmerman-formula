@@ -14,7 +14,7 @@ for n in names:
     b = git("show", "HEAD:" + n)
     if open(os.path.join(ROOT, n), "rb").read() != b: refuse(n + " is not as committed")
     put[n[len(UP):] if n.startswith(UP) else n] = b
-log = git("log", "origin/main", "--reverse", "--date=format:%Y-%m-%d %H:%M:%S %z", "--format=%h  %ad  %s", "--", *LANES).decode(); put["HISTORY.txt"] = ("Public commits that touch these folders, oldest first: name, time of the commit on our machine (not of the push), title\n" + log).encode()
+log = git("log", "origin/main", "--date=format:%Y-%m-%d %H:%M:%S %z", "--format=%h  %ad  %s", "--", *LANES).decode(); log = "\n".join(sorted(log.strip().split("\n"), key=lambda l: l.split("  ")[1])) + "\n"; put["HISTORY.txt"] = ("Public commits that touch these folders, oldest first: name, time of the commit on our machine (not of the push), title\n" + log).encode()
 for n, b in put.items():
     if re.search(rb"/Users/|/home/\w|/private/tmp|[\w.]+@(gmail|icloud|yahoo|hotmail|outlook)\.", b): refuse(n + " holds a home path or a mail address")
     if re.search(rb"-----BEGIN|access_token\s*=\s*['\"]\w", b): refuse(n + " looks like a key")
