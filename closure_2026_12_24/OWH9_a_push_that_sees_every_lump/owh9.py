@@ -97,9 +97,9 @@ def build():
     subprocess.run(["clang", "-O3", "-mcpu=native", "-ffast-math", "-w"] + inc + ["-o", os.path.join(E, "owh8knot"), c, "-lm"], check=True)
 
 
-SET = " nref=3 bl=.59 bv=.4 ep=4 rc=8"  # D1
+SET = " nref=3 bl=.57 bv=.4 em=2.5 ep=8 rc=8"  # D1, D5
 HALF = " h=2.5e-4 eta=.15 hmin=1e-5"
-FINE = " nref=2 bl=.65 bv=.4 ep=4 rc=8" + HALF  # after the vote: smaller cubes and half of every step
+FINE = " nref=2 bl=.65 bv=.4 em=2.5 ep=8 rc=8" + HALF  # after the vote: smaller cubes and half of every step
 A0 = {f: float(a) for f, a in owh3.FT.items()}
 
 
@@ -166,7 +166,7 @@ def known():
             say("1. mb %s seed %d: %s" % (M, i, ask("test=3 mb=%s nc=2000 rp=1 seed=%d" % (M, i) + SET).strip().split("\n")[-1]))
     for lr in (40, 80):
         Q = []
-        for i in range(201, 225):
+        for i in range(301, 325):
             s = ask("test=4 mb=1e11 lump=.5 nc=8000 lr=%d seed=%d" % (lr, i) + SET)
             Q.append([(float(m[1]), int(m[2]), float(m[3]), float(m[4])) for m in re.finditer(r"lump r (\S+) kpc, bits within (\d+): pull \S+ a0 \(round \S+, off (\S+)\), push \S+ \(round \S+, off (\S+)\)", s)])
         for z in zip(*Q):
@@ -217,7 +217,7 @@ def grade():
             say("  %s %s: %d on the law, %d off, %d without a reading, %d not in: %s" % (f, M, c["yes"], c["no"], c["none"], c["open"], {True: "HOLDS", False: "DOES NOT", None: "not all in" if c["open"] else "NO READING"}[H[M]]))
         v = [H[M] for M in owh3.MASS]
         w = "not all run" if any(H[M, "open"] and H[M] is None for M in owh3.MASS) else "THE TWO BECOME ONE" if all(v) else "THEY DO NOT" if v == [False, False] else "NO WORD" if None in v else "ONE MASS ONLY (%s)" % [M for M in owh3.MASS if H[M]][0]
-        say("READING, NOT A VOTE (known answer 2 misses its letter in one number of 48, D2), %s: %s; one program" % (f, w))
+        say("WORD of the vote, %s: %s; one program, third settings (D5)" % (f, w))
     open(os.path.join(HERE, "owh9.out"), "w").write("\n".join(O) + "\n")
 
 

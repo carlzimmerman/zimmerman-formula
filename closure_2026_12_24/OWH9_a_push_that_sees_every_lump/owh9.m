@@ -45,12 +45,12 @@ static double mid(const int*ix,int n,double*C,double*W,double h2,int it){double 
 static int anc[3];static double CORE=.1;
 static void middles(void){for(int a=1;a<=(two?2:1);a++)for(int d=0;d<3;d++){c[a][d]=x[anc[a]][d];V[a][d]=v[anc[a]][d];}}
 /* ---- OWH9 (FROZEN_CRITERIA.md, section 2): the calm charge's own pull and push, with no middles and no harmonics.
-   Space is a cube cut into eight again and again where it holds more than NREF calm bits, neighbours never more than one cut apart. Every smallest cube (side h) that holds a bit has 2 x 2 x 2 points of measure, an empty one every other of the eight, turned about from cube to cube.
+   Space is a cube cut into eight again and again where it holds more than NREF calm bits, neighbours never more than one cut apart. Every smallest cube (side h) has 2 x 2 x 2 points of measure (ep=4: an empty one every other of the eight, turned about from cube to cube).
    At a point the pull d_q of halo q's calm charge is the sum over its bits of G m s (s^2+2.5 e^2)/(s^2+e^2)^(5/2), e = BL h (BV h in empty cubes), and never so small that one bit alone pulls with more than 0.8/EM^2 a0.
    A cube once cut stays cut until it holds KEEP of what it was cut for. Energy, one sum over all points of volume w:
    w { a0^2/(4 pi G) [U(|d_1|/a0) + U(|d_2|/a0)] - |d_1+d_2|^2/(8 pi G) }. Every bit feels its exact slope; the mean force, which comes only from the cubes standing still in space, is taken off.
    The sums run on the graphics chip in single precision; energies are added up in double */
-static int NCT=1,EPT=4,NREF=8,RC=4,CUTS=0;static double ETA=.3,HMIN=2e-5,RS=1,LB=.2,HP=4,EPS=0,BL=.5,BV=.25,HM=.25,EM=2,KEEP=.5,efl=0,HALF=2048,jump=0,jumpa=0;
+static int NCT=1,EPT=8,NREF=8,RC=4,CUTS=0;static double ETA=.3,HMIN=2e-5,RS=1,LB=.2,HP=4,EPS=0,BL=.5,BV=.25,HM=.25,EM=2.5,KEEP=.5,efl=0,HALF=2048,jump=0,jumpa=0;
 static double eP=0,eF[3],stiff=0;static int cb[NM],ncb=0,pos[NM],np_=0,nleaf=0;static float px_[NM][3];
 #define MAXN 1200000
 #define CH 16

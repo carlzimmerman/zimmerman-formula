@@ -2,7 +2,7 @@
 
 Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 are FITTED; alpha and the rules of touch are set by hand; footings never pooled. [Frozen criteria](FROZEN_CRITERIA.md).
 
-## D1. The settings, chosen by the known answers alone (25 December, before any fall)
+## D1. The settings, chosen by the known answers alone (25 December, before any fall; three of them changed by D5)
 
 No fall has been run with this program. Settings, once for every run:
 
@@ -20,7 +20,7 @@ The check after the vote uses half of every step, cuts at more than 2 bits, and 
 
 **What was tried on the way,** all on the lump of known answer 2 and on lone galaxies: a Plummer blurring (forces 10 to 30 per cent low, dropped for one that dies off faster); 4,000, 5,000, 6,000 and 8,000 calm bits; cuts at 1 to 16 bits; blurrings of 0.32 to 0.8; 8, 4 and 1 points in empty cubes; a blurring that follows the crowding of the bits instead of the cube (no better, taken out). The first settings (4,000 bits, cut at 8, blurring 0.42) ran one lone galaxy of 1e10 to the end, worst 0.027 dex, and three part of the way; those runs are set aside and count for nothing.
 
-## D2. Known answer 2 misses its letter in one number of 48. By the letter this program has no vote
+## D2. With D1's settings known answer 2 misses its letter in one number of 48 (D5 changes this)
 
 The criteria ask for pull and push within 5 per cent of the round sums at every shell with 100 bits or more inside. The settings were chosen on one set of seeds and tried on seeds never used before. That was done twice:
 
@@ -45,5 +45,27 @@ Tuning stops here. Trying seeds until one set passes would not be a test.
 ## D4. The same sums, faster (25 December, before any fall was read)
 
 The queue was started, stopped after about two minutes with nothing finished, and its four beginnings thrown away. The sums on the graphics chip now run through memory in a better order and in groups of 32. The program before and after gives the same digits, byte for byte, for the lump test and for the first 0.05 billion years of a fall, places included.
+
+## D5. New settings, because the energy ran away; with them known answer 2 passes (25 December, before any fall)
+
+**Why.** D1's settings were started on the four lone galaxies. Their energy climbed steadily, by about 0.005 of the binding in a billion years at 1e10 Msun and 0.02 at 1e11. Over 6.5 billion years the heavy ones would have passed the 5 per cent at which a reading is lost, and so would every heavy fall. The books say where it comes from: the cutting anew. Each new set of cubes adds a little, nearly always upward. The runs were stopped (none past 2.25 billion years), set aside, and count for nothing. No fall had begun.
+
+**What cures it.** Cutting more or less often does not (every step, every 2nd, 8th, 32nd tried). Two things do: a larger smallest blurring, so that one bit alone never pulls with more than 0.13 a0 (before: 0.2), and all eight points in empty cubes too. The climb falls to about 0.003 in a billion years at 1e11 Msun on alt, the worst case.
+
+| changed | D1 | now |
+|---|---|---|
+| smallest blurring, in radii at which one bit pulls with a0 | 2 | **2.5** |
+| points in an empty cube | 4 | **8** |
+| blurring, in sides of the cube | 0.59 | **0.57** |
+
+All else as in D1. The check after the vote takes the same two changes.
+
+**Known answer 2 again.** The larger smallest blurring also takes away most of what made D2's number miss, the grain of single bits. Chosen on seeds 101 to 124; tried once on seeds 301 to 324, never used before: **all 48 numbers within 5 per cent, the worst 4.0.** The number that missed twice (+6.3) is now +1.0.
+
+**So D2 falls away: known answers 1, 2 and 3 pass, and the program votes.** It is the third settings tried on fresh seeds, and the page will say so. The change was made for the energy, not for that number, and before any fall. Anyone who thinks a third try is one too many may read every word of this lane as a reading only.
+
+- 1, slope: PASS, worst 9.3e-4 of 1e-3 (one bit of 1e10; the next is 1.4e-4).
+- 3, a knot must open: PASS at both masses, as in D3.
+- Also looked at, no line set: the price of a bit's going over, from the chip against the whole energy summed anew. It agrees to about 1 (km/s)^2 where prices are hundreds to thousands, at 1e10 Msun.
 
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
