@@ -83,3 +83,6 @@ That is the one ordinary way to hide the law.
 
 ## Data and prior art
 Hunt and Reffert 2024 (A&A 686, A42; Gaia DR3), on disk since September; nothing was downloaded. The claim: Huisjes and Hernandez 2026, arXiv 2603.03522. No reply to it was found on its arXiv page or in two web searches. That is a statement about my search, not proof.
+
+## Addendum, same day: the line of sight with Gaia DR4 (OCL2)
+The open point above, the odd sample at 1.36, was followed up with Gaia DR4 speeds, rules frozen first: [OCL2](../OCL2_clusters_along_the_line_of_sight/RESULT.md). **The small clusters are slow along the line of sight too, on both footings, and the big ones show no dropped stars.** Word 1 above stands as it is, still FRAGILE through the masses. The odd sample rested on DR3's quoted errors: with errors 1.3 times larger it reads 0.78 +- 0.35.
