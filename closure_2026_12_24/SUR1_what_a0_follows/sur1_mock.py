@@ -1,0 +1,19 @@
+"""SUR1: can the stream map tell the local expansion rate? Two simulated universes, SND2's own skies. True local expansion at a disc = slope of the galaxies' true motions with place inside a Gaussian window of 4 Mpc/h (weighted straight fit), as log10(1 + divergence / 3 H0). Both never below 0.3 of the mean rate (places that have stopped expanding).
+Map side: matter overdensity dm = light overdensity x strength / 0.516; expansion variable E = log10(1 + 0.516 / 2 x (1 - (1 + dm)^(2/3))); density variable T = 0.5 log10(0.3 (1 + dm) + 0.7); depth P = 87.3 x (strength x flow potential + outside flow . place), in (1000 km/s)^2.
+Also: what discs that obey ONE scale would fake through wrong distances (miss of log a0 = -2.3 x error of log distance).
+python3 -B -W ignore sur1_mock.py um|tng <first> <last> -> _external_data/sur1/mock_<name>_<first>.npz"""
+import os, sys; ME = os.path.dirname(os.path.abspath(__file__)); S2 = os.path.join(ME, "..", "..", "closure_2026_12_23", "SND2_discs_on_tested_distances"); src2 = open(S2 + "/snd2_mock.py").read(); head = src2[:src2.index("    i, j = np.clip(np.floor((mo[g] - 8.4)")]; __file__ = S2 + "/snd2_mock.py"
+tail = '''
+    i, j = np.clip(np.floor((mo[g] - 8.4) / .2).astype(int), 0, 15), np.clip(np.floor((czd[g] * hh / .7 - 20) / 10).astype(int), 0, 9); have = np.histogram2d(mo[g], czd[g] * hh / .7, bins=[np.arange(8.4, 11.61, .2), np.arange(20, 121, 10)])[0]; w = (ed / np.maximum(have, 1))[i, j]; q = np.polyfit(czd[g], n, 2, w=w ** .5); y = np.log10(1 + np.maximum(n, 0) / np.maximum(np.polyval(q, czd[g]), .1)); lt = np.log10(d[g]); D = out[.43]; dl = np.log10(D) - lt; mm = mo[g] + 2 * dl
+    XX = u[g] * D[:, None] * hh; dm = np.maximum(M.at(M.d, XX), -.95) * M.beta / .516; dm = np.maximum(dm, -.9); E_ = np.log10(np.maximum(1 + .258 * (1 - (1 + dm) ** (2 / 3)), .3)); T_ = .5 * np.log10(.3 * (1 + dm) + .7)
+    kk = 2 * np.pi * np.fft.fftfreq(S.N, S.H); kz = 2 * np.pi * np.fft.rfftfreq(S.N, S.H); k2 = kk[:, None, None] ** 2 + kk[None, :, None] ** 2 + kz[None, None] ** 2; k2[0, 0, 0] = 1; chi = np.fft.irfftn(np.fft.rfftn(M.d) / k2 * 100, s=(S.N,) * 3).astype(np.float32); P_ = 87.3 * (M.beta * M.at(chi, XX) + XX @ M.vext) / 1e6
+    def reg(t, cols, s_=None): s_ = np.ones(len(t), bool) if s_ is None else s_; zz = lambda v: (v - v.mean()) / v.std(); l = zz(np.log10(D)); jj = np.floor((mm - 8) / .25).astype(int); A = np.stack(cols + [(jj == q_) * 1. for q_ in np.unique(jj)] + [l, l * l, l ** 3], 1); ww = (w * s_) ** .5; return np.linalg.lstsq(A * ww[:, None], t * ww, rcond=None)[0][:len(cols)]
+    pick = rng.choice(len(g), 2500, replace=False); src_ = np.flatnonzero(mo > 8.7); PT = cKDTree(np.mod(p[src_] + LL / 2, LL), boxsize=LL * 1.0000001); th = np.full(len(g), np.nan); sg = 4 / hh; C_ = p[g[pick]]
+    for a, l_ in zip(pick, PT.query_ball_point(np.mod(C_ + LL / 2, LL), 2.2 * sg)):
+        dx = (p[src_[l_]] - p[g[a]] + LL / 2) % LL - LL / 2; ww = np.exp(-.5 * (dx ** 2).sum(1) / sg ** 2) ** .5
+        if len(l_) > 25: B_ = np.linalg.lstsq(np.c_[np.ones(len(l_)), dx] * ww[:, None], vel[src_[l_]] * ww[:, None], rcond=None)[0]; th[a] = (B_[1, 0] + B_[2, 1] + B_[3, 2]) / 3 / H0
+    ok = np.isfinite(th); Et = np.log10(np.maximum(1 + np.where(ok, th, 0), .3)); f = [reg(-2.3 * dl, [v])[0] for v in (E_, T_, P_)]; fy = [reg(-2.3 * dl, [v, y])[0] for v in (E_, T_, P_)]
+    row = [reg(Et, [E_], ok)[0], np.corrcoef(Et[ok], E_[ok])[0, 1], np.median(Et[ok]), Et[ok].std(), E_.std(), T_.std(), P_.std(), *f, *fy]; res.append(row); print(NM, it, "true E on map E %.2f (r %.2f; true middle %+.3f, spread %.3f, map %.3f); spread T %.3f P %.3f; fakes E %+.3f T %+.3f P %+.4f; with crowding held E %+.3f T %+.3f P %+.4f" % tuple(row), "sources inside", int(np.median([len(q_) for q_ in PT.query_ball_point(np.mod(C_[:200] + LL / 2, LL), 2.2 * sg)])), flush=True)
+np.savez(X + f"/sur1/mock_{NM}_{FIRST}.npz", r=np.array(res))
+'''
+exec(compile(head + tail, "m", "exec"))
