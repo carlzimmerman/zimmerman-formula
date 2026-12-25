@@ -76,7 +76,7 @@ def run(labs):
         if key.endswith("x10"):
             for X in (A, C): X.S.setV(key, L.lawg(X.S.Mb, X.S.R, 10 * L.A0[key[:-3]]))
         if o.get("cut"): b = np.array([r["snc"] / r["W"] ** .5 < 40 for r in hbm2.rows_C()]); C = C.take(b)
-        big = row in ("base", "nobright", "seed2"); r, *_ = fit(A if "A" in s else None, C if "C" in s else None, key, o.get("fix"), o.get("sigp", (7.5, 1.5)), o.get("opt"), o.get("seed", 1), nstep=3500 if big else 2300, burn=1200 if big else 900)
+        big = row in ("base", "nobright", "seed2"); r, *_ = fit(A if "A" in s else None, C if "C" in s else None, key, o.get("fix"), o.get("sigp", (7.5, 1.5)), o.get("opt"), o.get("seed", 1), nstep=2800 if big else 1600, burn=1000 if big else 600)
         r["lab"] = lab; json.dump(r, open(f"{W}/run_{key}_{s}_{row}.json", "w")); print(lab, r["post"]["D"], r["diag"], f"{time.time()-t:.0f} s", flush=True)
 def bilv(T, s, t): a, fa = L._w(s, L.SG); b, fb = L._w(t, L.TG); return (1 - fa) * ((1 - fb) * T[a, b] + fb * T[a, b + 1]) + fa * ((1 - fb) * T[a + 1, b] + fb * T[a + 1, b + 1])
 def plant(k):
