@@ -2,6 +2,8 @@
 
 2026-12-24, final, 21:22 EST; the limit on speed added 22:29. [Page](FROZEN_CRITERIA.md) f0c1560b84, committed alone before its program; [departures](DEPARTURES.md) D1 to D5; outputs [owh7.out](owh7.out), [owh7c.out](owh7c.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; footings canonical / alt, never pooled. One program; for Andromeda's clock two.
 
+> **Two faults of the program, found on 25 December after this page was written; not yet checked for these runs.** (1) Its pull and push are worked out around the two galaxies. A lump of calm charge far from both is smeared out, so nothing holds it open, and touches can pack it into a knot far tighter than the law allows. In some falls of [OWH8](../OWH8_the_bigger_halo_lies_lower/DEPARTURES.md) (D11), whose program shares this part, that happened. The energy books do not show it. (2) The force on the two cores was a little off (OWH8's D7). What speaks for this page: HOP4's program, with the full field equation, said the same of Andromeda's clock in head-on falls. The sideways falls, and all of rule M, have no such check. The word above stays as it was graded and must not be quoted without this note. [OWH9](../OWH9_a_push_that_sees_every_lump/DEPARTURES.md) has a program whose push sees every lump.
+
 **The question.** Discs that swallowed a small galaxy lie on the law ([OWH6](../OWH6_halos_that_never_join/RESULT.md)). So a rule for joining halos has to get small falls right. The lesser galaxy brings 0.15 of the ordinary matter; four orbits; 6.5 billion years; a mass holds with 3 of 4 inside 0.10 dex at all ten radii from 2 kpc to R/2.
 
 | on the law, canonical / alt | 1e11 Msun | 1e10 Msun | word |

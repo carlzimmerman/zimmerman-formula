@@ -2,6 +2,8 @@
 
 2026-12-24, 21:40 EST. [Page](FROZEN_CRITERIA.md), committed alone before its program; [program](owh5.py), [output](owh5.out), [read at the last good time](owh5_clean.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; footings canonical / alt, never pooled. One program.
 
+> **Two faults of the program, found on 25 December after this page was written; not yet checked for these runs.** (1) Its pull and push are worked out around the two galaxies. A lump of calm charge far from both is smeared out, so nothing holds it open, and touches can pack it into a knot far tighter than the law allows. In some falls of [OWH8](../OWH8_the_bigger_halo_lies_lower/DEPARTURES.md) (D11), whose program shares this part, that happened. The energy books do not show it. (2) The force on the two cores was a little off (OWH8's D7). What speaks for this page: the charge that misses here sits in the middle, close to the galaxies, where the program's push does work. That is an argument, not a check. The word above stays as it was graded and must not be quoted without this note. [OWH9](../OWH9_a_push_that_sees_every_lump/DEPARTURES.md) has a program whose push sees every lump.
+
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md)'s rule makes one halo of two by letting heat turn back into push, which the theory forbids. Can the motion of the collision pay instead, before touches have turned it into heat?
 
 | on the law, of 4 falls | canonical | alt |
