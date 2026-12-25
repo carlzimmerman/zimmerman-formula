@@ -33,6 +33,12 @@ old sets -0.017 / -0.018; fresh sets -0.035 / -0.038; nearer than 60 Mpc -0.022 
 - An unknown flow of 50 km/s makes 2 to 3 per cent. So a dipole of a few per cent cannot be seen or excluded with these discs.
 - Radio discs give one speed for each galaxy, not a full curve.
 
+## Checked again, 24 December
+- **Changes planted in the raw line widths,** before any step (`audit_size.py`): the program gives back 94 per cent, because far misses were pulled in before the fit. One joint robust fit gives back 99 and moves nothing. With 6 per cent counted, D along Zhou is -0.028 and along Chang -0.030; still 7.7 and 5.5 errors below the claims. The words stand. SND2's crowding slope was read the same way: its true size is about 6 per cent larger, its errors too.
+- **From scratch,** no code shared (`audit_scratch.py`): D = -0.003 +- 0.033 along Zhou, -0.005 +- 0.029 along Chang. Same answer.
+- `audit_plant.py` was the first try and planted too little: it forgot the programs' own rule from width to speed (log speed = 0.93 x log width), so its shares (0.84 to 0.89) are too low. Kept as it was; `audit_size.py` is the right one.
+- Frames and signs by hand: the galactic centre and our own motion land where they should.
+
 ## Slips
 None in the reading. The run took a little over two minutes, longer than planned.
 

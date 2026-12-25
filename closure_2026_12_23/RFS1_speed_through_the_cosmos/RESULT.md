@@ -50,6 +50,13 @@ b = -0.0033 +- 0.0092 in log10 a0 for each unit of (speed / 600 km/s)^2, in both
 - Distances wrong with speed by 0.023 dex, or star masses too high by about 0.05 dex, for each unit of x in the right sense. Neither is known.
 - The map's speeds are those of a straight-rule map. On twelve made-up skies true x follows map x one to one on average (0.81 to 1.16).
 
+## Checked again, 24 December (`../ALS1_same_law_in_all_directions/audit_*`)
+- **Changes planted in the raw line widths,** before any step: this program gives back 94 per cent. Earlier plants were put in after the clean-up and could not show the missing 6. Cause: far misses were pulled in before the fit. One joint robust fit gives back all of it and moves nothing (b -0.0074 against -0.0077 with crowding and Zhou's direction beside it).
+- **With that counted** the limits are -6.5 to +4.8 per cent at 600 km/s (they were -6.1 to +4.5), and +7.7 at 3 errors. The words stand.
+- **The sign of the clock was taken for granted.** KM1 says the law's input is stretched, not which way a0 goes. If a0 goes DOWN with speed the window is -10 to -21 per cent; the lower ends at 3 errors are -9.1 and -9.5 per cent. **SHUT for either sign,** for the downward one only by a hair. An outside pull goes the same way as a downward clock, so it could not hide it.
+- **From scratch,** no code shared, own rough stream sum, plain mass against speed: b = -0.010 +- 0.011. Same answer.
+- 27 of the 10,728 discs are in the list twice. No matter.
+
 ## Slip
 My library wrote `rfs1_reach.out` into SND2's folder (a name carried over); moved here before the reading. Same slip as in SND1.
 
