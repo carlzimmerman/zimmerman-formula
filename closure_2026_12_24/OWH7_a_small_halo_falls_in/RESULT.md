@@ -1,14 +1,14 @@
 # OWH7 result: a small halo falling into a galaxy of Andromeda's mass joins it, and the galaxy ends on the law, if heat may pay for it. If only motion may pay, it does not join. ONE MASS ONLY (1e11 Msun) for the rule that pays with heat
 
-2026-12-24, state of 20:01 EST. [Page](FROZEN_CRITERIA.md) f0c1560b84, committed alone before its program; [departures](DEPARTURES.md) D1 to D5; outputs [owh7.out](owh7.out), [owh7c.out](owh7c.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; footings canonical / alt, never pooled. One program; for Andromeda's clock two.
+2026-12-24, state of 20:05 EST. [Page](FROZEN_CRITERIA.md) f0c1560b84, committed alone before its program; [departures](DEPARTURES.md) D1 to D5; outputs [owh7.out](owh7.out), [owh7c.out](owh7c.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; footings canonical / alt, never pooled. One program; for Andromeda's clock two.
 
 **The question.** Discs that swallowed a small galaxy lie on the law ([OWH6](../OWH6_halos_that_never_join/RESULT.md)). So a rule for joining halos has to get small falls right. The lesser galaxy brings 0.15 of the ordinary matter; four orbits; 6.5 billion years; a mass holds with 3 of 4 inside 0.10 dex at all ten radii from 2 kpc to R/2.
 
 | on the law, canonical / alt | 1e11 Msun | 1e10 Msun | word |
 |---|---|---|---|
 | **P, the pair pays** ([OWH2](../OWH2_halos_that_fall_together/RESULT.md)'s rule: heat turns back into push) | **4 / 4 of 4**, worst -0.088 / +0.096 | 0 / 0 of 4, +0.11 to +0.20 | **ONE MASS ONLY (1e11) / ONE MASS ONLY (1e11)** |
-| **M, only motion pays** ([OWH5](../OWH5_only_motion_pays/FROZEN_CRITERIA.md)'s rule: heat stays heat) | none finished yet | **0 on the law:** canonical 4 finished, all off, +0.28 to +0.34; alt 2 finished, both off, +0.29 and +0.32, so the mass is lost | open; SMALL HALOS JOIN is out of reach on both |
-| row, no vote: P with the warmth of grown halos (D3, D4) | canonical 4 of 4 on the law; alt 3 finished, all on the law, one still running | 1 / 1 of 4 | |
+| **M, only motion pays** ([OWH5](../OWH5_only_motion_pays/FROZEN_CRITERIA.md)'s rule: heat stays heat) | none finished yet | **0 on the law:** canonical 4 finished, all off, +0.28 to +0.34; alt 3 finished, all off, +0.29 to +0.32, so the mass is lost | open; SMALL HALOS JOIN is out of reach on both |
+| row, no vote: P with the warmth of grown halos (D3, D4) | **4 / 4 of 4**, worst -0.095 / +0.082 | 1 / 1 of 4 | |
 | **sabotage,** nobody may go over (canonical) | off by +0.34 | off by +0.36 | off, as it must be |
 
 **Andromeda's clock (D5, beside the vote, written before these numbers were read).** Mean miss from 14 to 40 kpc two billion years after the first close pass, line 0.10:
@@ -30,7 +30,7 @@ IN TIME on both footings and both starts, 16 of 16. [HOP4](../HOP4_two_halos_col
 ## How far to trust it
 - **At 1e10 Msun the vote is lost and the program is weak.** The miss is at 2 kpc alone in 6 of 8 falls. The small galaxy left alone is already 0.051 / 0.056 dex off at 2.0 to 2.4 kpc: **that known answer (0.05) fails for the light mass,** at 1e11 it passes with 0.018 / 0.015.
 - **From the side the two galaxies are still 140 to 310 kpc apart two billion years after the first pass,** while Andromeda's had joined. Those falls show that the charge has gone over, not that the galaxies are one. At 0.2 of R they have not joined at the end either.
-- Head on at 1e11 Msun passes narrowly (0.088 and 0.096 of 0.10), and the outer edge of the halo, which has no vote, ends 0.19 to 0.29 dex too light.
+- Head on at 1e11 Msun passes narrowly (0.082 to 0.096 of 0.10), and the outer edge of the halo, which has no vote, ends 0.19 to 0.29 dex too light.
 - The halos end at R. The push is each halo's own, summed over round shells (OWH3's D1).
 - HOP4's session finds the rule's good word for **equal** pairs at 1e11 Msun FRAGILE on how "on the move" is measured. That was not tried here.
 - **No evidence over the law on record, which passes Andromeda's clock too, nor over ordinary halos, which merge without any rule.**
