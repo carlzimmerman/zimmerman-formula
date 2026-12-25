@@ -51,6 +51,21 @@ PATCH += [('static void goes(int s,int t,int g,double Y,double gain){', 'static 
  ('if(SIZE?nj>0:nj>NJ*m){deposit();if(SIZE){', BACK + 'if(SIZE?nj>0:nj>NJ*m){deposit();if(SIZE){'), ('e=.5*(g-jpay[s]);if(SIZE&&t>=0)', 'e=.5*(g-jpay[s]);if(SIZE){double q_=jg_[s]-e;if(q_<0){LOSS-=mc*q_;nlose++;}else WON+=mc*q_;}if(SIZE&&t>=0)'),
  ('if(nj>cap)s*=fmax(.1,.7*cap/nj);else if(nj<.5*cap)', 'if(drawn>cap)s*=fmax(.1,.7*cap/drawn);else if(drawn<.5*cap)'), ('P("capj",CAPJ)', 'P("capj",CAPJ)P("undo",UNDO)'), ('CAPJ=1e-3', 'CAPJ=4e-3'),
  ('of binding %.4e\\n",pieces,heatpays,rest_,', 'of binding %.4e putback=%ld won=%.4e lost=%.4e in %ld\\n",pieces,heatpays+LOSS,rest_,'), ('fabs(UG+kin()+UK[1]+UK[2]));printf("SIZE', 'fabs(UG+kin()+UK[1]+UK[2]),undone,WON,LOSS,nlose);printf("SIZE')]
+# D11: two switches, both off by default (off: every digit as before). book=1: a bit that leaves the grid takes its energy with it, and the books say so. foll=1: the fine cells along the line follow the two bodies of stars; new cells are made
+# whenever one of them has moved ten cells from where they were made for. What new cells change in the energy is not booked: it counts as stray
+FOLL = r"""static int FOLL=0,BOOK=0,NZF=341;static double gone=0,cb[3],pc[3],jump=0,jumpa=0,wfine=0,wleast=1e9;static long regrids=0;static double*YB=0,*zo=0;
+static void body(void){for(int q=1;q<3;q++){double c=cb[q],w=.3*RR[q];for(int it=0;it<12;it++){double s=0;long m=0;for(int p=0;p<N;p++)if(!k[p]&&home[p]==q){double d=z[p]-c;if(R[p]*R[p]+d*d<w*w){s+=z[p];m++;}}if(m<50)break;c=s/m;if(it>3)w=fmax(.8*w,6*hf);}cb[q]=c;}}
+static double cells(double w,double L,double*out,int m){double x=-L,S_=0;int j=1;if(out)out[0]=-L;while(x<L){double a=fmin(fabs(x-pc[1]),fabs(x-pc[2])),s=hf+.12*fmax(0,a-w),dx=fmin(.05*s+1e-12,L-x),am=fmin(fabs(x+.5*dx-pc[1]),fabs(x+.5*dx-pc[2])),dI=dx/(hf+.12*fmax(0,am-w));if(out)while(j<m-1&&S_+dI>=j*out[m]){out[j]=x+dx*(j*out[m]-S_)/dI;j++;}S_+=dI;x+=dx;}if(out)while(j<m)out[j++]=L;return S_;}
+static void newz(void){double L=zn[nz-1],a=0,b=L;/* the widest fine stretch that fits the cells there are */for(int i=0;i<40;i++){double w=.5*(a+b);if(cells(w,L,0,0)<=nz-1)a=w;else b=w;}if(a<30*hf){printf("TOO FEW CELLS %g\n",a/hf);exit(5);}wfine=a/hf;if(wfine<wleast)wleast=wfine;
+  static double*o=0;if(!o)o=malloc((nz+2)*8);o[nz]=cells(a,L,0,0)/(nz-1);cells(a,L,o,nz);o[0]=-L;o[nz-1]=L;memcpy(zn,o,nz*8);z0=zn[0];for(int k_=0,i=0;k_<nz_;k_++){while(i<nz-2&&z0+k_*hf>=zn[i+1])i++;tz[k_]=i;}}
+static void follow(void){body();if(fabs(cb[1]-pc[1])<10*hf&&fabs(cb[2]-pc[2])<10*hf)return;double u0=UG+UK[1]+UK[2];if(!zo){zo=malloc(nz*8);YB=malloc(n*8);}memcpy(zo,zn,nz*8);pc[1]=cb[1];pc[2]=cb[2];newz();
+  for(int q=1;q<3;q++){memcpy(YB,Y[q],n*8);int o=0;for(int j=0;j<nz;j++){while(o<nz-2&&zn[j]>=zo[o+1])o++;double b=(zn[j]-zo[o])/(zo[o+1]-zo[o]);for(int i=0;i<nr;i++)Y[q][j*nr+i]=bnd(i,j)?0:(1-b)*YB[o*nr+i]+b*YB[(o+1)*nr+i];}}
+  memset(PH,0,n*8);field(PH,0,GB,1);fac(GB);locate();deposit();gravity();pushes(80);force();depth();{double d=UG+UK[1]+UK[2]-u0;jump+=d;jumpa+=fabs(d);regrids++;}}
+"""
+PATCH += [('/* ---- meetings */', FOLL + '/* ---- meetings */'), ('home[p]=-1;lostm+=k[p]?mc:ms;', 'if(BOOK){double m_=k[p]?mc:ms;gone+=m_*(.5*(vR[p]*vR[p]+vz[p]*vz[p]+vp[p]*vp[p])+at(PH,p)+(k[p]&&f[p]?at(Y[ONE?1:k[p]],p):0));}home[p]=-1;lostm+=k[p]?mc:ms;'),
+ ('P("box",BOX)', 'P("box",BOX)P("foll",FOLL)P("book",BOOK)P("nzf",NZF)'), ('  while(t<T){double cl=now();', '  while(t<T){if(FOLL&&t>0)follow();double cl=now();'), ('double E=kin()+UG+UK[1]+UK[2]+warm+freed-Ein;', 'double E=kin()+UG+UK[1]+UK[2]+warm+freed+gone-Ein;'),
+ ('printf("SIZE alpha=%.2f held', 'printf("FOLLOW %d book %d regrids=%ld jump=%.4e all=%.4e gone=%.4e bodies %.1f %.1f fine %.0f least %.0f\\n",FOLL,BOOK,regrids,jump,jumpa,gone,cb[1],cb[2],wfine,wleast);printf("SIZE alpha=%.2f held'),
+ ('fmax(far*1.02,BOX*RL),gr);\n', 'fmax(far*1.02,BOX*RL),gr);if(FOLL&&M2>0){double L_=zn[nz-1];nz=NZF;n=nr*nz;zn[nz-1]=L_;cb[1]=pc[1]=z1;cb[2]=pc[2]=z2;newz();}else FOLL=0;\n')]
 def text():
     s = clb1_build.text()
     for a, b in PATCH: assert s.count(a) == 1, (s.count(a), a); s = s.replace(a, b)

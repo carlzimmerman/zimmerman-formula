@@ -10,10 +10,10 @@ def know(g, s):
     known &= bool(g); say(('PASS ' if g else 'FAIL ') + s)
 def last(pt, rd, s, j):
     d = None
-    for k in range(3):
+    for k in range(4 if rd is read else 3):   # D11: this lane has four tries, RTG1 three
         x = rd(pt(s, j, k))
         if x: d = x
-        if x and (ok_(x) if 'pays' in x else abs(float(x['stray'])) <= .03): return x, True
+        if x and (ok_(x, k) if 'pays' in x else abs(float(x['stray'])) <= .03): return x, True
     return d, False
 def judge(s, j):
     d, good = last(path, read, s, j)
