@@ -30,11 +30,11 @@ static double field(const double*Y,double*g,double*ab,int L){double J=0;int ld=k
       double r[4]={-(1-T)/dR,(1-T)/dR,-T/dR,T/dR},z[4]={-(1-S)/dz,-S/dz,(1-S)/dz,S/dz},gR=r[0]*y0+r[1]*y1+r[2]*y2+r[3]*y3,gz=z[0]*y0+z[1]*y1+z[2]*y2+z[3]*y3,c1,c2,V,g2=gR*gR+gz*gz;
       if(L==1){c1=c2=1;V=.5*g2;}else{law(L,sqrt(g2)/A0,&c1,&c2,&V);V*=A0*A0;}J+=w*V;if(g)for(int p=0;p<4;p++)ge[p]+=w*c1*(gR*r[p]+gz*z[p]);
       if(ab){double c=g2>0?(c2-c1)/g2:0,b[4];for(int p=0;p<4;p++)b[p]=gR*r[p]+gz*z[p];for(int p=0;p<4;p++)for(int q=0;q<=p;q++)K[p][q]+=w*(c1*(r[p]*r[q]+z[p]*z[q])+c*b[p]*b[q]);}}
-    if(g)for(int p=0;p<4;p++)g[a[p]]+=ge[p];if(ab)for(int p=0;p<4;p++)for(int q=0;q<=p;q++)ab[(size_t)a[q]*ld+a[p]-a[q]]+=K[p][q];}}
-  if(ab)for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)if(bnd(i,j)){int c=j*nr+i;for(int d=1;d<=kd;d++){ab[(size_t)c*ld+d]=0;if(c-d>=0)ab[(size_t)(c-d)*ld+d]=0;}ab[(size_t)c*ld]=1;}
+    if(g)for(int p=0;p<4;p++)g[a[p]]+=ge[p];if(ab){int m=i*nz+j,o[4]={m,m+nz,m+1,m+nz+1};/* the matrix is numbered along z first: the narrower band */for(int p=0;p<4;p++)for(int q=0;q<=p;q++){int x=o[p],y=o[q];if(x<y){int t=x;x=y;y=t;}ab[(size_t)y*ld+x-y]+=K[p][q];}}}}
+  if(ab)for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)if(bnd(i,j)){int c=i*nz+j;for(int d=1;d<=kd;d++){ab[(size_t)c*ld+d]=0;if(c-d>=0)ab[(size_t)(c-d)*ld+d]=0;}ab[(size_t)c*ld]=1;}
   return J;}
 static void fac(double*ab){int N_=n,k=kd,l=kd+1,info;dpbtrf_("L",&N_,&k,ab,&l,&info);if(info){printf("FACTOR %d\n",info);exit(4);}}
-static void sol(double*ab,double*b){int N_=n,k=kd,l=kd+1,o=1,info;dpbtrs_("L",&N_,&k,&o,ab,&l,b,&N_,&info);}
+static void sol(double*ab,double*b){static double*q=0;if(!q)q=malloc(n*8);for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)q[i*nz+j]=b[j*nr+i];int N_=n,k=kd,l=kd+1,o=1,info;dpbtrs_("L",&N_,&k,&o,ab,&l,q,&N_,&info);for(int j=0;j<nz;j++)for(int i=0;i<nr;i++)b[j*nr+i]=q[i*nz+j];}
 static double dot(const double*a,const double*b){double s=0;for(int i=0;i<n;i++)s+=a[i]*b[i];return s;}static long newtons=0;static double lastdec=0;
 /* lowest point of J = Int V - sum m Y from the last Y, edge values kept; returns -J */
 static double solve(double*Y,const double*rho,int L,int itmax,double tol){static double*g=0,*d,*T;if(!g){g=malloc(n*8);d=malloc(n*8);T=malloc(n*8);}double J=0;
@@ -66,14 +66,14 @@ static void meet(double dt){int m=0;double Rx=0,zh=0;for(int p=0;p<N;p++)if(st[p
 static double AH,MB;static double hern(double x){double q=x/(x+AH);return MB*q*q;}
 static double gau(void){return sqrt(-2*log(1-rn()))*cos(2*M_PI*rn());}static int cmpd(const void*a,const void*b){double x=*(double*)a-*(double*)b;return x<0?-1:x>0;}
 #define NB 1500
-int main(int c,char**v){double a0=9.3603e-11,K=500,wb=900,T0=3,T=0,dt=.0005,itm=40,seed=1,nc=1.2e5,rat=20,flat=1,rest=0,pushon=1,tr=0,ext=300,keep=1.15,JJ=.35,rf=12,zf=1.6,cad=.02,ref=0;char*sh=0,*mat=0,*dump=0;
+int main(int c,char**v){double a0=9.3603e-11,K=500,wb=900,T0=3,T=0,dt=.0005,itm=40,seed=1,nc=1.2e5,rat=20,flat=1,rest=0,pushon=1,tr=0,ext=300,keep=1.15,JJ=.35,rf=12,zf=1.6,cad=.02,ref=0,outer=0;char*sh=0,*mat=0,*dump=0;
   for(int i=1;i<c;i++){char*q=v[i],*e=strchr(q,'=');if(!e){printf("? %s\n",q);return 3;}double x=atof(e+1);int hit=0;
 #define P(s,var) if(!strncmp(q,s "=",sizeof(s))){var=x;hit=1;}
 #define W(s,var) if(!strncmp(q,s "=",sizeof(s))){var=e+1;hit=1;}
-    P("a0",a0)P("k",K)P("q",QQ)P("wb",wb)P("t0",T0)P("t",T)P("dt",dt)P("seed",seed)P("nc",nc)P("rat",rat)P("flat",flat)P("rest",rest)P("push",pushon)P("tr",tr)P("ext",ext)P("hr",hR)P("hz",hZ)P("tg",TG)P("tau",TAU)P("keep",keep)P("cad",cad)P("ref",ref)P("itm",itm)W("shells",sh)W("matter",mat)W("dump",dump)if(!hit){printf("unknown %s\n",q);return 3;}}
+    P("a0",a0)P("k",K)P("q",QQ)P("wb",wb)P("t0",T0)P("t",T)P("dt",dt)P("seed",seed)P("nc",nc)P("rat",rat)P("flat",flat)P("rest",rest)P("push",pushon)P("tr",tr)P("ext",ext)P("hr",hR)P("hz",hZ)P("tg",TG)P("tau",TAU)P("keep",keep)P("cad",cad)P("ref",ref)P("outer",outer)P("itm",itm)W("shells",sh)W("matter",mat)W("dump",dump)if(!hit){printf("unknown %s\n",q);return 3;}}
   A0=a0*3.15576e16*3.15576e16/3.08568e19;H0=100*HUB*3.15576e16/3.08568e19;OM=OB*(1+FC)/HUB/HUB;OL=1-OM;D0=Y0/(1+Y0);E0=D0/(1-D0);WB2=wb*KMS*wb*KMS;KR=K*CM*200*KMS;if(T<=0)T=rest?T0+2:tofa(1);
   for(int i=0;i<(int)seed*7+20;i++)rn();gs^=(uint64_t)(seed*1e9);for(int i=0;i<20;i++)rn();
-  double gr=1+.08*hR/.3,gz=1+.1*hZ/.2;nr=axis(Rn,hR,rf,ext,gr);nz=axis(zn,hZ,zf,ext,gz);n=nr*nz;kd=nr+1;tR=look(Rn,nr,hR);tz=look(zn,nz,hZ);
+  double gr=1+.08*(outer?1:hR/.3),gz=1+.1*(outer?1:hZ/.2);/* outer=1: only the middle is finer */nr=axis(Rn,hR,rf,ext,gr);nz=axis(zn,hZ,zf,ext,gz);n=nr*nz;kd=nz+1;tR=look(Rn,nr,hR);tz=look(zn,nz,hZ);
 #define VEC(x) x=calloc(n,8)
   VEC(PH);VEC(Y);VEC(rb);VEC(rc);VEC(rq);VEC(tot);VEC(b_);VEC(vol);AB=malloc((size_t)n*(kd+1)*8);GB=malloc((size_t)n*(kd+1)*8);field(PH,0,GB,1);fac(GB);
   for(int j=0;j<nz-1;j++)for(int i=0;i<nr-1;i++){double dR=Rn[i+1]-Rn[i],dz=zn[j+1]-zn[j];for(int s=0;s<2;s++)for(int t=0;t<2;t++){double S=gp[s],Q=gp[t],w=4*M_PI*(Rn[i]+S*dR)*dR*dz*.25;int a=j*nr+i;vol[a]+=w*(1-S)*(1-Q);vol[a+1]+=w*S*(1-Q);vol[a+nr]+=w*(1-S)*Q;vol[a+nr+1]+=w*S*Q;}}

@@ -9,7 +9,7 @@ def key(j): return '%(tag)s|%(foot)s|%(rat)g|%(aa)g|%(tg)g|%(tau)g|%(nc)g|' % j 
 SETS = {
  'vote': [job(f, r, a, tag='vote') for f in FT for r, a in GR],
  'tests': [job(f, tag='rest', nc=40000, rest=1) for f in FT] + [job(f, tag='round', flat=0) for f in FT] + [job(f, tag='round', rat=60, aa=1, flat=0) for f in FT] + [job(f, tag='nopush', push=0, k=0) for f in FT] + [job(f, tag='nomeet', k=0) for f in FT],
- 'rows': [x for f in FT for r in (20, 60) for x in (job(f, r, 1, tag='grid', hr=.15, hz=.1, dt=.00025), job(f, r, 1, tag='bits', nc=2 * SPL * r), job(f, r, 1, tag='third', k=500 / 3), job(f, r, 1, tg=6, tau=2.5, tag='late'))],
+ 'rows': [x for f in FT for r in (20, 60) for x in (job(f, r, 1, tag='grid', hr=.15, hz=.1, dt=.00025, outer=1), job(f, r, 1, tag='bits', nc=2 * SPL * r), job(f, r, 1, tag='third', k=500 / 3), job(f, r, 1, tg=6, tau=2.5, tag='late'))],
  'more': [job(f, 20, 1, tag='step', dt=.00025) for f in FT] + [job(f, 20, 1, tag='seed', seed=2) for f in FT],
  'scan': [job(f, 20, 1, tag='scan', k=k) for f in FT for k in (0, 1, 5, 15, 50)]}
 def done(): return {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(LOG)} if os.path.exists(LOG) else {}
