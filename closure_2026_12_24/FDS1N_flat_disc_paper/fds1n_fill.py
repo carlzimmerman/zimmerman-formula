@@ -36,7 +36,8 @@ def values(R):
     v['SFOUR'] = rng(hist[:, 0], 2); k = next(i for i in range(hist.shape[1]) if (hist[:, i:] > .99).all()); v['TNINE'] = ('three', 'four', 'five', 'six', 'seven', 'eight', 'nine')[k]
     m = max(max(d['sz8'], d['sR8']) for d in V); v['COLDTXT'] = 'under %.0f\\kms\\ up and down and in and out' % np.ceil(m + 1e-9)
     n = [tuple(map(float, x)) for x in re.findall(r'speeds within ([\d.]+) per cent \(1\), pulls within ([\d.]+)', g)]; v['KA1V'], v['KA1P'] = '%.2f' % max(x[0] for x in n), '%.2f' % max(x[1] for x in n)
-    n = [tuple(map(float, x)) for x in re.findall(r'galaxy law at most ([\d.]+) dex \(0\.10\), from the round program at most ([\d.]+)', g)]; v['KA2A'], v['KA2B'] = '%.3f' % max(x[0] for x in n), '%.3f' % max(x[1] for x in n)
+    n = [tuple(map(float, x)) for x in re.findall(r'galaxy law at most ([\d.]+) dex \(0\.10\), from the round program at most ([\d.]+)', g)]; need4 = len(n) == 4; v['KA2A'], v['KA2B'], v['KA2C'], v['KA2D'] = ['%.3f' % max(x[i] for x in n[j::2]) for j in (0, 1) for i in (0, 1)] if need4 else ['CHECK'] * 4  # supply 20 votes, supply 60 beside
+    lim = {(int(a), b): c for a, b, c in re.findall(r'shared error +(\d+) per cent, (\w+) *: within 4 of the best up to a share of ([\d.]+)', out('fds1_limit.out'))}; v['LIMFIVE'], v['LIMTEN'] = ['%s and %s' % (lim[k, 'canonical'], lim[k, 'alt']) for k in (5, 10)]
     v['KA3'] = rng([d['share'] for d in pick(R, 'rest')], 2); e = max(abs(d['stray']) for d in pick(R, 'rest')); v['KA4'] = 'one part in %s' % ('100,000' if e <= 1.01e-5 else '10,000' if e <= 1.01e-4 else '1,000')
     v['SAB'] = ' and '.join('%.2f' % d['share'] for f in FT for d in pick(R, 'nopush', f)); v['NOMEET'] = ' and '.join('%.2f' % d['share'] for f in FT for d in pick(R, 'nomeet', f))
     return v
