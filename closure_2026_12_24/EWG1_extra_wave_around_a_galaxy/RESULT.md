@@ -57,6 +57,8 @@ Other theories with a clock carry a term c_a (D ln N)^2/(16 pi G): the clock's r
 
 **The price:** one more number by hand, and an extra wave everywhere, in empty space too, so C6 would be given up. It is **another action.** Its expansion, its halos and its preferred frame have not been checked, and it repairs none of the three failures on record (satellites, the Milky Way, galaxies in clusters).
 
+*(Added later the same day: it has been checked since, by another session in two programs, [CCT1](../CCT1_can_one_term_steady_the_action/RESULT.md).* **It steadies every halo tested, but by the letter of its own page the word is IT DOES NOT,** *claim H3, on both footings. A whole galaxy of 1e11 Msun today needs c_a of at least 3.80e-13 / 4.45e-13 (canonical / alt), and early heavy bodies need more, up to 8.6e-10 / 1.0e-9, so the 1e-10 above is not enough for all of them. That leaves 4 / 3 times of room below the pulsar limit, where the page asks 10; up to 3e11 Msun it is at least 12 / 10. The law, the expansion, the growth, gravity waves and the Solar System hold with it. The term is known since 2009 and is not on record.)*
+
 ## What this does not say
 
 - **What happens once the ripples are large.** They may stop growing at some size. Not computed. A ripple of one part in a million of the push already bends time as much as the whole galaxy does, by hand.
