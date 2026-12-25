@@ -41,7 +41,7 @@ def run(labels):
         if o.get("only") == "A": b = None
         if o.get("only") == "B": a = None
         lp, fr = L.make_lp(a, b, o.get("key", ft), o.get("fix"), o.get("sigp", (7.5, 1.5)), o.get("opt")); big = j in ("joint", "A", "B")
-        c, dg = L.sample(lp, fr, nw=40 if big else 32, nstep=4000 if big else 2400, burn=1200 if big else 900, seed=77); r = dict(lab=lab, post=L.summ(c, fr), diag=dg, sd=float(c[:, 0].std()), corr={L.NM[k]: round(float(np.corrcoef(c[:, 0], c[:, i])[0, 1]), 2) for i, k in enumerate(fr)})
+        c, dg = L.sample(lp, fr, nw=48, nstep=4000 if big else 2400, burn=1200 if big else 900, seed=77); r = dict(lab=lab, post=L.summ(c, fr), diag=dg, sd=float(c[:, 0].std()), corr={L.NM[k]: round(float(np.corrcoef(c[:, 0], c[:, i])[0, 1]), 2) for i, k in enumerate(fr)})
         json.dump(r, open(f"{W}/run_{ft}_{j}.json", "w")); print(lab, "done", f"{time.time()-t:.0f} s", dg, flush=True)
 if __name__ == "__main__":
     if sys.argv[1] == "prep": prep()

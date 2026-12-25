@@ -131,14 +131,14 @@ class Sample:
     def __init__(s, rows, LL, kind):
         s.n = len(rows); s.kind = kind; s.LL = None if LL is None else up(np.maximum(LL, -60.0)); s.R = np.array([r["R"] for r in rows]); s.Mb = np.array([r["Mb"] for r in rows]); s.e = 1 - np.minimum(np.array([r["q"] for r in rows]), 0.995)
         s.xR = s.R / r50hi(np.array([r["Mg"] for r in rows]) / 1.33)
-        if kind == "A": s.snc = np.array([r["snc"] for r in rows]); s.thr = np.array([r["thr"] for r in rows])
-        else: s.lW = np.log10(np.array([r["Wmax"] for r in rows]))
+        if kind == "A": s.snc = np.array([r["snc"] for r in rows]); s.own = np.array([r["snc"] / math.sqrt(r["W"]) for r in rows])
+        else: s.lS = np.log10(np.array([r["S"] for r in rows])); s.own = s.lS - .5 * np.log10(np.array([r["W"] for r in rows])) + 1.207; s.fast = np.array([r["survey"] == "FASHI" for r in rows])
         s.V = {}
     def setV(s, key, logg): s.V[key] = 0.5 * (np.asarray(logg) + np.log10(s.R * KPC)) - 3        # log10 km/s
     def take(s, m):
         o = object.__new__(Sample); o.__dict__.update(s.__dict__); o.n = int(np.sum(m)); o.V = {k: v[m] for k, v in s.V.items()}
         o.LL = s.LL[:, :, m]
-        for k in ("R", "Mb", "e", "xR", "snc", "thr", "lW"):
+        for k in ("R", "Mb", "e", "xR", "snc", "own", "lS", "fast"):
             if hasattr(s, k): setattr(o, k, getattr(s, k)[m])
         return o
 def lawg(Mb, R, a0): gN = G * Mb * MSUN / (R * KPC) ** 2; return np.log10(gN * nu(gN / a0))
@@ -151,15 +151,17 @@ def bil(T, sig, rt):
     a, fa = _w(sig, SF); b, fb = _w(rt, TF)
     return (1 - fa) * ((1 - fb) * T[a, b] + fb * T[a, b + 1]) + fa * ((1 - fb) * T[a + 1, b] + fb * T[a + 1, b + 1])
 F50A, F50B = up(W50A), up(W50B)
-def pdet(S, sig, rt):
-    if S.kind == "A": return phi(S.snc[:, None] / np.sqrt(bil(F50A, sig, rt))[None] - S.thr[:, None])
-    return phi((S.lW[:, None] - np.log10(bil(F50B, sig, rt))[None]) / 2 / 0.052)
+def pdet(S, sig, rt, lim):
+    """chance to be found at each u, and at the source's own width; survey limits are free (D3)"""
+    if S.kind == "A": return phi(S.snc[:, None] / np.sqrt(bil(F50A, sig, rt))[None] - lim[0]), phi(S.own - lim[0])
+    d = np.where(S.fast, lim[1], lim[2])
+    return phi((S.lS[:, None] - .5 * np.log10(bil(F50B, sig, rt))[None] + 1.207 + d[:, None]) / lim[3]), phi((S.own + d) / lim[3])
 OPT0 = dict(adc=True, det=True)
 def veff(S, key, D, sig, rt, adc):
     V2 = 10 ** (2 * S.V[key] + D) / (1 - np.exp(-S.xR / rt)) ** 2
     return 0.5 * np.log10(np.maximum(V2 - (KP * sig * sig if adc else 0), 1.0))
 def rice(e, e0, s): x = e * e0 / s ** 2; return np.log(e / s ** 2) - (e - e0) ** 2 / (2 * s * s) + np.log(special.i0e(x))
-def loglike(S, key, D, s, f, g, sig, rt, q0, eq, opt=OPT0):
+def loglike(S, key, D, s, f, g, sig, rt, q0, eq, lim=(6.5, 0, 0, .05), opt=OPT0):
     LV = veff(S, key, D, sig, rt, opt["adc"])
     K = np.exp(-.5 * ((LU[:, None] - LU[None, :]) / max(s / 2, 0.4 * DLU)) ** 2); K /= K.sum(0, keepdims=True)
     Lc = np.exp(bil(S.LL, sig, rt)) @ K
@@ -169,28 +171,30 @@ def loglike(S, key, D, s, f, g, sig, rt, q0, eq, opt=OPT0):
     pe = np.exp(rice(S.e[:, None], 1 - q[None], eq))
     num = f * (w * pe * Li).sum(1) + (1 - f) * (w * pe).sum(1) * Li.mean(1)
     if opt["det"]:
-        Pc = pdet(S, sig, rt) @ K; Pi = Pc[r, i] * (1 - t) + Pc[r, i + 1] * t; den = f * (w * Pi).sum(1) + (1 - f) * Pi.mean(1)
+        Pu, Po = pdet(S, sig, rt, lim); num = num * Po; Pc = Pu @ K; Pi = Pc[r, i] * (1 - t) + Pc[r, i + 1] * t; den = f * (w * Pi).sum(1) + (1 - f) * Pi.mean(1)
     else: den = 1.0
     return float(np.sum(np.log(np.maximum(num, 1e-300)) - np.log(np.maximum(den, 1e-12))))
 
 # ---------------------------------------------------------------- posterior and sampler
-NM = ["D", "s", "f", "sig", "rt", "q0", "gA", "eA", "gB", "eB"]
-LO = np.array([-1.6, .02, 0, 4, .02, .15, -1, .02, -1, .02]); HI = np.array([.8, .8, 1, 12, .8, .5, 3, .2, 3, .2])
+NM = ["D", "s", "f", "sig", "rt", "q0", "gA", "eA", "gB", "eB", "tA", "dF", "dA", "wB"]
+LO = np.array([-1.6, .02, 0, 4, .02, .15, -1, .02, -1, .02, 3.0, -.2, -.2, .03]); HI = np.array([.8, .8, 1, 12, .8, .5, 3, .2, 3, .2, 7.0, .8, .8, .3])
+ONLY = dict(A=("gA", "eA", "tA"), B=("gB", "eB", "dF", "dA", "wB")); MID = np.array([-.4, .25, .5, 7.5, .3, .3, 1, .1, 1, .1, 5.5, .2, .2, .08])
 def make_lp(SA, SB, key, fix=None, sigp=(7.5, 1.5), opt=None):
-    opt = {**OPT0, **(opt or {})}; fix = fix or {}; free = [k for k in range(10) if NM[k] not in fix and not (SA is None and NM[k] in ("gA", "eA")) and not (SB is None and NM[k] in ("gB", "eB"))]
-    base = np.array([-.4, .2, .5, 7.5, .3, .3, 1, .1, 1, .1]); [base.__setitem__(NM.index(k), v) for k, v in fix.items()]
+    opt = {**OPT0, **(opt or {})}; fix = fix or {}; free = [k for k in range(len(NM)) if NM[k] not in fix and not (SA is None and NM[k] in ONLY["A"]) and not (SB is None and NM[k] in ONLY["B"])]
+    if not opt["det"]: free = [k for k in free if NM[k] not in ("tA", "dF", "dA", "wB")]
+    base = MID.copy(); [base.__setitem__(NM.index(k), v) for k, v in fix.items()]
     def lp(p):
         if np.any(p < LO[free]) or np.any(p > HI[free]): return -np.inf
-        t = base.copy(); t[free] = p; D, s, f, sig, rt, q0, gA, eA, gB, eB = t
+        t = base.copy(); t[free] = p; D, s, f, sig, rt, q0, gA, eA, gB, eB = t[:10]; lim = t[10:]
         l = -.5 * (s / .2) ** 2 - .5 * ((sig - sigp[0]) / sigp[1]) ** 2
-        if SA is not None: l += loglike(SA, key, D, s, f, gA, sig, rt, q0, eA, opt)
-        if SB is not None: l += loglike(SB, key, D, s, f, gB, sig, rt, q0, eB, opt)
+        if SA is not None: l += loglike(SA, key, D, s, f, gA, sig, rt, q0, eA, lim, opt)
+        if SB is not None: l += loglike(SB, key, D, s, f, gB, sig, rt, q0, eB, lim, opt)
         return l
     return lp, free
 def sample(lp, free, nw=40, nstep=1500, burn=500, seed=1):
     """affine-invariant stretch moves (Goodman & Weare), half of the walkers against the other half."""
     rg = np.random.default_rng(seed); d = len(free); lo, hi = LO[free], HI[free]
-    c = np.array([-.4, .25, .5, 7.5, .3, .3, 1, .1, 1, .1])[free]; X = np.clip(c + .15 * (hi - lo) * rg.standard_normal((nw, d)), lo + 1e-3 * (hi - lo), hi - 1e-3 * (hi - lo)); L = np.array([lp(x) for x in X]); ch = []; acc = 0
+    c = MID[free]; X = np.clip(c + .15 * (hi - lo) * rg.standard_normal((nw, d)), lo + 1e-3 * (hi - lo), hi - 1e-3 * (hi - lo)); L = np.array([lp(x) for x in X]); ch = []; acc = 0
     for it in range(nstep):
         for h in (0, 1):
             me = np.arange(h, nw, 2); ot = np.arange(1 - h, nw, 2)

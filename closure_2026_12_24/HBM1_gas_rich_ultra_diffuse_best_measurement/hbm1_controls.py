@@ -1,5 +1,5 @@
 """HBM1 controls. usage: hbm1_controls.py plant K0 K1 | sparc | sum.  Prints no D of the real samples."""
-import sys, os, json, time, math, warnings; warnings.filterwarnings("ignore", category=RuntimeWarning)
+import pickle, sys, os, json, time, math, warnings; warnings.filterwarnings("ignore", category=RuntimeWarning)
 import numpy as np, hbm1_lib as L
 from scipy import special
 W = os.path.join(L.REPO, "_external_data", "hbm1")
@@ -39,7 +39,7 @@ def plant(k, Dt, key="canonical", n_ok=None):
                 c0, kk = st; v = r["v"][kk]; i, fi = min(int((x - L.LU[0]) / L.DLU), len(L.LU) - 2), 0; fi = (x - L.LU[i]) / L.DLU; a = float(np.clip(rg.normal(0, .25), -.6, .6)); T = 0
                 for (ii, wi) in ((i, 1 - fi), (i + 1, fi)): T = T + wi * (bilv(np.moveaxis(L.TA0[ii], 2, 0), p["sig"], p["rt"]) + a * bilv(np.moveaxis(L.TA1[ii], 2, 0), p["sig"], p["rt"]))
                 T = T / T.sum(); y = r["f"][kk] + r["S"] * 1e3 * np.interp(v - c0 - rg.normal(0, 8), L.VG, T)
-                n["thr"] = min(6.5, r["snc"] / math.sqrt(W50 * math.exp(rg.normal(0, .1)))); outA.append(n); LLA.append(L.line_like(v, y, r["rms"], c0))
+                n["W"] = W50 * math.exp(rg.normal(0, .1)); outA.append(n); LLA.append(L.line_like(v, y, r["rms"], c0))
             else:
                 n["W"] = max(W50 + max(r["eW"], .05 * W50) * rg.standard_normal(), 8); n["Wmax"] = max(n["W"], 10 ** (2 * (math.log10(r["S"]) + 1.207))); outB.append(n)
     SA = L.Sample(outA, np.array(LLA), "A"); SB = L.Sample(outB, np.array([L.width_like(r["W"], r["eW"], L.W50B) for r in outB]), "B")
@@ -47,9 +47,11 @@ def plant(k, Dt, key="canonical", n_ok=None):
     return p, SA, SB
 if sys.argv[1] == "plant":
     for k in range(int(sys.argv[2]), int(sys.argv[3])):
-        t = time.time(); Dt = 0.0 if k % 2 == 0 else -0.5; p, SA, SB = plant(k, Dt); res = dict(k=k, truth=p, nA=SA.n, nB=SB.n)
+        t = time.time(); Dt = 0.0 if k % 2 == 0 else -0.5; sk = f"{W}/sky_{k:02d}.pkl"
+        if not os.path.exists(sk): pickle.dump(plant(k, Dt), open(sk, "wb"))
+        p, SA, SB = pickle.load(open(sk, "rb")); res = dict(k=k, truth=p, nA=SA.n, nB=SB.n)
         for lab, a, b in (("joint", SA, SB),):
-            lp, fr = L.make_lp(a, b, "canonical"); c, d = L.sample(lp, fr, nw=40, nstep=2200, burn=900, seed=k); res[lab] = L.summ(c, fr); res[lab + "_diag"] = d; res["rank"] = float(np.mean(c[:, 0] < Dt))
+            lp, fr = L.make_lp(a, b, "canonical"); c, d = L.sample(lp, fr, nw=48, nstep=2200, burn=900, seed=k); res[lab] = L.summ(c, fr); res[lab + "_diag"] = d; res["rank"] = float(np.mean(c[:, 0] < Dt))
         json.dump(res, open(f"{W}/plant_{k:02d}.json", "w")); print(k, Dt, res["joint"]["D"], round(res["rank"], 2), d, f"{time.time()-t:.0f} s", flush=True)
 elif sys.argv[1] == "sparc":
     ME = json.load(open(os.path.join(L.R10, "raw10_meas.json"))); DATA = os.path.join(L.REPO, "real_research", "data"); inc = {}
