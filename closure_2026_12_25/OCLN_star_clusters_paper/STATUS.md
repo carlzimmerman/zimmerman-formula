@@ -25,5 +25,6 @@ Drafts 2 and 3 said the rules had been recorded in a *public* repository before 
 Writing them out exactly showed one sentence that said too much: the part of the motion we use is not wholly free of a star's depth, only the cluster's own motion drops out of it. Mended. New: the relation's speed has a floor set by the mass alone, for any round layout with the mass laid out like the stars (0.58 / 0.61 km/s in the middle, where we use 0.60 / 0.62), so another layout could ask for more speed but hardly for less. The test leans on the masses.
 
 ## Before it could be published
-1. A clean archive with rules, programs, outputs and the second writers' reports.
-2. Carl's yes.
+1. **Done 25 December:** the archive, `OCLN_archive_2026.zip`, built by `build_archive.py` from committed files alone (rules, programs, outputs, second writers' work, proofs, read-me, checksums). No star lists inside: Gaia's data are CC BY-NC and the catalogues belong to others; fetch programs and checksums are there instead. Unpacked elsewhere with the source data alone, the eight main readings gave the stored outputs again byte for byte, and the proofs were accepted. Rebuild it after any change to the paper.
+2. The paper's first page still says draft; a final version and Zenodo's form (title, summary, licence) are not made.
+3. Carl's yes.

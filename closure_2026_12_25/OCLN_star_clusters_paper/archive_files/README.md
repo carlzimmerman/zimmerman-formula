@@ -37,7 +37,7 @@ python3 O3/ocl3_read.py main
 python3 O1/second_program/s_read.py main
 python3 O3/second_program/s_sample.py         python3 O3/second_program/s_read.py
 ```
-They write over the stored outputs; keep a copy to compare.
+They write over the stored outputs (the second writers' programs print instead); keep a copy to compare. Tried on 25 December 2026 from an unpacked copy given only the source data: these eight runs gave the stored outputs again, byte for byte, and the proofs were accepted. The other rows and checks were not run again.
 
 ## Order of the work
 `HISTORY.txt` lists the public repository's commits for these folders. The times are when each was committed on our machine. The rules were committed before the readings, but went public only together with the results, the same day. Commit names inside some pages are those of our local copy and differ from the public ones.
