@@ -1,0 +1,35 @@
+"""SZE2's falls. python3 -u -B sze2_run.py SET[,SET..] PROCS -> _external_data/sze2/SET/*.txt, leaves out what is finished; a fall whose books stray by more than 3 per cent is run again at once with half and then a quarter of its step.
+Halos are HOP4's, read only. Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled"""
+import os, re, subprocess, sys
+from multiprocessing.pool import ThreadPool
+from sze2_build import halo, E
+A0 = {'canonical': 'a0=9.3603e-11', 'alt': 'a0=1.1312e-10'}; LAW = ['size=1', 'alpha=3']; G = ['orb=0']
+PAIR = {('1e10', 'equal'): ('5e9', '5e9'), ('1e10', 'three'): ('2.5e9', '7.5e9'), ('1e11', 'equal'): ('5e10', '5e10'), ('1e11', 'three'): ('2.5e10', '7.5e10'), ('3e11', 'equal'): ('1.5e11', '1.5e11'), ('3e11', 'three'): ('7.5e10', '2.25e11')}
+def grid(m, rs=('equal', 'three')): return [(f, m, r, h) for r in rs for h in (4, 10) for f in A0]
+Q = grid('1e11', ('equal',))
+# set: falls, switches, the step is divided by this
+SETS = {'known': ([('canonical', '1e11', 'equal', 4)], G, 1), 'zero': ([(f, '1e11', 'equal', 4) for f in A0], ['size=1', 'alpha=0'] + G, 1), 'control3': (grid('3e11'), G + ['one=1'], 2)}
+for m in ('1e11', '3e11', '1e10'): SETS['gentle_' + m] = (grid(m), LAW + G, 2 if m == '3e11' else 1); SETS['fast_' + m] = (grid(m), LAW, 2 if m == '3e11' else 1)
+for n, x in (('alpha1.5', ['alpha=1.5']), ('alpha6', ['alpha=6']), ('stream', ['read=2']), ('seed', ['seed=2'])): SETS['row_%s_gentle' % n] = (Q, LAW + G + x, 1); SETS['row_%s_fast' % n] = (Q, LAW + x, 1)
+SETS['real_3e11'] = (grid('3e11', ('equal',)), LAW + ['orb=.7'], 2)
+def path(s, j, k=0): return '%s/%s%s/%s_%s_%s_%d.txt' % (E, s, ('', '_half', '_quarter')[k], *j)
+def read(p):
+    if not os.path.exists(p): return None
+    t = open(p).read(); l = [q for q in t.split('\n') if q.startswith('RUN')]
+    if not l or 'CLAUSE' not in t: return None
+    d = dict(re.findall(r'(\S+?)=(\S+)', l[0])); d['line'] = l[0]; g = re.search(r'SIZE alpha=\S+ held=(\d+) back=(\d+)', t); d['held'], d['back'] = g.groups(); return d
+def one(s, j, k):
+    p = path(s, j, k); os.makedirs(os.path.dirname(p), exist_ok=True)
+    if read(p): return
+    f, m, r, h = j; a, b = PAIR[m, r]; M = float(m) / 1e11; part = SETS[s][2] * 2 ** k
+    x = ['t=%.3f' % (15 * M ** .25), 'box=7', 'ctr=1', 'last=.2', 'm1=' + a, 'm2=' + b, 'f1=' + halo(f, a, h), 'f2=' + halo(f, b, h), A0[f]] + SETS[s][1] + (['dt=%.7f' % (.0015 * M ** .25 / part)] if part > 1 else []) + (['tr=.5'] if s != 'known' else [])
+    with open(p, 'w') as o: subprocess.run(['nice', '-n', '8', E + '/sze2'] + x, stdout=o, env={**os.environ, 'VECLIB_MAXIMUM_THREADS': '1'})
+def go(x):
+    s, j = x
+    for k in range(3):
+        one(s, j, k); d = read(path(s, j, k))
+        if not d or abs(float(d['stray'])) <= .03: break
+    print('done', s, *j, 'step/%d' % (SETS[s][2] * 2 ** k), ' '.join('%s=%s' % (q, d[q]) for q in ('OK', 'worst', 'at', 'lesser', 'free', 'stray', 'rested', 'held', 'broken')) if d else 'NO RUN', flush=True)
+if __name__ == '__main__':
+    J = [(s, j) for s in sys.argv[1].split(',') for j in SETS[s][0]]
+    with ThreadPool(int(sys.argv[2])) as p: p.map(go, J, chunksize=1)

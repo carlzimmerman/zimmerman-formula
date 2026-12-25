@@ -1,0 +1,41 @@
+"""SZE2: OWH8's law in HOP4's collision program (hop4a.c by way of CLB1's text, both read only). Every change is made here, on a text that must be found exactly once.
+size=1: a halo of calm mass N has the energy -(2/3) alpha (G a0)^(1/2) N^(3/2). In a touch the bit that sets the more energy free by going over goes, if it sets any free; what is free becomes warmth, and warmth never pays (3'');
+  a bit at rest in both halos goes to the one with the greater part of the calm charge at its place if that sets energy free (4''); a breaking has to pay for leaving the halo, from the motion of the two (D1 of OWH8). size=0: HOP4's program.
+"freed" keeps the books of the energy of size too. Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled"""
+import os, subprocess, sys
+H = os.path.dirname(os.path.abspath(__file__)); E = os.path.normpath(H + '/../../_external_data/sze2'); sys.path.insert(0, H + '/../CLB1_two_repairs_together')
+import clb1_build
+from clb1_build import halo, HAL
+HEAD = r'''static int SIZE=0;static double ALPHA=3,MN[3],sized=0;static long held=0,back=0,sat=0;
+static double csz(double x){return x>0?2./3*ALPHA*sqrt(G*A0)*x*sqrt(x):0;}
+static double cout_(int q){return (csz(MN[q])-csz(MN[q]-mc))/mc;}static double cin_(int q){return (csz(MN[q]+mc)-csz(MN[q]))/mc;}
+static void goes(int s,int t,int g,double Y,double gain){MN[(int)k[s]]-=mc;MN[g]+=mc;freed-=mc*(gain+Y);warm+=mc*gain;paid+=mc*Y;k[s]=g;fl[s]=1;jl[nj]=s;jo_[nj]=t;jpay[nj++]=Y;joins++;}
+static void leaf('''
+BRK = r'''    int hs=0;if(SIZE&&w2>=WB2){double yi=k[i]==1?dep1[i]:dep2[i],yj=k[j]==1?dep1[j]:dep2[j],need=(ci?cout_(k[i])-yi:0)+(cj?cout_(k[j])-yj:0);
+      if(.25*w2>=need){double le=need>0?need:0,q=1-sqrt(1-4*le/w2);vR[i]-=.5*q*dR;vz[i]-=.5*q*dz;vp[i]-=.5*q*dp;vR[j]+=.5*q*dR;vz[j]+=.5*q*dz;vp[j]+=.5*q*dp;sized+=mc*le;freed+=mc*((ci?cout_(k[i]):0)+(cj?cout_(k[j]):0)+(need<0?-need:0));nbrk++;if(ci){f[i]=0;MN[(int)k[i]]-=mc;}if(cj){f[j]=0;MN[(int)k[j]]-=mc;}continue;}
+      held++;hs=1;}
+    if(!hs&&w2>=WB2){if(BXX<1'''
+JON = r'''cross++;if(SIZE){u[i]+=.5*E;u[j]+=.5*E;if(NOGO)continue;double Yi=k[i]==1?dep2[i]-dep1[i]:dep1[i]-dep2[i],Yj=k[j]==1?dep2[j]-dep1[j]:dep1[j]-dep2[j],a_=cin_(k[j])-cout_(k[i]),b_=cin_(k[i])-cout_(k[j]),gi=fl[i]?-1e30:a_-Yi,gj=fl[j]?-1e30:b_-Yj,g_=gi>gj?gi:gj,l_=gi>gj?gj:gi;
+      if(l_>-1e29&&l_<0&&.25*w2>=-l_)back++;if(g_>0){int s=gi>gj?i:j,t=s==i?j:i;u[s]+=.5*g_;u[t]+=.5*g_;goes(s,t,k[t],s==i?Yi:Yj,g_);}continue;}int S=-1;'''
+RST = r'''#define SPO(p,a) ({double x_=vR[p],y_=vz[p],w_=vp[p];if(READ==1)y_-=Vk[a];else{double*w=sv[a];double n_=w[3]>0?w[3]:1;x_-=w[0]/n_;y_-=w[1]/n_;w_-=w[2]/n_;}x_*x_+y_*y_+w_*w_;})
+  if(SIZE&&!ONE&&!NOGO){int c[3]={0};for(int s=lo;s<hi;s++){int p=kp[s].p;if(f[p])c[(int)k[p]]++;}int g=c[1]>=c[2]?1:2,l=3-g;if(c[l]>0&&c[g]>c[l])for(int s=lo;s<hi;s++){int p=kp[s].p;if(f[p]&&!fl[p]&&k[p]==l&&SPD(p,l)<REST2&&SPO(p,g)<REST2){double Y=g==1?dep1[p]-dep2[p]:dep2[p]-dep1[p],z_=cin_(g)-cout_(l)-Y;if(z_>0){u[p]+=z_;goes(p,-1,g,Y,z_);rested++;}}}}
+  if(!ONE&&!NOGO&&!SIZE){int c[3]'''
+# known answer: 40 bits in one place, 30 of halo 1 (deep) and 10 of halo 2; all calm; boxv: speed of every bit of halo 2 against halo 1's, the bits of a halo at rest in it
+BOX = r'''  if(test==12){Zk[1]=Zk[2]=0;Vk[1]=0;Vk[2]=boxv*KMS;nj=0;SIZE=1;MN[1]=3e11;MN[2]=1e11;double c1=cout_(1),c2=cout_(2),yd=boxy*(c1-c2),e0=0,e1=0,w0=0,w1=0;long go=0,wrong=0;double s0=csz(MN[1])+csz(MN[2]);dtm=1e-12;
+    for(int s=0;s<40;s++){kp[s].p=s;f[s]=1;fl[s]=0;k[s]=s<30?1:2;u[s]=0;dep1[s]=yd;dep2[s]=0;vR[s]=vp[s]=0;vz[s]=k[s]==2?Vk[2]:0;e0+=.5*mc*vz[s]*vz[s];}
+    leaf(0,40,0,1,0,1);for(int s=0;s<40;s++){e1+=.5*mc*(vR[s]*vR[s]+vz[s]*vz[s]+vp[s]*vp[s]);w1+=mc*u[s];if(s>=30&&k[s]==1)go++;if(s<30&&k[s]!=1)wrong++;}double s1=csz(MN[1])+csz(MN[2]);
+    printf("BOX3 at %.0f km/s, line %.1f, push takes %.2f of the gain: %ld of 10 go to the greater halo, %ld of 30 the other way; warmth over (energy of size set free less energy of the push) %.9f; books %.3e of it\n",boxv,sqrt(REST2)/KMS,boxy,go,wrong,go+wrong?w1/((s1-s0)-paid):1,(e1-e0+warm+freed+paid)/fmax(w1,1e-99));return 0;}
+  if(test==13){ /* the price of a breaking: pairs of one halo at boxv km/s */
+    int m=400;long tb=0;double w=boxv*KMS;SIZE=1;MN[1]=boxn;MN[2]=0;Vk[1]=Vk[2]=0;dtm=1e-4;double Vv=M_PI*1.;double pr=.5*m*(m-1.)*KR*mc*dtm/Vv;while(pr>1){dtm*=.5;pr*=.5;}double d=0;for(int rep=0;rep<4000;rep++){MN[1]=boxn;freed=warm=sized=0;double e0=0,e1=0;for(int s=0;s<m;s++){kp[s].p=s;k[s]=1;f[s]=1;fl[s]=0;u[s]=0;dep1[s]=boxy*KMS*KMS;dep2[s]=0;vz[s]=vp[s]=0;vR[s]=s%2?w:0;e0+=.5*mc*vR[s]*vR[s];}long b0=nbrk;leaf(0,m,0,1,0,1);for(int s=0;s<m;s++)e1+=.5*mc*(vR[s]*vR[s]+vz[s]*vz[s]+vp[s]*vp[s]);double nb=0;for(int s=0;s<m;s++)if(!f[s])nb++;d+=fabs(e1-e0+warm+freed-nb*mc*boxy*KMS*KMS);tb+=nbrk-b0;}
+    double need=2*(cout_(1)-boxy*KMS*KMS);printf("BOX4 at %.0f km/s, two can pay from %.1f km/s on: %ld broke, %ld held; books off by %.2e of the motion\n",boxv,need>0?2*sqrt(need)/KMS:0,tb,held,d/4000/(.5*mc*m/2*w*w));return 0;}
+'''
+PATCH = [('static void leaf(', HEAD), ('    if(w2>=WB2){if(BXX<1', BRK), ('cross++;int S=-1;', JON), ('  if(!ONE&&!NOGO){int c[3]', RST), ('P("brest",brest)', 'P("brest",brest)P("size",SIZE)P("alpha",ALPHA)P("boxv",boxv)P("boxy",boxy)P("boxn",boxn)'), ('double brest=0,', 'double boxv=0,boxy=0,boxn=1e12,brest=0,'),
+ ('  if(test==9||test==10){', BOX + '  if(test==9||test==10){'), ('dtm=dt;nj=0;tree(', 'dtm=dt;nj=0;if(SIZE){MN[1]=MN[2]=0;for(int p=0;p<N;p++)if(k[p]&&f[p])MN[(int)k[p]]+=mc;}tree('),
+ ('printf("CLAUSE spared=%ld', 'printf("SIZE alpha=%.2f held=%ld back=%ld sized=%.3e at the end %.3e and %.3e calm\\n",ALPHA,held,back,sized,MN[1],MN[2]);printf("CLAUSE spared=%ld')]
+def text():
+    s = clb1_build.text()
+    for a, b in PATCH: assert s.count(a) == 1, (s.count(a), a); s = s.replace(a, b)
+    return s
+if __name__ == '__main__':
+    os.makedirs(E, exist_ok=True); open(E + '/sze2.c', 'w').write(text())
+    subprocess.check_call(['/usr/bin/clang', '-O3', '-mcpu=native', '-ffast-math', '-w', '-DACCELERATE_NEW_LAPACK', '-o', E + '/sze2.new', E + '/sze2.c', '-framework', 'Accelerate', '-lm']); os.replace(E + '/sze2.new', E + '/sze2'); print('built')
