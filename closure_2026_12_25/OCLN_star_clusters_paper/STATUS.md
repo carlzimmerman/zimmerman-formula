@@ -6,6 +6,8 @@
 - `ocln_check.py`: every number of the draft against the stored outputs (exit 0 only if all hold).
 - `ocln_own_formula.py`, `ocln_shuffle.py`: two looks made for the paper, after the readings; no word hangs on them.
 - `ocln_figures.py`: the two figures, from stored outputs.
+- `lean/`: the paper's formulas proved in Lean 4 (27 statements, ten altered versions proved false; `lean/build.py` compiles all from source, `lean/build.out` its last word). The mathematics only: no measurement, no fit, no verdict.
+- `ocln_floor.py`: the least speed the relation can ask for, for the 264 clusters.
 
 - `ocln_after_review.py`, `ocln_fast_stars.py`: the points of a hostile review of draft 1, worked out again with our own code. They changed the paper's main sentence.
 
@@ -19,7 +21,9 @@ OCL3 (709 and 723 small clusters not read before, Gaia DR4, two programs) came o
 ## Draft 4: a wrong sentence taken back
 Drafts 2 and 3 said the rules had been recorded in a *public* repository before the readings. They had been committed before (OCL1 07:19, read 07:20; OCL2 09:54, read 09:56), but went public with the results (07:37 and 10:02). The paper now says so.
 
+## Draft 5: the formulas proved
+Writing them out exactly showed one sentence that said too much: the part of the motion we use is not wholly free of a star's depth, only the cluster's own motion drops out of it. Mended. New: the relation's speed has a floor set by the mass alone, for any round layout with the mass laid out like the stars (0.58 / 0.61 km/s in the middle, where we use 0.60 / 0.62), so another layout could ask for more speed but hardly for less. The test leans on the masses.
+
 ## Before it could be published
-1. Lean files for the algebra used (Newton's and the deep law's width of a Plummer ball, the strength A), as in earlier records.
-2. A clean archive with rules, programs, outputs and the second writers' reports.
-3. Carl's yes.
+1. A clean archive with rules, programs, outputs and the second writers' reports.
+2. Carl's yes.
