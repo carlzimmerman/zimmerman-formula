@@ -24,7 +24,7 @@ By distance alone all four say LEANS NEWTON. The rules allow no stronger word on
 
 ## What is new here
 
-1. **A second, separate set of pairs.** Earlier lanes shared one list and threw these pairs out. For a solved star Gaia's main table gives the motion of the double's centre. That was checked on distances only: both stars of a pair agree within their errors at every orbital period.
+1. **A separate set of pairs.** Earlier lanes threw these pairs out. (WBM7's 27,316 other unused pairs failed their own check.) For a solved star Gaia's main table gives the motion of the double's centre. That was checked on distances only: both stars of a pair agree within their errors at every orbital period.
 2. **These pairs have other orbit shapes than ordinary ones.** At 2 to 4.5 thousand au they are clearly rounder (alpha 0.78 and 0.84 in the two programs; ordinary pairs 1.60), and their speeds point less along the line between the stars. Both programs find it (chance 0.001 or less that ordinary shapes hold).
 3. **The shapes move the answer by 0.3 to 0.4.** With ordinary shapes both programs sit on Newton (0.06 / 0.06 mended, -0.10 / -0.04 blind) and 4 to 5 errors from the law. **Those numbers may not be quoted as the result:** the pairs' own directions rule those shapes out.
 
