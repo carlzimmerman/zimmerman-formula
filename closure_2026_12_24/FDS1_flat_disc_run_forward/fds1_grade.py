@@ -46,6 +46,9 @@ for f in F.FT:
             if len(R) == 2 and word(f, [r for _, r in R]) != w: T.append(name)
         for j, r in sorted(got('scan', f), key=lambda x: x[0]['o']['k']): say('  scan, no vote, K %g: share %.3f, strength %.3f; %.1f km/s at the Sun, %.1f at 20 kpc; random speeds at the Sun up and down %.1f, in and out %.1f km/s; by billion years %s' % (j['o']['k'], r['share'], r['strength'], r['V8'], r['V20'], r['sz8'], r['sR8'], ' '.join('%.2f' % x for x in r['hist'])))
         for j, r in got('spin', f): say('  spin, no vote, %g of the bits go round the same way: share %.3f, strength %.3f; %.1f km/s at the Sun, %.1f at 20 kpc; the calm charge turns at %.1f km/s at 8 kpc and %.1f at 20; by billion years %s' % (j['o']['spin'], r['share'], r['strength'], r['V8'], r['V20'], r['vp8'], r['vp20'], ' '.join('%.2f' % x for x in r['hist'])))
+        for t, name in (('twin', 'no meetings after 3 billion years, as in the blind program'), ('fine', 'the same at a quarter of the first step'), ('thirdhalf', 'meetings a third, half the step')):
+            for j, r in got(t, f): say('  beside, %s, %s: share %.3f, strength %.3f; %.1f km/s at the Sun, %.1f at 20 kpc; random speeds at the Sun %.1f and %.1f km/s; by billion years %s' % (name, nm(j), r['share'], r['strength'], r['V8'], r['V20'], r['sz8'], r['sR8'], ' '.join('%.2f' % x for x in r['hist'])))
+        for j, r in got('restk0', f): say('  beside, the flat state at rest, no meetings, step %g: share %.3f, energy off by %.6f of the field, random speeds at the Sun %.1f and %.1f km/s' % (j['o']['dt'], r['share'], r['stray'], r['sz8'], r['sR8']))
         for t in ('step', 'seed'):
             for j, r in got(t, f): say('  beside, %s, %s: share %.3f, strength %.3f' % ({'step': 'half the step', 'seed': 'a second draw'}[t], nm(j), r['share'], r['strength']))
         nrow = sum(len(got(t, f)) for t in ('grid', 'bits', 'third', 'late'))
