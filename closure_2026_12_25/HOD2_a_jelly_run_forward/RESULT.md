@@ -1,6 +1,6 @@
 # HOD2 result: a dark energy that remembers its shape sags beside a growing disc, but not all the way. Alt: IT HOLDS IN TIME, FRAGILE and NOT SETTLED, with 3 of 4 growths and none to spare. Canonical: HALF WAY
 
-2026-12-25. [Page](FROZEN_CRITERIA.md) 98eda5009c (alone, before the programs), [departures](DEPARTURES.md), addenda [A](ADDENDUM_A.md) and [B](ADDENDUM_B.md) (each alone, before its runs), numbers in [`hod2_grade.out`](hod2_grade.out) and [`hod2_compare.out`](hod2_compare.out), every run in [`inputs/runs.txt`](inputs/runs.txt). Blind second program: [HOD2B](../HOD2B_blind_jelly/RESULT_BLIND.md). **Adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 FITTED; the stiffness (1), the speed at which the shape is set (30 km/s), K, q and w_b by hand. Footings canonical / alt, never pooled.
+2026-12-25. [Page](FROZEN_CRITERIA.md) 98eda5009c (alone, before the programs), [departures](DEPARTURES.md), addenda [A](ADDENDUM_A.md), [B](ADDENDUM_B.md) and [C](ADDENDUM_C.md) (each alone, before its runs), numbers in [`hod2_grade.out`](hod2_grade.out) and [`hod2_compare.out`](hod2_compare.out), every run in [`inputs/runs.txt`](inputs/runs.txt). Blind second program: [HOD2B](../HOD2B_blind_jelly/RESULT_BLIND.md). **Adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 FITTED; the stiffness (1), the speed at which the shape is set (30 km/s), K, q and w_b by hand. Footings canonical / alt, never pooled.
 
 **The question.** As a fluid the cold dark energy lies down on the disc of a growing galaxy, and the Milky Way speaks against that ([FDS1](../../closure_2026_12_24/FDS1_flat_disc_run_forward/RESULT.md)). At rest, a charge that remembers its shape would stay up ([JLY1](../../closure_2026_12_24/JLY1_calm_charge_that_holds_its_shape/RESULT.md)). Does it stay up while the galaxy grows?
 
@@ -29,6 +29,8 @@ Share: 0 round, 1 flat on the disc. Chi-square of one Milky Way with free ordina
 
 (+ ONE MILKY WAY DOES IT, ~ STRAINED.) By the addenda's lines the alt word stands at 0.6 and at 0.4 kpc, 3 of 4 each time. It is **NOT SETTLED**: a share still moves by 0.21 in the last step, line 0.10. Twice the bits at 0.6 kpc give the same share (0.56), so it is the grid's spacing, not the number of bits.
 
+**The canonical word was read on the coarse grid only.** Its supply 20, growth 0.5 goes 0.37, 0.47, 0.74 (49.0, 51.2, 59.7, FAILS each time) as the grid gets finer. The other three growths are being run at 0.4 kpc by [addendum C](ADDENDUM_C.md), which can only lower the word.
+
 ## The blind second program
 
 Lines fixed in its brief: shares within 0.15, strengths within 0.05. It ran supply 20 only.
@@ -36,11 +38,11 @@ Lines fixed in its brief: shares within 0.15, strengths within 0.05. It ran supp
 | | second program | voted grid | finer grids |
 |---|---|---|---|
 | canonical, 1 | 0.95, FAILS 65.0 | 0.90 AGREE | 0.93 AGREE |
-| canonical, 0.5 | 0.71, FAILS 57.3 | 0.37 **DO NOT AGREE** | to follow |
+| canonical, 0.5 | 0.71, FAILS 57.3 | 0.37 **DO NOT AGREE** | 0.47 at 0.6 kpc **DOES NOT**, 0.74 at 0.4 kpc AGREE |
 | alt, 1 | 1.02, FAILS 61.8 | 0.84 **DO NOT AGREE** | 0.96 AGREE |
 | alt, 0.5 | 0.67, STRAINED 52.8 | 0.34 **DO NOT AGREE** | 0.56 and 0.62 AGREE |
 
-So the voted grid is contradicted in 3 of 4, and the finer grids are borne out in every pair there is. Its own numbers do not climb further on a finer grid (0.65, 0.71, 0.68 at 0.9, 0.6 and 0.45 kpc, canonical, 0.5). Its author warns that its runs wander by as much as the lines, most of all at growth 1.
+So the voted grid is contradicted in 3 of 4. The 0.6 kpc grid agrees in 3 of 4 and the 0.4 kpc grid in both pairs there are. (**Corrected 2026-12-25:** this page and its commit message first said that the finer grids agree in every pair; the canonical run at 0.6 kpc, which came in later, does not.) Its own numbers do not climb further on a finer grid (0.65, 0.71, 0.68 at 0.9, 0.6 and 0.45 kpc, canonical, 0.5). Its author warns that its runs wander by as much as the lines, most of all at growth 1.
 
 **What that leaves of the alt word.** Three growths must pass and only three do. The second program has seen one of them (20, 0.5: passes, STRAINED). The two with supply 60 rest on the first program alone.
 
