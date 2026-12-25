@@ -64,7 +64,7 @@ def numbers(D, v, F, w, ft):
     return np.array(F(D, v, w) + [W.gamma(D["gN"], x, ft, MOD, range(900, 904))[0]] + [q[ok & (b == j)].mean() for j in range(5)] + [np.log(np.median(x[s & (D["err"] > m)]) / np.median(x[s & (D["err"] <= m)]))])
 
 
-MOD = W.model_medians()
+MOD = W.model_medians(); SYS = .1
 
 
 def cal(row, ft, tr, n, seed):
@@ -83,15 +83,15 @@ def forecast():
     for row in ROWS:
         if OWN and row == "pubshape": continue
         for ft in ("can", "alt"):
-            N, L = got(row, ft, 0), got(row, ft, 1); eN, eL = np.hypot(half(N[:, 0]), .1), np.hypot(half(L[:, 0]), .1); print("%-9s %s pairs %d | Newton skies beta %.2f, error %.2f, h %.3f; law's skies %.2f, %.2f | if Newton holds %.1f errors from the law, if the law holds %.1f from Newton | gamma %.3f / %.3f" % (row, ft, len(setup(row)[0]["s"]), N[:, 0].mean(), eN, N[:, 2].mean(), L[:, 0].mean(), eL, (L[:, 0].mean() - N[:, 0].mean()) / eL, (L[:, 0].mean() - N[:, 0].mean()) / eN, N[:, 4].mean(), L[:, 4].mean()))
+            N, L = got(row, ft, 0), got(row, ft, 1); eN, eL = np.hypot(half(N[:, 0]), SYS), np.hypot(half(L[:, 0]), SYS); print("%-9s %s pairs %d | Newton skies beta %.2f, error %.2f, h %.3f; law's skies %.2f, %.2f | if Newton holds %.1f errors from the law, if the law holds %.1f from Newton | gamma %.3f / %.3f" % (row, ft, len(setup(row)[0]["s"]), N[:, 0].mean(), eN, N[:, 2].mean(), L[:, 0].mean(), eL, (L[:, 0].mean() - N[:, 0].mean()) / eL, (L[:, 0].mean() - N[:, 0].mean()) / eN, N[:, 4].mean(), L[:, 4].mean()))
 
 
 def judge(row, M):
     """one row on both footings: distances from Newton and from the law, the second way, the gates"""
     D, o = setup(row); v = M[D["row"]]; out = {}
     for ft in ("can", "alt"):
-        w = weights(D, o, ft); r = numbers(D, v, Fit2(row, ft), w, ft); N, L = got(row, ft, 0), got(row, ft, 1); eN, eL = np.hypot(half(N[:, 0]), .1), np.hypot(half(L[:, 0]), .1); zN, zL = (r[0] - N[:, 0].mean()) / eN, (r[0] - L[:, 0].mean()) / eL; S = N if abs(zN) < abs(zL) else L
-        gam = lambda A: (A[:, 4] - N[:, 4].mean()) / (L[:, 4].mean() - N[:, 4].mean()); sh = gam(r[None])[0]; dif = sh - r[0]; dS = gam(S) - S[:, 0]; zg = (dif - dS.mean()) / np.hypot(half(dS), .1)
+        w = weights(D, o, ft); r = numbers(D, v, Fit2(row, ft), w, ft); N, L = got(row, ft, 0), got(row, ft, 1); eN, eL = np.hypot(half(N[:, 0]), SYS), np.hypot(half(L[:, 0]), SYS); zN, zL = (r[0] - N[:, 0].mean()) / eN, (r[0] - L[:, 0].mean()) / eL; S = N if abs(zN) < abs(zL) else L
+        gam = lambda A: (A[:, 4] - N[:, 4].mean()) / (L[:, 4].mean() - N[:, 4].mean()); sh = gam(r[None])[0]; dif = sh - r[0]; dS = gam(S) - S[:, 0]; zg = (dif - dS.mean()) / np.hypot(half(dS), SYS)
         lik = np.mean(S[:, 3] > r[3]); q = S[:, 5:10]; c2 = (((r[5:10] - q.mean(0)) / q.std(0, ddof=1)) ** 2).sum(); g4 = (r[10] - S[:, 10].mean()) / S[:, 10].std(ddof=1)
         out[ft] = dict(beta=r[0], scale=r[1], h=r[2], zN=zN, zL=zL, eN=eN, eL=eL, share=sh, sharerr=half(gam(S)), zg=zg, gamma=r[4], likelier=lik, chi2=c2, pdir=float(chi2.sf(c2, 5)), q=r[5:10].round(3).tolist(), qs=q.mean(0).round(3).tolist(), g4=g4, g4raw=r[10], g4sky=S[:, 10].mean(), base=(N[:, 0].mean(), L[:, 0].mean()), n=len(D["s"]))
     return out
