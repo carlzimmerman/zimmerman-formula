@@ -12,6 +12,8 @@ SETS = {'still': [still(f, a) for a in (1, 30) for f in FT],
  'known': [disc(f, 'zero', al=0) for f in FT] + [disc(f, 'round', flat=0) for f in FT] + [disc(f, 'melts', vt=0) for f in FT],
  'vote': [disc(f, rat=r, aa=a) for r, a in ((20, 1), (20, .5), (60, 1), (60, .5)) for f in FT],
  'rows': [j for f in FT for j in (disc(f, 'softer', al=.3), disc(f, 'firmer', al=3), disc(f, 'set15', vs=15, vt=15), disc(f, 'set60', vs=60, vt=60), disc(f, 'bits', nc=2 * R1.SPL * 20), disc(f, 'grid', he=.6), disc(f, 'late', tg=6., tau=2.5), disc(f, 'slow', tg=6., tau=10.), disc(f, 'third', k=500 / 3))]}
+SETS['tail'] = SETS['rows'][:13:-1]  # the last four rows from the end, to share the work; a finished run is skipped
+SETS['added'] = [disc('alt', 'grid', aa=.5, he=.6), disc('alt', seed=2), disc('alt', seed=3), disc('alt', 'grid', rat=60, he=.6), disc('alt', 'grid', rat=60, aa=.5, he=.6), disc('alt', 'third', aa=.5, k=500 / 3), disc('alt', 'third', rat=60, k=500 / 3)]  # addendum A
 def done(): return {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(LOG)} if os.path.exists(LOG) else {}
 def one(j):
     k = key(j)

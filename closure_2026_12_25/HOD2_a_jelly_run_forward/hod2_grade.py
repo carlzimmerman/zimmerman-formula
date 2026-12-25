@@ -32,5 +32,13 @@ def main():
         for j in R.SETS['rows']:
             l = get(j) if j['foot'] == f else None
             if l: out('  row ' + row(j, l, fit(f, l)))
+    # MWF1's own seven rows on the voting runs
+    if len(W) == 2:
+        N7 = G.np; K, EK = G.K, G.EK; mk = G.mk
+        S7 = {'disc 2.64 +- 0.13': dict(pri=mk(0, 2.64, .13)), 'column +- 2.1': dict(pri=mk(1, 33.1, 2.1)), 'bulge 1.56 +- 0.3': dict(pri=mk(2, 1.56e10, .3e10)), 'bulge 0.70 +- 0.1': dict(pri=mk(2, .70e10, .1e10)), "5 per cent added to each pull's error": dict(dK=(K, N7.hypot(EK, .05 * K))), 'Monari alone at the Sun': G.ROWS['Monari alone at the Sun'], 'eps 0': dict(eps=0.)}
+        out("\n== MWF1's own rows on the voting runs: chi-square, + ONE MILKY WAY DOES IT, ~ STRAINED, x FAILS; passes of 4 ==")
+        for f in FT:
+            for n, k in S7.items():
+                T = [fit(f, get(j), **k) for j in R.SETS['vote'] if j['foot'] == f]; c = sum(o['word'] != 'FAILS' for o in T); out('  %-9s %-38s %s  %d of 4%s' % (f, n, ' '.join('%5.1f%s' % (o['chi2'], {'O': '+', 'S': '~', 'F': 'x'}[o['word'][0]]) for o in T), c, '' if (c >= 3) == (W[f] == 'IT HOLDS IN TIME') else '  TURNS IT'))
     out('\nknown answers: %d of %d pass' % (sum(ok.values()), len(ok))); open(H + '/hod2_grade.out', 'w').write('\n'.join(LINES) + '\n')
 if __name__ == '__main__': main()
