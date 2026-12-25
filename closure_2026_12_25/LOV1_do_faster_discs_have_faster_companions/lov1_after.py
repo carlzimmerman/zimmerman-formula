@@ -1,0 +1,17 @@
+"""LOV1, AFTER THE FACT (no vote): do companions near the radio beam widen the disc's line and so fake a link? python3 -B -W ignore lov1_after.py beam|width canonical|alt
+beam: mean leftover speed of lone discs with a neighbour at 0 to 1.5, 1.5 to 3, 3 to 5 arcmin, against discs whose neighbour lies as far away in kpc but at a larger angle. No companion's speed is used beyond being within 300 km/s.
+width: b again with both guards at once. Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+from lov1 import *; what, ft = sys.argv[1:3]; LG.clear()
+if what == "beam":
+    for how in ("W20", "W50"):
+        Q = discs(ft, how); cat = lambda f: np.concatenate([np.asarray(f(q)) for q in Q]); u, e, sp, cz = cat(lambda q: q["u"]), cat(lambda q: q["e"]), cat(lambda q: q["sp"]), cat(lambda q: q["cz"]); H, _, _ = sample(iso=500., mb=(9., 11.5), cz=(1300., 21000.), W=800.); r, j = cKDTree(u).query(xyz(H["ra"], H["dec"])); ok = (r < 20 / 206265) & (abs(cz[j] - H["cz"]) < 300) & (abs(e[j]) < 3) & H["lone"]; h = np.flatnonzero(ok); d, s = (e * sp)[j[h]], sp[j[h]]
+        N = neighbours(); c = xyz(H["ra"], H["dec"])[h]; kpc = H["Dm"][h] * 1e3 / 206265; nb = cKDTree(N["u"]).query_ball_point(c, 2 * np.sin(np.minimum(300 / kpc / 206265, .5) / 2), workers=4); n = np.array([len(a) for a in nb]); i = np.repeat(np.arange(len(h)), n); k = np.concatenate([np.array(a, int) for a in nb]); th = np.sqrt(((N["u"][k] - c[i]) ** 2).sum(1)) * 206265; q = (abs(N["cz"][k] - H["cz"][h][i]) < 300) & (th > np.maximum(1.2 * H["r26"][h][i], 25)); i, th = i[q], th[q]; R = th * kpc[i]
+        edges = np.array([25, 90, 180, 300]); Rb = np.array([20, 60, 100, 150, 200, 300.]); g = np.digitize(th, edges); b = np.digitize(R, Rb); w = 1 / s ** 2; m = np.digitize(H["mb"][h], MB); X = np.eye(m.max() + 1)[m]; X = X[:, X.any(0)]; A = np.zeros((len(h), 3 + len(Rb) + 1))
+        for t in range(3): A[np.unique(i[g == t + 1]), t] = 1          # any neighbour in this ring of angle
+        for t in range(len(Rb) + 1): A[np.unique(i[b == t]), 3 + t] = 1          # any neighbour in this ring of kpc: takes out what a companion at that distance means by itself
+        A = A[:, A.sum(0) > 0]; Y = np.c_[A, X]; C_ = np.linalg.inv((Y.T * w) @ Y); th_ = C_ @ (Y.T @ (w * d)); rs = d - Y @ th_; f = math.sqrt((w * rs ** 2).sum() / (len(d) - Y.shape[1])); P("%s %s: %d lone discs. Extra leftover speed (dex) when a neighbour within 300 km/s sits at an angle of 0.4 to 1.5 / 1.5 to 3 / 3 to 5 arcmin, beside its distance in kpc:  " % (ft, how, len(h)) + "   ".join("%+.4f +- %.4f (%d discs)" % (th_[t], f * math.sqrt(C_[t, t]), A[:, t].sum()) for t in range(3)))
+else:
+    F, _ = forecasts(ft); from concurrent.futures import ProcessPoolExecutor as PP
+    for name, kw in {"half height, beam 4 arcmin": dict(how="W50", beam=240.), "half height, beam 5 arcmin": dict(how="W50", beam=300.), "half height, no neighbour inside 3 arcmin": dict(how="W50", clean=True), "half height, no neighbour inside 3, beam 4": dict(how="W50", clean=True, beam=240.)}.items():
+        T = Real(ft, **kw); e = errors(T, 60); er = max(e["shuffle"], e["hosts"], e["cubes"]); b = T.b(); w, z = word(b, er, F["main"]); P("%s %-42s companions %4d  b %+.3f +- %.3f | halos miss %+.1f, law miss %+.1f | %s (after the fact, no vote)" % (ft, name, len(T.dv), b, er, z["halos"], z["law"], w))
+save("lov1_after_%s_%s" % (what, ft))
