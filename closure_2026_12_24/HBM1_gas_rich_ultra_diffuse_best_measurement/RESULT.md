@@ -68,3 +68,6 @@ Control 1 failed twice first, both times before a real number was seen: a table 
 
 ## Files
 `hbm1_lib.py` (model), `hbm1_controls.py`, `hbm1.py` (runs), `hbm1_sum.py` -> `hbm1_sum.out`, `hbm1_runs.out`; after the fact `hbm1_after.py`, `hbm1_widths.py`, `hbm1_fake_lines.py`, `hbm1_cal.py`. Chains' summaries sit in `_external_data/hbm1/` (git-ignored).
+
+## Addendum, 2026-12-25: HBM2
+The raw spectra of 44 of Zhou's 45 Arecibo galaxies were fetched and line-fitted (`../HBM2_zhou_arecibo_lines_refit/RESULT.md`): there the word is LOW on both footings. This page's after-the-fact -0.37 / -0.40 is replaced by HBM2's -0.30 / -0.33, also after the fact. The word above stands as this page's.
