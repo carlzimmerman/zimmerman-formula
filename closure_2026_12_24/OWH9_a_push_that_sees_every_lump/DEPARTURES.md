@@ -68,4 +68,19 @@ All else as in D1. The check after the vote takes the same two changes.
 - 3, a knot must open: PASS at both masses, as in D3.
 - Also looked at, no line set: the price of a bit's going over, from the chip against the whole energy summed anew. It agrees to about 1 (km/s)^2 where prices are hundreds to thousands, at 1e10 Msun.
 
+## D6. Did the older falls hold knots too? (25 December, 09:35 EST, before any of these runs)
+
+[OWH3](../OWH3_a_real_collision/RESULT.md), [OWH5](../OWH5_only_motion_pays/RESULT.md) and [OWH7](../OWH7_a_small_halo_falls_in/RESULT.md) used the push that does not see far lumps. Their pages say so, and that nobody has looked. This looks. [owh9_older.py](owh9_older.py) builds each program from the commit its votes were run with, adds one line that writes out where all bits are, and runs the voting falls again: OWH7's rule P, its row Pg and its rule M, OWH3's vote, OWH5's vote, 80 falls. Where the printed text comes out the same byte for byte, it is the very run that voted.
+
+**How it is read,** with OWH8's D11, unchanged: a fall whose calm charge sits to 0.05 or more in forbidden balls, on the mean of the last billion years, HAS KNOTS and gives no reading. Then each page's own count is taken again without such falls, and written beside its word:
+- the good word of OWH7 (1e11 Msun holds, 4 of 4 on both footings) stands if 3 of 4 clean falls remain on the law;
+- a bad word stands if 2 or more clean falls are off the law at that mass;
+- Andromeda's clock (OWH7's D5) needs its falls clean at the printed times from 1.75 to 2.25 billion years after the first pass.
+
+**What this cannot show.** A clean fall had no knot. It does not show that the push was right everywhere in it: thinner lumps far out felt too little push as well. Only a program that sees every lump can show that, and OWH9 runs OWH8's rule, not these.
+
+Seen before writing this: the four lone galaxies of the queue (three finished, worst miss 0.016 dex), and the first OWH9 fall, alt, 1e10 Msun, equal, head on, up to 3 billion years. No knot count of any OWH3, OWH5 or OWH7 fall.
+
+Expected: OWH7's P at 1e11 clean in all 8 falls 0.65; OWH3's heavy head-on falls with knots 0.4; OWH5 clean 0.7.
+
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
