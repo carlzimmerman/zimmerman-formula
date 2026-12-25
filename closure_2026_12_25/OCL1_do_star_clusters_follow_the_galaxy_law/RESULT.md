@@ -94,3 +94,5 @@ A hostile reading of the paper draft (OCLN) found faults here too. Each point wa
 - **The slopes do not speak for Newton alone.** Speed goes with mass as the relation asks and with size as Newton asks, and the fall with size is weaker in clusters older than 100 million years (-0.18 +- 0.10).
 
 **What got stronger:** with nothing done about doubles at all, judged by the middle star of each cluster, A is 0.60 / 0.57, where made-up clusters on the relation read 1.01 to 1.03. **What got weaker:** two weak points at once, half the mass and no doubles, give 0.89.
+
+**Slip, noted 25 December after OCL3's second writer found it:** the page for the second writer and a printed label in `ocl1_check` give Newton's width as pi G M/(96 R); right is pi G M/(32 R). The 96 is 32 times the example's 3 pc. Both programs compute the right one (0.1678 km/s for 200 suns and 3 pc), so no number or word changes. The files are left as they were.
