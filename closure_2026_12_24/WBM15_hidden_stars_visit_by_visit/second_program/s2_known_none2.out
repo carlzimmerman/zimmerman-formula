@@ -1,0 +1,25 @@
+== A: how many bend
+ ladder D from [ 13.8  20.   30.   50.  100.  200. ]
+  real [28.  1.  0.  0.  0.  0.] 
+  chance, turned noise with bend power matched [29.6  2.3  0.1  0.   0.   0. ] 
+  chance, plain sign turns [46.   5.2  0.8  0.1  0.   0. ]
+  C {'F': -0.035, 'err': 0.208, 'word': 'FEWER', 'F_plain_turns': -0.268, 'cut_L': 30, 'cut_c': 1.0, 'amplitude': 0.1, 'made_up': [67.1, 47.8, 0.0, 0.0, 0.0, 0.0], 'made_up_before_cut': [65.7, 46.8, 56.0, 67.4, 24.4, 0.6], 'hide': 0.19530260380014075}
+  slow30 {'F': -0.055, 'err': 0.269, 'word': 'FEWER', 'F_plain_turns': -0.416, 'cut_L': 30, 'cut_c': 1.0, 'amplitude': 0.1, 'made_up': [54.0, 31.4, 0.0, 0.0, 0.0, 0.0], 'made_up_before_cut': [53.3, 31.0, 36.4, 41.9, 13.3, 0.2], 'hide': 0.10918367346938776}
+  LO {'F': -0.056, 'err': 0.274, 'word': 'FEWER', 'F_plain_turns': -0.429, 'cut_L': 30, 'cut_c': 1.0, 'amplitude': 0.1, 'made_up': [53.6, 30.2, 0.0, 0.0, 0.0, 0.0], 'made_up_before_cut': [52.9, 29.8, 37.4, 45.9, 15.4, 0.5], 'hide': 0.11695988740323715}
+  HI {'F': -0.019, 'err': 0.168, 'word': 'FEWER', 'F_plain_turns': -0.142, 'cut_L': 30, 'cut_c': 1.0, 'amplitude': 0.1, 'made_up': [102.8, 85.9, 0.0, 0.0, 0.0, 0.0], 'made_up_before_cut': [98.9, 82.6, 98.2, 124.6, 42.6, 1.6], 'hide': 0.3814743138634764}
+  pairs that bend 29 firm 24 ; above 1.5 x line 1
+== B: do the fast pairs bend
+  fast pairs 37
+  stars with two-peaked visits 487 pairs without a near neighbour 4949
+  cuts within 1 of the best fit 1 L [30]
+  bends                      {'fast': 37, 'bend': 0.0, 'twins': 0.0068, 'E': -0.0068, 'err': 0.0066, 'errors': -1.02, 'mix_foretells': 0.138, 'word': 'NOT SEEN', 'H': -0.232, 'H_err': 0.307, 'H_by_mix': {'C': -0.232, 'slow30': -0.254, 'LO': -0.212, 'HI': -0.268}, 'H_word': 'HOW MUCH CANNOT BE TOLD', 'n_bending': 0}
+  firm bends                 {'fast': 37, 'bend': 0.0, 'twins': 0.0068, 'E': -0.0068, 'err': 0.0068, 'errors': -1.0, 'mix_foretells': 0.126, 'word': 'NOT SEEN', 'H': -0.254, 'H_err': 0.34, 'H_by_mix': {'C': -0.254, 'slow30': -0.286, 'LO': -0.228, 'HI': -0.285}, 'H_word': 'HOW MUCH CANNOT BE TOLD', 'n_bending': 0}
+  WORD NOT SEEN
+Traceback (most recent call last):
+  File "closure_2026_12_24/WBM15_hidden_stars_visit_by_visit/second_program/s2_read_out.py", line 80, in <module>
+    R["line at 20"]=rowE("line at 20",D>20,L20(20),T=T0); R["line at 20.7 (G3)"]=rowE("1.5 x line (G3)",D>20.7,L20(20.7),T=T0); cb_=lambda K:(K["d"]>LINE)|(K["Dc"].max(2)>18.47); R["change of bend too"]=rowE("change of bend too",bend|(DC2.max(1)>18.47),cb_,T=T0); R["fast from 1.4"]=rowE("fast from 1.4",bend,bo["bends"],fast=1.4)
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "closure_2026_12_24/WBM15_hidden_stars_visit_by_visit/second_program/s2_read_out.py", line 70, in rowE
+    word="SEEN" if E>4*e else "NOT SEEN" if (E<2*e and E+3*e<pE) else "CANNOT TELL"; wh="MOST" if h-2*eH>.5 else "A PART" if (h+2*eH<.5 and word=="SEEN") else "HOW MUCH CANNOT BE TOLD"; r=dict(fast=len(f),bend=round(x,4),twins=round(y,4),E=round(E,4),err=round(e,4),errors=round(E/e,2),mix_foretells=round(pE,3),word=word,H=round(h,3),H_err=round(float(eH),3),H_by_mix={a:round(v,3) for a,v in Hk.items()},H_word=wh,n_bending=int(b[f].sum())); say("  %-26s"%lab,r); return r
+                                                                                                                                                                                                                                                                                       ~^~
+ZeroDivisionError: float division by zero
