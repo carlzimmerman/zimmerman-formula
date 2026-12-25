@@ -33,6 +33,7 @@
 - The grader first printed NO WORD on canonical by a slip in the program, not in the page's rule (D25).
 - The sabotage was thought of after the falls had been read (D27).
 - **It does not mend addendum A.** The rule still breaks the heaviest galaxies ([result](RESULT.md)), and its good word at 1e11 Msun is FRAGILE. Let go from rest where the halos begin to touch, equal and one-to-three pairs do not join; that start was not tried on Andromeda's shares.
+- **The falls here come in at the speed of escape, faster than a real pair can.** A pair that touched at Andromeda's time falls with some 0.8 of it ([sum](hop4_fall.out)). The same falls at 0.80 are being run (D30).
 - Expected before: JOINED IN TIME 0.65 on each footing.
 
 HOP4 addendum B; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
