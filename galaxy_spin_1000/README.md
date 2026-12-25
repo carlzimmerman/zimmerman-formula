@@ -6,11 +6,11 @@
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 540 |
+| now | data or tools for a first check should be at hand or public | 533 |
 | calculate | needs a calculation first | 229 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
-| run | tested in a lane since the list was written | 14 |
+| run | tested in a lane since the list was written | 21 |
 
 States are quick judgements, not votes.
 
@@ -51,7 +51,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 | 3, **run** | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | **[LWT1](../closure_2026_12_24/LWT1_line_width_reading/RESULT.md), 2026-12-24: NOT REPEATED, the two programs got different words.** Both agree that the reading adds about 0.055 to the slope (the law itself asks for narrower lines in gas-rich discs, because stars lie close in and gas far out), that tilts and blur do not make the trend, and that widths then do not break the law. How much is left, -0.01 to -0.06, is open. Edges and companions stay |
 | 4, **run** | 1, 2, 42, 949 (932 in part) | Does the missing pull follow spin, and with which run in radius? | **[DSP1](../closure_2026_12_24/DSP1_does_the_miss_follow_spin/RESULT.md), 2026-12-24: SPIN DOES NOT CARRY IT**, both footings, two programs. Beside gas share the spin slope is +0.09 / +0.08, where a turning charge asks for about -0.17; beside spin the gas slope grows. So gas share is no shadow of disc size or spin at the edge. Open doubt: the 231 discs with star images cannot tell alone |
 | 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; after DSP1 only a drive that acts through the gas is left |
-| 6 | 152, 192, 193 | Has the charge not yet answered to late gas? | the chief rival; needs star ages, 888 discs on disk |
+| 6, **run** | 151, 152, 155, 182, 191 to 193 | Has the charge not yet answered to late gas? | **[LTG1](../closure_2026_12_24/LTG1_late_gas/RESULT.md), 2026-12-24: NO LATE GAS SEEN**, both footings, two programs. On paper it can make the trend with nothing fitted, but then discs with younger stars must be slower at the edge than they are, by about 3 errors. A small part stays open, and gas that left no trace in the stars. (This row used to say star ages of 888 discs are on disk; those are star masses.) |
 | 7 | 726, 840, 876 | Does the theory's own settling rate leave gas-rich edges unsettled? | no free number |
 | 8 | 756, 776 | Mask every big neighbour's companions; compare host by host with line widths | the companions' weakest point (LPG1) |
 | 9 | 234, 236 | Do exploding stars break calm charge, so that star-rich discs pull more? | one number, three tests |
