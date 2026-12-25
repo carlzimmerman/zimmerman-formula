@@ -46,12 +46,12 @@ def main():
         out('\n== %s ==' % f); out('  floor   share strength misfit | Milky Way with ordinary matter free                                                             | round galaxies: worst dex off the law at 1e8, 1e9, 1e10, 1e11 (1e12)')
         for n in R.FORM:
             I, J2 = [], []
-            for w in [x for x in R.FL if x[0] == n]:
+            for w in [x for x in R.FL + R.MORE if x[0] == n]:
                 l = D.get(R.key(R.disc(f, w))); b = [D.get(R.key(R.ball(f, w, m))) for m in R.MASS]; t = ''
                 if l: o = fitr(vec(l, 'cold') / ref[f]['flat'], f); good = o['word'] != 'FAILS'; I.append((w, good)); t = '%6.3f %7.3f %6.1f | %s' % (num(l, 'share'), num(l, 'strength'), num(l, 'misfit'), short(o))
                 if all(b): v = [num(x, 'worst') for x in b]; g = all(num(x, 'OK') > 0 or not base.get((f, m), True) for x, m in zip(b[:4], R.MASS)); J2.append((w, g)); t += ' | %s  %s' % (' '.join('%+.2f' % x for x in v[:4]) + ' (%+.2f)' % v[4], 'ON THE LAW' if g else 'off')
                 out('  %-7s %s' % (w, t))
-            a, b = {w for w, g in I if g}, {w for w, g in J2 if g}; full = len(I) == len(J2) == 5
+            a, b = {w for w, g in I if g}, {w for w, g in J2 if g}; full = len(I) == len(J2) == (5 if n == 'F' else 7)
             if full: out('  -> %s on the first growth: %s' % (n, 'passes both at ' + ', '.join(sorted(a & b)) if a & b else 'HOLDS IT UP, LOSES THE LAW (Milky Way at %s; law at %s)' % (', '.join(sorted(a)), ', '.join(sorted(b)) or 'none') if a else 'DOES NOT HOLD'))
     out('\nknown answers: %d of %d pass' % (sum(ok.values()), len(ok)))
     open(os.path.join(H, 'hod1_grade.out'), 'w').write('\n'.join(LINES) + '\n')

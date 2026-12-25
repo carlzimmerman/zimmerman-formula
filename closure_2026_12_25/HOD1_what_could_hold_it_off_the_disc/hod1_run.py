@@ -5,6 +5,7 @@ from multiprocessing.pool import ThreadPool
 import hod1_build as B
 E = B.E; LOG = E + '/runs.txt'; FT = ('canonical', 'alt'); SPL = 3000; MASS = (1e8, 1e9, 1e10, 1e11, 1e12)
 FORM = {'F': ('fv', (60, 120, 180, 240, 300)), 'Y': ('fy', (.05, .1, .2, .4, .8)), 'S': ('fs', (.5, 1, 2, 3, 4))}; FL = ['%s%g' % (n, v) for n, (k, V) in FORM.items() for v in V]
+MORE = ['Y1.6', 'Y3.2', 'S6', 'S8']  # addendum A
 HALO = dict(n=6000, loose=0, own=2, k=500, q=.15, wb=900)
 def fl(s): return {} if s == '0' else {FORM[s[0]][0]: float(s[1:])}  # 'Y0.4' -> dict(fy=.4); '0' -> no floor
 def ball(f, fw, mb, tag='ball', **o): return dict(kind='round', tag=tag, foot=f, floor=fw, mb=mb, o=dict(HALO, rat=20, aa=.5) | o)
@@ -20,7 +21,14 @@ def shells(j):
     return n
 SETS = {'ball0': [ball(f, '0', m) for f in FT for m in MASS], 'ball': [ball(f, w, m) for w in FL for f in FT for m in MASS],
  'known': [disc(f, '0', tag='zero', dt=.0005) for f in FT] + [disc(f, 'F1e+06', tag='never') for f in FT] + [disc(f, 'Y0.2', tag='rnd', flat=0) for f in FT] + [ball(f, 'Y0.2', 0, tag='rnd', aa=1, tg=3, tau=1.5) for f in FT],
+ 'moreball': [ball(f, w, m) for w in MORE for f in FT for m in MASS], 'more': [disc(f, w) for w in MORE for f in FT],
  'first': [disc(f, w) for w in FL for f in FT]}
+GROW = [(20, .5), (20, 1), (60, .5), (60, 1)]
+def grow(f, w): return [disc(f, w, r, a) for r, a in GROW if (r, a) != (20, 1)]
+def rows(f, w, r=20): return [disc(f, w, r, tag='step', dt=.000125), disc(f, w, r, tag='bits', nc=2 * SPL * r), disc(f, w, r, tag='grid', hr=.15, hz=.1, outer=1, dt=.000125), disc(f, w, r, tag='third', k=500 / 3), disc(f, w, r, tag='late', tg=6., tau=2.5), disc(f, w, r, tag='bounce', bn=1)]
+def jobs(s):
+    """'first', or 'grow:canonical:Y1.6', 'rows:alt:S6'"""
+    q = s.split(':'); return SETS[s] if len(q) == 1 else {'grow': grow, 'rows': rows}[q[0]](q[1], q[2])
 def done(): return {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(LOG)} if os.path.exists(LOG) else {}
 def one(j):
     k = key(j)
@@ -33,5 +41,5 @@ def one(j):
     with open(LOG, 'a') as f: fcntl.flock(f, 2); f.write(k + '\t' + r[0] + '\n')
     print('%5.0f s %s %s' % (time.time() - t, k, r[0][:110]), flush=True)
 if __name__ == '__main__':
-    J = [j for s in sys.argv[1].split(',') for j in SETS[s]]
+    J = [j for s in sys.argv[1].split(',') for j in jobs(s)]
     with ThreadPool(int(sys.argv[2]) if len(sys.argv) > 2 else 8) as p: p.map(one, J, 1)
