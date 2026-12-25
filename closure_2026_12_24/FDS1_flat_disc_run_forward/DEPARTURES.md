@@ -5,5 +5,7 @@
 - **D3, the bits.** 3,000 for each unit of supply, so 60,000 or 180,000 in all; one weight for every run that votes. Each stands for itself and its mirror image below the plane.
 - **D4, the round test's yardstick.** The galaxy law as the round program reads it (eps 0). Growth 1 with supply 60 is run beside the frozen one.
 - **D5, two more rows, no vote:** half the step, and a second draw of the bits (supply 20, growth 1).
+- **D6, a scan, no vote** (added after the first voting run, canonical, supply 20, growth 1, had come in with a share of 1.000, and after no meetings had given 0.44 for growth 0.5; before any run of the scan): K of 0, 1, 5, 15 and 50 cm^2/g, supply 20, growth 1, both footings. It asks how rare meetings would have to be for the share to stay under what the Milky Way allows. It says nothing about whether such rare meetings would still make round galaxies obey the law; the strength and the round test of the record say that.
+- **D7, meetings from the start.** In the row with a third of the meetings and in the scan, K is changed in the round stage before 3 billion years too. In the sabotage (no push, no meetings) and in the control without meetings, which had already run, the round stage has the push and the full K, and only the flat stage goes without.
 
 Termination line: FDS1; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

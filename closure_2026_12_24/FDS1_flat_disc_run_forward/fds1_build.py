@@ -7,10 +7,10 @@ A0 = {'canonical': 'a0=9.3603e-11', 'alt': 'a0=1.1312e-10'}
 def matter():
     M = np.load(E + '/map.npy'); g = np.load(E + '/grid.npz'); i, j = np.nonzero(M > 0)
     with open(E + '/matter.txt', 'w') as o: [o.write('%.6g %.6g %.8g\n' % (g['Rc'][a], g['zc'][b], 4 * np.pi * M[a, b])) for a, b in zip(i, j)]
-def shells(f, rat, aa, tg=3., tau=1.5, t0=3., mb=None):
-    mb = mb or 4 * np.pi * np.load(E + '/map.npy').sum(); n = E + '/shells_%s_%g_%g_%g_%g_%g.txt' % (f, rat, aa, tg, tau, t0)
+def shells(f, rat, aa, tg=3., tau=1.5, t0=3., mb=None, k=500):
+    mb = mb or 4 * np.pi * np.load(E + '/map.npy').sum(); n = E + '/shells_%s_%g_%g_%g_%g_%g%s.txt' % (f, rat, aa, tg, tau, t0, '' if k == 500 else '_k%.4g' % k)
     if not os.path.exists(n):
-        o = subprocess.run([E + '/halo', 'mb=%.6e' % mb, 'n=6000', 'loose=0', 'own=2', 'k=500', 'q=.15', 'wb=900', A0[f], 'rat=%g' % rat, 'aa=%g' % aa, 'tg=%g' % tg, 'tau=%g' % tau, 'prof=' + n + '.part'] + (['tend=%g' % t0] if t0 < 13 else []), capture_output=True, text=True).stdout; open(n + '.run', 'w').write(o); os.rename(n + '.part', n)
+        o = subprocess.run([E + '/halo', 'mb=%.6e' % mb, 'n=6000', 'loose=0', 'own=2', 'k=%.10g' % k, 'q=.15', 'wb=900', A0[f], 'rat=%g' % rat, 'aa=%g' % aa, 'tg=%g' % tg, 'tau=%g' % tau, 'prof=' + n + '.part'] + (['tend=%g' % t0] if t0 < 13 else []), capture_output=True, text=True).stdout; open(n + '.run', 'w').write(o); os.rename(n + '.part', n)
     return n
 if __name__ == '__main__':
     shutil.copy2(X + '/hop4/halo', E + '/halo'); matter()
