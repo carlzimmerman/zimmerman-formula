@@ -1,6 +1,8 @@
-# CRD1 result: the calm-charge form meets 8 of 17 gates by their own rules and 10 with the teams' errors counted, against form B's 9 and 13. It gains the halo gate and loses the Milky Way and its health
+# CRD1 result: the calm-charge form meets 9 of 17 gates by their own rules and 11 with the teams' errors counted, against form B's 9 and 13. It gains the halo gate and loses the Milky Way
 
-**Changed later the same day, on Carl's decision: the health gate G8 was read again on the full action and FAILS on both footings** ([result](RESULT_A1_G8.md)). It stood as met before, and the counts were 9 and 11. A galaxy at rest does not stay at rest in this action. Everything else on this page is as it was.
+**Changed on 25 December, by [Carl's decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md): another action is on record, and with it the health gate G8 is met on both footings** ([result](RESULT_A2_G8.md)). The other sixteen words hold for it. With RFM3's action the counts are 8 and 10, as the next lines say.
+
+**Before that, on the night of 24 December, on Carl's decision: the health gate G8 was read again on the full action and FAILED on both footings** ([result](RESULT_A1_G8.md)). It stood as met before, and the counts were 9 and 11. A galaxy at rest does not stay at rest in RFM3's action. Everything else on this page is as it was.
 
 2026-12-24. [Page](FROZEN_CRITERIA.md) 39831c1f84 (alone, before the programs), [departures](DEPARTURES.md). **Moves no gate word; that is Carl's.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. The Milky Way rows were read again with the ordinary matter free, in two programs, one of them blind ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
 
@@ -14,7 +16,7 @@
 | G4, G5 waves, light and matter | met | met | met | RFM3 |
 | G6 outer star clusters | met | met | met | 9 Msun of cold part inside 30 pc |
 | **G7** no particle species | **not decided** | not decided | met | the charge has a size and an inside that holds warmth: Carl's ruling |
-| **G8** health | **fails** | **fails** | met | read again on the full action ([A1](RESULT_A1_G8.md)); was met |
+| **G8** health | met | met | met | with the action on record since 25 December ([A2](RESULT_A2_G8.md)); **fails** with RFM3's ([A1](RESULT_A1_G8.md)) |
 | G9, G14 frame, microwave background | met | met | met | below |
 | G10c faint gas-rich discs | fails | fails | fails; fails | AGC 114905 leaves room for 0.4 of its ordinary mass in cold part, the law asks for 6.4 / 7.1 |
 | G11a light of lone galaxies | fails | passes, fragile, only inside 0.3 Mpc | fails; passes, fragile | 48 points: 463 / 456, form B 199 / 196. The 16 inside 0.3 Mpc: 23.3 / 26.7 |
@@ -22,7 +24,7 @@
 | G13a heavy clusters | not decided | strained | the same | carried: broken charge is plain cold matter |
 | G15 wide pairs | not decided | passes, fragile | the same | carried: forecast 1.000 |
 | **G16** pulsars | **fails** | **fails even so**, weak | not decided; passes, fragile | 2.9 and 3.6 / 3.3 and 4.1 errors from the exact field |
-| **count** | **8 met, 6 fail, 3 open** (was 9, 5, 3) | **10 met, 1 strained, 5 fail, 1 open** (was 11, 1, 4, 1) | 9, 4, 4 / 9, 5, 3; 13 met, 1 strained, 3 fail | |
+| **count** | **9 met, 5 fail, 3 open** (RFM3's action: 8, 6, 3) | **11 met, 1 strained, 4 fail, 1 open** (RFM3's action: 10, 1, 5, 1) | 9, 4, 4 / 9, 5, 3; 13 met, 1 strained, 3 fail | |
 
 **Why the Milky Way is lost.** Calm charge at rest obeys AQUAL's equation for a body of any shape, so round a flat galaxy the cold part lies on the disc: near the Sun 0.056 / 0.064 Msun per cubic parsec in the plane, beside 0.10 of ordinary matter, and a tenth of that 2 to 3 kpc up. It then pulls less inward and more downward than a round one: 71 to 85 / 75 to 90 at 1.1 kpc on the four star-count rows against 66.4 +- 2.2, nearest row 2.1 / 4.0 errors. **Form B never fixed that shape and could be read as round. The new form cannot.** With the ordinary matter free the miss shrinks and stays: just past 3 errors, FAILS by a hair against STRAINED, and 24 to 28 worse in chi-square than a round cold part or an ordinary halo ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
 

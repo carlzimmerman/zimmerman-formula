@@ -1,6 +1,6 @@
 # CRD1 A1 result: the health gate G8 of the calm-charge form FAILS, canonical and alt
 
-2026-12-24, on Carl's decision. Rule: [AMENDMENT_A1_G8.md](AMENDMENT_A1_G8.md) 658bbbcd51, committed alone before the program. **It moves one gate word, G8 of the calm-charge form, from MET to FAILS.** Form B has another action and keeps its word. kappa = 1/2 and 5.41 are FITTED. Footings never pooled.
+2026-12-24, on Carl's decision. Rule: [AMENDMENT_A1_G8.md](AMENDMENT_A1_G8.md) 658bbbcd51, committed alone before the program. *(25 December: another action is on record since, and with it G8 is met: [A2](RESULT_A2_G8.md). This page stands for RFM3's action.)* **It moves one gate word, G8 of the calm-charge form, from MET to FAILS.** Form B has another action and keeps its word. kappa = 1/2 and 5.41 are FITTED. Footings never pooled.
 
 | | canonical / alt | |
 |---|---|---|

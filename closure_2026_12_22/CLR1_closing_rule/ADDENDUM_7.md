@@ -7,4 +7,6 @@
 - **What it touches.** Addendum 6 lists three failures and says that none of them touches the law of a galaxy by itself. This one does: the law still follows from the action for matter at rest, and the proofs in Lean stand, but the resting state does not last. What the form is on record as is not changed here; that is Carl's. (Added the same night: by [Carl's third decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_AT_REST_ONLY.md) the record now says: at rest only; the action is not stable.)
 - **A term that cures it** in every galaxy of today was tested ([CCT1](../../closure_2026_12_24/CCT1_can_one_term_steady_the_action/RESULT.md)). By its own page's letter it does not pass, for want of room at the heaviest early body. It is another action and is not on record.
 
+*(25 December: another action is on record now, and G8 is met with it: [addendum 8](ADDENDUM_8.md). This page stands for RFM3's action.)*
+
 Termination line: CLR1_closing_rule, addendum 7; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
