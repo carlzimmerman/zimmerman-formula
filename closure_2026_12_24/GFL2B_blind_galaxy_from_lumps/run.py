@@ -29,6 +29,19 @@ def coarse(seed):
 def quiet(o):
     """largest share by which the cold mass inside 60 and 155 kpc strays from today's, every 0.1 Gyr over 3 Gyr"""
     M = o['M'][::2, :2].sum(1); return [float(np.abs(M[:, k] / M[-1, k] - 1).max()) for k in (int(np.searchsorted(RAD, 60.)), int(np.searchsorted(RAD, 155.)))]
+def widen(seed):
+    """rule 6: the fine part made larger by every block that ended within 650 kpc in the fine run, and its neighbours two deep; the run is then made again"""
+    from scipy.ndimage import binary_dilation
+    old = np.load(fn('fine' if os.path.exists(fn('fine', seed)) else 'coarse', seed))['fine']; keep = begin(seed, 128, old)[4]['keep']; p = fn(seed, 'main', 'none', 1); o = np.load(p); near = np.sqrt(((o['x'] - o['xe']) ** 2).sum(1)) < 650; fi = old & keep; ff = fi.repeat(2, 0).repeat(2, 1).repeat(2, 2)
+    i = np.array(np.unravel_index(np.flatnonzero(ff), ff.shape)) // 2; b = np.r_[np.ravel_multi_index(tuple(i), fi.shape), np.flatnonzero(keep & ~fi)]; g = np.zeros(fi.size, bool); g[b[near[:len(b)]]] = True; new = old | binary_dilation(g.reshape(fi.shape), np.ones((3, 3, 3)), iterations=2); np.savez(fn('fine', seed), fine=new); os.replace(p, p[:-4] + '_before_%d.npz' % old.sum()); print(seed, 'fine blocks', old.sum(), '->', new.sum())
+def heavies(seed): o = np.load(fn(seed, 'main', 'none', 1)); k = np.searchsorted(RAD, 200.); return o['M'][-1, 2, k] / o['M'][-1, :2, k].sum()
+def control(seed):
+    """the fine run without a push, made again with a larger fine part until heavy points are under 2 per cent inside 200 kpc"""
+    for _ in range(5):
+        if not os.path.exists(fn(seed, 'main', 'none', 1)): main(seed, 'main', 'none', 1)
+        q = heavies(seed); print(seed, 'heavy points inside 200 kpc %.4f' % q, flush=True)
+        if q < .02: return
+        widen(seed)
 def main(seed, kind, foot, draw):
     out = fn(seed, kind, foot, draw)
     if os.path.exists(out): return
@@ -42,4 +55,6 @@ if __name__ == '__main__':
     if a[1] == 'coarse':
         for s in range(int(a[2]), int(a[3]) + 1):
             o = coarse(s); q = quiet(o); W = o['m200'][-1][0] * 10; print(f"{s}: M200 {W:.1f} times the ordinary mass, strays {q[0]:.2f} {q[1]:.2f}, densest {float(o['off']):.0f} kpc off, fine blocks {o['fine'].sum()} | {'stays in' if 28 <= W <= 110 and max(q) <= .35 else 'left out'}", flush=True)
+    elif a[1] == 'control': control(int(a[2]))
+    elif a[1] == 'widen': widen(int(a[2]))
     else: main(int(a[1]), a[2], a[3], int(a[4]))
