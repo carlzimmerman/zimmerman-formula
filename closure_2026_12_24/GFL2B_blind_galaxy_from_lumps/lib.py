@@ -238,9 +238,9 @@ class Run:
         CL.pairs(len(I), p(I, C.c_int), p(J, C.c_int), p(s.v, D), p(s.calm, C.c_ubyte), D(WB), D(QL), int(s.one), p(s.led, D)); g = np.where(c0 != s.calm)[0]; s.p[g] = 0; s.pushed[g] = False
         if len(g): s.brk.append(np.c_[np.full(len(g), s.t), np.sqrt(((s.x[g] - s.cen) ** 2).sum(1))])
     # ----- ball, reading, keeping
-    def densest(s, R=30., near=None, Rn=1e9):
-        """the place with most cold mass within R"""
-        x = s.x; q = np.arange(len(x)) if near is None else np.where(((x - near) ** 2).sum(1) < Rn ** 2)[0]; X, M = x[q], s.m[q]
+    def densest(s, R=30., near=None, Rn=1e9, lo=False):
+        """the place with most cold mass within R. lo: light points alone (the start of the ball: another halo out among the heavy points is not our galaxy)"""
+        x = s.x; q = np.arange(s.nl if lo else len(x)) if near is None else np.where(((x - near) ** 2).sum(1) < Rn ** 2)[0]; X, M = x[q], s.m[q]
         if len(X) < 10: return near
         c = np.floor(X / R).astype(int); u, inv = np.unique(c, axis=0, return_inverse=True); w = np.bincount(inv.ravel(), M); T = cKDTree(X); top = np.argsort(-w)[:40]; best = (-1, None)
         for k in top:
@@ -250,7 +250,8 @@ class Run:
                 if go < .05: break
             j = T.query_ball_point(p, R); best = max(best, (M[j].sum(), tuple(p)))
         return np.array(best[1])
-    def startball(s): s.xb = s.densest(); q = ((s.x - s.xb) ** 2).sum(1) < 900; s.vb = (s.m[q, None] * s.v[q]).sum(0) / s.m[q].sum(); s.ab = np.zeros(3); s.cen = s.xb.copy(); s.src = Sources(s.x, s.m, s.m * s.calm, s.eps0 * s.es, s.cen); s.accball()
+    def startball(s):
+        s.xb = s.densest(lo=True); q = ((s.x - s.xb) ** 2).sum(1) < 900; s.vb = (s.m[q, None] * s.v[q]).sum(0) / s.m[q].sum(); s.ab = np.zeros(3); s.cen = s.xb.copy(); s.src = Sources(s.x, s.m, s.m * s.calm, s.eps0 * s.es, s.cen); s.accball()
     def read(s, c, R=RAD):
         r = np.sqrt(((s.x - c) ** 2).sum(1)); w = lambda q: np.array([s.m[q & (r < y)].sum() for y in R]); return np.array([w(s.calm > 0), w(s.calm == 0), w(~s.light)])
     def m200(s):

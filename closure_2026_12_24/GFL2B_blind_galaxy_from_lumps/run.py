@@ -37,9 +37,11 @@ def widen(seed):
 def heavies(seed): o = np.load(fn(seed, 'main', 'none', 1)); k = np.searchsorted(RAD, 200.); return o['M'][-1, 2, k] / o['M'][-1, :2, k].sum()
 def control(seed):
     """the fine run without a push, made again with a larger fine part until heavy points are under 2 per cent inside 200 kpc"""
+    from scipy.ndimage import binary_dilation
+    if not os.path.exists(fn('fine', seed)) and not os.path.exists(fn(seed, 'main', 'none', 1)): np.savez(fn('fine', seed), fine=binary_dilation(np.load(fn('coarse', seed))['fine'], np.ones((3, 3, 3))))     # one block deeper from the start
     for _ in range(5):
         if not os.path.exists(fn(seed, 'main', 'none', 1)): main(seed, 'main', 'none', 1)
-        q = heavies(seed); print(seed, 'heavy points inside 200 kpc %.4f' % q, flush=True)
+        q = heavies(seed); far = np.sqrt(((np.load(fn(seed, 'main', 'none', 1))['xe'] - np.load(fn('coarse', seed))['xb'][-1]) ** 2).sum()); print(seed, 'heavy points inside 200 kpc %.4f, galaxy %.0f kpc from the coarse one' % (q, far), flush=True)
         if q < .02: return
         widen(seed)
 def main(seed, kind, foot, draw):
