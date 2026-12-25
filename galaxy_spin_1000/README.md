@@ -6,11 +6,11 @@
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 544 |
+| now | data or tools for a first check should be at hand or public | 540 |
 | calculate | needs a calculation first | 229 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
-| run | tested in a lane since the list was written | 10 |
+| run | tested in a lane since the list was written | 14 |
 
 States are quick judgements, not votes.
 
@@ -24,6 +24,8 @@ For a given layout of ordinary matter, and with enough cold charge, there is onl
 Any motion or pressure in the charge takes part of its weight, so it needs less mass to stand, and it pulls less. At the edge, where the law makes most of the pull, a small motion makes a large loss; inside it hardly shows. That is where the trend sits. **Then the law is an upper limit, and gas-rich discs fall short of it because their charge still moves.** [ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md) has since looked for the one-sided misses this implies and found no sign of them.
 
 ## The front-runner, sized (`front_runner.py`, no vote)
+**Tested since, and it loses: [DSP1](../closure_2026_12_24/DSP1_does_the_miss_follow_spin/RESULT.md), SPIN DOES NOT CARRY IT, two programs.** At one mass and one gas share, discs with more spin are not slower at the edge. A charge that turns in step with gas share for some other reason is not touched. The sizing below is kept as it was.
+
 Let the charge turn slowly at a part b of the disc's own speed, in step with gas share (119 SPARC discs, canonical / alt):
 
 | | needed or seen | if the turning grows outward up to the edge |
@@ -47,8 +49,8 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 | 1, **run** | 934, 935, 946, 1000 | Is the law an upper limit: do misses fall to one side, and scatter more in gas-rich discs? | **[ULM1](../closure_2026_12_24/ULM1_law_as_upper_limit/RESULT.md), 2026-12-24: CANNOT TELL by its rules, leaning no.** With tilt cancelled the misses are even and scatter does not grow with gas share |
 | 2, **run** | 514, 511 | Compare rings at equal pull. Does the trend go away? | **[EQP1](../closure_2026_12_24/EQP1_rings_at_equal_pull/RESULT.md), 2026-12-24: GOES AWAY by its rule, FRAGILE, but the rule asked too little.** The trend by place in the disc stays, so a new curve in pull does not mend the law. Its lead, that rings further out are slow in all discs, was tested on 82 never-read discs in **[RGO1](../closure_2026_12_24/RGO1_rings_further_out/RESULT.md): NOT SHOWN**, two programs. The smallest discs do not do it. Above 10^9 suns gas share does nothing beside distance outward; line widths and companions do not agree (CAR1) |
 | 3, **run** | 551, 562, 563, 564 | Do line widths or tilts make the trend by the way they are read? | **[LWT1](../closure_2026_12_24/LWT1_line_width_reading/RESULT.md), 2026-12-24: NOT REPEATED, the two programs got different words.** Both agree that the reading adds about 0.055 to the slope (the law itself asks for narrower lines in gas-rich discs, because stars lie close in and gas far out), that tilts and blur do not make the trend, and that widths then do not break the law. How much is left, -0.01 to -0.06, is open. Edges and companions stay |
-| 4 | 1, 2, 42, 932, 949 | Does the missing pull follow spin, and with which run in radius? | the front-runner |
-| 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; could kill the front-runner |
+| 4, **run** | 1, 2, 42, 949 (932 in part) | Does the missing pull follow spin, and with which run in radius? | **[DSP1](../closure_2026_12_24/DSP1_does_the_miss_follow_spin/RESULT.md), 2026-12-24: SPIN DOES NOT CARRY IT**, both footings, two programs. Beside gas share the spin slope is +0.09 / +0.08, where a turning charge asks for about -0.17; beside spin the gas slope grows. So gas share is no shadow of disc size or spin at the edge. Open doubt: the 231 discs with star images cannot tell alone |
+| 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; after DSP1 only a drive that acts through the gas is left |
 | 6 | 152, 192, 193 | Has the charge not yet answered to late gas? | the chief rival; needs star ages, 888 discs on disk |
 | 7 | 726, 840, 876 | Does the theory's own settling rate leave gas-rich edges unsettled? | no free number |
 | 8 | 756, 776 | Mask every big neighbour's companions; compare host by host with line widths | the companions' weakest point (LPG1) |

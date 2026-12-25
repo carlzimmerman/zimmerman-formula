@@ -10,8 +10,8 @@ Momentum balance: a charge that moves in a circle needs less push to hold it up,
 
 | no. | idea | how it would work | first check | state |
 |---|---|---|---|---|
-| 1 | **Solid turning up to the disc's edge** | The calm charge turns like a rigid body inside the disc's edge. Its weight is partly carried by the turning, so it pulls less exactly where the law leans on it most, at the edge. | front_runner.py: b of 0.17 to 0.36 does it; next, fit b per disc and see if it follows disc length. | now |
-| 2 | **Spin inherited from the same early twist** | Gas and cold charge got the same twist from neighbours before collapse. High twist makes a large, slow, gas-rich disc and a turning charge together. | At fixed mass and gas share the edge miss should fall with specific spin; disc length already leans that way by 2 errors. | now |
+| 1 | **Solid turning up to the disc's edge** | The calm charge turns like a rigid body inside the disc's edge. Its weight is partly carried by the turning, so it pulls less exactly where the law leans on it most, at the edge. | DSP1: not by the disc's own spin. In 354 discs those with more spin at one mass and gas share are not slower at the edge (+0.09, where about -0.17 was wanted), two programs. Turning in step with gas share for another reason stays open. | run |
+| 2 | **Spin inherited from the same early twist** | Gas and cold charge got the same twist from neighbours before collapse. High twist makes a large, slow, gas-rich disc and a turning charge together. | DSP1: no. At fixed mass and gas share the edge miss does not fall with spin, two programs; the 231 discs with star images cannot tell alone. | run |
 | 3 | **Gas drags the charge round** | Lumpy turning gas pulls on the charge by gravity and spins it up over many turns; stars, being smooth, do not. | Compute the torque of gas lumps on a push-supported fluid; HTG1's heating number is a first bound on the power. | calculate |
 | 4 | **A bar as a brake** | Bars live in star-rich discs. A bar trades spin with the charge and can leave it slower or faster. | Split the edge miss by bar class in the image atlases at fixed gas share. | now |
 | 5 | **Counter-turning charge** | Charge that arrived backwards carries weight just as well as charge going forwards. Only the square of its speed counts. | Discs with counter-turning gas should lie below the law as much as fast ones. | new data |
@@ -51,7 +51,7 @@ Momentum balance: a charge that moves in a circle needs less push to hold it up,
 | 39 | **Turning measured by dragging satellites** | A turning charge drags satellites round by gravity's wake, so they turn the same way as the disc more around gas-rich hosts. | Test the handedness of companions round CGS1's hosts. Data on disk. | now |
 | 40 | **Skewed light round discs** | Turning charge moves mass, and its flattening lines up with the disc, so bent light is stronger along the disc. | Stack lens shapes along and across discs, split by gas share. LBG1 shows the noise is large. | new data |
 | 41 | **Turning caps the supply** | A cloud that turns cannot squeeze in as much charge, so gas-rich discs also have a smaller supply inside the edge. | Two effects add; compute the joint slope at the edge and at 100 kpc. | calculate |
-| 42 | **Spin as the missing hidden variable** | Gas share, disc length, colour and star density are all noisy shadows of spin. No one of them wins because none is the cause. | Fit one hidden cause behind all four, with CAR1's errors; ask if the leftover link to gas share is zero. | now |
+| 42 | **Spin as the missing hidden variable** | Gas share, disc length, colour and star density are all noisy shadows of spin. No one of them wins because none is the cause. | DSP1: no. Beside spin the slope on gas share does not go to zero, it grows (-0.054 to -0.086), two programs. Colour and star density were not in that fit. | run |
 | 43 | **Belt set by the gas edge** | Charge turns wherever there is turning gas, by contact through gravity's friction, and rests elsewhere. | The turning belt should end where hydrogen ends: use the hydrogen radius as the only length. | now |
 | 44 | **Stars pin the charge** | Old thick stellar discs and star halos have no net turning and hold the charge still by friction. | Discs with strong stellar halos should sit on the law. | new data |
 | 45 | **Spin and the cusp** | Slow turning opens a hollow in the centre of the cloud; the inside then has less charge, too. | Look for lower inner speeds in the same discs that miss at the edge. | now |
@@ -1067,7 +1067,7 @@ Before a cause is named, prove what any cause must look like.
 | 929 | **Not at rest: how far** | Kinetic share of the charge needed for a 9 per cent change in pull. | From front_runner.py: 3 to 13 per cent of the orbit's own energy at the edge. State it for every radius. | now |
 | 930 | **Amplifier theorem** | At the edge the law turns a small change in the charge's force into a large change in its mass. | Prove the gain is total over ordinary pull. Explains why edges show it and insides do not, for any cause. | now |
 | 931 | **Any support does it** | Turning, pressure, waves, contact push: all enter as one term in the balance. | Fit that single term per disc and radius without naming it. | now |
-| 932 | **Support against radius** | Its run with radius names it: turning r, pressure steep, drag at gas. | Read from 119 curves. | now |
+| 932 | **Support against radius** | Its run with radius names it: turning r, pressure steep, drag at gas. | DSP1 has the run of the gas slope: 0.00, -0.02, -0.03, -0.04, -0.05 from a third of the way out to the edge, 354 discs. Pressure and drag have not been set beside it yet. | now |
 | 933 | **Sign theorem** | Extra support always slows the disc. | So gas-rich discs have more support; star-rich ones are nearer to rest. The law is the upper limit! | now |
 | 934 | **Law as an upper limit** | If rest is the limit, no disc may lie above the law. | ULM1: cannot tell by its rules; the cleaner view reads even, against wide losses. | run |
 | 935 | **Skewness test** | Misses should have a tail to low speeds only. | ULM1: no tail to low speeds once tilt cancels (skew about +0.26 in both samples). | run |
@@ -1084,7 +1084,7 @@ Before a cause is named, prove what any cause must look like.
 | 946 | **Scatter against shift** | Support varies, so scatter must rise with gas share. | ULM1: scatter does not grow with gas share (+0.11 where +0.37 was the line). | run |
 | 947 | **One-sided or two-sided** | Compare two models of the misses: scatter to both sides, or only downward from the law. | One ratio of likelihoods on SPARC. | now |
 | 948 | **Counterexample hunt** | One clean gas-rich disc on or above the law kills simple versions. | List best 10 discs with exact distance and tilt. | now |
-| 949 | **Two traits, one support** | If spin makes both long discs and support, the slopes on length and gas share must keep a fixed ratio. | Ratio from spin theory against -0.075 and -0.049 from SPARC. | now |
+| 949 | **Two traits, one support** | If spin makes both long discs and support, the slopes on length and gas share must keep a fixed ratio. | DSP1: no. The slopes on spin and on gas share have opposite signs at the edge, where one support by spin asks for the same. | run |
 | 950 | **A proof that it cannot be solved** | If mass-only, at rest, masses right: contradiction with data at 3 to 5 errors. | State which of three assumptions to give up: a clear paper. | now |
 
 ## 20. Nature's own experiments
