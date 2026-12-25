@@ -17,4 +17,9 @@ if __name__ == '__main__':
     for s in range(1001, 1061):
         if os.path.exists(fn('coarse', s)): o = np.load(fn('coarse', s)); q = quiet(o); W = o['m200'][-1][0] * 10; say(f"coarse {s}: M200 {W:.1f}, strays {q[0]:.2f} {q[1]:.2f} | {'stays in' if 28 <= W <= 110 and max(q) <= .35 else 'left out'}")
     g = starts(); say(f'taken, in order: {g[:3]}'); say(END); open(os.path.join(HERE, 'pick.out'), 'w').write('\n'.join(LG) + '\n')
-    if len(g) >= 3: open(os.path.join(HERE, 'starts.txt'), 'w').write(' '.join(map(str, g[:3])) + '\n')
+    def settled(s):                                                             # left out by the coarse run, or its last clean fine run is whole
+        if os.path.exists(fn(s, 'main', 'none', 1)): return True
+        if not os.path.exists(fn('coarse', s)): return False
+        o = np.load(fn('coarse', s)); W = o['m200'][-1][0] * 10; return not (28 <= W <= 110 and max(quiet(o)) <= .35)
+    wait = [s for s in range(1001, g[2]) if not settled(s)] if len(g) >= 3 else []; print('earlier seeds not yet settled:', wait)
+    if len(g) >= 3 and not wait: open(os.path.join(HERE, 'starts.txt'), 'w').write(' '.join(map(str, g[:3])) + '\n')
