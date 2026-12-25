@@ -6,7 +6,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["CMU Serif", "DejaVu
 def out(fig, n):
     fig.savefig(os.path.join(H, n + ".pdf"), metadata=dict(CreationDate=None))
     if len(sys.argv) > 1: fig.savefig(os.path.join(sys.argv[1], n + ".png"), dpi=170)
-z = np.load(os.path.join(H, "ocln_points.npz")); gd = 1.2e-10; rar = lambda gn: gn / (1 - np.exp(-np.sqrt(gn / gd))); x = np.geomspace(6e-14, 4e-11, 200)
+z = np.load(os.path.join(H, "ocln_points_totals.npz")); gd = 1.2e-10; rar = lambda gn: gn / (1 - np.exp(-np.sqrt(gn / gd))); x = np.geomspace(6e-14, 4e-11, 200)
 fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.75), sharey=True, constrained_layout=True)
 for a, k, c, t in ((ax[0], "cat", "#257de0", "a. Listed speeds"), (ax[1], "mid", "#00b894", "b. The middle star,\nonly its error taken off"), (ax[2], "own", "#f47230", "c. Doubles and strays\nmodelled, taken out")):
     a.loglog(x, rar(x), "-", color=INK, lw=1.5, zorder=3); a.loglog(x, x, "--", color=INK, lw=1.1, zorder=3); a.plot(z["gb"], z[k], "o", ms=3.5, mfc=c, mec="white", mew=.4, alpha=.85, zorder=2); a.set_title(t, fontsize=8.5, loc="left", color=INK, linespacing=1.15); a.grid(color=GRID, lw=.5, zorder=0); a.set_axisbelow(True); a.set_xlim(x[0], x[-1]); a.set_ylim(4e-14, 3e-9); [a.spines[s].set_visible(False) for s in ("top", "right")]

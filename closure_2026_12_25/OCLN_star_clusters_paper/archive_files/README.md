@@ -1,6 +1,6 @@
 # Nearby small star clusters look too slow for the radial acceleration relation: files
 
-What stands behind the paper `star_clusters_2026` (its PDF lies beside this archive): rules, programs, outputs, the second writers' work, the proofs. **AI-assisted; not peer reviewed.** Information only.
+What stands behind the paper `star_clusters_2026`, version 1.0 (its PDF lies beside this archive): rules, programs, outputs, the second writers' work, the proofs. **AI-assisted; not peer reviewed.** Information only.
 
 | folder in `closure_2026_12_25/` | what it is |
 |---|---|
@@ -12,7 +12,7 @@ What stands behind the paper `star_clusters_2026` (its PDF lies beside this arch
 In each test read `FROZEN_CRITERIA.md` first (the rules), then `RESULT.md`. `second_program/` holds the page its writer was given, the programs and `REPORT.md`. The folder names are those of the project's repository, so every program finds its files as it stands. "LCDM", "form B", "canonical / alt" and similar words belong to that project; the paper needs none of them. canonical and alt are the two values of a0, 9.36 and 11.3 x 10^-11 m/s^2.
 
 ## Three ways to check
-1. **No data, a few seconds:** `python3 check.py`. Every file against its checksum, every number of the paper against the stored outputs.
+1. **No data, a few seconds:** `python3 check.py`. Every file against its checksum, most numbers of the paper against the stored outputs (of 344 changed one at a time, 265 changes are caught; the rest are dates, headings, repeats and settings, compared by eye).
 2. **The proofs, about a minute:** `python3 -I closure_2026_12_25/OCLN_star_clusters_paper/lean/build.py FOLDER`, FOLDER being any Lake project with Mathlib built at Lean v4.34.0-rc2 and Mathlib of the same tag. The pins used are in `fable_independent_2026/lean_2026/` (use them for the versions only; the lakefile names other modules of the project that are not here).
 3. **From the data:** fetch it as below, then run the programs from the top of this archive. They ask for one to a few minutes each. Python 3.13, numpy 1.26, scipy 1.14, pandas 2.2, pyarrow 23, matplotlib 3.10 were used.
 
@@ -39,7 +39,12 @@ python3 O3/second_program/s_sample.py         python3 O3/second_program/s_read.p
 ```
 They write over the stored outputs (the second writers' programs print instead); keep a copy to compare. Tried on 25 December 2026 from an unpacked copy given only the source data: these eight runs gave the stored outputs again, byte for byte, and the proofs were accepted. The other rows and checks were not run again.
 
+The looks made for the paper after the readings are `ocln_*.py` in the paper's folder. `ocln_totals.py` draws the report's plot with the report's own masses and radii (Table 1, Figure 1), `ocln_mass_trend.py` asks how the listed speeds go with mass. Run `ocln_after_review.py` before them.
+
 ## Order of the work
 `HISTORY.txt` lists the public repository's commits for these folders. The times are when each was committed on our machine. The rules were committed before the readings, but went public only together with the results, the same day. Commit names inside some pages are those of our local copy and differ from the public ones.
 
-Known slips are listed in the paper (section 8) and on the result pages. Two pages for second writers print Newton's width with 96 where 32 is right; the programs use 32. They are left as they were.
+Known slips are listed in the paper (section 8) and on the result pages. Pages and outputs from before the last review draw the report's plot with the mass and radius inside the Jacobi radius; the report used the totals. Two pages for second writers print Newton's width with 96 where 32 is right; the programs use 32. They are left as they were.
+
+## Licence
+Our own work in this archive (paper, programs, outputs, proofs) is offered under CC BY 4.0, as on the Zenodo record. That does not cover the star data, which are not in here.

@@ -49,3 +49,6 @@ Second program: A 0.79 under 30 million years, 0.46, 0.30, then 0.21 over 300 mi
 - My guard was weak: my made-up clusters had perfectly known sizes.
 - **Slips.** The page for the second writer printed pi G M/(96 R); right is pi G M/(32 R). Both programs used the right one (0.1678 km/s). The first version of `ocl3_after_slope.py` was wrong and was replaced. A memory fault in the made-up-motion part of the reading program was mended before the real reading; the control was rerun.
 - My guess was RULED OUT, FRAGILE, A about 0.5: wrong.
+
+## Note, 25 December, after the last review of the paper
+The frozen page says that the new catalogue has no half-star radius. That is wrong: it lists one (`radius_50_pc`). It has no masses and no tidal radius. The second writer measured sizes from the new member lists: the slope with size is then 0.00 +- 0.04, further from Newton. No word changes: the answer was and is CANNOT TELL.
