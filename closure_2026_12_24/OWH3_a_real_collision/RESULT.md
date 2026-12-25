@@ -1,6 +1,6 @@
 # OWH3 result: in a real collision the light halos nearly become one, but a last 1 to 3 per cent of the charge stays separate and sinks to the middle. The heavy galaxies join their halos and fly apart. IT DOES NOT on canonical; on alt NO WORD by the letter, for one run lost energy, though the other seven leave no room for a good word
 
-2026-12-24, state of 19:58 EST. [Page](FROZEN_CRITERIA.md) 9d1986230e (alone), [departures D1 to D10](DEPARTURES.md), program b18a41b06b, [output](owh3.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program, third version. **All known answers pass:** lone halos, touches, slopes, the pair without touches (energy to 0.0008), and the sabotage is off the law by 0.47 dex or more, as it must be. **One run fails a known answer:** head on, 1e11 Msun, alt, strays by 0.42 of the binding from 4.25 billion years on, in its second try too (D10 cured only the canonical one, 0.033). By the page that makes alt's word NO WORD. An earlier state of this page said that these two repeats could not change the word; by the letter that was wrong. What they could not change is that it is not a good one: the light pair misses in 4 of 4 clean runs, and the heavy pair can reach 2 of 4 at most.
+2026-12-24, state of 21:37 EST. [Page](FROZEN_CRITERIA.md) 9d1986230e (alone), [departures D1 to D10](DEPARTURES.md), program b18a41b06b, [output](owh3.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. One program, third version. **All known answers pass:** lone halos, touches, slopes, the pair without touches (energy to 0.0008), and the sabotage is off the law by 0.47 dex or more, as it must be. **One run fails a known answer:** head on, 1e11 Msun, alt, strays by 0.42 of the binding from 4.25 billion years on, in its second try too (D10 cured only the canonical one, 0.033). By the page that makes alt's word NO WORD. An earlier state of this page said that these two repeats could not change the word; by the letter that was wrong. What they could not change is that it is not a good one: the light pair misses in 4 of 4 clean runs, and the heavy pair can reach 2 of 4 at most.
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md)'s rule makes two halos one when the merger's energy is shared out evenly by hand. Does a true collision do it, with nothing given by hand?
 
@@ -30,7 +30,7 @@ The second version of the program had said the same for the light pair, 0 of 4 o
 | HOP4's grown halos whole, with the charge beyond R | 0.07 / 0.01 % | on the law | |
 
 - **The two programs agree on the same start** to about 0.02 dex, though their equations for the push differ.
-- **Grain is not the reason.** (Read on half the bits; the runs with twice as many were not finished.)
+- **Grain is not the reason.** With twice the bits the light pair, head on, still misses on alt by +0.25 dex, and 3.0 per cent never goes over, the same as with the vote's bits (+0.26, 3.0). Half the bits said so already. The run with twice the bits on canonical loses its energy (0.33 of the binding at the end) and does not count; up to 2.5 billion years, with good books, it left 5 per cent behind.
 - **The warmth I set by hand is a part of the reason, not all of it.** With the measured warmth my program still misses in 8 of 8. From the side at 0.1 R only the innermost radius, 2 kpc, is off, and nine of ten are inside the line; a lone halo already takes up 0.045 of the 0.10 there.
 - **What is left:** grown halos have about five times their ordinary mass in charge between R and 2.5 R, which falls in later and brings energy. This program has none. And with the measured warmth the two programs no longer agree as well, most on canonical.
 
@@ -49,7 +49,7 @@ The halos become one there too (99.7 per cent and more), but **the galaxies do n
 - The objection on paper stands: the rule turns heat back into push ([OWH4](../OWH4_can_an_energy_do_it/RESULT.md)). [OWH5](../OWH5_only_motion_pays/FROZEN_CRITERIA.md) asks whether motion alone can pay.
 - Ordinary halos merge without any such rule.
 
-**Left out:** the theory's own equation for bodies without symmetry (D1); unequal pairs; gas; supply from outside. The rows (no warmth at the start, twice the bits, a doubled line of rest) are not run: they could only show whether the word is FRAGILE.
+**Left out:** the theory's own equation for bodies without symmetry (D1); unequal pairs; gas; supply from outside. The rows (no warmth at the start, a doubled line of rest, twice the bits but for the light pair head on) are not run: they could only show whether the word is FRAGILE.
 
 Expected before: IT DOES NOT 0.45, ONE HALO 0.35, ONE MASS ONLY 0.2.
 
