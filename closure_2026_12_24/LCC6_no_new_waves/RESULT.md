@@ -44,4 +44,6 @@
 - For lam = 0 the slices are free, so N4 then asks for one thing more at the starting time, the lengthwise shear of the slice. That it is needed is not shown. N3 leaves out 1 + 3 lam/2 = 0, where the expansion law itself breaks.
 - **Lean checks the proofs, not the reading.** The action in the statement was written by hand from RFM3's; LCC3's X1 ties it to LCC2's.
 
+**Added 2026-12-25:** the proof is about RFM3's action. Since today another one is on record, with one term changed ([decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md)); for it this rests on computer algebra and work by hand ([STA1](../../closure_2026_12_25/STA1_a_push_that_redshifts/RESULT.md)), not on Lean.
+
 Termination line: LCC6; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

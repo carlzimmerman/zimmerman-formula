@@ -1,5 +1,7 @@
 # STA1 result: one term of the push changed, and a galaxy at rest stays at rest in every place tested. It is another action than the one on record, and it mends none of the three failures
 
+*(Decided the same day: this action is on record now in the place of RFM3's, [decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md). Where this page says "the action on record" it means RFM3's.)*
+
 2026-12-25. [Page](FROZEN_CRITERIA.md) 70d4f8c8d9, committed alone; [departures](DEPARTURES.md) D1 to D11. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled. No data were read.
 
 **The word, canonical and alt, for lam above 0 and up to 0.001: A STABLE ACTION, FOR WHAT IS TESTED.** Two programs, the second one blind. At lam = 0 exactly one claim fails (S8, below), so there the word is STABLE, BUT IT COSTS SOMETHING.
@@ -79,6 +81,8 @@ The pieces are known. After about 20 look-ups by two agents I found no paper wit
 | the good word | 0.7 | given, for lam > 0 |
 
 ## What it leaves for Carl to decide
+
+**Decided the same day: this action is on record in the place of RFM3's** ([decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md)), and G8, read for it, is met ([CRD1 A2](../../closure_2026_12_24/CRD1_card_of_the_calm_charge_form/RESULT_A2_G8.md)). As the page stood before:
 
 Whether this action takes the place of the one on record as "the law of a lone galaxy from one action", and whether gate G8 is then read again for it. Until then the record stands as it is: at rest only, the action is not stable, G8 FAILS.
 

@@ -2,7 +2,7 @@
 
 2026-12-25. **Word: PROVED.** S1 to S7 hold exactly as [frozen](LCC7_Statement.lean) in 1c82b3c622, before any proof. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; the statements hold for every G > 0, a0 > 0, threshold and eps > 0, so for both footings alike, never pooled. No data were read.
 
-**This is a proof against the action on record, not for it.**
+**This is a proof against the action on record, not for it.** *(On record until that afternoon: since then [STA1](../STA1_a_push_that_redshifts/RESULT.md)'s action is, where the sign that drives this is turned round. The proof is about RFM3's.)*
 
 **In plain words:** [RSG1](../RSG1_do_the_ripples_stop/RESULT.md) found with two programs that ripples of push and clock round a galaxy do not stop growing, and gave a reason: one quantity can only rise. That reason is now a proof, with nothing in the clock's rate or the slope of the push taken to be small. A ripple that comes back would have to bring the quantity back, and it cannot. So there is no ringing, no standing and no travelling wave of any size. Once the quantity is above zero, the ripple ends before a time that is written down, unless its slope passes every bound.
 
