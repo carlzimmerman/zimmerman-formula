@@ -4,3 +4,4 @@
 - **D2.** Seeds are OWH3's for the three orbits; the fall from rest has seed 5. Before this was written one trial with seed 9 was run to 0.75 billion years (canonical, 1e10, share 0.15, 0.2 of R, no vote): all 600 bits had gone over, energy strayed by 0.004.
 - **D3.** Known answer 1 is OWH7's fall `P_*_1e10_fifth` on both footings, the whole run, digit for digit.
 - **D4.** Energy counts as strayed at the worst of all printed times, not only at the end.
+- **D5.** Part B: OWH2's program for the satellites with one named change ([owh8_sat.py](owh8_sat.py)). Lines are OBY1's, as in OWH1 and OWH2: BREAK at 5 or more broken and at least a quarter, STRAIN from 2, else ALLOW; those that break with nothing around them are left out by name. Written before any of its runs.
