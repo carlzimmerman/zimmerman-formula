@@ -15,7 +15,8 @@ SETS = {'still': [still(f, a) for a in (1, 30) for f in FT],
 SETS['tail'] = SETS['rows'][:13:-1]  # the last four rows from the end, to share the work; a finished run is skipped
 SETS['added'] = [disc('alt', 'grid', aa=.5, he=.6), disc('alt', seed=2), disc('alt', seed=3), disc('alt', 'grid', rat=60, he=.6), disc('alt', 'grid', rat=60, aa=.5, he=.6), disc('alt', 'third', aa=.5, k=500 / 3), disc('alt', 'third', rat=60, k=500 / 3)]  # addendum A
 SETS['finest'] = [disc('alt', 'finest', aa=.5, he=.4, nc=120000), disc('alt', 'grid2', aa=.5, he=.6, nc=120000), disc('alt', 'finest', rat=60, he=.4), disc('alt', 'finest', rat=60, aa=.5, he=.4)]  # addendum B
-SETS['beside'] = [disc('alt', 'beside', aa=.5, he=.3, nc=240000)]  # after addendum B, no line hangs on it
+SETS['beside'] = [disc('alt', 'beside', aa=.5, he=.3, nc=240000, dt=.00025)]  # after addendum B, no line hangs on it
+SETS['pair'] = [disc('canonical', 'grid', aa=.5, he=.6), disc('canonical', 'finest', aa=.5, he=.4, nc=120000)]  # to set beside the blind program, no line of the word hangs on it
 def done(): return {l.split('\t')[0]: l.rstrip('\n').split('\t')[1] for l in open(LOG)} if os.path.exists(LOG) else {}
 def one(j):
     k = key(j)

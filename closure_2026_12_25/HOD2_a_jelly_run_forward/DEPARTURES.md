@@ -13,3 +13,10 @@ Written 2026-12-25, before any growing galaxy was run with stiffness. All of it 
 - **D6.** The stress leaves out nothing of first order. Of second order it has the push by W grad(S^2) and leaves out the back-reaction on the push itself, as the page says.
 
 Termination line: HOD2 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+
+## Added while the runs went on (2026-12-25)
+
+- **D7.** The first short tests of the charge at rest were read over a window in which the disc was still growing, which looked like a leak of 0.12 in share. The known answers use a window after the growth has ended (D4).
+- **D8.** The 18 rows were first counted by lines in the run file; one row had run twice (same digits) and one was missing. Rows are now counted by name. All 18 are in.
+- **D9.** Addenda [A](ADDENDUM_A.md) and [B](ADDENDUM_B.md) were each committed alone before their runs. Both can only lower a word.
+- **D10.** One more run at 0.3 kpc, on which no line hangs, died without a result at the voted step. It is being tried again at half the step. Cause not known.
