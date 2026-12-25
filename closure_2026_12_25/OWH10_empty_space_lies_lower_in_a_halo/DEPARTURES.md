@@ -1,0 +1,23 @@
+# OWH10 departures
+
+## D1. Cubes where the step lies (25 December, 09:31 EST, before any fall)
+
+Cubes that touch the shell from 0.85 to 1.6 of a halo's edge are cut until their side is at most **0.27** of that edge (the edge from the halo's calm mass now, about the middle of its bits). Tried on known answer 3, seeds 1 and 2, canonical: 0.15, 0.2, 0.27, 0.35 and 0.5.
+
+| side | energy over the law's | one more bit over the law's, inside | points, 1e10 / 1e11 Msun |
+|---|---|---|---|
+| 0.15 | 0.999 | 1.006 to 1.013 | 418,000 / 264,000 |
+| **0.27** | **0.997 to 0.998** | **1.001 to 1.022** | **149,000 / 123,000** |
+| 0.5 | 0.996 to 0.998 | 0.998 to 1.025 | 111,000 / 102,000 |
+
+All pass; 0.27 costs about as much as OWH9. Known answers are then run on seeds not used here. With 0.15 one bit of 16 had its force off by 3.8e-3, with 0.27 none of 32 by more than 1.7e-4 (seed 1).
+
+The energy that strays is measured against the binding without the new term, as in OWH9. With it the binding would be larger and the line of 5 per cent softer.
+
+## D2. Known answers 1 to 3 (25 December, 09:34 EST, before any fall): PASS
+
+- **1.** With b = 0 the lump test and the first 0.05 billion years of a fall come out as OWH9's, byte for byte.
+- **2, slope,** seeds 11 and 12, 64 bits: worst 3.0e-4 of 1e-3. That test picks bits at random, and few sit in the wall. So 32 bits were picked with 0.3 to 2.8 a0 of wall on them (seed 21, a copy of the program outside this folder). At first two of them were off, by 2.3e-2 and 3.7e-3, both at 1e11 Msun. The fault was the test's: its step of 0.1 per cent of the radius reached across the place where the push begins. With a tenth of that step all 16 at 1e11 agree to 8e-6. The program was not changed.
+- **3, volume,** seeds 11 to 13, both masses and footings: the energy is 0.997 to 0.998 of the law's; one more bit costs 1.000 to 1.022 of it at ten places from 0.05 to 0.95 of the edge, and 0.002 or less at 1.6 and 2.5.
+
+Termination line: OWH10 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
