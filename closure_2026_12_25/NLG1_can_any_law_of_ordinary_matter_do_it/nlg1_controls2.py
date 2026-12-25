@@ -20,10 +20,10 @@ if __name__ == '__main__':
         for l, a in laws+[('newton', 0.)]:
             for k in range(30): sd += 1; jobs.append((l, a, 'true', sd, cls, True))
         for l, a in laws:
-            for k in range(4):
+            for k in range(2):
                 sd += 1; jobs.append((l, a, 'tripled', sd, cls, True))
                 for h in (True, False): jobs.append((l, a, 'mixed', sd, cls, h))
-    with ProcessPoolExecutor(4) as ex: res = list(ex.map(one, jobs, chunksize=4))
+    with ProcessPoolExecutor(5) as ex: res = list(ex.map(one, jobs, chunksize=2))
     for cls in (1, 2):
         for h in (False, True):
             for w in ('true', 'tripled', 'mixed'):

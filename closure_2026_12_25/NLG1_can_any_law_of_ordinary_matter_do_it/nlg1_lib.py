@@ -1,7 +1,7 @@
 """NLG1 tools: bodies, the pair rules of the two classes, the best law at all, and the chance. See FROZEN_CRITERIA.md."""
 import csv, os, re
 import numpy as np
-from scipy.optimize import nnls
+from scipy.optimize import nnls, minimize
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 DW = os.path.join(ROOT, '_external_data/sdr1/lvdb_dwarf_mw.csv')
 GP = os.path.join(ROOT, 'real_research/data/globular_clusters/baumgardt_gc_parameters.tsv')
@@ -9,6 +9,7 @@ GV = os.path.join(ROOT, 'real_research/data/globular_clusters/baumgardt_gc_veldi
 ML = 2.0
 ROOM = (0.3, 0.1, 0.05)      # dex in mass, size, distance
 FLOOR = 0.10
+BACK = [0]                   # how often the solver's fallback was used
 OUT = ('lmc', 'smc', 'sagittarius_1')
 
 def first(t):
@@ -80,7 +81,7 @@ def best(y, e, b, start=None):
     n = len(y); s = y.copy(); P = set() if start is None else set(start); chi = 0.
     for it in range(200):
         d = s[:, None]-s[None]-b; np.fill_diagonal(d, -1)
-        bad = np.argwhere(d > 1e-7)
+        bad = np.argwhere(d > 1e-6)
         new = [(int(i), int(j)) for i, j in bad if (int(i), int(j)) not in P]
         if not new and (it > 0 or not P): break
         if len(new) > 400:
@@ -90,8 +91,15 @@ def best(y, e, b, start=None):
         G = np.zeros((len(pl), n)); G[k, I] -= e[I]; G[k, J] += e[J]
         h = -(b[I, J]-(y[I]-y[J]))
         E = np.vstack([G.T, h]); f = np.zeros(n+1); f[-1] = 1
-        u, _ = nnls(E, f, maxiter=50*len(pl)+1000)
-        rr = E@u-f; x = -rr[:n]/rr[n]
+        try:
+            u, _ = nnls(E, f, maxiter=20*len(pl)+500)
+            rr = E@u-f; x = -rr[:n]/rr[n]
+        except RuntimeError:              # rare: the active set goes round in circles; the dual by L-BFGS instead
+            def dual(v):
+                z = G.T@v; return 0.5*z@z-v@h, G@z-h
+            u = minimize(dual, np.zeros(len(pl)), jac=True, method='L-BFGS-B', bounds=[(0, None)]*len(pl),
+                         options=dict(maxiter=20000, maxfun=40000, ftol=1e-14, gtol=1e-8)).x
+            x = G.T@u; BACK[0] += 1
         s = y+e*x; chi = float((x**2).sum())
         act = {pl[q] for q in np.nonzero(u > 0)[0]}
         P = act | set(new) if len(P) > 1500 else P
