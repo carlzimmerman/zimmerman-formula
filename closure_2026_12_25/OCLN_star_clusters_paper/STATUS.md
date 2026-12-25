@@ -36,6 +36,6 @@ A second hostile reader went through draft 5. Each point was checked in our own 
 - The report's arguments on strays and tidal tails, heavier stars as a second way to lose speed, the MOND white paper of December 2026 (arXiv 2612.15663), which calls the claim not yet confirmed, and the two Gaia papers that ESA asks to cite.
 
 ## Before it is published
-1. The archive `OCLN_archive_2026.zip`, built by `build_archive.py` from committed files alone. No star lists inside: Gaia's data are CC BY-NC and the catalogues belong to others; fetch programs and checksums are there instead. Rebuild it after any change to the paper.
+1. The archive `OCLN_archive_2026.zip`, built by `build_archive.py` from committed files alone. No star lists inside: Gaia's data are CC BY-NC and the catalogues belong to others; fetch programs and checksums are there instead. Unpacked elsewhere with the source data alone, the eight main readings and the eight programs of this folder gave the stored outputs again byte for byte, and the proofs were accepted. Rebuild it after any change to the paper.
 2. The Zenodo text: `OCLN.zenodo.json`, licence CC BY 4.0 as on our earlier records. For Carl to read.
 3. Carl's yes.

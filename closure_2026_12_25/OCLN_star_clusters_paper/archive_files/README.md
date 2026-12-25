@@ -37,7 +37,7 @@ python3 O3/ocl3_read.py main
 python3 O1/second_program/s_read.py main
 python3 O3/second_program/s_sample.py         python3 O3/second_program/s_read.py
 ```
-They write over the stored outputs (the second writers' programs print instead); keep a copy to compare. Tried on 25 December 2026 from an unpacked copy given only the source data: these eight runs gave the stored outputs again, byte for byte, and the proofs were accepted. The other rows and checks were not run again.
+They write over the stored outputs (the second writers' programs print instead); keep a copy to compare. Tried on 25 December 2026 from an unpacked copy given only the source data: these eight runs gave the stored outputs again, byte for byte, and the proofs were accepted. So did the eight programs of the paper's own folder. The other rows and checks were not run again.
 
 The looks made for the paper after the readings are `ocln_*.py` in the paper's folder. `ocln_totals.py` draws the report's plot with the report's own masses and radii (Table 1, Figure 1), `ocln_mass_trend.py` asks how the listed speeds go with mass. Run `ocln_after_review.py` before them.
 
