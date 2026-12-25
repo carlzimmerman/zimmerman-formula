@@ -42,4 +42,8 @@ Tuning stops here. Trying seeds until one set passes would not be a test.
 - **5, touches: come back,** 0.990 to 0.998 of the textbook's number, momentum kept.
 - **4 and 6,** lone galaxies and sabotage, run first in the queue, before any fall is read. If a lone galaxy misses 0.05 dex, no fall is read.
 
+## D4. The same sums, faster (25 December, before any fall was read)
+
+The queue was started, stopped after about two minutes with nothing finished, and its four beginnings thrown away. The sums on the graphics chip now run through memory in a better order and in groups of 32. The program before and after gives the same digits, byte for byte, for the lump test and for the first 0.05 billion years of a fall, places included.
+
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

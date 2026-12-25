@@ -68,15 +68,15 @@ static NSString*SRC=@"#include <metal_stdlib>\nusing namespace metal;\n"
 " D1[i]=float4(a,0);D2[i]=float4(b,0);G1[i]=float4(fa*a-c*s,fa);G2[i]=float4(fb*b-c*s,fb);\n"
 " float h=1e-3f;S[i]=R[i]*max((EE(A/p.a0+h,p.D0,p.SL)-Ea)/h,(EE(C/p.a0+h,p.D0,p.SL)-Eb)/h);}\n"
 "kernel void back(device const float4*B[[buffer(0)]],device const float4*N[[buffer(1)]],constant PM&p[[buffer(3)]],device const float4*D1[[buffer(4)]],device const float4*D2[[buffer(5)]],device const float4*G1[[buffer(6)]],device const float4*G2[[buffer(7)]],device float4*A[[buffer(8)]],device float2*O[[buffer(9)]],uint i[[thread_position_in_grid]]){\n"
-" uint b=i/p.ch,k=i%p.ch,lo=(ulong)p.np*k/p.ch,hi=(ulong)p.np*(k+1)/p.ch;float3 x=B[b].xyz,a=0;float2 o=0;device const float4*g=b<p.n1?G1:G2;\n"
+" uint b=i%p.n,k=i/p.n,lo=(ulong)p.np*k/p.ch,hi=(ulong)p.np*(k+1)/p.ch;float3 x=B[b].xyz,a=0;float2 o=0;device const float4*g=b<p.n1?G1:G2;\n"
 " for(uint j=lo;j<hi;j++){float3 s=x-N[j].xyz;float r=dot(s,s),e=N[j].w,w=rsqrt(r+e),v=w*w,w3=(r+2.5f*e)*v*v*w;float3 q=g[j].xyz;a-=w3*q-(3*r+10.5f*e)*v*v*v*w*dot(q,s)*s;o+=w3*float2(G1[j].w*dot(D1[j].xyz,s),G2[j].w*dot(D2[j].xyz,s));}\n"
-" A[i]=float4(p.G*a,0);O[i]=p.G*o;}\n"
+" A[b*p.ch+k]=float4(p.G*a,0);O[b*p.ch+k]=p.G*o;}\n"
 /* what a bit's going over costs beyond the slope: its own push where it arrives and where it leaves */
 "kernel void price(device const float4*B[[buffer(0)]],device const float4*N[[buffer(1)]],device const float*W[[buffer(2)]],constant PM&p[[buffer(3)]],device const float4*D1[[buffer(4)]],device const float4*D2[[buffer(5)]],device float*O[[buffer(6)]],uint i[[thread_position_in_grid]]){\n"
-" uint b=i/p.ch,k=i%p.ch,lo=(ulong)p.np*k/p.ch,hi=(ulong)p.np*(k+1)/p.ch;float3 x=B[b].xyz;float o=0,m=B[b].w*p.G/p.a0;bool f=b<p.n1;\n"
+" uint b=i%p.n,k=i/p.n,lo=(ulong)p.np*k/p.ch,hi=(ulong)p.np*(k+1)/p.ch;float3 x=B[b].xyz;float o=0,m=B[b].w*p.G/p.a0;bool f=b<p.n1;\n"
 " for(uint j=lo;j<hi;j++){float3 s=x-N[j].xyz;s*=m*KK(dot(s,s),N[j].w);float3 u=(f?D1[j].xyz:D2[j].xyz)/p.a0,v=(f?D2[j].xyz:D1[j].xyz)/p.a0;float U=length(u)+1e-12f,V=length(v)+1e-12f;\n"
 "  float r=UU(length(u-s),p.D0,p.SL)-UU(U,p.D0,p.SL)+EE(U,p.D0,p.SL)*dot(u,s)/U+UU(length(v+s),p.D0,p.SL)-UU(V,p.D0,p.SL)-EE(V,p.D0,p.SL)*dot(v,s)/V;o+=W[j]*r;}\n"
-" O[i]=o;}\n";
+" O[b*p.ch+k]=o;}\n";
 static double Ueng(double D){double E=xE(D,D0,SL);if(E<=0)return 0;double E0=D0/(1-D0),w=.5*SL*E*E;if(E<=E0)w+=D0*E;else w+=D0*E0+(E-E0)-log((1+E)/(1+E0));return E*D-w;}
 static void setup(void){NSError*e=nil;DV=MTLCreateSystemDefaultDevice();if(!DV){printf("no graphics chip\n");exit(5);}QU=[DV newCommandQueue];MTLCompileOptions*o=[MTLCompileOptions new];id<MTLLibrary> l=[DV newLibraryWithSource:SRC options:o error:&e];if(!l){printf("%s\n",[[e description] UTF8String]);exit(5);}
   KF=[DV newComputePipelineStateWithFunction:[l newFunctionWithName:@"field"] error:&e];KB=[DV newComputePipelineStateWithFunction:[l newFunctionWithName:@"back"] error:&e];KP=[DV newComputePipelineStateWithFunction:[l newFunctionWithName:@"price"] error:&e];
@@ -111,9 +111,9 @@ static void order(void){ncb=0;for(int q=1;q<3;q++){for(int j=0;j<no[q];j++){int 
   pm_.n=ncb;pm_.np=np_;pm_.ch=CH;pm_.a0=A0;pm_.D0=NOPUSH?1e6:D0;pm_.SL=SL;pm_.G=G;pm_.c=1/(4*M_PI*G);}
 #define ENC(k,n,wd) [z setComputePipelineState:k];[z dispatchThreads:MTLSizeMake(n,1,1) threadsPerThreadgroup:MTLSizeMake(wd,1,1)]
 static void run(int f,int b,int p){@autoreleasepool{id<MTLCommandBuffer> c=[QU commandBuffer];
-    if(f){id<MTLComputeCommandEncoder> z=[c computeCommandEncoder];id<MTLBuffer> v[]={bB,bN,bW,nil,bD1,bD2,bG1,bG2,bR,bS};for(int i=0;i<10;i++)if(i==3)[z setBytes:&pm_ length:sizeof(PM) atIndex:3];else [z setBuffer:v[i] offset:0 atIndex:i];ENC(KF,pm_.np,64);[z endEncoding];}
-    if(b){id<MTLComputeCommandEncoder> z=[c computeCommandEncoder];id<MTLBuffer> v[]={bB,bN,nil,nil,bD1,bD2,bG1,bG2,bA,bO};for(int i=0;i<10;i++)if(i==3)[z setBytes:&pm_ length:sizeof(PM) atIndex:3];else if(i!=2)[z setBuffer:v[i] offset:0 atIndex:i];ENC(KB,(NSUInteger)pm_.n*CH,64);[z endEncoding];}
-    if(p){id<MTLComputeCommandEncoder> z=[c computeCommandEncoder];id<MTLBuffer> v[]={bB,bN,bW,nil,bD1,bD2,bO};for(int i=0;i<7;i++)if(i==3)[z setBytes:&pm_ length:sizeof(PM) atIndex:3];else [z setBuffer:v[i] offset:0 atIndex:i];ENC(KP,(NSUInteger)pm_.n*CH,64);[z endEncoding];}
+    if(f){id<MTLComputeCommandEncoder> z=[c computeCommandEncoder];id<MTLBuffer> v[]={bB,bN,bW,nil,bD1,bD2,bG1,bG2,bR,bS};for(int i=0;i<10;i++)if(i==3)[z setBytes:&pm_ length:sizeof(PM) atIndex:3];else [z setBuffer:v[i] offset:0 atIndex:i];ENC(KF,pm_.np,32);[z endEncoding];}
+    if(b){id<MTLComputeCommandEncoder> z=[c computeCommandEncoder];id<MTLBuffer> v[]={bB,bN,nil,nil,bD1,bD2,bG1,bG2,bA,bO};for(int i=0;i<10;i++)if(i==3)[z setBytes:&pm_ length:sizeof(PM) atIndex:3];else if(i!=2)[z setBuffer:v[i] offset:0 atIndex:i];ENC(KB,(NSUInteger)pm_.n*CH,32);[z endEncoding];}
+    if(p){id<MTLComputeCommandEncoder> z=[c computeCommandEncoder];id<MTLBuffer> v[]={bB,bN,bW,nil,bD1,bD2,bO};for(int i=0;i<7;i++)if(i==3)[z setBytes:&pm_ length:sizeof(PM) atIndex:3];else [z setBuffer:v[i] offset:0 atIndex:i];ENC(KP,(NSUInteger)pm_.n*CH,32);[z endEncoding];}
     [c commit];[c waitUntilCompleted];if(c.error){printf("graphics chip: %s\n",[[c.error description] UTF8String]);exit(5);}}}
 static double PO[3][NM],PR_[NM];
 static void sums(void){double a=0,b=0,c=0;const double iG=1/(4*M_PI*G);const int e=no[1]>0,f=no[2]>0;for(int n=0;n<np_;n++){const float*p=fD[1]+4*n,*q=fD[2]+4*n;double w=fW[n]*iG,s=0;for(int d=0;d<3;d++)s+=((double)p[d]+q[d])*((double)p[d]+q[d]);a-=.5*w*s;
