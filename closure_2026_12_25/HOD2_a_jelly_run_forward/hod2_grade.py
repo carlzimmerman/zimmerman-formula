@@ -51,6 +51,12 @@ def main():
         if l and j['tag'] == 'finest': g = get(R.disc('alt', 'grid', rat=j['rat'], aa=j['aa'], he=.6)); big = max(big, abs(num(l, 'share') - num(g, 'share')))
     v = B.get('finest', [])
     if len(v) == 3: n = sum(w != 'FAILS' for w, c in v); c = np.mean([c for w, c in v]); out('  -> grid 0.4 kpc: %d of 3 pass, mean chi-square %.1f: %s; largest move of a share from 0.6 to 0.4 kpc %.2f: %s' % (n, c, 'the word stands' if n == 3 else 'the word becomes ' + ('IT GIVES WAY' if c > 60 else 'HALF WAY'), big, 'SETTLED' if big <= .1 else 'NOT SETTLED'))
+    # addendum C, canonical only: the page's four growths at 0.4 kpc
+    C = []; js = [R.SETS['canon'][0], R.SETS['pair'][1]] + R.SETS['canon'][1:]
+    if all(get(j) for j in js):
+        out('\n== addendum C, canonical ==')
+        for j in js: o = fit('canonical', get(j)); C.append((o['word'], o['chi2'])); out('  ' + row(j, get(j), o))
+        n = sum(w != 'FAILS' for w, c in C); c = np.mean([c for w, c in C]); out('  -> grid 0.4 kpc: %d of 4 pass, mean chi-square %.1f: %s' % (n, c, 'the word becomes IT GIVES WAY' if n < 3 and c > 60 else 'HALF WAY stays'))
     # MWF1's own seven rows on the voting runs
     if len(W) == 2:
         N7 = G.np; K, EK = G.K, G.EK; mk = G.mk

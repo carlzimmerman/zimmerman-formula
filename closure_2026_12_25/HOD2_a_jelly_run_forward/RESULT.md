@@ -1,4 +1,4 @@
-# HOD2 result: a dark energy that remembers its shape sags beside a growing disc, but not all the way. Alt: IT HOLDS IN TIME, FRAGILE and NOT SETTLED, with 3 of 4 growths and none to spare. Canonical: HALF WAY
+# HOD2 result: a dark energy that remembers its shape sags beside a growing disc, but not all the way. Alt: IT HOLDS IN TIME, FRAGILE and NOT SETTLED, with 3 of 4 growths and none to spare. Canonical: HALF WAY, by a hair on the finest grid
 
 2026-12-25. [Page](FROZEN_CRITERIA.md) 98eda5009c (alone, before the programs), [departures](DEPARTURES.md), addenda [A](ADDENDUM_A.md), [B](ADDENDUM_B.md) and [C](ADDENDUM_C.md) (each alone, before its runs), numbers in [`hod2_grade.out`](hod2_grade.out) and [`hod2_compare.out`](hod2_compare.out), every run in [`inputs/runs.txt`](inputs/runs.txt). Blind second program: [HOD2B](../HOD2B_blind_jelly/RESULT_BLIND.md). **Adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 FITTED; the stiffness (1), the speed at which the shape is set (30 km/s), K, q and w_b by hand. Footings canonical / alt, never pooled.
 
@@ -29,7 +29,18 @@ Share: 0 round, 1 flat on the disc. Chi-square of one Milky Way with free ordina
 
 (+ ONE MILKY WAY DOES IT, ~ STRAINED.) By the addenda's lines the alt word stands at 0.6 and at 0.4 kpc, 3 of 4 each time. It is **NOT SETTLED**: a share still moves by 0.21 in the last step, line 0.10. Twice the bits at 0.6 kpc give the same share (0.56), so it is the grid's spacing, not the number of bits.
 
-**The canonical word was read on the coarse grid only.** Its supply 20, growth 0.5 goes 0.37, 0.47, 0.74 (49.0, 51.2, 59.7, FAILS each time) as the grid gets finer. The other three growths are being run at 0.4 kpc by [addendum C](ADDENDUM_C.md), which can only lower the word.
+**Canonical on the finest grid** ([addendum C](ADDENDUM_C.md), committed alone before three of its four runs; it could only lower the word):
+
+| canonical | 0.9 kpc (voted) | 0.6 kpc | 0.4 kpc |
+|---|---|---|---|
+| 20, 1 | 0.90, 61.3 FAILS | 0.93, 65.0 ~ | 0.96, 62.7 FAILS |
+| 20, 0.5 | 0.37, 49.0 FAILS | 0.47, 51.2 FAILS | 0.74, 59.7 FAILS |
+| 60, 1 | 0.61, 50.5 ~ | not run | 0.79, 55.8 ~ (worst 2.9, line 3) |
+| 60, 0.5 | 0.38, 47.6 ~ | not run | 0.77, 58.6 ~ (worst 2.9) |
+
+2 of 4 pass, mean chi-square 59.2 where IT GIVES WAY begins above 60: **HALF WAY stays, by a hair.** The plain fluid has 67.4.
+
+**Finer is not surely truer.** The blind program's author found that a fine grid with too few bits in a cell softens the charge falsely. Here at rest 0.6 and 0.4 kpc agree, and twice the bits at 0.6 kpc change nothing; at 0.4 kpc the bits were not doubled. So the drift may be the coarse grid's false stiffness, the fine grid's false softness, or some of both.
 
 ## The blind second program
 
