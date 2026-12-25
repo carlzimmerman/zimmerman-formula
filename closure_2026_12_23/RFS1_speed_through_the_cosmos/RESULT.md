@@ -52,8 +52,8 @@ b = -0.0033 +- 0.0092 in log10 a0 for each unit of (speed / 600 km/s)^2, in both
 
 ## Checked again, 24 December (`../ALS1_same_law_in_all_directions/audit_*`)
 - **Changes planted in the raw line widths,** before any step: this program gives back 94 per cent. Earlier plants were put in after the clean-up and could not show the missing 6. Cause: far misses were pulled in before the fit. One joint robust fit gives back all of it and moves nothing (b -0.0074 against -0.0077 with crowding and Zhou's direction beside it).
-- **With that counted** the limits are -6.5 to +4.8 per cent at 600 km/s (they were -6.1 to +4.5), and +7.7 at 3 errors. The words stand.
-- **The sign of the clock was taken for granted.** KM1 says the law's input is stretched, not which way a0 goes. If a0 goes DOWN with speed the window is -10 to -21 per cent; the lower ends at 3 errors are -9.1 and -9.5 per cent. **SHUT for either sign,** for the downward one only by a hair. An outside pull goes the same way as a downward clock, so it could not hide it.
+- **With that counted** the limits are -6.4 to +4.7 per cent at 600 km/s (they were -6.1 to +4.5), and +7.7 at 3 errors; with the second program's error -6.7 to +5.1, and +8.2. The words stand.
+- **The sign of the clock was taken for granted.** KM1 says the law's input is stretched, not which way a0 goes. If a0 goes DOWN with speed the window is -10 to -21 per cent; the lower ends at 3 errors are -9.0 and -9.4 per cent. **SHUT for either sign,** for the downward one only by a hair. An outside pull goes the same way as a downward clock, so it could not hide it.
 - **From scratch,** no code shared, own rough stream sum, plain mass against speed: b = -0.010 +- 0.011. Same answer.
 - 27 of the 10,728 discs are in the list twice. No matter.
 
