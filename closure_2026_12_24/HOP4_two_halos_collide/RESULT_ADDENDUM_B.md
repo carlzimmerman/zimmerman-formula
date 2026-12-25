@@ -32,7 +32,7 @@
 - Two falls on alt had energy books past 3 per cent and were run again with half the step (books 0.004 and 0.003). They were inside the line both times.
 - The grader first printed NO WORD on canonical by a slip in the program, not in the page's rule (D25).
 - The sabotage was thought of after the falls had been read (D27).
-- **It does not mend addendum A.** The rule still breaks the heaviest galaxies ([result](RESULT.md)), and its good word at 1e11 Msun is FRAGILE.
+- **It does not mend addendum A.** The rule still breaks the heaviest galaxies ([result](RESULT.md)), and its good word at 1e11 Msun is FRAGILE. Let go from rest where the halos begin to touch, equal and one-to-three pairs do not join; that start was not tried on Andromeda's shares.
 - Expected before: JOINED IN TIME 0.65 on each footing.
 
 HOP4 addendum B; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.

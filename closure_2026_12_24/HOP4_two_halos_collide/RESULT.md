@@ -1,6 +1,6 @@
-# HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos do become one
+# HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos become one when they fall in fast, not when they meet gently: FRAGILE
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D27. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
+2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D29; [grades](hop4a_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md) is the one rule left for halos with a push of their own: when charge on the move touches, the pair pays for one bit to go over to the other halo. It passes with both halos laid in one place and the merger's energy shared out by hand, in two programs ([blind one](../OWH2B_blind_pair_pays/RESULT_BLIND.md)). Here two finished halos fall into each other from far away, head on, with the full field equation, and nothing is handed out.
 
@@ -15,7 +15,7 @@
 ## What was found
 
 1. **At 3e11 Msun three falls of four break, on both footings.** Halos that do not push each other fall deeper into one another: at the first crash of one equal fall (canonical, history 4) the energy of motion is 1.7 times the control's. There 3 to 4 per cent of the calm charge breaks. Broken charge has no push and sinks, the well gets deeper, and on the second fall inward the breaking runs on. At the end of the vote's runs 76 to 90 per cent is broken in five of the six falls that miss, and somewhere between 8 and 53 kpc the galaxy is 0.37 to 0.45 dex too heavy. Under the law on record less than 0.2 per cent breaks. Only the falls of one to three on history 4 hold.
-2. **Up to 1e11 Msun the rule works in a real collision.** 15 of 16 falls end on the law, at 1e11 Msun all eight, the worst by 0.05 (canonical) and 0.07 dex (alt). The losing halo is down to 0.5 per cent of the calm charge or less. The one miss, canonical, equal, history 10 at 1e10 Msun, is at the innermost radius (2 kpc), where single readings jump between -0.29 and +0.07 dex.
+2. **Up to 1e11 Msun the rule works in the vote's collision, a fall from very far away.** It does not outlast its rows (below). 15 of 16 falls end on the law, at 1e11 Msun all eight, the worst by 0.05 (canonical) and 0.07 dex (alt). The losing halo is down to 0.5 per cent of the calm charge or less. The one miss, canonical, equal, history 10 at 1e10 Msun, is at the innermost radius (2 kpc), where single readings jump between -0.29 and +0.07 dex.
 3. **It is slower than the law on record.** At 1e11 Msun, counted from the start of the fall: under the law on record all eight falls are inside the line for good after 3 to 6 billion years. Under the rule six of them are after 5 to 10; the two equal ones of history 10 are inside in the mean only, and single moments still step out at the end. Falls of one to three are not on the law sooner than equal ones, though the small halo's mark is under 1 per cent sooner (after 2.5 to 4 billion years, against 4.5 to 10). At 1e10 Msun seven of eight are inside for good after 2 to 4. The universe is 13.8 billion years old.
 4. **It throws out more.** Beyond 2 R lie 7 to 24 per cent of all mass at 1e11 Msun, under the law on record 6 to 12. **Strangest is a dark body:** in the equal fall of history 10 at 1e10 Msun, on both footings, some 30 per cent of all calm charge leaves in one lump with only 2 per cent of the stars. At the end it is 260 (canonical) and 110 kpc (alt) from the galaxy, which recoils the other way, and it is falling back. The law on record does nothing of the kind, nor do the falls of history 4. The miss of this fall on canonical is not that the two galaxies never met: their stars end in one place. ([program](hop4a_apart.py))
 
@@ -25,9 +25,32 @@
 - **Energy books of the heavy falls.** Seven of the 24 falls under the rule strayed by more than 3 per cent and were run again with smaller steps (D18 to D20). All five in which much breaks do so again with a quarter of the step, 35 to 73 per cent within 3 billion years. **One depends on the step:** canonical, one to three, history 10 breaks 2 per cent with the vote's step and 22 with a quarter of it. It misses the law both ways.
 - **The break speed, 900 km/s, is set by hand.** It was chosen so that one setting serves galaxies, groups and clusters. A higher one might spare the heavy galaxies here; that was not tried.
 - **Only head on.** Real pairs come from the side. [OWH3](../OWH3_a_real_collision/RESULT.md) has orbits, with a simpler push.
-- **FRAGILE at 1e11 Msun.** The row in which "moves" is measured against a bit's own stream, not the middle of its halo, holds only 2 of 4 falls on each footing (the misses +0.10 to +0.16 dex at 4 to 7 kpc). With it alt's word would be IT DOES NOT; canonical's does not change. Measured against the whole, all 8 falls hold (books of one 5 per cent). **Eight rows are still running** and will be added; sabotage is refused.
+- **FRAGILE at 1e11 Msun on both footings,** by four of the page's rows on canonical and three on alt, most of all by the gentle fall. The next section has them.
 - **[Addendum B](RESULT_ADDENDUM_B.md), Andromeda's clock:** two billion years after a galaxy of 1e11 Msun swallowed a smaller one it is back on the law from 15 to 40 kpc, JOINED IN TIME on both footings. The law on record does the same.
 - **Single moments wobble.** The word reads the mean over the last fifth; at the very last moment 3 of 4 falls at 1e11 Msun are inside the line on each footing.
+
+## The rows at 1e11 Msun: what the good word there hangs on
+
+| falls on the law, canonical / alt | | worst miss | calm charge that never goes over |
+|---|---|---|---|
+| the vote | 4 / 4 of 4 | +0.051 / +0.097 | 0.1 per cent |
+| (a) "moves" against the bit's own stream | **2 / 2 of 4** | +0.137 / +0.157 | up to 1.5 per cent |
+| (b) "moves" against the whole | 4 / 4 of 4 | +0.091 / +0.050 | 0.1 |
+| (c) line of rest a twelfth | 4 / 4 of 4 | +0.090 / +0.058 | 0.2 |
+| (c) line of rest a third | **2 / 2 of 4** | +0.142 / +0.146 | up to 1.5 |
+| **(d) let go from rest at R1 + R2** | **0 / 0 of 4** | **+0.280 / +0.295** | **2 to 6** |
+| (d) the same, the law on record (D28) | 4 / 4 of 4 | +0.039 / +0.032 | |
+| (e) grid twice as fine | not in yet | | |
+| (f) another seed | **3** / 4 of 4 | +0.112 / +0.070 | 0.6 |
+| (g) twice the charges, the two equal falls | 2 / 2 of 2 | +0.066 / +0.079 | 0.2 |
+| beside: no warmth at the start | 2 / 2 of 4 | +0.219 / +0.243 | up to 4.6 |
+| beside: HOP3's law, who goes over pays alone | 3 / 2 of 4 | +0.206 / +0.231 | up to 4.0 |
+| sabotage: nobody may go over (equal falls) | 0 / 0 of 2 | +0.64 / +0.64 | all of it |
+
+- **One thing goes with every miss in the rows: charge left behind.** In the falls that miss, 0.4 to 6 per cent of the calm charge never goes over, in those that hold 0.6 or less. It keeps its own mark and sinks, and the galaxy is 0.10 to 0.30 dex too heavy, worst between 4 and 15 kpc. The same happens at 1e10 Msun with OWH3's start.
+- **A gentle fall leaves the most behind.** Let go from rest where the halos begin to touch, the pair has 0.3 to 0.4 of the vote's energy of motion. Crossing over all but stops after some 5 to 8 billion years with 2 to 6 per cent still separate. The law on record passes the same eight falls, the worst by 0.04 dex, so this is the rule and not the box.
+- **With rows (a), (c) or (d) alt's word would be IT DOES NOT.** Canonical's does not change.
+- Two speeds between the vote's and rest are being run (D29), and will be added with the fine grid.
 
 ## What stands against the rule on paper
 
