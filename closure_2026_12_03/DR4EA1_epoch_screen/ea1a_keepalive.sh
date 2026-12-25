@@ -5,7 +5,7 @@
 #
 #   restartable : FETCH_STATE "STOPPED: DataLink refused the connection ..." (early resets)
 #                 FETCH_STATE "STOPPED: <queue> batch <k> failed <n> times ..." (server errors / timeouts)
-#   never       : login request or redirect, HTTP 429 persisting, free disk < 150 GB, STOP_REQUEST, any other stop,
+#   never       : login request or redirect, HTTP 429 persisting, free disk < 25 GB (Carl's decision 2026-12-25, D-EA1-L18; was 150), STOP_REQUEST, any other stop,
 #                 the same batch stopping the fetch twice in a row while other requests were delivered (owner decision
 #                 2026-12-05: if nothing was delivered in the 4,200 s before the stop, the whole service was refusing and
 #                 the restart goes ahead) -> "GAVE UP" and exit 2
@@ -37,6 +37,8 @@ COOL="${EA1_KA_COOL:-1800}"
 DRVWAIT="${EA1_KA_DRVWAIT:-60}"
 WINDOW="${EA1_KA_WINDOW:-4200}"
 MAXDAY=8
+MINFREE=25                                             # GB; the same floor as ea1a_fetch.py's MIN_FREE (D-EA1-L18)
+NODRIVER="${EA1_KA_NODRIVER:-0}"                       # 1: a restart starts the fetch only, never the S5-S7 driver (D-EA1-L18)
 FBASE="$(basename "$FETCH")"; DBASE="$(basename "$DRIVER")"
 
 say() { local m="$(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; echo "$m" >> "$DATA/keepalive.log"; echo "$m" > "$STATUS.tmp"; mv "$STATUS.tmp" "$STATUS"; }
@@ -64,7 +66,7 @@ while true; do
   [ -f "$DATA/KEEPALIVE_STOP" ] && { say "KEEPALIVE_STOP present: keepalive ends"; exit 0; }
   st="$(state)"
   case "$st" in
-    DONE*|"STOPPED: transfer cap"*) say "phase A fetch ended ($st); keepalive ends, the driver goes on"; exit 0 ;;
+    DONE*|"STOPPED: transfer cap"*) say "phase A fetch ended ($st); keepalive ends$([ "$NODRIVER" = 1 ] && echo ", no driver runs" || echo ", the driver goes on")"; exit 0 ;;
     RUNNING*)
       if [ -z "$(fetch_pids)" ]; then
         sleep 120
@@ -104,14 +106,16 @@ while true; do
   [ -n "$(fetch_pids)" ] && { say "a fetch process is alive ($(fetch_pids | tr '\n' ' ')); not restarting"; continue; }
   for i in $(seq 1 30); do [ -z "$(driver_pids)" ] && break; sleep "$DRVWAIT"; done
   [ -n "$(driver_pids)" ] && giveup "the old driver ($(driver_pids | tr '\n' ' ')) is still alive"
-  [ "$(free_gb)" -lt 150 ] && giveup "free disk $(free_gb) GB < 150 GB"
+  [ "$(free_gb)" -lt "$MINFREE" ] && giveup "free disk $(free_gb) GB < $MINFREE GB"
   nohup caffeinate -i nice -n 10 python3 -B "$FETCH" run >> "$DATA/fetch.out" 2>&1 < /dev/null &
   ok=0
   for i in $(seq 1 120); do [ "$(state)" != "$st" ] && { ok=1; break; }; sleep 1; done
   [ "$ok" = 1 ] || giveup "the restarted fetch wrote no new state within 120 s ($(state))"
   last_tok="$tok"
   restarts="$restarts $(date +%s)"
-  if [ "$(state)" = "RUNNING" ]; then
+  if [ "$(state)" = "RUNNING" ] && [ "$NODRIVER" = "1" ]; then
+    say "RESTART $((n + 1)) in 24 h: fetch pid $(fetch_pids | tr '\n' ' ')no driver (EA1_KA_NODRIVER=1) after: $st"
+  elif [ "$(state)" = "RUNNING" ]; then
     nohup caffeinate -i nice -n 10 bash "$DRIVER" >> "$DATA/driver_restart.log" 2>&1 < /dev/null &
     sleep 5
     say "RESTART $((n + 1)) in 24 h: fetch pid $(fetch_pids | tr '\n' ' ')driver pid $(driver_pids | tr '\n' ' ')after: $st"

@@ -608,3 +608,24 @@ A1 4,475 of 14,832 (179 batches; 1,100 stars in the 8 hours since 10:40 UTC). Sp
    5,109 controls and 9,557 catalogue stars) are spread over the sky. A bulk read would touch a large share of that,
    far beyond 100 GB, so phase A stays on DataLink (anonymous, 2 connections). DataLink answered 503 at 01:27 UTC, so
    the watchdog's failed-batch restarts apply.
+
+## D-EA1-L18 (Carl's decision 2026-12-25, about 12:05 UTC): the free-disk stop is 25 GB; the fetch resumes for the comparison stars; no reading
+
+1. **Why it stood still.** The fetch stopped itself on 2026-12-09 at 14:21 UTC on the 150 GB floor (132.3 GB free) and the
+   watchdog gave up, as its rules say. 14,395 of the 39,961 planned stars were in. Free disk is now about 36 GB.
+2. **Decision.** Carl lowers the floor to 25 GB and restarts the fetch.
+3. **What is left.** 25,539 stars: 457 catalogue stars, 5,104 controls, 19,989 field stars (11 counted twice). At the
+   last files' size (0.176 MB a star, 0.064 MB kept) that is about 4.5 GB fetched and 1.6 GB kept. The shared ledger is
+   at 91.46 GB, so it would end near 96 GB under the 100 GB cap. At the last session's 134 stars an hour: about 8 days.
+4. **Code.** `ea1a_fetch.py`: `MIN_FREE` 150e9 -> 25e9; its messages now print the constant. `ea1a_keepalive.sh`: the
+   same floor, and a switch `EA1_KA_NODRIVER=1` with which a restart starts the fetch only. Phase B's fetch
+   (`ea1b_fetch.py`) still asserts the old floor and cap, so it refuses to start: the new floor does not reach it. The
+   two epoch-RV programs keep their own 150 GB.
+5. **No reading follows by itself.** The driver (S5 to S7, which opens the pair velocities and commits) is NOT started.
+   It was written to go on as soon as the fetch reads DONE. Whether it runs, and any use of these stars by lane WBM15,
+   needs its own step, with rules committed first.
+6. **Checks before the restart** (stand-ins, no network): with 24.9 GB free the fetch stops before any request, with
+   25.1 GB it goes on; the watchdog restarted a stand-in fetch after a refusal and started no driver; the split test
+   passes 23 of 23.
+
+kappa = 1/2 FITTED; footings never pooled; adopts nothing.
