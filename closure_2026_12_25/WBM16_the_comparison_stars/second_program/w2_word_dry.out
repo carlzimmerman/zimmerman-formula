@@ -1,0 +1,80 @@
+gates: {'G1': True, 'G2': True, 'G3': True, 'G4': False} G5 True | G4 failed: the skies do not fit the stars, part 4 is printed under that line 
+== PART 1: how often does noise alone bend a path?
+  field stars on no list 14067; halves over the line 60, by step [37, 11, 4, 5, 3, 0]
+  k taken 1.00 of the way from plain Gaussian to MATCHED noise
+  mean of z by step [0.224, 0.289, 0.749, 0.958, 0.893, nan] 
+  k by step        [0.584, 0.741, 0.885, 0.939, 0.968, 0.968] 
+  chance by step   [24.931, 7.192, 0.653, -0.108, 0.242, 0.0]
+  chance cases c = 32.9 +- 9.7;  TURNS 49.6, MATCHED 43.9
+  by the plain sum of the rules (chance taken to give z = 0; it gives 0.049): c = 30.3 +- 8.9, CANNOT TELL
+  per half-star 0.00117 +- 0.00034; per whole star, by the TURNS ladder: 0.00237 (TURNS alone 0.00357, MATCHED alone 0.00202); by the MATCHED ladder (shown) 0.00151
+  WORD part 1: CANNOT TELL
+  row brighter half                      c 21.2 +- 6.5  TURNS 28.9 MATCHED 25.1  cases 34  CANNOT TELL
+  row fainter half                       c 11.5 +- 5.5  TURNS 20.7 MATCHED 18.8  cases 26  CANNOT TELL
+  row two-peaked and blended visits out  c 29.5 +- 11.8  TURNS 49.6 MATCHED 43.0  cases 59  CANNOT TELL
+  row blocks of 10 days                  c 38.4 +- 13.4  TURNS 48.9 MATCHED 41.4  cases 65  CANNOT TELL
+  row line 9.2                           c 258.5 +- 81.1  TURNS 360.3 MATCHED 333.0  cases 387  CANNOT TELL
+  FRAGILE: False
+
+== PART 2: what did Gaia's lists take away? (D from 13.8, 20, 30, 50, 100, 200)
+  on the acceleration list bending [3 0 1 2 1 0]   chance off [ 2.9 -0.   1.   2.   1.   0. ]   share [0.06 0.   0.16 0.22 0.33 0.  ] +- [0.04 0.   0.17 0.15 0.31 0.  ]
+  on a list of orbits      bending [2 2 3 4 0 0]   chance off [1.8 2.  3.  4.  0.  0. ]   share [0.04 0.15 0.47 0.44 0.   0.  ] +- [0.03 0.11 0.22 0.17 0.   0.  ]
+  on neither               bending [71 16  3  3  2  1]   chance off [42.9 11.4  2.4  3.   2.   1. ]   share [0.9  0.85 0.37 0.33 0.67 1.  ] +- [0.05 0.11 0.22 0.17 0.34 0.48]
+  of    43 stars, list acceleration         share that bends 0.1628 +- 0.0563; weighted 0.1818
+  of    67 stars, list orbit in positions   share that bends 0.0746 +- 0.0321; weighted 0.0696
+  of    28 stars, list speeds or eclipses   share that bends 0.2143 +- 0.0775; weighted 0.1842
+  of 14067 stars, list neither              share that bends 0.0068 +- 0.0007; weighted 0.0076
+  shown: with the chance per star by the MATCHED ladder (0.00151, not 0.00237), on neither: [51.2 14.5  3.   3.   2.   1. ], share [0.91 0.88 0.43 0.33 0.67 1.  ]
+  D 13.8 to 30: on some list 0.11 of the real bends (WBM15 assumed hardly any)
+
+== PART 3: do the stars of our pairs bend more often than ordinary stars?
+  bending per thousand: ours before the lists 14.77 +- 1.04, field 8.79 +- 0.90;  q = 1.680 +- 0.205
+  gone stars, acceleration           bend in 0.463 (brighter), 0.533 (fainter)
+  gone stars, orbit in positions     bend in 0.113 (brighter), 0.135 (fainter)
+  gone stars, speeds or eclipses     bend in 0.255 (brighter), 0.333 (fainter)
+  gone stars, none or smaller lists  bend in 0.006 (brighter), 0.010 (fainter)
+  our kept stars: 8.03 per thousand; field stars on no list, weighted: 7.63
+  WORD part 3: MORE
+  row firm bends                         q 1.754 +- 0.232  ours 12.66 field 7.22  MORE
+  row line 20                            q 1.741 +- 0.372  ours 5.31 field 3.05  CANNOT TELL
+  row D > 30                             q 2.184 +- 0.650  ours 3.30 field 1.51  CANNOT TELL
+  row field without weights              q 1.837 +- 0.208  ours 14.74 field 8.03  MORE
+  row brighter half                      q 2.197 +- 0.363  ours 16.27 field 7.40  MORE
+  row fainter half                       q 1.113 +- 0.217  ours 12.26 field 11.01  CANNOT TELL
+  row two-peaked and blended visits out  q 1.676 +- 0.205  ours 14.78 field 8.82  MORE
+  row gone stars on smaller lists out    q 1.683 +- 0.206  ours 14.80 field 8.79  MORE
+  FRAGILE: True
+
+== PART 4: fast pairs and hidden stars (numbers, no word)
+  THE SKIES DO NOT FIT THE STARS
+  before the lists: fast pairs 310.9, Newton's 32.0; bend: fast 0.147, slow 0.020; B = 39.5
+  R by mix, new skies {'C': 3.05, 'slow30': 3.25, 'LO': 2.66, 'HI': 3.37}  old skies {'C': 2.86, 'slow30': 3.19, 'LO': 2.61, 'HI': 3.18}
+  R by mix with the star-by-star link {'C': 2.78, 'slow30': 3.04, 'LO': 2.48, 'HI': 3.03}
+  H = 0.43 +- 0.07 (draws 0.06, mixes 0.04, new against old skies 0.01) {'C': 0.432, 'slow30': 0.46, 'LO': 0.376, 'HI': 0.476}
+  fast pairs per bending fast pair by period (years), mix C: new / old skies
+        3 to 10        1.3 (1.6 bending fast pairs per sky) / 1.2
+       10 to 30        1.3 (15.7 bending fast pairs per sky) / 1.2
+       30 to 100       1.6 (38.2 bending fast pairs per sky) / 1.7
+      100 to 150       2.6 (12.0 bending fast pairs per sky) / 2.5
+      150 to 200       4.1 (5.0 bending fast pairs per sky) / 3.0
+      200 to 300       4.0 (6.1 bending fast pairs per sky) / 4.8
+      300 to 1000     11.6 (4.6 bending fast pairs per sky) / 12.0
+     1000 to more      nan (0.2 bending fast pairs per sky) / nan
+  U, the most that orbits of 3 to 200 years carry: 0.57 +- 0.11
+  gone stars on a list of kinds 1 to 4 that were really fetched: 0 ; gone stars fetched at all 0
+  beside: line 20                            H 0.21 +- 0.06  R 3.72  bend fast 0.057 slow 0.007
+  beside: firm bends                         H 0.37 +- 0.07  R 3.15  bend fast 0.123 slow 0.017
+  beside: old skies                          H 0.41 +- 0.07  R 2.86  bend fast 0.147 slow 0.020  U 0.43
+  beside: four twins for all slow pairs      H 0.42 +- 0.08  R 3.05  bend fast 0.147 slow 0.023  U 0.56
+  beside: gone pairs' speeds told to teachers H 0.66 +- 0.10  R 3.05  bend fast 0.210 slow 0.015  U 0.88
+  strongly bending field stars (D > 30) over those in the new skies:
+     C       20 / 197.9 = 0.10 +- 0.02
+     slow30  20 / 136.8 = 0.15 +- 0.03
+     LO      20 / 126.7 = 0.16 +- 0.04
+     HI      20 / 360.7 = 0.06 +- 0.01
+
+== SHOWN, no vote
+  late pairs: 0 read, 0 bend; fast 0, of these bend 0
+  WBM15's part A with the measured chance and lists: pairs at 13.8 to 30 seen 92, by chance 33.0, made up and kept 79.8: F = 0.74 +- 0.23
+
+WORDS: part 1 CANNOT TELL; part 3 MORE (FRAGILE); parts 2 and 4 are numbers
