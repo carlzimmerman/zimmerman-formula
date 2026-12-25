@@ -127,8 +127,8 @@ def test(n, *a):
             ask("mb=%s a0=9.3603e-11 tend=.5 tr=.25 one=1 nc=8000 ns=4000 knot=.1%s%s" % (M, r, SET), snap=os.path.join(RUNS, q + ".snap"))
             for h, f in owh8k.frames(q):
                 s, top = owh8k.knots(h, f, 9.3603e-11)
-                b = f[f[:, 7] // 10 == 1][-800:, :3]
-                print("4. knot by a galaxy of %s, t %.2f: half of its bits within %.1f kpc, strongest own pull away from the galaxy %.2f a0, share in forbidden balls %.3f" % (M, h[0], np.median(np.linalg.norm(b - np.median(b, 0), axis=1)), top, s), flush=True)
+                b, calm = f[-800:, :3], int((f[-800:, 7] // 10 == 1).sum())
+                print("4. knot by a galaxy of %s, t %.2f: %d of its 800 bits still calm, half of the 800 within %.1f kpc, strongest own pull away from the galaxy %.2f a0, share in forbidden balls %.3f" % (M, h[0], calm, np.median(np.linalg.norm(b - np.median(b, 0), axis=1)), top, s), flush=True)
 
 
 HALF = owh9.HALF

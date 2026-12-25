@@ -68,7 +68,7 @@ All else as in D1. The check after the vote takes the same two changes.
 - 3, a knot must open: PASS at both masses, as in D3.
 - Also looked at, no line set: the price of a bit's going over, from the chip against the whole energy summed anew. It agrees to about 1 (km/s)^2 where prices are hundreds to thousands, at 1e10 Msun.
 
-## D6. Did the older falls hold knots too? (25 December, 09:35 EST, before any of these runs)
+## D6. Did the older falls hold knots too? (25 December, 09:21 EST, before any of these runs)
 
 [OWH3](../OWH3_a_real_collision/RESULT.md), [OWH5](../OWH5_only_motion_pays/RESULT.md) and [OWH7](../OWH7_a_small_halo_falls_in/RESULT.md) used the push that does not see far lumps. Their pages say so, and that nobody has looked. This looks. [owh9_older.py](owh9_older.py) builds each program from the commit its votes were run with, adds one line that writes out where all bits are, and runs the voting falls again: OWH7's rule P, its row Pg and its rule M, OWH3's vote, OWH5's vote, 80 falls. Where the printed text comes out the same byte for byte, it is the very run that voted.
 
@@ -82,5 +82,16 @@ All else as in D1. The check after the vote takes the same two changes.
 Seen before writing this: the four lone galaxies of the queue (three finished, worst miss 0.016 dex), and the first OWH9 fall, alt, 1e10 Msun, equal, head on, up to 3 billion years. No knot count of any OWH3, OWH5 or OWH7 fall.
 
 Expected: OWH7's P at 1e11 clean in all 8 falls 0.65; OWH3's heavy head-on falls with knots 0.4; OWH5 clean 0.7.
+
+## D7. A wrong number in the output of known answer 3 (25 December, 09:45 EST)
+
+[owh9_known.out](owh9_known.out) gave how wide the knot is as "half of its bits", taken from the last 800 calm bits. Beside a galaxy of 1e11 Msun most of the knot's bits fly apart faster than w_b and break. They are calm no more, and bits of the galaxy were counted in their place. So the three widths for this program at 1e11 Msun (171.3, 151.2 and 145.4 kpc) were wrong. Read again from the stored places, for the knot's own 800 bits:
+
+| this program, 1e11 Msun | start | 0.25 billion years | 0.5 |
+|---|---|---|---|
+| still calm | 274 (after the first step) | 198 | 198 |
+| half of the 800 within | 3.6 kpc | 1,222 kpc | 2,442 kpc |
+
+The other widths stay as they are. **The PASS does not change:** it is read from the own pull of balls of calm charge (0.40 a0 at most) and from the share in forbidden balls (0), which had no such fault. The knot opens faster than printed, and three quarters of it break on the way. The output now has the right lines.
 
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

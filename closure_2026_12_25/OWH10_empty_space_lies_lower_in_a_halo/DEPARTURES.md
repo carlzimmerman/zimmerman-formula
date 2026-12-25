@@ -20,4 +20,10 @@ The energy that strays is measured against the binding without the new term, as 
 - **2, slope,** seeds 11 and 12, 64 bits: worst 3.0e-4 of 1e-3. That test picks bits at random, and few sit in the wall. So 32 bits were picked with 0.3 to 2.8 a0 of wall on them (seed 21, a copy of the program outside this folder). At first two of them were off, by 2.3e-2 and 3.7e-3, both at 1e11 Msun. The fault was the test's: its step of 0.1 per cent of the radius reached across the place where the push begins. With a tenth of that step all 16 at 1e11 agree to 8e-6. The program was not changed.
 - **3, volume,** seeds 11 to 13, both masses and footings: the energy is 0.997 to 0.998 of the law's; one more bit costs 1.000 to 1.022 of it at ten places from 0.05 to 0.95 of the edge, and 0.002 or less at 1.6 and 2.5.
 
+## D3. Known answer 4: PASS, so the program may vote (25 December, 09:45 EST, no fall read)
+
+A knot of a tenth of the calm charge inside 3 kpc, 250 kpc from the galaxy, opens at both masses. After half a billion years no ball of calm charge has an own pull above 0.18 a0 (1e10 Msun) and 0.40 a0 (1e11), and none lies in a forbidden ball. At 1e11 Msun three quarters of its bits break as they fly apart (194 of 800 stay calm). All in [owh10_known.out](owh10_known.out). The first printing gave a wrong width for the heavy knot, for the reason told in OWH9's D7; the output has the right one.
+
+The lone galaxies and the head-on falls were started at once, two at a time beside OWH9's four.
+
 Termination line: OWH10 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
