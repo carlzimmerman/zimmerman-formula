@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds OCLN_archive_2026.zip from the committed files alone and checks it unpacked. No network, no Zenodo, no token.  python3 -B build_archive.py
-Refuses if a file differs from its commit, holds a home path or a mail address, or if the unpacked archive does not pass its own check.py. Same commit, same bytes."""
+Refuses if a file differs from its commit, holds a home path or a mail address, or if the unpacked archive does not pass its own check.py. Same commit and same public history of the work, same bytes (the archive's own commits are left out of HISTORY.txt)."""
 import hashlib, io, os, re, subprocess, sys, tempfile, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); ZIP, TOP = "OCLN_archive_2026.zip", "OCLN_archive_2026"
 DAY = "closure_2026_12_25/"; ME = DAY + "OCLN_star_clusters_paper"; LANES = [DAY + d for d in ("OCL1_do_star_clusters_follow_the_galaxy_law", "OCL2_clusters_along_the_line_of_sight", "OCL3_star_clusters_with_gaia_dr4")] + [ME]
@@ -14,7 +14,7 @@ for n in names:
     b = git("show", "HEAD:" + n)
     if open(os.path.join(ROOT, n), "rb").read() != b: refuse(n + " is not as committed")
     put[n[len(UP):] if n.startswith(UP) else n] = b
-log = git("log", "origin/main", "--date=format:%Y-%m-%d %H:%M:%S %z", "--format=%h  %ad  %s", "--", *LANES).decode(); log = "\n".join(sorted(log.strip().split("\n"), key=lambda l: l.split("  ")[1])) + "\n"; put["HISTORY.txt"] = ("Public commits that touch these folders, oldest first: name, time of the commit on our machine (not of the push), title\n" + log).encode()
+log = git("log", "origin/main", "--date=format:%Y-%m-%d %H:%M:%S %z", "--format=%h  %ad  %s", "--", *LANES, *[f":(exclude){ME}/{x}" for x in ("archive_files", "STATUS.md", "build_archive.py", "build_archive.out", ZIP)]).decode(); log = "\n".join(sorted(log.strip().split("\n"), key=lambda l: l.split("  ")[1])) + "\n"; put["HISTORY.txt"] = ("Public commits that touch these folders, oldest first: name, time of the commit on our machine (not of the push), title\n" + log).encode()
 for n, b in put.items():
     if re.search(rb"/Users/|/home/\w|/private/tmp|[\w.]+@(gmail|icloud|yahoo|hotmail|outlook)\.", b): refuse(n + " holds a home path or a mail address")
     if re.search(rb"-----BEGIN|access_token\s*=\s*['\"]\w", b): refuse(n + " looks like a key")
