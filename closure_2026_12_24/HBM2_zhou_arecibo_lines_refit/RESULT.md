@@ -53,3 +53,6 @@ Ordinary halos miss as well. The class does not choose between them and the law.
 
 ## Files
 `hbm2_fetch.py` -> `hbm2_manifest.json` (addresses, hashes), `hbm2.py`, `hbm2_all.sh`, `hbm2_sum.py`; after the fact `hbm2_mix.py`, `hbm2_dense.py`, `hbm2_bright.py`, each with its `.out`. Spectra and chains: `_external_data/hbm2/` (git-ignored).
+
+## Addendum, 2026-12-25: HBM3
+The stiff point named under Limits was repaired in `../HBM3_turbulence_and_rise_vary/RESULT.md`, where turbulence and rise differ from galaxy to galaxy. Quote that page's joint number, not this page's, with or without the six.
