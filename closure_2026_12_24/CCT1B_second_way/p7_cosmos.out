@@ -1,0 +1,23 @@
+algebra, both must be 0: (0, 0)
+check: lam=0 growth from z=1000 of ordinary cold matter + Lambda against the closed form
+    789.3496797132503 789.3496797131774
+
+lam=1e-3. growth D(0)/D(z=1000), and [relative difference made by c_a]/c_a
+  length/Mpc  lam=0,c_a=0   c_a=0     c_a: 1e-2     1e-3     1e-4     1e-5 | extra ripple alone started with al=1 (c_a=1e-2, 1e-4, 1e-5): size of al at z=0; a^-1.5 would be 3.2e-05, a^-1 1.0e-03
+       1       789.3497    794.1061       2.0329   2.0076   2.0051   2.0087  | 5.0e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00)
+       3       789.3497    794.1061       2.0329   2.0076   2.0051   2.0046  | 5.0e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00)
+      10       789.3497    794.1060       2.0328   2.0076   2.0051   2.0042  | 5.0e-03 (max ever 1.00) ; 2.0e-03 (max ever 1.00) ; 2.2e-03 (max ever 1.00)
+      30       789.3497    794.1055       2.0323   2.0079   2.0054   2.0043  | 5.0e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00) ; 2.2e-03 (max ever 1.00)
+     100       789.3497    794.0988       2.0241   2.0095   2.0077   2.0054  | 4.8e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00) ; 2.1e-03 (max ever 1.00)
+     300       789.3497    794.0366       1.8652   1.9658   1.9721   1.9692  | 3.8e-03 (max ever 1.00) ; 2.0e-03 (max ever 1.00) ; 2.0e-03 (max ever 1.00)
+    1000       789.3497    793.5051       1.1736   1.4492   1.5221   1.5259  | 2.3e-03 (max ever 1.00) ; 1.6e-03 (max ever 1.00) ; 1.5e-03 (max ever 1.00)
+
+convergence and a second integrator, relative difference to c_a=0:
+   L=100 c_a=1e-02: Magnus 2.024148e-02 2.024148e-02; direct 2.024148e-02  (7280 calls)
+   L=100 c_a=1e-04: Magnus 2.007739e-04 2.007738e-04; direct 2.007738e-04  (58316 calls)
+   L=1000 c_a=1e-03: Magnus 1.449193e-03 1.449193e-03; direct 1.449192e-03  (2252 calls)
+   L=1000 c_a=1e-05: Magnus 1.525903e-05 1.525848e-05; direct 1.525846e-05  (14204 calls)
+   L=10 c_a=1e-03: Magnus 2.007645e-03 2.007644e-03; direct 2.007644e-03  (176348 calls)
+
+a trap: rates of the first-order system in (zeta,s,delta,beta) with its coefficients frozen, L = 1000 Mpc, z = 1000, c_a = 1e-9:
+   frozen in those variables: rate^2/H^2 = 3.002e+09 (false growth, the time change of H and rho is of the same order); true: w^2/H^2 = 6.975e+06 > 0, size falls
