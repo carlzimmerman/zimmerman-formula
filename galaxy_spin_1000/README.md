@@ -6,11 +6,11 @@
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 531 |
+| now | data or tools for a first check should be at hand or public | 528 |
 | calculate | needs a calculation first | 229 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
-| run | tested in a lane since the list was written | 23 |
+| run | tested in a lane since the list was written | 26 |
 
 States are quick judgements, not votes.
 
@@ -52,7 +52,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 | 4, **run** | 1, 2, 42, 949 (932 in part) | Does the missing pull follow spin, and with which run in radius? | **[DSP1](../closure_2026_12_24/DSP1_does_the_miss_follow_spin/RESULT.md), 2026-12-24: SPIN DOES NOT CARRY IT**, both footings, two programs. Beside gas share the spin slope is +0.09 / +0.08, where a turning charge asks for about -0.17; beside spin the gas slope grows. So gas share is no shadow of disc size or spin at the edge. Open doubt: the 231 discs with star images cannot tell alone |
 | 5 | 921, 864, 248 | Can calm charge turn at all, and what would drive it? | pen and paper; after DSP1 only a drive that acts through the gas is left |
 | 6, **run** | 151, 152, 155, 182, 191 to 193 | Has the charge not yet answered to late gas? | **[LTG1](../closure_2026_12_24/LTG1_late_gas/RESULT.md), 2026-12-24: NO LATE GAS SEEN**, both footings, two programs. On paper it can make the trend with nothing fitted, but then discs with younger stars must be slower at the edge than they are, by about 3 errors. A small part stays open, and gas that left no trace in the stars. (This row used to say star ages of 888 discs are on disk; those are star masses.) |
-| 7 | 726, 840, 876 | Does the theory's own settling rate leave gas-rich edges unsettled? | no free number |
+| 7, **run** | 726, 840, 876 | Does the theory's own settling rate leave gas-rich edges unsettled? | **[SRT1](../closure_2026_12_25/SRT1_does_the_charge_settle_in_time/RESULT.md), 2026-12-25: IT DOES NOT**, both footings. Edges settle in about 0.4 billion years; what is left makes one hundredth of the trend. A rate 7 to 10 times slower could make it on paper, but then, at equal mass and gas share, discs whose edges settle later must be slower. They are not (+0.005 / +0.002 where -0.08 is wanted), two programs |
 | 8 | 756, 776 | Mask every big neighbour's companions; compare host by host with line widths | the companions' weakest point (LPG1) |
 | 9 | 234, 236 | Do exploding stars break calm charge, so that star-rich discs pull more? | one number, three tests |
 | 10, **run** | 441, 442 | Are outer stars heavier for their light? | **[OSW1](../closure_2026_12_24/OSW1_outer_stars_weighed/RESULT.md), 2026-12-25: THEY DO NOT MAKE THE TREND** with the law as it stands, both footings, two programs. Outer stars would have to weigh 3.5 to 16 times more, and star-rich edges would have to turn a fifth faster than the law says. They sit on it; gas-rich edges are the ones that lag, by 8 to 11 per cent. Not cleanly out if the law is less than half as strong, or if star-rich discs alone have such stars |

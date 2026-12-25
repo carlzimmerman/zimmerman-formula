@@ -833,7 +833,7 @@ Initial conditions and expansion leave marks on each galaxy.
 | 723 | **Charge sound length at early times** | The calm charge's sound smooths small scales. | Patches under that length lose charge: by mass, not share. | leans dead |
 | 724 | **Local ratio from patch mixing** | Galaxies of the same mass draw from patches of 2 Mpc. | Ratio scatter from public simulations: about 2 per cent. | leans dead |
 | 725 | **Warm gas falls late** | After the universe was lit, warm gas fell late onto thin patches while charge fell on time. | Delay by patch density; ask up to which mass it matters. | calculate |
-| 726 | **Shell whose meeting time equals its age** | In the law of meetings each disc has one shell that is just settling now. | Mass inside it against the mass the edge needs. No free number. | now |
+| 726 | **Shell whose meeting time equals its age** | In the law of meetings each disc has one shell that is just settling now. | SRT1: that shell lies at about three times the last radius; what is unsettled inside the discs makes one hundredth of the trend. | run |
 | 727 | **Two marks from the first billion years** | Early star birth fixes star share, and early density fixes the inner cloud. | Correlate the two at fixed final mass in public growth lists. | now |
 | 728 | **Time of last supply** | Vacuum takes over and stops infall five billion years ago. | Gas-rich discs kept getting gas until then: end state of late accretion; charge arrived last, too. | calculate |
 | 729 | **Freeze-out of infall** | Once infall stops, charge settles. Discs at the edge of settling differ by last arrival. | Compute with public mean growth curves. | now |
@@ -961,7 +961,7 @@ They pass. Find which part does the work and see whether the cold dark energy ca
 | 837 | **Diversity of curves** | Small discs vary more than the law allows. | Same mix number could give both. | now |
 | 838 | **Charge that also scatters off itself** | Scattering makes loose cores, and dense star bodies make them tight again. | Core size against star density: known in ordinary halos, never tried with this push. | calculate |
 | 839 | **Halo heated to rest** | How do soft touches bring rest? | GWP14 rule; slow in thin regions: gives rest share by density. | now |
-| 840 | **Rest share from the theory's own rate** | Use the law of meetings: rate goes with density and speed. | Compute per disc: edge density gives rest time. No free number. Is it near ten billion years? | now |
+| 840 | **Rest share from the theory's own rate** | Use the law of meetings: rate goes with density and speed. | SRT1: no, about 0.4 billion years at the edge, long over. A rate 7 to 10 times slower could make the trend, but then discs with slower-settling edges must be slower at equal mass and gas share; they are not, two programs. | run |
 | 841 | **Rest needs meetings** | At the edge meetings are rarer than inside. | Gives the inside-edge contrast for free. | now |
 | 842 | **Rest needs meetings, gas-rich ones had fewer** | Wide discs, thin clouds, late start. | But less rest means nearer to ordinary halos: up or down? Sign decides. | now |
 | 843 | **Gas-rich discs as unrested thin clouds** | An unrested, spread cloud pulls less inside than a rested one. | Right sign if supply is small near the disc. Compute with GWP programs. | now |
@@ -1004,7 +1004,7 @@ Large systems choose states by counting, and cold fields act as one wave.
 | 873 | **Glassy arrest** | Rest slows as density falls: like glass. | Rest share against log time: test on ages. | calculate |
 | 874 | **Two-level bits** | The field has local two-way switches with a spread of barriers. | Gives slow log-time creep in the pull. | calculate |
 | 875 | **Information bound** | The number of bits a disc can hold on a sphere. | Same for stars and gas. | leans dead |
-| 876 | **Cooling by sound** | A cloud loses its motion by sending sound outward, and thin wide clouds do so slowly. Right sign. | Cooling time against density from the push alone. | now |
+| 876 | **Cooling by sound** | A cloud loses its motion by sending sound outward, and thin wide clouds do so slowly. Right sign. | SRT1: tried as a settling time of so many times radius over speed, any number of them: no, two programs. | run |
 | 877 | **Entropy force with matter's own entropy** | Pull from counting depends on the matter's own states: gas has more. | Sign needs work; numbers are tiny against horizon counts. | leans dead |
 | 878 | **Negative heat capacity** | Self-pulling systems run hot when losing energy: star-rich discs lost more. | Then their cloud shrank and pulls more: right sign! Energy lost by gas cooling, passed to charge? | now |
 | 879 | **Cooling gas draws the charge** | Gas loses energy, sinks, and takes the cloud along if they exchange energy. | More cooling makes more stars: right sign. Exchange rate needed. | now |
