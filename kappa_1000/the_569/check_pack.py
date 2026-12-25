@@ -58,5 +58,5 @@ if __name__ == '__main__':
     for r in rows:
         try: v = numbers(r['formula'], r['x_range'])
         except Exception: v = 'cannot be worked out'
-        print(r['no'], r['word'], r['kind'], [float('%.4g' % a) for a in v] if isinstance(v, list) else v or ('hangs on x' if r['formula'] else '-'))
+        print(r.get('no'), r.get('word'), r.get('kind'), [float('%.4g' % a) for a in v] if isinstance(v, list) else v or ('hangs on x' if r.get('formula') else '-'))
     print(bad, 'things to correct' if bad else 'things to correct: the file is in order')

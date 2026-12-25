@@ -1,6 +1,6 @@
 # The seven quick tests over all 1,000 routes
 
-**NO DERIVATION FOUND.** 394 of the 1,000 routes fail a test. 594 fail none, but their text leaves at least one test open. 12 get past all seven for two readers. Those 12 were then worked through: **all 12 are DEAD.** *Later the same day* the 25 others that name a source for a large number were worked through too: 24 DEAD, one FREE ([last25/](last25/README.md)).
+**NO DERIVATION FOUND.** 394 of the 1,000 routes fail a test. 594 fail none, but their text leaves at least one test open. 12 get past all seven for two readers. Those 12 were then worked through: **all 12 are DEAD.** *Later the same day* the 25 others that name a source for a large number were worked through too: 24 DEAD, one FREE ([last25/](last25/README.md)), and after them the other 569 in short: 553 DEAD, 16 FREE ([the_569/](../the_569/README.md)).
 
 24 December 2026, on Carl's request. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; footings never pooled. The rules were fixed and committed before any row was tested ([RULES.md](RULES.md)). The tests themselves are on the [front page](../README.md).
 
@@ -45,7 +45,7 @@
 
 ## How good are the tests?
 - **The readers read well.** 12 made-up rows were hidden in the pile. All 7 that were built to break a test were caught, each on the right test. None of the 5 sound ones was thrown out.
-- **The tests are weak.** Of the 21 routes already known to fail, they catch 9. The other 12 look fine in words and fail only once the sums are done. Of the 3 known to leave something open they throw out 2. So **a route that passes is not a promising route**, and any of the 594 may be good or bad: nobody knows without working it.
+- **The tests are weak.** Of the 21 routes already known to fail, they catch 9. The other 12 look fine in words and fail only once the sums are done. Of the 3 known to leave something open they throw out 2. So **a route that passes is not a promising route**, and any of the 594 may be good or bad: nobody knows without working it. *(Since then all of them have been: [here](last25/README.md) and [here](../the_569/README.md).)*
 - **A second reader** read 150 rows drawn at random without seeing the first marks, and agrees on in or out for 135. The second reader would keep 1 in 14 of those thrown out and throw out 1 in 8 of those left. Of the 19 routes clear to the first reader, 12 were clear to the second too, and none was thrown out.
 - **Test 7 is the loosest.** Several readers asked whether an expansion rate alone counts as light speed at work (they said yes). It is also the test that throws out most.
 

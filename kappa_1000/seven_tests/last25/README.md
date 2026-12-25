@@ -79,7 +79,7 @@ Guess: 17 to 24 DEAD, 1 to 6 FREE, no candidate; in at least a third some choice
 - All workers, and the second look, are copies of one language model.
 - Six of the deaths (500, 801, 876, 906, 954, 962) rest on how the push works in the calm-charge form: only calm charge makes it, it is the slope of a potential, and broken calm does not come back. In another theory they would have to be looked at again. The other 18 do not need that.
 - Formulas from the literature are marked on each page as looked up or quoted from memory. Many are from memory.
-- 569 routes that fail no test say nothing about where a number near 50 would come from. They are neither tried nor refuted.
+- 569 routes that fail no test say nothing about where a number near 50 would come from. They are neither tried nor refuted. *Wrong for ten of them, which had been worked in the first round (ELAST-070, GEOM-089, GAUGE-002, GRAV-061, QGRAV-068, COSMO-069, GLOBAL-076, OWN-004, OWN-053, OWN-079). All 569 have been worked since: [the_569/](../../the_569/README.md).*
 
 ## Files
 [RULES.md](RULES.md), [BRIEF.md](BRIEF.md), `sheets/` what the workers saw, [key.json](key.json) which number was which route (its [fingerprint](fingerprint.txt) was committed first), [deal.py](deal.py) · `worked/` the 25 pages with programs · `hidden/` the three known ones · `second_look/` · [outcomes.csv](outcomes.csv).
