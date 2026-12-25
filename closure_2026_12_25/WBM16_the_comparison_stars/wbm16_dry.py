@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""WBM16: a dry run of the whole reading with WBM15's stars (already read) in the part of the field and the controls; lists of Gaia made up at random. Numbers mean nothing; every line gets used once.
+python3 -B wbm16_dry.py FOLDER    makes the folder; then wbm16_run.sh with WBM16_DRY=FOLDER"""
+import sys
+from wbm16_lib import *
+D = sys.argv[1]; os.makedirs(D, exist_ok=True); g = np.random.default_rng(16); r = load(os.path.join(EXT, "wbm16/who.npz")); G, P, F = (load(os.path.join(O15, n + ".npz")) for n in ("geometry", "positions", "found")); V = load(os.path.join(O2, "visits_padded.npz")); ids = np.setdiff1d(np.intersect1d(F["sid"][F["used"]], V["ids"]), np.r_[r["field"], r["ctrl"]]); ids = g.permutation(ids); f, c = ids[:9000], ids[9000:12000]; big = F["sid"][F["D1"] > 28]
+def kinds(x, m): k = np.zeros(len(x), int); i = g.permutation(len(x)); k[i[:m]] = 3; k[i[m:m + m // 2]] = 4; k[i[-m // 4:]] = 1; k[np.isin(x, big) & (g.random(len(x)) < .7)] = 1; return k
+gid = r["gid"].copy(); gid[:60] = c[:120].reshape(-1, 2); fk, ck = kinds(f, 80), kinds(c, 400); keep = np.sort(np.r_[f, c]); at = np.searchsorted(G["sid"], keep); n = np.diff(G["off"])[at]; pos = np.concatenate([np.arange(G["off"][i], G["off"][i + 1]) for i in at]); off = np.r_[0, np.cumsum(n)]
+np.savez(os.path.join(D, "who.npz"), field=f, fk=fk, fw=g.uniform(.3, 2, len(f)), ctrl=c, ck=ck, teach=ck > 0, gid=gid, gk=r["gk"], gv=r["gv"], fclean=np.ones(len(f), bool), cclean=np.ones(len(c), bool)); np.savez(os.path.join(D, "geometry.npz"), sid=keep, off=off, ra=G["ra"][at], dec=G["dec"][at], **{k: G[k][pos] for k in ("t", "th", "fw", "s", "nccd", "two", "blend", "g")}); np.savez(os.path.join(D, "positions.npz"), sid=keep, off=off, w=P["w"][pos], chi=P["chi"][pos])
+j = np.searchsorted(V["ids"], keep); ok = V["ok"][j]; np.savez(os.path.join(D, "second.npz"), sid=keep, off=np.r_[0, np.cumsum(ok.sum(1))], **{k: V[k][j][ok] for k in ("t", "s", "c", "f", "w", "e", "n", "ss", "multi", "blend")}); print("dry run: %d stars as field, %d as controls" % (len(f), len(c)))

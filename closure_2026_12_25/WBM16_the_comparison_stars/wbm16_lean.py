@@ -1,0 +1,8 @@
+"""WBM16: does part 1 give the true number of chance cases back on average?  python3 -B wbm16_lean.py white|rough SEEDS...   prints model, seed, truth, c, error, cases, TURNS, k of the first three steps (`wbm16_half.py known` without the recipes)."""
+import sys; model,seeds=sys.argv[1],[int(x) for x in sys.argv[2:]]; sys.argv=["x","1"]; sys.path.insert(0,".")
+exec(open("wbm16_half.py").read().split('if __name__ == "__main__":')[0])
+G,F,q,mag,dist=pairs15(); S0=pad(G,None,q); b=np.searchsorted(edges(mag),mag)
+for seed in seeds:
+    g=np.random.default_rng([1600,seed]); w=made_up(S0,model,g); E=aim(engine(),S0,mag,dist,b,np.full(len(q),.02)); W,has=hidden(E,900000+seed); has&=g.random(len(q))<.5; W[~has]=0; n,p=measure(S0,w,b),measure(S0,w+W,b); keep=(p["D"]<=LINE)|(g.random(len(q))<SHARE[step(p["D"])]); keep|=~has; true=(n["DH"][keep]*(n["kh"]/p["kh"])[b[keep]][:,None]>LINE).sum()
+    S={k:v[keep] for k,v in S0.items()}; ww=(w+W)[keep]; mg,ds=mag[keep],dist[keep]; bb=np.searchsorted(edges(mg),mg); o=pieces(S,lambda s,i:whole(s,ww[i][:,:s["ok"].shape[1]],full=True)); real=measure(S,ww,bb); J.update(S=S,b=bb,left=o["left"],pop="C",E=aim(engine(),S,mg,ds,bb,o["x"])); R=[job(("T",1000*seed+i)) for i in range(2)]; kT,khT=np.mean([r[2] for r in R],0); J["lift"]=np.sqrt(real["kh"]/khT); J["by"]=(kT*real["kh"]/khT,real["kh"]); R+=[job(("P",1000*seed+500+i)) for i in range(24)]
+    pick=lambda k,j: np.concatenate([np.c_[r[j],np.zeros(len(r[j]))] for r in R if r[0]==k]); C=dict(real=cases(real),T=pick("T",1),M=pick("T",1),P0=pick("P",1),P1=pick("P",2),n=len(mg),nt=2); j=judge(C,SHARE); print(model,seed,true,"%.1f %.1f"%(j["c"],j["err"]),j["cases"],"%.1f"%j["T"],*["%.2f"%x for x in j["k"][:3]],flush=True)
