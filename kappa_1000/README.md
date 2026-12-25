@@ -16,6 +16,7 @@ The law of galaxies has one pull in it, a0. Dark energy has one density, rho_DE.
 - **[two_scales/](two_scales/README.md)**: the closest derivation (cH/6, kappa 0.482), repaired and put to galaxies: it needs two scales, galaxies want one. Still no derivation.
 - **[forbid_the_extra/](forbid_the_extra/README.md)**: if nothing may be added to the energy of empty space, the law's own field would have to be the dark energy; galaxies rule that out (kappa above 33 / 27). Another field leaves a free coupling. Still no derivation.
 - **[why_0158/](why_0158/README.md)**: is there a reason for a0 = 0.158 c H? None found. The heat of empty space, 1/(2 pi), is far too slow for any galaxy; the entropy count, 1/6, has the wrong shape. What is left is a property of a soft medium.
+- **[the_medium/](the_medium/README.md)**: a candidate for that medium: waves with a direction at the point where they begin to condense. The law's square root comes out by itself and SPARC is met, but weight, past and two exact settings have to be put in by hand. No kappa.
 - [all_rows.csv](all_rows.csv): every row that was written, kept or not, with its mark and the reason.
 
 ## What is in the list
