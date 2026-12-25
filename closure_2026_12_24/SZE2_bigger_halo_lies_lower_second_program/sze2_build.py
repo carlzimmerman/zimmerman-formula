@@ -41,6 +41,16 @@ PATCH = [('static void leaf(', HEAD), ('    if(w2>=WB2){if(BXX<1', BRK), ('cross
  ('static void meet(double dt){int m=0;', 'static double heatpays=0,rest_=0;static void meet1(double dt){double U0=UK[1]+UK[2],P0=paid;int m=0;'),
  ('  for(int s=0;s<nj;s++)fl[jl[s]]=0;}', '  if(SIZE&&nj>0&&nbrk==brk0){double r=UK[1]+UK[2]-U0-(paid-P0);rest_+=r;if(r>0)heatpays+=r;warm-=r;for(int s=0;s<nj;s++)u[jl[s]]-=r/nj/mc;}brk0=nbrk;\n  for(int s=0;s<nj;s++)fl[jl[s]]=0;}'), ('/* ---- */\nstatic double hern(', SUB + '/* ---- */\nstatic double hern('), ('P("brest",brest)P("size",SIZE)', 'P("brest",brest)P("capj",CAPJ)P("fine",FINE)P("size",SIZE)'),
  ('printf("CLAUSE spared=%ld', 'printf("PIECES %ld heatpays=%.4e rest=%.4e of binding %.4e\\n",pieces,heatpays,rest_,fabs(UG+kin()+UK[1]+UK[2]));printf("SIZE alpha=%.2f held=%ld back=%ld sized=%.3e at the end %.3e and %.3e calm\\n",ALPHA,held,back,sized,MN[1],MN[2]);printf("CLAUSE spared=%ld')]
+# D9: a bit that would go over at a loss is put back. After the push is solved with a whole piece gone over, each bit's gain is its gain of size less the mean of the push's depths before and after; those below zero go back, the push is solved again, until none loses.
+# What bits still lose, and what closing the books takes from warmth, is added up and printed as heatpays. The piece is measured by the bits drawn, not by those that stay over
+BACK = r'''drawn=nj;if(SIZE&&nj>0&&UNDO)for(int it=0;it<12;it++){deposit();UK[1]=push(Y[1],rh[1],12,FINE);UK[2]=push(Y[2],rh[2],12,FINE);int w=0;for(int s=0;s<nj;s++){int p=jl[s],t=jo_[s],g=(int)k[p],l=3-g;double y=g==1?at(Y[1],p)-at(Y[2],p):at(Y[2],p)-at(Y[1],p);
+      if(jg_[s]-.5*(y-jpay[s])<0){double b=cout_(g)-cin_(l),du=jpay[s]-b;MN[g]-=mc;MN[l]+=mc;freed+=mc*b;paid-=mc*jpay[s];warm+=mc*du;if(t>=0){u[p]+=.5*du;u[t]+=.5*du;}else{u[p]+=du;rested--;}k[p]=l;fl[p]=0;undone++;joins--;}
+      else{jl[w]=p;jo_[w]=t;jg_[w]=jg_[s];jpay[w++]=jpay[s];}}if(w==nj)break;nj=w;if(!nj){deposit();UK[1]=push(Y[1],rh[1],12,FINE);UK[2]=push(Y[2],rh[2],12,FINE);break;}}
+  '''
+PATCH += [('static void goes(int s,int t,int g,double Y,double gain){', 'static double*jg_=0,LOSS=0,WON=0;static long nlose=0,undone=0;static int UNDO=1,drawn=0;\nstatic void goes(int s,int t,int g,double Y,double gain){if(!jg_)jg_=malloc(((size_t)N+1048576)*8);jg_[nj]=gain;'),
+ ('if(SIZE?nj>0:nj>NJ*m){deposit();if(SIZE){', BACK + 'if(SIZE?nj>0:nj>NJ*m){deposit();if(SIZE){'), ('e=.5*(g-jpay[s]);if(SIZE&&t>=0)', 'e=.5*(g-jpay[s]);if(SIZE){double q_=jg_[s]-e;if(q_<0){LOSS-=mc*q_;nlose++;}else WON+=mc*q_;}if(SIZE&&t>=0)'),
+ ('if(nj>cap)s*=fmax(.1,.7*cap/nj);else if(nj<.5*cap)', 'if(drawn>cap)s*=fmax(.1,.7*cap/drawn);else if(drawn<.5*cap)'), ('P("capj",CAPJ)', 'P("capj",CAPJ)P("undo",UNDO)'), ('CAPJ=1e-3', 'CAPJ=4e-3'),
+ ('of binding %.4e\\n",pieces,heatpays,rest_,', 'of binding %.4e putback=%ld won=%.4e lost=%.4e in %ld\\n",pieces,heatpays+LOSS,rest_,'), ('fabs(UG+kin()+UK[1]+UK[2]));printf("SIZE', 'fabs(UG+kin()+UK[1]+UK[2]),undone,WON,LOSS,nlose);printf("SIZE')]
 def text():
     s = clb1_build.text()
     for a, b in PATCH: assert s.count(a) == 1, (s.count(a), a); s = s.replace(a, b)
