@@ -506,8 +506,8 @@ Mass of stars comes from light by way of assumptions.
 | 438 | **Dark star halo** | Faint dwarf stars in a round halo round star-rich discs. | Counted in our Galaxy: one per cent. | leans dead |
 | 439 | **Pixel sums against whole colours** | Masses from whole colours differ from pixel sums by up to a quarter, more in patchy gas-rich discs. | Do pixel sums for the 164 edge discs. | now |
 | 440 | **Heavier stars, lower a0** | Together they mend the edge. | GPN1: breaks the inside of big discs by 3.6 errors. | leans dead |
-| 441 | **Heavier stars only outside** | Mass per light rises outward. | Mends edge and spares inside! Needs old, metal-poor outskirts; colours turn red again outside in many discs. | now |
-| 442 | **Upturn in mass per light** | Outer light in discs is old migrated stars, redder outside the break. | Known red upturn: turn it into mass per ring, redo SPARC edges. | now |
+| 441 | **Heavier stars only outside** | Mass per light rises outward. | OSW1: no, two programs. It needs outer stars 3.5 to 16 times heavier and star-rich edges a fifth faster than the law; they sit on the law. Open only with a much weaker law, or if star-rich discs alone have them. | run |
+| 442 | **Upturn in mass per light** | Outer light in discs is old migrated stars, redder outside the break. | OSW1: an upturn beyond three disc lengths cannot make the trend at all, and in 231 of our images discs hardly redden there. | run |
 | 443 | **Migrated stars** | Stars wander outward, filling the edge with old stars in calm star-rich discs. | Mass at the edge rises by how much? Star mass there is small against total. | calculate |
 | 444 | **Remnant wander** | Neutron stars and black holes get kicks at birth and fly out into a wide cloud. | A remnant cloud goes with stars, not gas! Mass: about 1 to 3 per cent of stars. Short by five. | leans dead |
 | 445 | **Birth mix by warmth of the early gas** | Gas could not cool below the cosmic glow, 8 K at redshift two, so old star bodies formed heavier stars and hold more remnants. | Compute the change in remnant share by formation date. | calculate |
