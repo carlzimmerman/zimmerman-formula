@@ -1,6 +1,6 @@
 # FDS1 result: IT LIES DOWN, on both footings, in two programs. A flat galaxy run forward in time ends with the calm charge flat on its disc, so the Milky Way's failure stands for a galaxy that forms, not only for one at rest
 
-2026-12-25. [Page](FROZEN_CRITERIA.md) 3daa08972b (alone, before the programs), [departures](DEPARTURES.md), numbers in [`fds1_grade.out`](fds1_grade.out), every run in [`inputs/runs.txt`](inputs/runs.txt). **Adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand and not touched. Footings canonical / alt, never pooled.
+2026-12-25. [Page](FROZEN_CRITERIA.md) 3daa08972b (alone, before the programs), [departures](DEPARTURES.md), numbers in [`fds1_grade.out`](fds1_grade.out), every run in [`inputs/runs.txt`](inputs/runs.txt). **Adopts nothing, moves no gate word.** Paper: [FDS1N](../FDS1N_flat_disc_paper/flat_galaxy_run_forward_2026.pdf), [10.5281/zenodo.25622083](https://doi.org/10.5281/zenodo.25622083). kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand and not touched. Footings canonical / alt, never pooled.
 
 **The question.** The calm-charge form loses the Milky Way because calm charge at rest lies on the disc ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)). That was worked out for charge already at rest. If a growing halo never got that far, the failure would rest on a state that is not reached. This lane ran it.
 
