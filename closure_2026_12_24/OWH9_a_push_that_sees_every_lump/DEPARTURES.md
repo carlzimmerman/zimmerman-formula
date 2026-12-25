@@ -48,7 +48,7 @@ The queue was started, stopped after about two minutes with nothing finished, an
 
 ## D5. New settings, because the energy ran away; with them known answer 2 passes (25 December, before any fall)
 
-**Why.** D1's settings were started on the four lone galaxies. Their energy climbed steadily, by about 0.005 of the binding in a billion years at 1e10 Msun and 0.02 at 1e11. Over 6.5 billion years the heavy ones would have passed the 5 per cent at which a reading is lost, and so would every heavy fall. The books say where it comes from: the cutting anew. Each new set of cubes adds a little, nearly always upward. The runs were stopped (none past 2.25 billion years), set aside, and count for nothing. No fall had begun.
+**Why.** D1's settings were started on the four lone galaxies. Their energy climbed steadily, by about 0.005 of the binding in a billion years at 1e10 Msun and 0.02 at 1e11. Over 6.5 billion years the heavy ones would have passed the 5 per cent at which a reading is lost, and so would every heavy fall. The books say where it comes from: the cutting anew. Each new set of cubes adds a little, nearly always upward. The runs were stopped (none past 3.5 billion years), set aside, and count for nothing. No fall had begun.
 
 **What cures it.** Cutting more or less often does not (every step, every 2nd, 8th, 32nd tried). Two things do: a larger smallest blurring, so that one bit alone never pulls with more than 0.13 a0 (before: 0.2), and all eight points in empty cubes too. The climb falls to about 0.003 in a billion years at 1e11 Msun on alt, the worst case.
 
@@ -60,7 +60,7 @@ The queue was started, stopped after about two minutes with nothing finished, an
 
 All else as in D1. The check after the vote takes the same two changes.
 
-**Known answer 2 again.** The larger smallest blurring also takes away most of what made D2's number miss, the grain of single bits. Chosen on seeds 101 to 124; tried once on seeds 301 to 324, never used before: **all 48 numbers within 5 per cent, the worst 4.0.** The number that missed twice (+6.3) is now +1.0.
+**Known answer 2 again.** The larger smallest blurring also takes away most of what made D2's number miss, the grain of single bits. Chosen on seeds 101 to 124 (with blurrings of 0.55 and 0.59; 0.57 lies between); tried once on seeds 301 to 324, never used before: **all 48 numbers within 5 per cent, the worst 4.0.** The number that missed twice (+6.3) is now +1.0.
 
 **So D2 falls away: known answers 1, 2 and 3 pass, and the program votes.** It is the third settings tried on fresh seeds, and the page will say so. The change was made for the energy, not for that number, and before any fall. Anyone who thinks a third try is one too many may read every word of this lane as a reading only.
 
