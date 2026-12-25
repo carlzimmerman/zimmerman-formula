@@ -10,3 +10,5 @@ All written before any run that votes.
 - **D6, order.** Gentle and fast falls at 1e11 and 1e10 Msun first, then 3e11, controls and rows.
 
 Termination line: RTG1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+- **D7, 24 December, 22:25 EST: the rest was not run.** When the gentle falls at 1e10 and 1e11 Msun, the known answers and the sabotage were in, two masses were off on both footings, and by the page the word is then IT DOES NOT whatever the others say. The fast falls (stopped in their first billion years, no reading), all falls at 3e11 Msun and the rows were left out. Nothing is claimed about them.
