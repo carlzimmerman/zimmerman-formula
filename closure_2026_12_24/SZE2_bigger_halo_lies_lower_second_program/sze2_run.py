@@ -17,19 +17,20 @@ def read(p):
     if not os.path.exists(p): return None
     t = open(p).read(); l = [q for q in t.split('\n') if q.startswith('RUN')]
     if not l or 'CLAUSE' not in t: return None
-    d = dict(re.findall(r'(\S+?)=(\S+)', l[0])); d['line'] = l[0]; g = re.search(r'SIZE alpha=\S+ held=(\d+) back=(\d+)', t); d['held'], d['back'] = g.groups(); return d
+    d = dict(re.findall(r'(\S+?)=(\S+)', l[0])); d['line'] = l[0]; g = re.search(r'SIZE alpha=\S+ held=(\d+) back=(\d+)', t); d['held'], d['back'] = g.groups(); g = re.search(r'PIECES (\d+) heatpays=(\S+) rest=(\S+) of binding (\S+)', t); d['pieces'] = g[1]; d['pays'] = float(g[2]) / float(g[4]) if d['joins'] != '0' else 0.; d['short'] = float(d['overdrawn']) / float(g[4]); return d
+def good(d): return abs(float(d['stray'])) <= .03 and d['pays'] <= .01   # books within 3 per cent, and (D6) heat paid less than 1 per cent of the binding, OWH8's line
 def one(s, j, k):
     p = path(s, j, k); os.makedirs(os.path.dirname(p), exist_ok=True)
     if read(p): return
     f, m, r, h = j; a, b = PAIR[m, r]; M = float(m) / 1e11; part = SETS[s][2] * 2 ** k
-    x = ['t=%.3f' % (15 * M ** .25), 'box=7', 'ctr=1', 'last=.2', 'm1=' + a, 'm2=' + b, 'f1=' + halo(f, a, h), 'f2=' + halo(f, b, h), A0[f]] + SETS[s][1] + (['dt=%.7f' % (.0015 * M ** .25 / part)] if part > 1 else []) + (['tr=.5'] if s != 'known' else [])
+    x = ['t=%.3f' % (15 * M ** .25), 'box=7', 'ctr=1', 'last=.2', 'm1=' + a, 'm2=' + b, 'f1=' + halo(f, a, h), 'f2=' + halo(f, b, h), A0[f]] + SETS[s][1] + (['dt=%.7f' % (.0015 * M ** .25 / part)] if part > 1 else []) + (['capj=%g' % (1e-3 / 4 ** k)] if k else []) + (['tr=.5'] if s != 'known' else [])
     with open(p, 'w') as o: subprocess.run(['nice', '-n', '8', E + '/sze2'] + x, stdout=o, env={**os.environ, 'VECLIB_MAXIMUM_THREADS': '1'})
 def go(x):
     s, j = x
     for k in range(3):
         one(s, j, k); d = read(path(s, j, k))
-        if not d or abs(float(d['stray'])) <= .03: break
-    print('done', s, *j, 'step/%d' % (SETS[s][2] * 2 ** k), ' '.join('%s=%s' % (q, d[q]) for q in ('OK', 'worst', 'at', 'lesser', 'free', 'stray', 'rested', 'held', 'broken')) if d else 'NO RUN', flush=True)
+        if not d or good(d): break
+    print('done', s, *j, 'step/%d' % (SETS[s][2] * 2 ** k), ' '.join('%s=%s' % (q, d[q]) for q in ('OK', 'worst', 'at', 'lesser', 'free', 'stray', 'pays', 'short', 'pieces', 'rested', 'held', 'broken')) if d else 'NO RUN', flush=True)
 if __name__ == '__main__':
     J = [(s, j) for s in sys.argv[1].split(',') for j in SETS[s][0]]
     with ThreadPool(int(sys.argv[2])) as p: p.map(go, J, chunksize=1)

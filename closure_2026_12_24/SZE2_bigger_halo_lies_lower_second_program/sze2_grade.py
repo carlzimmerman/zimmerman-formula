@@ -1,7 +1,7 @@
 """SZE2: known answers and word (FROZEN_CRITERIA.md sections 3 and 4). python3 -B sze2_grade.py -> sze2_grade.out. Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled"""
 import json, os, re, subprocess, sys
 from sze2_build import halo, E, H, HAL
-from sze2_run import SETS, A0, path, read
+from sze2_run import SETS, A0, path, read, good as ok_
 sys.path.insert(0, H + '/../RTG1_at_rest_together'); import rtg1_run as R1
 OUT = []; known = True; KEYS = [(r, h) for r in ('equal', 'three') for h in (4, 10)]; MS = ('1e10', '1e11', '3e11'); T = {True: 'ON ', False: 'OFF', None: '-- '}
 def say(s): print(s); OUT.append(s)
@@ -13,15 +13,15 @@ def last(pt, rd, s, j):
     for k in range(3):
         x = rd(pt(s, j, k))
         if x: d = x
-        if x and abs(float(x['stray'])) <= .03: return x, True
+        if x and (ok_(x) if 'pays' in x else abs(float(x['stray'])) <= .03): return x, True
     return d, False
 def judge(s, j):
     d, good = last(path, read, s, j)
     if not d: return None, 'not run'
-    if not good: return None, 'books %.3f, no reading' % abs(float(d['stray']))
+    if not good: return None, 'books %.3f, heat paid %.3f, no reading' % (abs(float(d['stray'])), d['pays'])
     q = [abs(float(x.split('@')[0])) for x in d['reads'].split(',') if '@' in x]; n = len(q)
     while n and q[n - 1] <= .1: n -= 1
-    return d['OK'] == '1', '%+.3f at %s kpc; left behind %.2f per cent, broken %.2f; %s of %s went at rest; breakings not paid for %s; on the law for good %s; books %+.3f' % (float(d['worst']), d['at'], 100 * float(d['lesser']), 100 * float(d['free']), d['rested'], d['joins'], d['held'], 'after %d' % (n + 1) if n < len(q) else 'never', float(d['stray']))
+    return d['OK'] == '1', '%+.3f at %s kpc; left behind %.2f per cent, broken %.2f; %s of %s went at rest; breakings not paid for %s; on the law for good %s; books %+.3f, heat paid %.3f' % (float(d['worst']), d['at'], 100 * float(d['lesser']), 100 * float(d['free']), d['rested'], d['joins'], d['held'], 'after %d' % (n + 1) if n < len(q) else 'never', float(d['stray']), d['pays'])
 def old(name): return {tuple(l.split('|')[:4]): l.rstrip('\n').split('|', 4)[4] for l in open(HAL + '/runa_%s.txt' % name)}
 def ctrl(kind, f, m, r, h):
     if kind == 'fast': return 'OK=1' in old('control')[f, m, r, str(h)]
