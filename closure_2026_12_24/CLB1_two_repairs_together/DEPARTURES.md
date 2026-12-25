@@ -9,5 +9,7 @@ All written before any run that votes, unless said.
 - **D5, the textbook number of known answer 2.** The first form of the formula forgot that a bit already broken is not counted twice. It was 4 per cent too high; put right before the check was graded.
 - **D6, a trial** of 0.3 billion years on history 1, which does not vote, was made to time the program (one bit broken, none spared; the two halos had not met).
 - **D7, own binary.** The program is built from HOP4's hop4a.c, whose sha256 is fixed in clb1_build.py, with changes at nine places, each of which must be found exactly once.
+- **D8, falls taken over.** In HOP4's stored vote no fall at 1e10 Msun and none of canonical's one to three at 1e11 has a meeting at w_b or faster. No clause about breaking can act there, so these ten are HOP4's, not run again. Known answer 1 shows that the program gives HOP4's line back in every digit.
+- **D9, begun again.** The first six falls of the vote were stopped after 1 billion years, when the machine was overloaded, to let the runs of [addendum A](ADDENDUM_A.md) and the ceiling go first. They are started again from the beginning, with nothing changed.
 
 Termination line: CLB1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
