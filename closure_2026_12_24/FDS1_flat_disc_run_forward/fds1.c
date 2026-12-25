@@ -66,11 +66,11 @@ static void meet(double dt){int m=0;double Rx=0,zh=0;for(int p=0;p<N;p++)if(st[p
 static double AH,MB;static double hern(double x){double q=x/(x+AH);return MB*q*q;}
 static double gau(void){return sqrt(-2*log(1-rn()))*cos(2*M_PI*rn());}static int cmpd(const void*a,const void*b){double x=*(double*)a-*(double*)b;return x<0?-1:x>0;}
 #define NB 1500
-int main(int c,char**v){double a0=9.3603e-11,K=500,wb=900,T0=3,T=0,dt=.0005,itm=40,seed=1,nc=1.2e5,rat=20,flat=1,rest=0,pushon=1,tr=0,ext=300,keep=1.15,JJ=.35,rf=12,zf=1.6,cad=.02,ref=0,outer=0;char*sh=0,*mat=0,*dump=0;
+int main(int c,char**v){double a0=9.3603e-11,K=500,wb=900,T0=3,T=0,dt=.0005,itm=40,seed=1,nc=1.2e5,rat=20,flat=1,rest=0,pushon=1,tr=0,ext=300,keep=1.15,JJ=.35,rf=12,zf=1.6,cad=.02,ref=0,outer=0,spin=0;char*sh=0,*mat=0,*dump=0;
   for(int i=1;i<c;i++){char*q=v[i],*e=strchr(q,'=');if(!e){printf("? %s\n",q);return 3;}double x=atof(e+1);int hit=0;
 #define P(s,var) if(!strncmp(q,s "=",sizeof(s))){var=x;hit=1;}
 #define W(s,var) if(!strncmp(q,s "=",sizeof(s))){var=e+1;hit=1;}
-    P("a0",a0)P("k",K)P("q",QQ)P("wb",wb)P("t0",T0)P("t",T)P("dt",dt)P("seed",seed)P("nc",nc)P("rat",rat)P("flat",flat)P("rest",rest)P("push",pushon)P("tr",tr)P("ext",ext)P("hr",hR)P("hz",hZ)P("tg",TG)P("tau",TAU)P("keep",keep)P("cad",cad)P("ref",ref)P("outer",outer)P("itm",itm)W("shells",sh)W("matter",mat)W("dump",dump)if(!hit){printf("unknown %s\n",q);return 3;}}
+    P("a0",a0)P("k",K)P("q",QQ)P("wb",wb)P("t0",T0)P("t",T)P("dt",dt)P("seed",seed)P("nc",nc)P("rat",rat)P("flat",flat)P("rest",rest)P("push",pushon)P("tr",tr)P("ext",ext)P("hr",hR)P("hz",hZ)P("tg",TG)P("tau",TAU)P("keep",keep)P("cad",cad)P("ref",ref)P("outer",outer)P("spin",spin)P("itm",itm)W("shells",sh)W("matter",mat)W("dump",dump)if(!hit){printf("unknown %s\n",q);return 3;}}
   A0=a0*3.15576e16*3.15576e16/3.08568e19;H0=100*HUB*3.15576e16/3.08568e19;OM=OB*(1+FC)/HUB/HUB;OL=1-OM;D0=Y0/(1+Y0);E0=D0/(1-D0);WB2=wb*KMS*wb*KMS;KR=K*CM*200*KMS;if(T<=0)T=rest?T0+2:tofa(1);
   for(int i=0;i<(int)seed*7+20;i++)rn();gs^=(uint64_t)(seed*1e9);for(int i=0;i<20;i++)rn();
   double gr=1+.08*(outer?1:hR/.3),gz=1+.1*(outer?1:hZ/.2);/* outer=1: only the middle is finer */nr=axis(Rn,hR,rf,ext,gr);nz=axis(zn,hZ,zf,ext,gz);n=nr*nz;kd=nz+1;tR=look(Rn,nr,hR);tz=look(zn,nz,hZ);
@@ -98,7 +98,7 @@ int main(int c,char**v){double a0=9.3603e-11,K=500,wb=900,T0=3,T=0,dt=.0005,itm=
         do{q=rn()-rn();x=q<0?(i?Rn[i]+q*(Rn[i]-Rn[i-1]):-q*Rn[1]):Rn[i]+q*(Rn[i+1]-Rn[i]);}while(rn()*(Rn[i+1])>x);q=rn()-rn();y=q<0?(j?zn[j]+q*(zn[j]-zn[j-1]):-q*zn[1]):zn[j]+q*(zn[j+1]-zn[j]);R[N]=x+1e-9;z[N]=y;f[N]=st[N]=1;N++;}}free(g);}
   else{FILE*g=fopen(sh,"r");static double S[7][70000];int m=0;double M=0;if(!g){printf("no shells\n");return 3;}while(fscanf(g,"%lf %lf %lf %lf %lf %lf %lf",S[0]+m,S[1]+m,S[2]+m,S[3]+m,S[4]+m,S[5]+m,S[6]+m)==7){if(M+S[3][m]>keep*rat*MB)break;M+=S[3][m];m++;}fclose(g);mc=M/nc;double carry=rn();
     for(int i=0;i<m;i++){carry+=S[3][i]/mc;while(carry>=1&&N<cap){carry-=1;double a=2*rn()-1,s=sqrt(1-a*a),q=2*M_PI*rn(),r=S[0][i],vt=S[6][i]>0?S[2][i]/r:0;/* along r, along the meridian, round the axis */
-        double vr=S[1][i],vm=vt*cos(q);R[N]=r*s+1e-9;z[N]=r*a;vR[N]=vr*s-vm*a;vz[N]=vr*a+vm*s;vp[N]=vt*sin(q);if(z[N]<0){z[N]=-z[N];vz[N]=-vz[N];}f[N]=S[4][i]>0;u[N]=0;st[N]=S[6][i]>0;N++;}}}
+        double vr=S[1][i],vm=vt*cos(q);R[N]=r*s+1e-9;z[N]=r*a;vR[N]=vr*s-vm*a;vz[N]=vr*a+vm*s;vp[N]=vt*sin(q);if(spin>0&&rn()<spin)vp[N]=fabs(vp[N]);/* this share of the bits goes round the same way */if(z[N]<0){z[N]=-z[N];vz[N]=-vz[N];}f[N]=S[4][i]>0;u[N]=0;st[N]=S[6][i]>0;N++;}}}
   double Ro=Rn[nr-1]*.999,zo=zn[nz-1]*.999,rin=fmin(Ro,zo);static double hb[NB+1],hc[NB+1];double lo=log(1e4/50.)/NB;
   double t=T0,UK=0,Ein=0,stray=0,UG=0,win[NP]={0},last[NP]={0};int nw=0,nl=0;double*PA;VEC(PA);double nx=T0,nt=T0;long steps=0,bad=0;double wdec=0;double sh_[40]={0};int ns_=0;double nextw=T0+1;static double mg[11],me[11];int nm_=0;double rm[11];for(int i=0;i<10;i++)rm[i]=2*pow(RL/4,i/9.);rm[10]=RL;
   double sz[2]={0},sR[2]={0},sv[2]={0},vm[2]={0},hz_[2]={0},cf=0,ct=0;long sn[2]={0};int nh=0;
@@ -112,7 +112,7 @@ int main(int c,char**v){double a0=9.3603e-11,K=500,wb=900,T0=3,T=0,dt=.0005,itm=
     for(int p=0;p<N;p++){double r=sqrt(R[p]*R[p]+z[p]*z[p]);if(in[p]){int i=cR(R[p]),j=cz(z[p]),k=j*nr+i;double x=(R[p]-Rn[i])/(Rn[i+1]-Rn[i]),y=(z[p]-zn[j])/(zn[j+1]-zn[j]),iR=1/(Rn[i+1]-Rn[i]),iz=1/(zn[j+1]-zn[j]);const double*Q=PH;double gR=((1-y)*(Q[k+1]-Q[k])+y*(Q[k+nr+1]-Q[k+nr]))*iR,gz_=((1-x)*(Q[k+nr]-Q[k])+x*(Q[k+nr+1]-Q[k+1]))*iz;
         if(f[p]&&pushon){Q=Y;gR+=((1-y)*(Q[k+1]-Q[k])+y*(Q[k+nr+1]-Q[k+nr]))*iR;gz_+=((1-x)*(Q[k+nr]-Q[k])+x*(Q[k+nr+1]-Q[k+1]))*iz;}aR[p]=lam*R[p]-gR;az[p]=lam*z[p]-gz_;}
       else{double x=log(r/50.)/lo;int k=x<0?0:x>=NB?NB-1:(int)x;double M=cg*(hc[k]+(x-k)*hb[k])+w*MB,g=G*M/(r*r*r)-lam;aR[p]=-g*R[p];az[p]=-g*z[p];}
-      if(!first){vR[p]+=.5*dt*aR[p];vz[p]+=.5*dt*az[p];if(!st[p]&&(R[p]*vR[p]+z[p]*vz[p])<0){/* turns round: the round program's sideways push, any direction */st[p]=1;double k_=log(r/50.)/lo,M=in[p]?0:cg*(hc[(int)k_])+w*MB;if(in[p])M=cg*Min+w*MB;double vt=JJ*sqrt(G*M/r),q=2*M_PI*rn(),s=R[p]/r,e=z[p]/r,vm_=vt*cos(q);vR[p]-=vm_*e;vz[p]+=vm_*s;vp[p]+=vt*sin(q);}}}
+      if(!first){vR[p]+=.5*dt*aR[p];vz[p]+=.5*dt*az[p];if(!st[p]&&(R[p]*vR[p]+z[p]*vz[p])<0){/* turns round: the round program's sideways push, any direction */st[p]=1;double k_=log(r/50.)/lo,M=in[p]?0:cg*(hc[(int)k_])+w*MB;if(in[p])M=cg*Min+w*MB;double vt=JJ*sqrt(G*M/r),q=2*M_PI*rn(),s=R[p]/r,e=z[p]/r,vm_=vt*cos(q);double sq=sin(q);if(spin>0&&rn()<spin)sq=fabs(sq);vR[p]-=vm_*e;vz[p]+=vm_*s;vp[p]+=vt*sq;}}}
     if(rest){double k_=0;for(int p=0;p<N;p++)k_+=.5*mc*(vR[p]*vR[p]+vz[p]*vz[p]+vp[p]*vp[p]);UG=.5*dot(tot,PH);double e=k_+UG+UK+warm+freed;if(first)Ein=e;if(fabs(e-Ein)>fabs(stray))stray=e-Ein;}
     if(t>=nx-1e-9){nx+=cad;double q[NP];pulls(PH,1,q);for(int k=0;k<NP;k++)win[k]+=q[k]-w*pN[k];nw++;if(t>=T-1-1e-9){for(int k=0;k<NP;k++)last[k]+=q[k]-w*pN[k];nl++;for(int i=0;i<n;i++)PA[i]+=PH[i];
         for(int p=0;p<N;p++){if(!in[p]||!st[p])continue;double r=sqrt(R[p]*R[p]+z[p]*z[p]);if(r<RL){ct++;cf+=f[p];}int s=fabs(R[p]-8)<1?0:fabs(R[p]-20)<2?1:-1;if(s>=0&&f[p]&&z[p]<3){sn[s]++;sz[s]+=vz[p]*vz[p];sR[s]+=vR[p]*vR[p];sv[s]+=vp[p]*vp[p];vm[s]+=vp[p];}}

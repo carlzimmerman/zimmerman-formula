@@ -34,7 +34,7 @@ for f in F.FT:
         ok += [r['share'] >= .85, abs(r['stray']) <= .03]; say('  %s  3 the flat state left alone for 2 billion years: share %.3f (0.85 or more)' % (PF(ok[-2]), r['share'])); say('  %s  4 its energy books: off by %.5f (0.03)' % (PF(ok[-1]), r['stray']))
     for j, r in got('nopush', f): ok.append(r['share'] < .5); say('  %s  5 no push, no meetings: share %.3f, strength %.2f (under 0.5)' % (PF(ok[-1]), r['share'], r['strength']))
     for j, r in got('nomeet', f): say('        no meetings, push on: share %.3f, strength %.2f%s' % (r['share'], r['strength'], ': settling has no part in the word' if r['share'] >= .7 else ''))
-    V = got('vote', f); full = len(V) == 4 and len(ok) == 6
+    V = got('vote', f); full = len(V) == 4 and len(ok) == 5
     for j, r in V:
         say('  %s: share %.3f, strength %.3f (strength held at 1: %.3f), misfit %.2f; calm %.3f; %.1f km/s at the Sun, %.1f at 20 kpc (flat %.1f, %.1f; round %.1f, %.1f); by billion years %s' % (nm(j), r['share'], r['strength'], r['share1'], r['misfit'], r['calm'], r['V8'], r['V20'], r['flatV8'], r['flatV20'], r['roundV8'], r['roundV20'], ' '.join('%.2f' % x for x in r['hist'])))
         say('        calm charge at 8 / 20 kpc: random speeds up and down %.1f / %.1f km/s, in and out %.1f / %.1f; half of it lies within %.2f / %.2f kpc of the plane; unsolved steps %d' % (r['sz8'], r['sz20'], r['sR8'], r['sR20'], r['half8'], r['half20'], r['unsolved']))
@@ -45,10 +45,11 @@ for f in F.FT:
             for j, r in R: say('  row %s, %s: share %.3f, strength %.3f, %.1f km/s at the Sun, unsolved %d; by billion years %s' % (name, nm(j), r['share'], r['strength'], r['V8'], r['unsolved'], ' '.join('%.2f' % x for x in r['hist'])))
             if len(R) == 2 and word(f, [r for _, r in R]) != w: T.append(name)
         for j, r in sorted(got('scan', f), key=lambda x: x[0]['o']['k']): say('  scan, no vote, K %g: share %.3f, strength %.3f; %.1f km/s at the Sun, %.1f at 20 kpc; random speeds at the Sun up and down %.1f, in and out %.1f km/s; by billion years %s' % (j['o']['k'], r['share'], r['strength'], r['V8'], r['V20'], r['sz8'], r['sR8'], ' '.join('%.2f' % x for x in r['hist'])))
+        for j, r in got('spin', f): say('  spin, no vote, %g of the bits go round the same way: share %.3f, strength %.3f; %.1f km/s at the Sun, %.1f at 20 kpc; the calm charge turns at %.1f km/s at 8 kpc and %.1f at 20; by billion years %s' % (j['o']['spin'], r['share'], r['strength'], r['V8'], r['V20'], r['vp8'], r['vp20'], ' '.join('%.2f' % x for x in r['hist'])))
         for t in ('step', 'seed'):
             for j, r in got(t, f): say('  beside, %s, %s: share %.3f, strength %.3f' % ({'step': 'half the step', 'seed': 'a second draw'}[t], nm(j), r['share'], r['strength']))
         nrow = sum(len(got(t, f)) for t in ('grid', 'bits', 'third', 'late'))
-        say('  WORD %s: %s%s; mean share %.3f, chi-square of the Milky Way there %.1f (round %.1f, flat %.1f)%s' % (f, w if all(ok) else 'NO WORD (reading: %s)' % w, (', FRAGILE: ' + ', '.join(T)) if T else ', no row turns it' if nrow == 8 else ', rows not all in', m, chi(f, m), CHI[f][0], CHI[f][-1], '' if full else '   [NOT ALL IN: %d of 4 growths, %d of 6 checks]' % (len(V), len(ok))))
+        say('  WORD %s: %s%s; mean share %.3f, chi-square of the Milky Way there %.1f (round %.1f, flat %.1f)%s' % (f, w if all(ok) else 'NO WORD (reading: %s)' % w, (', FRAGILE: ' + ', '.join(T)) if T else ', no row turns it' if nrow == 8 else ', rows not all in', m, chi(f, m), CHI[f][0], CHI[f][-1], '' if full else '   [NOT ALL IN: %d of 4 growths, %d of 5 checks]' % (len(V), len(ok))))
     say()
 say('Termination line: FDS1; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.')
 open(H + '/fds1_grade.out', 'w').write('\n'.join(O) + '\n')
