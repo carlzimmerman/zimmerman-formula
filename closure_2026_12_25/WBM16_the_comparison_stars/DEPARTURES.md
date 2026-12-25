@@ -39,3 +39,5 @@
 **What the tests say about the reading to come:** part 1 will most likely end as CANNOT TELL. The two recipes lie 1.5 to 2 errors apart on 14,205 stars, and the field has 19,642 on no list. The number c, with its error, is what the reading is for.
 
 **To run it:** `bash wbm16_run.sh`, once, after the fetch says DONE. It stops by itself at a failed G1 or G2. A failed G3, G4 or G5 is printed; the word it takes away has to be struck by hand.
+
+**The start is left to a waiter** (`wbm16_wait.sh`, started 2026-12-25 on Carl's word to run the reading at DONE). It reads the fetch's one-word state every five minutes. At DONE it asks the lock, checks 28 files (rules, programs, lists, WBM15's tables) against `wbm16_programs.sha256`, and starts `wbm16_run.sh` once; a folder `READING_STARTED` keeps it from ever starting twice. If the fetch and its watchdog are both gone, or the record is not complete, or a file has changed, it ends and opens nothing. Eight cases tried on stand-in files, all as wanted. A restart of the Mac ends it together with the fetch.
