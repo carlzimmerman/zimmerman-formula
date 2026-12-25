@@ -43,7 +43,7 @@ Known answers a to f all come out. The sabotages are seen, one of them only in a
 
 - **RFM3's "no new waves" (C6) holds only where the push is off.** Its frozen page looked at empty flat space and at uniform charge.
 - **The law at rest is untouched.** The static equations, and the proofs LCC1 to LCC6, stay right for what they say. But a galaxy that rests on them in this action is a pencil on its tip.
-- **"A calm halo is stable" ([FTC2](../FTC2_the_whole_theory/THE_WHOLE_THEORY.md), section 14; [CRD1](../CRD1_card_of_the_calm_charge_form/RESULT.md), gate G8) was read in the slow limit,** where the clock does not answer. In the full action it is false. CRD1 has G8 (health) as met; its own line asks for no ghost and no growth at short lengths. This lane does not change the gate. **Whether G8 is read again is Carl's decision.**
+- **"A calm halo is stable" ([FTC2](../FTC2_the_whole_theory/THE_WHOLE_THEORY.md), section 14; [CRD1](../CRD1_card_of_the_calm_charge_form/RESULT.md), gate G8) was read in the slow limit,** where the clock does not answer. In the full action it is false. CRD1 has G8 (health) as met; its own line asks for no ghost and no growth at short lengths. This lane does not change the gate. **Whether G8 is read again is Carl's decision.** (Added later the same day: Carl decided so, and [G8 fails on both footings](../CRD1_card_of_the_calm_charge_form/RESULT_A1_G8.md).)
 - **The halo runs** (GWP, OWH, HOP and others) use the slow equations. They show what those equations do, not what this action does.
 - RFM1 and RFM2 put the push into the clock's frame in the same way. The same is to be expected there; not computed.
 - **This is no win for anything.** Ordinary cold matter has no such wave.
