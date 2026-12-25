@@ -32,6 +32,25 @@ def main():
         for j in R.SETS['rows']:
             l = get(j) if j['foot'] == f else None
             if l: out('  row ' + row(j, l, fit(f, l)))
+    # addendum A, alt only: finer grid on all four growths, rarer meetings on two more, other random numbers
+    A = [j for j in R.SETS['rows'] if j['foot'] == 'alt' and j['tag'] in ('grid', 'third')] + R.SETS['added']; X = {}
+    if any(get(j) for j in R.SETS['added']): out('\n== addendum A, alt ==')
+    for j in A:
+        l = get(j)
+        if l: o = fit('alt', l); X.setdefault(j['tag'], []).append((o['word'], o['chi2'])); out('  ' + row(j, l, o) + (', seed %d' % j['o']['seed'] if 'seed' in j['o'] else ''))
+    v = X.get('grid', [])
+    if len(v) == 4: n = sum(w != 'FAILS' for w, c in v); c = np.mean([c for w, c in v]); out('  -> finer grid: %d of 4 pass, mean chi-square %.1f: %s' % (n, c, 'the word stands' if n >= 3 else 'the word becomes ' + ('IT GIVES WAY' if c > 60 else 'HALF WAY')))
+    v = X.get('third', [])
+    if len(v) == 3: out('  -> a third of the meetings: %d of 3 fail%s' % (sum(w == 'FAILS' for w, c in v), ': TURNS IT' if sum(w == 'FAILS' for w, c in v) >= 2 else ''))
+    # addendum B, alt only: one grid finer again
+    B = {}; big = 0.
+    if any(get(j) for j in R.SETS['finest']): out('\n== addendum B, alt ==')
+    for j in R.SETS['finest']:
+        l = get(j)
+        if l: o = fit('alt', l); B.setdefault(j['tag'], []).append((o['word'], o['chi2'])); out('  ' + row(j, l, o))
+        if l and j['tag'] == 'finest': g = get(R.disc('alt', 'grid', rat=j['rat'], aa=j['aa'], he=.6)); big = max(big, abs(num(l, 'share') - num(g, 'share')))
+    v = B.get('finest', [])
+    if len(v) == 3: n = sum(w != 'FAILS' for w, c in v); c = np.mean([c for w, c in v]); out('  -> grid 0.4 kpc: %d of 3 pass, mean chi-square %.1f: %s; largest move of a share from 0.6 to 0.4 kpc %.2f: %s' % (n, c, 'the word stands' if n == 3 else 'the word becomes ' + ('IT GIVES WAY' if c > 60 else 'HALF WAY'), big, 'SETTLED' if big <= .1 else 'NOT SETTLED'))
     # MWF1's own seven rows on the voting runs
     if len(W) == 2:
         N7 = G.np; K, EK = G.K, G.EK; mk = G.mk
