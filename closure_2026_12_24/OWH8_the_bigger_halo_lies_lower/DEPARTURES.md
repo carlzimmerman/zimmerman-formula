@@ -1,0 +1,6 @@
+# OWH8 departures and additions. Information only; adopts nothing; moves no gate word
+
+- **D1, written 24 December, before any run of the vote. Breaking has to pay for leaving the halo too.** The page left rule 6 (two bits that meet at 900 km/s or more break) as it was. But a bit that breaks leaves its halo, and by the energy of size that costs c(N), less the push it is freed from. So in the program a touch at 900 km/s or more breaks its two bits only if the motion of the two against each other carries that price; the price is taken from the motion. If it does not, it is an ordinary touch, and it is counted (`held`). For two bits near the edge of a halo of 1e11 Msun the speed needed is about 1,700 km/s, not 900. In galaxies of the masses run here hardly anything breaks in any case. **For groups and clusters this changes the law of meetings, and nothing here says that they still come out.** It is owed.
+- **D2.** Seeds are OWH3's for the three orbits; the fall from rest has seed 5. Before this was written one trial with seed 9 was run to 0.75 billion years (canonical, 1e10, share 0.15, 0.2 of R, no vote): all 600 bits had gone over, energy strayed by 0.004.
+- **D3.** Known answer 1 is OWH7's fall `P_*_1e10_fifth` on both footings, the whole run, digit for digit.
+- **D4.** Energy counts as strayed at the worst of all printed times, not only at the end.
