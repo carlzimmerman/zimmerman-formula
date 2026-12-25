@@ -1,4 +1,4 @@
-# HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos become one when they fall in fast, not when they meet gently: FRAGILE, and the vote's speed is more than a real pair can have
+# HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos become one when they fall in fast, but at the speeds real pairs can have only the late mergers do: FRAGILE
 
 2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D30; [grades](hop4a_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
 
@@ -40,6 +40,7 @@
 | (c) line of rest a third | **2 / 2 of 4** | +0.142 / +0.146 | up to 1.5 |
 | **(d) let go from rest at R1 + R2** | **0 / 0 of 4** | **+0.280 / +0.295** | **2 to 6** |
 | (d) the same, the law on record (D28) | 4 / 4 of 4 | +0.039 / +0.032 | |
+| **between: 0.60 of the vote's speed (D30)** | **1 / 1 of 4** | +0.164 / +0.173 | 0.3 to 2 |
 | between: 0.75 of the vote's speed (D29) | 4 / **3** of 4 | +0.050 / +0.134 | 0.8 |
 | between: 0.88 of the vote's speed (D29) | 4 / 4 of 4 | +0.041 / +0.031 | 0.1 |
 | (e) grid twice as fine, half the step, the two equal falls | **1** / 2 of 2 | +0.132 / +0.076 | 0.6 |
@@ -53,7 +54,10 @@
 - **A gentle fall leaves the most behind.** Let go from rest where the halos begin to touch, the pair has 0.3 to 0.4 of the vote's energy of motion. Crossing over all but stops after some 5 to 8 billion years with 2 to 6 per cent still separate. The law on record passes the same eight falls, the worst by 0.04 dex, so this is the rule and not the box.
 - **One fall changes sides from run to run:** canonical, equal, history 4 is on the law in the vote (0.019) and with twice the charges (0.010), and off by a little with another seed (+0.112 at 4.5 kpc) and on the finer grid (+0.132 at 3 kpc; 0.6 per cent left behind both times). So canonical's 4 of 4 at 1e11 Msun is not settled to better than one fall.
 - **With rows (a), (c) or (d) alt's word would be IT DOES NOT.** Canonical's does not change.
-- **The vote's speed is not a real one.** It is the speed of escape at the touch. An isolated pair that flies apart at the start and falls back within the age of the universe cannot have come from beyond some 620 kpc ([sum](hop4_fall.out)): it touches today with 0.81 to 0.83 of that speed, at 6 billion years with 0.65 to 0.71, at 3 billion years with 0.41 to 0.51. So late mergers lie between the two rows above, where the rule holds with little or nothing to spare on alt, and early ones lie toward rest, where it fails. 0.60 is being run (D30).
+- **The vote's speed is not a real one.** It is the speed of escape at the touch. An isolated pair that flies apart at the start and falls back within the age of the universe cannot have come from beyond some 620 kpc ([sum](hop4_fall.out)): it touches today with 0.81 to 0.83 of that speed, at 6 billion years with 0.65 to 0.71, at 3 billion years with 0.41 to 0.51. So:
+  - **Late mergers** (0.75 to 0.88): 15 of 16 falls end on the law. Andromeda's own clock was run again at 0.80 and holds ([addendum B](RESULT_ADDENDUM_B.md)).
+  - **Early mergers** (0.60, a touch at some 5 billion years): 2 of 8. The six that miss are 0.15 to 0.17 dex too heavy at 4 to 7 kpc, ten billion years and more after they met. The law on record was not run at 0.60; it passes at 1.00, at 0.80 and from rest.
+  - Not in these runs: halos that were smaller when they met, what falls in afterwards, and pairs that others pull on.
 - **What is not read.** By the page only radii three grid cells out count: from 4.5 kpc in the vote and its rows, from 3 kpc on the finer grid. The canonical fall that misses there at 3 kpc would hold if read from 4.5 (+0.088). The other way round, alt's one-to-three fall of history 10 is +0.148 and +0.132 dex at 2 and 3 kpc in the vote, unread.
 
 ## What stands against the rule on paper
