@@ -1103,8 +1103,8 @@ One clean object can settle what a thousand noisy ones cannot.
 | 958 | **Near galaxies with a known cloud axis** | Streams and planes of dwarfs give the cloud's axis and sense of turning in a few near galaxies. | Set each one's miss against its cloud's turning. | now |
 | 959 | **Gas clouds without stars** | A turning gas cloud with no stars has no star body to follow. | If star mass set the cold part, it would have none. | new data |
 | 960 | **Two discs in one lens** | A lens with a gas-rich and a star-rich disc at one distance. | Two masses in one image, no calibration between them. | new data |
-| 961 | **Diffuse gas-rich discs as the far end** | These discs turn far too slowly for the law, an old puzzle of its own. | Put them on this trend: does one line reach them with no new number? | now |
-| 962 | **One line through all** | Extend trend from star-rich giants to diffuse discs. | If one support law fits all, big step. HUD record on disk. | now |
+| 961 | **Diffuse gas-rich discs as the far end** | These discs turn far too slowly for the law, an old puzzle of its own. | DFE1: not repeated. One program says two puzzles, the blind one cannot tell; neither says one line. Ordinary galaxies with as much gas are not as slow. | run |
+| 962 | **One line through all** | Extend trend from star-rich giants to diffuse discs. | DFE1: no single line in gas share or in spread of stars was seen by either program; not repeated as a word. | run |
 | 963 | **Compact star-rich discs** | The opposite end: small, dense, hardly any gas. | They should mark the upper edge if the law is a limit. | now |
 | 964 | **Twins by distance ladder** | Discs with exact distances from single stars. | About 40 in SPARC: trend in this clean set alone. | now |
 | 965 | **Old giants at the edge** | Old stars feel no gas pressure and no drag. | Giant star speeds at the hydrogen edge of a dozen near discs. | new data |

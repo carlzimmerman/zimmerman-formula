@@ -1,0 +1,10 @@
+"""DFE1 after the word, no votes: listed and unlisted diffuse galaxies put back together, tilts taken as random, axis ratios not used at all.
+python3 -W ignore -B dfe1_whole.py canonical|alt      Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import os, sys; sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import dfe1 as D, numpy as np; ft = sys.argv[1]; P = lambda s="": print(s, flush=True); t = D.load(ft); U, O, OS = D.groups(t); q = lambda a: " ".join(f"{v:.2f}" for v in np.nanpercentile(a, [16, 50, 84]))
+i0 = np.interp(0, D.UG, np.arange(len(D.UG))); i = int(i0); f = i0 - i; y = np.log10(t["W50"]) - (t["T"][0][2][:, i] * (1 - f) + t["T"][0][2][:, i + 1] * f); ck = lambda k, c=(), **fx: D.fit(D.Group(t, k, list(c)), 5, dict(fix=fx), nw=28, nstep=450, burn=220); lv = lambda r: f"{r['mid'][0]:+.3f} +- {r['sd'][0]:.3f} (spread {r['nuis']['scatter'][1]:.2f})"
+seen = t["mue"] + 2.5 * np.log10(np.clip(t["ba"], .1, 1)); T = OS & (t["mue"] > 24.3) & (t["rh"] > 1.5); bx = (abs(t["ms"] - 8.02) < .4) & (abs(t["mg"] - 9.12) < .3) & (t["mue"] > 24.2) & (t["mue"] < 25.4) & (t["rh"] > 1.8) & (t["rh"] < 4.7); m = (t["ms"] > 7.62) & (t["ms"] < 8.42) & (abs(t["mg"] - 9.12) < .3)
+P(f"== {ft}"); P(f"   how faint they LOOK (light per area as seen, tilt left in), mag: listed {q(seen[U])}; others as diffuse {q(seen[T])}; in the twins' box {q(seen[U & bx])} against {q(seen[OS & bx])}"); C = OS & m & (t["mue"] < 23.7)
+for lab, k in (("twins' box, listed", U & bx), ("twins' box, unlisted", OS & bx), ("twins' box, both together", (U | OS) & bx), ("all diffuse, listed or not", (U & ~(t["mue"] <= 24.3)) | T), ("bright others of the box's stars and gas", C), ("all others of the box's stars and gas", O & m)):
+    P(f"   {lab:42s} n {k.sum():4d}: middle axis ratio {np.median(t['ba'][k]):.2f}; middle y {np.median(y[k]):+.3f}; y below -0.35 {np.mean(y[k] < -.35):.2f}; level with random tilts, no shapes {lv(ck(k, follow=0.))}; with shapes {lv(ck(k))}")
+P(D.END)

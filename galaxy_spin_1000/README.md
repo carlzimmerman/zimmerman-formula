@@ -6,11 +6,11 @@
 
 | state in the list | meaning | how many |
 |---|---|---|
-| now | data or tools for a first check should be at hand or public | 524 |
+| now | data or tools for a first check should be at hand or public | 522 |
 | calculate | needs a calculation first | 227 |
 | new data | needs data we do not have | 70 |
 | leans dead | a lane, a known limit or a rough estimate already speaks against it; kept so that nobody repeats it | 147 |
-| run | tested in a lane since the list was written | 32 |
+| run | tested in a lane since the list was written | 34 |
 
 States are quick judgements, not votes.
 
@@ -57,7 +57,7 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 | 9, **run** | 234, 235, 236 (229, 230, 233 on paper) | Do exploding stars break calm charge, so that star-rich discs pull more? | **[EXS1](../closure_2026_12_25/EXS1_do_star_explosions_break_the_charge/RESULT.md), 2026-12-25: THEY DO NOT EXPLAIN IT**, both footings, two programs. The theory as written gives none; a new touch would have broken all charge in the hot young universe. Left free, broken charge lifts the inside of a disc as much as its edge, and the best amount leaves the trend whole. No one amount serves companions, bent light and discs together (that part fragile). So cold weight that goes with star mass, on top of the law, is out |
 | 10, **run** | 441, 442 | Are outer stars heavier for their light? | **[OSW1](../closure_2026_12_24/OSW1_outer_stars_weighed/RESULT.md), 2026-12-25: THEY DO NOT MAKE THE TREND** with the law as it stands, both footings, two programs. Outer stars would have to weigh 3.5 to 16 times more, and star-rich edges would have to turn a fifth faster than the law says. They sit on it; gas-rich edges are the ones that lag, by 8 to 11 per cent. Not cleanly out if the law is less than half as strong, or if star-rich discs alone have such stars |
 | 11 | 906, 908 | Which kind of scale does the run with mass and radius point to: length, time, density or speed? | algebra plus numbers on disk |
-| 12 | 961 | Do the diffuse gas-rich discs lie on the same line? | would join two puzzles |
+| 12, **run** | 961, 962 | Do the diffuse gas-rich discs lie on the same line? | **[DFE1](../closure_2026_12_25/DFE1_do_diffuse_galaxies_lie_on_the_line/RESULT.md), 2026-12-25: NOT REPEATED.** The first program says two puzzles, the blind second one cannot tell, both footings, both FRAGILE. Both agree that ordinary galaxies with as much gas read only 5 to 14 per cent slow where the listed diffuse ones read about a third slow, and that galaxies as diffuse but on no list turn near the law. Spread of stars alone slows nobody. Open: whether the list holds many discs seen face-on; only hydrogen maps can tell |
 
 **A warning on numbers.** With a thousand ideas and one trend of about 3 errors, several will fit by luck. A fit to the trend alone is therefore no evidence. An idea counts only if its rules are fixed first and it gets something right that it was not built for: the inside, the companions, bent light, or discs nobody has used.
 
