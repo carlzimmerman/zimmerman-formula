@@ -2,6 +2,8 @@
 
 2026-12-24. [Page](FROZEN_CRITERIA.md) 3e8d444f62, committed alone; [departures](DEPARTURES.md) D1 to D9. **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Footings canonical / alt, never pooled. No data were read.
 
+*(25 December: another change of one term needs no new number and leaves no such window: [STA1](../../closure_2026_12_25/STA1_a_push_that_redshifts/RESULT.md). The words of this page stand.)*
+
 **The word, on canonical and on alt: IT DOES NOT, claim H3.** The page asks that the strictest limit from above leave ten times the c_a that the neediest body on its list needs. It leaves **4 / 3 times**. The neediest body is one of 1e12 Msun of ordinary matter at z = 10, which nothing in the theory or on the sky makes. I put it on the list; it stays there (D1).
 
 **In plain words.** In [RFM3](../../closure_2026_12_23/RFM3_relativistic_form_with_a_carried_state/RESULT.md)'s action a galaxy at rest falls apart within about a year ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md)), because the clock may change its rate from place to place for free. The term c_a (D ln N)^2 makes that cost something. A few parts in 10^13 are enough for a galaxy of 1e11 Msun today. At 1e-9 nothing grows in any body on the list that has less than 1e12 Msun of ordinary matter, at any time tested, and the law, the expansion and the Solar System do not notice.

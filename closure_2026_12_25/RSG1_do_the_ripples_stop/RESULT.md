@@ -2,6 +2,8 @@
 
 2026-12-25. [Page](FROZEN_CRITERIA.md) b7c5b4f205 and [amendment A1](AMENDMENT_A1.md) 09a79dfeef, each committed alone; [departures](DEPARTURES.md) D1 to D6. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled. No data were read.
 
+*(25 December, later: with one term of the push changed the sign that drives this is turned round, and small ripples ring instead: [STA1](../STA1_a_push_that_redshifts/RESULT.md). That is another action; the words of this page stand for the one on record.)*
+
 **The word, canonical and alt, at lam = 0.001: THEY DO NOT STOP.** Two programs, the second one blind. One known answer of the page, (c), is missed: it asked for something these equations cannot give, which was said and put right before the runs (A1).
 
 **In plain words.** [EWG1](../../closure_2026_12_24/EWG1_extra_wave_around_a_galaxy/RESULT.md) found that small ripples of push and clock round a galaxy grow. One could hope that they stop at some harmless size. They do not. A ripple gets faster as it gets larger. Where the clock runs fastest the push is stretched flat, and at that moment there is no clock rate left that satisfies the equations.

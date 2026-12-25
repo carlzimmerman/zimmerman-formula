@@ -2,6 +2,8 @@
 
 2026-12-24. [Page](FROZEN_CRITERIA.md) 27cac0bffa, committed alone; [departures](DEPARTURES.md). **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled. No data were read.
 
+*(25 December, later: with one term changed, so that the push's potential redshifts as energy does, the extra wave rings with positive energy and does not grow, in every place tested here: [STA1](../../closure_2026_12_25/STA1_a_push_that_redshifts/RESULT.md). That is another action than the one of this page, whose words stand.)*
+
 | | canonical | alt |
 |---|---|---|
 | **lam = 0.001** (RFM3's value) | **AN EXTRA WAVE THAT GROWS:** by e within 1.35 years at the slowest, galaxy of 1e11 Msun | **AN EXTRA WAVE THAT GROWS:** 1.34 years |
