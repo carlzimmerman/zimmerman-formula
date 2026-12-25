@@ -1,0 +1,91 @@
+# GFL2 result: a lone galaxy that grows out of lumps settles on the law, where ordinary halos do not, on both footings, in the slow limit; one program
+
+2026-12-24, vote graded 21:29 EST, rows for FRAGILE graded 25 December 05:45 EST. [Page](FROZEN_CRITERIA.md) 059ed9a773 (alone), programs and known answers dca181154e, vote 13132175e9, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 are FITTED; the law of meetings has three numbers set by hand. Footings never pooled. Cold dark energy, never a particle.
+
+## The word
+
+| canonical | alt |
+|---|---|
+| **LUMPS SETTLE ON THE LAW WHERE ORDINARY HALOS DO NOT** | **LUMPS SETTLE ON THE LAW WHERE ORDINARY HALOS DO NOT** |
+| 3 of 3 starts; ordinary halos off in 3 of 3 | 3 of 3 starts; ordinary halos off in 3 of 3 |
+| none of the four rows turns it | none of the four rows turns it |
+
+**Three things have to be said with it.**
+
+1. **By the strict letter of the page the word is NOT EVALUABLE.** One known answer failed as frozen: a lopsided halo pushed itself by 0.0026 / 0.0027 of its mean push, and 0.002 was allowed. The cause is the grain of the points (with points of a quarter of the weight 0.0007 / 0.0008); it was shown and mended before any voting run (departure D1). Whoever holds to the letter should wait for the blind second program.
+2. **It holds in the slow limit only.** The program solves the action's equations for slow matter. On the same night two programs found that in the full action a galaxy at rest does not stay at rest ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md)); the form is on record at rest only, with an action that is not stable ([decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_AT_REST_ONLY.md)). That runaway is not in this program. A cure of the action that leaves the slow limit alone would leave this result alone too; without one, the theory as it is written does not give these galaxies, unless the ripples stop growing once they are large, which nobody has worked out.
+3. **It is no evidence for the form over ordinary halos in nature.** The push was written so that a settled halo gives the law. What was open, and is tested here, is whether a galaxy that is put together from lumps gets there. Whether real lone galaxies of this mass sit in such heavy surroundings is not asked.
+
+## The numbers
+
+d = log10(pull over the law's pull), mean of the last 1 Gyr. On the law: 0.10 or less at every radius. R = 155 / 141 kpc.
+
+| kpc | 10 | 15 | 20 | 30 | 40 | 50 | 60 | R/2 | R | |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **canonical**, start 23 | +0.013 | +0.009 | +0.008 | -0.003 | -0.020 | -0.046 | -0.068 | -0.083 | +0.019 | on |
+| start 30 | +0.013 | +0.011 | +0.009 | +0.006 | -0.005 | -0.025 | -0.044 | -0.065 | +0.013 | on |
+| start 31 | +0.014 | +0.011 | +0.010 | +0.002 | -0.011 | -0.025 | -0.040 | -0.057 | +0.021 | on |
+| ordinary halos, start 23 | +0.150 | +0.197 | +0.227 | +0.266 | +0.295 | +0.317 | +0.335 | +0.355 | +0.391 | too heavy |
+| start 30 | +0.201 | +0.227 | +0.249 | +0.290 | +0.325 | +0.348 | +0.363 | +0.377 | +0.388 | too heavy |
+| start 31 | +0.166 | +0.180 | +0.187 | +0.207 | +0.225 | +0.241 | +0.254 | +0.275 | +0.313 | too heavy |
+| **alt**, start 23 | +0.015 | +0.011 | +0.009 | +0.002 | -0.001 | -0.011 | -0.023 | -0.032 | +0.042 | on |
+| start 30 | +0.015 | +0.013 | +0.011 | +0.005 | -0.001 | -0.011 | -0.028 | -0.039 | +0.026 | on |
+| start 31 | +0.015 | +0.013 | +0.006 | -0.022 | -0.049 | -0.066 | -0.072 | -0.069 | +0.039 | on |
+| ordinary halos, start 23 | +0.125 | +0.168 | +0.196 | +0.232 | +0.259 | +0.281 | +0.297 | +0.310 | +0.350 | too heavy |
+| start 30 | +0.177 | +0.198 | +0.218 | +0.256 | +0.290 | +0.311 | +0.325 | +0.335 | +0.348 | too heavy |
+| start 31 | +0.141 | +0.151 | +0.156 | +0.173 | +0.189 | +0.204 | +0.217 | +0.229 | +0.271 | too heavy |
+
+The word up to R/2 alone, said beside: the same on both footings.
+
+**Rows, start 23, both footings (FRAGILE if one turns it; none does):**
+
+| | canonical: worst miss | alt: worst miss |
+|---|---|---|
+| another draw of the meetings | -0.045 at R/2, on | +0.043 at R, on |
+| points of half the weight | +0.047 at R, on | -0.062 at R/2, on |
+| the stand-in push | -0.057 at R/2, on | **-0.095** at 60 kpc, on by a hair |
+| softening 3 kpc | -0.046 at R/2, on | **-0.089** at R/2, on by a hair |
+
+The two alt rows marked are on in the mean of the last 1 Gyr, which is what the page asks, but on the way out: 0.57 and 0.67 of their single readings in that time are inside the line, and the very last one is not (-0.131 and -0.134 at R/2).
+
+## What was seen, no vote
+
+- **It settles from the inside out, and the outside late.** Up to 20 kpc every galaxy is on the law for good from 2.2 to 3.5 Gyr after the start of the universe. At every radius for good only from 13.1, 12.1, 11.3 Gyr (canonical, starts 23, 30, 31) and 9.8, 11.8, 12.3 Gyr (alt). In between, the outer part wanders: canonical by -0.28 to +0.23, alt starts 23 and 30 by up to +0.25. **Alt start 31 was far too light outside 30 kpc for most of its life,** -0.49 at R/2 and -0.67 at R at 4 Gyr, -0.32 at R/2 at 7.5 Gyr. So the word is a word about today. Between 4 and 8 Gyr four of the six galaxies are not on the law at every radius at any stored time.
+- **From 40 kpc to R/2 all six lean light,** as in GFL1; round starts do not.
+- **Calm.** 0.996 to 1.000 of the charge stays calm at every radius read; 2 to 86 breakings a run, rows counted.
+- **Shape.** Shortest over longest axis of the cold part inside 60 kpc: 0.90 to 0.94 with the push, 0.63 to 0.67 without (a ball of points reads 0.90).
+- **The field equation's own part of the push,** beyond the stand-in, is 0.07 to 0.08 of it. Without it (row 3) the first galaxy is a little nearer the law on canonical and further from it on alt, about as much as another draw of the meetings or finer points move it. So nothing here says which push settles better.
+
+## Known answers
+
+[Sheet](gfl2_check.out). All others pass on both footings.
+
+- The solver returns a push made up by hand to better than 0.00001 of its size (the stand-in is 0.156 off).
+- A halo laid on the law stays within 0.012 for 3 Gyr. **With the push switched off it moves by +0.41 / +0.39 in 1 Gyr,** so the push does the work; that sabotage and the other one are refused.
+- The round start gives GWP14's galaxy back, 0.012 / 0.018 at most from it up to R/2 and 0.025 / 0.036 at R.
+- Meetings lost: 0.0002 at most, in any run.
+- **The radii can be read:** ordinary halos of all three starts, with points of half the weight, move by 0.009, 0.006, 0.016 at most; 0.05 is allowed. This is what stopped GFL1.
+
+The starts were chosen by runs without a push only: seeds 21 to 31 looked at, 23, 30 and 31 taken.
+
+**Checked by another session with its own code** (own law, own ball, own mean): every one of the 108 voting values within 0.0005, the same words. That tests the reading, not the runs.
+
+## Expected before
+
+SETTLE 0.45 / 0.50; too heavy 0.17 / 0.15; too light 0.13 / 0.12; CANNOT TELL 0.15; NO TEST 0.02; NOT EVALUABLE 0.08 / 0.06. FRAGILE if it settles 0.4.
+
+## Limits
+
+- **One program.** A blind second one (GFL2B: own starts, own solver, own grade) is running as this is written. The subject line of commit 13132175e9 names the outcome, against the house rule for blind work; the session that runs GFL2B has checked that its program was not shown it.
+- One mass, 1e11 Msun, one supply, 60 times that. The ordinary matter is a ball, so nothing here touches the disc of the Milky Way, where the form fails ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)). Gas is no fluid. Lumps have no ordinary matter of their own.
+- Three starts, chosen quiet and lone on purpose. What a galaxy in the middle of a late merger does is not decided by this.
+- The rows were run on one start only, the first, as the page says.
+- The law of meetings is the one on record. DHC2's change of it (settled charge cannot break) was not run.
+
+## What it changes on record
+
+Nothing by itself. The second decision of 24 December lists "whether a galaxy built from lumps still settles on the law is not decided" as a limit of the sentence that stays on record. This lane speaks to that limit; whether and when it is taken off is Carl's, best after GFL2B.
+
+Files: `gfl2_field.py`, `gfl2_lib.py`, `gfl2_check.py/.out`, `gfl2.py`, `gfl2_grade.out/.json`, two refused sabotages. Runs in `_external_data/gfl2/`, not in git.
+
+Termination line: GFL2; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 FITTED; footings never pooled.
