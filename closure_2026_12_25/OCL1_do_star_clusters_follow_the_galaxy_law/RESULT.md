@@ -1,0 +1,85 @@
+# OCL1 RESULT: small star clusters do not follow the galaxies' law. The report that most of them do rests on measuring errors and double stars
+
+TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone first; programs, made-up clusters and the writer's page committed before the reading; second program by a writer who saw no number of this one.
+
+## Words
+| | first program, canonical / alt | second program, canonical / alt | joint |
+|---|---|---|---|
+| **1. the claim** (small clusters follow the law) | RULED OUT, FRAGILE / same | RULED OUT, FRAGILE / same | **RULED OUT, FRAGILE** |
+| **2. the claim's own table** | speeds carry measuring errors | partly | none: slope 0.207 and 0.192, either side of our line of 0.2 |
+| **3. Newton** | cannot tell / something extra, of ordinary size | something extra / same | alt: SOMETHING EXTRA, OF ORDINARY SIZE; canonical: none (0.507 and 0.500, on the line of 0.5) |
+
+## Numbers (A: 0 = Newton, 1 = the law; the line is 0.95)
+| | first program | second program |
+|---|---|---|
+| A, canonical / alt | **+0.507 / +0.491** | **+0.500 / +0.480** |
+| total error | 0.086 / 0.086 | 0.120 / 0.121 |
+| errors below the line | 5.1 / 5.4 | 3.8 / 3.9 |
+| clusters each 3 errors too slow for the law | 131 / 139 of 264 | 198 / 209 of 267 |
+| slope of speed with mass (law 0.25, Newton 0.50) | +0.20 +- 0.03 | +0.26 +- 0.05 |
+| slope of speed with size (**law 0, Newton -0.50**) | -0.41 +- 0.08 | -0.58 +- 0.11 |
+
+The two programs share the stars and the masses, not the way of finding a width, the doubles, or the layout of the stars. Middle speeds (first program): read **0.28 km/s**, law 0.60 / 0.62, Newton 0.16.
+
+**Where the claim's number comes from** (`ocl1_after.out`; the same clusters, middle values):
+| | km/s |
+|---|---|
+| the catalogue's spread, which the claim uses | 0.66 |
+| quoted measuring errors in it, alone | 0.39 |
+| stars with small errors, errors taken off | 0.46 |
+| doubles taken out too | **0.28** |
+| the law / Newton | 0.60 / 0.16 |
+
+The catalogue's plain spread happens to land on the law. The second program too finds the table's speeds twice its own widths. In the whole table (3,254 clusters to 3 kpc) the speeds also rise with distance from us, slope 0.207 +- 0.014 and 0.192 +- 0.017. No gravity can do that.
+
+## Could the member lists have dropped the fast stars?
+That is the one ordinary way to hide the law.
+- **A sharp cut: no.** Shape 2.69 +- 0.04 (second program 2.88 +- 0.05); sharply cut law clusters read 2.0 to 2.3 (2.2 to 2.4).
+- **A soft loss** (the faster, the less likely to be listed): **our shape line does not guard against it. The second writer found this.** Such made-up law clusters read 2.36 to 2.44 in the first program, 2.51 to 2.64 in the second. The real ones lie above both. They also show no slope with size (0.00 to +0.07), where the real ones show -0.41 and -0.58. And between a third and three quarters of the stars would have to be missing. (`ocl1_soft.out`, after the reading)
+- **Along the line of sight,** which the member lists never used, the 24 frozen clusters read 0.34 +- 0.14 against 0.34 +- 0.05 across the sky. The second program's tool on the same stars: 0.25 +- 0.29 against 0.42 +- 0.09. No gap. But only 3 of the 24 are small clusters.
+- **One sample disagrees.** My frozen page forgot to say how the 24 were chosen, so the second writer tried four samples. Three show gaps of 1.3 errors or less. The fourth, 20 small clusters with speed errors up to 1.5 km/s, reads **1.36 +- 0.25 against 0.46 +- 0.10, a gap of 3.4 errors.** Used as the frozen check it would have made word 1 CANNOT TELL. It is not the frozen sample, and it bears little weight: made-up clusters at 0.5 read 0.82 there, at 1.0 they read 1.08. My own repeat on 10 small clusters reads 0.87 +- 0.22, or 0.62 +- 0.33 with small star-to-star offsets allowed for. Still, none of 45 made-up samples reached 1.36. **It is not explained. Better line-of-sight speeds for small clusters are the next real test.**
+
+## What is left above Newton (after the fact, first program)
+**About a quarter of a km/s, much the same everywhere:** 0.23, 0.24, 0.23, 0.22 for the four quarters in mass; 0.22, 0.23, 0.27 from near to far; 0.26, 0.24, 0.22 from young to old.
+- Newton plus a steady 0.25 km/s fits better than Newton times a number (by 24.6 in log likelihood), and better than the law with a smaller a0 (by 7.9). That a0 would be 23 times below the galaxies'.
+- It is not a perfect fit: made-up clusters of that kind show a slope with size of about -0.2, the real ones -0.4 to -0.6.
+- Doubles beyond our recipe, stars on their way out, and young clusters coming apart are the usual causes. We have not shown which. It is no win for anyone.
+
+## What it means
+- **On this reading, a weak pull alone does not switch the galaxies' law on.** At the same weak pull (0.014 a0) the law asks for 14 / 15 times Newton's pull. The clusters show about 3 times at most.
+- **It fits form B,** which has Newton in star clusters (screened below L*), and the calm-charge form, which has nothing there to settle. **Ordinary gravity with ordinary halos says the same,** so it chooses neither.
+- **It does not rule out MOND.** MOND as written expects the Milky Way's pull to switch the law off in clusters. This result makes that outside effect necessary. OPD1 looked for it in 10,728 discs and saw none at the size reported; MOND's full solutions would be too small to see there.
+- **It counts against** any law set by a body's own pull alone, with no outside effect and no size limit.
+
+## How far to trust it
+- **FRAGILE through one row:** if every cluster weighed a quarter of its listed mass, A would be 0.82 / 0.80 (0.84 / 0.82), too near the line. But the stars Gaia sees already make up 0.60 of the listed mass, and in no cluster less than a quarter. With the seen stars alone A is 0.62 / 0.60.
+- **The doubles matter most.** With none allowed for, A is 0.75 / 0.72 in the first program and **0.89 / 0.86 in the second, which alone would earn "follows the law".** That fit is far worse, and doubles do exist. A reading of the middle star with all doubles left in gives 0.59 / 0.57 (second program), where made-up law clusters read 1.03. The clusters ask for more doubles than field stars have: 0.32 where 0.21 was expected in the first program, 0.55 by the second's own recipe.
+- **Young clusters are faster:** under 30 million years 0.63 / 0.61 (0.84 / 0.81), over 100 million years 0.42 / 0.41 (0.37 / 0.35). Coming apart would do that; the settled ones are the fairer test.
+- **The claim's authors named both weak points themselves:** doubles could not be ruled out, and Gaia DR4 may be needed. Their sample goes to 3 kpc, ours to 1; their table shows the claim just as strongly in our near clusters.
+- **September's reading** of the same files (`hunt_2026/`) had already called the law without outside effect excluded, so the outcome could be guessed, and the criteria say so. My guess was A about +0.4.
+
+## Rows (first program, canonical; alt lower by 0.01 to 0.02; the second program's are in its report)
+| | A |
+|---|---|
+| all clusters * | +0.46 |
+| more than 250 stars | +0.31 |
+| older than 100 million years * / younger than 30 | +0.42 / +0.63 |
+| nearer / beyond 500 pc * | +0.55 / +0.48 |
+| a quarter * / half of the mass | +0.82 / +0.68 |
+| no doubles in the fit | +0.75 |
+| part along the motion | +0.58 |
+| compact half | +0.52 |
+| membership above one half * / 0.8 | +0.51 / +0.46 |
+| errors below 0.1 km/s * / up to 0.25 | +0.48 / +0.52 |
+| RUWE below 1.15 | +0.49 |
+| brighter / fainter * than G 14 | +0.44 / +0.44 |
+| inner / outer half of the stars | +0.47 / +0.43 |
+
+## Checks
+- Made-up clusters (doubles by another recipe): law 0.97 to 0.99, Newton 0.00. The whole program on made-up motions: law 0.985, Newton -0.010.
+- The formulas give the hand values for Newton and for the deep law. The claim's cuts give 3,622 clusters (theirs 3,618), 3,254 small ones (theirs 3,251).
+- **Mended after the reading:** the second program's first slope with size never left its starting value of 0 (a fault of the fit, which I found in its output). Its writer mended it, checked it on made-up clusters, and kept the old output. I gave the writer no number of mine.
+- After the frozen reading, and so without a vote: `ocl1_after`, `ocl1_soft`, `ocl1_los_small`, `ocl1_los_twin`, and the second program's slopes, middle-star reading and weighing of its line-of-sight samples.
+
+## Data and prior art
+Hunt and Reffert 2024 (A&A 686, A42; Gaia DR3), on disk since September; nothing was downloaded. The claim: Huisjes and Hernandez 2026, arXiv 2603.03522. No reply to it was found on its arXiv page or in two web searches. That is a statement about my search, not proof.
