@@ -1,0 +1,14 @@
+"""SUR1: the depth by another road. P comes from a potential made with waves (FFT) from the map's light. Here: (1) its slope must be the pull that goes with the map's own velocity; (2) a sum over single 2M++ galaxies, mass / distance, no grid and no waves; (3) a known body: how deep is the well of Coma, against its known mass? -> sur1_check_depth.out"""
+from sur1_lib import *; import snd2_map as SM; rng = np.random.default_rng(1); u = rng.normal(size=(400, 3)); u /= np.linalg.norm(u, axis=1)[:, None]; D = rng.uniform(25, 115, 400); h = 2.
+# (1) slope of the depth along three axes against the straight rule: pull = 87.3 km/s per (Mpc/h) x velocity / 100 ... in (km/s)^2 per Mpc/h
+def P3(X): r = np.linalg.norm(X, axis=1); return depth(X / r[:, None], r / .7) * 1e6
+X = u * (D * .7)[:, None]; g = np.stack([(P3(X + h * np.eye(3)[i]) - P3(X - h * np.eye(3)[i])) / 2 / h for i in range(3)], 1); v = vel(u, D); print(); say("(1) slope of the depth over 87.3 x velocity: middle ratio %.3f, r %.4f (1 and 1 wanted; streams run towards deeper places: sign %+d)" % (np.sum(g * v) / np.sum(v * v) / 87.3, np.corrcoef(g.ravel(), v.ravel())[0, 1], np.sign(np.sum(g * v))))
+# (2) galaxy by galaxy: matter of each = light weight x 0.833 x mean matter density; depth = G M / r summed, the even background taken off
+c = SM.catalogue(); k = (c["cz"] > 100) & (c["cz"] < 26000) & (c["K"] <= np.where(c["deep"], 12.5, 11.5)); U, K, dp = c["u"][k], c["K"][k], c["deep"][k]; cp = np.where(dp & (K > 11.5), c["c12"][k], c["c11"][k]); cp = np.clip(np.where(cp > 0, cp, 1), .5, 1); cz = SM.groups(U, c["cz"][k]); r = 10 ** MP.distance(U, cz, sig=300.); M = K - 5 * np.log10(r) - 25; lim = np.where(dp, 12.5, 11.5); w = SM.share(-19.) / SM.share(np.minimum(lim - 5 * np.log10(r) - 25, -19.)) * 10 ** (-.4 * (M - SM.MS)) / cp * (M < -19); R1 = 125.; q = r < R1; Y, w = (U * r[:, None])[q], w[q]; nb = w.sum() / (4 / 3 * np.pi * R1 ** 3); RHO = .3 * 2.775e11 * MP.beta / F_; G_ = 4.30091e-9
+def direct(X):
+    o = np.zeros(len(X))
+    for i in range(0, len(X), 100): d = np.sqrt(((X[i:i + 100, None] - Y[None]) ** 2).sum(2) + 25.); o[i:i + 100] = (w / d).sum(1)
+    return G_ * RHO * (o / nb - 2 * np.pi * (R1 ** 2 - (X ** 2).sum(1) / 3)) + 87.3 * (X @ MP.vext)
+A, B2 = direct(X), P3(X); say("(2) galaxy by galaxy against the map's depth at 400 places: r %.3f, slope %.2f; spread %.2f and %.2f (1000 km/s)^2" % (np.corrcoef(A, B2)[0, 1], np.polyfit(B2, A, 1)[0], A.std() / 1e6, B2.std() / 1e6))
+# (3) Coma
+uc = B.unit(np.array([194.95]), np.array([27.98])); s_ = np.array([0., 5, 10, 15, 20]); say("(3) depth at Coma (100 Mpc) and 5, 10, 15, 20 Mpc in front of it:", [round(float(depth(uc, np.array([102. - t]))[0]), 2) for t in s_], "; dm there", [round(float(dens(uc, np.array([102. - t]))[0]), 1) for t in s_]); save("sur1_check_depth.out")
