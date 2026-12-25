@@ -26,4 +26,10 @@ A knot of a tenth of the calm charge inside 3 kpc, 250 kpc from the galaxy, open
 
 The lone galaxies and the head-on falls were started at once, two at a time beside OWH9's four.
 
+## D4. Lone galaxies lost and started again; the wall stays where it is (25 December, 11:15 EST, no fall read)
+
+The computer went down at 10:24. The two lone galaxies under way (canonical, 2.5 and 2.0 of 6.5 billion years) were lost and are started again with the saving program of OWH9's D8.
+
+Seen in them before that, and worth saying: the wall squeezes the outer edge of the resting charge inward, and it swings back. The miss next to the edge rose to 0.056 dex at 1e11 Msun (1.5 billion years) and was down to 0.025 at 2.0; at 1e10 it rose to 0.047 (about 1.0) and was within 0.03 afterwards. The page's line is 0.05 over the last billion years, so nothing is decided by this. A copy with the wall further out was begun outside this folder, for comparison only. It was lost as well and is not taken up again. The wall is where the page put it.
+
 Termination line: OWH10 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

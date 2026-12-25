@@ -94,4 +94,12 @@ Expected: OWH7's P at 1e11 clean in all 8 falls 0.65; OWH3's heavy head-on falls
 
 The other widths stay as they are. **The PASS does not change:** it is read from the own pull of balls of calm charge (0.40 a0 at most) and from the share in forbidden balls (0), which had no such fault. The knot opens faster than printed, and three quarters of it break on the way. The output now has the right lines.
 
+## D8. Runs can now be saved and gone on with (25 December, 11:15 EST)
+
+The computer went down at 10:24 for a reason that had nothing to do with this lane, and every run under way was lost: the sabotage at 1e11 Msun (5.25 of 6.5 billion years), three head-on runs, four of the older falls (D6), two of OWH10's lone galaxies. Runs that had ended are kept. [saves.py](saves.py) adds one block to the program: at the head of a step it writes down everything that is carried from step to step, every ten minutes, and a run that finds such a file goes on from it. Nothing else is changed; owh9.m stays as it was.
+
+Tested by [saves_test.py](saves_test.py) on the first 0.1 billion years of a head-on fall, for OWH9's and OWH10's program: old program, saving program, and saving program killed three times and resumed. The printed text is the same byte for byte in all three, and so are the places, speeds, masses and marks of every bit. The centre that is written at the head of each stored frame differs in its last digit (1e-13 kpc); nothing is computed from it.
+
+All stopped runs were started again from nothing. What they had printed is set aside, and the new text must agree with it line by line: a second check over a longer time.
+
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

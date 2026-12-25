@@ -20,6 +20,7 @@ import owh8
 import owh3
 import owh7
 import owh8k
+import saves
 
 E = os.path.join(HERE, "..", "..", "_external_data", "owh9")
 RUNS = os.path.join(E, "runs")
@@ -114,8 +115,7 @@ def one(j):
     for q, z in (("", ""), ("_half", HALF)):
         p = os.path.join(RUNS, n + q)
         if not (os.path.exists(p + ".txt") and "\nRUN" in open(p + ".txt").read()):
-            with open(p + ".txt", "w") as f:
-                subprocess.run([EXE] + (a + z).split(), stdout=f, stderr=subprocess.STDOUT, env={**os.environ, "SNAP": p + ".snap"})
+            saves.run("owh9", a + z, p)  # D8
             print(time.strftime("%H:%M"), n + q, "in", flush=True)
         r = read(n + q)
         if not r or r["stray"] < .05:
