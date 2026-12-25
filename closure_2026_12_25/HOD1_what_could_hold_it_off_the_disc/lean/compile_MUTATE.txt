@@ -1,0 +1,45 @@
+HOD1_MUTATE.lean:9:26: error: Type mismatch
+  h b hb
+has type
+  M (F b) * F b = b
+but is expected to have type
+  M (F b) * b = F b
+HOD1_MUTATE.lean:14:61: error: linarith failed to find a contradiction
+case h1
+F M : ℝ → ℝ
+hF : ∀ (b : ℝ), 0 < b → 0 < F b
+h : ∀ (b : ℝ), 0 < b → M (F b) * F b = b
+b bn gn : ℝ
+hb : 0 < b
+hn : 0 < bn
+e : M (F b) * gn = bn
+k : 0 < F b
+this : M (F b) * F b = b
+a✝ : gn * b < bn * F b
+⊢ False
+failed
+HOD1_MUTATE.lean:12:66: error: unsolved goals
+F M : ℝ → ℝ
+hF : ∀ (b : ℝ), 0 < b → 0 < F b
+h : ∀ (b : ℝ), 0 < b → M (F b) * F b = b
+b bn gn : ℝ
+hb : 0 < b
+hn : 0 < bn
+e : M (F b) * gn = bn
+k : 0 < F b
+this : gn = bn * F b / b
+⊢ F b * (F b - b) = b * (F b - b)
+HOD1_MUTATE.lean:19:35: error: linarith failed to find a contradiction
+F M : ℝ → ℝ
+hF : ∀ (b : ℝ), 0 < b → 0 < F b
+h : ∀ (b : ℝ), 0 < b → M (F b) * F b = b
+b bn gn : ℝ
+hb : 0 < b
+hn : 0 < bn
+e : M (F b) * gn = bn
+this✝ : 0 < F b
+this : M (F b) * F b = b
+a✝ : gn - bn ≤ 0
+⊢ False
+failed
+HOD1_MUTATE.lean exit 1
