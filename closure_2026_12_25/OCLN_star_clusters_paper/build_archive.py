@@ -5,7 +5,8 @@ import hashlib, io, os, re, subprocess, sys, tempfile, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); ZIP, TOP = "OCLN_archive_2026.zip", "OCLN_archive_2026"
 DAY = "closure_2026_12_25/"; ME = DAY + "OCLN_star_clusters_paper"; LANES = [DAY + d for d in ("OCL1_do_star_clusters_follow_the_galaxy_law", "OCL2_clusters_along_the_line_of_sight", "OCL3_star_clusters_with_gaia_dr4")] + [ME]
 MORE = ["fable_independent_2026/lean_2026/" + f for f in ("lakefile.toml", "lake-manifest.json", "lean-toolchain")] + ["real_research/data/opencluster_hr24/fetch_members.py"]
-OUT = {ME + "/" + f for f in ("star_clusters_2026.pdf", ZIP, "STATUS.md", "build_archive.py", "build_archive.out", "make_zenodo_text.py", "OCLN.zenodo.json")}; UP = ME + "/archive_files/"      # UP: files that go to the top of the archive
+KIT = ("OCLN_publish.py", "OCLN_record.json", "CARLS_DECISION_2026-12-25_OCLN_ZENODO.md")      # the deposit itself, not part of the work
+OUT = {ME + "/" + f for f in ("star_clusters_2026.pdf", ZIP, "STATUS.md", "build_archive.py", "build_archive.out", "make_zenodo_text.py", "OCLN.zenodo.json", *KIT)}; UP = ME + "/archive_files/"      # UP: files that go to the top of the archive
 def git(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, check=True).stdout
 def refuse(s): sys.exit("REFUSED: " + s)
 names = [n for n in git("ls-tree", "-r", "--name-only", "HEAD", *[l + "/" for l in LANES], *MORE).decode().split("\n") if n and n not in OUT]; put = {}
@@ -14,7 +15,7 @@ for n in names:
     b = git("show", "HEAD:" + n)
     if open(os.path.join(ROOT, n), "rb").read() != b: refuse(n + " is not as committed")
     put[n[len(UP):] if n.startswith(UP) else n] = b
-log = git("log", "origin/main", "--date=format:%Y-%m-%d %H:%M:%S %z", "--format=%h  %ad  %s", "--", *LANES, *[f":(exclude){ME}/{x}" for x in ("archive_files", "STATUS.md", "build_archive.py", "build_archive.out", "make_zenodo_text.py", "OCLN.zenodo.json", ZIP)]).decode(); log = "\n".join(sorted(log.strip().split("\n"), key=lambda l: l.split("  ")[1])) + "\n"; put["HISTORY.txt"] = ("Public commits that touch these folders, oldest first: name, time of the commit on our machine (not of the push), title\n" + log).encode()
+log = git("log", "origin/main", "--date=format:%Y-%m-%d %H:%M:%S %z", "--format=%h  %ad  %s", "--", *LANES, *[f":(exclude){ME}/{x}" for x in ("archive_files", "STATUS.md", "build_archive.py", "build_archive.out", "make_zenodo_text.py", "OCLN.zenodo.json", ZIP, *KIT)]).decode(); log = "\n".join(sorted(log.strip().split("\n"), key=lambda l: l.split("  ")[1])) + "\n"; put["HISTORY.txt"] = ("Public commits that touch these folders, oldest first: name, time of the commit on our machine (not of the push), title\n" + log).encode()
 for n, b in put.items():
     if re.search(rb"/Users/|/home/\w|/private/tmp|[\w.]+@(gmail|icloud|yahoo|hotmail|outlook)\.", b): refuse(n + " holds a home path or a mail address")
     if re.search(rb"-----BEGIN|access_token\s*=\s*['\"]\w", b): refuse(n + " looks like a key")
