@@ -2,6 +2,8 @@
 
 2026-12-24. TEST lane, ideas 551 and 562 to 564 of [galaxy_spin_1000](../../galaxy_spin_1000/README.md). Rules committed before any width of the fresh discs was read (9845061b82). Information only; adopts nothing; no gate word moves. kappa = 1/2, 5.41 and L* are FITTED. Canonical / alt never pooled. The law here acts on ordinary matter alone.
 
+> **Note, 2026-12-26 ([STW1](../../closure_2026_12_25/STW1_same_discs_two_ways/RESULT.md), addendum A2, two programs):** how much is left is settled, on a mended list. FASHI loses broad lines, most where the line is weak, and that is where gas is scarce. With its listed shares as weights, a cut that does not look at a disc's own width, and star masses corrected for redshift, both programs and both slope readers agree: the law leaves -0.033 to -0.041, 0.9 to 1.6 full errors, and still HOLDS. Halos as heavy as bent light says leave +0.001 to +0.009; that lead turns round if star masses come from infrared light. The same builder also shows that the old rule from width to speed reads a0 low (addendum A3, FRAGILE). The words below are left as they were.
+
 ## Words
 | | canonical | alt |
 |---|---|---|
