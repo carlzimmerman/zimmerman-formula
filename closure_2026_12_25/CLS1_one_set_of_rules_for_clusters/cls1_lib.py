@@ -9,10 +9,20 @@ U, O1, L3, Q4, T4, G, F, FT, KD, RAD, A0, STARTS, CELL = (getattr(LL, k) for k i
 END = "CLS1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled"
 _OWN = mx.fast.metal_kernel(name="cls1_own", input_names=["t", "s", "sc", "se", "kt", "ks", "p"], output_names=["out"], source=L3._h + "int k0 = kt[i]; for (uint j = j0; j < j1; j++) {" + L3._g.replace("c += d*(w*sc[j]);", "c += (ks[j] == k0) ? d*(w*sc[j]) : float3(0.0f);") + "}" + L3._o)
 assert "ks[j]" in L3._g.replace("c += d*(w*sc[j]);", "c += (ks[j] == k0) ? 1 : 0;")
+_FAST = mx.fast.metal_kernel(name="cls1_fast", input_names=["t", "s", "b", "kt", "p"], output_names=["out"], source="""
+    uint i = thread_position_in_grid.x, li = thread_position_in_threadgroup.x, n = s_shape[0]; const device float4* S = (const device float4*)s; const device float4* Q = (const device float4*)t; const device float4* B = (const device float4*)b;
+    threadgroup float4 L[512]; threadgroup float4 M[512]; float3 xi = Q[i].xyz; float h = 0.5f*p[0], ei = h*Q[i].w; int k0 = kt[i]; float3 a = 0.0f, c = 0.0f;
+    for (uint j0 = 0; j0 < n; j0 += 512) {
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        for (uint q = li; q < 512; q += 128) { uint j = j0 + q; L[q] = j < n ? S[j] : float4(0.0f); M[q] = j < n ? B[j] : float4(0.0f); }
+        threadgroup_barrier(mem_flags::mem_threadgroup); float3 a_ = 0.0f, c_ = 0.0f;
+        for (uint q = 0; q < 512; q++) { float4 P = L[q], m = M[q]; float3 d = P.xyz - xi; float u = fast::rsqrt(dot(d,d) + ei + h*m.y), w = u*u*u; a_ += d*(w*P.w); c_ += d*(as_type<int>(m.z) == k0 ? w*m.x : 0.0f); }
+        a += a_; c += c_; }
+    out[6*i] = a.x; out[6*i+1] = a.y; out[6*i+2] = a.z; out[6*i+3] = c.x; out[6*i+4] = c.y; out[6*i+5] = c.z;""")       # the same sum, sources read in blocks of 512 by 128 targets together (DEPARTURES.md D5)
 class Law(U.Law):
     """kind: whose push a calm charge has (0: none). settled: it has come to rest in that halo and is not torn loose. rest: it is slower against that halo's middle than line times the round speed. joins: reading J. onepush: the law on record's push (sabotage and known answer)"""
     def __init__(s, foot="canonical", line=1 / 6, joins=False, onepush=False, hold=True, apart=True, meanfix=0., D0fix=0., **k):
-        super().__init__(**k); s.a0, s.line, s.joins, s.onepush, s.hold, s.apart, s.meanfix, s.D0fix = A0[foot], line, joins, onepush, hold, apart, meanfix, D0fix; s.kind = s.settled = s.rest = s.ks = None; s.next = 1; s.bg = float(onepush); s.cx = s.cv = np.zeros((1, 3)); s.Mo = np.zeros(1); s.fof = np.zeros(1, bool)
+        super().__init__(**k); s.a0, s.line, s.joins, s.onepush, s.hold, s.apart, s.meanfix, s.D0fix = A0[foot], line, joins, onepush, hold, apart, meanfix, D0fix; s.kind = s.settled = s.rest = s.ks = None; s.next = 1; s.fast = True; s.bg = float(onepush); s.cx = s.cv = np.zeros((1, 3)); s.Mo = np.zeros(1); s.fof = np.zeros(1, bool)
         s.n.update(kept=0, strange=0, torn=0, settledN=0, joined=0, halos=0, subs=0, secs=0.)
     # ---- the push
     def up(s): s.ks = mx.array(s.kind.astype(np.int32))
@@ -25,6 +35,11 @@ class Law(U.Law):
         nt = len(xt); kt = np.where(s.kind[i] > 0, s.kind[i], -1).astype(np.int32); p = L3.f1([e * e, 1.]); A = []
         if nt == 0: return np.zeros((0, 6))
         if nt < 16: m = 16 - nt; xt = np.concatenate([xt, np.repeat(xt[-1:], m, 0)]); et2 = np.r_[et2, np.repeat(et2[-1:], m)]; kt = np.r_[kt, np.repeat(kt[-1:], m)]
+        if nt > 2000 and s.fast:
+            if getattr(Z, "own", None) is not s.ks: b = np.zeros((len(Z.b), 4), np.float32); b[:, 0] = np.array(Z.sc); b[:, 1] = np.array(Z.se); b[:, 2] = np.frombuffer(s.kind.astype(np.int32).tobytes(), np.float32); Z.b4 = mx.array(b); Z.own = s.ks
+            for k, e_ in L3.chunks(nt):
+                j = np.r_[np.arange(k, e_), np.full(-(e_ - k) % 128, e_ - 1)]; o = _FAST(inputs=[mx.array(L3.f4(xt[j], et2[j])), Z.s, Z.b4, mx.array(kt[j]), p], grid=(len(j), 1, 1), threadgroup=(128, 1, 1), output_shapes=[(len(j), 6)], output_dtypes=[mx.float32]); mx.eval(o); A.append(np.array(o[0]).astype(np.float64)[:e_ - k])
+            return np.concatenate(A)
         for k, e_ in L3.chunks(len(xt)):
             n = e_ - k; K = max(1, min(64, 8192 // n)); o = _OWN(inputs=[mx.array(L3.f4(xt[k:e_], et2[k:e_])), Z.s, Z.sc, Z.se, mx.array(kt[k:e_]), s.ks, p], grid=(n, K, 1), threadgroup=(16, 1, 1), output_shapes=[(n, K, 6)], output_dtypes=[mx.float32]); mx.eval(o); A.append(np.array(o[0]).astype(np.float64).sum(1))
         return np.concatenate(A)[:nt]
