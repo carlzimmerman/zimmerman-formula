@@ -29,6 +29,9 @@ def fitr(ratio, f, **k):
     try: return fit('run', f, **k)
     finally: pred = keep
 def short(o): return '%-20s chi-square %5.1f, worst %.1f; %3.0f %3.0f %3.0f km/s, disc %.2f, column %.1f, bulge %.2f' % (o['word'], o['chi2'], max(np.abs(np.r_[o['dV'], o['t'][:4]])), *o['V'], *o['par'][:2], o['par'][2] / 1e10)
+mk = lambda i, c, e: tuple(np.where(np.arange(4) == i, x, y) for x, y in zip((c, e), PRI))
+ROWS = {'bulge 0.70 +- 0.1': dict(pri=mk(2, .70e10, .1e10)), 'Monari alone at the Sun': dict(dV=(np.r_[230.8, V3[1:]], np.r_[3.2, E3[1:]]))}
+PICK = [('alt', w) for w in ('Y0.1', 'Y0.2', 'Y0.4', 'Y0.8', 'S2', 'S3', 'S4')]
 def main():
     D = R.done(); ref = refs(); ok = {}
     out('After FROZEN_CRITERIA.md. canonical / alt apart. Known answers first.')
@@ -53,6 +56,19 @@ def main():
                 out('  %-7s %s' % (w, t))
             a, b = {w for w, g in I if g}, {w for w, g in J2 if g}; full = len(I) == len(J2) == (5 if n == 'F' else 7)
             if full: out('  -> %s on the first growth: %s' % (n, 'passes both at ' + ', '.join(sorted(a & b)) if a & b else 'HOLDS IT UP, LOSES THE LAW (Milky Way at %s; law at %s)' % (', '.join(sorted(a)), ', '.join(sorted(b)) or 'none') if a else 'DOES NOT HOLD'))
+    # the values that pass both on the first growth: all four growths, then the rows
+    for f, w in PICK:
+        out('\n== %s, %s: the four growths ==' % (f, w)); V = []
+        for r, a in R.GROW:
+            l = D.get(R.key(R.disc(f, w, r, a)))
+            if l: o = fitr(vec(l, 'cold') / ref[f]['flat'], f); V.append(o['word'] != 'FAILS'); out('  supply %d growth %.1f  share %.3f strength %.3f misfit %4.1f | %s' % (r, a, num(l, 'share'), num(l, 'strength'), num(l, 'misfit'), short(o)))
+        if len(V) == 4: out('  -> passes %d of 4: %s' % (sum(V), 'HOLDS IT UP' if sum(V) >= 3 else 'not at this value'))
+        l = D.get(R.key(R.disc(f, w)))
+        for n, k in ROWS.items():
+            if l: o = fitr(vec(l, 'cold') / ref[f]['flat'], f, **k); out('  row %-28s | %s' % (n, short(o)))
+        for j in R.rows(f, w):
+            l = D.get(R.key(j))
+            if l: o = fitr(vec(l, 'cold') / ref[f]['flat'], f); out('  row %-28s | %s; share %.3f strength %.3f' % (j['tag'], short(o), num(l, 'share'), num(l, 'strength')))
     out('\nknown answers: %d of %d pass' % (sum(ok.values()), len(ok)))
     open(os.path.join(H, 'hod1_grade.out'), 'w').write('\n'.join(LINES) + '\n')
 if __name__ == '__main__': main()
