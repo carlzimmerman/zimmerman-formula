@@ -23,11 +23,12 @@ static double rad(double M){return cbrt(3*M/(4*PI*RHO/(ai*ai*ai)*(1+prof(M))));}
 static double vel(double M){return Hi*rad(M)*(1-prof(M)/3);}
 static void sortc(void){for(int i=1;i<ncold;i++){int o=ord[i];double x=Rc[o];int j=i-1;while(j>=0&&Rc[ord[j]]>x){ord[j+1]=ord[j];j--;}ord[j+1]=o;}double s=0;cr[0]=cm[0]=0;for(int i=0;i<ncold;i++){int o=ord[i];cum[o]=s+dm[o]/2;s+=dm[o];cr[i+1]=Rc[o];cm[i+1]=s;}}
 static double at(double y,const double*f){return itp(y,r,f,nc)*(y<r[0]?y/r[0]:1);}
+static double cin(double x){if(x<cr[1]){double c=x/cr[1];return cm[1]*c*c*c;}return itp(x,cr,cm,ncold+1);}
 static double rs[N],vs[N],Fs[N],hh,Hb,vol;
 static int resid(const double*y,double*out,int full){static double rn[N],K[N+1],gB[N],gC[N],P[N],ax[N],AA[N],Ag[N],qq[N],fe[N+1],mid[N+1],F1[N+1],F2[N+1],Q1[N+1],Q2[N+1],Agh[N+1];double p=0,pf=0;
  for(int i=0;i<nc;i++){rn[i]=rs[i]+hh*y[2*i];if(!(rn[i]>p))return 0;double f=rn[i]*rn[i]*y[2*i];K[i]=3*(f-pf)/(rn[i]*rn[i]*rn[i]-p*p*p);p=rn[i];pf=f;}K[nc]=Hb;
  for(int i=0;i<nc;i++){double x=rn[i],m,c;if(x<R[0]){m=x/R[0];m=mb[0]*m*m*m;}else if(x>R[nb-1])m=mb[nb-1]+fb*vol*(x*x*x-pow(R[nb-1],3));else m=itp(x,R,mb,nb);
-  if(x>.95*cr[ncold])c=cm[ncold]+(1-fb)*vol*(x*x*x-pow(cr[ncold],3));else c=itp(x,cr,cm,ncold+1);gB[i]=G*m/(x*x);gC[i]=G*c/(x*x);
+  if(x>.95*cr[ncold])c=cm[ncold]+(1-fb)*vol*(x*x*x-pow(cr[ncold],3));else if(x<cr[1]){c=x/cr[1];c=cm[1]*c*c*c;}else c=itp(x,cr,cm,ncold+1);gB[i]=G*m/(x*x);gC[i]=G*c/(x*x);
   double a,b;count((K[i+1]+K[i])/2,&qq[i],&a,&b);P[i]=y[2*i+1]+qq[i]*gC[i];ax[i]=1-fabs(P[i])/a0;if(ax[i]<=0)return 0;AA[i]=P[i]/ax[i];Ag[i]=AA[i]*gC[i];}
  for(int i=0;i<=nc;i++){double q;Agh[i]=i==0?Ag[0]/4:i==nc?Ag[nc-1]:(Ag[i]+Ag[i-1])/2;count(K[i],&q,&Q1[i],&Q2[i]);softf(K[i],&F1[i],&F2[i]);fe[i]=F1[i]+4/(C*C)*Q1[i]*Agh[i];mid[i]=i==0?rn[0]/2:i==nc?1.5*rn[nc-1]-.5*rn[nc-2]:(rn[i]+rn[i-1])/2;}
  for(int i=0;i<nc;i++){out[2*i]=y[2*i]-vs[i]-hh*(AA[i]-y[2*i+1]-gB[i]-gC[i]+LAM*rn[i]);out[2*i+1]=hh*(y[2*i+1]-(Fs[i]/(rn[i]*rn[i])+hh*C*C/4*(fe[i+1]-fe[i])/(mid[i+1]-mid[i])));}
@@ -49,9 +50,9 @@ int main(int c,char**g){if(c<14)return 2;a0=atof(g[1]);double Mb=atof(g[2]),shar
  while(t<te-1e-9){double h=fmin(fmin(.004*t,hmax),te-t)*cut;for(int i=0;i<7;i++)if(tz[i]>t+1e-9){h=fmin(h,tz[i]-t);break;}
   memcpy(kR,R,sizeof R);memcpy(kV,V,sizeof V);memcpy(kt,tta,sizeof tta);memcpy(kL,L2,sizeof L2);memcpy(cR,Rc,sizeof(double)*ncold);memcpy(cV,Vc,sizeof(double)*ncold);memcpy(cL,Lc,sizeof(double)*ncold);memcpy(kb,back,sizeof(int)*ncold);
   sortc();static double qA[N];for(int i=0;i<nc;i++)qA[i]=qc[i]*A[i];static double Rold[N];memcpy(Rold,R,sizeof R);
-  for(int i=0;i<nb;i++){double p=G*(mb[i]+itp(R[i],cr,cm,ncold+1))/(R[i]*R[i])+at(R[i],X);int fa=isfinite(tta[i]);double f=fa?fmin(fmax((t-tta[i])/(.3*tta[i]),0),1):0;V[i]=(V[i]+h*(-p+LAM*R[i]+f*L2[i]/pow(R[i],3)))/(1+h*f*11/(fa?tta[i]:1));double Rn=R[i]+h*V[i];if(V[i]<0&&!fa){tta[i]=t;L2[i]=.5*p*pow(Rn,3);}R[i]=Rn;}
+  for(int i=0;i<nb;i++){double p=G*(mb[i]+cin(R[i]))/(R[i]*R[i])+at(R[i],X);int fa=isfinite(tta[i]);double f=fa?fmin(fmax((t-tta[i])/(.3*tta[i]),0),1):0;V[i]=(V[i]+h*(-p+LAM*R[i]+f*L2[i]/pow(R[i],3)))/(1+h*f*11/(fa?tta[i]:1));double Rn=R[i]+h*V[i];if(V[i]<0&&!fa){tta[i]=t;L2[i]=.5*p*pow(Rn,3);}R[i]=Rn;}
   {double m=0;for(int i=0;i<nb;i++){double x=fmax(R[i],.05)+1e-9*i;if(x>m)m=x;R[i]=m;}}
-  double e2=9;for(int i=0;i<ncold;i++){double x=Rc[i],m=cum[i]+(x<R[0]?0:itp(x,R,mb,nb)),d=x*x+e2;Vc[i]+=h*(-G*m*x/(d*sqrt(d))-at(x,X)+at(x,qA)+LAM*x+Lc[i]*Lc[i]*x/(d*d));Rc[i]+=h*Vc[i];if(Rc[i]<.2){Vc[i]=fabs(Vc[i]);Rc[i]=.4-Rc[i];}if(Vc[i]<0&&!back[i]){back[i]=1;Lc[i]=spin[i]*sqrt(G*(cum[i]+itp(Rc[i],R,mb,nb))*Rc[i]);}}
+  double e2=9;for(int i=0;i<ncold;i++){double x=Rc[i],m=cum[i]+(x<R[0]?mb[0]*(x/R[0])*(x/R[0])*(x/R[0]):itp(x,R,mb,nb)),d=x*x+e2;Vc[i]+=h*(-G*m*x/(d*sqrt(d))-at(x,X)+at(x,qA)+LAM*x+Lc[i]*Lc[i]*x/(d*d));Rc[i]+=h*Vc[i];if(Rc[i]<.2){Vc[i]=fabs(Vc[i]);Rc[i]=.4-Rc[i];}if(Vc[i]<0&&!back[i]){back[i]=1;Lc[i]=spin[i]*sqrt(G*(cum[i]+itp(Rc[i],R,mb,nb))*Rc[i]);}}
   sortc();if(!have||h>3*hold){hh=h;for(int i=0;i<nc;i++){rs[i]=r[i];vs[i]=v[i];Fs[i]=X[i]*r[i]*r[i];}}else{double w=h/hold,c1=(1+w)*(1+w)/(1+2*w),c2=w*w/(1+2*w);hh=h*(1+w)/(1+2*w);for(int i=0;i<nc;i++){rs[i]=c1*r[i]-c2*r0[i];vs[i]=c1*v[i]-c2*v0[i];Fs[i]=c1*X[i]*r[i]*r[i]-c2*F0[i];}}
   Hb=3*Hof(t+h);vol=4*PI/3*RHO/pow(aof(t+h),3);int n2=2*nc,ok=0;for(int i=0;i<nc;i++){y[2*i]=v[i];y[2*i+1]=X[i];}int have_=resid(y,R_,0);if(!have_){for(int i=0;i<nc;i++)y[2*i+1]=fmin(fmax(X[i],-.5*a0),.5*a0);have_=resid(y,R_,0);}
   if(have_)for(int it=0;it<40;it++){int bad=0;memset(J,0,sizeof(J[0])*n2);for(int i=0;i<n2;i++)sc[i]=i%2?1e-7*a0+1e-6*fabs(y[i]):1e-4+1e-6*fabs(y[i]);
