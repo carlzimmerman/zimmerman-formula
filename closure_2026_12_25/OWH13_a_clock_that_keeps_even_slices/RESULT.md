@@ -1,5 +1,7 @@
 # OWH13 result: the half motion is gone in both programs. The new clock also takes away the extra ripple of the action on record, which my page had not expected
 
+*(26 December: this clock is on record since, with STA1's push and not with OWH12's, [decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md), tested in [OWH14](../OWH14_the_action_on_record_with_the_even_clock/RESULT.md).)*
+
 2026-12-25. [Page](FROZEN_CRITERIA.md) 30c3347f40, committed alone; [departures](DEPARTURES.md) D1 to D6. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; B, the shape of its step and the number of kinds are by hand. Footings canonical / alt, never pooled. No data were read.
 
 **The word.** C1 to C5 hold and both ways agree. But the page asks that every sabotage be seen, and one was not. **So THE HALF MOTION IS GONE is not earned to the letter.** The sabotage was missed because the cure does more than the page said, and the blind second way says the same (D6).

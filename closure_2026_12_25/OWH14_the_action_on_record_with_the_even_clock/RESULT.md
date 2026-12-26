@@ -1,5 +1,7 @@
 # OWH14 result: with the even clock the action on record has no ripple of its own left, at any strength nature knows. My page asked for a hundred times gravity's strength, and there it has no answer
 
+*(26 December: Carl has put this clock on record, [decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). Where this page says "the action on record" it means STA1's with lam. Gate G8 is read for it in [CRD1 A3](../../closure_2026_12_24/CRD1_card_of_the_calm_charge_form/RESULT_A3_G8.md).)*
+
 2026-12-25. [Page](FROZEN_CRITERIA.md) 91559d399f, committed alone; [departures](DEPARTURES.md) D1 to D4. **Information only: adopts nothing, moves no gate word. The action on record stays what it is until Carl decides.** kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled. No data were read.
 
 **The word.** E1, E3, E4 and E5 hold. **E2 is missed in part:** the page asks for one answer with the push at 1, 10 and 100 times gravity's own strength. At 1 it is there. At 10 and 100 there is none. So the good word is not given. The page's word for a miss of E2, ONE IS LEFT, would say that a ripple is left, and no test shows one. I give no word and say what is missed.

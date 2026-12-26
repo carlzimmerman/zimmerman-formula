@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **Law alone** | the law, on ordinary matter | none in galaxies | it is the law of gravity |
 | **Form B** | the law, on ordinary matter | halos put in by rules | it is the law of gravity |
-| **Calm charge** | Einstein's | pushes itself, and falls into halos by a law of meetings | charge at rest on its own push. On record, from [STA1](STA1_a_push_that_redshifts/RESULT.md)'s action, as the law of a lone galaxy for matter at rest |
+| **Calm charge** | Einstein's | pushes itself, and falls into halos by a law of meetings | charge at rest on its own push. On record, from [STA1](STA1_a_push_that_redshifts/RESULT.md)'s action (since 26 December with another clock, [OWH14](OWH14_the_action_on_record_with_the_even_clock/RESULT.md)), as the law of a lone galaxy for matter at rest |
 | **No push** | Einstein's | feels gravity alone ([HEQ1](../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md)) | nowhere: it would have to be a habit of galaxies in their halos |
 
 ## The answer
@@ -73,7 +73,7 @@
 |---|---|---|---|---|---|
 | 23 | **Lone pairs of galaxies fall at the usual rate** ([WGH1](../closure_2026_12_22/WGH1_weighed_pairs/RESULT.md)) | not asked | fits: its rules hold no slow fall. The equation once tried for it is strained | not asked | fits |
 | 24 | **The oldest light** (gate G14) | not graded | met, by fitted numbers | met (CRD1) | met (HEQ1) |
-| 25 | **Is there a sound equation?** (gate G8) | none graded here | for the law, not for its halos | stable where tested, not proved (STA1); the law proved from it in Lean ([LCC8](LCC8_the_law_from_the_action_on_record/RESULT.md)) | yes, the ordinary one |
+| 25 | **Is there a sound equation?** (gate G8) | none graded here | for the law, not for its halos | no ripple of its own where tested, not proved; no answer for a push several times as strong as gravity (OWH14); the law proved from it in Lean ([LCC8](LCC8_the_law_from_the_action_on_record/RESULT.md)) | yes, the ordinary one |
 | 26 | **Do the halos come out of it?** (gate G0b) | none needed | no, by rules | yes, by Carl's decision, with three numbers by hand; round bodies | taken from standard simulations; waits for Carl's sign-off |
 
 ### Counted
@@ -117,6 +117,6 @@ All of them also need the density of dark energy and the first ripples.
 - **It does not say that the law is wrong for lone discs,** nor that ordinary halos hold. The lanes that asked both say so themselves (THQ1, SBL1).
 - **It does not say that a0 is an outcome and no constant of nature.** PLG1's frozen page kept that sentence for a word it did not reach. On mended lists it reaches it, but that was found after the reading.
 - **It does not close the road with a push.** Work on it goes on: an action with a push for each halo ([OWH12](OWH12_one_action_for_many_halos/RESULT.md), [OWH13](OWH13_a_clock_that_keeps_even_slices/RESULT.md), no data read), a cold part that stays off the disc ([HOD1](HOD1_what_could_hold_it_off_the_disc/RESULT.md), [HOD2](HOD2_a_jelly_run_forward/RESULT.md), alt only, (F)). So far each step there adds something by hand that ordinary halos do not need.
-- **It does not change what stands on record.** That is still the law of a lone galaxy, for matter at rest, from STA1's action, and form B's card. Changing it is Carl's decision.
+- **It does not change what stands on record.** That is still the law of a lone galaxy, for matter at rest, from STA1's action (since 26 December with another clock, by Carl's decision), and form B's card. Changing it is Carl's decision.
 
 Termination line: WHAT_EXPLAINS_WHAT; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

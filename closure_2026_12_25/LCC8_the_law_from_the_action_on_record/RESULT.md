@@ -1,5 +1,7 @@
 # LCC8 result: the law of galaxies follows from the whole action now on record, proved in Lean
 
+*(26 December: the action on record has another clock since, without lam, [decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). These statements hold for every lam, 0 too. At rest the new action is this one with lam = 0, because its helper field is then zero; that step is by hand, [OWH14](../OWH14_the_action_on_record_with_the_even_clock/RESULT.md), E4.)*
+
 2026-12-25. **Word: PROVED.** V1 to V9 hold exactly as [frozen](LCC8_Statement.lean) in 8224c233da, before any proof. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; the statements hold for every G > 0 and a0 > 0, so for both footings alike, never pooled. No data were read.
 
 The chain in Lean now runs, for matter at rest, **from the action on record itself: whole action -> slow action -> law of galaxies**, for a body of any shape, with no form of the metric assumed. Until today the first step was proved for the action on record before, RFM3's ([LCC2](../../closure_2026_12_24/LCC2_from_the_relativistic_action/RESULT.md)).
