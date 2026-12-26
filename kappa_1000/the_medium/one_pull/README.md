@@ -43,7 +43,9 @@ By the lines, a missed E2 means **NO WAY**. That word stands.
 
 ## What it costs
 
-- **An outward pull beyond that radius.** Where the push wins, the law makes it stronger too: -0.3 of the law's pull at 400 kpc round 1e10 Msun, up to -1.5 at 1 Mpc with the heavy lump. The resting zone reaches 480 kpc (1e10) to 1,000 kpc (1e11) today. WLS1 measured that the light round lone galaxies falls off beyond 300 kpc. This has not been held against it, and it could go either way.
+**Note, 26 December.** With 140 clock shells the resting zone ends too close in, by up to a quarter at z = 0.2. It really ends where falling matter turns round ([edge.out](light/edge.out)). The lines at 30, 100 and 300 kpc do not hang on it.
+
+- **An outward pull beyond that radius.** Where the push wins, the law makes it stronger too: -0.3 of the law's pull at 400 kpc round 1e10 Msun, up to -1.5 at 1 Mpc with the heavy lump. The resting zone reaches 480 kpc (1e10) to 1,000 kpc (1e11) today. WLS1 measured that the light round lone galaxies falls off beyond 300 kpc. **Held against it on 26 December: [it fails](light/README.md).** The predicted light drops below zero beyond about 440 kpc, the measured light does not.
 - **Small galaxies form late.** The innermost tenth turns round at 0.99 instead of 0.68 billion years for 1e9 Msun (both programs) and at 1.7 instead of 0.6 for 1e8 (program one). Cold dark energy in the small resting centre is let go and leaves, so there is less to pull the rest together.
 - **Clusters stay too light by about two.** A cluster of 1e15 Msun in all gets the law on ordinary matter and nothing more. Known beforehand, not cured.
 - **The new field must hardly spread.** If the resting phase eats outward at up to 30 km/s nothing changes. At 100 km/s matter round 1e10 Msun turns round in about half the time. At 300 km/s and more the runs with 1e11 Msun break down early. So one more small number, chosen by hand.

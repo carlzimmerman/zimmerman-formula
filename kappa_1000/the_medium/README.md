@@ -46,7 +46,7 @@ One thing first: **weight.** Every leaning medium so far, this one included, mus
 
 **Added the same day:** [growth](growth/README.md). The growth of structure has a way around it, a narrow one: a clock that goes soft while space is stretched. A galaxy then still holds the law and a full share of cold dark energy together, and spins too fast.
 
-**And after that:** [one_pull](one_pull/README.md). A clock with two phases gives such a galaxy one extra pull and not two, out to 100 kpc, in two programs. By its own lines it misses, at 300 kpc, where dark energy's push cuts the law. It needs a new field with chosen numbers, small galaxies form late, and clusters stay too light by about two.
+**And after that:** [one_pull](one_pull/README.md). A clock with two phases gives such a galaxy one extra pull and not two, out to 100 kpc, in two programs. By its own lines it misses, at 300 kpc, where dark energy's push cuts the law. It needs a new field with chosen numbers, small galaxies form late, and clusters stay too light by about two. **Against the measured light round lone galaxies it [fails](one_pull/light/README.md):** its light should drop below zero beyond about 440 kpc, and does not.
 
 ## Said wrongly on the way
 
