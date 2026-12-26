@@ -1,0 +1,36 @@
+{
+  "claim_id": "DR4_DISC_AUDIT",
+  "mathematics": {
+    "assertion_tested": "Recompute QX8/HEQ1 algebraic SPARC residuals and the five-row LCK3 weighted means. Compare fixed and refitted stellar ratios, then score outer radii using inner fits on a common mask.",
+    "coefficient_domain": "IEEE 754 double precision",
+    "conventions": "QX8 weights and stellar grid, log10 acceleration residuals, NWT33 bare counted halos, LCK3 asymmetric errors. Inner half by count, floor rounded. Use only radii valid for the full grid in the split.",
+    "inputs": [
+      "175 SPARC rotation tables and galaxy metadata",
+      "NWT33 mass mapping",
+      "LCK3 estimates, representative rows only"
+    ],
+    "bounds": {
+      "grid_min": 0.3,
+      "grid_max": 1.2,
+      "grid_step": 0.01,
+      "split_min_rows": 6,
+      "benchmark_rms_tolerance": 1e-05,
+      "kappa_tolerance": 0.0005
+    },
+    "non_claims": [
+      "Exploratory within-galaxy check. Galaxies and models already known.",
+      "No full field solution, model odds or new cosmological measurement."
+    ]
+  },
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}
