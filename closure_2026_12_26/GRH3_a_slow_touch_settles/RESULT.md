@@ -36,7 +36,7 @@ Left out by name, as OWH1 fixed it before, because they fall apart with nothing 
 | twice the shells | stands | stands |
 | half B | stands | stands |
 | twice B | **turns clusters** (CANNOT TELL) | **turns 3e11 Msun** (1 of 4) **and clusters** (CANNOT TELL) |
-| B with D0^2 | **turns 1e11, 3e11 Msun and clusters** | one run of 22 not in; not graded |
+| B with D0^2 | **turns 1e11, 3e11 Msun and clusters** | **turns 1e11, 3e11 Msun and clusters** |
 | five times the wind | **STRAIN**: 3 broken (Reticulum 2, Willman 1, Segue 1) | **STRAIN**: 2 broken (Willman 1, Segue 1) |
 
 Beside, no vote: at 1e8 Msun 12 of 12 are on the law; **at 1e7 Msun 0 of 12** (+0.25 / +0.29 dex at worst). With no wall at all 3e11 Msun falls to 2 of 4 on canonical and stands on alt.
