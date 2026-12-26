@@ -1,17 +1,18 @@
-# PLG1 result: without a push, halos weighed by bent light give discs a law like ours IN PART (CANNOT TELL by the frozen rule). The size of a0 comes out; an a0 as even from small to large galaxies as the measured one does not, by about two errors
+# PLG1 result: take the push away, and halos weighed by bent light give discs a law like ours IN PART (CANNOT TELL by the frozen rule). They give a0 its size. In the wide samples they do not keep it as even from small to large galaxies as it is, by about two errors; measured curves cannot tell
 
-2026-12-25, on Carl's request for closure. [Page](FROZEN_CRITERIA.md) 939f4f8232 (alone, before any program), [departures](DEPARTURES.md) D1 to D8 (before the reading) and D9 (after it), [addendum A1](ADDENDUM_A1.md) dd98bf0435 (alone, before its reading). Second program by another writer: [report 1](BLIND/REPORT.md) without a number of the first; [report 2](BLIND/REPORT_2.md) and [report 3](BLIND/REPORT_3.md) without being told what had come out, but knowing what addendum A1 says. An independent reader then held this page against its outputs and found it too kind to halos in five places; they are put right. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Footings canonical / alt, never pooled. Cold dark energy, never a particle.
+2026-12-25, on Carl's request for closure. [Page](FROZEN_CRITERIA.md) 939f4f8232 (alone, before any program), [departures](DEPARTURES.md) D1 to D8 (before the reading), D9 and D10 (after it), [addendum A1](ADDENDUM_A1.md) dd98bf0435 (alone, before its reading). Second program by another writer: [report 1](BLIND/REPORT.md) without a number of the first; [report 2](BLIND/REPORT_2.md) and [report 3](BLIND/REPORT_3.md) without being told what had come out, but knowing what addendum A1 says. An independent reader then held this page against its outputs three times and wrote a program of their own for one table ([report](READER/REPORT.md)). They found the page too kind to halos in most places and too hard or too kind on the law in some; that is put right. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Footings canonical / alt, never pooled. Cold dark energy, never a particle.
 
 **This is no win for the law. It is the ordinary picture, and most of the explanation is in print already** (last section).
 
 ## In plain words
 
 1. **The question.** The calm-charge form fails in three places: small satellites, the Milky Way, galaxies inside clusters. All three failures come from its push. Without the push there is only ordinary gravity and a cold field, and a0 stands in no equation. Does the law of galaxies then come out by itself?
-2. **Its size does.** Weigh lone galaxies by the light they bend. Put halos of that weight round 5,611 measured discs and never look at a turning speed. The discs then behave as if a0 were 8.6e-11 m/s^2, known to a factor 1.47. The measured speeds of the same discs ask for 6.1e-11, SPARC's for 1.16e-10. The footings are 9.4e-11 and 1.13e-10.
-3. **Two more things come out that nobody put in, each with a limit.** Gas-rich discs turn slower, by about the amount reported; how much of that is real is in doubt (weakness 8). And SPARC's 1,609 points lie about the forecast as closely as about the law fitted to them, 0.110 against 0.111 dex. That came after the reading, with a wrong step of mine put right (D9); as frozen it was 0.118. **83 other measured curves do not repeat it:** there these halos ask for an a0 1.8 times too large, and the law with SPARC's a0 is off by as much.
-4. **One thing does not come out: how even a0 is.** In 3,581 discs of the wide samples it does not grow from small to large; sorted another way it falls. With the halos that light weighs it should climb by a factor of about 1.6. The gap is 2.1 to 2.3 errors: not a failure, not a pass. Measured rotation curves do not settle it: SPARC's 60 show no gap, 83 others one as large.
-5. **In all four simulated universes, which have ordinary gravity and no law, people would have found one.** Their a0 runs from 0.8e-10 to 1.5e-10.
-6. **Why a0 has its size.** In the law the extra pull never exceeds a0. In an ordinary halo that ordinary matter has not squeezed, the pull never exceeds 5 H V c^2/m(c). For the halos that light finds, that is 0.6 to 1.0e-10. (Squeezed, a halo passes it by up to 1.4 times inside 5 kpc.)
+2. **Its size does.** Weigh lone galaxies by the light they bend. Put halos of that weight round the wide samples, 5,611 discs with one speed each, and never look at a turning speed. The discs then behave as if a0 were 8.6e-11 m/s^2, known to a factor 1.47. The measured speeds of the same discs ask for 6.1e-11. Our law sets a0 = c sqrt(G rho)/2: 9.4e-11 if rho is the density of dark energy (canonical), 1.13e-10 if it is the critical density (alt).
+3. **Measured rotation curves agree with these halos, and with the law as well, in small galaxies better.** SPARC is 60 nearby discs with full curves; its 1,609 points lie about the forecast as closely as about the law fitted to them, 0.110 against 0.111 dex. Then there are 63 others, from the radio maps of Apertif and WALLABY. The middle one lies within 0.02 dex of both with its catalogue's distances, and 0.03 to 0.07 below both on the footings' own scale of distance. All this came after the reading, with two mistakes of mine put right; before that SPARC's miss was 0.118. Gas-rich discs turn slower in the forecast too, by about the amount reported; how much of that is real is in doubt (weakness 8).
+4. **One thing does not come out in the main test: how even a0 is from small to large.** In 3,581 discs of the wide samples it does not grow; sorted another way it falls. With the halos that light weighs it should climb by a factor of about 1.6. The gap is 2.1 to 2.3 errors: not a failure, not a pass. Measured curves are too few to tell.
+5. **The samples ask for different a0, and no picture says why.** On one scale of distance the middle disc of SPARC asks for 0.82e-10, that of the 63 for 0.76, that of the 5,611 for 0.55. Halos weighed by light give 1.29, 1.14 and 0.86: steps of the same size, from another cause. With halos SPARC asks for more because its discs are heavier. Measured, heavy radio discs ask for no more than light ones, and SPARC asks for 0.25 +- 0.04 dex more than radio discs of the same star mass and gas mass. There halos give nothing, and the law gives nothing. That is a difference between surveys: 12 per cent in speed, or 0.25 dex in star mass. With such errors counted the whole step is worth about one error.
+6. **In all four simulated universes, which have ordinary gravity and no law, people would have found one.** Their a0 runs from 0.8e-10 to 1.5e-10.
+7. **Why a0 has its size.** In the law the extra pull never exceeds a0. In an ordinary halo that ordinary matter has not squeezed, the pull never exceeds 5 H V c^2/m(c). For the halos that light finds, that is 0.6 to 1.0e-10. (Squeezed by its galaxy, a halo passes it inside 5 kpc, by 1.2 to 2.3 times for a disc of middle length.)
 
 ## The words
 
@@ -42,11 +43,11 @@
 - **What the error is made of** (three times the light): star masses 0.098, bare or squeezed 0.089, patches of sky 0.062, radio or DESI discs 0.059, concentration 0.054. More light will hardly help now.
 - **Rows.** As frozen, no line fails in any of the twelve; two rows read COMES OUT BY ITSELF (squeezed alone; each class its own halo), in the second program one reads so and one IN PART. With three times the light five rows read COMES OUT BY ITSELF (KiDS, rings 45 to 205, bare, own halo, concentration up; the second program has the first four), DESI discs alone read CANNOT TELL, the rest IN PART. All of these changes to the better come from the climb slipping under 2 errors.
 - **Sabotage** (the classes' halo masses in reverse order): DOES NOT COME OUT, both programs.
-- **Two known corrections, not in the frozen rule,** both bring light nearer to the speeds. Light weighs the whole halo, but beside a disc only its dark share acts: with that a0 is 7.6e-11 (the second writer's point). And light weighs the mean halo, not the middle one: 7.1e-11 with both, d +0.06.
+- **Two known corrections, not in the frozen rule,** both bring light nearer to the speeds of these discs. Light weighs a halo with its hot gas, which hardly pulls beside the disc. The disc's own matter is taken off already, so 0.9 to 1 of the rest is cold: with 0.9 of the pull a0 is 7.4e-11, with 5.41/6.41, as HEQ1 takes it, 6.7e-11 (`plg1_after_others_both.out`). And light weighs the mean halo, not the middle one, which is about 0.04 dex lighter.
 
 ## Why a0 has this size, and why it hardly moves
 
-In the law, g^2/(a0+g) = g_N, the extra pull g - g_N rises with g_N and **levels off at a0**. An ordinary halo's own pull also levels off, at its heart, at **5 H V200 c^2/m(c)**, with m(c) = ln(1+c) - c/(1+c). No galaxy enters. This is for a bare halo. One squeezed by its galaxy, half of this lane's forecast, passes the cap: at log star mass 10.4 by 1.4 times at 2 to 3 kpc and 1.2 times at 5.
+In the law, g^2/(a0+g) = g_N, the extra pull g - g_N rises with g_N and **levels off at a0**. An ordinary halo's own pull also levels off, at its heart, at **5 H V200 c^2/m(c)**, with m(c) = ln(1+c) - c/(1+c). No galaxy enters. This is for a bare halo. One squeezed by its galaxy, half of this lane's forecast, passes the cap inside 5 kpc: by 1.2 to 2.3 times for a disc of middle length, by up to 3 times for a compact one (`plg1_after_cap_both.out`). So the cap explains the size of a0 and not the pull at the heart.
 
 | log star mass | halo from light, log M200 | V200, km/s | cap, 1e-10 m/s^2 | the same as kappa, canonical / alt |
 |---|---|---|---|---|
@@ -76,7 +77,11 @@ With three times the light 4 of 4 are mended (d -0.06, +0.03, +0.20, +0.15). Sho
 
 ## After the reading, no vote
 
-**D9: SPARC's largest galaxies had been put into halos that are too light.** Halos go with star mass on DESI's scale. The frozen page takes 0.284 dex off SPARC's own star masses, the same for all. The wide samples carry both scales, and there the step runs from +0.5 dex in the smallest discs to about 0 in the largest; 0.284 is right only near 10^10. The own scale is tied to SPARC's light evenly (72 galaxies in both, trend +0.003 +- 0.015 per factor ten; the 40 above 10^9.3 +0.012 +- 0.035; `plg1_after_tie.out`). Below, each galaxy gets the middle DESI mass of discs with its own star mass; SPARC's largest then lie above the light's range, on the line carried on. This changes no word: L4 passes either way, and nothing else in parts A and B uses it. The second writer was asked without being told what had come out, and found the same.
+Two mistakes of mine came to light after the reading. Neither changes a word.
+
+**D9: SPARC's largest galaxies had been put into halos that are too light.** Halos go with star mass on DESI's scale. The frozen page takes 0.284 dex off SPARC's own star masses, the same for all. The wide samples carry both scales, and there the step runs from +0.5 dex in the smallest discs to about 0 in the largest; 0.284 is right only near 10^10. The own scale is tied to SPARC's light evenly (72 galaxies in both, trend +0.003 +- 0.015 per factor ten; the 40 above 10^9.3 +0.012 +- 0.035; `plg1_after_tie.out`). Below, each galaxy gets the middle DESI mass of discs with its own star mass; SPARC's largest then lie above the light's range, on the line carried on. L4 passes either way, and nothing else in parts A and B uses it. The second writer was asked without being told what had come out, and found the same.
+
+**D10: other measured discs had been taken without a look at their tilt.** Beside SPARC there are 83 discs in the light's range with curves of their own (Apertif, WALLABY). Eight of them turn slower than their own stars and gas alone would make them, by up to 1.1 dex in pull. No picture allows that. Their images show why: they are seen nearly from above, 15 to 37 degrees, while the gas models put them at 42 to 56, and that makes a speed too low. The catalogue's own authors warn of tilts below about 40 degrees, and [APF1](../../closure_2026_12_22/APF1_apertif_fresh_outer_speeds/RESULT.md) had found the same. Over all 83 a disc is the slower the more its tilt is set too high (rank correlation -0.55, chance 8e-8). **So only discs are used whose image shows 40 degrees or more: 63 are left, all eight are gone** (`plg1_after_tilts.csv`). The cut uses no speed, but I looked for it because eight speeds were impossible, and the a0 of these discs goes with the line: 0.61e-10 at 35 degrees, 0.76 at 40, 0.83 at 50, 0.94 at 60, all on one scale of distance. With every speed turned to the tilt of its image all 83 give 0.71, and no line is needed. My first text said that these discs fit neither picture. That was wrong. The reader found the same eight.
 
 ### SPARC's 1,609 points, 60 galaxies, one star scale for all
 
@@ -97,19 +102,64 @@ Root mean square miss in log pull; best a0 (1e-10) of all points and of three gr
 
 - **The halos of light carry no number fitted to a speed;** their weight and its slope come from light, their shape from simulations. The law carries one number, fitted to these very points.
 - In the one a0 of all points UniverseMachine and Simba are now near on SPARC and on the wide samples, TNG too high on both. From SPARC's small third to its large third their a0 grows 2.1 and 2.3 times (second program 1.7 and 1.9), the measured one 1.4 times.
+- **If only the cold part of a halo pulls beside the disc:** with three times the light the miss is 0.112 for 0.9 of the pull and 0.114 for 5.41/6.41, still a tie. As frozen it is 0.117 and 0.121, the last worse than the fitted law by 0.010 +- 0.004.
 - **With the frozen page's 0.284 the order was the other way:** TNG tied with the law (0.109, 0.114), light's halos, UniverseMachine and Simba did worse (0.118, 0.126, 0.128). The wrong step made that.
+
+### 63 other measured discs, and the a0 that each sample asks for
+
+Read alike in every sample: the a0 that puts the middle disc right, in 1e-10; errors by chance, in dex. Two programs, the second the reader's ([report](READER/REPORT.md), `plg1_after_others*.out`); they agree to 0.002 dex.
+
+| | measured | halos of light, three times; as frozen | light less measured, dex |
+|---|---|---|---|
+| **on one scale of distance** (Hubble constant 67.4, as in the footings) | | | |
+| SPARC, 60 discs | **0.82** +- 0.05 dex | 1.29; 1.11 | +0.19; +0.13, each +- 0.05 |
+| - last point of each curve alone | 0.90 +- 0.04 dex | 1.09; 0.91 | +0.08; 0.00, each +- 0.04 |
+| 63 other discs, image tilted by 40 degrees or more | **0.76** +- 0.06 dex | 1.14; 1.01 | +0.18; +0.12, each +- 0.06 |
+| - last point of each curve alone | 0.69 +- 0.03 dex | 0.98; 0.83 | +0.15; +0.09, each +- 0.03 |
+| - Apertif's 48 | 0.64 +- 0.06 dex | 1.14; 1.00 | +0.25; +0.19 |
+| - WALLABY's 15 | 1.46 +- 0.10 dex | 1.20; 1.03 | -0.09; -0.15, each +- 0.10 |
+| wide samples, 5,611 discs | **0.55** +- 0.01 dex | 0.86; 0.75 | +0.19; +0.13 |
+| - radio half, 2,647 | 0.50 | 0.66; 0.57 | +0.12; +0.06 |
+| - DESI half, 2,964 | 0.63 | 1.24; 1.12 | +0.29; +0.25 |
+| **distances as the catalogues give them** (73; 75 and 70; 70) | | | |
+| SPARC | 0.96 | 1.27; 1.11 | +0.12; +0.06 |
+| 63 other discs | 1.00 | 1.13; 1.00 | +0.05; 0.00 |
+| wide samples | 0.61 | 0.86; 0.76 | +0.15; +0.09 |
+
+- **The right a0 may not be one number, and it may.** The step from SPARC to the wide samples is 0.17 dex, 3.4 errors by chance; from the 63 it is 0.14, 2.4 errors. If the wide samples share an error of 0.02 dex in speed and 0.1 dex in star mass, they are worth 0.9 and 0.8.
+- **Halos of light give the sum of the step, not its parts.** The reader set each SPARC disc beside the 60 radio discs most like it in star mass and gas mass, all read at the same ring:
+
+| from the radio discs to SPARC, dex | measured | halos of light, three times |
+|---|---|---|
+| another kind of disc: the look-alikes less all radio discs | -0.01 | +0.24 |
+| the same kind of disc: SPARC less its look-alikes | **+0.25 +- 0.04** | -0.01 |
+| sum | +0.25 | +0.22 |
+
+- For the 63 the parts are 0.00 and +0.22 +- 0.04, with halos +0.16 and +0.01. DESI's discs show the same less firmly. The first part is the climb with mass that the main test misses. The second is a difference between surveys: 6 errors by chance, 1.9 with the shared errors. Neither halos nor the law give it. It would take speeds 12 per cent too low in the radio discs, or star masses 0.25 dex too high (`plg1_after_howmuch.out`; the reader's straight line gives 13 per cent and about 0.3). This table was made after the first had been seen.
+- Read at the rings of the wide samples (1.1 hydrogen radii for radio discs, near 1.9 scale lengths for DESI's), SPARC asks for 0.15 +- 0.05 dex more than they do and the 63 for 0.10 +- 0.04; halos give 0.17 and 0.10.
+- At the last points alone halos of light do better, and as frozen they are right: off by +0.014 dex in pull in SPARC and -0.006 in the 63, each +- 0.01 (three times the light -0.022 and -0.046). The law with our a0, canonical / alt, is off by -0.006 / -0.041 and by -0.057 / -0.094. All this on one scale of distance.
+- WALLABY's 15 discs ask for 0.36 +- 0.12 dex more than Apertif's 48, at the last point for 0.17 +- 0.10. With least squares it is 0.07. A hint that surveys differ, no more.
+- **The one scale of distance is not complete.** The light's own line is left on 70; moved too, every offset falls by 0.02 to 0.03. SPARC's 27 distances from stars, supernovae and a cluster are left alone; they give 0.83, the 33 moved ones 0.81. If all 60 move, SPARC asks for 0.70 and its step is 0.10, with halos 0.18.
+- The light knows its level to 0.22 and 0.17 dex, so none of the offsets of whole samples is a miss. If 0.9 of a halo pulls beside the disc, they shrink by 0.06 to 0.07.
+- **The middle disc against the law's fixed a0,** log pull, canonical and alt, on one scale of distance: SPARC -0.015 and -0.040 +- 0.013; the 63 -0.032 and -0.062 +- 0.021; the wide samples -0.085 and -0.117. Against halos of light, three times and as frozen: SPARC -0.052 and -0.027, the 63 -0.068 and -0.048, the wide samples -0.070 and -0.048. With the catalogues' distances: SPARC +0.003, -0.024 and -0.033, -0.016; the 63 +0.010, -0.019 and -0.017, +0.002. SPARC's discs scatter by 0.09 dex about either, the 63 by 0.11. Neither sample of curves chooses between the two.
+- SPARC's 1.16e-10 on the frozen page's reading comes from least squares over all points, where galaxies with many points count most. It hangs on distances: 1.30 for the 33 galaxies placed by the Hubble flow, 0.94 for the 27 others (`plg1_after_gap*.out`).
 
 ### The project's own gate for curves, G10a
 
-All 175 galaxies, each with its own star mass fitted to its curve, for the law and for halos alike; line 0.0660 dex. The gate's program, read only; its two known answers come back. One program (`plg1_after_gate*.out`).
+All 175 galaxies, each with its own star mass fitted to its curve, for the law and for halos alike; line 0.0660 dex. The gate's program, read only; the law's two known answers and HEQ1's come back. One program (`plg1_after_gate*.out`). Ranges cover bare and squeezed halos and 0.9 to 1 of the halo pulling beside the disc.
 
 | | misfit, dex |
 |---|---|
 | the law, canonical / alt | 0.0541 / 0.0537 |
-| halos by light, a halo going with the star mass fitted to its curve | **0.058 to 0.060, met;** as frozen 0.062 to 0.064, met |
-| the same, the halo held at half a sun per sun of light | 0.069 to 0.080, not met; as frozen 0.071 to 0.086 |
+| halos of light going with the fitted star mass, three times the light | **0.058 to 0.065, met** |
+| the same, as frozen | 0.062 to 0.071, on the line |
+| the same with the looser halos that HEQ1 takes; three times, as frozen | 0.063 to 0.079, 0.068 to 0.086, mostly not met |
+| the same, held at half a sun per sun of light; three times, as frozen | 0.069 to 0.080, 0.071 to 0.086, not met |
+| HEQ1's halos after star mass, bare; squeezed | 0.078; 0.065 |
 
-- [HEQ1](../../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md) found no one recipe for halos that meets both this gate and the gas trend. Halos weighed by light do, in the first way.
+- With 5.41/6.41 of the pull, HEQ1's share, three times the light gives 0.064 squeezed and 0.069 bare.
+- [HEQ1](../../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md) found no one recipe on its page that meets both this gate and the gas trend. It did not run its star-mass halos squeezed here; so run they just meet it.
+- **So the gate is met with room only by halos as tight as newer simulations make them** (Dutton and Maccio 2014), whose weight goes with the star mass that the curve itself asks for. Looser ones meet it only when squeezed and pulling whole (0.063).
 - **The law stays the closer of the two,** most clearly in the smallest third of the galaxies, 0.124 against 0.145 to 0.173. There light has no lenses, and the halos rest on the line carried on.
 - It is a weak test of weight: all halos may be moved by -0.05 to +0.4 dex and still pass. Halos three times as heavy are caught with three times the light (0.072), not with the frozen light (0.062).
 
@@ -122,38 +172,24 @@ Slope of log a0 per factor ten in ordinary mass, errors by chance. The law says 
 | **wide samples,** 3,581 discs in six classes of DESI's star mass, as frozen | **-0.09 +- 0.05** | +0.25; +0.27 | +0.38, +0.48, +0.47, +0.55 |
 | - sorted by own star mass (first program) | -0.13 +- 0.04 | +0.14; +0.16 | +0.21, +0.25, +0.30, +0.37 |
 | - sorted by ordinary mass (first program) | -0.17 +- 0.04 | +0.10; +0.13 | +0.18, +0.21, +0.26, +0.34 |
-| **last points of measured curves:** SPARC's 60 | +0.10 +- 0.14 | +0.03; +0.08 | +0.62, +0.57, +0.70, +0.69 |
-| - 83 other discs | **-0.30 +- 0.19** | +0.15; +0.17 | +0.25, +0.29, +0.39, +0.44 |
-| - both together | +0.03 +- 0.09 | +0.10; +0.15 | +0.37, +0.45, +0.50, +0.55 |
-| - both, second program (142) | +0.01 +- 0.09 | +0.06; +0.10 | +0.31, +0.34, +0.36, +0.43 |
+| **last points of 123 measured curves** (first program) | **+0.07 +- 0.08** | +0.10; +0.14 | +0.42, +0.47, +0.57, +0.59 |
+| - SPARC's 60 | +0.10 +- 0.14 | +0.03; +0.08 | +0.62, +0.57, +0.70, +0.69 |
+| - the 63 others | +0.02 +- 0.19 | +0.15; +0.19 | +0.26, +0.31, +0.41, +0.43 |
+| - all 83 others, tilts as they come | -0.30 +- 0.19 | +0.15; +0.17 | +0.25, +0.29, +0.39, +0.44 |
+| - on one scale of distance, 128 discs | +0.06 +- 0.10 | +0.11; +0.17 | +0.51, +0.52, +0.63, +0.64 |
 | SPARC's whole curves | +0.23 +- 0.15 | | |
 
 - **Halos weighed by light climb too steeply in the wide samples,** by 2.1 to 2.3 errors with every error counted, 1.8 sorted by ordinary mass.
-- **On measured curves it cannot be told.** Together the gap is +0.12 +- 0.09. But the two halves disagree: none in SPARC (-0.02 +- 0.14), one as large as in the wide samples in the 83 others (+0.47 +- 0.19, second program +0.34 +- 0.18). SPARC is the sample that D9 is about; the star masses of the 83 were never tied to that scale.
-- **Simulated halos climb too steeply in every row:** by 2.4 to 3.5 errors in the wide samples, by 3.4 to 5.7 chance errors on the curves. It goes with their too strong light, right round small discs and 2.2 times too strong round the largest ([LSP1](../../closure_2026_12_23/LSP1_light_against_spin/RESULT.md)). On the curves this leans on D9: with optical discs' relation alone it is 2.4 to 4.1, with the frozen step at most 1.4.
-- **The law is not perfectly at ease here either.** Sorted by own star mass or by ordinary mass the measured a0 falls, by 3 to 4 chance errors. With DESI's own star masses it falls by 0.5 (one program) or 0.7 (the other), which no law with one a0 allows.
-- All of it hangs on star masses. Stars 0.15 dex too heavy in the largest discs and 0.15 dex too light in the smallest would remove the gap for the halos of light. Errors in the simulated star masses do not remove theirs: with 0.2 dex put on them the slopes are +0.42, +0.46 and +0.48 (Simba, TNG100, TNG300), with 0.3 dex still +0.35 to +0.43.
-
-### Samples that ask for different a0
-
-First program only, `plg1_after_gap*.out`; a0 in 1e-10, three times the light.
-
-| | measured | halos of light at the same places |
-|---|---|---|
-| SPARC, all points of 60 galaxies | 1.16 | 1.21 |
-| - 33 with distances from the Hubble flow; 27 with others | 1.30; 0.94 | |
-| SPARC, last points | 0.93 | 1.07 |
-| **83 other discs with measured curves, all points** | **0.61** | **1.09** |
-| - last points | 0.78 | 0.97 |
-| wide samples: line widths and DESI's speeds | 0.61 | 0.86 |
-
-- **From SPARC to the wide samples, half of the step comes out of ordinary halos,** since there a0 is no constant. The rest, 0.13 dex in a0, is 0.025 dex in speed or 0.1 dex in star mass, within the errors a whole sample shares ([DSC2](../../closure_2026_12_22/DSC2_line_width_ladder/RESULT.md) says the same of the law). Against the 27 galaxies with better distances the step is 0.19 dex, not 0.28.
-- **The 83 other curves fit neither picture.** At all their points halos of light are too high by 0.25 dex at a chance error of 0.07; the law by 0.19 (canonical) and 0.27 (alt). So what SPARC shows is not yet shown for discs at large.
+- In the radio half alone, sorted by own star mass in five steps from light to heavy, a0 is 0.52, 0.52, 0.53, 0.49, 0.45; halos of light would give 0.40, 0.53, 0.68, 0.89, 1.12 (the reader's program).
+- **Measured curves cannot tell.** The 123 together climb by +0.07 +- 0.08, and halos of light by 0.03 to 0.08 +- 0.08 more; on one scale of distance +0.06 +- 0.10, and 0.05 to 0.10 +- 0.10 more. But that climb is made by the step between the two samples. Inside each, on one scale of distance, a0 does not grow: SPARC -0.02 +- 0.14, the 63 -0.04 +- 0.24. There halos of light climb by 0.13 +- 0.12 too much. That can neither show the gap of the wide samples nor rule it out.
+- **The law is at ease with this.** Less so in the wide samples: sorted by own star mass or by ordinary mass the measured a0 falls, by 3 to 4 chance errors, and with DESI's own star masses it falls by 0.7 per factor ten (0.5 in the second program), which no law with one a0 allows.
+- **Simulated halos climb too steeply in every row:** by 2.4 to 3.5 errors in the wide samples, by 4.3 to 6.5 chance errors on the 123 curves, 4.1 to 5.7 on one scale of distance. It goes with their too strong light, right round small discs and 2.2 times too strong round the largest ([LSP1](../../closure_2026_12_23/LSP1_light_against_spin/RESULT.md)). **On the curves this hangs on D9 alone:** with the frozen page's 0.284 all four are level with them, apart by -0.03 to +0.07 +- 0.08, and halos of light climb too little, by 0.14 +- 0.09. The wide samples do not use that step.
+- All of it hangs on star masses. Stars 0.15 dex too heavy in the largest discs and 0.15 dex too light in the smallest would remove the gap for the halos of light in the wide samples. Errors in the simulated star masses do not remove theirs: with 0.2 dex put on them the slopes are +0.42, +0.46 and +0.48 (Simba, TNG100, TNG300), with 0.3 dex still +0.35 to +0.43.
 
 ## What is weak here
 
-1. **"The right a0" is not one number.** By the same law the wide samples and 83 measured curves ask for 6.1e-11 and SPARC for 1.16e-10, 0.28 dex apart, more than the whole error of L1. Halos give half of the step to the wide samples and none of the step to the 83 curves.
-2. **D9 was found after the reading,** and it moved SPARC towards the halos of light. That is why it was given blind to the second writer. The step has a freedom of its own: the lines of radio and of DESI discs differ by 0.1 dex in the largest; with either one light's halos tie with the fitted law (0.111).
+1. **"The right a0" may not be one number.** On one scale of distance SPARC asks for 0.82e-10, the 63 others for 0.76, the wide samples for 0.55, and no picture says why. By chance the step from SPARC is 3.4 errors, with shared errors of speed and star mass 0.9. The frozen page set the light against the wide samples, the lowest of the three.
+2. **D9 and D10 were found after the reading,** and both moved measured curves towards the halos of light. D9 was given blind to the second writer; its step has a freedom of its own, since the lines of radio and of DESI discs differ by 0.1 dex in the largest. D10 was found while testing a sentence of mine, because eight speeds were impossible. It follows a warning of the catalogue's authors and moves those discs towards the law just as much, but their a0 goes with the line of 40 degrees.
 3. **The lines are easy to pass.** L1 allows a factor 2 to 2.6 either way.
 4. **The allowed error decides the frozen word, not the physics.** Choosing one shape of halo drops a part of the error and turns CANNOT TELL into COMES OUT, though the number gets worse. Those rows are no evidence.
 5. The shape of the halos (concentration, squeezing) is taken from simulations. The two numbers from light are their weight and its slope.
@@ -165,10 +201,10 @@ First program only, `plg1_after_gap*.out`; a0 in 1e-10, three times the light.
 ## What it means
 
 - **By the frozen page** IN PART means: the size comes out, something else does not, and that something is named as unexplained. It is how even a0 is. The sentence "a0 and kappa are outcomes of how galaxies fill their halos, not constants of nature" was kept for COMES OUT. That word was not reached, and the sentence is not claimed.
-- **What may be said:** ordinary halos as heavy as light says give an a0 of the right size. So its size alone is no evidence for a law.
-- **What may not be said:** that ordinary halos explain the law of galaxies, or that they hold on discs at large.
-- **Nothing read here needs the push,** save perhaps how even a0 is. Without it the calm-charge form's three failures do not arise: no satellite breaks in one program's control runs (0 of 21, 0 of 20), the Milky Way fits with a halo of its own (39.4 against 67.4 / 65.5; with the average halo for its stars it fails or is not decided, HEQ1), and nothing is asked of cluster galaxies.
-- **The law keeps its place as the best short summary of lone discs:** one number, as close on SPARC as anything here and closer in its small galaxies.
+- **What may be said:** ordinary halos as heavy as light says give an a0 of the right size, and measured curves in the light's range cannot tell them from the law. So neither the size of a0 nor these curves are evidence for a law. In SPARC's smallest third the law is closer (0.124 against 0.145 to 0.173 dex).
+- **What may not be said:** that ordinary halos explain the law of galaxies. In the wide samples a0 is more even than they make it, and the halos of simulations, which should be the same halos, miss it by 2.4 to 3.5 errors.
+- **Nothing read here needs the push,** save perhaps how even a0 is. Without it the calm-charge form's three failures do not arise: no satellite breaks in one program's control runs (0 of 21, 0 of 20), the Milky Way fits with a halo of its own (39.4 against 67.4 / 65.5; the average halo for its stars fails, HEQ1), and nothing is asked of cluster galaxies.
+- **The law keeps its place as the best short summary of lone discs.** With canonical's a0 the middle disc is right to 0.02 dex in SPARC and 0.03 in the 63 others. In the 5,611 discs of the wide samples it is 0.085 dex too high in pull (alt 0.117), more than halos of light are there (0.070, as frozen 0.048). kappa is fitted, so this a0 was fixed before this lane, not before all data.
 - What the other kinds of fact on record say is on [one page](../WHAT_EXPLAINS_WHAT_2026-12-25.md). What stands on record is Carl's decision.
 
 ## In print before us
@@ -179,6 +215,6 @@ First program only, `plg1_after_gap*.out`; a0 in 1e-10, three times the light.
 
 ## Files
 
-`plg1.py` (checks, part A, rows, part B; `PLG1_LIGHT=_both`, `_new`, `_old` for the addendum), `plg1_light.py`, `plg1_more_light.py`, `plg1_light*.npz`, `plg1_check.out`, `plg1_real*.out`, `plg1_rows_*.out`, `plg1_sims*.out`; after the reading `plg1_after.py` with `plg1_after_*.out` (`curves`, `robust` and `climb` still use the frozen 0.284 for SPARC; `scale`, `edge` and `gap` do not), `plg1_after_tie.py` and `plg1_after_gate.py`; `BLIND/b_plg1.py`, `b_plg1_follow.py`, `b_plg1_scale.py` and their outputs. The old galaxies alone, from the second table of light, give the frozen a0 back within 0.02 dex (line 0.05).
+`plg1.py` (checks, part A, rows, part B; `PLG1_LIGHT=_both`, `_new`, `_old` for the addendum), `plg1_light.py`, `plg1_more_light.py`, `plg1_light*.npz`, `plg1_check.out`, `plg1_real*.out`, `plg1_rows_*.out`, `plg1_sims*.out`; after the reading `plg1_after.py` with `plg1_after_*.out` (`curves`, `robust` and `climb` still use the frozen 0.284 for SPARC; `scale`, `edge` and `gap` do not), `plg1_after_tie.py`, `plg1_after_gate.py`, `plg1_after_tilts.py`, `plg1_after_others.py`, `plg1_after_howmuch.py` and `plg1_after_cap.py` (`PLG1_TILT=1` in front of `edge` and `gap` leaves out discs seen nearly from above, D10; `PLG1_SHIFT=1` puts the frozen 0.284 back, `PLG1_H0=1` puts all distances on a Hubble constant of 67.4); the reader's program and report in `READER/`; `BLIND/b_plg1.py`, `b_plg1_follow.py`, `b_plg1_scale.py` and their outputs. The old galaxies alone, from the second table of light, give the frozen a0 back within 0.02 dex (line 0.05).
 
 Termination line: PLG1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

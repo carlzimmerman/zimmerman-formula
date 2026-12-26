@@ -87,9 +87,15 @@ if mode in ("gap", "edge"):
         d = np.loadtxt(f, ndmin=2); r, V, e = d[:, 0], d[:, 1], d[:, 2]; vb = d[:, 3] * abs(d[:, 3]) + .5 * d[:, 4] * abs(d[:, 4]) + .7 * d[:, 5] * abs(d[:, 5]); k = (r > 0) & (V > 0) & (e < .1 * V) & (vb > 0)
         if k.sum() >= 3: R.append(dict(x=np.log10(ms), fd=m["fd"], r=r[k], V=V[k], vb=vb[k], b=1.10 * 10 ** (.506 * np.log10(m["mhi"]) - 3.293) / 2, sum=1.12 * ms + 1.28 * 1.33 * m["mhi"], mbar=ms + 1.33 * m["mhi"]))
     z = dict(np.load(os.path.join(E_, "eqp1_rings.npz"))); i = z["id"].astype(int); F = []      # the 164 discs of APF1 and WALLABY with their own measured curves, as GSH1 A2, ULM1 and EQP1 read them
+    KEEP = {int(l.split(",")[0]) for l in open(os.path.join(H, "plg1_after_tilts.csv")).read().split("\n")[1:] if l and float(l.split(",")[7]) >= 40} if os.environ.get("PLG1_TILT") else None; TAG += "_tilt" if KEEP else ""      # PLG1_TILT=1: only discs whose image shows a tilt of 40 degrees or more; below that the catalogue's own authors find their tilts too high and speeds too low (APF1)
     for j in np.flatnonzero(z["kind"] == 1):
         k = (i == j) & (z["V"] > 0) & (z["st"] + z["gs"] > 1)
-        if k.sum() >= 3: F.append(dict(x=z["ms"][j], fd=0, r=z["r"][k], V=z["V"][k], vb=(z["st"] + z["gs"])[k], b=1.10 * 10 ** (.506 * (z["mg"][j] - math.log10(1.33)) - 3.293) / 2, sum=1.12 * 10 ** z["ms"][j] + 1.28 * 10 ** z["mg"][j], mbar=10 ** z["ms"][j] + 10 ** z["mg"][j]))
+        if k.sum() >= 3 and (KEEP is None or int(j) in KEEP): F.append(dict(nm=int(j), x=z["ms"][j], fd=0, r=z["r"][k], V=z["V"][k], vb=(z["st"] + z["gs"])[k], b=1.10 * 10 ** (.506 * (z["mg"][j] - math.log10(1.33)) - 3.293) / 2, sum=1.12 * 10 ** z["ms"][j] + 1.28 * 10 ** z["mg"][j], mbar=10 ** z["ms"][j] + 10 ** z["mg"][j]))
+    if os.environ.get("PLG1_H0"):      # PLG1_H0=1: every distance that rests on a Hubble constant (SPARC's Hubble flow 73, Apertif 75, WALLABY 70) moved to 67.4, as both footings have it
+        W_ = {int(l.split(",")[0]): l.split(",")[2] for l in open(os.path.join(H, "plg1_after_tilts.csv")).read().split("\n")[1:] if l}; assert len(W_) > 150; TAG += "_h0"
+        for t in R + F:
+            f = (73 if t["fd"] == 1 else 67.4 if "nm" not in t else 75 if W_[t["nm"]] == "Apertif" else 70) / 67.4; t["x"] = t["x"] + 2 * math.log10(f)
+            for k_, e_ in (("r", 1), ("vb", 1), ("b", 1), ("sum", 2), ("mbar", 2)): t[k_] = t[k_] * f ** e_
     for t in R + F: t["lg"], t["gb"], t["j"] = np.log10(t["V"] ** 2 / t["r"]), t["vb"] / t["r"], int(np.argmin(abs(np.log(t["r"] / t["b"])))); t["near"] = abs(math.log(t["r"][t["j"]] / t["b"])) < .36
     big = lambda t: [q for q in t if EF[0] + .284 <= q["x"] <= EF[-1] + .284]
     if mode == "edge":
