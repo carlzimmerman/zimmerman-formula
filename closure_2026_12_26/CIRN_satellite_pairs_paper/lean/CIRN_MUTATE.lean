@@ -18,4 +18,5 @@ theorem mut_10 {s s0 s1 F : ℝ} (h : s1 ≠ s0) : s = F * s1 + (1 - F) * s0 ↔
 theorem mut_11 : 0.0025 < ∑ k ∈ Finset.range 6, (Nat.choose 12 k : ℝ) * 0.87 ^ k * 0.13 ^ (12 - k) := five_of_twelve.1
 theorem mut_12 : 0.105 < √(0.27 ^ 2 - 0.16 ^ 2) ∧ √(0.27 ^ 2 - 0.16 ^ 2) < 0.115 := core_taken_out.1
 theorem mut_13 : StrictAntiOn limitPrinted (Ioi 0) := printed_rises
+theorem mut_14 {S T : Type*} [MeasurableSpace S] [MeasurableSpace T] (m : Measure S) [IsProbabilityMeasure m] {onDisc : Set S} (hS : MeasurableSet onDisc) (full rest : Measure T) {p : ℝ} (h : m.real onDisc = p) : partLaw m onDisc full rest = someLaw p full rest := part_like_some m hS full rest h
 end CIRN

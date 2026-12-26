@@ -1,7 +1,7 @@
 /-
 CIRN_Disc: what a turning disc of satellites shows on the sky (paper CIRN, "In plain words" and sections 3 and 4).
 Certifies the mathematics only: no measurement, no simulated sky, no fit and no verdict. Taken as given: satellites on a disc go round in circles about its axis, all in the same sense, and the axis points
-in a random direction on the sky. A place on the sky is a complex number (kpc from the big galaxy); angles are in radians unless a name says degrees.
+in a random direction on the sky. From `turned_pair` on the places on the sky are held fixed and only the axis is turned: that is the paper's second way of building discs. A place on the sky is a complex number (kpc from the big galaxy); angles are in radians unless a name says degrees.
 Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* are FITTED.
 -/
 import Mathlib
@@ -133,7 +133,8 @@ theorem sine_pair {d : ℝ} (h0 : 0 ≤ d) (h1 : d ≤ π) : chance (fun s => si
         exact mul_neg_of_neg_of_pos u v
   · rintro s (⟨a, b⟩ | ⟨a, b⟩) <;> constructor <;> linarith
 
-/-- For an axis in a random direction on the sky, two satellites of one disc stand on different sides of it, and so go against each other, with the chance (angle between them)/pi, whatever their distances. -/
+/-- Two satellites at fixed places on the sky, turning about an axis that points in a random direction on the sky, stand on different sides of it, and so go against each other, with the chance (angle between them)/pi, whatever their distances.
+This is not the chance for two satellites that truly lie on one thin disc seen from a random side: those crowd along the disc's long axis as seen, and near opposite they go against each other more often (the paper's first way; no theorem here covers it, see cirn_disc_view.py). -/
 theorem turned_pair {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) : chance (fun psi => side x psi * side y psi < 0) = InnerProductGeometry.angle x y / π := by
   have nx : 0 < ‖x‖ := norm_pos_iff.2 hx
   have ny : 0 < ‖y / x‖ := norm_pos_iff.2 (div_ne_zero hy hx)

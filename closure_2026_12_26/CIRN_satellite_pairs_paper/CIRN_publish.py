@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """CIRN: publish ONE new standalone Zenodo record (never a new version of anything): the paper and its archive.
 
-  python3 -B CIRN_publish.py --prepare    every gate but the decision gate; no network; token not read
+  python3 -B CIRN_publish.py --prepare    every gate but the two for the decision and the public copy; no network; token not read
   python3 -B CIRN_publish.py --check      all gates; no network; token not read
   python3 -B CIRN_publish.py --publish    all gates, then the record
 
-Gates: DECISION is committed at HEAD as on disk and names CIRN and Zenodo; no receipt yet; paper, source, archive, Zenodo text and this kit are
+Gates: DECISION is committed at HEAD as on disk and names CIRN and Zenodo; the paper and every repository file of the archive stand on origin/main as here, since the paper says they do (fetch first; this looks at the last fetch); no receipt yet; paper, source, archive, Zenodo text and this kit are
 committed as on disk; build_archive.py makes the same archive again, byte for byte, and it passes its own check unpacked; cirn_check.py holds;
 make_zenodo_text.py makes the same text again; the PDF is the version 1.0 build, newer than its source, with its first-page statement. That lean/build.out was made from these very proofs is checked in cirn_check.py.
 HTTP helpers and token() are those of DR4REC1_zenodo_publish.py, imported read-only and only in --publish.
 Information only. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Adopts nothing.
 """
-import glob, hashlib, importlib.util, json, os, subprocess, sys
+import glob, hashlib, importlib.util, json, os, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); REL = os.path.relpath(HERE, ROOT)
 TEXN, PDFN, ZIPN, METN, RECN, DECISION = "satellite_pairs_2026.tex", "satellite_pairs_2026.pdf", "CIRN_archive_2026.zip", "CIRN.zenodo.json", "CIRN_record.json", "CARLS_DECISION_*_CIRN_ZENODO.md"
 PDF, ZIP, RECEIPT = (os.path.join(HERE, n) for n in (PDFN, ZIPN, RECN)); HELP = os.path.join(ROOT, "closure_2026_11_15", "DR4REC1_gaia_dr4_predata_record", "DR4REC1_zenodo_publish.py")
@@ -21,6 +21,10 @@ def rd(n): return open(os.path.join(HERE, n), "rb").read()
 def md5(p): return hashlib.md5(open(p, "rb").read()).hexdigest()
 def as_committed(n): return subprocess.run(["git", "-C", ROOT, "diff", "--quiet", "HEAD", "--", f"{REL}/{n}"]).returncode == 0 and subprocess.run(["git", "-C", ROOT, "ls-files", "--error-unmatch", f"{REL}/{n}"], capture_output=True).returncode == 0
 def decision(): f = glob.glob(os.path.join(HERE, DECISION)); return os.path.basename(f[0]) if len(f) == 1 else None      # exactly one dated file
+def not_public():      # what the paper calls public and is not, or not in this form
+    tree = lambda r: {l.split("\t")[1]: l.split()[2] for l in subprocess.run(["git", "-C", ROOT, "ls-tree", "-r", r], capture_output=True, text=True, check=True).stdout.splitlines()}
+    here, there = tree("HEAD"), tree("origin/main"); day = os.path.dirname(REL) + "/"      # files at the top of the archive live in archive_files/; the two named below are made by the builder; those of earlier work come from a public commit
+    inside = [n if "/" in n else f"{REL}/archive_files/{n}" for n in (m.split("/", 1)[1] for m in zipfile.ZipFile(ZIP).namelist()) if n not in ("SHA256SUMS", "HISTORY.txt")] + [f"{REL}/{PDFN}"]; return sorted(n for n in inside if n.startswith(day) and (n not in here or there.get(n) != here[n]))
 def run(n): return subprocess.run([sys.executable, "-B", n], cwd=HERE, capture_output=True, text=True)
 
 def gates(argv):
@@ -30,6 +34,7 @@ def gates(argv):
         d = decision()
         if not d or not as_committed(d): refuse(f"no one {DECISION} that is committed as on disk")
         if b"CIRN" not in rd(d) or b"Zenodo" not in rd(d): refuse("the decision file does not name CIRN and Zenodo")
+        if not_public(): refuse(f"the paper says its files are on GitHub, and {len(not_public())} are not there as here, e.g. {not_public()[0]}")
     if os.path.exists(RECEIPT): refuse(f"{RECN} exists: already published")
     for n in (TEXN, PDFN, ZIPN, METN, "build_archive.py", "make_zenodo_text.py", "cirn_check.py", os.path.basename(__file__)):
         if not as_committed(n): refuse(f"{n} is not committed as on disk")
@@ -72,5 +77,5 @@ def publish(meta):
 
 if __name__ == "__main__":
     mode, meta = gates(sys.argv[1:])
-    if mode != "--publish": print(f"{mode}: gates passed" + (" (decision gate not run)" if mode == "--prepare" else "") + "; Zenodo not contacted, token not read"); sys.exit(0)
+    if mode != "--publish": print(f"{mode}: gates passed" + (f" (the decision not asked for; {len(not_public())} files of the paper not yet on GitHub as here)" if mode == "--prepare" else "") + "; Zenodo not contacted, token not read"); sys.exit(0)
     publish(meta)

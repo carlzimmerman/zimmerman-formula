@@ -50,6 +50,9 @@ open CIRN
 #print axioms part_is_the_root
 #print axioms DAny_line
 #print axioms part_is_the_root_any
+#print axioms part_like_some
+#print axioms part_like_some_D
+#print axioms limit_is_the_root
 #print axioms limit_read_off
 #print axioms five_of_twelve
 #print axioms spreads_add
@@ -66,6 +69,7 @@ open CIRN
 #print axioms false_half_is_half
 #print axioms false_D_half
 #print axioms false_no_root
+#print axioms false_part_like_share
 #print axioms false_no_ground
 #print axioms false_in_a_thousand
 #print axioms false_plain_difference

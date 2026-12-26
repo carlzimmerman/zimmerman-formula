@@ -79,6 +79,17 @@ theorem false_no_root : ¬ ∀ p F h h' : ℝ, 0 ≤ p → 0 ≤ F → (D (partO
   have k := (h (1 / 2) (1 / 4) 0 0 (by norm_num) (by norm_num)).1 (by rw [D_part_of_satellites, D_some_galaxies]; norm_num)
   norm_num at k
 
+/-- discs that hold the part p of the satellites are to the pairs what full discs around the share p of the galaxies are, not p^2 -/
+theorem false_part_like_share : ¬ ∀ (m : Measure ℝ) (_ : IsProbabilityMeasure m) (onDisc : Set ℝ) (full rest : Measure ℝ), MeasurableSet onDisc → partLaw m onDisc full rest = someLaw (m.real onDisc) full rest := by
+  intro h
+  have p : IsProbabilityMeasure (volume.restrict (Ioc (0 : ℝ) 1)) := ⟨by simp⟩
+  have a : (volume.restrict (Ioc (0 : ℝ) 1)).real (Ioc 0 (1 / 2)) = 1 / 2 := by
+    rw [measureReal_def, Measure.restrict_apply measurableSet_Ioc, inter_eq_left.2 (Ioc_subset_Ioc_right (by norm_num)), Real.volume_Ioc, ENNReal.toReal_ofReal (by norm_num)]; norm_num
+  have k := congrFun (h _ p (Ioc 0 (1 / 2)) (Measure.dirac 0) 0 measurableSet_Ioc) univ
+  rw [part_like_some _ measurableSet_Ioc _ _ a, a] at k
+  simp [someLaw] at k
+  norm_num at k
+
 /-- a limit read off without taking away what is seen without discs -/
 theorem false_no_ground : ¬ ∀ s s0 s1 F : ℝ, s1 ≠ s0 → (s = F * s1 + (1 - F) * s0 ↔ F = s / s1) := by
   intro h
