@@ -1,0 +1,72 @@
+import CIRN_Disc
+import CIRN_Motion
+import CIRN_Normal
+import CIRN_Paper
+import CIRN_False
+open CIRN
+#print axioms neg_scale
+#print axioms across_on_sky
+#print axioms los_eq
+#print axioms one_side_goes
+#print axioms opposite_against
+#print axioms side_mul
+#print axioms side_polar
+#print axioms turn_shift
+#print axioms chance_of
+#print axioms sin_neg_second_half
+#print axioms sine_pair
+#print axioms turned_pair
+#print axioms turned_pair_degrees
+#print axioms mixed_pair
+#print axioms same_at_all_angles
+#print axioms own_motion_drops_out
+#print axioms no_turning_round
+#print axioms measurable_band
+#print axioms measurable_counted
+#print axioms measurable_against
+#print axioms measurable_sameway
+#print axioms products_below_squares
+#print axioms one_galaxy
+#print axioms against_not_commoner
+#print axioms two_ways
+#print axioms own_motion_lowers
+#print axioms own_motion_shared
+#print axioms norm_seen
+#print axioms same_law
+#print axioms chance_measure
+#print axioms inner_turned
+#print axioms no_weight_at_zero
+#print axioms normal_pair_plane
+#print axioms normal_pair
+#print axioms moving_galaxy
+#print axioms moving_galaxy_27
+#print axioms both_on_disc
+#print axioms half_gives_a_quarter
+#print axioms mean_line
+#print axioms D_line
+#print axioms D_some_galaxies
+#print axioms one_in_four_made
+#print axioms D_part_of_satellites
+#print axioms part_is_the_root
+#print axioms DAny_line
+#print axioms part_is_the_root_any
+#print axioms limit_read_off
+#print axioms five_of_twelve
+#print axioms spreads_add
+#print axioms core_taken_out
+#print axioms used_falls
+#print axioms printed_rises
+#print axioms printed_is_lower
+#print axioms false_whatever_sense
+#print axioms false_ninety
+#print axioms false_mixed_always
+#print axioms false_twice_the_lowest
+#print axioms false_own_motion_raises
+#print axioms false_arcsin_f
+#print axioms false_half_is_half
+#print axioms false_D_half
+#print axioms false_no_root
+#print axioms false_no_ground
+#print axioms false_in_a_thousand
+#print axioms false_plain_difference
+#print axioms false_printed_falls
