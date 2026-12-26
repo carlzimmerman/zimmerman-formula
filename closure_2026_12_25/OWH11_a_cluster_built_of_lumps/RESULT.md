@@ -65,7 +65,7 @@ Bodies are round and the galaxies' halos are spread over them bit by bit; only t
 
 - The merger rules of [OWH8](../../closure_2026_12_24/OWH8_the_bigger_halo_lies_lower/FROZEN_CRITERIA.md) and [OWH10](../OWH10_empty_space_lies_lower_in_a_halo/FROZEN_CRITERIA.md) are **not shut** by clusters built of lumps, and **not safe** either. They pull in opposite directions: collisions want a strong rule, clusters a weak one.
 - What must be settled for the clusters: how much charge comes to rest in halos of groups before a cluster takes them, and the true bill of a halo that empties.
-- A smaller alpha would help the clusters. How small it may be before halos stop merging is open.
+- **How strong may the rule be? A guess between stored runs, no run made** ([owh11_window.py](owh11_window.py), [output](owh11_window.out)), with the true bill of a halo that empties and the vote's whole rule. MIDDLE comes out up to alpha 2.4 on canonical and up to 3 on alt. HARD comes out only up to about 1.5 (canonical) and 1 (alt); above that it stays in doubt, at alpha 2 by one history, 0.55, at -3.2 where ordinary halos have -2.3. On paper two halos need 1.3 to 1.9 at 1e11 Msun, by their sizes and by how far in every bit must gain, and up to 2.8 at 3e11. So there is room for one strength near 2 on MIDDLE and none to spare on HARD. New cluster runs at alpha 2 would most likely say in doubt again, so none were made. Whether halos of 1e11 Msun still merge at alpha 2 is the question to run.
 - Ordinary halos make these clusters without any rule. Nothing here is evidence for the rules over them.
 
 Termination line: OWH11; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
