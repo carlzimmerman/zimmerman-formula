@@ -7,3 +7,4 @@
 - **D5.** Y 0.1 and Y 0.2 are run once: a floor above 900 km/s would need a depth of 4e6 (km/s)^2 or more. The runs count meetings between 900 km/s and the floor and print the count.
 - **D6.** Drag runs of the four rows and the other seed use SDR1's own number of charges for rows (2000, the voted run 5000), as SDR1 did.
 - **D7, 20:37.** A second cluster program ([HOD3B](../HOD3B_second_cluster_program/), GWP14B's, by another author, blind to every file here but the page) was asked for before any cluster run of this lane had started. If the two words differ, the lower counts.
+- **D8, 20:48.** The added known answer of D2 reads the depth at four radii inside 200 kpc, where it does not change with radius, so it tests only the total. Repeated from 200 to 1300 kpc ([hod3_depth.out](hod3_depth.out)): within 2.5 per cent to 500 kpc, 10 per cent low at 600 kpc close to where the push ends, zero in both beyond. No line was set for this one.
