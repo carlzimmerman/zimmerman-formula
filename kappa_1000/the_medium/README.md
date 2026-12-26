@@ -42,6 +42,8 @@ It fits galaxies as well as form B. But four things must be put in by hand, and 
 
 One thing first: **weight.** Every leaning medium so far, this one included, must make much more pull than it weighs. Without a reason for that the other holes do not matter.
 
+**Added the same day:** [weight](weight/README.md). There is a reason, with a price: what leans can be energy instead of mass (2 per cent of it), but then the medium must be a state of rest of empty space, not stuff in it. Planets and the growth of structure still speak against it.
+
 ## Said wrongly on the way
 
 - LINE_FIRST gives the heat as 3 c^2. It is 3 c^3 (c the cap in units of a0); the same at c = 1.
