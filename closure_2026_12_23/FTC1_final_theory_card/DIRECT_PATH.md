@@ -10,7 +10,7 @@ It goes with [`FINAL_THEORY.md`](FINAL_THEORY.md) (the theory on one page) and [
 
 | | canonical | alt |
 |---|---|---|
-| official card | 9 pass, 4 fail, 4 not decided | 9, 5, 3 |
+| official card | 9 pass, 4 fail, 4 not decided; since 26 December 9, 5, 3 ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)) | 9, 5, 3 |
 | with the measuring teams' own errors counted | 13 pass (4 of them fragile), 1 strained, 3 fail | the same |
 | the most any such theory can reach | 16 of 17 | 16 of 17 |
 
@@ -54,7 +54,7 @@ If 1 has no answer, form B's halos stay a rule, and the word of the [closing pag
 | gate | what decides it | who has it, and when | what to expect |
 |---|---|---|---|
 | G10c, faint gas-rich discs | the speeds of 12 more such discs (8 count), and how round the gas disc of AGC 114905 is | the FRIDA team; paper I is out, the one with speeds was not on 23 December | **a real risk.** Their known line widths are about two thirds of the speed the law gives. Our numbers were sealed on 19 November. Ordinary halos miss the class by as much |
-| G12, the Milky Way's speeds | a published speed curve from Gaia DR4 with its full errors | any of the DR4 teams | hangs on whose survey votes; with the DR4 teams alone form B fails by 4.3 / 4.8 errors |
+| G12, the Milky Way's speeds | a published speed curve from Gaia DR4 with its full errors | any of the DR4 teams | hangs on whose survey votes; with the DR4 teams alone form B fails by 4.3 / 4.8 errors. Since 26 December the density of dark matter near the Sun counts too, and a second DR4 value of it is needed as well |
 | G11a, light bent by lone galaxies | lone lenses beyond 0.3 Mpc on a deeper sky | Euclid; a large download, needs Carl's yes | open. Beyond 0.5 Mpc form B is 12 to 37 per cent short, even with 30 per cent allowed for hidden companions |
 | G13a, heavy clusters | all the gas round heavy clusters, out to where they stop falling in | maps of the gas by its motion (kinetic SZ) | light clusters keep 0.43 of a full share inside and about 0.7 just outside; heavy ones about 0.6 in both, no pile-up seen |
 | G15 (and G2), wide pairs of stars | Gaia DR5 | not before the end of 2030 | today's five teams side with form B |

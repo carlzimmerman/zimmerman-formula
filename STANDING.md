@@ -260,7 +260,7 @@ which would take the vote away (our check, made after the vote was seen; informa
 
 **18. Gate G12 reads FAILS on the alt footing (entered 22 December 2026, Carl's decision).** Decision file
 [`CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md`](closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md). The two footings no longer have the same card:
-canonical **9 PASS / 4 FAILS / 4 NOT DECIDED**, unchanged; alt **9 PASS / 5 FAILS / 3 NOT DECIDED**, where G12 joins G0b, G2, G10c and G11a. The reason is the vote of item 17: the published
+canonical **9 PASS / 4 FAILS / 4 NOT DECIDED**, unchanged (until 26 December: item 21); alt **9 PASS / 5 FAILS / 3 NOT DECIDED**, where G12 joins G0b, G2, G10c and G11a. The reason is the vote of item 17: the published
 mass inside 50 kpc means 167.7 to 169.5 km/s, 4.7 to 5.5 sigma below form B's sealed alt band, against a line of 3. On canonical it is 2.2 to 2.9 sigma, so the gate stays open there. The vote is weaker than its sigmas.
 This was checked again on 22 December, by a second AI agent that did not know our numbers and by simulated halos under frozen criteria ([SWP1, addendum A](closure_2026_12_21/SWP1_every_paper_since_gaia_dr4/RESULT.md)): the paper's star-count
 formula is shallower than the counts it cites, its own printed predictions follow from that formula, and with the cited counts the same star speeds mean 175 to 189 km/s, where the vote needs 174.7 or less. So the vote would probably go. That is not certain, and it
@@ -288,7 +288,18 @@ within 1.1 kpc of the plane reads NO VERDICT on both.
 *How firm:* it rests on one paper, whose error leaves out systematic ones; 0.0006 more would lift the label. Ordinary halos lie below that density too, the one fitted to earlier data by 2.82 sigma and the one predicted in advance by 2.0,
 though no rule was registered for them ([check](closure_2026_12_18/DR4OC1_v1_3_correction/dr4oc1_v1_3_rows.out), section D).
 **No gate counts this row.** Gate G12 counts speeds only (item 16). The file that set that rule on 21 December lists this paper's speed, level, among what was known, and leaves out its density, though that label was a day old. The blind reader of the
-card pointed at it on 23 December ([FTC1B](closure_2026_12_23/FTC1B_blind_final_theory_card/RESULT_BLIND.md), 5a, point 2). With this row counted, G12 would read FAILS on canonical too. Whether it should count is Carl's to decide.
+card pointed at it on 23 December ([FTC1B](closure_2026_12_23/FTC1B_blind_final_theory_card/RESULT_BLIND.md), 5a, point 2). With this row counted, G12 would read FAILS on canonical too. **Decided the same day: it counts, item 21.**
+
+**21. The density near the Sun counts in gate G12, marked fragile (entered 26 December 2026, Carl's decision).** Decision file
+[`CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md`](closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md). Beside the speeds, gate G12 now counts one row more, the density of item 20,
+by the rule registered for it on 24 November: it can count against form B, never for it. With it G12 reads **FAILS, FRAGILE, on canonical**. On alt that density does not go against form B, and the gate stays at
+**FAILS** by the mass inside 50 kpc (item 18). The card is now **9 PASS / 5 FAILS / 3 NOT DECIDED on each footing**: G0b, G2, G10c, G11a and G12 fail; G13a, G15 and G16 are open. The two fails of G12 hang on one
+paper each: Khoperskov et al. on canonical, whose error leaves out systematic ones, and Brooks et al. on alt.
+The rule of the gate was changed with the result known; the row itself was registered before the data. Another published DR4 value of this density that does not go against form B would turn the canonical word back into NOT DECIDED.
+**The reachable maximum stays 11/17** on the adopted rules **and 10/17** with the present theory, because G12 could not become a pass before either (item 18).
+*Ordinary halos by the same line:* as they are counted they lie 6.8 sigma below that density; drawn in by their galaxy, 1.9. Their cards do not move, because they fail G12 by speeds already; a lighter halo that had read NOT DECIDED now fails too. On the page that compares the gate counts,
+[four of twelve cells](closure_2026_12_25/THE_ANSWER_2026-12-25.md#the-gates-counted-three-ways) move, all four toward ordinary halos ([program](closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_density.py), [output](closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_density.out)). The second reading of the card,
+with the teams' own errors counted ([FTC1](closure_2026_12_23/FTC1_final_theory_card/RESULT.md)), has not been redone with this row. `README.md`, the website and the flagship paper still show the earlier card.
 
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
@@ -1581,6 +1592,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   word moves; Revision 13 block, item 19.
 - **2026-12-26:** this page said that the Milky Way's vertical rows are not scored. For form B they are, since 24 November, as rows that can only count against it; the density of
   dark matter near the Sun excludes it on canonical (3.61 sigma, one paper); no gate word moves; Revision 13 block, item 20.
+- **2026-12-26, later:** by Carl's decision that density counts in gate G12, marked fragile. G12 reads FAILS on canonical too, and the card is 9 PASS / 5 FAILS / 3 NOT DECIDED on each footing;
+  the reachable maximum keeps its value; Revision 13 block, item 21.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.

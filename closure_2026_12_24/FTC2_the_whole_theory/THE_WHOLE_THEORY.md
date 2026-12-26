@@ -154,7 +154,7 @@ Five equations for five unknowns (Phi, y, F_c, F_f and ordinary matter). Give it
 | G1, G3 to G6, G9, G14: Solar System, gravity waves, light and matter alike, star clusters, preferred frame, microwave background | met | met |
 | **G8**, health: a galaxy at rest stays at rest when touched | met | **not decided** with the action now on record: push and clock have no motion of their own on any of 192 patches, two programs, but a control of the page missed ([CRD1 A3](../CRD1_card_of_the_calm_charge_form/RESULT_A3_G8.md)). Met with STA1's clock, on record for one day ([A2](../CRD1_card_of_the_calm_charge_form/RESULT_A2_G8.md)); failed with RFM3's action ([A1](../CRD1_card_of_the_calm_charge_form/RESULT_A1_G8.md)) |
 | **G0b**, halos from the theory and not from a rule | fails | **met**, by Carl's decision |
-| **G12**, the Milky Way's speeds | not decided / fails; passes, fragile | **fails** both ways: 207 to 224 / 213 to 229 km/s at the Sun, measured 234.6 +- 1.7 |
+| **G12**, the Milky Way's speeds | not decided / fails, since 26 December fails on both ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)); passes, fragile | **fails** both ways: 207 to 224 / 213 to 229 km/s at the Sun, measured 234.6 +- 1.7 |
 | **G16**, pulsar orbits | not decided; passes, fragile | **fails** both ways; a weak witness, far from every model |
 | G11a, light bent by lone galaxies | fails; passes, fragile, inside 0.3 Mpc | the same words; farther out it gives still less light than form B |
 | G7, no particle species | met | open: section 11, point 9, is Carl's ruling |

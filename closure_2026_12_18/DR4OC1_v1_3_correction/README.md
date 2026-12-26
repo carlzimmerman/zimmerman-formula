@@ -59,7 +59,7 @@ All held at their sources and were mended.
 flattened. I wrote that into the note, and added that the registration of 15 November had set such rows aside. Both were wrong, and both kind to form B. Lane DR4LIT8 had shown
 on 21 December that the round halo does not explain the density away. And the decision of 24 November, before the data, had registered the row after all; version 1.0 itself
 says so. `STANDING.md` made the same mistake and is put right the same day (its item 20). One thing stays open and is Carl's: gate G12 of the card counts speeds only, so no
-gate counts this row. If G12 did, form B would fail it on canonical too.
+gate counts this row. If G12 did, form B would fail it on canonical too. **Decided the same day: it counts, marked fragile** ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)).
 
 Left out on purpose: the joint odds of lane DR4MJ1. They rest on the self-built curve that was later found to run too low beyond 12 kpc.
 

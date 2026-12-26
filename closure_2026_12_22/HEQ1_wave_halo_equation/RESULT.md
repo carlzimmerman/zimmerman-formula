@@ -3,6 +3,8 @@
 2026-12-22. Criteria alone first (f8e778628a); addendum A1 alone before its numbers (81be3f44ac); choices in `DEPARTURES.md`. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings canonical / alt, never pooled. Cold dark energy, a field.
 A second reader made their own numbers before opening this page: CONFIRMED WITH CORRECTIONS, all numbers agree, all corrections taken in (`review/`).
 
+**Since 26 December the words read differently, because form B's card moved and not this one: canonical now reads BETTER too, see [section 4](#4-the-card).**
+
 ## 1. In plain words
 
 - **The question.** Is there one written equation that makes the halos of cold dark energy by itself?
@@ -58,6 +60,13 @@ It is about the right size but no constant: with tightened halos it runs from 5.
 - *G7* (no particle) passes in the reading of ALL17 and TTG1, "the cold part is a field". RVL1 read a wave field as a FAIL. With that: the same words as without G0b. With both: WORSE everywhere.
 - *G13*, bare halos, FAILS by 0.03 of an error in one of two cells. Form B's own cell (+2.41 / +2.42) is NOT DECIDED by Carl's decision of 21 December. Read the same way, bare halos are 10 / 4 / 3 and canonical reads BETTER.
 
+**26 December, after [Carl's decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md):** gate G12 now also counts the density of dark matter near the Sun, and form B's card is 9 / 5 / 3 on each footing. The four cards above do not move, because these halos fail G12 already. The words do ([output](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_density.out)):
+
+- As counted, all four read BETTER. Without G0b, on each footing: WORSE bare, TRADE tightened. With G7 read against a field: the same. With both: WORSE everywhere, as before.
+- By the same line these halos lie below that density too, 0.0117 +- 0.0008 solar masses per cubic parsec: bare 0.0057 to 0.0063, 6.8 sigma; tightened 0.0090 to 0.0102, 1.9 sigma.
+- The lighter halo of the notes below no longer escapes G12. From 0.2 dex lighter than the mean to 0.1 dex heavier every tightened halo fails it, those 0.10 to 0.16 dex lighter by the density alone.
+- Form B's failure on canonical hangs on that one paper. Without it the words of 22 December return.
+
 | row | line | bare | tightened | law alone (canonical / alt) |
 |---|---|---|---|---|
 | G10a rotation curves, dex | 0.0660 | 0.0684 | **0.0589, met** | 0.0541 / 0.0537 |
@@ -68,7 +77,7 @@ It is about the right size but no constant: with tightened halos it runs from 5.
 
 - **G10** fails with either halo through G10c, the faint gas-rich discs, as every theory graded here does.
 - **G11a.** About two thirds of the misfit comes from beyond 0.45 Mpc, where the model's halos have ended and the real equation would have more matter. But the 24 points inside 0.45 Mpc alone give 152, twice the line for all 48. ENV3 put the surroundings in: its first program reads ordinary halos at 84.7, still over the line, and form B at 69.1 / 71.1, just under it. Its second program does not confirm that frame, so no word counts.
-- **G12** fails in the tightened case through the mass inside 50 kpc of Brooks et al. (one team). With a halo 0.1 dex lighter than the mean, inside the usual scatter, it reads NOT DECIDED; 0.2 dex lighter or 0.1 heavier FAILS.
+- **G12** fails in the tightened case through the mass inside 50 kpc of Brooks et al. (one team). With a halo 0.1 dex lighter than the mean, inside the usual scatter, it reads NOT DECIDED (since 26 December FAILS, by the density near the Sun, 3.7 sigma); 0.2 dex lighter or 0.1 heavier FAILS.
 - Side row, no vote: halo mass after star mass (Moster) gives G10a 0.0783, not met.
 
 ## 5. Rows no gate reads (from the record, not computed here)

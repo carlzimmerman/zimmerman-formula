@@ -64,4 +64,21 @@ GDL1's trial (-15.1 on canonical) was made on MWD1's curve of DR4 giants. The ga
 
 Carl's decision (b), [`CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md`](CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md): published DR4 measurements decide G12 and the self-built curve is information. `g12_rule.py` (output `g12_rule.out`, `.json`) applies it: NOT DECIDED on both footings, all 13 planted checks pass. A published curve that follows a halo now fails form B on each footing; under the old rule the self-built curve blocked that. The decision file calls a fail on canonical likely once Monari's covariance is out; the script, run after it, says it is closer than that: the gap is -10.1 with independent points and -9.5 to -7.7 with neighbours correlated over 1 to 8 kpc, against the line of -9.
 
-**Missing from that decision file (added on 26 December).** It lists what was known when the rule was written, Khoperskov et al.'s speed at the Sun, level, among it. It leaves out the same paper's density of dark matter near the Sun. A day earlier that had read EXCLUDED (vertical) for form B on canonical, 3.61 sigma, by a row registered on 24 November ([DR4LIT7](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score/RESULT.md)). This lane's criteria say that such rows are not part of the gate; that is a reading of the word "curve", and nobody had put the choice to Carl. With the row counted, G12 would read FAILS on canonical too. The word stays; it is Carl's to decide ([STANDING](../../STANDING.md), item 20).
+**Missing from that decision file (added on 26 December).** It lists what was known when the rule was written, Khoperskov et al.'s speed at the Sun, level, among it. It leaves out the same paper's density of dark matter near the Sun. A day earlier that had read EXCLUDED (vertical) for form B on canonical, 3.61 sigma, by a row registered on 24 November ([DR4LIT7](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score/RESULT.md)). This lane's criteria say that such rows are not part of the gate; that is a reading of the word "curve", and nobody had put the choice to Carl. With the row counted, G12 would read FAILS on canonical too. **Carl decided the same day that it counts;** the next section has it.
+
+## 26 December: the density near the Sun counts
+
+Carl's decision, [`CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md`](CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md): the density of dark matter near the Sun counts in G12, marked fragile, by the rule registered for it on 24 November. [`g12_density.py`](g12_density.py) applies it ([output](g12_density.out)). The speeds' votes come from `g12_rule.py` and the density's label from the sealed scorer, both unedited.
+
+| | density, solar masses per cubic parsec | off the measured 0.0117 +- 0.0008 | word of G12 |
+|---|---|---|---|
+| form B, canonical | up to 0.0088 | 3.61 sigma: against | **FAILS, FRAGILE**, by this row alone; before, NOT DECIDED |
+| form B, alt | up to 0.0098 | 2.34 sigma: not against | FAILS, by the mass inside 50 kpc alone, as before |
+| ordinary halos as counted | 0.0057 to 0.0063 | 6.8 sigma: against | FAILS, as before (20 and 50 kpc, now also this row) |
+| the same, drawn in by their galaxy | 0.0090 to 0.0102 | 1.9 sigma: not against | FAILS, as before (50 kpc) |
+
+- **Form B's card is 9 / 5 / 3 on each footing.** The reachable maximum stays 11/17 and 10/17: with today's votes standing, new data that follow form B exactly would leave canonical at NOT DECIDED.
+- **The halos are those HEQ1 graded for the speeds;** their stored speeds come back within 0.07 km/s, and the bare ones' density agrees with the textbook formula.
+- **No tightened halo escapes the gate now.** By their speeds, those 0.10 to 0.16 dex lighter than the average were NOT DECIDED (HEQ1 had tried one, 0.1 dex lighter). By the density they fail, 3.7 sigma and more. From 0.2 dex lighter to 0.1 dex heavier every one fails, on each footing. A halo fitted to the Milky Way alone was not read here.
+- **Checks:** all pass. With the error doubled, and with the row left out, the checks that must fail do. The first run had joined the speed curve by straight lines, which made the tightened halos' density hang on the step by 0.8 per cent; a check caught it.
+- **Not blind.** The rule was changed with the result known.

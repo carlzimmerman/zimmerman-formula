@@ -45,7 +45,7 @@ A screening length, L\* = 24 pc, switches the law off near stars, so the Solar S
 
 [`RESULT.md`](RESULT.md) has the card, gate by gate, with the official word and the word once the measuring teams' errors are counted.
 
-With the measuring teams' own errors counted it passes 13 of 17, nine as written and four fragile. One is strained, three fail: an equation is missing (G0b), a forecast it does not make (G2), and one very faint galaxy that turns too slowly (G10c).
+With the measuring teams' own errors counted it passes 13 of 17, nine as written and four fragile. One is strained, three fail: an equation is missing (G0b), a forecast it does not make (G2), and one very faint galaxy that turns too slowly (G10c). *(This takes the Milky Way by its speeds only. Since 26 December gate G12 also counts the density of dark matter near the Sun ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)): by the gates' own rules form B now meets 9, fails 5 and has 3 open on each footing. The count with errors has not been redone with that row.)*
 
 ## 6. What would break it
 

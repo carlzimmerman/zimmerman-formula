@@ -1,7 +1,7 @@
 # FTC1 result: with the measuring teams' own errors counted, form B passes 13 of 17 gates, four of them fragile. One is strained (G13a) and three fail (G0b, G2, G10c)
 
 2026-12-23. Criteria 333c563302, committed alone; programs 1f1df17162, before they were run; first scores ddf0746fd0, before the blind reader's numbers were read. The first scores said 14; the blind reader ([`../FTC1B_blind_final_theory_card/RESULT_BLIND.md`](../FTC1B_blind_final_theory_card/RESULT_BLIND.md)) found the mistake that makes it 13. [`DEPARTURES.md`](DEPARTURES.md) has all of them. The theory itself: [`FINAL_THEORY.md`](FINAL_THEORY.md).
-**Information only: adopts nothing, moves no gate word.** The official card stays canonical 9 pass, 4 fail, 4 not decided; alt 9, 5, 3. kappa = 1/2, 5.41 and L\* are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle. Not blind: nearly every number was on record.
+**Information only: adopts nothing, moves no gate word.** The official card stays canonical 9 pass, 4 fail, 4 not decided; alt 9, 5, 3. *(Since 26 December it is 9, 5, 3 on both: G12 also counts the density of dark matter near the Sun, by [Carl's decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md). This page's G12 counts speeds only and has not been redone. With the one paper's own error that row is 3.6 / 2.3 errors off; by the method of this page the spread between teams would be counted too, and that has not been worked out. The blind reader had named the row.)* kappa = 1/2, 5.41 and L\* are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle. Not blind: nearly every number was on record.
 
 ## The card
 
@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | G1, G3 to G9, G14 | Solar System, speed of gravity waves, light and matter bent alike, star clusters, no particle, health, preferred frame, microwave background | pass | **pass, as written** | |
 | G15 | wide pairs of stars | not decided | **passes, fragile** | 1.3 / 1.4 errors from five teams' mean, 0.7 / 0.7 if all five read one set of stars |
-| G12 | the Milky Way's speeds | not decided / fails | **passes, fragile**; on canonical it hangs on who votes | 1.7 / 0.1 errors, at 20 / 50 kpc |
+| G12 | the Milky Way's speeds | not decided / fails (since 26 December fails on both) | **passes, fragile**; on canonical it hangs on who votes | 1.7 / 0.1 errors, at 20 / 50 kpc |
 | G11a | light bent by lone galaxies | fails | **passes, fragile, weak, and only inside 0.3 Mpc** | chi-square 20.5 / 21.5 for 16 points; all 48 points fail, 109 / 117 |
 | G16 | pulsar orbits | not decided | **passes, fragile, weak and thin** | 1.5 to 1.8 errors; on a second line 2.0 to 2.3 |
 | **G13a** | shear round heavy clusters | not decided | **strained** | 2.0 to 2.5 errors above the floor; all cluster rows together p 0.39 and 0.51 |

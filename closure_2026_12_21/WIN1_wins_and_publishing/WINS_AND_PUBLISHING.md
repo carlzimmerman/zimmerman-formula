@@ -16,7 +16,7 @@ rules agree with the discs, and following them costs no gate. What is missing is
 | 262 companion stars | v1.2, [10.5281/zenodo.25525206](https://doi.org/10.5281/zenodo.25525206) | 134 had been listed before; **128** are in none of the 29 lists checked |
 | 98 companion stars | v1.1, [10.5281/zenodo.25525251](https://doi.org/10.5281/zenodo.25525251) | 56 had been listed before; **42** are in none |
 | Gaia DR4 first measurements | v1.1, [10.5281/zenodo.25525269](https://doi.org/10.5281/zenodo.25525269) | the Milky Way's speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2 |
-| Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
+| Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical (since 26 December 9 / 5 / 3, not in this version) and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
 | Gaia DR4 results note | v2.1, [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872) | says that the registered wide-binary values use uncorrected parallaxes; with Gaia's correction for each star they read 1.110 / 1.145 instead of 1.1375 / 1.1575; registered values and labels stand |
 
 Each was read back from Zenodo's public side and is as prepared. Details and checks: [WIN2](../WIN2_corrected_records/README.md).
@@ -55,7 +55,8 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
   ([review](../NWT_new_ways_to_a_theory/NWT12R_blind_review/REVIEW.md)), and form B is not separated from the second standard
   simulation ([SYN3](../SYN_joins_and_outside_equations/SYN3_corrected_numbers/RESULT.md)). Do not publish it as a success.
 - **The gate card** is 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, not 10 / 4 / 3. Gate G12, the Milky Way curve, went from pass to
-  undecided on 21 December and to FAILS on alt on 22 December.
+  undecided on 21 December and to FAILS on alt on 22 December. **Since 26 December it is 9 / 5 / 3 on both:** the gate FAILS on canonical too, fragile
+  ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)). The published flagship, v1.22, still shows the card of 22 December.
 - **The reachable maximum** is 11/17 on the adopted rules and 10/17 with the present theory, on each footing, not 13/17.
 
 ## 4. Against us since the last flagship
