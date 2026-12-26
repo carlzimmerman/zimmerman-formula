@@ -44,6 +44,8 @@ One thing first: **weight.** Every leaning medium so far, this one included, mus
 
 **Added the same day:** [weight](weight/README.md). There is a reason, with a price: what leans can be energy instead of mass (2 per cent of it), but then the medium must be a state of rest of empty space, not stuff in it. Planets and the growth of structure still speak against it.
 
+**Added the same day:** [growth](growth/README.md). The growth of structure has a way around it, a narrow one: a clock that goes soft while space is stretched. A galaxy then still holds the law and a full share of cold dark energy together, and spins too fast.
+
 ## Said wrongly on the way
 
 - LINE_FIRST gives the heat as 3 c^2. It is 3 c^3 (c the cap in units of a0); the same at c = 1.
