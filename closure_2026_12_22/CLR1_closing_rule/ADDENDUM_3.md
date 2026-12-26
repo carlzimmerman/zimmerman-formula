@@ -1,5 +1,7 @@
 # Closing page, addendum 3: what came in after the cut-off. The word stays
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** RFM3's word quoted here is not what its rules give by the letter: that would be THE FORM FAILS, by two checks that missed at first and passed on readings chosen afterwards. This action is off the record since 25 December.
+
 2026-12-23, evening. It adds to [`RESULT.md`](RESULT.md), [`ADDENDUM_1.md`](ADDENDUM_1.md) and [`ADDENDUM_2.md`](ADDENDUM_2.md); none is edited. The cut-off of the page was 11:00 EST, so nothing here votes. Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L\* are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle.
 
 **In one line: the word stays "closed as far as the data go", in doubt. There is now a relativistic action for the push that holds the cold halos up, but not for the way they form.**

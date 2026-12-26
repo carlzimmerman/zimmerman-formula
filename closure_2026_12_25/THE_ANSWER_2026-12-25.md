@@ -3,8 +3,8 @@
 **On Carl's request.** A summary of committed results, not a new measurement. Information only: adopts nothing, moves no gate word. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are canonical / alt, never pooled. (F) = FRAGILE: another fair choice changes the word.
 
 > **Put right on 26 December.** This page leaned too far to ordinary gravity.
-> - **On the gates it hangs on one sign-off that has not been given:** whether the halos of ordinary gravity with a cold field count as coming out of its equation (gate G0b). Given, it is ahead of form B, the law with cold halos put in by rules, in three readings of four. Refused, form B is ahead in three of four. Left open, as today, each is ahead in one. [The counts](#the-gates-counted-three-ways). *(Put right a second time on 26 December, after the [audit by Astra 63](../astra_63_push/claude_sabotage_events/EVENTS.md): this line said that the two are level, and set 10 passes that count the missing sign-off against form B's 9.)*
-> - **With the measuring teams' own errors counted form B meets 13,** four of them fragile ([FTC1](../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)). No such count has been made for the other, so 13 and 10 must not be set side by side.
+> - **On the gates it hangs on one sign-off that has not been given:** whether the halos of ordinary gravity with a cold field count as coming out of its equation (gate G0b). Given, it is ahead of form B, the law with cold halos put in by rules, in three readings of four. Refused, form B is ahead in three of four. Left open, as today, each is ahead in one. Two more readings move this, one each way. [The counts](#the-gates-counted-three-ways). *(Put right a second time on 26 December, after the [audit by Astra 63](../astra_63_push/claude_sabotage_events/EVENTS.md): this line said that the two are level, and set 10 passes that count the missing sign-off against form B's 9.)*
+> - **With the measuring teams' own errors counted neither leaves the other behind.** Form B meets 13 gates, four of them fragile, strains one and fails three ([FTC1](../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)). Ordinary halos, by point 5 of that page and HEQ1's card, meet 14 and fail 3 with the sign-off, meet 13 and fail 4 if it is refused, and meet 13, fail 3 and have one open today. One of these passes lies on its line (G13a, 2.0 errors where 2 are allowed); read as strained it is one pass less. This adds up single gates, each with its own halos; the halos of the equation below were never graded this way as one set. *(Put right a third time on 26 December, [WRD1](../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md): it said that no such count had been made for the other.)*
 > - **The three failures below belong to the calm-charge action,** not to form B.
 > - **Whether halos give the pattern has been tested since:** CANNOT TELL by the frozen rule; with errors in our lists mended it does, FRAGILE and found after the reading ([PLG1](PLG1_does_the_law_come_out_by_itself/RESULT.md), [STW1](STW1_same_discs_two_ways/RESULT.md)).
 > - **So neither is a clear winner.** Form B is the sharper of the two: one a0 for all lone discs. It still has no equation for its halos. The other picture's halos are weighed or fitted differently from test to test, and where one set went through several tests at once, none passed them all.
@@ -41,7 +41,7 @@ The action on record ([STA1](STA1_a_push_that_redshifts/RESULT.md)) gives the la
 
 - **Small satellites** come apart: 21 of 21 / 20 of 20 ([HPS1](../closure_2026_12_24/HPS1_host_push_on_satellites/RESULT.md)).
 - **The Milky Way** fails, by a hair against strained; an ordinary halo fits 28 / 26 better in chi-square ([MWF1](../closure_2026_12_24/MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
-- **Galaxies inside clusters** should be more than twice as heavy in the middle, and are not ([DHC1](../closure_2026_12_24/DHC1_denser_halos_in_clusters/RESULT.md)).
+- **Galaxies inside clusters** should be more than twice as heavy in the middle, and are not ([DHC1](../closure_2026_12_24/DHC1_denser_halos_in_clusters/RESULT.md); by the letter of its page the first of the two programs has no word, the blind one is clean, [WRD1](../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).
 
 All three come from the extra push or from the rules for how it breaks. Without the push they do not arise.
 
@@ -51,7 +51,7 @@ All three come from the extra push or from the rules for how it breaks. Without 
 
 Einstein's gravity, one cold field Phi, dark energy, ordinary matter ([HEQ1](../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md)). **It is not ours and not new:** elsewhere it is called wave, or fuzzy, dark matter with a cosmological constant. a0 is not in it, and Lean shows it cannot give a0 = kappa c sqrt(G rho_DE) at every rho_DE.
 
-**It is not a clean win either.** With Carl's sign-off on G0b it meets 10 gates and fails 5, or 4 with tightened halos; without it 9, and 6 or 5 ([counts](#the-gates-counted-three-ways)). It fails the gates for faint gas-rich discs, lone lenses and, with an average halo, the Milky Way. Halos made in simulations also bend light too strongly: 0.57 of theirs is seen ([LSP1](../closure_2026_12_23/LSP1_light_against_spin/RESULT.md) (F)).
+**It is not a clean win either.** With Carl's sign-off on G0b it meets 10 gates and fails 5, or 4 with tightened halos; if that is refused 9, and 6 or 5; left open, as today, 9, and 5 or 4 ([counts](#the-gates-counted-three-ways)). Both pictures fail G2, a boost of wide pairs forecast beforehand, G10, faint gas-rich discs, and G11, lone lenses. Form B also fails G0b, and on alt G12, the Milky Way. This one also fails G12 on both, with an average halo, and with bare halos G13, the shear round clusters, by 0.03 of an error in one cell of two. Halos made in simulations also bend light too strongly: 0.57 of theirs is seen ([LSP1](../closure_2026_12_23/LSP1_light_against_spin/RESULT.md) (F)).
 
 ## The gates, counted three ways
 
@@ -60,11 +60,11 @@ Of 17 gates: met / failed / not decided. *Bare:* ordinary halos as they are coun
 | the missing sign-off (G0b) | canonical, bare | canonical, tightened | alt, bare | alt, tightened |
 |---|---|---|---|---|
 | given, as HEQ1 prints it | 10 / 5 / 2, a trade | 10 / 4 / 3, ahead | 10 / 5 / 2, ahead | 10 / 4 / 3, ahead |
-| refused | 9 / 6 / 2, behind | 9 / 5 / 3, behind | 9 / 6 / 2, behind | 9 / 5 / 3, equal |
-| left open, as today | 9 / 5 / 3, behind | 9 / 4 / 4, equal | 9 / 5 / 3, equal | 9 / 4 / 4, ahead |
+| refused | 9 / 6 / 2, behind | 9 / 5 / 3, behind | 9 / 6 / 2, behind | 9 / 5 / 3, a trade |
+| left open, as today | 9 / 5 / 3, behind | 9 / 4 / 4, a trade | 9 / 5 / 3, a trade | 9 / 4 / 4, ahead |
 | **form B** | 9 / 4 / 4 | 9 / 4 / 4 | 9 / 5 / 3 | 9 / 5 / 3 |
 
-The first two rows are HEQ1's own ([`heq1_card.out`](../closure_2026_12_22/HEQ1_wave_halo_equation/heq1_card.out)); the third is counted here from its rows. *Ahead:* no fewer gates met and no more failed, and one of the two better. One more pass of ordinary gravity hangs on a reading: G7, no particle. Read the other way it costs the same as a refused G0b, and both together put it behind in all four. Form B's own G0b is failed, because its halos are put in by rules.
+The first two rows are HEQ1's own ([`heq1_card.out`](../closure_2026_12_22/HEQ1_wave_halo_equation/heq1_card.out)); the third is counted here from its rows. *Ahead:* no fewer gates met and no more failed, and one of the two better. *A trade:* more met and more failed, or the same count with other gates. *("Equal" stood here until 26 December; the gates are not the same ones.)* **Two more readings move it.** One goes against ordinary gravity: G7, no particle. Read the other way it costs the same as a refused G0b, and both together put it behind in all four. The other goes for it: bare halos fail G13 by 0.03 of an error in one cell of two, while form B's own cell, 2.4 errors off, is left undecided by Carl's decision of 21 December. Read alike, bare halos count as the tightened ones do: ahead in all four with the sign-off; if it is refused, behind on canonical and a trade on alt; left open, a trade on canonical and ahead on alt. Form B's own G0b is failed, because its halos are put in by rules.
 
 ## kappa
 
@@ -72,7 +72,7 @@ Over 2,000 routes and suggestions were tried and none derives it ([kappa_1000](.
 
 ## What could overturn this
 
-- **An extra pull where no halo can be.** Wide pairs of stars are the cleanest place. Today: CANNOT TELL, leaning to Newton ([WBM17](WBM17_pairs_with_a_solved_star/RESULT.md)).
+- **An extra pull where no halo can be.** Wide pairs of stars are the cleanest place. On new pairs: CANNOT TELL, leaning to Newton ([WBM17](WBM17_pairs_with_a_solved_star/RESULT.md)). On 51,700 clean pairs with hidden companions counted: LEANS NEWTON, FRAGILE, in two programs, 0.9 errors from Newton and 2.6 / 3.2 from the law (second program 2.4 / 3.0), but worked out after the fact on pairs used before ([WBM21](WBM21_hidden_share_by_sign/RESULT.md)). Form B forecasts Newton there too, so this is no win for either.
 - **One and the same a0 from the smallest disc to the largest,** once star masses are known well enough. Ordinary halos make it climb. SPARC's discs climb less than that (HEQ1), and this is the best argument left for a law; it is weak.
 
 Lanes still running on this day are not used here. **What stands on record is unchanged** by this page; changing it is Carl's decision.

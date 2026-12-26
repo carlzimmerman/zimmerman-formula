@@ -1,5 +1,7 @@
 # The closing page: can form B's own equation make its cold halos?
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** Two words quoted here are not quite what their lanes' rules give by the letter. HSF1B by the letter of its plan is NOT EVALUABLE (one check missed, told and not mended); DOES NOT FORM rests on HSF1, whose checks pass. In DOR1 a rule was loosened after the reading for one road, R24; two other closers keep it shut. The closing words do not hang on either.
+
 2026-12-22, 22:55 EST. The rule (`FROZEN_CRITERIA.md`, e02da34690) was fixed before most of the results. Amendments A2 and A3 came after some words were known; A3 is what can soften part A2. The words come from `words.json` through `clr1_rule.py` (`close.out`, `outcomes.out`). The rule's cut-off is 23 December, 11:00 EST; what changes until then is added as an addendum, never by editing this page.
 Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. The two footings are graded apart, never pooled; where one word stands it holds for both. Cold dark energy, never a particle.
 

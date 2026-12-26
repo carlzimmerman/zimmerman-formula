@@ -1,5 +1,7 @@
 # Closing page, addendum 6: the verdict on the calm-charge form as it stands on record. It gives the galaxy law and makes round halos and loose groups. It loses the Milky Way, its satellites and the galaxies inside clusters. As a complete theory it is closed
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The three failures below stand. By the letter of its page the first program of DHC1 has no word; the blind one is clean. The blind program of HPS1 has a fault that was found later; 19 of 21 / 19 of 20 satellites break without what it touches. For HOP1 the blind program's canonical word does not count by the letter.
+
 2026-12-24, on Carl's request. It adds to [`RESULT.md`](RESULT.md) and addenda 1 to [5](ADDENDUM_5.md); none is edited. **Information only; adopts nothing; moves no gate word.** Whether the form stays on record is Carl's ruling. kappa = 1/2 and 5.41 are FITTED; K, q and w_b are set by hand. Pairs are canonical / alt, never pooled. Cold dark energy, never a particle.
 
 **What is judged:** RFM3's action with GWP14's law of meetings, word for word as it was [put on record this morning](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_NEW_FORM_ON_RECORD.md). A repair is another law. Repairs are listed at the end and not judged.

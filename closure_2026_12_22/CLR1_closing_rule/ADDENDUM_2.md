@@ -1,5 +1,7 @@
 # Closing page, addendum 2: no complete equation for the halos yet; the word stays "closed as far as the data go", in doubt
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** Three words quoted here are not quite what their lanes' rules give by the letter. HSF1B by the letter of its plan is NOT EVALUABLE (one check missed, told and not mended); DOES NOT FORM rests on HSF1, whose checks pass. TNG1: by its frozen page CANNOT TELL, FAST only after a mend. GWP2: WINDOW on alt rests on the first program alone.
+
 2026-12-23, first committed 09:04 EST (1c8822a4b9), completed 10:24: the neighbour lanes GWP2 to GWP4 and the last runs of the Bullet are in. It adds to `RESULT.md` (22 December) and `ADDENDUM_1.md` (23 December, 01:41); neither is edited. The rule is the same (`FROZEN_CRITERIA.md`, e02da34690); its cut-off is 11:00 EST today. One reader checked the numbers of the draft before this one against the files, another its reasoning and then this text (`review4/`); their corrections are in. The second sky, the lensing clusters, our own Galaxy and the Bullet each have a blind second program.
 Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. The two footings (two values of the law's constant a0) are graded apart, never pooled; pairs of numbers are canonical / alt. Cold dark energy, never a particle. "Errors" are standard errors: from 5 a candidate is shut, below 3 it is open, between them it is strained.
 

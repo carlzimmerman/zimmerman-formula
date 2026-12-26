@@ -1,5 +1,7 @@
 # Closing page, addendum 1: still no equation for the halos. The closing word now hangs on a doubted simulation
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** Two words quoted here are not quite what their lanes' rules give by the letter. HSF1B by the letter of its plan is NOT EVALUABLE (one check missed, told and not mended); DOES NOT FORM rests on HSF1, whose checks pass. BRK1: that companions are braked is final, how strongly is OPEN. And WFI19's PARTLY EXPLAINED is no longer on the line if WFI17's factor is taken by its frozen rule: light is then 2.6 to 3.7 errors below what speeds ask for.
+
 2026-12-23, night. It adds to `RESULT.md` (22 December, 22:55 EST), which is not edited. The rule is the same (`FROZEN_CRITERIA.md`, e02da34690). A second addendum may follow before the cut-off, 23 December, 11:00 EST. Checked by two readers before it was committed, one for the numbers, one for the reasoning; all their corrections are taken in.
 Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. The two footings are graded apart, never pooled; pairs of numbers are canonical / alt. Cold dark energy, never a particle.
 
