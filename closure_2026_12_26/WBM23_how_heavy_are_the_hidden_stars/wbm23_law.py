@@ -47,7 +47,7 @@ if __name__ == "__main__" and sys.argv[1] == "read":
     (rg, lost), rd = SV.raghavan(), SV.dwarfs(); low = lambda R: np.array([max(.1, .08 / r["m1"]) for r in R])
 
     def use(R, qmin=0):
-        q = np.array([r["q"] for r in R]); lo = np.maximum(low(R), qmin); k = q >= lo; return q[k].clip(0, 1), lo[k], np.array([r["a"] for r in R])[k], (~k).sum()
+        q = np.array([r["q"] for r in R]); lo = np.maximum(low(R), qmin); k = (q >= lo) & (lo < .9); return q[k].clip(0, 1), lo[k], np.array([r["a"] for r in R])[k], (~k).sum()
 
     def row(t, R, qmin=0, extra=0, show=True):
         q, lo, a, drop = use(R, qmin)
