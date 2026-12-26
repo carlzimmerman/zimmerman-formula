@@ -12,7 +12,9 @@ WALLABY J130314-172514 is UGCA 320, which is DDO 161. SPARC holds it, and so doe
 
 **The word stands and is weaker:** 2.5 and 2.8 errors from the law by the programs' own errors, about 2 by resampling. Quote these numbers, and 94 discs.
 
-## 2. An open fault: WALLABY's distances
+## 2. A fault, open when this was written: WALLABY's distances
+**Mended since, the same day: [SMD2](../SMD2_wallaby_distances_mended/RESULT.md). The lag outlives it (-0.064 / -0.065 +- 0.026, 93 discs), and the older lanes' slopes move by less than 0.003. The two discs named below are not typical: a distance from red giants can be had only for discs that are truly near.**
+
 The table takes the catalogue's distances: speed seen from the Sun over 70, with nothing taken off for the motion of the Local Group. Towards these fields that makes near discs look too far. The law's speed goes with the square root of the distance, exactly, so a disc set too far looks too slow.
 
 - **Two of the slowest gas-rich discs have a distance from their own old stars (TRGB), and both are some 40 per cent nearer than the table says.** UGCA 320: 6.03 Mpc (Karachentsev et al. 2017), not 10.6; its miss halves, -0.247 to -0.124. KK 176: 7.11 Mpc (Cosmicflows-4), not 11.8; -0.225 to -0.115. Both would still lie below the law.
