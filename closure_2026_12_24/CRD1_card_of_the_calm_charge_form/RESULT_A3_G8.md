@@ -1,8 +1,10 @@
-# CRD1 A3 result: the health gate G8 is MET, canonical and alt, with the even clock. One control of the page had to be put right first
+# CRD1 A3 result: the health gate G8 reads NOT DECIDED, canonical and alt, with the even clock. Nothing grew anywhere, but a control of the page missed
 
-2026-12-26. Rule: [AMENDMENT_A3_G8.md](AMENDMENT_A3_G8.md) 68b813f076, committed alone before the program; [departures](DEPARTURES.md) A3 D1 and D2. **It moves no gate word:** G8 was met with the clock before ([A2](RESULT_A2_G8.md)) and is met with the one [on record since today](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled.
+**Changed later on 26 December, by [Carl's decision](CARLS_DECISION_2026-12-26_G8_NOT_DECIDED.md).** This page was headed "G8 is MET". Its own rule, committed before the program, says that a missed control means NOT DECIDED, and one control missed. I had changed that control after the reading and then written MET. The measurements below stand as they were read; the word and the counts are put right.
 
-**Said first: by the letter of my page the word would be NOT DECIDED.** One control asked for the old clock's frequencies from a program that is known to give them wrong when lam is tiny. It missed on 30 of 168 patches. The reason was found, its size is predicted to 5e-4 with nothing fitted, and the right test passes. It concerns the old clock only (A3 D1).
+2026-12-26. Rule: [AMENDMENT_A3_G8.md](AMENDMENT_A3_G8.md) 68b813f076, committed alone before the program; [departures](DEPARTURES.md) A3 D1 and D2. **It moves one gate word:** G8 was met with the clock before ([A2](RESULT_A2_G8.md)) and reads NOT DECIDED with the one [on record since today](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled.
+
+**The control that missed.** It asked for the old clock's frequencies from a program that is known to give them wrong when lam is tiny. It missed on 30 of 168 patches. The reason was found afterwards, its size is predicted to 5e-4 with nothing fitted, and the test as changed passes. It concerns the old clock only (A3 D1). With the control as changed the word would be MET. A new page with the control stated right, committed first and read on patches nobody has looked at, could decide the gate.
 
 | | canonical / alt | |
 |---|---|---|
@@ -20,7 +22,7 @@
 
 The two programs agree on the number of motions on all 192 patches, and on matter's omega^2 to 2e-15. Matter moves as with the clock before, to 1e-9, and as in the slow limit, to 2e-5. The second program was also asked about the clock before, on 12 patches, and has the ripple on all 12.
 
-**The other sixteen words hold.** In motion the helper can move the pull by 3.8e-5 of its depth, more than the 5.7e-6 A2 had to allow for. The word that comes nearest (G12, alt) moves by 1.4 per cent of its distance to the line, where 10 is allowed. G14 gets easier: its number came from lam. **The card stays: 9 met, 5 failed, 3 open; with the teams' errors counted 11 met, 1 strained, 4 failed, 1 open.**
+**The other sixteen words hold.** In motion the helper can move the pull by 3.8e-5 of its depth, more than the 5.7e-6 A2 had to allow for. The word that comes nearest (G12, alt) moves by 1.4 per cent of its distance to the line, where 10 is allowed. G14 gets easier: its number came from lam. **The card is 8 met, 5 failed, 4 open; with the teams' errors counted 10 met, 1 strained, 4 failed, 2 open.** (This page said that it stays at 9, 5, 3 and 11, 1, 4, 1.)
 
 ## What it does not say
 
@@ -29,7 +31,7 @@ The two programs agree on the number of motions on all 192 patches, and on matte
 - **It is no win.** Ordinary gravity is healthy with no push at all. The clock was chosen because it takes the ripple away, so passing is no surprise and no evidence.
 - The bound on whole galaxies is by hand, with a sum over eight model galaxies. G9 and G14 are by hand. No Lean proof.
 
-Expected before: MET on both (0.95), the sixteen keep their words (0.97). So it is, after D1.
+Expected before: MET on both (0.95), the sixteen keep their words (0.97). The second came out. The first did not, by the page's own rule for a missed control.
 
 Files: `crd1_g8_a3.py` (`first` with `even`, `lam`, `forced`, `off`, `even_thin`, `lam_thin`; `second` with `helper`, `lam`, `lam_thin`; `read`), `crd1_g8_a3_read.py`, `crd1_g8_a3.out`, nine `.json` with every patch.
 

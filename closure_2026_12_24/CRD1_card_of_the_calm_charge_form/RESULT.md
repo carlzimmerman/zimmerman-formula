@@ -1,6 +1,6 @@
-# CRD1 result: the calm-charge form meets 9 of 17 gates by their own rules and 11 with the teams' errors counted, against form B's 9 and 13. It gains the halo gate and loses the Milky Way
+# CRD1 result: the calm-charge form meets 8 of 17 gates by their own rules and 10 with the teams' errors counted, against form B's 9 and 13. It gains the halo gate and loses the Milky Way
 
-**26 December: the action on record has another clock, by [Carl's decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). The health gate G8 was read again for it and is met on both footings** ([result](RESULT_A3_G8.md)). The other sixteen words hold, so the counts stay.
+**26 December: the action on record has another clock, by [Carl's decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). The health gate G8 was read again for it and reads NOT DECIDED on both footings, by [Carl's decision](CARLS_DECISION_2026-12-26_G8_NOT_DECIDED.md) later that day** ([result](RESULT_A3_G8.md)). No extra motion was found on any of 192 patches, in two programs. But one control of that page missed on 30 of 168 patches, the page says that this means NOT DECIDED, and the control had been changed after the reading and the word written as met. The other sixteen words hold, so the counts are 8 and 10. This page said 9 and 11.
 
 **Changed on 25 December, by [Carl's decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md): another action is on record, and with it the health gate G8 is met on both footings** ([result](RESULT_A2_G8.md)). The other sixteen words hold for it. With RFM3's action the counts are 8 and 10, as the next lines say.
 
@@ -18,7 +18,7 @@
 | G4, G5 waves, light and matter | met | met | met | RFM3 |
 | G6 outer star clusters | met | met | met | 9 Msun of cold part inside 30 pc |
 | **G7** no particle species | **not decided** | not decided | met | the charge has a size and an inside that holds warmth: Carl's ruling |
-| **G8** health | met | met | met | with the action on record since 26 December ([A3](RESULT_A3_G8.md)) and with STA1's clock before it ([A2](RESULT_A2_G8.md)); **fails** with RFM3's ([A1](RESULT_A1_G8.md)) |
+| **G8** health | **not decided** | not decided | met | with the action on record since 26 December nothing grows on any of 192 patches, but a control missed and was changed after the reading ([A3](RESULT_A3_G8.md), [decision](CARLS_DECISION_2026-12-26_G8_NOT_DECIDED.md)). **Met** with STA1's clock, on record for one day ([A2](RESULT_A2_G8.md)); **fails** with RFM3's action ([A1](RESULT_A1_G8.md)) |
 | G9, G14 frame, microwave background | met | met | met | below |
 | G10c faint gas-rich discs | fails | fails | fails; fails | AGC 114905 leaves room for 0.4 of its ordinary mass in cold part, the law asks for 6.4 / 7.1 |
 | G11a light of lone galaxies | fails | passes, fragile, only inside 0.3 Mpc | fails; passes, fragile | 48 points: 463 / 456, form B 199 / 196. The 16 inside 0.3 Mpc: 23.3 / 26.7 |
@@ -26,7 +26,7 @@
 | G13a heavy clusters | not decided | strained | the same | carried: broken charge is plain cold matter |
 | G15 wide pairs | not decided | passes, fragile | the same | carried: forecast 1.000 |
 | **G16** pulsars | **fails** | **fails even so**, weak | not decided; passes, fragile | 2.9 and 3.6 / 3.3 and 4.1 errors from the exact field |
-| **count** | **9 met, 5 fail, 3 open** (RFM3's action: 8, 6, 3) | **11 met, 1 strained, 4 fail, 1 open** (RFM3's action: 10, 1, 5, 1) | 9, 4, 4 / 9, 5, 3; 13 met, 1 strained, 3 fail | |
+| **count** | **8 met, 5 fail, 4 open** (STA1's clock: 9, 5, 3; RFM3's action: 8, 6, 3) | **10 met, 1 strained, 4 fail, 2 open** (STA1's clock: 11, 1, 4, 1; RFM3's action: 10, 1, 5, 1) | 9, 4, 4 / 9, 5, 3; 13 met, 1 strained, 3 fail | |
 
 **Why the Milky Way is lost.** Calm charge at rest obeys AQUAL's equation for a body of any shape, so round a flat galaxy the cold part lies on the disc: near the Sun 0.056 / 0.064 Msun per cubic parsec in the plane, beside 0.10 of ordinary matter, and a tenth of that 2 to 3 kpc up. It then pulls less inward and more downward than a round one: 71 to 85 / 75 to 90 at 1.1 kpc on the four star-count rows against 66.4 +- 2.2, nearest row 2.1 / 4.0 errors. **Form B never fixed that shape and could be read as round. The new form cannot.** With the ordinary matter free the miss shrinks and stays: just past 3 errors, FAILS by a hair against STRAINED, and 24 to 28 worse in chi-square than a round cold part or an ordinary halo ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
 
