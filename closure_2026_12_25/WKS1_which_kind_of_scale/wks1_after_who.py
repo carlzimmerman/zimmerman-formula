@@ -1,0 +1,8 @@
+"""WKS1 after the word, no votes: which cells rule out one weight and the pull? Priced chi-square less the best ramp's, with blocks taken out. python3 -W ignore -B wks1_after_who.py
+Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+import os, sys; sys.path.insert(0, os.environ.get("WKS1_LANE", os.path.dirname(os.path.abspath(__file__)))); from wks1 import *
+for ft in A0:
+    z = np.load(os.path.join(EXT, f"pre_{ft}.npz")); q = json.load(open(os.path.join(OUT, "wks1_word.json")))[ft]; y, e = np.array(q["y"]), np.array(q["e"]); T = errs(z, e); a = lambda n, *k: ALL[COL[n]][list(k)]; say("[%s] left out | cells | one weight | pull | PLACE | GALAXY | halos lensing, no free number (all less the best ramp, priced; 4 rules out)" % ft)
+    for lab, o in [("nothing", []), ("widths 8 to 9", [*a("F", 0), *a("A", 0)]), ("curves 8 to 9", a("C", *range(5))), ("curves 9 to 9.7", a("C", *range(5, 10))), ("curves 9.7 to 10.3", a("C", *range(10, 15))), ("curves above 10.3", a("C", *range(15, 20))), ("all below 10^9", [*a("F", 0), *a("A", 0), *a("C", *range(5))]), ("all below 10^9.7", [*a("F", 0, 1), *a("A", 0, 1), *a("C", *range(10))]), ("companions inside 150 kpc", a("K", 0, 2)), ("companions, heavy hosts", a("K", 2, 3))]:
+        g = Grade(ft, ch=T, cells=np.setdiff1d(idx(MAIN), np.array(o, int))); c, _, h = g.chi(y[g.i]); p = c[0] + PRICE * np.r_[1, np.full(6, 2)]; b = p[1:].min(); say("   %-26s %2d | %5.1f | %5.1f | %5.1f | %5.1f | %+5.1f -> %s" % (lab, g.n, p[0] - b, p[5] - b, p[1:4].min() - b, min(p[4], p[6]) - b, h[0][0] - b, g.word(c[0])))
+PUT("wks1_after_who")

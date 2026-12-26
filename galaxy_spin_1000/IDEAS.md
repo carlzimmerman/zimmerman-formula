@@ -1040,10 +1040,10 @@ Before a cause is named, prove what any cause must look like.
 | 902 | **Bound by shape** | Largest speed change that any mass-only local law allows between star and gas layouts. | Extremes over all convex pushes: a number to set against 0.06. | now |
 | 903 | **Bound with nonlocal kernels** | Take any law that reads the mass layout through any fixed kernel. | Largest speed change it allows between star and gas layouts. If below 0.06, all of family 6 falls in one go. | now |
 | 904 | **Bound for laws with memory** | Take any law that reads the mass history and nothing else. | Largest trend that real histories allow: if below 0.06, family 4 falls. | now |
-| 905 | **Classification by scaling** | The law's scaling symmetry forbids a trend unless a new scale enters: length, time, density, speed. | Four cases; test each by how the trend runs with mass. | now |
-| 906 | **Trend against mass picks the scale** | A length, time, density or speed scale each gives its own run with mass. | WOG1's run is on disk: fit the four. | now |
-| 907 | **Trend against radius picks it too** | Inside zero, edge -0.07, companions -0.06. | Same four cases: which one gives this run? | now |
-| 908 | **Joint map** | Mass and radius together. | One page of algebra plus one plot: may single out the scale. | now |
+| 905 | **Classification by scaling** | The law's scaling symmetry forbids a trend unless a new scale enters: length, time, density, speed. | WKS1: the page of algebra is there. Each kind is one direction on the map of mass against distance; a time and a density cannot be told apart. | run |
+| 906 | **Trend against mass picks the scale** | A length, time, density or speed scale each gives its own run with mass. | WKS1: not repeated as a word; the plain pull and one weight for all lose in both programs. | run |
+| 907 | **Trend against radius picks it too** | Inside zero, edge -0.07, companions -0.06. | WKS1: speed, mass and length fit best, time and density less well. | run |
+| 908 | **Joint map** | Mass and radius together. | WKS1: 36 cells of mass and distance. A scale of the place or of the galaxy; which one, nobody can say. The smallest discs decide it. | run |
 | 909 | **Momentum rule** | If gas pulls less but is pulled the same, total momentum drifts. | Which fields repair it, and what do they predict? | calculate |
 | 910 | **Energy rule** | Cold share that depends on composition allows free work. | Turn gas to stars at a distance and back: a cycle that makes energy? | now |
 | 911 | **Mass measured by far light** | Far light sees all that pulls. | For a mass-only law: ratio light to speed is fixed by gas share: zero. | new data |

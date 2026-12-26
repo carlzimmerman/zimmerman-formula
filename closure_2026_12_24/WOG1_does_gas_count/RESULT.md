@@ -63,6 +63,8 @@ These speak of the level or the steepness, not of gas share at equal mass, so th
 ## New against the record
 OGW1 (22 December) gave one weight on the extra pull for all discs, after the fact. New: the weight step by step, the run each rival predicts, their grades, the same for companions.
 
+**Added 2026-12-25 ([WKS1](../../closure_2026_12_25/WKS1_which_kind_of_scale/RESULT.md)):** the run of w was fitted again with measured curves and companions beside the widths, over mass and distance. A weight that is full in small, slow or close-in places and falls away outward fits; one weight for all and a weight that follows the pull do not, in two programs. The word which scale it is was not repeated, and halos by star mass do as well. This page's word stands.
+
 ## What would settle it
 The heaviest and the lightest steps: measured curves (not widths) of 50 discs above 10^11 and 50 below 10^9 with a wide spread of gas share, and one width rule per mass step.
 
