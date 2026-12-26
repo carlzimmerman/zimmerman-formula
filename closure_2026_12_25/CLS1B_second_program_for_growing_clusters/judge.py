@@ -39,6 +39,7 @@ if TEST:
         say(f"  {'PASS' if all(L) else 'MISS'}: five words as laid; calm charge at rest reads {grade(z, good, foot, 3.)[2][0]:+.2f} (LCL1's page: +9.4 canonical, +8.7 alt)")
         ks_ = [g for g in 'XC' if START.get(g) and load(g, 0, None) is not None]
         for g in ks_: o = load(g, 0, None); say(f"  my control {g} {START[g][0]} alone: k at 100 kpc {kval(o, foot):+.3f}, at 300 kpc round the body {kval(o, foot, 300., 'body'):+.3f}; heaviest place {heaviest(o):.1f}e12")
+        if all(len(START.get(g, [])) >= NV and all(load(g, i, None) is not None for i in range(NV)) for g in 'XC'): c = pack({g: [load(g, i, None) for i in range(NV)] for g in 'XC'}, foot, {}); tell('my control read as a run', grade(c, c, foot, 9.))
     say(END); sys.exit()
 for foot in A0:
     say(f'==== {foot} ====' + (' no speed limit in these runs' if foot == 'alt' else '')); CT = {g: [load(g, i, None) for i in range(NV)] for g in 'XC'}; R = {g: [load(g, i, foot) for i in range(NV)] for g in 'XC'}
