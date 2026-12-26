@@ -11,4 +11,9 @@
 - **D7. The gas slope in L3** is GSH1's: radio discs, log ordinary mass 9 to 11.5, an own level for each quarter step, one common slope with mass inside the steps, robust.
 - **D8. Halo masses in part B2** are compared in the light's own definition: 200 times today's critical density (136 solar masses per cubic kpc), the galaxy's own stars taken off. The halo keeps its concentration when its mass is changed.
 
+**D9 was found after the reading, on 25 December, late.** It changes no word.
+
+- **D9. SPARC's star masses on DESI's scale.** The frozen page takes 0.284 dex off all of them. That is the middle step between the two scales over all radio discs, most of them small. In the wide samples, disc by disc, the step falls from +0.5 dex at an own star mass of 10^9 to about 0 at 10^11. So SPARC's galaxies had been placed too low, by about 0.17 dex in star mass in the middle; for the largest by 0.27 (second program, a running middle) to 0.4 (first program, a straight line). Of the lines only L4 uses it, and it passes with either. The rows on SPARC written after the reading are given with the right step; what they said before is told beside them. Found while asking why SPARC and the wide samples want a different a0. The second writer was then asked, without being told any outcome, whether one constant is right, and found the same.
+- **One stored output was behind.** `plg1_after_gap.out/.json` (frozen light), as committed first, still had the step of 0.284 in its rows for halos of light. It was run again with the right step and replaced. The page never quoted those rows; it quotes `plg1_after_gap_both.out`, which came back byte for byte.
+
 Information only; adopts nothing; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

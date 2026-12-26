@@ -76,4 +76,6 @@ Planted light back within 0.7 per cent in every ring; made-up skies give the rig
 
 Files: `wls1_a1_sight.out` (the repaired reading, all rows), `wls1_real.out` (as frozen), `wls1_places.out` (the empty places, 8 per lens), `wls1_a1_both.out`, `wls1_a1_part1.out`, `wls1_all.out`, `wls1_forecast.out`, `wls1_plant.out`, `wls1_made.out`, `AMENDMENT_A1.md`, `DEPARTURES.md`, `blind_second_program/`.
 
+**Note, 2026-12-25: form B's rule 6 does not run the law on past 1 Mpc.** This page says so under "For form B", and that is a slip. The rule [as adopted](../../closure_2026_11_29/OWNER_DECISION_2026-11-29_RULE_6_THIRD_CAUSTIC.md) keeps the law's halo only inside the third caustic, 81 to 110 kpc for galaxies like these ([SUP2, addendum A2](../../closure_2026_12_22/SUP2_pairs_on_new_sky/ADDENDUM_A2.md)), and puts the shape of an ordinary layout outside. What fails here is the law on ordinary matter alone, run on to 1 Mpc. **Form B as adopted is not tested by this page.** No number and no word of the lane changes. Found by an independent reader of [one page](../../closure_2026_12_25/WHAT_EXPLAINS_WHAT_2026-12-25.md).
+
 Termination line: WLS1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

@@ -38,4 +38,6 @@ The law of galaxies inside and the measured light outside then come from one hal
 
 Known answers: all pass. The law's mass laid out in shells gives WLS1's rings back to 0.7 per cent; WLS1's repaired reading comes back; GWP14's voting run comes back to the last digit; the law run on to 1 Mpc is refused (-4.9 errors). Runs: `gwp16_runs.py`; reading: `gwp16_light.py`, `gwp16_grade.out`.
 
+**Note, 2026-12-25:** the answer above says that form B's rule 6 is the law run on to 1 Mpc and misses the far light by 4.9 errors. That is a slip taken over from WLS1. The rule as adopted ends the law's halo at the third caustic, 81 to 110 kpc for galaxies like these ([SUP2, addendum A2](../../closure_2026_12_22/SUP2_pairs_on_new_sky/ADDENDUM_A2.md)). What misses is the law on ordinary matter alone; form B as adopted is not tested there. Nothing else on this page changes.
+
 Termination line: GWP16; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
