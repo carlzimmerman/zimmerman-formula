@@ -1,0 +1,28 @@
+Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+# OWH12B, third task: form B (free flux) with the helper, in the lumpy moving box
+All conditions are the zero slopes of ONE written function of lapse, flux, Y, stretch (`t11_box.py`; slopes by automatic differentiation, at most 2e-10; the lapse equation also checked against its known form, `t11_test`). Box: lumps, flow and push of order one, momentum condition met, 288 triangles. "Flat": flat space by hand. "True state": space solved (0.945 to 1.066), expanding, k = 3.6. Units 4 pi G = c = box wave number = 1; D0 = 0.0741.
+
+**B1. One answer?** Yes wherever I found one with a lapse above zero; no for a push far too strong. Starts: even; lapse 1 to 20; all rough; uneven with rough flux 10 (`t11a`, `t11d`).
+| box | lapse | ends apart: lapse, Y, push | flux at D >= D0 | flux at D < D0 |
+|---|---|---|---|---|
+| flat, at rest overall | 0.42 to 1.71 | 2e-12 | 6e-11 | 0.042 (13 triangles) |
+| flat, expanding k = 1 | 0.45 to 1.66 | 9e-12 | 5e-11 | 0.042 (12) |
+| flat, even flux (.5,.3) held | 0.11 to 2.20 | 2e-10 | 7e-11 | none there |
+| true state (3 starts) | 0.86 to 1.15 | 2e-13 | 1e-11 | 0.033 (16) |
+| flat, push x5 | 0.14 to 3.02 | 3e-11 | 1e-10 | 0.043 (16) |
+| flat, even flux, push x5; flat, push x50 | NONE FOUND above zero (2 starts each) | | | |
+
+Followed upward (`t11d`): the lowest lapse sinks to 0.009 at x7.5 (nothing settles at x8; about the same on a finer grid); with even flux to 0.025 at x1.2 (nothing at x1.4; on finer grids, 16 and 20 a side, 0.075 and 0.060 at x1 and nothing at x1.2, so this box stands close to the edge); true state still 0.34 at x20 (x24 not settled). "Nothing settles" is no proof that there is none. By hand: at a given lapse the flux problem is convex, so Y, push and flux at D >= D0 are unique; for lapse and flux together it is tested, not proved.
+At real sizes (patch i, and lumps ten times denser with push x50) the lapse is even to 2e-9 and 2e-8 and nothing of this shows.
+
+**B2. Zero directions** (`t11b`): ONE that matters, the overall rate of time (N, Y and the even multipliers all times one number), plus the fluxes without divergence inside D < D0 (9 flat, 11 true state, 58 on a finer grid; 433 on patch i closed, where all of the box lies below D0), plus the flux's third part there. With D > D0 everywhere: exactly 1. Nothing else.
+Rest: the operator that fixes the lapse is 1.056 to 6.0 (flat), 1.10 to 10.5 (true state), 1.08 to 11.3 (even flux), 1.000 at real sizes (empty space = 1). The smallest value of the whole set is lower, 0.0014 to 0.006 (largest 13 to 15): it is the turning of a flux sitting at D0 with hardly any push, not lapse or helper. No sign changes up to the strongest push that has an answer.
+
+**B3. Free flux.** Above D0: none. Below D0: yes, two functions per place, any size as long as D stays under D0 (so |P| < 0.074 a0). It has no push, no energy, and stands in no other condition: undetermined but without effect. An even flux through the whole box is fixed too (mean of N W' n zero) unless held by hand.
+
+**B4. Sign.** The push's own weight is 2 (W'P - W): never negative (0 to 0.31 flat, 0.13 true state, 47 with even flux). Through y it adds 3 nu y, EITHER sign (-0.92 to 1.74 flat), and the answer of flux and y to the lapse is either sign (-0.50 to 0.48; -11 to 0.3 with even flux). The sum stayed positive in every box solved. At real sizes all are below 1e-14 against 1 (3e-13 with ten times denser lumps and push x50).
+
+**B5. Sudden change** (`t11c`; 1 per cent of a lump, momentum kept in place): all conditions have an answer (unmet 3e-14 of the change; 3e-12 with hardly any push). The helper's stretch div L x time is at most 0.0019 (true state 0.0011), about 0.05 to 0.3 of 4 pi G (change of density)/k^2. Patch i: 3.6e-11, so 3.6e-17 per yr if spread over 1 Myr (H0 is 7e-11 per yr), 3.6e-11 per yr if within 1 yr. If energy is NOT kept overall there is no answer (3 to 7 per cent of the change unmet). The energy to keep is weighed: Int [(N E + Y) d rho_calm + N E d rho_ordinary] = 0.
+
+**Ill, asked or not.** (1) "W' = 0 below D0, a0 E above" has no answer as it stands: a fifth (flat) to a half (true state) of the box sits exactly AT D0 and needs every push between 0 and 0.080 a0; the step must be written as filled in. (2) A push whose y nears c^2 turns the lapse over. Form A does the same in the same closed box (at x8, lowest lapse -0.002), so it is not form B's fault; but with even flux form A keeps its lapse to x50 and form B loses it at about x1.2, because free flux crowds where the lapse is low (correlation -0.95). Real y is about 1e-8 c^2 (2e-6 with denser lumps and push x50). (3) The function bends down in the lapse (form A: flat), so no "lowest energy" proof of one answer. (4) Nothing answers a momentum not kept in place. (5) Slip in REPORT_2: its expanding box used a wrong hold (total momentum in place of k); right numbers 0.078 (1.25), not 0.077 (1.19); nothing else moves.
+**Not done**: three dimensions, other lumps, finer grids beyond 20, motions in time, black holes, data. **Blindness**: no OWH12, OWH13 or OWH14 folder, git log or notes opened. The session's start-up text shows an index of notes (OWH10 and OWH11 in a line each, nothing on OWH12 to OWH14) and the last commit titles (none on these lanes). A list of running programs showed me by accident the full name of the OWH14 folder ("the action on record with the even clock"), no result. I knew that the first two reports agreed. An empty file of mine landed in the scratch folder under /private/tmp by mistake; removed.
