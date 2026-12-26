@@ -29,6 +29,8 @@ Share: 0 round, 1 flat on the disc. Chi-square of one Milky Way with free ordina
 
 (+ ONE MILKY WAY DOES IT, ~ STRAINED.) By the addenda's lines the alt word stands at 0.6 and at 0.4 kpc, 3 of 4 each time. It is **NOT SETTLED**: a share still moves by 0.21 in the last step, line 0.10. Twice the bits at 0.6 kpc give the same share (0.56), so it is the grid's spacing, not the number of bits.
 
+**Beside, no line hangs on it:** supply 20, growth 0.5 at 0.3 kpc (four times the bits, half the step): share 0.67, chi-square 50.0, STRAINED. So 0.34, 0.56, 0.62, 0.67 from 0.9 to 0.3 kpc: the climb slows, and the blind program has 0.67. In this one growth the answer seems to be settling near 0.7.
+
 **Canonical on the finest grid** ([addendum C](ADDENDUM_C.md), committed alone before three of its four runs; it could only lower the word):
 
 | canonical | 0.9 kpc (voted) | 0.6 kpc | 0.4 kpc |
@@ -40,7 +42,7 @@ Share: 0 round, 1 flat on the disc. Chi-square of one Milky Way with free ordina
 
 2 of 4 pass, mean chi-square 59.2 where IT GIVES WAY begins above 60: **HALF WAY stays, by a hair.** The plain fluid has 67.4.
 
-**Finer is not surely truer.** The blind program's author found that a fine grid with too few bits in a cell softens the charge falsely. Here at rest 0.6 and 0.4 kpc agree, and twice the bits at 0.6 kpc change nothing; at 0.4 kpc the bits were not doubled. So the drift may be the coarse grid's false stiffness, the fine grid's false softness, or some of both.
+**Finer is not surely truer.** The blind program's author found that a fine grid with too few bits in a cell softens the charge falsely. Here at rest 0.6 and 0.4 kpc agree, and twice the bits at 0.6 kpc change nothing; at 0.4 kpc the bits were not doubled, and the run at 0.3 kpc has about as many bits in a cell as the one at 0.4. So the drift may be the coarse grid's false stiffness, the fine grid's false softness, or some of both.
 
 ## The blind second program
 

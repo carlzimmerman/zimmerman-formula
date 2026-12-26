@@ -51,6 +51,8 @@ def main():
         if l and j['tag'] == 'finest': g = get(R.disc('alt', 'grid', rat=j['rat'], aa=j['aa'], he=.6)); big = max(big, abs(num(l, 'share') - num(g, 'share')))
     v = B.get('finest', [])
     if len(v) == 3: n = sum(w != 'FAILS' for w, c in v); c = np.mean([c for w, c in v]); out('  -> grid 0.4 kpc: %d of 3 pass, mean chi-square %.1f: %s; largest move of a share from 0.6 to 0.4 kpc %.2f: %s' % (n, c, 'the word stands' if n == 3 else 'the word becomes ' + ('IT GIVES WAY' if c > 60 else 'HALF WAY'), big, 'SETTLED' if big <= .1 else 'NOT SETTLED'))
+    j = R.SETS['beside'][0]
+    if get(j): out('\n== beside, alt, grid 0.3 kpc, no line hangs on it ==\n  ' + row(j, get(j), fit('alt', get(j))))
     # addendum C, canonical only: the page's four growths at 0.4 kpc
     C = []; js = [R.SETS['canon'][0], R.SETS['pair'][1]] + R.SETS['canon'][1:]
     if all(get(j) for j in js):

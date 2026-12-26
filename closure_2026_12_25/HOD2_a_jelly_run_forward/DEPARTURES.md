@@ -19,4 +19,4 @@ Termination line: HOD2 departures; information only; adopts nothing; moves no ga
 - **D7.** The first short tests of the charge at rest were read over a window in which the disc was still growing, which looked like a leak of 0.12 in share. The known answers use a window after the growth has ended (D4).
 - **D8.** The 18 rows were first counted by lines in the run file; one row had run twice (same digits) and one was missing. Rows are now counted by name. All 18 are in.
 - **D9.** Addenda [A](ADDENDUM_A.md) and [B](ADDENDUM_B.md) were each committed alone before their runs. Both can only lower a word.
-- **D10.** One more run at 0.3 kpc, on which no line hangs, died without a result at the voted step. It is being tried again at half the step. Cause not known.
+- **D10.** One more run at 0.3 kpc, on which no line hangs, died without a result at the voted step. Tried again at half the step it ran to the end. Why it died was not looked into; the likely reason is a step too long for the stiffest bits on so fine a grid.
