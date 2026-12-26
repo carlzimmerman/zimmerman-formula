@@ -8,7 +8,7 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 import pwo1_gal as g
 E, ROOT = g.E, os.path.abspath(g.H + '/../..'); F = ROOT + '/_external_data/fds1'; W = E + '/mw'; os.makedirs(W, exist_ok=True); LOG = W + '/runs.txt'; GR = [(r, a) for r in (20, 60) for a in (.5, 1.)]; ENV = dict(os.environ, VECLIB_MAXIMUM_THREADS='1')
-def J(f, r, a, T, s=1., mode=0, dt=.0005, seed=1, nc=0, ef=1., ads=.05): return dict(f=f, r=r, a=a, T=T, s=s, mode=mode, dt=dt, seed=seed, nc=nc or 3000 * r, ef=ef, ads=ads)
+def J(f, r, a, T, s=1., mode=0, dt=.0005, seed=1, nc=0, ef=1., ads=.05): return dict(f=f, r=r, a=a, T=T, s=s, mode=mode, dt=dt, seed=seed, nc=nc or 60000, ef=ef, ads=ads)
 key = lambda j: '%(f)s|%(r)g|%(a)g|T%(T)g|s%(s)g|m%(mode)d|e%(ef)g|dt%(dt)g|o%(ads)g|r%(seed)d|n%(nc)d' % j
 done = lambda: dict(l.rstrip('\n').split('\t') for l in open(LOG)) if os.path.exists(LOG) else {}
 mb = lambda: 4 * np.pi * np.load(F + '/map.npy').sum()
@@ -37,6 +37,7 @@ def one(j):
     print('%5.0f s %s %s' % (time.time() - t0, k, ' '.join(re.findall(r'\bV\d+=\S+|share=\S+', r[0]))), flush=True)
 def sets(n, f, s=1.):
     if n == 'known': return [J(f, 20, .5, 0, dt=.00025, ads=0), J(f, 20, .5, 0)]      # as FDS1 ran it; then with this lane's own small steps near the centre
+    if n == 'bits': return [J(f, 60, .5, 2.65, nc=180000)]      # beside: as many bits per unit of supply as FDS1
     if n == 'vote': return [J(f, r, a, T, s) for T in (1.65, 2.65, 3.75, 4.75) for r, a in GR] + [J(f, 20, .5, 7.25, s)]
 FIT = {}
 def fitter():
