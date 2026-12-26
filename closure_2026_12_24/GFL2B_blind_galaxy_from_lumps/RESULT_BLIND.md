@@ -15,6 +15,12 @@ Up to R/2 only (no vote): the same word on both footings.
 
 **What this may say:** in this model, for one mass, the law of a lone galaxy does not hang on a round start. **It is no evidence for the form over ordinary halos in nature.** The control stands off the law because halos this heavy (39 to 77 times the ordinary mass) do; whether real lone galaxies of this mass sit in such halos is not asked. The threshold and the pushed form are built to give the law at rest.
 
+## Note added after the grade, 26 December, by the session that began this program (not blind)
+
+- **The votes were read again** from the stored runs by a separate script written from the frozen page: the same words, every number within 0.0005 dex.
+- **A strict reader may say NOT EVALUABLE.** The frozen page gives that word when a known answer fails. Known answer (ii) passes only with points of an eighth of the weight. With the points the voting runs use, the mean of its three draws is 0.0024 on canonical, over the line of 0.002, and 0.0019 on alt, just under it. (e) failed once and passed after the mend, before any vote.
+- Nothing else on this page was changed.
+
 ## The miss d, dex (plus is too heavy; the line is 0.10)
 
 | canonical, kpc | 10 | 15 | 20 | 30 | 40 | 50 | 60 | R/2 = 78 | R = 155 |
