@@ -38,6 +38,7 @@ def one(j):
 def sets(n, f, s=1.):
     if n == 'known': return [J(f, 20, .5, 0, dt=.00025, ads=0), J(f, 20, .5, 0)]      # as FDS1 ran it; then with this lane's own small steps near the centre
     if n == 'bits': return [J(f, 60, .5, 2.65, nc=180000)]      # beside: as many bits per unit of supply as FDS1
+    if n == 'late': return [J(f, 20, 1., T, s) for T in (7.25, 10.)]      # DEPARTURES.md, D20: the growth that passes at 3.75 and 4.75, at 7.25 and beyond
     if n == 'vote': return [J(f, r, a, T, s) for T in (1.65, 2.65, 3.75, 4.75) for r, a in GR] + [J(f, 20, .5, 7.25, s)]
 FIT = {}
 def fitter():

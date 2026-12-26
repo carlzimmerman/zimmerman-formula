@@ -1,16 +1,16 @@
-"""PWO1: the page's word per footing (FROZEN_CRITERIA.md section 4) from the five tests, the sabotages and the rows. Run pwo1_grade1.py, pwo1_cl.py grade, pwo1_mw.py grade, pwo1_sat.py grade and pwo1_members.py before it.
+"""PWO1: the page's word per footing (FROZEN_CRITERIA.md section 4) from the five tests, the sabotages and the rows. Run pwo1_grade1.py, pwo1_cl.py grade, pwo1_mw.py grade, pwo1_sat.py grade (with PWO1_MEND=1) and pwo1_members.py before it.
 python3 -B pwo1_grade.py -> pwo1_grade.out. Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled"""
 import json, os, re
 import numpy as np
 import pwo1_gal as g, pwo1_grade1 as g1, pwo1_mw as mw
 E, OUT = g.E, []; say = lambda x='': (print(x), OUT.append(x)); js = lambda p: json.load(open(E + '/' + p)) if os.path.exists(E + '/' + p) else {}
-CL, SAT, MEM, MR = js('cl/words.json'), js('sat/words.json'), js('members.json'), mw.done(); GT = {0: 3.75, 1: 4.75, 3: 7.25}
+CL, SAT, MEM, MR = js('cl/words.json'), js('sat/words_mended.json'), js('members.json'), mw.done(); GT = {0: 3.75, 1: 4.75, 3: 7.25}
 near = lambda t: {1.65: (2.65,), 2.65: (2.65,), 3.75: (2.65, 4.75), 4.75: (4.75,), 7.25: (4.75, 8.25), 8.25: (8.25,), 10.: (8.25,)}[t]
 def both(v): v = list(v); return None if any(x is None for x in v) else all(v)
 def t2(f, d, s): return both(CL.get('%s|T%g_s%g' % (f, x, s)) for t in ((d[1],) if d[0] == 'T' else g.GD[d[1]]) for x in near(t))
 def t3(f, d, s):
     t = d[1] if d[0] == 'T' else GT[d[1]]; t = min(t, 7.25); w = []
-    for r, a in (mw.GR if t < 7 else [(20, .5)]):
+    for r, a in (mw.GR if t < 7 else [(20, .5), (20, 1.)]):      # DEPARTURES.md, D20
         l = MR.get(mw.key(mw.J(f, r, a, t, s)))
         if l is None: return None, 'not run'
         w.append(mw.fit(mw.cold(l))['word'])
@@ -18,7 +18,7 @@ def t3(f, d, s):
 t4 = lambda f, d: SAT.get(f + '|G') if d[0] == 'G' else SAT.get('%s|T%g' % (f, d[1])); t5 = lambda f, d: True if d[0] == 'G' else MEM.get('%s|%g' % (f, d[1]))
 yn = lambda x: 'not run' if x is None else 'PASS' if x else 'no'
 if __name__ == '__main__':
-    say('PWO1: the word per footing. Tests: 1 galaxies, 2 clusters and groups, 3 the Milky Way, 4 satellites, 5 cluster galaxies'); WORD = {}
+    say('PWO1: the word per footing. Tests: 1 galaxies, 2 clusters and groups, 3 the Milky Way, 4 satellites (the mended program, DEPARTURES.md, D19), 5 cluster galaxies'); WORD = {}
     for f in ('canonical', 'alt'):
         say('\n==== %s ====' % f); full, sup, supM = [], [], []
         for s in (1., .7, .5):
