@@ -2,7 +2,7 @@
 # WBM20: what hidden stars add for every mix of orbits, then every known-answer case. Made-up skies only. Finished parts are skipped, so it can be started again after a stop.
 cd "$(dirname "$0")"; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1; N=${2:-4}; O=../../_external_data/wbm20
 kick() { [ -f "$O/kick_$1_$2_${3}1.npz" ] || echo "kick $1 $2 $3"; }
-known() { x=$(echo "$5" | tr -d '=' ); [ -f "$O/known_old-solved-new_$1_$2${x:+_$x}_main_1_$4.npz" ] || echo "known $1 $2 $3 $4 main $5"; }
+known() { local x; x=$(echo "$5" | tr -d '=' ); [ -f "$O/known_old-solved-new_$1_$2${x:+_$x}_main_1_$4.npz" ] || echo "known $1 $2 $3 $4 main $5"; }
 go() { sed 's/ *$//' | xargs -P "$N" -L 1 nice -n 8 python3 -B wbm20_pop.py; }
 FEET="can alt"
 case "$1" in

@@ -54,3 +54,5 @@ Both were put right in the rules before any real sum was formed.
 ## 6. Files
 
 Catalogue: `wbm20_find.py`, `wbm20_census.py`, `wbm20_grade.py`. Population and what Gaia shows: `wbm20_fit.py`, `wbm20_hide.py`, `wbm20_left.py`, `wbm20_checks.py`. Reading: `wbm20_pop.py`, `wbm20_read.py`. Second program: `second_program/SECOND.md`. The sum itself: [WBM18](../WBM18_a_reading_without_orbit_shapes/README.md). Tables stay outside the repository.
+
+**Added 2026-12-26:** the repair is done, see [WBM21](../WBM21_hidden_share_by_sign/RESULT.md): LEANS NEWTON, FRAGILE, after the fact and on the same pairs. This page's own word stays CANNOT TELL.
