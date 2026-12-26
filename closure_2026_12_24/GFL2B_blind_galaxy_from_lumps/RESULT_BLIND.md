@@ -90,6 +90,7 @@ All pass as the page asks before the vote; one failed first.
 4. Runs were cut twice, by a restart of the computer and by another session's mistake, and went on from their last stored steps. All twelve runs the grade reads reach the last reading ([whole.out](whole.out)).
 5. How the fine part is widened, and where the ball begins, were changed while starts were being chosen, from runs without a push.
 6. 1008 was voted while the other starts were still being chosen. Its pull was read only with all the others.
+7. *(Added 26 December by the audit [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md), not by this lane's session.)* One setting was changed on 24 December, with the programs and before any voting run, and the plan was edited without saying so: inside a common step a point's meetings are worked off once half its odds pass 0.2, not once its odds pass 0.05, which is eight times later. At the end of each common step all are worked off, as before. Known answer (e) ran with the new setting and passes; meetings made over asked for were 1.001 / 1.000.
 
 ## Starts
 

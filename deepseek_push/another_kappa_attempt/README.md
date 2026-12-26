@@ -9,6 +9,13 @@
 > are the ones in this block and in the addenda of K5/K7/K8 and the frozen criteria (TVP-T
 > correction, R4 c₂=1/15 and 1/20, CMB shift ≤6.7e-12, EFE O(μ⁴)). Independent audit findings
 > and corrections are recorded in `paper/README.md` and the notes' addenda.
+>
+> **Note added 26 December 2026 by the audit [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md).**
+> "DERIVED given" means: grant the three inputs, and 1/2 follows. None of the three has itself been
+> derived. TVP-T alone, with a₀ put equal to its scale, already gives κ = 0.4607, and the TVP-3 reading
+> was written down when the answer was known; the paper says both. The hunts of 22 and 24 December found
+> nothing from which the three would follow ([MGK2](../../muse_glimmer_push/KAPPA_PUSH/MGK2_hunt_census/RESULT.md),
+> [kappa_1000](../../kappa_1000/README.md)). The record as a whole counts κ = 1/2 as **fitted, not derived**.
 
 Lane `deepseek_push/another_kappa_attempt` (2026-12-16). Information only; adopts nothing;
 changes no gate word; **kappa = 1/2, 5.41, L\* FITTED**; footings never pooled.
