@@ -4,6 +4,8 @@ Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* F
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "WBM20_companion_census"))
 from wbm20_read import *
 HERE = Path(__file__).resolve().parent; OUT21 = O20.parent / "wbm21"
+import os; ANG = float(os.environ.get("WBM21_ANG", 0))              # addendum A1: pairs closer than this on the sky [arcsec], and pairs with RUWE 1.10 and over, are left out of the fit
+if ANG: OUT21 = OUT21 / "a1"; OUT21.mkdir(parents=True, exist_ok=True)
 REDGE = (0, 1.02, 1.05, 1.10, 9)
 
 
@@ -15,13 +17,13 @@ def share(f, F): return f * F / (1 - F + f * F)                      # a kind of
 
 def kinds(Ds, J, how="full+brightness"):
     """what the odds of a hidden star may depend on: columns Z (no set), and a class number for counting the fast pairs"""
-    r = np.concatenate([R18.ruwes(k, D) for k, D in Ds.items()]); s = np.digitize(r, REDGE) - 1; ld = np.log(J["d"] / 250); one = np.eye(4)[s][:, 1:]; far = np.digitize(J["d"], (180, 300))
+    r = np.concatenate([R18.ruwes(k, D) for k, D in Ds.items()]); s = np.digitize(r, REDGE) - 1; ld = np.log(J["d"] / 250); one = np.eye(4)[s][:, 1:3 if ANG else 4]; far = np.digitize(J["d"], (180, 300))
     Z = {"set": np.zeros((len(r), 0)), "signs": one, "signs+distance": np.c_[one, ld], "full": np.c_[one, ld, one * ld[:, None]], "full+brightness": np.c_[one, ld, one * ld[:, None], np.concatenate([bright(D) for D in Ds.values()]) / 2 - 7.5]}[how]; return Z, s * 3 + far
 
 
 def fit21(D, Zk, y, u, B, T, NL, use=None, uc=UC, beta=None, free_m=True, sigc=SIGC, sigf=SIGF, full=False):
     """WBM20's fit with the odds of a hidden star = census x exp(a_set + Z z), Z from `kinds` (signs, distance, both together). One mass scale A a set. Fast pairs (UL to UT, no bound pair reaches there) are counted by set, sign and distance: Poisson, with one common error sigf a set for the mix of orbits. All at once, Gauss-Newton. p = beta, m, c, A (sets), a (sets), z (kinds), h (sets, the common errors)"""
-    j = UCS.index(uc); lm = np.log(D["M"] / 1.4); ls = np.log(D["s"] / 2); o = np.isfinite(y) & np.isfinite(u); o = o if use is None else o & use; G = np.unique(D["grp"][o]); ng = len(G); gi = np.searchsorted(G, np.clip(D["grp"], G[0], G[-1])); (Z, cl), nr = Zk, 100
+    j = UCS.index(uc); lm = np.log(D["M"] / 1.4); ls = np.log(D["s"] / 2); o = np.isfinite(y) & np.isfinite(u) & ((ANG == 0) | ((D["s"] * 1000 >= ANG * D["d"]) & (Zk[1] < 9))); o = o if use is None else o & use; G = np.unique(D["grp"][o]); ng = len(G); gi = np.searchsorted(G, np.clip(D["grp"], G[0], G[-1])); (Z, cl), nr = Zk, 100
     eg = np.eye(ng); X = np.concatenate([eg[gi], Z], 1); nx = X.shape[1]; key = gi * nr + cl; KN, ki = np.unique(key[o], return_inverse=True); nq = len(KN); kk = np.full(len(y), 0); kk[o] = ki; kg = KN // nr
     p = np.r_[.4 if beta is None else beta, 0., 0., np.ones(ng), np.full(ng, .3), np.zeros(nx - ng), np.zeros(ng)]; P0_ = np.zeros(len(p)); S0 = np.full(len(p), np.inf); S0[2] = sigc; S0[-ng:] = sigf; S0[3 + 2 * ng:3 + ng + nx] = 2.; S0[3 + ng:3 + 2 * ng] = 2.; on = np.ones(len(p), bool); on[0] = beta is None; on[1] = free_m; ix = slice(3 + ng, 3 + ng + nx)
     for it in range(16):

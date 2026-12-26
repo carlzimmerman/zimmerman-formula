@@ -2,7 +2,7 @@
 Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 from wbm21_lib import *
 foot = "can"; N = counts(); V = {k: R18.motions(k) for k in SETS}; Ds, J, T, B, NL = together(SETS, foot, "main"); y, u = [np.concatenate(x) for x in zip(*[y_of(D, V[k], N, 1.17) for k, D in Ds.items()])]
-r = np.concatenate([R18.ruwes(k, D) for k, D in Ds.items()]); G = np.concatenate([bright(D) for D in Ds.values()]); g = grades(Ds); pull = J["gN"] / W.A0[foot]; strong = pull > 6
+r = np.concatenate([R18.ruwes(k, D) for k, D in Ds.items()]); G = np.concatenate([bright(D) for D in Ds.values()]); g = grades(Ds); pull = J["gN"] / W.A0[foot]; strong = (pull > 6) & ((ANG == 0) | ((J["s"] * 1000 >= ANG * J["d"]) & (r < 1.1)))
 print("strong pairs", strong.sum())
 for nm, cl in [(h, kinds(Ds, J, h)) for h in ("set", "signs", "signs+distance", "full", "full+brightness")]:
     for be in (0., 1.):
