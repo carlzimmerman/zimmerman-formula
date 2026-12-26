@@ -80,4 +80,4 @@ Companions of galaxies, the Milky Way, two galaxies that meet, discs, planets, t
 
 ## Files
 
-`settled.c` (program one), `runs.py lines [both]` (S1 to S5) and `runs.py <grid>` (zone edges), `light_settled.py canonical|alt [beside|mended]`, `second_settled.py sums|runs|read|many|readmany [mended]` (program two), `fixes.py`, `weigh.py`, `kick.py`. The runs (5 MB) stay outside git in `_external_data/one_pull_settled`; each grid takes a minute or two on a free machine.
+`settled.c` (program one), `runs.py lines [both]` (S1 to S5) and `runs.py <grid>` (zone edges), `light_settled.py canonical|alt [beside|mended]`, `second_settled.py sums|runs|read|many|readmany [mended]` (program two), `fixes.py`, `weigh.py`, `kick.py`. Where the zone ends in every run: [zone_edges.out](zone_edges.out). The runs (5 MB) stay outside git in `_external_data/one_pull_settled`; each grid takes a minute or two on a free machine.
