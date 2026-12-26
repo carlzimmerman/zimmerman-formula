@@ -2,11 +2,18 @@
 
 **On Carl's request.** A summary of committed results, not a new measurement. Information only: adopts nothing, moves no gate word. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are canonical / alt, never pooled. (F) = FRAGILE: another fair choice changes the word.
 
+> **Put right on 26 December.** This page leaned too far to ordinary gravity.
+> - **On the gates the two are level.** Ordinary gravity with a cold field meets 10 of 17, but one of these needs a sign-off that has not been given. Form B, the law with cold halos put in by rules, meets 9, and 13 with the measuring teams' own errors counted, four of them fragile ([FTC1](../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)); no such count was found for the other.
+> - **The three failures below belong to the calm-charge action,** not to form B.
+> - **Whether halos give the pattern has been tested since:** CANNOT TELL by the frozen rule; with errors in our lists mended it does, FRAGILE and found after the reading ([PLG1](PLG1_does_the_law_come_out_by_itself/RESULT.md), [STW1](STW1_same_discs_two_ways/RESULT.md)).
+> - **So neither is a clear winner.** Form B is the sharper of the two: one a0 for all lone discs. It still has no equation for its halos. The other picture's halos are weighed or fitted differently from test to test, and where one set went through several tests at once, none passed them all.
+> - The fuller page is [what explains what](WHAT_EXPLAINS_WHAT_2026-12-25.md).
+
 ## In three sentences
 
 1. **The pattern is real:** in lone disc galaxies the pull that is seen follows from the ordinary matter that is seen, through one number, a0.
 2. **On this record it is not a new law of gravity.** Used that way, on ordinary matter alone, it fails in most places it was tried away from lone discs.
-3. **What fits best is ordinary gravity with a cold field and dark energy.** The pattern is then most likely a result of how galaxies sit in their halos, and that last step is not shown here.
+3. **What carries the rest is not settled.** Either the law with cold halos put in by rules (form B), or ordinary gravity with a cold field, where the pattern would come from how galaxies sit in their halos. On the gates the two are level, and neither is complete. *(Changed on 26 December; it said that ordinary gravity fits best.)*
 
 **So no complete new theory has been found, and kappa = 1/2 has not been derived.**
 
@@ -37,7 +44,7 @@ The action on record ([STA1](STA1_a_push_that_redshifts/RESULT.md)) gives the la
 
 All three come from the extra push or from the rules for how it breaks. Without the push they do not arise.
 
-## The equation that is left
+## The equation without a push
 
     S = integral sqrt(-g) [ c^4 R/(16 pi G) - |d Phi|^2 - (m c/hbar)^2 |Phi|^2 - rho_DE c^2 ] + S_ordinary matter
 
