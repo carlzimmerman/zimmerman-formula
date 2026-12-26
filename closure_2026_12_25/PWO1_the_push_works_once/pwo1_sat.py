@@ -15,8 +15,10 @@ def held(b, x, seed=11):
         v[bad] = rng.normal(size=(bad.sum(), 3)) * sg[bad][:, None]
     return v - v.mean(0)
 M = {'__file__': SRC, '__name__': 'hps1b', 'held': held}
-t = open(SRC).read(); t = rep(t, 'vc=np.zeros_like(xc)+v0;', 'vc=held(b,xc)+v0;'); t = rep(t, 'hh=m.push(rho,m.ywall(Mi,ci,he),he); its.append(m.it); hh=m.nodes(hh-he.astype(f4)[:,None,None,None])*f4(b.a0)', 'm.it=0; m.err=0.; its.append(0); hh=0*g'); t = rep(t, "if off_>10: end='lump';break", ''); t = rep(t, 'bad=R>2*Rh or S<.6*sat[\'sig\'] or off_>10', 'bad=R>2*Rh or S<.6*sat[\'sig\']'); exec(compile(t, SRC, 'exec'), M)
-fn = lambda f, n, k: E + '/%s_%s_%s.json' % (k, f, n)
+t = open(SRC).read(); t = rep(t, 'vc=np.zeros_like(xc)+v0;', 'vc=held(b,xc)+v0;'); t = rep(t, 'hh=m.push(rho,m.ywall(Mi,ci,he),he); its.append(m.it); hh=m.nodes(hh-he.astype(f4)[:,None,None,None])*f4(b.a0)', 'm.it=0; m.err=0.; its.append(0); hh=0*g'); t = rep(t, "if off_>10: end='lump';break", ''); t = rep(t, 'bad=R>2*Rh or S<.6*sat[\'sig\'] or off_>10', 'bad=R>2*Rh or S<.6*sat[\'sig\']'); MEND = 'm' if os.environ.get('PWO1_MEND') else ''      # DEPARTURES.md, D19: the mesh pushes a lone body about; with PWO1_MEND=1 the body's own forces are made to sum to nothing at every step
+if MEND: t = rep(t, '        if host: H.add(xc,ac,1-lam,1.); H.add(xs,as_); H.add(xo_,ab)', '        A=(mc@ac+b.GMb/G*ab.mean(0))/(mc.sum()+b.GMb/G); ac-=A; as_-=A; ab-=A\n        if host: H.add(xc,ac,1-lam,1.); H.add(xs,as_); H.add(xo_,ab)')
+exec(compile(t, SRC, 'exec'), M)
+fn = lambda f, n, k: E + '/%s%s_%s_%s.json' % (MEND, k, f, n)
 def one(a):
     f, i, k, cap = a; s = M['satellites']()[i]; p = fn(f, s['name'], k)
     if os.path.exists(p): return
@@ -34,11 +36,11 @@ if __name__ == '__main__':
         say('PWO1, test 4: satellites with their charge on all-round orbits, in the host\'s pull, no push, followed to today (at most 10 billion years, in today\'s host all the time). Torn: size over twice, or spread under 0.6 of the measured one, or stars and charge parted')
         for f in ('canonical', 'alt'):
             a = [json.load(open(fn(f, s['name'], 'alone'))) for s in M['satellites']() if os.path.exists(fn(f, s['name'], 'alone'))]; r = [json.load(open(fn(f, s['name'], 'run'))) for s in M['satellites']() if os.path.exists(fn(f, s['name'], 'run'))]; r = [o for o in r if o['T'] > .01]
-            if a: q = [max(abs(o['R'] / o['R0'] - 1), abs(o['S'] / o['S0'] - 1)) for o in a]; say('%s known answer 6, %s: %d bodies alone for 1 billion years keep size and spread, the worst to %.0f per cent (line 15)' % ('PASS' if max(q) <= .15 else 'FAIL', f, len(a), 100 * max(q)))
+            if a: q = [max(abs(o['R'] / o['R0'] - 1), abs(o['S'] / o['S0'] - 1)) for o in a]; say('%s known answer 6, %s: %d bodies alone for 1 billion years keep size and spread, the worst to %.0f per cent (line 15); their centres wander by themselves, middle %.2f, most %.2f kpc' % ('PASS' if max(q) <= .15 else 'FAIL', f, len(a), 100 * max(q), np.median([o['off'] for o in a]), max(o['off'] for o in a)))
             if not r: continue
             n = len(r); b = [o['name'] for o in r if torn(o)]; l = [o['name'] for o in r if o['broken']]; say('  %-9s %d inside the host; torn %d %s; by the letter of HPS1\'s line, which also counts being 10 kpc from where a point would be on its orbit, %d %s' % (f, n, len(b), b, len(l), l))
             for o in sorted(r, key=lambda o: -o['T']): say('      %-20s inside for %5.2f, read at %5.2f: size %.2f of today\'s, spread %.2f of the measured, charge still with it %.2f, off a point\'s orbit by %.1f kpc%s' % (o['name'], o['T'], o['tmesh'], o['R'] / o['Rh'], o['S'] / o['sig'], o['left'], o['off'], ' TORN' if torn(o) else ''))
             for t in TT: early = [o['name'] for o in r if o['T'] > NOW - t and o['T'] < 9.99 or (o['T'] >= 9.99 and NOW - t < 9.99)]; k = len(set(early) | set(l)); kb = len(set(early) | set(b)); W['%s|T%g' % (f, t)] = bool(k / n < .25); say('    form T %-5g already inside while still calm %2d; with those broken by the letter %2d of %d: %s, %s (beside, with the torn ones only: %d, %s)' % (t, len(early), k, n, word(k / n), 'PASS' if k / n < .25 else 'no', kb, 'PASS' if kb / n < .25 else 'no'))
             al = [o['name'] for o in r if o['T'] >= 9.99]; say('    beside: %d have been inside for all of the 10 billion years followed; if they were there from the start they would count as broken at every value of form T: %d of %d, %s' % (len(al), len(set(al) | set(l)), n, word(len(set(al) | set(l)) / n)))
             W[f + '|G'] = bool(len(l) / n < .25); say('    form G: each came in after its own hand-over: %d of %d broken by the letter: %s, %s (beside, torn only: %d, %s)' % (len(l), n, word(len(l) / n), 'PASS' if len(l) / n < .25 else 'no', len(b), 'PASS' if len(b) / n < .25 else 'no'))
-        json.dump(W, open(E + '/words.json', 'w')); say('PWO1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled'); open(H + '/pwo1_sat.out', 'w').write('\n'.join(OUT) + '\n')
+        json.dump(W, open(E + '/words%s.json' % ('_mended' if MEND else ''), 'w')); say('PWO1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled'); open(H + '/pwo1_sat%s.out' % ('_mended' if MEND else ''), 'w').write('\n'.join(OUT) + '\n')
