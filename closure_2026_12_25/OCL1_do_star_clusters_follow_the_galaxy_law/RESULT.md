@@ -1,5 +1,7 @@
 # OCL1 RESULT: small star clusters do not follow the galaxies' law. The report that most of them do rests on measuring errors and double stars
 
+> **26 December 2026.** What moved these stars faster than Newton's plain formula was left open here. Newton computed star by star, with hidden doubles and the Galaxy's tide, accounts for it in a weak test, and the stars leave along the line to the Galaxy's centre ([TID1](../../closure_2026_12_26/TID1_does_the_tide_move_small_star_clusters/RESULT.md)). No word here changes.
+
 TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone first; programs, made-up clusters and the writer's page committed before the reading; second program by a writer who saw no number of this one.
 
 ## Words

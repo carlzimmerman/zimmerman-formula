@@ -1,5 +1,7 @@
 # OCL3 RESULT: with Gaia DR4, small star clusters again move far below the galaxies' law, but by our own rules the law is not ruled out here: CANNOT TELL
 
+> **26 December 2026.** What moved these stars faster than Newton's plain formula was left open here. Newton computed star by star, with hidden doubles and the Galaxy's tide, accounts for it in a weak test, and the stars leave along the line to the Galaxy's centre ([TID1](../../closure_2026_12_26/TID1_does_the_tide_move_small_star_clusters/RESULT.md)). No word here changes.
+
 TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. Rules: `FROZEN_CRITERIA.md`, committed alone first. Second program: `second_program/REPORT.md`, its lines written before it opened a motion.
 
 ## Joint words (the same on both footings, the same in both programs)
