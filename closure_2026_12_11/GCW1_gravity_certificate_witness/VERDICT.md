@@ -84,3 +84,10 @@ fail to compile (exit 1, no import error). Anchors: 61 files, SHA-256 unchanged 
 Non-vacuity is consistency, not evidence about nature. The certificate does not derive the action, kappa = 1/2, 5.41 or
 L*. The rows the record has open or narrowed (S2b, S12d, S14b, S18 for the held sector) and the DRV1 counts are not
 moved. The gate card is untouched: 10 PASS, 4 FAIL, 2 NOT DECIDED, 1 NO-GO.
+
+## Added 2026-12-25: for the law of galaxies this certificate is circular
+
+The law stands among the premises. `cap` in [FPC1](../../closure_2026_12_10/FPC1_first_principles_chain/FPC1.lean) is 1/g_d = 1/g + 1/a0, which is the law itself; kappa = 1/2 (`vac`) and X = 5.41 stand
+there too; and the first of the seven conclusions, `PremiseList P`, is the list of premises. [TRUSTED_BASE](TRUSTED_BASE.md) lists `cap` as a postulate, but this page did not say in words what that means: **the certificate is no
+proof of the law of galaxies, and should not be quoted as a certificate of gravity.** What it does show stands: the premises do not contradict each other, and what follows from them for the background, the clock and a black hole.
+What can be proved from Einstein's equations, and how strong a premise it takes, is in [NCC1](../../closure_2026_12_25/NCC1_what_the_law_of_galaxies_takes/RESULT.md). No file that is built here was changed.
