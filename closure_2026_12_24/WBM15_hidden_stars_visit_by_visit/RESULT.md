@@ -45,7 +45,7 @@ FRAGILE: five of nine rows change a word here, four in the second program.
 - **The two programs see the same bends.** They differ in what they set against them, so A has no word.
 - **Chance.** Turned signs, taken as they are, make 46 pairs over the line; the second program matched the noise better and gets 32. On its own made-up skies the first recipe gives 0.76 where the truth is 1, so the first program's F is too low.
 - **Strong bends.** In the first program's skies Gaia's image number (RUWE, cut at 1.4) climbs too little with the bend: 1.06 at D of 50 to 100, where the real stars have 1.21 (`wbm15_ruwe_check.out`). So those skies keep strong bends that our own cut takes out. The second program tied RUWE to the real misfit. Its row is the better one.
-- What is left falls faster than any mix: Gaia's lists had taken bending stars out (cut 12, 560 pairs). How many hidden stars there are in the sky does not follow from this.
+- What is left falls faster than any mix: Gaia's lists had taken bending stars out (cut 12, 482 pairs; 560 before the correction, departure 11). How many hidden stars there are in the sky does not follow from this.
 
 ## B. Do the fast pairs bend?
 

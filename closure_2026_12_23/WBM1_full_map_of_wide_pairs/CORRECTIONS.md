@@ -48,7 +48,10 @@ Every one of them says that its numbers are after the fact and decide nothing. N
 - **DR4FIRST1** version 1.1, the rows on scale against distance. Draft: "The columns with companions came from skies without the cut on fast pairs and should not be used."
 - **DLN1** (10.5281/zenodo.24982789) and **CLS1** (10.5281/zenodo.24764103): their values have no parallax offset. Draft: "With Gaia's offset the pairs within 250 pc move down by 0.0275 / 0.0125."
 - **DR5PRE1** (10.5281/zenodo.24764094), before Gaia DR5 comes out: it does not say which parallaxes will be used. That needs a rule before the data, not after.
-- **PZA1 / DR4RES1** version 2.1 (10.5281/zenodo.25536872): the note is right; a page in its archive quotes 1.03 for hidden stars, which is too high.
+- **PZA1 / DR4RES1** version 2.1 (10.5281/zenodo.25536872): its numbers are right, but it does not say that the registered draw of the last cut is a high one, nor that the two stars' motions were
+  subtracted in a slightly wrong way. A page in its archive quotes 1.03 for hidden stars, which is too high.
+
+**2026-12-24:** all eight corrected versions are written and checked in lane WCN1 (`closure_2026_12_24/WCN1_corrected_wide_pair_notes/`). They are drafts: nothing is deposited, they wait for Carl's yes, and the folder is not in the public copy. Where a draft above and WCN1 differ, WCN1 counts: every number there was made again.
 
 ## Smaller things, open in our own pages
 

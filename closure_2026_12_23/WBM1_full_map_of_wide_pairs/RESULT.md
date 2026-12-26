@@ -35,8 +35,9 @@ weight, and those of the published notes, were looked at again by hand; the othe
 
 **Two new faults, both in the catalogue all lanes share:**
 
-1. **The registered value came from a lucky draw.** The last cut uses random trials with one seed. That seed gave 1.1375 / 1.1575 near; averaged over many trials it is 1.110 / 1.120. Of 200 other seeds about 1 in
-   100 reaches the registered value on canonical, none on alt.
+1. **The registered value came from a lucky draw.** The last cut uses random trials with one seed. That seed gave 1.1375 / 1.1575 near; averaged over 200 other seeds it is 1.119 / 1.126, with a scatter of 0.011 /
+   0.010; 6 of the 200 reach the registered value on canonical, none on alt. (Corrected 2026-12-24, WCN1: this page first said 1.110 / 1.120. That was one list made from many trials,
+   which still turns on a few pairs.)
 2. **The two stars' motions were subtracted as if north and east were the same directions at both.** For wide pairs that adds a speed that is not there. The data show it at 1.7 +- 0.8 (near) and 1.5 +- 0.3 (far)
    times the computed size. Mending it takes 0.02 off near and 0.01 off far.
 
