@@ -42,3 +42,8 @@ The skies scatter by 0.039 against an own error of 0.042: the fit's error is hon
 
 ## Files
 `hbm3.py`, `core.c` (built with `clang -O3 -march=native -ffast-math -shared -o core.dylib core.c`), `hbm3_check.py`, `hbm3_all.sh`, `hbm3_plant_sum.py`, `hbm3_sum.py`, with their outputs. Tables and chains' summaries: `_external_data/hbm3/` (git-ignored).
+
+## Addendum, 2026-12-25: the blind second program (HBM4)
+**CONFIRMED on both footings**: the same word, LOW, with joint middles 0.035 (canonical) and 0.032 (alt) apart, limit 0.06. The second program reads -0.32 [-0.47, -0.16] and -0.35 [-0.50, -0.19].
+
+**Correction: "not fragile" above does not hold on canonical.** Two counted rows change the second program's word there, so canonical is LOW, FRAGILE. Alt stays LOW in every row of both programs. Sample C alone differs by up to 0.105 between the programs, cause not found. It checks code and numerics, not the shared model. Page: `../HBM4_second_program/COMPARISON.md`.
