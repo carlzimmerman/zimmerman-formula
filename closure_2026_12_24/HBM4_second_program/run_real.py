@@ -28,6 +28,6 @@ if __name__=='__main__':
         dd={s:T[s] for s in w}
         if row=='nobright':
             g,K,X=T['C']; b=ld.sn(g,g['W50'])<40; g2={a:([z for z,c in zip(v,b) if c] if a=='spec' else np.asarray(v)[b]) for a,v in g.items()}; dd['C']=(g2,K[b],X[b])
-        t0=time.time(); f,x=md.fit(md.Model(G,dd,ld.A0[ft]*(10 if row=='a0x10' else 1),**o),seed); f.update(footing=ft,row=row,sample=w,seconds=time.time()-t0,n={s:len(dd[s][0]['q']) for s in w})
+        t0=time.time(); f,x=(md.fit_long if w=='AC' else md.fit)(md.Model(G,dd,ld.A0[ft]*(10 if row=='a0x10' else 1),**o),seed); f.update(footing=ft,row=row,sample=w,seconds=time.time()-t0,n={s:len(dd[s][0]['q']) for s in w})
         json.dump(f,open(fn+'.tmp','w'),indent=1); os.replace(fn+'.tmp',fn); print('done',ft,row,w,round(f['rhat'],3),round(f['ess']),flush=True)
     print('all done',k)

@@ -107,15 +107,19 @@ class Model:
 class Chain:
     """adaptive Metropolis; proposals learn in the burn-in only"""
     def __init__(c,m,seed,burn,nfast=4):
-        c.m,c.nf=m,nfast; c.rng=np.random.default_rng(seed); c.p=max((m.start(c.rng) for _ in range(12)),key=m.lnp); c.l=m.lnp(c.p); n=len(c.p); c.F=np.array(m.fast); c.A=np.arange(n); c.sc=[.5,.7]; r=m.hi-m.lo
+        c.m,c.nf,c.pool=m,nfast,None; c.rng=np.random.default_rng(seed); c.p=max((m.start(c.rng) for _ in range(12)),key=m.lnp); c.l=m.lnp(c.p); n=len(c.p); c.F=np.array(m.fast); c.A=np.arange(n); c.sc=[.5,.7]; r=m.hi-m.lo
         C=np.diag((r*.06)**2); c.set(C); H=[]
         for t in range(burn):
             a,f=c.cycle(); g=3/np.sqrt(t+10); c.sc[0]*=np.exp(g*(a-.25)); c.sc[1]*=np.exp(g*(f-.28)); H.append(c.p.copy())
             if t%50==49 and t>=99: c.set(np.cov(np.array(H[len(H)//3:]).T)*.95+np.diag((r*.01)**2))
-        c.x=np.zeros((0,n)); c.acc=[]
+        c.x=np.zeros((0,n)); c.acc=[]; c.H=np.array(H)
     def set(c,C): c.L=[np.linalg.cholesky(C),np.linalg.cholesky(C[np.ix_(c.F,c.F)])]
     def step(c,b,k):
-        q=c.p.copy(); q[b]+=c.sc[k]*2.38/np.sqrt(len(b))*(c.L[k]@c.rng.normal(size=len(b))); lq=c.m.lnp(q); a=np.exp(min(0.,lq-c.l)) if np.isfinite(lq) else 0.
+        q=c.p.copy()
+        if c.pool is not None and c.rng.random()<.5:
+            i,j=c.rng.integers(len(c.pool),size=2); q[b]+=(1. if c.rng.random()<.1 else 2.38/np.sqrt(2*len(b))*c.rng.uniform(.4,1.))*(c.pool[i]-c.pool[j])[b]+1e-5*c.rng.normal(size=len(b))
+        else: q[b]+=c.sc[k]*2.38/np.sqrt(len(b))*(c.L[k]@c.rng.normal(size=len(b)))
+        lq=c.m.lnp(q); a=np.exp(min(0.,lq-c.l)) if np.isfinite(lq) else 0.
         if c.rng.random()<a: c.p,c.l=q,lq
         return a
     def cycle(c): return c.step(c.A,0),np.mean([c.step(c.F,1) for _ in range(c.nf)])
@@ -143,4 +147,20 @@ def fit(m,seed,burn=1500,keep=2500,nchain=2,maxkeep=20000,need=300):
         if (R<1.03 and E>need) or len(ch[0])*1.5>maxkeep: break
     x=np.concatenate([y.x for y in c]); q=np.percentile(x[:,0],[2.5,16,50,84,97.5])
     return dict(q=q.tolist(),half=float((q[3]-q[1])/2),rhat=float(R),ess=float(E),keep=len(ch[0]),acc=[np.mean(y.acc,0).round(3).tolist() for y in c],
+        pars={n:np.percentile(x[:,i],[16,50,84]).round(4).tolist() for i,n in enumerate(m.names)},ok=bool(R<1.03)),x
+
+def fit_long(m,seed,burn=2500,keep=4000,nchain=4,maxkeep=16000,need=800,rmax=1.015,nfast=12):
+    """second sampler for the joint fits: four chains, more cheap steps, and half of all proposals are differences of two
+    points of a store pooled from the four burn-ins and fixed before the first kept draw (every tenth at full length, to
+    cross between separate regions)"""
+    c=[Chain(m,5000*seed+17*i+3,burn,nfast) for i in range(nchain)]
+    pool=np.concatenate([y.H[len(y.H)//3:] for y in c])
+    for y in c: y.pool=pool
+    while True:
+        for y in c: y.run(keep if len(y.x)==0 else len(y.x)//2)
+        ch=[y.x[:,0] for y in c]; R,E=rhat(ch),ess(ch)
+        if (R<rmax and E>need) or len(ch[0])*1.5>maxkeep: break
+    x=np.concatenate([y.x for y in c]); q=np.percentile(x[:,0],[2.5,16,50,84,97.5])
+    return dict(q=q.tolist(),half=float((q[3]-q[1])/2),rhat=float(R),ess=float(E),keep=len(ch[0]),acc=[np.mean(y.acc,0).round(3).tolist() for y in c],
+        chain_q=[np.percentile(z,[2.5,50,97.5]).round(4).tolist() for z in ch],
         pars={n:np.percentile(x[:,i],[16,50,84]).round(4).tolist() for i,n in enumerate(m.names)},ok=bool(R<1.03)),x
