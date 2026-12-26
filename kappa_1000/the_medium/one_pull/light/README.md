@@ -62,7 +62,7 @@ By the frozen rule the word at the smaller share is FRAGILE: with the resting zo
 
 ## What it would take
 
-The light asks for an ending near 164 kpc (134 to 216, WLS1), and a gentle one. This clock's zone ends four to six times farther out for galaxies of 3e10 to 1e11 Msun, because it rests wherever space has stopped stretching. A clock that rests only where matter has settled would be another clock, with one more choice in it. Not written down, not tested.
+The light asks for an ending near 164 kpc (134 to 216, WLS1), and a gentle one. This clock's zone ends four to six times farther out for galaxies of 3e10 to 1e11 Msun, because it rests wherever space has stopped stretching. A clock that rests only where matter has settled would be another clock, with one more choice in it. Not written down, not tested. **Written and tested later the same day:** [settled](../settled/README.md). As first written it fails its own lines; with two repairs its light fits, if a galaxy's lump is light enough.
 
 ## Files
 

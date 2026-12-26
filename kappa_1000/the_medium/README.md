@@ -48,6 +48,8 @@ One thing first: **weight.** Every leaning medium so far, this one included, mus
 
 **And after that:** [one_pull](one_pull/README.md). A clock with two phases gives such a galaxy one extra pull and not two, out to 100 kpc, in two programs. By its own lines it misses, at 300 kpc, where dark energy's push cuts the law. It needs a new field with chosen numbers, small galaxies form late, and clusters stay too light by about two. **Against the measured light round lone galaxies it [fails](one_pull/light/README.md):** its light should drop below zero beyond about 440 kpc, and does not.
 
+**And then:** [settled](one_pull/settled/README.md). A clock whose law works only where matter has settled. As first written NO WAY: the settled zone undoes itself. With two repairs made afterwards a galaxy has one pull and its light fits from 45 to 1,000 kpc, in two programs, but only if its lump weighs no more than about 23 times the mass that gives the spin. Two switches and a mark by hand, a kick at the edge not worked out, clusters still too light. No kappa.
+
 ## Said wrongly on the way
 
 - LINE_FIRST gives the heat as 3 c^2. It is 3 c^3 (c the cap in units of a0); the same at c = 1.
