@@ -34,6 +34,8 @@ By the letter of the rules none is FRAGILE. "At Newton's strength" is not to be 
 | axis against the line to the centre (asked) | +6 +- 4 degrees (+3) | +8 +- 3 degrees (+11) |
 | outflow along it, km/s per kpc (asked) | 8.3 +- 1.0 (7.7) | 9.4 +- 1.0 (5.9) |
 
+The last row is half the difference between the slope along that line and the slope across it, along the turning (said more exactly on 2026-12-26). "8.3 and 9.4" in the answer above is the same number.
+
 - **The axis hangs on no made-up stream.** Without the made-up stretch too it is +5 +- 4 degrees, with 6.5 +- 1.0 km/s per kpc. The reader's own code, from the star lists up, gives 3 to 11 degrees and 6 to 8. Within 2 kpc one cannot see whether the axis turns with a cluster's place in the Galaxy.
 - **Looked for and not found as a cause:** Gaia errors along and across the ecliptic, wrong line-of-sight speeds, strays from the disc (they shear along 45 degrees), swelling, any one eighth of the sky, the 20 weightiest clusters.
 - **Weaker where clusters stand out less clearly, in both programs.** 334 clusters that stand out well in the old catalogue: 0.96 +- 0.12 and 1.42 +- 0.17. The 330 others: 0.35 +- 0.13 and 0.87 +- 0.24. In the same way the 171 clusters OCL1 had read give 1.00 and 1.53, the 493 others 0.41 +- 0.12 and 0.93 +- 0.18. Halves of made-up skies differ by up to 0.23 in the first program, once by 0.48 in the second. Lost fast stars and strays weaken made-up streams too (0.54 to 0.82), but every second star must be a stray to get to 0.45. **Not explained.** Even the weaker halves lie 2.7 to 5.1 errors above nothing.
@@ -73,4 +75,6 @@ By the letter of the rules none is FRAGILE. "At Newton's strength" is not to be 
 - Everything called "after the fact" was looked at once the numbers were known ([AFTER](AFTER/)). No word rests on it.
 
 ## Known before
-Stretched clusters with tails are well known, and for the Hyades a stream along this line had been read ([Oh and Evans 2020](https://arxiv.org/abs/2007.02969)). A search summary says that tails of near clusters lean toward the Galaxy's centre (Zhao and others 2026, A&A 711, A188; not read in full). I found nobody who has read the stream in the motions of many clusters (three searches, no proof).
+Stretched clusters with tails are well known. **Corrected on 2026-12-26:** this page said that a stream along this line had been read for the Hyades ([Oh and Evans 2020](https://arxiv.org/abs/2007.02969)). That was wrong, and the rules page (FROZEN_CRITERIA.md) says the same and stays as committed. Within 10 pc of the middle of the Hyades they found, at about 2 errors, stretching along the turning of the Galaxy and shrinking out of the disc, and nothing measurable along the line to the centre. Only the stars beyond 10 pc spread clearly, along a direction tilted from the centre.
+
+Tails of near clusters lie mostly along the turning ([Risbud and others 2025](https://arxiv.org/abs/2501.17225)); by its summary, one study finds that those of nine clusters tend to lean toward the Galaxy's centre (Zhao and others 2026, A&A 711, A188; not read in full). I found nobody who has read the stream in the motions of many clusters (several rounds of searching, no proof).
