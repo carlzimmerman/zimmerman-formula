@@ -32,7 +32,7 @@ def systems():
                     size = (P ** 2 * (m1 + np.nan_to_num(m2))) ** (1 / 3); point = bool(kind & {"v", "V", "Ch", "Chm", "Chmp", "Chmpr", "Chpm", "Cmp", "Cmpr", "Cpm", "C", "Chp"}); orbit = bool(kind & {"S1", "S2", "E", "A", "V", "s", "s2", "s1", "E*"})
                     if BAD.search(r["Comm"] or "") or not (point or orbit): continue
                     k = "tight" if 3 <= size < 100 else "control" if size < .5 else "test" if 300 <= size < 2000 else None
-                    if k: R.append(dict(sys=i, cls=k, a=size, q=m2 / m1 if m2 > 0 else np.nan, m1=m1, d=d, s=s, V=num(o[vm]), V1=num(r["Vmag1"]), V2=num(r["Vmag2"]), acc="a" in kind, ra=[num(z["RAJ2000"]) for z in (me, b if me is a else a)], dec=[num(z["DEJ2000"]) for z in (me, b if me is a else a)]))
+                    if k: R.append(dict(sys=i, cls=k, a=size, q=m2 / m1 if m2 > 0 else np.nan, m1=m1, d=d, s=s, V=num(o[vm]), M=np.nansum([num(o["Mass1"]), num(o["Mass2"])]), V1=num(r["Vmag1"]), V2=num(r["Vmag2"]), acc="a" in kind, ra=[num(z["RAJ2000"]) for z in (me, b if me is a else a)], dec=[num(z["DEJ2000"]) for z in (me, b if me is a else a)]))
     from astropy.coordinates import SkyCoord
     b = SkyCoord([r["ra"][0] for r in R], [r["dec"][0] for r in R], unit="deg").galactic.b.deg; return [r for r, x in zip(R, b) if abs(x) > 10 and r["d"] < 500]
 
