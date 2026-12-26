@@ -1,4 +1,4 @@
-"""GRH1 runs. python3 -B grh1_run.py PROCS vote|rows|beside ; one small file per run in _external_data/grh1/runs. Information only; adopts nothing; footings never pooled."""
+"""GRH1 runs. python3 -B grh1_run.py PROCS vote|rows|beside|late|row:NAME ; one small file per run in _external_data/grh1/runs. Information only; adopts nothing; footings never pooled."""
 import os, sys, subprocess, time; from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); OLD = os.path.join(HERE, '..', '..', 'closure_2026_12_23', 'GWP14B_blind_drag_and_breaking'); EXT = os.path.join(HERE, '..', '..', '_external_data', 'grh1'); RUNS = EXT + '/runs'; os.makedirs(RUNS, exist_ok=True); sys.path.insert(0, OLD)
 A0 = dict(canonical='9.3603e-11', alt='1.1312e-10'); NS = {'1e9': 6000, '1e10': 6000, '1e11': 12000, '3e11': 16000}; H = ['rat=%d aa=%g tg=%g tau=%g' % (q, a, g, t) for q in (20, 60) for a in (.5, 1) for g, t in ((1.5, .3), (3, 1.5), (6, 2.5))]
@@ -22,6 +22,8 @@ G = lambda r, ms=tuple(NS), hs=range(12): [('g', f, m, i, r) for m in ms for i i
 CL = lambda r: [('c', f, k, e, r) for e in (.4, .25, .6) for k in ('XCOP', 'CLASH') for f in A0] + [('c', f, k, e, r) for e in (.4, .25) for k in ('group1', 'group2') for f in A0]
 FEW = (3, 6, 9, 10); ROWS = ('seed', 'fine', 'wb800', 'wb1000', 'K333', 'K750', 'Bgoes')
 def jobs(w):
+    if w.startswith('row:'): return G(w[4:], ('1e11', '3e11'), FEW) + CL(w[4:])
+    if w == 'late': return G('main', ('1e11', '3e11'), (9, 10, 11, 6, 7, 8))   # part of the vote, quick ones first (D3)
     if w == 'vote': return CL('main') + G('main')
     if w == 'rows': return [a for r in ROWS for a in G(r, ('1e11', '3e11'), FEW) + CL(r)]
     return G('ordinary') + G('stays', ('1e10', '1e11'), range(6, 12)) + [a for r in ('nowall', 'anybreak') for a in G(r, ('1e10', '1e11', '3e11'), FEW) + CL(r)] + CL('ordinary')
