@@ -1,0 +1,15 @@
+"""GRH1 known answers (FROZEN_CRITERIA.md section 4). python3 -B grh1_known.py -> grh1_known.out. Number 5 is read by grh1_grade.py from the runs called stays."""
+import os, re, subprocess; from multiprocessing.pool import ThreadPool; import grh1_build as B
+E = B.EXT; O = os.path.join(E, '..', 'gwp14b', 'gal'); LAW = 'k=500 q=.15 wb=900'; A0 = dict(canonical='a0=9.3603e-11', alt='a0=1.1312e-10'); bad = 0; out = []
+def sh(p, a): return subprocess.run(['nice', '-n', '10', p] + a.split(), capture_output=True, text=True).stdout.strip()
+def say(c, x): global bad; bad += not c; out.append(('PASS  ' if c else 'FAIL  ') + x); print(out[-1], flush=True)
+ST = {tuple(x.split('|')[1:4]): x.split('|')[4].strip() for x in open(os.path.join(E, '..', 'gwp14b', 'gal_vote.txt'))}; S1 = (('canonical', '1e10', '7', 'rat=60 aa=0.5 tg=3 tau=1.5'), ('alt', '1e9', '3', 'rat=20 aa=1 tg=1.5 tau=0.3'))   # stored voting runs, histories by GWP14B's galrun.py
+C1 = (('alt', 'mb=1e10 n=3000 rat=60 aa=1 tg=1.5 tau=.3 wb=350'),); n = lambda s: re.sub(r' heat=\S+', '', re.sub(r' (m2|hist)=.*', '', s)); heat = lambda s: float(re.search(r' heat=(\S+)', s)[1])
+j0 = [(E + '/gal', f'{LAW} {A0[f]} mb={m} n=6000 {z} kin=1 born=1 b=0 rest=0 bg=1') for f, m, i, z in S1]; j1 = [(p, f'{LAW} {A0[f]} {z} {e}') for f, z in C1 for p, e in ((O, ''), (E + '/gal', 'kin=1 born=1 b=0 rest=0 bg=1'))]; j4 = [(E + '/gal', f'test=9 mb={m} n=6000 kin=1 tend=5 {LAW} {A0[f]}') for f in A0 for m in ('1e10', '1e11')]
+C3 = [(f, x) for f in A0 for x in ('k=500 wb=900', 'k=2000 wb=900', 'k=500 wb=250', 'k=500 wb=250 bsc=0 seed=2')]; j3 = [(E + '/gal', f'test=6 cm=1e12 rb=200 tend=8 n=3000 eps=.5 ad=.03 kin=1 q=.15 {A0[f]} {x}') for f, x in C3]
+with ThreadPool(6) as p: R = p.starmap(sh, j1 + j0 + j4 + j3)
+for (f, m, i, z), b in zip(S1, R[2:4]): a = ST[f, m, i]; same = re.sub(' hist.*', '', a) == re.sub(' m2=.*', '', b); say(same, f"1. GWP14B's law put back, {f} {m} Msun history {i}, against its stored voting run: the printed line is {'the same' if same else 'NOT the same'}")
+a, b = R[:2]; say(n(a) == n(b) and abs(heat(b) / heat(a) - 1) < .005, f"1b. the same with breakings ({re.search(r'brk=(\d+)', a)[1]}), {C1[0][0]} {C1[0][1]}, against its program: all else the same, warmth of the breakings {heat(b) / heat(a):.4f} of it (D2)")
+for (_, a), s in zip(j4, R[4:8]): w = float(re.search(r'depth (\S+)', s)[1]); d = float(re.search(r'worst (\S+)', s)[1]); say(abs(w - 1) < .03, f"2. wall, {a.split()[1]} {a.split()[-1]}: depth over 3 (G a0 N)^(1/2) {w:.4f}"); say(abs(d) < .05, f"4. a law halo put in at rest, {a.split()[1]} {a.split()[-1]}: worst miss after 5 Gyr {d:+.4f} dex")
+for (f, x), s in zip(C3, R[8:]): v = float(re.search(r'stray (\S+)', s)[1]); say(v < .01, f"3. lone ball of loose charge, {f} {x}: stray {v:.5f}; {s[s.index('soft'):]}")
+out.append(f'KNOWN ANSWERS 1 to 4: {bad} FAIL'); print(out[-1]); open(B.HERE + '/grh1_known.out', 'w').write('\n'.join(out + ['GRH1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled']) + '\n')

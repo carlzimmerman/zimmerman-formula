@@ -1,0 +1,4 @@
+"""GRH1: the patched cluster program with the old law gives GWP14B's stored cluster back. python3 -B grh1_known_cl.py -> grh1_known_cl.out"""
+import sys, ctypes as C, numpy as np, grh1_run as R, model as M
+a = np.load(R.OLD + '/../../_external_data/gwp14b/cl_vote_XCOP_canonical_0.4.npz'); M.lib = C.CDLL(R.EXT + '/shell.so'); b = M.cluster('XCOP', 'canonical', .4, **M.SETTING); x = float(np.abs(b[0] / a['K'] - 1).max())
+s = f"{'PASS' if x < 1e-12 else 'FAIL'}  old law in the patched cluster program, X-COP like, canonical, history 0.4: largest difference of the cold pull from GWP14B's stored run {x:.1e}"; print(s); open(R.HERE + '/grh1_known_cl.out', 'w').write(s + '\nGRH1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled\n'); sys.exit(x >= 1e-12)
