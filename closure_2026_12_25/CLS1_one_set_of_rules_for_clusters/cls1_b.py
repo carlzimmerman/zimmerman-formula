@@ -27,5 +27,9 @@ if __name__ == "__main__":
             R = {k: [got(k, f, s, tg) for s in FIRST[k]] for k in KD}
             if any(o is None for k in KD for o in R[k]): out.append(nm); continue
             [line(R[k][0], k, FIRST[k][0]) for k in KD]; row(nm + ", first starts", W1.word(ob, f, R, Wf), w1[0])
-        P("      rows not run: %s" % ("; ".join(out) or "none")); P("  WORD %s: %s%s, one program\n" % (f, w[0], ", FRAGILE (%s)" % "; ".join(fr) if fr else "")); J[f] = dict(word=w[0], C100=w[1], C300=w[2], control=[w[5], w[6]], fragile=fr, not_run=out, heaviest=w[4])
+        ok = {k: [i for i, o in enumerate(O[k]) if o["body"] >= .6] for k in KD}; HI = ["LUMPY CLUSTERS COME OUT", "IN DOUBT", "THEY DO NOT"]; last = w[0]      # D11: a start whose body went off with a small group; the row can only lower the word
+        if any(len(ok[k]) < len(O[k]) for k in KD):
+            if all(ok[k] for k in KD): x = W1.word(ob, f, {k: [O[k][i] for i in ok[k]] for k in KD}, {k: [W[k][i] for i in ok[k]] for k in KD}); row("(D11) only starts with a full body", x, w[0]); last = max((w[0], x[0]), key=HI.index)
+            else: P("      (D11) no start of one kind has a full body"); last = max((w[0], "IN DOUBT"), key=HI.index); fr.append("no full body")
+        P("      rows not run: %s" % ("; ".join(out) or "none")); P("  WORD %s: %s%s%s, one program\n" % (f, last, ", by the page alone %s" % w[0] if last != w[0] else "", ", FRAGILE (%s)" % "; ".join(fr) if fr else "")); J[f] = dict(word=last, by_the_page=w[0], C100=w[1], C300=w[2], control=[w[5], w[6]], fragile=fr, not_run=out, heaviest=w[4])
     P(END); open(HERE + "/cls1_b.out", "w").write("\n".join(LG) + "\n"); json.dump(J, open(HERE + "/cls1_b.json", "w"), indent=1)
