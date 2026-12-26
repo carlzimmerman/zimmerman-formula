@@ -126,6 +126,8 @@ governs how the wide binaries are scored. Since it was written:
   It is the one DR4 test that can separate form B from a dark-matter halo; wide binaries cannot, because both predict Newtonian
   orbits there. Said against interest in the seal note: on Gaia DR3 a fitted NFW halo scores better than form B. The addendum's
   list of Milky Way rows that are not scored (vertical structure, local density, Oort constants, K_z) is unchanged.
+  **Correction (26 December 2026).** Not so for form B: the same decision of 24 November registers its vertical rows, the local density among them, as rows that
+  can only count against it. One does, on canonical: item 20.
 - **Every outcome is registered in advance**, with a like-for-like test of form B against a halo predicted in advance
   ([2026-11-28](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28_DR4_LAST_PREDATA_ITEMS.md),
   [2026-11-28b](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-28b_DR4_LIKE_FOR_LIKE.md); v1.2, DOI [10.5281/zenodo.24641587](https://doi.org/10.5281/zenodo.24641587)).
@@ -137,6 +139,9 @@ governs how the wide binaries are scored. Since it was written:
   reads LEVEL, and Gaia DR4 read LEVEL on 2 December
   ([`DR4LFC1`](closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/CORRECTION.md);
   [band scan](closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/BAND_SCAN_2026-12-18.md)).
+  The deposit carries the correction since 26 December: version 1.3, DOI [10.5281/zenodo.25667533](https://doi.org/10.5281/zenodo.25667533). It adds that a single speed could prefer form B
+  too (224 ± 1.5 km/s at the Sun's radius would), and what the test has read since: of four published measurements none prefers form B, two are level, and two
+  prefer the halo predicted in advance, one on each footing.
 - This block does not re-audit the two items the addendum lists as not yet done on 2026-11-15; see `dr4_push_2026_11_05/` and
   the deposits above.
 
@@ -273,6 +278,18 @@ gives the same words each time. All are FRAGILE: star masses and the sizes of th
 dark energy beside the law; this does not test that. **Corrected 24 December 2026:** the 3.3 and 3.4 errors on 8,523 discs may no longer be quoted alone. The way line widths were read adds about 0.055 dex to that slope. Compared as lines, the same discs do not break the law, nor ordinary halos tied to star mass,
 and two programs do not agree on how much of the trend is left ([LWT1](closure_2026_12_24/LWT1_line_width_reading/RESULT.md)). The miss at the edge of 164 galaxies with measured curves uses no line widths and stays.
 
+**20. A registered row excludes form B on the canonical footing, and this page did not say so (entered 26 December 2026; a correction; the card has not moved).** Item 5 said that the Milky Way's vertical rows, the
+local density among them, are not scored. For form B that was wrong. The decision of [24 November 2026](prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md) (section 2), made before the data, registers them as rows
+that can only count against it, and the deposited registration says so too. One does. Khoperskov et al. (arXiv:2612.26826, Gaia DR4) find 0.0117 ± 0.0008 solar masses of dark matter per cubic parsec near the Sun. That reads
+**EXCLUDED (vertical) on canonical**, 3.61 sigma above form B's nearest sealed value, and **NO VERDICT on alt**, at 2.34 (3.03 for one of the paper's two solutions alone)
+([DR4LIT7](deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score/RESULT.md), 20 December). That the paper takes its halo to be round does not explain it away
+([DR4LIT8](deepseek_push/AGENTS_2026_12_21_DR4_SWING3/DR4LIT8_spherical_equivalent_p3/RESULT.md)), and the round reading adopted on [21 December](prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21_ROUND_READING.md) leaves it standing. The same paper's column of matter
+within 1.1 kpc of the plane reads NO VERDICT on both.
+*How firm:* it rests on one paper, whose error leaves out systematic ones; 0.0006 more would lift the label. Ordinary halos lie below that density too, the one fitted to earlier data by 2.82 sigma and the one predicted in advance by 2.0,
+though no rule was registered for them ([check](closure_2026_12_18/DR4OC1_v1_3_correction/dr4oc1_v1_3_rows.out), section D).
+**No gate counts this row.** Gate G12 counts speeds only (item 16). The file that set that rule on 21 December lists this paper's speed, level, among what was known, and leaves out its density, though that label was a day old. The blind reader of the
+card pointed at it on 23 December ([FTC1B](closure_2026_12_23/FTC1B_blind_final_theory_card/RESULT_BLIND.md), 5a, point 2). With this row counted, G12 would read FAILS on canonical too. Whether it should count is Carl's to decide.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
@@ -293,7 +310,7 @@ to 11, with Arm A as the latest target. Those lines are history and are left as 
   2026-11-15, first note). The gaps the registry map left open are settled by the second note of that day.
 - **What DR4 can and cannot do.** In the registry map's words: "A Newtonian sky is survival for the adopted theory,
   never confirmation." DR4 can exclude v3s's screening from above. It cannot confirm it.
-- **Milky Way rows** (vertical structure, local density, Oort constants, K_z): none is scored for the adopted theory.
+- **Milky Way rows** (vertical structure, local density, Oort constants, K_z): none is scored for the adopted theory. *(Changed for form B on 24 November 2026; see item 20 above.)*
 - **Not yet done on 2026-11-15:** the pre-data fix that wires the filed seed-mean entry into the release-day script,
   and the pre-data check of CQ2 under the Pi^6 blend. The second note commissions both; neither has landed.
 - **Read:** the map, `closure_2026_11_12/DR4MAP_gaia_dr4_registry_map/DR4_MAP.md`; the runbook,
@@ -1562,6 +1579,8 @@ which the prediction collapses by $a_0/g$ at Saturn to a margin of **1.03×10⁶
   maximum is 11/17 on the adopted rules and 10/17 with the present theory on each footing (12/17 and 11/17 were too high by one since item 16); Revision 13 block, item 18.
 - **2026-12-22, later:** discs, information only: at equal ordinary mass gas-rich discs turn slower than the law on ordinary matter alone says (3.3 / 3.4 errors, FRAGILE); no gate
   word moves; Revision 13 block, item 19.
+- **2026-12-26:** this page said that the Milky Way's vertical rows are not scored. For form B they are, since 24 November, as rows that can only count against it; the density of
+  dark matter near the Sun excludes it on canonical (3.61 sigma, one paper); no gate word moves; Revision 13 block, item 20.
 - **2026-06-23, public:** all TOE / Standard-Model claims. Never to be revived.
 - **2026-07-30:** "pure MI predicts *exactly zero* directional asymmetry" — **wrong**. An artifact of
   the borrowed scalar-θ ansatz; quadrature has a vector cross term, so orientation survives.

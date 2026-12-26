@@ -1,7 +1,7 @@
-# DR4OC1 version 1.3: a correction to the Gaia DR4 pre-registration, prepared for deposit
+# DR4OC1 version 1.3: a correction to the Gaia DR4 pre-registration
 
-2026-12-18, rechecked and extended 2026-12-22 and 2026-12-26. **Status: Carl decided on 26 December to deposit it; the DOI is entered here once it exists.** A deposit needs Carl's dated
-decision file, committed on its own, and the kit refuses without it. kappa = 1/2 FITTED; footings never pooled.
+2026-12-18, rechecked and extended 2026-12-22 and 2026-12-26. **Status: published on 26 December 2026, on Carl's decision: [10.5281/zenodo.25667533](https://doi.org/10.5281/zenodo.25667533).** Read back
+without a login the same day: 17 files, every checksum right, version 1.2's fourteen among them; title, version and description as sent. kappa = 1/2 FITTED; footings never pooled.
 Nothing here is a measurement and nothing here says the data favour the framework.
 
 ## What it corrects
@@ -9,8 +9,8 @@ Nothing here is a measurement and nothing here says the data favour the framewor
 Version 1.2 of "Every Way It Can Land" (DOI 10.5281/zenodo.24641587) registered a like-for-like Milky Way test and
 said that inside 27 kpc the test cannot come out for form B. That sentence is wrong. The correction has been on the
 record since 2 December (`closure_2026_12_02/DR4LFC1_lfl1_inner_reach_correction/`), and the public `README.md` and
-`STANDING.md` carry it since 18 December. The deposit itself is still at version 1.2 with the sentence in it. This
-lane prepares the new version that lane DR4LFC1 lists as owed.
+`STANDING.md` carry it since 18 December. Version 1.2 keeps the sentence, as deposited. This
+lane made the new version that lane DR4LFC1 listed as owed.
 
 ## Rechecked on 22 December
 
@@ -63,7 +63,7 @@ gate counts this row. If G12 did, form B would fail it on canonical too.
 
 Left out on purpose: the joint odds of lane DR4MJ1. They rest on the self-built curve that was later found to run too low beyond 12 kpc.
 
-## What version 1.3 would hold
+## What version 1.3 holds
 
 - Version 1.2's fourteen files, byte for byte. They are the pre-data time stamp and are not edited.
 - `DR4OC1_v1_3_correction_2026.pdf`: the third addendum (5 pages). It quotes the wrong sentence, says what was wrong
@@ -72,7 +72,7 @@ Left out on purpose: the joint odds of lane DR4MJ1. They rest on the self-built 
   read since.
 - `DR4LFC1_lane_2026.zip`: the seven files of the correction lane as committed (`DR4LFC1_lane_manifest.json` lists
   them with their sha256 and commits).
-- The decision file, `CARLS_DECISION_<date>_DR4OC1_V1_3_ZENODO.md`, once it exists.
+- The decision file, [`CARLS_DECISION_2026-12-26_DR4OC1_V1_3_ZENODO.md`](CARLS_DECISION_2026-12-26_DR4OC1_V1_3_ZENODO.md).
 
 The record description (`DR4OC1_v1_3.zenodo.json`) leads with the correction and says that this version is not a
 pre-data time stamp.
@@ -92,7 +92,7 @@ pre-data time stamp.
 - `python3 -B DR4OC1_v1_3_publish.py --public-check`: reads the public record of version 1.2 without a token and
   compares its file names and md5 with the version 1.2 receipt; also confirms that version 1.2 is the latest version.
 
-## To deposit (only on Carl's explicit go)
+## How it was deposited (done; the receipt is `DR4OC1_v1_3_record.json`, and the kit now refuses to run twice)
 
 1. Write `CARLS_DECISION_<date>_DR4OC1_V1_3_ZENODO.md` in this lane and commit it on its own.
 2. `python3 -B DR4OC1_v1_3_publish.py --decision closure_2026_12_18/DR4OC1_v1_3_correction/<that file> --check`

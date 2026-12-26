@@ -106,5 +106,5 @@ Found after the deposit. None of it changes a count of new or listed stars.
   frame. Two of these are printed in the notes: Zimmerman 297 in the 262 list and 5849893066595895552 in the 98 list. The tables have the right
   motions. `star_figure` in `closure_2026_12_22/SKD1_skydex_corrections/skd1_pages.py` draws them all.
 
-Also prepared earlier and still not deposited: version 1.3 of 10.5281/zenodo.24641587, a correction to the Gaia DR4
-pre-registration ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)).
+Prepared earlier and published on 26 December: version 1.3 of 10.5281/zenodo.24641587, a correction to the Gaia DR4
+pre-registration, [10.5281/zenodo.25667533](https://doi.org/10.5281/zenodo.25667533) ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)).

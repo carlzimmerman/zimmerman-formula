@@ -23,10 +23,10 @@ Each was read back from Zenodo's public side and is as prepared. Details and che
 The six Skydex pages with the same stars are rewritten to match and went live on 22 December, 16:59 UTC; read back, all 14 files
 as prepared ([SKD1](../../closure_2026_12_22/SKD1_skydex_corrections/README.md)).
 
-Ready since 18 December and never deposited: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration
+Published on 26 December: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 pre-registration, [10.5281/zenodo.25667533](https://doi.org/10.5281/zenodo.25667533)
 ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)). It corrects one wrong sentence about what the Milky Way test can
-show. Rechecked on 22 December: the correction stands. It now also says that the same test, run on the first published Gaia DR4 Cepheid curve,
-prefers an ordinary dark halo over form B on canonical and reads level on alt.
+show and two that say too much. It also says what the same test has read since: of four published Gaia DR4 measurements none prefers form B, two
+read level on both footings, and two prefer the halo predicted in advance, one on each footing.
 
 ## 2. New and unpublished
 
@@ -118,7 +118,7 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 ## 6. Proposed order. Every deposit needs Carl's yes
 
 1. Done on 22 December: the six corrected Skydex pages are live, with 128 and 42 new companions.
-2. The correction from 18 December, version 1.3 of the Gaia DR4 pre-registration.
+2. Done on 26 December: the correction from 18 December, version 1.3 of the Gaia DR4 pre-registration, [10.5281/zenodo.25667533](https://doi.org/10.5281/zenodo.25667533).
 3. The note on invisible media, once Carl has read it.
 4. The further stars: WBC18's once SIMBAD's position search has answered, without the three that may only belong to a young star group, and
    TEN1's eight, as next versions of the two star lists with better masses.
