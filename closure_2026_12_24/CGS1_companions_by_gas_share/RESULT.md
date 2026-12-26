@@ -49,6 +49,8 @@ Read speeds are 1.05 to 1.11 times the law's own at every ordinary mass (`cgs1_a
 - **Doubt 2 has shrunk.** Stars weighed by motion show no error in step with gas share: -0.08 +- 0.10 where 0.41 would be needed (SWJ1; canonical, FRAGILE; alt cannot tell).
 - **The level is no hint against the calm-charge form** (CSL1): on four simulated skies a perfect law does not read 1 either.
 
+**Added 2026-12-25 ([NCZ1](../../closure_2026_12_25/NCZ1_are_the_neighbours_companions_counted/RESULT.md)):** doubt 1 was put to the test by taking big neighbours' companions out. NOT REPEATED as a word (first program: they do not make the trend; blind second: cannot tell). Both agree that the neighbours' own companions, taken narrowly, do not make most of it. The lean on hosts near big galaxies stays, cause not found. This page's word and its FRAGILE stand.
+
 ## What would settle it
 - Loneliest discs with three to four times as many companions (DESI's later releases).
 - Star masses good to 0.05 dex between gas-poor and gas-rich discs, by a way that does not use colour.

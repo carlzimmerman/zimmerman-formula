@@ -33,6 +33,8 @@
 - **Neighbours do make a trend of their own when gas share is told from light.** With a big galaxy at 300 to 1,000 kpc the slope is ten times what any halo or the law gives. The likely reason, not tested here: red, gas-poor discs live nearer to groups, and the group's fast members are counted as companions. That would be place, not the disc's own pull. So "lone out to 500 kpc" is not lone enough for hosts chosen by light.
 - This lane explains none of the -0.06: it is a test of the trend, not a cause for it.
 
+- **Added 2026-12-25 ([NCZ1](../../closure_2026_12_25/NCZ1_are_the_neighbours_companions_counted/RESULT.md)):** the likely reason named above was tested. With the neighbours' zones taken out the slope is -0.179 +- 0.048, with the same zones turned through the host -0.183 +- 0.044. The excess stays, so that reason is not borne out; the cause is open.
+
 ## Shown after the word, not frozen, no vote (lpg1_after)
 CGS1's kind of host (measured hydrogen, lone to 500 kpc, blue discs of the atlas, 3,214 hosts) with gas share split in two: the part light tells gives -0.039 +- 0.056, the part light does NOT tell gives -0.131 +- 0.056 (the law about 0.00 and +0.01, lensing halos -0.10 and -0.07). At 1,000 kpc: -0.049 +- 0.060 and -0.093 +- 0.082. Colour, size and mass are held fixed in the second part, so a star-mass error that goes with colour cannot make it. It is 2.4 errors from the law, on hosts CGS1 already used: a pointer for CGS1's second doubt, not a result.
 

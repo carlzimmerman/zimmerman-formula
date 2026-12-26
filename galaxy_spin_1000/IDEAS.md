@@ -870,7 +870,7 @@ Dwarfs far out weigh the whole cloud, if their orbits are understood.
 | 753 | **Not yet settled companions** | Late hosts have fresh companions falling in for the first time. | Speeds higher at first fall: wrong sign? Compute with public orbits. | now |
 | 754 | **Companions counted from outside** | Strangers in front and behind. | Floor of strangers may differ with host colour. | now |
 | 755 | **Floor by place** | Star-rich hosts sit in thicker places: more fast strangers. | LPG1 hints: size the floor from offset sky positions around each host. | now |
-| 756 | **Neighbour's companions** | Belonging to a big galaxy beyond the cut. | Mask zones around all big galaxies; rerun CGS1. The most needed test for the companions. | now |
+| 756 | **Neighbour's companions** | Belonging to a big galaxy beyond the cut. | NCZ1: not repeated. One program says they do not make the trend, the blind one cannot tell; both find their own companions too few and too even between gas-poor and gas-rich hosts. | run |
 | 757 | **Near side and far side** | Strangers fall in unevenly from the near and far side of a wall. | Compare plus and minus velocities by host gas share. | now |
 | 758 | **One vote per host** | Hosts with many companions rule the mean. | Reweight CGS1 so that every host counts once. | now |
 | 759 | **Host redshift error by type** | Emission lines and absorption lines give different error. | 10 to 30 km/s; add in squares. | now |
@@ -890,7 +890,7 @@ Dwarfs far out weigh the whole cloud, if their orbits are understood.
 | 773 | **Infall speed at 1 Mpc** | Galaxies 1 Mpc away fall in at a speed set by total mass, free of orbit shapes. | Mean infall by host gas share. | now |
 | 774 | **Twin hosts** | Pair each gas-rich host with a star-rich one of equal mass, distance and place. | Compare the two stacks; no model needed. | now |
 | 775 | **Hosts chosen by their own speed** | Among hosts of equal ordinary mass take the fast and the slow turners. | If companions follow the host's speed, both see one true pull. | now |
-| 776 | **Width and companions together** | One hidden pull drives both. | Correlate misses host by host: 1,000 hosts with both. The strongest check that the trend is real. | now |
+| 776 | **Width and companions together** | One hidden pull drives both. | LOV1: cannot tell, two programs. The slope lies between what halos and what the law should give and refuses neither. | run |
 | 777 | **Edge-on hosts only** | For edge-on hosts the disc's speed has no tilt error, so host and companions can be compared directly. | CGS1's hosts above 75 degrees. | now |
 | 778 | **Where dwarfs turn red** | Hot halos turn dwarfs red closer to the host. | That radius by host gas share gauges the hot gas and so the cloud. | now |
 | 779 | **Dynamical age of swarm** | Colours and gas of dwarfs give time since infall. | Regress slope on it. | now |
