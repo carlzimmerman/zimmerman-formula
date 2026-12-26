@@ -102,4 +102,8 @@ Tested by [saves_test.py](saves_test.py) on the first 0.1 billion years of a hea
 
 All stopped runs were started again from nothing. What they had printed is set aside, and the new text must agree with it line by line: a second check over a longer time.
 
+## D9. The controls first (25 December, 20:50 EST)
+
+The off-centre falls were to run in turns, one of this lane's own and its control. Now all 24 controls run first, then this lane's own at 1e11 Msun, then those at 1e10. The controls serve [OWH10](../../closure_2026_12_25/OWH10_empty_space_lies_lower_in_a_halo/FROZEN_CRITERIA.md) too, which cannot be graded without them. Which runs are made, their settings, the lines and the words stay as they are. **Not blind:** seven of this lane's eight head-on falls had been read: five on the law, two off it (equal halos of 1e11 Msun, alt -0.102 and canonical -0.175 dex).
+
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.

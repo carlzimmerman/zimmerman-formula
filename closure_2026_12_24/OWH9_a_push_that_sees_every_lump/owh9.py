@@ -230,7 +230,8 @@ if __name__ == "__main__":
                 print(n, "|", a)
     elif sys.argv[1] == "run":
         J = [j for s in sys.argv[2].split(",") for j in jobs(s).items()]
-        J.sort(key=lambda j: ("lone" not in j[0], "sabotage" not in j[0], "head_on" not in j[0], j[0][j[0].index("_"):], "joint" in j[0]))
+        off = lambda n: ("lone" in n or "sabotage" in n or "head_on" in n) and (0, 0) or ("joint" not in n, "1e11" not in n)  # D9: controls first, they serve OWH10 too
+        J.sort(key=lambda j: ("lone" not in j[0], "sabotage" not in j[0], "head_on" not in j[0], *off(j[0]), j[0][j[0].index("_"):], "joint" in j[0]))
         with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 4) as p:
             list(p.map(one, J))
         print("all in", flush=True)
