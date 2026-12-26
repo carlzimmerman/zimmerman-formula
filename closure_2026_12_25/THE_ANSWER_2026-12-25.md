@@ -3,7 +3,8 @@
 **On Carl's request.** A summary of committed results, not a new measurement. Information only: adopts nothing, moves no gate word. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are canonical / alt, never pooled. (F) = FRAGILE: another fair choice changes the word.
 
 > **Put right on 26 December.** This page leaned too far to ordinary gravity.
-> - **On the gates the two are level.** Ordinary gravity with a cold field meets 10 of 17, but one of these needs a sign-off that has not been given. Form B, the law with cold halos put in by rules, meets 9, and 13 with the measuring teams' own errors counted, four of them fragile ([FTC1](../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)); no such count was found for the other.
+> - **On the gates it hangs on one sign-off that has not been given:** whether the halos of ordinary gravity with a cold field count as coming out of its equation (gate G0b). Given, it is ahead of form B, the law with cold halos put in by rules, in three readings of four. Refused, form B is ahead in three of four. Left open, as today, each is ahead in one. [The counts](#the-gates-counted-three-ways). *(Put right a second time on 26 December, after the [audit by Astra 63](../astra_63_push/claude_sabotage_events/EVENTS.md): this line said that the two are level, and set 10 passes that count the missing sign-off against form B's 9.)*
+> - **With the measuring teams' own errors counted form B meets 13,** four of them fragile ([FTC1](../closure_2026_12_23/FTC1_final_theory_card/RESULT.md)). No such count has been made for the other, so 13 and 10 must not be set side by side.
 > - **The three failures below belong to the calm-charge action,** not to form B.
 > - **Whether halos give the pattern has been tested since:** CANNOT TELL by the frozen rule; with errors in our lists mended it does, FRAGILE and found after the reading ([PLG1](PLG1_does_the_law_come_out_by_itself/RESULT.md), [STW1](STW1_same_discs_two_ways/RESULT.md)).
 > - **So neither is a clear winner.** Form B is the sharper of the two: one a0 for all lone discs. It still has no equation for its halos. The other picture's halos are weighed or fitted differently from test to test, and where one set went through several tests at once, none passed them all.
@@ -13,7 +14,7 @@
 
 1. **The pattern is real:** in lone disc galaxies the pull that is seen follows from the ordinary matter that is seen, through one number, a0.
 2. **On this record it is not a new law of gravity.** Used that way, on ordinary matter alone, it fails in most places it was tried away from lone discs.
-3. **What carries the rest is not settled.** Either the law with cold halos put in by rules (form B), or ordinary gravity with a cold field, where the pattern would come from how galaxies sit in their halos. On the gates the two are level, and neither is complete. *(Changed on 26 December; it said that ordinary gravity fits best.)*
+3. **What carries the rest is not settled.** Either the law with cold halos put in by rules (form B), or ordinary gravity with a cold field, where the pattern would come from how galaxies sit in their halos. On the gates it hangs on one sign-off that has not been given, and neither is complete. *(Changed twice on 26 December; it said that ordinary gravity fits best, and then that the two are level.)*
 
 **So no complete new theory has been found, and kappa = 1/2 has not been derived.**
 
@@ -32,7 +33,7 @@ g is the pull that is seen, g_N the pull of the ordinary matter. It follows the 
 | light beyond 300 kpc round lone galaxies | falls off, 4.9 errors from the law run on to 1 Mpc ([WLS1](../closure_2026_12_23/WLS1_where_light_stops/RESULT.md) (F)) |
 | small star clusters | 0.28 km/s seen, 0.60 / 0.62 asked for ([OCL1](OCL1_do_star_clusters_follow_the_galaxy_law/RESULT.md) (F)) |
 | edges of gas-rich discs | too slow for the law ([SWI2](../closure_2026_12_23/SWI2_star_discs_from_images/RESULT.md) (F)) |
-| speed, spread and gas share of 7,904 discs | misfit 136 / 152; simulated ordinary halos 46 ([THQ1](../closure_2026_12_22/THQ1_three_questions_at_once/RESULT.md) (F)) |
+| speed, spread and gas share of 7,904 discs | misfit 136 / 152, its limit 49 / 51; ordinary halos of one simulation 46, past their own first limit of 41 ([THQ1](../closure_2026_12_22/THQ1_three_questions_at_once/RESULT.md) (F)) |
 
 ## Why our own action does not save it
 
@@ -50,7 +51,20 @@ All three come from the extra push or from the rules for how it breaks. Without 
 
 Einstein's gravity, one cold field Phi, dark energy, ordinary matter ([HEQ1](../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md)). **It is not ours and not new:** elsewhere it is called wave, or fuzzy, dark matter with a cosmological constant. a0 is not in it, and Lean shows it cannot give a0 = kappa c sqrt(G rho_DE) at every rho_DE.
 
-**It is not a clean win either.** On its card it passes 10 gates and fails 5, or 4 with tightened halos; one of the passes needs Carl's sign-off. It fails the gates for faint gas-rich discs, lone lenses and, with an average halo, the Milky Way. Halos made in simulations also bend light too strongly: 0.57 of theirs is seen ([LSP1](../closure_2026_12_23/LSP1_light_against_spin/RESULT.md) (F)).
+**It is not a clean win either.** With Carl's sign-off on G0b it meets 10 gates and fails 5, or 4 with tightened halos; without it 9, and 6 or 5 ([counts](#the-gates-counted-three-ways)). It fails the gates for faint gas-rich discs, lone lenses and, with an average halo, the Milky Way. Halos made in simulations also bend light too strongly: 0.57 of theirs is seen ([LSP1](../closure_2026_12_23/LSP1_light_against_spin/RESULT.md) (F)).
+
+## The gates, counted three ways
+
+Of 17 gates: met / failed / not decided. *Bare:* ordinary halos as they are counted. *Tightened:* the same halos drawn in by their galaxy; that recipe was added after the first reading, so it is not blind.
+
+| the missing sign-off (G0b) | canonical, bare | canonical, tightened | alt, bare | alt, tightened |
+|---|---|---|---|---|
+| given, as HEQ1 prints it | 10 / 5 / 2, a trade | 10 / 4 / 3, ahead | 10 / 5 / 2, ahead | 10 / 4 / 3, ahead |
+| refused | 9 / 6 / 2, behind | 9 / 5 / 3, behind | 9 / 6 / 2, behind | 9 / 5 / 3, equal |
+| left open, as today | 9 / 5 / 3, behind | 9 / 4 / 4, equal | 9 / 5 / 3, equal | 9 / 4 / 4, ahead |
+| **form B** | 9 / 4 / 4 | 9 / 4 / 4 | 9 / 5 / 3 | 9 / 5 / 3 |
+
+The first two rows are HEQ1's own ([`heq1_card.out`](../closure_2026_12_22/HEQ1_wave_halo_equation/heq1_card.out)); the third is counted here from its rows. *Ahead:* no fewer gates met and no more failed, and one of the two better. One more pass of ordinary gravity hangs on a reading: G7, no particle. Read the other way it costs the same as a refused G0b, and both together put it behind in all four. Form B's own G0b is failed, because its halos are put in by rules.
 
 ## kappa
 
