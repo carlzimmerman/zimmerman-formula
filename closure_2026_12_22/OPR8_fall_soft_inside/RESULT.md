@@ -1,5 +1,7 @@
 # OPR8 result: a clock that is soft inside halos does not make galaxies fall better; pairs rule it out at 2 per Mpc outside, strain it at 3.5 and 6.3, allow it from 10
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The title and the table below are this program's own. The word that counts is the milder one of two programs: at 2 per Mpc lone pairs **strain** the clock and do not rule it out; no stiffness on the grid is ruled out.
+
 2026-12-22. Criteria: `FROZEN_CRITERIA.md`, committed alone (d4e04b6ad2). Departures: `DEPARTURES.md` (D1 to D11). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. The clock's charge is cold dark energy, never a particle. Form B as adopted carries no slow fall and is not touched.
 
 **A blind second program (OPR8B, 4387dad383) agrees on the pairs from 3.5 up and is milder at 2. By the rule that the milder word counts, the lone pairs' word is now: STRAINED from 2 to 6.3, ALLOWED from 10, both footings; ruled out at no stiffness on the grid.** Companions stay ALLOWED from 2 (this page's word is the milder one), but OPR8B's test, which is not blind, strains them up to 3.5. Comparison at the end.

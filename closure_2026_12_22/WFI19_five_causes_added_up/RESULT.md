@@ -1,5 +1,7 @@
 # WFI19 result: ordinary causes explain most of the misfit between light, speeds and companion numbers, not all of it for certain. PARTLY EXPLAINED, on the line
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The factor on light used here comes from WFI17 as its amendments changed it. With the factor of WFI17's frozen page the word stays PARTLY EXPLAINED, FRAGILE, but light is then only 0.59 to 0.70 of what speeds ask for, 2.6 to 3.7 errors below 1 (0.70 to 0.81 and 1.2 to 2.0 errors here). With the fading of light not counted, as OLR1 has it since: 0.65 to 0.77, 2.0 to 3.1 errors. So the word RESOLVED BY ORDINARY CAUSES in the note of 23 December at the end of this page hangs on the changed rule.
+
 2026-12-22. Criteria dff52052b9 (before any of the five lanes reported), A1 23b97323dc, A2 ac036e2b7d, program 220986d598, all before the combined fit. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled; none enters. "Cold" means cold dark energy, never a particle.
 
 ## Answer

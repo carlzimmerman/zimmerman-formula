@@ -1,5 +1,7 @@
 # GAP1 RESULT: no flip speed between galaxies and groups; the extra mass climbs steadily, and at the same star mass red galaxies need it and blue ones do not
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The frozen word is **NO VERDICT** on both footings. The title says what the numbers looked like after the reading; it is no word of the rules.
+
 2026-12-21. Criteria 525055b1b5 and ADDENDUM_A1 2a6f17196c, each committed alone; `DEPARTURES.md`. TEST lane: adopts nothing, moves no scorecard or gate word. kappa = 1/2, 5.41 and L* FITTED. Footings canonical / alt, never
 pooled. Cold dark energy, never a particle. No halo model and no standard-model mass enters; distances use a flat 0.3 / 0.7 background.
 

@@ -1,5 +1,7 @@
 # HOP4 result: in a real collision OWH2's rule breaks the heaviest galaxies. IT DOES NOT on canonical, ALL BUT ONE (3e11 Msun) on alt. Up to 1e11 Msun two halos become one when they fall in fast, but at the speeds real pairs can have only the late mergers do: FRAGILE
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The words in this title are addendum A's. By the frozen page itself the word is **NO WORD** on both footings, as told under the table.
+
 2026-12-24. [Page](FROZEN_CRITERIA.md) 23748b1640 and [addendum A](ADDENDUM_A.md) e614dcbae2, each committed alone before its program; [departures](DEPARTURES.md) D1 to D30; [grades](hop4a_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b and the line of rest by hand. Footings canonical / alt, never pooled. One program; at 1e10 Msun checked against OWH3's (below).
 
 **The question.** [OWH2](../OWH2_halos_that_fall_together/RESULT.md) is the one rule left for halos with a push of their own: when charge on the move touches, the pair pays for one bit to go over to the other halo. It passes with both halos laid in one place and the merger's energy shared out by hand, in two programs ([blind one](../OWH2B_blind_pair_pays/RESULT_BLIND.md)). Here two finished halos fall into each other from far away, head on, with the full field equation, and nothing is handed out.

@@ -1,5 +1,7 @@
 # OLR1 result: the light beyond 300 kpc read again. Two words change, both narrowly; the closing word does not
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The new word for WFI19, RESOLVED BY ORDINARY CAUSES, hangs on a rule of WFI17 that was changed after its first fit had been read. By WFI17's frozen page, with this page's repair, its factor is 0.97 +- 0.07 and not 1.17 +- 0.17, and WFI19 stays PARTLY EXPLAINED: light 0.65 to 0.77 of what speeds ask for, 2.0 to 3.1 errors below 1. The same holds for the sums of WFI20 and WFI21, in every way of making halos lighter. The other words of this page are not touched.
+
 2026-12-23. Criteria 9afd536156, committed alone before any program. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle. "Errors" are standard errors: below 3 a clock is OPEN, from 3 STRAINED, from 5 RULED OUT.
 
 ## Answer

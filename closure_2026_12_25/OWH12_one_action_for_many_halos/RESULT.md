@@ -2,7 +2,7 @@
 
 2026-12-25. [Page](FROZEN_CRITERIA.md) 651ca0416e, committed alone; [departures](DEPARTURES.md) D1 to D4. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED; B, the shape of its step and the number of kinds are by hand. Footings canonical / alt, never pooled. No data were read.
 
-**The word, canonical and alt, by the letter of the page: ONE ACTION CARRIES MANY HALOS, FOR WHAT IS TESTED.** Two programs, the second one blind.
+**The word, canonical and alt, by the letter of the page: ONE ACTION CARRIES MANY HALOS, FOR WHAT IS TESTED.** Two programs, the second one blind. *(Added 26 December, [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md): the letter is met only after a repair. One of the page's three sabotages was first seen on 8 of 30 patches, where 10 are asked. A fault of the program was mended after the reading, and then it was 12; see "Known answers" and D1.)*
 
 **The hole.** My page said that the push has no motion of its own "at any size". That is wrong. It holds for ripples on even patches, for matter at rest and for anything round. Where **lumpy calm charge moves**, the clock's equations at two places do not agree by themselves, and by the second way's count **half a motion** is left (one frequency, not a pair). Nobody has solved it. My argument had left out that these equations must also agree in time. **Later the same day a changed clock took it away in both programs,** and lam with it: [OWH13](../OWH13_a_clock_that_keeps_even_slices/RESULT.md).
 

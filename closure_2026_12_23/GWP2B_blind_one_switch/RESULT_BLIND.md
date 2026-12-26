@@ -1,5 +1,7 @@
 # GWP2 blind second program: result (one switch, s_c 250 km/s, tau 2 Gyr, y0 0.08, power 8)
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter of the frozen page this program's words are **NOT EVALUABLE**: the known answer for the random speed failed in one case of ten (the cold stream, below). At a switch of 250 km/s that is harmless, but the page allows no exception.
+
 2026-12-23. Cold dark energy, never a particle. Read: the frozen pages of GWP2 and GWP1, and the folder GWP1B, whose programs I copied and changed. Nothing else of GWP2 or GWP1 was opened, and I saw none of the lead's numbers.
 
 ## Headline

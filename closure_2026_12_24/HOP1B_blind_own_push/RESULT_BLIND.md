@@ -1,5 +1,7 @@
 # HOP1B: each halo its own push does not repair the satellites, on either footing
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter of [HOP1's page](../HOP1_each_halo_its_own_push/FROZEN_CRITERIA.md) the canonical word is **NOT EVALUABLE**: known answer (a) is missed at one place of 44, 0.0111 dex where 0.01 is allowed. Told below as "missed by a hair", without that word.
+
 2026-12-24. Blind second program for [HOP1](../HOP1_each_halo_its_own_push/FROZEN_CRITERIA.md), written from its page alone. No number of the first program was seen.
 
 **Word: NO REPAIR, canonical and alt.** The satellites break (14 of 26 canonical, 15 of 26 alt; the line is 5 and a quarter), and galaxies of 3e11 Msun leave the law.

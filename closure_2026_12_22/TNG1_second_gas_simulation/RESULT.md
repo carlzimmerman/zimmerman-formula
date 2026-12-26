@@ -1,6 +1,6 @@
 # TNG1 result: a second, larger gas simulation also has close companions faster than the recipe. On canonical the closing word in its sky is "not closed, one named window"; on alt it sits on the line. Simulations will not settle alt
 
-2026-12-23. Criteria ea8dede997, committed alone; programs before the reading. The first reading failed its own check; amendments A1 and A2 mended the fault, each committed before any mended speed of the main class. **So the mended numbers are not blind.** Blind second program: `../TNG1B_blind_second_program`. Independent review: `review/REVIEW.md`, SOUND WITH CHANGES, all taken in. `DEPARTURES.md`.
+2026-12-23. Criteria ea8dede997, committed alone; programs before the reading. The first reading failed its own check; amendments A1 and A2 mended the fault, each committed before any mended speed of the main class. **So the mended numbers are not blind,** and by the frozen page the word is CANNOT TELL *(told further down; put here on 26 December, [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md))*. Blind second program: `../TNG1B_blind_second_program`. Independent review: `review/REVIEW.md`, SOUND WITH CHANGES, all taken in. `DEPARTURES.md`.
 Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are graded apart, never pooled; pairs of numbers are canonical / alt. Cold dark energy, never a particle.
 
 ## The question

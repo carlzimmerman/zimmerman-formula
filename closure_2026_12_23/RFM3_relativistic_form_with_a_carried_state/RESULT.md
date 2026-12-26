@@ -1,5 +1,7 @@
 # RFM3 RESULT: THE FORM HOLDS TOGETHER. One relativistic action gives the law for calm cold charge. How charge calms down is not in it, and GWP9's rule for that breaks one of its conditions
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter of the rules page the word is **THE FORM FAILS**, by C3 and C7. Both checks missed at first and passed on readings chosen after the numbers had been seen. "The word" below tells the two misses, not that word. This action is off the record since 25 December.
+
 2026-12-23. Page: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md) 2618169ffa, committed alone; program and outputs 295705b5ae, before the reader was asked. [DEPARTURES.md](DEPARTURES.md). **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Footings never pooled. Cold dark energy, never a particle. No data are read here.
 
 **Added 2026-12-24: "no new waves" holds only where the push is off.** Around a galaxy, where it works, this action has one extra motion, and it grows: by e within 1.35 / 1.34 years at the slowest for a galaxy of 1e11 Msun at lam = 0.001, and at lam = 0 too in the inner part ([EWG1](../../closure_2026_12_24/EWG1_extra_wave_around_a_galaxy/RESULT.md), two programs). The static law stays derived; a galaxy at rest on it does not stay at rest in this action.

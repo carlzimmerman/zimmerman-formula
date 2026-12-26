@@ -1,5 +1,7 @@
 # WFI20 result: WFI10 done again with the lone hosts found again. The misfit shrinks by a quarter to a half but stays on DESI's own galaxies; ordinary causes are then enough to make it fit
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The last words of the title and point 3 hang on WFI17's factor on light as its amendments changed it. By WFI17's frozen page way A reads PARTLY EXPLAINED, FRAGILE, and no longer RESOLVED (chances 0.03, 0.24, 0.04, 0.09); way C stays PARTLY EXPLAINED; with hosts kept strictly alone the word is NOT RESOLVED, FRAGILE (0.007, 0.12, 0.01, 0.06). Light is then 0.59 to 0.73 of what speeds ask for, 2.3 to 3.7 errors below 1. With the fading of light not counted, as OLR1 has it since, all three read PARTLY EXPLAINED. This page's own word, that no one halo fits before ordinary causes are put in, is not touched.
+
 2026-12-23. Criteria 535c17babf (alone), programs 2c597e60ba, known answers 6083557cf6, all before the fit. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled; none enters. "Cold" means cold dark energy, never a particle.
 
 ## Answer

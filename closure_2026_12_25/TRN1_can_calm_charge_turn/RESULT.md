@@ -1,5 +1,7 @@
 # TRN1 result: can calm charge turn, and can a galaxy's gas turn it? IT CAN TURN, BUT NOTHING KNOWN TURNS IT ENOUGH, on both footings, two programs. FRAGILE
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter of the rules page the word is **CANNOT TELL**, because one check missed: the friction of the softest clump of gas is 11 per cent off, where 10 are allowed ([D2](DEPARTURES.md)). This page did not say so. The miss is on the generous side: the formula gives the gas more hold on the charge than the check finds, and even so the gas does not turn it enough.
+
 2026-12-26. TEST lane, ideas 921, 864 and 248 of [galaxy_spin_1000](../../galaxy_spin_1000/README.md) (its row 5), with 3, 47 and 48. Rules committed alone before any program of the lane (e761fdba60). A second way was derived and programmed blind to the first (`second_program/`). Information only; adopts nothing; no gate word moves. kappa = 1/2, 5.41 and L\* are FITTED. Footings canonical / alt, never pooled. No measured speed was read for the sizes; the 354 discs are DSP1's. Cold dark energy, never a particle.
 
 ## The question

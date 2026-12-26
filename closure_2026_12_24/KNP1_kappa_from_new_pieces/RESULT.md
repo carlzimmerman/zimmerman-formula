@@ -15,7 +15,7 @@
 | D | a0 reads the expansion of its own place | CLOSED on paper: 1.8 / 2.1 times too large inside galaxies |
 | E | the light of all cold charge over the sky | CLOSED on paper: gives kappa 0.73 / 0.61 with nothing chosen, but a0 was 6.9 times larger at z = 2, and the charge would be gone in 101 / 84 billion years where data ask for more than 246 |
 | F | the expansion itself pushes charge apart | CLOSED by computer algebra: Kastor and Traschen's charges stay at rest while space grows |
-| G | meetings are the push's own short-range part | CLOSED: the lumps would outweigh a small galaxy's whole halo |
+| G | meetings are the push's own short-range part | CLOSED: the lumps would outweigh a small galaxy's whole halo. *(By the page's own line, 1e11 Msun, not closed on canonical: 9.3e10. This reason was found afterwards, D2. Added 26 December, [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md))* |
 | H | the cold part feeds the vacuum from an event on | CLOSED: no event of the theory falls on the right date |
 | I | the speed that breaks charge follows from a0: 1116 / 1349 km/s | CLOSED: canonical by GWP14's own row, alt loses clusters and groups |
 | J | three old ideas whose killer had gone (K861, K867, K913) | stay CLOSED, each by its second reason |

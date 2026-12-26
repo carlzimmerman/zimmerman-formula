@@ -1,5 +1,7 @@
 # OMW1 result: form B's Milky Way fits at 8 to 11 kpc and from 30 to 220 kpc, and misses a step near 12 kpc
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** The title gives no word. The frozen one is **BREAKS, FRAGILE**, on both footings (table below).
+
 22 December 2026. Rules: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), [AMENDMENT_A1.md](AMENDMENT_A1.md). What went differently: [DEPARTURES.md](DEPARTURES.md). Information only: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled.
 
 **Added later the same day:** [OST1](../OST1_ordinary_step/RESULT.md) measured the same step in 44 other galaxies. Theirs are about as large, and with their spread on the disc rows both footings read ONE FIELD FITS. The frozen words below stay as they are.

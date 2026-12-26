@@ -1,6 +1,6 @@
 # HOP1 result: a push of its own for every halo leaves the galaxies nearly as they were, and does not save the satellites: their charge goes over to the Galaxy. NO REPAIR on both footings
 
-2026-12-24. [Page](FROZEN_CRITERIA.md) be2582d02c, committed alone before any program; [departures](DEPARTURES.md) D1 to D10. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand. Footings canonical (a0 9.3603e-11) / alt (1.1312e-10), never pooled. **Two programs, and they agree on the word:** a [blind second one](../HOP1B_blind_own_push/RESULT_BLIND.md), written from the page alone, says NO REPAIR on both footings.
+2026-12-24. [Page](FROZEN_CRITERIA.md) be2582d02c, committed alone before any program; [departures](DEPARTURES.md) D1 to D10. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED; K, q, w_b by hand. Footings canonical (a0 9.3603e-11) / alt (1.1312e-10), never pooled. **Two programs, and they agree on the word** *(by the letter the second one's canonical word does not count, see below; added at the top on 26 December, [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md))*: a [blind second one](../HOP1B_blind_own_push/RESULT_BLIND.md), written from the page alone, says NO REPAIR on both footings.
 
 **The rule tested.** Every bit of calm charge carries the mark of its halo and is pushed only by charge of that mark. All calm charge still touches all other. A bit goes over to the deeper push only in a touch, and only if its stored warmth pays.
 

@@ -1,5 +1,7 @@
 # RAW13c: with the camera area right, the raw cluster gas falls back to the survey's own catalogue, and the pass of 16 December does not stand
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter both words are **NOT EVALUABLE** (31 photons of 3.5 million differ), as told under the table; the title does not say so.
+
 2026-12-22. Criteria cc8e03c85e (alone, first); scripts 84a265529a, before any corrected number was read. Departures: `DEPARTURES.md`. Numbers: `raw13c.out`, `raw13c.json`.
 **Adopts nothing, moves no gate word: G13a stays NOT DECIDED.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled; they agree to 0.004 in every cell.
 

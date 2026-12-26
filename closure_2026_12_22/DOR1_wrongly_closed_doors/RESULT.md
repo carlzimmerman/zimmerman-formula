@@ -1,5 +1,7 @@
 # DOR1 result: NO DOOR REOPENS. Two walls are weaker than written, and three roads wait for the disc regrade
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** For one road, R24, the rule that another result must be "independent and without fault" was loosened after the reading ([departure 12](DEPARTURES.md)): a sister result with a fault counted if it still failed with the fault repaired. The word stays: two closers without that fault are left. Raw cosmic shear shuts the road as it is written here, not a law that is silent in the web, and the Milky Way at 50 kpc hangs on one paper.
+
 **Checked again on 2026-12-23 ([WBM1](../../closure_2026_12_23/WBM1_full_map_of_wide_pairs/CORRECTIONS.md)):** row R40 (wide pairs) does not stand once the full error is used.
 
 2026-12-22. Criteria: `FROZEN_CRITERIA.md` (e6da9a1d9b, alone, first). Changes: `DEPARTURES.md`. An audit of the record, not a new measurement. kappa = 1/2, 5.41 and L* are FITTED. Footings (canonical / alt) graded apart, never pooled. Not reviewed.

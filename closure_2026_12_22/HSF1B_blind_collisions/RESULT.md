@@ -1,5 +1,7 @@
 # HSF1B, the blind second program for HSF1: colliding streams that lose energy do not form the halo. DOES NOT FORM, both footings
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By this lane's own [plan](PLAN.md) a check that fails is repaired and told, "or the words are NOT EVALUABLE". Check 5 missed (16 of 30) and was told, not repaired. So by the letter the word is **NOT EVALUABLE**, and DOES NOT FORM rests on [HSF1](../HSF1_halo_self_formation/RESULT.md), whose own checks pass. What the words here use did hold, in 36 of 36 runs.
+
 2026-12-22, words written 22:45, before anything of HSF1 but its criteria and addendum A1 was opened. Plan 5dda13f455. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.
 
 ## In plain words

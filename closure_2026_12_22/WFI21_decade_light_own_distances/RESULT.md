@@ -1,5 +1,7 @@
 # WFI21 result: DECADE's light read again with the survey's own distances and all of its sky: 0.63 of simulated halos, as low as before. The borrowed distances were not the reason
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** "Ordinary causes are enough to cover it", under "DECADE's light in the later sums", hangs on WFI17's factor on light as its amendments changed it. By WFI17's frozen page way A reads PARTLY EXPLAINED, FRAGILE, and no longer RESOLVED (chances 0.03, 0.24, 0.02, 0.06), and with hosts kept strictly alone NOT RESOLVED, FRAGILE (0.007, 0.12, 0.005, 0.04). With the fading of light not counted, as OLR1 has it since, both read PARTLY EXPLAINED. The light itself, 0.63 of simulated halos, is not touched.
+
 2026-12-23. Criteria 4bdd4a1952 (alone), programs and checks 9b4f1d4ee8, both before the reading; first reading a91bc0bdf3. **Information only; adopts nothing; no gate word moves.** kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. "Cold" means cold dark energy, never a particle.
 
 ## Answer

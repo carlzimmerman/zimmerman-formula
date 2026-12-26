@@ -1,5 +1,7 @@
 # HPS1 result: by its own equations the calm-charge form cannot let a small satellite keep a calm halo inside a settled galaxy. Two programs, both footings
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** A fault was found since in the blind program: a lone body wanders by itself, 2.4 kpc in the middle of 26 bodies in 1 billion years, and up to 10 ([PWO1](../../closure_2026_12_25/PWO1_the_push_works_once/DEPARTURES.md), D19). One of the three ways to count as broken is a place more than 10 kpc off, so that one is not safe here. **The word does not need it:** by size or spread of the stars alone 19 of 21 / 19 of 20 are broken, and the control, run with the same fault, has none.
+
 2026-12-24. [Page](FROZEN_CRITERIA.md) 77d1ade81c (alone, before the blind program). Blind program: [HPS1B](../HPS1B_blind_host_push/RESULT_BLIND.md). First look: [SDR1](../SDR1_satellites_under_the_drag/RESULT.md) with its [addendum 1](../SDR1_satellites_under_the_drag/ADDENDUM_1.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. Cold dark energy, never a particle.
 
 ## The word

@@ -4,7 +4,7 @@ Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* a
 
 | footing | frozen word | x (0 = law with N 2.0, 1 = what fell in) | second program |
 |---|---|---|---|
-| canonical | **FOLLOWS THE KIND** | -0.09 +- 0.21 | same word, -0.15 +- 0.22 |
+| canonical | **FOLLOWS THE KIND** | -0.09 +- 0.21 | same word, -0.15 +- 0.22; by the letter **FRAGILE** (told below; put here on 26 December, [WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)) |
 | alt | **FOLLOWS THE KIND** | -0.34 +- 0.27 | same word, -0.44 +- 0.28 |
 
 **The cause is not settled.** The word means: companions of blue galaxies move 9 to 22 per cent slower than those of red ones with the same count of companions, as the law says. It does not mean that ordinary halos cannot do this. Addendum A1 finds a world where galaxies are blue because little fell in that describes the numbers as well as the law does (chi-square 32.2 against 31.9 / 32.0 for 16 numbers; both fit badly, chance below 0.01, word NEITHER FITS). WFI2 then finds that blue galaxies in light and late halos fit well. **Do not cite WFI1 as evidence for the law over standard cosmology.**

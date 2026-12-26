@@ -1,5 +1,7 @@
 # HPS1B, the blind program: by the letter of its equations, the host's push takes the satellites apart
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** A fault was found since in the blind program: a lone body wanders by itself, 2.4 kpc in the middle of 26 bodies in 1 billion years, and up to 10 ([PWO1](../../closure_2026_12_25/PWO1_the_push_works_once/DEPARTURES.md), D19). One of the three ways to count as broken is a place more than 10 kpc off, so that one is not safe here. **The word does not need it:** by size or spread of the stars alone 19 of 21 / 19 of 20 are broken, and the control, run with the same fault, has none.
+
 2026-12-24. Second program for [HPS1](../HPS1_host_push_on_satellites/FROZEN_CRITERIA.md), written from that page alone; choices in [PLAN.md](PLAN.md), committed before any run. **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings never pooled. Cold dark energy, never a particle.
 
 ## The words

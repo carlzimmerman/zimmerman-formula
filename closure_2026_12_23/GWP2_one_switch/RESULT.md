@@ -1,5 +1,7 @@
 # GWP2 result: one switch gives both kinds of halo on alt (WINDOW) and misses by a hair on canonical (CANNOT TELL). It is a rule by hand, not an equation
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter of the rules page the blind program's words do not count. One of its known answers failed: a single cold stream read 10.9 km/s where 10 is allowed, and the page calls that NOT EVALUABLE. So WINDOW on alt rests on this program alone. At a switch of 250 km/s the miss is harmless.
+
 2026-12-23. Criteria 955a240dbb, committed alone; programs and known answers eb706f6a9a, before the voting runs; first grade 13fb55afb2, before the blind page was opened. Blind second program: [`../GWP2B_blind_one_switch/RESULT_BLIND.md`](../GWP2B_blind_one_switch/RESULT_BLIND.md), 857c90058d. [`DEPARTURES.md`](DEPARTURES.md).
 **Information only: adopts nothing, moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Canonical and alt are graded apart, never pooled. Cold dark energy, never a particle. Everything here is computed; the data are the real clusters' masses as TCL1 and TCL2 read them.
 
@@ -56,7 +58,7 @@ So WINDOW on alt is a first word. Whether it is narrow or fragile is not known, 
 
 ## Checks
 
-Known answers pass: without a switch GWP1's program comes back to the last digit, with a switch at zero the runs without a push within 0.3 per cent. Sabotage: a switch that never opens reads +9.4, SHUT, and is refused, exit 1. In the blind program two coarse checks missed their line of 2 per cent by 0.2, and one cold stream read 10.9 km/s where 10 was allowed; at full resolution all pass.
+Known answers pass: without a switch GWP1's program comes back to the last digit, with a switch at zero the runs without a push within 0.3 per cent. Sabotage: a switch that never opens reads +9.4, SHUT, and is refused, exit 1. In the blind program two coarse checks missed their line of 2 per cent by 0.2, and one cold stream read 10.9 km/s where 10 was allowed; at full resolution the two coarse checks pass. *(It said "all pass"; the cold stream does not hang on resolution and stays a miss. Put right on 26 December.)*
 
 Expected before the runs: WINDOW 0.60 on canonical, 0.45 on alt.
 

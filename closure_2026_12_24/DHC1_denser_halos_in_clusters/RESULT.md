@@ -1,5 +1,7 @@
 # DHC1 result: RULED OUT on both footings. Galaxies inside clusters do not have denser halos; a settled halo is not broken by the charge that runs through it
 
+> **Added 26 December 2026 ([WRD1](../../closure_2026_12_26/WRD1_words_against_their_own_rules/RESULT.md)).** By the letter of the rules page this program's word is **NOT EVALUABLE**: known answer 4 failed with the page's own clipping, and the clipping was changed after the answer had leaked (D8, D9; told below, without that word). **RULED OUT stands on the [blind second program](second_program/RESULT_SECOND.md)**, whose known answers all pass and which knew nothing of this. The page's own clipping gives the same word here too.
+
 2026-12-24. [Page](FROZEN_CRITERIA.md) c0b3d2cf95, alone, before any program; programs and known answers 6d7c7f177a, before the reading; [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled. Cold dark energy, never a particle.
 
 ## The word
