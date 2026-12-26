@@ -1,5 +1,6 @@
 """PWO1, test 3: the Milky Way (FROZEN_CRITERIA.md section 3.3). python3 -B pwo1_mw.py run SET FOOT [workers] [sS]; SET = known, vote, late; then python3 -B pwo1_mw.py grade -> pwo1_mw.out.
 Hand-over before 3 billion years: round shells (pwo1_orbits) to 3, then FDS1's flat program without a push. Later: FDS1's flat program with the hand-over inside (pwo1_hand_flat.h), from FDS1's own shells at 3.
+Without a push the few bits near the centre take small steps of their own (DEPARTURES.md, D8).
 Then MWF1's fit (its text exec'd, read only): 46 data, ordinary matter free, the cold charge's pulls as the run leaves them in its last billion years.
 Information only; adopts nothing; kappa = 1/2 and 5.41 FITTED; footings never pooled"""
 import fcntl, os, re, subprocess, sys, time
@@ -7,8 +8,8 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 import pwo1_gal as g
 E, ROOT = g.E, os.path.abspath(g.H + '/../..'); F = ROOT + '/_external_data/fds1'; W = E + '/mw'; os.makedirs(W, exist_ok=True); LOG = W + '/runs.txt'; GR = [(r, a) for r in (20, 60) for a in (.5, 1.)]; ENV = dict(os.environ, VECLIB_MAXIMUM_THREADS='1')
-def J(f, r, a, T, s=1., mode=0, dt=.00025, seed=1, nc=0, ef=1.): return dict(f=f, r=r, a=a, T=T, s=s, mode=mode, dt=dt, seed=seed, nc=nc or 3000 * r, ef=ef)
-key = lambda j: '%(f)s|%(r)g|%(a)g|T%(T)g|s%(s)g|m%(mode)d|e%(ef)g|dt%(dt)g|r%(seed)d|n%(nc)d' % j
+def J(f, r, a, T, s=1., mode=0, dt=.0005, seed=1, nc=0, ef=1., ads=.05): return dict(f=f, r=r, a=a, T=T, s=s, mode=mode, dt=dt, seed=seed, nc=nc or 3000 * r, ef=ef, ads=ads)
+key = lambda j: '%(f)s|%(r)g|%(a)g|T%(T)g|s%(s)g|m%(mode)d|e%(ef)g|dt%(dt)g|o%(ads)g|r%(seed)d|n%(nc)d' % j
 done = lambda: dict(l.rstrip('\n').split('\t') for l in open(LOG)) if os.path.exists(LOG) else {}
 mb = lambda: 4 * np.pi * np.load(F + '/map.npy').sum()
 def call(a, **e): return subprocess.run(['nice', '-n', '12'] + a, capture_output=True, text=True, env=dict(ENV, **e))
@@ -22,7 +23,7 @@ def dump(j):
 def one(j):
     k = key(j)
     if k in done(): return
-    t0 = time.time(); C = ['a0=%g' % g.A0[j['f']], 'matter=' + F + '/matter.txt', 'nc=%d' % j['nc'], 'rat=%g' % j['r'], 'tg=3', 'tau=1.5', 'seed=%d' % j['seed']]; h = ''
+    t0 = time.time(); C = ['a0=%g' % g.A0[j['f']], 'matter=' + F + '/matter.txt', 'nc=%d' % j['nc'], 'rat=%g' % j['r'], 'tg=3', 'tau=1.5', 'seed=%d' % j['seed'], 'ads=%g' % j['ads']]; h = ''
     if j['T'] == 0: a = [E + '/flat'] + C + ['push=0', 'k=0', 'dt=%g' % j['dt'], 'shells=' + F + '/shells_%s_%g_%g_3_1.5_3.txt' % (j['f'], j['r'], j['a'])]      # known answer 5: FDS1's run without a push
     elif j['T'] < 3:
         st = dump(j); n = W + '/' + k.replace('|', '_') + '.shells'; o = call([E + '/orbits', 'in=%s_%g.txt' % (st, j['T']), 'mb=%.6e' % mb(), 'a0=%g' % g.A0[j['f']], 's=%g' % j['s'], 'tg=3', 'tau=1.5', 't=3', 'mode=%d' % j['mode'], 'ef=%g' % j['ef'], 'seed=%d' % j['seed'], 'out=' + n]).stdout; h = ' '.join(re.findall(r'(?:push|need|rpush|mpush)=\S+', o)); a = [E + '/flat'] + C + ['push=0', 'k=0', 'dt=%g' % j['dt'], 'shells=' + n]
@@ -35,7 +36,7 @@ def one(j):
     with open(LOG, 'a') as f: fcntl.flock(f, 2); f.write(k + '\t' + r[0] + ' || ' + h + '\n')
     print('%5.0f s %s %s' % (time.time() - t0, k, ' '.join(re.findall(r'\bV\d+=\S+|share=\S+', r[0]))), flush=True)
 def sets(n, f, s=1.):
-    if n == 'known': return [J(f, 20, .5, 0)]
+    if n == 'known': return [J(f, 20, .5, 0, dt=.00025, ads=0), J(f, 20, .5, 0)]      # as FDS1 ran it; then with this lane's own small steps near the centre
     if n == 'vote': return [J(f, r, a, T, s) for T in (1.65, 2.65, 3.75, 4.75) for r, a in GR] + [J(f, 20, .5, 7.25, s)]
 FIT = {}
 def fitter():

@@ -29,6 +29,12 @@ def flat_text():
     s = open(ROOT + '/closure_2026_12_24/FDS1_flat_disc_run_forward/fds1.c').read()
     s = rep(s, '#define NB 1500\n', '#define NB 1500\n#include "pwo1_hand_flat.h"\n')
     s = rep(s, 'P("a0",a0)P("k",K)', 'P("hand",TH)P("dtf",DTF)P("hmode",HMODE)P("efh",EFH)P("a0",a0)P("k",K)')
+    s = rep(s, 'P("hand",TH)', 'P("hand",TH)P("ads",ADS)')
+    s = rep(s, 'if(!first){for(int p=0;p<N;p++){vR[p]+=.5*dt*aR[p];', 'SUBON=!first&&ADS>0&&!pushon;if(SUBON)fast_pick(dt);if(!first){for(int p=0;p<N;p++){if(SUBON&&nsub[p]>1)continue;vR[p]+=.5*dt*aR[p];')
+    s = rep(s, '}}t+=dt;steps++;}', '}}if(SUBON)fast_first(dt);t+=dt;steps++;}')
+    s = rep(s, 'D0=Y0/(1+Y0)*(rest?1:Hof(a)/H0);E0=D0/(1-D0);', 'D0=Y0/(1+Y0)*(rest?1:Hof(a)/H0);E0=D0/(1-D0);LAM_=lam;')
+    s = rep(s, '      if(!first){vR[p]+=.5*dt*aR[p];', '      if(!first&&!(SUBON&&nsub[p]>1)){vR[p]+=.5*dt*aR[p];')
+    s = rep(s, '    if(rest){double k_=0;', '    if(SUBON)fast_again(dt);\n    if(rest){double k_=0;')
     return rep(s, 'if(t>=T-1e-9)break;if(K>0)meet(dt);}', 'if(t>=T-1e-9)break;if(TH>0&&!handed&&pushon&&t>=TH-1e-9){hand_over(t,UK);pushon=0;K=0;dt=DTF;}if(K>0)meet(dt);}')
 def cc(src, out, *a):
     subprocess.check_call(CC + ['-o', out + '.new', src, *a]); os.replace(out + '.new', out)

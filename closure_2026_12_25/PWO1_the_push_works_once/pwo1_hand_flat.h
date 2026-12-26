@@ -15,3 +15,15 @@ static double hand_over(double t,double UK){int m=0;hid=malloc(N*sizeof(int));fo
   /* the push is gone from the pulls that the next step starts with */
   for(int p=0;p<N;p++)if(f[p]){if(in[p]){int i=cR(R[p]),j=cz(z[p]),k=j*nr+i;double x=(R[p]-Rn[i])/(Rn[i+1]-Rn[i]),y=(z[p]-zn[j])/(zn[j+1]-zn[j]);aR[p]+=((1-y)*(Y[k+1]-Y[k])+y*(Y[k+nr+1]-Y[k+nr]))/(Rn[i+1]-Rn[i]);az[p]+=((1-x)*(Y[k+nr]-Y[k])+x*(Y[k+nr+1]-Y[k+1]))/(zn[j+1]-zn[j]);}f[p]=0;}
   handed=1;WU=UK;printf("HAND t=%.4f calm bits %d pieces %d push %.5e (the solver's own sum %.5e) given %.5e\n",t,m,ntn,Wtot,UK,Wgot);fflush(stdout);free(hid);free(tn);return Wtot;}
+/* the stage without a push: the few bits near the centre that need a smaller step walk through each common step in steps of their own, first in the field of its start (that tells where they go), then again from
+   the start in the field between its start and its end. ADS: no small step longer than this share of the time to cross their own radius or to turn; 0 switches it off */
+static double ADS=.05,LAM_=0;static int SUBON=0,nfa=0;static int*nsub=0,*fa=0;static double*sv_=0,*PHo=0;
+static inline void at_(const double*Q,double r,double y,double*gR,double*gz){int i=cR(r),j=cz(y),k=j*nr+i;double iR=1/(Rn[i+1]-Rn[i]),iz=1/(zn[j+1]-zn[j]),a=(r-Rn[i])*iR,b=(y-zn[j])*iz;*gR=((1-b)*(Q[k+1]-Q[k])+b*(Q[k+nr+1]-Q[k+nr]))*iR;*gz=((1-a)*(Q[k+nr]-Q[k])+a*(Q[k+nr+1]-Q[k+1]))*iz;}
+static void stroll(int p,double dt,int m,int both){double h=dt/m,r=R[p],y=z[p],a=vR[p],b=vz[p],c=vp[p],g,k,g1,k1;for(int s=0;s<m;s++){/* half a small step, the pull there, half a small step */
+    double x=r+.5*h*a,q=.5*h*c,u=sqrt(x*x+q*q)+1e-12,a2=(a*x+c*q)/u;c=(c*x-a*q)/u;a=a2;r=u;y+=.5*h*b;if(y<0){y=-y;b=-b;}
+    at_(PHo,r,y,&g,&k);if(both){double f=(s+.5)/m;at_(PH,r,y,&g1,&k1);g+=f*(g1-g);k+=f*(k1-k);}a+=h*(LAM_*r-g);b+=h*(LAM_*y-k);
+    x=r+.5*h*a;q=.5*h*c;u=sqrt(x*x+q*q)+1e-12;a2=(a*x+c*q)/u;c=(c*x-a*q)/u;a=a2;r=u;y+=.5*h*b;if(y<0){y=-y;b=-b;}}R[p]=r;z[p]=y;vR[p]=a;vz[p]=b;vp[p]=c;}
+static void fast_pick(double dt){if(!nsub){nsub=malloc((N+5000)*sizeof(int));fa=malloc((N+5000)*sizeof(int));sv_=malloc((N+5000)*5*8);PHo=malloc(n*8);}memcpy(PHo,PH,n*8);nfa=0;for(int p=0;p<N;p++){nsub[p]=1;if(!in[p]||R[p]>8||z[p]>8)continue;
+    double q=1/(R[p]*R[p]+z[p]*z[p]+.0225),x=(vR[p]*vR[p]+vz[p]*vz[p]+vp[p]*vp[p])*q,y=sqrt((aR[p]*aR[p]+az[p]*az[p])*q);if(y>x)x=y;int m=1+(int)(dt*sqrt(x)/ADS);if(m<2)continue;nsub[p]=m;double*v=sv_+5*nfa;v[0]=R[p];v[1]=z[p];v[2]=vR[p];v[3]=vz[p];v[4]=vp[p];fa[nfa++]=p;}}
+static void fast_first(double dt){for(int f=0;f<nfa;f++)stroll(fa[f],dt,nsub[fa[f]],0);}
+static void fast_again(double dt){for(int f=0;f<nfa;f++){int p=fa[f];double*v=sv_+5*f,g,k;R[p]=v[0];z[p]=v[1];vR[p]=v[2];vz[p]=v[3];vp[p]=v[4];stroll(p,dt,nsub[p],1);at_(PH,R[p],z[p],&g,&k);aR[p]=LAM_*R[p]-g;az[p]=LAM_*z[p]-k;}}
