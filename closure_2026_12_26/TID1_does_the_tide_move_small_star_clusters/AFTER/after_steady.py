@@ -1,0 +1,9 @@
+"""AFTER THE READING, exploratory, no word rests on it. Newton, tide and doubles with all masses times one number, and one steady speed on top: what does the sky want? python3 -B -W ignore after_steady.py real | <dex mass> <seed>"""
+import sys, os; LANE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, LANE); A = sys.argv[1:]
+s = open(os.path.join(LANE, "tid1_read.py")).read(); s = s[:s.index("OLD = lambda U")]
+if A[0] == "real": sys.argv = ["x"]; exec(s)
+else:
+    SM = float(A[0]); sys.argv = ["x", "fake", A[2] if len(A) > 2 else "tide", A[1]]; s = s.replace("10 ** g.normal(0, .1)", "true(r)").replace("def get(", "LM = np.log10(c.M[(c.age > 8) & (c.distance_50 < 2000)]); LMm, LMv = LM.mean(), LM.var(); lam = 1 - SM ** 2 / LMv\ndef true(r): return 10 ** ((lam - 1) * (np.log10(r.M) - LMm) + g.normal(0, SM * lam ** .5))\ndef get(", 1); exec(s)
+U, o = get(lambda U: (U.age > 8) & (U.NJ <= 250)); t = test(U, o); up, dn = AV["massup"].loc[U.id, "s"].values, AV["massdown"].loc[U.id, "s"].values; sl = (up - dn) / .2; T = lambda k: t.T + sl * k
+KK = np.round(np.arange(-.5, .31, .1), 2); SS = np.array([0, .05, .08, .1, .12, .14, .16, .18, .2]); G = np.array([[t.top(.5 * np.log10(10 ** (2 * T(k)) + x * x))[0] for x in SS] for k in KK]); i, j = np.unravel_index(G.argmax(), G.shape); b = t.top(t.T)[0]
+print(f"{' '.join(A):14s} best: masses x {10 ** KK[i]:.2f}, steady speed {SS[j]:.2f} km/s, log likelihood {G[i, j] - b:+.1f} over the plain forecast; without a steady speed best masses x {10 ** KK[G[:, 0].argmax()]:.2f}, {G[:, 0].max() - b:+.1f}; masses as listed, best steady speed {SS[G[5].argmax()]:.2f}, {G[5].max() - b:+.1f} | within 2 of the best: masses x {10 ** KK[(G > G.max() - 2).any(1)].min():.2f} to {10 ** KK[(G > G.max() - 2).any(1)].max():.2f}, speed {SS[(G > G.max() - 2).any(0)].min():.2f} to {SS[(G > G.max() - 2).any(0)].max():.2f}", flush=True)

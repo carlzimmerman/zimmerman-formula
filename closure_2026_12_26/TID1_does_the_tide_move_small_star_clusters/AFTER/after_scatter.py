@@ -1,0 +1,7 @@
+"""AFTER THE READING, exploratory, no word rests on it. How much do the clusters' widths scatter about what is asked, over and above their measuring errors: the real sky, and made-up Newton-and-tide skies whose listed masses are wrong by a given amount (second kind: listed = true times error). python3 -B -W ignore after_scatter.py real | <dex mass> <seed>"""
+import sys, os; LANE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, LANE); A = sys.argv[1:]
+s = open(os.path.join(LANE, "tid1_read.py")).read(); s = s[:s.index("OLD = lambda U")]
+if A[0] == "real": sys.argv = ["x"]; exec(s)
+else:
+    SM = float(A[0]); sys.argv = ["x", "fake", "tide", A[1]]; s = s.replace("10 ** g.normal(0, .1)", "true(r)").replace("def get(", "LM = np.log10(c.M[(c.age > 8) & (c.distance_50 < 2000)]); LMm, LMv = LM.mean(), LM.var(); lam = 1 - SM ** 2 / LMv\ndef true(r): return 10 ** ((lam - 1) * (np.log10(r.M) - LMm) + g.normal(0, SM * lam ** .5))\ndef get(", 1); exec(s)
+U, o = get(lambda U: (U.age > 8) & (U.NJ <= 250)); t = test(U, o); Z = [0 * t.T + 1, np.log10(U.M.values) - 2.4, np.log10(U.R.values) - .5]; q = t.Q.fit(t.T, Z, c0=[0., 0., 0.]); i = np.arange(len(t.T)); print(f"{' '.join(A):10s} n {len(i)}: own scatter of log width about what Newton and the tide ask {t.top(t.T)[1]:.3f}; after a free tilt with mass and size {np.exp(q[-1]):.3f}; about a steady speed added to Newton {max((t.top(.5 * np.log10(10 ** (2 * t.N) + 10 ** (2 * a))) for a in np.linspace(-1.1, -.5, 13)))[1]:.3f}", flush=True)

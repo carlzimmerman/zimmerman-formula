@@ -1,0 +1,16 @@
+"""AFTER THE READING, exploratory, no word rests on it. Clusters over 600 suns laid beside the nine heavier made-up ones of after_heavy.py: what is asked, and B. python3 -B -W ignore after_heavy_speeds.py ask <part> <parts> -> _external_data/tid1/ask_heavy_*.npz ; after_heavy_speeds.py -> the comparison"""
+import sys, os; LANE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, LANE); A = sys.argv[1:]
+if A[:1] == ["ask"]:
+    from tid1_flow import *
+    c, m = flowload(); use, U = pick(c, m); ml, mu = faint(c, m, use); ml, mu = dict(zip(c.id, ml)), dict(zip(c.id, mu)); use["ex"], use["ey"] = turnerr(use.ra.values, use.dec.values, use.pmra_error.values, use.pmdec_error.values, use.pmra_pmdec_corr.values); Q = dict(tuple(use.groupby("id")[["ex", "ey"]])); U = U[(U.M > 600) & (U.age > 8)].sort_values("id").reset_index(drop=True); L = Library("big", None, tmin=15.); kF, sF = doubles(**FIT); tables(kF); R = []; w, W = int(A[1]), int(A[2])
+    for r in U.iloc[w::W].itertuples():
+        e = Q[r.id].values; th = np.arctan2(r.pb, r.pl); f = K * r.distance_50 / 1e3; ea = f * np.hypot(e[:, 0] * np.sin(th), e[:, 1] * np.cos(th)); a = tide(L, r, th, ea, mu[r.id], min(ml[r.id], .8), kF, sF); R.append((r.id, a["s"], a["scat"], a["sd"], a["n"], a["wide"], np.nan, th, len(e)))
+    np.savez(os.path.join(BIG, f"ask_heavy_{w}.npz"), R=np.array(R)); sys.exit()
+s = open(os.path.join(LANE, "tid1_read.py")).read(); s = s[:s.index("OLD = lambda U")]; sys.argv = ["x"]; exec(s); T = asked("heavy")
+U, o = get(lambda U: (U.age > 8) & (U.M > 600) & U.id.isin(T.index)); M = U.M.values; x = (U.R / U.RJ).values
+for lab, k in (("600 to 1200 suns", M < 1200), ("over 1200 suns", M >= 1200), ("over 600, size under 0.25 of the tidal radius", x < .25), ("over 600, size over 0.25", x >= .25), ("over 600 suns", M > 0)):
+    i = np.flatnonzero(k); V = U.iloc[i].reset_index(drop=True); P = widths([o[j] for j in i]); a, b = AV["fore"].loc[V.id, "s"].values, T.loc[V.id, "s"].values; ta, tb = Test(P, V, a), Test(P, V, b); print(f"{lab:46s} n {len(i):3d} | asked by the library used {10 ** np.median(a):.3f} km/s, by the heavier ones {10 ** np.median(b):.3f} | read {10 ** np.median([best(p)[0] for p in P]):.3f}, Newton's plain formula {10 ** np.median(ta.N):.3f} | B {ta.B()[0]:+.3f} -> {tb.B()[0]:+.3f} +- {tb.dB(n=20):.3f}", flush=True)
+# the 518 clusters of the main reading again, with the heavier made-up ones above 600 suns: does the wrong pattern go?
+U, o = get(lambda U: (U.age > 8) & (U.NJ <= 250)); a = AV["fore"].loc[U.id, "s"].values; b = np.where(U.id.isin(T.index), T["s"].reindex(U.id).values, a); P = widths(o)
+for lab, y in (("the library used", a), ("the heavier ones above 600 suns", b)):
+    t = Test(P, U, y); Z = np.stack([0 * t.T + 1, np.log10(U.M.values), np.log10(U.R.values), np.log10(U.distance_50.values)], 1); q = np.linalg.lstsq(Z, t.T, rcond=None)[0][1:]; v = t.rivals(); b0 = v["Newton and tide (none)"][0]; print(f"518 small clusters, {lab:32s} B {t.B()[0]:+.3f} | slope with mass read {t.slopes()[0][0]:+.2f}, asked {q[0]:+.2f} | log likelihood less that of what is asked: " + ", ".join(f"{k} {x[0] - b0:+.1f}" for k, x in v.items() if k in ("Newton and a steady speed", "law with smaller a0", "Newton x number")), flush=True)
