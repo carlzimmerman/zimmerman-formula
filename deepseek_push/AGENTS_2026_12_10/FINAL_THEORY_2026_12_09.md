@@ -4,10 +4,13 @@
 pooled. Every number is from the committed record (FRZ1 closure sheet and the lanes named inline);
 nothing here is invented.** This is the final theory as the record supports it, stated in full, with
 its exact gate table and its exact failures. **The verdict is stated up front: there is no theory in
-the explored space that passes all gates.** The closest is now **MUT2's action: 12 PASSES / 3 FAILS
-(G0b, G10c, G11a) / 2 NOT DECIDED (G15, G16)** on both footings — two gates better than form B's
-10/5/2, with **G2 and G13a flipped**. No theory yet passes all gates; the three remaining fails are
-the target.
+the explored space that passes all gates.** The honest closest is form B: **10 PASSES / 5 FAILS
+(G0b, G2, G10c, G11a, G13a) / 2 NOT DECIDED**. MUT2's 11/4 is a **carried** candidate, not a beat:
+FLIP_AUDIT2 shows its G2 leg passes the seven bins (chi2 10.42/11.28 vs 14.07) and Arm A
+(1.1625/1.22125, only 0.44 of a grid step above the floor, 3 of 4 PQ populations outside the band)
+but its carrier row is not computable (RGT1's committed carrier for the same bins reads 987.9/990.1,
+70x the line), and its screen is MUT1's run-1 screen byte-identical; the G13a flip is retracted by
+the MUT2 erratum. No theory yet passes all gates; the five fails are the target.
 
 ---
 
@@ -19,12 +22,17 @@ scalar (cold dark energy), not a particle species. The vacuum energy Λ is the c
     a0 = c H_Lambda / Z = kappa c sqrt(G rho_Lambda),   Z = 2 sqrt(8 pi / 3) = 5.789,
     kappa = 1/2,   a0 = 9.3603e-11 m s^-2 (canonical), 1.1312e-10 (alt).
 
-**The law.** The a0-line
+**The law.** The canonical closure
 
-    g_obs^2 - g_bar^2 = a0 g_bar,      i.e.   nu(y) = 1/2 + sqrt(1/4 + 1/y),  y = g_bar/a0,
+    g(g - g_bar) = a0 g_bar,      i.e.   nu(y) = 1/2 + sqrt(1/4 + 1/y),  y = g_bar/a0,
 
-equivalently `g^2/(a0+g) = g_N`. The law is the deep-MOND limit of the completion; the completion is
-form B.
+equivalently `g^2/(a0+g) = g_N`. This is the action's rest state (AG4 branch a; DERIVE_LEAN's
+QUMOND equivalence). The `g_obs^2 - g_bar^2 = a0 g_bar` line is the quadratic (n=2) variant, NOT
+equivalent: at a0=g_bar=1 it reads 1.618 vs 1.414 (AG4's Sigma107v214; DERIVE_LEAN). **The card
+grades on the canonical closure** — LAW_REGRADE: every printed number reproduces under it, none
+under the a0-line; on the a0-line the numbers move (SPARC 0.064776/0.060425, tilt +0.360/+0.200,
+bins 13.931/12.173) and G10b alt flips PASSES -> FAILS, the tally staying 10/5/2. The law is the
+deep-MOND limit of the completion; the completion is form B.
 
 **The completion (form B as adopted).** The v3s action with the Pi^6 blend, the adopted screen at
 L* = 25 pc, rules 1-6, stiffness P9, and cold dark energy at 5.41 times the baryons (a gravitating
@@ -243,34 +251,73 @@ a parameter accident.
 
 ## 5. The verdict, stated plainly
 
-**There is no final theory that passes all gates in the record; the closest is now MUT2's action,
-not form B.** The MUT2 action cards **12 PASSES / 3 FAILS (G0b, G10c, G11a) / 2 NOT DECIDED** on
-both footings — a two-gate beat of form B's 10/5/2: **G2 and G13a flip.** The action (4 fitted
-constants): the khronon-QUMOND carrier plus a **body-keyed smooth screen** S = 1 - exp(-x^2/2),
-x = r/(0.0614 pc) (12.6 kAU), plus a chameleon chi with V = mu^2/2 (chi-chi0)^2 + lambda/4 chi^4,
-beta = 1.2247, m = 0.4/Mpc, rho_c = 1e-24 kg/m^3, p_s = 2; the cluster ESD is **derived** from the
-static Yukawa solution. G13a: Z +0.52/+0.38 OUTER, -0.71/-0.20 MID (line 2).
+**There is no final theory that passes all gates in the record; the honest closest remains form B,
+10 PASSES / 5 FAILS (G0b, G2, G10c, G11a, G13a) / 2 NOT DECIDED.** MUT2's 11/4 is a carried
+candidate: its G2 leg is bins + Arm A only (the carrier row not computable; RGT1's carrier for the
+same bins reads 987.9/990.1; Arm A only 0.44 of a grid step above the floor; the screen is MUT1's
+byte-identical), and the G13a flip is retracted by the MUT2 erratum: the chameleon ESD is a
+dynamical force, and the lensing rule requires the candidate's own phi + psi (the scalar's stress
+shifts the shear by <= 6e-6). The action (4 fitted constants): the khronon-QUMOND carrier plus a
+**body-keyed smooth screen** S = 1 - exp(-x^2/2), x = r/(0.0614 pc) (12.6 kAU), plus a chameleon chi
+with V = mu^2/2 (chi-chi0)^2 + lambda/4 chi^4, beta = 1.2247, m = 0.4/Mpc, rho_c = 1e-24 kg/m^3,
+p_s = 2.
 
-The three remaining fails:
-1. **G0b — the charge is free.** The clock flow gives 1-7 % of it; the topological route needs
-   w = 1.98e49 against a 1.9e35 lattice; the scalar is G7-excluded as the cold sector.
+The five remaining fails (G0b, G2, G10c, G11a, G13a):
+1. **G0b — the charge is free.** G0B_DERIVE2: the clock flow gives 0.0095-0.1208 (short 8.28x);
+   the khronon's twist vanishes identically (Frobenius); the four obstructions (degree fork 373x,
+   identification residual -0.663, sign 55-57 %, creation 5-7 orders); the topological route needs
+   w = 1.98e49 against a 1.9e35 lattice; the scalar is G7-excluded as the cold sector. Lean 16
+   theorems, zero sorry. **G0B_HORIZON** closes the last two classes: the horizon charge-to-baryon
+   ratio is 5.0732e31 (rank 1); the horizon-native number is **16/3 = (4/3)/kappa^2 at the FITTED
+   kappa**, not a prediction; and 16/3 x (1+2 alpha) is numerology — the correction sign flips with
+   the target, the look-elsewhere gives p = 0.065 at c<=4 and 0.021 at c<=6 (17/pi = 5.41127 is the
+   closest), and the alt footing gives 3.65. (Audit finding: ATT1's committed 1,421/14 does not
+   reproduce from its stated recipe; 1,178/11.)
+- **G2 — the wide binaries.** The carried pass is not a pass: the body-keyed screen's carrier row
+  is not computable (RGT1 987.9/990.1, 70x the line), the Arm A margin is 0.44 of a grid step, 3 of
+  4 PQ populations outside the band, and the screen is MUT1's byte-identical; bin 3 z=+2.06. The
+  DR4 per-object sample decides.
 2. **G10c — the 105 anomaly.** The raw row is -0.507; the DR10 axis ratios lift it but every sweep
    end stays below -0.10; the RHI pass was a construction artefact; the anomaly is real; MUT2's
    search closes it (0 of 2,950/2,828 members pass L1/L2; the 105 q_cos 10-90 range [0.0229,0.0285]
-   abuts SPARC's [0.0289,0.251], so no cut separates them).
+   abuts SPARC's [0.0289,0.251], so no cut separates them). **EFH_RUN** closes the external-field
+   door: the EFE the action's static limit forces puts the 91 HUDs at 0.0027 a0 (reading A) / 0.0537
+   (B), max 0.0285/0.184, against the 0.507 the median HUD needs — a shift of +0.0002/+0.024 dex of
+   the +0.407 required, exactly one HUD of 91 crosses -0.10 (reading B, AGC 103857 only); AGC
+   248937 is unreachable and AGC 114905 needs 4.96 a0 against 0.068; R1's rows 35/37 are the cost.
 3. **G11a — the cluster charge, lensing side.** The chameleon route's lens galaxies are screened;
    **no member passes G11a and G13a together (0)**; CHARGE_SYM's dust realization comes closest
    (+6.16 sigma -> -0.28 sigma on B1, +7.47 -> +1.29 on B2) but G3M -10.24 sigma and chi2 279/48
-   (B1), G300 +2.53 and 101/48 (B2) — the row still FAILS.
+   (B1), G300 +2.53 and 101/48 (B2) — the row still FAILS. **CHARGE_DUST** closes the shape route:
+   the 1.1-1.3 Mpc cut is a no-op (dchi2 -0.83 of 319); the **anti-hierarchy** — bin 0 (least
+   massive) demands +1.02 Msun/pc^2 and the baryon-locked charge gives +0.13, bin 1 demands -0.49
+   and gets +0.42 (the ESD is monotone in M_b; the demand inverts it); the band bound chi2_min 91.05
+   > 73.68; the 20-bin grammar bound 207.67 with G3M -7.80;   bin 0 needs q = 87/82/45 (2.2-4.3x the
+   20.46 anchor). No profile in the grammar fixes G11a. **Line correction (G11R2):** 73.68 is
+   the dof-48 line; the dof-44 line is **68.71**. The raw-stack row's chi2 **58.83/63.37** is below
+   it — the row fails on the groups (G1M +0.11267/+0.13126, 2.8/3.3 sigma), not on chi2.
+4. **G13a — outer cluster shear.** The chameleon ESD is a dynamical force; the MUT2 flip is
+   retracted. The target is Z <= 2; the open route is a sector that adds to **phi + psi** at 1-3
+   Mpc (a disformal coupling, a slip, or real extra mass-energy) with one parameter set shared
+   with G11a (JLS1's joint-lensing lane), without touching galaxies' rotation curves, the CMB or
+   growth. LCDM passes this sub-row (Z -1.09/-1.30), fragile to a 20 % hydrostatic bias. **G11R2**
+   found the letter is decided by a band-interpolation convention: the record's `at_bins` floors
+   the sign-changing DeltaSigma, so the (e2) shell's outer pull reads Z_out **+2.040** canonical
+   (0.04 outside) / **+1.998** alt; the floor-free signed projection reads **1.983/1.945** and the
+   exact shell **1.812/1.802** — **both close**. The CMB passes (Delta A -0.033/-0.029, 1.4/1.3
+   sigma; the kernel lifts C_L 3-10 %, absorbed). The feasibility is reading-dependent (0.052
+   stored-profile / 0.524 beta-tail / 0.973 object mean); the record never fixed it. **Errata
+   candidate for Carl**; the word stays FAILS until a frozen convention is chosen. The G11a side
+   never closes: the (e2) ends at r_ta < 1.9 Mpc while the deficit is at 1.3-2.7 Mpc (6.7 sigma at
+   A=0.39, 5.5 sigma at A=1).
 
 **MUT2's caveats, stated:** G2 is MUT1's committed reading (RGT1's carrier row is not computable
-for a body-keyed screen, printed beside); G13a's ESD applies epsilon_cl uniformly (MID is an upper
-bound, statistics-only); the raw `env` run's G13a used a non-conserving lobe (G8 NOT GRADED,
-11/3/2/1, not a beat) — the valid route is the steep chameleon, screened in galaxies
-(2 beta^2 eps_gal = 3e-6) and at the Sun, unscreened in cluster outskirts. TWOKEY's L2 5/5 is an
-artefact: with T_L = 2g/R_L it reads 5/5, with the correct 2gR^2/R_L^3 it reads 4/5 (105 -0.647).
-The three remaining fails are the theory's anatomy; the screen and the cluster charge are the
-structures it did not derive.
+for a body-keyed screen, printed beside); the G13a flip is retracted by the erratum; the raw `env`
+run's G13a used a non-conserving lobe (G8 NOT GRADED, 11/3/2/1, not a beat) — the valid route is
+the steep chameleon, screened in galaxies (2 beta^2 eps_gal = 3e-6) and at the Sun. TWOKEY's L2 5/5
+is an artefact: with T_L = 2g/R_L it reads 5/5, with the correct 2gR^2/R_L^3 it reads 4/5
+(105 -0.647). The four remaining fails are the theory's anatomy; the screen, the cluster charge and
+the free share are the structures it did not derive.
 
 **What would change it** (the exact, data-level asks):
 - **G2:** a screen key that is a *two-variable* function (the user's second variable, e.g. the

@@ -247,7 +247,7 @@ if ok:
         name = os.path.basename(p)[:-5]
         dst = os.path.join(OUT, 'twins', name + '.olean')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        r = subprocess.run(['nice', '-n', '10', leanb, '-R', os.path.dirname(p), '-o', dst, p],
+        r = subprocess.run(['nice', '-n', '10', leanb, '-R', LANE, '-o', dst, p],
                            env=env, capture_output=True, text=True)
         txt = r.stdout + r.stderr
         errs = [l for l in txt.splitlines() if ': error' in l]
@@ -265,7 +265,7 @@ if ok:
     for p in ctrls:
         name = os.path.basename(p)[:-5]
         dst = os.path.join(OUT, 'twins', name + '.olean')
-        r = subprocess.run(['nice', '-n', '10', leanb, '-R', os.path.dirname(p), '-o', dst, p],
+        r = subprocess.run(['nice', '-n', '10', leanb, '-R', LANE, '-o', dst, p],
                            env=env, capture_output=True, text=True)
         good = r.returncode == 0 and ': error' not in (r.stdout + r.stderr)
         nc += good

@@ -22,10 +22,12 @@ number below is per footing. No network; nothing deleted; no live file of the ru
 
 Both stopped cleanly through their own `STOP` file and saved `state.pkl`; the same command
 resumes them. **No click was found on either footing.** The closest candidate (click side) is
-`log10 R = sqrt(lz1)` on the G2 target: **A and B pass on both footings, D on canonical, the G2
-band passes on both** — and it still fails **C** (`sealed 0.779` against `0.8 x null_SEALED
-0.550`) and the G13a level (`z = 3.52`, needed `|z| <= 2`). **A click would be a CANDIDATE for a
-frozen lane, never a result.**
+`log10 R = sqrt(lz1)` on the G2 target: **A passes on both footings, B and D on canonical, and
+the G2 band on both** — it vanishes at the WB row (`x = 0.0` exactly, the band's closed floor,
+D8). It fails **B on alt** (`sealed 0.801` against `fam 0.800`, by 0.001), **C on both**
+(`0.779`/`0.801` against `0.8 x null_SEALED = 0.550`/`0.733`), and it does not touch G13a's
+level (`sqrt(lz1)` gives `z = +3.52` there, needed `|z| <= 2`). **A click would be a CANDIDATE
+for a frozen lane, never a result.**
 
 ## 2 · The audit's three defects, closed
 
@@ -48,12 +50,13 @@ The record's printed number *identifies* the footings; both alternative pairs ar
 **Correction to the audit, stated plainly.** Defect 1 says "Every lab number is computed on
 slightly wrong footings." That is true of `qwenlib`'s constants. It is **not** true of the click
 tables: C2 finds `yN_can/yN_alt = 0.827466407` on all **255** rows whose features are identical
-across footings, against `a0_can/a0_alt = 0.827466011` (5e-7; the stale pair's `0.830029` fails
-by 1000x), and C3 recovers `a0_can = 9.360329e-11` (median) from `R·yN·a0·nu_B(yN)` across
-footings, against the record's `9.360325e-11`. **The tables MMR1 built already carry the
-record's footings** (167/258 rows to 1e-4, 189/258 to 1e-2; the residual spread is per-footing
-mass-calibration, max 1.4%). So the re-pin is a constants/successor fix, not a data re-scaling,
-and the pinned engine now *asserts* it (C1-C3 run at every data build).
+across footings, against `a0_can/a0_alt = 0.827466011` (5e-7; the stale pair's `0.830029` misses
+that bar by ~2600x), and C3 recovers `a0_can = 9.360329e-11` (median) from `R·yN·a0·nu_B(yN)`
+across footings, against the record's `9.360325e-11`. **The tables MMR1 built already carry the
+record's footings** (167/258 rows to 1e-4, 189/258 to 1e-2; the remaining spread reaches 1.4% on
+69 rows and sits in the tables' own per-footing mass columns — it is not re-scaled here). So the
+re-pin is a constants/successor fix, not a data re-scaling, and the pinned engine now *asserts*
+it (C1-C3 run at every data build).
 
 ### 2.2 Target data — the record's gates, not the stale rows
 
@@ -127,7 +130,7 @@ Closest overall: `sqrt(lz1)` (above). **The G13a level was not reached by any ca
 63 generations, 7 560 genomes, 17 hall entries, **form_B == law max |d| = 1.834e-12 over all 12
 `target|footing` cells** (the control the live action criteria demand at freeze, PASS). 11
 entries beat the law on the sealed third of **both** footings (`A` both) and **1** passes the
-family-mean bar on both — the same binding constraint as the click side. 4 Lean obligation files
+family-mean bar on both — the same binding constraint as the click side. 6 Lean obligation files
 were written (genomes that beat the law on the sealed third of both footings; nothing in them is
 proved). Best re-graded candidates: `1/5` (G2 only), and that gate is passed by the form-B seed
 itself (`W4`, a stepping stone) — so the honest reading is **no candidate clears the family-mean
@@ -171,6 +174,13 @@ the datum gates demand (D1) are the two next steps this lane names.
   (G13a x-vector), D7 (scope), D8 (G2's closed floor: 1e-9 tolerance and its consequence), D9
   (sibling commit `5c980f4410` swept five mid-build files; freeze intact), D10 (session lengths,
   resumable). Sources in `SOURCES.md`.
+- **Observed, not this lane's:** while this lane ran, a sibling agent left the LIVE
+  `action/action_engine.py` and `action/CRITERIA.md` modified in the working tree (a new `p`
+  variable, its D5/D6). This lane neither made nor touched that edit: `pinned/action_engine_v3.py`
+  is a copy of the **committed** engine with only the four pinned changes its docstring lists
+  (data source, footings, grading module, run dir/seed) — the genome, the walls (W1-W5), the
+  sympy derivation and the fitness are the committed code unchanged — and the running a1
+  process and its files were never opened for writing.
 
 qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts
 nothing; changes no gate word.

@@ -37,8 +37,10 @@ R['axiom_lines_standard'] = sum(1 for l in ax.splitlines()
 R['sorry_lines'] = sum(1 for l in ax.splitlines() if 'sorryAx' in l)
 s = re.search(r'# lane source scan: .*: (\d+)', build)
 R['source_scan_hits'] = int(s.group(1)) if s else None
-R['twins_failing'] = (re.search(r'# twins failing as required: (\d+)/(\d+)', tw) or [None, None, None])[1:3]
-R['controls_compiling'] = (re.search(r'# controls compiling as required: (\d+)/(\d+)', tw) or [None, None, None])[1:3]
+_m = re.search(r'# twins failing as required: (\d+)/(\d+)', tw)
+R['twins_failing'] = [int(_m.group(1)), int(_m.group(2))] if _m else None
+_m = re.search(r'# controls compiling as required: (\d+)/(\d+)', tw)
+R['controls_compiling'] = [int(_m.group(1)), int(_m.group(2))] if _m else None
 R['anchors_unchanged'] = 'before = after: True' in an
 R['anchor_count'] = len(re.findall(r'^[0-9a-f]{64}  ', an, re.M))
 R['known_answers_ok'] = 'QW9_S14B_FLUX KNOWN ANSWERS OK' in ka

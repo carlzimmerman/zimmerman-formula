@@ -1,3 +1,26 @@
+> **SUPERSEDED 2026-12-13 by `QW16_LANDING_PAPER/PAPER.md`** (Lane QW16_LANDING_PAPER, qwen_4_push
+> wave 2026-12-12). This file is kept as the draft it was; the definitive landing paper is
+> `qwen_4_push/AGENTS_2026_12_12/QW16_LANDING_PAPER/PAPER.md`. Four corrections apply to the text
+> below, and every one of them is carried in the paper:
+>
+> 1. **The wide-binary asymptote is withdrawn.** The values `1.1747 / 1.2091` (full precision
+>    `1.174696 / 1.209105`) printed below are rejected by `QW8_EFE_ASYMPTOTE` FROZEN_CRITERIA T1 on
+>    content (they need `w ~ 0.54` where the derived weight is `w = 1/3`). The computed W1 values are
+>    `1.177377080` canonical / `1.212800198` alt, inside the K-AQUAL band
+>    `[1.161400, 1.181400]` / `[1.189200, 1.224200]` (`QW8_BAND_TOP`).
+> 2. **The abstract's law is the inverse reading, not the graded law.** `g_obs = g_bar^2/(g_bar+a0)`
+>    is not the record's law; the field equations close on `g^2/(a0+g) = g_N`
+>    (`QW8_KERNEL_ATTR` §2, Revision 13 item 1). The two differ at `O(a0)`.
+> 3. **The `0.38 sigma_b` statement does not survive** (`QW8_DR4_KERNEL` §6: 0/6 kernel cells, sign
+>    flips). The surviving reading is `2.17`-`2.80 sigma_b` above Newton, never `3`.
+> 4. **The certificate is 8 premises, not 9.** `QW8_WIRE_K12` wires `SymmetriserExists` as C26
+>    (`certifiedV3`: 8 explicit premises, 26 top-level conjuncts, 29 axiom reports, 0 sorry); the
+>    9-premise master is kept only as the control that reproduces it.
+>
+> Tallies below (`13/17`, `17/17 needs D10c, D13-B, D15, D16`) are the draft's; the record's final
+> table is **10 PASS / 5 FAILS / 2 NOT DECIDED** (`FINAL_CLOSURE_2026_12_12.md` §42), and the paper
+> prints that table row for row.
+
 # LANDING PAPER — 2026-12-13 (skeleton, draft)
 
 **Working title:** *Form B: a Lean-certified core, exact boundaries, and five falsifiers*

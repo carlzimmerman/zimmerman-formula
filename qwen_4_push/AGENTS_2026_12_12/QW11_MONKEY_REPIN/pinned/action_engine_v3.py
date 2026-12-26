@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""ACTION MONKEYS v3 (pinned successor of action_engine.py; run a2).
+
+Same genome, walls, derivation and fitness as the live `action/action_engine.py` (never edited
+here), with four pinned changes:
+  1. data = the record's gate tables (`pinned/data_v3.json`, built by build_data_v3.py): G13a is
+     the independent HSC level row, G2 is the band, HUD-G10c/G11a/SPARC kept (FROZEN_CRITERIA §2).
+  2. footings = the record's 9.360324825027975e-11 / 1.1312035414413022e-10 (qwenlib_pinned).
+  3. the click rule and the gates-passed key come from `grading.py` (ONE implementation, used by
+     the engine and the report).  A null whose sealed score cannot be computed FAILS; the
+     `null is None or ...` loophole of the live engine is gone.
+  4. new run dir `action_runs/a2`, new seed 20261216, Qwen off in session 1 (DEPARTURES D2).
+
+Score (frozen, unchanged): prediction log10 R = log10(nu_L/nu_B) with NO free scaling; per-family
+chi2/n with sigma^2 = sig^2 + 0.10^2; families equal; ONE Lagrangian on BOTH footings, fitness =
+the worse footing; +0.01 per op and +0.02 per constant atom (D3 of the live criteria, kept).
+A click is a CANDIDATE for a frozen lane, never a result.  Adopts nothing; changes no gate word.
+
+Usage: python3 action_engine_v3.py --run a2 [--pop 60] [--seed 20261216] [--no-qwen] [--max-gens N]
+Report: python3 action_report_v3.py --run a2
+"""
+import argparse, hashlib, json, math, os, pickle, queue, random, re, signal, sys, threading, time, urllib.request
+
+import numpy as np
+import sympy as sp
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB = os.path.abspath(os.path.join(HERE, '..', '..', '..', 'QW_MONKEY_LAB'))
+RUNS = os.environ.get('ACTION_RUNS_V3', os.path.join(LAB, 'action_runs'))
+sys.path.insert(0, HERE)
+import qwenlib_pinned as Q
+import grading as G
+
+Z, Qq = sp.symbols('z q', positive=True)
+CONSTS = [sp.Rational(1, 2), sp.Integer(1), sp.Integer(2), sp.Integer(3), sp.Integer(4), sp.Rational(1, 3),
+          sp.pi, 2 * sp.pi, 4 * sp.pi]
+UN = ['sqrt', 'log1p', 'inv', 'expm']
+WRAP = ['modB']
+BI = ['add', 'sub', 'mul', 'div', 'pow']
+FOOTINGS = Q.FOOTINGS
+SINT, LAMBDA = Q.SINT, Q.LAMBDA
+FORM_B = Z - 2 * sp.sqrt(Z) + 2 * sp.log(1 + sp.sqrt(Z))
+XG = np.logspace(-4, 4, 33); QG = np.logspace(0, 10, 161)
+STOP = False
+
+TARGETS = ['ALL', 'G11a', 'G13a', 'CENTRES', 'G10c', 'G2']
+TARGET_FAMS = {
+    'ALL':     ['SPARC', 'SLACS', 'X-COP', 'KiDS-ISO', 'KiDS-G11a', 'G13a', 'HUD-G10c', 'G2'],
+    'G11a':    ['SPARC', 'KiDS-G11a', 'KiDS-ISO'],
+    'G13a':    ['SPARC', 'G13a', 'X-COP'],
+    'CENTRES': ['SPARC', 'SLACS', 'X-COP'],
+    'G10c':    ['SPARC', 'HUD-G10c'],
+    'G2':      ['SPARC', 'G2', 'SLACS', 'X-COP'],
+}
+
+# ---------------------------------------------------------------- genome: tuple trees -> sympy (live engine verbatim)
+def rand_q(rng, d):
+    if d <= 0 or rng.random() < 0.3: return ('q',) if rng.random() < 0.6 else ('c', rng.randrange(len(CONSTS)))
+    if rng.random() < 0.4: return (rng.choice(UN), rand_q(rng, d - 1))
+    op = rng.choice(BI)
+    if op == 'pow': return ('pow', rand_q(rng, d - 1), ('c', rng.randrange(len(CONSTS))))
+    return (op, rand_q(rng, d - 1), rand_q(rng, d - 1))
+
+def rand_tree(rng, d):
+    if rng.random() < 0.4: return ('modB', rand_q(rng, rng.randint(1, 3)))
+    if d <= 0 or rng.random() < 0.25:
+        r = rng.random()
+        return ('z',) if r < 0.45 else ('q',) if r < 0.65 else ('c', rng.randrange(len(CONSTS)))
+    if rng.random() < 0.35: return (rng.choice(UN), rand_tree(rng, d - 1))
+    op = rng.choice(BI)
+    if op == 'pow': return ('pow', rand_tree(rng, d - 1), ('c', rng.randrange(len(CONSTS))))
+    return (op, rand_tree(rng, d - 1), rand_tree(rng, d - 1))
+
+def to_sym(t):
+    k = t[0]
+    if k == 'z': return Z
+    if k == 'q': return Qq
+    if k == 'c': return CONSTS[t[1]]
+    if k == 'sym': return sp.sympify(t[1], locals={'z': Z, 'q': Qq})
+    a = to_sym(t[1])
+    if k == 'modB': return FORM_B.subs(Z, Z * a) / a
+    if k == 'sqrt': return sp.sqrt(a)
+    if k == 'log1p': return sp.log(1 + a)
+    if k == 'inv': return 1 / a
+    if k == 'expm': return sp.exp(-a)
+    b = to_sym(t[2])
+    return {'add': a + b, 'sub': a - b, 'mul': a * b, 'div': a / b, 'pow': a ** b}[k]
+
+def nodes(t, p=()):
+    yield p, t
+    if t[0] in UN + BI + WRAP:
+        for i, c in enumerate(t[1:], 1): yield from nodes(c, p + (i,))
+
+def put(t, p, new):
+    if not p: return new
+    l = list(t); l[p[0]] = put(t[p[0]], p[1:], new); return tuple(l)
+
+def mutate(rng, t):
+    ps = [p for p, s in nodes(t) if s[0] != 'sym']
+    return put(t, rng.choice(ps), rand_tree(rng, rng.randint(0, 3))) if ps else rand_tree(rng, 3)
+
+def cross(rng, a, b):
+    pa = [p for p, s in nodes(a) if s[0] != 'sym']; sb = [s for _, s in nodes(b)]
+    return put(a, rng.choice(pa), rng.choice(sb)) if pa else b
+
+# ---------------------------------------------------------------- derivation + walls
+CACHE = {}
+def derive(t):
+    try: return _derive(t)
+    except Exception as ex:
+        return None, dict(wall='derive: ' + type(ex).__name__, F='?', n_ops=99)
+
+def has_var(t):
+    if t[0] in ('z', 'q'): return True
+    if t[0] == 'sym': return True
+    if t[0] == 'c': return False
+    return any(has_var(c) for c in t[1:])
+
+def composite_const(t):
+    if t[0] in ('z', 'q', 'c'): return False
+    if t[0] == 'sym':
+        F = sp.sympify(t[1], locals={'z': Z, 'q': Qq})
+        return any(abs(float(a)) > 4 * math.pi + 1e-9 or (a.is_Rational and a.q > 4) for a in F.atoms(sp.Number))
+    if t[0] != 'pow' and not has_var(t): return True
+    return any(composite_const(c) for c in t[1:] if isinstance(c, tuple) and not (t[0] == 'pow' and c is t[2]))
+
+def n_consts(t):
+    if t[0] == 'c': return 1
+    if t[0] in ('z', 'q', 'sym'): return 0
+    return sum(n_consts(c) for c in t[1:])
+
+def _derive(t):
+    if composite_const(t): return None, dict(wall='W5 composite constant', F='?', n_ops=99)
+    try:
+        F = to_sym(t)
+    except Exception as ex:
+        return None, dict(wall='parse: ' + str(ex)[:60])
+    key = sp.srepr(F)
+    if key in CACHE: return key, CACHE[key]
+    if t[0] != 'sym' and composite_const(('sym', str(F))): return None, dict(wall='W5 composite constant', F=str(F), n_ops=99)
+    info = dict(F=str(F), n_ops=int(sp.count_ops(F)) + 1 + 2 * n_consts(t), wall=None)
+    try:
+        if not F.has(Z): info['wall'] = 'no z: no field'
+        else:
+            mu = sp.diff(F, Z); ell = mu + 2 * Z * sp.diff(mu, Z)
+            info['mu'] = str(mu)
+            fm = sp.lambdify((Z, Qq), mu, 'numpy'); fe = sp.lambdify((Z, Qq), ell, 'numpy')
+            xx, qq = np.meshgrid(XG, QG)
+            with np.errstate(all='ignore'):
+                m = np.broadcast_to(np.asarray(fm(xx ** 2, qq), dtype=complex), xx.shape)
+                e = np.broadcast_to(np.asarray(fe(xx ** 2, qq), dtype=complex), xx.shape)
+                mN = np.broadcast_to(np.asarray(fm(1e16, QG), dtype=complex), QG.shape)
+            if not (np.all(np.isfinite(m)) and np.all(np.abs(m.imag) < 1e-12) and np.all(m.real > 0)): info['wall'] = 'W1 ghost'
+            elif not (np.all(np.isfinite(e)) and np.all(np.abs(e.imag) < 1e-12) and np.all(e.real > 0)): info['wall'] = 'W2 not elliptic'
+            elif not (np.all(np.isfinite(mN)) and np.all(np.abs(mN - 1) < 1e-6)): info['wall'] = 'W3 Newton limit'
+            elif not mu.has(Qq): info['wall'] = 'W4 single curve in y (MMR1)'; info['mu_f'] = fm
+            else: info['mu_f'] = fm
+    except Exception as ex:
+        info['wall'] = 'derive: ' + str(ex)[:60]
+    CACHE[key] = info
+    if len(CACHE) > 20000: CACHE.clear()
+    return key, info
+
+def solve_x(fm, y, q):
+    lo = np.full_like(y, -8.0); hi = np.full_like(y, 12.0)
+    for _ in range(64):
+        mid = 0.5 * (lo + hi); x = 10 ** mid
+        with np.errstate(all='ignore'):
+            v = x * np.real(np.asarray(fm(x * x, q), dtype=complex))
+        up = v > y; hi = np.where(up, mid, hi); lo = np.where(up, lo, mid)
+    return 10 ** (0.5 * (lo + hi))
+
+def nu_B(y): return 0.5 + np.sqrt(0.25 + 1 / y)
+
+def predict(info, y, q):
+    if info.get('wall') and not info['wall'].startswith('W4'): return None
+    with np.errstate(all='ignore'):
+        p = np.log10(solve_x(info['mu_f'], y, q) / y / nu_B(y))
+    return p if np.all(np.isfinite(p)) else None
+
+# ---------------------------------------------------------------- data, split, scoring
+def load():
+    tabs, meta = G.load(); out = {}
+    for f in FOOTINGS:
+        t = tabs[f]
+        out[f] = dict(tab=t, X=t.X, y=10 ** t.X[:, 2], q=(10 ** t.X[:, 4]) ** -3.0, R=t.y, e=t.e, fam=t.fam,
+                      train=t.train)
+    return out, tabs, meta
+
+def make_split(D, seed):
+    rng = random.Random(seed); sp_ = {}; sh = {}
+    for f in FOOTINGS:
+        fam = D[f]['fam']; sealed = np.zeros(len(fam), bool); perm = np.arange(len(fam))
+        for k in np.unique(fam):
+            idx = sorted(np.where(fam == k)[0].tolist()); rng.shuffle(idx)
+            if len(idx) >= 3: sealed[idx[:len(idx) // 3]] = True
+            s2 = idx[:]; rng.shuffle(s2); perm[idx] = s2
+        sp_[f] = sealed; sh[f] = perm
+    return sp_, sh
+
+def part(D, f, tg, half, st, null=False):
+    d = D[f]; m = np.isin(d['fam'], TARGET_FAMS[tg]) & (st['split'][f] if half == 'sealed' else ~st['split'][f])
+    if half == 'search':
+        m = m & d['train']                    # datum rows are gate rows, never training rows (D1)
+    R = d['R'][st['shuffle'][f]] if null else d['R']
+    return d['y'][m], d['q'][m], R[m], d['e'][m], d['fam'][m]
+
+def chi(p, yv, e, fam):
+    w = 1 / (e ** 2 + SINT ** 2); r2 = (yv - p) ** 2 * w
+    return float(np.mean([np.mean(r2[fam == k]) for k in np.unique(fam)]))
+
+def fitness(t, D, tg, st, null=False, half='search'):
+    key, info = derive(t); st['evals'] += 1
+    if info.get('wall') and not info['wall'].startswith('W4'): return 1e9, key, info
+    worst = 0.0
+    for f in FOOTINGS:
+        y, q, R, e, fam = part(D, f, tg, half, st, null)
+        p = predict(info, y, q)
+        if p is None: return 1e9, key, info
+        worst = max(worst, chi(p, R, e, fam))
+    pen = 0.5 if (info.get('wall') or '').startswith('W4') else 0.0
+    return worst + LAMBDA * info['n_ops'] + pen, key, info
+
+def evolve(rng, pop, D, tg, st, null, npop):
+    sc = sorted(((fitness(t, D, tg, st, null)[0], i, t) for i, t in enumerate(pop)), key=lambda z: (z[0], z[1]))
+    el = [z[2] for z in sc[:max(2, npop // 10)]]
+    def tour(): return min(rng.sample(sc, 4), key=lambda z: (z[0], z[1]))[2]
+    nx = list(el)
+    while len(nx) < npop:
+        r = rng.random()
+        nx.append(mutate(rng, tour()) if r < 0.45 else cross(rng, tour(), tour()) if r < 0.9 else rand_tree(rng, 4))
+    return nx, sc[0]
+
+# ---------------------------------------------------------------- Qwen 4 (live engine verbatim)
+CARDS = [
+    ('AQUAL', 'a kinetic function F(z) of the field gradient alone (Bekenstein-Milgrom); form B is F = z - 2 sqrt z + 2 log(1+sqrt z)'),
+    ('BORN-INFELD', 'a square-root kinetic term like sqrt(1+z) that caps the field strength'),
+    ('DE-SITTER', 'the de Sitter horizon sets a0; q = (r_ta/r)^3 measures how far the local curvature sits above Lambda'),
+    ('HORIZON-ENTROPY', 'area/entropy terms: log(1+...) of a curvature ratio, as in horizon thermodynamics'),
+    ('DISFORMAL', 'the kinetic invariant is weighted by the matter curvature: z multiplied or divided by a power of q'),
+    ('TWO-SCALE', 'a crossover between two regimes keyed by q (dense centres) rather than by z alone'),
+    ('UNRUH', 'acceleration temperature ~ sqrt z compared with the de Sitter temperature ~ 1: ratios of sqrt z and q^(1/3)'),
+    ('MMR1-WALL', 'a law of z alone is a single curve in y_N and is already excluded; q must enter'),
+]
+def ask_qwen(rng, url, model, timeout=900):
+    cs = rng.sample(CARDS, 3)
+    prompt = ("Write ONE Lagrangian kinetic function F(z, q) for a static gravitational potential. z = |grad Phi|^2/a0^2 "
+              "(dimensionless), q = (r_ta/r)^3 (local density over the de Sitter turnaround density, q >= 1 inside systems). "
+              "The field law is x*dF/dz = y_N/a0 with x = sqrt z. Requirements: dF/dz -> 1 when z is huge (Newton); "
+              "dF/dz > 0 and dF/dz + 2 z d2F/dz2 > 0 (no ghost, elliptic); F must depend on q. Use ONLY z, q, the numbers "
+              "1/2 1 2 3 4 1/3 pi, + - * / **, sqrt(), log(), exp(). No fitted decimals. Massive dense centres need about "
+              "1.5-2.5x more pull than form B; ordinary galaxies need form B. Combine these ideas:\n"
+              + "\n".join(f"- {a}: {b}" for a, b in cs) + "\nReply with exactly two lines:\nWHY: <one sentence>\nF: <expression>")
+    body = json.dumps({'model': model, 'prompt': prompt, 'stream': False, 'options': {'temperature': 1.0, 'num_ctx': 8192}}).encode()
+    req = urllib.request.Request(url.rstrip('/') + '/api/generate', data=body, headers={'Content-Type': 'application/json'})
+    txt = json.load(urllib.request.urlopen(req, timeout=timeout)).get('response', '')
+    why = next((l.split(':', 1)[1].strip() for l in txt.splitlines() if l.strip().upper().startswith('WHY')), '')
+    fl = next((l.split(':', 1)[1].strip() for l in txt.splitlines() if l.strip().upper().startswith('F:')), '')
+    return [a for a, _ in cs], why, fl.strip('` ')
+
+SAFE = re.compile(r'^[zq0-9+\-*/(). ]*$')
+def qwen_tree(s):
+    s2 = s.replace('^', '**')
+    if not SAFE.match(re.sub(r'\b(sqrt|log|exp|pi)\b', '', s2)): raise ValueError('disallowed token')
+    if re.search(r'\d\.\d', s2): raise ValueError('fitted decimal')
+    return ('sym', s2)
+
+def qwen_worker(args, outq, seed):
+    rng = random.Random(seed)
+    while not STOP:
+        try:
+            ids, why, fl = ask_qwen(rng, args.ollama, args.model); outq.put(dict(cards=ids, why=why, F=fl))
+        except Exception as ex:
+            outq.put(dict(error=str(ex)[:200])); time.sleep(120 if 'onnect' in str(ex) or 'refused' in str(ex) else 5)
+
+# ---------------------------------------------------------------- run
+def on_signal(s, f):
+    global STOP; STOP = True; print('\n[stop requested: saving]', flush=True)
+
+def log(rd, name, obj):
+    with open(os.path.join(rd, name), 'a') as fh: fh.write(json.dumps(obj) + '\n')
+
+def lean_obligation(rd, ent):
+    h = hashlib.sha1(ent['F'].encode()).hexdigest()[:10]; d = os.path.join(rd, 'lean_obligations'); os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, f'{h}.md')
+    if os.path.exists(p): return
+    open(p, 'w').write(
+        f"# Lean obligation {h} (for the proof monkeys; nothing here is proved)\n\n"
+        f"Lagrangian F(z, q) = {ent['F']}\nmu = dF/dz = {ent['mu']}\n\n"
+        "Statements to prove in Lean (Mathlib, no sorry, standard axioms only):\n"
+        "1. `HasDerivAt (fun z => F z q) (mu z q) z` for z > 0, q >= 1 (the field law is the action's equation).\n"
+        "2. `0 < mu z q` for z > 0, q >= 1 (no ghost).\n"
+        "3. `0 < mu z q + 2 * z * deriv (fun z => mu z q) z` (ellipticity; unique x for each y).\n"
+        "4. `Tendsto (fun z => mu z q) atTop (nhds 1)` (Newton limit, G not rescaled).\n"
+        "5. a failing twin: the same statements with the sign of the q term flipped must fail one of 2-4.\n\n"
+        f"Numbers at freeze: {json.dumps({k: ent[k] for k in ('target', 'sealed', 'law', 'fam') if k in ent})}\n")
+
+def pred_vec(info, D, f):
+    d = D[f]; p = predict(info, d['y'], d['q'])
+    return p
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--run', required=True); ap.add_argument('--pop', type=int, default=60)
+    ap.add_argument('--seed', type=int, default=20261216); ap.add_argument('--no-qwen', action='store_true')
+    ap.add_argument('--model', default='qwen4:latest'); ap.add_argument('--max-gens', type=int, default=0)
+    ap.add_argument('--ollama', default=os.environ.get('OLLAMA_URL', 'http://localhost:11434'))
+    args = ap.parse_args()
+    signal.signal(signal.SIGINT, on_signal); signal.signal(signal.SIGTERM, on_signal)
+    rd = os.path.join(RUNS, args.run); os.makedirs(rd, exist_ok=True)
+    spth = os.path.join(rd, 'state.pkl'); stopf = os.path.join(rd, 'STOP')
+    if os.path.exists(stopf): os.remove(stopf)
+    D, tabs, meta = load()
+    if os.path.exists(spth):
+        st = pickle.load(open(spth, 'rb')); print(f"resuming {args.run} at generation {st['gen']}")
+        for tg in list(st['best']):
+            w = derive(('sym', st['best'][tg]['F']))[1].get('wall')
+            if w and not w.startswith('W4'): print(f'  {tg}: incumbent now hits {w}; dropped'); del st['best'][tg]
+    else:
+        rng0 = random.Random(args.seed); split, shuf = make_split(D, args.seed)
+        seed_B = ('sym', str(FORM_B))
+        st = dict(gen=0, evals=0, qwen_calls=0, qwen_ok=0, split=split, shuffle=shuf, pops={}, nulls={}, best={}, niche=[],
+                  walls={}, created=time.strftime('%Y-%m-%d %H:%M:%S'))
+        for tg in TARGETS:
+            st['pops'][tg] = [seed_B] + [rand_tree(rng0, rng0.randint(1, 4)) for _ in range(args.pop - 1)]
+            st['nulls'][tg] = [seed_B] + [rand_tree(rng0, rng0.randint(1, 4)) for _ in range(args.pop - 1)]
+        st['rng'] = rng0.getstate()
+        ctrl = {}
+        for tg in TARGETS:
+            for f in FOOTINGS:
+                y, q, R, e, fam = part(D, f, tg, 'sealed', st)
+                pB = predict(derive(seed_B)[1], y, q)
+                ctrl[f'{tg}|{f}'] = dict(form_B=chi(pB, R, e, fam), law=chi(np.zeros_like(R), R, e, fam))
+        json.dump(dict(seed=args.seed, pop=args.pop, targets=TARGET_FAMS, gates=G.GATES,
+                       footings=Q.A0, a0_stale=Q.A0_STALE, gamma_frozen=Q.GAMMA_FROZEN,
+                       gamma_band=Q.GAMMA_BAND, g2_band_R=meta['g2_band_R'], g13a=meta['g13a'],
+                       dr4=meta['dr4'], gate_words=meta['gate_words'],
+                       created=st['created'], controls=ctrl,
+                       sealed={f: int(st['split'][f].sum()) for f in FOOTINGS},
+                       click_rule='sealed<law AND sealed<family_means AND sealed<0.8*null_SEALED AND all |z|<=2, BOTH footings; G13a/G2 by their own datum (raw, DEPARTURES D1)'),
+                  open(os.path.join(rd, 'run_config.json'), 'w'), indent=1)
+        pickle.dump(st, open(spth, 'wb')); print(f'new run {args.run}; form-B control written to run_config.json')
+    rng = random.Random(); rng.setstate(st['rng']); tgs = sorted(TARGETS); outq = queue.Queue(); last = time.time(); session = 0
+    if not args.no_qwen: threading.Thread(target=qwen_worker, args=(args, outq, st['gen'] + 7), daemon=True).start()
+    while not STOP and not os.path.exists(stopf) and (args.max_gens == 0 or session < args.max_gens):
+        tg = tgs[st['gen'] % len(tgs)]
+        while True:
+            try: m = outq.get_nowait()
+            except queue.Empty: break
+            st['qwen_calls'] += 1
+            if 'error' in m: log(rd, 'qwen.jsonl', dict(gen=st['gen'], **m)); continue
+            try:
+                t = qwen_tree(m['F']); _, info = derive(t); st['qwen_ok'] += 1
+                sc = {g: fitness(t, D, g, st)[0] for g in tgs}
+                log(rd, 'qwen.jsonl', dict(gen=st['gen'], cards=m['cards'], why=m['why'], F=m['F'], wall=info.get('wall'), scores=sc))
+                if not info.get('wall'): st['niche'] = sorted(st['niche'] + [(min(sc.values()), t)], key=lambda z: z[0])[:6]
+            except Exception as ex:
+                log(rd, 'qwen.jsonl', dict(gen=st['gen'], F=m.get('F'), error=str(ex)[:150]))
+        for i, (_, t) in enumerate(st['niche']): st['pops'][tg][-1 - i] = t
+        st['pops'][tg], best = evolve(rng, st['pops'][tg], D, tg, st, False, args.pop)
+        st['nulls'][tg], nb = evolve(rng, st['nulls'][tg], D, tg, st, True, args.pop)
+        _, info = derive(best[2]); prev = st['best'].get(tg)
+        if (prev is None or best[0] < prev['search'] - 1e-6) and best[0] < 1e8:
+            preds, null_preds = {}, {}
+            for f in FOOTINGS:
+                p = pred_vec(info, D, f); preds[f] = p if p is not None else np.full(len(D[f]['R']), np.nan)
+                pn = pred_vec(derive(nb[2])[1], D, f); null_preds[f] = pn if pn is not None else np.full(len(D[f]['R']), np.nan)
+            fams = TARGET_FAMS[tg]
+            card = G.gate_card(tabs, preds, st['split'], st['shuffle'], null_preds,
+                               on_target_families=fams, preds_raw=preds)
+            sp = G.sparc_control(tabs, preds)
+            per = {f: G.summarise_targets(tabs, f, fams, preds[f], st['split'][f], st['shuffle'][f], null_preds[f])
+                   for f in FOOTINGS}
+            ent = dict(gen=st['gen'], target=tg, search=best[0], null_search=nb[0], F=info['F'], mu=info.get('mu'),
+                       wall=info.get('wall'), n_ops=info['n_ops'],
+                       sealed={f: per[f]['sealed'] for f in FOOTINGS}, law={f: per[f]['law'] for f in FOOTINGS},
+                       fam={f: per[f]['fam'] for f in FOOTINGS}, null_sealed={f: per[f]['null_sealed'] for f in FOOTINGS},
+                       family_z={f: per[f]['z'] for f in FOOTINGS}, datum={f: per[f]['datum'] for f in FOOTINGS},
+                       A={f: per[f]['A'] for f in FOOTINGS}, B={f: per[f]['B'] for f in FOOTINGS},
+                       C={f: per[f]['C'] for f in FOOTINGS}, D={f: per[f]['D'] for f in FOOTINGS},
+                       pass_={f: per[f]['pass_'] for f in FOOTINGS},
+                       gates_passed=card['gates_passed'],
+                       gates={g: dict(passed=card[g]['passed'],
+                                      per_footing={f: dict(pass_all=card[g]['per_footing'][f]['pass_all'],
+                                                           datum={k: v['passed'] for k, v in card[g]['per_footing'][f]['datum'].items()})
+                                                   for f in FOOTINGS})
+                              for g in G.GATE_ORDER},
+                       sparc=sp)
+            ent['click'] = bool(ent['pass_']['canonical'] and ent['pass_']['alt'])
+            st['best'][tg] = ent; log(rd, 'hall_of_fame.jsonl', ent)
+            if not ent['wall'] and all(ent['sealed'][f] is not None and np.isfinite(ent['sealed'][f])
+                                       and ent['sealed'][f] < ent['law'][f] for f in FOOTINGS):
+                lean_obligation(rd, ent)
+        st['gen'] += 1; session += 1
+        if time.time() - last > 15:
+            st['rng'] = rng.getstate(); pickle.dump(st, open(spth, 'wb')); last = time.time()
+        if st['gen'] % 60 == 0:
+            print(f"gen {st['gen']} evals {st['evals']} qwen {st['qwen_ok']}/{st['qwen_calls']} | {tg} best {best[0]:.3f} null {nb[0]:.3f}", flush=True)
+    st['rng'] = rng.getstate(); pickle.dump(st, open(spth, 'wb')); print(f"saved at generation {st['gen']}")
+
+if __name__ == '__main__':
+    main()

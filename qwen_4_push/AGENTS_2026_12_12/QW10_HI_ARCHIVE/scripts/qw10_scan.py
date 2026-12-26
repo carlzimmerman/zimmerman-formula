@@ -85,6 +85,16 @@ for dp, dn, fn in os.walk(ROOT):
 P(f"  FITS files in scope           : {len(fits_files)}")
 P(f"  FITS parsed                   : {len(fits_files) - len(unreadable)}")
 P(f"  FITS unreadable (listed)      : {len(unreadable)}")
+# independent recount: a second walk, no header parse, same scope rules
+n2 = 0
+for dp, dn, fn in os.walk(ROOT):
+    dn[:] = [d for d in dn if d not in SKIP_DIRS]
+    for f in fn:
+        low = f.lower()
+        if not (low.endswith(".fits") or low.endswith(".fits.gz") or low.endswith(".fit")): continue
+        rp = REL(os.path.join(dp, f))
+        if in_scope("/" + rp): n2 += 1
+P(f"  independent recount (2nd walk): {n2}  {'MATCHES' if n2 == len(fits_files) else 'DIFFERS'}")
 for rp, e in unreadable[:20]: P(f"      UNREADABLE {rp} :: {e}")
 P(f"  NAXIS >= 3, spectral axis     : {len(cubes)}")
 P(f"  NAXIS >= 3, no spectral axis  : {sum(nonspec.values())} in {len(nonspec)} (dir, CTYPE3, NAXIS3) groups")
@@ -279,7 +289,7 @@ else:
 
 # ---------------------------------------------------------------- write
 res = dict(criteria_commit="660b4a4af9", generated=time.strftime("%Y-%m-%dT%H:%M:%S"),
-           fits_in_scope=len(fits_files), fits_unreadable=len(unreadable), unreadable=unreadable,
+           fits_in_scope=len(fits_files), fits_recount=n2, fits_unreadable=len(unreadable), unreadable=unreadable,
            cubes=cubes, hud_cubes=HUD_CUBES, other_cubes=OTHER_CUBES, hud_objects=hubn,
            nonspectral=dict((str(k), v) for k, v in nonspec.items()),
            archives=arch, corpora=corpus_report, paper=paper, tracked_n=len(TRACKED),

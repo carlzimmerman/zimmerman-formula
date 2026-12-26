@@ -82,8 +82,10 @@ H105 = list(HCR.keys())
 J = json.load(open(os.path.join(ROOT, REL["hcr1_json"])))
 PM_J = {}
 for f, v in J["corner_J"].items():
-    PM_J[f] = dict(inc=v["inc"], q0=v["q0"], rt=v["rt"], sig=v["sig"], adc=v["adc"], H0=v["H0"],
-                   hi=v["hi"], he=v["he"], ml=v["ml"], geom=v["geom"])
+    Pm = dict(v["Pm"])
+    if isinstance(Pm["inc"], list): Pm["inc"] = tuple(Pm["inc"])
+    PM_J[f] = Pm
+RT_J = float(PM_J["canonical"]["rt"])
 FMX = {r["name"]: r for r in rows(os.path.join(ROOT, REL["fmx1_table"]))}
 FMXJ = {}
 for l in open(os.path.join(ROOT, REL["fmx1_jsonl"])):
@@ -202,7 +204,7 @@ for s_, i_, e_, src in I_SRC:
 P("  distance candidates on disk, each classified:")
 DISTS = [("78.7 +- 1.5 Mpc", "MP2024 (2404.06537): cz -> redshift -> Astropy luminosity distance + 150 km/s peculiar velocity", "FLOW"),
          ("76 +- 5 Mpc", "MP2022 (2112.00017): '(Hubble-flow) distance'", "FLOW"),
-         ("76 Mpc / 90 Mpc / 97 Mpc...", "Gault+2021 Table 3: 'ALFALFA flow model'", "FLOW"),
+         ("56-118 Mpc per object (114905: 76)", "Gault+2021 Table 3: 'Distances calculated from ALFALFA flow model'", "FLOW"),
          ("75.7 +- 2.3 Mpc", "SV4 catalog row (closure_2026_11_06), a catalogue flow distance", "FLOW"),
          ("68 +- 13 Mpc", "Lelli 2024: MOND-fit preferred distance, not a measurement", "MODEL FIT"),
          ("77.2 Mpc", "HCR1's most favourable grid point, a grid value", "GRID")]
@@ -232,6 +234,7 @@ def extract(c):
     morph = fm.morphology(cube, mask, rms)
     pa, vsys = fm.kin_pa(cube, mask, morph["xc"], morph["yc"])
     m0, m1 = fm.moments(cube, mask)
+    rec["m0_sum"] = float(np.sum(np.where(mask.any(0), m0, 0.0)))
     ik = float(FMX[name]["i_med"]) if name in FMX else None
     if ik is None: rec["why"] = "no committed kinematic i"; return rec
     q = max(math.cos(math.radians(ik)), 1e-3)
@@ -239,7 +242,7 @@ def extract(c):
     yy, xx = np.mgrid[0:cube["data"].shape[1], 0:cube["data"].shape[2]]
     dx = xx - morph["xc"]; dy = yy - morph["yc"]; yp = dy / q
     rr = np.sqrt(dx * dx + yp * yp); phi = np.arctan2(yp, -dx)
-    good = mask & np.isfinite(m1) & (m0 > 0)
+    good = mask.any(0) & np.isfinite(m1) & (m0 > 0)
     nodes = []; allrings = []
     rr_max = min(cube["data"].shape[1], cube["data"].shape[2]) / 2.0
     k = 1
@@ -333,19 +336,21 @@ for foot in ("canonical", "alt"):
     K5_OK &= ok
     P(f"  K5 [{foot}] AGC 114905 central {cen:+.4f} vs HCR1 {rec['central']:+.4f}; grid max {grd[0]:+.4f} vs "
       f"{rec['J']:+.4f}; s {s_:.5f} vs {rec['s']:.5f} {'PASS' if ok else 'FAIL'}")
-K9_OK = (SCAN["fits_in_scope"] == SCAN["fits_in_scope"] and SCAN["fits_unreadable"] == 0)
-P(f"  K9 FITS inventory: {SCAN['fits_in_scope']} in scope, {SCAN['fits_unreadable']} unreadable; "
-  f"{len(SCAN['cubes'])} spectral cubes classified {'PASS' if K9_OK else 'LIMIT (unreadable listed)'}")
+K9_OK = (SCAN.get("fits_recount") == SCAN["fits_in_scope"] and SCAN["fits_unreadable"] == 0)
+P(f"  K9 FITS inventory: {SCAN['fits_in_scope']} in scope, independent recount {SCAN.get('fits_recount')}, "
+  f"{SCAN['fits_unreadable']} unreadable; {len(SCAN['cubes'])} spectral cubes classified {'PASS' if K9_OK else 'LIMIT'}")
 P(f"  K10 corpora: " + "; ".join(f"{k} files {v['files']} text {v['text']}" for k, v in SCAN["corpora"].items()))
-K11_OK = all(any(rr["ok"] and rr.get("n_nodes", 0) >= 2 for rr in EXTR.get(nm, [])) for nm in SCAN["hud_objects"]) and \
-          any(rr["ok"] for rr in EXTR.get("AGC 114905", []))
-P(f"  K11 cube extraction: every HUD cube has >= 2 nodes and an AGC 114905 cube loads "
+K11_OK = all(any(rr["ok"] and rr.get("n_nodes", 0) >= 2 and rr.get("m0_sum", 0) > 0 for rr in EXTR.get(nm, []))
+             for nm in SCAN["hud_objects"]) and any(rr["ok"] and rr.get("m0_sum", 0) > 0 for rr in EXTR.get("AGC 114905", []))
+P(f"  K11 cube extraction: every HUD cube has >= 2 nodes and positive moment-0 flux, and an AGC 114905 cube loads "
   f"{'PASS' if K11_OK else 'FAIL'}")
 K7_OK, K8_OK = True, True
 P("  K7 column allow-list: only named columns parsed -> PASS (by construction)")
 P("  K8 network: NONE (no socket, no urllib, no requests) -> PASS")
+K10_OK = all(SCAN["corpora"].get(c, {}).get("files", 0) > 0 and SCAN["corpora"].get(c, {}).get("text", 0) > 0
+             for c in ("astra_63_push", "astra_goal_2026_11_03", "astra_goal_2026_11_05", "deepseek_push/astra_spawn_ideas"))
 CHK = dict(K0=K0_OK, K1=K1_OK, K2=K2_MAX < 1e-4, K3=(N_STRICT, N_PERM) == (10, 11), K4=K4_MAX < 5e-2,
-           K5=K5_OK, K6=True, K7=K7_OK, K8=K8_OK, K9=K9_OK, K11=K11_OK)
+           K5=K5_OK, K6=True, K7=K7_OK, K8=K8_OK, K9=K9_OK, K10=K10_OK, K11=K11_OK)
 
 # ---------------------------------------------------------------- the reading
 P("")
@@ -385,7 +390,7 @@ V1c = reading(SETS, lambda nm: MEAS[nm]["i"], lambda nm: MEAS[nm]["rt_cube"])
 V1m = reading(SETS, lambda nm: MEAS[nm]["i_morph"], lambda nm: MEAS[nm]["rt_cube"])
 V2 = reading(SETS, lambda nm: MEAS[nm]["i_pub"], lambda nm: MEAS[nm]["rt"])
 V3 = reading(SETS, lambda nm: MEAS[nm]["i_v1"], lambda nm: MEAS[nm]["rt"])
-V4 = reading(set(ALL_PERM), lambda nm: float(HRC[nm]["i_deg"]), lambda nm: None)
+V4 = reading(set(PERM), lambda nm: float(HRC[nm]["i_deg"]), lambda nm: None)
 READ = {}
 for tag, R in (("R1 measured i(FMX1) + measured R_t(FMX1 nodes) [PRIMARY]", V1),
                ("R1b measured i, R_t held at J", V1b),
@@ -428,6 +433,7 @@ if q9r:
         b = V1[foot]["boot"]; rec = q9r[foot]["boot"]
         K12_MAX = max(K12_MAX, abs(b["median"] - rec["median"]), abs(b["ci95"][0] - rec["ci95"][0]), abs(b["ci95"][1] - rec["ci95"][1]))
 P(f"  K12 vs QW9's committed R1: max |diff| {K12_MAX:.1e} (line 5e-4) {'PASS' if K12_MAX < 5e-4 else 'DIFF'}")
+CHK["K12"] = K12_MAX < 5e-4
 
 # ---------------------------------------------------------------- words
 P("")

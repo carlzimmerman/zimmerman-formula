@@ -1,0 +1,228 @@
+QW10_HI_ARCHIVE — count, AGC 114905 clause, cube extraction, and the G10c reading
+criteria FROZEN_CRITERIA.md committed alone at 660b4a4af9, before this script existed
+
+== K6 PINS (sha256 of every input; values also in SOURCES.md) ==
+  fm_py          a79515ab23ff5932007d972e6b29ad2a904f6efadcda257dc587463ef743345b  closure_2026_12_09/RHC1_resolved_hud_kinematics/fm.py
+  fmx1_jsonl     eb2e94a9db3bf60f0cdfa8693d9dbfaae42991091bb616799b9a84de47314bff  closure_2026_12_09/FMX1_controlled_hud_forward_model/fmx1_huds_v5b.jsonl
+  fmx1_table     1cdf17fa888a9a51bb38d2a5d5dc1648abdd75bbee3fe4b855c8a105be01af1d  closure_2026_12_09/FMX1_controlled_hud_forward_model/fmx1_table.csv
+  frd1_table     6bc28f77ac26598d5e7600a16a775324166e3bbe66e6386257ef880620345a82  closure_2026_11_19/FRD1_frida_udg_sealed_prediction/prediction_table.csv
+  gault_tex      b62246ed990d7cfadbd8b70c91c025c3f5f34f259409ecbb599c185c4a543709  closure_2026_12_07/HRC1_hud_resolved_curves/raw/2101.01753/VLAHUDs.tex
+  hcr1_criteria  c48dd9b848c43a3135f8877ab250d289d1b97b11033239c8b55b4ac4e0cf7fe0  closure_2026_12_08/HCR1_hud_joint_corner/HCR1_CRITERIA.md
+  hcr1_json      79bc18e298356dc8e6be2ed04f13afd23e4a8fd1946ba56edb90932aedf97b53  closure_2026_12_08/HCR1_hud_joint_corner/hcr1.json
+  hcr1_table     21ecdaebf28a24351e31f7ddc470970aa743caec6a136404976520a4603fc40b  closure_2026_12_08/HCR1_hud_joint_corner/hcr1_table.csv
+  hip1_targets   35f346b9bc2e4df42c8d9db4e29a6c70a18f5adf3e40fe3dee54b31c312a2b9e  closure_2026_12_09/HIP1_hi_test_preregistration_DRAFT/plan/targets_ranked_97.csv
+  hiw1_py        4a1440a956b6d38aff5d53aaf088a55b3f509d80c569063dbab08188133afd59  closure_2026_11_19/HIW1_udg_hi_width_red_team/hiw1.py
+  hrc1_inputs    90b777efedf7a78d1e9fa370303b3e7bb0e124507820f1d92fa2caf509683608  closure_2026_12_07/HRC1_hud_resolved_curves/hrc1_inputs.csv
+  inc2_py        627d08dd977e9c3c665c98ac56bd6560a420a9a86975cf46ed5c07d6da267308  closure_2026_11_19/INC2_udg_inclination_selection/inc2.py
+  leisman        b07be422ab7df813aacff68d7fd344b4215d2753b0beec538d17591edbdad562  real_research/data/alfalfa_huds_leisman2017.tsv
+  mir1_table     eb166dbdd79b2fc3b7ec0ac8b3a13555f83cf8ddd0e44c55ee3da8f7f7631b13  closure_2026_11_19/MIR1_mirashi_udgs_and_agc242019_distance/mir1_table.csv
+  mp2022_tex     583b2541b336829136b7bb3b4ab734beac93a3d2ef5192caf2e3cd256297436d  closure_2026_12_07/HRC1_hud_resolved_curves/raw/2112.00017/agc114905.tex
+  mp2024_tex     13e4f3fda145f94565ed24c9739cb10761f18ededc099c159ea9e73521aeac83  closure_2026_12_07/HRC1_hud_resolved_curves/raw/2404.06537/aanda_1st_rev.tex
+  prereg         c0e888f2fb0a6a6c68cd973f9ad75db04eaaf9684323303e44e116d0f51008fa  closure_2026_12_08/PRX1_open_row_preregistration/PREREG_OPEN_ROWS.md
+  qw9_report     52bc5a53ada1612c1306c428831bdad607aceb12e05403eec82e6c0b7cffcfed  qwen_4_push/AGENTS_2026_12_12/QW9_G10C_HI_READING/REPORT.md
+  qw9_results    832e12bb8f1f0610f2c60732d1e05ba8c4840ec99e45a4fe446fc95d9f3e13bb  qwen_4_push/AGENTS_2026_12_12/QW9_G10C_HI_READING/QW9_G10C_HI_READING_results.json
+  raw10_table    d6e8009349d3b686cf2afaa0aecc3a0d6a2dc109b97ec4220b4075a097ccd34c  closure_2026_12_09/RAW10_g10c_raw_hi/raw10_table.csv
+  rc2_criteria   cebf8362638340be08557fb39367ed4d9b19da4f25b69e6a83d4c4d101cf5935  closure_2026_12_10/RAW_CUBE2_17a210_huds/FROZEN_CRITERIA.md
+  rc2_out        f3f54184c3c7c12362e821416e1d3552952a9617552892838206d1af803092eb  closure_2026_12_10/RAW_CUBE2_17a210_huds/out/rc2_measure_agc114905_CD.out
+  rhc1_table     17c82ef7845eba44329c721947c646204b3e99cbf1b1a490080599454d8d680b  closure_2026_12_09/RHC1_resolved_hud_kinematics/rhc1_table.csv
+  rhc1_targets   bc159cfdccbd7e2ad6da7e12c7e3bb9995eb6ede38452a56f12a5bc8b70052de  closure_2026_12_09/RHC1_resolved_hud_kinematics/targets.csv
+  scan_json      4233221b9579fb54f87215a5bf170ae01d71fcf9c8cf17a8f09b5e8a60f4cb5d  qwen_4_push/AGENTS_2026_12_12/QW10_HI_ARCHIVE/qw10_scan.json
+  tlt1_table     200078202c1f62bf7f16de4868bdb610fadf611eeee3daea4877d88f3456e715  closure_2026_12_10/TLT1_hud_tilt_audit/tlt1_table.csv
+
+== 1. THE RECORD'S RESOLVED-HI INVENTORY (committed transcriptions; one row per candidate, A1-A5) ==
+  object                     A1  A2  A3  A4  A5  nodes strict perm  class
+  AGC 122966                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 219533                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 229110                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 238764                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 248937                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 248945                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 334315                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 748738                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 749251                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 749290                 Y   Y   Y   Y   Y       2 YES    YES   Gault+2021 cube, FMX1 v5b fit
+  AGC 122966                 Y   Y   Y   Y   Y       1 -      YES   MP2020 published 3D Barolo row (same objects as the cubes)
+  AGC 219533                 Y   Y   Y   Y   Y       1 -      YES   MP2020 published 3D Barolo row (same objects as the cubes)
+  AGC 248945                 Y   Y   Y   Y   Y       1 -      YES   MP2020 published 3D Barolo row (same objects as the cubes)
+  AGC 334315                 Y   Y   Y   Y   Y       1 -      YES   MP2020 published 3D Barolo row (same objects as the cubes)
+  AGC 748816                 Y   Y   Y   Y   Y       1 -      YES   MALS 2026, 2-ring 3D Barolo (ROT-ONLY)
+  AGC 749290                 Y   Y   Y   Y   Y       1 -      YES   MP2020 published 3D Barolo row (same objects as the cubes)
+  AGC 103435                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 114905                 n   Y   Y   Y   Y       1 -      -     MP2020 published 3D Barolo row (same objects as the cubes)
+  AGC 114905 C+D             n   Y   Y   Y   Y       2 -      -     Gault+2021 cube, FMX1 v5b fit
+  AGC 121790                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 189096                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 191707                 n   n   Y   n   Y       0 -      -     Mirashi+2026 channel-map width
+  AGC 198477                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 198540                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 219199                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 220901                 n   n   Y   n   Y       0 -      -     Mirashi+2026 channel-map width
+  AGC 226721                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 238961                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 238984                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 239039                 n   Y   n   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  AGC 242019                 n   Y   Y   Y   Y       7 -      -     Shi+2021 VLA per-ring table
+  AGC 242019                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 258576                 n   n   n   n   Y       0 -      -     FRIDA I MeerKAT/VLA
+  AGC 733302                 n   n   Y   n   Y       0 -      -     Mirashi+2026 channel-map width
+  AHC J220741.6+400853       n   Y   Y   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  AHC J221640.4+402424       n   Y   Y   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  AHC J223902.0+383211       n   Y   Y   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  SDSS J130830.62+543757.4   n   Y   Y   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  UGC 6438                   n   n   Y   n   Y       0 -      -     Mirashi+2026 channel-map width
+  UGC 7983                   n   n   Y   n   Y       0 -      -     Mirashi+2026 channel-map width
+  UGC 8602                   n   Y   Y   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  UGC 8605                   n   Y   Y   Y   Y       2 -      -     Siljeg+2024 Apertif row
+  UGC 9500                   n   n   Y   n   Y       0 -      -     Mirashi+2026 channel-map width
+
+== 2. THE ARCHIVE SCAN'S CONTRIBUTION TO THE COUNT ==
+  FITS files in scope (repo-wide, header-parsed): 24134; unreadable 0
+  spectral cubes found                          : 34
+  cubes that resolve to a HUD of the 105        : 10 distinct objects (10 cube files)
+      ['AGC 122966', 'AGC 219533', 'AGC 229110', 'AGC 238764', 'AGC 248937', 'AGC 248945', 'AGC 334315', 'AGC 748738', 'AGC 749251', 'AGC 749290']
+  cubes that resolve to AGC 114905              : 6 cube files (one object, several reductions)
+  NEW admissible HUD objects contributed by the archive scan: 0
+  The ten HUD cubes are the same ten objects FMX1/RHC1 already transcribe; the AGC 114905 cubes are the
+  companion row; every other spectral cube fails A1 (listed in qw10_scan.out section 2). The scan adds
+  no object to either count.
+  N_strict = 10; N_permissive = 11; floor = 12; shortfall = 2 / 1
+
+== 3. THE AGC 114905 CLAUSE (measured inclination and measured distance) ==
+  i = 32.00 +- 3.00 deg  [MP2022 (2112.00017) 3-D Barolo]  <- hrc1_inputs.csv / UDL1 NOTE
+  i = 31.00 +- 2.00 deg  [MP2024 (2404.06537) HI + GTC deep image]  <- hrc1_inputs.csv / UDL1 NOTE
+  i = 37.70 +- 4.20 deg  [Gault+2021 cube, FMX1 v5b posterior]  <- fmx1_table.csv
+  i = 35.70 +- 5.70 deg  [Gault+2021 cube, RHC1 v1]  <- rhc1_table.csv
+  i = 25.00 +- 4.00 deg  [record C+D cube, RAW_CUBE S1]  <- RAW_CUBE2 out/rc2_measure_agc114905_CD.out
+  distance candidates on disk, each classified:
+  D = 78.7 +- 1.5 Mpc              [FLOW      ] <- MP2024 (2404.06537): cz -> redshift -> Astropy luminosity distance + 150 km/s peculiar velocity
+  D = 76 +- 5 Mpc                  [FLOW      ] <- MP2022 (2112.00017): '(Hubble-flow) distance'
+  D = 56-118 Mpc per object (114905: 76) [FLOW      ] <- Gault+2021 Table 3: 'Distances calculated from ALFALFA flow model'
+  D = 75.7 +- 2.3 Mpc              [FLOW      ] <- SV4 catalog row (closure_2026_11_06), a catalogue flow distance
+  D = 68 +- 13 Mpc                 [MODEL FIT ] <- Lelli 2024: MOND-fit preferred distance, not a measurement
+  D = 77.2 Mpc                     [GRID      ] <- HCR1's most favourable grid point, a grid value
+  TRG1 (closure_2026_11_19/TRG1_hud_archival_distances): no PRIMARY (TRGB/Cepheid/SBF/SN/maser) distance for
+  any HUD or FRIDA object in NED-D, CF4 or EDD; the 78.7 Mpc value is derived from cz and a peculiar-velocity model.
+  CLAUSE: measured inclination PRESENT; measured distance ABSENT -> clause ABSENT.
+
+== 4. CUBE EXTRACTION TO D10c's DEFINITION (every spectral cube resolving to a HUD of the 105 / AGC 114905) ==
+  method: fm.load_cube / make_mask (3 sigma) / moments / morphology (q0=0.15) / kin_pa; elliptical rings of
+  width = half the beam major axis; V_c = slope(m1 vs cos(azimuth-PA))/sin(i_kin); >=20 pixels per ring.
+  i_kin is the record's committed 3-D fit (FMX1 v5b); i_morph is this lane's independent moment-0 fit.
+  AGC 114905    A114905.cube.fits        i_kin 37.70  i_morph 31.12 +- (q 0.86)  PA   81.1  beam 14.5x13.0"  nodes 6
+      [R 2.9 kpc, V 4.2]  [R 5.6 kpc, V 5.2]  [R 8.4 kpc, V 4.8]  [R 11.2 kpc, V 7.7]  [R 13.8 kpc, V 8.9]  [R 16.4 kpc, V 8.8]
+      V2/V1 1.2278  R_t 1.95 kpc
+  AGC 122966    A122966.cube.fits        i_kin 19.50  i_morph 37.25 +- (q 0.80)  PA  307.9  beam 16.7x13.6"  nodes 4
+      [R 4.1 kpc, V -34.7]  [R 7.5 kpc, V -47.8]  [R 10.9 kpc, V -51.5]  [R 14.0 kpc, V -52.6]
+      V2/V1 1.3777  R_t 4.18 kpc  R50 5.73  R_t/R50 0.730
+  AGC 219533    A219533.cube.fits        i_kin 30.30  i_morph 50.87 +- (q 0.64)  PA  104.8  beam 14.9x13.6"  nodes 5
+      [R 3.8 kpc, V -5.5]  [R 7.1 kpc, V -17.7]  [R 10.4 kpc, V -24.0]  [R 13.8 kpc, V -33.4]  [R 17.0 kpc, V -53.8]
+      V2/V1 3.1976  R_t not identifiable
+  AGC 229110    A229110.cube.fits        i_kin 24.80  i_morph 47.25 +- (q 0.69)  PA   74.9  beam 15.8x13.8"  nodes 3
+      [R 4.6 kpc, V 4.9]  [R 8.7 kpc, V 12.7]  [R 12.6 kpc, V 5.4]
+      V2/V1 2.6124  R_t not identifiable
+  AGC 238764    A238764.cube.fits        i_kin 65.50  i_morph 90.00 +- (q 0.03)  PA  203.8  beam 18.0x14.4"  nodes 5
+      [R 4.8 kpc, V 4.9]  [R 9.1 kpc, V 8.9]  [R 13.7 kpc, V 9.5]  [R 18.3 kpc, V 6.4]  [R 22.2 kpc, V 8.5]
+      V2/V1 1.8131  R_t 23.36 kpc  R50 6.22  R_t/R50 3.758
+  AGC 248937    A248937.cube.fits        i_kin 21.40  i_morph 41.97 +- (q 0.75)  PA  321.5  beam 15.9x13.9"  nodes 4
+      [R 4.9 kpc, V -15.1]  [R 9.3 kpc, V -18.8]  [R 13.7 kpc, V -20.5]  [R 17.2 kpc, V -18.7]
+      V2/V1 1.2446  R_t 3.50 kpc  R50 8.13  R_t/R50 0.430
+  AGC 248945    A248945.cube.fits        i_kin 54.00  i_morph 57.64 +- (q 0.55)  PA  307.2  beam 18.1x14.1"  nodes 5
+      [R 3.9 kpc, V -13.3]  [R 7.6 kpc, V -21.3]  [R 11.2 kpc, V -25.5]  [R 14.6 kpc, V -26.0]  [R 17.9 kpc, V -23.8]
+      V2/V1 1.6032  R_t 7.65 kpc  R50 5.80  R_t/R50 1.319
+  AGC 334315    A334315.cube.fits        i_kin 27.20  i_morph 36.68 +- (q 0.81)  PA  189.1  beam 15.8x13.9"  nodes 8
+      [R 2.8 kpc, V 4.4]  [R 5.3 kpc, V 8.1]  [R 7.9 kpc, V 11.1]  [R 10.5 kpc, V 16.9]  [R 13.0 kpc, V 14.2]  [R 15.6 kpc, V 21.8]
+      V2/V1 1.8215  R_t 14.38 kpc  R50 6.82  R_t/R50 2.108
+  AGC 748738    A748738.cube.fits        i_kin 19.40  i_morph 56.03 +- (q 0.57)  PA  312.4  beam 17.1x14.5"  nodes 5
+      [R 2.2 kpc, V -14.1]  [R 4.2 kpc, V -21.4]  [R 6.3 kpc, V -5.3]  [R 8.2 kpc, V 5.9]  [R 10.4 kpc, V -24.0]
+      V2/V1 1.5138  R_t 3.26 kpc  R50 3.64  R_t/R50 0.895
+  AGC 749251    A749251.cube.fits        i_kin 24.70  i_morph 39.60 +- (q 0.78)  PA  139.7  beam 16.4x15.2"  nodes 4
+      [R 4.8 kpc, V 3.1]  [R 8.8 kpc, V 2.0]  [R 12.7 kpc, V -11.9]  [R 15.9 kpc, V -17.2]
+      V2/V1 0.6445  R_t not identifiable
+  AGC 749290    A749290.cube.fits        i_kin 32.90  i_morph 55.04 +- (q 0.59)  PA  187.4  beam 17.6x14.5"  nodes 3
+      [R 4.6 kpc, V -0.6]  [R 8.6 kpc, V -2.0]  [R 12.3 kpc, V 4.6]
+      V2/V1 3.4285  R_t not identifiable
+  AGC 114905    agc114905_CD.cube.fits   i_kin 37.70  i_morph 23.41 +- (q 0.92)  PA   87.5  beam 19.2x16.0"  nodes 6
+      [R 4.0 kpc, V 1.9]  [R 7.5 kpc, V 1.9]  [R 11.1 kpc, V 1.0]  [R 14.7 kpc, V 2.6]  [R 18.1 kpc, V -0.0]  [R 21.7 kpc, V -4.4]
+      V2/V1 1.0345  R_t 1.20 kpc
+  AGC 114905    agc114905_CD12.cube.fits i_kin 37.70  i_morph 20.35 +- (q 0.94)  PA   87.2  beam 19.2x16.0"  nodes 6
+      [R 4.0 kpc, V 1.7]  [R 7.5 kpc, V 2.0]  [R 11.1 kpc, V 1.3]  [R 14.7 kpc, V 3.0]  [R 18.1 kpc, V 0.2]  [R 21.7 kpc, V -2.9]
+      V2/V1 1.2108  R_t 2.57 kpc
+  AGC 114905    agc114905_C2.cube.fits   i_kin 37.70  i_morph 31.30 +- (q 0.86)  PA   80.7  beam 19.1x15.5"  nodes 8
+      [R 4.0 kpc, V 1.3]  [R 7.4 kpc, V 3.7]  [R 11.0 kpc, V 3.9]  [R 14.6 kpc, V 3.6]  [R 18.0 kpc, V 0.9]  [R 21.7 kpc, V -1.6]
+      V2/V1 2.8545  R_t not identifiable
+  AGC 114905    agc114905_CD.cube.fits   i_kin 37.70  i_morph 20.35 +- (q 0.94)  PA   87.2  beam 19.2x16.0"  nodes 6
+      [R 4.0 kpc, V 1.7]  [R 7.5 kpc, V 2.0]  [R 11.1 kpc, V 1.3]  [R 14.7 kpc, V 3.0]  [R 18.1 kpc, V 0.2]  [R 21.7 kpc, V -2.9]
+      V2/V1 1.2108  R_t 2.57 kpc
+  AGC 114905    agc114905_CD_linesubtracted.cube.fits i_kin 37.70  i_morph 41.63 +- (q 0.75)  PA   51.8  beam 19.7x17.6"  nodes 6
+      [R 4.1 kpc, V 5.8]  [R 7.7 kpc, V 12.4]  [R 11.4 kpc, V 17.3]  [R 15.0 kpc, V 25.6]  [R 18.5 kpc, V 28.7]  [R 22.2 kpc, V 28.5]
+      V2/V1 2.1416  R_t not identifiable
+
+== 5. CONTROLS ==
+  K0 law: max |gl(y)/y - (1/2+sqrt(1/4+1/y))| = 1.4e-14 (line 1e-12) PASS
+  K1 [canonical] per-row vs hcr1_table: max |diff| 5.0e-05 (line 1e-4) | median -0.4221 vs -0.4221; 95 % [-0.5017,-0.2848] vs [-0.5017,-0.2848]
+  K1 [alt] per-row vs hcr1_table: max |diff| 5.0e-05 (line 1e-4) | median -0.4590 vs -0.4590; 95 % [-0.5400,-0.3229] vs [-0.5400,-0.3229]
+      K1 -> PASS
+  K2 neutrality: max |diff| 6.1e-15 (line 1e-4) PASS
+  K3 count arithmetic: |H| 105; N_strict 10; N_permissive 11; floor 12; shortfall 2/1; QW9 baseline 10/11 REPRODUCED
+  K4 source identity FMX1 table vs JSONL: max |diff| 4.8e-02 (line 5e-2, CSV 1 dp) PASS
+  K5 [canonical] AGC 114905 central -0.7265 vs HCR1 -0.7265; grid max -0.6581 vs -0.6581; s 0.11904 vs 0.11904 PASS
+  K5 [alt] AGC 114905 central -0.7652 vs HCR1 -0.7652; grid max -0.6968 vs -0.6968; s 0.11904 vs 0.11904 PASS
+  K9 FITS inventory: 24134 in scope, independent recount 24134, 0 unreadable; 34 spectral cubes classified PASS
+  K10 corpora: astra_63_push files 89 text 86; astra_goal_2026_11_03 files 231 text 230; astra_goal_2026_11_05 files 3359 text 2437; deepseek_push/astra_spawn_ideas files 6722 text 6675
+  K11 cube extraction: every HUD cube has >= 2 nodes and positive moment-0 flux, and an AGC 114905 cube loads PASS
+  K7 column allow-list: only named columns parsed -> PASS (by construction)
+  K8 network: NONE (no socket, no urllib, no requests) -> PASS
+
+== 6. THE READING (D10c s5(b): hcr1.py unchanged, J corner, measured i and R_t substituted) ==
+  AGC 122966    i 19.50  i_morph 37.25  V2/V1 1.3948  R_t         7.83 kpc  R_t/R50 1.367  R_t(cube)/R50 0.730
+  AGC 219533    i 30.30  i_morph 50.87  V2/V1 1.1064  R_t         3.10 kpc  R_t/R50 0.418  R_t(cube)/R50   n/a
+  AGC 229110    i 24.80  i_morph 47.25  V2/V1 1.0807  R_t         3.40 kpc  R_t/R50 0.535  R_t(cube)/R50   n/a
+  AGC 238764    i 65.50  i_morph 90.00  V2/V1 1.0131  R_t         2.09 kpc  R_t/R50 0.336  R_t(cube)/R50 3.758
+  AGC 248937    i 21.40  i_morph 41.97  V2/V1 1.1336  R_t         4.52 kpc  R_t/R50 0.556  R_t(cube)/R50 0.430
+  AGC 248945    i 54.00  i_morph 57.64  V2/V1 1.0996  R_t         3.20 kpc  R_t/R50 0.552  R_t(cube)/R50 1.319
+  AGC 334315    i 27.20  i_morph 36.68  V2/V1 1.1837  R_t         3.07 kpc  R_t/R50 0.450  R_t(cube)/R50 2.108
+  AGC 748738    i 19.40  i_morph 56.03  V2/V1 1.0992  R_t         1.81 kpc  R_t/R50 0.497  R_t(cube)/R50 0.895
+  AGC 749251    i 24.70  i_morph 39.60  V2/V1 1.2703  R_t         6.45 kpc  R_t/R50 1.074  R_t(cube)/R50   n/a
+  AGC 749290    i 32.90  i_morph 55.04  V2/V1 1.1883  R_t         4.96 kpc  R_t/R50 0.918  R_t(cube)/R50   n/a
+  R1 measured i(FMX1) + measured R_t(FMX1 nodes) [PRIMARY]
+    [canonical] rows substituted 10; 105-row median -0.3472  95 % [-0.4666, -0.2454]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted 10; 105-row median -0.3861  95 % [-0.5049, -0.2836]  upper end vs -0.10: STANDS
+  R1b measured i, R_t held at J
+    [canonical] rows substituted 10; 105-row median -0.3517  95 % [-0.4638, -0.2429]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted 10; 105-row median -0.3884  95 % [-0.5016, -0.2808]  upper end vs -0.10: STANDS
+  R1-cube measured i(FMX1) + R_t from this lane's cube extraction [information]
+    [canonical] rows substituted 10; 105-row median -0.3472  95 % [-0.4512, -0.2279]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted 10; 105-row median -0.3861  95 % [-0.4897, -0.2664]  upper end vs -0.10: STANDS
+  R1-morph i from this lane's moment-0 fit + R_t(cube) [information]
+    [canonical] rows substituted 10; 105-row median -0.3771  95 % [-0.4887, -0.2679]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted 10; 105-row median -0.4150  95 % [-0.5261, -0.3057]  upper end vs -0.10: STANDS
+  V2 published HI-m i + measured R_t
+    [canonical] rows substituted  5; 105-row median -0.4045  95 % [-0.4996, -0.2826]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted  5; 105-row median -0.4429  95 % [-0.5380, -0.3204]  upper end vs -0.10: STANDS
+  V3 RHC1 v1 i + measured R_t
+    [canonical] rows substituted 10; 105-row median -0.3771  95 % [-0.4925, -0.2740]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted 10; 105-row median -0.4150  95 % [-0.5305, -0.3115]  upper end vs -0.10: STANDS
+  R2 permissive (+AGC 748816, 1 node)
+    [canonical] rows substituted  1; 105-row median -0.4221  95 % [-0.5008, -0.2811]  upper end vs -0.10: STANDS
+    [alt      ] rows substituted  1; 105-row median -0.4590  95 % [-0.5383, -0.3197]  upper end vs -0.10: STANDS
+  R3 information (D10c: 'the resolved subset alone')
+    [canonical] n 10 median -0.2527  95 % [-0.5311, +0.1229]  upper end vs -0.10: REACHES
+    [alt      ] n 10 median -0.2905  95 % [-0.5695, +0.0847]  upper end vs -0.10: REACHES
+  R4 AGC 114905's own interval (measured i 31, D 78.7, M/L x0.5, helium 1.33)
+    [canonical] central -0.7190 (s 0.11904)  +2 s -0.4810  i 29/33 -0.6665 / -0.7676  +2 s vs -0.10: STANDS
+    [alt      ] central -0.7577 (s 0.11904)  +2 s -0.5196  i 29/33 -0.7052 / -0.8063  +2 s vs -0.10: STANDS
+  R5 information only, the record's own resolved-subset numbers: FMX1 -0.580/-0.619 (NOT EVALUABLE);
+     RHC1 -0.788/-0.827 (NOT EVALUABLE); HRC1 15 rows -0.550+-0.178 / -0.583+-0.206 (NOT EVALUABLE).
+  K12 vs QW9's committed R1: max |diff| 0.0e+00 (line 5e-4) PASS
+
+== 7. THE WORD ==
+  count short on both readings: 10 < 12 and 11 < 12; AGC 114905 clause ABSENT
+  R1 upper 95 % ends: -0.2454 / -0.2836 vs -0.10 -> STANDS both
+  R4 +2 s ends      : -0.4810 / -0.5196 vs -0.10 -> STANDS both
+  WORD: NO-DATA (D10c's datum is ABSENT: the count is 1 short on the permissive reading and
+        2 short on the strict reading, and AGC 114905's distance is flow-only).
+  The G10c gate word is untouched: this lane reads D10c's datum, it does not regrade G10c.
+
+wrote QW10_HI_ARCHIVE_results.json; runtime 287.8 s; network: NONE
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.

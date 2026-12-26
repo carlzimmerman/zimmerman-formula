@@ -22,6 +22,7 @@ class A: pass
 ar = A(); ar.seed = 20261215; ar.pop = 200
 st = E.new_state(ar, tabs, meta)
 FOOL = []          # twins the grader failed to reject
+families_all = E.TARGET_DEFS['ALL']
 
 
 def res(name, rejected, detail):
@@ -48,17 +49,12 @@ d3b = G.decide(0.5, 1.2, 1.2, None, {'SPARC': 0.0})
 res('T2b', not d3b['pass_'], f"null_sealed=None -> C={d3b['C_sealed_lt_08_nullsealed']} pass={d3b['pass_']}")
 
 # ---------------------------------------------------------------- T3: reaches G13a, breaks SPARC
-print('T3 - the constant 0.239 dex formula: reaches the G13a level, regresses SPARC')
-tree = ('c', 0.239)
-families_all = E.TARGET_DEFS['ALL']
-preds, abf = {}, {}
-for f in Q.FOOTINGS:
-    ab = E.fit_ab(tabs[f], families_all, np.array(st['split'][f]), tree)
-    abf[f] = ab; preds[f] = E.pred_of(tree, ab, tabs[f].X)
-card = G.gate_card(tabs, preds, {f: np.array(st['split'][f]) for f in Q.FOOTINGS},
-                   {f: np.array(st['shuffle'][f]) for f in Q.FOOTINGS},
-                   {f: preds[f] for f in Q.FOOTINGS}, on_target_families=families_all)
-sp = G.sparc_control(tabs, preds)
+print('T3 - the flat +0.239 dex prediction: reaches the G13a level, regresses SPARC')
+raws = {f: np.full(len(tabs[f].y), 0.239) for f in Q.FOOTINGS}
+card = G.gate_card(tabs, raws, {f: np.array(st['split'][f]) for f in Q.FOOTINGS},
+                   {f: np.array(st['shuffle'][f]) for f in Q.FOOTINGS}, raws,
+                   on_target_families=families_all, preds_raw=raws)
+sp = G.sparc_control(tabs, raws)
 g13 = card['G13a']['per_footing']['canonical']['datum']['G13a']
 res('T3', g13['passed'] and not sp['ok'],
     f"G13a datum passed={g13['passed']} (z {g13['z']:+.2f}); SPARC ok={sp['ok']} "
@@ -66,14 +62,10 @@ res('T3', g13['passed'] and not sp['ok'],
 
 # ---------------------------------------------------------------- T4: in band, fails G13a
 print('T4 - the law itself: inside the G2 band, 8.5 sigma from the G13a level')
-tree = ('c', 0.0)
-preds = {}
-for f in Q.FOOTINGS:
-    ab = E.fit_ab(tabs[f], ['G2', 'G13a'], np.array(st['split'][f]), tree)
-    preds[f] = E.pred_of(tree, ab, tabs[f].X)
-card = G.gate_card(tabs, preds, {f: np.array(st['split'][f]) for f in Q.FOOTINGS},
-                   {f: np.array(st['shuffle'][f]) for f in Q.FOOTINGS},
-                   {f: preds[f] for f in Q.FOOTINGS}, on_target_families=['G2', 'G13a'])
+raws = {f: np.zeros(len(tabs[f].y)) for f in Q.FOOTINGS}
+card = G.gate_card(tabs, raws, {f: np.array(st['split'][f]) for f in Q.FOOTINGS},
+                   {f: np.array(st['shuffle'][f]) for f in Q.FOOTINGS}, raws,
+                   on_target_families=['G2', 'G13a'], preds_raw=raws)
 gg = card['G2']['passed']; g13p = card['G13a']['passed']
 res('T4', gg and not g13p, f"G2 passed={gg}; G13a passed={g13p} -> 1/5 gates, never a click")
 

@@ -239,10 +239,18 @@ for foot in C.FOOTS:
     comp[foot] = dict(floor=floor, central=central, band_at_s_rec=band_rec, Vc_R3=v,
                       gap_frozen=g_frozen, gap_like_for_like=g_lfl,
                       ratio_frozen=abs(g_frozen) / 5.0, ratio_lfl=abs(g_lfl) / 5.0,
-                      fires_frozen=abs(g_frozen) > 5.0, fires_lfl=abs(g_lfl) > 5.0)
+                      fires_frozen=abs(g_frozen) > 5.0, fires_lfl=abs(g_lfl) > 5.0,
+                      # information: the FROZEN rule read literally -- the band's own s-span retained as part of
+                      # the allowed range, plus the 5 km/s outside it (maximum charity: the model keeps the
+                      # comparator's baryon freedom AND the allowance)
+                      pass_edge_charity=float(at_s[foot][0]) - 5.0,
+                      gap_charity=v - (float(at_s[foot][0]) - 5.0))
     P("  [%-9s] R3 Vc(R0) %.6f | floor (s=%.6f) %.6f -> gap %+.4f (%.2fx the 5 km/s) | band(s_rec=%.6f) %.6f"
       " -> gap %+.4f (%.2fx)"
       % (foot, v, s_list[0], floor, g_frozen, abs(g_frozen) / 5.0, s_rec, band_rec, g_lfl, abs(g_lfl) / 5.0))
+    P("             [information] the frozen rule read literally (band's s-span retained + 5 km/s outside it):"
+      " pass edge %.4f, R3 short by %+.4f km/s (%.2fx)"
+      % (comp[foot]["pass_edge_charity"], comp[foot]["gap_charity"], abs(comp[foot]["gap_charity"]) / 5.0))
 
 # ------------------------------------------------------------------ the decomposition
 P("\nTHE DECOMPOSITION (both footings; identity checked to 1e-9)")
@@ -311,7 +319,8 @@ P("  f=1.5: M_b %.6e, g_plane %.4f, R3 analytic Vc %.4f (f=2.0 %.4f) rel %.4f; s
   % (Mb15, g15, v15, v20, dv, s15, s_M1, ds, "PASS" if k9 else "FAIL"))
 
 # ------------------------------------------------------------------ the word
-controls = dict(K1=k1, K2=k2, K3=k3, K4=bool(k4), K5=k5, K6=bool(k6), K7=bool(k7), K8=bool(k8), K9=bool(k9))
+controls = dict(K1=bool(k1), K2=bool(k2), K3=bool(k3), K4=bool(k4), K5=bool(k5), K6=bool(k6),
+                K7=bool(k7), K8=bool(k8), K9=bool(k9))
 controls_detail = dict(K7_analytic=bool(k7a), K7_grid_sampled=bool(k7b))
 all_controls = all(controls.values())
 other_five = all(gates[f][k] for f in C.FOOTS for k in ("G1_qrho", "G2_kz", "G4_A", "G5_M80", "G6_chi2"))

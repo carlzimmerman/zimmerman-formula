@@ -117,7 +117,7 @@ out["twins"] = results
 out["all_detected"] = (len(fails) == 0)
 with open(os.path.join(LANE, "QW10_G16_VC_twins.json"), "w") as f:
     json.dump(out, f, indent=1, default=float)
-open(os.path.join(LANE, "QW10_G16_VC_TWINS.out"), "w").write("\n".join(LOG) + "\n")
 P("\nTWINS: %d/4 DETECTED%s" % (4 - len(fails), "" if not fails else "  (NOT DETECTED: %s)" % ",".join(fails)))
 P("qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.")
+open(os.path.join(LANE, "QW10_G16_VC_TWINS.out"), "w").write("\n".join(LOG) + "\n")
 sys.exit(0 if not fails else 1)

@@ -1,0 +1,17 @@
+# QW9_S14B_FLUX. Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
+# Each twin must FAIL to compile: non-zero exit and an error inside the twin file (not an import error).
+twin QW9_T1_norm_coeff exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW9_S14B_FLUX/twins/QW9_T1_norm_coeff.lean:12:2: error: Type mismatch: After simplification, term
+twin QW9_T2_unitVec_sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW9_S14B_FLUX/twins/QW9_T2_unitVec_sign.lean:13:2: error: Type mismatch: After simplification, term
+twin QW9_T3_homog_power exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW9_S14B_FLUX/twins/QW9_T3_homog_power.lean:14:2: error: Type mismatch: After simplification, term
+twin QW9_T4_polar_weight exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW9_S14B_FLUX/twins/QW9_T4_polar_weight.lean:14:2: error: Type mismatch: After simplification, term
+twin QW9_T5_weight_sign exit 1 -> FAILS AS REQUIRED :: qwen_4_push/AGENTS_2026_12_12/QW9_S14B_FLUX/twins/QW9_T5_weight_sign.lean:13:2: error: linarith failed to find a contradiction
+# twins failing as required: 5/5
+# Each control (the twin with its mutation undone) must COMPILE: exit 0 and no error.
+control QW9_C1_norm_coeff exit 0 -> COMPILES AS REQUIRED
+control QW9_C2_unitVec_sign exit 0 -> COMPILES AS REQUIRED
+control QW9_C3_homog_power exit 0 -> COMPILES AS REQUIRED
+control QW9_C4_polar_weight exit 0 -> COMPILES AS REQUIRED
+control QW9_C5_weight_sign exit 0 -> COMPILES AS REQUIRED
+# controls compiling as required: 5/5
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never
+pooled; adopts nothing; changes no gate word.

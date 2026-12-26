@@ -96,15 +96,20 @@ word_expected = "SHAPE-PASS" if MUT else "VC-MISS"
 check(res["word"] == word_expected, "C23 the word is %s" % word_expected)
 check(all(res["gates"][f]["G3_vc_like_for_like"] is False for f in C.FOOTS), "C24 G3 like-for-like is False on both footings")
 check(all(res["gates"][f]["G3_vc_floor_reading"] is False for f in C.FOOTS), "C25 G3 floor reading is False on both footings")
+for f in C.FOOTS:
+    ch = res["comparator"][f]["gap_charity"]
+    check(ch < -5.0, "C26 [%s] even at maximum charity (the band's whole s-span + 5 km/s) R3 is short by %+.4f km/s (%.2fx)"
+          % (f, ch, abs(ch) / 5.0))
 
 # --- the artefact hygiene
 runout = open(os.path.join(LANE, "QW10_G16_VC_RUN.out")).read()
 check("qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word." in runout,
-      "C26 the run output carries the termination line")
-check("/Users/" not in runout, "C27 no absolute machine path in the run output")
+      "C27 the run output carries the termination line")
+check("/Users/" not in runout, "C28 no absolute machine path in the run output")
 
 n = len(OK)
 P("")
 P("QW10_G16_VC CHECK: %d/%d checks PASS.%s" % (sum(OK), n, "" if not MUT else "  (a MUTATE run: a FAIL is the expected DETECTION)"))
-open(os.path.join(LANE, "QW10_G16_VC_CHECK.out"), "w").write("\n".join(LOG) + "\n")
+P("qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing; changes no gate word.")
+open(os.path.join(LANE, "QW10_G16_VC_CHECK_MUTATE.out" if MUT else "QW10_G16_VC_CHECK.out"), "w").write("\n".join(LOG) + "\n")
 sys.exit(0 if all(OK) else 1)

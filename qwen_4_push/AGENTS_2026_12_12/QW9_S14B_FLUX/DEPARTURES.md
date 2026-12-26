@@ -41,5 +41,17 @@ record**; it is absent from the result commit. The record's own lake build folde
 `LEAN_PATH` throughout; the 28 record sources are SHA-256-identical before and after
 (`qw9_flux_anchors.out`).
 
-qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts nothing;
-changes no gate word.
+**D5 — the committed `qw9_flux_build.out` is the final verification run (`--reuse`); the
+from-scratch numbers are reported in `REPORT.md` §5 and were produced by the same driver.** The
+first full run compiled all 30 record modules and 2 lane modules from source into an empty folder
+outside the repo (per-module wall times and peak child RSS in that log), then aborted in the
+results step because of a bug in this lane's own `qw9_flux_results.py` (an `re.search` result
+sliced as if it were a list). After fixing that bug and the twin/control roots, the driver was
+re-run with `--reuse`, which reuses the oleans of the identical sources but redoes the axiom
+audit, the twins, the controls, the anchors and the known answers live; that run ends
+`QW9_S14B_FLUX BUILD OK`. Every committed capture other than the per-module wall/RSS rows is from
+that live run; the per-module rows are marked `reused`. No Lean source differs between the two
+runs.
+
+qwen_4_push wave 2026-12-12; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; adopts
+nothing; changes no gate word.

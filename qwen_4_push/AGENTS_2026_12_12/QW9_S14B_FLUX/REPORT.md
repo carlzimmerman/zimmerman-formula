@@ -138,17 +138,18 @@ Command of record: `python3 build_qw9.py <empty folder outside the repo>`.
 
 - toolchain Lean `4.34.0-rc2` (commit `6a10ac8c22beadecabdbb0919c2b50214762f91d`); Mathlib
   `85e3a25e006c35636f0e53b0e9296caca2685bc0` (`lake-manifest.json`).
-- record modules compiled from source: **28** (the `QW5.S14bT` spine, the `QW8.S14bTr` trace
+- record modules compiled from source: **30** (the `QW5.S14bT` spine, the `QW8.S14bTr` trace
   modules, `SPINE3`/`SPINE4` `S14b`, `SOB1.Direct`/`Diag`, the fifteen `DRV1.*` modules).
 - lane modules compiled from source: **2** (`QW9Flux_Norm`, `QW9Flux_Sphere`).
-- axiom audit: every theorem under `QW9.S14bFlux`, **non-standard 0**; every printed line is
+- axiom audit: every theorem under `QW9.S14bFlux` (24 theorems), **non-standard 0**; every printed line is
   exactly `[propext, Classical.choice, Quot.sound]`; `sorry`/`admit`/`axiom`/`native_decide`/
   `unsafe` code lines: **0**.
 - twins: **5/5 fail as required**, each with an error inside the twin file; controls:
   **5/5 compile**.
-- anchors: **28/28** record sources SHA-256 unchanged, before = after.
-- peak child resident memory and wall seconds: `qw9_flux_build.out`, parsed into
-  `QW9_S14B_FLUX_results.json`.
+- anchors: **30/30** record sources SHA-256 unchanged, before = after.
+- peak child resident memory **3129.9 MiB**; wall seconds per module in `qw9_flux_build.out`
+  (largest: `DRV1.Scalar` 61 s, `QW8Tr_Trace` 33 s, `S14bT_Polar` 30 s, `QW9Flux_Sphere` 29 s),
+  parsed into `QW9_S14B_FLUX_results.json`.
 - The run ends `QW9_S14B_FLUX BUILD OK`.
 
 These are build and proof statistics only: no measurement, no fit, no gate number, no footing.
