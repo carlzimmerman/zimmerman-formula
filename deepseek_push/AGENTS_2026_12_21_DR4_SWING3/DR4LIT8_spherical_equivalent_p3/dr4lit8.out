@@ -1,0 +1,92 @@
+================================================================================================================
+DR4LIT8  spherical-equivalent P3   *** MUTATE 0 ***
+Information only. kappa = 1/2 FITTED; footings never pooled; DR4LIT7's sealed label stands as that lane's.
+================================================================================================================
+
+--- C1 hash gates
+  sealed CFG553  sha256 f8bea44f44c8117ddd395c08e476315a774aabce7289a36c4e506c6f11ccf4b9
+  decision file  sha256 f060081b6fe77b3555539f178026cf4192040d917626525750e2fc86951da667
+  scorer         sha256 661cc415916148558b59ecbcf371cb5e79f9b86228614ce4702bef7ee962f6dd
+  [PASS] C1 hash gates: the sealed CFG553 predictions and the owner decision file are the sealed bytes
+
+--- record machinery (read-only exec of CFG514's committed head, then CFG516's definition block)
+  grid 200x200 cells, R and |z| to 2958 kpc; record R0 = 8.122 kpc; 2 pi G unit 27.023415
+  [canonical] B1_s-    midplane 0.05380  rho_sph 0.006467  routeB 0.006466  <rho_b> 0.00338  Kz_ph 27.9  rho_Kz 0.02225  v_c(b,N) 168.3  v_c(RMphi) 204.0  v_c(Kz-scaled) 272.2
+  [canonical] B1_s-/2  midplane 0.05337  rho_sph 0.006586  routeB 0.006586  <rho_b> 0.00353  Kz_ph 28.0  rho_Kz 0.02246  v_c(b,N) 172.8  v_c(RMphi) 208.1  v_c(Kz-scaled) 275.3
+  [canonical] B1_s1    midplane 0.05297  rho_sph 0.006700  routeB 0.006700  <rho_b> 0.00369  Kz_ph 28.0  rho_Kz 0.02267  v_c(b,N) 177.3  v_c(RMphi) 212.2  v_c(Kz-scaled) 278.2
+  [canonical] B1_s+/2  midplane 0.05260  rho_sph 0.006809  routeB 0.006809  <rho_b> 0.00384  Kz_ph 28.1  rho_Kz 0.02286  v_c(b,N) 181.6  v_c(RMphi) 216.1  v_c(Kz-scaled) 281.1
+  [canonical] B1_s+    midplane 0.05226  rho_sph 0.006914  routeB 0.006913  <rho_b> 0.00400  Kz_ph 28.1  rho_Kz 0.02305  v_c(b,N) 185.8  v_c(RMphi) 219.9  v_c(Kz-scaled) 284.0
+  [alt      ] B1_s-    midplane 0.06241  rho_sph 0.007293  routeB 0.007293  <rho_b> 0.00338  Kz_ph 32.5  rho_Kz 0.02524  v_c(b,N) 168.3  v_c(RMphi) 209.1  v_c(Kz-scaled) 285.8
+  [alt      ] B1_s-/2  midplane 0.06201  rho_sph 0.007434  routeB 0.007434  <rho_b> 0.00353  Kz_ph 32.7  rho_Kz 0.02551  v_c(b,N) 172.8  v_c(RMphi) 213.3  v_c(Kz-scaled) 288.9
+  [alt      ] B1_s1    midplane 0.06165  rho_sph 0.007570  routeB 0.007569  <rho_b> 0.00369  Kz_ph 32.8  rho_Kz 0.02577  v_c(b,N) 177.3  v_c(RMphi) 217.3  v_c(Kz-scaled) 291.9
+  [alt      ] B1_s+/2  midplane 0.06132  rho_sph 0.007699  routeB 0.007699  <rho_b> 0.00384  Kz_ph 32.9  rho_Kz 0.02602  v_c(b,N) 181.6  v_c(RMphi) 221.2  v_c(Kz-scaled) 294.8
+  [alt      ] B1_s+    midplane 0.06101  rho_sph 0.007824  routeB 0.007823  <rho_b> 0.00400  Kz_ph 33.0  rho_Kz 0.02626  v_c(b,N) 185.8  v_c(RMphi) 225.1  v_c(Kz-scaled) 297.7
+
+--- C2 / C3 reproduction of the sealed per-model values
+  [PASS] C2 the PD midplane phantom density re-derived equals the sealed PD P3 value (0.05297 / 0.06165); max rel dev 1.6e-12 (< 1e-6)
+  [PASS] C3 route B (Gauss-flux dM/dr) equals the sealed RM-phi local density (0.00670 / 0.00757); max rel dev 0.00% (< 2%)
+
+--- C4 / C5: does the direct angular average equal the record's spherical-equivalent construction?
+  [PASS] C4 route A (direct angular average on the sphere) = route B (Gauss-flux derivative): max rel dev 0.01% (< 5%)
+  [PASS] C5 the spherical equivalent is smaller than the midplane value on every cell: max ratio 0.132 (< 0.5)
+
+--- C6 the vertical-force equivalent
+  [PASS] C6 the K_z-matched spherical density exceeds the enclosed-mass-matched one on every cell: min ratio 3.33 (> 1)
+
+--- sigma distances (MWB1's rule: 0 inside a band, else the distance to the nearest edge / sigma)
+  primary  0.0117 +- 0.00080
+    [canonical] rho_sph: 5.98sigma above   rho_routeB: 5.98sigma above   rho_Kz: 13.19sigma below   rho_vc: 0.00sigma inside   sealed_RMv: 3.61sigma above   sealed_RMphi: 5.98sigma above   sealed_PD: 50.70sigma below
+    [alt      ] rho_sph: 4.85sigma above   rho_routeB: 4.85sigma above   rho_Kz: 16.93sigma below   rho_vc: 0.00sigma inside   sealed_RMv: 2.34sigma above   sealed_RMphi: 4.85sigma above   sealed_PD: 61.63sigma below
+  slow     0.0118 +- 0.00065
+    [canonical] rho_sph: 7.52sigma above   rho_routeB: 7.52sigma above   rho_Kz: 16.08sigma below   rho_vc: 0.00sigma inside   sealed_RMv: 4.59sigma above   sealed_RMphi: 7.52sigma above   sealed_PD: 62.24sigma below
+    [alt      ] rho_sph: 6.12sigma above   rho_routeB: 6.12sigma above   rho_Kz: 20.68sigma below   rho_vc: 0.00sigma inside   sealed_RMv: 3.03sigma above   sealed_RMphi: 6.12sigma above   sealed_PD: 75.70sigma below
+  fast     0.0116 +- 0.00070
+    [canonical] rho_sph: 6.69sigma above   rho_routeB: 6.70sigma above   rho_Kz: 15.22sigma below   rho_vc: 0.00sigma inside   sealed_RMv: 3.98sigma above   sealed_RMphi: 6.70sigma above   sealed_PD: 58.08sigma below
+    [alt      ] rho_sph: 5.39sigma above   rho_routeB: 5.40sigma above   rho_Kz: 19.49sigma below   rho_vc: 0.00sigma inside   sealed_RMv: 2.53sigma above   sealed_RMphi: 5.40sigma above   sealed_PD: 70.58sigma below
+
+--- the word (frozen rule, FROZEN_CRITERIA.md section 5)
+  d(primary, B_sph) canonical 5.98 sigma (above); alt 4.85 sigma (above)  ->  DR4LIT8-EXCLUSION-SURVIVES
+
+--- C7 regression: the unedited scorer on DR4LIT7's own primary measurement file
+  scorer sha256 661cc415916148558b59ecbcf371cb5e79f9b86228614ce4702bef7ee962f6dd (expected 661cc4159161...)
+  labels read back: {"canonical": {"P3_rho_dark_Msun_pc3": "EXCLUDED (vertical)", "P1_Kz11_R0": "NO VERDICT FOR FORM B", "P2_Vc_R0": "NOT DIAGNOSTIC"}, "alt": {"P3_rho_dark_Msun_pc3": "NO VERDICT FOR FORM B", "P1_Kz11_R0": "NO VERDICT FOR FORM B", "P2_Vc_R0": "NOT DIAGNOSTIC"}}
+  [PASS] C7 the sealed scorer still reads P3 EXCLUDED (vertical) canonical / NO VERDICT FOR FORM B alt on DR4LIT7's primary file (no drift; that lane's label stands)
+
+--- C8 planted probes through the unedited scorer (labelled; not data)
+  planted sph_equiv value 0.006700 +- 0.000224 -> {"canonical": {"P3_rho_dark_Msun_pc3": "NO VERDICT FOR FORM B"}, "alt": {"P3_rho_dark_Msun_pc3": "NO VERDICT FOR FORM B"}}
+  planted kz_equiv  value 0.022667 +- 0.000398 -> {"canonical": {"P3_rho_dark_Msun_pc3": "EXCLUDED (vertical)"}, "alt": {"P3_rho_dark_Msun_pc3": "EXCLUDED (vertical)"}}
+  [PASS] C8 the planted spherical-equivalent value reads NO VERDICT FOR FORM B on both footings (form B's own sealed bracket does admit the spherical equivalent of its flattened model)
+
+--- table 1: form B's own local dark density at the Sun (PD, the flattened QUMOND phantom)
+  footing     rho_ph(R0,0)   slab<1.1  slab1.1-2.0  rho_sph(R0)  rho_sph(8.17)  rho_Kz-eq <rho_b>sph
+  canonical        0.05297    0.01637      0.00629     0.006700       0.006639    0.02267    0.00369
+  alt              0.06165    0.01889      0.00707     0.007570       0.007498    0.02577    0.00369
+
+--- table 2: the same in GeV/cm^3 (x 37.966)
+  canonical  midplane 2.011  slab<1.1 0.621  slab1.1-2.0 0.239  rho_sph 0.254  rho_Kz 0.861
+  alt        midplane 2.341  slab<1.1 0.717  slab1.1-2.0 0.268  rho_sph 0.287  rho_Kz 0.978
+
+--- table 1b: flattening diagnostics (PD, B1_s1)
+  canonical  rho_b(R0,0) 0.10711  midplane/rho_b 0.495  pole/plane 0.0836  M_ph(<r11) 2.607e+10  M_req(K_z) 8.819e+10  ratio 3.38
+  alt        rho_b(R0,0) 0.10711  midplane/rho_b 0.576  pole/plane 0.0799  M_ph(<r11) 3.028e+10  M_req(K_z) 1.031e+11  ratio 3.40
+
+--- table 1c: would the K_z-renormalised spherical model survive the in-plane force? (v_c at R0)
+  sealed P2_Vc_R0: RM-v 226.4 / RM-phi 212.2 / NFW 234.2 km/s (read from the sealed JSON); Khoperskov 236.8 +- 2.1
+  canonical  baryons only 177.3  + spherical phantom (RM-phi, the sealed value) 212.2  + K_z-renormalised phantom 278.2  | v_c-anchored: f 1.81, rho 0.012152 (0.461 GeV/cm^3)
+  alt        baryons only 177.3  + spherical phantom (RM-phi, the sealed value) 217.3  + K_z-renormalised phantom 291.9  | v_c-anchored: f 1.56, rho 0.011815 (0.449 GeV/cm^3)
+
+--- table 3: bands (min/max over the five census baryon variants), Msun/pc^3
+  canonical  rho_sph     central 0.006700  band [0.006467, 0.006914]  cv 2.36%
+  canonical  rho_routeB  central 0.006700  band [0.006466, 0.006913]  cv 2.36%
+  canonical  rho_Kz      central 0.022667  band [0.022253, 0.023049]  cv 1.24%
+  canonical  sealed RMv   central 0.008503  band [0.008169, 0.008815]
+  canonical  sealed RMphi central 0.006700  band [0.006466, 0.006913]
+  canonical  sealed PD    central 0.052969  band [0.052256, 0.053795]
+  alt        rho_sph     central 0.007570  band [0.007293, 0.007824]  cv 2.48%
+  alt        rho_routeB  central 0.007569  band [0.007293, 0.007823]  cv 2.48%
+  alt        rho_Kz      central 0.025768  band [0.025244, 0.026255]  cv 1.39%
+  alt        sealed RMv   central 0.009473  band [0.009093, 0.009830]
+  alt        sealed RMphi central 0.007569  band [0.007293, 0.007823]
+  alt        sealed PD    central 0.061650  band [0.061007, 0.062414]
+
+checks: 8/8 pass; runtime 2 s
