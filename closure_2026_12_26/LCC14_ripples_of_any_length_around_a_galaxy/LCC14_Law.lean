@@ -45,6 +45,15 @@ theorem jt_Fad : Fad Z J (jt Φ) := by
     ds := fun m i l => (f.s i l).s (fun e he hz => (sm e he hz).2.2.1 i l) m
     db := fun i l => (f.b l).s (fun e he hz => (sm e he hz).2.2.2.1 l) i
     v := fun R m j i => ((h.v j).i i).cut R m }
+/-- it fades as it should, off Z -/
+structure Fd (Z : Set Space) (J : Set ℝ) (Φ : Rip k) : Prop where
+  j : Fad Z J (jt Φ)
+  u : De Z J 1 Φ.u
+theorem fd_far : Fd Z J Φ := ⟨jt_Fad hS oJ h f, f.u.v h.u.1⟩
+end
+section
+variable (hS : Home c K S Z) (oJ : IsOpen J) (h : Fair Z J Φ) (f : Fd Z J Φ)
+include hS oJ h f
 lemma sl0_Fad (hs : ∀ i l, De Z J 2 fun e => Φ.s e i l) : Fad Z J (sl0 Φ) where
   a := .zero
   d := .zero
@@ -62,7 +71,7 @@ lemma sl0_Fad (hs : ∀ i l, De Z J 2 fun e => Φ.s e i l) : Fad Z J (sl0 Φ) wh
 lemma wt_De : De Z J 1 fun e => (1 + ‖place e‖)⁻¹ := De.plc (F := fun x => (1 + ‖x‖)⁻¹) (by fun_prop) (B := 1) fun x _ => by
   have := one_far x; rw [abs_of_pos (by positivity), pow_one, one_div]
 lemma sli_Fad (i : Fin 3) : Fad Z J fun e => (1 + ‖place e‖)⁻¹ • sli i Φ e := by
-  have F := jt_Fad hS oJ h f
+  have F := f.j
   have w := wt_De hS oJ h f
   have o : ∀ {F : Event → ℝ} (l : Fin 3), De Z J 1 F → De Z J 2 fun e => (1 + ‖place e‖)⁻¹ * (Pi.single i (F e) : Fin 3 → ℝ) l := fun {F} l hF => by
     by_cases q : l = i
@@ -77,7 +86,7 @@ lemma sli_Fad (i : Fin 3) : Fad Z J fun e => (1 + ‖place e‖)⁻¹ • sli i 
     x := fun _ _ _ _ => De.zero.congr fun e _ _ => by change _ * (_ * (0 : ℝ)) = 0; ring
     da := fun l => o l F.a
     dd := fun l => o l F.d
-    du := fun l => o l (f.u.v h.u.1)
+    du := fun l => o l f.u
     st := fun _ _ => De.zero.congr fun _ _ _ => mul_zero _
     ds := fun m p q => by
       by_cases r : m = i
@@ -90,16 +99,42 @@ lemma sli_Fad (i : Fin 3) : Fad Z J fun e => (1 + ‖place e‖)⁻¹ • sli i 
     v := fun _ _ _ _ => De.zero.congr fun e _ _ => by change _ * (_ * (0 : ℝ)) = 0; ring }
 end
 
+/-- G is a ripple that the action allows, and G' is how fast it changes; all that is asked of them off Z. So the difference of two such is one too -/
+structure Mo (c : Par) (K : Fin k → Kind) (S : Rest) (Z : Set Space) (J : Set ℝ) (G G' : Rip k) : Prop where
+  law : ∀ X, Bump Z J X → Integrable (two c K S G X) ∧ ∫ e, two c K S G X e = 0
+  fair : Fair Z J G
+  fair' : Fair Z J G'
+  fd : Fd Z J G
+  fd' : Fd Z J G'
+  grow : ∀ e, e 0 ∈ J → place e ∉ Z → swell S G e = 0
+  across : ∀ e, e 0 ∈ J → place e ∉ Z → ∀ j, ∑ i : Fin 3, D i.succ (fun z => G.s z i j) e = 0
+  ra : ∀ e, e 0 ∈ J → place e ∉ Z → G'.a e = D 0 G.a e ∧ G'.d e = D 0 G.d e ∧ G'.u e = D 0 G.u e
+  rs : ∀ e, e 0 ∈ J → place e ∉ Z → ∀ i j, G'.s e i j = D 0 (fun z => G.s z i j) e
+  rb : ∀ e, e 0 ∈ J → place e ∉ Z → ∀ i, G'.b e i = D 0 (fun z => G.b z i) e ∧ G'.p e i = D 0 (fun z => G.p z i) e
+  rx : ∀ e, e 0 ∈ J → place e ∉ Z → ∀ j i, G'.x j e i = D 0 (fun z => G.x j z i) e
+
+theorem Around.mo (hL : w.Lam = 0) (E : Env (w.par S.mu) K S Z) (oJ : IsOpen J) (oc : J.OrdConnected) (A : Around w K S Z J G) : Mo (w.par S.mu) K S Z J G (rate G) where
+  law X bX := first hL E.home oJ A.fair A.allowed bX
+  fair := A.fair
+  fair' := A.fair'
+  fd := fd_far E.home oJ A.fair A.far
+  fd' := fd_far E.home oJ A.fair' A.far'
+  grow _ he hz := swell_zero hL E oJ oc A he hz
+  across e he _ := A.across e he
+  ra e he hz := ⟨ebb_eq ((A.fair.a.1 e he hz).differentiableAt (by simp)), ebb_eq ((A.fair.d.1 e he hz).differentiableAt (by simp)), ebb_eq ((A.fair.u.1 e he hz).differentiableAt (by simp))⟩
+  rs _ _ _ _ _ := rfl
+  rb _ _ _ _ := ⟨rfl, rfl⟩
+  rx _ _ _ _ _ := rfl
+
 section
-variable (hL : w.Lam = 0) (E : Env (w.par S.mu) K S Z) (oJ : IsOpen J) (oc : J.OrdConnected) (A : Around w K S Z J G)
-include hL E oJ oc A
+variable {G' : Rip k} (E : Env c K S Z) (oJ : IsOpen J) (oc : J.OrdConnected) (A : Mo c K S Z J G G')
+include E oJ oc A
 /-- THE LAW: for every ripple Φ that fades and every function of time -/
-theorem law (hΦ : Fair Z J Φ) (fΦ : Far J Φ) (sΦ : ∀ i l, De Z J 2 fun e => Φ.s e i l) {T : ℝ → ℝ} (cT : ContDiff ℝ ∞ T) (kT : HasCompactSupport T) (sT : tsupport T ⊆ J) :
-    ∫ t, T t * ∫ x : Space, pol (QQ (w.par S.mu) K S x) (jt G (pt t x)) (jt Φ (pt t x)) = -∫ t, deriv T t * ∫ x : Space, pol (QQ (w.par S.mu) K S x) (jt G (pt t x)) (sl0 Φ (pt t x)) := by
+theorem law (hΦ : Fair Z J Φ) (fΦ : Fd Z J Φ) (sΦ : ∀ i l, De Z J 2 fun e => Φ.s e i l) {T : ℝ → ℝ} (cT : ContDiff ℝ ∞ T) (kT : HasCompactSupport T) (sT : tsupport T ⊆ J) :
+    ∫ t, T t * ∫ x : Space, pol (QQ c K S x) (jt G (pt t x)) (jt Φ (pt t x)) = -∫ t, deriv T t * ∫ x : Space, pol (QQ c K S x) (jt G (pt t x)) (sl0 Φ (pt t x)) := by
   have hS := E.home; have hG := A.fair
-  set c := w.par S.mu with hc
-  have FG := jt_Fad hS oJ hG A.far
-  have P := E.pol_De FG (jt_Fad hS oJ hΦ fΦ); have P0 := E.pol_De FG (sl0_Fad hS oJ hΦ fΦ sΦ)
+  have FG := A.fd.j
+  have P := E.pol_De FG fΦ.j; have P0 := E.pol_De FG (sl0_Fad hS oJ hΦ fΦ sΦ)
   have Pi := fun i => E.pol_De FG (sli_Fad hS oJ hΦ fΦ i)
   have cT' : Continuous (deriv T) := (contDiff_infty_iff_deriv.1 cT).2.continuous
   have kT' : HasCompactSupport (deriv T) := kT.deriv
@@ -121,7 +156,7 @@ theorem law (hΦ : Fair Z J Φ) (fΦ : Far J Φ) (sΦ : ∀ i l, De Z J 2 fun e 
       · simp only [hΘ]; rw [image_eq_zero_of_notMem_tsupport (f := cut R) (x := place e) fun h2 => he ⟨(e 0, place e), ⟨h1, h2⟩, pt_place e⟩, mul_zero]
       · simp only [hΘ]; rw [image_eq_zero_of_notMem_tsupport h1, zero_mul]
     simp only [mulr, this, zero_smul, implies_true, and_self]
-  have key : ∀ R, 1 ≤ R → ∫ e, two c K S G (mulr (Θ R) Φ) e = 0 := fun R hR => (first hL hS oJ hG A.allowed (bX R hR)).2
+  have key : ∀ R, 1 ≤ R → ∫ e, two c K S G (mulr (Θ R) Φ) e = 0 := fun R hR => (A.law _ (bX R hR)).2
   have form : ∀ R, ∀ e, place e ∉ Z → two c K S G (mulr (Θ R) Φ) e = cut R (place e) * (T (e 0) * pol (QQ c K S (place e)) (jt G e) (jt Φ e) + deriv T (e 0) * pol (QQ c K S (place e)) (jt G e) (sl0 Φ e))
       + ∑ i : Fin 3, sl (cut R) (place e) i * (1 + ‖place e‖) * (T (e 0) * pol (QQ c K S (place e)) (jt G e) ((1 + ‖place e‖)⁻¹ • sli i Φ e)) := fun R e hz => by
     by_cases he : e 0 ∈ J
@@ -135,7 +170,7 @@ theorem law (hΦ : Fair Z J Φ) (fΦ : Far J Φ) (sΦ : ∀ i l, De Z J 2 fun e 
         have := HasD.tm (c := i.succ) (cT.differentiable (by simp) (e 0)).hasDerivAt (HasD.of (c := i.succ) ((cut_cd R).comp place_cd).contDiffAt (e := e))
         have z : D i.succ (cut R ∘ place) e = sl (cut R) (place e) i := dc i
         rw [z] at this; simp only [Fin.succ_ne_zero, ite_false, zero_mul, zero_add] at this; exact this.v
-      unfold two; rw [swell_zero hL E oJ oc A he hz, jt_mulr hS oJ hΦ (cΘ R) he hz, q.pol_add, q.pol_add, q.pol_smul, q.pol_smul, q.pol_sum, d0]
+      unfold two; rw [A.grow e he hz, jt_mulr hS oJ hΦ (cΘ R) he hz, q.pol_add, q.pol_add, q.pol_smul, q.pol_smul, q.pol_sum, d0]
       simp only [q.pol_smul, di, zero_mul, mul_zero, zero_div, sub_zero]
       have p := (one_far (place e)).ne'
       have s : ∀ i : Fin 3, T (e 0) * sl (cut R) (place e) i * pol (QQ c K S (place e)) (jt G e) (sli i Φ e) = sl (cut R) (place e) i * (1 + ‖place e‖) * (T (e 0) * ((1 + ‖place e‖)⁻¹ * pol (QQ c K S (place e)) (jt G e) (sli i Φ e))) := fun i => by field_simp
@@ -170,7 +205,7 @@ theorem law (hΦ : Fair Z J Φ) (fΦ : Far J Φ) (sΦ : ∀ i l, De Z J 2 fun e 
   obtain ⟨M, M0, hM⟩ := cut_slope
   have lim : Tendsto (fun R => ∫ e, two c K S G (mulr (Θ R) Φ) e) atTop (𝓝 (∫ e, (T (e 0) * pol (QQ c K S (place e)) (jt G e) (jt Φ e) + deriv T (e 0) * pol (QQ c K S (place e)) (jt G e) (sl0 Φ e)))) := by
     refine tendsto_integral_filter_of_dominated_convergence (fun e => ‖T (e 0) * pol (QQ c K S (place e)) (jt G e) (jt Φ e) + deriv T (e 0) * pol (QQ c K S (place e)) (jt G e) (sl0 Φ e)‖ + ∑ i : Fin 3, M * ‖T (e 0) * pol (QQ c K S (place e)) (jt G e) ((1 + ‖place e‖)⁻¹ • sli i Φ e)‖) ?_ ?_ ?_ ?_
-    · filter_upwards [eventually_ge_atTop 1] with R hR; exact (first hL hS oJ hG A.allowed (bX R hR)).1.aestronglyMeasurable
+    · filter_upwards [eventually_ge_atTop 1] with R hR; exact (A.law _ (bX R hR)).1.aestronglyMeasurable
     · filter_upwards [eventually_ge_atTop 1] with R hR
       refine null.mono fun e hz => ?_
       rw [form R e hz]
@@ -189,19 +224,19 @@ theorem law (hΦ : Fair Z J Φ) (fΦ : Far J Φ) (sΦ : ∀ i l, De Z J 2 fun e 
   exact tendsto_nhds_unique lim (tendsto_const_nhds.congr' ((eventually_ge_atTop 1).mono fun R hR => (key R hR).symm))
 
 /-- slice by slice, for changes that neither shape the slices nor move matter -/
-theorem law_slice (hΦ : Fair Z J Φ) (fΦ : Far J Φ) (s0 : ∀ e, Φ.s e = 0) (x0 : ∀ j e, Φ.x j e = 0) (ht : t ∈ J) : ∫ x : Space, pol (QQ (w.par S.mu) K S x) (jt G (pt t x)) (jt Φ (pt t x)) = 0 := by
+theorem law_slice (hΦ : Fair Z J Φ) (fΦ : Fd Z J Φ) (s0 : ∀ e, Φ.s e = 0) (x0 : ∀ j e, Φ.x j e = 0) (ht : t ∈ J) : ∫ x : Space, pol (QQ c K S x) (jt G (pt t x)) (jt Φ (pt t x)) = 0 := by
   have hS := E.home
-  have P := E.pol_De (jt_Fad hS oJ A.fair A.far) (jt_Fad hS oJ hΦ fΦ)
+  have P := E.pol_De A.fd.j fΦ.j
   have cP := P.cont hS.closed oJ hS.thin le_rfl; simp only [place_pt] at cP
-  refine still0 oJ (g := fun t => ∫ x : Space, pol (QQ (w.par S.mu) K S x) (jt G (pt t x)) (jt Φ (pt t x))) cP (fun T cT kT sT => ?_) t ht
-  rw [law hL E oJ oc A hΦ fΦ (fun i l => De.zero.congr fun e _ _ => by rw [s0]; rfl) cT kT sT, neg_eq_zero]
+  refine still0 oJ (g := fun t => ∫ x : Space, pol (QQ c K S x) (jt G (pt t x)) (jt Φ (pt t x))) cP (fun T cT kT sT => ?_) t ht
+  rw [law E oJ oc A hΦ fΦ (fun i l => De.zero.congr fun e _ _ => by rw [s0]; rfl) cT kT sT, neg_eq_zero]
   refine (integral_congr_ae (.of_forall fun t => ?_)).trans (integral_zero _ _)
   have nz : ∀ᵐ x : Space, x ∉ Z := by rw [ae_iff]; simpa using hS.thin
-  have : ∫ x : Space, pol (QQ (w.par S.mu) K S x) (jt G (pt t x)) (sl0 Φ (pt t x)) = 0 := by
+  have : ∫ x : Space, pol (QQ c K S x) (jt G (pt t x)) (sl0 Φ (pt t x)) = 0 := by
     refine (integral_congr_ae (nz.mono fun x hx => ?_)).trans (integral_zero _ _)
     have z : sl0 Φ (pt t x) = 0 := by unfold sl0; rw [s0]; simp only [x0]; rfl
     have t := two_diff hS hx
-    simp only [z]; exact (QQ_quad (w.par S.mu) K S t.1 t.2).pol_zero _
+    simp only [z]; exact (QQ_quad c K S t.1 t.2).pol_zero _
   simp only [this, mul_zero]
 end
 end LCC14
