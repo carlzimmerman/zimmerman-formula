@@ -2,6 +2,15 @@
 
 2026-12-24, vote graded 21:29 EST, rows for FRAGILE graded 25 December 05:45 EST. [Page](FROZEN_CRITERIA.md) 059ed9a773 (alone), programs and known answers dca181154e, vote 13132175e9, [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 are FITTED; the law of meetings has three numbers set by hand. Footings never pooled. Cold dark energy, never a particle.
 
+## Note, 26 December: the blind second program is in, and the action has changed
+
+- **A second program, written blind from this lane's frozen page, gives the same word on both footings** ([GFL2B](../GFL2B_blind_galaxy_from_lumps/RESULT_BLIND.md)): its own starts, solver and grade, 3 of 3 on the law, ordinary halos off in 3 of 3. Worst miss of each start: canonical -0.087, -0.051, +0.067, alt -0.068, +0.040, +0.057. The means of the three starts lie within 0.020 of the ones below at every radius. **So "one program" below no longer holds.** Its own rows for FRAGILE are still running; its first start stands only 0.013 inside the line on canonical.
+- **It does not lift the strict letter.** At the weight of its voting points the lopsided halo's push on itself is 0.0024 on canonical (0.002 allowed) and 0.0019 on alt, and passes only with finer points, as here. By the letter both lanes are NOT EVALUABLE. Point 1 below sent the strict reader to the second program; that was too hopeful.
+- **Point 2 below was written for the action of that day.** Its ripples do not stop when they are large ([RSG1](../../closure_2026_12_25/RSG1_do_the_ripples_stop/RESULT.md)). Since then another action is on record ([25 December](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md), [26 December](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md)). That runaway is gone there in every place tested, which is not a proof, and **its equations for slow matter are the ones solved here,** to a few parts in a million ([STA1](../../closure_2026_12_25/STA1_a_push_that_redshifts/RESULT.md)). So the result carries over. It is still a result about slow matter: nobody has run the full action through the making of a galaxy.
+- Point 3 stands: no evidence for the form over ordinary halos in nature. The three failures of the form stand too.
+
+Everything below is as it was written on 25 December.
+
 ## The word
 
 | canonical | alt |
