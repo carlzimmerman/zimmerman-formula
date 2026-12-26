@@ -4,17 +4,18 @@
   python3 -B -W ignore plg1.py rows      part A again under each row
   python3 -B -W ignore plg1.py sims      part B: four universes with ordinary gravity and no law
 Light: plg1_light.npz (sums per survey, class, ring, patch). Discs: LSP1's 5,611. SPARC: Lelli et al. 2016. No turning speed enters a forecast.
-Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; "cold" means cold dark energy, never a particle."""
+Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled; "cold" means cold dark energy, never a particle.
+PLG1_LIGHT=_old, _new or _both in front: addendum A1, the light of WLS1's table (plg1_more_light.py)"""
 import os, sys, json, math; sys.dont_write_bytecode = True
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"): os.environ.setdefault(v, "1")
 import numpy as np, pandas as pd; from scipy.special import i0e, i1e, k0e, k1e; from scipy.optimize import minimize; np.seterr(all="ignore")
 H = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(os.path.dirname(H)); E_ = os.path.join(TOP, "_external_data"); G = 4.30091e-6; AU = 3.0856775814913673e13          # a0 in m/s^2 times AU = (km/s)^2 per kpc
 A0 = dict(canonical=9.3603e-11, alt=1.1312e-10); RHO = 136.; FB = 5.41; EF = np.array([9.6, 9.9, 10.2, 10.4, 10.6, 10.9, 11.2]); UMOFF = .04; GSH = (-.062, .019); OUT = []
 def P(s=""): print(s, flush=True); OUT.append(str(s))
-def save(n, R): json.dump(R, open(os.path.join(H, n + ".json"), "w"), indent=1, default=float); open(os.path.join(H, n + ".out"), "w").write("\n".join(OUT) + "\nInformation only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.\n")
+def save(n, R): n += SET; json.dump(R, open(os.path.join(H, n + ".json"), "w"), indent=1, default=float); open(os.path.join(H, n + ".out"), "w").write("\n".join(OUT) + "\nInformation only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.\n")
 m_ = lambda x: np.log1p(x) - x / (1 + x)
 # ---------------------------------------------------------------- light
-Z = np.load(os.path.join(H, "plg1_light.npz")); RM = Z["RM"]; NR = 10; LM = Z["lm"]; LG = np.arange(9.5, 14.501, .01); ring = lambda y: y.reshape(y.shape[:-1] + (NR, 2)).mean(-1); STAR = ring((1 / (np.pi * RM ** 2) / 1e6)[None])[0]
+SET = os.environ.get("PLG1_LIGHT", ""); Z = np.load(os.path.join(H, f"plg1_light{SET}.npz")); RM = Z["RM"]; NR = 10; LM = Z["lm"]; LG = np.arange(9.5, 14.501, .01); ring = lambda y: y.reshape(y.shape[:-1] + (NR, 2)).mean(-1); STAR = ring((1 / (np.pi * RM ** 2) / 1e6)[None])[0]
 def cmr(lM, dc=0.): return 10 ** (.905 - .101 * (lM - 12 + np.log10(.7)) + dc)      # concentration of simulated halos, Dutton and Maccio 2014, today
 def r200(M): return (M / (4 / 3 * np.pi * 200 * RHO)) ** (1 / 3)
 def nfwlight(M, c):
