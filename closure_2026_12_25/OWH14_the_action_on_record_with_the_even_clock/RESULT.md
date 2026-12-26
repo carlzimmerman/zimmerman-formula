@@ -40,11 +40,12 @@ In nature Y is about 1e-6 in a galaxy and 4e-5 in a large cluster, where it woul
 | no answer beyond | 2.4 to 6.0 times | 7.5 times (closed box); 1.2 (with an even flux held through the box); a full state of the theory still has one at 20 |
 | 1 per cent of the charge changes at once | answer, no lam | answer, no lam; none if energy is not kept in all |
 
-It solved one box in full, bent space included, which mine did not. **At the sizes of a real galaxy it finds the clock even to nine digits.** It adds three things:
+It solved one box in full, bent space included, which mine did not. **At the sizes of a real galaxy, also with lumps ten times denser and the push 50 times stronger, it finds the clock even to about 2e-8.** It adds four things:
 
 - The step of the law at D0 must be written as filled in. The action on record has it so. It matters: a fifth to a half of its boxes sits exactly at D0.
 - One answer is certain for the flux when the clock is given (the energy is convex). For both together it is tested and not proved.
 - OWH12's push, which reads its own pull, has the same limit in the same closed box, at 8 times. With an even flux it holds out longer, to 50.
+- With an even flux held through the box by hand, the free flux's limit comes nearer on finer grids (lowest clock's rate 0.106, 0.075, 0.060 on 12, 16, 20 cells a side, at strength 1). Free flux crowds where the clock runs slow. Finer grids than 20 were not run.
 
 ## Limits
 

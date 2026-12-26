@@ -7,3 +7,4 @@ all out_t11b.txt t11b_all_conditions.py 1 2 3
 all out_t11c.txt t11c_sudden_change.py all
 all out_t11d.txt t11d_push_strength.py 3 6 4 1 2 5
 all out_t11a.txt t11a_one_answer.py 1 1b 2 2b 3 4 5
+python3 t11e_small_checks.py > out_t11e.txt 2>&1
