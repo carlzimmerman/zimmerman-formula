@@ -1,6 +1,6 @@
 # STA1 result: one term of the push changed, and a galaxy at rest stays at rest in every place tested. It is another action than the one on record, and it mends none of the three failures
 
-*(Decided the same day: this action is on record now in the place of RFM3's, [decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md). Where this page says "the action on record" it means RFM3's. That the law of galaxies follows from this action, for matter at rest, is proved in Lean since: [LCC8](../LCC8_the_law_from_the_action_on_record/RESULT.md). Its stability is not.)*
+*(Decided the same day: this action is on record now in the place of RFM3's, [decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md). Where this page says "the action on record" it means RFM3's. That the law of galaxies follows from this action, for matter at rest, is proved in Lean since: [LCC8](../LCC8_the_law_from_the_action_on_record/RESULT.md). Its stability is not; that ripples of push and clock on an even push, with gravity and matter held still, stay bounded by their energy is: [LCC9](../LCC9_ripples_of_the_action_on_record/RESULT.md).)*
 
 2026-12-25. [Page](FROZEN_CRITERIA.md) 70d4f8c8d9, committed alone; [departures](DEPARTURES.md) D1 to D11. **Information only: adopts nothing, moves no gate word.** kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled. No data were read.
 
