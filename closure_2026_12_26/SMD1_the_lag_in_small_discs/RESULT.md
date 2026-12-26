@@ -1,5 +1,7 @@
 # SMD1 result: do gas-rich small discs turn slower at their edge, in discs not read before? IN NEW DISCS OF ALL MASSES THE LAG SHOWS, both footings, two programs, FRAGILE. In the small ones alone: slower than the law says, but NO WORD, the two programs differ
 
+**Corrected the same day ([addendum](ADDENDUM_repeat_distances_maps.md)): one of the 95 discs, UGCA 320 = DDO 161, had been read before. Without it Q2 has 94 discs and reads -0.062 / -0.063 +- 0.025 (first program) and -0.078 / -0.079 +- 0.026 (second): the word LAG SHOWS stands in both, FRAGILE, and is weaker. Q1 does not change. Also open: WALLABY's nearest distances are too long, which makes those discs look too slow. The numbers below are as first published.**
+
 26 December 2026. TEST lane, asked for by WKS1 ("more discs below 5 x 10^9 suns with measured curves and a wide spread of gas share"). Rules, programs and the list of discs were committed alone before any speed was set beside the law (ac3f62a89e). A second program was written blind to the first. Information only; adopts nothing; no gate word moves. kappa = 1/2, 5.41 and L\* are FITTED. Footings canonical / alt, never pooled.
 
 ## The words
