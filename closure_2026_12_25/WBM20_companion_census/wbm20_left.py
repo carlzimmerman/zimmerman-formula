@@ -1,0 +1,19 @@
+"""WBM20 step 8: how many of the census's tight companions (3 to 100 au) are left in our lists? One number, KEEP, from the motions that changed between DR3 and DR4 (WBJ4's sign, no speed). Then, without any further choice: the share of too fast pairs and of high RUWE it predicts, against the real ones.
+argv: U|R
+Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
+from wbm20_hide import *
+from scipy.stats import ncx2
+smp = sys.argv[1]; Z = np.load(REPO / "_external_data" / "wbm6" / "signs.npz"); W_ = np.load(REPO / "_external_data" / "wbm_shared" / "pairs.npz"); pre = {k: W_["%s_main|%s" % (smp, k)] for k in ("sep_kAU", "d_pc", "M1_msun", "M2_msun", "v_perp_kms")}; G = Z[smp + "_phot_g_mean_mag"]; real = Z[smp + "_ruwe"]; n = len(G); d, s, Mt = pre["d_pc"], pre["sep_kAU"], pre["M1_msun"] + pre["M2_msun"]; vc = B.vc_kms(Mt, s); p0 = np.load(OUT / "fit.npz")["p"]; g = np.random.default_rng([20, 8]); R = 24 if smp == "U" else 14
+cv = Z[smp + "_covchange"]; good = np.isfinite(cv).all((1, 2)) & (np.linalg.det(np.nan_to_num(cv)) > 0); cv = np.where(good[:, None, None], cv, 1e6 * np.eye(2)); chir = Z[smp + "_chi"]
+D, S, GG = np.tile(np.repeat(d, 2), R), np.tile(np.repeat(s, 2), R), np.tile(G.ravel(), R); O = library(D, S, GG - 5 * np.log10(D / 10), GG, g); i = np.tile(np.repeat(np.arange(n), 2), R); core = g.choice(real[real < np.quantile(real, .97)], len(D)); chi = np.einsum("ni,nij,nj->n", O["dmu"], np.linalg.inv(cv)[i], O["dmu"])
+pool = np.load(REPO / "_external_data" / "wbm5" / "sky_nohidden.npz")[smp + "|N"].astype(float); th = g.uniform(0, 2 * np.pi, len(D)); kick = O["mu"] * 4.74047e-3 * D[:, None] / vc[i][:, None]; b = pool[g.integers(0, len(pool), len(D)), i] * np.sqrt(1 + (O["up"] - 1) * .5); x = np.hypot(b * np.cos(th) + kick[:, 0], b * np.sin(th) + kick[:, 1]); lim = np.maximum(1.9 * np.sqrt(5 / Mt)[i], 2.)
+LN = (11.83, 19.33, 28.74); P_ = [ncx2.sf(l, 2, np.maximum(chi, 1e-6)) for l in LN]; noise = [ncx2.sf(l, 2, 1e-6) for l in LN]; xr = pre["v_perp_kms"] / vc; tight = (O["a"] > 3) & (O["a"] < 100)
+
+
+def predict(p, keep, KR=1.5):
+    w = rate(O, p) / R; ps, ru = passes(O, p, core, KR); h = w * ps * (x < lim) * np.where(tight, keep, 1); st = 1 - (w.sum() - h.sum()) / n; h = h / n / st; f = h.sum(); return f, [(h * (q - z)).sum() + z for q, z in zip(P_, noise)], [(h * (x > z)).sum() + (1 - f) * (pool > z).mean() for z in (1.2, 1.5, 1.9)], [(h * (ru > z)).sum() / 2 + (1 - f / 2) * (core > z).mean() for z in (1.1, 1.2, 1.3)], h
+
+
+rc = [(chir[good] > l).mean() for l in LN]; er = np.sqrt(np.array(rc) / good.sum()); rf = [(xr > z).mean() for z in (1.2, 1.5, 1.9)]; print(smp, "pairs", n, "| real: changed by 3, 4, 5 errors", np.round(rc, 4), "+-", er.round(4), "| fast 1.2 1.5 1.9", np.round(rf, 4), "+-", np.sqrt(np.array(rf) / n).round(4), "| RUWE 1.1 1.2 1.3", np.round([(real > z).mean() for z in (1.1, 1.2, 1.3)], 4))
+for nm, q in (("census", p0), ("census, orbits shorter", p0 + np.array([0, 0, 0, -.34, .2, 0, 0, 0, 0, 0])), ("census, orbits longer", p0 + np.array([0, 0, 0, .34, -.2, 0, 0, 0, 0, 0])), ("record's", np.r_[.3, .4, 0, 5.03, 2.28, 0, 0, p0[7:]])):
+    ks = np.linspace(0, 1, 41); c = np.array([predict(q, k)[1] for k in ks]); t = [float(np.interp(rc[j], c[:, j], ks)) for j in range(3)]; e = er[0] / max((c[-1, 0] - c[0, 0]), 1e-6); k = t[0]; f, ch, fa, ru, h = predict(q, k); print("  %-24s KEEP from 3, 4, 5 errors: %.2f %.2f %.2f (+- %.2f) | then hidden per pair %.3f, fast predicted %.4f %.4f %.4f, RUWE %.4f %.4f %.4f" % (nm, *t, e, f, *fa, *ru)); print("       left by orbit size (0.5-3, 3-10, 10-30, 30-100, 100-300, 300+)", [round(float(h[(O["a"] >= a) & (O["a"] < b)].sum()), 3) for a, b in ((.5, 3), (3, 10), (10, 30), (30, 100), (100, 300), (300, 9e3))], "changed ones", [round(float((h * P_[0])[(O["a"] >= a) & (O["a"] < b)].sum()), 4) for a, b in ((.5, 3), (3, 10), (10, 30), (30, 100))])
