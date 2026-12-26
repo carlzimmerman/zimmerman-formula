@@ -3,6 +3,7 @@ TCL3's, TCL4's, LGR1's, LGR2's and LCL1's files are imported and never written. 
 import os, sys, json, math, time, inspect; sys.dont_write_bytecode = True
 import numpy as np, mlx.core as mx
 from scipy.spatial import cKDTree
+mx.set_cache_limit(2 ** 30)       # freed blocks kept for reuse, 1 GB at most; without it they grew to 47 GB (DEPARTURES.md D9)
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); BIG = ROOT + "/_external_data/cls1"; RUNS = BIG + "/b"; os.makedirs(RUNS, exist_ok=True)
 sys.path.insert(0, ROOT + "/closure_2026_12_24/LCL1_lumpy_cluster_that_pays"); import lcl1_lib as LL
 U, O1, L3, Q4, T4, G, F, FT, KD, RAD, A0, STARTS, CELL = (getattr(LL, k) for k in "U O1 L3 Q4 T4 G F FT KD RAD A0 STARTS CELL".split())
