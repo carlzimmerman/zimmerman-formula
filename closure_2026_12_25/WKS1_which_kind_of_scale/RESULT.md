@@ -66,6 +66,8 @@ The second program puts length 6 behind speed, so PLACE falls out by a little. I
 ## What would settle it
 More discs below 5 x 10^9 suns with measured curves and a wide spread of gas share. No rerun on these catalogues.
 
+*Done on 26 December 2026: [SMD1](../../closure_2026_12_26/SMD1_the_lag_in_small_discs/RESULT.md) read 95 discs new to this question, 64 of them that small. The lag shows in the whole set, fragile. The small ones are slower too, but have no agreed word. Below 10^9 suns there are still too few to say whether the trend is missing.*
+
 ## Files
 `wks1_lib.py` (the cells and what each scale says), `wks1.py` (`wks1_pre_*.out`, `wks1_power.out`, `wks1_checks.out`, `wks1_word.out`, `wks1_rows.out`); after the word: `wks1_after.py` (plain units, witnesses apart), `wks1_after_level.py`, `wks1_after_who.py`, `wks1_after_fresh.py`, with their `.out`; `second_program/` the blind one with its seal and [report](second_program/REPORT.md).
 

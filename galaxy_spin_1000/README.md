@@ -61,6 +61,8 @@ Let the charge turn slowly at a part b of the disc's own speed, in step with gas
 
 **All twelve rows are run (2026-12-26). None of them gives a cause that stands.** What is left is in the list itself, at the bottom of each result, and in new data.
 
+**New data, first try: [SMD1](../closure_2026_12_26/SMD1_the_lag_in_small_discs/RESULT.md), 2026-12-26.** 95 discs that no gas-share lane had read. **The trend is there again**, -0.07 to -0.09 dex per tenfold gas over stars, two programs, both footings, FRAGILE (most of it from one survey, about 2.5 to 3.5 errors). In the 64 small ones the two programs differ by a hair, so they carry no word; both find them slower. After the fact, the slow ones are the gas-richest quarter, and the rest sit on the law or just above it. So chance is less likely than before, and the next thing to look at is that quarter: a finer beam and independent tilts.
+
 **A warning on numbers.** With a thousand ideas and one trend of about 3 errors, several will fit by luck. A fit to the trend alone is therefore no evidence. An idea counts only if its rules are fixed first and it gets something right that it was not built for: the inside, the companions, bent light, or discs nobody has used.
 
 ## Lanes named in the list
