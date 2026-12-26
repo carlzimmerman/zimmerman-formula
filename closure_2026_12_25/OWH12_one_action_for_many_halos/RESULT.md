@@ -4,7 +4,7 @@
 
 **The word, canonical and alt, by the letter of the page: ONE ACTION CARRIES MANY HALOS, FOR WHAT IS TESTED.** Two programs, the second one blind.
 
-**The hole.** My page said that the push has no motion of its own "at any size". That is wrong. It holds for ripples on even patches, for matter at rest and for anything round. Where **lumpy calm charge moves**, the clock's equations at two places do not agree by themselves, and by the second way's count **half a motion** is left (one frequency, not a pair). Nobody has solved it. My argument had left out that these equations must also agree in time. A cure is tried next, in OWH13.
+**The hole.** My page said that the push has no motion of its own "at any size". That is wrong. It holds for ripples on even patches, for matter at rest and for anything round. Where **lumpy calm charge moves**, the clock's equations at two places do not agree by themselves, and by the second way's count **half a motion** is left (one frequency, not a pair). Nobody has solved it. My argument had left out that these equations must also agree in time. **Later the same day a changed clock took it away in both programs,** and lam with it: [OWH13](../OWH13_a_clock_that_keeps_even_slices/RESULT.md).
 
 **In plain words.** [OWH10](../OWH10_empty_space_lies_lower_in_a_halo/FROZEN_CRITERIA.md) lets empty space lie a little lower inside a halo, so that two halos can become one. Until now that was a rule and not a law with fields, and each halo's "own push" was a rule too. Both now come from one action. Calm charge comes in kinds, and a halo is calm charge of one kind. Each kind's push reads the pull of its own charge and not a free flux. A bit changes its kind where the other kind's potential is lower; it need not know its halo.
 
