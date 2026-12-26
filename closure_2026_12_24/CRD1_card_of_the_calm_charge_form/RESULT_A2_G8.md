@@ -1,5 +1,7 @@
 # CRD1 A2 result: the health gate G8 is MET, canonical and alt, with the action now on record
 
+*(26 December: the action on record has another clock since. G8 is read for it in [A3](RESULT_A3_G8.md) and is met too. This page stands for STA1's clock with lam.)*
+
 2026-12-25. Rule: [AMENDMENT_A2_G8.md](AMENDMENT_A2_G8.md) 722c2cde86, committed alone before the program. **It moves one gate word, G8 of the calm-charge form, from FAILS to MET, because [another action](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md) is on record since today, by Carl's decision.** For RFM3's action [FAILS](RESULT_A1_G8.md) stands. kappa = 1/2 and 5.41 are FITTED. Footings canonical / alt, never pooled.
 
 | | canonical / alt | |

@@ -1,5 +1,7 @@
 # Closing page, addendum 8: another action is on record, and the health gate is met with it
 
+*(26 December: the action has another clock since, [addendum 10](ADDENDUM_10.md). This page stands for STA1's clock with lam.)*
+
 2026-12-25. It adds to [`RESULT.md`](RESULT.md) and addenda 1 to [7](ADDENDUM_7.md). It reports one gate word, moved by Carl's decision. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle.
 
 - **The action.** By [Carl's decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md) the law of a lone galaxy is on record from [STA1](../../closure_2026_12_25/STA1_a_push_that_redshifts/RESULT.md)'s action in the place of RFM3's: for matter at rest; stable in every place tested, which is not a proof. One term is changed, with no new field and no new number.

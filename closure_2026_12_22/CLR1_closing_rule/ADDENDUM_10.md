@@ -1,0 +1,11 @@
+# Closing page, addendum 10: the action on record has another clock
+
+2026-12-26. It adds to [`RESULT.md`](RESULT.md) and addenda 1 to [9](ADDENDUM_9.md). It moves no gate word. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle.
+
+- **The action.** By [Carl's decision](../../closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md) the action of [addendum 8](ADDENDUM_8.md) takes the clock of [OWH13](../../closure_2026_12_25/OWH13_a_clock_that_keeps_even_slices/RESULT.md): it keeps the expansion even over each slice. One hand-set number goes, lam; one helper field comes. The law of a lone galaxy, for matter at rest, stays.
+- **What it is for.** The push had a ripple of its own, up to millions of times faster than light, and large ones ended the solution. With the new clock there is none in any place tested ([OWH14](../../closure_2026_12_25/OWH14_the_action_on_record_with_the_even_clock/RESULT.md), two programs). That is not a proof. What addendum 8 called open in the action itself, large ripples that end, is gone with the ripple as far as tested.
+- **What is open in it now.** With a push several times as strong as gravity's own pull the equations have no answer. In nature it is weaker by 1e4 or more. That there is one answer below that is tested, not proved. Clock, helper and push follow from the whole slice at once, which needs a rule far away. Black holes are not covered.
+- **G8, health, is met with it on both footings** ([CRD1 A3](../../closure_2026_12_24/CRD1_card_of_the_calm_charge_form/RESULT_A3_G8.md)), by a rule committed before, in two programs, after one control of that page was put right. The card stays: 9 met, 5 failed, 3 open; 11 met, 1 strained, 4 failed, 1 open with the teams' errors counted.
+- **What it does not touch.** The calm-charge form stays closed as a complete theory. Its three failures stand: small satellites, the Milky Way, galaxies inside clusters. **No complete theory is on record.** It is no win over ordinary halos, and the cure is borrowed from others' work.
+
+Termination line: CLR1_closing_rule, addendum 10; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

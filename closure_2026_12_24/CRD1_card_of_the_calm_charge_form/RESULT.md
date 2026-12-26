@@ -1,5 +1,7 @@
 # CRD1 result: the calm-charge form meets 9 of 17 gates by their own rules and 11 with the teams' errors counted, against form B's 9 and 13. It gains the halo gate and loses the Milky Way
 
+**26 December: the action on record has another clock, by [Carl's decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md). The health gate G8 was read again for it and is met on both footings** ([result](RESULT_A3_G8.md)). The other sixteen words hold, so the counts stay.
+
 **Changed on 25 December, by [Carl's decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md): another action is on record, and with it the health gate G8 is met on both footings** ([result](RESULT_A2_G8.md)). The other sixteen words hold for it. With RFM3's action the counts are 8 and 10, as the next lines say.
 
 **Before that, on the night of 24 December, on Carl's decision: the health gate G8 was read again on the full action and FAILED on both footings** ([result](RESULT_A1_G8.md)). It stood as met before, and the counts were 9 and 11. A galaxy at rest does not stay at rest in RFM3's action. Everything else on this page is as it was.
@@ -16,7 +18,7 @@
 | G4, G5 waves, light and matter | met | met | met | RFM3 |
 | G6 outer star clusters | met | met | met | 9 Msun of cold part inside 30 pc |
 | **G7** no particle species | **not decided** | not decided | met | the charge has a size and an inside that holds warmth: Carl's ruling |
-| **G8** health | met | met | met | with the action on record since 25 December ([A2](RESULT_A2_G8.md)); **fails** with RFM3's ([A1](RESULT_A1_G8.md)) |
+| **G8** health | met | met | met | with the action on record since 26 December ([A3](RESULT_A3_G8.md)) and with STA1's clock before it ([A2](RESULT_A2_G8.md)); **fails** with RFM3's ([A1](RESULT_A1_G8.md)) |
 | G9, G14 frame, microwave background | met | met | met | below |
 | G10c faint gas-rich discs | fails | fails | fails; fails | AGC 114905 leaves room for 0.4 of its ordinary mass in cold part, the law asks for 6.4 / 7.1 |
 | G11a light of lone galaxies | fails | passes, fragile, only inside 0.3 Mpc | fails; passes, fragile | 48 points: 463 / 456, form B 199 / 196. The 16 inside 0.3 Mpc: 23.3 / 26.7 |
