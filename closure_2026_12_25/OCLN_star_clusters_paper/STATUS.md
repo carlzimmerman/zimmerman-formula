@@ -1,9 +1,9 @@
 # OCLN: the paper on the star-cluster results (OCL1 + OCL2 + OCL3)
 
-**VERSION 1.0, ready to read. In the public repository, NOT on Zenodo: that waits for Carl's yes.** INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any star-cluster test must not open this folder: it holds OCL1's, OCL2's and OCL3's numbers.
+**VERSION 1.0, PUBLISHED on Zenodo by Carl's decision, 25 December 2026: doi:10.5281/zenodo.25644424, a new standalone record, CC BY 4.0.** Receipt: `OCLN_record.json`; both files fetched back from the public page are the same bytes as ours. A correction would be a new version of this record and needs its own yes. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any star-cluster test must not open this folder: it holds OCL1's, OCL2's and OCL3's numbers.
 
 - `star_clusters_2026.tex` / `.pdf`: the paper.
-- `OCLN.zenodo.json`: title, summary, licence and links for Zenodo, written by `make_zenodo_text.py`. Only a text; nothing is sent by it.
+- `OCLN.zenodo.json`: title, summary, licence and links for Zenodo, written by `make_zenodo_text.py`. Only a text; `OCLN_publish.py` sent it, once.
 - `ocln_check.py`: the paper's numbers against the stored outputs (exit 0 only if all hold).
 - `ocln_own_formula.py`, `ocln_shuffle.py`: two looks made for the paper, after the readings; no word hangs on them.
 - `ocln_totals.py`, `ocln_mass_trend.py`: the report's plot with its own total masses and radii, and how the listed speeds go with mass (after the last review).
@@ -29,13 +29,12 @@ Writing them out exactly showed one sentence that said too much: the part of the
 ## Version 1.0: what the last review changed
 A second hostile reader went through draft 5. Each point was checked in our own files or in the sources. The verdict stands. Changed:
 - **The report's plot is now drawn with the report's own masses.** It used the catalogue's totals (its printed middle mass, 314.76 suns, and radius, 3.83 pc, are theirs); we had used those inside the Jacobi radius. The listed speeds of our 264 then lie 0.07 dex below the relation instead of on it, and every later step lies lower.
-- **Taken back: "near us there is no trend to explain".** With the total masses the listed speeds do rise with mass, as M^0.19 (264 clusters) and M^0.15 (539), near the relation's 0.25. Only with the mass inside the Jacobi radius do they not. Found by us in the repeat, not by the reader. It speaks for the report and is not explained.
-- **A condition of our own rules is now told:** speeds along the line of sight could have turned the verdict into "cannot tell". The 24 clusters named there passed; one of the second writer's four samples would not have.
+- **Taken back: "near us there is no trend to explain".** With the total masses the listed speeds do rise with mass, as M^0.19 (264 clusters) and M^0.15 (539), against the relation's 0.25; in our own readings most of that rise goes. Only with the mass inside the Jacobi radius do they not. Found by us in the repeat, not by the reader. It speaks for the report and is not explained.
+- **A condition of our own rules is now told:** speeds along the line of sight could have turned the verdict into "cannot tell". The 24 clusters counted there passed; one of the second writer's four samples would not have.
 - At a quarter of the mass the middle star reads 0.90 and 0.91: that would side with the report. Said now.
 - Sizes measured anew from the new member lists make the weak fall with size weaker still (0.00 +- 0.04). Said now. OCL3's rules say wrongly that the new catalogue lists no sizes.
 - The report's arguments on strays and tidal tails, heavier stars as a second way to lose speed, the MOND white paper of December 2026 (arXiv 2612.15663), which calls the claim not yet confirmed, and the two Gaia papers that ESA asks to cite.
 
-## Before it is published
-1. The archive `OCLN_archive_2026.zip`, built by `build_archive.py` from committed files alone. No star lists inside: Gaia's data are CC BY-NC and the catalogues belong to others; fetch programs and checksums are there instead. Unpacked elsewhere with the source data alone, the eight main readings and the eight programs of this folder gave the stored outputs again byte for byte, and the proofs were accepted. Rebuild it after any change to the paper.
-2. The Zenodo text: `OCLN.zenodo.json`, licence CC BY 4.0 as on our earlier records. For Carl to read.
-3. Carl's yes.
+## What was published
+1. The paper `star_clusters_2026.pdf`.
+2. The archive `OCLN_archive_2026.zip`, built by `build_archive.py` from committed files alone. No star lists inside: Gaia's data are CC BY-NC and the catalogues belong to others; fetch programs and checksums are there instead. Unpacked elsewhere with the source data alone, the eight main readings and the eight programs of this folder gave the stored outputs again byte for byte, and the proofs were accepted. Do not rebuild it over the published one: a changed paper is a new version.

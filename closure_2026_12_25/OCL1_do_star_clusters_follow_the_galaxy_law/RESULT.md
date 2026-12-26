@@ -99,3 +99,5 @@ A hostile reading of the paper draft (OCLN) found faults here too. Each point wa
 
 ## Note, 25 December, after the last review of the paper
 The report drew its plot with the catalogue's total masses and radii; this page's look at its table (word 2) and at its plot used those inside the Jacobi radius. The main reading uses only stars inside the Jacobi radius, so it keeps that mass; the totals would ask for more speed. With the totals the listed speeds of near clusters do rise with mass (M^0.19 +- 0.04 in the 264), with the inner mass they do not. No word changes. See [the paper's page](../OCLN_star_clusters_paper/STATUS.md).
+
+**Published:** the paper on OCL1, OCL2 and OCL3 is on Zenodo, doi:10.5281/zenodo.25644424 (OCLN, version 1.0, 25 December 2026). No word here changes.
