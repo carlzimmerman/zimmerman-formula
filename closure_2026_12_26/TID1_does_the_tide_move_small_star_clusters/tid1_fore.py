@@ -1,0 +1,11 @@
+"""TID1: the forecast in numbers. No real motion inside a cluster is opened. python3 -B -W ignore tid1_fore.py [tag]"""
+import sys; from tid1_lib import *
+tag = sys.argv[1] if len(sys.argv) > 1 else "fore"; c, m = load(); use, U = pick(c, m); T = asked(tag); U = U[U.id.isin(T.index)].reset_index(drop=True); T = T.loc[U.id].reset_index(drop=True); N, W = spread(U.M, U.R), spread(U.M, U.R, A0["canonical"]); S = 10 ** T.s.values; x = (U.R / U.RJ).values; old, small = (U.age > 8).values, (U.NJ <= 250).values
+print(f"clusters {len(U)}; made-up ones per real one, middle {T.nmade.median():.0f}; limits widened by 2 or more for {(T.wide >= 2).mean():.2f}, by 5 or more for {(T.wide >= 5).mean():.3f}")
+def show(lab, k): q = lambda y: np.median(y[k]); print(f"{lab:42s} n {k.sum():4d} | size/tidal radius {q(x):.2f} mass {q(U.M.values):4.0f} | Newton {q(N):.3f}, with the tide {q(S):.3f} (along {10 ** q(T.sl.values):.3f}), law {q(W):.3f} km/s | ratio {q(S / N):.2f} | tide on Newton's scale A {np.mean((np.log(S / N))[k]) / np.mean((np.log(W / N))[k]):+.3f}")
+f, s = ~U.seen.values, U.seen.values
+for lab, k in (("fresh, small, over 100 million years", f & small & old), ("seen, small, over 100 million years", s & small & old), ("fresh, small, over 250 million years", f & small & (U.age > 8.4).values), ("fresh, small, 30 to 100 million years", f & small & ((U.age > 7.5) & (U.age <= 8)).values), ("fresh, small, under 30 million years", f & small & (U.age <= 7.5).values), ("fresh, big, over 100 million years", f & ~small & old), ("seen, big, over 100 million years", s & ~small & old)): show(lab, k)
+k0 = small & old
+for a, b in ((0, .2), (.2, .25), (.25, .3), (.3, .35), (.35, .4), (.4, .45), (.45, .5), (.5, .6), (.6, 1.2)): k = k0 & (x >= a) & (x < b); show(f"  size over tidal radius {a:.2f} to {b:.2f}", k) if k.sum() > 4 else None
+for lab, u in (("fresh", f & k0), ("seen", s & k0)):
+    Z = np.stack([0 * x[u] + 1, np.log10(U.M.values[u]), np.log10(U.R.values[u]), np.log10(U.distance_50.values[u])], 1); print(lab, "slopes of log speed with mass, size, distance:", " | ".join(f"{n} " + " ".join("%+.2f" % y for y in np.linalg.lstsq(Z, np.log10(v[u]), rcond=None)[0][1:]) for n, v in (("Newton", N), ("Newton and tide", S), ("law", W))))
