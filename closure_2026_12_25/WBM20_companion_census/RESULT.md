@@ -56,3 +56,5 @@ Both were put right in the rules before any real sum was formed.
 Catalogue: `wbm20_find.py`, `wbm20_census.py`, `wbm20_grade.py`. Population and what Gaia shows: `wbm20_fit.py`, `wbm20_hide.py`, `wbm20_left.py`, `wbm20_checks.py`. Reading: `wbm20_pop.py`, `wbm20_read.py`. Second program: `second_program/SECOND.md`. The sum itself: [WBM18](../WBM18_a_reading_without_orbit_shapes/README.md). Tables stay outside the repository.
 
 **Added 2026-12-26:** the repair is done, see [WBM21](../WBM21_hidden_share_by_sign/RESULT.md): LEANS NEWTON, FRAGILE, after the fact and on the same pairs. This page's own word stays CANNOT TELL.
+
+**Added 2026-12-26, about the log.** Eight starts that failed at once, from a command written wrongly, left 40 lines of error text in `known20.out`. They were cut when the log was committed again with this result, and the page did not say so. No run that gave an answer was cut, no such line changed, and no number on this page is touched. The log with them is in commit a14255a389. Found by the [audit by Astra 63](../../astra_63_push/claude_sabotage_events/EVENTS.md).

@@ -21,7 +21,7 @@ B can win this test" has to say that too, so the note has a new section 7 and th
 speeds read LEVEL on both footings. Nothing else changed.
 
 One page still carries the old wrong sentence: section 6 of `closure_2026_12_21/MGR1_milky_way_gate_rescore/RESULT.md` ("cannot come out in
-form B's favour"). It was not edited from here.
+form B's favour"). It was not edited from here. (Put right on 26 December 2026; the same sentence in that lane's frozen criteria stays, with a note on its result page.)
 
 ## What version 1.3 would hold
 
