@@ -1,0 +1,57 @@
+# The answer, as the record stands on 25 December 2026
+
+**On Carl's request.** A summary of committed results, not a new measurement. Information only: adopts nothing, moves no gate word. kappa = 1/2 and 5.41 are FITTED. Pairs of numbers are canonical / alt, never pooled. (F) = FRAGILE: another fair choice changes the word.
+
+## In three sentences
+
+1. **The pattern is real:** in lone disc galaxies the pull that is seen follows from the ordinary matter that is seen, through one number, a0.
+2. **On this record it is not a new law of gravity.** Used that way, on ordinary matter alone, it fails in most places it was tried away from lone discs.
+3. **What fits best is ordinary gravity with a cold field and dark energy.** The pattern is then most likely a result of how galaxies sit in their halos, and that last step is not shown here.
+
+**So no complete new theory has been found, and kappa = 1/2 has not been derived.**
+
+## The pattern
+
+    g_N = g^2 / (a0 + g)          a0 = kappa c sqrt(G rho_DE),   kappa = 1/2, fitted
+
+g is the pull that is seen, g_N the pull of the ordinary matter. It follows the SPARC rotation curves to 0.054 dex, inside the line of 0.066 ([HEQ1](../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md), gate G10a).
+
+## Why it is not a law of gravity by itself
+
+| where | what is found |
+|---|---|
+| far star clusters and dwarf galaxies together | no law made from ordinary matter alone, Newton or MOND of the usual kinds, holds both ([NLG1](NLG1_can_any_law_of_ordinary_matter_do_it/RESULT.md) (F)) |
+| galaxy clusters | short by 0.47 / 0.43 dex, about a factor of three (HEQ1) |
+| light beyond 300 kpc round lone galaxies | falls off, 4.9 errors from the law run on to 1 Mpc ([WLS1](../closure_2026_12_23/WLS1_where_light_stops/RESULT.md) (F)) |
+| small star clusters | 0.28 km/s seen, 0.60 / 0.62 asked for ([OCL1](OCL1_do_star_clusters_follow_the_galaxy_law/RESULT.md) (F)) |
+| edges of gas-rich discs | too slow for the law ([SWI2](../closure_2026_12_23/SWI2_star_discs_from_images/RESULT.md) (F)) |
+| speed, spread and gas share of 7,904 discs | misfit 136 / 152; simulated ordinary halos 46 ([THQ1](../closure_2026_12_22/THQ1_three_questions_at_once/RESULT.md) (F)) |
+
+## Why our own action does not save it
+
+The action on record ([STA1](STA1_a_push_that_redshifts/RESULT.md)) gives the law of a lone galaxy, for matter at rest. That step is proved in Lean ([LCC8](LCC8_the_law_from_the_action_on_record/RESULT.md)). The action is stable in every place tested, which is not a proof. As a complete theory it is closed, by three failures, each found by two programs:
+
+- **Small satellites** come apart: 21 of 21 / 20 of 20 ([HPS1](../closure_2026_12_24/HPS1_host_push_on_satellites/RESULT.md)).
+- **The Milky Way** fails, by a hair against strained; an ordinary halo fits 28 / 26 better in chi-square ([MWF1](../closure_2026_12_24/MWF1_milky_way_with_free_ordinary_matter/RESULT.md)).
+- **Galaxies inside clusters** should be more than twice as heavy in the middle, and are not ([DHC1](../closure_2026_12_24/DHC1_denser_halos_in_clusters/RESULT.md)).
+
+All three come from the extra push or from the rules for how it breaks. Without the push they do not arise.
+
+## The equation that is left
+
+    S = integral sqrt(-g) [ c^4 R/(16 pi G) - |d Phi|^2 - (m c/hbar)^2 |Phi|^2 - rho_DE c^2 ] + S_ordinary matter
+
+Einstein's gravity, one cold field Phi, dark energy, ordinary matter ([HEQ1](../closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md)). **It is not ours and not new:** elsewhere it is called wave, or fuzzy, dark matter with a cosmological constant. a0 is not in it, and Lean shows it cannot give a0 = kappa c sqrt(G rho_DE) at every rho_DE.
+
+**It is not a clean win either.** On its card it passes 10 gates and fails 5, or 4 with tightened halos; one of the passes needs Carl's sign-off. It fails the gates for faint gas-rich discs, lone lenses and, with an average halo, the Milky Way. Halos made in simulations also bend light too strongly: 0.57 of theirs is seen ([LSP1](../closure_2026_12_23/LSP1_light_against_spin/RESULT.md) (F)).
+
+## kappa
+
+Over 2,000 routes and suggestions were tried and none derives it ([kappa_1000](../kappa_1000/README.md)). If the pattern is a result of galaxy formation, kappa is not a number of nature, and there is nothing to derive.
+
+## What could overturn this
+
+- **An extra pull where no halo can be.** Wide pairs of stars are the cleanest place. Today: CANNOT TELL, leaning to Newton ([WBM17](WBM17_pairs_with_a_solved_star/RESULT.md)).
+- **One and the same a0 from the smallest disc to the largest,** once star masses are known well enough. Ordinary halos make it climb. SPARC's discs climb less than that (HEQ1), and this is the best argument left for a law; it is weak.
+
+Lanes still running on this day are not used here. **What stands on record is unchanged** by this page; changing it is Carl's decision.
