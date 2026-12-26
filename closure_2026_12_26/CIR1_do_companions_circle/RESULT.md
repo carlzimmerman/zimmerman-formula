@@ -121,4 +121,6 @@ Found while the paper was written (1 to 3 and 9) and by an independent reader of
 
 Added in the paper's folder, also without a vote: of the 66 new pairs 57 have a new redshift from DESI (25 against each other) and 9 only from the atlas or 2MRS (3 against) ([counts](../CIRN_satellite_pairs_paper/cirn_second_pairs.out)); chosen by brightness as in 2014, the part of the list with brightnesses gives 6 of 12 new pairs against each other ([look](../CIRN_satellite_pairs_paper/cirn_second_bright.out)).
 
+**Published:** the paper on this test is on Zenodo, doi:10.5281/zenodo.25668468 (CIRN, version 1.0, 26 December 2026). No word here changes.
+
 Termination line: CIR1; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

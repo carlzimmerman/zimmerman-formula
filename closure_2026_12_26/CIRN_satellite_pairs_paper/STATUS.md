@@ -1,14 +1,14 @@
 # CIRN: the paper on the satellite-galaxy test (CIR1)
 
-**VERSION 1.0, 26 December 2026. A Zenodo deposit is prepared and NOT published: it waits for Carl's yes.** INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any test on satellites of big galaxies must not open this folder: it holds CIR1's numbers.
+**VERSION 1.0, PUBLISHED on Zenodo by Carl's decision, 26 December 2026: doi:10.5281/zenodo.25668468, a new standalone record, CC BY 4.0.** Receipt: `CIRN_record.json`; both files fetched back from the public page are the same bytes as ours, and the archive from there passes its own check. A correction would be a new version of this record and needs its own yes. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any test on satellites of big galaxies must not open this folder: it holds CIR1's numbers.
 
 What it says, in short: the 2014 claim that satellites circle lone galaxies is not repeated in new pairs, in which SDSS lacks at least one of the three redshifts (28 of 66 against each other, the claim wants about 57), and no circling shows in 2,877 wider pairs out to 300 kpc. Within 150 kpc the wider rules cannot tell. The 2024 claim about the two heaviest companions of heavier galaxies stays open (0.592 +- 0.013). No word of CIR1 changes. It is no win for the law, which has no number for either claim, and no proof of ordinary halos.
 
-- `satellite_pairs_2026.tex` / `.pdf`, the figures and `cirn_check.py`: the paper, and the results in it against the stored outputs (exit 0 only if all hold). Kept out of the public copy until Carl says yes.
+- `satellite_pairs_2026.tex` / `.pdf`, the figures and `cirn_check.py`: the paper, and the results in it against the stored outputs (exit 0 only if all hold).
 - `lean/`: the paper's formulas proved in Lean 4 (70 statements, 14 of them that a false version is false, and 14 altered ones refused; `lean/build.py` compiles all from source, `lean/build.out` is its last word). The mathematics only: no measurement, no sky, no verdict.
 - `cirn_pairs.py`: writes the three tables of galaxies behind the main numbers, `cirn_companions.csv`, `cirn_pairs_2014.csv`, `cirn_pairs_2024.csv`. `cirn_recount.py` counts the three main numbers from them again with plain Python; it shares no code with the rest.
 - `cirn_disc_shift.py`: big galaxies that move against their own disc. `cirn_disc_view.py`: how often two satellites on one thin disc go against each other, seen from any side. `cirn_limit_2014.py`: the 2014 paper's speed limit against its own table. Made with the files, no vote.
-- `build_archive.py`, `archive_files/`, `CIRN_archive_2026.zip`: the archive, from committed files alone. `make_zenodo_text.py`, `CIRN.zenodo.json`: the text of the record. `CIRN_publish.py`: the kit; `--prepare` runs every gate but the decision, `--publish` sends it, once, and only after Carl's yes.
+- `build_archive.py`, `archive_files/`, `CIRN_archive_2026.zip`: the archive, from committed files alone. `make_zenodo_text.py`, `CIRN.zenodo.json`: the text of the record. `CIRN_publish.py`: the kit that sent it, once; since the receipt is there it refuses to do so again.
 - `cirn_extra.py`: within 150 kpc, and brighter satellites, on the real and the simulated skies (`real`, `table`). Made after CIR1's reading; no vote.
 - `cirn_places.py`: how often satellites stand on opposite sides at all. After the reading; no vote.
 - `cirn_own_motion.out`: ordinary halos when big galaxies move by a further part of their halo's spread of speeds; made with CIR1's `READER/core_draws.py`, 20 draws each.
@@ -40,7 +40,7 @@ An independent reader went through both. No fault was found in the counts or the
 - **0.554 was the second program's number** for pairs without all three redshifts from DESI. The count from the tables showed it. The paper gives the first program's 0.556 +- 0.021. CIR1's result page still has 0.554.
 - New: the proofs, the three tables and the count from them, where the files are, two references brought up to date.
 
-## What the third reader changed (the files, before they are sent out)
+## What the third reader changed (the files, before they were sent out)
 An independent reader went through the paper, the proofs, the archive and the record's text, and counted the three main numbers from the tables with a program of their own: the same numbers. No fault in a count or a verdict. Each point was checked in our own files before it was mended.
 - **A sentence on the proofs was false as it stood.** 1 - a/180 is the chance for two satellites at fixed places on the sky and an axis in a random direction, our second way of building discs. For satellites that truly lie on one thin disc it is higher near opposite: 0.99 against 0.96 within 15 degrees (`cirn_disc_view.py`).
 - **The rule p^2** for discs that hold a part of the satellites was proved for the second way alone and used for both. It is now proved for any way (`part_like_some`, `limit_is_the_root`).
@@ -55,5 +55,8 @@ On 26 December 2026 the archive, as it stood before the last corrections (b2f89e
 
 Left out of the archive on purpose: the 2014 paper's own table (`ibata2014_table1.csv`, theirs; it stays in this repository), the big lists and simulations (public, belong to others; addresses and checksums are inside), this page, and the kit.
 
-## What waits for Carl
-A yes to both, together: (1) the paper and its files go to the public repository, since the paper says they are there; (2) the kit publishes the paper and its archive as a new Zenodo record, CC BY 4.0. Then a dated `CARLS_DECISION_<date>_CIRN_ZENODO.md`, committed alone first, the push, and `CIRN_publish.py --check` before `--publish`.
+## What was published
+1. The paper `satellite_pairs_2026.pdf`.
+2. The archive `CIRN_archive_2026.zip`, built by `build_archive.py` from committed files alone. Do not rebuild it over the published one: a changed paper is a new version.
+
+The paper and its files went to the public repository first, since the paper says they are there. Nothing waits here.
