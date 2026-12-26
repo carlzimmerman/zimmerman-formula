@@ -73,7 +73,7 @@
 |---|---|---|---|---|---|
 | 23 | **Lone pairs of galaxies fall at the usual rate** ([WGH1](../closure_2026_12_22/WGH1_weighed_pairs/RESULT.md)) | not asked | fits: its rules hold no slow fall. The equation once tried for it is strained | not asked | fits |
 | 24 | **The oldest light** (gate G14) | not graded | met, by fitted numbers | met (CRD1) | met (HEQ1) |
-| 25 | **Is there a sound equation?** (gate G8) | none graded here | for the law, not for its halos | no ripple of its own where tested, not proved; no answer for a push several times as strong as gravity (OWH14); the law proved from it in Lean ([LCC8](LCC8_the_law_from_the_action_on_record/RESULT.md)) | yes, the ordinary one |
+| 25 | **Is there a sound equation?** (gate G8) | none graded here | for the law, not for its halos | no ripple of its own where tested, half of it proved ([OWH15](../closure_2026_12_26/OWH15_one_answer_proved/RESULT.md)); no answer for a push several times as strong as gravity (OWH14); the law proved from it in Lean ([LCC8](LCC8_the_law_from_the_action_on_record/RESULT.md)) | yes, the ordinary one |
 | 26 | **Do the halos come out of it?** (gate G0b) | none needed | no, by rules | yes, by Carl's decision, with three numbers by hand; round bodies | taken from standard simulations; waits for Carl's sign-off |
 
 ### Counted

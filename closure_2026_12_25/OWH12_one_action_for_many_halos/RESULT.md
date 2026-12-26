@@ -47,6 +47,8 @@ What it found beyond the questions, and what I take over:
 
 **No case is made here to change the record.** The hole comes first.
 
+**Added 26 December.** With [OWH13](../OWH13_a_clock_that_keeps_even_slices/RESULT.md)'s even clock the clock and the pushes of all halos have at most one answer on a closed slice, with this page's own clock equation, while the strongest push anywhere stays below a bound (about 400 to 500 a0 in a box as large as the horizon, 30,000 a0 in one of 100 Mpc). Proved in Lean: [OWH15](../../closure_2026_12_26/OWH15_one_answer_proved/RESULT.md), V6.
+
 ## Limits
 
 - **It does not say that two halos become one.** That is OWH10's vote, still running.
