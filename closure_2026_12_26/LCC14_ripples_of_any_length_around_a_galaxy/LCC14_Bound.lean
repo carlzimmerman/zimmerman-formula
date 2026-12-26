@@ -39,7 +39,8 @@ lemma st_sym (he : e 0 ∈ J) (hz : place e ∉ Z) : (∀ i l, Jst (jt G e) i l 
   have s := fun i l => (A.fair.s.ij oJ i l).1 e he hz
   have a : D 0 (fun z => ∑ i : Fin 3, G.s z i i) e = 0 := by rw [D_near (F := fun _ => 0) (o.mono fun z hz => A.fair.even z hz.1)]; exact (HasD.const 0).v
   rwa [(HasD.sum Finset.univ fun i : Fin 3 => HasD.of (c := 0) (s i i)).v] at a
-theorem drift_sum (ht : t ∈ J) : 2 * su G t (fun _ => mB) ≤ su G t fun _ => mT := by
+/-- the shape's change lies across the drift's slopes, and what is left of the shear holds twice the drift's slopes -/
+theorem drift_two (ht : t ∈ J) : ∫ x : Space, ∑ i, ∑ l, Jst (jt G (pt t x)) i l * Jdb (jt G (pt t x)) i l = 0 ∧ 2 * su G t (fun _ => mB) + (∫ x : Space, ∑ i, ∑ l, Jst (jt G (pt t x)) i l * Jst (jt G (pt t x)) i l) ≤ su G t fun _ => mT := by
   have nz : ∀ᵐ x : Space, x ∉ Z := by rw [ae_iff]; simpa using E.home.thin
   have f := A.fd.j
   have cZ := E.home.closed; have nZ := E.home.thin
@@ -81,14 +82,18 @@ theorem drift_sum (ht : t ∈ J) : 2 * su G t (fun _ => mB) ≤ su G t fun _ => 
   have i2 := sint E oJ (q := fun _ j => ∑ i, ∑ l, (Jdb j i l * Jdb j l i - Jdb j i i * Jdb j l l)) (De.sum (m := 4) Finset.univ fun i => De.sum (m := 4) Finset.univ fun l => ((f.db i l).mul (f.db l i)).sub ((f.db i i).mul (f.db l l))) ht
   have iB : Su (fun x : Space => mB (jt G (pt t x))) (su G t fun _ => mB) := ⟨sint E oJ (q := fun _ => mB) (mB_De f) ht, rfl⟩
   have iT : Su (fun x : Space => mT (jt G (pt t x))) (su G t fun _ => mT) := ⟨sint E oJ (q := fun _ => mT) (mT_De f) ht, rfl⟩
-  have L := ((iB.cmul 2).add ((Su.cmul 2 ⟨i2, z2⟩).sub (Su.cmul 4 ⟨i1, z1⟩))).mono iT (nz.mono fun x hx => by
+  have i3 := sint E oJ (q := fun _ j => ∑ i, ∑ l, Jst j i l * Jst j i l) (De.sum (m := 4) Finset.univ fun i => De.sum (m := 4) Finset.univ fun l => (f.st i l).mul (f.st i l)) ht
+  have L := (((iB.cmul 2).add ⟨i3, rfl⟩).add ((Su.cmul 2 ⟨i2, z2⟩).sub (Su.cmul 4 ⟨i1, z1⟩))).mono iT (nz.mono fun x hx => by
     have s := st_sym E oJ A (e := pt t x) ht (by rwa [place_pt])
     have q := tw_sq (Jst (jt G (pt t x))) (Jdb (jt G (pt t x))) s.1 s.2
     have T : mT (jt G (pt t x)) = _ := q
     rw [T]; unfold mB
-    have a := ss00 fun i l => Jst (jt G (pt t x)) i l; have b := sq_nonneg (∑ m, Jdb (jt G (pt t x)) m m)
+    have b := sq_nonneg (∑ m, Jdb (jt G (pt t x)) m m)
     linarith)
-  linarith
+  exact ⟨z1, by linarith⟩
+theorem drift_sum (ht : t ∈ J) : 2 * su G t (fun _ => mB) ≤ su G t fun _ => mT := by
+  have a : 0 ≤ ∫ x : Space, ∑ i, ∑ l, Jst (jt G (pt t x)) i l * Jst (jt G (pt t x)) i l := integral_nonneg fun x => ss00 fun i l => Jst (jt G (pt t x)) i l
+  linarith [(drift_two E oJ A ht).2]
 end
 
 /-! ### all of it -/
