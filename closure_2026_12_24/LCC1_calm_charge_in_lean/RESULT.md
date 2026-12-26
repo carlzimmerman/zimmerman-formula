@@ -44,6 +44,6 @@ Expected beforehand 0.85, 0.8 and 0.9 for the three groups; all came out.
 
 **Added 2026-12-24:** what is proved here is about galaxies at rest, and it stands. Whether a galaxy stays at rest is another question: in the full relativistic action it does not ([EWG1](../EWG1_extra_wave_around_a_galaxy/RESULT.md), by computation).
 
-**Added 2026-12-25:** another relativistic action is on record since today ([decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md)). Its slow form is the one this page starts from, so what is proved here holds for it as it stands.
+**Added 2026-12-25:** another relativistic action is on record since today ([decision](../FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md)). Its slow form is the one this page starts from, so what is proved here holds for it as it stands. That its slow form is this one is proved in [LCC8](../../closure_2026_12_25/LCC8_the_law_from_the_action_on_record/RESULT.md).
 
 Termination line: LCC1; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
