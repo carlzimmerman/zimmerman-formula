@@ -12,7 +12,7 @@ Momentum balance: a charge that moves in a circle needs less push to hold it up,
 |---|---|---|---|---|
 | 1 | **Solid turning up to the disc's edge** | The calm charge turns like a rigid body inside the disc's edge. Its weight is partly carried by the turning, so it pulls less exactly where the law leans on it most, at the edge. | DSP1: not by the disc's own spin. In 354 discs those with more spin at one mass and gas share are not slower at the edge (+0.09, where about -0.17 was wanted), two programs. Turning in step with gas share for another reason stays open. | run |
 | 2 | **Spin inherited from the same early twist** | Gas and cold charge got the same twist from neighbours before collapse. High twist makes a large, slow, gas-rich disc and a turning charge together. | DSP1: no. At fixed mass and gas share the edge miss does not fall with spin, two programs; the 231 discs with star images cannot tell alone. | run |
-| 3 | **Gas drags the charge round** | Lumpy turning gas pulls on the charge by gravity and spins it up over many turns; stars, being smooth, do not. | Compute the torque of gas lumps on a push-supported fluid; HTG1's heating number is a first bound on the power. | calculate |
+| 3 | **Gas drags the charge round** | Lumpy turning gas pulls on the charge by gravity and spins it up over many turns; stars, being smooth, do not. | TRN1: it can drag, but it owns too little. The turning needed is 5 to 6 times all the turning the gas has over the same patch, so gas makes less than one hundredth of the trend. | run |
 | 4 | **A bar as a brake** | Bars live in star-rich discs. A bar trades spin with the charge and can leave it slower or faster. | Split the edge miss by bar class in the image atlases at fixed gas share. | now |
 | 5 | **Counter-turning charge** | Charge that arrived backwards carries weight just as well as charge going forwards. Only the square of its speed counts. | Discs with counter-turning gas should lie below the law as much as fast ones. | new data |
 | 6 | **Turning only in a belt** | The charge turns in a belt round the disc's edge and rests inside and outside, as a slipping layer. | Look in long hydrogen curves for a dip near the edge that closes again farther out. | now |
@@ -56,8 +56,8 @@ Momentum balance: a charge that moves in a circle needs less push to hold it up,
 | 44 | **Stars pin the charge** | Old thick stellar discs and star halos have no net turning and hold the charge still by friction. | Discs with strong stellar halos should sit on the law. | new data |
 | 45 | **Spin and the cusp** | Slow turning opens a hollow in the centre of the cloud; the inside then has less charge, too. | Look for lower inner speeds in the same discs that miss at the edge. | now |
 | 46 | **Turning needs broken charge** | Curl-free calm charge cannot turn, so turning means a share of broken charge, which adds pull elsewhere. | Write the two-part balance; find if net pull goes down or up. | calculate |
-| 47 | **Wave drag at the sound speed** | If the disc's pattern moves faster than sound in the charge, it leaves a wake that spins it up. | Sound speed of the push at the edge against pattern speed: one line of algebra. | calculate |
-| 48 | **Spin budget check** | The cold part is five times the gas. Turning it at a third of the speed needs as much spin as the disc owns. | Compare with the twist expected from early neighbours. If short, the idea dies. | calculate |
+| 47 | **Wave drag at the sound speed** | If the disc's pattern moves faster than sound in the charge, it leaves a wake that spins it up. | TRN1: calm charge has no speed of sound. Its ripples ring at rates that do not depend on their length, so there is no such threshold. | run |
+| 48 | **Spin budget check** | The cold part is five times the gas. Turning it at a third of the speed needs as much spin as the disc owns. | TRN1: the gas falls short 5 to 6 times. If all ordinary matter had left its spin there it would do, but it would slow gas-poor discs most, the wrong way. | run |
 | 49 | **Speed limit from slow halos** | In simulated halos the inner cold part turns at about a tenth to a third of the orbit speed. The needed range overlaps it. | Read the turning profile from public halo files at 5 disc lengths. | new data |
 | 50 | **Turning found by its own signature** | A turning charge lowers speed as the square of b times total over ordinary pull. That fixes the shape with radius, with no other number. | Fit that shape to each of 119 SPARC curves and test it against a free a0. | now |
 
@@ -285,7 +285,7 @@ Gravity in this theory may read something else than plain mass.
 | 245 | **Hydrogen's spin flip** | Cold hydrogen shines at one line: matter in the triplet state. | No energy to speak of. Listed to close the door. | leans dead |
 | 246 | **Coupling to radio light** | A cold field mixes with light in magnetised gas and is lost there. | Loss rate in ten microgauss: mixing limits exist. Gas-rich discs lose charge. | calculate |
 | 247 | **Gas as an absorber of the field** | Neutral hydrogen soaks up the charge's waves and lets it settle more fully. | More settling gives the exact law, less gives excess. Sign right, rate open. | calculate |
-| 248 | **Contact between charge and gas** | A tiny contact force makes gas and charge share spin. | Then charge turns with the gas: family 1's drive. Limit from direct searches and the early sky. | now |
+| 248 | **Contact between charge and gas** | A tiny contact force makes gas and charge share spin. | TRN1: at the published limits contact gives next to nothing, and any force that acts through the gas is held by what the gas owns. | run |
 | 249 | **Source by phase volume** | The charge fills space not filled by gas. Thin gas displaces it. | Volume share of gas near one, of stars zero! Right sign and natural. Needs a repulsion between gas and charge. | now |
 | 250 | **Exclusion between gas and charge** | If gas and calm charge repel at contact, a thick gas layer pushes charge outward from the disc. | Compute the loss of pull at the edge with one repulsion strength; the Milky Way's vertical pull gains too. | now |
 
@@ -992,7 +992,7 @@ Large systems choose states by counting, and cold fields act as one wave.
 | 861 | **Quantum of turning** | Threads carry a fixed quantum of turning. | If the charge is made of light quanta of mass m, number of threads is speed times radius times m over hbar. | calculate |
 | 862 | **Superfluid drag** | Two-part fluid: calm part and normal part move apart. | Normal part turns with gas, calm part rests. Share of normal part by temperature. | calculate |
 | 863 | **Critical slip speed** | Above a slip speed the calm part sheds waves. | Disc speed against the push's sound speed: where equal? At the edge? | now |
-| 864 | **Slip limit at the edge** | If the gas turns faster than sound in the charge, it drags; if slower, no drag. | Sound speed falls outward: drag starts at one radius: the edge! No free number. | now |
+| 864 | **Slip limit at the edge** | If the gas turns faster than sound in the charge, it drags; if slower, no drag. | TRN1: no. There is no speed of sound in calm charge, so no radius where drag starts. | run |
 | 865 | **Turbulence in the charge** | Drag feeds small threads. | Then charge turns on average at a share of gas speed. | calculate |
 | 866 | **Threads brake the turning part** | In a two-part fluid, threads pass force between the calm part and the normal part. | This sets how fast gas can spin the calm part up: compute the time. | calculate |
 | 867 | **Entropy of mixing in the disc** | Gas and charge mix, stars do not. | Mixed fluids push more: sign right. | calculate |
@@ -1056,7 +1056,7 @@ Before a cause is named, prove what any cause must look like.
 | 918 | **Support in units of the sound speed** | Write the needed support as a speed squared and divide by the push's sound speed squared. | If the ratio is one at every edge, the flow sits at its critical speed. | now |
 | 919 | **Which turning would do it** | Let the charge turn with any profile. | Solve for the profile disc by disc and see if one shape serves all. | now |
 | 920 | **Four answers side by side** | Curve of the law, density weight, memory and turning can each be solved for. | The one that predicts hidden discs best with the fewest numbers wins. | now |
-| 921 | **Conservation of circulation** | Calm charge keeps its circulation; zero at start means zero forever. | Kills solid turning unless threads or broken parts exist. Prove for the action. | now |
+| 921 | **Conservation of circulation** | Calm charge keeps its circulation; zero at start means zero forever. | TRN1: true for one stream, whatever the push. Not for a halo: crossing and touching streams keep spin but not circulation, and settle into turning charge. | run |
 | 922 | **Threads' energy theorem** | Lowest turning rate that allows a thread in the push model. | Number to set against disc rates at the edge. | now |
 | 923 | **Stability of turning charge** | Is slowly turning calm charge stable? | Spin must rise outward: solid turning passes. | now |
 | 924 | **Balance sheet for a turning cloud** | The cloud's motion, push and weight must add up to zero over the whole cloud. | Gives the most turning a cloud of given supply can hold. | now |
