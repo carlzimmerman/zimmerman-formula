@@ -1,0 +1,11 @@
+# CLS1B amendment A1: written before any run that votes
+
+2026-12-26. No voting run exists. Seen so far: my runs without a push, the known answers, and a trial on LGR1B's group start 122 that prints counts and times only.
+
+1. **How many starts:** two of each kind vote, eight runs on two footings. Runs without a push took 28 to 50 minutes with two at a time, on a chip that others use too. A voting run should take 60 to 110 minutes, all eight 4 to 8 hours. Reading J on the first start of each kind comes last.
+2. **The middle of a halo (page, section 3, point 6) is mended.** The page's rule let the middle of a great halo jump to the charge of a small one that had just come loose or broken in its core. At that look all the great halo's charge was fast against its middle and came loose. Known answer (g) found it. Before that, (d) had missed too (0.015 on canonical, 0.017 on alt, line 0.001): charge of the small halo counted among the 32 nearest of the great one's middle. Now: the middle of a known halo is sought by the same rule among its own charge, that is settled charge with its mark and free charge that broke while it belonged to it. Only a new halo, or one with fewer than 33 such charges, takes it from all that lies in it and is not another's.
+3. **So are two lines that hang on it.** What a halo inside another "holds inside its distance" (point 9) counts such free charge too. And a halo without settled charge keeps its mark by its loose charge, or if it has none by what broke in it, so that a halo that is all broken does not get a new name at every look.
+4. **Known answer (g), first half, is asked of charge that is still calm.** The small halo in my test lost 40 per cent of its charge by rule 3 of the set: stirred by the tide faster than its line of rest and met at over 900 km/s. That is the rule at work and not a lost name. The first output is kept (`checks_first.out`, `checks_second.out`). A pass at 150 kpc, where the tide takes most of the small halo, is printed without a line.
+5. **Order:** starts and known answers; then canonical, alt, reading J. The queue starts the vote only if every known answer passes, (h) among them.
+
+CLS1B; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
