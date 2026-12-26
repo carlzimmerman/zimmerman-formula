@@ -4,7 +4,7 @@ have = lambda J: [os.path.exists(path(j)) for j in J]
 if len(sys.argv) > 1: print({w: '%d of %d' % (sum(have(jobs(w))), len(jobs(w))) for w in ('vote', 'rows', 'beside')}); sys.exit()
 import model as M, score as SC, groups as GG; LG = []
 def say(x=''): print(x); LG.append(x)
-def g(f, m, i, r='main'): s = open(path(('g', f, m, i, r))).read(); d = dict(re.findall(r'(\S+?)=(\S+)', s)); return {k: (d[k] if k in ('hist', 'lm', 'r', 'sat', 'satpush') else float(d[k])) for k in d}
+def g(f, m, i, r='main'): s = open(path(('g', f, m, i, r))).read(); d = dict(re.findall(r'(\S+?)=(\S+)', s)); return {k: (d[k] if k in ('hist', 'lm', 'r', 'sat', 'satpush', 'rholate', 'rhoearly') else float(d[k])) for k in d}
 SC.name = lambda kind, foot, e, v: path(('c', foot, kind, e, v)); GG.fn = lambda v, st, f, e: path(('c', f, 'group%d' % st, e, v))
 def clus(f, r='main'): c = {}; [c.__setitem__(e, (SC.CC(r, f, e, 100.), SC.CC(r, f, e, 300.))) for e in (.4, .25, .6)]; return SC.word(c), c
 def grp(f, r='main'): z = {e: [GG.miss(r, st, f, e)[0] for st in (1, 2)] for e in (.4, .25)}; ok = {e: min(v) <= .1 and max(v) >= -.1 for e, v in z.items()}; return ('agree' if all(ok.values()) else 'miss'), z
