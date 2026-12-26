@@ -17,10 +17,10 @@ def gas(a):
     s, y, fl, seed = a; x = NEW[1]; g = np.random.default_rng(seed); n = 4000; b = int(math.log(100 / .02) / math.log(1.1)); lo, hi = .02 * 1.1 ** b, .02 * 1.1 ** (b + 1); r = g.uniform(lo ** 3, hi ** 3, n) ** (1 / 3); m = np.full(n, 1e7); vol = 4 / 3 * math.pi * (hi ** 3 - lo ** 3)
     v, l2, cf, Y = g.normal(0, s, n), (g.normal(0, s, (2, n)) ** 2).sum(0) * r * r, np.ones(n), np.full(n, float(y)); law(x, {**W0, **fl}); x.books_reset(C.c_ulonglong(seed)); p = lambda z: z.ctypes.data_as(C.POINTER(C.c_double))
     x.box.argtypes = [C.c_int] + [C.POINTER(C.c_double)] * 6 + [C.c_double, C.c_long]; x.box.restype = None; x.box(n, p(r), p(v), p(l2), p(m), p(cf), p(Y), .1 / (500. * CM2G * 200 * m.sum() / vol), 1); return [num(x, k) for k in ("HEAT", "NBRK", "NPASS", "NFAST")]
-def depth_check():
+def depth_check(radii=(30., 60., 100., 200.)):
     """the depth the program gives a charge against the integral of the push over radius, from the law and the calm charge inside (group 1, today, in a run where nothing meets: with meetings nearly all the charge inside 300 kpc is free and there is no depth to read)"""
     import gwp14_lib as W; L = P.W5.LAST; cluster("group1", "alt", .4, k=0.); r, m = np.array(L["r"]), np.array(L["m"]); n = len(r); g = lambda k: np.array([getattr(NEW[0], k)()[i] for i in range(n)]); y, cf = g("y_now"), g("cf_now"); o = np.argsort(r); r, c, y, cf = r[o], np.cumsum((m * cf)[o]), y[o], cf[o]
-    x = np.geomspace(1, 3000, 60000); D = 4.30091e-6 * np.interp(x, r, c) / x ** 2 / A0F["alt"]; E = np.linspace(0, 400, 4000001); E = np.concatenate([np.linspace(.0741 / (1 - .0741), 1, 20000), np.geomspace(1.0001, 1e5, 20000)]); h = A0F["alt"] * np.where(D <= .0741, 0, np.interp(D, np.maximum(.0741, E / (1 + E)) + .003 * E, E)); Y = np.concatenate([np.cumsum((.5 * (h[1:] + h[:-1]) * np.diff(x))[::-1])[::-1], [0]]); return [(R, float(np.median(y[i])), float(np.interp(R, x, Y))) for R in (30., 60., 100., 200.) for i in [(cf > 0) & (abs(r / R - 1) < .1)] if i.sum() > 3]
+    x = np.geomspace(1, 3000, 60000); D = 4.30091e-6 * np.interp(x, r, c) / x ** 2 / A0F["alt"]; E = np.linspace(0, 400, 4000001); E = np.concatenate([np.linspace(.0741 / (1 - .0741), 1, 20000), np.geomspace(1.0001, 1e5, 20000)]); h = A0F["alt"] * np.where(D <= .0741, 0, np.interp(D, np.maximum(.0741, E / (1 + E)) + .003 * E, E)); Y = np.concatenate([np.cumsum((.5 * (h[1:] + h[:-1]) * np.diff(x))[::-1])[::-1], [0]]); return [(R, float(np.median(y[i])), float(np.interp(R, x, Y))) for R in radii for i in [(cf > 0) & (abs(r / R - 1) < .1)] if i.sum() > 3]
 A0F = dict(canonical=9.3603e-11 * 3.0856776e13, alt=1.1312e-10 * 3.0856776e13)
 def one(k):
     if k[0] == "grp": z = cluster("group1", "canonical", .4); d = json.load(open(BIG14 + "/cl/canonical_group1_0.4_main.json")); return max(abs(p / q - 1) for p, q in zip(z["q"], d["q"]))
@@ -45,6 +45,8 @@ if __name__ == "__main__":
         ok(Z["none"][0] < .01 and Z["none"][1] == 0 == Z["none"][2], "(3) a floor above every speed, group 1, 0.4, alt: %.4f dex from the run in which nothing meets (0.01); touches %g, breakings %g" % Z["none"])
         w = grade("nobreak", BIG14, groups=False); ok(w[2] != "KEEPS THEM", "(4) sabotage, stored clusters in which nothing breaks: %s" % w[2]); w = grade("main", BIG14); ok(w[2] == "KEEPS THEM", "    and GWP14's own runs, graded here: %s" % w[2])
         P_("ALL PASS" if not bad else "%d FAILED" % bad); P_(END); open(HERE + "/hod3_check.out", "w").write("\n".join(LG) + "\n"); sys.exit(int(bad > 0))
+    if md == "depth":        # the depth again, farther out, where it changes with radius (DEPARTURES.md D8)
+        z = depth_check((200., 300., 400., 500., 600., 800., 1000., 1300.)); s = ["depth of the push in (km/s)^2, group 1 today, nothing meeting, the program's and the integral of the push"] + ["  %5.0f kpc  %.4g  %.4g  %s" % (*a, "%.3f" % (a[1] / a[2]) if a[2] > 0 else "-") for a in z] + [END]; print("\n".join(s)); open(HERE + "/hod3_depth.out", "w").write("\n".join(s) + "\n"); sys.exit()
     if md == "run":
         assert "ALL PASS" in open(HERE + "/hod3_check.out").read(); J = []
         for s in sys.argv[3:]: v, rd, w = s.split("-"); J += gal(v, rd) if w == "gal" else sets(v, rd, w)
