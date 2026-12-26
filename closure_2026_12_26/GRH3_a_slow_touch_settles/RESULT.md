@@ -1,6 +1,6 @@
 # GRH3 result: the equation makes the halos and leaves the satellites alone, on both footings, in one program, FRAGILE
 
-2026-12-26. [Page](FROZEN_CRITERIA.md) 21c93e59dd (alone), programs and known answers 9f070cf75c (1 to 7, all pass), [departures](DEPARTURES.md), [grade](grh3_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program: a second, blind one is running. Rows not yet in are named below.**
+2026-12-26. [Page](FROZEN_CRITERIA.md) 21c93e59dd (alone), programs and known answers 9f070cf75c (1 to 7, all pass), [departures](DEPARTURES.md), [grade](grh3_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program: a second, blind one is running.** Rows added after the first reading; the words did not change.
 
 ## The equation
 
@@ -33,7 +33,13 @@ Left out by name, as OWH1 fixed it before, because they fall apart with nothing 
 | w_b 1000 km/s | **turns clusters** (CANNOT TELL) **and groups** (miss) | stands |
 | K 333 | stands | stands |
 | K 750 | **turns 3e11 Msun** (1 of 4) | **turns 3e11 Msun** (1 of 4) |
-| finer; B with D0^2; half and twice B; five times the wind | running | running |
+| twice the shells | stands | stands |
+| half B | stands | stands |
+| twice B | **turns clusters** (CANNOT TELL) | **turns 3e11 Msun** (1 of 4) **and clusters** (CANNOT TELL) |
+| B with D0^2 | **turns 1e11, 3e11 Msun and clusters** | one run of 22 not in; not graded |
+| five times the wind | **STRAIN**: 3 broken (Reticulum 2, Willman 1, Segue 1) | **STRAIN**: 2 broken (Willman 1, Segue 1) |
+
+Beside, no vote: at 1e8 Msun 12 of 12 are on the law; **at 1e7 Msun 0 of 12** (+0.25 / +0.29 dex at worst). With no wall at all 3e11 Msun falls to 2 of 4 on canonical and stands on alt.
 
 So the breaking speed is held to about ten per cent of 900 km/s on canonical: slower and the largest galaxies come out too heavy, faster and clusters and groups slip. GWP14's law was tight in the same place.
 
@@ -41,7 +47,7 @@ So the breaking speed is held to about ten per cent of 900 km/s on canonical: sl
 
 - **New against the record:** the shared push made the halos and tore the satellites apart; a push of its own for each halo spared the satellites and had not been shown to make halos. Here one energy does both, in round bodies.
 - **It is not a complete theory and not form B proved.** Set by hand: K, q, w_b, the line of rest, the threshold D0, the stiffness, b and its step, and the rules that a slow touch settles and that settled charge of two halos does not touch. Fitted: kappa and 5.41. That is a long list.
-- **A known hole.** By [OWH1](../../closure_2026_12_24/OWH1_each_halo_keeps_to_itself/RESULT.md), if settled charge of two halos never touches, two halos that merge do not become one. Something must join them. OWH10's vote on that is still running, and this lane does not test it.
+- **A known hole.** If settled charge of two halos never touches, two halos that merge stay two ([OWH1](../../closure_2026_12_24/OWH1_each_halo_keeps_to_itself/RESULT.md)). [GRH4](../GRH4_two_grown_halos_become_one/FROZEN_CRITERIA.md) puts a joining rule in that place and tests it.
 - **Open:** the Milky Way's flat cold part; galaxies and clusters that grow out of lumps with many halos at once; a relativistic action with rho_0 in it.
 - **The groups' grade is weak.** Measured over model runs from +0.23 to -0.13 dex on canonical and +0.19 to -0.20 on alt, between gas counted alone and doubled.
 - **No evidence over ordinary halos,** which form without any of this.
