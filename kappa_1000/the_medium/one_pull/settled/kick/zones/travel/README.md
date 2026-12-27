@@ -85,9 +85,9 @@ I then looked further ([all_matter.py](all_matter.py), [all_matter.out](all_matt
 | **step 10^12.5 to 10^13.28, the widest the gap allows** | 1.6 / 2.2 | 1.6 / 2.1 | **0.17 / 0.18** | **0.18 / 0.18** |
 
 - Groups and clusters are CURED, the share lit is under 0.005 and hearts PASS in all of them. **No row fails. None but "all its cold matter" passes everything in both programs.** With the widest step the push passes in both, and only program two's discs stay just over 2 errors.
-- **Lone galaxies still light.** Before their law comes on, those of 1e10 to 1e11 Msun read 10^12.4 at most, those of 10^11.5 Msun 10^12.75 (canonical; on alt 10^13.6 in one thin shell at 12 kpc). The lightest of the 20 groups reads 10^13.28.
+- **Lone galaxies still light, but the heaviest only in part. Corrected 27 December, later:** I had looked only out to 300 kpc. The zone of a galaxy of 10^11.5 Msun goes out to 517 kpc. With the widest step the law is off in 83 to 92 per cent of that zone, from 100 to 200 kpc outward ([by_hand.out](../../weigh/by_hand.out)). At 10^11.25 Msun it is 0 to 41 per cent; up to 1e11 the law stays on. Inside 300 kpc, before their law comes on, those of 1e10 to 1e11 Msun read 10^12.4 at most. The lightest of the 20 groups reads 10^13.28.
 - **What speaks against it:** discs in rich clusters come close to failing (3.0 errors, program two, alt). Pulls at 30 kpc are 0.25 to 0.33 dex too low, more than with ordinary matter read. Galaxies of 1e12 Msun lose the law in about 80 per cent of the ball out to 300 kpc. And I picked this version because it came out well.
-- **Not looked at with it:** the light round lone galaxies, the galaxies' own history with this switch, companions, small groups inside R2500. It needs its own lines before any of that.
+- **Not looked at with it:** the light round lone galaxies, the galaxies' own history with this switch, companions, small groups inside R2500. It needs its own lines before any of that: [written](../../weigh/LINE_WEIGH.md).
 
 ## What it means
 
