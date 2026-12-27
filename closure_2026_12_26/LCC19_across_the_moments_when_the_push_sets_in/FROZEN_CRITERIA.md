@@ -99,3 +99,32 @@ As in section 3, with Y0 to Y3 for X0 to X10 and G1, G2 for F1 to F8. If one of 
 A fourth independent reader attacked the draft of this set. No statement was found false. Mended after it: Y3 allowed the other world no moments of its own; the second half of Y0 was missing; four comments said too much.
 
 Expected, written now: Y0 to Y3 proved and G1, G2 refuted, accepted by the rebuild, 0.8; a statement found false or empty 0.04; a further reader finds at least one sentence that says more than its formula 0.6.
+
+---
+
+# Corrected after the two commits, 27 December
+
+Five readers compared these words with the formulas and the proofs with the words ([result](RESULT.md)). No formula is changed, and the text above stands as it was committed. Where it says too much or too little, this holds instead.
+
+**First set**
+
+1. **X9, "the rates of all": false.** The state of one slice, told by shape, usual bending, places and speeds, fixes clock, push where it acts and even numbers on that slice; that the helper spreads alike; and how fast shape, k_ij, places and, where there is rest mass, speeds change there. It does not fix how fast clock, push or even numbers change. For the clock's rate that is false by numbering alone (LCC13's F6). Both motions must be numbered at the same pace there. That (b) asks for less than LCC13's G6 is true for these rates only; the rest of G6 never asked for `Shallow`.
+2. **X1 and X7, "no choice":** among worlds of this kind alone: made of flat sheets at all times asked for, as smooth as `Fits` asks, numbered alike, the first within the limits. A course from the same state that is less smooth, or that does not stay flat, is not shut out. The same goes for Y1 and Y2 with `Passes`.
+3. **X8:** for the usual bending there was nothing to prove; it follows at once from what the class asks. New are the helper's spreading and k_ij.
+4. **X10, "nothing is put in":** nothing beside what `Fits` asks. That does say something: that bending and speeds do not jump. A world that turns at the moment into its own mirror image in time obeys the action before and after it, jumps in no field, and is shut out by this alone. The last sentence of X10's comment, that two motions which join so are one motion, needs one step more: a change of the fields has to be cut in two at that moment. It is now proved too, beside the frozen text: `join` in [LCC19_Join.lean](LCC19_Join.lean).
+5. **"The statements hold for every G > 0, a0 > 0, threshold and eps":** for every G > 0 and a0 > 0. X1, X2, X6 (b), (c), X7 (b) and Y1 to Y3 ask that eps is at most 1 and that the threshold has two continuous slopes where it is read. X5 asks for both, and for Lambda > 0, lam = 0, some rest mass, and charge carried by it.
+6. **"At single heights":** out of silence the push cannot set in at one height alone. The pull, summed round the glued box, is zero, so at least two layers spring up at once, one in which the flux points up and one in which it points down (by hand; so it is in both worlds of the program).
+7. **By numbers, not printed in section 4:** places grow with the powers 2.49 and 2.67, speeds with 1.49 and 1.69; by hand 2.5 and 1.5. Of these two the program only asks that they lie above 2.4 and 1.4. Why the second world's are larger is not settled.
+8. **"Such worlds are in neither class":** in general. That none of them is, is not shown.
+9. **Left out in section 5.** Not compared in any statement: the helper beyond its spreading, the flux where the push is silent, the vectors Q, Z, Xi, and the places of bits without rest mass. That a world with a push that acts is in the class is not shown in Lean; the example that refutes F8 is a universe without a push, numbered otherwise. The box has glued sides. And both worlds have to be numbered at the same pace at all times: that this can always be done is asked, not proved.
+10. **[lcc19_switch.py](lcc19_switch.py) was changed after its commit:** a line that fails now says that nothing is shown (it used to print the words of a pass), and the head says what the program does not see. The right run came out byte for byte as before, the two wrong runs but for these words. Six of its 18 lines fail in neither wrong run.
+11. **One file of proofs says less than LCC18's of the same name:** [LCC19_p18NearFacts2.lean](LCC19_p18NearFacts2.lean) leaves out that the slope of the clock's rate changes in time at a bounded pace, since this class does not ask for it. Its head now says so. No later proof needs it.
+
+**Second set**
+
+12. **"With their slopes in space":** those are asked of the shape (two), of k_ij and of the clock's rate, and of nothing else. Push and even numbers must not jump; their slopes are not asked for.
+13. **"The first set asks for one slope" of the helper's spreading:** it asks for one slope of the helper. That its spreading has one is X8.
+14. **"Out of silence it holds",** here and in the head of the second text: where single peaks of the flux reach the threshold. If whole stretches of heights do so at once, the clock's rate goes with the power 1 of the time there too (by hand), and only the second set holds. Section 5 above says as much.
+15. **What the programs do not see.** All of them hold the threshold constant, where the theory reads it off the mean charge, and none computes the theory's kap, mu, Q, Z and Xi. That kap and mu pass such a moment is by hand only: mu is charge over volume, and kap changes as the push's potential does. Nor do they look at how the places change from bit to bit; the fifth reader's own program did, and it passes at all four kinds of moment. So "such worlds do pass in this way" is known by numbers for the rest of the list only.
+16. **[lcc19_later.py](lcc19_later.py): two of its lines were changed after the first run.** In that run 110 lines passed and 4 failed ([its output](lcc19_later_FIRST_RUN.out)); the program's head says what was changed and why.
+17. **"Not said: that the action is stationary across such a moment":** in Lean that stays so. By numbers it is, in one world of each of the four kinds, and is not if k_ij jumps there ([lcc19_across.py](lcc19_across.py)). One line of that program was changed after its first run, too; its head says so.

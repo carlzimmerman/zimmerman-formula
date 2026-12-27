@@ -4,7 +4,9 @@ trough at once (the pull, summed over the box, is zero, so it cannot set in on o
 the slices and rates of LCC18's program (lcc18_world.py, which must lie in the neighbouring folder of LCC18); what the push adds is summed on a grid 128 times finer, because the layers start with no width at all.
 Asked of the action itself: does it stay the same to first order also under changes that are NOT zero at the moment? That is what the new kind of motion asks for, and no equation solved here says it.
 Counter-check: a world that turns at the moment into its own mirror image in time obeys on either side alone, no field jumps, and yet the action changes to first order across the moment.
-Limits of the test: two worlds, one kind of moment; the helper is nearly zero here, so an error in its terms does not show (LCC18's program tests them). kappa = 1/2 and 5.41 are FITTED and do not enter.
+Limits of the test: two worlds, one kind of moment; the helper is nearly zero here, so an error in its terms does not show (LCC18's program tests them). The threshold is held constant (in the theory it reads the
+mean charge), and the theory's fields kap, mu, Q, Z and Xi are not computed. Three of the nine kinds of line (equal steps, other first guesses, within the limits) fail in neither of the two wrong runs. The later
+moments, at which the push acts already, are asked about in lcc19_later.py: there it goes less smoothly. kappa = 1/2 and 5.41 are FITTED and do not enter.
 Run: python3 -I lcc19_switch.py (two workers, about a minute). MUTATE=1: the wave's beat dies out with 2 instead of 3 times the growth. MUTATE=2: the threshold is one per cent higher than the flux at the moment.
 Python 3 and numpy."""
 import os, sys, warnings
@@ -192,7 +194,7 @@ def powers(W, st, T):
 
 
 def run(name):
-    kw, sk = cases[name]; T = 0.02; out = []; line = lambda n, ok, say: out.append((bool(ok), f"{'PASS' if ok else 'FAIL'}  {n}: {say}")); say = lambda L: ", ".join(f"{q} {v:.0e}" for q, v in L.items())
+    kw, sk = cases[name]; T = 0.02; out = []; line = lambda n, ok, say: out.append((bool(ok), f"PASS  {n}: {say}" if ok else f"FAIL  {n}. NOT SHOWN HERE; the words that follow are those of a pass, only the numbers are this run's: {say}")); say = lambda L: ", ".join(f"{q} {v:.0e}" for q, v in L.items())
     W, st, z = world(32, kw, sk); B, A = half(W, st, z, T, 6, 1, -1), half(W, st, z, T, 10, 2, 1); s1, z1 = move(W, st, z, 0, T**0.5, 16, 2, 1); s0, z0 = move(W, st, z, 0, T, 8, 1, -1)
     out.append((None, f"{name}: at the moment the flux reaches the threshold {W.th:.3f} at one height up and at one height down; clock's rate {z['N'].min():.4f} to {z['N'].max():.4f}, across {np.min(st['r'] * z['b']):.2f} to {np.max(st['r'] * z['b']):.2f}, the two lengths along in the ratio {np.exp(2 * st['z']).min():.2f} to {np.exp(2 * st['z']).max():.2f}; followed from {T} / H before to {T} / H after"))
     fb, fa = [q["full"] for q in B["Z"][1:]] + [z0["full"]], [q["full"] for q in A["Z"][1:]] + [z1["full"]]; lay = {layers(W, q) for q in A["Z"][1:]}; w = [np.mean(q["g"] != 0) / t**0.5 for q, t in zip(A["Z"][3:], A["t"][3:])]
