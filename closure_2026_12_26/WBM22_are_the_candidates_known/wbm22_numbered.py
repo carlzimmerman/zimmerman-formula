@@ -29,6 +29,19 @@ def whole(n, cols, cap, wait):
         if r: return r
 
 
+def pieces(n, cols, cap, wait=200):
+    """a long table in pieces of 50,000 rows by VizieR's own row number; None if a piece does not come after three tries, so that no half table counts as whole"""
+    R = []
+    for lo in range(1, cap, CAP):
+        for t in range(3):
+            x = curl(URLS[t % 2], ["-source=" + n, "-out=" + ",".join(cols + ["_RAJ2000", "_DEJ2000"]), "-out.max=%d" % CAP, "recno=%d..%d" % (lo, lo + CAP - 1)], wait); r = rows(x)
+            if r or (r == [] and lo > 1): break
+        if r is None: return None
+        R += r
+        if len(r) < CAP: return R
+    return R
+
+
 def done(f):
     """a file counts as done when the table was read whole, places asked for too, or every batch asked by number came back"""
     if not f.exists(): return False
@@ -42,7 +55,7 @@ def get(T, ids):
         if done(f): continue
         r = whole(n, cols, CAP, 200)
         if r is None: print("OPEN", n, flush=True); continue
-        q = whole(n, cols, BIG, 1500) if len(r) >= CAP else None; r = q or r
+        q = pieces(n, cols, BIG) if len(r) >= CAP else None; r = q or r
         o = dict(table=n, cols=cols, rows=len(r), whole=len(r) < (BIG if q else CAP), numbers={c: [digits(x.get(c)) for x in r] for c in cols}, ra=[x.get("_RAJ2000") or "" for x in r], dec=[x.get("_DEJ2000") or "" for x in r], asked=None)
         if not o["whole"]: o["asked"] = {c: ask(n, c, ids, size=60) for c in cols}
         f.write_text(json.dumps(o)); print("%-34s rows %7d with a place %7d %s" % (n, len(r), sum(map(bool, o["ra"])), "" if o["whole"] else "asked by number: " + str({c: (len(a[0]), "OPEN" if a[1] else "complete") for c, a in o["asked"].items()})), flush=True)
