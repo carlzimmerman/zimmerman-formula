@@ -1,0 +1,51 @@
+SPS1 symbolic checks
+========================================================================
+P0(s) = a_0*s/(4*pi*G*(a_0 + s))
+s(P)  = -4*pi*G*P*a_0/(4*pi*G*P - a_0)
+W(P)  = a_0*(-4*pi*G*P + a_0*log(-a_0) - a_0*log(4*pi*G*P - a_0))/(4*pi*G)
+[PASS] W0a  W'(P0(s)) = s (the push curve gives the law's polarisation)
+[PASS] W0b  P0(s) is bounded by a0/(4 pi G) (largest calm column)
+[PASS] W0c  W is convex on 0 < P < a0/(4 pi G): W''(P0(s)) = 4 pi G (1+x)^2 > 0
+[PASS] D1a  Phi equation: del^2 Phi = 4 pi G (rho_b + rho_s - div Pi)
+[PASS] D1b  Pi equation: -grad Phi = W'(|Pi|/S) Pi/|Pi|  (Pi along g, |Pi| = S P0(|g|))
+[PASS] D1c  eliminating Pi gives div[((1-S) + S mu(|g|/a0)) grad Phi] = 4 pi G (rho_b + rho_s)
+[PASS] D1d  S W*(s) = S Lambda(s), Lambda = (a0^2/4 pi G)(x - ln(1+x)) (W*' = P0, W*(0)=0)
+[PASS] D1e  the Legendre value P0 s - W(P0) equals Lambda
+[PASS] D2a  calm: d_t rho_k + div(rho_k v) = -rho_c Gamma_hat (on shell)
+[PASS] D2b  stirred: d_t rho_s + div(rho_s v) = +rho_c Gamma_hat (on shell)
+[PASS] D2c  sum conserved: rho_k + rho_s = rho_c
+[PASS] D3a  S = 1, round: mu(g/a0) g = g_N, g = (g_N + sqrt(g_N^2 + 4 g_N a0))/2
+[PASS] D3b  weak pull: g^2/(g_N a0) -> 1, i.e. v^4 = G M_b a0 with M_b ordinary matter alone
+[PASS] D3c  S = 1/2 coefficient is the linear mix 1 - (1-mu)/2 (soft switch is linear in S)
+[PASS] D4   S = 0: coefficient 1, plain Newton with rho_b + rho_s
+[PASS] D5a  A = (1-S)+S mu = 1 - S/(1+x)
+[PASS] D5b  B = d(xA)/dx = 1 - S/(1+x)^2
+[PASS] D5c  A, B > 0 for all S in [0,1], x > 0 (worst case S=1: x/(1+x), x(2+x)/(1+x)^2)
+     travel-type extra flux term: Lambda(Derivative(Phi(X), X))*Derivative(Sw(Derivative(Phi(X), X)), Derivative(Phi(X), X))
+[PASS] D6a  switch of the cold fluid only: no extra term in the Phi equation (none acts on gas)
+     Phi' with S = 1 - u: G*M_enc*(x + 1)/(r**2*(u + x))
+[PASS] D6b  round: Phi' = G M_enc/(r^2 A) >= 0 for M_enc >= 0, S in [0,1]: Phi monotone, no trough
+[PASS] D6c  calm layer: r^2 Phi'/G = M_enc + 4 pi r^2 S P0(Phi'), the layer is >= 0 and its column <= a0/(4 pi G)
+     largest column a0/(4 pi G) = 0.1431 kg/m^2 = 68.5 Msun/pc^2 (a0 = 1.2e-10 m/s^2, nominal)
+[PASS] D7a  force density on the cold fluid from the switch = -Lambda dS/dX (toward lower S)
+[PASS] D7b  deep law: Lambda -> s^2/(8 pi G)
+     edge force / gravity on the cold fluid = r/(2*w)
+[PASS] D7c  ratio = r/(2w): at most 1 if the edge is at least r/2 wide
+[PASS] D8a  calm density round = (1/r^2) d/dr (r^2 S P0) ; >= 0 iff dlnS/dlnr >= -dln(r^2 P0)/dlnr
+[PASS] D8b  deep law (s = v^2/r): r^2 P0 grows as r, so S may fall no faster than 1/r
+     push energy U = R*v**4/(2*G)  ; gravity W = -R*v**4/G
+[PASS] D9a  stored push energy U = M v^2/2 = -W_grav/2 (exactly the virial kinetic energy)
+[PASS] D9b  energy kept: R_f = R (halo stays in place)
+[PASS] D9c  energy not kept (cold collapse): R_f = R/2, mean density x 8
+[PASS] D10a epsilon = (Psi - Phi)/Phi = 3 f_c sigma/Delta
+     growth exponent p(eps) = sqrt(24*epsilon + 25)/4 - 1/4 ; E_G/E_G^GR = 2*(epsilon + 2)/(sqrt(24*epsilon + 25) - 1) ~ 1 - epsilon/10
+[PASS] D10b EdS: E_G/E_G^GR = (1+eps/2)/p(eps) = 1 - eps/10 + O(eps^2)
+[PASS] D10c lensing alone (Phi+Psi)/(2 Phi) = 1 + eps/2
+     omega_L^2 = 4*pi*G*rho_c*(-S_*a_0**2 + a_0**2 + 2*a_0*s + s**2)/a_0**2  ; omega_T^2 = 4*pi*G*rho_c*(a_0 + s)/a_0
+[PASS] D11a omega_L^2 = 4 pi G rho_c [(1+x)^2 - S] >= 0, = 0 only at x = 0, S = 1
+[PASS] D11b omega_T^2 = 4 pi G rho_c (1+x) > 0
+     W ~ 2*pi*G P^2 + 16*pi**2*G**2/(3*a_0) P^3
+[PASS] D11c W = 2 pi G P^2 + 16 pi^2 G^2 P^3/(3 a0) + ...
+[PASS] D11d canonical cubic coupling scales as S^(-1/2): strong coupling as S -> 0
+========================================================================
+36 of 36 checks pass
