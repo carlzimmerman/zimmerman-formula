@@ -51,7 +51,7 @@ What it found beyond the questions, and what I take over:
 
 ## Limits
 
-- **It does not say that two halos become one.** That is OWH10's vote, still running.
+- **It does not say that two halos become one.** That was OWH10's vote. *(27 December: [it is in](../OWH10_empty_space_lies_lower_in_a_halo/RESULT.md). They become one at 1e10 and 1e11 Msun on both footings, in one program; canonical FRAGILE.)*
 - **It mends none of the three failures by itself.** For the satellites it gives a rule already tried ([OWH1](../../closure_2026_12_24/OWH1_each_halo_keeps_to_itself/RESULT.md): 1 of 24 / 25 broken) an action to stand on. The Milky Way's disc and the clusters stay as they are.
 - **By hand:** B, D0, eps, lam, the shape of the step, the number of kinds, who touches whom, and how a halo gets its kind when it forms. Kinds may cost gate G7 ("no particle species"); that is Carl's to rule.
 - **No win over ordinary halos,** which need no action for this.
