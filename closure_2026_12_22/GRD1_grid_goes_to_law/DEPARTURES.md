@@ -16,4 +16,8 @@ continuous density in the frozen sense, for a bounded density that is continuous
 **D4. Altered statement M4** is refuted twice: as frozen (`M4`, only the law's energy has the other sign; then the law's side contradicts itself) and in a form that is sound by itself (`M4b`, energy and equation both have the other sign).
 M2 is refuted in Lean too, which the criteria did not ask for.
 
+**D5. Finished five days later, 27 December.** The computer restarted on 22 December at 19:58 EST, minutes after the last file was written, and nobody went on. The box theorem, the altered statements and the build script had been written but not committed, and the result page had four empty slots. On 27 December everything was
+compiled again from source, the slots were filled and one reader compared the page with the code. No Lean file was changed. Corrected on the page because it said more than is proved: "exactly one solution" (proved: one least-energy state, which solves the weak equation); "for the program as it runs" (its wall, wall values, refitted SPARC gas weights
+and stopping test are not covered); "are the law's, up to the fineness of the grid"; the symmetry and smoothness the theorem asks for; what is proved on boxes; where the outer wall sits; what the 81 per cent and the refused texts show; which disc numbers are meant. And one sentence of D1 above says too much: "without any condition target 1 is false" rests on numbers, not on a proof.
+
 Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
