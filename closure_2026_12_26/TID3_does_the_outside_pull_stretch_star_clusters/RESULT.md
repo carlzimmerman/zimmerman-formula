@@ -7,7 +7,7 @@
 
 It is no evidence for dark matter, and no win for our own form B: ordinary gravity and form B both have plain Newton inside star clusters.
 
-**Mended on 2026-12-27:** the first program gave every real cluster a squeeze that is too weak by 0.22 stretches (3.14 instead of 3.36 near the Sun): a wrong sign of ours. With the right one it reads U = 0.10, 0.19, 0.11 and 0.13 in the four cases (was 0.16, 0.18, 0.14, 0.12), each +- 0.10 to 0.12. **No word changes.** The first program's numbers below stand as first read; the new ones are in [TID4](../TID4_the_right_sign_in_the_squeeze/RESULT.md). The second program had the right sign.
+**Mended on 2026-12-27:** the first program gave every real cluster a squeeze that is too weak by 0.22 stretches (3.14 instead of 3.36 near the Sun): a wrong sign of ours. With the right one it reads U = 0.10, 0.19, 0.11 and 0.13 in the four cases (was 0.16, 0.18, 0.14, 0.12), each +- 0.10 to 0.12. **No word changes.** The first program's numbers below stand as first read; the new ones are in [TID4](../TID4_the_right_sign_in_the_squeeze/RESULT.md). The second program is not touched: it takes a flat turning curve, for which the part with the wrong sign is zero.
 
 **The question behind it.** TID1 showed that the galaxies' law, taken alone, does not hold inside star clusters. MOND has a way out: the pull of the whole Galaxy acts inside a cluster too and nearly switches the law off. In MOND's two best-known field theories (AQUAL 1984, QUMOND 2010) this leaves a mark. The pull inside is then about 15 per cent stronger along the line to the Galaxy's centre than across it, and that draws a cluster out along this line, down to its heart. Newton's gravity leaves the heart almost round.
 

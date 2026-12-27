@@ -19,6 +19,13 @@ row("F (0 none, 1 as asked)", *[pm(d["main"]["b"][0], d["main"]["d"][0]) + f" (t
 row("axis against the line to the centre, degrees (asked)", *[f"{d['axis']['read'][2]:+.1f} +- {d['axis']['err'][2]:.1f} ({d['axis']['asked'][2]:+.1f})" for d in f]); row("outflow, km/s per kpc (asked)", *[f"{d['axis']['read'][0]:.1f} +- {d['axis']['err'][0]:.1f} ({d['axis']['asked'][0]:.1f})" for d in f])
 for k in r[0][3]: row("  row " + k, *[pm(*x[3][k]) for x in r])
 word("WORD 1, the stream", r[0][0], r[1][0]); word("WORD 2, the galaxies' law, no outside pull", r[0][1], r[1][1]); word("FRAGILE", r[0][2], r[1][2])
+# ---------------------------------------------------------------- the drift, second program (added later the same day): here a part of the squeeze was left out, 3.25 stretches instead of 3.36
+print("TID1, THE DRIFT, second program (665 clusters): a part of the squeeze left out / put in"); f = [open(p).read() for p in (os.path.join(H, "..", T[1], "BLIND", "OUT_read.txt"), os.path.join(H, "second_drift.out"))]; g = lambda p, x: re.search(p, x, re.M).groups()
+row("F (0 none, 1 as asked)", *[pm(*map(float, g(r"^MAIN 665 clusters: F (\S+) \+- (\S+)", x))) + " (total %.2f)" % float(g(r"^total error e (\S+)", x)[0]) for x in f]); v = [[float(q) for q in re.findall(r"^  asked with \S+\s+F (\S+)", x, re.M)] for x in f]; row("  F over its %d other choices" % len(v[0]), *["%.2f to %.2f, %d above 1.45" % (min(q), max(q), sum(y > 1.45 for y in q)) for q in v])
+row("highest of 400 mixed skies", *["%+.2f" % float(g(r"highest (\S+),", x)[0]) for x in f]); row("axis against the line to the centre, degrees (asked)", *["%s +- %s (%s)" % g(r"^AXIS: .*?-> (\S+) \+- (\S+) deg .*?-> (\S+) deg", x) for x in f])
+for q in ("up to 250 stars", "over 250 stars", "nearer than 1.2 kpc", "beyond 1.2 kpc", "size under 0.33", "size over 0.33"): row("  row * " + q, *["%s +- %s" % g(r"^\| " + re.escape(q) + r"\* \| \d+ \| (\S+) \+- (\S+)", x) for x in f])
+for q, n in ((1, "the stream"), (2, "the galaxies' law, no outside pull")): word("WORD %d, %s" % (q, n), *[g(r"^WORD %d: (.+?) *$" % q, x)[0] for x in f])
+word("FRAGILE", *["no" if re.search(r"^NOT FRAGILE", x, re.M) else "yes" for x in f])
 # ---------------------------------------------------------------- the speeds, rules of TID1/PART2_WIDTHS_RULES.md
 print("TID1, THE SPEEDS (518 clusters)"); f = get(1, "tid1_read.json"); t = get(1, "tid1_read.out"); S = {"not read before by OCL1": "not read before", "read before by OCL1": "read before"}
 w3 = lambda B, e: "NOTHING LEFT" if abs(B) <= 2 * e and e <= .15 else "SOMETHING LEFT" if B >= 3 * e else "CANNOT TELL"

@@ -7,7 +7,7 @@
 
 **Said more exactly on 2026-12-26:** "along the line" is measured against the fixed sky. In the frame that turns with the cluster the stars, taken together, go out alike in both directions. What the slope is made of stands below. No word changes: both programs had the turning in what they ask for.
 
-**Mended on 2026-12-27:** the first program had a wrong sign in the squeeze of the Galaxy's disc: 3.14 times the stretch instead of 3.36. With its made-up clusters computed again F is 0.74 +- 0.09 (was 0.75), and Newton asks for 0.265 and 0.243 km/s (was 0.262 and 0.240). **No word changes.** The numbers below stand as first read; the new ones are in [TID4](../TID4_the_right_sign_in_the_squeeze/RESULT.md). The second program had the right sign.
+**Mended on 2026-12-27:** the first program had a wrong sign in the squeeze of the Galaxy's disc: 3.14 times the stretch instead of 3.36. With its made-up clusters computed again F is 0.74 +- 0.09 (was 0.75), and Newton asks for 0.265 and 0.243 km/s (was 0.262 and 0.240). **No word changes.** The numbers below stand as first read; the new ones are in [TID4](../TID4_the_right_sign_in_the_squeeze/RESULT.md). The second program has no wrong sign but leaves this small part of the squeeze out (3.25 instead of 3.36); with it put in, F is 1.41 +- 0.16 instead of 1.30, and its words stay, the first only just (the line is 1.45).
 
 **How strong the stream should be is less sure.** Both programs measure about the same outflow, 8.3 and 9.4 km/s per kpc. Their made-up clusters ask for 7.7 and 5.9. So it is Newton's to within a factor of 1.5 to 2, no better.
 
