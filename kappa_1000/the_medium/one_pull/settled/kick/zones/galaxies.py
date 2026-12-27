@@ -1,12 +1,15 @@
-"""What losing the zone would do to the measured cluster galaxies of DHC1, one by one (LINE_ZONES.md, Z2 beside). python3 galaxies.py -> galaxies.out
+"""What losing the zone would do to the measured cluster galaxies of DHC1, one by one (LINE_ZONES.md, Z2 beside). python3 galaxies.py [hot] -> galaxies.out, galaxies_hot.out (hot: only those that also lie in a cluster whose hot gas is seen, true_clusters.py)
 Lone: the law, so the measured pull g inside the half-light radius hides ordinary matter of g^2/(g + a0). Zone lost: that ordinary matter by ordinary gravity, and the cold dark energy that has come back since (refill of refill.py), or all of it as if the law had never been there."""
 import os, sys, pathlib
+HOT = 'hot' in sys.argv; sys.argv = sys.argv[:1]
 import numpy as np
 H = pathlib.Path(__file__).resolve().parent; R0 = H.parents[5]; D = R0 / 'closure_2026_12_24' / 'DHC1_denser_halos_in_clusters'; sys.path.insert(0, str(D)); os.chdir(D); import dhc1_read as Q; os.chdir(H)
 G = 4.49850e-6; ACC = 3.0857e19 / 3.15576e16**2; A0 = {'canonical': 9.3603e-11 / ACC, 'alt': 1.1312e-10 / ACC}; LM = np.array([9.5, 10., 10.5, 11., 11.5, 12.])
-T = Q.table(); K = Q.K; ins = np.flatnonzero(K['inside'] & T['ok']); lon = np.flatnonzero(K['lone'] & T['ok']); b, s = Q.fit(T, lon); A = Q.design(T, ins); d = T['y'][ins] - A @ b; k = abs(d) < 1
+T = Q.table(); K = Q.K; ins = np.flatnonzero(K['inside'] & T['ok'])
+if HOT: import true_clusters as TC; P = TC.xyz(np.asarray(Q.a['obj_ra'], float), np.asarray(Q.a['obj_dec'], float)); near, w = TC.place(P, np.asarray(Q.a['z'], float) * TC.C, TC.clusters(), 3); all_ = len(ins); ins = ins[near[ins] < 1]; print(f'{len(ins)} of the {all_} lie within r200 of a cluster with hot gas, in {len(np.unique(w[ins]))} clusters')
+lon = np.flatnonzero(K['lone'] & T['ok']); b, s = Q.fit(T, lon); A = Q.design(T, ins); d = T['y'][ins] - A @ b; k = abs(d) < 1
 r = 10**T['R'][ins][k]; M = 10**(A @ b)[k]; g = G * M / r**2
-print(f'{len(ins)} cluster galaxies, {len(lon)} lone ones; measured inside less lone {np.mean(d[k]):+.4f} +- {np.std(d[k]) / np.sqrt(k.sum()):.4f} dex (DHC1: +0.011 +- 0.009)')
+print(f'{len(ins)} cluster galaxies, {len(lon)} lone ones; measured inside less lone {np.mean(d[k]):+.4f} +- {np.std(d[k]) / np.sqrt(k.sum()):.4f} dex (DHC1, all 291: +0.011 +- 0.009)')
 print('half-light radius kpc, tenth, middle, ninetieth of a hundred:', np.round(np.quantile(r, [.1, .5, .9]), 1), ' log mass inside it:', np.round(np.quantile(np.log10(M), [.1, .5, .9]), 2))
 for f in A0:
     a = A0[f]; z = np.load(R0 / '_external_data' / 'kick_zones' / f'refill_{f}.npz'); p = np.load(R0 / '_external_data' / 'kick_zones' / f'gal_{f}.npz'); lr = np.log(z['r']); gb = g * g / (g + a); mb = 2 * gb * r**2 / G; lm = np.clip(np.log10(mb), 9.5, 12)      # half the ordinary mass sits inside the half-light radius
