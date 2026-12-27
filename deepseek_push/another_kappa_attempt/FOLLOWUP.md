@@ -1,5 +1,9 @@
 # ANOTHER_KAPPA follow-up — P-G under the uniformity of a0, and the P-ME rival
 
+> **Corrected 26 December 2026.** One classical draw of a0 per galaxy is **not** excluded by the scatter of the radial-acceleration relation (W1 falls). The 0.056 dex is what is left after each galaxy's
+> star masses were fitted, and that fit hides a galaxy's own a0: a planted draw leaves 0.034 / 0.037 dex (canonical / alt). The measured kappa used here, 0.530146 +- 0.037425, is superseded;
+> in force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt (CFG493), 1/2 lying 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
+
 Lane `deepseek_push/another_kappa_attempt`, follow-up to `FROZEN_CRITERIA.md` (`4f0d5f963a`).
 Charter `FROZEN_CRITERIA_FOLLOWUP.md` committed alone (`432edda782`) before this script.
 Script `kappa4_pg_uniformity.py` 8/8 PASS (exit 0); MUTATE (`KAPPA4_MUTATE=1`) 5/8, W1 flips as

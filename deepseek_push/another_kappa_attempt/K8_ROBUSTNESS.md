@@ -1,5 +1,9 @@
 # K8 — robustness audit of the TVP derivation
 
+> **Corrected 26 December 2026.** One classical draw of a0 per galaxy is **not** excluded by the scatter of the radial-acceleration relation (W1 falls). The 0.056 dex is what is left after each galaxy's
+> star masses were fitted, and that fit hides a galaxy's own a0: a planted draw leaves 0.034 / 0.037 dex (canonical / alt). The measured kappa used here, 0.530146 +- 0.037425, is superseded;
+> in force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt (CFG493), 1/2 lying 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K8.md` committed alone
 (`a59dc75878`) before any script, run or number. Script `kappa8_robustness.py` 12/12 PASS
 (exit 0); MUTATE (`KAPPA8_MUTATE=1`: α=2, p=4) 9/11, R2 and R6 fail as declared (exit 1).

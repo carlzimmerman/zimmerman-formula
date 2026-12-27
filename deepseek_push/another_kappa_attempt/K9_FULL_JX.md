@@ -1,5 +1,8 @@
 # K9 — the exact nonlinear J_x one-point law does not land on κ = 1/2
 
+> **Corrected 26 December 2026.** The measured kappa used here, 0.530146 +- 0.037425, is superseded, and every pull and ranking against it with it. In force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt
+> (CFG493): 1/2 lies 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K9.md` committed alone
 (`50aa6d0e95`), mutation clarification amendment committed alone before the script
 (`6796d53b85`). Script `kappa9_full_jx.py` **8/8 PASS** (exit 0); MUTATE

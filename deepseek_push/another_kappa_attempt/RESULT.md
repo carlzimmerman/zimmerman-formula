@@ -1,5 +1,8 @@
 # ANOTHER_KAPPA — a statistical-moment route to κ = 1/2, and the 1/√π obstruction
 
+> **Corrected 26 December 2026.** The measured kappa used here, 0.530146 +- 0.037425, is superseded, and every pull and ranking against it with it. In force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt
+> (CFG493): 1/2 lies 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA.md` committed alone
 (`4f0d5f963a`) before any script or number; script `kappa3_checks.py` and its outputs committed next
 (`74407a8634`); Lean certificate in `AnotherKappa.lean` (installed in the lake project as the

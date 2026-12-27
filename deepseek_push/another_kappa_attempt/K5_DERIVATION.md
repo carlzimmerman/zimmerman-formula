@@ -1,5 +1,8 @@
 # K5 — the thermal-vector derivation of κ = 1/2
 
+> **Corrected 26 December 2026.** The measured kappa used here, 0.530146 +- 0.037425, is superseded, and every pull and ranking against it with it. In force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt
+> (CFG493): 1/2 lies 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
+
 > **Status note (2026-12-17, after independent audit).** The TVP numbering used in the original
 > K5 note differs from the final paper/owner addendum: TVP-1 = field/quadratic energy (postulate),
 > TVP-T = thermal normalisation $a_T=ck_BT_{\rm dS}/\hbar$ (second postulate, added in the

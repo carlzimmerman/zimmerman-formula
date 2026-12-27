@@ -1,5 +1,8 @@
 # K11 — the κ falsifier ladder and the a₀ precision forecast
 
+> **Corrected 26 December 2026.** The measured kappa used here, 0.530146 +- 0.037425, is superseded, and every pull and ranking against it with it. In force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt
+> (CFG493): 1/2 lies 0.80 / 1.63 errors **above** it. The precision ladder (how well a0 must be known to tell two candidates apart) uses no data and stands. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K11.md` committed alone
 (`53f839d0b4`). Script `kappa11_forecast.py` **7/7 PASS** (exit 0); MUTATE
 (`KAPPA11_MUTATE=1`, 1σ thresholds instead of 2σ) **5/7**, P2 and P4 fail as declared (exit 1).
