@@ -1,6 +1,8 @@
-# GRH4 result: ALL BUT ONE on both footings, in one program. Two halos become one up to 1e11 Msun; at 3e11 Msun half the mergers miss, because the merger sets off a runaway of breaking
+# GRH4 result: ALL BUT ONE on both footings, in one program. Two halos become one up to 1e11 Msun; at 3e11 Msun half the mergers miss, because the merger sets off a runaway of breaking. FRAGILE
 
-2026-12-26. [Page](FROZEN_CRITERIA.md) f801d0864d (alone), programs ef7f8d255a, [known answers](grh4_known.out) and [satellites' one](grh4_sat_known.out) all pass, [grade](grh4_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. The vote is complete; the rows are still running, so whether the word is FRAGILE is not yet known.**
+> **Correction, 27 December.** This page's law takes over GRH3's five lines, and the program has a sixth that neither page writes: two bits that both still spread with the universe do not touch. The [blind second program](../GRH3B_blind_second_program/RESULT_BLIND.md) of GRH3 found that the result hangs on it ([GRH3's correction](../GRH3_a_slow_touch_settles/RESULT.md)). **The words here hold for the law with that sixth line, not for the law as written.** Mergers have not been run without it.
+
+2026-12-26. [Page](FROZEN_CRITERIA.md) f801d0864d (alone), programs ef7f8d255a, [known answers](grh4_known.out) and [satellites' one](grh4_sat_known.out) all pass, [grade](grh4_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program. Vote and rows are complete.**
 
 ## The vote
 
@@ -14,9 +16,28 @@
 | controls on the law, each mass | 16 of 16 | 16 of 16 |
 | satellites under the joining rule | 0 of 24 broken: ALLOW | 0 of 25 broken: ALLOW |
 | nobody goes over (sabotage) | 16 of 16 off the law | 16 of 16 off the law |
-| **word** | **ALL BUT ONE** | **ALL BUT ONE** |
+| **word** | **ALL BUT ONE, FRAGILE** | **ALL BUT ONE, FRAGILE** |
 
 Left out by name as before: Leo I and Sculptor on canonical, Leo I on alt.
+
+## Rows
+
+All 256 runs are in. Mergers are halves, histories 3 and 9; a mass stands with 7 of 8. The table gives runs of 8 on the law at 1e11 / 3e11 Msun. The base misses at 3e11 Msun, so a row turns that mass only by mending it.
+
+| row | canonical | alt |
+|---|---|---|
+| merger at redshift 3 | 8 / 4, stands | 6 / 4, turns 1e11 |
+| another seed | 8 / 3, stands | 7 / 4, stands |
+| twice the shells | 8 / 4, stands | 8 / 4, stands |
+| half B | 6 / 3, turns 1e11 | 5 / 2, turns 1e11 |
+| twice B | 8 / 4, stands | 8 / 3, stands |
+| w_b 800 | 8 / 2, stands | 5 / 2, turns 1e11 |
+| w_b 1000 | 6 / **7**, turns 1e11 and mends 3e11 | 8 / 5, stands |
+| line 6 off (joining) | 2 / 2, turns 1e11 | 3 / 1, turns 1e11 |
+
+- **3e11 Msun fails in 15 of 16 rows,** by up to 1.39 dex. The one that mends it, w_b 1000 on canonical, still has a run 1.38 dex off, and clusters and groups slip there (GRH3's row).
+- The joining rule is needed: without it most mergers of 1e11 Msun miss.
+- [GRH5](../GRH5_a_slow_touch_heals/RESULT.md) changes two lines of meetings to stop the runaway.
 
 ## What goes wrong at 3e11 Msun
 

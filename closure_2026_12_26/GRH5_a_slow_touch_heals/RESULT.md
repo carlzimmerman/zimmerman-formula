@@ -1,4 +1,6 @@
-# GRH5 result: broken charge settles again, and the runaway is gone
+# GRH5 result: broken charge settles again, and the runaway is stopped, for a law with one line the page does not write
+
+> **Correction, 27 December.** This page's law takes over GRH3's five lines, and the program has a sixth that neither page writes: two bits that both still spread with the universe do not touch. The [blind second program](../GRH3B_blind_second_program/RESULT_BLIND.md) of GRH3 found that the result hangs on it ([GRH3's correction](../GRH3_a_slow_touch_settles/RESULT.md)). **The words here hold for the law with that sixth line, not for the law as written.** With it switched off, GRH5's galaxies that do not merge miss from 1e10 Msun up on both footings: 3 of the first 5 histories run, by up to 0.23 dex, where two misses of twelve are allowed ([grh3_literal.py](../GRH3_a_slow_touch_settles/grh3_literal.py)). Mergers and clusters have not been run without it. And at 3e11 Msun on alt the blind program fails GRH3's galaxies even with it (8 of 12), so "48 of 48" there needs a second program before it can be leaned on.
 
 2026-12-27. Lines: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md). Every number: [grh5_grade.out](grh5_grade.out). One program. **Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.**
 

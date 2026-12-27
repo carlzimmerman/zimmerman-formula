@@ -1,6 +1,16 @@
-# GRH3 result: the equation makes the halos and leaves the satellites alone, on both footings, in one program, FRAGILE
+# GRH3 result: the law as its page writes it FAILS. With a sixth line that the program had and the page did not, it makes the halos on canonical; on alt two programs disagree at 3e11 Msun
 
-2026-12-26. [Page](FROZEN_CRITERIA.md) 21c93e59dd (alone), programs and known answers 9f070cf75c (1 to 7, all pass), [departures](DEPARTURES.md), [grade](grh3_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. **One program: a second, blind one is running.** Rows added after the first reading; the words did not change.
+> **Correction, 27 December.** The [blind second program](../GRH3B_blind_second_program/RESULT_BLIND.md) read the page to the letter and got **IT DOES NOT** on both footings: 6, 0 and 0 of 12 galaxies on the law at 1e10, 1e11 and 3e11 Msun, up to 1.1 dex too heavy, and clusters CANNOT TELL. **The fault is this lane's.** The page says "loose charge touches everything". The program that voted has a condition the page does not name, taken over from GWP14B: two bits that both still spread with the universe, and never turned, do not touch. Without it charge settles in its own stream almost at once and falls together too early.
+>
+> **Checked in this lane's own program** ([grh3_literal.py](grh3_literal.py), after the vote): with the condition switched off, and nothing else changed, it misses too: at 1e10 Msun 3 and at 1e11 Msun 4 (canonical) and 5 (alt) of the first five histories run, up to 0.58 dex. That is already more than the two misses of twelve allowed. With the condition on, the stored vote comes back in every printed character. The other histories are still running.
+>
+> **So the words below are withdrawn as words of the page.** They hold for a law of **six** lines, and that line was not frozen, not announced and not tested as part of the law. Under six lines the blind program, run after its vote, finds: canonical 12, 12, 12, 11 of 12, clusters FIT, push on satellites spared; **alt 12, 12, 12 and only 8 of 12 at 3e11 Msun, which fails** (here 12, worst 0.098, just under the line). Groups and the satellites' touch have one program only.
+>
+> The line may be good physics (one cold stream has no motion against itself), but it is one more rule set by hand.
+
+What follows is as first written, for the six lines.
+
+2026-12-26. [Page](FROZEN_CRITERIA.md) 21c93e59dd (alone), programs and known answers 9f070cf75c (1 to 7, all pass), [departures](DEPARTURES.md), [grade](grh3_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 FITTED. Footings canonical / alt, never pooled. Rows added after the first reading; the words did not change.
 
 ## The equation
 
@@ -8,7 +18,7 @@ rho_0 is loose calm charge, rho_k calm charge settled in halo k, D[rho] = |grad 
 
     F = a0^2/(4 pi G)  Integral d^3x  { U(D[rho_0])  +  Sum_k [ U(D[rho_0 + rho_k]) - U(D[rho_0]) - b S(D[rho_k]) ] }
 
-Loose charge feels the push of every halo. Settled charge feels its own halo's and that of loose charge. Five lines of meetings go with it ([page](FROZEN_CRITERIA.md), section 2); the one that changed since GRH2: **a slow touch settles.**
+Loose charge feels the push of every halo. Settled charge feels its own halo's and that of loose charge. Five lines of meetings go with it ([page](FROZEN_CRITERIA.md), section 2), and a sixth that the page left out (see the correction above); the one that changed since GRH2: **a slow touch settles.**
 
 ## The vote
 
