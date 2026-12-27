@@ -12,4 +12,4 @@
 
 **One table was cut off:** J/MNRAS/506/2269 gave 50,000 rows and then nothing. It is asked by number for all stars.
 
-**SIMBAD.** Strasbourg has taken its server offline after an attack on its network (its own notice, 9 November and 7 December). Of the two mirrors it names, one cannot be reached and one does not reply. A program asks both every ten minutes. Until one answers SIMBAD is OPEN. It can be asked about 228 of the 338 only: the other 110 have no older Gaia number that we know, and SIMBAD does not hold DR4's.
+**SIMBAD.** Strasbourg has taken its server offline because of a cybersecurity incident in its network (its own notices of 9 November and 7 December). Of the two mirrors it names, one cannot be reached and one does not reply. A program asks both every ten minutes. Until one answers SIMBAD is OPEN. It can be asked about 228 of the 338 only: the other 110 have no older Gaia number that we know, and SIMBAD does not hold DR4's.
