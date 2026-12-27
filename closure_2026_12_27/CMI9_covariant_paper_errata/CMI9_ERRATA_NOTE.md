@@ -57,6 +57,8 @@ taken over. It had said it would let the text go on record once they were; it di
   the frame the Earth-Mars distance would be off by about 100 m for the alpha = 2 function and by kilometres for the
   exponential law, where ranging allows about 1.5 m; with the exponential function inside the action it would be
   millimetres, but about 50 m or more for a Sun at 230 km/s. If this holds, no memory time passes for the first two.
+  **Worked out later the same day, after version 9 was published: it holds.** See
+  `closure_2026_12_27/SRM1_the_suns_own_motion/RESULT.md`. The published notices say that the Sun's own motion is not examined.
 - For the alpha = 2 function and a Sun moving at 230 km/s, the perihelia of all four planets pass for a memory time of 9.4 to 13.4 years
   (canonical) or 9.8 to 12.3 years (alternative) in the local theory. The paper has retired that function, so the notices
   do not say so.

@@ -1172,8 +1172,12 @@ the action matters for the Solar System, and the paper does not say which way it
 
 **Credit owed.** Milgrom, Ann. Phys. 229 (1994) 384, eqs. (44) and (57), as for the rapidity-gap paper.
 
-**Direction of the errors:** too favourable to this programme. **Not worked out:** the Sun's own motion, which may exclude more;
-the effect of an outside field on rotation speeds; whether a galaxy carries the preferred frame along. **On the entry above:**
-its 2.7 Ω "at g_obs = a₀" is in the convention χ = g_obs/a₀ of that paper's eq. (12); with χ = (2/3) g_obs/a₀ it is 2.9 Ω.
+**Direction of the errors:** too favourable to this programme. **Not worked out:** the effect of an
+outside field on rotation speeds; whether a galaxy carries the preferred frame along. **Worked out the same day, not in
+version 9:** the Sun's own motion. As one body, it rules out α = 2 and the exponential law in every frame, and leaves the
+exponential inside the action only if the preferred frame moves with the Sun, to within 38 km/s at best (canonical) or 7 km/s
+(alternative); partly FRAGILE (`closure_2026_12_27/SRM1_the_suns_own_motion/RESULT.md`).
+
+**On the entry above:** its 2.7 Ω "at g_obs = a₀" is in the convention χ = g_obs/a₀ of that paper's eq. (12); with χ = (2/3) g_obs/a₀ it is 2.9 Ω.
 Version 7 of that paper does not mention the tilt, which only strengthens its notice. Checks and the second reader's
 findings: `closure_2026_12_27/CMI9_covariant_paper_errata/CMI9_ERRATA_NOTE.md`.
