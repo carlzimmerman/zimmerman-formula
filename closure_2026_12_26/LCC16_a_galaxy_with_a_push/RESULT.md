@@ -55,7 +55,7 @@
 
 - **Not that the theory is right. The three failures on record stand: small satellites, the Milky Way, galaxies in clusters.** They do not come from ripples. G8 stays NOT DECIDED.
 - **Not that a galaxy is steady, and not that the action is stable.** Small ripples only, to first order in their height.
-- **Not that there is a ripple for every start.** S1 writes out one. In it the push does not ripple and no wave passes; it is matter that turns. A wave passing through a galaxy with a push is still not written down in Lean.
+- **Not that there is a ripple for every start.** S1 writes out one. In it the push does not ripple and no wave passes; it is matter that turns. A wave passing through a galaxy with a push is still not written down in Lean. (Added the same day: that there is one is now proved, around this same galaxy, [LCC17](../LCC17_a_wave_passes_through_a_galaxy_with_a_push/RESULT.md).)
 - **It is not a halo that turns as one.** The ripple was made to be short to write out. A halo turning one way would drag the slices outside it too; that one is not written out here.
 - **It is not a galaxy like those in the sky.** The law of galaxies holds in it only from r = 1 to 2. At its edge the pull is 0.34 a0 where the law would ask 0.69, and at r = 8 it is 0.06 where the law would ask 0.25, because no calm charge was put there. Its density is even.
 - **What holds it up is partly by hand.** The push carries the calm charge from r = 1 to 2. Inside r = 1 the calm charge, and everywhere the ordinary matter, is at rest with nothing said about what holds it. The equations of size and shape are not solved; they cannot be while that is left out.
