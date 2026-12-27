@@ -54,7 +54,7 @@ Program one, canonical, share 5.41 ([window.out](window.out)):
 
 ## What speaks against it
 
-- **The kick is larger than a small galaxy's own spin.** A galaxy of 1e9 Msun turns at about 60 km/s. Anything that falls into its zone, about 80 kpc wide, should be moving at 150 km/s or more inside. Companions of small galaxies could rule this out. Not tested.
+- **The kick is larger than a small galaxy's own spin.** A galaxy of 1e9 Msun turns at about 60 km/s. I first wrote here that anything falling into its zone should then move at 150 km/s or more. **Tested the same day, [companions](companions/README.md): not ruled out, but narrowed.** A companion that brings its own settled zone ends up with no kick; two of four ways to write the kick for matter that is not round are out; a kick of 300 km/s felt in full by companions would do badly.
 - Still by hand: the mark of 200, the switch, how wide its step is (10 per cent), the order of switching, and now v_k.
 - Groups of about 1e13 sit half way: the law inside about 150 kpc, not outside (at 300 km/s).
 - Not tested: a companion inside a big galaxy's zone, the Milky Way's escape speed, two galaxies that meet, anything not round. No search outside this repository was made.
