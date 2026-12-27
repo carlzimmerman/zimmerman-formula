@@ -10,15 +10,15 @@ I gave each of the 175 SPARC galaxies one draw of a0, with no noise at all, and 
 
 | | canonical | alt |
 |---|---|---|
-| a draw leaves (middle of 200 skies; 90 per cent range) | 0.034 dex (0.028 to 0.050) | 0.037 dex (0.030 to 0.054) |
+| a draw leaves (middle of 200 skies; 90 per cent range) | 0.034 dex (0.028 to 0.050) | 0.038 dex (0.030 to 0.054) |
 | the same with the quoted speed errors | 0.038 | 0.041 |
 | observed | 0.0541 | 0.0537 |
-| skies in which the draw alone exceeds the observed scatter (95 of 100 needed) | 2 of 100 | 6 of 100 |
+| skies in which the draw alone exceeds the observed scatter (190 of 200 needed) | 5 of 200 | 12 of 200 |
 
-- **The fit does hide it.** With the star masses held instead, a draw leaves 0.065 / 0.068 dex, about 1.9 times as much ([sabotage run](kappa19_data_side_MUTATE.out)). Even then the line of 95 is met on alt only (96), not on canonical (92).
+- **The fit does hide it.** With the star masses held instead, a draw leaves 0.065 / 0.068 dex, about 1.9 times as much ([sabotage run](kappa19_data_side_MUTATE.out)). Even then the line of 190 skies in 200 is met on alt only (193), not on canonical (184).
 - **With every point counted equally** a draw leaves 0.051 / 0.055 dex and the galaxies show 0.151 / 0.157. That does not exclude it either.
-- **Measured directly**, a draw means a scatter of log a0 of 0.210 dex from galaxy to galaxy. The paper itself quotes 0.176 dex for 153 SPARC galaxies ([SB2](../AGENTS_2026_12_17_KRXIV_HARVEST/SB2_SPARC_replication_2612_25635.md)), and the publication that lane repeats has 0.19 +- 0.03. A draw per galaxy lies 0.7 errors from that.
-- This is **no sign that galaxies do draw their own a0**. Distances, tilts and star masses scatter log a0 as well.
+- **Measured directly**, a draw means a scatter of log a0 of 0.210 dex from galaxy to galaxy. The paper itself quotes 0.176 dex, left in SPARC after errors in distance, tilt and star mass are allowed for ([SB2](../AGENTS_2026_12_17_KRXIV_HARVEST/SB2_SPARC_replication_2612_25635.md)), and the publication that lane repeats has 0.19 +- 0.03. A draw per galaxy lies 0.7 errors from that.
+- This is **no proof that galaxies do draw their own a0**. The size of that scatter hangs on the noise model (0.18 to 0.37 dex), and 47 of the 153 galaxies drop out of the fit. If it is real, it speaks against TVP, against frozen v3s and against every law with one a0 ([TSC1](../../closure_2026_12_17/TSC1_tvp_a0_scatter/TSC1_RESULT.md)). (Corrected later the same day: this point first said that distances, tilts and star masses make the scatter. They are already taken out of it.)
 
 **The baryonic Tully-Fisher check was read wrongly.** A draw predicts 0.052 dex there, half of the 0.103 dex observed. The paper said this "has the same sense". K4's own output says "not decisive", and that is right.
 

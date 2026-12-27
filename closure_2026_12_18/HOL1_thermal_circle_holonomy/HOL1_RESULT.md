@@ -1,5 +1,8 @@
 # HOL1 result — no holonomy around the thermal circle picks its circumference
 
+> **Corrected 26 December 2026.** The measured kappa quoted below, 0.530 +- 0.037, is superseded. Against the value in force (CFG493: 0.417 +- 0.095 canonical, 0.345 +- 0.078 alt) pi/6 lies 1.00 / 1.84 errors too high and 1/2 lies 0.80 / 1.63: 1/2 is the nearer one.
+> See `deepseek_push/another_kappa_attempt/K19_DATA_SIDE.md`. No word of this lane uses the value.
+
 2026-12-18. Charter `FROZEN_CRITERIA.md` committed alone (local `f9c4e95e90`) before the script and Lean.
 `hol1_holonomy.py`: normal **7/7 PASS** (exit 0). MUTATE (`KAPPA_HOL1_MUTATE=1`, W8 relabelled dynamical):
 **5/7**, exit 1; Z3 and Z6 fail as declared. **Z5 was declared to fail and did not**: its check only

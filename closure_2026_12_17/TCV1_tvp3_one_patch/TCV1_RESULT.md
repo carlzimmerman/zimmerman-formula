@@ -1,5 +1,7 @@
 # TCV1 result — coarse-graining cannot rescue exact 1/2; TVP-3 needs the quantum-expectation reading
 
+> **Corrected 26 December 2026.** "The flagship already excludes a classical draw per galaxy" does not stand: the fit of each galaxy's star masses hides such a draw (`deepseek_push/another_kappa_attempt/K19_DATA_SIDE.md`). TCV1's own argument, numbers and word do not use it and stay.
+
 2026-12-17. Charter `FROZEN_CRITERIA.md` committed alone (local `2b370b2af8`) before the script.
 Script `tcv1_one_patch.py`: normal **7/7 PASS** (exit 0). MUTATE (`KAPPA_TCV1_MUTATE=1`, L_T = 1 Mpc)
 **4/7** (exit 1): Y5/Y6 fail as declared, and **Y3 also fails, which was not declared** (see Notes).

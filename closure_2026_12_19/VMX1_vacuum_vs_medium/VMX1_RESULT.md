@@ -1,5 +1,8 @@
 # VMX1 result — the a0 effect reads as a medium, and no branch gives a no-go on local, unitary, causal UV completions
 
+> **Corrected 26 December 2026.** "The a0 effect reads as a medium" says too much. The data word rests on one item, E2, the trend of DESI groups with quiescence, and uncounted gas or a dark halo tied to quiescence would give the same trend (the caveat under Part D says half of this). Since then a0 was found to follow neither the local density of matter, nor the local expansion rate, nor the depth of the well a galaxy sits in (`closure_2026_12_24/SUR1_what_a0_follows/RESULT.md`; density and expansion averaged over 4 Mpc/h, while over 16 Mpc/h neither is settled).
+> The flagship paper withdraws the statement in its version 1.23. The other half of this page, that no no-go follows, does not hang on it: `VMX1-NO-NOGO` holds from theory alone.
+
 Lane `closure_2026_12_19/VMX1_vacuum_vs_medium`. Charter `FROZEN_CRITERIA.md` committed alone
 first (local `8f71de72a7`). Information only; adopts nothing; **no gate word moves; frozen v3s
 κ = 1/2 FITTED; footings never pooled; no existing/tracked file edited.** Record files read at
