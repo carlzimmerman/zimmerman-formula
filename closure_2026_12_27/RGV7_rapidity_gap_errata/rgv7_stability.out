@@ -1,0 +1,36 @@
+A. exact arithmetic
+  [ok] the circle solves the equations with g_bar = g_obs [mu + (Y/2) mu']
+  [ok] control, mu = 1: Kepler gives p = i Omega, a flat curve i sqrt(2) Omega
+  [ok] deep MOND, point mass: det = 3*Y**2*p**4*(p**2 + 6)/2, so |p| = sqrt(6) Omega and nothing grows
+  [ok] longitudinal term off, as in the paper, Y = 1/20: largest growth rate 0.0e+00 Omega
+  [ok] longitudinal term off, as in the paper, Y = 1/5: largest growth rate 0.0e+00 Omega
+  [ok] longitudinal term off, as in the paper, Y = 1/2: largest growth rate 0.0e+00 Omega
+  [ok] longitudinal term off, as in the paper, Y = 1: largest growth rate 0.0e+00 Omega
+  [ok] and the lowest coefficient is the square (mu - Y mu')^2, which cannot give growth
+    published script at Y = 0.05: last coefficient -2.1e-18 (rotation symmetry makes it exactly 0)
+  [ok] with that rounding residue: growth 9.803e-05 Omega, the published number
+  [ok] with the residue set to 0: growth 0.0e+00 Omega
+B. the term with mu'' put back
+  [ok] leading coefficient Y**3*mu1*mu2/4: negative wherever mu' > 0 and mu'' < 0
+  [ok] constant = (mu - Y mu')^2 - (Y^2/2) mu'' (Y mu' + 5 mu): positive there. One sign change or three: a real growing root, for ANY such mu
+  [ok] same for g_bar falling as 1/r (needs mu >= Y mu', true for a concave mu with mu(0) = 0)
+    Y = 1/20  growth  309.848 Omega, one e-fold in 0.0005 orbit
+    Y = 1/5   growth   19.515 Omega, one e-fold in 0.0082 orbit
+    Y = 1/2   growth    3.844 Omega, one e-fold in 0.0414 orbit
+    Y = 1     growth    2.697 Omega, one e-fold in 0.0590 orbit
+    Y = 3     growth    6.172 Omega, one e-fold in 0.0258 orbit
+    Y = 10    growth   20.050 Omega, one e-fold in 0.0079 orbit
+  [ok] slowest growth in the scan is 2.70 Omega, near Y = 1
+C. is that term suppressed? the paper's factor is 1/(1 + omega^2 lambda^2/4)^2, for real p: 1/(1 - p^2 lambda^2/4)^2
+  [ok] paper lambda 3.2e4 yr, Milky Way: departs from 1 by 2.9e-06 at p = 2.70 Omega; the pole at 2/lambda = 2247 Omega is far away
+  [ok] inner disc: departs from 1 by 3.7e-05 at p = 2.70 Omega; the pole at 2/lambda = 625 Omega is far away
+D. equation (9) integrated directly
+  [ok] Y = 1/2  growth read off the orbit 3.841 Omega, predicted 3.844; the shift grew 4.0e+05-fold in 0.70 orbit
+  [ok] Y = 1    growth read off the orbit 2.704 Omega, predicted 2.697; the shift grew 1.2e+05-fold in 1.00 orbit
+  [ok] Y = 3    growth read off the orbit 6.188 Omega, predicted 6.172; the shift grew 4.5e+04-fold in 0.44 orbit
+  [ok] control, mu = 1: over three orbits the same shift grows only 57-fold (it drifts, it does not run away)
+E. Ostrogradsky: the energy of L = (1/2) v^2 mu(|a|/a0) - Phi, two dimensions
+  [ok] the Lagrangian is not degenerate and its energy is linear in the rate of change of a, slopes (-0.010, -0.192): unbounded below
+  [ok] control: for constant mu the energy is (1/2) mu v^2 + Phi, bounded below as eq (18) says
+
+ALL CHECKS PASS
