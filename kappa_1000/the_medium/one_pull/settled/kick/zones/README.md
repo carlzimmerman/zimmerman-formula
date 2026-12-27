@@ -2,7 +2,7 @@
 
 **No. IT COSTS THE GALAXIES, by the lines fixed beforehand, on both footings and in two programs, FRAGILE. A galaxy that falls into a cluster leaves its zone behind. That keeps clusters right, but the galaxies inside are left with ordinary gravity on hardly more than their ordinary matter. They should then turn clearly slower than galaxies outside. They do not. So the clock with the kick, as it is written, cures clusters and breaks the galaxies in them.**
 
-**Added 27 December: a quicker switch does not save them. [Two new programs agree](SWITCH.md): even a switch that answers at once leaves the outer discs too slow, FRAGILE. Program one of this page had a fault, its grid carried the zone along. The numbers below are corrected where they came from it; the words stay.**
+**Added 27 December: a quicker switch does not save them. [Two new programs agree](SWITCH.md): even a switch that answers at once leaves the outer discs too slow, FRAGILE. Nor does the cold dark energy they have driven out [come back to them](BACK.md): 2 to 4 per cent inside 30 kpc. Program one of this page had a fault, its grid carried the zone along. The numbers below are corrected where they came from it; the words stay.**
 
 Lines first: [LINE_ZONES.md](LINE_ZONES.md) (372546c185), [LINE_DISCS.md](LINE_DISCS.md) (0e4ad1fe54, list of clusters changed in 485dc500a1). Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -26,7 +26,7 @@ Lines first: [LINE_ZONES.md](LINE_ZONES.md) (372546c185), [LINE_DISCS.md](LINE_D
 As first run, with the fault, program one gave 0.005 / 0.005, -0.155 / -0.176 (5.3 / 6.0 errors) and -0.22, -0.33, -0.38.
 
 - **Rows** ([fall_sum.out](fall_sum.out), [second_zones.out](second_zones.out)): kick 200 and 350, lighter and heavier clusters, slower and faster falls, the harder price, no cold matter back, no strain, finer steps, orbits from the side: all FAIL, by 4.4 errors or more. Program one's rows were run with the fault and, except the main one and the finer steps, not run again at 20 million years. Program two never had it.
-- **FRAGILE** because of one row: if the galaxy had at once as much cold matter as if the law had never been on, Z2 is 2.5 / 3.3 errors off (program two 1.4 / 2.4). My own runs say it does not come back that fast.
+- **FRAGILE** because of one row: if the galaxy had at once as much cold matter as if the law had never been on, Z2 is 2.5 / 3.3 errors off (program two 1.4 / 2.4). My own runs say it does not come back that fast, and [inside a cluster hardly at all](BACK.md).
 - **On the measured galaxies themselves** the loss is milder than in my four model galaxies, because they are denser: -0.08 / -0.10 dex, 2.7 to 3.2 / 3.2 to 3.8 errors ([galaxies.out](galaxies.out)).
 
 ## Discs in clusters
@@ -72,7 +72,7 @@ The 20 million years were set by hand before any of this, and nothing measured h
 ## Weak spots and slips
 
 - For a galaxy that is not alone I had to assume one more equation (point 5 of the line page). With it a cluster's outside pull weakens a galaxy even inside its own zone (-0.13 dex at 30 kpc).
-- Clusters are round, smooth and do not grow while the galaxy falls. Cold matter comes back as in a lone galaxy; a real cluster would strip some of it, which makes the loss worse.
+- Clusters are round, smooth and do not grow while the galaxy falls. Cold matter comes back here as in a lone galaxy. A real cluster strips most of it, which makes the loss worse ([run on 27 December](BACK.md)).
 - The clusters by name are from memory of the literature. The other clusters are eRASS1's.
 - I had seen 29 discs of the by-name reading (-0.028 +- 0.026) before the second list was fixed.
 - **Program one's grid carried the zone along** ([dragged.out](dragged.out)), found on 27 December. I should have seen it on the 26th: its quick zones left no lit trail behind them, though a lit place cannot go dark.
@@ -81,6 +81,6 @@ The 20 million years were set by hand before any of this, and nothing measured h
 
 ## Files
 
-The quicker switch: [SWITCH.md](SWITCH.md), with its own list. This page:
+The quicker switch: [SWITCH.md](SWITCH.md). What comes back: [BACK.md](BACK.md). Each has its own list. This page:
 
 `prep.py`, `refill.py` (lone galaxies with the law on, never on, and switched off), `fall.py test | run | sum` (program one), `second_zones.py` (program two), `clock_speed.py`, `galaxies.py [hot]`, `true_clusters.py`, `discs.py forecast | read | rows`, `second_discs.py`. Disc output: [discs.out](discs.out), [discs_rows.out](discs_rows.out), [second_discs.out](second_discs.out). Runs outside git in `_external_data/kick_zones`.

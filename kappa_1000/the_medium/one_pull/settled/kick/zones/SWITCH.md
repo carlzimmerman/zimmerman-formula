@@ -1,6 +1,6 @@
 # Does a quicker switch let galaxies keep their zones? (27 December 2026)
 
-**No. NO SWITCH IS QUICK ENOUGH, by the lines fixed beforehand, on both footings and in two new programs that agree, FRAGILE. A switch that answers at once keeps the heart of a galaxy right, and clusters stay right too. But the outer disc still loses the law. Gas discs in clusters should then turn about 18 per cent slower than those outside, and they do not. The way out left open on [the zones page](README.md) is closed, unless the cold dark energy a galaxy has driven out comes back whole. My own runs do not show that.**
+**No. NO SWITCH IS QUICK ENOUGH, by the lines fixed beforehand, on both footings and in two new programs that agree, FRAGILE. A switch that answers at once keeps the heart of a galaxy right, and clusters stay right too. But the outer disc still loses the law. Gas discs in clusters should then turn about 18 per cent slower than those outside, and they do not. The way out left open on [the zones page](README.md) is closed, unless the cold dark energy a galaxy has driven out comes back whole. [It does not](BACK.md), run the same day: 2 to 4 per cent of it is back inside 30 kpc.**
 
 **Yesterday's program one was wrong here.** It said the zone follows the galaxy. Its own grid had carried the zone along.
 
@@ -29,7 +29,7 @@ Pull at once against the same galaxy alone, mean of 10^10.5, 1e11 and 10^11.5 Ms
 A small galaxy (1e10 Msun) loses 0.43 to 0.47 already at 10 kpc.
 
 - **FRAGILE by two rows** ([rest_sum.out](rest_sum.out)):
-  - **All the cold matter back at once**, as if the law had never been on: Z3 is then only -0.04 dex, 1.8 / 1.8 to 1.9 errors, and everything PASSES in both programs. This is the row that matters. In [my runs of galaxies whose law goes off](refill.out) only 0 to 0.6 of it is back inside 30 kpc after 1 to 4 billion years ([back.out](back.out)), and that much is already in the main rows. Those galaxies are alone. In a cluster I would expect less, but I have not run it.
+  - **All the cold matter back at once**, as if the law had never been on: Z3 is then only -0.04 dex, 1.8 / 1.8 to 1.9 errors, and everything PASSES in both programs. This is the row that matters. In [my runs of galaxies whose law goes off](refill.out) only 0 to 0.6 of it is back inside 30 kpc after 1 to 4 billion years ([back.out](back.out)), and that much is already in the main rows. Those galaxies are alone. **Run since, inside a cluster: [0.02 to 0.04 of it is back](BACK.md), and the discs then miss by 4.4 to 4.9 errors. This row is answered.**
   - Only one in two of the 52 discs really inside its cluster (I count three in four): 2.6 / 2.8 errors, STRAINED.
 - **All other rows at once keep the word**, Z3 3.4 to 4.7 / 3.6 to 5.1 errors off: kick 200 and 350, clusters of 1e14 and 10^14.5, slower and faster falls, no cold matter back, steps and places twice as fine. Z1 is SAFE and Z2 PASSES in every one of them.
 - **Lone galaxies and clusters do not mind** a quicker switch ([quick_alone.out](quick_alone.out)). It just does not help.
@@ -63,7 +63,7 @@ The miss at 0.1 a0 halves each time the cells are halved (2.7, then 1.4), so it 
 
 ## What it means
 
-- **This clock, as it is written, fails at any switch time:** right for lone galaxies and clusters, wrong for the discs inside clusters. Two things could still change that. The cold matter would have to come back whole (above). Or lighting would have to cost less; but the price comes from the energy, not from my hand, and a cheaper one should light the clusters too and make them too light (by hand, not run).
+- **This clock, as it is written, fails at any switch time:** right for lone galaxies and clusters, wrong for the discs inside clusters. Two things could still have changed that. The cold matter would have to come back whole; [it does not](BACK.md). Or lighting would have to cost less; but the price comes from the energy, not from my hand, and a cheaper one should light the clusters too and make them too light (by hand, not run).
 - What the test does not reach: early galaxies, which I read only at the half-light radius. With a quick switch they are right there.
 - **No win for ordinary halos** beyond the plain fact that a galaxy which brings its halo keeps its speed.
 - kappa is not derived.
