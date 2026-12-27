@@ -246,4 +246,13 @@ either class, and DSB2 finds the same with the short-range stiffness in; the sco
 not confirm had not been used on this row. With both changes of this date in, the counts that differ from Section 10 are,
 canonical / alt, PASSES 4 / 2 and FAILS 4 / 5; NO POWER is back at 9 / 10. This note quotes nothing.
 
+## 14. Note 2026-12-27, evening: PAPER72 version 1.9, and what it changes for these rules
+
+On Carl's decision of that date (`closure_2026_12_27/paper72_v1_9_final/CARLS_DECISION_2026-12-27_PAPER72_V1_9_ZENODO.md`) PAPER72 version 1.9 was
+deposited: DOI 10.5281/zenodo.25695419, a new version of the record named in Section 11. Its Section 15 grades form B on seventeen gates and carries
+both changes of Sections 12 and 13. Two things in it bear on the rules. With the dust stiffness of 2026-12-03 no static solution of the action gives
+the law in galaxies: rules 4 and 6 put it there. And the stiffness the form had before that day gives no cold component in the early universe, so the
+cosmology rows, computed for cold dust, did not hold for the form as it then stood. No complete theory is on record since 2026-12-24. This note
+quotes nothing.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.

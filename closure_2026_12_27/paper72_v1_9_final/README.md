@@ -2,7 +2,12 @@
 
 2026-12-27. Not a lane: it grades nothing and moves no word. It carries out
 [Carl's decision of 27 December](CARLS_DECISION_2026-12-27_PAPER72_V1_9_ZENODO.md) to publish version 1.9 as a new version of Zenodo record
-24667539 (version 1.8). **Deposit: not yet made.**
+24667539 (version 1.8).
+
+**Deposited on 27 December 2026: DOI [10.5281/zenodo.25695419](https://doi.org/10.5281/zenodo.25695419)**, record created 18:57:40 UTC, open access.
+The public record was read back: PDF 418295 bytes (md5 23e99fd145448c16028e2f97a2d48bef) and supplement 164735977 bytes (md5
+001a0d6940f02078e69a4146a77b842e), both equal to the files committed here (public commit 2b81d1b957). The supplement holds this page as it stood
+before the deposit.
 
 PAPER72 is "The a0 Law with Cold Dark Energy Counted Once: the Form the Record Closes On, Its Gates, and What Stays Open". Version 1.8 is of
 29 November. A draft of version 1.9 of 8 December ([its kit](../../closure_2026_12_08/paper72_v1_9/README.md)) was never deposited and is

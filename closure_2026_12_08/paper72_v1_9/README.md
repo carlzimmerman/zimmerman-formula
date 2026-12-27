@@ -6,6 +6,10 @@
 **NOT DEPOSITED. A deposit needs the owner's own "publish".** The decision says, in its own words:
 **Nothing is deposited without the owner's separate "publish".** Nothing in this folder contacts Zenodo.
 
+**Note, 2026-12-27: this draft was never deposited and is replaced.** Two gate words, two scorecard words and several numbers have changed since. The
+deposited version 1.9 is DOI [10.5281/zenodo.25695419](https://doi.org/10.5281/zenodo.25695419); its kit is
+[`closure_2026_12_27/paper72_v1_9_final/`](../../closure_2026_12_27/paper72_v1_9_final/README.md). The scripts here no longer match the paper's source.
+
 - `apply_v1_9.py` applies the version 1.9 edits to the paper's TeX source, its audit script, its supplement builder and its
   Zenodo metadata (what a deposit would send), in place, each edit anchored on an exact string of the version 1.8 source.
   It refuses to run on a source that is already version 1.9.

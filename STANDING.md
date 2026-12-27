@@ -87,7 +87,7 @@ the CMB). The form was chosen "as a form, not as a pass"
 pass and not as a derivation"
 ([statement](closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md)). The law's action is the screened
 Khronon action v3s ([one page](closure_2026_11_07/FINAL_THEORY_2026_11_07.md)). Paper of record for the form: PAPER72 v1.7, DOI
-[10.5281/zenodo.24249046](https://doi.org/10.5281/zenodo.24249046). Where a block or section below presents an earlier action or an earlier form as current, this item governs.
+[10.5281/zenodo.24249046](https://doi.org/10.5281/zenodo.24249046). **Since 27 December 2026: version 1.9, DOI [10.5281/zenodo.25695419](https://doi.org/10.5281/zenodo.25695419), which grades form B on seventeen gates (9 PASSES, 5 FAILS, 3 NOT DECIDED on each footing) and says which rows of the earlier versions did not hold.** Where a block or section below presents an earlier action or an earlier form as current, this item governs.
 
 **2. The joint is closed, in the member sense.** Form B needs a sixth rule: whatever turns the falling clock (cold dust) into the
 standing clock (the law's halo, counted once). "A No-Go for the Counted-Once Halo of a Conserved Cold Field" (v1.2, DOI
