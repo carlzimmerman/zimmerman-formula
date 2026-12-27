@@ -6,6 +6,7 @@ Adapted from closure_2026_12_20/CMPL12_companion_errata/CMPL12_publish.py; new h
   python3 -B RGV7_publish.py --prepare                                       every gate but the decision gate; no network; token not read
   python3 -B RGV7_publish.py --decision <committed decision file> --check    all gates; no network; token not read
   python3 -B RGV7_publish.py --decision <committed decision file> --publish  all gates, then the new version; run once
+  ... --publish --draft <id>   the same, continuing the unpublished new-version draft an interrupted run left behind
 
 Gates. The decision file is this folder's CARLS_DECISION_<date>_RGV7_ZENODO.md, committed at HEAD as on disk and naming
 Zenodo, the record and version 7. No receipt yet. ERRATA ONLY: RGV7_previous_record_files.json pins the 16 files of
@@ -114,7 +115,7 @@ def gates(argv, run_scripts=True):
     print(f"{len(prev) + len(added)} files = {len(kept)} kept from {OLDV} on the server + {len(changed)} replaced + {len(added)} added; metadata {meta['version']}")
     return mode, meta, perm, prev, dict(changed, **added), kept
 
-def publish(meta, perm, prev, local_paths, kept):
+def publish(meta, perm, prev, local_paths, kept, draft=None):
     spec = importlib.util.spec_from_file_location("dr4rec1pub", HELP); H = importlib.util.module_from_spec(spec); spec.loader.exec_module(H)
     req, BASE = H.req, H.BASE; tok = H.token()
     def listing(dep_id):
@@ -123,19 +124,24 @@ def publish(meta, perm, prev, local_paths, kept):
     live, _ = listing(OLD)
     if live != prev: sys.exit(f"the live version ({OLD}) does not serve the pinned files; nothing created")
     want = dict(kept); want.update({n: (md5(rd(p)), len(rd(p))) for n, p in local_paths.items()})
-    st, d = req("POST", f"{BASE}/deposit/depositions/{OLD}/actions/newversion", tok, tries=3)
-    if st not in (200, 201): sys.exit(f"newversion failed [{st}] {d}")
-    st, dr = req("GET", d["links"]["latest_draft"], tok, tries=6)
+    if draft is None:
+        st, d = req("POST", f"{BASE}/deposit/depositions/{OLD}/actions/newversion", tok, tries=3)
+        if st not in (200, 201): sys.exit(f"newversion failed [{st}] {d}")
+        url = d["links"]["latest_draft"]
+    else: url = f"{BASE}/deposit/depositions/{draft}"
+    st, dr = req("GET", url, tok, tries=6)
     if st != 200: sys.exit(f"cannot fetch the new draft [{st}]")
+    if dr.get("submitted") or str(dr.get("conceptrecid")) != "21845411": sys.exit(f"{dr.get('id')} is not an unpublished draft of this record")
     dep_id = dr["id"]; bucket = dr["links"]["bucket"]; gone = 0
     for f in dr.get("files", []):
         n = f["filename"]; c = f.get("checksum", "").replace("md5:", "")
-        if n not in kept or kept[n][0] != c:
+        if n not in want or want[n][0] != c:
             req("DELETE", f"{BASE}/deposit/depositions/{dep_id}/files/{f['id']}", tok, tries=3); gone += 1
     print(f"new-version draft {dep_id}; {len(dr.get('files', []))} files in it, {gone} removed, {len(dr.get('files', [])) - gone} kept")
     for n, p in local_paths.items():
+        if listing(dep_id)[0].get(n) == want[n]: print(f"  {n}: already in the draft with the right checksum"); continue
         st, up = req("PUT", f"{bucket}/{n}", tok, raw=rd(p), ctype="application/octet-stream", tries=3)
-        if st not in (200, 201): sys.exit(f"upload failed {n} [{st}]; draft {dep_id} left unpublished")
+        if st not in (200, 201) and listing(dep_id)[0].get(n) != want[n]: sys.exit(f"upload failed {n} [{st}]; draft {dep_id} left unpublished")
     got, _ = listing(dep_id)
     if got != want: sys.exit(f"draft files differ from pinned + local ({len(got)} vs {len(want)}); draft {dep_id} left unpublished")
     st, _ = req("PUT", f"{BASE}/deposit/depositions/{dep_id}", tok, data={"metadata": meta}, tries=6)
@@ -156,4 +162,4 @@ def publish(meta, perm, prev, local_paths, kept):
 if __name__ == "__main__":
     mode, meta, perm, prev, local_paths, kept = gates(sys.argv[1:])
     if mode != "--publish": print(f"{mode}: gates passed{' (decision gate not run)' if mode == '--prepare' else ''}; Zenodo not contacted, token not read"); sys.exit(0)
-    publish(meta, perm, prev, local_paths, kept)
+    publish(meta, perm, prev, local_paths, kept, sys.argv[sys.argv.index("--draft") + 1] if "--draft" in sys.argv else None)
