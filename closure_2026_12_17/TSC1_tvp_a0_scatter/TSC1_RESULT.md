@@ -52,3 +52,18 @@ Measured (SB2, correlated noise): sigma_int = 0.176 dex, beta = +0.120 +- 0.035.
 - Sky directions are random (SPARC carries no coordinates), 200 realisations, seed 1217.
 - MUTATE uses point values (no in-galaxy averaging); the script reports averaging is not a no-op
   there. The mutation's purpose is only to show the verdict flips at a galaxy-scale length.
+
+## Added 27 December 2026: the alt footing
+
+The numbers above use Omega_Lambda = 0.685, that is the canonical footing only; the page gives that number but does not name the footing. `tsc1_alt.py` runs the same program,
+unchanged, with Omega_Lambda = 1 (`tsc1_alt.out`, 7/7 PASS; run twice, same output). The verdict is the same: `TVP-PREDICTS-NO-SCATTER` / `BETA-ZERO`.
+
+| quantity | canonical | alt |
+|---|---|---|
+| thermal length L_T | 33.8 Gpc | 27.9 Gpc |
+| R-LOC sigma_int, V: median / 95th pct (dex) | 2.9e-04 / 8.7e-04 | 3.8e-04 / 1.3e-03 |
+| R-LOC sigma_int, S: median / 95th pct (dex) | 6.8e-04 / 1.8e-03 | 8.0e-04 / 2.1e-03 |
+| R-LOC beta, abs 95th pct, V / S (dex/dex) | 9.2e-05 / 1.9e-04 | 1.7e-04 / 2.3e-04 |
+
+So the bound on the scatter that TVP allows is 1.8e-3 dex on canonical and 2.1e-3 on alt; the 0.176 dex of SB2 stays eighty to a hundred times larger. The flagship paper up to version 1.23 gave the canonical bound for both
+footings. Information only; adopts nothing; no gate word moves; frozen v3s kappa = 1/2 FITTED; footings never pooled.
