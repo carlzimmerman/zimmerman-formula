@@ -49,7 +49,7 @@ boxes = [
 for x, y, w, h, txt in boxes:
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.08",
                                 fc="#eef3f8", ec="#2c4b6b", lw=1.0))
-    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=9.0)
+    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=8.0 if "TVP-T" in txt else 9.0)   # the widest text; at 9.0 it runs over its box
 
 for x0, x1 in [(2.22, 2.52), (4.62, 4.92), (7.02, 7.42)]:
     ax.add_patch(FancyArrowPatch((x0, 2.32), (x1, 2.32), arrowstyle="-|>", mutation_scale=11, lw=1.0, color="#2c4b6b"))
@@ -173,31 +173,22 @@ plt.close(fig)
 
 # ---------------------------------------------------------------- gate board
 fig, ax = plt.subplots(figsize=(9.2, 3.55))
-ax.set_xlim(0, 17); ax.set_ylim(0, 3.5); ax.axis("off")
+ax.set_xlim(0, 17.1); ax.set_ylim(0, 3.5); ax.axis("off")
 gates = [("G1", "PASS"), ("G3", "PASS"), ("G4", "PASS"), ("G5", "PASS"), ("G6", "PASS"),
          ("G7", "PASS"), ("G8", "PASS"), ("G9", "PASS"), ("G14", "PASS"),
          ("G0b", "FAILS"), ("G2", "FAILS"), ("G10c", "FAILS"), ("G11a", "FAILS"),
-         ("G12", "ND/FAILS"), ("G13a", "ND"), ("G15", "ND"), ("G16", "ND")]   # canonical/alt where the footings differ
-word = lambda s, foot: (s.split("/") * 2)[foot]
-for foot, want in ((0, (9, 4, 4)), (1, (9, 5, 3))):
-    assert len(gates) == 17 and tuple(sum(word(s, foot) == w for _, s in gates) for w in ("PASS", "FAILS", "ND")) == want
+         ("G12", "FAILS"), ("G13a", "ND"), ("G15", "ND"), ("G16", "ND")]   # the same words on both footings since 2026-12-26
+assert len(gates) == 17 and tuple(sum(q == w for _, q in gates) for w in ("PASS", "FAILS", "ND")) == (9, 5, 3)
 colors = {"PASS": "#cfe8cf", "FAILS": "#f3c4c4", "ND": "#d9d9d9"}
 edge = {"PASS": "#2e6b34", "FAILS": "#8b1a1a", "ND": "#555555"}
 for i, (name, st) in enumerate(gates):
     x = 0.1 + i * 1.0
-    if "/" in st:   # upper half canonical, lower half alt
-        for foot, y, y1 in ((1, 1.25, 1.25), (0, 1.725, 2.2)):   # no line between the halves: it would strike through the name
-            ax.add_patch(Rectangle((x, y), 0.9, 0.475, fc=colors[word(st, foot)], ec="none"))
-            ax.plot([x, x, x + 0.9, x + 0.9], [1.725, y1, y1, 1.725], color=edge[word(st, foot)], lw=0.9, solid_capstyle="butt", solid_joinstyle="miter")
-        ax.text(x + 0.45, 0.72, f"{word(st, 0)} (can.)\n{word(st, 1)} (alt)", ha="center", va="center", fontsize=6.6, linespacing=1.25)
-    else:
-        ax.add_patch(Rectangle((x, 1.25), 0.9, 0.95, fc=colors[st], ec=edge[st], lw=0.9))
-        ax.text(x + 0.45, 0.72, st, ha="center", va="center", fontsize=7.4, rotation=0)
+    ax.add_patch(Rectangle((x, 1.25), 0.9, 0.95, fc=colors[st], ec=edge[st], lw=0.9))
+    ax.text(x + 0.45, 0.72, st + ("\n(fragile)" if name == "G12" else ""), ha="center", va="center", fontsize=7.4, linespacing=1.25)
     ax.text(x + 0.45, 1.73, name, ha="center", va="center", fontsize=9.0, weight="bold")
-ax.text(0.1, 3.12, "The 17-row gate card at 2026-12-22", fontsize=11, weight="bold")
-ax.text(0.1, 2.75, "canonical:  9 PASS   ·   4 FAILS (G0b POSTULATED, G2, G10c, G11a)   ·   4 NOT DECIDED (G12, G13a, G15, G16)", fontsize=9.2)
-ax.text(0.1, 2.42, "alt:  9 PASS   ·   5 FAILS (the same four and G12)   ·   3 NOT DECIDED (G13a, G15, G16)", fontsize=9.2)
-ax.text(0.1, 0.22, "ND = NOT DECIDED.  Every row carries a final word.  Reachable maximum 11/17 on each footing; 17/17 unreachable in the frozen row set.",
+ax.text(0.1, 3.12, "The 17-row gate card at 2026-12-26, the same on both footings", fontsize=11, weight="bold")
+ax.text(0.1, 2.62, "9 PASS   ·   5 FAILS (G0b POSTULATED, G2, G10c, G11a, G12)   ·   3 NOT DECIDED (G13a, G15, G16)", fontsize=9.6)
+ax.text(0.1, 0.22, "ND = NOT DECIDED.  Every row carries a final word.  Reachable maximum 11/17; 17/17 unreachable in the frozen row set.",
         fontsize=8.3, style="italic")
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(FIG, "fig_gateboard.pdf"), bbox_inches="tight")
