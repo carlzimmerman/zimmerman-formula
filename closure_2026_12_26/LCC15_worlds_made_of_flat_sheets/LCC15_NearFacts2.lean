@@ -1,0 +1,70 @@
+import LCC15_NearFacts1
+/-! A world made of flat sheets on one slice and near one moment: what is smooth, what fits the box, what is continuous in time alike at all heights. -/
+open MeasureTheory Set Filter Topology
+open scoped ContDiff
+namespace LCC15
+open LCC1 LCC2 LCC3 LCC13
+open LCC9 (Glued)
+open NearF
+variable {k : ℕ} {w : Law} {K : Fin k → Kind} {J : Set ℝ} {A t : ℝ} {S : Story k}
+set_option linter.unusedSectionVars false
+
+namespace NearF
+section
+variable (M : Motion w K J A S) (F : Flat K J S) (ht : t ∈ J)
+include M ht
+lemma dB (x : ℝ) : deriv (LB S t) x = D 1 (lb S) (pt t x) := (der_ev (f := lb S) (fun _ h => lb_c1 M h) ht x).deriv
+lemma dN (x : ℝ) : deriv (LN S t) x = D 1 S.N (pt t x) := (der_ev (f := S.N) (fun _ h => n1 M h) ht x).deriv
+omit M in
+include F in
+lemma w_is (j : Fin k) (q : ℝ) : Lw S j t q = ww S j (pt t q) := by unfold ww; rw [spot_pt F ht]; rfl
+omit M ht in
+/-- what has no jumps at events has none along the height -/
+lemma along {f : Event → ℝ} (c : ∀ x, ContinuousAt f (pt t x)) : Continuous fun x => f (pt t x) :=
+  continuous_iff_continuousAt.2 fun x => ContinuousAt.comp (g := f) (f := pt t) (c x) (pt_cont t).continuousAt
+end
+end NearF
+
+section eqs
+variable (oJ : IsOpen J) (hA : 0 < A) (hK : Stuff K A) (M : Motion w K J A S) (F : Flat K J S) (ht : t ∈ J)
+include oJ hA hK M F ht
+theorem slc : Slc A t S where
+  B := (tst_ev (f := lb S) (fun _ h => lb_c1 M h) (g_lb M) ht).congr' (dB M ht)
+  N := (tst_ev (f := S.N) (fun _ h => n1 M h) M.glued.1 ht).congr' (dN M ht)
+  Y := (tst_ev (f := S.Y) (fun _ h => Y_c1 M h) (glue_Y M) ht).congr' fun x => (der_ev (f := S.Y) (fun _ h => Y_c1 M h) ht x).deriv
+  r := ⟨along (f := rr S) fun _ => (r_c1 M ht).continuousAt, go_round (g_r M) t, Lr_pos M ht⟩
+  b := ⟨Lb_pos M ht, fun x => Real.exp_log (Lb_pos M ht x)⟩
+  N0 := LN_pos M ht
+  Q := ⟨along (f := qq S) fun _ => (q_c1 M ht).continuousAt, go_round (g_q M) t⟩
+  P := ⟨along (f := pp S) fun _ => pp_ca M ht, go_round (g_p M) t⟩
+  X j := ⟨continuous_id.add (along (f := fun e => S.F.v j e 0) fun _ => v_ca M j ht), fun q => by
+    have : S.F.v j (pt t (q + A)) 0 = S.F.v j (pt t q) 0 := go_round (g_v M j) t q
+    unfold LX; rw [this]; ring⟩
+  w j := by
+    rw [show Lw S j t = fun q => ww S j (pt t q) from funext (w_is F ht j)]
+    exact ⟨along (f := ww S j) fun _ => w_ca M ht j, go_round (g_w M j) t⟩
+theorem near_r : Unif t (Lr S) ∧ Steep t (Lr S) := both_ev (f := rr S) oJ hA ht (fun _ h => r_c1 M h) (g_r M)
+theorem near_B : Unif t (LB S) ∧ Steep t (LB S) := both_ev (f := lb S) oJ hA ht (fun _ h => lb_c1 M h) (g_lb M)
+theorem near_B' : Unif t (fun s => deriv (LB S s)) ∧ Steep t (fun s => deriv (LB S s)) :=
+  both_as (f := D 1 (lb S)) oJ hA ht (fun _ h => D_c1 (lb_c2 M h) 1) ((g_lb M).D 1) fun _ hs => dB M hs
+theorem near_N : Unif t (LN S) ∧ Steep t (LN S) := both_ev (f := S.N) oJ hA ht (fun _ h => n1 M h) M.glued.1
+theorem near_N' : Unif t (fun s => deriv (LN S s)) ∧ Steep t (fun s => deriv (LN S s)) :=
+  both_as (f := D 1 S.N) oJ hA ht (fun _ h => D_c1 (M.n2 h) 1) (M.glued.1.D 1) fun _ hs => dN M hs
+theorem near_Y : Unif t (LY S) := (both_ev (f := S.Y) oJ hA ht (fun _ h => Y_c1 M h) (glue_Y M)).1
+theorem near_P : Unif t (LP S) := unif_ev (f := pp S) hA (fun e he => pp_ca M (by rwa [he])) (g_p M)
+theorem near_Q : Unif t (LQ S) ∧ Steep t (LQ S) := both_ev (f := qq S) oJ hA ht (fun _ h => q_c1 M h) (g_q M)
+theorem near_X (j : Fin k) : Unif t (LX S j) := fun ε hε => by
+  filter_upwards [unif_ev (f := fun e => S.F.v j e 0) (t := t) hA (fun e he => v_ca M j (by rwa [he])) (g_v M j) ε hε] with s hs x
+  have := hs x
+  unfold LX; rwa [add_sub_add_left_eq_sub]
+theorem near_w (j : Fin k) : Unif t (Lw S j) :=
+  unif_congr (by filter_upwards [oJ.mem_nhds ht] with s hs using w_is F hs j) (unif_ev (f := ww S j) hA (fun e he => w_ca M (by rwa [he]) j) (g_w M j))
+end eqs
+
+/-- rest mass and charge of the bits -/
+theorem stuff_flat (hK : Stuff K A) (j : Fin k) : Continuous (Km K j) ∧ Function.Periodic (Km K j) A ∧ (∀ q, 0 ≤ Km K j q) ∧ Continuous (Kc K j) ∧ Function.Periodic (Kc K j) A ∧ ∀ q, 0 ≤ Kc K j q * (K j).f := by
+  have c : Continuous fun q => place (pt 0 q) := by
+    have := pt_cont 0
+    unfold place; fun_prop
+  exact ⟨(hK.smooth j).1.comp c, go_round (hK.glued j).1 0, fun q => (hK.pos j _).1, (hK.smooth j).2.comp c, go_round (hK.glued j).2 0, fun q => (hK.pos j _).2⟩
+end LCC15
