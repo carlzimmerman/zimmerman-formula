@@ -1305,6 +1305,9 @@ CJS15 = "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/paper72_v1_
 # The scorecard as it stood before its words were placed for the adopted form on 2026-11-29 (origin commit 3a9eff9cb7): the counts
 # of Section 9.2 are that file's, for the crossing-speed joint. Its only changes since version 1.7 are two dated paragraphs.
 CJS17 = "closure_2026_11_29/paper72_v1_8/CJ1_SCORECARD_before_placement_2026-11-29.md"
+# The scorecard and its audit as placed on 2026-11-29 (public commit ff652c3e84), read by git blob: since 2026-12-27 the live scorecard reads
+# FAILS on row 35 and NO POWER on row 37, so what version 1.8 says of the words, counts and audit of that day is read from that day's files.
+CJS29 = "blob:f4e3130e14004746a04051c4c4dcd3b924ae5a6c"; CJO29 = "blob:e71aa53c5702aa9dc4cb704dde330860d40f7ca1"
 FRZ4 = D13 + "FRZ4_forest_flux_graded/RESULT.md"; FRZ5 = D13 + "FRZ5_forest_nuisance_refit/RESULT.md"
 FRZ6 = D13 + "FRZ6_forest_flux_candidate_graded/RESULT.md"; FRZ6a = D13 + "FRZ6_forest_flux_candidate_graded/AMENDMENT_A1.md"
 FZ1 = D13 + "FRZ6Z_zenodo_record/frz6z_deposit_receipt.json"; FZ2 = D13 + "FRZ6Z_zenodo_record/frz6z_v2_deposit_receipt.json"
@@ -2117,7 +2120,7 @@ L += [
  ("Version 1.6: the table gives the counts after CJ1's sixteenth update (Section~12.6)", CJS, "The counts move by one (FAILS 2, DEPENDS ON AN UNTESTED ASSUMPTION 6) and the lists follow."),
  ("Version 1.6: the table gives the counts after CJ1's sixteenth update (Section~12.6)", CJS, "The counts move by one (FAILS 3, NO POWER 8) and the fails list follows."),
  ("Version 1.6: the halo stars, and the ultra-faints with M31's bright dwarfs, are no longer among them either (rows 28 and 35, Section~12.6)", CJS, "No longer listed: Milky Way halo stars at 40 to 55 kpc with the measured RR Lyrae slope (28)."),
- ("Version 1.6: the halo stars, and the ultra-faints with M31's bright dwarfs, are no longer among them either (rows 28 and 35, Section~12.6)", CJS, "No longer listed: the ultra-faints and M31's bright dwarfs (35)."),
+ ("Version 1.6: the halo stars, and the ultra-faints with M31's bright dwarfs, are no longer among them either (rows 28 and 35, Section~12.6)", CJS29, "No longer listed: the ultra-faints and M31's bright dwarfs (35)."),
  ("Version 1.6: the run has been made and FAILS on both footings (Section~12.3).", BJR, "The run finished after PAPER72 v1.5 was deposited, so that version says the flux level had not been run."),
  ("Version 1.6: both have landed (Sections~12.1 and 12.2).", XJR, "It landed after PAPER72 v1.5 was deposited, so it is not in that version."),
  # our own estimates
@@ -2290,7 +2293,7 @@ V8GE = V8D + "RGE1_euclid_lens_rows_adopted_rule/RESULT.md"; V8GEO = V8D + "RGE1
 V8GK = V8D + "RGK1_kids_stack_rows_adopted_rule/RESULT.md"; V8GKL = V8D + "RGK1_kids_stack_rows_adopted_rule/"
 V8SW = V8D + "SWA1_scorecard_words_adopted_form/DRAFT_WORDS.md"; V8SWP = V8D + "SWA1_scorecard_words_adopted_form/swa1_check_PLACED.out"
 V8N = V8D + "paper72_v1_8/README.md"
-V8CJO = "closure_2026_11_13/CJ1_candidate_completion/cj1_audit.out"
+V8CJO = CJO29
 V8XJ = "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/RESULT.md"
 V8XJC = "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/COMPLETED_FORM_V2_CANDIDATE.md"
 V8XJR = "closure_2026_11_14/XJ1R_blind_caustic_junction/RESULT_BLIND.md"
@@ -2310,8 +2313,8 @@ L += [
  ("The scorecard as it stood before the placement is kept beside this version's script", CJS17, "The audit reads 189 of 189."),
  # the abstract and the paragraph on what changed
  ("The form now has two fitted constants and one chosen integer.", V8F, "Two fitted constants and one chosen integer."),
- ("the scorecard reads FAILS on three rows on the canonical footing and four on the alternative", CJS, "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 3;"),
- ("the scorecard reads FAILS on three rows on the canonical footing and four on the alternative", CJS, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 4;"),
+ ("the scorecard reads FAILS on three rows on the canonical footing and four on the alternative", CJS29, "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 3;"),
+ ("the scorecard reads FAILS on three rows on the canonical footing and four on the alternative", CJS29, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 4;"),
  ("the joint is not constructible in form B's action family", V8JCL, "it is NOT CONSTRUCTIBLE in form B's action family."),
  ("and five of 45 changed", V8DECC, "Five words change, canonical / alt:"),
  # 9, 13: the dated additions
@@ -2412,15 +2415,15 @@ L += [
  ("13, KiDS host-free lenses & NOT GRADED FOR THIS FORM & NO POWER", V8DECC, "| 13, KiDS host-free lenses | NOT GRADED FOR THIS FORM | NO POWER |"),
  ("EQUALS THE LAW (the form is the law's own layout there) & 14 & 14", CJS, "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4;"),
  ("EQUALS THE LAW (the form is the law's own layout there) & 14 & 14", CJS, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4;"),
- ("NO POWER & 9 & 10", CJS, "NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 3;"),
- ("NO POWER & 9 & 10", CJS, "NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 4;"),
+ ("NO POWER & 9 & 10", CJS29, "NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 3;"),
+ ("NO POWER & 9 & 10", CJS29, "NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 4;"),
  ("DEPENDS ON AN UNTESTED ASSUMPTION & 6 & 6", CJS, "PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 5;"),
  ("PASSES & 5 & 3", CJS, "DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 5; FAILS ON COVERAGE ONLY 1. Total 45."),
- ("PASSES & 5 & 3", CJS, "NO POWER 10; FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45."),
+ ("PASSES & 5 & 3", CJS29, "NO POWER 10; FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45."),
  ("NOT GRADED FOR THIS FORM & 4 & 4", CJS, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 10;"),
- ("FAILS & 3 & 4", CJS, "NO POWER 9; FAILS 3; PASSES TRIVIALLY 3;"),
- ("FAILS & 3 & 4", CJS, "NO POWER 10; FAILS 4; PASSES TRIVIALLY 3;"),
- ("PASSES TRIVIALLY (the form equals the reference there) & 3 & 3", CJS, "FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3;"),
+ ("FAILS & 3 & 4", CJS29, "NO POWER 9; FAILS 3; PASSES TRIVIALLY 3;"),
+ ("FAILS & 3 & 4", CJS29, "NO POWER 10; FAILS 4; PASSES TRIVIALLY 3;"),
+ ("PASSES TRIVIALLY (the form equals the reference there) & 3 & 3", CJS29, "FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3;"),
  ("FAILS ON COVERAGE ONLY & 1 & 1", CJS, "PASSES 5; FAILS ON COVERAGE ONLY 1. Total 45."),
  ("reads ROW FAILS WITH THE EXACT JUNCTION on both footings", V8WL, "| Row 25 summary (WLJ1's gate rule) | ROW FAILS WITH THE EXACT JUNCTION | ROW FAILS WITH THE EXACT JUNCTION |"),
  ("fails one of the two failing gates by itself: its gap to DES is 2.159 / 2.105 widths against a line of 2", V8WL, "| REF can | 2e-16 | 0 | 0 | 156.18 (0.00315) | 1.481 / 2.159 |"),
@@ -2763,6 +2766,8 @@ def ws(s): return re.sub(r"\s+", " ", s)
 _cache = {}
 def src(path):
     """working-tree file, plus the copies at HEAD and at origin/main (another session may hold the newer one)."""
+    if path.startswith("blob:") and path not in _cache:      # one fixed version of a file, by its git id
+        _cache[path] = subprocess.run(["git", "-C", ROOT, "cat-file", "blob", path[5:]], capture_output=True, text=True, check=True).stdout
     if path not in _cache:
         t = ""
         fp = os.path.join(ROOT, path)
@@ -2777,6 +2782,8 @@ def committed(path):
     """committed at HEAD or on origin/main, and (v1.1) the working-tree copy, if there is one, equals a committed copy:
     a literal must not pass from an uncommitted edit. PAPER72's own files are exempt from the second clause (this version
     changes them); a literal read from them must still be in a committed copy, which the deposited block of its .zenodo.json is."""
+    if path.startswith("blob:") and path not in _ccache:
+        _ccache[path] = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", path[5:]], capture_output=True).returncode == 0
     if path not in _ccache:
         refs = [r for r in ("HEAD", "origin/main")
                 if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", f"{r}:{path}"], capture_output=True).returncode == 0]

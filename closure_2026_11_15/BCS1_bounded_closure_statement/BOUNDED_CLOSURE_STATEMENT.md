@@ -241,7 +241,7 @@ the same row, keep NO POWER. Section 3 lists both as high without power; for the
 budget behind it had left out the short-range stiffness of the form's own action. With it in, they sit above the form by
 +1.18 [+0.39, +2.05] / +1.18 [+0.38, +2.02] dex (DSB2; not blind, one program). For the adopted form the scorecard now
 counts, canonical / alt, NO POWER 8 / 9 and FAILS 4 / 5, the rest as in the note of 2026-11-29, night. The rows that fail
-on both footings are 20, 25, 35 and 36; on alt also 21. This note quotes nothing.
+on both footings are 20, 25, 35 and 36; on alt also 21. This note quotes nothing.<br><br>**Note 2026-12-27, later: two kinds of galaxy no longer count as a pass.** On Carl's second decision of that date (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_37_NO_POWER.md`) the scorecard's row 37, Coma's diffuse galaxies and the Milky Way's classical dwarfs, reads NO POWER on both footings; until then it read PASSES. The blind DSB1 could not have seen a miss by a factor of two there, and DSB2 finds the same with the stiffness in. Section 2 lists the row among the passes with fragile power; that no longer holds. The scorecard now counts, canonical / alt, PASSES 4 / 2, NO POWER 9 / 10 and FAILS 4 / 5, the rest as in the note of 2026-11-29, night. This note quotes nothing.
 
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
@@ -286,7 +286,7 @@ candidate (rows 14, 16, 21).
 the settled radius), nine massive spirals on canonical (row 4) and two Milky Way rows (29, 30) under "With fragile
 power only, and none confirmed by an independent blind re-grade". Its other two rows that read PASSES are the forest
 holds of Section 3 (row 22) and two dwarf classes that sit inside their interval only with the systematics budget
-(row 37).
+(row 37). (Since 2026-12-27 row 37 reads NO POWER; see the second note of that date near the top.)
 
 **The count** (the scorecard, the same on both footings): "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 6; NO
 POWER 8; FAILS 2; PASSES TRIVIALLY 5; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total

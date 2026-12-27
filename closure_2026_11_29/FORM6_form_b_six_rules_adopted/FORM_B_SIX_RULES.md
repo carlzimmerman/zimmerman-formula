@@ -237,4 +237,13 @@ stiffness of the form's own action (L* = 25 pc); with it in, the ultra-faints si
 +1.18 [+0.38, +2.02] dex (DSB2; not blind, one program). Of the counts in Section 10 two change, canonical / alt: NO POWER
 8 / 9 and FAILS 4 / 5. This note quotes nothing.
 
+## 13. Note 2026-12-27, later: the scorecard's row 37 reads NO POWER
+
+On Carl's second decision of that date (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_37_NO_POWER.md`)
+the word of Coma's diffuse galaxies and of the Milky Way's classical dwarfs changed from PASSES to NO POWER, on both footings.
+The cause is not rule 6, which does not touch them (Section 9). The blind DSB1 could not have seen an offset of 0.30 dex in
+either class, and DSB2 finds the same with the short-range stiffness in; the scorecard's rule for a hit that a blind build does
+not confirm had not been used on this row. With both changes of this date in, the counts that differ from Section 10 are,
+canonical / alt, PASSES 4 / 2 and FAILS 4 / 5; NO POWER is back at 9 / 10. This note quotes nothing.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.

@@ -7,7 +7,7 @@ changed.**
 `closure_2026_11_29/OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md`), and the scorecard now carries these
 words. The text below is the draft as approved; this note is the only change since (the decision file's hash is of the
 draft without it). `swa1_check.py --placed` (output `swa1_check_PLACED.out`) checks that the live scorecard carries
-the proposed word on every row and the proposed counts.<br><br>**Note 2026-12-27.** On Carl's decision of that date (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`) row 35's word changed from NO POWER to FAILS on the live scorecard. The draft below is left as it was; `--placed` now reads the scorecard as it was placed on 29 November, by its git blob.
+the proposed word on every row and the proposed counts.<br><br>**Note 2026-12-27.** On Carl's decision of that date (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`) row 35's word changed from NO POWER to FAILS on the live scorecard, and later the same day row 37's from PASSES to NO POWER (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_37_NO_POWER.md`). The draft below is left as it was; `--placed` now reads the scorecard as it was placed on 29 November, by its git blob.
 
 2026-11-29. Drafted by the lead on the owner's "Yes, draft them". The scorecard
 (`closure_2026_11_13/CJ1_candidate_completion/SCORECARD.md`) placed its words for the crossing-speed joint with FZS1's

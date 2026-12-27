@@ -227,6 +227,16 @@ CHECKS = [
     (35, DSB2 + "CARLS_DECISION_2026-12-27_ROW_35_FAILS.md", "reads FAILS on both footings"),
     (35, DSB2 + "CARLS_DECISION_2026-12-27_ROW_35_FAILS.md", "+1.18 [+0.39, +2.05]"),
     (35, DSB2 + "CARLS_DECISION_2026-12-27_ROW_35_FAILS.md", "+1.18 [+0.38, +2.02]"),
+    # row 37, on Carl's second decision of 2026-12-27
+    (37, DSB2 + "CARLS_DECISION_2026-12-27_ROW_37_NO_POWER.md", "reads NO POWER on both footings"),
+    (37, C10 + "DSB1_dwarf_systematics_blind/FROZEN_CRITERIA.md", "reads NO POWER instead of B CONSISTENT"),
+    (37, C10 + "DSB1_dwarf_systematics_blind/RESULT.md", "+0.258 [-0.670, +0.726]"),
+    (37, C10 + "DSB1_dwarf_systematics_blind/RESULT.md", "+0.227 [-0.664, +0.691]"),
+    (37, C10 + "DSB1_dwarf_systematics_blind/RESULT.md", "+0.167 [-0.264, +0.596]"),
+    (37, C10 + "DSB1_dwarf_systematics_blind/RESULT.md", "+0.134 [-0.305, +0.570]"),
+    (37, DSB2 + "RESULT.md", "+0.258 [-0.670, +0.726] / +0.228 [-0.664, +0.691]"),
+    (37, DSB2 + "RESULT.md", "+0.184 [-0.257, +0.635] / +0.153 [-0.295, +0.616]"),
+    (37, C09 + "RB2_form_b_hosted_rows/RESULT.md", "[+0.105, +0.547] / [+0.062, +0.509]"),
 ]
 WORDS = ["PASSES TRIVIALLY", "FAILS ON COVERAGE ONLY", "EQUALS THE LAW", "NO POWER",
          "DEPENDS ON AN UNTESTED ASSUMPTION", "NOT GRADED FOR THIS FORM", "PASSES", "FAILS"]
