@@ -12,6 +12,8 @@
 
 Word 1 is FRAGILE in both. **A later look, which has no vote, brings the two together:** see "Where the two programs meet".
 
+**Mended on 2026-12-27:** the first program gave every real cluster a squeeze that is too weak by 0.22 stretches (3.14 instead of 3.36 near the Sun): a wrong sign of ours. With the right one it reads F = 1.11 +- 0.05 with nothing free (was 1.19) and 0.87 +- 0.08 with a constant free (as before). **No word changes, and it is FRAGILE by the same two rows.** The first program's numbers below stand as first read; the new ones are in [TID4](../TID4_the_right_sign_in_the_squeeze/RESULT.md). The second program had the right sign.
+
 **What both programs see.** Star clusters are drawn out along the disc, and far more than the galaxies' law would leave in a cluster born round: that answer lies 24 and 21 counting errors away. (The changes in the list move F much more than these errors, see the range below.) The long axis lies in the plane of the disc (0.6 +- 0.8 degrees in the first program, 0.2 in the second). The middle is round and the flattening grows outward. Clusters seen from the side are flatter than those seen end on. Ring by ring the two programs read the same shapes.
 
 **What only the first one shows by the fixed rules.** That the flattening also changes from cluster to cluster as the tide asks: more where the disc presses harder, and with size, mass and age. Without that, clusters could be flat for another reason, say from birth. So by our rules this test does not say that the tide shapes them, and it does not rule the galaxies' law out. TID1's drift rules the law out. It does not say what makes the clusters flat.

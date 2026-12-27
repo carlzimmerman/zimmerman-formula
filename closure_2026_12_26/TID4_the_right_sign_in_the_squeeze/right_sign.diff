@@ -1,0 +1,18 @@
+--- TID1_does_the_tide_move_small_star_clusters/tid1_nbody.py
++++ the same with the right sign: TID1_does_the_tide_move_small_star_clusters/tid1_nbody.py
+@@ -6 +6 @@
+-A_, B_ = 15.3e-3, -11.9e-3; OM = A_ - B_; TX = 4 * A_ * OM; nu2 = lambda rho=.1: 4 * np.pi * G * rho - 2 * (A_ ** 2 - B_ ** 2)      # Oort's numbers; stars and gas near the Sun 0.1 Msun/pc^3
++A_, B_ = 15.3e-3, -11.9e-3; OM = A_ - B_; TX = 4 * A_ * OM; nu2 = lambda rho=.1: 4 * np.pi * G * rho + 2 * (A_ ** 2 - B_ ** 2)      # Oort's numbers; stars and gas near the Sun 0.1 Msun/pc^3
+--- TID2_the_shape_of_star_clusters/tid2_lib.py
++++ the same with the right sign: TID2_the_shape_of_star_clusters/tid2_lib.py
+@@ -11 +11 @@
+-    l, b, D = np.radians(l), np.radians(b), np.asarray(D) / 1e3; R = np.hypot(R0 - D * np.cos(b) * np.cos(l), D * np.cos(b) * np.sin(l)); z = abs(D * np.sin(b) + .02); rho = .041 * np.exp(-(R - R0) / 3.15 - z / .15) + .043 * np.exp(-(R - R0) / 2.6 - z / .3) + .012 * (R0 / R) ** 2; return (4 * np.pi * GN * rho * (R / R0) ** 2 - 1.85e-4) / TX, R, z
++    l, b, D = np.radians(l), np.radians(b), np.asarray(D) / 1e3; R = np.hypot(R0 - D * np.cos(b) * np.cos(l), D * np.cos(b) * np.sin(l)); z = abs(D * np.sin(b) + .02); rho = .041 * np.exp(-(R - R0) / 3.15 - z / .15) + .043 * np.exp(-(R - R0) / 2.6 - z / .3) + .012 * (R0 / R) ** 2; return (4 * np.pi * GN * rho * (R / R0) ** 2 + 1.85e-4) / TX, R, z
+--- TID2_the_shape_of_star_clusters/tid2_swing.py
++++ the same with the right sign: TID2_the_shape_of_star_clusters/tid2_swing.py
+@@ -10 +10 @@
+-def sq(z): z = abs(z) / 1e3; rho = .041 * np.exp(-(R - R0) / 3.15 - z / .15) + .043 * np.exp(-(R - R0) / 2.6 - z / .3) + .012 * (R0 / R) ** 2; return (4 * np.pi * GN * rho * (R / R0) ** 2 - 1.85e-4) / TX
++def sq(z): z = abs(z) / 1e3; rho = .041 * np.exp(-(R - R0) / 3.15 - z / .15) + .043 * np.exp(-(R - R0) / 2.6 - z / .3) + .012 * (R0 / R) ** 2; return (4 * np.pi * GN * rho * (R / R0) ** 2 + 1.85e-4) / TX
+@@ -12 +12 @@
+-for i in range(len(c)): r = .041 * np.exp(-(R[i] - R0) / 3.15 - G / 150) + .043 * np.exp(-(R[i] - R0) / 2.6 - G / 300) + .012 * (R0 / R[i]) ** 2; n2 = ((4 * np.pi * GN * r * (R[i] / R0) ** 2 - 1.85e-4) / TX) * TR[i]; KZ[i] = np.r_[0, np.cumsum(.5 * (n2[1:] + n2[:-1]))]
++for i in range(len(c)): r = .041 * np.exp(-(R[i] - R0) / 3.15 - G / 150) + .043 * np.exp(-(R[i] - R0) / 2.6 - G / 300) + .012 * (R0 / R[i]) ** 2; n2 = ((4 * np.pi * GN * r * (R[i] / R0) ** 2 + 1.85e-4) / TX) * TR[i]; KZ[i] = np.r_[0, np.cumsum(.5 * (n2[1:] + n2[:-1]))]
