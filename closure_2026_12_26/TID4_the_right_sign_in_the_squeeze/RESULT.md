@@ -36,3 +36,5 @@ All numbers and all words side by side: [compare.out](compare.out). The program 
 
 ## Which numbers to quote
 The numbers with the right sign, from this page. The words that count are still the ones both programs give. The second programs for shapes and hearts are not touched.
+
+**Published:** the paper on TID1 to TID4 is on Zenodo, doi:10.5281/zenodo.25686331 (TIDN, version 1.0, 27 December 2026). No word here changes.

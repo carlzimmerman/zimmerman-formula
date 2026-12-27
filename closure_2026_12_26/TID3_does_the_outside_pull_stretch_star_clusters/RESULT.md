@@ -110,3 +110,5 @@ It is no evidence for dark matter, and no win for our own form B: ordinary gravi
 - The rules do not say clearly how the middle ring is to be read alone. Our program left its level free (0.05 to 0.24, +- 0.2), the second writer left nothing free. With nothing free ours would lie beyond MOND: 0.086, where 0.063 to 0.079 is asked.
 
 Programs and outputs: `tid3_gpu.py` (clusters), `tid3_still.py` (the physics without a tide), `tid3_skies.py` (made-up skies), `tid3_read.py` (the reading), `tid3_after.py`, `tid3_attack.py`, `tid3_dense.py`, `tid3_reader.py`, `tid3_more_skies.py`, `tid3_common.py`, `tid3_second.py`, `tid3_crossed.py` (after it, no vote), `BLIND/` (the second program).
+
+**Published:** the paper on TID1 to TID4 is on Zenodo, doi:10.5281/zenodo.25686331 (TIDN, version 1.0, 27 December 2026). No word here changes.

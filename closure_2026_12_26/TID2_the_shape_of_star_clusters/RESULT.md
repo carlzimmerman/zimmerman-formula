@@ -105,3 +105,5 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 - For half an hour this page gave the second program's range as 0.51 to 2.38, without twice the errors that the first one's range has. Mended the same evening.
 
 Programs and outputs: `tid2_gpu.py`, `tid2_law.py` (clusters), `tid2_ask.py` (what is asked), `tid2_skies.py` (made-up skies), `tid2_read.py` (the reading), `tid2_after.py`, `tid2_attack.py`, `tid2_young.py`, `tid2_young_ask.py`, `tid2_howlong.py`, `tid2_onecurve.py`, `tid2_swing.py`, `tid2_common.py` (after it, no vote), `BLIND/` (the second program).
+
+**Published:** the paper on TID1 to TID4 is on Zenodo, doi:10.5281/zenodo.25686331 (TIDN, version 1.0, 27 December 2026). No word here changes.
