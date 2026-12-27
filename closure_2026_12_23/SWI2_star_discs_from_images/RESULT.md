@@ -54,7 +54,7 @@ Gas without extra pull mends the trend and spoils the small galaxies, so "gravit
 
 - **Star masses, star sizes and colour gradients are not the reason why the law on ordinary matter alone misses these edges,** short of the faults listed above. GSH1's trend is not an error of the light.
 - **What was asked, why would gravity care what mass is made of: it need not.** The extra pull behaves as something of its own that goes with the stars, not with the gas now in the disc. Halos tied to star mass do this; that is the ordinary picture, known to others, and no proof of it. Whatever else remembers how a disc was made would do.
-- **For form B:** a cold dark energy part beside the law is not tested here. It would have to follow the stars at one ordinary mass.
+- **For form B:** a cold dark energy part beside the law is not tested here. It would have to follow the stars at one ordinary mass. **[Corrected 27 December 2026: for form B as adopted this is wrong. By its rule 6 the cold part of a lone disc is the law's own halo, unscaled, out to the third caustic, farther than any disc here reaches. So form B forecasts the same edge speeds as the law on ordinary matter alone, and this miss counts against it too.]**
 - The age clue stays weak: +0.078 +- 0.042 on 94 curves beside gas share and size.
 - Gates are Carl's decision. This lane moves none, and is not run again on these galaxies.
 

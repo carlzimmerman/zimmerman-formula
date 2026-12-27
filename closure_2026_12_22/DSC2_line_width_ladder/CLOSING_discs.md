@@ -4,6 +4,8 @@ Written 2026-12-22 from APF1, DSC1, DSC2 and GSH1 with its addendum A2; amended 
 
 This concerns the law acting on ordinary matter ALONE. It does not test a version of the theory with a cold component beside it.
 
+**Corrected 27 December 2026.** Form B is not such a version for a lone disc. By its rule 6 the cold component of a slow system is the law's own halo, unscaled, out to the third caustic, and no disc here reaches that far. So form B forecasts the same speeds as the law on ordinary matter alone, and what is said below counts for form B too.
+
 ## The answer in three lines
 
 - **Asked one at a time, level and spread do not choose. Asked together with gas share, discs come out nearer to ordinary halos** (THQ1, 7,904 discs: HALOS NEARER, FRAGILE, both footings, both programs). To answer all three the law wants half of the measured gas to be missing.

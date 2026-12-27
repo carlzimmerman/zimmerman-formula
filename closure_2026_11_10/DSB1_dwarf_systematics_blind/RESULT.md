@@ -1,5 +1,8 @@
 # DSB1: the hosted dwarf classes under form B with a full systematics budget frozen blind. Frozen reading STOPPED AT KA-c; amended reading NO POWER (every graded class, both footings)
 
+> **Note, 27 December 2026.** These numbers leave out the short-range stiffness of form B's action (last section below: "No screening (L* = 0)"). With it in, under the same budget, rows and seeds, the Milky Way's ultra-faints read
+> **B FAILS HIGH on both footings**, +1.18 [+0.39, +2.05] / +1.18 [+0.38, +2.02] dex; the other three classes keep NO POWER ([DSB2](../../closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/RESULT.md)). Nothing below is changed.
+
 TEST lane. It relabels nothing, registers nothing, and changes no label of RB2, DG1, SE2, XF1, X1 or S1. Cold dark energy
 is a gravitating field component, never a particle. Footings canonical (a0 9.3603e-11) / alt (1.1312e-10), never pooled.
 
