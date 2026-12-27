@@ -69,3 +69,28 @@ if A_[0] == "held":
                 C = np.array([(1 - t) ** 2, t * (1 - t), t * (1 - t), t * t]); A = X[:, :4] @ C; B = (1 - t) * X[:, 4] + t * X[:, 5] + (1 - t) * X[:, 6] + t * X[:, 7]; Od = S / (1 - S); w = np.ones(len(S)) if w is None else w; r = minimize_scalar(lambda q: -(w * np.log((A + np.exp(q) * Od * B) / (1 + np.exp(q) * Od))).sum(), bounds=(-5, 3), method="bounded"); return np.exp(r.x), -r.fun
             v = [hold(t) for t in (.011, .021, .031)]; e = np.std([hold(.021, np.bincount(g.integers(0, len(S), len(S)), minlength=len(S)).astype(float))[0] for _ in range(30)]); o.append("%s %.2f+-%.2f (t 0.011: %.2f, 0.031: %.2f; ln L %.1f below t %.3f)" % (nm, v[1][0], e, v[0][0], v[2][0], fr[1] - v[1][1], fr[0][0]))
         print("  %-5s | " % law + " | ".join(o), flush=True)
+if A_[0] == "why":
+    print("I. where the extra red stars of the farther lists sit: pairs with both stars at MG 4.5 to 8; one t and one phi in each step (zones, canonical)"); Z = {k: v for k, v in np.load(O29 / "after_zones_can.npz").items()}; E_ = []
+    for z in LISTS:
+        y = np.load(R_ / "_external_data" / ("wbm7/pairs7.npz" if z == "N" else "wbm_shared/pairs.npz")); D, ok = lists(z); f = lambda k: y[z + "_main|" + k][ok].astype(float); d, s_ = f("d_pc"), f("sep_kAU"); E_.append(np.c_[d, s_ * 1e3 / d, np.zeros(len(d)), np.abs(f("b_gal"))])
+    E_ = np.concatenate(E_); E_[:, 2] = Z["M"].max(1) + 5 * np.log10(E_[:, 0] / 10); u = (Z["r"] < 1.1) & np.isfinite(Z["X"]).all(1) & (Z["M"].min(1) > 4.5) & (Z["M"].max(1) < 8)
+    for z, nm in enumerate(("near", "far", "never used")):
+        for j, (n, bb) in enumerate((("distance", (0, 150, 250, 350, 500, 999)), ("angle", (0, 5, 8, 15, 40, 9999)), ("fainter G", (0, 12, 13, 14, 15, 20)), ("latitude", (0, 25, 40, 60, 91)))):
+            o = []
+            for lo, hi in zip(bb, bb[1:]):
+                k = u & (Z["l"] == z) & (E_[:, j] >= lo) & (E_[:, j] < hi)
+                if k.sum() > 150: i = np.zeros(k.sum(), int); p, _ = free(Z["X"][k], Z["S"][k], i, i, 1); e = boot(Z["X"][k], Z["S"][k], i, i, 1, 12); o.append("%g to %g: t %.3f+-%.3f phi %.2f (%d)" % (lo, hi, p[0], e[0], p[1], k.sum()))
+            print("  %-10s %-9s " % (nm, n) + " | ".join(o), flush=True)
+if A_[0] == "bright":
+    print("J. all lists together, both stars at MG 4.5 to 8, by the fainter star's brightness: t and phi free, and phi with t held at 0.021"); L_ = []
+    for z in LISTS: y = np.load(R_ / "_external_data" / ("wbm7/pairs7.npz" if z == "N" else "wbm_shared/pairs.npz")); L_.append(y[z + "_main|d_pc"][lists(z)[1]].astype(float))
+    d = np.concatenate(L_)
+    for law in LAWS:
+        Z = np.load(O29 / ("after_%s_can.npz" % law)); G = Z["M"].max(1) + 5 * np.log10(d / 10); u = (Z["r"] < 1.1) & np.isfinite(Z["X"]).all(1) & (Z["M"].min(1) > 4.5) & (Z["M"].max(1) < 8); o = []
+        for lo, hi in ((0, 13), (13, 13.5), (13.5, 14), (14, 14.5), (14.5, 15), (15, 20), (0, 13.5), (0, 14)):
+            k = u & (G >= lo) & (G < hi); X, S = Z["X"][k], Z["S"][k]; i = np.zeros(k.sum(), int); p, L = free(X, S, i, i, 1); e = boot(X, S, i, i, 1, 40); l1, l0 = free(X, S, i, i, 1, phi=1.)[1], free(X, S, i, i, 1, phi=1e-6)[1]; o.append("G %g to %g (%d): t %.3f+-%.3f phi %.2f+-%.2f, ln L over 0 %.1f, over 1 %.1f" % (lo, hi, k.sum(), p[0], e[0], p[1], e[1], L - l0, L - l1))
+        print("  " + law + "\n     " + "\n     ".join(o), flush=True)
+if A_[0] == "plain":
+    print("K. without any model: bright stars at MG 4.5 to 7, RUWE under 1.10; how many are redder than the middle line by more than a limit, beyond what the partner's own excess says (partner MG 4.5 to 9: its excess is taken off)"); Z = np.load(O29 / "after_zones_can.npz"); x, M, y = Z["x"], Z["M"], Z["y"]; u = (Z["r"] < 1.1) & np.isfinite(x).all(1) & np.isfinite(y) & (M[:, 0] > 4.5) & (M[:, 0] < 7) & (M[:, 1] < 9); D_ = x[:, 0] - x[:, 1]; med = np.median(D_[u & (y < 1.3)]); D_ = D_ - med
+    for nm, k in (("quiet", u & (y < 1.3)), ("middle", u & (y >= 1.3) & (y < 2)), ("noisy", u & (y >= 2))): print("  %-6s %4d stars | redder by 0.05: %d, 0.08: %d, 0.12: %d | bluer by 0.05: %d, 0.08: %d, 0.12: %d | middle %.3f" % (nm, k.sum(), *[(D_[k] > a).sum() for a in (.05, .08, .12)], *[(D_[k] < -a).sum() for a in (.05, .08, .12)], np.median(D_[k])))
+    k = (Z["r"] < 1.1) & np.isfinite(x).all(1) & np.isfinite(y) & (M[:, 0] > 4.5) & (y >= 2); o = np.argsort(x[k, 0]); print("  the noisy ones with MG over 4.5, excess of the star / of its partner (partner's MG):", "  ".join("%.2f/%.2f (%.1f)" % (a, b, c) for a, b, c in zip(x[k, 0][o], x[k, 1][o], M[k, 1][o]))); q = (Z["r"] < 1.1) & np.isfinite(x).all(1) & np.isfinite(y) & (M[:, 0] > 4.5) & (y < 1.3); print("  share with the star's own excess over 0.05, 0.08, 0.12: noisy", [round(float((x[k, 0] > a).mean()), 2) for a in (.05, .08, .12)], "quiet", [round(float((x[q, 0] > a).mean()), 3) for a in (.05, .08, .12)])

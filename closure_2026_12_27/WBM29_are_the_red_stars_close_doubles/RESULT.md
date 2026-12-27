@@ -27,7 +27,7 @@ Nearly all of the error of the first number is the spread of the rows: 0.05 to 0
 |---|---|---|---|
 | **0.000, below 0.01** (0.01 costs 5.8 in ln L) | 0.028 +- 0.021 | 0.81 +- 0.11 | **0.021 +- 0.005** |
 
-**So there the red stars are close doubles.** None of the quiet ones is too red, 8 in 10 of the noisy ones are. That is the clean separation the lane was made for, on a cut chosen after the fact.
+**So there the red stars are close doubles.** Without any model: 13 of the 31 noisy stars (42 per cent) are more than 0.12 mag too red, against 0.2 per cent of the quiet ones; over 0.08 it is 45 and 3 per cent. The fit's 0.81 is higher because it also counts companions too light to redden their star. That is the clean separation the lane was made for, on a cut chosen after the fact.
 
 **The sign has the right size.** 114 double-lined stars with a measured light ratio (Gaia) are seen 0.159 too red where the model asks for 0.140; the middle of seen minus expected is 0.004 +- 0.007, the slope 0.99 +- 0.11.
 
@@ -40,16 +40,17 @@ Nearly all of the error of the first number is the spread of the rows: 0.05 to 0
 | phi with t held at 0.021 | 0.30 +- 0.23 | 0.94 +- 0.09 | 0.65 +- 0.05 |
 | what holding t costs in ln L | 0.1 | 46 | 66 |
 
-- **The near list agrees with the bright stars** (0.025 against 0.021). There the colours see fewer hidden stars than A1 asks for: 2 to 4 errors short of all of them, on 830 pairs. If t is 0.011 instead, phi is 0.65.
-- **In the farther lists something more reddens stars.** Close doubles do not become three times as common with distance. This extra redness follows neither the noisy speeds nor A1's chances. Dust and blended light are the suspects; not tested. phi there runs from 0.2 to 0.9 with what one assumes, so **the far lists' colours cannot count A1's hidden stars.**
+- **The near list agrees with the bright stars** (0.025 against 0.021). There the colours see fewer hidden stars than A1 asks for: 2 to 4 errors short of all of them, on 830 pairs. If t is held at 0.011 instead, phi is 0.65.
+- **In the farther lists something more reddens stars, and it goes with faintness.** t by the fainter star's G, all lists together: 0.006 +- 0.006 under 13, 0.03 at 13 to 14, 0.05 to 0.07 at 14 to 15, 0.095 +- 0.007 beyond 15. Within one list it does the same. Towards the Milky Way's plane it shows no steady rise (never-used list: 0.094 below 25 degrees, 0.123 at 25 to 40, 0.085 at 40 to 60, 0.040 above), so dust is not the main part, and it hardly depends on the angle between the stars. Close doubles do not know how bright we see them. The likely cause is Gaia's colours of faint stars: errors with a longer red tail than the model allows. Not tested further.
+- **Where the colours are good (both stars under G 14, 1,847 pairs)** t is 0.028 +- 0.005, close to the bright stars' 0.021, and phi 0.23 +- 0.10; all of A1's hidden stars (phi 1) would cost 11.6 in ln L. The two other weightings give 0.14 +- 0.11 and 0.09 +- 0.06. The 536 brightest pairs alone give 1.14 +- 0.37, the next 511 give 0.01 +- 0.10: too much jumping for one number to be trusted.
 
 ## 3. What it changes
 
-- **WBM26's 10 per cent was no count of companions.** It was close doubles (about 2 in 100), aged stars, and something that grows with distance. Its phi of about a half falls with it as a number for the whole sample.
-- **What stays of the doubt about A1:** in the near, clean pairs the colours still see fewer hidden stars than the motions ask for. If that is right, A1 takes off too much and our 0.3 of the boost would be too low. It is a hint on 830 pairs, found after the fact.
+- **WBM26's 10 per cent was no count of companions.** It was close doubles (about 2 in 100), aged stars, and the colours of faint stars. Its phi of about a half falls with it as a number for the whole sample.
+- **The doubt about A1 grows a little.** In clean pairs with good colours the colours see about a quarter of the hidden stars that the motions ask for. If that is right, A1 takes off too much, and our 0.3 of the boost would be too low. It was found after the fact, it rests on the companions of more than about 0.45 of the star's mass, and it jumps between steps of brightness. The line-of-sight speeds are the independent check: [WBM28](../WBM28_hidden_stars_along_the_line_of_sight/RESULT.md).
 - Nothing is read again. The line stays 0.30 +- 0.25 / 0.24 +- 0.22 of the law's boost, LEANS NEWTON, FRAGILE.
 
-**What it cannot say.** Light companions (under about 0.45 of the star's mass) do not redden a star; phi rests on the heavier ones and the assumed shape of the rest. 31 noisy stars carry the "8 in 10". Pairs that Gaia solved as doubles are not in the lists, so 2 in 100 is what is left after that, not the share among all stars.
+**What it cannot say.** Light companions (under about 0.45 of the star's mass) do not redden a star; phi rests on the heavier ones and the assumed shape of the rest. 31 noisy stars carry the 0.81. Pairs that Gaia solved as doubles are not in the lists, so 2 in 100 is what is left after that, not the share among all stars.
 
 ## 4. Files
 
