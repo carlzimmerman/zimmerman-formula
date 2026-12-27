@@ -14,3 +14,5 @@ So phi keeps the line of 0.35, barely; it reads about 0.3 too high at 0 and at 1
 - phi may give a word. "FEWER" is then on the safe side. "MORE" is not to be given on phi under 1.35 plus 3 errors.
 - ln L over phi = 0 went no higher than 2.2 in 12 skies without hidden stars; with as many as A1's it was over 4.5 in 10 of 12. So the line of 4.5 holds.
 - T is shown, and beside it T less 1. No share left is quoted from T alone.
+
+**Added later the same day:** the 48th sky came in after this page was written. With it the last line reads phi 1.81 +- 0.31, T 3.47 +- 0.59. Nothing above changes.

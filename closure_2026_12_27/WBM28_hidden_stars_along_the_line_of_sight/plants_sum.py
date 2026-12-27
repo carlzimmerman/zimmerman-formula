@@ -1,7 +1,7 @@
-"""WBM28 C1: all made-up skies together (plant_*.out: the 4 a value that the rules name; more_*.out: 8 more, departure D1)"""
+"""WBM28 C1: all made-up skies together (skies.out: sky 0 to 3 are the 4 a value that the rules name, the others departure D1)"""
 import re, glob, numpy as np
 R = {}
-for f in glob.glob("plant_*.out") + glob.glob("more_*.out"):
+for f in ["skies.out"]:
     for l in open(f):
         m = re.match(r"planted tight (\S+) rest (\S+) sky (\d+): phi (\S+) \+- (\S+) .*tight (\S+) \+- (\S+) \(over 0 (\S+), over 1 (\S+)\)", l)
         if m: R.setdefault((m[1], m[2]), {})[int(m[3])] = [float(m[i]) for i in (4, 5, 6, 7)]
