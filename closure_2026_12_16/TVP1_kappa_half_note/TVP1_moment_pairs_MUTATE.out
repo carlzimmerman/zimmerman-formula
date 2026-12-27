@@ -1,0 +1,32 @@
+TVP1_moment_pairs_MUTATE.lean:93:35: error: linarith failed to find a contradiction
+case mean.rms
+s : ℝ
+hs : 0 < s
+h3 : 3 < Real.pi
+h4 : Real.pi < 3.15
+hp : 0 < Real.pi
+hsq : kappaPair s Stat.mean Stat.rms = 1 / 2 ↔ 2 / (3 * Real.pi) * (weight Stat.rms / weight Stat.mean) = 1 / 4
+h : 2 * 4 = 8
+⊢ False
+failed
+TVP1_moment_pairs_MUTATE.lean:93:15: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case mean.mode
+s : ℝ
+hs : 0 < s
+h3 : 3 < Real.pi
+h4 : Real.pi < 3.15
+hp : 0 < Real.pi
+hsq : kappaPair s Stat.mean Stat.mode = 1 / 2 ↔ 2 / (3 * Real.pi) * (weight Stat.mode / weight Stat.mean) = 1 / 4
+⊢ 2 / (3 * Real.pi) * (2 / (8 / Real.pi)) = 1 / 4
+TVP1_moment_pairs_MUTATE.lean:97:49: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.21 = ?m.21
+but is expected to have type
+  Stat.rms = Stat.mode
+in the application
+  ⟨rfl, rfl⟩
+'TVP1.kappaPair_half_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TVP1.kappaPair_mean_rms' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1
