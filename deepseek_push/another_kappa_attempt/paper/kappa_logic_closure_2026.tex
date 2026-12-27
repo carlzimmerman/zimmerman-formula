@@ -22,7 +22,7 @@
 \title{\bfseries Conditional derivation of $\kappa=\tfrac12$ in the Thermal-Vector Completion:\\[2pt]
 logic closure, Lean certificates, and the exact boundary}
 \author{Zimmerman Formula Program --- internal review paper for Claude}
-\date{18 December 2026, one item corrected 26 December 2026 \quad (companion to the flagship paper; lanes K14, K17, K18)}
+\date{18 December 2026, one item corrected 26 December, and again 27 December 2026 \quad (companion to the flagship paper; lanes K14, K17, K18, K20)}
 
 \begin{document}
 \maketitle
@@ -35,7 +35,9 @@ field with quadratic energy at $T_{\rm dS}$), TVP-T (the normalisation
 $a_T=c k_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$), and the TVP-3 dictionary reading
 ($a_T=M_1$, $a_0=M_2$) together with the standard Friedmann relation
 $H_\Lambda^2=8\pi G\rho_\Lambda/3$ imply
-$a_0=\tfrac12c\sqrt{G\rho_\Lambda}$ with no fitted number. The algebraic chain is
+$a_0=\tfrac12c\sqrt{G\rho_\Lambda}$. None of the three inputs is derived. The factor in TVP-T is a choice that fixes the number, made
+partly because $a_0$ is seen to lie near $cH_0/2\pi$; TVP-3 is a choice too; and the landing was known before the inputs were written down. (Until
+27 December 2026 this abstract said ``with no fitted number''.) The algebraic chain is
 Lean-certified in a new library \Lea{TVPCompletion} (4 theorems with explicit
 hypotheses), the exact integer-$c$ temperature-family sequence $c=1,\dots,6$ is now
 fully Lean-closed in \Lea{TemperatureKappa} (18 theorems) plus \Lea{FullJxKappa}
@@ -51,7 +53,7 @@ each route has its own normalisation choice),
 and the declared derivation-DAG is acyclic and every evidence item it names resolves in the Lean
 captures (the audit checks the declared table, not Lean's dependency graph): 87 captured
 theorems in 14 libraries, all standard axioms,
-no \texttt{sorryAx}. The audit
+no \texttt{sorryAx}; K20 has since added a 15th library with 8 theorems. The audit
 distinguishes what Lean certifies from the named non-Lean physical inputs and records
 the non-Gaussian boundary (full $J_x$ gives $\kappa_{\rm Jx}=0.5147325$, not $1/2$).
 Frozen v3s is untouched: $\kappa=\tfrac12$ remains FITTED there; no v3s gate word
@@ -64,12 +66,12 @@ This note is the review companion to the flagship paper working copy v1.11 and t
 \Lea{deepseek_push/another_kappa_attempt}. It is deliberately narrower than the
 flagship: it states the derivation as a logical proposition with explicit hypotheses,
 lists the machine-checked certificates, and names the gaps that are not machine-checked.
-The headline status is unchanged from the owner decision and its audited correction:
+The headline status is unchanged from Carl's decision of 16 December 2026 and its audited correction:
 \begin{quote}
 \textbf{TVP COMPLETION: $\kappa=\tfrac12$ DERIVED given TVP-1, TVP-T and TVP-3.}\\
 \textbf{Frozen v3s: $\kappa=\tfrac12$ FITTED (unchanged); no v3s gate word moves; footings never pooled.}
 \end{quote}
-The number $1/2$ is not fitted inside the completion: the algebra has no free factor.
+Once the three inputs are given, the algebra has no free factor. The inputs are not derived, and the factor in TVP-T fixes the number.
 The completion itself is not derived from the frozen v3s action; that limitation is
 explicit and unchanged (Section~\ref{sec:boundary}).
 
@@ -109,7 +111,8 @@ floating-point values and no numerical fits enter the proof.
 \item \textbf{TVP-1 (postulate).} The vacuum carries a three-component canonical
 acceleration field $\mathbf A$ with quadratic energy $E\propto|\mathbf A|^2$ in the
 de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. It supplies the
-three spatial components and the quadratic energy; no number is postulated.
+three spatial components and the quadratic energy. The constant in front of $|\mathbf A|^2$ is left open, and with it the size of the field, which
+TVP-T then sets.
 \item \textbf{TVP-2 (derived).} Maximum entropy at fixed mean energy gives the isotropic
 3D Gaussian. The finite Gibbs/KL inequality and finite-set maximum-entropy theorem are
 Lean-certified in \Lea{ThermalKappa}: \Lean{kl_nonneg},
@@ -121,12 +124,12 @@ normalisation of the thermal acceleration scale. Unruh matching instead gives
 $\alpha=2\pi$ and $\kappa=\pi$, certified in \Lea{TVPTKappa}:
 \Lean{unruh_matching_kappa_pi}, \Lean{unruh_pi_ne_half}. TVP-T is a physical input, not
 a theorem of the distribution.
-\item \textbf{TVP-3 (physical reading).} The Unruh--DeWitt response is linear in
-acceleration magnitude (degree 1) $\Rightarrow a_T=M_1$; the $a_0$ relation is
-quadratic (degree 2) $\Rightarrow a_0=M_2$. The degree-selection check
-\Lean{degree_selection_only_one_two} in \Lea{DictionaryKappa} rules out the competing
-degree pair $(2,1)$ and the degenerate $(1,1)/(2,2)$ value. This is a reading of the
-relations already present, not a theorem of the distribution alone.
+\item \textbf{TVP-3 (a choice).} In flat space the Unruh--DeWitt response is linear in
+acceleration magnitude (degree 1), and $a_T$ is read as $M_1$; the vacuum relation is
+quadratic in $a_0$ (degree 2), and $a_0$ is read as $M_2$. The rule does not force this. In de~Sitter space, where TVP-1 puts the field, the response is
+not linear at such accelerations, and the vacuum relation is as quadratic in $a_T$ as it is in $a_0$. Applied evenly, the rule gives
+$(2,2)$ and $0.4607$. \Lean{degree_selection_only_one_two} in \Lea{DictionaryKappa} proves that the values of the other degree pairs,
+$0.4607$ and $4/(3\pi)$, are not $1/2$; it does not select $(1,2)$ for any other reason.
 \item \textbf{Friedmann (standard GR).} $H_\Lambda^2=8\pi G\rho_\Lambda/3$ is carried as
 an explicit hypothesis, not hidden in the algebra.
 \end{itemize}
@@ -134,9 +137,9 @@ an explicit hypothesis, not hidden in the algebra.
 The declared logical structure is recorded as an acyclic DAG in
 \Lea{kappa14_logic_audit.py}; Table~\ref{tab:dag} reproduces it. The audit establishes that
 this declared table is acyclic and that every evidence item it names exists; it is not an
-independent test of Lean's internal dependency graph. The TVP-3 hypothesis now uses
-$\sqrt3/\sqrt{8/\pi}$ and rewrites through \Lean{gauss_rms_over_mean}, so the
-Gaussian-moments dependency is real in Lean. The topological order
+independent test of Lean's internal dependency graph. The TVP-3 hypothesis holds
+$\sqrt3/\sqrt{8/\pi}$, that is, the Gaussian's moments already put in, and the proof only simplifies it (through \Lean{gauss_rms_over_mean}). So the theorem
+certifies the closing algebra; that these numbers are the rms and the mean of the Gaussian is proved separately, in \Lea{AnotherKappa}. The topological order
 is \texttt{Friedmann}, \texttt{TVP-1}, \texttt{TVP-2\_maxent},
 \texttt{Gaussian\_moments}, \texttt{TVP-3\_reading}, \texttt{TVP-T},
 \texttt{Landing}; there are exactly two postulates, one reading, and one standard-GR
@@ -187,7 +190,7 @@ library & theorems & content\\
 \texttt{AnotherKappaFollowup} & 2 & Laplace rival squared; $\kappa_{\rm ME}\ne1/2$\\
 \texttt{ThermalKappa} & 8 & finite Gibbs/KL inequality, finite-set maximum entropy, thermal landing, $\kappa=1/2$\\
 \texttt{ClosureKappa} & 3 & swapped, mode and component dictionaries $\ne1/2$\\
-\texttt{DictionaryKappa} & 3 & $\kT\ne1/2$, dictionary landing, degree selection $(1,2)$\\
+\texttt{DictionaryKappa} & 3 & $\kT\ne1/2$, dictionary landing, the values of the other degree pairs $\ne1/2$\\
 \texttt{RobustKappa} & 3 & $\kappa=\alpha/2$, equality iff $\alpha=1$, $d=1$ value $1/\sqrt3\ne1/2$\\
 \texttt{TVPTKappa} & 3 & TVP-T $\alpha=1$ landing; Unruh matching $\alpha=2\pi$ gives $\kappa=\pi$; $\pi\ne1/2$\\
 \texttt{FullJxKappa} & 3 & $\kappa_{\rm Jx}^2=157504/(189225\pi)$; $\kappa_{\rm Jx}\ne1/2$; $>1/2$ given $\pi<630016/189225$\\
@@ -210,6 +213,12 @@ non-hit theorem: \Lean{full_jx_kappa_ne_half}, \Lean{laplace_rival_not_half}, \L
 \Lean{p4_ne_half}, \Lean{d2_ne_half}, \Lean{kappa_PT_ne_half}, \Lean{kappa_swapped_ne_half},
 \Lean{kappa_mode_ne_half}, \Lean{kappa_component_ne_half}, \Lean{kappa_d1_ne_half}. No rival is left with
 only a numerical non-hit.
+
+\subsection{Whole numbers of any size (K20, 27 December 2026)}
+
+A 15th library, \Lea{UniqueKappa} (8 theorems; 95 in all), proves that among the laws $f\propto e^{-\lambda|A|^p}$ in $d$ dimensions, with whole numbers
+$d,p\ge1$ of any size, only $(3,2)$ gives $1/2$ (\Lean{half_iff_whole}), and that with $d=3$ no other real power does (\Lean{half_iff_power}). This takes in $p=3$, the nearest rival
+with $d=3$, which the K11 list leaves out. Among real pairs $(d,p)$ the value $1/2$ lies on a curve, so a family of this kind can always be tuned to it.
 
 \subsection{Scalar-gradient realization of the TVP-1 one-point law}
 
@@ -312,10 +321,10 @@ for $p=3,4,5,6$ ($18.07\%,4.87\%,1.63\%,0.58\%$ of the corresponding Taylor
 coefficient); negative counterterms are non-normalizable, and a quadratic
 $\delta y^2$ has no finite root. Restoring $1/2$ from the full tail is a
 codimension-1 tuned positive counterterm.
-\item \textbf{Falsifier ladder (K11).} The nearest fixed-$d=3$ rivals are the $p=4$
-Gaussian $0.4854918$ (2.902\%, $f_{2\sigma}=1.451\%$) and the full $J_x$ value
-$0.5147325$ (2.947\%, $1.473\%$); the nearest overall row is the 3+1D-excluded $d=4$
-Gaussian $0.4900701$ (1.986\%, $0.993\%$); the fixed-mean rival $0.5319230$ is
+\item \textbf{Falsifier ladder (K11).} The nearest rival with $d=3$ is $p=3$, $0.4901405$ (1.972\%, $f_{2\sigma}=0.986\%$), which K11 leaves out; then come
+the $p=4$ law $0.4854918$ (2.902\%, $1.451\%$) and the full $J_x$ value
+$0.5147325$ (2.947\%, $1.473\%$). In other dimensions the $d=4$
+Gaussian gives $0.4900701$ (1.986\%, $0.993\%$) and $(2,4)$ gives $0.500476$ (0.095\%). The fixed-mean rival $0.5319230$ is
 6.385\% away and needs $3.192\%$ in $a_0$. Against the measured
 $\kappa=0.417\pm0.095$ (canonical) and $0.345\pm0.078$ (alt), $1/2$ lies $0.80\sigma$ and
 $1.63\sigma$ high, and $\kappa_{\rm Jx}$ $0.93\sigma$ and $1.76\sigma$; $10$ and $8$ of the 11
@@ -332,13 +341,14 @@ from Mathlib's integral lemmas; the finite Gibbs/KL inequality and finite-set
 maximum-entropy theorem; the exact integer-$c$ sequence $c=1,\dots,6$ with
 $>1/2$ and non-hit of $1/2$; the full-$J_x$ non-hit; the leading asymptotic
 coefficient $a_1>0$; and all ten K11 rival non-hits; and the exact K9 measure-theoretic integrals and moments.
-Totals: 87 captured theorems, 14 libraries, clean axioms, no \texttt{sorryAx}.
+Totals: 87 captured theorems, 14 libraries, clean axioms, no \texttt{sorryAx} (with K20: 95 in 15).
 
 \textbf{Named non-Lean inputs.}
 (i) The physical measure selecting TVP-1 and the de~Sitter Gibbs state is a postulate,
 not a theorem of the frozen v3s action;
 (ii) TVP-T ($a_T=c k_BT_{\rm dS}/\hbar$) is a normalisation postulate;
-(iii) TVP-3 ($a_T=M_1$, $a_0=M_2$) is a physical reading of the response degrees;
+(iii) TVP-3 ($a_T=M_1$, $a_0=M_2$) is a choice, which the response degrees suggest only if they are taken from flat space for one scale and from the
+vacuum relation for the other;
 (iv) $H_\Lambda^2=8\pi G\rho_\Lambda/3$ is standard-GR input;
 (v) the continuum variational step of the maximum-entropy argument is analytic/sympy
 (K5), while Lean formalises the finite Gibbs/KL and finite-set max-entropy core.
@@ -351,8 +361,8 @@ K9 fixes $c=3$ by matching the quadratic term to the free law with
 $\sigma=a_0/\sqrt3$; in the nonlinear law at $c=3$ the rms is $1.76\,a_0$, so the $a_0$
 identification no longer holds there. Requiring the nonlinear law itself to satisfy
 $\mathrm{rms}=a_0$ gives $c_*=6.6086$ and $\kappa=0.510630$ ($+2.13\%$ above $1/2$ rather
-than $+2.95\%$). The conclusion is unchanged: K12 proves $\kappa(c)>1/2$ for every finite
-$c$ under either convention, so the nonlinear sector never lands on $1/2$. The K11 ladder's
+than $+2.95\%$). The conclusion is unchanged. K12 finds $\kappa(c)>1/2$ at every $c$ it tried (exactly for $c=1$ to $6$, at 161 points from $10^{-4}$ to
+$10^4$, and in the asymptotic series); that is no proof for every finite $c$, but nothing suggests that the nonlinear sector lands on $1/2$. The K11 ladder's
 $1.473\%$ threshold for $J_x$ becomes about $1.06\%$ under the rms-matching convention.
 
 

@@ -21,78 +21,61 @@
 a thermal-vector derivation, uniqueness, robustness,\\
 and the failure map of the $a_0$ framework}
 \author{Carl P. Zimmerman\\ \small Briar Creek Tech\\ \small ORCID 0009-0008-3508-7982}
-\date{26 December 2026 \quad (flagship version 1.23)}
+\date{27 December 2026 \quad (flagship version 1.24)}
 
 \begin{document}
 \emergencystretch=1.5em
 \maketitle
 
 \begin{abstract}
-The acceleration scale of the $a_0$ law, $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$, has carried
-$\kappa=1/2$ as a fitted number in every earlier record. This paper gives the complete
-derivation, uniqueness, robustness audit and formal certification of $\kappa=1/2$ in the
-\emph{thermal-vector completion} (TVP), and then states, without hedging, where the wider
-framework still fails and what new physics would be required.
+The acceleration scale of the $a_0$ law, $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$, carries $\kappa=1/2$ as a fitted number in the
+project's frozen action. This paper derives $\kappa=1/2$ inside a stated completion of the theory, the
+\emph{thermal-vector completion} (TVP), from three inputs that are not themselves derived. It asks how unique and how robust
+the number is there, certifies the algebra in Lean~4, and states where the wider framework fails and what new physics would be
+needed.
 
-The completion rests on two postulates and one physical reading. The structural postulate (TVP-1) is that the vacuum carries
-a three-component acceleration field with quadratic energy in the de~Sitter Gibbs state at
-$T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. The normalisation postulate (TVP-T) is that the
-thermal acceleration scale is $a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/2\pi$; this is Milgrom's
-scale, not the acceleration $cH_\Lambda$ at which an Unruh detector's temperature equals
-$T_{\rm dS}$, which would give $\kappa=\pi$. Maximum entropy at fixed mean energy makes the field an
-isotropic three-dimensional Gaussian. The thermal scale is the first moment, because the Unruh
-response is linear in acceleration magnitude, and $a_0$ is the second moment, because the
-vacuum relation is quadratic in $a_0$; this assignment is TVP-3, a physical reading of the
-response degrees, not a theorem of the distribution. The ratio is $\sqrt{3\pi/8}$, turning Milgrom's
-$a_T=cH_\Lambda/2\pi=\kT\,c\sqrt{G\rho_\Lambda}$ with $\kT=\sqrt{2/(3\pi)}=0.460659$ into exactly
-$\tfrac12\,c\sqrt{G\rho_\Lambda}$. Among isotropic maximum-entropy laws $f\propto e^{-\lambda|A|^p}$
-in integer dimensions $d$ and powers $p\in\{1,\dots,6\}$, only $(d,p)=(3,2)$ gives $1/2$; among
-moment assignments only (first, second) does; among response-degree pairs $(q_T,q_v)\in\{1,2\}^2$
-only $(1,2)$ does. A robustness audit shows exact invariance under every microphysical parameter
-of an isotropic quadratic sector (stiffness, temperature, mode count, classical or quantum
-statistics), and controlled sensitivity to everything the completion does not fix: anisotropy
-$O(\varepsilon^2)$ (CMB-level $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le6.7\times10^{-12}$),
-a coherent mean field/EFE $O(\mu^4/\sigma^4)$ (the $\mu^2$ term cancels; leading
-$-\mu^4/180$ relative, $-0.36\%$ at $\mu=\sigma$), and non-Gaussianity
-($\dd\kappa/\dd p|_2=-0.015186$; a quartic anharmonic deformation gives
-$\dd\kappa/\dd\varepsilon|_0=-1/2$ exactly, so exact $1/2$ requires exactly quadratic free energy).
-The exact nonlinear $J_x$ one-point law on its normalizable branch gives
-$\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$ when the temperature is matched to the
-free law ($c=3$), and $0.510630$ when the nonlinear law's own rms is matched ($c_*=6.6086$); either
-way not $1/2$ (equality forces $\pi$ rational), so the free quadratic TVP-1 sector is load-bearing
-(Section~\ref{sec:nonGauss}).
-The temperature family has the exact large-$c$ law $\kappa(c)=\tfrac12+a_1/\sqrt c+\cdots$
-with $a_1=\sqrt2(16-5\pi)/(8\sqrt\pi)=0.02912645$ (K12), and restoring $1/2$ from the full
-$J_x$ tail costs a tuned positive counterterm of $18.1\%$ of the cubic or $4.87\%$ of the
-quartic Taylor coefficient (K13). The algebraic landing identities, exclusions and the new
-temperature-family bounds, the integrated conditional landing and all ten K11 falsifier-ladder
-rivals are certified in Lean~4, and a scalar-gradient realization of the TVP-1 one-point law is
-identified (87 captured theorems in fourteen libraries, no \texttt{sorry}, standard
-axioms only; the continuous maximum-entropy step is argued analytically, with the discrete Gibbs
-inequality certified); sixteen Python audit scripts pass with planted mutations that fail as
-declared (checked again with every hard-coded failure removed), though one verdict of one of them, on scatter, is
-withdrawn (Section~\ref{sec:finiteN}). The TVP field is coherent over
-the whole de~Sitter horizon (correlation length $11$--$51$\,Gpc, time $73$\,Gyr), so it predicts
-no galaxy-to-galaxy $a_0$ scatter (TSC1), and no classical coarse-graining can reach the ensemble
-value: a classical field would give a local $\kappa$ spread by about $0.2$\,dex (TCV1). Exact
-$1/2$ therefore needs TVP-3 in its quantum form, $a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$.
-The full
-derivation chain is packaged as one theorem with explicit hypotheses; its declared dependency
-table is acyclic and every piece of evidence it names exists (K14).
+The structural postulate (TVP-1) is that the vacuum carries a three-component acceleration field with quadratic energy in the
+de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$. The normalisation postulate (TVP-T) is that the thermal
+acceleration scale is $a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/2\pi$. This is the scale near which Milgrom found $a_0$ to lie, and
+not the acceleration $cH_\Lambda$ at which the Unruh temperature of flat space equals $T_{\rm dS}$, which would give
+$\kappa=\pi$. Maximum entropy at fixed mean energy makes the field an isotropic three-dimensional Gaussian. TVP-3 then reads
+$a_T$ as the field's mean and $a_0$ as its root mean square. The ratio of the two is $\sqrt{3\pi/8}$, which turns
+$a_T=\kT\,c\sqrt{G\rho_\Lambda}$, with $\kT=\sqrt{2/(3\pi)}=0.460659$, into exactly $\tfrac12\,c\sqrt{G\rho_\Lambda}$.
+
+TVP-3 is a choice and not a consequence. The reason offered for it is that the Unruh temperature is linear in acceleration
+while the vacuum relation is quadratic in $a_0$. But in de~Sitter space, where TVP-1 puts the field, that temperature is not
+linear, and the vacuum relation is as quadratic in $a_T$ as in $a_0$. Applied evenly, the same rule gives $0.4607$. The landing
+on $1/2$ was also known before the inputs were written down.
+
+Among the isotropic laws $f\propto e^{-\lambda|\mathbf A|^p}$ in $d$ dimensions, with whole numbers $d$ and $p$ of any size, only
+$(d,p)=(3,2)$ gives $1/2$; this is now proved in Lean. The nearest other pair, $(2,4)$, misses by $0.1\%$, and among real numbers
+$1/2$ lies on a curve. Of the sixteen ways to read $a_T$ and $a_0$ as the mean, the rms, the most probable value or the width of
+one component, only (mean, rms) gives $1/2$. The ratio is the same in every isotropic quadratic sector, whatever its stiffness,
+temperature or statistics. Elsewhere it moves: at second order with anisotropy, and at first order with any energy that is not quadratic.
+A coherent outside field of half of $a_0$ moves it by $-0.4\%$ if $a_T$ stays the mean with that field in it (a reading that ends at
+$0.92\,a_0$, with $-7.9\%$), but by $+12\%$ if the vacuum keeps its own $\sigma$ and the two are counted together.
+With the frozen action's own non-linear function in its place $\kappa$ becomes $0.5147$, or $0.5106$ if the temperature is matched to
+that law's own rms. So the free quadratic sector carries the result (Section~\ref{sec:nonGauss}).
+
+The field is coherent over the whole de~Sitter horizon. TVP therefore gives all galaxies one $a_0$ (TSC1), and a classical field of
+this kind would give one random $\kappa$ from a distribution about $0.2$\,dex wide (TCV1). Exact $1/2$ needs TVP-3 in its quantum form,
+$a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$. The closing algebra, the exclusion of the rivals and the finite Gibbs inequality are
+certified in Lean~4 (95 captured theorems in fifteen libraries, no \texttt{sorry}, standard axioms only); the continuous
+maximum-entropy step is argued analytically. Seventeen Python audit scripts pass, and fail when sabotaged. That is no proof of the
+words around them: one verdict, on scatter, is withdrawn, and a few checks passed on a wrong term or an outdated measurement
+(Section~\ref{sec:certificates}).
 
 The derivation holds inside TVP. The frozen action of the $a_0$ law contains no de~Sitter
 temperature and no coupling to $a_T$, so in that action $\kappa$ remains fitted, and the project as a whole
 counts it as fitted. The measured value, $0.417\pm0.095$ on the canonical and $0.345\pm0.078$ on the alt
 footing (the two readings of $a_0$ in Table~\ref{tab:footings}), lies below $1/2$ by $0.80$ and $1.63$ standard
-errors in $\log a_0$ and cannot tell $1/2$ from its nearest rivals. The 17-row gate card, which grades the law with that
-action and with a cold component beside it, stands at 9 PASS / 5 FAILS (G0b POSTULATED, G2, G10c, G11a, G12)
-/ 3 NOT DECIDED (G13a, G15, G16) on each footing since 26 December 2026; the fail of G12 is fragile, since it
-hangs on one paper on each footing. The reachable maximum on the adopted rules is 11/17, and 17/17 is
-unreachable in the frozen row set. The project has no complete theory. The remaining theoretical exposure
-of the $\kappa$ result is isolated to three inputs---TVP-1, a free quadratic isotropic
-three-component acceleration field at $T_{\rm dS}$; TVP-T, the normalisation
-$a_T=ck_BT_{\rm dS}/\hbar$; and the TVP-3 identification of $a_T$ and $a_0$ with the first and
-second moments---and the paper lists the places where a different answer would mean new physics.
+errors in $\log a_0$ and cannot tell $1/2$ from its nearest rivals. The 17-row gate card grades the project's form~B: that action,
+with a very stiff dust in it as the cold component, and the law put into galaxies by a written rule. It stands at 9 PASS / 5 FAILS
+(G0b POSTULATED, G2, G10c, G11a, G12) / 3 NOT DECIDED (G13a, G15, G16) on each footing since 26 December 2026; the fail of G12 is
+fragile, since it hangs on one paper on each footing. The reachable maximum on the adopted rules is 11/17, and 17/17 is
+unreachable in the frozen row set. The faintest satellites of the Milky Way, which are not on the card, fail form~B as well.
+The project has no complete theory. What stays open about $\kappa$ is the three inputs, and the
+paper lists the places where a different answer would mean new physics.
 \end{abstract}
 
 
@@ -102,35 +85,54 @@ second moments---and the paper lists the places where a different answer would m
 \end{spacing}
 \clearpage
 
-\noindent\textbf{Highlights.} (i) $\kappa=1/2$ is derived given TVP-1 and TVP-T, with a
-response-degree moment reading (TVP-3) and no fitted number. (ii) Only $(d,p)=(3,2)$ on the
-integer grid and only the $(M_1,M_2)$ assignment land on $1/2$. (iii) The result is exact in any
-isotropic quadratic sector and stable at the ppm--sub-percent level to the deformations audited.
+\noindent\textbf{Highlights.} (i) Given TVP-1, TVP-T and the moment reading TVP-3, $\kappa=1/2$ follows exactly. None of the three
+is derived. The factor in TVP-T is a choice that fixes the number, and TVP-3 is a choice too. (ii) Of all pairs of whole numbers only
+$(d,p)=(3,2)$, and of the sixteen moment readings only (mean, rms), land on $1/2$. (iii) The ratio is exact in any isotropic quadratic
+sector; small deformations move it by parts per million to about one per cent, order-one deformations by several per cent or more.
 (iv) Frozen v3s stays FITTED; the gate card stands at 9 PASS / 5 FAILS / 3 NOT DECIDED on each footing (max
-11/17), with the failures named. (v) No measurement singles out $1/2$: to tell it from the nearest listed rival with
-$d=3$ at $2\sigma$, $a_0$ must be known to $1.45\%$; today's error is $23\%$.
+11/17), with the failures named. (v) No measurement singles out $1/2$: to tell it from the nearest rival with
+$d=3$ (that is $p=3$, $0.490140$) at $2\sigma$, $a_0$ must be known to $0.99\%$; today's error is $23\%$.
 
 \medskip
 \noindent\textbf{Keywords.} modified Newtonian dynamics; acceleration scale $a_0$; de Sitter
 temperature; Unruh effect; maximum entropy; thermal-vector completion; Lean~4 certification.
 
 \medskip
-\noindent\textbf{Corrected in version 1.23.} No theorem and no number of the derivation changes; what the
-paper says about data does. (1)~\emph{The measured $\kappa$.} Versions up to 1.22 compared with
-$0.530146\pm0.037425$, made of two values that the record had superseded on 19 October 2026. The combined value in force
-is $0.417\pm0.095$ (canonical) and $0.345\pm0.078$ (alt) \cite{CFG493}. The sign turns: $1/2$ now lies above the
-measurement. (2)~\emph{Scatter.} They also said that the scatter of the radial-acceleration relation excludes one
-classical draw of $a_0$ per galaxy. It does not, because fitting each galaxy's star masses hides such a draw
-(Section~\ref{sec:finiteN}). The case for the quantum reading now rests on one-patch coherence alone.
-(3)~\emph{Precision.} To tell $1/2$ from the nearest rival listed for $d=3$ takes $a_0$ to $1.45\%$, not about $3\%$ (and to
-$1.06\%$ for the $J_x$ law matched by its own rms).
-(4)~\emph{The gate card} is now 9 PASS / 5 FAILS / 3 NOT DECIDED on each footing. Since 26 December gate G12 also counts the published
-density of dark matter near the Sun, which goes against the theory on the canonical footing. The rule was changed with the result
-known, and the change adds a fail to the project's own theory (Section~\ref{sec:failures}). (5)~\emph{The wider theory.}
-The numbers for satellites belonged to another form of the theory than the one the card grades; with the right numbers the form the card grades
-still fails there, by less. The statement that the data show the law as an effect of a medium is withdrawn. The difference between the action and the
-written rules on outside pulls, the lag of gas-rich discs behind the law, and the condition under which Cherenkov radiation spares the
-subluminal window are now stated (Sections~\ref{sec:failures} and~\ref{sec:pfw}).
+\noindent\textbf{Corrected in version 1.24.} No value and no theorem of the derivation changes. What the paper says around them does,
+in both directions.
+
+\emph{Against the result.} (1)~The argument for TVP-3 was overstated. The Unruh temperature is linear in
+acceleration only in flat space; the vacuum relation is as quadratic in $a_T$ as in $a_0$; and a further argument, from the weak-pull
+limit of the law, is none (Section~\ref{sec:tvp3}). (2)~``No fitted number'' is taken back: the factor in TVP-T is chosen, partly
+because $a_0$ is seen to lie near $cH_0/2\pi$. (3)~The landing was known first, and the criteria files of the programs state the
+numbers expected, so the programs are no blind tests. (4)~Stability ``at the ppm--sub-percent level'' holds for very small deformations
+only, and an outside field can move $\kappa$ by more than a tenth (Section~\ref{sec:robustness}). (5)~The nearest rival with $d=3$ is
+$p=3$, and to exclude it takes $a_0$ to $0.99\%$, not $1.45\%$.
+
+\emph{Against form~B, the theory on the gate card.} (6)~The paper did not say what form~B is. Its dust is so stiff that its action alone no
+longer gives the law in galaxies; a written rule puts it there (Section~\ref{sec:card}). (7)~The paper said that the lag of gas-rich discs
+does not test form~B. It does: form~B gives a lone disc the same speed as the law alone. (8)~The faintest satellites of the Milky Way
+fail form~B also when systematic errors are counted, once the short-range stiffness of its own action is put in. (9)~Further failures
+that are not on the card are named (Section~\ref{sec:failures}), and the limits of the preferred-frame results are stated in full
+(Section~\ref{sec:pfw}).
+
+\emph{In their favour.} (10)~$(3,2)$ is the only pair of whole numbers of any size that gives $1/2$; the paper said it for 1 to 6.
+(11)~The failure at Andromeda's bright satellites does not stand once systematic errors are counted; the test then has no power either
+way. (12)~Growth fails for a soft dust. Form~B's stiff dust passes it, as any cold component does. (13)~Row G11a is not closed by a rule:
+by the record's latest decision new data would set its word, though form~B fails on the data there are. (14)~The speed bound for several scalar fields holds whatever
+healthy Lagrangian and whatever direction the fields take, and not only for a fixed direction.
+
+\emph{Credits and slips.} (15)~The scale $cH/2\pi$ was credited to Milgrom's paper of 1999, whose models give $2cH$ and $cH$.
+(16)~The action was printed without its switch. (17)~A factor $\pi$ in the monodromy argument, the size of the anisotropy effect, and
+smaller slips. The file \texttt{paper/README.md} of the lane lists every change.
+
+\medskip
+\noindent\textbf{Corrected in version 1.23.} The measured $\kappa$: up to 1.22 the paper used $0.530146\pm0.037425$, made of two values
+that the record had superseded in October 2026, and the value in force lies below $1/2$, not above it. The claim that scatter excludes
+one classical draw of $a_0$ per galaxy, which it does not (Section~\ref{sec:finiteN}). The gate card, where G12 now counts the published
+density of dark matter near the Sun; that rule was changed with the result known, and it adds a fail to the project's own theory. The
+numbers for satellites, which belonged to another form of the theory than the one the card grades. And the statement that the data show
+the law as an effect of a medium, which is withdrawn.
 
 \medskip
 \noindent\textbf{Corrected in version 1.22.} The gate card (before: 11 PASS / 4 FAILS / 2 NOT DECIDED, with a maximum of
@@ -147,20 +149,24 @@ The $a_0$ law of MOND \cite{Milgrom1983,Famaey2012} replaces Newtonian gravity a
   \Lambda=\frac{8\pi G\rho_\Lambda}{c^2},
   \label{eq:a0def}
 \end{equation}
-with two footings that are never pooled: canonical $\rho_\Lambda$ from $\Omega_\Lambda=0.6847$,
-giving $a_0=9.360324825\times10^{-11}\,\mathrm{m\,s^{-2}}$, and the alternative
-$\Omega_\Lambda=1$, giving $a_0=1.131203541\times10^{-10}\,\mathrm{m\,s^{-2}}$. Galaxies
+with two footings that are never pooled. At $\kappa=1/2$ the canonical one, with $\Omega_\Lambda=0.6847$, gives
+$a_0=9.360324825\times10^{-11}\,\mathrm{m\,s^{-2}}$, and the alternative, with $\Omega_\Lambda=1$, gives
+$a_0=1.131203541\times10^{-10}\,\mathrm{m\,s^{-2}}$. Galaxies
 measure the scale independently of dark energy, by the radial-acceleration relation \cite{McGaugh2016,Lelli2017} and by routes that
 hang less on star masses; its error is still $23\%$ (Section~\ref{sec:measured}). Equivalently,
 at $\kappa=1/2$,
 \begin{equation}
   \Lambda=\frac{32\pi a_0^2}{c^4}.
+  \label{eq:lam32}
 \end{equation}
 By \emph{the record} we mean the project's versioned internal closure ledger (the entries used here are
-\cite{FC,K5K8}), not a peer-reviewed source. Every earlier record states $\kappa=1/2$ as fitted: the status note
-\cite{statusnote}, the one-postulate note on the $32\pi$ \cite{note32pi}, and the
-de~Sitter--Unruh note \cite{dsunruh}. The obvious thermal route is Milgrom's (1999) value
-\cite{Milgrom1999}
+\cite{FC,K5K8}), not a peer-reviewed source. No earlier record derives $\kappa=1/2$: the status note \cite{statusnote} and the
+one-postulate note on the $32\pi$ \cite{note32pi} call it fitted, and the de~Sitter--Unruh note \cite{dsunruh} posits it.
+
+An obvious thermal route puts $a_0$ at $cH_\Lambda/2\pi$. That $a_0$ lies near this value is Milgrom's observation. His review of 2008
+credits $2\pi a_0\approx cH_0$ to a paper of 1983 and adds $2\pi a_0\approx cH_\Lambda$ \cite[Section~6]{Milgrom2008}; later papers
+repeat both \cite[eq.~34]{Milgrom2009}, \cite[eqs.~2 and 3]{Milgrom2020}. (Versions up to 1.23 credited it to his paper of 1999
+\cite{Milgrom1999}, whose models give $2cH_\Lambda$ and $cH_\Lambda$ instead, that is $\kappa=5.79$ and $2.89$.) The route gives
 \begin{equation}
   a_T=\frac{cH_\Lambda}{2\pi},\qquad
   H_\Lambda^2=\frac{8\pi G\rho_\Lambda}{3}
@@ -180,31 +186,29 @@ rational solution, and a census of the horizon/thermal conversions never produce
 without writing the target in \cite{A0prefactor}.
 
 \paragraph{What this paper does.}
-This paper is the full account behind the short note \cite{TVP1}; it supersedes that note's
-v1.0 statement that Unruh linearity fixes the normalisation of $a_T$ (Section~\ref{sec:tvpT}), and its statement, still in v1.1, that
-the scatter of the radial-acceleration relation requires an ensemble reading (Section~\ref{sec:finiteN}).
+This paper is the full account behind the short note \cite{TVP1}. That note's version 1.2 (26 December 2026) says the same, except on
+three points found since: the argument for TVP-3 is weaker still than it says (the vacuum relation is quadratic in $a_T$ as well,
+Section~\ref{sec:tvp3}), the uniqueness of $(3,2)$ holds for whole numbers of any size (Section~\ref{sec:uniqueness}), and it
+describes the theory on the project's gate card, form~B, only loosely (Section~\ref{sec:card}).
 Figure~\ref{fig:chain} shows the chain. Its results are:
 \begin{enumerate}
 \item \textbf{The derivation inside TVP} (Section~\ref{sec:tvp}). Two postulates---TVP-1 (the
-field) and TVP-T ($a_T=ck_BT_{\rm dS}/\hbar$, Milgrom's scale)---a maximum-entropy theorem for
+field) and TVP-T ($a_T=ck_BT_{\rm dS}/\hbar=cH_\Lambda/2\pi$)---a maximum-entropy theorem for
 the one-point law (TVP-2, derived), and a response-degree reading of the moment dictionary
-(TVP-3). The landing $\kappa=(M_2/M_1)\kT=\sqrt{3\pi/8}\,\kT=1/2$ is derived given these inputs
-and has no fitted number.
+(TVP-3). The landing $\kappa=(M_2/M_1)\kT=\sqrt{3\pi/8}\,\kT=1/2$ is derived given these inputs.
+The inputs are not derived, and the factor in TVP-T fixes the number.
 \item \textbf{Uniqueness} (Section~\ref{sec:uniqueness}). Among isotropic maximum-entropy laws
-$f\propto e^{-\lambda|A|^p}$ with integer $d,p\in\{1,\dots,6\}$, only $(d,p)=(3,2)$ gives
-$1/2$ exactly. Among assignments of $a_T$ and $a_0$ to the four $\sigma^1$-homogeneous statistics, only
-$(a_T=\text{mean},a_0=\text{rms})$ gives $1/2$; every other assignment is an exact different
-number, and equality would force $\pi$ to be rational. Among response-degree pairs
-$(q_T,q_v)\in\{1,2\}^2$, only $(1,2)$ gives $1/2$.
-\item \textbf{Robustness} (Section~\ref{sec:robustness}). The result is exact in any isotropic
-quadratic sector and stable at the ppm--sub-percent level to anisotropy, coherent mean fields
-and weak non-Gaussianity; the exact boundary at quadratic free energy is quantified.
-\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Eighty-seven captured Lean~4 theorems in
-fourteen libraries, all standard axioms, no \texttt{sorry} (the algebraic landing identities,
-moment lemmas, finite-set Gibbs/max-entropy core, temperature-family bounds, and the integrated
-conditional TVP landing with explicit hypotheses, the full falsifier ladder, and the 3x3
-covariance-isotropy step of a scalar-gradient realization of TVP-1); sixteen Python
-audit scripts, each with a planted mutation that fails as declared.
+$f\propto e^{-\lambda|\mathbf A|^p}$ with whole numbers $d,p\ge1$ of any size, only $(d,p)=(3,2)$ gives $1/2$ exactly (Lean). Of the
+sixteen ways to read $a_T$ and $a_0$ as one of four $\sigma^1$-homogeneous statistics, only $(a_T=\text{mean},a_0=\text{rms})$ does
+(Lean). The pair of response degrees $(1,2)$ is the same statement in other words.
+\item \textbf{Robustness} (Section~\ref{sec:robustness}). The ratio is exact in any isotropic quadratic sector. Weak anisotropy, weak
+coherent fields and weak non-Gaussianity move it by parts per million to about one per cent, order-one deformations by several per
+cent or more; the exact boundary at quadratic free energy is quantified.
+\item \textbf{Formal certificates} (Section~\ref{sec:certificates}). Ninety-five captured Lean~4 theorems in fifteen libraries, all
+standard axioms, no \texttt{sorry}: the algebraic landing, the moment lemmas, the finite-set Gibbs and maximum-entropy core, the
+closed forms of the temperature family against $1/2$ (its integrals for $c=3$ only), the exclusion of the listed rivals, the covariance
+step of a scalar-gradient realization of TVP-1, and the uniqueness of $(3,2)$. Seventeen Python audit scripts, each of which fails when
+a fault is planted in it.
 \item \textbf{The failure map} (Section~\ref{sec:failures}). Where the wider framework still
 fails, what the 17-row gate card says, and which open points would require new physics rather
 than a better calculation.
@@ -215,29 +219,33 @@ than a better calculation.
 \includegraphics[width=\textwidth]{figures/fig_chain.pdf}
 \caption{The derivation chain. TVP-1 is the structural postulate and TVP-T the normalisation
 postulate $a_T=ck_BT_{\rm dS}/\hbar$; TVP-2 (the Gaussian) is derived and the response-degree
-dictionary (TVP-3) is a physical reading; K6--K8 establish uniqueness and robustness.}
+dictionary (TVP-3) is a physical reading; K6--K8 and K20 concern uniqueness and robustness.}
 \label{fig:chain}
 \end{figure}
 
 \paragraph{Related work: emergent gravity.}
-The closest earlier attempt to fix the MOND scale from the de~Sitter sector is Verlinde's emergent
-gravity \cite{Verlinde2017}. There the de~Sitter entropy is given a volume-law part spread through
+Several earlier papers tie the MOND scale to the de~Sitter sector. Milgrom \cite{Milgrom1999} did so through the temperature that an
+accelerated observer sees there. Ho, Minic and Ng \cite{HoMinicNg2010} take the excess of that temperature over the de~Sitter one as the
+source of an entropic force, and set the critical acceleration to $cH_\Lambda/2\pi$ ``for simplicity'', because the numbers agree; that is
+$\kappa=0.4607$ here. The most developed attempt is Verlinde's emergent gravity \cite{Verlinde2017}. There the de~Sitter entropy is given a volume-law part spread through
 the bulk; baryonic matter removes some of it, and the elastic response of the dark-energy medium
 appears as an apparent dark-matter density. Verlinde sets $a_0=cH_0$, the surface gravity of the
 horizon (his eq.~1.2), and for a point mass in four dimensions obtains $g_D=\sqrt{a_Mg_B}$ with
 $a_M=a_0/6=cH_0/6$ (his eqs.~1.7 and 7.43), which he identifies with Milgrom's scale; the baryonic
-Tully--Fisher relation follows. The shared idea is the one this paper uses: the scale belongs to the
-cosmological horizon and is not a fitted constant. The routes differ. Verlinde's $1/6$ is the
+Tully--Fisher relation follows. The shared idea is that the scale belongs to the
+cosmological horizon; in this paper its coefficient still rests on chosen inputs. The routes differ. Verlinde's $1/6$ is the
 $d=4$ value of $(d-3)/[(d-2)(d-1)]$ from an elastic-strain argument in which the shear modulus is
 chosen so that elastic quantities map onto gravitational ones (his Section~6); here the $1/2$ is a
-moment ratio of a Gibbs state normalised to Milgrom's thermal $a_T$, and the classification of
+moment ratio of a Gibbs state normalised to $a_T=cH_\Lambda/2\pi$, and the classification of
 Section~\ref{sec:uniqueness} does not contain Verlinde's value. Read with $H=H_\Lambda$, which his
 Section~8.2 suggests but does not carry out, $a_M=cH_\Lambda/6$ gives
 $\kappa=\sqrt{8\pi/3}/6=0.482401$ on both footings. Read with the total $H_0$, it gives the same
 $0.482401$ on the alternative footing and $0.582986$ on the canonical footing. His derivation is
 non-relativistic and holds for static, spherical, isolated systems; he states that it is not a
-derivation of MOND and that it underestimates the apparent dark matter in clusters. Its
-parameter-free prediction agrees with KiDS galaxy--galaxy lensing \cite{Brouwer2017}; the
+derivation of MOND, and that its point-mass form underestimates the apparent dark matter in clusters, a gap that he expects his full
+formula to narrow and perhaps to close. Its parameter-free prediction agrees with KiDS galaxy--galaxy lensing \cite{Brouwer2017}. A
+later KiDS sample agrees with it, and with MOND, on the whole, but shows a difference of at least $6\sigma$ between early and late types of
+the same stellar mass, which neither foresees unless the early types hold large gas haloes \cite{Brouwer2021}. The
 radial-acceleration relation agrees with it only at lowered stellar mass-to-light ratios, and the
 radial trend it predicts in the residuals is not seen \cite{LelliEG2017}. A search of Verlinde's
 later papers, to December 2026, found none that revises the coefficient or the mechanism.
@@ -253,25 +261,25 @@ The gate card of the wider theory is unchanged by the $\kappa$ result (Section~\
 \label{sec:number}
 
 \subsection{The two footings and the de~Sitter thermal scale}
-The canonical footing uses $H_0=67.4\,\mathrm{km\,s^{-1}Mpc^{-1}}$, $\Omega_\Lambda=0.6847$,
+The canonical footing uses $H_0=67.4\,\mathrm{km\,s^{-1}Mpc^{-1}}$ and $\Omega_\Lambda=0.6847$ \cite{Planck2020},
 $H_\Lambda=H_0\sqrt{\Omega_\Lambda}=1.807421796\times10^{-18}\,\mathrm{s^{-1}}$,
 $\rho_\Lambda=3H_\Lambda^2/(8\pi G)=5.842445931\times10^{-27}\,\mathrm{kg\,m^{-3}}$ and
 $a_T=cH_\Lambda/2\pi=8.623833238\times10^{-11}\,\mathrm{m\,s^{-2}}$. The alternative footing
 sets $\Omega_\Lambda=1$, $H_\Lambda=2.184285241\times10^{-18}\,\mathrm{s^{-1}}$,
 $\rho_\Lambda=8.532855164\times10^{-27}\,\mathrm{kg\,m^{-3}}$, $a_T=1.042197881\times10^{-10}$.
-Table~\ref{tab:footings} shows that the TVP relation reproduces each footing's $a_0$ with relative
-error $1.4\times10^{-16}$ (canonical) and $0$ (alternative); the two footings are never pooled.
+Table~\ref{tab:footings} checks the arithmetic of the TVP relation; the difference is roundoff ($1.4\times10^{-16}$ and $0$). It is an
+identity and no test against data, because both values of $a_0$ are defined with $\kappa=1/2$.
 
 \begin{table}[t]
 \centering
-\caption{The two footings. $a_T=cH_\Lambda/2\pi$, $a_0^{\rm TVP}=a_T\sqrt{3\pi/8}$ and the
-record value $a_0$. No number is fitted; the relative error is roundoff.}
+\caption{The two footings. $a_T=cH_\Lambda/2\pi$, $a_0^{\rm TVP}=a_T\sqrt{3\pi/8}$, and $a_0$ at $\kappa=1/2$ from
+Eq.~\eqref{eq:a0def}. The last two columns agree by construction; this checks the arithmetic, not the data.}
 \label{tab:footings}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
-footing & $H_\Lambda$ (s$^{-1}$) & $a_T$ (m\,s$^{-2}$) & $a_0^{\rm TVP}$ (m\,s$^{-2}$) & $a_0^{\rm record}$ (m\,s$^{-2}$)\\
+footing & $H_\Lambda$ (s$^{-1}$) & $a_T$ (m\,s$^{-2}$) & $a_0^{\rm TVP}$ (m\,s$^{-2}$) & $a_0$ at $\kappa=\tfrac12$ (m\,s$^{-2}$)\\
 \midrule
 canonical & $1.807421796\times10^{-18}$ & $8.623833238\times10^{-11}$ & $9.360324825\times10^{-11}$ & $9.360324825\times10^{-11}$\\
 alternative & $2.184285241\times10^{-18}$ & $1.042197881\times10^{-10}$ & $1.131203541\times10^{-10}$ & $1.131203541\times10^{-10}$\\
@@ -289,8 +297,8 @@ $8\pi N^2/3=1/4$ would give
 so $\pi$ would be rational. Rationals approach $1/(2Z)$ arbitrarily closely, so near misses mean nothing
 by themselves (with denominator $\le60$ the best is $9/52$, giving $0.500955$; with denominator
 $\le200$, $19/110$ gives $0.499943$, the closest on that grid); the point is that no rational count hits $1/2$ exactly. Likewise, the closed zero-mode and action routes
-\cite{k01,CFG891,p63} leave $\kappa$ as a modulus of the frozen action. The missing object is
-not a rational multiplier of $Z$; it is a statistical moment ratio with a $\sqrt{\pi}$ in it.
+\cite{k01,CFG891,p63} leave $\kappa$ as a modulus of the frozen action. What is missing is not a rational multiplier of $Z$ but a
+factor that holds a $\sqrt\pi$. A ratio of moments supplies one; so does a geometric factor (K18, Section~\ref{sec:certificates}).
 
 \subsection{Why the obvious statistical routes fail or land elsewhere}
 Three natural statistical completions can be compared immediately:
@@ -298,15 +306,14 @@ Three natural statistical completions can be compared immediately:
 \item Fixed mean magnitude (the Laplace/exponential law) gives
 $\kappa_{\rm ME}=2\sqrt{2}/(3\sqrt{\pi})=0.531923$ (Lean \Lean{laplace\_rival\_not\_half}); it
 would equal $1/2$ only if $\pi=32/9$.
-\item The Unruh $2\pi$ reading of the thermal scale gives $\kappa=\pi=3.141593$, which is
+\item Matching the Unruh temperature of flat space to $T_{\rm dS}$ gives $\kappa=\pi=3.141593$, which is
 $\alpha=2\pi$ in the temperature-convention family of Section~\ref{sec:robustness}.
 \item A classical field as coherent as this one gives one random $\kappa$ for all galaxies, spread by about
 $0.2$\,dex, and so $1/2$ only by chance (Section~\ref{sec:onepatch}). (The scatter of the
 radial-acceleration relation, cited here up to version 1.22 against one classical draw per galaxy, does not exclude such draws;
 Section~\ref{sec:finiteN}.)
 \end{itemize}
-The TVP derivation is the unique route in the classification of Section~\ref{sec:uniqueness}
-that lands on $1/2$ with no fitted number.
+In the classification of Section~\ref{sec:uniqueness}, with $a_T=cH_\Lambda/2\pi$, the TVP reading is the only one that lands on $1/2$.
 
 \section{The thermal-vector completion}
 \label{sec:tvp}
@@ -317,9 +324,9 @@ that lands on $1/2$ with no fitted number.
 three-component canonical degree of freedom with quadratic energy $E\propto|\mathbf A|^2$, in
 the de~Sitter Gibbs state at $T_{\rm dS}=\hbar H_\Lambda/(2\pi k_B)$ \cite{GH}.
 \end{quote}
-No number is postulated in TVP-1. The factors that enter are $2\pi$ (Gibbons--Hawking), $8\pi/3$
-(Einstein--Friedmann) and $d=3$ (the spatial acceleration components orthogonal to the observer's
-four-velocity). TVP-1 is the completion's structural input; it is not a theorem of the
+No number is fitted in TVP-1. What enters is $2\pi$ (Gibbons--Hawking), $8\pi/3$ (Einstein--Friedmann), $d=3$ (the spatial
+acceleration components orthogonal to the observer's four-velocity) and the square in the energy. The constant in front of
+$|\mathbf A|^2$ is left open, and with it the size of the field. TVP-1 is the completion's structural input; it is not a theorem of the
 frozen v3s action (Section~\ref{sec:failures}). The completion has one further input, the
 normalisation TVP-T of Section~\ref{sec:tvpT}.
 
@@ -330,18 +337,18 @@ $\langle|\mathbf A|^2\rangle=\mathrm{const}$, the maximum-entropy law is the iso
   f(\mathbf A)=\frac{1}{(2\pi\sigma^2)^{3/2}}\exp\!\left(-\frac{|\mathbf A|^2}{2\sigma^2}\right).
   \label{eq:gauss}
 \end{equation}
-The Euler--Lagrange equation gives $\ln f+1+\lambda|\mathbf A|^2=0$, i.e.\
+The Euler--Lagrange equation gives $\ln f+1+\nu+\lambda|\mathbf A|^2=0$, with $\nu$ for the normalisation, i.e.\
 $f\propto e^{-\lambda|\mathbf A|^2}$, so the Gaussian is stationary; the entropy is strictly
 concave and $S=(3/2)\ln(2\pi e\sigma^2)$, with
-$\dd S/\dd\sigma=3/\sigma$ and $\dd S/\dd E=1/(M\sigma^2)=1/(k_BT)$. These continuum
+$\dd S/\dd\sigma=3/\sigma$ and, for the energy $\tfrac12K|\mathbf A|^2$, $\dd S/\dd E=1/(K\sigma^2)=1/(k_BT)$. These continuum
 Euler--Lagrange and strict-concavity steps are the analytic/sympy argument (K5 V2); the Lean
 results cited next formalise the finite Gibbs/KL inequality and the finite-set maximum-entropy
 theorem, not the continuum variational problem. The Gibbs inequality
 $\sum_i p_i\ln(p_i/q_i)\ge0$ holds with equality iff $p=q$ (Lean \Lean{kl\_nonneg},
 \Lean{kl\_eq\_zero\_iff}, \Lean{maxent\_finset}, \Lean{maxent\_finset\_eq}). The rival law at fixed
 mean \emph{magnitude}, the exponential, is not stationary for a quadratic-energy constraint: its
-Euler--Lagrange residual is $-\mu+r/\sigma^2+2/r\ne0$ (K5 V2e). Hence its $0.531923$ is not the
-thermal ensemble.
+Euler--Lagrange residual is $-\mu+r/\sigma^2\ne0$. Hence its $0.531923$ is not the thermal ensemble. (The check V2e of K5 adds a term
+$2/r$ that does not belong there and would reject the Gaussian too; the conclusion does not hang on it.)
 
 For the 3D Gaussian, with per-component scale $\sigma$,
 \begin{equation}
@@ -356,28 +363,41 @@ $\int_0^\infty r^3e^{-r^2/2}\dd r=2$ and $\int_0^\infty r^4e^{-r^2/2}\dd r=3\sqr
 \Lean{gauss\_mean\_abs}, \Lean{gauss\_mean\_sq}, \Lean{gauss\_rms\_over\_mean}).
 
 \subsection{TVP-3: which moment is which scale (physical reading)}
+\label{sec:tvp3}
 The distribution alone cannot say which physical scale is which moment: every
 $\sigma^1$-homogeneous statistic scales as $\lambda\sigma$ under $\mathbf A\to\lambda\mathbf A$, so the ratio is
-scale-free. The assignment must come from the coupling that defines each scale. It does:
+scale-free. The assignment needs a rule from outside. TVP takes it from the degree of the relation that defines each scale (K7):
 \begin{itemize}
-\item \textbf{Thermal scale: degree 1.} An Unruh--DeWitt detector responds linearly to
-acceleration magnitude, $k_BT_U=\hbar|\mathbf A|/(2\pi c)$ \cite{Unruh}. The mean response of the
-bath is therefore the first moment $M_1$: the thermal scale is degree~1. Linearity fixes the
-\emph{degree}, not the normalisation; that is TVP-T below.
-\item \textbf{$a_0$ scale: degree 2.} The vacuum relation
-$\rho_\Lambda c^2=a_0^2/(\kappa^2 G)$ is quadratic in $a_0$; the deep-MOND limit of v3s's
-algebraic law $S$, $g_N=g^2/(g+a_0)$, is $g^2=a_0g_N$, also quadratic in the field
-\cite{BM1984}. The scale that saturates a quadratic relation is the second moment, so
+\item \textbf{Thermal scale: degree 1.} In flat space an Unruh--DeWitt detector's temperature is linear in acceleration
+magnitude, $k_BT_U=\hbar|\mathbf A|/(2\pi c)$ \cite{Unruh}. TVP reads the thermal scale as the first moment $M_1$. Linearity
+fixes the \emph{degree}, not the normalisation; that is TVP-T below.
+\item \textbf{$a_0$ scale: degree 2.} The vacuum relation $\rho_\Lambda c^2=a_0^2/(\kappa^2 G)$, the definition of $\kappa$ turned
+round, is quadratic in $a_0$. TVP reads $a_0$ as the root of the second moment,
 \begin{equation}
   a_0=M_2=\sqrt3\,\sigma.
 \end{equation}
 \end{itemize}
-The moments are \emph{quantum (Gibbs-state) expectation values},
-$a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$, not values of one classical realisation of the
-field. This is part of TVP-3, and it is forced: Section~\ref{sec:onepatch} shows that the field
-is coherent over the whole horizon, so no spatial or temporal average of a classical realisation
-reaches the ensemble value. That galaxies respond to the expectation value is a physical input
-of the same standing as TVP-1 and TVP-T.
+
+\emph{The rule does not force this assignment.} Two objections stand, and we have no answer to either.
+\begin{enumerate}
+\item[(a)] TVP-1 puts the field in de~Sitter space. A detector with constant acceleration there sees the temperature
+$\hbar\sqrt{|\mathbf A|^2+c^2H_\Lambda^2}\,/(2\pi ck_B)$ \cite{Narnhofer1996,DeserLevin1997}, \cite[eq.~6]{Milgrom1999}, which is
+linear in $|\mathbf A|$ only far above $cH_\Lambda$. The field's rms, which is $a_0$ in this reading, is $0.17\,cH_\Lambda$. At such
+accelerations the excess over $T_{\rm dS}$ grows with the square, and is $1.5\%$ of it at the rms.
+\item[(b)] The vacuum relation is as quadratic in $a_T$ as it is in $a_0$: $\rho_\Lambda c^2=a_T^2/(\kT^2G)$. So the degree of that relation
+does not tell the two scales apart.
+\end{enumerate}
+Applied evenly, by either (a) or (b), the rule makes both scales second moments and gives $\kT=0.4607$. TVP takes the thermal scale from
+the detector of flat space and $a_0$ from the vacuum relation. That is a choice, and part of the reading. (Versions up to 1.23 said that
+the couplings themselves decide it, and named as a second argument for degree 2 the relation $g^2=a_0g_N$, the weak-pull limit of
+v3s's law $g_N=g^2/(g+a_0)$ \cite{BM1984}. That relation is quadratic in $g$ and linear in $a_0$, so it is none.)
+
+The two moments are \emph{quantum (Gibbs-state) expectation values}, $a_0^2=\mathrm{Tr}(\rho_{\rm Gibbs}|\mathbf A|^2)$, and not values of
+one classical realisation of the field. This too is part of TVP-3, and exact $1/2$ needs it: Section~\ref{sec:onepatch} shows that the
+field is coherent over the whole horizon, so no spatial or temporal average of a classical realisation reaches the ensemble value. Two more
+things are taken with it. For a continuum field the trace is not finite as written; Section~\ref{sec:onepatch} uses the part above the
+vacuum, which by itself does not define $\langle|\mathbf A|\rangle$. And galaxies are taken to respond to the expectation value. These are
+physical inputs of the same standing as TVP-1 and TVP-T.
 
 \subsection{TVP-T: the normalisation of the thermal scale (postulate)}
 \label{sec:tvpT}
@@ -385,15 +405,15 @@ of the same standing as TVP-1 and TVP-T.
 \textbf{TVP-T.} The thermal acceleration scale is
 $a_T=M_1=ck_BT_{\rm dS}/\hbar=cH_\Lambda/(2\pi)$.
 \end{quote}
-This is Milgrom's $a_T$ \cite{Milgrom1999}, the acceleration whose ``thermal'' length
-$c^2/a_T$ equals the de~Sitter thermal length $\hbar c/(k_BT_{\rm dS})$. It is \emph{not} what
-equating the Unruh temperature with $T_{\rm dS}$ gives: $\hbar M_1/(2\pi ck_B)=T_{\rm dS}$ yields
+This is the scale near which Milgrom found $a_0$ to lie (Section~1). It is the acceleration whose length $c^2/a_T$ equals the
+de~Sitter thermal length $\hbar c/(k_BT_{\rm dS})$. It is \emph{not} what equating the Unruh temperature of flat space with
+$T_{\rm dS}$ gives: $\hbar M_1/(2\pi ck_B)=T_{\rm dS}$ yields
 $M_1=cH_\Lambda$, i.e.\ $\alpha=2\pi$ in the convention family of
 Section~\ref{sec:robustness} and $\kappa=\pi$ (Lean \Lean{unruh\_matching\_kappa\_pi}, \Lean{unruh\_pi\_ne\_half}). The $2\pi$ between the two is the Unruh
 $2\pi$; Gibbons--Hawking fixes $T_{\rm dS}$ but not which acceleration is matched to it. TVP-T is
-therefore a second physical input, chosen because it is Milgrom's scale: $a_0$ has long been seen to lie
-near $cH_0/2\pi$, and the measured value in force lies $1.27\sigma$ below that ($0.44\sigma$ below the canonical
-$cH_\Lambda/2\pi$). The measured $\alpha=2\kappa$ is $0.83\pm0.19$ on the canonical and
+therefore a second physical input. What speaks for it is that $a_0$ has long been seen to lie near $cH_0/2\pi$. So the factor was
+chosen partly by looking at the data, and since $\kappa=\alpha/2$ it fixes the number. The measured value in force lies $1.27\sigma$
+below $cH_0/2\pi$ and $0.44\sigma$ below the canonical $cH_\Lambda/2\pi$. The measured $\alpha=2\kappa$ is $0.83\pm0.19$ on the canonical and
 $0.69\pm0.16$ on the alt footing \cite{CFG493}. It rules out $\alpha=2\pi$ ($8.9\sigma$ and $9.7\sigma$ in
 $\log a_0$) and allows $\alpha=1$, which lies $0.80\sigma$ and $1.63\sigma$ above it, but it does not single out
 $\alpha=1$, which is not derived here. TVP-T at $\alpha=1$ and the
@@ -401,15 +421,14 @@ Unruh-matching value $\alpha=2\pi$ are certified in Lean
 (\Lean{tvpt\_alpha\_one\_landing}, \Lean{unruh\_matching\_kappa\_pi},
 \Lean{unruh\_pi\_ne\_half}).
 
-\paragraph{Can an action fix $\alpha=1$? (AFA1.)} A pre-registered audit \cite{AFA1} computed
-$\alpha$ for thirteen routes. Every route that comes from the kinematics of an action gives
-$\alpha=2\pi$ ($\kappa=\pi$): an Unruh--DeWitt detector matched to $T_{\rm dS}$, the de~Sitter
-horizon's surface gravity, the first Matsubara (KMS) frequency, and the Deser--Levin crossover.
-The free massless thermal field's own spectral scales give $\alpha$ between $1.46$
-($2\zeta(3)/\zeta(2)$) and $3.83$ ($4\zeta(5)/\zeta(4)$); a Milgrom-type vacuum-inertia model gives
-$a_0=2cH$, $\alpha=\sqrt{128\pi/3}=11.58$; the TVP-1 field's normalisation is a free coupling.
-The nearest is Verlinde's $a_M=cH/6$, $\alpha=\sqrt{8\pi/27}=0.9648$ ($-3.5\%$), from a different
-construction. None gives $1$. $\alpha=1$ is exactly the choice $\hbar\omega=k_BT_{\rm dS}$: the
+\paragraph{Can an action fix $\alpha=1$? (AFA1.)} A pre-registered audit \cite{AFA1} computed $\alpha$ for TVP-T and for twelve other
+routes. None of the twelve gives $1$. (For a thermal scale $\alpha$ is its ratio to $cH_\Lambda/2\pi$; for a model that gives $a_0$ itself
+it is $2\kappa$.) Four come from the kinematics of an action, and all four give $\alpha=2\pi$ ($\kappa=\pi$): an Unruh--DeWitt detector
+matched to $T_{\rm dS}$, the de~Sitter horizon's surface gravity, the first Matsubara (KMS) frequency, and the Deser--Levin crossover.
+Seven give other numbers. The free massless thermal field's own spectral scales give $\alpha$ between $1.46$
+($2\zeta(3)/\zeta(2)$) and $3.83$ ($4\zeta(5)/\zeta(4)$); a vacuum-inertia model of Milgrom's gives
+$a_0=2cH$, $\alpha=\sqrt{128\pi/3}=11.58$; the nearest to one is Verlinde's $a_M=cH/6$, $\alpha=\sqrt{8\pi/27}=0.9648$ ($-3.5\%$).
+The last is TVP-1's own field, whose open constant allows any $\alpha$. $\alpha=1$ is exactly the choice $\hbar\omega=k_BT_{\rm dS}$: the
 acceleration scale is set by the temperature itself rather than by the thermal-circle frequency
 $2\pi k_BT_{\rm dS}/\hbar$ that every kinematic route picks. TVP-T is therefore a normalisation
 choice, not a consequence of any route tested; a derivation would have to explain why the $a_0$
@@ -423,9 +442,9 @@ dimensionless group is $G\hbar H^2/c^5\approx10^{-122}$: a field whose amplitude
 gravitational thermal fluctuations is Planck-suppressed ($\kappa\sim10^{-61}$), and the $\hbar$-free
 amplitudes give $\sqrt{8\pi}$, $\sqrt{16\pi}$, $\sqrt{8\pi/3}$, $\pi$ and $\sqrt{2\pi/3}$. Only the
 \emph{circumference rule}, $c^2/a_T=\hbar c/k_BT_{\rm dS}$ (the full Euclidean thermal circle $2\pi c/H$),
-gives $1/2$; the Unruh reading uses the circle's radius. No winding, holonomy or boundary condition picks
-the circumference: a twist by a rational fraction $p/q$ of a turn gives $\alpha=2\pi p/q$, and Lean proves
-$2\pi p/q\neq1$ for all integers from the irrationality of $\pi$. One standard object does count whole
+gives $1/2$; the Unruh reading uses the circle's radius. No winding, and no holonomy or boundary condition with a rational twist, picks
+the circumference: a twist by a fraction $p/q$ of a turn gives $\alpha=2\pi p/q$, and Lean proves
+$2\pi p/q\neq1$ for all integers from the irrationality of $\pi$. (A twist of exactly one radian would give it, but nothing asks for one.) One standard object does count whole
 periods: the vacuum's modular (Tomita--Takesaki) clock, whose Bisognano--Wichmann normalisation reproduces
 the Unruh, Gibbons--Hawking and Deser--Levin temperatures exactly and runs at $ds/d\tau=H_\Lambda/2\pi$ at
 the de~Sitter origin \cite{TTH1}. Reading the $a_0$ scale off that clock, $a_T=c\,ds/d\tau$, gives
@@ -434,11 +453,6 @@ hypothesis $ds/d\tau=k_BT/\hbar$ for every thermal state, so $a_T=c\,ds/d\tau$ i
 the rival rapidity clock passes the same temperature checks with $\alpha=2\pi$. TVP-T can therefore be
 stated as ``the $a_0$ scale reads the vacuum's thermal-time clock, not its rapidity clock''; its status as
 a postulate is unchanged.
-
-This response-degree reading (K7) is the completion's physical identification of the two
-moments with the two scales; it is a reading of the relations already present---Unruh linearity
-and the quadratic vacuum relation---not a theorem of the distribution. The degree-selection table
-(Section~\ref{sec:uniqueness}) shows that among $(q_T,q_v)\in\{1,2\}^2$ only $(1,2)$ gives $1/2$.
 
 \subsection{Landing}
 Combining \eqref{eq:moments} and the thermal scale,
@@ -450,9 +464,8 @@ Combining \eqref{eq:moments} and the thermal scale,
 \end{equation}
 Lean: \Lean{maxwell\_landing}, \Lean{kappa\_dictionary\_landing}, \Lean{thermal\_kappa},
 \Lean{kappa\_half}, and the integrated conditional theorem \Lean{tvp\_completion\_landing}
-(\Lean{tvp\_completion\_kappa\_half}). The algebra has no adjustable factor: $2\pi$ (Gibbons--Hawking), $8\pi/3$
-(Einstein--Friedmann), $3$ (spatial dimensions), and the Gaussian ratio $\sqrt{3\pi/8}$; its
-inputs are TVP-1, TVP-T, and the TVP-3 reading.
+(\Lean{tvp\_completion\_kappa\_half}). Once the inputs TVP-1, TVP-T and TVP-3 are granted, nothing in the algebra can be adjusted: it holds
+$2\pi$ (Gibbons--Hawking), $8\pi/3$ (Einstein--Friedmann), $3$ (spatial dimensions) and the Gaussian ratio $\sqrt{3\pi/8}$.
 
 \section{Uniqueness of the law and of the dictionary}
 \label{sec:uniqueness}
@@ -466,31 +479,40 @@ For the family $f\propto e^{-\lambda|\mathbf A|^p}$ in $d$ dimensions,
        {\Gamma\!\left(\frac{d+1}{p}\right)} .
   \label{eq:kapdp}
 \end{equation}
-For integer $d,p\in\{1,\dots,6\}$ (36 pairs; Table~\ref{tab:grid}) only $(d,p)=(3,2)$ gives
-exactly $1/2$; the check is
-symbolic in sympy and the full grid is Figure~\ref{fig:classification} and Appendix~\ref{app:table}.
-The near misses among the $d\ge2$ families are exact other numbers: $(2,4)$ gives $0.500476$,
-$(3,1)$ gives $0.531923$, $(4,2)$ gives $0.490070$; the $d=1$ alternative $(1,2)$ gives
-$0.577350$. For $p=2$ the dimension table is
+\emph{For whole numbers $d,p\ge1$ of any size only $(d,p)=(3,2)$ gives $1/2$} (K20 \cite{K20K}; Lean \Lean{half\_iff\_whole}, from the
+integrals themselves). The square of the ratio of moments is an infinite product,
+\begin{equation}
+  \frac{\Gamma\!\left(\frac{d+2}{p}\right)\Gamma\!\left(\frac{d}{p}\right)}{\Gamma\!\left(\frac{d+1}{p}\right)^{2}}
+  =\prod_{m=0}^{\infty}\frac{s_m^2}{s_m^2-1},\qquad s_m=d+1+mp ,
+  \label{eq:product}
+\end{equation}
+which for $(3,2)$ is Wallis's product, $3\pi/8$. Its factors fall when $d$ or $p$ grows (the first with $d$ only), so $\kappa(d,p)$ falls strictly with both.
+What is left to compare is then a short list near $(3,2)$. Versions up to 1.23 said this for $1$ to $6$ only (Table~\ref{tab:grid},
+Figure~\ref{fig:classification}).
+
+Other pairs come close. The nearest is $(2,4)$ with $0.500476$, off by $0.095\%$; then come $(6,1)$ with $0.497568$, $(2,5)$ with $0.497101$, $(5,1)$ with
+$0.504627$ and $(2,6)$ with $0.495010$, all within one per cent and all with $d\ne3$. With $d=3$ the nearest is $p=3$ with $0.490140$,
+$1.97\%$ off. For $p=2$ the dimension table is
 \begin{align*}
   \kappa(1,2)&=0.577350,& \kappa(2,2)&=0.519798,& \kappa(3,2)&=\tfrac12,\\
   \kappa(4,2)&=0.490070,& \kappa(5,2)&=0.484123,& \kappa(6,2)&=0.480169.
 \end{align*}
-The continuous function has $\partial\kappa/\partial d|_3=-0.0132403$ and
-$\partial\kappa/\partial p|_2=-0.0151862$; a continuous $(d,p)$ curve crosses $1/2$ at non-integer
-$p$ (e.g.\ $d=2$, $p\approx4.11$, with root $4.1125$), so the exact hit is the \emph{integer} point $(3,2)$, not a
-fine-tuned continuous coincidence. In the physical theory $d=3$ is fixed by four-dimensional
-spacetime and $\mathbf a\cdot\mathbf u=0$ (acceleration has exactly three spatial components).
-Verlinde's Milgrom scale $a_M=a_0/6$ with $a_0=cH$, read with $H=H_\Lambda$, gives $\kappa=\sqrt{8\pi/3}/6=0.482401$, $3.5\%$ below $1/2$;
-it is an entropic-force functional, not a moment ratio of the Gibbs state, so the classification
+
+Among real numbers $(3,2)$ is not isolated: $1/2$ lies on a curve in the $(d,p)$ plane, which runs through $(2,4.1125)$, $(3,2)$ and
+$(4,1.4225)$. (Lean proves that some real power between $4$ and $5$ gives it for $d=2$.) The slopes at $(3,2)$ are $\partial\kappa/\partial d=-0.0132403$ and
+$\partial\kappa/\partial p=-0.0151862$. So a family of this kind can always be tuned to $1/2$, and the bare fact that one member hits it says little. What sets
+$(3,2)$ apart is that $d=3$ is fixed by four-dimensional spacetime and $\mathbf a\cdot\mathbf u=0$ (acceleration has three spatial components), and that with $d=3$
+no other power, whole or real, gives $1/2$ (Lean \Lean{half\_iff\_power}); the free quadratic energy is the postulate TVP-1.
+Verlinde's scale $a_M=a_0/6$ with $a_0=cH$, read with $H=H_\Lambda$, gives $\kappa=\sqrt{8\pi/3}/6=0.482401$, $3.5\%$ below $1/2$;
+it comes from an elastic-strain argument and is no moment ratio of the Gibbs state, so the classification
 above does not contain it \cite{Verlinde2017}.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.70\textwidth]{figures/fig_classification.pdf}
 \caption{The classification grid $\kappa(d,p)$ for isotropic maximum-entropy laws
-$f\propto e^{-\lambda|A|^p}$, integer $d,p=1..6$. The boxed cell $(d,p)=(3,2)$ is the unique
-exact $1/2$.}
+$f\propto e^{-\lambda|A|^p}$, integer $d,p=1..6$. The boxed cell $(d,p)=(3,2)$ is the only
+exact $1/2$, here and among all larger whole numbers (K20).}
 \label{fig:classification}
 \end{figure}
 
@@ -504,11 +526,13 @@ a_T & M_1 & M_2 & \text{mode} & \sigma\\ \hline
 \kappa & \tfrac12 & \sqrt{2/(3\pi)}=0.460659 & 1/\sqrt{\pi}=0.564190 & \sqrt{2/\pi}=0.797885
 \end{array}
 \end{equation}
-and the swapped mean/rms assignment gives $4/(3\pi)=0.424413$. Only (mean, rms) gives $1/2$.
-Equality of any alternative to $1/2$ would force $\pi=8/3$, $4$ or $8$ (Lean
+and the swapped mean/rms assignment gives $4/(3\pi)=0.424413$. Of these only (mean, rms) gives $1/2$.
+Equality of one of the others to $1/2$ would force $\pi=8/3$, $4$ or $8$ (Lean
 \Lean{kappa\_swapped\_ne\_half}, \Lean{kappa\_mode\_ne\_half}, \Lean{kappa\_component\_ne\_half},
 \Lean{kappa\_PT\_ne\_half}), impossible by \Lean{irrational\_pi}. The $d=1$ half-normal gives
-$1/\sqrt3\ne1/2$ (Lean \Lean{kappa\_d1\_ne\_half}).
+$1/\sqrt3\ne1/2$ (Lean \Lean{kappa\_d1\_ne\_half}). The other pairs of the four statistics fail too. Of all sixteen only (mean, rms) gives
+$1/2$ (Lean \Lean{kappaPair\_half\_iff}, a theorem of the short note \cite{TVP1}); the other fifteen lie between $0.266$ and $0.798$, the
+nearest at $0.520$, with $a_T$ as the mode and $a_0$ as the mean.
 
 \subsection{Degree-selection and irreducibility}
 The four degree assignments $(q_T,q_v)\in\{1,2\}^2$ give
@@ -518,12 +542,11 @@ The four degree assignments $(q_T,q_v)\in\{1,2\}^2$ give
 \kappa & \kT=0.460659 & \mathbf{1/2} & 4/(3\pi)=0.424413 & \kT=0.460659
 \end{array}
 \end{equation}
-Only $(1,2)$ hits $1/2$ (Lean \Lean{degree\_selection\_only\_one\_two}). The assignment is read from
-the physical degrees: Unruh temperature is linear in acceleration magnitude (degree 1), the
-vacuum relation is quadratic in $a_0$ (degree 2). It was, however, written down after the
-(mean, rms) landing was known (Section~\ref{sec:failures}).
+Only $(1,2)$ hits $1/2$; Lean (\Lean{degree\_selection\_only\_one\_two}) proves that the two other values are not $1/2$. TVP takes degree 1
+from the Unruh temperature of flat space and degree 2 from the vacuum relation for $a_0$. Applied evenly the rule gives $(2,2)$ and $0.4607$
+(Section~\ref{sec:tvp3}). It was also written down after the (mean, rms) landing was known (Section~\ref{sec:failures}).
 
-Nevertheless the assignment is a physical dictionary, not a theorem of the distribution. Both
+The assignment is a physical dictionary, not a theorem of the distribution. Both
 moments scale with $\sigma$; the ratio of any two degree-1 statistics is independent of
 $\sigma$; and the frozen v3s action line contains no temperature and no $a_T$ coupling
 (K6 C3). No algebraic identity of the frozen theory can force the dictionary; K6 makes
@@ -549,14 +572,14 @@ identity; ppm shifts are relative, $(\kappa-\tfrac12)/\tfrac12$.}
 \toprule
 variation & result & reading\\
 \midrule
-stiffness $M$, $T$, modes, quantum coth & ratio $\sqrt{3\pi/8}$; $\dd/\dd\sigma=0$; five coth sets $1\ldots100$ give $\kappa=0.5$ to $10^{-15}$ & any isotropic quadratic Hamiltonian; no microphysical tuning\\
+stiffness $K=M\omega^2$, $T$, modes, quantum coth & ratio $\sqrt{3\pi/8}$; $\dd/\dd\sigma=0$; five coth sets $1\ldots100$ give $\kappa=0.5$ to $10^{-15}$ & any isotropic quadratic Hamiltonian; only the ratio is free of tuning, the size of $\sigma$ is set by TVP-T\\
 temperature convention $a_T=\alpha cH/(2\pi)$ & $\kappa=\alpha/2$; $\dd\kappa/\dd\alpha=1/2$; equality iff $\alpha=1$ & $\alpha=1$ is TVP-T (postulate); Unruh matching is $\alpha=2\pi$, $\kappa=\pi$; measured $\alpha=0.83\pm0.19$ (canonical), $0.69\pm0.16$ (alt)\\
 dimension ($p=2$) & $d=1..6$: $0.57735$, $0.51980$, $\mathbf{0.5}$, $0.49007$, $0.48412$, $0.48017$ & only $d=3$ exact; $\dd\kappa/\dd d|_3=-0.0132403$\\
-anisotropy $(\sigma_1,\sigma_2,\sigma_3)$ & $\kappa(0)=\tfrac12$; symmetric first derivative $0$; $c_2=1/15$ (sym) / $1/20$ (trace-fixed) & CMB $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le6.7\times10^{-12}$\\
-coherent mean/EFE (noncentral $\chi_3$) & total-rms $\kappa$ even in $\mu$; $\mu^2$ cancels, leading $-\mu^4/180$ relative; shifts $-8.72/-309.2/-3615$ ppm at $\mu=0.2/0.5/1.0\sigma$ & external mean field does not destabilize $\kappa$; central-rms reading drifts more and is not the dictionary\\
-generalized Gaussian $p$ & $\dd\kappa/\dd p|_2=-0.0151862$; $p=2.1/1.9$ give $0.4985583/0.5016039$; $p=4$: $0.4854918$; $p=1$: $0.5319230$ & $1\%$ non-Gaussianity in $p$ shifts $\kappa$ by $\sim6\times10^{-4}$ relative ($\sim3\times10^{-4}$ absolute); exact $1/2$ needs $p=2$\\
+anisotropy $(\sigma_1,\sigma_2,\sigma_3)$ & $\kappa(0)=\tfrac12$; symmetric first derivative $0$; $c_2=1/15$ (sym) / $1/20$ (one long axis, two short) & CMB $\varepsilon\le10^{-5}$ shifts $\kappa$ by $\le6.7\times10^{-12}$\\
+coherent mean/EFE (noncentral $\chi_3$) & total-rms $\kappa$ even in $\mu$; $\mu^2$ cancels, leading $-\mu^4/180$ relative; shifts $-8.72/-309.2/-3615$ ppm at $\mu=0.2/0.5/1.0\sigma$, $-1.7\%$ at $\sqrt3\sigma$, $-4.2\%$ at $3\sigma$, limit $\kT$ & below one per cent for $\mu\lesssim1.4\sigma$, if $a_T$ stays the mean with the outside field in it; if $\sigma$ stays instead, $+15\%$ at $\mu=\sigma$\\
+generalized Gaussian $p$ & $\dd\kappa/\dd p|_2=-0.0151862$; $p=2.1/1.9$ give $0.4985583/0.5016039$; $p=4$: $0.4854918$; $p=1$: $0.5319230$ & a change of $p$ by $1\%$ shifts $\kappa$ by $\sim6\times10^{-4}$ relative ($\sim3\times10^{-4}$ absolute); exact $1/2$ needs $p=2$\\
 quartic anharmonicity $\varepsilon r^4$ & $\dd m_1/\dd\varepsilon=-18\sqrt{2/\pi}$, $\dd\langle r^2\rangle/\dd\varepsilon=-60$ ($\dd M_2/\dd\varepsilon=-10\sqrt3$), $\dd\kappa/\dd\varepsilon|_0=-\tfrac12$ exactly & exact $1/2$ requires exactly quadratic energy; TVP-1 supplies it\\
-exact nonlinear $J_x$ (K9) & $p(y)\propto y^2(1+y)^3e^{-3y}$; $\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$ & $+2.95\%$ above $1/2$ at $c=3$ ($0.510630$, $+2.13\%$, at rms-matching $c_*=6.6086$); equality forces $\pi$ rational; free quadratic TVP-1 load-bearing\\
+exact nonlinear $J_x$ (K9) & $p(y)\propto y^2(1+y)^3e^{-3y}$; $\kappa_{\rm Jx}=8\sqrt{2461}/(435\sqrt\pi)=0.5147325$ & $+2.95\%$ above $1/2$ at $c=3$ ($0.510630$, $+2.13\%$, at rms-matching $c_*=6.6086$); at $c=3$ equality would force $\pi$ rational; free quadratic TVP-1 load-bearing\\
 finite-sample estimator & bias $b/N$, $b=-0.0780434$ (relative $-7.1903\%/N$); MC $N=100/1000/10000$ within $4$ se & bias $\to0$; ensemble reading; a classical average over one patch does not reach it (TCV1)\\
 \bottomrule
 \end{tabular}
@@ -569,8 +592,9 @@ $\sigma^2=(\hbar/(2M\omega))\coth(\beta\hbar\omega/2)$ quantum mechanically. The
 ratio $\sqrt{3\pi/8}$ is independent of $\sigma$ (sympy derivative zero; $\sigma$ cancels
 identically in the quantum expression). Five parameter sets spanning zero-point ($\coth\to1$) to
 classical ($\coth=100$) give $\kappa=0.500000000000000$ to machine precision. Stiffness,
-temperature, number of modes and statistics all cancel: no microphysical detail enters the
-number.
+temperature, number of modes and statistics all cancel in the \emph{ratio}. They do not cancel in the size of $\sigma$, which TVP-T sets:
+in the classical case the mean of $|\mathbf A|$ is $ck_BT_{\rm dS}/\hbar$ only if $M\omega^2=8\hbar^2/(\pi c^2k_BT_{\rm dS})$. TVP-1 leaves
+that constant open, so this is a condition on the microphysics and not a result.
 
 \subsection{Temperature convention, and the measured value}
 \label{sec:measured}
@@ -581,8 +605,8 @@ Write $a_T=\alpha\,cH_\Lambda/(2\pi)$. Then
   \qquad \kappa(\alpha)=\frac12\iff\alpha=1.
 \end{equation}
 Lean \Lean{kappa\_alpha} and \Lean{kappa\_alpha\_half\_iff}. $\alpha=1$ is TVP-T, the acceleration $ck_BT_{\rm dS}/\hbar$ built from the
-Gibbons--Hawking temperature \cite{GH}; $\alpha=2\pi$ is the Unruh-matching acceleration
-($T_U=T_{\rm dS}$) and gives $\kappa=\pi$. Gibbons--Hawking fixes $T_{\rm dS}$ but does not choose
+Gibbons--Hawking temperature \cite{GH}; $\alpha=2\pi$ is the acceleration at which the Unruh temperature of flat space equals
+$T_{\rm dS}$, and gives $\kappa=\pi$. Gibbons--Hawking fixes $T_{\rm dS}$ but does not choose
 between them; the choice is the postulate TVP-T.
 
 \emph{The measured value.} The record's combined measurement \cite{CFG493}, from three routes that hardly depend on star
@@ -612,11 +636,11 @@ For an anisotropic Gaussian with diagonal variances $\sigma_i^2$, the mean magni
 and $\langle r^2\rangle^{1/2}=(\sum_i\sigma_i^2)^{1/2}$. Exact angular quadrature gives
 $\kappa(0)=0.500000000000$; for $(1+\varepsilon,1-\varepsilon,1)$ the symmetric parameterization
 has first derivative zero at $\varepsilon=0$ and leading shift
-$\kappa=\tfrac12+\tfrac{1}{15}\varepsilon^2+O(\varepsilon^4)$; for the trace-fixed
-parameterization $(1+\varepsilon,1-\varepsilon/2,1-\varepsilon/2)$ the coefficient is
-$\tfrac{1}{20}$. At the CMB anisotropy level $\varepsilon\le10^{-5}$ \cite{Planck2020} the shift is
-$\le6.7\times10^{-12}$. De~Sitter isotropy
-($SO(3)$) sets $\varepsilon=0$; small anisotropy is harmless quadratically.
+$\kappa=\tfrac12+\tfrac{1}{15}\varepsilon^2+O(\varepsilon^4)$; for one long axis and two short ones,
+$(1+\varepsilon,1-\varepsilon/2,1-\varepsilon/2)$, the coefficient is
+$\tfrac{1}{20}$. At $\varepsilon\le10^{-5}$, the level of the anisotropies of the CMB, the shift is
+$\le6.7\times10^{-12}$; at $\varepsilon=0.1$ it is $0.13\%$ ($0.10\%$ in the second case), and one per cent takes $\varepsilon\approx0.3$. De~Sitter
+isotropy ($SO(3)$) sets $\varepsilon=0$.
 
 \subsection{Coherent mean field and the equivalence-principle limit}
 Let the field be a noncentral 3D Gaussian with mean $\boldsymbol\mu=\mu\hat z$ along the external
@@ -627,11 +651,21 @@ $\langle r\rangle$ and $\sqrt{3\sigma^2+\mu^2}$, so the leading shift is
 $-\mu^4/180$ relative ($O(\mu^4/\sigma^4)$). Its relative shifts are $-8.72$ ppm at $\mu=0.2\sigma$, $-309.2$ ppm
 at $0.5\sigma$, $-3615$ ppm at $1.0\sigma$ ($0.36\%$) and $-11797$ ppm at $1.5\sigma$
 ($1.2\%$). (The audit script \texttt{kappa8\_\allowbreak robustness.py} prints the absolute shift
-$(\kappa-\tfrac12)\times10^6$, half these values, under the label ``ppm''.) A coherent
-mean field---an external field, the EFE, a host---therefore does not destabilize $\kappa$ at the
-sub-percent level. The central-rms reading (using $\sqrt3\sigma$ as $a_0$) drifts much more
-($0.431$ at $\mu=\sigma$) and is explicitly \emph{not} the dictionary: the vacuum energy sees the
-total second moment.
+$(\kappa-\tfrac12)\times10^6$, half these values, under the label ``ppm''.)
+
+So a coherent outside field---an external field, the EFE, a host---moves $\kappa$ by less than one per cent only up to about
+$\mu=1.4\sigma$, by $-1.7\%$ at $\sqrt3\sigma$ and by $-4.2\%$ at $3\sigma$, and in the limit of a strong field $\kappa$ becomes
+$\kT=0.4607$ ($-7.9\%$). (Versions up to 1.23 said that no outside field moves it by as much as a per cent.) What this means for a field of given
+strength depends on what the vacuum does, and nothing in TVP settles that:
+\begin{itemize}
+\item If $a_T=cH_\Lambda/2\pi$ stays the mean \emph{with} the outside field in it, $\sigma$ must shrink as the field grows. A field of
+$0.5\,a_0$ then moves $\kappa$ by $-0.37\%$, one of $0.62\,a_0$ by one per cent, of $0.70\,a_0$ (which is $\sqrt3\sigma$) by $-1.7\%$ and of
+$0.83\,a_0$ ($3\sigma$) by $-4.2\%$. Beyond $a_T=0.92\,a_0$ there is no such state.
+\item If the vacuum keeps the $\sigma$ it has without the field and the total rms is read, $\kappa$ grows as $\sqrt{1+(\mu/a_0)^2}$: by
+$0.5\%$ in a field of $0.1\,a_0$, by $12\%$ at $0.5\,a_0$ and by $41\%$ at $a_0$.
+\item If an outside field does not enter the vacuum's state at all, $\kappa$ does not move.
+\end{itemize}
+The central-rms reading, with $\sqrt3\sigma$ as $a_0$ and $a_T$ the mean with the field, gives $0.431$ at $\mu=\sigma$; it is not the dictionary.
 
 \subsection{Non-Gaussianity: the exact boundary}
 \label{sec:nonGauss}
@@ -652,8 +686,8 @@ expansion of $J_x$ is quadratic in $u=|A|/a_0$ (K5 V9: at the rms $u\sim1$ the c
 and quartic/quadratic ratios are $2/3$ and $1/2$, $O(1)$), so if the relevant canonical field is
 the v3s scalar itself rather than a free acceleration sector, the exact $1/2$ is not protected.
 TVP-1 states that the acceleration sector is free and quadratic; that is exactly the hypothesis
-K8 isolates. Sub-percent non-Gaussianity changes $\kappa$ at the $0.1$--$0.5\%$ level, not
-catastrophically, but exactness needs the quadratic free sector.
+K8 isolates. At that rate a quartic term of $\varepsilon=0.01$ would move $\kappa$ by one per cent; computed in full, with the term in
+the exponent, it moves it by $-0.6\%$. Exactness needs the quadratic free sector.
 
 \paragraph{Exact nonlinear $J_x$ one-point law (K9).}
 The open step left by K5 V9 and K8 R6 is now computed exactly \cite{K9K}. On the normalizable
@@ -675,19 +709,19 @@ and hence
 $\pi=630016/189225$, rational. More generally the family $p_c\propto y^2(1+y)^ce^{-cy}$
 interpolates between the P-ME limit $0.531923$ ($c\to0^+$) and the Gaussian $1/2$
 ($c\to\infty$), with $\kappa(c)>1/2$ at all 161 log-grid points $c\in[10^{-4},10^4]$ and no
-finite root; the large-$c$ approach is $\simeq0.02913/\sqrt c$. Taking $+J_x$ as the energy gives
+root found; the large-$c$ approach is $\simeq0.02913/\sqrt c$. Taking $+J_x$ as the energy gives
 a non-normalizable weight. Both values lie above the measured $\kappa$ of \cite{CFG493}: in $\log a_0$, $1/2$ by $0.80\sigma$
 (canonical) and $1.63\sigma$ (alt), $\kappa_{\rm Jx}$ by $0.93\sigma$ and $1.76\sigma$. The data do not choose between them;
 a $\sim1.5\%$ measurement of $a_0$ would separate them at $2\sigma$. Lean certifies the exact square identity, the non-hit and the conditional
-$>1/2$ arithmetic (3 theorems; total 87 captured theorems in fourteen libraries).
+$>1/2$ arithmetic (3 theorems).
 
 \paragraph{Normalisation convention for K9.}
 K9 fixes $c=3$ by matching the quadratic term to the free law with $\sigma=a_0/\sqrt3$.
 At $c=3$ the nonlinear law has mean square $214/69=3.10$, so its rms is $1.76\,a_0$ and that
 matching no longer holds; requiring the nonlinear law itself to satisfy $\mathrm{rms}=a_0$
 gives $c_*=6.6086$ and $\kappa=0.510630$ ($+2.13\%$ above $1/2$ rather than $+2.95\%$).
-The conclusion is unchanged: K12 shows $\kappa(c)>1/2$ for every finite $c$ under either
-convention, so the nonlinear sector never lands on $1/2$. The K11 $1.473\%$ threshold for
+The conclusion is unchanged. $\kappa(c)$ lies above $1/2$ at every $c$ that was tried: exactly for $c=1$ to $6$, at the 161 grid points, and
+in the asymptotic series. That is no proof for every finite $c$, but nothing suggests that the nonlinear sector lands on $1/2$. The K11 $1.473\%$ threshold for
 $J_x$ becomes about $1.06\%$ under the rms-matching convention.
 
 \paragraph{Tail dominance and tuned non-Gaussian hits (K10).}
@@ -719,7 +753,8 @@ with
 $a_1=\sqrt2(16-5\pi)/(8\sqrt\pi)=0.029126449961$,
 $a_2=(225\pi^2-666\pi-128)/(144\pi)=0.000796400182$,
 $a_3=-0.016589694923$, $a_4=0.002933832511$, $a_5=0.013813862233$; the five-term series
-reproduces K9's $c=100$ and $c=10^4$ values to $8.7\times10^{-9}$ and $4.2\times10^{-10}$,
+reproduces K9's $c=100$ value to $8.7\times10^{-9}$ and at $c=10^4$ an accurate evaluation to $8\times10^{-15}$ (K9's own value
+there carries a quadrature error of $4.2\times10^{-10}$),
 and the log-log slope on $c=10^4$--$10^6$ is $-0.500041$. The family approaches $1/2$ from
 above at rate $c^{-1/2}$; the leading coefficient is $a_1>0$.
 \end{sloppypar}
@@ -735,7 +770,7 @@ $\delta_6^*=0.002917900368$ ($0.58\%$ of sextic) \cite{K13K}. Negative counterte
 non-normalizable (the truncated partition grows without bound); a quadratic counterterm
 $\delta y^2$ has no finite root and drives $\kappa$ toward $1/2$ only asymptotically.
 Restoring $1/2$ from the full $J_x$ tail is therefore a codimension-1 tuned positive
-counterterm; the free quadratic TVP-1 sector is the parameter-free route.
+counterterm. The free quadratic TVP-1 sector needs none, though it still needs the chosen factor of TVP-T.
 \end{sloppypar}
 
 \subsection{Finite-sample estimator, and one draw per galaxy}
@@ -773,16 +808,17 @@ gives $0.176$.
 \includegraphics[width=\textwidth]{figures/fig_robustness.pdf}
 \caption{Robustness of the TVP value. (a) Generalized Gaussian $p$: exact $1/2$ only at $p=2$,
 with small derivative $-0.0152$; (b) anisotropy $(1+\varepsilon,1-\varepsilon,1)$: even in
-$\varepsilon$, $\kappa\simeq\tfrac12+\tfrac{1}{15}\varepsilon^2$; (c) coherent mean field/EFE:
-total-rms $\kappa$ stays within $0.36\%$ at $\mu=\sigma$; (d) finite-sample bias follows the
-delta-method $b/N$ line.}
+$\varepsilon$, $\kappa\simeq\tfrac12+\tfrac{1}{15}\varepsilon^2$; (c) coherent mean field/EFE, with $a_T$ the mean with
+the field in it: total-rms $\kappa$ stays within $0.36\%$ up to $\mu=\sigma$; (d) size of the finite-sample bias against the
+delta-method line $|b|/N$ (at $N=10^4$ the simulated bias is noise and has the opposite sign).}
 \label{fig:robustness}
 \end{figure}
 
 \subsection{One-patch coherence: no $a_0$ scatter, and why the reading must be quantum}
 \label{sec:onepatch}
 The TVP field sits in the de~Sitter Gibbs state, so its only length is the thermal length
-$L_T=\hbar c/(k_BT_{\rm dS})=2\pi c/H_\Lambda=33.8$\,Gpc. For a massless field the thermal
+$L_T=\hbar c/(k_BT_{\rm dS})=2\pi c/H_\Lambda=33.8$\,Gpc. (This and the other lengths and times of this section are for the canonical footing.
+On alt each is $0.83$ times as long; the counts of cells are the same.) For a massless field the thermal
 (vacuum-subtracted) correlator is $\xi(r)=\bigl[\tfrac\pi2\coth(\pi r)-\tfrac1{2r}\bigr]/(2\pi^2r)$ in
 units of $L_T$, with $\xi(0)=1/12$; its half-correlation length is $50.9$\,Gpc for the vector form
 and $11.5$/$22.8$\,Gpc (longitudinal/transverse) for the scalar-gradient form of K16, and its
@@ -790,15 +826,15 @@ correlation time is $72.9$\,Gyr.
 
 \emph{TSC1 (no scatter).} Placing the 153 SPARC galaxies of the replication in
 \cite{SB2} at their distances, the TVP field gives a galaxy-to-galaxy scatter of $\log_{10}a_0$ of
-at most $1.8\times10^{-3}$\,dex (95th percentile, both forms) and a surface-brightness slope below
-$2\times10^{-4}$\,dex/dex. The $0.176$\,dex intrinsic scatter and the slope $+0.120\pm0.035$ found
+at most $1.8\times10^{-3}$\,dex on canonical and $2.1\times10^{-3}$ on alt (95th percentile, both forms), and a surface-brightness slope below
+$2\times10^{-4}$ and $2.3\times10^{-4}$\,dex/dex. The $0.176$\,dex intrinsic scatter and the slope $+0.120\pm0.035$ found
 there would need a correlation length near $12$\,kpc, $2.8\times10^6$ times shorter. TVP cannot be
 their source, and the test does not separate TVP from frozen v3s: both have one $a_0$. If the two are real, they are a problem for
 both, as for every law with one $a_0$; none of three noise models takes the scatter away.
 
 \emph{TCV1 (no classical average).} If the field were classical, the local $a_0^2$ would be the
 mean of $|\mathbf A|^2$ over the region an observer can average. Over the whole horizon
-($c/H_\Lambda=5.37$\,Gpc) that region holds only $1.04$ (vector) or $1.19$ (scalar-gradient)
+($c/H_\Lambda=5.38$\,Gpc) that region holds only $1.04$ (vector) or $1.19$ (scalar-gradient)
 independent cells, and time averaging adds none ($72.9$\,Gyr against an age of $13.8$\,Gyr). The local
 $\kappa$ would then be random, with $\mathrm{sd}(\log_{10}\kappa)=0.205$ / $0.187$\,dex; the
 probability of landing within $0.05$\,dex of $1/2$ is $0.22$--$0.23$. No classical reading of a field this
@@ -808,28 +844,29 @@ $1.3\%$ (scalar-gradient) of $\langle|\mathbf A|^2\rangle$ sit in modes with Bos
 one, so the thermal field is mostly quantum and the expectation-value reading is the natural one.
 Flat-space correlators are used out to the horizon, where curvature is $O(1)$; the conclusion
 ($\approx1$ cell, $\approx0.2$\,dex) is four times the pre-registered $0.05$\,dex line. Both lanes
-\cite{TSCTCV} were chartered before any number; the TSC1/TCV1 algebra (thermal length, $\xi(0)$, the $|\mathbf
-A|^2$ covariance, $N_{\rm eff}$, the ball separation density) is certified in Lean (6 theorems,
-every false twin fails).
+\cite{TSCTCV} have charters that were committed before their results, by eleven minutes and by a minute and a half; the charters name the numbers
+expected, so these are no blind tests. Lean certifies the closing algebra only (thermal length, $\xi(0)$, the $|\mathbf
+A|^2$ covariance, $N_{\rm eff}$, the ball separation density; 6 theorems, every false twin fails).
 
 \subsection{Complex mechanisms audited}
+\label{sec:complex}
 Three heavy-math candidates for forcing the missing factor were tested and closed (K6):
 \begin{enumerate}
 \item \emph{Log-branch monodromy on $S^4$.} The $y-\ln(1+y)$ branch gives
-$\Delta S_E=i(\pi\kappa^2/2)S_{\rm dS}$; requiring $\Delta S_E=2\pi i n$ would quantize
-$\kappa^2=4n/S_{\rm dS}$. At $\kappa=1/2$ this needs $n=S_{\rm dS}/16\approx2.07\times10^{121}$
+$\Delta S_E=i(\kappa^2/2)S_{\rm dS}$; requiring $\Delta S_E=2\pi i n$ would quantize
+$\kappa^2=4\pi n/S_{\rm dS}$. At $\kappa=1/2$ this needs $n=S_{\rm dS}/16\pi\approx6.58\times10^{120}$
 for the canonical $S_{\rm dS}=3.309\times10^{122}$; the $\kappa^2$ grid spacing is
-$4/S_{\rm dS}=1.21\times10^{-122}$, a dense set, not a topological selection.
+$4\pi/S_{\rm dS}=3.80\times10^{-122}$, so fine a grid that some point of it lies within $10^{-121}$ of any value, and so no
+selection. (Versions up to 1.23, and the script
+\texttt{kappa6\_\allowbreak closure.py}, carry an extra factor $\pi$ here; its check C4a compares the formula with itself and could not see it.)
 \item \emph{Euler-characteristic identity.} On the de~Sitter instanton $S^4$,
-$a_0^2V_4/G=\kappa^2S_{\rm dS}$ exactly ($V_4=8\pi^2/(3H^4)$, $S_{\rm dS}=\pi/(GH^2)$); at
-$\kappa=1/2$ the $a_0$ sector carries $S_{\rm dS}/4$, the Bekenstein--Hawking quarter. The
-Euler integral $\int E_4=64\pi^2=32\pi^2\chi$ ($\chi=2$) supplies $32\pi^2$, not the $1/2$
-(quarter-area entropy: \cite{Bekenstein1973});
-the $32\pi$ of Eq.~\eqref{eq:a0def} is an exact rewriting, not an independent selection.
+$a_0^2V_4/G=\kappa^2S_{\rm dS}$ holds for every $\kappa$ ($V_4=8\pi^2/(3H^4)$, $S_{\rm dS}=\pi/(GH^2)$). The
+Euler integral $\int E_4=64\pi^2=32\pi^2\chi$ ($\chi=2$) supplies $32\pi^2$, not the $1/2$, and
+the $32\pi$ of Eq.~\eqref{eq:lam32} is an exact rewriting, not an independent selection. (Versions up to 1.23 called the resulting $S_{\rm dS}/4$ the
+Bekenstein--Hawking quarter. It is not: $S_{\rm dS}$ already holds the quarter of the area law.)
 \item \emph{Horizon/thermal menu.} The six conversions
-$\{1/2,1,2\pi,1/(2\pi),4\pi/3,8\pi/3\}$ times $\kT$ never give $\kappa^2=1/4$ with irrational
-$\pi$; the surface-gravity entry merely contains the target factor $1/2$ as a coefficient
-($\kappa=\kT/2=0.230329$). The six-entry menu is closed by $\pi$-parity.
+$\{1/2,1,2\pi,1/(2\pi),4\pi/3,8\pi/3\}$ times $\kT$ give $0.2303$, $0.4607$, $2.8944$, $0.0733$, $1.9296$ and $3.8592$. None is $1/2$;
+equality would make $\pi$ or $\pi^3$ rational.
 \end{enumerate}
 The two-channel/dust channel-count route remains closed by its no-go \cite{AUDIT}; K7 uses a
 different, independent leg (moments only; no second metric channel, no $c_p$ measurement).
@@ -839,18 +876,18 @@ different, independent leg (moments only; no second metric channel, no $c_p$ mea
 
 \paragraph{Lean 4.}
 \begin{sloppypar}
-Fourteen libraries are installed under \texttt{fable\_independent\_2026/}\allowbreak\texttt{lean\_2026} with
-\texttt{[[lean\_lib]]} entries (default targets unchanged). All build; axiom lines are exactly
+Fifteen libraries are installed under \texttt{fable\_independent\_2026/}\allowbreak\texttt{lean\_2026} with
+\texttt{[[lean\_lib]]} entries (default targets unchanged). All build; the axiom lines hold nothing beyond
 $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$; \texttt{sorryAx} count is
 zero. Table~\ref{tab:lean} lists the theorem families. The Lean scope is the algebraic landing
-identities, the moment and inequality lemmas, and the finite-set maximum-entropy theorem; the
+identities, the moment and inequality lemmas, the finite-set maximum-entropy theorem and the uniqueness of $(3,2)$; the
 continuum Gaussian variational step (Euler--Lagrange, strict concavity) is analytic/sympy (K5 V2),
 as stated in Section~\ref{sec:tvp}.
 \end{sloppypar}
 
 \begin{table}[t]
 \centering
-\caption{Lean certificate inventory (87 captured theorems). Build/axioms captures are in the lane.}
+\caption{Lean certificate inventory (95 captured theorems). Build/axioms captures are in the lane.}
 \label{tab:lean}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -862,16 +899,17 @@ library & theorems & content\\
 \texttt{AnotherKappaFollowup} & 2 & Laplace rival squared; $\kappa_{\rm ME}\ne1/2$\\
 \texttt{ThermalKappa} & 8 & finite Gibbs/KL inequality, finite-set max-entropy theorem, thermal kappa\\
 \texttt{ClosureKappa} & 3 & swapped, mode and component dictionaries $\ne1/2$\\
-\texttt{DictionaryKappa} & 3 & $\kappa_{\rm PT}\ne1/2$, dictionary landing, degree selection $(1,2)$\\
+\texttt{DictionaryKappa} & 3 & $\kappa_{\rm PT}\ne1/2$, dictionary landing, the values of the other degree pairs $\ne1/2$\\
 \texttt{RobustKappa} & 3 & $\kappa=\alpha/2$, equality iff $\alpha=1$, $d=1$ value $1/\sqrt3\ne1/2$\\
 \texttt{TVPTKappa} & 3 & TVP-T $\alpha=1$ landing; Unruh matching $\alpha=2\pi$ gives $\kappa=\pi$; $\pi\ne1/2$\\
 \texttt{FullJxKappa} & 3 & $\kappa_{\rm Jx}^2=157504/(189225\pi)$; $\kappa_{\rm Jx}\ne1/2$; $\kappa_{\rm Jx}>1/2$ given $\pi<630016/189225$\\
-\texttt{TemperatureKappa} & 18 & $c=1,2,4,5,6$ squares, non-hits, conditional $>1/2$; $a_1^2$, $a_1>0$, $a_1\ne0$\\
+\texttt{TemperatureKappa} & 18 & the closed forms for $c=1,2,4,5,6$ (their integrals are computed symbolically, not in Lean): squares, non-hits, $>1/2$; $a_1^2$, $a_1>0$, $a_1\ne0$\\
 \texttt{TVPCompletion} & 4 & explicit Friedmann/TVP-T/TVP-3 landing $a_0=\tfrac12c\sqrt{G\rho}$; $\alpha$ family; $\alpha/2=1/2\iff\alpha=1$\\
 \texttt{LadderKappa} & 9 & d=4, p=4, d=2 K11 candidates: squares, inequalities and non-hits of $1/2$; all ten rivals now Lean-certified\\
 \texttt{ScalarGradientKappa} & 9 & covariance isotropy (3) plus scaled chi-3 moments, ratio and landing (6)\\
 \texttt{FullJxMomentsKappa} & 5 & exact K9 moment integrals $Z=184/243$, $I_1=290/243$, $I_2=1712/729$; normalised moments $145/92$, $214/69$\\
 \texttt{TwoRoutesKappa} & 5 & TVP and critical-sphere routes give the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$; $\sqrt{3\pi/8}=\pi/Z$ (algebraic consistency; each route has its own normalisation choice)\\
+\texttt{UniqueKappa} & 8 & the ratio of moments as the product \eqref{eq:product}; $\kappa(d,p)$ falls strictly with $d$ and $p$; for whole $d,p\ge1$, $\kappa=1/2\iff(d,p)=(3,2)$; in $d=2$ some real power gives $1/2$ too\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -879,11 +917,12 @@ library & theorems & content\\
 \paragraph{Derivation-logic closure (K14).}
 The integrated theorem \Lean{tvp\_completion\_landing} takes explicit hypotheses
 $H_\Lambda=\sqrt{8\pi G\rho_\Lambda/3}$, $a_T=cH_\Lambda/(2\pi)$ and
-$a_0=a_T\,\sqrt3/\sqrt{8/\pi}$ (the Lean-proved rms and mean of the three-dimensional Gaussian,
-joined inside the proof by \Lean{gauss\_rms\_over\_mean}), and returns
+$a_0=a_T\,\sqrt3/\sqrt{8/\pi}$, and returns
 $a_0=\tfrac12c\sqrt{G\rho_\Lambda}$
 (\Lean{tvp\_completion\_kappa\_half}, \Lean{tvp\_completion\_alpha},
-\Lean{tvp\_completion\_alpha\_half\_iff}). The K14 audit records a declared derivation DAG whose
+\Lean{tvp\_completion\_alpha\_half\_iff}). The third hypothesis is TVP-3 with the Gaussian's moments already put in, so the theorem certifies
+the closing algebra and not the steps before it; that the numbers $\sqrt3$ and $\sqrt{8/\pi}$ are the rms and the mean of the Gaussian is proved
+separately in \texttt{AnotherKappa}. The K14 audit records a declared derivation DAG whose
 nodes are TVP-1 (postulate), TVP-2 maximum-entropy Gaussian (derived), Gaussian moments
 (derived), TVP-T (postulate), Friedmann (standard GR), TVP-3 dictionary reading (reading), and
 the landing (derived). The audit checks that this table has no cycle and that every theorem or
@@ -891,15 +930,16 @@ script it names exists; the table is written in the audit script, so this is a c
 of the declared chain, not an independent test of Lean's own dependency graph \cite{K14K}. It
 also verifies that the 59 captured theorems of the first ten libraries are axiom-clean with no
 \texttt{sorryAx} (the K16 script does the same for all 77 in twelve, the K17 script for the five of the
-thirteenth, and K18 for the five of the fourteenth), the integer-$c$ Lean
-closure c=1..6, and the canonical conditional wording.
+thirteenth, K18 for the five of the fourteenth, and \texttt{build.sh} captures the eight of the fifteenth), the integer-$c$ closed
+forms $c=1$ to $6$ against $1/2$, and the canonical conditional wording.
 K15 adds \texttt{LadderKappa} (9 theorems) certifying the remaining d=4, p=4, d=2 candidates and
 maps all eleven K11 ladder rows to the Gaussian reference or a Lean non-hit theorem
 \cite{K15K}. K17 closes the last analytic gap in the K9 record: the new
 \texttt{FullJxMomentsKappa} (5 theorems) proves in Lean the exact measure-theoretic integrals
 $Z=184/243$, $I_1=290/243$, $I_2=1712/729$ and the normalised moments $m_1=145/92$,
 $m_2=214/69$ of the K9 law $p(y)\propto y^2(1+y)^3e^{-3y}$, using Mathlib's Gamma integral;
-K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K18 checks the TVP route against the critical-sphere route of the record: both routes land on the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, i.e.\ $a_0\simeq0.1727\,cH$ in each, hence $\kappa=1/2$ in each. This is an algebraic consistency check, not independent support: each route reaches $1/2$ through its own normalisation choice---TVP-T with the TVP-3 moment reading for TVP, and, for the sphere, defining $a_0$ as the surface gravity $cH/2$ of a uniform critical-density sphere at the Hubble radius divided by $\sqrt{8\pi/3}$ (the de~Sitter horizon's own surface gravity is $cH$)---and two expressions that each equal $1/2$ in one convention are necessarily equal. The new \texttt{TwoRoutesKappa} (5 theorems) certifies the algebra only, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
+K9's $\kappa_{\rm Jx}=0.5147325$ is unchanged and never $1/2$ \cite{K17K}. K20 adds \texttt{UniqueKappa} (8 theorems), which proves
+that $(3,2)$ is the only pair of whole numbers of any size that gives $1/2$ \cite{K20K}. K18 checks the TVP route against the critical-sphere route of the record: both routes land on the same $a_0$: $\frac{1}{2\pi}\sqrt{\frac{3\pi}{8}}=\frac{1}{2\sqrt{8\pi/3}}$, i.e.\ $a_0\simeq0.1727\,cH$ in each, hence $\kappa=1/2$ in each. This is an algebraic consistency check, not independent support: each route reaches $1/2$ through its own normalisation choice---TVP-T with the TVP-3 moment reading for TVP, and, for the sphere, defining $a_0$ as the surface gravity $cH/2$ of a uniform critical-density sphere at the Hubble radius divided by $\sqrt{8\pi/3}$ (the de~Sitter horizon's own surface gravity is $cH$)---and two expressions that each equal $1/2$ in one convention are necessarily equal. The new \texttt{TwoRoutesKappa} (5 theorems) certifies the algebra only, while the coefficient-free GHY reading remains $0.460659\ne1/2$ \cite{K18K}. K16 adds a scalar-gradient realization of the TVP-1 one-point law: a single real
 canonical scalar in an isotropic centred Gaussian state has $A_i=\partial_i\phi$ a centred 3D
 Gaussian with covariance $\sigma^2\delta_{ij}$; $|A|$ is chi-3 with
 $M_2/M_1=\sqrt{3\pi/8}$ exactly, and the exact lattice gradient covariance is scalar to
@@ -910,26 +950,29 @@ realization/provenance statement only, not a derivation of TVP-1 from frozen v3s
 erase the vector formulation \cite{K16K}.
 
 \paragraph{Python audits.}
-Table~\ref{tab:scripts} lists the sixteen scripts. Each pre-registered its criteria in a separate
-commit before any number; each has a planted mutation that fails as declared.
+Table~\ref{tab:scripts} lists the seventeen scripts. For each the criteria were committed before the program. They state the numbers
+expected, so the runs check known results and are no blind tests. Each script has a second mode with a fault put in on purpose, and fails in it.
+A pass is no proof of the words around a check. Three checks passed on a wrong term or compared a formula with itself (V2e of K5, C4a and C4b of K6;
+Sections~\ref{sec:tvp} and~\ref{sec:complex}), and five used the measured value $0.530$ that had been superseded (C10 of the first script, R2 of K8, J6 of K9,
+P3 and P6 of K11). No value of the derivation hangs on any of them.
 
-\begin{table}[t]
+\begin{table}[tp]
 \centering
-\caption{Audit scripts, check counts and declared mutation responses.}
+\caption{Audit scripts, check counts, and the checks that fail when a fault is planted.}
 \label{tab:scripts}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
 \toprule
-script & normal & MUTATE & declared failure\\
+script & normal & MUTATE & checks that fail (the fault)\\
 \midrule
 \texttt{kappa3\_\allowbreak checks.py} & 15/15 & 14/15 & C6b\\
-\texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py}$^\dagger$ & 8/8 & 5/8 & W1 flips\\
-\texttt{kappa5\_\allowbreak thermal\_\allowbreak derivation.py} & 20/20 & 14/20 & V1b--V5a, V7b (d=2)\\
+\texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py}$^\dagger$ & 8/8 & 5/8 & K2, K2b, K3 (its word W1 flips)\\
+\texttt{kappa5\_\allowbreak thermal\_\allowbreak derivation.py} & 20/20 & 14/20 & V1b, V1c, V4a, V4b, V5a, V7b ($d=2$)\\
 \texttt{kappa6\_\allowbreak closure.py} & 11/11 & 9/11 & C1, C2 (rms-time)\\
 \texttt{kappa7\_\allowbreak dictionary.py} & 11/11 & 9/11 & D2, D3 (degrees (2,1); rms-thermal)\\
 \texttt{kappa8\_\allowbreak robustness.py} & 12/12 & 9/11$^\ast$ & R2, R6 ($\alpha=2$; $p=4$)\\
 \texttt{kappa9\_\allowbreak full\_\allowbreak jx.py} & 8/8 & 6/8 & J1, J2 (wrong-sign cubic)\\
-\texttt{kappa10\_\allowbreak tail.py} & 7/7 & 3/7 & T1, T3 ($V_{\rm ex}$ replaced by $T_4$)\\
+\texttt{kappa10\_\allowbreak tail.py} & 7/7 & 3/7 & T1, T3 as declared, and T5, T6 ($V_{\rm ex}$ replaced by $T_4$)\\
 \texttt{kappa11\_\allowbreak forecast.py} & 7/7 & 5/7 & P2, P4 (1$\sigma$ thresholds)\\
 \texttt{kappa12\_\allowbreak temperature.py} & 7/7 & 3/7 & C2--C5 (cubic term omitted)\\
 \texttt{kappa13\_\allowbreak counterterm.py} & 7/7 & 4/7 & U1, U2, U5 ($\delta\to-\delta$)\\
@@ -938,6 +981,7 @@ script & normal & MUTATE & declared failure\\
 \texttt{kappa16\_\allowbreak scalar\_\allowbreak gradient.py} & 7/7 & 4/7 & W1, W2, W6 (anisotropic kernel)\\
 \texttt{kappa17\_\allowbreak full\_\allowbreak jx\_\allowbreak moments.py} & 6/6 & 1/6 & S1--S4, S6 (weight $(1+y)^3\to(1+y)^2$)\\
 \texttt{kappa18\_\allowbreak two\_\allowbreak routes.py} & 6/6 & 2/6 & S1, S3, S4, S6 (thermal $2\pi\to4\pi$)\\
+\texttt{kappa20\_\allowbreak unique.py} & 5/5 & 2/5 & Q1, Q3, Q4 (third moment for the second)\\
 \bottomrule
 \end{tabular}
 
@@ -946,7 +990,7 @@ script & normal & MUTATE & declared failure\\
 the generalized-$p$ branch of R6 ($p=4$) and omits the separate quartic-anharmonic subcheck;
 9 of 11 pass, with the two declared failures R2 and R6.
 $^\dagger$Its word W1, that the scatter of the radial-acceleration relation excludes one draw per galaxy, is taken back by a later program
-on data, \texttt{kappa19\_\allowbreak data\_\allowbreak side.py} (10/10; its sabotage run bites), which is not one of the sixteen
+on data, \texttt{kappa19\_\allowbreak data\_\allowbreak side.py} (10/10; its sabotage run bites), which is not one of the seventeen
 (Section~\ref{sec:finiteN}).
 \end{table}
 
@@ -960,45 +1004,47 @@ From the lane \texttt{deepseek\_push/another\_kappa\_attempt}: \texttt{python3 k
 \texttt{kappa14\_logic\_audit.py}, \texttt{kappa15\_ladder\_lean.py},
 \texttt{kappa16\_scalar\_gradient.py},
 \texttt{kappa17\_full\_jx\_moments.py},
-\texttt{kappa18\_two\_routes.py}
-(normal exit 0; each with its MUTATE environment variable exiting 1 as declared); in
+\texttt{kappa18\_two\_routes.py}, \texttt{kappa20\_unique.py}
+(normal exit 0; each with its MUTATE environment variable exits 1); in
 \texttt{fable\_independent\_2026/lean\_2026}: \texttt{lake build AnotherKappa
 AnotherKappaFollowup ThermalKappa ClosureKappa DictionaryKappa RobustKappa TVPTKappa FullJxKappa
-TemperatureKappa TVPCompletion LadderKappa ScalarGradientKappa FullJxMomentsKappa TwoRoutesKappa}
+TemperatureKappa TVPCompletion LadderKappa ScalarGradientKappa FullJxMomentsKappa TwoRoutesKappa UniqueKappa}
 and \texttt{lake env lean <file>.lean} for each theorem file. The full lane script
-\texttt{build.sh} runs all sixteen checks normal and MUTATE and all fourteen Lean builds plus axiom
-captures (verified exit 0, no \texttt{sorryAx}).
+\texttt{build.sh} runs all seventeen checks normal and MUTATE and all fifteen Lean builds plus axiom
+captures. It does not stop at a failure, so what counts is the exit code it prints for each step (all as stated here; no \texttt{sorryAx}).
 \end{sloppypar}
 
 \section{Where the framework still fails, and what new physics would be needed}
 \label{sec:failures}
 
-This section answers the natural next question: if $\kappa=1/2$ is now derived in TVP, where is
+This section answers the natural next question: if $\kappa=1/2$ follows inside TVP, where is
 the rest of the framework still failing, and where could something be wrong? The honest answer
 has three layers: the limits of the $\kappa$ result itself, the 17-row gate card, and the wider
-v3s theory.
+theory.
 
 \subsection{Limits of the $\kappa$ result}
 \begin{enumerate}
 \item \textbf{TVP-1 is not derived from the v3s action.} The frozen action
-$S=\frac{c^3}{16\pi G}\int\sqrt{-g}[R-2J(Y)+2K(Q)]-\frac{\gamma_L}{2}\int\sqrt{-g}(D_iP^i)^2$
-has no de~Sitter temperature and no $a_T$ coupling. Its background sees only
+$S=\frac{c^3}{16\pi G}\int\sqrt{-g}\,[R-2J(Y)+2K(Q)]-\frac{\gamma_L}{2}\int\sqrt{-g}\,[\max(D_iP^i,0)]^2+S_m$
+has no de~Sitter temperature and no $a_T$ coupling. ($P$ is the vector field conjugate to the acceleration of the preferred frame, through
+which $J$ is written in full; the whole action is in \cite{ACT}. Versions up to 1.23 left out the switch, the $\max$, which turns the stiffness off where
+the divergence is negative.) Its background sees only
 $\Lambda_{\rm eff}$; the zero-mode theorem \cite{k01} proves no equation of the action relates
 $a_0$ to $\Lambda$, and the census \cite{CFG891} finds no half candidate outside the
 Einstein $8\pi$ normalisation. In v3s, $\kappa$ stays fitted.
-\item \textbf{The normalisation $a_T=cH_\Lambda/2\pi$ is a postulate (TVP-T).} Unruh
-linearity fixes the degree of the thermal scale but not its normalisation. Matching the Unruh
-temperature to $T_{\rm dS}$ gives $a=cH_\Lambda$ and $\kappa=\pi$; the paper's $1/2$ uses
-$a_T=ck_BT_{\rm dS}/\hbar$, Milgrom's scale, which lacks the Unruh $2\pi$. Deriving why the
+\item \textbf{The normalisation $a_T=cH_\Lambda/2\pi$ is a postulate (TVP-T), and it fixes the number.} Matching the Unruh
+temperature of flat space to $T_{\rm dS}$ gives $a=cH_\Lambda$ and $\kappa=\pi$; the paper's $1/2$ uses
+$a_T=ck_BT_{\rm dS}/\hbar$, which lacks the Unruh $2\pi$. What speaks for it is that $a_0$ is known to lie near it. Deriving why the
 vacuum sector reads $ck_BT/\hbar$ rather than $2\pi ck_BT/\hbar$ is open, and is as load-bearing
 as TVP-1.
-\item \textbf{The dictionary is a physical identification.} The distribution cannot choose which
-moment is $a_T$ and which is $a_0$ (both scale with $\sigma$). The response-degree rule selects
-$(1,2)$ from the degrees of the Unruh and vacuum relations; a reader who rejects the
-identification is left with $\kT=0.4607$, $4/(3\pi)=0.4244$, $1/\sqrt\pi=0.5642$ or another
-entry in the uniqueness tables. The K6 classification that (mean, rms) is the only pair landing
-on $1/2$ was established before the response-degree rule was written down; the rule is a
-reading of a known landing, not a blind prediction.
+\item \textbf{The dictionary is a physical identification, and the argument for it is weak.} The distribution cannot choose which
+moment is $a_T$ and which is $a_0$ (both scale with $\sigma$). The response-degree rule picks $(1,2)$ from the Unruh relation of flat space
+and the vacuum relation for $a_0$; applied evenly it gives $(2,2)$ and $0.4607$ (Section~\ref{sec:tvp3}). A reader who rejects the
+identification is left with $\kT=0.4607$, $4/(3\pi)=0.4244$, $1/\sqrt\pi=0.5642$ or another entry in the uniqueness tables.
+\item \textbf{The landing came first.} The first criteria file of this work already assumed a three-dimensional Gaussian with mean
+$ck_BT_{\rm dS}/\hbar$ and rms $a_0$, and stated that this gives exactly $1/2$. TVP-1, the classification of
+Section~\ref{sec:uniqueness}, the response-degree rule and TVP-T as a postulate of its own were written down after it, in that order. The
+completion is a reading of a known landing, not a blind prediction.
 \item \textbf{Exact $1/2$ needs exact quadratic free energy.} A quartic anharmonic deformation
 moves $\kappa$ at $\dd\kappa/\dd\varepsilon=-1/2$ (Eq.~\ref{eq:quartic}). At the rms of the
 frozen $J_x$ sector the cubic/quartic terms are $O(1)$ (K5 V9), so if the relevant acceleration
@@ -1006,7 +1052,7 @@ field is the non-free v3s scalar, the Gaussian is leading order only. TVP-1 is p
 statement that the acceleration sector is a free quadratic isotropic three-component field at
 $T_{\rm dS}$. Deriving TVP-1 and TVP-T from a covariant action or UV completion is the sharpest
 open theoretical problem left by this paper; for TVP-T, no route in the AFA1, NRM1 or HOL1 audits
-gives $\alpha=1$, the kinematic routes all give $2\pi$, and the thermal-time clock gives $1$ only as an
+derives $\alpha=1$, the kinematic routes all give $2\pi$, and the thermal-time clock gives $1$ only as an
 equivalent restatement (Section~\ref{sec:tvpT}).
 \item \textbf{Ensemble/quantum reading is required.} The field is coherent over the whole horizon
 (Section~\ref{sec:onepatch}, TCV1), so a classical TVP gives one random $\kappa$ for all galaxies, spread by
@@ -1023,8 +1069,9 @@ every classically scale-invariant term it depends on $b=ah$ only, so only the Ei
 and $\Lambda$ fix the area in Planck units. Stationarity gives $\Lambda=h/2$ and $2\pi a=bU'(b)$. The
 one-loop area force is $R(b)=C/b+k+O(b\log b)$ with $C=\tfrac{3\pi}{2}L(2,\chi_{-3})=3.681801$ and
 $k=\tfrac16-6c^2$ (a $\zeta(0)$ count of the sphere towers, confirmed numerically to five digits).
-Solving the area and sphere equations together (CWJ1 \cite{CWJ1}) gives $a\ge\sqrt{C/(2\pi h)}$,
-about $8\times10^{59}$ at physical curvature, so $\kappa_{\rm proxy}\le6\times10^{-31}$. A torus flux
+Solving the area and sphere equations together (CWJ1 \cite{CWJ1}) gives, for local couplings of natural size (up to $10$),
+$a\ge\sqrt{C/(2\pi h)}$, about $8\times10^{59}$ at physical curvature, so $\kappa_{\rm proxy}\le6\times10^{-31}$; $a=1$ would take a coupling
+of order $10^{238}$ or more. A torus flux
 $\Psi$ (TFX1 \cite{TFX1}) shifts $C\to C-2\pi\Psi^2$; where it cancels the Casimir term the area is
 fixed at the Planck scale, $a=k/2\pi\le1/(12\pi)$, so $\kappa_{\rm proxy}\ge\sqrt{3\pi}=3.070$, and
 $a=1$ needs $\Psi^2$ tuned to one part in $10^{120}$. Exact $\tfrac12$ would need $k=2\pi$; in this
@@ -1039,19 +1086,24 @@ its inputs, and nothing yet confirms them.
 \end{enumerate}
 
 \subsection{The 17-row gate card}
+\label{sec:card}
 The record's closure card is summarized in Figure~\ref{fig:gateboard} and
 Table~\ref{tab:gates}. Every row carries a final word---the record's own definition of closure
-is ``every row carries a final word'', not ``every row passes''. It grades one theory, the record's form~B: the law with the
-frozen v3s action, and beside it a cold dark energy component of $5.41$ times the ordinary matter. It does not grade the
-derivation of $\kappa$. Form~B is not a complete relativistic theory, and the project has none: a second action, adopted in
+is ``every row carries a final word'', not ``every row passes''. It does not grade the derivation of $\kappa$. It grades one theory,
+the record's form~B \cite{FORMB}. The action of form~B is frozen v3s with the dust in it made very stiff ($\mu_K=10^9\,\mathrm{Mpc}^{-1}$,
+chosen on 3 December 2026, after the data). This dust is the cold dark energy component, $5.41$ times the ordinary matter. With dust so
+stiff no static solution of the action gives the law in galaxies. Two written rules put it there: where the clock stands the law holds; and in
+every system slower than $668.5/807.9$\,km\,s$^{-1}$ (today, canonical/alt) the cold component \emph{is} the halo that the law asks for, unscaled, out
+to an edge set by its infall. The record finds that the second rule cannot be built within this family of actions. (Versions up to 1.23 said only that a cold component
+stands beside the law.) Form~B is not a complete relativistic theory, and the project has none: a second action, adopted in
 December 2026, gives the law of a lone galaxy for matter at rest, through a function in it that was chosen for this. It is on record for no more than that, because it fails for small
 satellites, the Milky Way and galaxies inside clusters \cite{CLR1}. At 2026-12-26 the board is
 \textbf{9 PASS / 5 FAILS / 3 NOT DECIDED} on each footing. On the adopted rules the
 reachable maximum is \textbf{11/17} on each footing (the nine passes, G15 and G16), and 10/17 with the present
 theory, which has no equation fixing the shape G16 needs. G2's adopted table has no PASS outcome; G12 cannot
 pass while the published votes against it stand; G13a can fail but not pass
-until the gas around clusters is measured; G10c would still fail with its missing datum in hand; and G0b
-and G11a are closed by their frozen rules. \textbf{17/17 is unreachable inside the frozen row set}
+until the gas around clusters is measured; G10c would still fail with its missing datum in hand; G11a fails on the data there are,
+and only new data from a survey team could change its word; and G0b is closed by its frozen rule. \textbf{17/17 is unreachable inside the frozen row set}
 \cite{GATES1221}.
 No route on record would turn one of form~B's words by calculation alone.
 
@@ -1075,13 +1127,25 @@ passes are G1, G3, G4, G5, G6, G7, G8, G9 and G14.}
 gate & word & deciding fact / what changes it\\
 \midrule
 G1, G3, G4, G5, G6, G7, G8, G9, G14 & PASS & nine frozen passes (Cassini, PPN, $c_T$, slip, $L_*$ floor, no particle, health, $\alpha_1=\alpha_2=0$, CMB likelihood). Three carry less weight: $L_*$ (G6) and the share $5.41$ (G14) were fitted to their rows, and G8 passes by the project's rule of one global time, while by the light cone it fails, because the action's constraints act at once\\
-G0b & FAILS,\newline\mbox{POSTULATED} & boundary datum; symmetry fixes no amplitude; $\theta$ sector has no period; postulate $P=\tau^*=210.1824$ can / $242.2951$ alt gives $A=0.01692958116$ can / $0.01853029632$ alt, $2.720\%$ half-width on $A_{\rm can}$; word moves only to a measured $A$\\
-G2 & FAILS / waits DR5 & frozen DR4 line cannot decide (z$_N$ 2.19--2.99, never 3); QW8\_KERNEL\_ATTR (MIXED): field equations produce K-AQUAL (band $1.1614$--$1.1814$/$1.1892$--$1.2242$, asymptote $1.177377080/1.212800198$ BAND-IN 19/20), DR4 pipeline K-ROUTEA (misses $0.007726/0.000682$); word FAILS (standing)/WAITS (DR5), and the adopted table has no PASS outcome; DR5 not before end-2030\\
+G0b & FAILS,\newline\mbox{POSTULATED} & boundary datum; symmetry fixes no amplitude; $\theta$ sector has no period; postulate $P=\tau^*=210.1824$ can / $242.2951$ alt gives $A=0.01692958116$ can / $0.01853029632$ alt, $2.720\%$ half-width on $A_{\rm can}$; a row of theory, which no data can move: a measured $A$ could refute the postulate, not pass the row\\
+G2 & FAILS / waits DR5 & form~B is Newtonian for wide pairs, so the row cannot pass, whatever the pairs show: a DR5 result on the law's side fails it, and one on Newton's side retires it. Frozen DR4 line cannot decide (z$_N$ 2.19--2.99, never 3); QW8\_KERNEL\_ATTR (MIXED): field equations produce K-AQUAL (band $1.1614$--$1.1814$/$1.1892$--$1.2242$, asymptote $1.177377080/1.212800198$ BAND-IN 19/20), DR4 pipeline K-ROUTEA (misses $0.007726/0.000682$); word FAILS (standing)/WAITS (DR5), and the adopted table has no PASS outcome; DR5 not before end-2030\\
 G10c & FAILS, NO-DATA & 10 of 12 strict HUDs (11 permissive); eight FRIDA~II objects may count toward the 12, though they are not among the 105; AGC 114905 distance flow-only; processed VLA 17A-210 absent, 295.2\,GB raw un-restored. This datum would only make the row readable: on today's numbers it would read FAILS, because the offset binds, not the count\\
-G11a & FAILS, NO-GO & universal A/F $0.780043< m_{\min}\,0.836789/0.787286$; max-flow 56/64 at $z=0.3$, 64/64 at $z=0$; min-cut 952.36/7000.34; v2 table reading FAILS 1/4; the gate's own lensing data miss it by $\chi^2$ $199.1/195.8$ where $73.68$ is allowed, and by $284.7/274.0$ with the lens masses put right\\
+G11a & FAILS & data: the gate's own lensing data miss form~B by $\chi^2$ $199.1/195.8$ where $73.68$ is allowed, and by $284.7/274.0$ with the lens masses put right; no other data in hand pass it. The one repair on record, more cold charge around every galaxy, is closed (NO-GO): the supply is $0.780043$ of the shape it needs, and the data ask for $0.937992/0.903110$ (for one variant of the edge alone $0.836789/0.787286$); max-flow 56/64 at $z=0.3$, 64/64 at $z=0$; min-cut 952.36/7000.34; v2 table reading FAILS 1/4. By the decision of 16 December new stacked lensing of isolated galaxies from a survey team (D11a or D11a-S) sets the word; none exists. An older closing page, which calls the row closed whatever the data, has not been reconciled with that decision\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\footnotesize
+Table~\ref{tab:gates}, continued.\par\smallskip
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+gate & word & deciding fact / what changes it\\
+\midrule
 G12 & FAILS, fragile & PASS until 2026-12-21, on a self-built Gaia DR4 Milky Way rotation curve: $\chi^2$ $7.72/7.01$ (canonical/alt) against $7.24$ for the best of four halos predicted in advance; with the outer speeds repaired $40.3/32.2$ against $34.2$, a gap of $-6.11/{+2.02}$ where $-9$ fails. With any of those halos as the truth it would still pass at least 87 times in 100, so published DR4 measurements now decide the row. \emph{Canonical} fails on the density of dark matter near the Sun \cite{Khoperskov2026}: $0.0117\pm0.0008\,M_\odot\,\mathrm{pc}^{-3}$, $3.61\sigma$ above the nearest value sealed for the theory (alt $2.34\sigma$, short of the line of 3, but $3.03\sigma$ for one of the paper's two solutions alone), counted since 2026-12-26. \emph{Alt} fails on the one published DR4 mass inside $50$\,kpc \cite{Brooks2026}, which means $169.5\pm3.0$\,km\,s$^{-1}$, $4.7$ to $5.5\sigma$ below the theory (canonical $2.2$ to $2.9\sigma$), since 2026-12-22. At $20$\,kpc both published speeds lie above the theory on canonical: $217.9\pm2.8$\,km\,s$^{-1}$ \cite{Monari2026} by $4.7\sigma$, a vote against it, and $214.9\pm3.5$ \cite{Dillamore2026} by $2.9\sigma$ (alt $2.1\sigma$, $0.8\sigma$). The first paper's whole curve, gap $-19.18$, or $-10.09$ with 3\,km\,s$^{-1}$ added for streaming (alt $-1.49$, $-1.85$), has no vote until the covariance of its points is published\\
 G13a & NOT DECIDED & PASSES, FRAGILE until 2026-12-21. Outer cluster shear, KiDS-Legacy KLC1 as D13-B: $Z=+1.256/{+1.546}$ ($h=0.672/0.686$) under a re-registration (A4) signed 46.9 hours after its number. A4's gas reads $0.130\pm0.014$\,dex above Chandra/XMM gas on 11 clusters. With the survey's own calibration the cell reads $+1.89/{+2.03}$ against 2, and $+2.41/{+2.42}$ with measured stars and catalogue gas, which is inside the errors once those of the inputs are counted. The cold-sector rule as written gives clusters only a least mass, so the row can fail but not pass until the gas around clusters is measured\\
-G15 & NOT DECIDED & DR4 $z_A=+0.380/+0.598$ vs $3\sigma$; $\sigma_b$ needed $0.007967/0.011400$ below floor $0.020$; no $\sigma_b$ at all yields PASS at the filed $\hat\gamma$; alt edge sits on LR-49/79-disfavoured content (no re-registration); waits DR5\\
+G15 & NOT DECIDED & DR4 lies $z_N=+2.19/{+2.75}$ from Newton and $z_A=+0.380/{+0.598}$ from the law, neither past $3$; $\sigma_b$ needed $0.007967/0.011400$ below floor $0.020$; no $\sigma_b$ at all yields PASS at the filed $\hat\gamma$; alt edge sits on LR-49/79-disfavoured content (no re-registration); waits DR5\\
 G16 & NOT DECIDED & a pass needs an equation of the record that fixes one round shape, graded blind (G16-P, adopted 2026-12-09); none exists; every registered shape fires; VC-MISS; D16 in-record unblind (B1 NO) and not independent (B2 NO); R1 excluded; waits a blind independent pulsar sample\\
 \bottomrule
 \end{tabular}
@@ -1111,12 +1175,16 @@ clears the line by less than the error of the calculation, and the measured radi
 than the cited counts. We worked this out after the vote was known; it helps the theory, and it does not change the word. DESI's stars, with older motions, give $197\pm6$\,km\,s$^{-1}$ inside $50$\,kpc
 (arXiv:2611.05518), $4.2\sigma$ above the value of \cite{Brooks2026}; that has no vote. While these votes stand G12 cannot pass on either footing, even if every later
 measurement follows the theory exactly. In both Cepheids and giants the excess over the theory grows by $10$ to
-$15$\,km\,s$^{-1}$ beyond $12$\,kpc on either footing, and every allowed halo misses that step too.
+$15$\,km\,s$^{-1}$ beyond $12$\,kpc on either footing, and every allowed halo misses that step too. The step is weaker than it looks: a calm
+simulated galaxy, read in the same way in twelve directions, shows false steps of $8.1$\,km\,s$^{-1}$ (rms), though none as even all round as the step of the Cepheids
+\cite{KTG1}.
 
 \emph{Ordinary halos by the same lines.} Two readings of an ordinary halo have been put to these data. The average halo for the
 Galaxy's ordinary matter fails G12 as well. Counted as it is before the galaxy forms, it fails by the speed at $20$\,kpc, by the mass
 inside $50$\,kpc and by the density near the Sun ($6.8\sigma$ too low). Drawn in by the galaxy it fails only by the mass inside $50$\,kpc,
-the same fragile vote, and its density is allowed ($1.9\sigma$ too low). The other is the band of four halo masses
+the same fragile vote, and its density is allowed ($1.9\sigma$ too low). Drawn-in halos of other weights do no better: from $0.2$\,dex lighter to
+$0.1$\,dex heavier than that average every one fails, on each footing, and those the speeds would let pass ($0.10$ to $0.16$\,dex lighter) fail by the density,
+by $3.7\sigma$ or more. The other is the band of four halo masses
 predicted in advance, which is wider than the theory's own band. None of the main speeds of the DR4 papers lies outside it by more than $0.05\sigma$
 (other cuts of the mass inside $50$\,kpc by up to $0.7\sigma$, the speed at the Sun by $2.2\sigma$ with the other priors of
 \cite{Monari2026}), and the density lies $2.0\sigma$ above it. The like-for-like test registered beforehand compares the theory with that band. On four
@@ -1131,8 +1199,8 @@ $0.0077/0.00068$; QW8\_KERNEL\_ATTR (MIXED) found the field equations produce K-
 pipeline K-ROUTEA, and G2's word is FAILS (standing)/WAITS (DR5). None
 of these is a $\kappa$ issue; all are genuine places where the framework could be wrong.
 
-\subsection{The wider v3s theory: where new physics is actually needed}
-The 17-row card does not exhaust the failures of v3s; it is a selected gate list. The wider
+\subsection{The wider theory: where new physics is actually needed}
+The 17-row card does not exhaust the failures of v3s and of form~B; it is a selected gate list. The wider
 record documents:
 \begin{itemize}
 \item \textbf{Clusters:} the AeST-type cluster mass \cite{Skordis2021,BS2024} cannot supply the core excess (best-profile
@@ -1140,31 +1208,46 @@ $\chi^2$ $27.7$--$39.6$ against a pass of $11.07$, law alone $27.3$--$41.8$); th
 mechanisms are robustly short; G13a is undecided, as above. The cold-sector rule as written ($5.41$ times
 the baryons that fell in) gives clusters the same masses as $\Lambda$CDM within what the data can
 separate, so clusters count neither for the framework nor against it.
-\item \textbf{Growth and the CMB:} linear growth fails as written; the Blanchet--Skordis cap
-$\mu_K\le14.8\,h\,{\rm Mpc}^{-1}$ is $27.8\times$ below the $\sim411\,h\,{\rm Mpc}^{-1}$ needed
-for $\sigma_8$ to reach $0.95$ of its cold-dust value; in the classes tested, no analytic $K$ shape or screening route escapes the
+\item \textbf{Growth and the CMB: the action gives the law or the growth, not both.} For the law to come out of the action the dust must be
+soft: the Blanchet--Skordis cap is $\mu_K\le14.8\,h\,{\rm Mpc}^{-1}$. Linear growth then fails, because $\sim411\,h\,{\rm Mpc}^{-1}$, $27.8$ times more, is needed
+for $\sigma_8$ to reach $0.95$ of its cold-dust value. In the classes tested, no analytic $K$ shape or screening route escapes the
 trilemma, and test runs with the full non-linear term do not restore growth either; in most of them that term lowers it. The runs agree between
 $256^3$ and $384^3$ cells. Most assume a dust background, and those with an early history that allows nucleosynthesis fail too. The
-$512^3$ runs that were to give the verdict have not been made.
+$512^3$ runs that were to give the verdict have not been made. Form~B takes the other side. Its dust is so stiff that growth and the CMB come out
+as for any cold component, which speaks neither for it nor against it, and the law is then put into galaxies by rule (Section~\ref{sec:card}).
 The literal $K$ has no radiation era; the CMB is open only beyond G14's TT-likelihood anchor
 (BOLTZ4 not closed).
-\item \textbf{Satellites, hosted dwarfs, the Milky Way:} form~B, the theory the card grades, fails on hosted galaxies. The
-stars of 31 ultra-faint satellites of the Milky Way are pulled $0.63/0.59$\,dex harder than it says, and those of 25 bright dwarfs
-of Andromeda $0.27/0.23$\,dex. This counts only the scatter of the measurements; with a full error budget the two fails might not
-stand, and that was not computed. Nine ultra-diffuse galaxies in Coma ($+0.33/+0.28$) and eight classical dwarfs ($+0.28/+0.24$) agree
-with it, Coma only because its systematic errors are wide. The galaxies DF2 and DF4 lie $0.74$ and $0.94$\,dex below it (canonical)
-\cite{RB2}. (Versions up to 1.22 gave $+1.33/+1.30$ for satellites and $+1.12/+1.08$ for Coma. Those numbers belong to the law on
-ordinary matter alone with the host's pull acting from outside, and for the satellites with the action's screening too.) The Milky Way
+\item \textbf{Satellites, hosted dwarfs, the Milky Way:} the faintest satellites of the Milky Way fail form~B. Their stars are pulled
+harder than it says, by $1.18\,[0.39,2.05]$\,dex on canonical and $1.18\,[0.38,2.02]$ on alt ($95\%$), with the full budget of systematic errors
+of a blind program \cite{DSB1,DSB2}. Taken by itself the law misses them by $0.57\,[-0.04,1.17]$ and $0.54\,[-0.09,1.13]$, which
+decides nothing. But form~B's action has a short-range stiffness, $L_*=25$\,pc. The Solar System needs it, row G6 passes by it at star clusters of the
+same size, and it takes the extra pull away from these satellites too. The blind program had left it out. With it in, five other ways to
+treat the data fail as well, and so does every length from about $6$\,pc up, while the star clusters ask for $13$ or more. This was computed after the
+fact, with the numbers for the scatter alone known, and in one program only. For brighter dwarfs the test has no power: 25 of
+Andromeda's miss by $0.19\,[-0.24,0.64]$ and $0.16\,[-0.26,0.59]$\,dex. (Version 1.23 gave these two fails with the scatter of the
+measurements alone \cite{RB2}, and said that neither might stand.) Four single dwarfs lie too \emph{low}: DF2 and DF4 by $0.74$ and $0.94$\,dex, NGC~147
+and IC~1613 by $0.56$ and $0.54$ (canonical). The Milky Way
 joint fit fails on the canonical footing with halo-free baryons (alt/native survive
 only at a four-way $2\sigma$ corner); the hosted-dwarf ownership rule is postulated (R2 has no
 action yet), while the cold-sector share $5.41$ is FITTED (an integration constant).
-\item \textbf{Outside pulls: the action and the written rules differ.} Solved for a galaxy held in place, the static equation of the
-action lets a neighbour's pull bend a disc; 3,968 edge-on discs \cite{Desmond2026} are straight. For the law on ordinary matter alone,
+\item \textbf{Two more standing failures that are not on the card} \cite{SCORE}. The strength of weak lensing that goes with the CMB is higher than the KiDS
+survey measures ($\sigma_8$ of $0.83$ against $0.74$). Compared in full, form~B's halos leave a chance of $0.002/0.001$, about $3\sigma$ and fragile \cite{WLJ2}: with the noise of
+the reference simulation taken out, a like comparison rises to between $0.003$ and $0.013$. A cold component without the law does little better ($0.003$), so nearly all of this is
+the known tension of every such component; the law does not relieve it. And the clumping of the gas between galaxies at redshifts 2 to 4, computed from the
+matter alone, passes on canonical ($2.87$ against a limit of $4$) and fails on alt ($6.37$). Computed as the light that the gas absorbs, the row holds,
+though a blind repeat gave no verdict.
+\item \textbf{Where form~B is Newtonian.} Its fitted length $L_*$ switches the extra pull off in wide pairs of stars and in star clusters.
+Later readings of wide pairs in Gaia DR4 lean to Newton: they find $0.30\pm0.25$ and $0.24\pm0.22$ of the boost of the law without such a switch. They were made after the fact, and two
+ways of reading differ by about $0.3$ \cite{WBM27}. Open star clusters give way to the Galaxy's tide as Newton asks, to within about a factor
+of two, and so the law without a switch does not hold inside them \cite{TIDN}. Form~B agrees with both, but by its fitted length, so neither is evidence for it.
+\item \textbf{Outside pulls: the action with a soft dust and the written rules differ.} Solved for a galaxy held in place, the static equation of the
+action, with a dust soft enough for it to hold the law, lets a neighbour's pull bend a disc; 3,968 edge-on discs \cite{Desmond2026} show no bend that follows the pull. For the law on ordinary matter alone,
 with no limit to a neighbour's reach, this rules the static equation out: the discs lie $5.6\sigma/6.3\sigma$ from the least bend it
 allows, with chance errors in masses and sizes counted. With a limited reach it is strained ($3.8\sigma$, fragile), and with a cold halo
 round the disc it is not ruled out ($1.4\sigma/1.8\sigma$). By the same equation a galaxy that falls freely together with its halo stays
 flat, so for most galaxies the discs cannot tell; but it should then fall more slowly than light says, which the companions of lone
-galaxies strain for $\mu_K=0$ and $2\,\mathrm{Mpc}^{-1}$ and allow for $3.5$. The written rules of form~B say that there is no outside
+galaxies strain for $\mu_K=0$ and $2\,\mathrm{Mpc}^{-1}$ and allow for $3.5$. Form~B, with its stiff dust, has neither the bend nor the slow
+fall \cite{CLF4}: its written rules say that there is no outside
 pull at all. That agrees with the discs and costs no gate (the fitted $L_*$ rises to $28.4/29.2$\,pc if the cluster Pal~14 counts). But
 the band of row G2 contains the Milky Way's pull, which these rules deny; one sample of isolated lenses fits worse without any such
 pull ($\Delta\chi^2=8.95/11.29$, for the law without its outer edge); and the rule does not follow from the action. Several candidate
@@ -1174,12 +1257,18 @@ it fails at star clusters, by one cluster, and in motion at the Magellanic Cloud
 size, makes the gas between galaxies clump too much at redshifts 2 to 4 and fails on the Milky Way's curve. The fails at the Clouds and on
 that curve are for ordinary matter alone, where the plain law fails as well \cite{RGS1}.
 \item \textbf{Gas-rich discs:} at equal ordinary mass, the richer a disc is in gas, the further its edge falls behind the law on ordinary
-matter alone. In 164 galaxies with measured curves this miss grows from the inside of the disc to its edge, by $2.7\sigma/2.5\sigma$ once random
-errors of the star masses are taken out ($2.4\sigma/2.3\sigma$ in a second program). In 93 further discs, read a second time after a fault in their
-distances was mended, ten times the ratio of gas to stars goes with $14\%$ less speed at the edge than that law says, about $2.5\sigma$
+matter alone. No gate counts this, but it bears on form~B: inside the edge of its halo rule, which none of these discs reaches \cite{DFB1}, form~B
+gives a lone disc the same speed as that law. (Versions up to 1.23 said that the discs do not test form~B.) In 164 galaxies with measured curves this miss grows from the inside of the disc to its edge, by $2.7\sigma/2.5\sigma$ once random
+errors of the star masses are taken out ($2.4\sigma/2.3\sigma$ in a second program). In 147 further discs the speed at the edge falls behind that law again,
+by $13$ to $15\%$ for ten times the ratio of gas to stars (slope $-0.059/-0.060\pm0.023$ in the logarithm; second program
+$-0.067/-0.069\pm0.021$). Of these, 93 were read a second time after a fault in their distances was mended, and 54 were new; the 54 alone cannot tell.
+Over all 506 discs read so far the slope is $-0.041/-0.043\pm0.009$ (second program $-0.045\pm0.008$), about $9\%$ less speed for ten times the gas. That would be
+five errors, but it is too strong, because the errors of the discs are not independent, and it is not a fresh test, because the lag was first found in many of them
 \cite{GSH1}. The result is fragile. Star masses are not known well enough; with the disc's scale length in the fit most of the first miss
-goes, with a second measure of size about a quarter of it, though the law expects no trend with size either; and without its 15 or so nearest dwarfs the second sample cannot tell. No gate
-counts it, and it does not test form~B, which has a cold component beside the law.
+goes, with a second measure of size about a quarter of it, though the law expects no trend with size either; if the miss may bend with mass, about
+two errors are left in the 147 ($1.5$ if the new discs also get a level of their own); and without the nearest dwarfs one of the two programs cannot tell.
+\item \textbf{Gas-rich ultra-diffuse galaxies:} 143 of them read at $0.48$ to $0.49$ (canonical, fragile) and $0.43$ to $0.45$ (alt) of the pull that the law
+on ordinary matter gives \cite{HBM5}. The main doubt is their tilt, which is read from the roundness of the stars. Form~B asks the same pull of a lone one. That is the side on which row G10c fails; the row's own rule does not count them.
 \item \textbf{Bodies in motion:} the card grades the law for bodies at rest. For a body that falls freely in a host, no lasting
 state was found in which it keeps its share of the cold component (for $\mu_K=0$) \cite{MBF}. Whether form~B keeps its law in motion is open.
 \item \textbf{Repairs tried, and the two closers of 14 December (B1, B2):} since then two rounds of 25 and 34 lanes looked for a complete
@@ -1196,14 +1285,14 @@ Even a pass there would be a theory-side closure, not a gate-word move.
 The $\kappa$ result therefore comes down to a precise alternative: \emph{either} TVP-1, TVP-T,
 and the TVP-3 moment reading are the correct new physics (a free quadratic isotropic acceleration
 sector at the de~Sitter temperature, read at $ck_BT_{\rm dS}/\hbar$, with $a_T$ and $a_0$ as its
-first and second moments), \emph{or} the dictionary identification is wrong (leaving
+mean and rms), \emph{or} the dictionary identification is wrong (leaving
 $\kappa=\kT=0.4607$, $4/(3\pi)=0.4244$, $1/\sqrt\pi=0.5642$ or another table entry), \emph{or}
-the vacuum sector is non-Gaussian and the exact $1/2$ is accidental at the $O(1)$ level. And for
+there is no such field, or it is not Gaussian, and the landing on $1/2$ is an accident. And for
 the gate card, the rows that do not pass are not places where another algebraic manipulation would
-turn a word: they are data waits (DR5 for G15, D16 for G16, the
-gas around clusters for G13a, D10c for G10c, which would become readable but not pass on today's
-numbers, and further published DR4 measurements for G12, which could make it undecided but not a pass) and frozen-rule
-boundaries (G0b, G11a, G2's registration). New physics would be needed in the acceleration sector, in the cold
+turn a word: they are data waits (DR5 for G15; D16 for G16, whose pass also needs an equation that fixes one round shape, which the
+record lacks; the gas around clusters for G13a; D10c for G10c, which would become readable but not pass on today's
+numbers; new stacked lensing of isolated galaxies for G11a, which fails on the data there are; and further published DR4 measurements for G12, which could make it undecided but not a pass) and frozen-rule
+boundaries (G0b, G2's registration). New physics would be needed in the acceleration sector, in the cold
 sector/growth, or in an environment-dependent law; no such mechanism is currently derived.
 
 \subsection{Relativistic realisation: a conditional obstruction for a single scalar (CNG1)}
@@ -1219,12 +1308,11 @@ $c_\perp^2=1$ across the field and
 \end{equation}
 along it. This is a known result: Bekenstein and Milgrom found that relativistic AQUAL propagates
 scalar waves faster than light in the MOND regime \cite{BM1984}, which led to phase-coupling gravity
-and TeVeS \cite{Bekenstein2004TeVeS}, and Bruneton and Esposito-Far\`ese derived the general
-perturbation speed $c_s^2=f'/(2sf''+f')$ of such models \cite{BEF2007}; CNG1 re-derives it
-symbolically from the Lagrangian and certifies it. So $c_\parallel^2>1$ wherever $\mu$
+and TeVeS \cite{Bekenstein2004TeVeS}, and Bruneton and Esposito-Far\`ese gave the condition for it: the waves are superluminal wherever
+$f''>0$ \cite{BEF2007}. CNG1 re-derives the static case symbolically from the Lagrangian and certifies it. So $c_\parallel^2>1$ wherever $\mu$
 increases. The two limits force every admissible $\mu$ to increase somewhere (mean value
-theorem), so every class-S theory is superluminal somewhere; in the deep regime $c_\parallel^2=2$
-exactly. The $(\partial\phi)^4$ coefficient, $-F''/2$, has the sign that the positivity bound of
+theorem), so every class-S theory is superluminal somewhere; in the deep regime $c_\parallel^2\to2$
+(exactly $2$ for $\mu=x$). The $(\partial\phi)^4$ coefficient, $-F''/2$, has the sign that the positivity bound of
 Adams, Arkani-Hamed, Dubovsky, Nicolis and Rattazzi \cite{AADNR2006} forbids. \emph{If} that
 criterion holds (premise P-AADNR: superluminality around a background excludes a UV completion
 with an analytic S-matrix), \emph{then} no class-S theory has such a completion, perturbative
@@ -1262,21 +1350,25 @@ $\kappa=1/2$ FITTED.
 \subsection{Relativistic realisation: a healthy preferred-frame window and its tests (CONE1, LVUV1, PFT1, DIP1, SPC1, SPC2, GDK1, GKV1)}
 \label{sec:pfw}
 Adding fields does not open the Lorentz-invariant route. Lane CNG2 \cite{CNG2} extends CNG1 to $N$
-scalars: whenever the background's field-space direction is fixed through the deep regime, some
-mode has $c^2_{\max}\ge(d\ln a/d\ln g_N)^{-1}$, which is $2$ in the deep regime (Lean-certified).
-The families with a drifting direction, Galileon terms and the cubic vector sector were computed
+scalars: some mode has $c^2_{\max}\ge(d\ln a/d\ln g_N)^{-1}$, which is $2$ in the deep regime, whatever the healthy first-derivative Lagrangian and whatever
+direction the fields take (Lean-certified; versions up to 1.23 said this for a fixed direction only).
+Galileon terms and the cubic vector sector were computed
 directly and are superluminal too. General Proca couplings and bimetric theories were not covered,
 so the word is partial. The constructive question is therefore whether the preferred-frame route
 works.
 
-\emph{A healthy window (CONE1 \cite{CONE1}).} In the khronon~$+$~$P$ family behind v3s, the form
+\emph{A healthy window (CONE1 \cite{CONE1}).} Frozen v3s itself has constraints that act at once (row G8 of the card). In the khronon~$+$~$P$ family
+behind it, the form
 with a khronon kinetic deformation $-\beta\theta^2/(4K)$, a $P$ kinetic term $(\eta/2)E_iE^i$,
 $\gamma_F=\gamma_L$ and $\mu_K=0$ has no ghost, no gradient instability and no instantaneous mode.
 Every front speed is at or below $c$: the tensors propagate at exactly $c$, and the scalar and
-vector at $0.8\,c$. This holds on both footings for $\eta\ge\gamma_L(1+\sim10^{-18})$ and
+vector at $0.89\,c$ ($v^2=0.8\,c^2$). This holds on both footings for $\eta\ge\gamma_L(1+\sim10^{-18})$ and
 $\beta\gtrsim10^{-18}$; the candidate is $\beta=10^{-3}$, $\eta=1.25\,\gamma_L$, $L_\star=24$\,pc.
 The two added terms vanish with their first variations on static configurations, so the law, $a_0$
-and $\kappa$ are untouched.
+and $\kappa$ are untouched. \emph{This is a modified action and not frozen v3s, and it was tested without the cold component.} With the
+dust of v3s ($\mu_K>0$) an earlier audit \cite{C5H} found that $\beta>0$ makes waves longer than $1/\mu_K$ grow, at up to about $900\,H$ for
+$\beta=10^{-3}$ and $1/\mu_K=100$\,kpc, and put the tolerable size very roughly at $\beta\lesssim10^{-9}$. The window was not tested again with the
+dust, so all that follows holds for the window without it.
 
 \emph{A healthy UV extension at power-counting level (LVUV1 \cite{LVUV1}).} The window's
 khronon sector is exactly the healthy (Blas--Pujol\`as--Sibiryakov) Ho\v{r}ava action in the
@@ -1297,7 +1389,7 @@ boost-free positivity bounds and any derivation from string theory are not evalu
 formulas of \cite{BPS2011}, the window's own action, with the $P$ field included, gives at
 1\,AU on both footings $|\alpha_1|\le6.5\times10^{-13}$ and $|\alpha_2|\le2.0\times10^{-14}$,
 against bounds of $10^{-4}$ and $10^{-7}$ (weak field) and $\sim3\times10^{-5}$ and
-$0.8\times10^{-9}$ (pulsars \cite{ShaoWex2012,Shao2013}). It also gives
+$0.8\times10^{-9}$ (pulsars \cite{ShaoWex2012,Shao2013}; the second is half the published $1.6\times10^{-9}$, for a convention factor we did not check). It also gives
 $G_{\rm cos}/G_N-1=-1.5\times10^{-3}$ (BBN allows $\pm1/8$), a tensor speed of exactly $c$
 (GW170817 \cite{GW170817GRB}), and extra radiation of $7.5\times10^{-14}$ of the quadrupole power
 for the double pulsar (bound $1.3\times10^{-4}$). The effects grow roughly as $r^2$, reaching the
@@ -1316,11 +1408,10 @@ power against the GR quadrupole formula and the published khronometric dipole fo
 \cite{Yagi2014}, which it reproduces to $10^{-4}$ or better. The result is
 $|\sigma|\le1.6\times10^{-18}$ (canonical) and $2.4\times10^{-18}$ (alt) for a neutron star, on
 the subluminal and the superluminal candidate alike. The dipole power is then
-$8\times10^{-33}$--$2\times10^{-32}$ of the GR quadrupole power in PSR~J1738+0333 (bound $0.198$
-\cite{Freire2012}) and $5\times10^{-34}$--$1.4\times10^{-33}$ in the double pulsar (bound
-$8.9\times10^{-5}$ \cite{Kramer2021}); the strong-equivalence parameter is
-$|\Delta|\le2.4\times10^{-18}$ (bound $1.3\times10^{-6}$ from the triple system
-\cite{Voisin2020}). All three still pass with every sensitivity multiplied by $10^{6}$. Limits:
+$8\times10^{-33}$--$2\times10^{-32}$ of the GR quadrupole power in PSR~J1738+0333 (our $2\sigma$ reading of the data of
+\cite{Freire2012}: $0.198$) and $5\times10^{-34}$--$1.4\times10^{-33}$ in the double pulsar (our reading of
+\cite{Kramer2021}: $8.9\times10^{-5}$); the strong-equivalence parameter is
+$|\Delta|\le2.4\times10^{-18}$ (the triple system gives $\Delta=(0.5\pm1.8)\times10^{-6}$ at $95\%$ \cite{Voisin2020}; we use the stricter side, $1.3\times10^{-6}$). All three still pass with every sensitivity multiplied by $10^{6}$. Limits:
 the $P$-sector transfer is weak-field and leading-order, on homogeneous backgrounds; no neutron
 star was solved in the full theory.
 
@@ -1329,25 +1420,27 @@ let ultra-high-energy cosmic rays radiate into them \cite{MooreNelson2001}. Comp
 in the cosmic ray's own field, the emission excludes every subluminal choice in the window by about
 ten orders of magnitude, as an effective theory valid up to the cosmic ray's momentum. It survives
 only if the new modes stop coupling to matter below $\sim0.3$--$1$\,TeV (100\,Mpc paths) or
-$\sim30$--$110$\,TeV (10\,kpc paths). The $z=3$ completion supplies such a cutoff if its scale is low enough: up to an edge
+$\sim30$--$110$\,TeV (10\,kpc paths). (The lane's graded word said the opposite, that a wide window survives. Its extrapolation had not
+converged, and the calculation quoted here, written afterwards, withdraws that word.) The $z=3$ completion supplies such a cutoff if its scale is low enough: up to an edge
 between $2.37$ and $2.94$\,eV for $\Lambda_{\rm HL}$ the slow modes overtake the cosmic ray before they drain it, on both
 footings, and above that edge the subluminal window stays closed (CUT1 \cite{CUT1}; one of its planted controls did not bite as
-registered, as its page says). The alternative is CONE1's mildly superluminal causal branch.
+registered, as its page says). The edge holds on the grid used, which overstates the loss about $2.5$ times where it was checked; a finer sum would
+put it near $4$\,eV. The alternative is CONE1's mildly superluminal causal branch.
 
 \emph{The superluminal causal branch (SPC1 \cite{SPC1}).} With $\eta$ just below $\gamma_L$
 (candidate $\eta=0.99\,\gamma_L$, $\beta=10^{-3}$) the scalar and vector fronts move at
 $\simeq1.005\,c$, and the khronon foliation keeps every cone inside one global time. The Cherenkov
 bounds of \cite{MooreNelson2001,EMS2005} limit only modes slower than the cosmic ray. On this branch
-the action is healthy at every one of 168 backgrounds, the cosmic ray's own field included, from
+the action is healthy at every one of 168 points (2 footings, 12 backgrounds with the cosmic ray's own field among them, 7 angles), from
 cosmological wavenumbers up to the momentum of a $10^{20}$\,eV proton; the tensors in that field are
 faster than light by $\sim10^{-20}$. The branch is not superluminal in every mode: a scalar with
 $\omega\propto k^2$ at long wavelength stays below the proton's speed for wavelengths
-$\gtrsim0.24$\,pc. Its emission is negligible: the energy-loss distance is $\gtrsim4\times10^{76}$\,m
+$\gtrsim0.24$\,pc. Its emission is negligible: the energy-loss distance is at least $3.8\times10^{76}$\,m
 against $3\times10^{24}$\,m for 100\,Mpc. PFT1's preferred-frame tests pass at the candidate, and the
-scan keeps $0.1\le\eta/\gamma_L\le0.99$. In the $z=3$ completion the slowest mode above
+scan keeps $\eta/\gamma_L=0.99$, $0.9$, $0.5$, $0.25$ and $0.1$; $0.8$ is unresolved. In the $z=3$ completion the slowest mode above
 $\Lambda_{\rm HL}$ speeds up as $k^2$ (the feared slow heavy mode does not appear), but a slow band
 near $\Lambda_{\rm HL}$ radiates with a loss distance $\propto\Lambda_{\rm HL}^{-2}$, so the
-completion survives only for $\Lambda_{\rm HL}\lesssim2.6$\,eV, the low end of LVUV1's range.
+completion survives only for $\Lambda_{\rm HL}\lesssim2.6$\,eV, the low end of LVUV1's range (an edge inferred from that scaling at three values, not searched for).
 The verdict, BRANCH-OPEN, rests on reading the front speeds in the cosmic ray's own field at high
 wavenumber ($kL_\star\ge10^{18}$, where they match the closed form to $10^{-15}$); the frozen recipe
 read them at $kL_\star=10^5$--$10^6$, where field terms still dominate, and on that recipe no verdict
@@ -1355,7 +1448,7 @@ word was reached. That reading was decided after the graded numbers were seen. A
 re-test (SPC2 \cite{SPC2}) then fixed the rule in advance and determined every front two independent
 ways: from the exact principal symbol of the equations (the leading coefficient in $k$ of
 $\det M(ck,k)$, no finite wavenumber used) and from the large-$k$ limit of the phase speeds
-($kL_\star=10^{12}$--$10^{24}$, with a convergence rule). On all 168 backgrounds, the cosmic ray's field
+($kL_\star=10^{12}$--$10^{24}$, with a convergence rule). At all 168 points, the cosmic ray's field
 included, every characteristic speed is real, finite and positive, and the two methods agree to
 $2\times10^{-32}$; the old recipe, run as a mutation, fails at exactly the 12 points in that field. The
 causality check therefore holds without the post-hoc caveat; the conditions above are unchanged.
@@ -1368,7 +1461,7 @@ covariant action, with Krein-normalised modes. Every graded rate is Planck-suppr
 $3.5\times10^{-17}$ per oscillation over 30\,588 cells up to the momentum of a $10^{20}$\,eV proton,
 on both footings and the front-speed surrogate, and at most $1.2\times10^{-27}$ in the $z=3$
 completion up to the Planck momentum (threshold $10^{-3}$). The lane's word was nonetheless NOT
-EVALUABLE: the two vertices gave rates differing by factors of 1.8--3.6 against a frozen factor-3 band,
+EVALUABLE, 11\,998 more cells could not be rated, and one of its planted faults did not bite as registered: the two vertices gave rates differing by factors of 1.8--3.6 against a frozen factor-3 band,
 and channels with two graviton legs could not be represented. GKV1 derived the vertex as the stress
 tensor of the modes in the same action, with gravitons in any direction. It agrees with the cubic
 vertex to $2\times10^{-128}$ (rates to $5\times10^{-4}$). In the soft limit both obey
@@ -1377,65 +1470,63 @@ digits. GDK1's mismatch is therefore the minimal vertex away from the soft limit
 ROUTES-DISAGREE only because its frozen soft target used the Lorentz form
 $\varepsilon_{ij}v^iv^j\omega^2$, which differs by $(\eta/\gamma_L)^2=0.98$ against a 1\% band. Its
 rates on the EFT grid are at most $1.2\times10^{-16}$ for one-graviton channels and $1.5\times10^{-85}$
-for two-graviton channels, the graviton's own decay into the slow scalar included. Limits: the derived
+for two-graviton channels, the graviton's own decay into the slow scalar included. One of its planted faults did not bite either. Limits: the derived
 vertex covers only the EFT grid at the flat background (the surrogate and the $z=3$ cubic operators are
 not covered), and tree level only.
 
-Read together: the preferred-frame realisation of the law is healthy, extends to a healthy $z=3$
+Read together, and always without the dust: there is a preferred-frame action for the law, not the frozen one, that is healthy, extends to a healthy $z=3$
 UV at power-counting level, and passes every preferred-frame bound tested (dipole radiation and the
-strong equivalence principle at leading order), so the CNG1/CNG2
-obstruction cannot be applied to v3s by ruling out its frame. Cherenkov radiation closes the
-subluminal window unless $\Lambda_{\rm HL}$ lies below an edge at $2.4$--$2.9$\,eV; the mildly superluminal causal branch survives it, with its $z=3$ completion
-confined to $\Lambda_{\rm HL}\lesssim2.6$\,eV, and its modes do not decay into gravitons at any rate
+strong equivalence principle at leading order). So the CNG1/CNG2
+obstruction cannot be applied by ruling out a preferred frame. Cherenkov radiation closes the
+subluminal window unless $\Lambda_{\rm HL}$ lies below an edge of a few eV; the mildly superluminal causal branch survives it, with its $z=3$ completion
+confined to $\Lambda_{\rm HL}\lesssim2.6$\,eV. In the cells that could be rated, at tree level, its modes do not decay into gravitons at any rate
 that matters. None of this is for or against string theory. No gate word moves, and frozen v3s keeps
 $\kappa=1/2$ FITTED.
 
 \subsection{What would falsify or sharpen the result}
 \begin{itemize}
-\item Precision ladder (K11): the nearest fixed-$d=3$ rivals are the $p=4$ Gaussian
-$0.4854918$ (2.902\%, requiring $1.451\%$ fractional $a_0$ precision for $2\sigma$) and the
-full $J_x$ value $0.5147325$ (2.947\%, $1.473\%$, or $1.06\%$ when that law is matched by its own rms); the nearest row overall is the
-geometry-excluded $d=4$ Gaussian $0.4900701$ (1.986\%, $0.993\%$). The fixed-mean rival
+\item Precision ladder: the nearest rivals with $d=3$ are $p=3$ with $0.4901405$ ($1.972\%$ off, so $2\sigma$ takes $a_0$ to $0.986\%$), which K11 leaves out;
+the $p=4$ law with $0.4854918$ ($2.902\%$, $1.451\%$); and the
+full $J_x$ value $0.5147325$ ($2.947\%$, $1.473\%$, or $1.06\%$ when that law is matched by its own rms). In other dimensions $(4,2)$ gives $0.4900701$
+($1.986\%$, $0.993\%$) and $(2,4)$ gives $0.500476$ ($0.095\%$), which no measurement in sight could tell from $1/2$. The fixed-mean rival
 $0.5319230$ is $6.385\%$ away and needs $3.192\%$ \cite{K11K}. Today's error is $23\%$, and the calibrations shared by the
 present methods leave $9.3\%$ \cite{CFG493}, so more galaxies of the same kind do not get there. Against the measured $\kappa$, $1/2$ lies
 $0.80\sigma$ (canonical) and $1.63\sigma$ (alt) high, $\kappa_{\rm Jx}$ $0.93\sigma$ and $1.76\sigma$, P-ME $1.07\sigma$ and
 $1.91\sigma$; $10$ and $8$ of the 11 candidate rows are within $2\sigma$ \cite{K19K}.
-\item A nonzero detection of the temperature-convention parameter ($\alpha\ne1$), of anisotropy
-in the vacuum acceleration sector at $\varepsilon\gtrsim0.1$, or of non-Gaussianity at
-$\varepsilon_{\rm quartic}\gtrsim0.01$ would move $\kappa$ away from $1/2$ at the percent level.
+\item A thermal scale with $\alpha\ne1$ would move $\kappa$ in proportion. A quartic term of $\varepsilon=0.01$ in the energy of the field would move it by
+$-0.6\%$, an anisotropy of $\varepsilon=0.1$ by $0.13\%$.
 \item TVP gives all galaxies one $a_0$ (TSC1). A spread of $a_0$ from galaxy to galaxy that is proved to be real would falsify it,
 and frozen v3s with it. Fits of single galaxies leave such a spread, $0.176$\,dex with errors in distance, inclination and star mass
 allowed for, and a slope with surface brightness, $+0.120\pm0.035$ \cite{SB2}. None of three noise models removes the spread ($0.18$ to
 $0.37$\,dex), and the slope stays positive in all three, though by only $1.4\sigma$ in one. We do not count it as proved, because its size hangs on the noise model and many galaxies drop out of
 the fit. The scatter of the radial-acceleration relation neither shows such a spread nor excludes it
 (Section~\ref{sec:finiteN}).
-\item The gate words move only on their frozen data: DR5 (G15), D16 (G16), D10c (G10c), further published
+\item The gate words move only on their frozen data: DR5 (G15), D16 (G16, with an equation for the shape), D10c (G10c), D11a or D11a-S (G11a), further published
 DR4 measurements of the Milky Way (G12: a second density near the Sun that is not against the theory returns the row to undecided on
 canonical, a second mass inside $50$\,kpc that is not against it does so on alt, and neither footing can pass while today's votes
 stand), or a cluster profile from a survey team with the gas around
-the clusters measured (G13a); D11a/D11a-S adds a G11a cell but its word is closed; or a measured $A$
-(G0b). None of these is reachable by a calculation.
+the clusters measured (G13a). G0b is a row of theory, which no data can move. None of the data is
+reachable by a calculation.
 \end{itemize}
 
 \section{Outlook}
-The number $1/2$ in $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$ is no longer a free fitted parameter in
-the thermal-vector completion, given its postulates TVP-1 and TVP-T and the TVP-3 reading: it is
-the unique integer-grid ($d,p\in1..6$), degree-selected ratio of the first and second moments of
-a 3D Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied to Milgrom's $a_T$. The
-derivation is exact in the free quadratic isotropic sector and robust in each direction audited;
-its algebraic core is machine-checked (87 captured Lean theorems, sixteen runnable audits with declared
-mutations). In the frozen v3s action it remains fitted, no measurement singles it out, and the 17-row gate card reads
+Inside the thermal-vector completion the number $1/2$ in $a_0=\tfrac12\,c\sqrt{G\rho_\Lambda}$ follows from its three inputs. It is the ratio of rms and mean of a
+three-dimensional Gaussian at the de~Sitter temperature, $\sqrt{3\pi/8}$, applied to $a_T=cH_\Lambda/2\pi$, and $(3,2)$ is the only pair of whole numbers $(d,p)$ that
+gives it. None of the inputs is derived. The factor in TVP-T and the reading TVP-3 are choices, the argument for TVP-3 does not hold if it is applied evenly, and the landing was
+known before the inputs were written down. The
+derivation is exact in the free quadratic isotropic sector, and how it moves outside that sector is quantified;
+its algebraic core is machine-checked (95 captured Lean theorems, seventeen runnable audits that fail when sabotaged). In the frozen v3s action $\kappa$ remains fitted, no measurement singles it out, and the 17-row gate card reads
 9 PASS / 5 FAILS / 3 NOT DECIDED on each footing (26 December 2026), with a
 reachable maximum of 11/17. The theory is not closed, and the project has no complete theory;
 the shortest honest statement of what remains is: derive TVP-1 and TVP-T, or justify the TVP-3
 dictionary, or find the non-Gaussian/loop correction that shifts $\kappa$; find an action that keeps the passes and mends the
-failures; and wait for the outstanding data (DR5, D16, D10c, further published DR4 measurements of the Milky Way, the gas around clusters). On the relativistic side, a single Lorentz-invariant scalar
+failures; and wait for the outstanding data (DR5, D16, D10c, new lensing of isolated galaxies, further published DR4 measurements of the Milky Way, the gas around clusters). On the relativistic side, a single Lorentz-invariant scalar
 realisation is obstructed under the Adams et al.\ criterion (CNG1, Section~\ref{sec:cng1}); a medium or
-Lorentz-violating realisation, such as the khronon of v3s, is the route left open. That route has a healthy window
-with every mode at or below $c$, a healthy $z=3$ extension at power-counting level, and passes the preferred-frame
-bounds, dipole radiation included at leading order (Section~\ref{sec:pfw}); gravitational Cherenkov radiation closes the subluminal window unless $\Lambda_{\rm HL}$ lies below $2.4$--$2.9$\,eV, and the mildly
+Lorentz-violating realisation, such as the khronon of v3s, is the route left open. A modified action of that kind, tested without the cold component, has a healthy window
+in which no front moves faster than $c$ and a healthy $z=3$ extension at power-counting level, and passes the preferred-frame
+bounds, dipole radiation included at leading order (Section~\ref{sec:pfw}). Gravitational Cherenkov radiation closes the subluminal window unless $\Lambda_{\rm HL}$ lies below a few eV. The mildly
 superluminal causal branch survives it, causal on a pre-registered test (SPC2), with a $z=3$ completion only for $\Lambda_{\rm HL}\lesssim2.6$\,eV (SPC1), and with
-graviton emission by its modes Planck-suppressed (GDK1, GKV1).
+graviton emission Planck-suppressed in the cells that could be rated (GDK1, GKV1).
 
 \clearpage
 \appendix
@@ -1462,7 +1553,7 @@ $\int_0^\infty r^4e^{-r^2/2}\dd r=3\sqrt{2\pi}/2$.
 \begin{table}[h]
 \centering
 \caption{The full $6\times6$ classification grid $\kappa(d,p)$ (rows $d=1..6$, columns $p=1..6$).
-Only $(3,2)$ is exactly $1/2$; see the symbolic check in \texttt{kappa6\_\allowbreak closure.py}.}
+Only $(3,2)$ is exactly $1/2$, here (symbolic check in \texttt{kappa6\_\allowbreak closure.py}) and among all larger whole numbers (K20).}
 \label{tab:grid}
 \small
 \begin{tabular}{c|cccccc}
@@ -1483,9 +1574,9 @@ For the 3D Gaussian, write $\mathbf A=\sigma\mathbf Z$, $\mathbf Z\sim N(0,I_3)$
 $M_n=\sigma\,\mu_n$ with $\mu_n=\langle|\mathbf Z|^n\rangle^{1/n}$ independent of $\sigma$.
 Hence for any two degree-1 statistics $S_i=\sigma s_i$, $S_j=\sigma s_j$,
 $S_i/S_j=s_i/s_j$ is independent of $\sigma$; the assignment of $a_T$ and $a_0$ to $(S_i,S_j)$
-cannot be read from the distribution. The response-degree rule fixes $n=1$ for the thermal
-scale (Unruh $T\propto|\mathbf A|$) and $n=2$ for $a_0$ (the vacuum relation
-$\rho c^2=a_0^2/(\kappa^2G)$). The four degree pairs give
+cannot be read from the distribution. The response-degree rule takes $n=1$ for the thermal
+scale (Unruh $T\propto|\mathbf A|$, in flat space) and $n=2$ for $a_0$ (the vacuum relation
+$\rho c^2=a_0^2/(\kappa^2G)$); applied evenly it would take $n=2$ for both (Section~\ref{sec:tvp3}). The four degree pairs give
 $\kappa_{11}=\kT$, $\kappa_{12}=1/2$, $\kappa_{21}=4/(3\pi)$ and $\kappa_{22}=\kT$;
 only $(1,2)$ hits $1/2$.
 
@@ -1499,8 +1590,8 @@ the radial integral gives
 \end{equation}
 The integral is evaluated by exact angular quadrature in K8; for
 $(\sigma_1,\sigma_2,\sigma_3)=(1+\varepsilon,1-\varepsilon,1)$,
-$\kappa=\tfrac12+\tfrac{1}{15}\varepsilon^2+O(\varepsilon^4)$; for the trace-fixed
-parametrization, $\tfrac12+\tfrac{1}{20}\varepsilon^2+\ldots$.
+$\kappa=\tfrac12+\tfrac{1}{15}\varepsilon^2+O(\varepsilon^4)$; for
+$(1+\varepsilon,1-\varepsilon/2,1-\varepsilon/2)$, $\tfrac12+\tfrac{1}{20}\varepsilon^2+\ldots$.
 
 \paragraph{Noncentral $\chi_3$.} With mean $\mu\hat z$, $|A|^2\sim\mathrm{ncx2}(3,\mu^2)$, so
 $\langle r\rangle=\int_0^\infty\sqrt x\,f_{\rm ncx2}(x;3,\mu^2)\dd x$ and
@@ -1516,9 +1607,9 @@ giving $\dd m_1/\dd\varepsilon=-18\sqrt{2/\pi}$,
 $\dd\langle r^2\rangle/\dd\varepsilon=-60$ and $\dd\kappa/\dd\varepsilon=-1/2$ at
 $\varepsilon=0$ (with $m_1=\langle r\rangle$, $m_2=\langle r^2\rangle$, $M_2=m_2^{1/2}$).
 
-\paragraph{Finite-N bias.} With $M_1=\frac1N\sum r_i$, $M_2=\frac1N\sum r_i^2$,
-$g(M_1,M_2)=M_2^{1/2}/M_1$, the delta method gives
-$\mathbb E[g]=\tfrac12[g_{11}\mathrm{Var}(r)+2g_{12}\mathrm{Cov}(r,r^2)+g_{22}\mathrm{Var}(r^2)]/N+O(N^{-2})$.
+\paragraph{Finite-N bias.} With the sample means $\hat m_1=\frac1N\sum r_i$ and $\hat m_2=\frac1N\sum r_i^2$ and
+$g(m_1,m_2)=m_2^{1/2}/m_1$, the delta method gives
+$\mathbb E[g(\hat m_1,\hat m_2)]-g(m_1,m_2)=\tfrac12[g_{11}\mathrm{Var}(r)+2g_{12}\mathrm{Cov}(r,r^2)+g_{22}\mathrm{Var}(r^2)]/N+O(N^{-2})$.
 For the 3D Gaussian $\mathrm{Var}(r)=3-8/\pi$, $\mathrm{Cov}(r,r^2)=\sqrt{8/\pi}$,
 $\mathrm{Var}(r^2)=6$, yielding $b=-0.0780434$.
 
@@ -1549,13 +1640,16 @@ $\mathrm{Var}(r^2)=6$, yielding $b=-0.0780434$.
 \item \texttt{TwoRoutesKappa.lean}: \Lean{tvp\_moment\_to\_sphere},
 \Lean{gaussian\_ratio\_eq\_pi\_over\_Z}, \Lean{tvp\_kappa\_half},
 \Lean{sphere\_kappa\_half}, \Lean{two\_routes\_kappa\_equal}.
+\item \texttt{UniqueKappa.lean}: \Lean{ratio\_eq}, \Lean{ratio\_product}, \Lean{R\_strict}, \Lean{kappa\_three\_two},
+\Lean{half\_iff\_power}, \Lean{half\_iff\_dim}, \Lean{half\_iff\_whole}, \Lean{half\_at\_a\_real\_power}.
 \end{itemize}
 The theorem names of the other four libraries (\texttt{TemperatureKappa}, \texttt{TVPCompletion}, \texttt{LadderKappa},
-\texttt{ScalarGradientKappa}) are in their files in the archive.
+\texttt{ScalarGradientKappa}) are in their files in the archive. \Lean{kappaPair\_half\_iff}, on the sixteen pairs of statistics, is in the
+file \texttt{TVP1\_moment\_pairs.lean} of the short note and is not counted here.
 \end{sloppypar}
 All library builds exit 0; all \texttt{\#print axioms} lines contain only
 \texttt{[propext, Classical.choice, Quot.sound]}; no \texttt{sorryAx}. The lane's
-\texttt{build.sh} reproduces all sixteen scripts (normal and MUTATE) and all fourteen Lean builds.
+\texttt{build.sh} reproduces all seventeen scripts (normal and MUTATE) and all fifteen Lean builds.
 
 \section{Gate-card details and data waits}
 The four sealed acceptance specifications (from the record's closure plan) are listed below;
@@ -1576,8 +1670,8 @@ withdrawn (Table~\ref{tab:gates}).
 including AGC 198596; AGC 114905 distance primary; 105-row median upper 95\% end $\ge-0.10$
 and AGC 114905's $+2\sigma$ end $\ge-0.10$.
 \end{enumerate}
-G0b's word moves only on a measured amplitude $A$; G11a's word is closed in its frozen class by
-$A/F=0.780043<m_{\min}=0.836789/0.787286$ and the v2 table reading (1/4 conjuncts); G13a reads NOT DECIDED since
+G0b is a row of theory, which no data can move; G11a fails on the data there are, its repair by added cold charge is closed
+($0.780043$ against $0.937992/0.903110$ asked for), and D11a or D11a-S would set its word; G13a reads NOT DECIDED since
 2026-12-21, and G12 FAILS on the alt footing since 2026-12-22 and on the canonical footing since 2026-12-26
 (Table~\ref{tab:gates}).
 
@@ -1588,19 +1682,26 @@ $A/F=0.780043<m_{\min}=0.836789/0.787286$ and the v2 table reading (1/4 conjunct
 particle creation'', Phys.\ Rev.\ D \textbf{15} (1977) 2738.
 \bibitem{Unruh} W.~G. Unruh, ``Notes on black-hole evaporation'', Phys.\ Rev.\ D \textbf{14}
 (1976) 870.
+\bibitem{Milgrom2008} M.~Milgrom, ``The MOND paradigm'', \texttt{arXiv:0801.3133} (2008).
+\bibitem{Milgrom2009} M.~Milgrom, ``The MOND limit from space-time scale invariance'', Astrophys.\ J.\ \textbf{698} (2009) 1630, \texttt{arXiv:0810.4065}.
+\bibitem{Milgrom2020} M.~Milgrom, ``The $a_0$--cosmology connection in MOND'', \texttt{arXiv:2001.09729} (2020).
+\bibitem{Narnhofer1996} H.~Narnhofer, I.~Peter and W.~Thirring, ``How hot is the de~Sitter space?'', Int.\ J.\ Mod.\ Phys.\ B \textbf{10} (1996) 1507.
+\bibitem{DeserLevin1997} S.~Deser and O.~Levin, ``Accelerated detectors and temperature in (anti-)de~Sitter spaces'', Class.\ Quantum Grav.\ \textbf{14} (1997) L163.
+\bibitem{HoMinicNg2010} C.~M. Ho, D.~Minic and Y.~J. Ng, ``Cold dark matter with MOND scaling'', Phys.\ Lett.\ B \textbf{693} (2010) 567, \texttt{arXiv:1005.3537}.
 \bibitem{TVP1} C.~P. Zimmerman, ``The one-half in $a_0=\tfrac12 c\sqrt{G\rho_\Lambda}$: a
-derivation in a thermal-vector completion'', Zenodo note v1.0 (2026),
-DOI \texttt{10.5281/zenodo.25311998}; v1.1 correction of the Unruh/GH normalisation statement.
-\bibitem{statusnote} C.~P. Zimmerman, status note, DOI \texttt{10.5281/zenodo.24827962}.
-\bibitem{note32pi} C.~P. Zimmerman, one-postulate note on the $32\pi$, DOI
-\texttt{10.5281/zenodo.24900125}.
-\bibitem{dsunruh} C.~P. Zimmerman, de~Sitter--Unruh note, DOI \texttt{10.5281/zenodo.21312654}.
+derivation in a thermal-vector completion'', version 1.2, Zenodo, doi:10.5281/zenodo.25675633 (2026).
+\bibitem{statusnote} C.~P. Zimmerman, ``$\kappa=1/2$ is still fitted: a certified conditional chain, nineteen vacuum-energy rules, the framework's own action and a mutation engine on Premise A'', Zenodo, doi:10.5281/zenodo.24827962 (2026).
+\bibitem{note32pi} C.~P. Zimmerman, ``One postulate for the galaxy acceleration scale: $a_0=(1/2)\,c\sqrt{G\rho_\Lambda}$, and how it turns Einstein's $8\pi$ into $32\pi$'', Zenodo, doi:10.5281/zenodo.24900125 (2026).
+\bibitem{dsunruh} C.~P. Zimmerman, ``A cosmological-constant acceleration scale, and the dark-matter-free theories it points to'', Zenodo, doi:10.5281/zenodo.21312654 (2026).
+\bibitem{ACT} C.~P. Zimmerman, ``The $a_0$ galaxy law and its screened khronon action: field equations, Lean certificates, and the closure record'', version 2.1, Zenodo, doi:10.5281/zenodo.24092073 (2026).
 \bibitem{A0prefactor} Internal record, \texttt{deepseek\_push/AGENTS\_2026\_12\_16\_A0\_PREFACTOR}
 (note and 39/39 check script; charter hash \texttt{3a1eed472d}).
 \bibitem{FOLLOWUP} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt/FOLLOWUP.md}
 and \texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py} (W1 SINGLE-DRAW-EXCLUDED, which \cite{K19K} takes back; W2 ME-NOT-HALF).
 \bibitem{K19K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}: \texttt{FROZEN\_CRITERIA\_K19.md},
 \texttt{kappa19\_\allowbreak data\_\allowbreak side.py}, \texttt{K19\_DATA\_SIDE.md} (a draw per galaxy planted in SPARC; the candidates against the measured $\kappa$).
+\bibitem{K20K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}: \texttt{FROZEN\_CRITERIA\_K20.md}, \texttt{kappa20\_\allowbreak unique.py},
+\texttt{K20\_UNIQUE.md}, \texttt{UniqueKappa.lean} ($(3,2)$ is the only pair of whole numbers that gives $1/2$; not blind).
 \bibitem{CFG493} Internal record, \texttt{campaign\_fresh\_gravity/CFG493\_kappa\_combined}: \texttt{README.md} and
 \texttt{cfg493\_\allowbreak kappa\_\allowbreak combined\_\allowbreak results.json} (8 October 2026; $\log_{10}a_0=-10.107\pm0.0985$ from three routes; consistent with $1/2$, not discriminating).
 \bibitem{KAPPA1000} Internal record, \texttt{kappa\_1000/README.md} and \texttt{closure\_2026\_12\_25/THE\_ANSWER\_2026-12-25.md} (what was tried for $\kappa$; no derivation).
@@ -1614,7 +1715,7 @@ and \texttt{kappa4\_\allowbreak pg\_\allowbreak uniformity.py} (W1 SINGLE-DRAW-E
 
 \bibitem{NRMHOL} Internal record, \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 18/\allowbreak NRM1\_\allowbreak field\_\allowbreak amplitude\_\allowbreak first\_\allowbreak principles} and \texttt{closure\_\allowbreak 2026\_\allowbreak 12\_\allowbreak 18/\allowbreak HOL1\_\allowbreak thermal\_\allowbreak circle\_\allowbreak holonomy} (frozen criteria, scripts, outputs; Lean for HOL1).
 
-\bibitem{TTH1} C.~P. Zimmerman, ``TVP-T as the de~Sitter thermal-time clock: an equivalent reading, not a derivation, of the coefficient $\kappa=1/2$'', version 1.1, Zenodo, doi:10.5281/zenodo.25399440 (2026).
+\bibitem{TTH1} C.~P. Zimmerman, ``TVP-T as the de~Sitter thermal-time clock: an equivalent reading, not a derivation, of the coefficient $\kappa=1/2$ in $a_0=\kappa\,c\sqrt{G\rho_\Lambda}$'', version 1.1, Zenodo, doi:10.5281/zenodo.25399440 (2026).
 
 \bibitem{k01} Internal record, \texttt{kappa\_closure/README.md} and K1--K6 (zero-mode
 no-go: no equation of the action relates $a_0$ to $\Lambda$).
@@ -1634,8 +1735,6 @@ phenomenology and relativistic extensions'', Living Rev.\ Relativ.\ \textbf{15} 
 rotationally supported galaxies'', Phys.\ Rev.\ Lett.\ \textbf{117} (2016) 201101.
 \bibitem{Lelli2017} F.~Lelli, S.~S. McGaugh, J.~M. Schombert and M.~S. Pawlowski, ``One law to rule
 them all: the radial acceleration relation of galaxies'', Astrophys.\ J.\ \textbf{836} (2017) 152.
-\bibitem{Bekenstein1973} J.~D. Bekenstein, ``Black holes and entropy'', Phys.\ Rev.\ D
-\textbf{7} (1973) 2333.
 \bibitem{Planck2020} Planck Collaboration, ``Planck 2018 results. VI. Cosmological parameters'',
 Astron.\ Astrophys.\ \textbf{641} (2020) A6.
 \bibitem{Verlinde2017} E.~P. Verlinde, ``Emergent gravity and the dark universe'', SciPost Phys.\
@@ -1643,10 +1742,12 @@ Astron.\ Astrophys.\ \textbf{641} (2020) A6.
 \bibitem{Brouwer2017} M.~M. Brouwer et al., ``First test of Verlinde's theory of emergent gravity
 using weak gravitational lensing measurements'', Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{466} (2017)
 2547, \texttt{arXiv:1612.03034}.
+\bibitem{Brouwer2021} M.~M. Brouwer et al., ``The weak lensing radial acceleration relation: constraining modified gravity and cold dark matter theories
+with KiDS-1000'', Astron.\ Astrophys.\ \textbf{650} (2021) A113, \texttt{arXiv:2106.11677}.
 \bibitem{LelliEG2017} F.~Lelli, S.~S. McGaugh and J.~M. Schombert, ``Testing Verlinde's emergent
 gravity with the radial acceleration relation'', Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{468} (2017)
 L68, \texttt{arXiv:1702.04355}.
-\bibitem{Skordis2021} C.~Skordis and T.~Zlosnik, ``A new relativistic theory for modified
+\bibitem{Skordis2021} C.~Skordis and T.~Z{\l}o\'snik, ``New relativistic theory for modified
 Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{127} (2021) 161302.
 \bibitem{K18K} Internal record, \texttt{deepseek\_push/another\_kappa\_attempt}:
 \texttt{FROZEN\_CRITERIA\_K18.md}, \texttt{kappa18\_two\_routes.py},
@@ -1690,20 +1791,20 @@ lattice covariance; cubic covariance-isotropy and scaled chi-3 moment theorems).
 (\texttt{a59dc75878}), \texttt{kappa8\_\allowbreak robustness.py}, \texttt{RobustKappa.lean};
 \texttt{TVPTKappa.lean}; \texttt{OWNER\_DECISION\_2026-12-16\_TVP\_COMPLETION.md}.
 \bibitem{FC} Internal record, \texttt{qwen\_4\_push/AGENTS\_2026\_12\_12/FINAL\_CLOSURE\_2026\_12\_12.md}
-\S42 and \S49--\S51; \texttt{qwen\_4\_push/closure\_plan\_2026\_12\_14/STEPS.md};
-\texttt{check\_final\_closure.py}, \texttt{check\_landing\_paper.py}.
+\S42 and \S49--\S51, with \texttt{check\_final\_closure.py}; \texttt{deepseek\_push/CLOSURE\_PLAN\_2026\_12\_14/STEPS.md}.
 \bibitem{CNG1} C.~P. Zimmerman, ``Single-scalar MOND is superluminal (a known result): a Lean-certified restatement and its conditional consequence for analytic UV completion'', version 1.1, Zenodo, doi:10.5281/zenodo.25426271 (2026).
 \bibitem{AADNR2006} A.~Adams, N.~Arkani-Hamed, S.~Dubovsky, A.~Nicolis and R.~Rattazzi, ``Causality, analyticity and an IR obstruction to UV completion'', JHEP \textbf{10} (2006) 014, \texttt{arXiv:hep-th/0602178}.
 \bibitem{DrummondHathrell1980} I.~T. Drummond and S.~J. Hathrell, ``QED vacuum polarization in a background gravitational field and its effect on the velocity of photons'', Phys.\ Rev.\ D \textbf{22} (1980) 343.
 \bibitem{HollowoodShore2008} T.~J. Hollowood and G.~M. Shore, ``The refractive index of curved spacetime: the fate of causality in QED'', Nucl.\ Phys.\ B \textbf{795} (2008) 138.
-\bibitem{Bekenstein2004TeVeS} J.~D. Bekenstein, ``Relativistic gravitation theory for the modified Newtonian dynamics paradigm'', Phys.\ Rev.\ D \textbf{70} (2004) 083509.
+\bibitem{Bekenstein2004TeVeS} J.~D. Bekenstein, ``Relativistic gravitation theory for the modified Newtonian dynamics paradigm'', Phys.\ Rev.\ D \textbf{70} (2004) 083509; Erratum ibid.\ \textbf{71} (2005) 069901.
 
-\bibitem{BEF2007} J.-P. Bruneton and G.~Esposito-Far\`ese, ``Field-theoretical formulations of MOND-like gravity'', Phys.\ Rev.\ D \textbf{76} (2007) 124012; Erratum ibid.\ \textbf{76} (2007) 129902.
+\bibitem{BEF2007} J.-P. Bruneton and G.~Esposito-Far\`ese, ``Field-theoretical formulations of MOND-like gravity'', Phys.\ Rev.\ D \textbf{76} (2007) 124012; Publisher's Note ibid.\ \textbf{76} (2007) 129902.
 
 \bibitem{BMV2008} E.~Babichev, V.~Mukhanov and A.~Vikman, ``k-Essence, superluminal propagation, causality and emergent geometry'', JHEP \textbf{02} (2008) 101.
 \bibitem{BerezhianiKhoury2015} L.~Berezhiani and J.~Khoury, ``Theory of dark matter superfluidity'', Phys.\ Rev.\ D \textbf{92} (2015) 103510.
 \bibitem{CNG2} C.~P. Zimmerman, ``A speed bound for multi-scalar realisations of MOND: $c^2_{\max}\ge(d\ln a/d\ln g_N)^{-1}$, Lean-certified, and its conditional consequence for analytic UV completion'', Zenodo, doi:10.5281/zenodo.25428043 (2026).
 \bibitem{CONE1} Internal record, \texttt{closure\_2026\_12\_19/CONE1\_subluminal\_khronon\_window}: \texttt{FROZEN\_CRITERIA.md}, \texttt{cone1\_window.py}, \texttt{SubluminalWindow.lean}, \texttt{CONE1\_RESULT.md}.
+\bibitem{C5H} Internal record, \texttt{covariant\_push\_2026\_10\_22/C5\_health}: \texttt{README.md} (the health of the khronon~$+$~$P$ family, with and without the dust).
 \bibitem{LVUV1} Internal record, \texttt{closure\_2026\_12\_19/LVUV1\_lorentz\_violating\_uv}: \texttt{FROZEN\_CRITERIA.md}, \texttt{CHARTER\_ADDENDUM\_A1.md}, \texttt{lvuv1\_uv.py}, \texttt{LorentzViolatingUV.lean}, \texttt{LVUV1\_RESULT.md}.
 \bibitem{PFT1} Internal record, \texttt{closure\_2026\_12\_19/PFT1\_preferred\_frame\_tests}: \texttt{FROZEN\_CRITERIA.md}, \texttt{CHARTER\_ADDENDUM\_A1.md}, \texttt{pft1\_frame.py}, \texttt{PreferredFrame.lean}, \texttt{PFT1\_RESULT.md}.
 \bibitem{CHER1} Internal record, \texttt{closure\_2026\_12\_19/CHER1\_gravitational\_cherenkov\_window}: \texttt{FROZEN\_CRITERIA.md}, addenda A1--A3, \texttt{cher1\_cherenkov.py}, \texttt{cher1\_converged.py}, \texttt{CHER1\_RESULT.md}.
@@ -1727,14 +1828,25 @@ lattice covariance; cubic covariance-isotropy and scaled chi-3 moment theorems).
 \bibitem{Voisin2020} G.~Voisin et al., ``An improved test of the strong equivalence principle with the pulsar in a triple star system'', Astron.\ Astrophys.\ \textbf{638} (2020) A24, \texttt{arXiv:2005.01388}.
 \bibitem{EMS2005} J.~W. Elliott, G.~D. Moore and H.~Stoica, ``Constraining the new aether: gravitational Cherenkov radiation'', JHEP \textbf{08} (2005) 066, \texttt{arXiv:hep-ph/0505211}.
 \bibitem{BS2024} L.~Blanchet and C.~Skordis, ``Relativistic Khronon theory in agreement with modified Newtonian dynamics and large-scale cosmology'', JCAP \textbf{11} (2024) 040, \texttt{arXiv:2404.06584}.
-\bibitem{GATES1221} Internal record, \texttt{closure\_2026\_12\_21}: \texttt{RHOC2\_all\_rows\_swing} (what each row can still do), \texttt{MGR1\_milky\_way\_gate\_rescore} and \texttt{MCC1\_monari\_cepheid\_curve} (G12), \texttt{GDC1\_cluster\_gas\_decider}, \texttt{LSC1\_one\_lensing\_scale}, \texttt{JCF1\_joint\_cluster\_fit} and \texttt{CLD\_ten\_cluster\_doors} (G13a), with the dated decisions of 2026-12-21, 2026-12-22 and 2026-12-26 (the last with \texttt{g12\_density.py}); G11a with corrected lens masses: \texttt{NWT\_new\_ways\_to\_a\_theory/NWT32R\_blind\_review}.
-\bibitem{Khoperskov2026} S.~Khoperskov, G.~Kordopatis, G.~van de Ven and M.~Steinmetz, ``A joint dynamical solution for the Galactic potential, bar pattern speed and solar parameters from Gaia DR4'', \texttt{arXiv:2612.26826} (2026). Scored in the internal records \texttt{deepseek\_push/\allowbreak AGENTS\_2026\_12\_21\_DR4\_SWING2/\allowbreak DR4LIT7\_third\_party\_dr4\_mw\_score} and \texttt{AGENTS\_2026\_12\_21\_DR4\_SWING3/\allowbreak DR4LIT8\_spherical\_equivalent\_p3}.
+\bibitem{GATES1221} Internal record, \texttt{closure\_2026\_12\_21}: \texttt{RHOC2\_all\_rows\_swing} (what each row can still do), \texttt{MGR1\_milky\_way\_gate\_rescore} and \texttt{MCC1\_monari\_cepheid\_curve} (G12), \texttt{GDC1\_cluster\_gas\_decider}, \texttt{LSC1\_one\_lensing\_scale}, \texttt{JCF1\_joint\_cluster\_fit} and \texttt{CLD\_ten\_cluster\_doors} (G13a), with the dated decisions of 2026-12-21, 2026-12-22 and 2026-12-26 (the last with \texttt{g12\_density.py}, in the folder of MGR1); G11a with corrected lens masses: \texttt{NWT\_new\_ways\_to\_a\_theory/NWT32R\_blind\_review}.
+\bibitem{Khoperskov2026} S.~Khoperskov, G.~Kordopatis, G.~van de Ven and M.~Steinmetz, ``A joint dynamical solution for the Galactic potential, bar pattern speed and solar parameters from Gaia DR4'', \texttt{arXiv:2612.26826} (2026). Scored in the internal records \texttt{deepseek\_push/\allowbreak AGENTS\_2026\_12\_21\_DR4\_SWING2/\allowbreak DR4LIT7\_third\_party\_dr4\_mw\_score} and \texttt{deepseek\_push/\allowbreak AGENTS\_2026\_12\_21\_DR4\_SWING3/\allowbreak DR4LIT8\_spherical\_equivalent\_p3}.
 \bibitem{DR4OC13} C.~P. Zimmerman, ``Every Way It Can Land: an Outcome-Complete Pre-Registration for Gaia DR4 Wide Binaries and the Milky Way'', version 1.3 (2026), DOI \texttt{10.5281/zenodo.25667533}.
 \bibitem{CLR1} Internal record, \texttt{closure\_2026\_12\_22/CLR1\_closing\_rule}: \texttt{ADDENDUM\_6.md} and \texttt{ADDENDUM\_10.md} (the calm-charge action: closed as a complete theory, on record as the law of a lone galaxy for matter at rest).
-\bibitem{RB2} Internal record, \texttt{closure\_2026\_11\_09/RB2\_form\_b\_hosted\_rows}: \texttt{RESULT.md} (word B FAILS ON THE HOSTED ROWS).
+\bibitem{RB2} Internal record, \texttt{closure\_2026\_11\_09/RB2\_form\_b\_hosted\_rows}: \texttt{RESULT.md} (word B FAILS ON THE HOSTED ROWS, with the scatter of the measurements only).
+\bibitem{DSB1} Internal record, \texttt{closure\_2026\_11\_10/DSB1\_dwarf\_systematics\_blind}: \texttt{RESULT.md} (blind, one control amended; word NO POWER, for the law without the action's stiffness).
+\bibitem{DSB2} Internal record, \texttt{closure\_2026\_12\_27/\allowbreak DSB2\_satellites\_with\_the\_short\_range\_stiffness}: \texttt{RESULT.md} (the program of \cite{DSB1} with the action's stiffness $L_*$ in the law; not blind; word FAILS AGAIN WITH THE STIFFNESS IN).
+\bibitem{FORMB} Internal record, \texttt{closure\_2026\_11\_29/\allowbreak FORM6\_form\_b\_six\_rules\_adopted/\allowbreak FORM\_B\_SIX\_RULES.md} (the rules of form~B) and \texttt{closure\_2026\_12\_05/\allowbreak RTS1\_relativistic\_theory\_specification/\allowbreak FORM\_B\_RELATIVISTIC\_THEORY.md} (its action, with the stiff dust, and what holds by rule).
+\bibitem{WLJ2} Internal record, \texttt{closure\_2026\_11\_14/\allowbreak WLJ2\_power\_and\_lensing\_amplitude\_exact\_junction} (form~B's halos: $p=0.0022/0.0013$; the reference alone $0.0032$) and \texttt{closure\_2026\_11\_09/\allowbreak CO2\_form\_b\_amplitude\_pinned} (the comparison, and what the noise of the reference simulation does to it): \texttt{RESULT.md}.
+\bibitem{KTG1} Internal record, \texttt{closure\_2026\_12\_22/KTG1\_known\_truth\_galaxies}: \texttt{RESULT.md} (two simulated galaxies read like the Milky Way).
+\bibitem{CLF4} Internal record, \texttt{closure\_2026\_12\_22/CLF4\_moving\_galaxy}: \texttt{RESULT.md}.
+\bibitem{DFB1} Internal record, \texttt{closure\_2026\_12\_27/\allowbreak DFB1\_do\_lone\_discs\_test\_form\_b}: \texttt{RESULT.md} (506 discs; the outermost ring reaches at most $0.88$ of the edge).
+\bibitem{SCORE} Internal record, \texttt{closure\_2026\_11\_13/CJ1\_candidate\_completion/SCORECARD.md}, rows 21, 22 and 25, as placed on 29 November 2026.
+\bibitem{WBM27} Internal record, \texttt{closure\_2026\_12\_26/WBM27\_heavy\_or\_light\_seen\_apart}: \texttt{RESULT.md}; the two ways of reading are compared in \texttt{closure\_2026\_12\_26/WBM25\_do\_the\_two\_readings\_agree}.
+\bibitem{TIDN} C.~P. Zimmerman, ``Open star clusters spread along the line to the Galaxy's centre, about as Newton asks: the drift of 72,250 stars, and the shapes and hearts of 2,360 clusters, in Gaia's fourth data release'', version 1.0, Zenodo, doi:10.5281/zenodo.25686331 (2026).
+\bibitem{HBM5} Internal record, \texttt{closure\_2026\_12\_25/HBM5\_why\_the\_two\_programs\_differ}: \texttt{RESULT.md} (two programs).
 \bibitem{Desmond2026} H.~Desmond and P.~G. Ferreira, ``Galactic warps constrain equivalence-principle violation in the dark sector'', \texttt{arXiv:2610.24618} (2026).
 \bibitem{RGS1} Internal record, \texttt{closure\_2026\_12\_22/RGS1\_right\_disc\_sizes} (the discs of \cite{Desmond2026} scored with corrected sizes) and \texttt{closure\_2026\_12\_21/\allowbreak SYN\_joins\_and\_outside\_equations}: \texttt{SYN17\_no\_outside\_pull} (the card without outside pulls) and two candidate actions, \texttt{SYN18\_action\_without\_outside\_pull} and \texttt{SYN20\_peaks} (in motion: \texttt{SYN22\_moving}); \texttt{closure\_2026\_12\_22/PKW\_peaked\_windows}: \texttt{CLOSING.md} (the family of windows); \texttt{closure\_2026\_12\_22/CLF4\_moving\_galaxy} (a galaxy free to fall with its halo).
-\bibitem{GSH1} Internal record, \texttt{closure\_2026\_12\_22/GSH1\_gas\_share\_of\_equal\_discs}: \texttt{RESULT\_A2.md} (164 galaxies) and \texttt{closure\_2026\_12\_26/SMD2\_wallaby\_distances\_mended}: \texttt{RESULT.md} (93 further discs). Two programs each.
+\bibitem{GSH1} Internal record, \texttt{closure\_2026\_12\_22/GSH1\_gas\_share\_of\_equal\_discs}: \texttt{RESULT\_A2.md} (164 galaxies) and \texttt{closure\_2026\_12\_26/SMD2\_wallaby\_distances\_mended}: \texttt{RESULT.md} (93 further discs) and \texttt{closure\_2026\_12\_26/SMD3\_the\_pilot\_discs\_left}: \texttt{RESULT.md} (54 more, and all together). Two programs each.
 \bibitem{MBF} Internal record, \texttt{closure\_2026\_12\_21/MBF\_moving\_body\_form\_b}: \texttt{SYNTHESIS\_2026-12-22.md}.
 \bibitem{NWTSYN} Internal record, \texttt{closure\_2026\_12\_21}: \texttt{SYN\_joins\_and\_outside\_equations/\allowbreak SYNTHESIS.md} and \texttt{NWT\_new\_ways\_to\_a\_theory/\allowbreak SYNTHESIS.md}.
 \bibitem{SUR1} Internal record, \texttt{closure\_2026\_12\_24/SUR1\_what\_a0\_follows}: \texttt{RESULT.md} (two programs).

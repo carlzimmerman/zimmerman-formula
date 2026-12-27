@@ -43,23 +43,23 @@ ax.axis("off")
 boxes = [
     (0.15, 1.85, 2.05, 0.95, "TVP-1 (postulate)\n3-component acceleration\nfield, quadratic energy,\nGibbs at $T_{\\rm dS}=\\hbar H_\\Lambda/2\\pi k_B$"),
     (2.55, 1.85, 2.05, 0.95, "TVP-2 (derived)\nmax entropy at fixed\nmean energy\n$\\Rightarrow$ 3D Gaussian"),
-    (4.95, 1.85, 2.05, 0.95, "Response degrees + TVP-T\nUnruh: $T\\propto|A|$ (1)\nvacuum: $\\rho\\propto a_0^2$ (2)\n$a_T=M_1=ck_BT_{\\rm dS}/\\hbar$ (postulate)"),
+    (4.95, 1.85, 2.05, 0.95, "TVP-3 (a choice) + TVP-T\nUnruh, flat space: $T\\propto|A|$ (1)\nvacuum: $\\rho\\propto a_0^2$ (2)\n$a_T=M_1=ck_BT_{\\rm dS}/\\hbar$ (postulate)"),
     (7.45, 1.85, 2.35, 0.95, "Landing\n$\\kappa=\\frac{M_2}{M_1}\\kappa_{\\rm PT}$\n$=\\sqrt{\\frac{3\\pi}{8}}\\cdot\\frac{\\sqrt{8\\pi/3}}{2\\pi}=\\frac{1}{2}$"),
 ]
 for x, y, w, h, txt in boxes:
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.04,rounding_size=0.08",
                                 fc="#eef3f8", ec="#2c4b6b", lw=1.0))
-    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=8.0 if "TVP-T" in txt else 9.0)   # the widest text; at 9.0 it runs over its box
+    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=7.5 if "TVP-T" in txt else 8.4)   # the widest texts; larger, they touch the edges of their boxes
 
 for x0, x1 in [(2.22, 2.52), (4.62, 4.92), (7.02, 7.42)]:
     ax.add_patch(FancyArrowPatch((x0, 2.32), (x1, 2.32), arrowstyle="-|>", mutation_scale=11, lw=1.0, color="#2c4b6b"))
 
-ax.text(0.15, 1.28, "Uniqueness and robustness (K6-K8)", fontsize=9.3, weight="bold", color="#2c4b6b")
-ax.text(0.15, 0.86, "K6: integer (d,p) $\\in\\{1..6\\}^2$ — only $(3,2)$ gives $\\frac{1}{2}$; only $(M_1,M_2)$ does.",
+ax.text(0.15, 1.28, "Uniqueness and robustness (K6-K8, K20)", fontsize=9.3, weight="bold", color="#2c4b6b")
+ax.text(0.15, 0.86, "K6, K20: of all pairs of whole numbers $(d,p)$ only $(3,2)$ gives $\\frac{1}{2}$; of all pairs of the four statistics only $(M_1,M_2)$ does.",
         fontsize=9.0)
-ax.text(0.15, 0.52, "K7: degree pairs $(q_T,q_v)\\in\\{1,2\\}^2$ — only $(1,2)$ gives $\\frac{1}{2}$; alternatives $4/3\\pi,\\ 1/\\sqrt{\\pi},\\ \\sqrt{2/\\pi}$.",
+ax.text(0.15, 0.52, "K7: degree pairs $(q_T,q_v)\\in\\{1,2\\}^2$ — only $(1,2)$ gives $\\frac{1}{2}$; the others give $\\kappa_{\\rm PT}=0.4607$ (twice) and $4/(3\\pi)$.",
         fontsize=9.0)
-ax.text(0.15, 0.18, "K8: exact in any isotropic quadratic sector ($\\sigma,M,T$, modes, quantum coth); anisotropy $O(\\varepsilon^2)$; EFE $O(\\mu^4/\\sigma^4)$; quartic $d\\kappa/d\\varepsilon=-\\frac{1}{2}$.",
+ax.text(0.15, 0.18, "K8: ratio exact in any isotropic quadratic sector ($\\sigma,M,T$, modes, quantum coth); anisotropy $O(\\varepsilon^2)$; EFE $O(\\mu^4/\\sigma^4)$; quartic $d\\kappa/d\\varepsilon=-\\frac{1}{2}$.",
         fontsize=9.0)
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(FIG, "fig_chain.pdf"), bbox_inches="tight")
