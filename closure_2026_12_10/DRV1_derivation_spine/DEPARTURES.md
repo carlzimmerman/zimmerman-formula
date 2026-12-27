@@ -341,3 +341,14 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   level in the pinned Mathlib, with compact support, so its class is the zero variation (`varOK_trivial`, a scratch
   file). DRV1 has not verified it. It is recorded as a flag on S18 and as checklist item S18-2; no word is moved on
   it.
+
+## A24
+
+- **A24-D1 (first build run).** The first run of `drv1_a24_checks.py build` said FAIL with 1 of 39 modules accepted. The loop that starts the
+  compilations took "nothing is running" for "nothing is left" and stopped after the first file; the other 38 had not been tried, and Lean
+  had refused none of them. The loop was mended and the whole check run again; the outputs kept are the second run's. After the first run of
+  the record check, `DRV1.Variational` was added to the modules whose build is checked, because DRV1's axiom file imports it.
+- **A24-D2 (a seventh point).** The criteria named six points outside the theorem. V6 found one more in the program (`hlz1_run.py`, `shifts`): a
+  disc's graded shift is the law's field divided by nu(g_N/a0) g_N, and that Newtonian field is solved on the same grid by the linear
+  scheme, which GRD1 does not treat. As the criteria ask, it is in the row, as point 7. The finer-grid runs repeat both solves, so they
+  cover it by numbers. The lane's page got one dated line about it, which the criteria had not foreseen.

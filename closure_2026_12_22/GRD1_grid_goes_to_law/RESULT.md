@@ -1,6 +1,6 @@
 # GRD1 RESULT: PROVED in Lean. When the grid of the disc solver is refined, its answer goes to the answer of the law's own equation
 
-2026-12-22. Information only: adopts nothing, moves no gate word, edits no word of the derivation spine. kappa = 1/2, 5.41 and L* are FITTED. The theorems hold for every G > 0 and a0 > 0, so for both footings alike; they are never pooled.
+2026-12-22. Information only: adopts nothing, moves no gate word, edits no word of the derivation spine. (Later on 27 December the spine took this up: row S10c-disc is PROVED since its addendum A24, with what is not covered written in the row.) kappa = 1/2, 5.41 and L* are FITTED. The theorems hold for every G > 0 and a0 > 0, so for both footings alike; they are never pooled.
 Statements, paper proof and criteria were committed alone before any proof (e466641c3f). `DEPARTURES.md` lists what changed after that, one wrong sentence of the criteria included.
 
 ## 1. In plain words
@@ -48,6 +48,7 @@ The third altered statement of the criteria, M3 (no condition on neighbouring ce
 - **Mean square, not point by point.** The convergence proved is that of the energy and of the potential and the field in mean square over the cylinder. A single value on the midplane, which is what a rotation curve reads, is not covered by the proof.
 - **The outer wall is fixed.** The solver puts it at the first cell edge beyond 300 times the graded radius (SPARC), 300 times the larger of the graded radius and three gas scale lengths (HUD, AGC 114905) or 3000 kpc (Milky Way), with a point mass's potential on it. That the answer stops depending on the wall is not proved here.
 - The refinement must shrink every cell and make neighbours equal. The graded grids stretch by 4 to 5 per cent per cell; refining only the inner cells while keeping the stretch is not what the theorem is about.
+- Added later on 27 December, found while the spine was graded (DRV1 A24): the graded shift of a disc is measured against nu(g_N/a0) g_N, and that Newtonian field is solved on the same grid by the ordinary linear scheme. This lane does not treat that scheme. The finer-grid runs of section 3 repeat it too.
 - No gate, no value of kappa, no other row of the spine.
 
 ## 5. What was there before

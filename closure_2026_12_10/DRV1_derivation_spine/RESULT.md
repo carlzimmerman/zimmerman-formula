@@ -1,4 +1,13 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A22). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A24). kappa, X and L* are FITTED
+
+**Addendum A24 (Carl's decision 2026-12-27; criteria `FROZEN_CRITERIA_A24.md`, origin 7aa36e9da2): SPINE CLOSED: NO. SPINE COMPLETE: NO.** Row S10c-disc is
+now PROVED (was PROVED-DISCRETE): when the grid of the disc solver is refined, its answer goes to the law's (lane GRD1, Lean). 27 PROVED / 0 PROVED-DISCRETE /
+1 COMPLETE-WITH-NUMERICS / 2 POSTULATE (P14, P16) / 1 FITTED / 3 OPEN (S2b, S12d, S14b), plus S18 OPEN. No gate word moves.
+- Met: A11's line for this row, Gamma-convergence in Lean, for the solver's own lattice. Not met to the letter: A9's clause that the scope be the whole of
+  the step's use. Seven points outside the theorem are printed in the row; the word is Carl's decision with them beside it.
+- Checks, all PASS: 39 of 39 modules from source, 21 declarations on the standard three axioms, 0 sorry, five altered statements refused, the energy in Lean
+  equal to the program's on 473 of 473 grids.
+- Six patches of 22 December for S2b, S12d, S14b and S18 are not graded yet.
 
 **Addendum A23 (Carl's decision 2026-12-12; criteria `FROZEN_CRITERIA_A23.md`): no count or word changes. Sub-statements added outside the counts: S2b existence and uniqueness of the form B minimiser on every bounded measurable domain; S18 Lambda > 0 horizon structure (qwen_4_push lanes QW5_S2B_MULTID and QW5_B7_LAMBDA, rebuilt from source, 235 theorems, standard axioms only). S2b on R^3 and S18 stay OPEN.**
 

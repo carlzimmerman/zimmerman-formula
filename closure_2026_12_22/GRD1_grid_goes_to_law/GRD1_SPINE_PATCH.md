@@ -1,5 +1,7 @@
 # GRD1: text offered to the derivation spine (the word is DRV1's and Carl's to change; nothing is applied here)
 
+> **Applied on 27 December 2026** in the spine's addendum A24, on Carl's decision: row S10c-disc is PROVED. The row's text there is the one that counts. It names seven points outside the theorem: the four below, the single midplane values, the finite walls, and one more found while grading (the Newtonian field in the graded shift).
+
 Row **S10c-disc**, now PROVED-DISCRETE. Its residual reads: "the continuum limit (Gamma-convergence of the lattice energy to AQUAL) ... the continuum target on boxes is `SOB1.Box.aqual_existsUnique`; Gamma-convergence of a variational
 lattice to it is not proved (SOB1 T11 not attempted)".
 

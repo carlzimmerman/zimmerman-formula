@@ -101,3 +101,12 @@ These enter A1's theorems as hypotheses and are named as each step's residual in
   nonlinear in the fields; (S14b) KM1's quadratic matrix as the khronon's quadratic action; (S13d) the
   Ma-Bertschinger hierarchy's form. None adds a physics premise beyond P12, P13.
 
+## Addendum A24: the scope of GRD1's theorems (row S10c-disc; not a postulate of form B)
+
+| step | hypothesis | source |
+|---|---|---|
+| S10c-disc | matter alike all round the axis and mirrored in the plane, inside a cylinder; density square integrable (with the program's 3 x 3 point cell masses: bounded, and continuous at almost every point) | stated scope of `GRD1.solverGoesToLawL2`, `GRD1.solver_as_run` |
+| S10c-disc | fixed outer walls with once continuously differentiable wall values | stated scope |
+| S10c-disc | every cell shrinks and neighbouring cells become equal in width | stated scope (`GRD1.Row.Fine`) |
+
+What the program does otherwise is listed in the row (SPINE.md, final table), points 1 to 7. No postulate of form B is added.
