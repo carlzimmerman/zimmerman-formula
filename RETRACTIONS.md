@@ -1123,3 +1123,29 @@ functions: `closure_2026_12_20/CMPL11_completion_v11_errata/THE_COMPLETION_V11_E
 this as errata item 5 from version 11, published 2026-12-20, DOI 10.5281/zenodo.25451343. The Completion, For Everyone
 carries it from version 2 (DOI 10.5281/zenodo.25452500) and the covariant modified-inertia field theory from version 8
 (DOI 10.5281/zenodo.25452517), both errata-only versions published 2026-12-20.
+
+## ⚠ 2026-12-27 — WITHDRAWN: the rapidity-gap paper's "perturbatively stable", "Ostrogradsky-free", "λ ≤ 3.2 × 10⁴ years" and "unique / forced"
+
+**Where it stood.** "A causal variational worldline action for modified inertia: the rapidity gap", versions 4 to 6
+(version 6: DOI 10.5281/zenodo.21853543). Version 7 (DOI 10.5281/zenodo.25696000, 2026-12-27) is errata only: seven
+notices at the top, the text of version 6 unchanged.
+
+**Withdrawn.**
+- **Stability.** A term dropped as suppressed is not suppressed. With it, circular orbits run away: 2.7 Ω at g_obs = a₀,
+  one e-fold in 0.06 of an orbit. The "genuine growing mode" of 9.8 × 10⁻⁵ Ω was a rounding error. In the short-memory
+  limit the action is a local higher-derivative Lagrangian, so Ostrogradsky's theorem applies and the energy is not
+  bounded below.
+- **The bound on the memory time.** The α = 2 cancellation holds on exact circles only. For a Sun at rest in the
+  preferred frame, and leaving the runaway solutions aside, the estimate is below about 47 years (canonical) or 39 years
+  (alternative), not 3.2 × 10⁴.
+- **"Unique" and "forced"** for the rapidity gap. Other choices have the same short-memory limit.
+
+**Credit owed.** The short-memory, low-speed limit is the local Lagrangian of Milgrom, Ann. Phys. 229 (1994) 384, eq. (44),
+and the circular balance is his eq. (57). He already lists runaway solutions among its illnesses.
+
+**New limit.** The MOND law needs the galaxy at rest in the preferred frame, and with α = 2 the planets need the Sun nearly
+at rest in it. No memory time is known that meets both for one frame at rest in the Galaxy.
+
+**Direction of the errors:** too favourable to this programme. The version 6 PDF had also lost 62 symbols from its
+equations. **Still owed:** a pointer in the companion (DOI 10.5281/zenodo.25452517), which uses the same matter action and
+repeats λ and N. Checks and sources: `closure_2026_12_27/RGV7_rapidity_gap_errata/RGV7_ERRATA_NOTE.md`.

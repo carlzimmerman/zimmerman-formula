@@ -30,7 +30,7 @@ RR = "real_research/reviews"
 BASE = "https://zenodo.org/api"
 
 STEM = "RAPIDITY_GAP_MI_ACTION"
-RID = 21850895   # v5; v4 21850850, v3 21849839, v2 21845888, v1 21845412
+RID = 25696000   # v7, errata only (PUBLISHED 2026-12-27, DOI 10.5281/zenodo.25696000, 19 files, by closure_2026_12_27/RGV7_rapidity_gap_errata/RGV7_publish.py; FILES below lacks its three check scripts); v6 21853543, v5 21850895, v4 21850850, v3 21849839, v2 21845888, v1 21845412
 META_PATH = f"{PAP}/{STEM}.zenodo.json"
 
 FILES = [
