@@ -1,5 +1,8 @@
 # K11 — the κ falsifier ladder and the a₀ precision forecast
 
+> **Corrected 27 December 2026.** The list leaves out the nearest rival with d = 3: p = 3, kappa = 0.4901405, 1.972 per cent off, so telling it from 1/2 at 2 sigma takes a_0 to 0.986 per cent. And K12 did not prove
+> kappa(c) > 1/2 for every finite c: it found it at every c it tried (1 to 6 exactly, 161 points from 1e-4 to 1e4, and in the series for large c).
+
 > **Corrected 26 December 2026.** The measured kappa used here, 0.530146 +- 0.037425, is superseded, and every pull and ranking against it with it. In force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt
 > (CFG493): 1/2 lies 0.80 / 1.63 errors **above** it. The precision ladder (how well a0 must be known to tell two candidates apart) uses no data and stands. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
 

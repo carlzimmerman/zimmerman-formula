@@ -1,5 +1,8 @@
 # K13 — the counterterm budget for restoring κ = 1/2 from the full J_x tail
 
+> **Corrected 27 December 2026.** This page calls the free quadratic field of TVP-1 the only parameter-free route to 1/2. It needs no counterterm, but it is not free of a chosen number: the factor in TVP-T is a choice, and it fixes
+> kappa. The computed values on this page are right.
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K13.md` committed alone
 (`186c206844`). Script `kappa13_counterterm.py` **7/7 PASS** (exit 0); MUTATE
 (`KAPPA13_MUTATE=1`, counterterm sign flipped $\delta\to-\delta$) **4/7**, U1/U2/U5 fail as

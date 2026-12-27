@@ -1,5 +1,9 @@
 # K6 — the κ closure theorem: unique integer law, irreducible dictionary, mechanisms closed
 
+> **Corrected 27 December 2026.** (1) The monodromy (check C4) carries an extra factor pi. Right: Delta S_E = i (kappa^2/2) S_dS, so kappa^2 = 4 pi n / S_dS; at 1/2 this needs n = S_dS/(16 pi) = 6.58e120, and the
+> spacing is 4 pi / S_dS = 3.80e-122. The grid is still far too fine to select anything ("dense", below, is the wrong word for it). C4a compares the formula with itself, so it could not see the slip; the script is left as run. (2) S_dS/4 is no Bekenstein-Hawking quarter:
+> S_dS already holds it. (3) The uniqueness of (3,2), shown here for 1 to 6, now holds for whole numbers of any size, proved in Lean ([K20](K20_UNIQUE.md)). Among real numbers 1/2 lies on a curve through (3,2).
+
 Lane `deepseek_push/another_kappa_attempt`. Charter `FROZEN_CRITERIA_K6.md` committed alone
 (`1a57f16946`) before any script, run or number. Script `kappa6_closure.py` 11/11 PASS (exit 0);
 MUTATE (`KAPPA6_MUTATE=1`, d=2,p=4 and rms-time) 9/11, C1 and C2 fail as declared (exit 1).

@@ -253,3 +253,10 @@ not independent support: each route reaches 1/2 through its own normalisation ch
 libraries**. Verdict `TWO-ROUTES-SAME-COEFFICIENT`; GHY 0.460659 != 1/2; one physical choice
 (TVP-T vs Unruh; Z footing) remains named; frozen v3s kappa=1/2 FITTED unchanged; no gate
 word moves; footings never pooled.
+
+## K20: the only pair of whole numbers, of any size (2026-12-27)
+
+Rules alone (`fff5dd8ea0`), then [K20_UNIQUE.md](K20_UNIQUE.md) (`3a0f876332`). Among the laws exp(-lambda |A|^p) in d dimensions, with whole numbers d and p of any size, only (3, 2) gives kappa = 1/2. K6 had shown it for 1 to 6.
+`UniqueKappa.lean` proves it from the integrals themselves (8 theorems, standard axioms only, the false twin fails); `kappa20_unique.py` reads 5/5, sabotaged 2/5. Among real numbers 1/2 lies on a curve through (3, 2), so the
+bare fact that one member of the family hits it says little. Totals **95 captured theorems / 15 libraries, seventeen scripts** (K19's program reads data and is not one of them). Not blind; adopts nothing; no gate word moves;
+frozen v3s kappa = 1/2 FITTED; footings never pooled.

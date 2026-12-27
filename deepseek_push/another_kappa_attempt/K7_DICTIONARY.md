@@ -1,5 +1,9 @@
 # K7 — the TVP dictionary derived from response degree; TVP completion closed with κ = 1/2 DERIVED
 
+> **Corrected 27 December 2026.** The rule on this page does not force the pair (1,2). The Unruh temperature is linear in acceleration only in **flat** space; in de Sitter space, where TVP-1 puts the field, it is not, at
+> accelerations as small as these. The vacuum relation is as quadratic in a_T as it is in a_0, so it does not tell the two scales apart. And g^2 = a_0 g_N is linear in a_0, so it is no second reason for degree 2. Applied
+> evenly the rule gives (2,2) and 0.4607. TVP-3 is a choice, made after the landing was known; the factor in TVP-T is chosen too, so "no fitted number" below is too strong. The sums on this page are right.
+
 > **Status correction (2026-12-17, after independent audit).** This note's original wording
 > derived the thermal normalisation a_T = cH/2π from "Unruh matching"; that is superseded.
 > Unruh matching T_U = T_dS gives |A| = cH (α = 2π), hence κ = π. The value α = 1 (a_T = c k_B T_dS/ħ)

@@ -1,5 +1,12 @@
 # K8 — robustness audit of the TVP derivation
 
+> **Corrected 27 December 2026.** "Stable at the sub-percent level" holds for small deformations only. A coherent outside field of mean mu moves kappa by less than one per cent up to about 1.4 sigma, by -1.7 per cent at
+> 1.73 sigma and by -4.2 at 3 sigma, and a very strong one takes it to 0.4607. That holds if a_T stays the mean with the outside field in it; sigma then shrinks as the field grows, so these are fields of 0.62, 0.70 and
+> 0.83 a_0, and there is no such state beyond 0.92 a_0. If the vacuum keeps the sigma it has without the field and the total rms is read, kappa grows instead: by 0.5 per cent at 0.1 a_0, 12 at 0.5 a_0 and 41 at a_0. Nothing in
+> TVP decides between the two. An anisotropy of 0.1 moves kappa by 0.13 per cent (0.10 for one long axis and two short ones, which the table calls trace-fixed: the trace of the sigmas is fixed, that of the variances is not),
+> a quartic term of 0.01 by -0.6 per cent (1 per cent by the first-order rate alone). "Parameter-free" holds for the ratio of the two moments only: the factor in TVP-T is chosen, and it fixes the number. The computed values on
+> this page are right.
+
 > **Corrected 26 December 2026.** One classical draw of a0 per galaxy is **not** excluded by the scatter of the radial-acceleration relation (W1 falls). The 0.056 dex is what is left after each galaxy's
 > star masses were fitted, and that fit hides a galaxy's own a0: a planted draw leaves 0.034 / 0.038 dex (canonical / alt). The measured kappa used here, 0.530146 +- 0.037425, is superseded;
 > in force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt (CFG493), 1/2 lying 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.

@@ -103,6 +103,12 @@ echo "K18 normal exit=$?"
 echo "== K18 MUTATE (thermal 2*pi -> 4*pi; expected exit 1: S1/S3/S4/S6 fail) =="
 KAPPA18_MUTATE=1 python3 kappa18_two_routes.py > kappa18_two_routes_MUTATE.out 2>&1
 echo "K18 mutate exit=$?"
+echo "== K20 whole numbers of any size (normal, expected exit 0) =="
+python3 kappa20_unique.py > kappa20_unique.out 2>&1
+echo "K20 normal exit=$?"
+echo "== K20 MUTATE (third moment for the second; expected exit 1: Q1/Q3/Q4 fail) =="
+KAPPA20_MUTATE=1 python3 kappa20_unique.py > kappa20_unique_MUTATE.out 2>&1
+echo "K20 mutate exit=$?"
 
 cd "$LEAN" || exit 2
 echo "== lake build AnotherKappa =="
@@ -176,6 +182,11 @@ lake build TwoRoutesKappa
 echo "K18 build exit=$?"
 lake env lean TwoRoutesKappa.lean > "$HERE/TwoRoutesKappa_axioms.out" 2>&1
 echo "K18 axioms exit=$?"
+echo "== lake build UniqueKappa =="
+lake build UniqueKappa
+echo "K20 build exit=$?"
+lake env lean UniqueKappa.lean > "$HERE/UniqueKappa_axioms.out" 2>&1
+echo "K20 axioms exit=$?"
 echo "== sorryAx count in axioms capture =="
 grep -c "sorryAx" "$HERE/AnotherKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -191,6 +202,7 @@ grep -c "sorryAx" "$HERE/LadderKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/ScalarGradientKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/FullJxMomentsKappa_axioms.out" || true
 grep -c "sorryAx" "$HERE/TwoRoutesKappa_axioms.out" || true
+grep -c "sorryAx" "$HERE/UniqueKappa_axioms.out" || true
 echo "== axiom lines =="
 grep "depends on axioms" "$HERE/AnotherKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/AnotherKappaFollowup_axioms.out" || true
@@ -206,3 +218,4 @@ grep "depends on axioms" "$HERE/LadderKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/ScalarGradientKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/FullJxMomentsKappa_axioms.out" || true
 grep "depends on axioms" "$HERE/TwoRoutesKappa_axioms.out" || true
+grep "depends on axioms" "$HERE/UniqueKappa_axioms.out" || true

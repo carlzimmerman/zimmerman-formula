@@ -76,3 +76,8 @@ leaves open.
 ## Correction (2026-12-19, version 1.1)
 
 See `CORRECTION_v1_1.md`. The superluminality of single-scalar (AQUAL/RAQUAL) MOND is a known result (Bekenstein & Milgrom 1984; Bekenstein 2004; Bruneton & Esposito-Farese 2007, who derive c_s^2 = f'/(2sf''+f')). CNG1's own contribution is the Lean certificate, the conditional link to the Adams et al. criterion, and the escapes. Republished as version 1.1 with credit and a correction section.
+
+## Correction (2026-12-27)
+
+The formula c_s^2 = f'/(2sf''+f') quoted above from Bruneton and Esposito-Farese belongs to a **time-like** background. For the static gradient of a galaxy the speed along the field is its reciprocal form, 1 + 2Y F''/F' (checked again
+symbolically from the Lagrangian). What that paper gives for the static case is the condition: the waves are superluminal where f'' > 0. The static formula of this lane is derived here, and it is right.

@@ -1,5 +1,9 @@
 # K5 — the thermal-vector derivation of κ = 1/2
 
+> **Corrected 27 December 2026.** Two things. (1) Check V2e adds a term `2/r` that does not belong in the Euler-Lagrange equation of the one-point law; with it the Gaussian would be rejected too. Without it
+> the residual of the exponential law is `-mu + r/sigma^2`, still not zero, so the conclusion stands. The script is left as run. (2) Where this page argues for the dictionary (which moment is which scale), see the note on
+> [K7](K7_DICTIONARY.md): the argument is weaker than it says.
+
 > **Corrected 26 December 2026.** The measured kappa used here, 0.530146 +- 0.037425, is superseded, and every pull and ranking against it with it. In force is 0.417 +- 0.095 canonical / 0.345 +- 0.078 alt
 > (CFG493): 1/2 lies 0.80 / 1.63 errors **above** it. [K19](K19_DATA_SIDE.md) governs; the text below is left as written.
 
