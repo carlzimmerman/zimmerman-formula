@@ -1,5 +1,5 @@
 """CLS1 test D (FROZEN_CRITERIA.md 0d1c74c1dd, section 3D): two of test B's clusters sent through each other head on. Straight lines, meetings of the set between all their charges.
-  python3 -W ignore -B cls1_d.py check | grade
+  python3 -W ignore -B cls1_d.py check | run FOOTING PAIR SPEED (PAIR 0 or 1; one crossing, stored) | grade (runs what is not stored)
 Information only; adopts nothing; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 from cls1_lib import *
 LG = []; P = lambda s="": (print(s, flush=True), LG.append(s))
@@ -14,7 +14,13 @@ def through(A, B, u, law, m, gap=3000., steps=120):
     return dict(lost=1 - V(r >= 0) / v0, core=1 - V(core) / c0, calm0=n0 / len(x), calm0core=float(np.r_[A["calm"], B["calm"]][core].mean()), calm1=calm.sum() / len(x), soft=law.n["soft"], off=law.n["strange"], broke=law.n["broke"], kept=law.n["kept"])
 def end(k, f, s, tag="N"):
     z = np.load(path(k, f, s, tag) + "_end.npz"); one = z["cold"] & (z["m"] < 1.5 * z["m"][z["cold"]].min()); x = z["x"][one] - z["body"][:3]; r = np.linalg.norm(x, axis=1); q = r < 2000; c = x[q & (r < 500)]; v = z["v"][one][q]; v = v - v[np.linalg.norm(x[q], axis=1) < 500].mean(0); return dict(x=x[q].astype(float), v=v - v.mean(0), calm=z["calm"][one][q], kind=z["kind"][one][q], rest=z["rest"][one][q]), float(z["m"][one][0])
+def crossing(f, i, u):
+    """one crossing of pair i, stored, so that it is run once and several can run side by side (D12)"""
+    q = os.path.dirname(os.path.dirname(path("xcop", f, 12, "N"))) + "/d/%s_%d_%d.json" % (f, i, u)
+    if os.path.exists(q): return json.load(open(q))
+    (A, m), (B, _) = (end(k, f, STARTS[k][i]) for k in KD); o = {k: float(z) for k, z in through(A, B, u, Law(foot=f), m).items()}; os.makedirs(os.path.dirname(q), exist_ok=True); json.dump(o, open(q + ".part", "w")); os.replace(q + ".part", q); return o
 if __name__ == "__main__":
+    if sys.argv[1] == "run": print(sys.argv[2:], crossing(sys.argv[2], int(sys.argv[3]), float(sys.argv[4]))); sys.exit()
     if sys.argv[1] == "check":
         g = np.random.default_rng(2); BAD = []; ok = lambda c, s: (P(("PASS " if c else "FAIL ") + s), BAD.append(s) if not c else None); n = 60000; L = 1000.; m = 1e9; rho = n * m / (4 * L ** 3)
         for u, t in ((3000., "break"), (600., "touch")):      # B, a block 1000 long, crosses A, a slab 1000 long; A and B 2000 wide, read well inside
@@ -31,9 +37,8 @@ if __name__ == "__main__":
         for i in (0, 1):
             s = [STARTS[k][i] for k in KD]
             if not all(os.path.exists(path(k, f, q, "N") + "_end.npz") for k, q in zip(KD, s)): P("  %s, X-COP like %d with CLASH like %d: no ends" % (f, *s)); continue
-            (A, m), (B, _) = (end(k, f, q) for k, q in zip(KD, s))
             for u in (3000., 2000., 4500.):
-                o = through(A, B, u, Law(foot=f), m); P("  %-9s X-COP like %d with CLASH like %d at %.0f km/s: lost %.4f, in the middles %.4f; calm before %.3f (middles %.3f), after %.3f; touches %d, held off between halos %d, breakings %d, settled kept %d" % (f, *s, u, o["lost"], o["core"], o["calm0"], o["calm0core"], o["calm1"], o["soft"], o["off"], o["broke"], o["kept"])); got.append(o) if u == 3000. else None
+                o = crossing(f, i, u); P("  %-9s X-COP like %d with CLASH like %d at %.0f km/s: lost %.4f, in the middles %.4f; calm before %.3f (middles %.3f), after %.3f; touches %d, held off between halos %d, breakings %d, settled kept %d" % (f, *s, u, o["lost"], o["core"], o["calm0"], o["calm0core"], o["calm1"], o["soft"], o["off"], o["broke"], o["kept"])); got.append(o) if u == 3000. else None
         if got: z = max(max(abs(o["lost"]), abs(o["core"])) for o in got); w = "THEY PASS" if z <= .03 else "THEY DRAG" if z >= .1 else "STRAINED"; J[f] = dict(word=w, worst=z, pairs=len(got)); P("  WORD %s: %s, worst %.4f, %d of 2 pairs\n" % (f, w, z, len(got)))
         else: P("  WORD %s: NOT EVALUABLE yet\n" % f)
     P(END); open(HERE + "/cls1_d.out", "w").write("\n".join(LG) + "\n"); json.dump(J, open(HERE + "/cls1_d.json", "w"), indent=1)
