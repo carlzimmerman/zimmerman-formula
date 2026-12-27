@@ -30,8 +30,9 @@ read level on both footings, and two prefer the halo predicted in advance, one o
 
 Published on 26 December too: version 1.23 of the flagship, [10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329) ([paper folder](../../deepseek_push/another_kappa_attempt/paper/README.md)). Corrections only.
 - The measured kappa in force is 0.417 +- 0.095 (canonical) and 0.345 +- 0.078 (alt). Versions up to 1.22 used 0.530146 +- 0.037425, a value the record had replaced on 19 October. So 1/2 lies 0.80 and 1.63 errors above the measurement: allowed, not singled out.
-- The scatter of the radial-acceleration relation does not exclude one classical draw of a0 per galaxy ([K19](../../deepseek_push/another_kappa_attempt/K19_DATA_SIDE.md)). The short note behind the flagship, [10.5281/zenodo.25329104](https://doi.org/10.5281/zenodo.25329104), still says it does ([erratum](../../closure_2026_12_16/TVP1_kappa_half_note/ERRATUM_2026-12-26.md)).
+- The scatter of the radial-acceleration relation does not exclude one classical draw of a0 per galaxy ([K19](../../deepseek_push/another_kappa_attempt/K19_DATA_SIDE.md)). The short note behind the flagship said that it does, until its version 1.2 of 26 December, [10.5281/zenodo.25675633](https://doi.org/10.5281/zenodo.25675633) ([nine things that were wrong in it and one that was incomplete](../../closure_2026_12_16/TVP1_kappa_half_note/ERRATUM_2026-12-26.md)).
 - The gate card is 9 / 5 / 3 on each footing, and what the wider theory fails on is stated in full.
+- **Found after it was out.** It says that an Unruh detector responds linearly to acceleration, which holds in flat space only. In the de Sitter space of the completion the same rule would give kappa = 0.4607 and not 1/2. It credits the thermal scale cH/2pi to Milgrom's paper of 1999, which gives 2cH and cH. It prints the frozen action without the switch in its stiffness, and it says too little about what was known before the inputs were written down. The short note has all of this right since version 1.2. The full list is at the end of the v1.23 entry in the paper folder.
 
 ## 2. New and unpublished
 
@@ -130,7 +131,8 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 4. The further stars: WBC18's once SIMBAD's position search has answered, without the three that may only belong to a young star group, and
    TEN1's eight, as next versions of the two star lists with better masses.
 5. Done on 26 December: flagship version 1.23, [10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329), with what the discs say about form B's action. The every-kappa-or-none theorem is not in it and is left for a later version.
-   Open: a corrected version of the short note behind it (section 1).
+   Done on 26 December as well: version 1.2 of the short note behind it, [10.5281/zenodo.25675633](https://doi.org/10.5281/zenodo.25675633). Open: a flagship version 1.24 with the same corrections
+   (the list is at the end of the v1.23 entry in the [paper folder](../../deepseek_push/another_kappa_attempt/paper/README.md)).
 6. The gas outside light clusters: a short note that calls itself an independent check of a known effect.
 
 ## 7. How this was checked

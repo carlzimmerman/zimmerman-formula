@@ -45,6 +45,6 @@ I gave each of the 175 SPARC galaxies one draw of a0, with no noise at all, and 
 
 ## Where this goes
 
-Version 1.23 of the flagship paper. K4, K5, K8, K9 and K11, their outputs and pages stay as run, with a note that points here; where they quote 0.530146 or the exclusion, this page governs.
+Version 1.23 of the flagship paper and version 1.2 of the short note ([10.5281/zenodo.25675633](https://doi.org/10.5281/zenodo.25675633)). K4, K5, K8, K9 and K11, their outputs and pages stay as run, with a note that points here; where they quote 0.530146 or the exclusion, this page governs.
 
 What was known before the rules were written is listed there. The sample-averaged ratio of 1.353, below K4's own line of 1.5, had been in K4's output since the first day. It was a warning, and the paper printed it without heeding it.

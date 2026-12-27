@@ -42,3 +42,5 @@ Galaxies with non-finite Laplace curvature (bound or flat direction) are dropped
 - Next questions for the record: does any row of the record carry a Sigma-dependent term (the
   second argument / HUD family)? A second argument in Sigma_eff of slope +0.12 dex/dex would
   have to be faced, not the noise model.
+
+**Addendum, 26 December 2026.** The reading above says that the slope with surface brightness is +0.12 to +0.14, 2.9 to 3.4 sigma, in every noise model. That leaves out the middle row of the table: with the error floor it is +0.072 +- 0.050, 1.4 sigma. The slope has the same sign in all three; it is weak in one of them. The table stands.
