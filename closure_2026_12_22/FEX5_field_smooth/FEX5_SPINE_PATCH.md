@@ -1,5 +1,7 @@
 # Note for DRV1's spine, row S2b (for DRV1 to apply; not applied here). Replaces the note in FEX1_field_everywhere for item 8
 
+> **Applied on 27 December 2026** in the spine's addendum A25: row S2b is PROVED. The C^1 potential is taken from here. The tie to the action, which these lanes do not mention, was proved there (`drv1_a25_join.lean`). The row's text in `SPINE.md` is the one that counts.
+
 2026-12-22. Information only: adopts nothing, changes no count, no row word and no gate word. kappa = 1/2, 5.41 and L* are FITTED.
 
 Checklist of A22 for S2b, "existence of the AQUAL field on R^3, and C^1":

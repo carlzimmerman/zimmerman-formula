@@ -352,3 +352,21 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   disc's graded shift is the law's field divided by nu(g_N/a0) g_N, and that Newtonian field is solved on the same grid by the linear
   scheme, which GRD1 does not treat. As the criteria ask, it is in the row, as point 7. The finer-grid runs repeat both solves, so they
   cover it by numbers. The lane's page got one dated line about it, which the criteria had not foreseen.
+
+## A25
+
+- **A25-D1 (V6, the matter models).** The criteria ask that the matter models be evaluated. The first version of the check did that for the
+  Milky Way and for one exponential disc of scale length 1; for SPARC it only looked for three lines in the program's source. The reader
+  noticed it. The check was rewritten: the program itself now hands over the matter of every graded galaxy, up to its first solve, and each
+  model is evaluated: 91 HUD galaxies and AGC 114905 in five variants each, 12 SPARC galaxies with the program's own gas weights, five models
+  of the Milky Way, 477 in all. For SPARC the density put together this way gives the program's cell masses back to 5e-16. Both versions said
+  PASS; the output kept is the second's.
+- **A25-D2 (first rebuild stopped).** DRV1 stopped the first rebuild after five and a half minutes, to take the reader's file into it. No
+  module had been refused. The rebuild was then run whole, from an empty folder; its output is the one kept.
+- **A25-D3 (more than the criteria ask).** A premise does not show in a list of axioms. So `drv1_a25_axioms.lean` also makes Lean confirm that
+  eight theorems of the lanes have their frozen targets as types, with no premise left. The reader's file went through V1 to V3 with the rest,
+  and the row cites three of its theorems.
+- **A25-D4 (row S14b).** The script found that row S14b cites theorems of `ELV1.D3` too, which the reading before the freeze had not noted.
+  They are about waves in a given medium, not about this row, so nothing follows from it for either word.
+- **A25-D5 (one more page).** The closing page (`closure_2026_12_22/CLR1_closing_rule/RESULT.md`) says that S2b stays OPEN until DRV1 regrades it.
+  It got a dated pointer to this addendum in the same line, which the criteria had not foreseen. Nothing else on that page is changed.

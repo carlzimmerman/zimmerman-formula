@@ -1,5 +1,7 @@
 # Note for DRV1's spine, row S2b (for DRV1 to apply; not applied here). Adds to the note of FEX5_field_smooth
 
+> **Applied on 27 December 2026** in the spine's addendum A25: row S2b is PROVED. Matter with edges and the fall-off are taken from here. The tie to the action, which these lanes do not mention, was proved there (`drv1_a25_join.lean`). The row's text in `SPINE.md` is the one that counts.
+
 2026-12-22. Information only: adopts nothing, changes no count, no row word and no gate word. kappa = 1/2, 5.41 and L* are FITTED.
 
 - Existence, uniqueness and C^1 now hold for every bounded measurable density of compact support, jumps and sharp edges included: `FEX6.edges_all`, `FEX6.oneFieldEveryBody_all`, for every K, no hypothesis.

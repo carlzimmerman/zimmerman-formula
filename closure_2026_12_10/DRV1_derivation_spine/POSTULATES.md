@@ -31,7 +31,7 @@ inputs. P14 and P16 are physics not derived by the action (A2: exact Lean struct
 | # | name | plain words | in Lean | status |
 |---|---|---|---|---|
 | P1 | P-action | The static sector's Lagrangian is AQUAL with F(s) = s - 2 sqrt s + 2 log(1 + sqrt s). It is the same law as QX17B's W in Legendre form. | `DRV1.F` (definition); everything downstream is proved from it | POSTULATE (chosen so that the law comes out; the form of the law is a choice, not derived) |
-| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`) and in 3-D on any bounded open region, field nulls included (ELV1 A2 `D3.formB_stationaryU_iff`; weak form `D3.formB_weakU_iff` for C^1 potentials; ELV1 patch 3). Not needed as a postulate on any bounded region; it would be needed only for the whole space with a condition at infinity. Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
+| P2 | P-EL | The radial field equation is the action's Euler-Lagrange equation in divergence form: d/dr [r^2 mu(g/a0) g] = 4 pi G r^2 rho. | `StaticSphere.EL`; hypothesis `hEL` of `Field.gauss_form` | THEOREM in spherical symmetry (ELV1 `radial_stationary_iff`, `EL_of_stationary`) and in 3-D on any bounded open region, field nulls included (ELV1 A2 `D3.formB_stationaryU_iff`; weak form `D3.formB_weakU_iff` for C^1 potentials; ELV1 patch 3). Not needed as a postulate on any bounded region; it would be needed only for the whole space with a condition at infinity. (A25: THEOREM on the whole space too, in 3-D, for matter bounded, nowhere negative and zero outside some ball, with nothing else pulling from far away: `DRV1.A25.restIsEquation`, `DRV1.A25.oneStateOfRest`.) Proved: the bracket is the g-derivative of P1's density (`Law.flux_from_F`). |
 | P3 | P-matter | Matter couples to the metric only. The baryons' Newtonian field obeys Gauss: g_N = G M / r^2 with M' = 4 pi r^2 rho. | `StaticSphere.newton`, `StaticSphere.mass` | POSTULATE (rule 1) |
 | P4 | P-regularity | r^2 (mu(g/a0) g - g_N) -> 0 at the centre. | `StaticSphere.reg` | POSTULATE (boundary condition) |
 | P5 | P-tie | a0 is kappa times a monomial in (c, G, rho). | `Scale.a0tie`, `FormB.a0` | POSTULATE for the monomial restriction. The exponents (1, 1/2, 1/2) are then PROVED by units (`Scale.dim_unique`). |
@@ -110,3 +110,14 @@ These enter A1's theorems as hypotheses and are named as each step's residual in
 | S10c-disc | every cell shrinks and neighbouring cells become equal in width | stated scope (`GRD1.Row.Fine`) |
 
 What the program does otherwise is listed in the row (SPINE.md, final table), points 1 to 7. No postulate of form B is added.
+
+## Addendum A25: the scope of row S2b on all of space (not a postulate of form B)
+
+| step | hypothesis | source |
+|---|---|---|
+| S2b | matter measurable, bounded and zero outside some ball | stated scope of `DRV1.A25.restIsEquation` (`FEX6.Body`) |
+| S2b | that matter nowhere negative | stated scope of `DRV1.A25.oneStateOfRest` |
+| S2b | nothing else pulls from far away: the field differs from that of a round lump of the same mass by a finite energy | a condition on the state looked for (`DRV1.A25.Alone`); it cannot be dropped (`DRV1.A25.oneWithoutAlone_false`) |
+
+So within this scope P2 is no longer needed as a postulate on the whole space either. P1 is as before: chosen, not derived. No postulate
+of form B is added.

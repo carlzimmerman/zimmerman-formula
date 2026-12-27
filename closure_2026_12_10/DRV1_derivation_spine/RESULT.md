@@ -1,4 +1,14 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A24). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A25). kappa, X and L* are FITTED
+
+**Addendum A25 (2026-12-27; criteria `FROZEN_CRITERIA_A25.md`, origin 08de8c5219): SPINE CLOSED: NO. SPINE COMPLETE: NO.** Row S2b is now PROVED (was OPEN):
+a body alone in all of space has one field, with a C^1 potential, and it is the state of rest of form B's static action. 28 PROVED / 0 PROVED-DISCRETE /
+1 COMPLETE-WITH-NUMERICS / 2 POSTULATE (P14, P16) / 1 FITTED / 2 OPEN (S12d, S14b), plus S18 OPEN. No gate word moves.
+- Lanes FEX1, FEX5 and FEX6 had proved this for the law's equation. The tie to the action on all of space was missing; A25 proves it in Lean.
+- Scope: matter bounded, nowhere negative and zero outside some ball, with nothing else pulling from far away; bodies at rest only. Six limits are printed
+  in the row.
+- Checks, all PASS: 55 of 55 modules from source, 30 declarations on the standard three axioms, 0 sorry, fifteen altered statements refused, two more
+  proved false, one independent reader.
+- Three patches of 22 December (for S12d, S14b and S18) are not graded yet.
 
 **Addendum A24 (Carl's decision 2026-12-27; criteria `FROZEN_CRITERIA_A24.md`, origin 7aa36e9da2): SPINE CLOSED: NO. SPINE COMPLETE: NO.** Row S10c-disc is
 now PROVED (was PROVED-DISCRETE): when the grid of the disc solver is refined, its answer goes to the law's (lane GRD1, Lean). 27 PROVED / 0 PROVED-DISCRETE /
