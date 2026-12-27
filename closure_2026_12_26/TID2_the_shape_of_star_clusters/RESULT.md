@@ -50,7 +50,7 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 | real clusters, a constant free | 0.87 +- 0.08 | 0.80 +- 0.08 | 0.45 +- 0.09 | 0.25 +- 0.10 |
 | a sky with the common flattening alone | 0.40 | 0.09 | -0.26 | -0.67 |
 | the real clusters stand above it by | 5 errors | 7 | 7 | 9 |
-| **real clusters, a free share of the common flattening too** | **0.65 +- 0.09** | **0.68 +- 0.08** | **0.61 +- 0.08** | **0.65 +- 0.10** |
+| **real clusters, a free share of the common flattening too** | **0.65 +- 0.08** | **0.68 +- 0.08** | **0.61 +- 0.08** | **0.65 +- 0.10** |
 | made-up skies of Newton, the same fit | 0.76 to 0.98 | 0.63 to 0.82 | 0.70 to 0.84 | 0.45 to 0.98 |
 | made-up skies without the tide's shapes (the law, or born flat) | -0.15 to 0.08 | -0.21 to -0.05 | -0.08 to 0.09 | -0.02 to 0.16 |
 | the 664 clusters without a vote, the same fit | 0.68 +- 0.14 | 0.64 +- 0.14 | 0.61 +- 0.14 | 0.78 +- 0.12 |
