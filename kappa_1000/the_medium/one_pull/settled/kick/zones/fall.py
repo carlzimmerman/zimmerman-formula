@@ -96,3 +96,10 @@ if __name__ == '__main__' and sys.argv[1] == 'test':
     for x in (10., 11.):      # K1: alone, the law on ordinary matter inside the zone, ordinary gravity with everything outside
         g, s, q, ref = lone('canonical', x); b = g.at(None); R = np.array([*RAD(x), 60., 100., .8 * g.edge, 1.3 * g.edge]); want = [law(b.g(np.array(r), 0), a) if r < g.edge else b.g(np.array(r), 0) + b.g(np.array(r), 1) for r in R]; print(f'K1 alone, 10^{x:g}: pull over what it should be at ' + ' '.join(f'{r:.0f}' for r in R) + ' kpc: ' + ' '.join(f'{s.inward(r) / w:.3f}' for r, w in zip(R, want)))
         c = cluster('canonical', 14.25); s.phi = None; s.__dict__.pop('m', None); s.solve(q * 0, b, c, 2000., 40, 1e-5); (gb, gc) = s.pulls(s.X, s.P, b, c, 2000.); k = np.hypot(s.X, s.P) < .8 * s.xf[-1]; e = np.hypot(s.Ax - gb[0] - gc[0], s.Ar - gb[1] - gc[1]) / np.hypot(gb[0] + gc[0], gb[1] + gc[1]); print(f'K2 law off, cluster at 2 Mpc: pull against ordinary gravity\'s, middle and worst tenth of places: {np.median(e[k]):.4f}, {np.quantile(e[k], .9):.4f}')
+if __name__ == '__main__' and sys.argv[1] == 'sum':
+    for f in A0:
+        print(f'== {f}: Z1 phi = 0.44 x the worst of four masses (SAFE under 0.40, STRAINED to 0.64); Z2 = mean at the half-light radius of 10^10.5, 11, 11.5, against +0.005 +- 0.03')
+        for w in ROWS:
+            z = {x: OUT / f'fall_{f}_{w}_{x:g}.npz' for x in RE}
+            if not all(y.exists() for y in z.values()): print(f'   {w:9s} not all there yet'); continue
+            n = {x: np.load(y)['n'] for x, y in z.items()}; phi = .44 * max(q[0] for q in n.values()); m = np.mean([n[x][1:] for x in (10.5, 11., 11.5)], 0); e = abs(m[0] - .005) / .03; print(f'   {w:9s} phi {phi:.3f} {"SAFE" if phi < .4 else "STRAINED" if phi < .64 else "NOT SAFE":9s} Z2 {m[0]:+.3f} dex, {e:.1f} errors {"PASS" if e <= 2 else "STRAINED" if e <= 3 else "FAIL":9s} at 10, 20, 30 kpc ' + ' '.join(f'{y:+.3f}' for y in m[1:]) + '   | 10^10 alone: ' + ' '.join(f'{y:+.3f}' for y in n[10.][1:]))

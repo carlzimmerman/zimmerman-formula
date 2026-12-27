@@ -2,6 +2,8 @@
 
 **CURED at 300 km/s by the lines fixed beforehand, FRAGILE. With a kick of 300 the law stays off in a cluster, and ordinary gravity with the cold dark energy that belongs to its ordinary matter gives the pull that is measured, by hot gas and by light, in two programs and on both footings. The law alone is 2 to 4 times too weak there. But this is no win over ordinary halos: inside a cluster this clock *is* one. And the room is small. From about 350 km/s groups of galaxies come out too light. Galaxies of 1e12 Msun need at least 240. So the kick has to lie between about 240 and 300 to 350 km/s.**
 
+**Added the same night: [the galaxies inside clusters](../zones/README.md) break it.** They leave their zones behind when they fall in. That keeps the clusters right, but the galaxies should then turn slower than those outside, and measured ones do not.
+
 Rule and lines first: [LINE_CLUSTERS.md](LINE_CLUSTERS.md) (8bba2265de). Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
 ## The four numbers
@@ -35,9 +37,9 @@ Inner is 0.1 to 0.3 of R500 (light: 100, 200 kpc), outer 0.5 to 1 (400, 600 kpc)
 
 ## What could still spoil it
 
-- **Real clusters are built of galaxies and groups that already have the law on.** My lumps are smooth. A standard count says 0.42 to 0.44 of a cluster sat in such lumps at z = 1 ([lumps.out](lumps.out)). If their zones stay on, the clusters are 1.0 to 2.1 errors too light: still allowed; the limit is 0.64 to 0.84 at 3 errors. If zones outlive every meeting the share could be about 0.77, and that is over the limit for the clusters weighed by light. **Whether zones survive a meeting is not known.** My rule keeps them only while the clock rests, and it cannot rest where it opens or closes by more than 0.008 km/s per kpc. The strain of the cluster's pull does not switch them off beyond 100 kpc.
+- **Real clusters are built of galaxies and groups that already have the law on.** My lumps are smooth. A standard count says 0.42 to 0.44 of a cluster sat in such lumps at z = 1 ([lumps.out](lumps.out)). If their zones stay on, the clusters are 1.0 to 2.1 errors too light: still allowed; the limit is 0.64 to 0.84 at 3 errors. If zones outlive every meeting the share could be about 0.77, and that is over the limit for the clusters weighed by light. **Whether zones survive a meeting was not known here. They do not: [zones](../zones/README.md), two programs.** So the share stays near zero, unless the switch is much quicker than I set it. My rule keeps them only while the clock rests, and it cannot rest where it opens or closes by more than 0.008 km/s per kpc. The strain of the cluster's pull does not switch them off beyond 100 kpc.
 - **The very middle, afterwards, no vote.** Within 14 to 50 kpc the law alone is too weak by about 3 ([centre.out](centre.out)). In some of my lumps the law is on there. In the measured clusters it could not stay on: the strain passes the clock's own limit in 26 of 27. That limit was set by hand long before.
-- **Galaxies inside clusters** would be pulled by the law alone if they keep their zones, so more weakly than the gas. Not tested.
+- **Galaxies inside clusters** would be pulled by the law alone if they keep their zones, so more weakly than the gas. **Tested since: they do not keep them, and are left with less than the law. [Measured galaxies in clusters](../zones/README.md) show no such loss.**
 
 ## What it means
 

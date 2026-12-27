@@ -63,7 +63,7 @@ Canonical, as written. The weight is more than the share because matter goes on 
 
 - **Two switches and a mark by hand,** and two repairs by hand. No reason is given for any of them.
 - **A kick at the edge, not in the runs.** What reads the matter must push back on it. By hand that step is worth about 110 to 250 km/s to a body crossing the edge, close to the galaxy's own spin ([kick.py](kick.py), order of magnitude only). It could spoil the picture or help hold the edge. **Worked out later the same day: [kick](kick/README.md).** From the energy it need only be 150 km/s, and the fit survives it; heavy discs and early ones ask for more.
-- **Clusters stay too light by about two,** as before. (With the kick at 300 km/s they do not: [measured clusters](kick/clusters/README.md) agree, fragile, and from about 350 groups fail.)
+- **Clusters stay too light by about two,** as before. (With the kick at 300 km/s they do not: [measured clusters](kick/clusters/README.md) agree, fragile, and from about 350 groups fail. [The galaxies inside](kick/zones/README.md) then lose the law, against what is measured.)
 - **Companions of small galaxies** do not rule the kick out, but two of four ways to write it are: [companions](kick/companions/README.md).
 - **Small galaxies form late,** as before; not looked at again.
 - **kappa is not derived.** This clock takes a0 as given.

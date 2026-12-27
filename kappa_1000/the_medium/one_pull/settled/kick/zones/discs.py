@@ -32,10 +32,10 @@ def by_run(f, w):
         for j, h in enumerate(O.LH): R, wt, y = O.curve(s, h); lm = np.clip(np.log10(10**s + 1.33 * 10**h), 10, 11.5); k = min(np.searchsorted(X, lm, 'right') - 1, 2); u = (lm - X[k]) / .5; e = (1 - u) * d[X[k]](R) + u * d[X[k + 1]](R); V = np.sqrt((y / 2 + np.sqrt(y * y / 4 + a * y)) * O.AK * R); o[i, j] = np.log10(O.width(R, wt, V * 10**(e / 2), .2) / O.width(R, wt, V, .2))
     return o
 if __name__ == '__main__' and mine[0] == 'rows':
-    print('mean over the 825 disc entries inside clusters; half = one in two really inside; read: -0.0012 +- 0.0202 (statistics alone 0.0027)')
+    print('mean over the 52 disc entries inside clusters with hot gas; half = one in two really inside; read: +0.0007 +- 0.0216 (statistics alone 0.0082)')
     for f in A0:
         Q = O.ready(f); I = [place(q)[0] < 1 for q in Q]
-        for w in mine[1:]: v = np.concatenate([on(by_run(f, w), q)[i] for q, i in zip(Q, I)]).mean(); print(f'   {f:9s} {w:9s} forecast {v:+.3f}, half {v / 2:+.3f}; the reading lies above it by {(-.0012 - v) / .0202:.1f}, above the half by {(-.0012 - v / 2) / .0202:.1f} errors', flush=True)
+        for w in mine[1:]: v = np.concatenate([on(by_run(f, w), q)[i] for q, i in zip(Q, I)]).mean(); print(f'   {f:9s} {w:9s} forecast {v:+.3f}, half {v / 2:+.3f}; the reading lies above it by {(.0007 - v) / .0216:.1f}, above the half by {(.0007 - v / 2) / .0216:.1f} errors', flush=True)
     sys.exit()
 if __name__ == '__main__':
     J = np.concatenate

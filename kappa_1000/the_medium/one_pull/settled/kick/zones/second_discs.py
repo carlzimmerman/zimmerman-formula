@@ -15,3 +15,5 @@ def read(k, lab):
 q = far & (rng.random(len(far)) < .15); _, j = T.query(X[q], 16); d0 = v[q] - np.median(vf[j[:, 1:]] - .25 * (mf[j[:, 1:]] - lm[q][:, None]), 1); print(f'   {"known answer: far discs themselves":34s} {q.sum():4d} discs: {np.median(d0):+.4f} +- {1.25 * np.std(d0) / np.sqrt(q.sum()):.4f} dex; share more than 0.15 slower {np.mean(d0 < -.15):.3f}')
 read(near < 1, 'inside 1 r200 and 2 spreads'); read(near < .5, 'inside half of r200'); read((near > 1) & (near < 2), '1 to 2 r200')
 for g in ('Coma', 'A1367'): k = (near < 1.5) & (which == list(N).index(g)); (k.sum() > 7) and read(k, g + ', inside 1.5 r200')
+# the same with every cluster of true_clusters.py (this list is shared with discs.py, the reading is not)
+import true_clusters as TC; K = TC.clusters(); near, which = TC.place(n3(t.ra, t.dec), t.cz.values, K, 2); far = TC.place(n3(t.ra, t.dec), t.cz.values, K, 4)[0] > 4; T = cKDTree(X[far]); vf, mf = v[far], lm[far]; print('with every cluster whose hot gas is seen:'); read(near < 1, 'inside 1 r200 and 2 spreads'); read((near > 1) & (near < 2), '1 to 2 r200'); read(near < 2, 'inside 2 r200')
