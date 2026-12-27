@@ -41,3 +41,7 @@ Rows: 3 to 30 au heavier (+0.62), 30 to 100 au lighter (-0.40), red dwarfs alone
 ## 4. Files
 
 `wbm23_fetch.py` (tables from VizieR), `wbm23_surveys.py`, `wbm23_law.py` (`law.out`), `wbm23_sky.py` (`sky.out`, `sum.out`), `queue23.sh`. Survey tables stay outside the repository. Sources: Raghavan et al. 2010 (ApJS 190, 1), Ward-Duong et al. 2015 (MNRAS 449, 2618), Tokovinin 2014 (AJ 147, 86 and 87).
+
+## Added 2026-12-26, after WBM27
+
+[WBM27](../WBM27_heavy_or_light_seen_apart/RESULT.md) weighed companions that Gaia shows apart. Between 25 and 100 au 0.56 +- 0.11 of them are over half their star's mass, as the one law of this page says (0.59); beyond 100 au only 0.45. One law for all separations, as used here, is therefore too heavy for the far ones. With three zones the reading is **0.30 +- 0.25 / 0.24 +- 0.22** in place of 0.34 / 0.28. LEANS NEWTON, as before; not a new vote.
