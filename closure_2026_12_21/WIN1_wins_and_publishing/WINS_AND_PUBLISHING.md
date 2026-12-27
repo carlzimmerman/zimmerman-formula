@@ -16,7 +16,7 @@ rules agree with the discs, and following them costs no gate. What is missing is
 | 262 companion stars | v1.2, [10.5281/zenodo.25525206](https://doi.org/10.5281/zenodo.25525206) | 134 had been listed before; **128** are in none of the 29 lists checked |
 | 98 companion stars | v1.1, [10.5281/zenodo.25525251](https://doi.org/10.5281/zenodo.25525251) | 56 had been listed before; **42** are in none |
 | Gaia DR4 first measurements | v1.1, [10.5281/zenodo.25525269](https://doi.org/10.5281/zenodo.25525269) | the Milky Way's speed at the Sun from Cepheids is 227.4 +- 6.9 km/s, not 240.2 +- 7.2 |
-| Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical (since 26 December 9 / 5 / 3, not in this version) and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range |
+| Flagship | v1.22, [10.5281/zenodo.25525305](https://doi.org/10.5281/zenodo.25525305) | gate card 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, reachable maximum 11/17 on each, four references, the lower edge of the cutoff range. Replaced on 26 December by version 1.23, below |
 | Gaia DR4 results note | v2.1, [10.5281/zenodo.25536872](https://doi.org/10.5281/zenodo.25536872) | says that the registered wide-binary values use uncorrected parallaxes; with Gaia's correction for each star they read 1.110 / 1.145 instead of 1.1375 / 1.1575; registered values and labels stand |
 
 Each was read back from Zenodo's public side and is as prepared. Details and checks: [WIN2](../WIN2_corrected_records/README.md).
@@ -27,6 +27,11 @@ Published on 26 December: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 p
 ([DR4OC1](../../closure_2026_12_18/DR4OC1_v1_3_correction/README.md)). It corrects one wrong sentence about what the Milky Way test can
 show and two that say too much. It also says what the same test has read since: of four published Gaia DR4 measurements none prefers form B, two
 read level on both footings, and two prefer the halo predicted in advance, one on each footing.
+
+Published on 26 December too: version 1.23 of the flagship, [10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329) ([paper folder](../../deepseek_push/another_kappa_attempt/paper/README.md)). Corrections only.
+- The measured kappa in force is 0.417 +- 0.095 (canonical) and 0.345 +- 0.078 (alt). Versions up to 1.22 used 0.530146 +- 0.037425, a value the record had replaced on 19 October. So 1/2 lies 0.80 and 1.63 errors above the measurement: allowed, not singled out.
+- The scatter of the radial-acceleration relation does not exclude one classical draw of a0 per galaxy ([K19](../../deepseek_push/another_kappa_attempt/K19_DATA_SIDE.md)). The short note behind the flagship, [10.5281/zenodo.25329104](https://doi.org/10.5281/zenodo.25329104), still says it does ([erratum](../../closure_2026_12_16/TVP1_kappa_half_note/ERRATUM_2026-12-26.md)).
+- The gate card is 9 / 5 / 3 on each footing, and what the wider theory fails on is stated in full.
 
 ## 2. New and unpublished
 
@@ -56,11 +61,12 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
   simulation ([SYN3](../SYN_joins_and_outside_equations/SYN3_corrected_numbers/RESULT.md)). Do not publish it as a success.
 - **The gate card** is 9 / 4 / 4 on canonical and 9 / 5 / 3 on alt, not 10 / 4 / 3. Gate G12, the Milky Way curve, went from pass to
   undecided on 21 December and to FAILS on alt on 22 December. **Since 26 December it is 9 / 5 / 3 on both:** the gate FAILS on canonical too, fragile
-  ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)). The published flagship, v1.22, still shows the card of 22 December.
+  ([decision](../../closure_2026_12_21/MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md)). The flagship shows this card since version 1.23 ([10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329)).
 - **The reachable maximum** is 11/17 on the adopted rules and 10/17 with the present theory, on each footing, not 13/17.
 
 ## 4. Against us since the last flagship
 
+- **Corrected 26 December: read this first.** The disc numbers in the next bullet and in the two rows on discs in section 2 were made with discs taken 1.4 to 1.8 times too large. With the right sizes ([RGS1](../../closure_2026_12_22/RGS1_right_disc_sizes/RESULT.md)) only one case is still ruled out: the law's static equation on ordinary matter alone, with no limit to a neighbour's reach (5.6 / 6.3 errors). With a cold halo round the disc it is not ruled out (1.4 / 1.8), and a law that pulls stars and gas but not the halo is not tested by this sample. By the same static equation a galaxy that falls freely with its halo stays flat ([CLF4](../../closure_2026_12_22/CLF4_moving_galaxy/RESULT.md)).
 - **Galaxy discs and form B's action** ([SYN15](../SYN_joins_and_outside_equations/SYN15_law_alone_bends/RESULT.md),
   [SYN16](../SYN_joins_and_outside_equations/SYN16_edge_and_shield/RESULT.md),
   [SYN17](../SYN_joins_and_outside_equations/SYN17_no_outside_pull/RESULT.md)). In the static equation of that action (the AQUAL form) a
@@ -71,7 +77,7 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
     costs no gate on either footing. The least length of the screen, L*, rises from 24 to 28.4 / 29.2 pc if the star cluster Pal 14 counts.
   - **The action could still be right** if a galaxy's whole halo of cold dark energy falls along with it. That is being tested. Ending the outside
     pull at the edge of a neighbour's halo does not clearly save it (ruled out by the frozen lines, but fragile).
-  - The next flagship version has to say that the action and the rules disagree here. No gate word changes.
+  - The flagship says since version 1.23 that the action and the rules differ here. No gate word changes.
 - **Milky Way, inside 50 kpc.** The first published vote on gate G12, Brooks et al. (arXiv:2612.27403), lies 4.7 to 5.5 sigma below form B
   on alt, which counts against it, and 2.2 to 2.9 on canonical, which does not. By
   [Carl's decision of 22 December](../MGR1_milky_way_gate_rescore/CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md) the gate FAILS on alt and
@@ -123,7 +129,8 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 3. The note on invisible media, once Carl has read it.
 4. The further stars: WBC18's once SIMBAD's position search has answered, without the three that may only belong to a young star group, and
    TEN1's eight, as next versions of the two star lists with better masses.
-5. The next flagship version: the every-kappa-or-none theorem, and what the discs say about form B's action (SYN15 to SYN17).
+5. Done on 26 December: flagship version 1.23, [10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329), with what the discs say about form B's action. The every-kappa-or-none theorem is not in it and is left for a later version.
+   Open: a corrected version of the short note behind it (section 1).
 6. The gas outside light clusters: a short note that calls itself an independent check of a known effect.
 
 ## 7. How this was checked

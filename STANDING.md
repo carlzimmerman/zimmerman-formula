@@ -299,7 +299,7 @@ The rule of the gate was changed with the result known; the row itself was regis
 **The reachable maximum stays 11/17** on the adopted rules **and 10/17** with the present theory, because G12 could not become a pass before either (item 18).
 *Ordinary halos by the same line:* as they are counted they lie 6.8 sigma below that density; drawn in by their galaxy, 1.9. Their cards do not move, because they fail G12 by speeds already; a lighter halo that had read NOT DECIDED now fails too. On the page that compares the gate counts,
 [four of twelve cells](closure_2026_12_25/THE_ANSWER_2026-12-25.md#the-gates-counted-three-ways) move, all four toward ordinary halos ([program](closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_density.py), [output](closure_2026_12_21/MGR1_milky_way_gate_rescore/g12_density.out)). The second reading of the card,
-with the teams' own errors counted ([FTC1](closure_2026_12_23/FTC1_final_theory_card/RESULT.md)), has not been redone with this row. `README.md`, the website and the flagship paper still show the earlier card.
+with the teams' own errors counted ([FTC1](closure_2026_12_23/FTC1_final_theory_card/RESULT.md)), has not been redone with this row. The flagship paper shows this card since its version 1.23 ([10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329), 26 December). `README.md` and the website still show the earlier one.
 
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
