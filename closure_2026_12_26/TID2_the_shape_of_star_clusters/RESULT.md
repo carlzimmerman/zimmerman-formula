@@ -1,4 +1,4 @@
-# TID2: star clusters are flat at the edge, along the disc; that the tide makes them so, only one of two programs shows
+# TID2: star clusters are flat at the edge, along the disc; by the fixed rules only one of two programs shows that the tide makes them so
 
 2026-12-26. TEST lane. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings (canonical / alt) never pooled. Rules and programs were committed alone before the reading ([FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), 965cc2be47), made-up skies too ([addendum A](ADDENDUM_A_BEFORE_THE_READING.md), 5f12176ec2). Read once by each of two programs, the second by a writer who saw none of the first one's numbers ([report](BLIND/REPORT.md)). By the rules the words are the ones both give; where they differ, the weaker one.
 
@@ -10,11 +10,11 @@
 | **3. The tide's pattern** | THE TIDE'S PATTERN | PART OF IT | **PART OF IT** |
 | **4. Control** | clean | clean | **clean** |
 
-Word 1 is FRAGILE in both.
+Word 1 is FRAGILE in both. **A later look, which has no vote, brings the two together:** see "Where the two programs meet".
 
 **What both programs see.** Star clusters are drawn out along the disc, and far more than the galaxies' law would leave in a cluster born round: that answer lies 24 and 21 counting errors away. (The changes in the list move F much more than these errors, see the range below.) The long axis lies in the plane of the disc (0.6 +- 0.8 degrees in the first program, 0.2 in the second). The middle is round and the flattening grows outward. Clusters seen from the side are flatter than those seen end on. Ring by ring the two programs read the same shapes.
 
-**What only the first one shows.** That the flattening also changes from cluster to cluster as the tide asks: more where the disc presses harder, and with size, mass and age. Without that, clusters could be flat for another reason, say from birth. So by our rules this test alone does not say that the tide shapes them, and it does not rule the galaxies' law out. TID1's leaving stars do.
+**What only the first one shows by the fixed rules.** That the flattening also changes from cluster to cluster as the tide asks: more where the disc presses harder, and with size, mass and age. Without that, clusters could be flat for another reason, say from birth. So by our rules this test does not say that the tide shapes them, and it does not rule the galaxies' law out. TID1's drift rules the law out. It does not say what makes the clusters flat.
 
 | | first program | second program |
 |---|---|---|
@@ -40,8 +40,28 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 | 3 made-up skies, clusters born flat and held by the law | 1.53 to 1.65; -0.14 to 0.19 | 1.51 to 1.57; -0.10 to -0.05 | 1.29 to 1.35; -0.19 to 0.07 |
 | 2 made-up skies, the law (truth 0; 0) | -0.02 to 0.02; -0.05 to 0.04 | -0.04 to -0.01; -0.10 to -0.09 | -0.04 to -0.03; -0.07 to 0.01 |
 
-**The one curve turns the word, in both programs, and on made-up skies of Newton it reads too low.** So we take the first reading for the better one. The rule was fixed beforehand, though, and the words that count stay the weaker ones. A limit of this check: the made-up skies carry the real distances of each cluster's stars, so they know that the lists differ from cluster to cluster, but not why.
+**The one curve turns the word, in both programs, and closes about two thirds of the gap.** 0.86; 0.45 against 0.68; 0.25 stays open. On made-up skies of Newton it reads too low, but still gives NEWTON'S TIDE in all five. This check leans toward the first program: its made-up skies carry the real distances of each cluster's stars, so they lose stars cluster by cluster, as that program assumes. It does not show which way is right. The rule was fixed beforehand, and the words that count stay the weaker ones.
 
+## Where the two programs meet
+**A free constant is not the clean guard we took it for.** The independent reader of the paper made from these lanes pointed this out. A part of the flattening may be the same in all clusters at the same share of their tidal radius, whatever the tide does there. To see what such a part does, we gave every star the direction of a star equally far out in some other cluster (`tid2_common.py`, [tid2_common.out](tid2_common.out); after both readings, no vote). Then only the common part is left, and the fits do not read zero:
+
+| F | first, own lists | first, four curves | first, one curve | second, one curve |
+|---|---|---|---|---|
+| real clusters, a constant free | 0.87 +- 0.08 | 0.80 +- 0.08 | 0.45 +- 0.09 | 0.25 +- 0.10 |
+| a sky with the common flattening alone | 0.40 | 0.09 | -0.26 | -0.67 |
+| the real clusters stand above it by | 5 errors | 7 | 7 | 9 |
+| **real clusters, a free share of the common flattening too** | **0.65 +- 0.09** | **0.68 +- 0.08** | **0.61 +- 0.08** | **0.65 +- 0.10** |
+| made-up skies of Newton, the same fit | 0.76 to 0.98 | 0.63 to 0.82 | 0.70 to 0.84 | 0.45 to 0.98 |
+| made-up skies without the tide's shapes (the law, or born flat) | -0.15 to 0.08 | -0.21 to -0.05 | -0.08 to 0.09 | -0.02 to 0.16 |
+| the 664 clusters without a vote, the same fit | 0.68 +- 0.14 | 0.64 +- 0.14 | 0.61 +- 0.14 | 0.78 +- 0.12 |
+| dust, distance, height and star number free as well | 0.39 +- 0.13 | 0.58 +- 0.16 | 0.42 +- 0.15 | 0.44 +- 0.12 |
+| made-up skies of Newton, that fit | 0.76 to 1.00 | 0.74 to 1.02 | 0.85 to 1.05 | 0.50 to 1.27 |
+
+- **With the common part free, both programs see the tide's pattern, equally strong,** in two separate sets of clusters and in every way of counting lost stars. They read about two thirds of what is asked, where made-up skies of Newton read about 0.8. With dust, distance, height and star number free as well it is about a half.
+- **The rest is a flattening alike in all clusters,** more of it than in made-up skies of Newton. We do not know where it comes from. The lists are one candidate.
+- **This was worked out after both readings,** so it changes no word. Whether the common flattening grows a little more or less steeply outward does not matter: F moves by 0.03 at most.
+
+## Other causes that were looked for
 **The swing through the disc is not the reason.** Both programs take the squeeze of the disc at the cluster's present height, but clusters swing up and down. With the squeeze averaged over each cluster's own swing the first program reads 1.20 with nothing free and 0.88 to 0.90 with a constant, instead of 1.19 and 0.87 (`tid2_swing.py`; no vote).
 
 ![The shapes, first program](tid2_shapes.png)
@@ -57,7 +77,7 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 ## The second program
 - **Written blind,** with its own measure, its own made-up clusters (1,008 with Newton's pull, 216 and 144 with the law) and its own fit. On 15 made-up skies it gave 14 right words, no wrong one, one CANNOT TELL.
 - **It knew how TID1 had come out,** from notes loaded at its start. It knew no shape and no number of TID2.
-- **One of its attacks hits.** With dust, distance, height and star number free as well, F with a free constant is 0.07 +- 0.12: no pattern is left.
+- **One of its attacks hits.** With dust, distance, height and star number free as well, F with a free constant is 0.07 +- 0.12: no pattern is left. With a free share of the common flattening besides, it is 0.44 +- 0.12.
 - **Seven changes turn its word:** four into DRAWN OUT, NOT BY THE TIDE (born slow, nearer half, low half, few stars), three into NEWTON'S TIDE (strangers, brighter half, the ring from a quarter to a half alone).
 
 ## What does not fit
@@ -78,6 +98,7 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 - `tid2_read.py` prints 0.70 times Newton's pull at its end because the answer lies below the end of its table. `tid2_attack.py` has the longer table and the right numbers: 0.58 and 1.45, by the two ways of losing stars.
 - Before the reading, the second writer threw away a first round of made-up skies and mended a fault in how its program counts the marks of word 3. Both are in its report.
 - Our first text for this page was written for two programs that agree. They do not, and the page now says so.
+- This page said at first that TID1's leaving stars show what this test leaves open. That is a wrong step: the drift shows how stars move, not what makes the clusters flat. It also said that we take the first program's reading for the better one, on a check that leans toward that program. Both mended the same evening, after the paper's reader had named them.
 - For half an hour this page gave the second program's range as 0.51 to 2.38, without twice the errors that the first one's range has. Mended the same evening.
 
-Programs and outputs: `tid2_gpu.py`, `tid2_law.py` (clusters), `tid2_ask.py` (what is asked), `tid2_skies.py` (made-up skies), `tid2_read.py` (the reading), `tid2_after.py`, `tid2_attack.py`, `tid2_young.py`, `tid2_young_ask.py`, `tid2_howlong.py`, `tid2_onecurve.py`, `tid2_swing.py` (after it, no vote), `BLIND/` (the second program).
+Programs and outputs: `tid2_gpu.py`, `tid2_law.py` (clusters), `tid2_ask.py` (what is asked), `tid2_skies.py` (made-up skies), `tid2_read.py` (the reading), `tid2_after.py`, `tid2_attack.py`, `tid2_young.py`, `tid2_young_ask.py`, `tid2_howlong.py`, `tid2_onecurve.py`, `tid2_swing.py`, `tid2_common.py` (after it, no vote), `BLIND/` (the second program).
