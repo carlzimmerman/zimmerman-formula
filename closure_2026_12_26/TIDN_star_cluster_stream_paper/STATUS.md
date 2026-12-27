@@ -1,6 +1,6 @@
 # TIDN: the paper on star clusters in the Galaxy's tide (TID1, TID2, TID3, TID4)
 
-**VERSION 1.0 of 27 December 2026: finished, with its proofs, its archives and its Zenodo text. NOT published, NOT pushed.** It goes public only on Carl's own word. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any test on star clusters must not open this folder.
+**VERSION 1.0, PUBLISHED on Zenodo by Carl's decision, 27 December 2026: doi:10.5281/zenodo.25686331, a new standalone record, CC BY 4.0.** Receipt: `TIDN_record.json`; all three files read back from the public page are the same bytes as ours. A correction would be a new version of this record and needs its own yes. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any test on star clusters must not open this folder.
 
 What it says, in short (first program with the right sign where the paper prints it; second program after the comma):
 - **Drift (TID1), both programs.** In 664 near clusters the stars move apart along the line to the Galaxy's centre and not measurably along the turning of the disc (13.4 +- 2.2, 14.5 +- 2.4 km/s per kpc), as Newton's gravity and the tide ask to within about a factor of two. The galaxies' law, if a weak pull alone switched it on, would hold these stars. It is ruled out as a law for every weak pull. This verdict rests on the drift alone.
@@ -16,7 +16,7 @@ Files:
 - `lean/`: the proofs (nine files, 126 statements), `build.py`, `build.out` (ACCEPTED), `READER/` and `READER_2/`: two independent readers of the proofs.
 - `tidn_hand.py`: the formulas of section 1 and the sizes of errors, by hand. `tidn_slopes.py`: the plain slopes, the counts, other choices of clusters. `tidn_pull.py`, `tidn_blur.py`: how well other pulls fit cluster by cluster; what wrong sizes and masses do. `tidn_side.py`: the clusters seen from the side against every case of MOND. `tidn_frames.py`: how much of the disc's pattern shows from other axes of the sky. No votes.
 - `READER2/`: the independent reader's four reports on draft 2. `LAST_REVIEW/`: a last reader's report on the text before version 1.0, with programs of its own.
-- For Zenodo, nothing sent: `archive_files/` (README, checks, `readings.py`), `build_archive.py` -> `TIDN_archive_2026.zip`; `build_asked.py` -> `TIDN_asked_2026.zip` (outside git; checksum in `build_asked.out`); `make_zenodo_text.py` -> `TIDN.zenodo.json`; `TIDN_publish.py` (`--prepare`, `--check`; publishes only after Carl's committed decision).
+- For Zenodo: `CARLS_DECISION_TIDN_ZENODO.md`; `archive_files/` (README, checks, `readings.py`), `build_archive.py` -> `TIDN_archive_2026.zip`; `build_asked.py` -> `TIDN_asked_2026.zip` (too large for this repository, on the Zenodo page; checksum in `build_asked.out`); `make_zenodo_text.py` -> `TIDN.zenodo.json`; `TIDN_publish.py`: the kit that sent it, once; since the receipt is there it refuses to do so again.
 - What the slope is made of stands with the test itself: `../TID1_does_the_tide_move_small_star_clusters/AFTER/after_who.py`.
 
 ## What version 1.0 changed
