@@ -1,0 +1,54 @@
+== canonical: FAILS AT H1, H3, L; one program fails and the other does not at H2
+   program one: H1 FAIL, H2 PASS, H3 FAIL, C PASS, L FAILS, E PASS, T CURED, Z1 SAFE, Z2 PASS, Z3 PASS, P PASS
+   program two: H1 FAIL, H2 FAIL, H3 FAIL, C PASS, L FAILS, E PASS, T CURED, Z1 SAFE, Z2 PASS, Z3 STRAINED, P PASS
+   narrow: FAILS AT H1, H2, L; only one program at H3   <- takes off H3
+   broad: FAILS AT H1, H3, L; only one program at H2
+   before: FAILS AT H1; only one program at H3, L   <- takes off H3, L
+   v250: FAILS AT H1, H3, L; only one program at H2
+   v350: FAILS AT H1, L; only one program at H2, H3   <- takes off H3
+   early: FAILS AT H1, L; only one program at H2, H3   <- takes off H3
+   late: FAILS AT H1, H2, H3, L; only one program at C
+   fine: FAILS AT H1, H3, L; only one program at H2
+   light stars (Kroupa): FAILS AT H1, H3, L; only one program at H2
+   heavy stars (Salpeter): FAILS AT H1, H3, L; only one program at H2
+   cluster of 1e14: FAILS AT H1, H3, L; only one program at H2
+   cluster of 10^14.5: FAILS AT H1, H3, L; only one program at H2
+   one disc in two inside: FAILS AT H1, H3, L; only one program at H2
+   FRAGILE: H3 comes off in narrow, before, v350, early; L comes off in before; letters no row takes off: H1
+   no vote, nopush: one: H1 FAIL H2 PASS H3 PASS C PASS L FAILS | two: H1 FAIL H2 PASS H3 FAIL C PASS L FAILS
+   no vote, compact: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_before: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_nopush: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_off: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_shells: one: H1 FAIL H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 FAIL H3 PASS C PASS L AGREES
+   no vote, mixed: one: H1 FAIL H2 FAIL H3 PASS C PASS L AGREES | two: H1 FAIL H2 FAIL H3 PASS C PASS L STRAINED
+   no vote, middling: one: H1 FAIL H2 FAIL H3 PASS C PASS L AGREES | two: H1 FAIL H2 FAIL H3 FAIL C PASS L AGREES
+   no vote, compact_share: one: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, main_share: one: H1 FAIL H2 PASS H3 PASS C PASS L FAILS
+== alt: FAILS AT H1, H2, H3, L
+   program one: H1 FAIL, H2 FAIL, H3 FAIL, C PASS, L FAILS, E PASS, T CURED, Z1 SAFE, Z2 PASS, Z3 PASS, P PASS
+   program two: H1 FAIL, H2 FAIL, H3 FAIL, C PASS, L FAILS, E PASS, T CURED, Z1 SAFE, Z2 PASS, Z3 STRAINED, P PASS
+   narrow: FAILS AT H1, H2, H3; only one program at L   <- takes off L
+   broad: FAILS AT H1, L; only one program at H3   <- takes off H2, H3
+   before: FAILS AT H1, H3, L; only one program at H2   <- takes off H2
+   v250: FAILS AT H1, H2, H3, L
+   v350: FAILS AT H1, H2, H3, L; only one program at C
+   early: FAILS AT H1, L; only one program at H3, C   <- takes off H2, H3
+   late: FAILS AT H1, H2, H3, L
+   fine: FAILS AT H1, H3, L; only one program at H2   <- takes off H2
+   light stars (Kroupa): FAILS AT H1, H2, H3, L
+   heavy stars (Salpeter): FAILS AT H1, H2, H3, L
+   cluster of 1e14: FAILS AT H1, H2, H3, L
+   cluster of 10^14.5: FAILS AT H1, H2, H3, L; only one program at Z3
+   one disc in two inside: FAILS AT H1, H2, H3, L
+   FRAGILE: L comes off in narrow; H2 comes off in broad, before, early, fine; H3 comes off in broad, early; letters no row takes off: H1
+   no vote, nopush: one: H1 FAIL H2 PASS H3 PASS C PASS L FAILS | two: H1 FAIL H2 PASS H3 FAIL C PASS L FAILS
+   no vote, compact: one: H1 FAIL H2 FAIL H3 PASS C PASS L AGREES | two: H1 FAIL H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_before: one: H1 PASS H2 FAIL H3 PASS C PASS L STRAINED | two: H1 PASS H2 FAIL H3 PASS C PASS L AGREES
+   no vote, compact_nopush: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_off: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, compact_shells: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 PASS H2 PASS H3 PASS C PASS L AGREES
+   no vote, mixed: one: H1 FAIL H2 FAIL H3 PASS C PASS L STRAINED | two: H1 FAIL H2 PASS H3 FAIL C PASS L AGREES
+   no vote, middling: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES | two: H1 FAIL H2 FAIL H3 FAIL C PASS L AGREES
+   no vote, compact_share: one: H1 PASS H2 FAIL H3 PASS C PASS L AGREES
+   no vote, main_share: one: H1 FAIL H2 PASS H3 FAIL C PASS L FAILS

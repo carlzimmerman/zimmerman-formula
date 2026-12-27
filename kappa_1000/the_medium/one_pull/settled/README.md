@@ -4,6 +4,8 @@
 
 Rule and lines fixed first: [LINE_SETTLED.md](LINE_SETTLED.md) (5c53e85b6f, alone). Everything about the repairs came after the first runs and has no vote. The measured light was known beforehand ([WLS1](../../../../closure_2026_12_23/WLS1_where_light_stops/RESULT.md)). Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
+**A fault found on 27 December: the model galaxies here are far too wide,** half their ordinary matter near 90 kpc at 1e11 Msun where real discs hold half their stars within 5. The words should not hang on it: see [the page on the kick](kick/README.md).
+
 ## The rule
 
 The [two-phase clock](../README.md) still comes to rest where stretching stops. Its law is now on only where matter has settled: where all matter inside averages 200 times today's mean, the textbook mark, not tuned. Inside, the pull is the law's on ordinary matter. Outside, it is ordinary gravity with everything that is there, cold dark energy included.
