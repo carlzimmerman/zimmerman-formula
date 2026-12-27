@@ -39,8 +39,11 @@ closure statement, updated on 2026-11-29, were already listed.
 Version 1.9 adds the items of its Section 15: the owner's decisions of 2026-12-03d (P9), 2026-12-04 (G8), 2026-12-07l and
 2026-12-07n (G16) and 2026-12-08a; the frozen gate table ARA3, the G11a grades at P9 (FBR1, ISO1, OSK1, CRL1) and the red teams RTG10 and RTG13; the relativistic statement RTS1;
 the lanes EIM1-3, PSR1, RKZ4, RKZ5, MWH1, MWK2, PAL1, P4R1, TTA1, INV1 and RGE2; the completions CAN1, CAN2, FQ1, NLW1, FPP2, O6C1,
-SBC1 (with its note's deposit record SBN1) and RGR1; the closure ledgers CLX1 and CLX2; and the script that wrote this version's
-edits with its Lean certificate.
+SBC1 (with its note's deposit record SBN1) and RGR1; the closure ledgers CLX1 and CLX2; the scripts that wrote this version's
+edits (the undeposited draft of 2026-12-08 and the final text of 2026-12-27) with their Lean certificates; and what set or informed a
+word between 2026-12-09 and 2026-12-27: the dated decisions on G11a, G12, G13a, rule 5, rule 6, the theory on record and rows 35
+and 37, with the lanes Section 15.8 lists, many of them by their result page only. What is in the public repository and not here is
+named in the paper's Method section.
 The shared checkout has diverged from origin (PD1 and PD2 are committed on origin only), so each lane path is taken from whichever
 of HEAD and origin/main last committed to it; the manifest records the ref and commit for each. Untracked files are not included
 and are listed (unless the same path is committed on the chosen ref); a tracked file modified in the working tree stops the build. Deterministic for given commits (fixed entry dates).
@@ -361,6 +364,69 @@ PATHS = [
  "closure_2026_12_07/CLX1_closure_ledger",
  "closure_2026_12_08/CLX2_closure_decision_batch",
  "closure_2026_12_08/paper72_v1_9",
+ "closure_2026_12_03/OWNER_DECISIONS_OPEN_2026-12-03.md",
+ "closure_2026_12_03/KSY1_kids_outer_systematics/ADDENDUM_2026-12-04_REVIEW.md",
+ "closure_2026_12_04/MVS1_moving_sources_at_p9/RESULT.md",
+ "closure_2026_12_07/KO3_kids_row12_instrument_repair/RESULT.md",
+ "closure_2026_12_08/DPS1_donlon2025_new_pulsars_g16/RESULT.md",
+ "closure_2026_12_08/PRX1_open_row_preregistration/PREREG_OPEN_ROWS.md",
+ "closure_2026_12_08/PRX1_open_row_preregistration/PRX1_ADDENDUM_A3_G11A_SPECTROSCOPIC_CELL.md",
+ "closure_2026_12_09/G11R1_g11a_grader_reconciliation",
+ "closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md",
+ "closure_2026_12_10/CARLS_DECISION_2026-12-10_FRZ1_G11A_ERRATUM.md",
+ "prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21_ROUND_READING.md",
+ "prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21b_RMV_WORDING_ERRATUM.md",
+ "closure_2026_12_21/RHOC2_all_rows_swing/G0b/RESULT.md",
+ "closure_2026_12_16/CARLS_DECISION_2026-12-16_G11A_REREGISTRATION.md",
+ "closure_2026_12_18/ZUD1_zhou_udg_independent_sample/RESULT.md",
+ "closure_2026_12_21/RHOC1_critical_density_regrade/RESULT.md",
+ "closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md",
+ "closure_2026_12_21/RHOC2_all_rows_swing/G10c/RESULT.md",
+ "closure_2026_12_21/RHOC2_all_rows_swing/G16/RESULT.md",
+ "closure_2026_12_21/FLP1_flip_shape_galaxies_clusters/RESULT.md",
+ "closure_2026_12_21/MGR1_milky_way_gate_rescore",
+ "closure_2026_12_21/SWP1_every_paper_since_gaia_dr4/RESULT.md",
+ "closure_2026_12_21/GDC1_cluster_gas_decider/RESULT.md",
+ "closure_2026_12_21/LSC1_one_lensing_scale/RESULT.md",
+ "closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md",
+ "closure_2026_12_21/JCF1_joint_cluster_fit/jcf1_after.out",
+ "closure_2026_12_21/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md",
+ "closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md",
+ "closure_2026_12_21/CLD_ten_cluster_doors/CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md",
+ "closure_2026_12_21/CARLS_DECISION_2026-12-21_RULE_6_WORDING.md",
+ "closure_2026_12_21/R6W1_rule6_wording_row17",
+ "closure_2026_12_21/MBF_moving_body_form_b/RESULT_HOSTED.md",
+ "closure_2026_12_21/MBF_moving_body_form_b/SYNTHESIS_2026-12-22.md",
+ "closure_2026_12_21/SYN_joins_and_outside_equations/SYN17_no_outside_pull",
+ "closure_2026_12_21/NWT_new_ways_to_a_theory/SYNTHESIS.md",
+ "closure_2026_12_21/NWT_new_ways_to_a_theory/NWT12_lens_samples/RESULT.md",
+ "closure_2026_12_21/NWT_new_ways_to_a_theory/NWT32R_blind_review/REVIEW.md",
+ "closure_2026_12_22/FRB1_friction_in_form_b/RESULT.md",
+ "closure_2026_12_22/ENV2_are_the_gate_lenses_alone/RESULT.md",
+ "closure_2026_12_22/ETM1_red_star_masses/RESULT.md",
+ "closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md",
+ "closure_2026_12_22/CXC2_bullet_scene/RESULT.md",
+ "closure_2026_12_22/CLR1_closing_rule/RESULT.md",
+ "closure_2026_12_22/CLR1_closing_rule/ADDENDUM_2.md",
+ "closure_2026_12_22/CLR1_closing_rule/ADDENDUM_6.md",
+ "closure_2026_12_23/FTC1_final_theory_card/RESULT.md",
+ "closure_2026_12_22/CLR1_closing_rule/ADDENDUM_10.md",
+ "closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_NEW_FORM_ON_RECORD.md",
+ "closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-24_LAW_OF_A_LONE_GALAXY_ONLY.md",
+ "closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md",
+ "closure_2026_12_24/FTC2_the_whole_theory/CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md",
+ "closure_2026_12_25/THE_ANSWER_2026-12-25.md",
+ "closure_2026_12_24/OPD1_outside_pull_on_discs/RESULT.md",
+ "closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md",
+ "closure_2026_12_26/SMD3_the_pilot_discs_left/RESULT.md",
+ "closure_2026_12_26/SMD3_the_pilot_discs_left/smd3_run.out",
+ "closure_2026_12_26/WBM25_do_the_two_readings_agree/RESULT.md",
+ "closure_2026_12_26/WBM27_heavy_or_light_seen_apart/RESULT.md",
+ "closure_2026_12_27/WBM28_hidden_stars_along_the_line_of_sight/RESULT.md",
+ "closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness",
+ "closure_2026_12_27/DFB1_do_lone_discs_test_form_b",
+ "closure_2026_12_27/paper72_v1_9_final",
+ "deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score",
 ]
 # version 1.3: committed files left out of the zip, each with the public record that holds them
 EXCLUDE = {"closure_2026_11_13/FRZ6_forest_flux_candidate_graded/parts/": "DOI 10.5281/zenodo.24210556 (FRZ6_parts.zip)",

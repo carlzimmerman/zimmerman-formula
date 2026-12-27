@@ -2467,7 +2467,8 @@ L += [
  (V8LEAN, V8GEL + "compile.txt", "exit 0"), (V8LEAN, V8GEL + "compile_MUTATE.txt", "exit 1"),
  (V8LEAN, V8GKL + "compile.txt", "exit 0"), (V8LEAN, V8GKL + "compile_MUTATE.txt", "exit 1"),
 ]
-# ---------------- version 1.9: the seventeen gates, the decisions and lanes of 2026-12-02 to 2026-12-08, the standing state ----------------
+# ---------------- version 1.9 (2026-12-27): the seventeen gates, what has moved since version 1.8, and the standing state ----------------
+# the draft of 2026-12-08 was never deposited; its entries are kept below where its words are
 V9DEC = "closure_2026_12_08/OWNER_DECISION_2026-12-08a_KEEP_PUSHING_G10B_G10D_FREEZE_KIT.md"
 V9P9 = "closure_2026_12_03/OWNER_DECISION_2026-12-03d_ADOPT_P9_STIFFNESS.md"
 V9G8 = "closure_2026_12_04/OWNER_DECISION_2026-12-04_G8_PACKAGE.md"
@@ -2504,79 +2505,94 @@ V9SBN = "closure_2026_12_07/SBN1_smooth_screen_note_DRAFT/SBN1_record.json"
 V9RGR = "closure_2026_12_07/RGR1_regulated_clock_fold/RESULT.md"
 V9WBN = "closure_2026_12_05/WBN1_dr4_wide_binary_day_three_note_DRAFT/WBN1_record.json"
 V9WBR = "closure_2026_12_05/WBN1_dr4_wide_binary_day_three_note_DRAFT/README_FOR_READERS.md"
-V9S15 = "Everything in this section is of 2026-12-02 to 2026-12-08, after version 1.8 was deposited (DOI 10.5281/zenodo.24667539)."
-V9TALLY = r"\textbf{The tally by decision: 10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows}"
+W9CD = "closure_2026_12_27/paper72_v1_9_final/CARLS_DECISION_2026-12-27_PAPER72_V1_9_ZENODO.md"
+W9AF = "closure_2026_12_24/FTC2_the_whole_theory/"
+W9ANF = W9AF + "CARLS_DECISION_2026-12-24_NEW_FORM_ON_RECORD.md"; W9ALG = W9AF + "CARLS_DECISION_2026-12-24_LAW_OF_A_LONE_GALAXY_ONLY.md"
+W9AAA = W9AF + "CARLS_DECISION_2026-12-25_ANOTHER_ACTION_ON_RECORD.md"; W9AEC = W9AF + "CARLS_DECISION_2026-12-26_EVEN_CLOCK_ON_RECORD.md"
+W9CL10 = "closure_2026_12_22/CLR1_closing_rule/ADDENDUM_10.md"
+W9FC = "qwen_4_push/AGENTS_2026_12_12/FINAL_CLOSURE_2026_12_12.md"
+W9PX = "closure_2026_12_08/PRX1_open_row_preregistration/PREREG_OPEN_ROWS.md"
+W9PA = "closure_2026_12_08/CARLS_DECISION_2026-12-09b_PRX1_ADOPTED.md"; W9SV = "closure_2026_12_08/CARLS_DECISION_2026-12-09_G16_KILL_NEEDS_A_SURVIVOR.md"
+W9ER = "closure_2026_12_10/CARLS_DECISION_2026-12-10_FRZ1_G11A_ERRATUM.md"; W9RG = "closure_2026_12_16/CARLS_DECISION_2026-12-16_G11A_REREGISTRATION.md"
+W9R32 = "closure_2026_12_21/NWT_new_ways_to_a_theory/NWT32R_blind_review/REVIEW.md"; W9NWT = "closure_2026_12_21/NWT_new_ways_to_a_theory/SYNTHESIS.md"
+W9ISO = "closure_2026_12_03/ISO1_g11a_isolation_selection/RESULT.md"; W9G11 = "closure_2026_12_09/G11R1_g11a_grader_reconciliation/RESULT.md"
+W9M = "closure_2026_12_21/MGR1_milky_way_gate_rescore/"
+W9MN = W9M + "CARLS_DECISION_2026-12-21_G12_NOT_DECIDED.md"; W9MW = W9M + "CARLS_DECISION_2026-12-21b_G12_WHO_DECIDES.md"
+W9MA = W9M + "CARLS_DECISION_2026-12-22_G12_ALT_FAILS.md"; W9MD = W9M + "CARLS_DECISION_2026-12-26_G12_DENSITY_COUNTS.md"
+W9MO = W9M + "g12_density.out"; W9MR = W9M + "RESULT.md"
+W9SW = "closure_2026_12_21/SWP1_every_paper_since_gaia_dr4/RESULT.md"
+W9LIT = "deepseek_push/AGENTS_2026_12_21_DR4_SWING2/DR4LIT7_third_party_dr4_mw_score/RESULT.md"
+W9JD = "closure_2026_12_21/JCF1_joint_cluster_fit/CARLS_DECISION_2026-12-21_G13A_NOT_DECIDED.md"; W9JR = "closure_2026_12_21/JCF1_joint_cluster_fit/RESULT.md"
+W9GD = "closure_2026_12_21/GDC1_cluster_gas_decider/RESULT.md"; W9LS = "closure_2026_12_21/LSC1_one_lensing_scale/RESULT.md"
+W9CL = "closure_2026_12_21/CLD_ten_cluster_doors/RESULT.md"; W9R5 = "closure_2026_12_21/CLD_ten_cluster_doors/CARLS_DECISION_2026-12-21_RULE5_AS_WRITTEN_FOR_CLUSTERS.md"
+W9R6 = "closure_2026_12_21/R6W1_rule6_wording_row17/RESULT.md"
+W9RH1 = "closure_2026_12_21/RHOC1_critical_density_regrade/RESULT.md"; W9RH2 = "closure_2026_12_21/RHOC2_all_rows_swing/RESULT.md"
+W9RHG = "closure_2026_12_21/RHOC2_all_rows_swing/G10c/RESULT.md"
+W9Z = "closure_2026_12_18/ZUD1_zhou_udg_independent_sample/RESULT.md"
+W9DS = "closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/RESULT.md"; W9D37 = "closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_37_NO_POWER.md"
+W9DF = "closure_2026_12_27/DFB1_do_lone_discs_test_form_b/RESULT.md"
+W9SM = "closure_2026_12_26/SMD3_the_pilot_discs_left/RESULT.md"; W9SMO = "closure_2026_12_26/SMD3_the_pilot_discs_left/smd3_run.out"
+W9HB = "closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md"
+W9MB = "closure_2026_12_21/MBF_moving_body_form_b/SYNTHESIS_2026-12-22.md"; W9FR = "closure_2026_12_22/FRB1_friction_in_form_b/RESULT.md"
+W9SY = "closure_2026_12_21/SYN_joins_and_outside_equations/SYN17_no_outside_pull/RESULT.md"; W9OP = "closure_2026_12_24/OPD1_outside_pull_on_discs/RESULT.md"
+W9WB = "closure_2026_12_26/WBM27_heavy_or_light_seen_apart/RESULT.md"
+W9KO = "closure_2026_12_07/KO3_kids_row12_instrument_repair/RESULT.md"
+W9OD = "closure_2026_12_03/OWNER_DECISIONS_OPEN_2026-12-03.md"
+W9PF = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24_DR4_SEED_MEAN_FALLBACK.md"; W9PS = "prep_2026/gaia_dr4_prep/OWNER_DECISION_2026-11-24b_DR4_MILKY_WAY_SEAL.md"
+W9FL = "deepseek_push/another_kappa_attempt/paper/FLAGSHIP_record_v1_24.json"
+W9BCS = "closure_2026_11_15/BCS1_bounded_closure_statement/BOUNDED_CLOSURE_STATEMENT.md"
+W9SAT = "$+1.178$ [$+0.389$, $+2.050$] / $+1.177$ [$+0.379$, $+2.024$]\\,dex (lane DSB2)"
+W9ABS = "Version 1.9 states where the record stands on 2026-12-27 (Section~15)."
+W9FREE = "closure_2026_12_10/CARLS_DECISION_2026-12-10_5P41_READ_AS_FREE.md"; W9G0 = "closure_2026_12_21/RHOC2_all_rows_swing/G0b/RESULT.md"
+W9RND = "prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21_ROUND_READING.md"; W9RMV = "prep_2026/gaia_dr4_prep/CARLS_DECISION_2026-12-21b_RMV_WORDING_ERRATUM.md"
+W9KT = "deepseek_push/another_kappa_attempt/paper/kappa_half_flagship_2026.tex"
+W9MV = "closure_2026_12_04/MVS1_moving_sources_at_p9/RESULT.md"; W9CQ = "closure_2026_12_05/OWNER_DECISION_2026-12-05c_CQ2_MOVE_WITHDRAWN.md"
+W9KL = "closure_2026_12_08/KLG1_kids_legacy_hostfree_g11a/RESULT.md"; W9KS = "closure_2026_12_03/KSY1_kids_outer_systematics/ADDENDUM_2026-12-04_REVIEW.md"
+W9EN = "closure_2026_12_22/ENV2_are_the_gate_lenses_alone/RESULT.md"; W9ET = "closure_2026_12_22/ETM1_red_star_masses/RESULT.md"
+W9HE = "closure_2026_12_22/HEQ1_wave_halo_equation/RESULT.md"; W9FT = "closure_2026_12_23/FTC1_final_theory_card/RESULT.md"
+W9CR = "closure_2026_12_22/CLR1_closing_rule/RESULT.md"; W9CR2 = "closure_2026_12_22/CLR1_closing_rule/ADDENDUM_2.md"; W9CX = "closure_2026_12_22/CXC2_bullet_scene/RESULT.md"
+W9N12 = "closure_2026_12_21/NWT_new_ways_to_a_theory/NWT12_lens_samples/RESULT.md"; W9A3 = "closure_2026_12_08/PRX1_open_row_preregistration/PRX1_ADDENDUM_A3_G11A_SPECTROSCOPIC_CELL.md"
+W9G16 = "closure_2026_12_21/RHOC2_all_rows_swing/G16/RESULT.md"; W9MH = "closure_2026_12_21/MBF_moving_body_form_b/RESULT_HOSTED.md"
+W9GC = "closure_2026_12_02/CLOSURE_STATEMENT_GAIA_DR4_2026-12-02.md"; W9D35 = "closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md"
+W9JHUD = "joint justified corner, 105-HUD median -0.422 [-0.502, -0.285] / -0.459 [-0.540, -0.323]"; W9JAGC = "AGC 114905 at J: -0.658 / -0.697"
+W9HAL = "| canonical, tightened (A1, not blind) | 10 | 4: G2 G10 G11 G12 | 3 | BETTER |"; W9HAB = "| **canonical, bare halos (frozen)** | 10 | 5: G2 G10 G11 G12 G13 | 2 |"
+W9COLD = "The adopted point P0 is not a cold component."; W9TW = "| measured over predicted mass at R2500 (reported, no word) | **2.10 / 1.97** | 1.57 / 1.52 (FLP1's blind check, its own star share) |"
+W9ANS = "closure_2026_12_25/THE_ANSWER_2026-12-25.md"
+W9DP = "closure_2026_12_08/DPS1_donlon2025_new_pulsars_g16/RESULT.md"; W9EC = "closure_2026_12_08/CARLS_DECISION_2026-12-09d_PRX1_A2_ADOPTED_RULE_EC.md"
+W9JA = "closure_2026_12_21/JCF1_joint_cluster_fit/jcf1_after.out"; W9W25 = "closure_2026_12_26/WBM25_do_the_two_readings_agree/RESULT.md"
+W9W28 = "closure_2026_12_27/WBM28_hidden_stars_along_the_line_of_sight/RESULT.md"; W9KO = "closure_2026_12_07/KO3_kids_row12_instrument_repair/RESULT.md"
+W9OP3 = "closure_2026_12_03/OWNER_DECISIONS_OPEN_2026-12-03.md"
+W9CDS = "| **headline: every supported correction, 18 rows** | **19.0 (0.39) / 17.2 (0.51)** | **14.6 (0.69) / 14.0 (0.73)** |"
 L += [
- # the version line and the deposit of version 1.8
- ("version 1.9, 2026-12-08 (v1.8: DOI 10.5281/zenodo.24667539", P72z, '"version": "1.8", "doi": "10.5281/zenodo.24667539"'),
- (V9S15, P72z, '"deposition_id": 24667539'),
+ # entries of the draft of 2026-12-08 that still hold
  ("Version 1.8 (DOI 10.5281/zenodo.24667539) is unchanged in every sentence that is still true", P72z, '"new_version_of": 24249046'),
- # 15.1 the standing state
- ("and answered ``No, keep pushing''.", V9DEC, '**"No, keep pushing"**'),
- ("``It stays open and the push continues toward COMPLETE SURVIVAL.''", V9DEC, "It stays open and the push continues toward COMPLETE SURVIVAL."),
  ("``remains the standing state, not a closing word.''", V9DEC, "remains the standing state, not a closing word."),
- ("COMPLETE SURVIVAL would need one covariant action, rules 5 and 6 derived, every gate graded and no standing fail unexplained", V9CLX2, "one covariant action, rules 5 and 6 derived, every gate graded, no standing fail unexplained"),
- ("A record-wide freeze, a dated snapshot of every word and hash", V9DEC, "the freeze is a dated snapshot of every word and hash, not a stop."),
- # 15.2 the gates (the frozen table's deciding numbers)
  ("the clock's own flow delivers 1--7\\,\\% (2--12\\,\\% when seeded) of the charge the law's halo needs", V9TAB, "the clock's own flow delivers 1-7 % (2-12 % when seeded) of the charge the law's halo needs"),
  ("max $Q_2$ $1.9\\times10^{-34}$\\,s$^{-2}$, 3.6e-8 of Park's line at $L_\\star=24$\\,pc", V9TAB, "max Q2 1.9e-34 s^-2, 3.6e-8 of Park's line at L* = 24 pc"),
  ("form B predicts $\\gamma_v-1=8.1\\times10^{-6}$ at 20\\,kAU: Newtonian", V9TAB, "form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU (L* 24 pc): Newtonian, on both footings"),
  ("$\\gamma-1$ remainder at most 9.8e-14 / 1.3e-13 to 10\\,AU", V9TAB, "gamma - 1 remainder <= 9.8e-14 (canonical) / 1.3e-13 (alt) to 10 AU"),
  ("$c_T=c$ in the principal part", V9TAB, "c_T = c in the principal part"),
  ("$\\Psi_1=\\Phi_1$ exactly at $O(GM)$", V9TAB, "Psi_1 = Phi_1 exactly at O(GM), derived"),
- ("by construction: $L_\\star\\ge21.7$ / 22.9\\,pc is the floor of the lane that set it", V9TAB, "the adopted L* >= 21.7 / 22.9 pc is D10's own 95 % floor, 21.68 / 22.85 pc: the row passes by construction"),
  ("cold dark energy is a gravitating field component\\\\", V9TAB, "cold dark energy is a gravitating field component"),
  ("$\\alpha_1=\\alpha_2=0$ at PPN order", V9TAB, "alpha1 = alpha2 = 0 at PPN order at beta = 0"),
- ("G10c: AGC\\,114905 $-0.73$\\,dex and 105 HI-rich ultra-diffuse galaxies $-0.65$\\,dex below form B", V9TAB, "AGC 114905 sits -0.73 dex below form B and the HUDs -0.65"),
- ("0.5--1.1\\,Mpc short by +0.142 / +0.139\\,dex (+6.2 / +6.0\\,$\\sigma$); 1.3--2.7\\,Mpc over by about 0.32\\,dex", V9FBR, "| canonical | +0.036 / +0.028 / +0.052 / **+0.142 (+6.2 sigma)** / **-0.316 (-8.6 sigma)** | 319 |"),
- ("0.5--1.1\\,Mpc short by +0.142 / +0.139\\,dex (+6.2 / +6.0\\,$\\sigma$); 1.3--2.7\\,Mpc over by about 0.32\\,dex", V9FBR, "| alt | -0.003 / +0.009 / +0.043 / **+0.139 (+6.0 sigma)** / **-0.317 (-8.6 sigma)** | 317 |"),
- ("0.5--1.1\\,Mpc short by +0.142 / +0.139\\,dex (+6.2 / +6.0\\,$\\sigma$); 1.3--2.7\\,Mpc over by about 0.32\\,dex", V9FBR, "1.3-2.7 Mpc stays over by 0.32 dex at the central corner."),
- ("Its G11a number, short by 0.68--0.77\\,dex at 0.5--1\\,Mpc, is the truncated halo read before rule 6", V9TAB, "the truncated halo re-read at 0.5-1 Mpc is short by 0.68-0.77 dex"),
- ("Its G11a number, short by 0.68--0.77\\,dex at 0.5--1\\,Mpc, is the truncated halo read before rule 6", V9FBR, "with no clustered share outside R_3, the layout falls to KRR1's truncated halo, which STILL FAILS"),
- ("FBR1 & G11 & G11a FAILS / FAILS with rule 6 at P9", V9FBR, "**G11a after the rule's own fix: FAILS / FAILS, every R_3 variant.**"),
- ("+0.077 / +0.074\\,dex (+3.3 / +3.2\\,$\\sigma$) before the lane's double-count fix", V9FBR, "| canonical | **CENTRAL** | +0.024 (+0.9) | +0.005 (+0.2) | +0.014 (+0.6) | **+0.077 (+3.3)*** | **-0.671 (-14.9)*** | 547 |"),
- ("+0.077 / +0.074\\,dex (+3.3 / +3.2\\,$\\sigma$) before the lane's double-count fix", V9FBR, "| alt | **CENTRAL** | -0.015 (-0.6) | -0.014 (-0.6) | +0.005 (+0.2) | **+0.074 (+3.2)*** | **-0.673 (-15.0)*** | 549 |"),
- ("(with the two-halo term instead it reads +0.140)", V9FBR, "| canonical | FAVOURABLE | +0.011 | -0.003 | +0.012 | +0.139 (+5.7)* | +0.140 (+3.7)* | 186 |"),
- ("ISO1 & G11 & FAILS / FAILS", "closure_2026_12_03/ISO1_g11a_isolation_selection/RESULT.md", "**G11a with isolation-conditioned inputs: FAILS (canonical) / FAILS (alt).**"),
  ("$\\hat m$ 1.454 / 1.435, $\\chi^2$ 131.2 / 135.2 over 48", "closure_2026_12_03/OSK1_outskirts_one_parameter/RESULT.md", "**FIT INADEQUATE**: m-hat 1.454 (1 sigma 1.399-1.509), chi^2 131.2 / 48, p 7e-10 | **FIT INADEQUATE**: m-hat 1.435 (1.379-1.491), chi^2 135.2 / 48"),
- ("CRL1 & G11 & FAILS EVEN AT THE UPPER BOUND", "closure_2026_12_03/CRL1_correlated_component_g11a/RESULT.md", "# CRL1 result: G11a FAILS EVEN AT THE UPPER BOUND (canonical / alt)"),
- ("$\\chi^2$ form B 7.72 against the best predicted halo 7.24 (canonical), 7.01 against 7.24 (alt)", V9TAB, "chi2 form B 7.72 against the best predicted halo 7.24 (canonical), 7.01 against 7.24 (alt)"),
- ("G13a: ZN4 +4.41 with statistics only, about +3.0 to +3.5 with systematics", V9TAB, "ZN4 +4.41 with statistics only, about +3.0 to +3.5 with systematics"),
  ("by construction: the share 5.41 is fitted to the CMB", V9TAB, "by construction: the share 5.41 is fitted to the CMB"),
- ("$+2.19$\\,$\\sigma$ from Newton (canonical), $+2.75$\\,$\\sigma$ (alt); the label UNDECIDED on both", V9TAB, "+2.19 sigma from Newton; alt 1.1575, 0.0487, 0.0572, +2.75 sigma; label UNDECIDED on both"),
- ("form B does not fix the vertical field; the exact-field reading alone FAILS, printed beside", V9G16N, "Reason: form B does not fix the shape of the cold component around a disc"),
- ("form B does not fix the vertical field; the exact-field reading alone FAILS, printed beside", V9G16N, "**The exact-field (disc-hugging) reading alone FAILS on both footings.**"),
- (V9TALLY, V9G16N, "**10 PASSES / 5 FAILS / 2 NOT DECIDED over seventeen rows**"),
- (V9TALLY, V9DEC, "The tally by decision is unchanged: 10 PASSES / 5 FAILS / 2 NOT DECIDED."),
- ("FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16.", V9RTS, "FAILS: G0, G2, G10, G11, G13. NOT DECIDED: G15, G16."),
- ("9 PASSES, 6 FAILS and 1 NOT DECIDED over sixteen gates", V9TAB, "**Counts, both footings.** PASSES: G1, G3, G4, G5, G6, G7, G9, G12, G14 (9). FAILS: G0, G2, G8, G10, G11, G13 (6)."),
- # 15.3 the decisions
- ("mu\\_K = 1e9 per Mpc.", V9P9, "**mu_K = 1e9 per Mpc (P9)**"),
  ("in the decision's words, ``Rule 6 alone keeps the cold dark energy out of them.''", V9P9, "**Rule 6 alone keeps the cold dark energy out of them.**"),
- ("A head-to-head lane found that P9 passes 7 of the 8 data rows it graded.", V9STF, "P9 passes 7 of the 8 data rows"),
  ("``PASSES, with limits'', graded by one global time", V9G8, "**PASSES, with limits.**"),
  ("``Criterion A, the light cone, reads FAILS for form B and for every theory of its family''", V9G8, "Criterion A, the light cone, reads **FAILS** for form B and for every theory of its family"),
- ("The criterion was chosen after the row had been graded.", V9G8, "The choice of criterion was made **after the row had been graded** under criterion A"),
  ("It was added as FAILS on both footings, then read as NOT DECIDED for form B", V9G16L, "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: FAILS on both footings.**"),
  ("It was added as FAILS on both footings, then read as NOT DECIDED for form B", V9G16N, "**G16, the Milky Way's off-plane (vertical) field from pulsar line-of-sight accelerations: NOT DECIDED for form B on both footings.**"),
  ("the exact-field reading alone FAILS, at about 2 to 4 sigma", V9PSR, "about 2 to 4 sigma against the law's vertical pull, is the honest size"),
- ("the owner answered ``Yes, move both''", V9DEC, '**"Yes, move both"**'),
  ("the graded +0.170 against the 0.15 line (bootstrap sd 0.127); alt PASSES at +0.090", V9DEC, "Printed beside G10b, permanently: the graded +0.170 against the 0.15 line (bootstrap sd 0.127). Alt PASSES (+0.090), unchanged."),
  ("the graded +0.210 / +0.189\\,dex with a Kroupa IMF against the 0.15 line", V9DEC, "Printed beside G10d, permanently: the graded +0.210 / +0.189 dex (Kroupa) against the 0.15 line."),
- ("cross the line at +0.25 / +0.75 of their sigma", V9RT10, "it goes inside the line at +0.25 sigma (inclination) or +0.75 sigma (distance)"),
  ("AGC\\,114905 needs its inclination 7.5 to 9.4 sigma below the measured value", V9RT10, "AGC 114905 needs its inclination 7.5-9.4 sigma"),
- ("So G10 as a whole still FAILS, through G10c, and the tally is unchanged.", V9DEC, "**G10 as a whole still FAILS, through G10c**"),
- ("So G10 as a whole still FAILS, through G10c, and the tally is unchanged.", V9RT10R, "| **seventeen rows by decision 12-08a** | **10** | **5** | **2** |"),
- # 15.4 the relativistic statement
  ("whose range at P9 is about 200\\,AU, ``so no static solution of the action yields the law in galaxies''", V9RTS, "At P9 the dust term's range is 1/mu_K, about 200 AU, so no static solution of the action yields the law in galaxies."),
  ("It states, as this note does: ``No registered prediction has come true.''", V9RTS, "No registered prediction has come true."),
- # 15.5 the lanes
  ("G10b canonical and G10d NOT DECIDED (RED TEAM); G10c FAILS", V9RT10, "**G10b canonical: NOT DECIDED (RED TEAM). G10c: FAILS on both footings"),
  ("as information, with measured IMFs and hot gas: +0.055 / +0.037 (G + gas), +0.111 / +0.091 (C + gas)", V9E1, "both graded rows read below the 0.15 line on both footings (G + gas +0.055 / +0.037, C + gas +0.111 / +0.091)"),
  ("EIM1 & G10d & NOT EVALUABLE (frozen)", V9E1, "# EIM1 RESULT: NOT EVALUABLE on both footings"),
  ("8\\,R$_e$ MEASURED (6 of 7); REPRODUCED", V9E2, "**8 Re MEASURED (6 of 7, readings A and B alike)**"),
  ("8\\,R$_e$ MEASURED (6 of 7); REPRODUCED", V9E3, "**LANE WORD: REPRODUCED**"),
- ("RTG13 & G13 & canonical: FAILS. alt: FAILS.", V9RT13, "**canonical: FAILS. alt: FAILS.**"),
  ("PSR1 & G16 & HALO PREFERRED (exact field)", V9PSR, "**Every row also carries the frozen flag NEITHER DESCRIBES THE DATA.**"),
  ("every row carries the flag NEITHER DESCRIBES THE DATA", V9PSR, "**Every row also carries the frozen flag NEITHER DESCRIBES THE DATA.**"),
  ("RKZ4 & G16 & NO VERDICT for form B (canonical); DEPENDS ON THE ERROR ADOPTED (alt)", V9K4, "| canonical | **NO VERDICT for form B** (E1 and E2) |"),
@@ -2584,11 +2600,10 @@ L += [
  ("RKZ5 & G16, G12 & ROUND SEPARATED", V9K5, "| canonical, bulge V | **ROUND SEPARATED** |"),
  ("the round readings fit only with a disc scale length of about 1.9 to 2.2\\,kpc", V9K5, "FITS, **INCONSISTENT** (1.91 +- 0.04)"),
  ("the round readings fit only with a disc scale length of about 1.9 to 2.2\\,kpc", V9K5, "FITS, **INCONSISTENT** (2.16 +- 0.05)"),
- ("against the star counts' 2.64 +- 0.13 kpc", V9K5, "Star counts: 2.64 +- 0.13 kpc."),
+ ("against the star counts' $2.64\\pm0.13$\\,kpc", V9K5, "Star counts: 2.64 +- 0.13 kpc."),
  ("MWH1 & G12 & BRACKETS THE FLIP", V9MWH, "**FOOTING WORD: BRACKETS THE FLIP.** The published halo-free record does not settle the footing."),
  ("the published halo-free census does not settle the footing", V9MWH, "The published halo-free record does not settle the footing."),
  ("MWK2 & G12 & every corner word HOLDS", V9MWK, "G12 corner word on MWH1's halo-free census HOLDS, on both footings"),
- ("H2 moves from $-8.97$ to $-8.01$", V9MWK, "H2 moves from −8.97 to −8.01"),
  ("Pal\\,4 FORM B CONSISTENT, FRAGILE; Pal\\,14 NOT EVALUABLE (TIDES)", V9PAL, "| **Pal 4** | R-S (static, L* 25 pc) | **FORM B CONSISTENT**; FRAGILE (f_b 0.5, h 0.2) |"),
  ("Pal\\,4 FORM B CONSISTENT, FRAGILE; Pal\\,14 NOT EVALUABLE (TIDES)", V9PAL, "| **Pal 14** | R-S | **NOT EVALUABLE (TIDES)** |"),
  ("Pal\\,4: $\\Delta\\chi^2$ (form B $-$ Newton) +1.78 / +1.82 against the 3.84 line", V9PAL, "Delta chi2 (form B − Newton) = **+1.78 / +1.82**, against the 3.84 line."),
@@ -2596,19 +2611,11 @@ L += [
  ("central +15.09 / +17.08 NEWTON PREFERRED", V9P4R, "| central (D-B, P1 1.6, f_b 0.3, E_mid, s 1, DM91) | J | +15.09 / +17.08 | 0.000 / 0.000 | NEWTON PREFERRED |"),
  ("the frozen justified corner $-0.92$ / $-0.62$ FORM B CONSISTENT", V9P4R, "| canonical | **NOT ROBUST** | justified corner: Delta **-0.92**, p_R 0.325, FORM B CONSISTENT |"),
  ("the frozen justified corner $-0.92$ / $-0.62$ FORM B CONSISTENT", V9P4R, "| alt | **NOT ROBUST** | justified corner: Delta **-0.62**, p_R 0.253, FORM B CONSISTENT |"),
- ("TTA1 & G2 & NO POWER; NO SWITCH", V9TTA, "| word | **NO POWER** | **NO POWER** |"),
- ("TTA1 & G2 & NO POWER; NO SWITCH", V9TTA, "| word | **NO SWITCH** (s < 0 from 5 to 100 pc) | **NO SWITCH** |"),
  ("the tidal-tail asymmetry does not switch on across $L_\\star$", V9TTA, "the tidal-tail asymmetry does not switch on across L*"),
- ("INV1 & G13 & (c) NEITHER on both footings", V9INV, "# INV1 RESULT: (c) NEITHER on both footings."),
  ("the hot systems' residual has no common phase-space ceiling and is not proportional to the gas", V9INV, "The residual has no common phase-space ceiling, and it is not proportional to the gas across ellipticals and clusters."),
  ("RGE2 & row 40 & BOUND: CANNOT CHANGE THE READING", V9RGE, "**BOUND: CANNOT CHANGE THE READING** (max \\|move\\| 0.0028 against 0.02)"),
  ("the Euclid wide lenses' row reads unchanged under the adopted rule, FRAGILE", V9RGE, "**ROW READING UNCHANGED UNDER THE ADOPTED RULE, FRAGILE**"),
- ("no screen key on the record passes the wide binaries, Pal\\,4 and Mars together, and the open door is empirical", V9CLX2, "no screen key on the record passes the wide binaries, Pal 4 and Mars together."),
- ("no screen key on the record passes the wide binaries, Pal\\,4 and Mars together, and the open door is empirical", V9CLX2, "The open door is empirical: P4R1 (Pal 4)"),
- ("Pal\\,4 rejects the unscreened law in every justified cell taken one factor at a time and does not reject it when the justified choices are combined", V9P4R, "every justified cell taken one factor at a time. Every such cell reads NEWTON PREFERRED."),
- ("Pal\\,4 rejects the unscreened law in every justified cell taken one factor at a time and does not reject it when the justified choices are combined", V9P4R, "It does not reject the law when the justified choices are combined."),
  ("the load-bearing input is the cluster's mass-to-light ratio", V9P4R, "These are Pal 4's M/L and whether its one detected"),
- # 15.6 the completions
  ("FAILS AT 4 (family A first fails at 2, family B at 4; family B also FAILS LOCALLY at 7)", V9CAN1, "## FINAL WORD: FAILS AT 4 (family A first fails at 2, family B at 4; family B also FAILS LOCALLY at 7)"),
  ("FAILS AT 4 (items 1, 2, 3 and 7 pass)", V9CAN2, "## FINAL WORD: FAILS AT 4 (items 1, 2, 3 and 7 pass)"),
  ("FAILS AT 2 (Cassini), on both footings; items 3 and 5b also fail", V9FQ, "## FINAL WORD: FAILS AT 2 (both footings; items 3 and 5b also FAIL)"),
@@ -2619,13 +2626,9 @@ L += [
  ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FPP, "| O6b | GRT, per-body phantom halos | **CLOSED** |"),
  ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FPP, "**CLOSED (frozen grader); D1 UNDECIDED; grader not converged**"),
  ("O3, O4a, O4b, O5a and O6b CLOSED; O5b went on to FQ1; O6a CLOSED as frozen, its grader not converged", V9FQ, "# FQ1 RESULT: the f(Q) route (FPP2's surviving cell O5b) graded at items 1-5"),
- ("NOT CONVERGED as frozen; at Newtonian order O6a is QUMOND", V9O6, "| canonical | **NOT CONVERGED**: R_inf = +2.2e-4 +- 1.05e-2 |"),
- ("NOT CONVERGED as frozen; at Newtonian order O6a is QUMOND", V9O6, "At Newtonian order O6a is QUMOND"),
  ("FAILS AT 1 on both scale choices; deposited as a note (DOI 10.5281/zenodo.24958265)", V9SBC, "## FINAL WORD: FAILS AT 1 on both scale choices (soft-side Hadamard)"),
  ("FAILS AT 1 on both scale choices; deposited as a note (DOI 10.5281/zenodo.24958265)", V9SBN, '"doi": "10.5281/zenodo.24958265"'),
  ("RGR1 & a regulated clock fold & C2 FAILS as frozen", V9RGR, "**C2 FAILS (A-UV, A-STATIC)** as frozen."),
- ("So G0 stands: no completion on the record derives rules 5 and 6.", V9CLX2, "This push graded and closed the candidate"),
- # 15.7 the deposits
  ("the Gaia DR4 first measurements (DOI 10.5281/zenodo.24808043)", "closure_2026_12_03/DR4FIRST1_first_measurements_kit/DR4FIRST1_record.json", '"doi": "10.5281/zenodo.24808043"'),
  ("the hidden-triple veto variant (DOI 10.5281/zenodo.24807968)", "closure_2026_12_02/TWV1_hidden_triple_veto_variant/deposit/TWV1_record.json", '"doi": "10.5281/zenodo.24807968"'),
  ("the KiDS isolation note (DOI 10.5281/zenodo.24848133)", "closure_2026_12_04/KIL1_kids_isolation_leakage_note_DRAFT/KIL1_record.json", '"doi": "10.5281/zenodo.24848133"'),
@@ -2633,19 +2636,369 @@ L += [
  ("whose registered label is UNDECIDED on both footings (DOI 10.5281/zenodo.24878866)", V9WBN, '"doi": "10.5281/zenodo.24878866"'),
  ("whose registered label is UNDECIDED on both footings (DOI 10.5281/zenodo.24878866)", V9WBR, "The registered Gaia DR4 wide-binary label is **UNDECIDED on both footings**"),
  ("the postulate note (DOI 10.5281/zenodo.24900125)", "closure_2026_12_06/EQN1_one_postulate_and_the_32pi_DRAFT/EQN1_record.json", '"doi": "10.5281/zenodo.24900125"'),
- # 15.8 where this leaves the form (the same numbers, repeated)
- ("G2, because it predicts Newtonian wide binaries ($\\gamma_v-1=8.1\\times10^{-6}$ at 20\\,kAU)", V9TAB, "form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU"),
- ("the HI-rich ultra-diffuse galaxies ($-0.73$ and $-0.65$\\,dex)", V9TAB, "AGC 114905 sits -0.73 dex below form B and the HUDs -0.65"),
- ("G11, KiDS lensing at 0.5 to 1.1\\,Mpc (short by +0.142 / +0.139\\,dex with rule 6's layout at P9)", V9FBR, "**+0.142 (+6.2 sigma)**"),
- ("G13, the outer cluster shear (+4.41 with statistics only)", V9TAB, "ZN4 +4.41 with statistics only"),
  ("and the stiffness P9 was chosen after the data", V9RTS, "one stiffness chosen after the data"),
- # the abstract (the same numbers)
- ("which sit 0.65 to 0.73 dex below it", V9TAB, "AGC 114905 sits -0.73 dex below form B and the HUDs -0.65"),
- ("KiDS lensing at 0.5 to 1.1 Mpc, short by 0.14 dex with rule 6's layout", V9FBR, "0.5-1.1 Mpc is short by 0.14 dex"),
- ("and the outer cluster shear, 4.41 sigma with statistics only", V9TAB, "ZN4 +4.41 with statistics only"),
- # the method paragraph: the Lean certificate
- ("It compiles against the repository's Mathlib build with no error, and its twin of a false count fails to compile.", "closure_2026_12_08/paper72_v1_9/PAPER72_v1_9_lean.out", "exit 0"),
- ("It compiles against the repository's Mathlib build with no error, and its twin of a false count fails to compile.", "closure_2026_12_08/paper72_v1_9/PAPER72_v1_9_MUTATE_lean.out", "exit 1"),
+ # the version line and the deposit of version 1.8
+ ("version 1.9, 2026-12-27 (v1.8: DOI 10.5281/zenodo.24667539", P72z, '"version": "1.8", "doi": "10.5281/zenodo.24667539"'),
+ ("Everything in this section is of 2026-12-02 to 2026-12-27, after version 1.8 was deposited (DOI 10.5281/zenodo.24667539).", P72z, '"deposition_id": 24667539'),
+ ("A draft of this version, dated 2026-12-08, was never deposited", W9CD, "The draft of version 1.9 of 8 December was never deposited"),
+ # 15.1 the standing state
+ ("it is not reachable now", V9CLX2, "Why COMPLETE SURVIVAL is not reachable now"),
+ ("it fails for small satellites, for the Milky Way and for galaxies inside clusters", W9ALG, "should be 2.4 / 2.6 times heavier in their middles than lone ones"),
+ ("it is on record only as the law of a lone galaxy from one action, for matter at rest", W9ALG, "From the afternoon of 24 December 2026 the calm-charge form"),
+ ("Form~B did not come back by that decision. Its card stays as the record of form~B", W9ALG, "Form B does not come back by this decision. Its card stays as the record of form B"),
+ ("that action was changed on 2026-12-25 and 2026-12-26", W9AAA, "From 25 December 2026 the law of a lone galaxy is on record from"),
+ ("that action was changed on 2026-12-25 and 2026-12-26", W9AEC, "2026-12-26"),
+ ("\\textbf{No complete theory is on record.} On 2026-12-24", W9CL10, "**No complete theory is on record.**"),
+ # 15.2 the gates
+ ("Since 2026-12-09 the card names the sub-row that sets the word", W9PA, "5 FAILS (G0b, G2, G10c, G11a, G13a) / 2 NOT DECIDED (G15, G16)"),
+ ("\\textbf{The tally: 9 PASSES / 5 FAILS / 3 NOT DECIDED over seventeen rows}, on each footing.", W9MD, "- canonical: **9 PASS / 5 FAILS** (G0b, G2, G10c, G11a, G12) **/ 3 NOT DECIDED** (G13a, G15, G16)"),
+ ("\\textbf{The tally: 9 PASSES / 5 FAILS / 3 NOT DECIDED over seventeen rows}, on each footing.", W9MD, "- alt: **9 PASS / 5 FAILS** (the same five) **/ 3 NOT DECIDED**"),
+ ("\\textbf{The tally: 9 PASSES / 5 FAILS / 3 NOT DECIDED over seventeen rows}, on each footing.", W9MO, "form B: canonical 9 / 5 / 3 | alt 9 / 5 / 3"),
+ ("and the action's symmetry fixes no amplitude", W9FC, "ACTION_TERM is a boundary datum; the symmetry fixes no amplitude"),
+ ("its adopted table has no outcome that reads PASSES", W9FC, "the adopted table has no PASS row"),
+ ("The gate asks for the boost of the law without a screen", W9SY, "Their band (1.16 to 1.18 / 1.19 to 1.23) is the law with the Milky Way's pull in it and no screen."),
+ ("asks for twelve well-resolved galaxies, or the eight of one new survey, and ten exist", W9FC, "10/12 strict HUDs"),
+ ("on today's numbers it would still fail", W9RHG, "D10c that met its floor would read STANDS, so G10c would still fail"),
+ ("$\\chi^2$ 199.1 / 195.8 where 73.7 is allowed", W9ER, "**199.1 / 195.8**"),
+ ("$\\chi^2$ 199.1 / 195.8 where 73.7 is allowed", W9ER, "above the line 73.7"),
+ ("by $+0.185$ / $+0.181$\\,dex at 0.5--1.1\\,Mpc and $+0.273$ / $+0.272$\\,dex at 1.3--2.7\\,Mpc", W9ER, "**+0.185 / +0.181**"),
+ ("by $+0.185$ / $+0.181$\\,dex at 0.5--1.1\\,Mpc and $+0.273$ / $+0.272$\\,dex at 1.3--2.7\\,Mpc", W9ER, "**+0.273 / +0.272**"),
+ ("Form~B is too low at every radius beyond 0.5\\,Mpc", W9ER, "model low at every radius beyond 0.5 Mpc"),
+ ("$0.0117\\pm0.0008\\,M_\\odot$\\,pc$^{-3}$, lies 3.61\\,$\\sigma$ above form~B's nearest sealed value (alt 2.34)", W9MD, "0.0117 +- 0.0008 solar masses per cubic parsec. That is 3.61 sigma above form B's nearest sealed value on canonical and 2.34 on alt"),
+ ("$0.0117\\pm0.0008\\,M_\\odot$\\,pc$^{-3}$, lies 3.61\\,$\\sigma$ above form~B's nearest sealed value (alt 2.34)", W9MO, "3.61 / 2.34 sigma"),
+ ("It can fail but not pass until the gas around clusters is measured", W9R5, "on its present reading it can no longer become a PASS"),
+ ("A pass needs an equation of the record that fixes one round shape, graded blind", W9PA, "A blind pass may give PASSES only once an equation of the record fixes the round reading's shape"),
+ ("On the adopted rules at most 11 of the 17 can be reached (the nine passes, G15 and G16), and 10 with the present theory", W9MA, "**11/17** on the adopted rules (the nine passes, G15 and G16) and **10/17** with the present theory"),
+ ("On the adopted rules at most 11 of the 17 can be reached (the nine passes, G15 and G16), and 10 with the present theory", W9MD, "The reachable maximum stays 11/17** on the adopted rules and **10/17** with the present theory"),
+ ("Seventeen of seventeen cannot be reached on either footing.", W9RH2, "the card cannot reach 17/17 on the canonical footing"),
+ # 15.3 what has moved
+ ("The draft of 2026-12-08 had 10 PASSES / 5 FAILS / 2 NOT DECIDED.", V9DEC, "10 PASSES / 5 FAILS / 2 NOT DECIDED"),
+ ("It read short by $+0.142$ / $+0.139$\\,dex at 0.5 to 1.1\\,Mpc and too high at 1.3 to 2.7\\,Mpc.", W9ER, "+0.142 / +0.139"),
+ ("It read short by $+0.142$ / $+0.139$\\,dex at 0.5 to 1.1\\,Mpc and too high at 1.3 to 2.7\\,Mpc.", W9ER, "-0.316"),
+ ("$\\chi^2$ 284.7 / 274.0, or 378.7 / 363.8 with the masses exactly as published", W9R32, "**284.7 / 274.0**"),
+ ("$\\chi^2$ 284.7 / 274.0, or 378.7 / 363.8 with the masses exactly as published", W9R32, "**378.7 / 363.8**"),
+ ("an addendum signed 46.9 hours after the number it grades", W9JD, "signed 46.9 h after the number it grades"),
+ ("reads $0.130\\pm0.014$\\,dex above published X-ray gas on 11 clusters", W9JD, "reads 0.130 +- 0.014 dex above"),
+ ("the reading registered on 2026-12-09 stands at $+3.663$ / $+3.662$", W9JD, "still reads +3.663 / +3.662"),
+ ("$p$ 0.16 / 0.27 at $h$ 0.672 / 0.686, in a test that is fragile", W9JR, "p 0.16 / 0.27"),
+ ("Rule 5 gives a hot system 5.41 times the baryons that \\emph{fell in}.", W9R5, "5.41 times the baryons that **fell into it**"),
+ ("a cluster row can read FAILS or NOT FALSIFIED (ONE-SIDED), never a pass", W9R5, "2. A cluster row can read FAILS or NOT FALSIFIED (ONE-SIDED). It cannot read PASS"),
+ ("so clusters count neither for form~B nor against it", W9R5, "4. Rule 5 as written gives clusters the same masses as standard cosmology, to within what the data can separate (CLD01). Clusters therefore count neither for form B nor against it."),
+ ("This was decided after the results were known, and it is a weaker claim, not a better fit.", W9R5, "It is a weaker claim, not a better fit"),
+ ("($\\chi^2$ 7.72 / 7.01 against 7.24 for the best halo predicted in advance)", V9TAB, "chi2 form B 7.72 against the best predicted halo 7.24 (canonical), 7.01 against 7.24 (alt)"),
+ ("the gate would still pass form~B at least 87 times in 100", W9MN, "at least 87 times in 100"),
+ ("The density near the Sun was registered on 2026-11-24, before the data, as a row that can count against form~B and never for it", W9PS, "OWNER DECISION, 2026-11-24b (pre-data)"),
+ ("The density near the Sun was registered on 2026-11-24, before the data, as a row that can count against form~B and never for it", W9MD, "The row was registered on 24 November, before the data."),
+ ("the gate's rule of 2026-12-21 had left it out, and it was counted with the result known", W9MD, "The rule of 21 December counts speeds only"),
+ ("The error of the density holds no systematic part, and 0.0006 more would lift the label.", W9MD, "Its error holds no systematic part, and 0.0006 more would lift the label."),
+ ("would probably not count against alt if the paper used the star counts it cites", W9SW, "The alt vote needs 174.7 or less, so it goes."),
+ ("$217.9\\pm2.8$ and $214.9\\pm3.5$\\,km\\,s$^{-1}$, lie 4.7 and 2.9\\,$\\sigma$ above form~B on canonical", W9MW, "V(20 kpc) = 217.9 +- 2.8 km/s lies 4.7 sigma above form B canonical"),
+ ("$217.9\\pm2.8$ and $214.9\\pm3.5$\\,km\\,s$^{-1}$, lie 4.7 and 2.9\\,$\\sigma$ above form~B on canonical", W9MW, "V(20 kpc) = 214.9 +- 3.5 lies 2.9 sigma above canonical"),
+ ("A kill counts only if at least one comparison model survives the same line", W9SV, "a G16 kill counts only if some comparison model survives the same line"),
+ # 15.4 the scorecard
+ ("EQUALS THE LAW & 14 / 14 & 14 / 14\\\\", CJS29, "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 3; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 5; FAILS ON COVERAGE ONLY 1. Total 45."),
+ ("EQUALS THE LAW & 14 / 14 & 14 / 14\\\\", CJS29, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45."),
+ ("EQUALS THE LAW & 14 / 14 & 14 / 14\\\\", CJS, "Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 4; FAILS ON COVERAGE ONLY 1. Total 45."),
+ ("EQUALS THE LAW & 14 / 14 & 14 / 14\\\\", CJS, "Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 5; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 2; FAILS ON COVERAGE ONLY 1. Total 45."),
+ ("NO POWER & 9 / 10 & 9 / 10\\\\", CJS, "NO POWER 9; FAILS 4"),
+ ("DEPENDS ON AN UNTESTED ASSUMPTION & 6 / 6 & 6 / 6\\\\", CJS, "DEPENDS ON AN UNTESTED ASSUMPTION 6"),
+ ("PASSES & 5 / 3 & 4 / 2\\\\", CJS29, "PASSES 5; FAILS ON COVERAGE ONLY 1"),
+ ("PASSES & 5 / 3 & 4 / 2\\\\", CJS, "PASSES 4; FAILS ON COVERAGE ONLY 1"),
+ ("NOT GRADED FOR THIS FORM & 4 / 4 & 4 / 4\\\\", CJS, "NOT GRADED FOR THIS FORM 4"),
+ ("FAILS & 3 / 4 & 4 / 5\\\\", CJS29, "NO POWER 9; FAILS 3; PASSES TRIVIALLY 3"),
+ ("FAILS & 3 / 4 & 4 / 5\\\\", CJS, "NO POWER 10; FAILS 5; PASSES TRIVIALLY 3"),
+ ("PASSES TRIVIALLY & 3 / 3 & 3 / 3\\\\", CJS, "PASSES TRIVIALLY 3"),
+ ("FAILS ON COVERAGE ONLY & 1 / 1 & 1 / 1\\\\", CJS, "FAILS ON COVERAGE ONLY 1"),
+ ("so the counts are now PASSES 4 / 2, NO POWER 9 / 10 and FAILS 4 / 5", CJS, "NO POWER 10; FAILS 5"),
+ ("The fails on both footings are row 20, the outer cluster shear; row 25, the weak-lensing amplitude; row 35, the ultra-faint satellites; and row 36, four low dwarfs. On alt row 21", W9BCS, "on both footings are 20, 25, 35 and 36; on alt also 21."),
+ (W9SAT, W9DS, "**+1.178 [+0.389, +2.050]**"),
+ (W9SAT, W9DS, "**+1.177 [+0.379, +2.024]**"),
+ ("With $L_\\star=25$\\,pc in, and DSB1's own program and budget of systematic errors", W9DS, "**L* = 25 pc, graded**"),
+ ("Eight other ways of treating them read the same.", W9DS, "| strong tide | +1.393 [+0.500, +2.419] | +1.373 [+0.466, +2.428] |"),
+ ("The fail comes back between 4 and 6\\,pc, while the outer star clusters need at least 13.1 / 13.7\\,pc", W9DS, "The fail comes back between 4 and 6 pc"),
+ ("The fail comes back between 4 and 6\\,pc, while the outer star clusters need at least 13.1 / 13.7\\,pc", W9DS, "The least that SYN17 found for the outer star clusters is 13.1 / 13.7 pc. No L* on record serves both."),
+ ("DSB2 is not blind and is one program.", W9DS, "**Not blind**"),
+ ("and DSB2 finds the same with the stiffness in", W9D37, "put it in and finds the same word"),
+ ("row 12's late types go from consistent with the layout to a miss of it in the primary design", W9OD, "go from CONSISTENT to MISSES (data above) on both footings, and row 13's post hoc PASSES becomes"),
+ ("0.573 [0.506, 0.624] / 0.613 [0.515, 0.667] at $R_{500}$", W9R6, "0.573 [0.506, 0.624]"),
+ ("0.573 [0.506, 0.624] / 0.613 [0.515, 0.667] at $R_{500}$", W9R6, "0.613 [0.515, 0.667]"),
+ ("the groups are 2.10 / 1.97 times as heavy as the form says", W9R6, "| measured over predicted mass at R2500 (reported, no word) | **2.10 / 1.97** |"),
+ # 15.5 the decisions of the first week
+ ("\\textbf{The dust stiffness (2026-12-03): $\\mu_K=10^9$ per Mpc}, where the form had been held below 0.1 per Mpc", V9P9, "from v3s's mu_K < 0.1 per Mpc (P0) to **mu_K = 1e9 per Mpc (P9)**"),
+ ("with P9 no static solution of the action gives the law in galaxies, and rules 4 and 6 put it there", V9RTS, "the law's reduction from the action holds at mu_K = 0, so at P9 the galaxy regime rests on rules 4 and 6"),
+ ("The rule itself dates from 2026-09-26; it was applied to this row after the row had been graded.", W9RH2, "has been Carl's dated rule since 2026-09-26"),
+ ("the slow gravitational clumping that the action alone shows at P9, which only rule 6 keeps out of the Solar System", V9G8, "the action alone clumps on long wavelengths at P9; only rule 6 keeps the cold component"),
+ ("The row was made a gate after it had been graded.", V9G16L, "**made a gate after it had been graded**"),
+ # 15.7 and 15.8 the lanes
+ ("FBR1 & G11a & G11a FAILS / FAILS with rule 6 at P9", V9FBR, "**G11a after the rule's own fix: FAILS / FAILS, every R_3 variant.**"),
+ ("its numbers, $\\chi^2$ 319 / 317, are those the correction of 2026-12-10 replaces", W9ER, "319.0 / 316.9"),
+ ("ISO1 & G11a & FAILS / FAILS", W9ISO, "**G11a with isolation-conditioned inputs: FAILS (canonical) / FAILS (alt).**"),
+ ("CRL1 & G11a & FAILS EVEN AT THE UPPER BOUND", "closure_2026_12_03/CRL1_correlated_component_g11a/RESULT.md", "# CRL1 result: G11a FAILS EVEN AT THE UPPER BOUND (canonical / alt)"),
+ ("RTG13 & G13a & canonical: FAILS. alt: FAILS.", V9RT13, "**canonical: FAILS. alt: FAILS.**"),
+ ("INV1 & G13a & (c) NEITHER on both footings", V9INV, "# INV1 RESULT: (c) NEITHER on both footings."),
+ ("KO3 & row 12 & NOT REPAIRED on both footings", W9KO, "| **instrument label** | **NOT REPAIRED** (the ladder's rung 2 fails KA-R2) | **NOT REPAIRED** |"),
+ ("no screen key on the record passes the wide binaries, Pal\\,4 and Mars together.", V9CLX2, "no screen key on the record passes the wide binaries, Pal 4 and Mars together."),
+ ("G11R1 & G11a & GRADERS RECONCILED", W9G11, "1. **GRADERS RECONCILED.**"),
+ ("REGRADED; seventeen of seventeen: no, on neither footing", W9RH1, "**Word: REGRADED.**"),
+ ("REGRADED; seventeen of seventeen: no, on neither footing", W9RH2, "**Verdict: no, on neither footing.**"),
+ ("GDC1 & G13a & RAW ROUTE READS HIGH", W9GD, "# GDC1: RAW ROUTE READS HIGH. On 11 clusters"),
+ ("LSC1 & G13a & DOES NOT CLOSE: KiDS, HSC, XXL, eFEDS [FRAGILE]", W9LS, "**DOES NOT CLOSE: KiDS, HSC, XXL, eFEDS [FRAGILE]**"),
+ ("JCF1 & clusters & CONSISTENT [FRAGILE] [LOW POWER] & 17 rows together", W9JR, "Corrected, 17 rows"),
+ ("MGR1 & G12 & PASSES; COULD NOT FAIL", W9MR, "**COULD NOT FAIL**: Delta -0.7 to -2.0"),
+ ("SWP1 & G12 & NOT DECIDED / FAILS & 295 papers since Gaia DR4; one new vote", W9SW, "# SWP1 RESULT: 295 papers since the Gaia DR4 release; one new vote on the Milky Way gate"),
+ ("DR4LIT7 & G12 & EXCLUDED (vertical) / NO VERDICT", W9LIT, "0.0117 ± 0.0008 M⊙ pc⁻³ (Khoperskov et al., abstract) | **EXCLUDED (vertical)** | **NO VERDICT FOR FORM B** |"),
+ ("ZUD1 & G10c & NO VERDICT & 112 other gas-rich ultra-diffuse galaxies: $-0.627$ / $-0.666$\\,dex", W9Z, "the 112 HI-detected ultra-diffuse galaxies"),
+ ("ZUD1 & G10c & NO VERDICT & 112 other gas-rich ultra-diffuse galaxies: $-0.627$ / $-0.666$\\,dex", W9Z, "reads -0.627 [-0.758, -0.516] (canonical) and -0.666"),
+ ("$-0.170$ / $-0.209$ in the paper's own", W9Z, "-0.170"),
+ ("$-0.170$ / $-0.209$ in the paper's own", W9Z, "-0.209"),
+ ("R6W1 & row 17 & NO POWER / NO POWER", W9R6, "scorecard row 17 stays NO POWER / NO POWER"),
+ ("DSB2 & row 35 & B FAILS HIGH / B FAILS HIGH", W9DS, "**Milky Way ultra-faints (31 + 9 limits)**"),
+ ("none of 506 measured discs reaches beyond $R_3$; the nearest reaches 0.88 of it", W9DF, "Of the 506 discs behind that lag"),
+ ("none of 506 measured discs reaches beyond $R_3$; the nearest reaches 0.88 of it", W9DF, "The nearest one reaches 0.88 of it"),
+ ("SMD3 & none & LAG SHOWS / LAG SHOWS & gas-rich discs against the law, 506 discs; not a fresh test", W9SM, "| **A**, the whole record | 506 | no |"),
+ ("HBM5 & none & LOW, FRAGILE / LOW & 143 gas-rich ultra-diffuse galaxies, two repaired programs", W9HB, "| A + C, 143 galaxies | first program, repaired | second program, repaired |"),
+ ("MBF & none & no state in which a falling body keeps its charge", W9MB, "At mu_K = 0, a body that falls freely in a host has no state in which it keeps its charge"),
+ ("FRB1 & none & NOT DEFINED by form B's rules", W9FR, "FRB1 result: NOT DEFINED by form B's rules"),
+ ("SYN17 & none & COSTS NO GATE / COSTS NO GATE", W9SY, "| **C. The card** | **COSTS NO GATE** | **COSTS NO GATE** |"),
+ # 15.9 the completions and 15.10 what is open
+ ("Thirty-four lanes and one quick look of 2026-12-21 and 2026-12-22 (NWT)", W9NWT, "Thirty-four lanes and one quick look tried new ways to a theory"),
+ ("star masses and tilts can lean together, so it is weaker than its error suggests", W9SM, "so 5 is too strong"),
+ ("it shrinks to $-0.023$ / $-0.025\\pm0.008$", W9SMO, "n 506  slope -0.023 +- 0.008"),
+ ("it shrinks to $-0.023$ / $-0.025\\pm0.008$", W9SMO, "n 506  slope -0.025 +- 0.008"),
+ ("the pull reads 0.48 to 0.49 of the law's on canonical, fragile, and 0.43 to 0.45 on alt", W9HB, "That is 0.48 to 0.49 (canonical) and 0.43 to 0.45 (alt) of the law's pull."),
+ ("they differ by more than 25 per cent in 18 of 18 cells", W9FR, "They differ by more than 25 per cent in 18 of 18 cells."),
+ ("The rules fix how much halo there is, not how it answers a push.", W9FR, "They fix how much halo there is, not how it answers a push."),
+ ("rises to 28.4 / 29.2\\,pc if Pal\\,14 counts", W9SY, "the least L* rises to 28.4 / 29.2 pc if Pal 14 counts"),
+ ("In 10,728 discs no outside pull is seen", W9OP, "no outside pull is seen in 10,728 discs"),
+ ("no action on record contains the rule", W9SY, "What is missing is an action that contains it."),
+ # 15.11 the deposits
+ ("in the paper on $\\kappa$, version 1.24 (DOI 10.5281/zenodo.25688914)", W9FL, "10.5281/zenodo.25688914"),
+ # 15.13 where this leaves the form
+ ("too low by 0.18 to 0.27\\,dex beyond 0.5\\,Mpc", W9ER, "**+0.185 / +0.181**"),
+ ("and the stiffness P9 was chosen after the data. With that stiffness", V9RTS, "one stiffness chosen after the data"),
+ # the header, the abstract, the change note
+ (W9ABS, W9MO, "form B: canonical 9 / 5 / 3 | alt 9 / 5 / 3"),
+ ("where it is 0.18 to 0.27 dex too low between 0.5 and 2.7 Mpc", W9ER, "**+0.273 / +0.272**"),
+ ("the faintest satellites are pulled 1.18 dex harder than it says", W9DS, "**+1.178 [+0.389, +2.050]**"),
+ ("gates: 9 PASSES, 5 FAILS and 3 NOT DECIDED, on both footings. \\textbf{Against the form:}", W9MO, "form B: canonical 9 / 5 / 3 | alt 9 / 5 / 3"),
+ # the dated additions to earlier sections
+ ("at matter level it passes on canonical, 2.87, and fails on alt, 6.37, against 4", CJS, "2.87"),
+ ("at matter level it passes on canonical, 2.87, and fails on alt, 6.37, against 4", CJS, "6.37"),
+ ("Row 17 then reads 0.573 / 0.613 at $R_{500}$ and has no power, and at $R_{2500}$, where no row looks, the groups are 2.10 / 1.97 times as heavy as the form says", W9R6, "**2.10 / 1.97**"),
+ ("The rule that was owed was decided on 2026-11-24, before the data: there is no fallback.", W9PF, "OWNER DECISION, 2026-11-24 (pre-data): no fallback"),
+ ("one of the decisions above was reversed and rows of the Milky Way were registered for form~B", W9PS, "This file reverses Q9 (a) for the rows below and nothing else."),
+ ("At the dust stiffness chosen on 2026-12-03 the action alone clumps slowly on long wavelengths", V9G8, "the action alone clumps on long wavelengths at P9"),
+ ("its dated notes run to 2026-12-27", W9BCS, "**Note 2026-12-27: the faintest satellites fail.**"),
+ ("since 2026-12-27 the row reads FAILS for them; M31's bright dwarfs keep NO POWER", CJS, "**The word is the ultra-faints'; M31's bright dwarfs"),
+ # our own estimates
+ ("(xxxvi) For six weeks row 37 kept a PASSES that its blind program did not support", W9D37, "The same blind program took a FAILS off this scorecard on 14 November, on row 35. The PASSES beside it stayed."),
+ ("(xxxvii) Pages of the record said that the lag of gas-rich discs does not test form~B.", W9DF, "Pages of this record, and the flagship paper up to version 1.23, said that the lag of gas-rich discs"),
+ # the method paragraph: the Lean file
+ # numbers that come back a second time, or stand alone in a sentence
+ ("its $\\chi^2$ 199.1 / 195.8 are the row's numbers since the correction", W9ER, "By that definition the row's numbers are ISO1's."),
+ ("its $\\chi^2$ 199.1 / 195.8 are the row's numbers since the correction", W9ER, "**199.1 / 195.8**"),
+ ("The draft's $+4.41$ is an older stack with statistics only.", V9TAB, "ZN4 +4.41 with statistics only"),
+ ("and with all stars 0.15\\,dex heavier it shrinks", W9SMO, "stars 0.15 dex heavier                           n 506  slope -0.023 +- 0.008"),
+ ("In 143 of them the pull reads", W9HB, "A + C, 143 galaxies"),
+ ("over all 506 discs read so far", W9SM, "506 discs"),
+ ("At P9 the dust term's range is about 200\\,AU, so the stiffness", V9RTS, "At P9 the dust term's range is 1/mu_K, about 200 AU"),
+ ("the vertical force's radial profile, 43 rows", V9K4, "43 rows, no fitted parameter"),
+ ("since 2026-12-03 the form uses one stiffness, $\\mu_K=10^9$ per Mpc", V9P9, "**mu_K = 1e9 per Mpc (P9)**"),
+ ("Isolated lenses FAIL it out to 2.7\\,Mpc, where it is too low at every radius beyond 0.5\\,Mpc", W9ER, "model low at every radius beyond 0.5 Mpc"),
+ ("Form~B passes 9 of the seventeen gates, on both footings.", W9MD, "**9 PASS / 5 FAILS** (G0b, G2, G10c, G11a, G12)"),
+ # G0b's second word, the two choices of 2026-12-21 for the Milky Way, and the paper on kappa
+ ("reads the share 5.41 as a free starting value, which the action need not give", W9FREE, "- **5.41** (the cosmic cold share) is a free initial condition of the theory."),
+ ("records the gate as ``NO-GO (PROVEN)''", W9FREE, "- **G0b** is recorded as **NO-GO (PROVEN)**: the action cannot deliver rule 6's charge from its own dynamics in the conserved-charge class"),
+ ("On the gate's own letter the word stays FAILS, and the card prints FAILS, POSTULATED. Both words are fails.", W9G0, "Both words are fails."),
+ ("Form~B's prediction near the Sun is now the round reading of its halo and no longer the flattened one", W9RND, "form B's local Milky Way prediction is the round reading"),
+ ("Two choices of 2026-12-21, both made after the data were seen", W9RND, "**Made after the data were seen.**"),
+ ("Two choices of 2026-12-21, both made after the data were seen", W9RMV, "**Made after the data were seen.**"),
+ ("that takes away a miss of 5.6 / 6.3\\,$\\sigma$ in the column of matter within 1.1\\,kpc of the plane, and leaves the density's", W9RND, "5.6σ (canonical) and 6.3σ (alt) above Khoperskov's"),
+ ("that takes away a miss of 5.6 / 6.3\\,$\\sigma$ in the column of matter within 1.1\\,kpc of the plane, and leaves the density's", W9RND, "**3.6σ above: still EXCLUDED (vertical) under MWB1's kill rule**"),
+ ("which runs 4 to 6 per cent faster than the law itself from 5 to 12\\,kpc", W9RMV, "runs 4 to 6 per cent faster than that law from 5 to 12 kpc"),
+ ("or the eight of one new survey, and ten exist", W9PA, "FRIDA II's graded objects (i_HI >= 35 deg, FRD1's graded set of 8)"),
+ # ---- after the two readers of 2026-12-27: 15.1 and 15.2
+ ("The next step, COMPLETE SURVIVAL, would need one covariant action, rules 5 and 6 derived, every gate graded and no standing fail unexplained", V9CLX2, "one covariant action, rules 5 and 6 derived, every gate graded, no standing fail unexplained"),
+ ("(one action, in which the cold dark energy is held up by a push of its own), took form~B's place as the theory on record.", W9ANF, "It takes the place of form B and its six rules of 29 November."),
+ ("to 10\\,AU, for a Sun at rest (Section~15.9)", W9MV, "**G3** and **G9** (both footings). With mu_K in the operator, the core that collects around the Sun as it moves"),
+ ("The record uses 24\\,pc, and 25 in later lanes.", W9SY, "(adopted: 24 pc)"),
+ ("The record uses 24\\,pc, and 25 in later lanes.", V9P9, "L* 25 pc"),
+ ("the pull may lie at most 0.10\\,dex below form~B, at the upper 95\\,\\% end.", W9PX, "Line -0.10 on the 105-HUD upper 95 % end"),
+ ("lie at $-0.422$ / $-0.459$ (upper ends $-0.285$ / $-0.323$)", W9PX, W9JHUD),
+ ("and AGC\\,114905 at $-0.658$ / $-0.697$; in the record's older recipe at $-0.65$ / $-0.69$ and $-0.73$ / $-0.77$", W9PX, W9JAGC),
+ ("and AGC\\,114905 at $-0.658$ / $-0.697$; in the record's older recipe at $-0.65$ / $-0.69$ and $-0.73$ / $-0.77$", V9RT10, "Outer Delta -0.7265 / -0.7652"),
+ ("and AGC\\,114905 at $-0.658$ / $-0.697$; in the record's older recipe at $-0.65$ / $-0.69$ and $-0.73$ / $-0.77$", V9RT10, "-0.647 / -0.686"),
+ ("Standard halos miss them too.", W9Z, "LCDM like for like FAILS LOW in all eight combinations (-0.544 to -0.690)"),
+ ("$169.5\\pm3.0$\\,km\\,s$^{-1}$, lies 4.7\\,$\\sigma$ below the band sealed for form~B before the data (canonical 2.2).", W9SW, "That is 169.5 +- 3.0, 167.7 +- 2.9 and 168.0 +- 3.3 km/s."),
+ ("$169.5\\pm3.0$\\,km\\,s$^{-1}$, lies 4.7\\,$\\sigma$ below the band sealed for form~B before the data (canonical 2.2).", W9SW, "4.7, 5.5, 4.8 sigma: against"),
+ ("With the Sagittarius stream cut out in two other ways it is 5.5 and 4.8 (2.9 and 2.5).", W9SW, "2.2, 2.9, 2.5 sigma: no vote against"),
+ ("With the Sagittarius stream cut out in two other ways it is 5.5 and 4.8 (2.9 and 2.5).", W9SW, "for three ways of cutting out the Sagittarius stream"),
+ ("$+2.19$\\,$\\sigma$ above Newton (canonical), $+2.75$\\,$\\sigma$ (alt), against a line of 3.", W9GC, "(3-sigma lines not reached: +2.19 / +2.75 sigma from Newton with the full error)"),
+ ("the exact-field reading, in which the cold component hugs the disc, FAILS by itself and is printed beside", V9G16N, "**The exact-field (disc-hugging) reading alone FAILS on both footings.**"),
+ ("form B does not fix the vertical field; the exact-field reading, in which", V9G16N, "Reason: form B does not fix the shape of the cold component around a disc"),
+ ("Ordinary halos, graded on the same card (HEQ1), fail G2, G10c, G11a and G12 as well.", W9HE, W9HAL),
+ ("Ordinary halos, graded on the same card (HEQ1), fail G2, G10c, G11a and G12 as well.", W9HE, W9HAB),
+ ("Ordinary halos, graded on the same card (HEQ1), fail G2, G10c, G11a and G12 as well.", W9HE, "- **G10** fails with either halo through G10c"),
+ ("a card made for information reads 13 passes, four of them fragile (FTC1, 2026-12-23, before the density near the Sun was counted)", W9FT, "form B passes 13 of 17 gates, four of them fragile"),
+ ("a card made for information reads 13 passes, four of them fragile (FTC1, 2026-12-23, before the density near the Sun was counted)", W9FT, "This page's G12 counts speeds only and has not been redone."),
+ # 15.3
+ ("and the record's own conditions leave no action outside that class", W9FREE, "and the record's own clues admit no action outside that class"),
+ ("(whether that list of conditions is complete has not been audited)", W9G0, "the 13-clue set is complete (unaudited, MGL17"),
+ ("with the red lenses as heavy as the motions of their stars ask it shrinks, to 168 / 175 (ETM1)", W9ET, "| form B | 284.7 / 274.0 | 175 / 181 | 154 to 254 / 171 to 254 | **168 / 175** |"),
+ ("Of its lenses with an exact one, 85 per cent have a neighbour that an exact rule would forbid", W9EN, "85 of 100 lenses have a neighbour that the rule forbids"),
+ ("and whether that changes the light they bend cannot be told (ENV2)", W9EN, "Does the company change the light bending? We cannot tell."),
+ ("the miss is much smaller, $+0.085$ / $+0.082$\\,dex at 0.5 to 1.1\\,Mpc and none farther out on the newest shear", W9KL, "Legacy +0.085 / -0.005 canonical, +0.082 / -0.006 alt"),
+ ("but that cut also picks emptier lines of sight; the gate FAILS there too, FRAGILE (KLG1)", W9KS, "Host-free selects emptier sight lines."),
+ ("but that cut also picks emptier lines of sight; the gate FAILS there too, FRAGILE (KLG1)", W9KL, "| canonical | **FAILS AROUND HOST-FREE LENSES ON THE NEW SHEAR**, FRAGILE |"),
+ ("(rules of 2026-12-09 and 2026-12-16). The one published stack around lenses isolated by exact distances had been read before its rule was written and may not set it.", W9PX, "| no D11a (today) | | FAILS; SHARED FAIL |"),
+ ("(rules of 2026-12-09 and 2026-12-16). The one published stack around lenses isolated by exact distances had been read before its rule was written and may not set it.", W9RG, "Li et al. v1 is excluded as the cell's first grade because it was seen before the cell was written"),
+ ("This record's reading of it is SPLIT; the ratio near 1 printed for it", W9A3, "SPLIT on both footings"),
+ ("put right the data read $1.20\\pm0.11$ / $1.19\\pm0.11$ times form~B at 0.5 to 1.1\\,Mpc", W9N12, "| **1.20 +- 0.11** | **1.19 +- 0.11** |"),
+ ("if red galaxies are 0.15\\,dex heavier than published, which is assumed (NWT12)", W9N12, "**The ratio rests on the early-type +0.15 dex, which is assumed, not measured.**"),
+ ("with a tighter scale for the gas $p$ is 0.19 if KiDS's is and 0.003 if HSC's is", W9JR, "p is 0.19 if KiDS's scale is right and 0.003 if HSC's is"),
+ ("a cluster may hold more cold mass than its present baryons imply, because it may have lost gas, but not less", W9R5, "It is kept as the **floor**: the least mass the rule allows a cluster of measured baryons."),
+ ("By this project's own reckoning, made after the result was seen, the mass inside 50\\,kpc", W9MA, "This was worked out by this project after the vote was seen"),
+ ("It covers those rows only and is not carried to gate G16", W9G16, "because the decision is not extended to G16"),
+ ("goes against the round readings in three of four cells", W9G16, "would read **FAILS, FORM B ONLY at E1 on both footings and at E2 on canonical**"),
+ ("faster than the law itself from 5 to 12\\,kpc and 2 per cent at 20", W9RMV, "2 per cent at 20 kpc and below 1.5 per cent beyond 26 kpc"),
+ ("drawn in by its galaxy, by the mass inside 50\\,kpc; left bare, by the speed at 20\\,kpc and the density as well", W9MO, "tightened halos: density 0.00899 to 0.01019, 1.88 sigma off: not against. Speeds only: FAILS. **FAILS**, at: P5_V50"),
+ ("drawn in by its galaxy, by the mass inside 50\\,kpc; left bare, by the speed at 20\\,kpc and the density as well", W9MO, "halos: density 0.00569 to 0.00626, 6.80 sigma off: against. Speeds only: FAILS. **FAILS**, at: P2_V20, P5_V50, density near the Sun"),
+ ("Halos predicted for the Milky Way in advance, or fitted to older data of it, agree with that mass.", W9SW, "| halo fitted to older data | 171.0 to 176.9 km/s | 0.5, 1.1, 0.9 sigma |"),
+ ("Halos predicted for the Milky Way in advance, or fitted to older data of it, agree with that mass.", W9SW, "| halo predicted in advance | 169.7 to 192.6 km/s | 0.1, 0.7, 0.5 sigma |"),
+ # 15.4 and 15.5
+ ("by the kindest of three assumptions on their stars, so no $L_\\star$ on record serves both", W9SY, "| over the three star-mass priors | 13.1 to 28.4 | 13.7 to 29.2 |"),
+ ("No blind program has tested these satellites with the stiffness in", W9D35, "No blind build has tested these satellites with the stiffness in"),
+ ("and one that did not find the fail would take the word away", W9D35, "A second, blind program with the stiffness in that does not find the fail. Then the rule of 13 November applies."),
+ ("Rule 6 does not say in words that the law's halo carries the stiffness inside a satellite", W9DS, "does not spell out that the law carries the stiffness inside a satellite"),
+ ("read without it the row has no power, but then the star clusters of G6 fail", W9DS, "but then G6 has to be read without it too, and the star clusters fail"),
+ ("times as heavy as the form says (1.57 / 1.52 in a blind check with its own share of stars)", W9R6, W9TW),
+ ("P9 passes seven, all but the weak-lensing amplitude, and the old value none", V9STF, "P9 has 7 PASSES and 1 FAILS (C4); P0 has 0 PASSES and 8 FAILS."),
+ ("At the old value the component is not cold: in the early universe it is a stiff fluid.", V9STF, W9COLD),
+ ("At the old value the component is not cold: in the early universe it is a stiff fluid.", V9STF, "In the early universe it is a stiff fluid that dominates everything."),
+ ("The cosmology rows of versions 1.0 to 1.8 were computed for cold dust, so they did not hold for the form as it then stood", V9P9, "rested on a dust premise P0 did not meet (STF1)"),
+ ("at P9 it rests on a bound worked out for $\\mu_K=0$ and on the leading terms of the equations", V9G8, "the P9 word rests on the mu_K = 0 operator bound and the P9 principal symbol"),
+ # 15.7 and 15.8
+ ("KLG1 & G11a & FAILS AROUND HOST-FREE LENSES ON THE NEW SHEAR, FRAGILE", W9KL, "| alt | **FAILS AROUND HOST-FREE LENSES ON THE NEW SHEAR**, FRAGILE |"),
+ ("MVS1 & G2, G3, G9 & STATIC ONLY, MOTION NOT TESTED", W9MV, "**STATIC ONLY, MOTION NOT TESTED:**"),
+ ("Pal\\,4 rejects the unscreened law when any one doubtful input is changed alone, and does not reject it when the justified changes are combined", V9P4R, "every justified cell taken one factor at a time. Every such cell reads NEWTON PREFERRED."),
+ ("Pal\\,4 rejects the unscreened law when any one doubtful input is changed alone, and does not reject it when the justified changes are combined", V9P4R, "It does not reject the law when the justified choices are combined."),
+ ("ENV2 & G11a & CANNOT TELL & are the lenses alone? 85 per cent", W9EN, "The gate's lenses are NOT alone: 85 per cent have a forbidden neighbour seen."),
+ ("ETM1 & G11a & NOT DECIDED / NOT DECIDED", W9ET, "NOT DECIDED, on both footings, by the frozen words"),
+ ("with two DES rows that failed a check put back 0.002 / 0.004, and standard cosmology fails there too", W9CL, "| headline with the two DES rows, 20 rows | 42.6 (0.002) / 40.6 (0.004) | 47.3 (0.001) / 47.6 (< 0.001) |"),
+ ("CLR1 & G0b & CLOSED AS FAR AS THE DATA GO", W9CR, "| **Only those of the rule fixed beforehand** | **CLOSED AS FAR AS THE DATA GO** |"),
+ ("HEQ1 & the card & BETTER / BETTER; WORSE if G0b and G7 are both read against it", W9HE, "canonical now reads BETTER too"),
+ ("FTC1 & the card & 13 of 17, four of them fragile", W9FT, "passes 13 of 17 gates, four of them fragile. One is strained (G13a) and three fail (G0b, G2, G10c)"),
+ # 15.9 and 15.10
+ ("None of the 506 discs read reaches beyond $R_3$. So for a lone disc form~B asks for the speed of the law on ordinary matter alone", W9DF, "none has a measured ring beyond R_3"),
+ ("the slope is $-0.041$ / $-0.043\\pm0.009$, about 9 per cent less speed for a tenfold rise in gas over stars", W9SM, "-0.041 / -0.043 +- 0.009: LAG SHOWS, not fragile"),
+ ("the slope is $-0.041$ / $-0.043\\pm0.009$, about 9 per cent less speed for a tenfold rise in gas over stars", W9SM, "a tenfold rise in gas over stars goes with about 9 per cent less speed at the edge"),
+ ("while with all stars as much lighter it grows", W9SM, "With all stars 0.15 dex lighter, A reads STEEPER THAN THE LAG in both programs."),
+ ("The 54 newest discs alone cannot tell.", W9SM, "| **N**, the new discs alone | 54 | yes | +0.015 / +0.013 +- 0.053: CANNOT TELL"),
+ ("the gate's own reads about 1.3 times as much in dex, and the record's older one about twice", W9HB, "LOW, FRAGILE, **-0.314** [-0.472, -0.149]"),
+ ("the gate's own reads about 1.3 times as much in dex, and the record's older one about twice", W9PX, W9JHUD),
+ ("That was computed for $\\mu_K=0$ only, not at P9, and there dwarfs fit worse in every reading.", W9MB, "P9 is not evaluated"),
+ ("That was computed for $\\mu_K=0$ only, not at P9, and there dwarfs fit worse in every reading.", W9MH, "- **Dwarfs:** WORSE in every reading."),
+ ("the floor on $L_\\star$ from G6 no longer follows", W9MV, "its L* floor (21.68 / 22.85 pc), which G1, G2 and G3 import, no"),
+ ("By a decision of 2026-12-05 the rows of satellites and star clusters keep their grading at rest, and whether they should is undecided.", W9CQ, "Every scorecard row keeps its current word, and the hosted rows keep their static grading."),
+ ("which agrees with the rules, and equally with ordinary gravity and halos", W9OP, "- **Newton's and Einstein's gravity with ordinary halos says the same**"),
+ ("About twenty lanes of 2026-12-22 asked whether a clock of form~B's own kind, at any stiffness, can make its halos. No such equation was found.", W9CR, "about twenty lanes asked whether the theory's own equation, one field that works like a clock, can make those halos"),
+ ("the last two candidates are not shut cleanly", W9CR, "**No such equation was found, and the tests fixed beforehand do not shut the last two candidates cleanly."),
+ ("the simulated sky used for lone pairs is in doubt (closing page CLR1 with its addendum 2)", W9CR2, "the simulated sky of lone pairs: IN DOUBT"),
+ # 15.12 and 15.13
+ ("two of them choices, one of which fixes the number, with the value known beforehand", W9KT, "None of the three is derived. The factor in TVP-T is a choice that fixes the number, and TVP-3 is a choice too."),
+ ("form~B predicts none ($\\gamma_v-1=8.1\\times10^{-6}$ at 20\\,kAU)", V9TAB, "form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU"),
+ ("both fails fragile and the one on canonical by a row registered before the data", W9MD, "The row was registered on 24 November, before the data."),
+ ("Ordinary halos fail four of those five as well and, as counted, pass one gate more (Section~15.2).", W9HE, W9HAL),
+ ("groups are 1.5 to 2.1 times as heavy at $R_{2500}$ as it says", W9R6, W9TW),
+ # the abstract and the change note
+ ("Ordinary halos fail four of those five gates as well and, as counted, pass one gate more; neither is a clear winner.", W9HE, W9HAL),
+ ("groups are 1.5 to 2.1 times as heavy in their inner parts as it says", W9R6, W9TW),
+ ("With the old value the component is not cold, so the cosmology rows of versions 1.0 to 1.8 did not hold for the form as it then stood", V9STF, W9COLD),
+ ("On 2026-12-24 another form took form B's place on record and was closed as a complete theory the same day", W9ALG, "It is no longer on record as a complete theory"),
+ ("the dust stiffness it had until 2026-12-03 does not give a cold component", V9STF, W9COLD),
+ # the dated additions to earlier sections
+ ("SPARC's discs still pass, and the gate on rotation curves FAILS through its gas-rich ultra-diffuse galaxies", V9TAB, "| G10a | SPARC grader (form B equals the law there) | both | PASSES |"),
+ ("it passes for a Sun at rest; at the present dust stiffness motion is not tested", W9MV, "**STATIC ONLY, MOTION NOT TESTED:**"),
+ ("computed for cold dust, which the form's stiffness until 2026-12-03 does not give and the one chosen that day does", V9P9, "rested on a dust premise P0 did not meet (STF1)"),
+ ("With the value below 0.1 that it had before, those rows do not hold for the form itself.", V9STF, "P0 passes none of them"),
+ ("for a disc that holds up to a few per cent, which hang on the shape given to the halo; in the Milky Way a round one runs 4 to 6 per cent faster", W9RMV, "runs 4 to 6 per cent faster than that law from 5 to 12 kpc"),
+ ("(xxxviii) Versions 1.0 to 1.8 printed cosmology rows computed for cold dust as rows of the form", V9STF, W9COLD),
+ ("It compiles in the repository's Lean project with no error, and in its twin of false variants every theorem fails to compile.", "closure_2026_12_27/paper72_v1_9_final/PAPER72_v1_9_final_lean.out", "23 theorems compiled, 0 errors"),
+ ("It compiles in the repository's Lean project with no error, and in its twin of false variants every theorem fails to compile.", "closure_2026_12_27/paper72_v1_9_final/PAPER72_v1_9_final_MUTATE_lean.out", "23 false variants, 23 refused"),
+ ("The tenth is G0b, and it waits for a sign-off that has not been given", W9HE, "*G0b* needs Carl's sign-off, as TTG1's did."),
+ ("refused, or with a cold field read as a particle in G7, form~B is ahead or the two trade gates; with both, form~B is ahead.", W9HE, "Without G0b, on each footing: WORSE bare, TRADE tightened. With G7 read against a field: the same. With both: WORSE everywhere, as before."),
+ ("So the count leans to ordinary halos, and neither is a clear winner.", W9ANS, "**So neither is a clear winner,** though by the gates' own rules the count leans to ordinary gravity since late on 26 December"),
+ ("None of the 506 discs read reaches beyond $R_3$, so", W9DF, "none has a measured ring beyond R_3"),
+ ("runs 4 to 6 per cent faster than the law in the plane at 5 to 12\\,kpc", W9RMV, "runs 4 to 6 per cent faster than that law from 5 to 12 kpc"),
+ # ---- after the third and fourth reader of 2026-12-27
+ ("If Gaia DR5 lands on Newton's side in both of two registered estimators, the gate is retired as contradicted by data, not passed (rules of 2026-12-09)", W9PA, "G2 is retired as data-contradicted"),
+ ("If Gaia DR5 lands on Newton's side in both of two registered estimators, the gate is retired as contradicted by data, not passed (rules of 2026-12-09)", W9EC, "G15 and G2 take a data word only where both estimators reach the same side"),
+ ("by construction, for clusters at rest (Section~15.9): $L_\\star\\ge21.7$ / 22.9\\,pc is the floor of the lane that set it", V9TAB, "the adopted L* >= 21.7 / 22.9 pc is D10's own 95 % floor, 21.68 / 22.85 pc: the row passes"),
+ ("$\\alpha_1=\\alpha_2=0$ at PPN order, without the cold dark energy that a moving Sun could gather (Section~15.9)", W9MV, "a moving-source result (X15 S0-5; G9P1 today, mu_K symbolic), linear and without background charge."),
+ ("$+1.89$ / $+2.03$ with a gas that reads high, $+2.41$ / $+2.42$ with measured stars and the catalogue's gas", W9JD, "the same cell reads +1.89 / +2.03 (h 0.672 / 0.686)"),
+ ("$+1.89$ / $+2.03$ with a gas that reads high, $+2.41$ / $+2.42$ with measured stars and the catalogue's gas", W9JD, "+2.41 / +2.42 (LSC1), but the row's error holds no gas, stellar or calibration error"),
+ ("$+4.17$ / $+3.76$ with that gas and the card's own share of stars.", W9LS, "| stars 0.034, catalogue gas | +3.66 / +3.38 (MIC1) | +4.17 / +3.76 |"),
+ ("stands at $+3.663$ / $+3.662$ (canonical / alt), and with the survey's own calibration it grows.", W9JD, "still reads +3.663 / +3.662"),
+ ("stands at $+3.663$ / $+3.662$ (canonical / alt), and with the survey's own calibration it grows.", W9LS, "| stars 0.034, catalogue gas | +3.66 / +3.38 (MIC1) | +4.17 / +3.76 |"),
+ ("Newton is what form~B predicts too, so this reading leans against it; later readings, made after the fact, lean to Newton", V9TAB, "form B predicts gamma_v - 1 = 8.1e-6 at 20 kAU"),
+ ("Newton is what form~B predicts too, so this reading leans against it; later readings, made after the fact, lean to Newton", W9WB, "**LEANS NEWTON in every line.**"),
+ ("As frozen, with bare halos, they also fail G13a, by 0.03 of an error in one cell of two (10 / 5 / 2)", W9HE, "bare halos, FAILS by 0.03 of an error in one of two cells"),
+ ("with halos drawn in by their galaxies, a recipe added afterwards, they read 10 / 4 / 3.", W9HE, W9HAL),
+ ("As counted they come out ahead of form~B either way, with 10 passes against 9.", W9HE, "- As counted, all four read BETTER. Without G0b, on each footing: WORSE bare, TRADE tightened. With G7 read against a field: the same. With both: WORSE everywhere, as before."),
+ ("G12 passes there only because older surveys disagree with Gaia DR4, G11a only inside 0.3\\,Mpc", W9FT, "**G12 passes only because older surveys disagree with Gaia DR4.**"),
+ ("G12 passes there only because older surveys disagree with Gaia DR4, G11a only inside 0.3\\,Mpc", W9FT, "**G11a passes only where the KiDS team trusts its lone lenses.** Beyond 0.3 Mpc"),
+ ("ordinary halos pass G12, G15 and G16 on the same errors, so that card does not favour form~B.", W9FT, "So these passes do not favour form B."),
+ ("is 0.19 if KiDS's is and 0.003 if HSC's is (at the worse $h$, in the fit before its correction).", W9JA, "if KiDS's shear is right p 0.191, if HSC's is right p 0.003"),
+ ("That row counts against form~B only if every published speed there lies beyond 3\\,$\\sigma$.", W9MW, "A row goes against form B if every published vote on it does."),
+ ("its whole curve votes, and by the decision of 2026-12-21 canonical is then likely to fail by the speeds as well.", W9MW, "When the covariance is out the curve votes, and a fail on canonical is then a likely outcome."),
+ ("The first half was decided after 24 new pulsars had been graded (DPS1): there form~B's readings, the halo predicted for the Galaxy and Newton's law without any halo all fail, on both footings.", W9SV, "every reading, the predicted halo and Newton are all excluded on both footings, so no model survives."),
+ ("The first half was decided after 24 new pulsars had been graded (DPS1): there form~B's readings, the halo predicted for the Galaxy and Newton's law without any halo all fail, on both footings.", W9DP, "**DPS1 verdict: on the 24 new pulsars of Donlon et al. 2025"),
+ ("By the table as it stood before, the gate would read FAILS, shared with them.", W9SV, "| PRX1 table as written | FAILS, SHARED FAIL | FAILS, SHARED FAIL |"),
+ ("on whose amended word NO POWER rested", W9D37, "gives no label; NO POWER is its amended word."),
+ ("By the same amended word the blind lane could not have seen a miss by a factor of two there", W9D37, "an offset of 0.30 dex"),
+ ("the early types' miss there grows from 4.9 to 13.9 / 14.2 errors", V9FBR, "| early, primary | MISSES, +4.92 -> MISSES, +13.92 | MISSES, +4.92 -> MISSES, +14.19 |"),
+ ("With P9 the rows stand as computed, passes and fails alike: the weak-lensing amplitude still fails, and on alt so does the older forest gate.", V9STF, "P9 is the dust limit that the CMB fit, the growth row, the lensing rows and the rule-6 construction already assumed."),
+ ("With P9 the rows stand as computed, passes and fails alike: the weak-lensing amplitude still fails, and on alt so does the older forest gate.", V9P9, "KiDS S8 and the rows that already failed (alt matter-level forest, scorecard rows 20, 25, 36) still fail."),
+ ("one of the seven, the distances from galaxy clustering (BAO), is carried over from an earlier lane, because the new check of it failed.", V9P9, "P9's DESI BAO row is carried from CSA1, not recomputed"),
+ ("and a weighted norm in it, which it does not need, was chosen after numbers were seen;", V9G8, "the weighted norm is not needed and was chosen after numbers were seen;"),
+ ("and the crossing of a switch surface that is not a sphere is untested;", V9G8, "the nonlinear crossing of a non-spherical switch surface is untested."),
+ ("G10b asks that the star masses fitted to SPARC's slow and fast discs show no tilt; G10d asks the law of seven X-ray ellipticals.", V9TAB, "| G10b | FG1 Upsilon-tilt row on the exact field | canonical | FAILS |"),
+ ("G10b asks that the star masses fitted to SPARC's slow and fast discs show no tilt; G10d asks the law of seven X-ray ellipticals.", V9TAB, "| G10d | X-ray ellipticals (7 systems, 2-8 R_e) |"),
+ ("all shifted one way, cross it at +0.25 / +0.75 of their sigma, while errors drawn galaxy by galaxy push the tilt farther out;", V9RT10, "it goes inside the line at +0.25 sigma (inclination) or +0.75 sigma (distance)"),
+ ("all shifted one way, cross it at +0.25 / +0.75 of their sigma, while errors drawn galaxy by galaxy push the tilt farther out;", V9RT10, "Random per-galaxy errors move the tilt upward on"),
+ ("though the paper behind them agrees with Kroupa.", V9RT10, "\"The stellar M/LK agree with population synthesis models, assuming a Kroupa IMF.\""),
+ ("with the record's own law in place of a published function close to it, the middle one of the census's three corners moves canonical $\\Delta\\chi^2$ from $-8.97$ to $-8.01$, 0.01 short of a pass", V9MWK, "H2 moves from −8.97 to −8.01"),
+ ("with the record's own law in place of a published function close to it, the middle one of the census's three corners moves canonical $\\Delta\\chi^2$ from $-8.97$ to $-8.01$, 0.01 short of a pass", V9MWK, "0.01 short of PASSES."),
+ ("its velocities cannot tell a planted Newton from a planted form~B, so the lane gives the word no more weight than NO POWER", V9PAL, "answer from a planted form B answer."),
+ ("its velocities cannot tell a planted Newton from a planted form~B, so the lane gives the word no more weight than NO POWER", V9PAL, "It should be read with the same weight as"),
+ ("TTA1 & G2 & NOT EVALUABLE (frozen); NO POWER, NO SWITCH (post hoc)", V9TTA, "**Frozen run: NOT EVALUABLE (stage 1), so stage 2 NOT EVALUABLE;"),
+ ("TTA1 & G2 & NOT EVALUABLE (frozen); NO POWER, NO SWITCH (post hoc)", V9TTA, "| word | **NO POWER** | **NO POWER** |"),
+ ("TTA1 & G2 & NOT EVALUABLE (frozen); NO POWER, NO SWITCH (post hoc)", V9TTA, "| word | **NO SWITCH** (s < 0 from 5 to 100 pc) | **NO SWITCH** |"),
+ ("KO3 & row 12 & NOT REPAIRED on both footings & left out of the draft; the instrument of the KiDS rows by type", W9KO, "**NOT REPAIRED** (the ladder's rung 2 fails KA-R2)"),
+ ("of ten further lanes $p$ 0.39 / 0.51 at $h$ 0.672 / 0.686, for standard cosmology 0.69 / 0.73", W9CL, W9CDS),
+ ("The old misfit is real; what is left looks like the gas loss that the shortcut leaves out, but the data do not demand it", W9CL, "**What is left has the shape of ordinary gas loss.**"),
+ ("The old misfit is real; what is left looks like the gas loss that the shortcut leaves out, but the data do not demand it", W9CL, "The gain in chi-square is under 2, so the data do not demand it."),
+ ("it could gather is limited only by the supply, and at that most it would exceed their lines by factors of 7,300 / 8,400 (43 / 49 for its uneven part alone) and 380 / 440.", W9MV, "that is 7.3e3 / 8.4e3 times Mars's line (43 / 49 times for the l >= 2 part alone)"),
+ ("it could gather is limited only by the supply, and at that most it would exceed their lines by factors of 7,300 / 8,400 (43 / 49 for its uneven part alone) and 380 / 440.", W9MV, "it is 380 / 440 times the line."),
+ ("the latest finds $0.30\\pm0.25$ / $0.24\\pm0.22$ of the boost", W9WB, "| **0.30 +- 0.25** | **0.24 +- 0.22** |"),
+ ("Two ways of reading the same pairs still differ by about 0.3 of that boost", W9W25, "**0.34 +- 0.11**"),
+ ("and how many hidden companions they have is not settled.", W9W28, "# WBM28 result: no word."),
+ ("NOT CONVERGED as frozen; a finer run made after the result finds no self-force; at Newtonian order O6a is QUMOND and has its fails, Cassini among them", V9O6, "| canonical | **NOT CONVERGED**: R_inf = +2.2e-4 +- 1.05e-2 |"),
+ ("NOT CONVERGED as frozen; a finer run made after the result finds no self-force; at Newtonian order O6a is QUMOND and has its fails, Cassini among them", V9O6, "Its net self-force is zero to 2e-4"),
+ ("NOT CONVERGED as frozen; a finer run made after the result finds no self-force; at Newtonian order O6a is QUMOND and has its fails, Cassini among them", V9O6, "At Newtonian order O6a is QUMOND"),
+ ("misses the measured masses with halos of 0.5\\,Mpc and more, for starts up to 300\\,kpc off centre, which covers the published ones, FRAGILE", W9CX, "halos of 0.5 Mpc and more, for starts up to 300 kpc off centre (published: 0 to 256)"),
+ ("with 0.35\\,Mpc it gets through in one view (CXC2).", W9CX, "**Its smallest halo, 0.35 Mpc, gets through when the pass is seen from the side.**"),
+ ("misses the measured scene with halos of 0.5\\,Mpc and more, for starts as far off centre as published, FRAGILE", W9CX, "halos of 0.5 Mpc and more, for starts up to 300 kpc off centre (published: 0 to 256)"),
+ ("whose pull reads 0.42 / 0.46\\,dex too low by the gate's own recipe, and 0.66 / 0.70 in AGC\\,114905;", W9PX, W9JHUD),
+ ("whose pull reads 0.42 / 0.46\\,dex too low by the gate's own recipe, and 0.66 / 0.70 in AGC\\,114905;", W9PX, W9JAGC),
+ ("whose pull reads 0.42 / 0.46 dex below it by the gate's own recipe and 0.17 to 0.69 by others;", W9PX, W9JHUD),
+ ("whose pull reads 0.42 / 0.46 dex below it by the gate's own recipe and 0.17 to 0.69 by others;", V9RT10, "-0.647 / -0.686"),
+ ("whose pull reads 0.42 / 0.46 dex below it by the gate's own recipe and 0.17 to 0.69 by others;", W9Z, "-0.170"),
+ ("and they hold, except the weak-lensing amplitude and, on alt, the older forest gate;", V9P9, "KiDS S8 and the rows that already failed (alt matter-level forest, scorecard rows 20, 25, 36) still fail."),
+ ("the late types miss the layout in the primary design too, on both footings, the early types lie much farther above it", V9FBR, "| late, primary | CONSISTENT, d +0.75 -> **MISSES (data above), d +2.80**"),
+ ("the late types miss the layout in the primary design too, on both footings, the early types lie much farther above it", V9FBR, "| early, primary | MISSES, +4.92 -> MISSES, +13.92 | MISSES, +4.92 -> MISSES, +14.19 |"),
+ ("and row 13's post hoc pass is fragile on canonical as well.", V9FBR, "- Row 13's post hoc label holds, now FRAGILE on canonical as well as alt."),
+ ("and only the diffuse galaxies had needed the systematics budget to lie inside the interval", W9D37, "is right for Coma and wrong for them"),
 ]
 J = [
  ("0.597$ [0.556, 0.637]", RB1j, ["gate1", "canonical", "classes", "G-H", "median"], ".3f", "0.597"),
@@ -2757,7 +3110,7 @@ A += [
  ("RGK1, 15 theorems)", _v7_theorems("closure_2026_11_29/RGK1_kids_stack_rows_adopted_rule/RGK1.lean"), "15"),
 ]
 A += [
- ("This version's Lean file (14 theorems)", _v7_theorems("closure_2026_12_08/paper72_v1_9/PAPER72_v1_9.lean"), "14"),
+ ("This version's Lean file (23 theorems)", _v7_theorems("closure_2026_12_27/paper72_v1_9_final/PAPER72_v1_9_final.lean"), "23"),
 ]
 NOTES = [
  "Section 9.1's paragraph on prior work rests on the lead session's provisional web search (2026-11-13), read through a summarising tool; no committed file holds it, so this audit does not check it.",
