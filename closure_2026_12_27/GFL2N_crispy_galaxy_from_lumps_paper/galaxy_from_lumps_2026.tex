@@ -1,0 +1,152 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.85in,vmargin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{topsep=3pt,partopsep=0pt,parsep=0pt,itemsep=2pt}
+\usepackage[hidelinks,pdftitle={Crispy Lumps, Calm Charge: a Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies, in the Slow Limit},pdfauthor={Carl P. Zimmerman}]{hyperref}
+\newcommand{\para}[1]{\par\vspace{1.5pt}\noindent\textbf{#1}}
+\newcommand{\az}{a_0}
+% DRAFT MARKER: every \pending{...} must be filled from GFL2C's graded page, or its paragraph cut, before this goes anywhere.
+\newcommand{\pending}[1]{\textcolor{red}{\textbf{[GFL2C: #1]}}}
+\title{\vspace{-2.6em}Crispy Lumps, Calm Charge:\\a Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies,\\in the Slow Limit\\[4pt] \large Two programs, one written blind, both footings of $\az$; fragile to the softening}
+\author{Carl P.\ Zimmerman\quad{\small Briar Creek Tech}}
+\date{\small DRAFT, not for deposit: waits for GFL2C and for the author's yes. Version 0.1, 27 December 2026}
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-1.4em}
+\noindent\textbf{AI-assisted research programme; not peer reviewed.} The programs, the readings and this text were made by language models working under the author's direction. The rules for the verdict were fixed and recorded before any galaxy with a push was run; what was found or changed afterwards is named in section~\ref{sec:after}.
+
+\section*{In plain words}
+In the outer parts of galaxies stars and gas move faster than the visible matter explains, and they do so by one simple rule, the radial acceleration relation \cite{MLS16,M83}. Our programme studies one way to get that rule from a single action, with cold dark energy (never a particle) that can be \emph{calm} or \emph{free}. Calm charge feels an extra push; once it has settled round a lone galaxy, the push is built so that the pull of the whole is the law of galaxies. That much is by construction. What is not by construction is whether a galaxy that is put together from lumps, as galaxies are in an expanding universe, ever gets there.
+
+We grew a lone galaxy of $10^{11}$ suns of ordinary matter out of lumps, in a box 16\,Mpc wide, with 60 times as much cold dark energy around it. With that much, an ordinary halo pulls far too hard: 0.12 to 0.45\,dex above the law between 10 and 155\,kpc in our runs. \textbf{With the push and the law of meetings switched on, all three galaxies settled on the law, on both values of $\az$, and in a second program, written blind from the same page, so did its own three.} Without them the same starts end as ordinary halos, off the law in every case.
+
+Three things must be said with it. \textbf{It is fragile:} in the second program a softening of 3\,kpc in place of 1.5 leaves the first galaxy far too heavy, and why is still being asked (section~\ref{sec:fragile}). \textbf{It holds in the slow limit only:} the programs solve the action's equations for slow matter. \textbf{It is no evidence for this theory over ordinary halos in nature:} whether real lone galaxies of this mass sit in surroundings this heavy is not asked here.
+
+\section{The model}\label{sec:model}
+\para{The law.} In the form we use,
+\begin{equation}\label{eq:law}
+\frac{g^2}{\az+g}=g_{\rm N},
+\end{equation}
+with two footings, $\az=9.3603\times10^{-11}$ (canonical) and $11.312\times10^{-11}$\,m\,s$^{-2}$ (alt), graded apart and never pooled. The miss of a galaxy at radius $r$ is $d(r)=\log_{10}$ of its pull over the law's pull, read round the ball of ordinary matter.
+
+\para{The equations for slow matter} \cite{FTC2}. Gravity $g=-\nabla\Phi$ with $\nabla\!\cdot g=-4\pi G(\rho_b+\rho_c+\rho_f)+\Lambda c^2$. The push acts on calm charge only:
+\begin{equation}\label{eq:push}
+h=-\nabla y,\qquad h=\az\,E(D)\,\frac{P}{|P|},\qquad D=\frac{4\pi G|P|}{\az},\qquad \nabla\!\cdot P=\rho_c-\langle\rho_c\rangle ,
+\end{equation}
+where $E$ is the function fixed in \cite{FTC2} so that a settled body gives equation~\eqref{eq:law}, with a threshold that falls as $H/H_0$. For any spread of calm charge $y$ has exactly one answer \cite{FEXN}. Calm charge moves in $g+h$, free charge in $g$ alone, ordinary matter in $g$ alone. The constants $\kappa=1/2$ and 5.41 are fitted, not derived.
+
+\para{The law of meetings.} Cold charge meets with cross section 500\,cm$^2$\,g$^{-1}$ at 200\,km\,s$^{-1}$. Two calm bits slower than 900\,km\,s$^{-1}$ against each other keep the motion of the pair and lose part of their relative speed; at 900\,km\,s$^{-1}$ or faster the calm one is free for good. Free charge neither pushes nor is pushed. These three numbers are set by hand.
+
+\para{The runs.} Ordinary matter is a ball of $10^{11}$ suns. Cold dark energy: 60 times that, in points of $6.6\times10^7$ suns, finer in the region that ends within 650\,kpc of the galaxy; softening 1.5\,kpc. Equation~\eqref{eq:push} is solved on a grid at every common step (at most 0.05\,Gyr), and its part beyond a round stand-in is added to each calm point's push. Starts were chosen by runs \emph{without} a push only, by six rules fixed beforehand: weight (M$_{200}$ 35 to 100 times the ordinary mass), quiet (cold mass inside 60 and 155\,kpc within 15 per cent of today's over the last 3\,Gyr), built of lumps (at least three of $9\times10^{10}$ suns at redshift 2, the heaviest under half of M$_{200}$), lone, centred, clean. Nobody looked at the law's pull to choose them.
+
+\para{The second program} \cite{GFL2B} was written from the frozen page alone: its own starts (seeds 1008, 1017, 1022, the first three of 22 that pass), its own solver, which follows each large body on a grid of its own with cells of about 3\,kpc, and its own grade. Its writer saw none of the first program's code, runs or numbers.
+
+\section{The test fixed beforehand}\label{sec:test}
+$d(r)$ is the mean of the last 1\,Gyr (21 readings) at 10, 15, 20, 30, 40, 50, 60\,kpc, $R/2$ and $R$, where $R=155$ / 141\,kpc is where the law's pull falls to $0.08\,\az$. A galaxy is \emph{on the law} if $|d|\le0.10$ at every one of these. Each start is run twice: with push and meetings, and without either (the control: an ordinary halo).
+\begin{itemize}
+\item \textbf{No test} if the control is on the law in two or three of three starts.
+\item \textbf{Lumps settle on the law where ordinary halos do not} if at least two of three starts are on, the mean over starts is within 0.10 at every radius, and the control is off in at least two of three.
+\item \textbf{Fragile} if on the first start one of four rows changes the word: another draw of the meetings; points of half the weight; the round stand-in push in place of the field equation; softening 3\,kpc.
+\end{itemize}
+Expected before, written on the page: settle 0.45 (canonical) and 0.50 (alt); fragile if it settles, 0.4.
+
+\section{The galaxies settle}\label{sec:result}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrrrrrrrrl@{}}
+\toprule
+& start & 10 & 15 & 20 & 30 & 40 & 50 & 60 & $R/2$ & $R$ & \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{canonical, first program}}\\
+& 23 & +0.013 & +0.009 & +0.008 & $-$0.003 & $-$0.020 & $-$0.046 & $-$0.068 & $-$0.083 & +0.019 & on\\
+& 30 & +0.013 & +0.011 & +0.009 & +0.006 & $-$0.005 & $-$0.025 & $-$0.044 & $-$0.065 & +0.013 & on\\
+& 31 & +0.014 & +0.011 & +0.010 & +0.002 & $-$0.011 & $-$0.025 & $-$0.040 & $-$0.057 & +0.021 & on\\
+\multicolumn{12}{@{}l}{\textit{canonical, second program (blind)}}\\
+& 1008 & +0.013 & +0.009 & +0.008 & +0.000 & $-$0.025 & $-$0.051 & $-$0.070 & $-$0.087 & $-$0.034 & on\\
+& 1017 & +0.016 & +0.012 & +0.010 & +0.008 & +0.001 & $-$0.014 & $-$0.031 & $-$0.051 & +0.027 & on\\
+& 1022 & +0.015 & +0.010 & +0.010 & +0.010 & +0.006 & $-$0.000 & $-$0.012 & $-$0.027 & +0.067 & on\\
+\midrule
+\multicolumn{12}{@{}l}{\textit{alt, first program}}\\
+& 23 & +0.015 & +0.011 & +0.009 & +0.002 & $-$0.001 & $-$0.011 & $-$0.023 & $-$0.032 & +0.042 & on\\
+& 30 & +0.015 & +0.013 & +0.011 & +0.005 & $-$0.001 & $-$0.011 & $-$0.028 & $-$0.039 & +0.026 & on\\
+& 31 & +0.015 & +0.013 & +0.006 & $-$0.022 & $-$0.049 & $-$0.066 & $-$0.072 & $-$0.069 & +0.039 & on\\
+\multicolumn{12}{@{}l}{\textit{alt, second program (blind)}}\\
+& 1008 & +0.014 & +0.011 & +0.008 & $-$0.007 & $-$0.030 & $-$0.050 & $-$0.062 & $-$0.068 & $-$0.013 & on\\
+& 1017 & +0.022 & +0.018 & +0.017 & +0.018 & +0.015 & +0.006 & $-$0.005 & $-$0.014 & +0.040 & on\\
+& 1022 & +0.018 & +0.013 & +0.012 & +0.012 & +0.014 & +0.010 & +0.003 & $-$0.003 & +0.057 & on\\
+\bottomrule
+\end{tabular}
+\caption{The miss $d$ in dex, mean of the last 1\,Gyr, at radii in kpc. The line is 0.10. $R/2$ and $R$ are 78 and 155\,kpc (canonical), 70 and 141\,kpc (alt). The controls of the same starts, ordinary halos, lie between +0.15 and +0.39 (first program) and +0.15 and +0.45 (second) on canonical, +0.13 to +0.35 and +0.12 to +0.41 on alt: off the law in 12 of 12.}\label{tab:d}
+\end{table}
+
+\textbf{The word is the same in both programs and on both footings: lumps settle on the law where ordinary halos do not,} 3 of 3 starts on, the control off in 3 of 3 (table~\ref{tab:d}). The means of the three starts in the two programs agree to 0.020\,dex at every radius. The closest to the line is the second program's first start on canonical, 0.013 inside it at $R/2$. Another session read all 108 voting values of the first program again with its own code, and the second program's votes were read again from its stored runs: every number within 0.0005\,dex. That checks the reading, not the runs.
+
+\para{How they get there, no vote.} The galaxies settle from the inside out. Inside 20\,kpc every one of the first program's six is on the law for good 2.2 to 3.5\,Gyr after the start of the universe; at every radius only from 9.8 to 13.1\,Gyr. In between, the outer parts wander by about a quarter of a dex either way, and one start on alt was far too light outside 30\,kpc for most of its life ($-0.67$ at $R$ at 4\,Gyr). So the word is a word about today. From 40\,kpc to $R/2$ all six lean light, as round starts do not. Nearly all charge stays calm (0.995 to 1.000 inside $R$); breakings number 2 to 86 a run in the first program and 14 to 1{,}042 in the second. With the push the cold part inside 60\,kpc is round (shortest over longest axis 0.90 to 0.94 in the first program; inside $R$ the second program's first start is flatter, 0.72); without it, 0.63 to 0.67. The field equation's own part of the push, beyond the round stand-in, is 0.07 to 0.08 of it on the first program's coarse late grid and 0.05 to 0.13 in the second.
+
+\para{Known answers.} The solvers return a push made up by hand to better than $10^{-5}$ (first) and $3\times10^{-4}$ (second) of its size. A halo laid on the law stays within 0.012 and 0.014 for 3\,Gyr; with the push switched off it moves by +0.41 / +0.39 in 1\,Gyr, so the push does the work. A round start gives back the round galaxy of an earlier program \cite{GWP14} within the line fixed beforehand (first program: 0.036 at most). With points of half the weight the controls move by 0.029 at most, so the radii can be read. Sabotages were refused.
+
+\section{Fragile}\label{sec:fragile}
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{first program, start 23} & \multicolumn{2}{c}{second program, start 1008}\\
+row & canonical & alt & canonical & alt\\
+\midrule
+the vote & $-$0.083 on & +0.042 on & $-$0.087 on & $-$0.068 on\\
+another draw & $-$0.045 on & +0.043 on & $-$0.096 on & $-$0.046 on\\
+half the weight & +0.047 on & $-$0.062 on & $-$0.093 on & $-$0.058 on\\
+stand-in push & $-$0.057 on & $-$0.095 on & \textbf{$-$0.131 too light} & $-$0.098 on\\
+softening 3\,kpc & $-$0.046 on & $-$0.089 on & \textbf{+0.386 too heavy} & \textbf{+0.656 too heavy}\\
+\bottomrule
+\end{tabular}
+\caption{Worst miss of the first start in each row. Bold: the row turns the word.}\label{tab:rows}
+\end{table}
+In the first program no row turns the word. In the second, two do (table~\ref{tab:rows}), so \textbf{the word is fragile on both footings.} The stand-in push leaves the galaxy too light on canonical by 0.04\,dex beyond the vote: the field equation's own part matters. The softening row is no near miss: from about 1.5\,Gyr calm charge breaks free in thousands (19{,}322 and 91{,}995 breakings), and the galaxy ends too heavy at every radius.
+
+The first program's softening row is not a like-for-like check of this. From 2.0 to 2.7\,Gyr on, its field-equation grid stops growing at 2{,}600\,kpc, with cells of 20\,kpc softened by 10\,kpc whatever the points' softening; so its row (d) never changed the part of the push where the second program's run goes wrong. By the end, 0.18 to 0.21 of its pushed charge lies outside that grid, all of it more than 1{,}300\,kpc from the galaxy, and feels only the stand-in's push.
+
+\para{Why the softening row failed} \cite{GFL2C}. In both failed runs the breaking starts in the same step, the one that ends at 1.848\,Gyr: the first after the threshold falls under 0.4, where the second program switches from holding the field equation's part of the flux to holding its part of the push between solutions (a setting chosen by hand when a known answer was mended). In that step the field equation's part jumps to 7.9 and 14.6 times the push, where it stays at 0.75 or less in every other run. GFL2C runs the second program unchanged but for that switch, with rules fixed before any run.
+\begin{itemize}
+\item \pending{word on canonical: THE SWITCH DID IT / NOT THE SWITCH / CANNOT TELL; row A worst miss and breakings; C2 against the round galaxy; B breakings by 3 Gyr}
+\item \pending{the same on alt}
+\item \pending{row D, the vote again at 1.5 kpc with the flux held at all times: on or off the law, worst miss, each footing. If off on a footing, say it here as a second mark against the first start, as plainly as a row.}
+\end{itemize}
+\pending{Keep ONE of the three paragraphs below, fill its numbers, delete the other two.}
+
+\emph{If the switch did it:} row (d) turned through a setting of the program; with that setting out of the way the first galaxy settles at 3\,kpc too. The word stays fragile, because the rules fixed beforehand give that word when a row turns, and one did.
+
+\emph{If not the switch:} the outcome hangs on the softening for a reason we do not know, and a galaxy grown from lumps is less sure to settle than the votes make it look. A second way for such a galaxy to end, through calm charge breaking free in thousands, is then open.
+
+\emph{If it cannot tell:} we do not know whether row (d) is a fault of the program or a second way to end, and the word is no stronger than fragile.
+
+\section{What was found or changed after the rules were fixed}\label{sec:after}
+\begin{itemize}
+\item \textbf{A known answer failed as frozen in both programs, so by the strict letter the word is ``not evaluable''.} A lopsided halo must push itself by less than 0.002 of its mean push. At the voting point weight it is 0.0026 / 0.0027 (first program) and 0.0024 / 0.0019 (second). With finer points it passes (0.0007; 0.0011 / 0.0012). The cause is the grain of the points; the remainder is taken off at every step, the same for every pushed point. This was decided before any voting run.
+\item The second program failed the round-start known answer on its first run (charge broke free at redshift 7 to 8 with steps too long), was mended without moving the line, and passed before any vote. That mend is the switch that GFL2C tests.
+\item The second program's direct sums were made faster during its voting runs (agreeing to $2\times10^{-5}$); one setting of its meetings was changed before any voting run and the plan was edited without saying so (found by a later audit). Runs were cut twice by restarts and continued from stored steps.
+\item The first program's commit that graded the vote named the outcome in its subject, against our rule for blind work; the session running the second program checked that its program was not shown it.
+\end{itemize}
+
+\section{What this says, and what it does not}\label{sec:says}
+For one mass, in the slow limit and at the softening of the vote, the law of a lone galaxy in this theory does not hang on a round start: galaxies put together from lumps get there, in two independent programs, on both footings, where ordinary halos of the same weight do not. It is fragile to the softening in one program, \pending{one sentence from GFL2C}. It does not cover discs (the ordinary matter is a ball), gas as a fluid, other masses, neighbours, galaxies in the middle of a late merger, or the full action away from the slow limit. And it is no evidence for this theory over ordinary halos in nature: the push is built to give the law at rest, and the question was only whether lumps reach that state. The theory has known failures elsewhere, among them the disc of the Milky Way, galaxies inside clusters and satellites \cite{FLAG}; nothing here changes them.
+
+\para{Data and code.} \pending{archive of both programs, grade outputs and GFL2C's page; record id after the author's yes}
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\small
+\bibitem{MLS16} S.\,S.\ McGaugh, F.\ Lelli, J.\,M.\ Schombert, Phys.\ Rev.\ Lett.\ \textbf{117}, 201101 (2016).
+\bibitem{M83} M.\ Milgrom, Astrophys.\ J.\ \textbf{270}, 365 (1983).
+\bibitem{FTC2} C.\,P.\ Zimmerman, the whole theory, section 6, repository page \texttt{closure\_2026\_12\_24/FTC2\_the\_whole\_theory} (2026).
+\bibitem{FEXN} C.\,P.\ Zimmerman, the one-field theorem, Zenodo, doi:10.5281/zenodo.25579180 (2026).
+\bibitem{FLAG} C.\,P.\ Zimmerman, flagship paper v1.24, Zenodo, doi:10.5281/zenodo.25688914 (2026).
+\bibitem{GWP14} C.\,P.\ Zimmerman, GWP14, round galaxies with drag and breaking, repository page \texttt{closure\_2026\_12\_23/GWP14\_drag\_and\_breaking} (2026).
+\bibitem{GFL2B} C.\,P.\ Zimmerman, GFL2B, blind second program, repository page \texttt{closure\_2026\_12\_24/GFL2B\_blind\_galaxy\_from\_lumps} (2026).
+\bibitem{GFL2C} C.\,P.\ Zimmerman, GFL2C, why the softening row failed, repository page \texttt{closure\_2026\_12\_27/GFL2C\_why\_the\_softening\_row\_failed} (2026).
+\end{thebibliography}
+\end{document}
