@@ -1,24 +1,29 @@
-# TIDN: the paper on star clusters in the Galaxy's tide (TID1, TID2, TID3)
+# TIDN: the paper on star clusters in the Galaxy's tide (TID1, TID2, TID3, TID4)
 
-**DRAFT 2 of 26 December 2026. NOT published, NOT pushed.** It goes public only on Carl's own word. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any test on star clusters must not open this folder.
+**VERSION 1.0 of 27 December 2026: finished, with its proofs, its archives and its Zenodo text. NOT published, NOT pushed.** It goes public only on Carl's own word. INFORMATION ONLY: adopts nothing, moves no gate word. kappa = 1/2, 5.41 and L* are FITTED. Footings never pooled. A blind writer of any test on star clusters must not open this folder.
 
-What it says, in short:
-- **Drift (TID1), both programs.** In 664 near clusters the stars move apart along the line to the Galaxy's centre and not along the turning of the disc (13.4 +- 2.2 and 14.5 +- 2.4 km/s per kpc), as Newton's gravity and the tide ask to within a factor of two. The galaxies' law, if a weak pull alone switched it on, would hold these stars. It is ruled out as a law for every weak pull. This verdict rests on the drift alone.
-- **Shapes (TID2), the word is CANNOT TELL.** In 2,360 clusters, 1,696 of them never looked at before, both programs see flat outer parts, drawn out along the disc. The first says NEWTON'S TIDE, the second CANNOT TELL, and by the rules the weaker word counts. Afterwards the same fit was put to both, with a free share of one flattening common to all clusters: both read 0.65 (+- 0.08 and +- 0.10), and made-up skies of Newton about 0.8. So both see the tide's pattern, somewhere between half and all of what is asked. The common part is larger than expected; why is not known. No vote; the word stays.
-- **Hearts (TID3).** MOND's outside pull, in its two best-known field theories, would draw out the hearts of the clusters by about 15 per cent. Both programs say NOT STRETCHED and ROUND AS NEWTON SAYS (U = 0.16 +- 0.11 and 0.21 +- 0.08; 0 is Newton, 1 is MOND). FRAGILE: in the second program two of 20 changes turn the first word into CANNOT TELL (few stars; the middle ring alone), and five turn the second into NOT NEWTON'S EITHER. By made-up skies MOND lies 4 to 6 scatters away in the first program, 9 and 3.5 errors in the second. Loose clusters cannot tell. A law that switches off faster than galaxies suggest, and MOND as changed inertia, are not excluded.
+What it says, in short (first program with the right sign where the paper prints it; second program after the comma):
+- **Drift (TID1), both programs.** In 664 near clusters the stars move apart along the line to the Galaxy's centre and not measurably along the turning of the disc (13.4 +- 2.2, 14.5 +- 2.4 km/s per kpc), as Newton's gravity and the tide ask to within about a factor of two. The galaxies' law, if a weak pull alone switched it on, would hold these stars. It is ruled out as a law for every weak pull. This verdict rests on the drift alone.
+- **Shapes (TID2), the word is CANNOT TELL.** In 2,360 clusters, 1,696 of them never looked at before, both programs see flat outer parts, drawn out along the disc. The first says NEWTON'S TIDE, the second CANNOT TELL, and by the rules the weaker word counts. In a later look, without a vote, both see the tide's pattern, somewhere between about 40 per cent and all of what is asked. A part common to all clusters is larger than expected; why is not known.
+- **Hearts (TID3).** MOND's outside pull, in its two best-known field theories, would draw out the hearts of the clusters by about 15 per cent. Both programs say NOT STRETCHED and ROUND AS NEWTON SAYS (U = 0.10 +- 0.10, 0.21 +- 0.08; 0 is Newton, 1 is MOND). FRAGILE, by the second program. Clusters with few stars and loose clusters cannot tell when taken alone. A law that switches off faster than galaxies suggest, and MOND as changed inertia, are not excluded.
 - No win for halos, and none for our own form: both have plain Newton inside star clusters.
 
 Files:
-- `star_cluster_stream_2026.tex` / `.pdf`: the paper. Built with `SOURCE_DATE_EPOCH=1798243200 tectonic`.
-- `tidn_check.py`: the paper's numbers against the stored outputs of TID1, TID2 and TID3 (exit 0 only if all hold), and a list of the numbers no line covers. `TIDN_TEX=<file>` checks another text.
-- `tidn_figures.py`: the figures, from stored outputs. Figure 1 is `tidn_fig1.pdf` (drift), figure 2 `tidn_fig3.pdf` (shapes), figure 3 `tidn_fig4.pdf` (hearts); `tidn_fig2.pdf` was in draft 1 only.
-- `tidn_hand.py`: the formulas of section 1 and the sizes of errors, by hand.
-- `tidn_slopes.py`: the plain slopes, the counts, other choices of clusters, what other pulls ask. After TID1's reading; no vote.
-- `tidn_pull.py`, `tidn_blur.py`: how well other pulls fit cluster by cluster; what wrong sizes and masses do. No vote.
-- `tidn_side.py`: the clusters seen from the side against every case of MOND, and which clusters are the loosest. No vote.
-- `tidn_frames.py`: how much of the disc's own pattern shows from other axes of the sky (ecliptic, equator). No vote.
-- `READER2/`: the independent reader's four reports on draft 2, with their own programs.
+- `star_cluster_stream_2026.tex` / `.pdf`: the paper, 13 pages. Built with `SOURCE_DATE_EPOCH=1798329600 tectonic`.
+- `tidn_check.py`: the paper's numbers against the stored outputs of TID1 to TID4 (exit 0 only if all hold), and a list of the numbers no line covers. `TIDN_TEX=<file>` checks another text.
+- `tidn_store.py` -> `tidn_store.json`, `.npz`: the little that the check and the figures need from the large files outside git.
+- `tidn_figures.py`: figure 1 `tidn_fig1.pdf` (drift), figure 2 `tidn_fig2.pdf` (shapes), figure 3 `tidn_fig3.pdf` (hearts).
+- `lean/`: the proofs (nine files, 126 statements), `build.py`, `build.out` (ACCEPTED), `READER/` and `READER_2/`: two independent readers of the proofs.
+- `tidn_hand.py`: the formulas of section 1 and the sizes of errors, by hand. `tidn_slopes.py`: the plain slopes, the counts, other choices of clusters. `tidn_pull.py`, `tidn_blur.py`: how well other pulls fit cluster by cluster; what wrong sizes and masses do. `tidn_side.py`: the clusters seen from the side against every case of MOND. `tidn_frames.py`: how much of the disc's pattern shows from other axes of the sky. No votes.
+- `READER2/`: the independent reader's four reports on draft 2. `LAST_REVIEW/`: a last reader's report on the text before version 1.0, with programs of its own.
+- For Zenodo, nothing sent: `archive_files/` (README, checks, `readings.py`), `build_archive.py` -> `TIDN_archive_2026.zip`; `build_asked.py` -> `TIDN_asked_2026.zip` (outside git; checksum in `build_asked.out`); `make_zenodo_text.py` -> `TIDN.zenodo.json`; `TIDN_publish.py` (`--prepare`, `--check`; publishes only after Carl's committed decision).
 - What the slope is made of stands with the test itself: `../TID1_does_the_tide_move_small_star_clusters/AFTER/after_who.py`.
+
+## What version 1.0 changed
+- **A wrong sign of ours, found while writing the proofs:** the squeeze of the disc was 7 per cent too weak in the first programs. Everything that hangs on it was read again (`../TID4_the_right_sign_in_the_squeeze/`). No word changes. The second program for the drift leaves the same small part of the squeeze out (3 per cent too weak). With it put in, that program reads F = 1.41 +- 0.16 instead of 1.30 +- 0.14: close to the line of 1.45, the word stays. Two sets of its made-up clusters differ by about 0.09 by chance alone.
+- **The last review** (`LAST_REVIEW/REPORT.md`): the drift is measured against the fixed sky, and in a frame that turns with the clusters it looks different; stars that nothing ever held would drift along the same line; its test with a finder of its own; "about 200 times" instead of "100 to 250 times". All in the text.
+- **The proofs** led to three exacter statements: where the doors stand, what holds a star back by the law, and that a balanced cluster in the first of MOND's field theories is drawn out in its middle as at its edge.
+- **Every number of the text was changed one at a time** (last digit by one) to see whether `tidn_check.py` notices: 722 of 792. That found one wrong value: the law's simpler made-up clusters come out 19 per cent too round, not 18.
 
 ## What the review of draft 1 changed
 An independent reader went through it with their own code. The direction, the numbers and the verdict on the galaxies' law stood. These did not, and each was checked in our own files before it was mended:
