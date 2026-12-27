@@ -1,6 +1,6 @@
 # The kick at the edge of the settled zone (26 December 2026)
 
-**SURVIVES by the lines fixed beforehand, FRAGILE. The kick is in the runs now. At its smallest working size, 150 km/s, a galaxy still has one pull and its light still fits what is measured round lone galaxies, in two programs and on both footings, at the smaller cold share. But 150 is too small for the heaviest discs and for heavy ones that gathered early: the law stays off in part of them. About 200 to 300 km/s serves every galaxy that gathered at the usual time, and then clusters of galaxies never switch on and keep their cold dark energy. That last part was seen afterwards and has no vote.**
+**SURVIVES by the lines fixed beforehand, FRAGILE. The kick is in the runs now. At its smallest working size, 150 km/s, a galaxy still has one pull and its light still fits what is measured round lone galaxies, in two programs and on both footings, at the smaller cold share. But 150 is too small for the heaviest discs and for heavy ones that gathered early: the law stays off in part of them. About 200 to 300 km/s serves every galaxy that gathered at the usual time, and then clusters of galaxies never switch on and keep their cold dark energy. That last part was seen afterwards and has no vote. [Compared with measured clusters](clusters/README.md) the same evening: it holds at 300, and groups allow at most 300 to 350.**
 
 Derivation and lines first: [LINE_KICK.md](LINE_KICK.md) (af89158972, alone). This is the [settled-matter clock](../README.md) with its two repairs. The measured light was known beforehand. Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -48,7 +48,7 @@ Program one, canonical, share 5.41 ([window.out](window.out)):
 | 1e14, a cluster | 553 | | 296 |
 
 - **At 150 the heaviest discs have a gap.** At 10^11.5 Msun the law is off from 37 to 240 kpc and the pull there runs from 0.4 to 1.4 of the law's. The heaviest discs with measured rotation (SPARC) weigh about that much.
-- **At 300 every normally gathered galaxy up to 10^12.5 Msun has the law,** and a cluster of 1e14 has it only in its innermost tens of kpc. Beyond, it is ordinary gravity with all its cold dark energy: 2.7 times the law's pull at 300 kpc (program two 2.8). So clusters would no longer come out too light. Not compared with any measured cluster; everything round.
+- **At 300 every normally gathered galaxy up to 10^12.5 Msun has the law,** and a cluster of 1e14 has it only in its innermost tens of kpc. Beyond, it is ordinary gravity with all its cold dark energy: 2.7 times the law's pull at 300 kpc (program two 2.8). So clusters would no longer come out too light. **Compared since, [clusters](clusters/README.md): 23 measured clusters agree at 300. From about 350 groups fail.** Everything round.
 - **Early heavy galaxies are the squeeze.** One of 1e11 that gathered near z = 4 needs 341, which is already above what leaves a cluster of 1e14 wholly alone.
 - The light AGREES at 300 and 450 on both footings (2.5 to 3.0), and with the kick alone, no price asked, at 100 to 600 (canonical).
 

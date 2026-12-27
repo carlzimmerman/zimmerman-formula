@@ -81,3 +81,38 @@ if __name__ == '__main__' and sys.argv[1] == 'lumps':
     for M0 in (5e14, 1e15):
         for v, hi in ((200, 11.75), (300, 12.6), (400, 13.1), (500, 13.6)):
             m = 10**hi * 6.41; print(f'cluster of {M0:.0e} Msun in all; lumps under {m:.1e} have the law all over at v_k {v}: share of the cluster in such lumps (1e10 and up) at z = 0.5, 1, 2: ' + ', '.join(f'{f(1e10, M0, z) - f(m, M0, z):.2f}' for z in (.5, 1., 2.)) + '; in heavier lumps: ' + ', '.join(f'{f(m, M0, z):.2f}' for z in (.5, 1., 2.)), flush=True)
+
+VK = (200, 300, 350, 400, 500, 650, 900); COM = dict(outer=.15, inner=.25, group=.2); CALM = ('A1644', 'A2255', 'A2319', 'A3266')
+def level(d, com): d = np.asarray(d); m = d.mean(); return m, math.hypot(d.std(ddof=1) / math.sqrt(len(d)), com)
+def compare(f, v, w='usual', how='own', star=1., up=1., only=None, half=False, phi=0., alone=False, show=False):
+    """the four numbers and the groups' four: {name: (mean D, error)}. phi: this share of the zone has the law on everywhere, spread evenly. alone: the law on the measured ordinary matter everywhere"""
+    a = A0[f]; D = {k: [] for k in ('gas outer', 'gas inner', 'light outer', 'light inner')}; L, L2 = (Lumps(f, w, v, z) for z in (0., .2))
+    for n, t in gas().items():
+        if (only == 'stars' and t['st'] is None) or (only == 'calm' and n in CALM): continue
+        r, Mb = t['r'], t['gas'] + star * (t['Mb'] - t['gas']); i = 3 if half else 5; p, x, q = pull(L, a, r, Mb, r[i], Mb[i], how); lw = law(G * Mb / r**2, a); p = lw if alone else phi * lw + (1 - phi) * p; d = np.log(up * G * t['M'] / r**2 / p); D['gas outer'].append(d[OUT_].mean()); D['gas inner'].append(d[IN].mean())
+        if show: print(f'    {n:8s} lump 10^{x:.2f}, D at .1 .2 .3 .5 .7 1 of R500: ' + ' '.join(f'{y:+.2f}' for y in d) + '   law on: ' + ' '.join(f'{y:.1f}' for y in q))
+    for n, t in light().items():
+        if t['R'] < 599: continue
+        r, Mb = t['r'], t['Mb']; i = 2 if half else 3; p, x, q = pull(L2, a, r, Mb, r[i], Mb[i], how if how == 'own' else 'own'); lw = law(G * Mb / r**2, a); p = lw if alone else phi * lw + (1 - phi) * p; d = np.log(t['g'] / p); D['light outer'].append(d[2:].mean()); D['light inner'].append(d[:2].mean())
+        if show: print(f'    {n:8s} lump 10^{x:.2f}, D at 100 200 400 600 kpc: ' + ' '.join(f'{y:+.2f}' for y in d) + '   law on: ' + ' '.join(f'{y:.1f}' for y in q))
+    o = {k: level(d, COM[k.split()[1]]) for k, d in D.items()}
+    for way in ('ordinary', 'total'):
+        d = []
+        for t in groups(1 + .4 * star).values():
+            r, Mb = t['r'], t['Mb']; x = L.match(r[1], Mb[1]) if way == 'ordinary' else L.match(r[1], t['M'][1], True); gb = G * Mb / r**2; q = L.on(x, r); lw = law(gb, a); p = q * lw + (1 - q) * (gb + G * L.mass(x, r, 1) / r**2); d.append(np.log(G * t['M'] / r**2 / (lw if alone else phi * lw + (1 - phi) * p)))
+        d = np.array(d); o[f'groups R2500, by {way}'] = level(d[:, 0], COM['group']); o[f'groups R500, by {way}'] = level(d[:, 1], COM['group'])
+    return o
+def word(o):
+    s = {k: abs(m / e) for k, (m, e) in o.items()}; w = max(s[k] for k in ('gas outer', 'gas inner', 'light outer', 'light inner')); g = max(min(s[f'groups {R}, by ordinary'], s[f'groups {R}, by total']) for R in ('R2500', 'R500')); return ('NOT CURED' if w > 3 or g > 3 else 'STRAINED' if w > 2 else 'CURED'), w, g
+def line(o): x = word(o); return ', '.join(f'{k} {m:+.2f} +- {e:.2f}' for k, (m, e) in o.items() if 'groups' not in k) + '; groups R2500, R500 ' + ' or '.join(', '.join(f'{o[f"groups {R}, by {y}"][0]:+.2f}' for R in ('R2500', 'R500')) for y in ('ordinary', 'total')) + f' -> worst {x[1]:.1f}, groups {x[2]:.1f}: {x[0]}'
+if __name__ == '__main__' and sys.argv[1] == 'read':
+    f = sys.argv[2]; what = sys.argv[3]
+    if what == 'main': print(f'[{f}] v_k 300: {line(compare(f, 300, show=True))}'); print(f'[{f}] the law alone: {line(compare(f, 300, alone=True))}')
+    if what == 'ceiling':
+        for v in (0, *VK): print(f'[{f}] v_k {v}: {line(compare(f, v))}' if (EXT / f'{f}_usual_{v}.npz').exists() else f'[{f}] v_k {v}: no runs', flush=True)
+    if what == 'rows':
+        R = [('standard halo shape', dict(how='nfw')), ('stars 1.5', dict(star=1.5)), ('stars 0.67', dict(star=.67)), ('gas masses 1.1', dict(up=1.1)), ('gas masses 1.2', dict(up=1.2)), ('seven with measured stars', dict(only='stars')), ('without four not calm', dict(only='calm')), ('lump by half the radius', dict(half=True)), ('gathered early', dict(w='early')), ('gathered late', dict(w='late'))]
+        for n, k in R: print(f'[{f}] row, {n}: ' + (line(compare(f, 300, **k)) if (EXT / f'{f}_{k.get("w", "usual")}_300.npz').exists() else 'no runs'), flush=True)
+    if what == 'phi':
+        P = np.arange(0, 1.01, .02); y = [compare(f, 300, phi=float(p)) for p in P[::5]]
+        for k in ('gas outer', 'light outer', 'gas inner', 'light inner'): z = np.interp(P, P[::5], [a[k][0] / a[k][1] for a in y]); print(f'[{f}] {k}: with 0.42 of the zone under the law {np.interp(.42, P, z):+.1f} errors; 2 and 3 errors too light at a share of ' + ', '.join(f'{P[np.argmax(z > s)]:.2f}' if (z > s).any() else 'none' for s in (2, 3)), flush=True)
