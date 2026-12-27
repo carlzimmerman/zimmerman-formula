@@ -6,20 +6,20 @@
 
 | footing | word | starts |
 |---|---|---|
-| **canonical** | **LUMPS SETTLE ON THE LAW WHERE ORDINARY HALOS DO NOT** | 3 of 3 on the law, control off in 3 of 3 |
-| **alt** | **LUMPS SETTLE ON THE LAW WHERE ORDINARY HALOS DO NOT** | 3 of 3 on the law, control off in 3 of 3 |
+| **canonical** | **LUMPS SETTLE ON THE LAW WHERE ORDINARY HALOS DO NOT, FRAGILE** (stand-in push; softening) | 3 of 3 on the law, control off in 3 of 3 |
+| **alt** | **LUMPS SETTLE ON THE LAW WHERE ORDINARY HALOS DO NOT, FRAGILE** (softening) | 3 of 3 on the law, control off in 3 of 3 |
 
 Up to R/2 only (no vote): the same word on both footings.
 
-**FRAGILE is not tested yet.** Rows (a) to (d) on start 1008 were begun after this grade was committed; none is in.
+**The rows are in (27 December): the word is FRAGILE on both footings.** With a softening of 3 kpc in place of 1.5 the first galaxy does not settle at all; with the stand-in push it ends too light on canonical. See the rows below.
 
-**What this may say:** in this model, for one mass, the law of a lone galaxy does not hang on a round start. **It is no evidence for the form over ordinary halos in nature.** The control stands off the law because halos this heavy (39 to 77 times the ordinary mass) do; whether real lone galaxies of this mass sit in such halos is not asked. The threshold and the pushed form are built to give the law at rest.
+**What this may say:** in this model, for one mass and at the softening of the vote (1.5 kpc), the law of a lone galaxy does not hang on a round start. **It is no evidence for the form over ordinary halos in nature.** The control stands off the law because halos this heavy (39 to 77 times the ordinary mass) do; whether real lone galaxies of this mass sit in such halos is not asked. The threshold and the pushed form are built to give the law at rest.
 
 ## Note added after the grade, 26 December, by the session that began this program (not blind)
 
 - **The votes were read again** from the stored runs by a separate script written from the frozen page: the same words, every number within 0.0005 dex.
 - **A strict reader may say NOT EVALUABLE.** The frozen page gives that word when a known answer fails. Known answer (ii) passes only with points of an eighth of the weight. With the points the voting runs use, the mean of its three draws is 0.0024 on canonical, over the line of 0.002, and 0.0019 on alt, just under it. (e) failed once and passed after the mend, before any vote.
-- Nothing else on this page was changed.
+- Nothing else on this page was changed on 26 December. On 27 December the words at the top, the sentence under them and the section on the rows were brought up to date.
 
 ## The miss d, dex (plus is too heavy; the line is 0.10)
 
@@ -49,12 +49,20 @@ Bold: the worst radius of a voting run. The closest to the line is 1008 on canon
 
 ## Rows for FRAGILE, start 1008
 
-| row | canonical | alt |
+Graded 27 December by the program as committed; written here by the session that began it (not blind), which read them again with its own script: the same, within 0.0005 dex. All eight runs are whole and reach the last reading.
+
+| row | canonical: worst miss | alt: worst miss |
 |---|---|---|
-| (a) another draw | to come | to come |
-| (b) points of half the weight | to come | to come |
-| (c) stand-in push | to come | to come |
-| (d) softening 3 kpc | to come | to come |
+| the vote | -0.087 at R/2, on | -0.068 at R/2, on |
+| (a) another draw | -0.096 at R/2, on by a hair | -0.046 at R/2, on |
+| (b) points of half the weight | -0.093 at R/2, on by a hair | -0.058 at R/2, on |
+| (c) stand-in push | **-0.131 at R/2, too light: TURNS IT** | -0.098 at R/2, on by a hair |
+| (d) softening 3 kpc | **+0.386 at R/2, too heavy: TURNS IT** | **+0.656 at 20 kpc, too heavy: TURNS IT** |
+
+- **(d) is no near miss.** Charge breaks free in thousands from about 1.5 Gyr after the start of the universe on: 19,322 breakings on canonical and 91,995 on alt, where the votes and the other rows have 14 to 1,042. At the end 0.79 and 0.09 of the charge inside R is calm (0.99 or more in all others). The galaxy is then too heavy at every radius read.
+- **Why is not known.** It may be this program: charge breaking free when steps are too long for so stiff a push is the fault that known answer (e) found and that was mended, a larger softening allows longer steps, and no known answer was made at 3 kpc. Or it may be a second way for such a galaxy to end. The first program's own row (d), on another start, stays on the law on both footings (-0.046, -0.089). **Until this is settled nobody should say that the result does not hang on the softening.**
+- **(c)** The stand-in push is exact for round bodies only. That it turns canonical says that the field equation's own part of the push matters here, by 0.04 dex at R/2.
+- **The dip near R/2 is real for this start on canonical:** -0.087, -0.096, -0.093 in three runs with the full push. In (a) and (b) 0.81 and 0.86 of the single readings of the last 1 Gyr are inside the line; the mean, which the page asks for, is.
 
 ## What happens in the runs
 
@@ -109,9 +117,5 @@ GFL2's section 7; GFL1's page and departures; GWP14, GWP14B, LGR1B, LGR2B. Shown
 ## What I trust least
 
 **The dip near R/2.** 1008 on canonical is 0.013 dex inside the line, and the change of draw or of point weight may be as large as that. On the page's rule one start could turn and the word would stay, but it would then be FRAGILE. Behind that lies the push itself: each large body is solved on a cube of its own, the rest of its push on itself is taken off by hand, and in the voting runs that rest is 1 to 9 per cent of the push, far more than in the resting halo of (ii).
-
-## Not run at this grade
-
-Rows (a) to (d), both footings.
 
 GFL2B; information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 FITTED; footings never pooled
