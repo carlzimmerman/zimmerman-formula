@@ -1176,7 +1176,10 @@ the action matters for the Solar System, and the paper does not say which way it
 outside field on rotation speeds; whether a galaxy carries the preferred frame along. **Worked out the same day, not in
 version 9:** the Sun's own motion. As one body, it rules out α = 2 and the exponential law in every frame, and leaves the
 exponential inside the action only if the preferred frame moves with the Sun, to within 38 km/s at best (canonical) or 7 km/s
-(alternative); partly FRAGILE (`closure_2026_12_27/SRM1_the_suns_own_motion/RESULT.md`).
+(alternative); partly FRAGILE (`closure_2026_12_27/SRM1_the_suns_own_motion/RESULT.md`). **Nor does a carried frame save it:** a body
+does carry the frame along, but a body that does so loses the law. No value of λ − 1 suits both the Sun and a lone star, by a factor of
+at least 10¹⁰, and a galaxy made of stars carries the frame at no more than about a quarter of its speed
+(`closure_2026_12_27/FCB1_the_frame_a_body_carries/RESULT.md`).
 
 **On the entry above:** its 2.7 Ω "at g_obs = a₀" is in the convention χ = g_obs/a₀ of that paper's eq. (12); with χ = (2/3) g_obs/a₀ it is 2.9 Ω.
 Version 7 of that paper does not mention the tilt, which only strengthens its notice. Checks and the second reader's

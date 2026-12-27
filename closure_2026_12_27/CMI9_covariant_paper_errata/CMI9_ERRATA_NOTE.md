@@ -50,6 +50,8 @@ taken over. It had said it would let the text go on record once they were; it di
 
 - Whether a galaxy can carry the preferred frame along with it. A star's action contains (1 - mu) times the frame's time, so
   matter pulls on the khronon directly; the T equation around a real source is not solved.
+  **Worked out later the same day, after version 9 was published:** a body does carry the frame, but then it loses the law, and a galaxy made
+  of stars carries it at no more than about a quarter of its speed. See `closure_2026_12_27/FCB1_the_frame_a_body_carries/RESULT.md`.
 - The effect of an outside field on rotation speeds.
 - A rule that would discard the growing solutions.
 - The Sun's own motion. The planets pull the Sun at only about 1400 to 3100 a0, and the memory force cancels the effect on an

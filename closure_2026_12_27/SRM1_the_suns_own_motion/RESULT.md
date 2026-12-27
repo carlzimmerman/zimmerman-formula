@@ -27,6 +27,9 @@ that passes, what a fit with only 13 leaves. FAILS begins at 15 m, ten times the
   functions fail. One frame at rest with the Galaxy fails too. What is left is a frame carried along by each body, and Sec. 5.2
   says that the equation for this is not solved.
 
+- **Addendum, the same day:** that equation is now solved to leading order, and it does not help. No setting lets the Sun carry its frame while a
+  lone star keeps the law (`../FCB1_the_frame_a_body_carries/RESULT.md`).
+
 **Where it is fragile.** With 10 years of data instead of 20, FAILS becomes CANNOT TELL in two places: alpha = 2 with the Sun at rest
 and a memory near 0.15 to 0.2 years (both a0 values), and the exponential inside the action at 230 km/s with a memory of about
 10 years or more (canonical only). Nothing becomes a pass. Halving the step, using 35 years, or moving Jupiter and Saturn along
