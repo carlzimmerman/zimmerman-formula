@@ -1,0 +1,13 @@
+"""TIDN, after the reading of the hearts (no vote): the clusters seen from the side, against every case of MOND and not only the first; and whether the loosest third and the third with the weakest pull of its own are the same clusters.
+python3 -B -W ignore tidn_side.py -> tidn_side.out, tidn_side.json"""
+import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "TID3_does_the_outside_pull_stretch_star_clusters")); sys.argv = ["side"]
+from tid3_read import *
+HERE = os.path.dirname(os.path.abspath(__file__))        # the import has its own HERE
+c, m = clusters(); H = radii(m); T = lambda a: askedof(a, c, H); N1, N2 = T("base"), T("Mnb"); N = .5 * (N1 + N2); n = rings(H, c); Rk = 1e3 * c.Rgal.values; sc = {a: (stretch(A0S[a], Rk) / stretch(A0S[a], R0_))[:, None] for a in "ca"}; M = {t: N + (T("M" + t) - N) * sc["a" if t == "ab" else "c"] for t in NAMES}
+O = np.load(os.path.join(BIG2, "real_shapes.npz"))["all"]; k = np.isfinite(O[:, 0]) & np.all([np.isfinite(A[:, 0]) for A in (N, T("heavier"), T("edge"), *M.values())], 0); OUT, J = [], {}; say = lambda s: (print(s), OUT.append(s)); a = np.degrees(np.arcsin(abs(np.sin(c.f.values))))
+for lo, hi in ((0, 15), (15, 30), (0, 30)):
+    q = k & (a >= lo) & (a <= hi); r = mean(O[q, 4], .5 / np.maximum(n[q, 0], 1), n=400, also=(N[q, 4], *[M[t][q, 4] for t in NAMES])); o, e, nn, *mm = [float(x[0]) for x in r]; J["%d to %d" % (lo, hi)] = v = {t: [(o - nn) / (x - nn), e / (x - nn)] for t, x in zip(NAMES, mm)}
+    say("l direction %d to %d degrees from the line, %d clusters: hearts %.4f +- %.4f, Newton %.4f; share of the way to MOND: %s" % (lo, hi, q.sum(), o, e, nn, "; ".join("%s (%.4f) %.2f +- %.2f" % (t, x, *v[t]) for t, x in zip(NAMES, mm))))
+half = np.array([np.median(H[i]) for i in c.id]); own = 4.30091e-3 * .5 * c.M.values / np.maximum(half * c.RJ.values, .1) ** 2 / (OM_ ** 2 * R0_ ** 2 / Rk); A = k & (half >= np.quantile(half[k], 2 / 3)); B = k & (own <= np.quantile(own[k], 1 / 3)); J["same"] = float((A & B).sum() / B.sum()); J["stars in hearts"] = [float(n[k & (half <= np.quantile(half[k], 1 / 3)), 0].sum() / n[k, 0].sum()), float(n[A, 0].sum() / n[k, 0].sum())]
+say("of the third with the weakest pull of its own beside the outside pull, %.0f per cent lie in the loosest third; the most compact third holds %.0f per cent of all stars in hearts, the loosest %.0f" % (100 * J["same"], *[100 * x for x in J["stars in hearts"]]))
+open(os.path.join(HERE, "tidn_side.out"), "w").write("\n".join(OUT) + "\n"); json.dump(J, open(os.path.join(HERE, "tidn_side.json"), "w"), indent=1)
