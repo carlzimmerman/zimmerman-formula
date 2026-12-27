@@ -58,3 +58,44 @@ X1 to X6 are LCC18's H1 to H6 and LCC15's H1 and H2, letter by letter; [same_wor
 Expected, written now: the rebuild and the second checker accept all of it 0.97; a statement is found false or empty 0.03; the second reader finds at least one sentence that says more than its formula 0.7.
 
 Termination line: LCC19; information only; adopts nothing; changes no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+
+---
+
+# Second set, 27 December: the later moments too
+
+Committed with [LCC19_Statement_2.lean](LCC19_Statement_2.lean). **This part does come before its proofs:** when it was committed, nothing of Y0 to Y3, G1 or G2 had been proved; two estimates for sums round a circle and a few lines of calculus had been written.
+
+## Why a second set
+
+The first set is proved, rebuilt from source and accepted. But a third independent reader found, by hand, that it does not lead as far as this page says. The author's own numbers agree with the reader.
+
+- **Out of silence it holds.** Where the push first sets in, a world is as smooth as the first set asks, and so also where it ends into silence.
+- **Once the push acts somewhere, in general it does not hold.** Where a further layer springs up, dies out, splits or joins another, or where a peak of the flux passes the other corner of the push's rule, the helper's spreading changes like the square root of the time and lengths like its 3/2 power. The first set asks for one slope of the first and two of the second.
+- **So the words in section 2, "spring up, die out, split or join in layers", say too much.** X1, X2, X5 (b) and (c), X6 and X7 (b) lead in general from silence up to the next such moment. On the numbers on record that is near: the other corner is reached when the flux is 0.3 per cent above the threshold. The reckoning in section 4 (shape like s^(5/2)) is right out of silence only. The proofs are not touched by this, only what they are good for.
+
+## What is asked now
+
+Certain moments are set apart; they must not pile up. Between them a world is a motion as in the first set. At them nothing is asked of the action. Instead the fields must **pass**: shape, k_ij (how the slice bends, the helper's part taken off), clock's rate, push and even numbers, with their slopes in space, and the places and speeds of matter come to the same from before and after. How fast the shape changes may jump, but not without bound.
+
+| | statement |
+|---|---|
+| Y0 | the first set's motions are among these worlds, and moments may be added to those set apart |
+| **Y1** | **one state, one course, across all such moments:** two worlds of flat sheets (one kind of gravity wave let in), in the same state at one time that is none of these moments, are one at all other times before and after, and meet at the moments themselves |
+| **Y2** | **the push sets in at the same moments and places in both,** also when it acts elsewhere already |
+| Y3 | nothing is left beside the matter, the box and that wave near a given world; the other world may have such moments of its own |
+| G1, to be false | "k_ij need not pass" |
+| G2, to be false | "this class is not wider than the first" |
+
+The conditions are those of X1, X2 and X7 (b). At a moment set apart, the limits are asked without the entry on how fast the slice grows.
+
+## What counts, and what is not said
+
+As in section 3, with Y0 to Y3 for X0 to X10 and G1, G2 for F1 to F8. If one of them is not proved, that is said by name, and the first set is published with the narrow words above.
+
+- **Not said: that a world with a push is of this kind.** By hand and by numbers such worlds pass in this way at four kinds of moment (out of silence, a further layer, the other corner, a whole stretch of heights at once). That program is made public with the result.
+- **Not said: that the action is stationary across such a moment.** That it is so is known for smoother worlds only (X10). In ordinary gravity "shape and k_ij pass without a jump" is the usual condition for joining two pieces of space-time with nothing in between; that it means the same here is not proved.
+- Not said again for this class: the wave's own statements X3 and X4. Shut out: moments that pile up, edges that ride for a while with the same charged bits, streams that fold.
+
+A fourth independent reader attacked the draft of this set. No statement was found false. Mended after it: Y3 allowed the other world no moments of its own; the second half of Y0 was missing; four comments said too much.
+
+Expected, written now: Y0 to Y3 proved and G1, G2 refuted, accepted by the rebuild, 0.8; a statement found false or empty 0.04; a further reader finds at least one sentence that says more than its formula 0.6.
