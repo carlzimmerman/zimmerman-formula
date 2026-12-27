@@ -1,0 +1,10 @@
+"""TID3: what the reading says of made-up skies; collects the outputs of tid3_read.py fake and rehearse. No real data. python3 -B tid3_skies.py -> tid3_skies.out"""
+import glob, json, os, re; H = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(H, "..", "..", "_external_data", "tid3"); OUT = ["made-up skies at the real places, through the whole reading. U: 0 Newton, 1 MOND with the outside pull. K votes, B guards, H is the heart alone; sets asked: cb, cr, ab, qb. -edge: all lists lose the thin edge; -mix: three in ten"]; W = {}
+for f in sorted(glob.glob(os.path.join(B, "fake_*.json"))) + sorted(glob.glob(os.path.join(B, "rehearse_*.out"))):
+    nm = re.sub(r"^(fake|rehearse)_|\.(json|out)$", "", os.path.basename(f)); kind = nm.split("_")[0]
+    if f.endswith("json"): r = json.load(open(f)); u = {t: [r[t][k][:2] for k in "KBH"] for t in ("cb", "cr", "ab", "qb")}; w = r["words"]
+    else: s = open(f).read(); q = re.findall(r"U ([+-][\d.]+) \+- ([\d.]+) \(K, the vote.*?; ([+-][\d.]+) \+- ([\d.]+) \(B: .*?; ([+-][\d.]+) \+- ([\d.]+) \(H", s); u = {t: [(float(x[i]), float(x[i + 1])) for i in (0, 2, 4)] for t, x in zip(("cb", "cr", "ab", "qb"), q)}; w = re.search(r"WORDS: (.*?); (.*)", s).groups(); nm += " (rehearsal)"
+    n = kind.split("-")[0] in ("newton", "nb"); W.setdefault("Newton" if n else "MOND", []).append((nm, u, w[0], kind.split("-")[0])); OUT.append("%-26s " % nm + " | ".join("%s K %+.2f +- %.2f, B %+.2f +- %.2f, H %+.2f +- %.2f" % (t, *[x for q in u[t] for x in q]) for t in u) + " | " + "; ".join(w))
+for k, v in W.items():
+    own = [q[1][q[3] if q[3] in q[1] else t][0][0] for q in v for t in (("cb", "cr", "ab") if k == "Newton" else ("cb",))]; al = [q[1][t][0][0] for q in v for t in ("cb", "cr", "ab")]; OUT.append("%s: %d skies; U in K over the three sets that vote %.2f to %.2f%s; words: %s" % (k, len(v), min(al), max(al), "" if k == "Newton" else ", with the sky's own set %.2f to %.2f" % (min(own), max(own)), ", ".join("%s %d" % (w, sum(q[2] == w for q in v)) for w in ("NOT STRETCHED", "CANNOT TELL", "STRETCHED"))))
+print("\n".join(OUT)); open(os.path.join(H, "tid3_skies.out"), "w").write("\n".join(OUT) + "\n")

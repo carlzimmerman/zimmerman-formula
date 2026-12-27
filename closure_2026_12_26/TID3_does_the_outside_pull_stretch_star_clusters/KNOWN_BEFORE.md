@@ -1,0 +1,5 @@
+# TID3: what was known before the rules were written
+
+**A second writer does not open this file until their own numbers are fixed.**
+
+**Known before these rules, so a part of the answer can be guessed.** From TID2's reading (26 December) we know the hearts and middle rings averaged over all directions, and by thirds of squeeze, size, age and mass. For the 1,693 that voted there: heart 0.012 +- 0.002, middle ring 0.086 +- 0.005; Newton asks 0.013 and 0.056. MOND's asked numbers were not known then. While these rules were written, made-up clusters of the set cb came out at about 0.033 for the heart and 0.081 for the middle ring. So the hearts will probably say Newton, and the middle ring will not. We also know how Q of the whole cluster changes with the direction of view: 0.0375 +- 0.0059 and 0.0335 +- 0.0068 in the two groups, where Newton asks 0.031 and 0.030. **Nobody in this programme has looked at how the heart and the middle ring change with the direction of view, or has fitted them with MOND's clusters.** B rests on that, and a good part of K. The second writer knows none of these numbers from us.
