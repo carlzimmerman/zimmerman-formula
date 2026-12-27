@@ -18,3 +18,9 @@ Made-up truth comes from a set of companions of its own (`lib truth`), not from 
 ## D2. The order of the two programs
 
 The second program, written blind by an agent from the rules page, was at its reading while this one was still being mended. Its files were not opened. This page and the programs were committed, and the reading was set to start by itself after C1 (`queue30.sh`), before its report came.
+
+## D3. Written after the reading
+
+- phi of the main row stands at 3.5, the last step of its scale. Its value and error are therefore only a lower side.
+- C4 is not met in the first program. The rules name no consequence for that; it is reported as failed, and what it means is in RESULT.md, section 2.
+- `wbm30_after.py` was written after both readings and has no vote.
