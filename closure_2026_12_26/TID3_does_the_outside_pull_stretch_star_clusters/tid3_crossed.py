@@ -1,0 +1,17 @@
+"""TID3, after both readings (no vote): does the noise in what MOND asks make the first program's U too small? As in tid3_second.py, part 5, for the second program: what is asked comes from one set of made-up clusters (Newton's and MOND's), and it is tested with a second, independent set.
+Only the case cb has two batches. python3 -B -W ignore tid3_crossed.py -> tid3_crossed.out, tid3_crossed.json"""
+import os, sys; sys.argv = ["crossed"]
+from tid3_read import *
+HERE = os.path.dirname(os.path.abspath(__file__)); c, m = clusters(); H = radii(m); T = lambda a: askedof(a, c, H)[:, :9]; N1, N2 = T("base"), T("Mnb"); N = .5 * (N1 + N2); P, E = T("heavier") - N1, T("edge") - N1; n = rings(H, c); sc = (stretch(A0S["c"], 1e3 * c.Rgal.values) / stretch(A0S["c"], R0_))[:, None]; O = np.load(os.path.join(BIG2, "real_shapes.npz"))["all"]; M1, M2 = T("Mcb1"), T("Mcb2"); J, OUT = {}, []; say = lambda s: (print(s), OUT.append(s))
+def go(N_, d, q, guard, w=None):
+    """O less what Newton asks (N_) on the step d, tested with the step q; weights as in the reading: noise .5/n and an own scatter for each ring, far points less"""
+    one, no = np.ones(len(c)), np.zeros(len(c)); st = lambda a: np.r_[a[:, 4], a[:, 5]]; X = [np.r_[no, one], st(P), st(E)] + ([np.r_[one, no]] if guard else []); A, Q = np.stack([st(d)] + X, 1), np.stack([st(q)] + X, 1); y, v = st(O - N_), .5 / np.maximum(np.r_[n[:, 0], n[:, 1]], 1); g = np.isfinite(y + A.sum(1) + Q.sum(1)) & (np.r_[n[:, 0], n[:, 1]] >= 1); ring = np.r_[no, one]; A, Q, y, v, ring = A[g], Q[g], y[g], v[g], ring[g]; W = np.ones(len(y)) if w is None else np.r_[w, w][g]; t = np.full(2, .004); h = np.ones(len(y))
+    for _ in range(25):
+        q_ = W * h / (v + t[ring.astype(int)]); b = np.linalg.solve(Q.T @ (A * q_[:, None]), Q.T @ (q_ * y)); r = y - A @ b; z = abs(r) / np.sqrt(v + t[ring.astype(int)]); h = np.where(z < 3, 1, 3 / np.maximum(z, 1e-9))
+        for j in (0, 1): k = ring == j; t[j] = np.clip(t[j] * np.average(np.clip(z[k] ** 2, 0, 9), weights=W[k]) / .985, 1e-5, .2)
+    return b[0]
+mean_ = .5 * (M1 + M2); full = (mean_ - N) * sc; J["as read"] = [go(N, full, full, g) for g in (False, True)]; say("case cb, this program's fit as read: vote %.2f, guard %.2f" % tuple(J["as read"]))
+four = [((Na, (Ma - Na) * sc), (Mb - Nb) * sc) for Na, Nb in ((N1, N2), (N2, N1)) for Ma, Mb in ((M1, M2), (M2, M1))]; got = lambda w=None: [float(np.mean([go(a, d, q, g, w) for (a, d), q in four])) for g in (False, True)]; J["crossed"] = got(); e = np.random.default_rng(5); B = np.array([got(np.bincount(e.integers(0, len(c), len(c)), minlength=len(c)).astype(float)) for _ in range(60)]); J["error"] = [float(x) for x in B.std(0)]
+say("asked by one set, tested with the other (mean of the four ways): vote %.2f +- %.2f, guard %.2f +- %.2f (errors from drawing the clusters again)" % (J["crossed"][0], J["error"][0], J["crossed"][1], J["error"][1])); J["each way"] = [[float(go(a, d, q, g)) for g in (False, True)] for (a, d), q in four]; say("each way: " + "; ".join("%.2f, %.2f" % tuple(x) for x in J["each way"]))
+k = np.isfinite(N1[:, 4] + N2[:, 4] + M1[:, 4] + M2[:, 4]); J["correlation"] = float(np.corrcoef((M1 - N1)[k, 4], (M2 - N2)[k, 4])[0, 1]); say("the two sets' steps in the heart go together with a correlation of %.2f" % J["correlation"])
+open(os.path.join(HERE, "tid3_crossed.out"), "w").write("\n".join(OUT) + "\n"); json.dump(J, open(os.path.join(HERE, "tid3_crossed.json"), "w"), indent=1)
