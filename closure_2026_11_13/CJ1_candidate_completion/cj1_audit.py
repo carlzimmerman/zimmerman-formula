@@ -21,6 +21,7 @@ C12 = "closure_2026_11_12/"
 C11 = "closure_2026_11_11/"
 C10 = "closure_2026_11_10/"
 C09 = "closure_2026_11_09/"
+DSB2 = "closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/"
 TEX = "qwen_claude_field_theory/papers_2026/PAPER72_law_with_cold_dark_energy_counted_once_2026.tex"
 
 # (scorecard row, committed path, quoted word)
@@ -220,6 +221,12 @@ CHECKS = [
     (24, C14 + "WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md", "Ec3 NO VERDICT (C5 TENSION, d_cold 4.85)"),
     (25, C14 + "WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md",
      "itself reads GAP STAYS on KL1's DES row (+2.16 / +2.11), so KL1 fails for a reason the layout does not create"),
+    # row 35, on Carl's decision of 2026-12-27
+    (35, DSB2 + "RESULT.md", "FAILS AGAIN WITH THE STIFFNESS IN"),
+    (35, DSB2 + "RESULT.md", "B FAILS HIGH"),
+    (35, DSB2 + "CARLS_DECISION_2026-12-27_ROW_35_FAILS.md", "reads FAILS on both footings"),
+    (35, DSB2 + "CARLS_DECISION_2026-12-27_ROW_35_FAILS.md", "+1.18 [+0.39, +2.05]"),
+    (35, DSB2 + "CARLS_DECISION_2026-12-27_ROW_35_FAILS.md", "+1.18 [+0.38, +2.02]"),
 ]
 WORDS = ["PASSES TRIVIALLY", "FAILS ON COVERAGE ONLY", "EQUALS THE LAW", "NO POWER",
          "DEPENDS ON AN UNTESTED ASSUMPTION", "NOT GRADED FOR THIS FORM", "PASSES", "FAILS"]

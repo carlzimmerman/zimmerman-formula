@@ -6,7 +6,8 @@ marked as changing are exactly those whose proposed word differs; (6) the counts
   python3 -I -B swa1_check.py            -> swa1_check.out
   python3 -I -B swa1_check.py --mutate   -> swa1_check_MUTATE.out (wrong twin: every phrase altered; no phrase may pass)
   python3 -I -B swa1_check.py --placed   -> swa1_check_PLACED.out (after the owner's approval: the same checks, and the
-                                            live scorecard carries the proposed word on every row and the proposed counts)
+                                            scorecard as placed carries the proposed word on every row and the proposed counts;
+                                            read by its git blob SC_PLACED_BLOB since 2026-12-27, when row 35's word changed)
 The scorecard "as drafted" is read from its git blob (SC_BLOB), so checks (2) and (6) do not drift now that the words are
 placed. Places nothing, relabels nothing. kappa = 1/2 and 5.41 FITTED."""
 import os, sys, re, json, subprocess
@@ -21,6 +22,7 @@ def P(s): print(s); OUT.append(s)
 def check(ident, ok, what):
     N[0] += 1; N[1] += bool(ok); P(f"{'PASS' if ok else 'FAIL'} {ident}: {what}")
 SC = "closure_2026_11_13/CJ1_candidate_completion/SCORECARD.md"
+SC_PLACED_BLOB = "f4e3130e14004746a04051c4c4dcd3b924ae5a6c"   # the scorecard at the commit that placed the words (29 November 2026)
 XJ = "closure_2026_11_14/XJ1_exact_junction_zero_velocity_surface/"
 WL = "closure_2026_11_14/WLJ2_power_and_lensing_amplitude_exact_junction/RESULT.md"
 KO = "closure_2026_11_09/KO2_kids_own_field_by_type/RESULT.md"
@@ -85,17 +87,17 @@ if not MUT:
     scnow = "Canonical: " + cl(lambda d: d["now"]).replace(". Total 45.", "") + ". Total 45."
     check("COUNT scorecard", scnow in sc_drafted(), "the counts before placement equal the as-drafted scorecard's own Counts line (canonical)")
     if PLACED:
-        live = open(os.path.join(REPO, SC)).read(); lv = {}
+        live = subprocess.run(["git", "-C", REPO, "cat-file", "blob", SC_PLACED_BLOB], capture_output=True, text=True, check=True).stdout; lv = {}
         for l in live.split("\n"):
             m = re.match(r"^\| (\d+) \|", l)
             if m:
                 c = [x.strip() for x in l.strip().strip("|").split("|")]; lv[int(c[0])] = (c[1], c[5])
         bad = [n for n in dr if lv.get(n) != (dr[n]["name"], dr[n]["new"])]
-        check("PLACED words", len(lv) == 45 and not bad, f"the live scorecard carries the proposed word on every one of its 45 rows; differing rows {bad}")
+        check("PLACED words", len(lv) == 45 and not bad, f"the scorecard as placed on 29 November (blob {SC_PLACED_BLOB[:10]}) carries the proposed word on every one of its 45 rows; differing rows {bad}")
         for foot, k in (("Canonical", 0), ("Alt", 1)):
             line = f"{foot}: " + cl(lambda d, k=k: sp(d["new"])[k])
-            check("PLACED counts " + foot, line in live, f"the live scorecard's {foot} count line equals the proposed counts")
-        check("PLACED decision", "OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md" in live and os.path.exists(os.path.join(REPO, "closure_2026_11_29", "OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md")), "the live scorecard cites the owner's decision file, and the file exists")
+            check("PLACED counts " + foot, line in live, f"the placed scorecard's {foot} count line equals the proposed counts")
+        check("PLACED decision", "OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md" in live and os.path.exists(os.path.join(REPO, "closure_2026_11_29", "OWNER_DECISION_2026-11-29c_SCORECARD_WORDS_ADOPTED_FORM.md")), "the placed scorecard cites the owner's decision file, and the file exists")
 P(f"{N[1]} of {N[0]} checks pass" + (" (wrong twin: every phrase altered; 0 must pass)" if MUT else ""))
 P("Places nothing, relabels nothing. kappa = 1/2 and 5.41 FITTED.")
 open(os.path.join(HERE, f"swa1_check{'_MUTATE' if MUT else ('_PLACED' if PLACED else '')}.out"), "w").write("\n".join(OUT) + "\n")

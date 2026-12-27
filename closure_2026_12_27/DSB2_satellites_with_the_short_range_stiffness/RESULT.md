@@ -77,8 +77,9 @@ Milky Way, Andromeda and Coma, it holds: there the test has no power.
 
 ## What it means for the record
 
-- The scorecard's row 35 (Milky Way ultra-faints, bright Andromeda dwarfs) reads NO POWER by Carl's decision of 14 November, taken on
-  DSB1 as it was. The word is Carl's to keep or change; a dated note stands there now.
+- The scorecard's row 35 (Milky Way ultra-faints, bright Andromeda dwarfs) read NO POWER by Carl's decision of 14 November, taken on
+  DSB1 as it was. **Since 27 December it reads FAILS, by Carl's decision** (`CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`). The word is that
+  of the ultra-faints; the bright Andromeda dwarfs keep NO POWER.
 - The satellites are not on the gate card. No gate word moves.
 - The three failures that closed the action on record as a complete theory (satellites among them) are another form of the theory;
   nothing here touches them.

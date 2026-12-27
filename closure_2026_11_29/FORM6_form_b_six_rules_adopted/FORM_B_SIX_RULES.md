@@ -228,4 +228,13 @@ twin in which every theorem fails. Section 7's line that a paper version carryin
 describes the record before this note. What stays open is a derivation of rule 6, of kappa and of the share: none
 exists. This note quotes nothing.
 
+## 12. Note 2026-12-27: the scorecard's row 35 reads FAILS for the faintest satellites
+
+On Carl's decision of that date (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`)
+the word of the Milky Way's ultra-faint satellites changed from NO POWER to FAILS, on both footings. M31's bright dwarfs, in
+the same row, keep NO POWER. The cause is not rule 6. The budget behind NO POWER (DSB1) had left out the short-range
+stiffness of the form's own action (L* = 25 pc); with it in, the ultra-faints sit above the form by +1.18 [+0.39, +2.05] /
++1.18 [+0.38, +2.02] dex (DSB2; not blind, one program). Of the counts in Section 10 two change, canonical / alt: NO POWER
+8 / 9 and FAILS 4 / 5. This note quotes nothing.
+
 Kappa = 1/2 FITTED. Rule 5 and rule 6 are rules, not solutions of the action. Not a derived closure.

@@ -234,6 +234,15 @@ forbids adding to it, takes the law's own constant away as well; nothing known f
 record of seven routes, not a proof that no principle exists. No row, word or number of this statement changes. This
 note quotes nothing.
 
+**Note 2026-12-27: the faintest satellites fail.** On Carl's decision of that date
+(`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`)
+the scorecard's row 35 reads FAILS for the Milky Way's ultra-faint satellites, on both footings. M31's bright dwarfs, in
+the same row, keep NO POWER. Section 3 lists both as high without power; for the ultra-faints that no longer holds. The
+budget behind it had left out the short-range stiffness of the form's own action. With it in, they sit above the form by
++1.18 [+0.39, +2.05] / +1.18 [+0.38, +2.02] dex (DSB2; not blind, one program). For the adopted form the scorecard now
+counts, canonical / alt, NO POWER 8 / 9 and FAILS 4 / 5, the rest as in the note of 2026-11-29, night. The rows that fail
+on both footings are 20, 25, 35 and 36; on alt also 21. This note quotes nothing.
+
 **What "bounded" means.** The record can now say, without another lane, what the form is, which of its numbers are
 fitted, where it was tested and holds, where it fails, what it is silent on, and which frozen lines would kill it. It
 cannot say that the form is derived or that it passes. Section 6 lists what a derived closure would need; none of it
@@ -332,7 +341,8 @@ prediction for form B as adopted" (`COMPLETED_FORM.md`).
 masses and source redshifts that are not measured lens by lens.
 
 **High, without power to call a fail:** the ultra-faint dwarfs and M31's bright dwarfs (row 35). Their medians stay
-above the form; no class fails under a full systematics budget and none could detect the frozen offset.
+above the form; no class fails under a full systematics budget and none could detect the frozen offset. (Since 2026-12-27
+the ultra-faints fail; see the note of that date near the top.)
 
 ## 4. What it does not say
 

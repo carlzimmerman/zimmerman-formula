@@ -141,7 +141,7 @@ The counts are updated and each list below gains one dated line. Older notes and
 where they speak of f or of the split they describe the crossing-speed joint. The correction of 2026-11-14 at the top
 was about that joint's junction, which rescaled the inner halo. Under the adopted rule the law's halo is unscaled
 inside R_3, and rows 1, 2, 3, 4, 29, 31, 32, 33 and 38 lie inside it. Nothing here is a pass of rule 6, and rule 6 is
-not derived. The audit reads 195 of 195.
+not derived. The audit reads 195 of 195.<br><br>Updated again 2026-12-27 on Carl's decision of that date (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`): row 35's word changes from NO POWER to FAILS; from now on row 35 reads FAILS on both footings. The word is that of the Milky Way's ultra-faint satellites; M31's bright dwarfs, in the same row, keep NO POWER. Lane DSB2 ran DSB1's budget again with the short-range stiffness of the form's own action, which DSB1 had left out. It is not blind and it is one program. The counts move by one on each footing (canonical FAILS 4, NO POWER 8; alt FAILS 5, NO POWER 9) and the lists follow. No other word changes. This entry stands on one line so that the line numbers other pages cite stay right. The audit reads 200 of 200.
 
 Words for the completed form (fixed list): PASSES / FAILS / FAILS ON COVERAGE ONLY / PASSES TRIVIALLY (the form equals
 the reference there) / EQUALS THE LAW (unchanged by rule 6: the form gives the law's own layout there, so the row's
@@ -192,7 +192,7 @@ verdict on the law carries over) / NO POWER / DEPENDS ON AN UNTESTED ASSUMPTION 
 | 33 | Hot halo gas | MWG1, HG2 | "ROTATION CURVE NOT SUPPLIED" | fragile | EQUALS THE LAW | yes (RG1, MWG1) | Hot gas does not supply the curve. |
 | 34 | LMC reflex | RFX1 | "REFLEX WITHIN THE BOUND, FRAGILE" | fragile | EQUALS THE LAW | no | A one-sided bound. |
 | **Dwarfs and wide binaries** | | | | | | | |
-| 35 | MW ultra-faints, M31 bright dwarfs | RB2, DG1, DSB1, CRACK-1 | RB2 "B FAILS HIGH / B FAILS HIGH"; DG1 "DOES NOT SURVIVE" (data-side regrade); DSB1 as frozen "STOPPED AT KA-c, no label", amended "lane NO POWER"; CRACK-1 "FAILS THE PAIR" | no (under the blind budget) | NO POWER | yes (DSB1, blind; as frozen no label; amended NO POWER) | Word changed from FAILS to NO POWER on the owner's decision of 2026-11-14. Rule 6 does not touch them (far below v*, inside their fold). Medians stay high, so this is not a pass. The blind DSB1 does not confirm RB2's fail as a label: as frozen it stops at a known answer with no label, and under its amendment (post-freeze, one recovery check replaced, committed before any graded number) "No graded class fails on either footing": ultra-faints +0.572 [-0.043, +1.173] / +0.542 [-0.087, +1.127], bright M31 +0.171 [-0.245, +0.609] / +0.134 [-0.271, +0.547], and no class could detect a 0.30 dex offset (minimum detectable 0.59 to 1.23 dex). DG1 (not blind) reaches the same with its own budget. RB2's two FAILS HIGH use measurement scatter only; the ultra-faints read FAILS HIGH again in DSB1 if the 9 upper-limit rows are fixed at their limits or dropped. So RB2's FAILS HIGH is a statistics-only reading that no systematics budget confirms, and the row reads NO POWER. What would restore the fail: the upper-limit rows resolved, or a budget smaller than DSB1's and DG1's. Added 27 December 2026 (information; the word is Carl's to keep or change): DSB1's budget left out the short-range stiffness of the form's own action (L* = 25 pc). With it in, same budget, rows and seeds, the ultra-faints read B FAILS HIGH on both footings, +1.18 [+0.39, +2.05] / +1.18 [+0.38, +2.02]; the bright M31 dwarfs keep NO POWER (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/`). |
+| 35 | MW ultra-faints, M31 bright dwarfs | RB2, DG1, DSB1, CRACK-1, DSB2 | RB2 "B FAILS HIGH / B FAILS HIGH"; DG1 "DOES NOT SURVIVE" (data-side regrade); DSB1 as frozen "STOPPED AT KA-c, no label", amended "lane NO POWER"; CRACK-1 "FAILS THE PAIR"; DSB2, DSB1's full budget with the short-range stiffness of the form's own action in (not blind): "FAILS AGAIN WITH THE STIFFNESS IN", ultra-faints "B FAILS HIGH" on both footings, M31's bright dwarfs NO POWER | yes for the ultra-faints; no for M31's bright dwarfs (DSB2) | FAILS | no with the stiffness in (DSB2 is not blind); without it yes (DSB1, blind; as frozen no label; amended NO POWER) | **The word is the ultra-faints'; M31's bright dwarfs read NO POWER.** Word changed from NO POWER to FAILS on Carl's decision of 2026-12-27 (`closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/CARLS_DECISION_2026-12-27_ROW_35_FAILS.md`). DSB1's budget had left out the short-range stiffness of the form's own action (L* = 25 pc). With it in, same budget, rows and seeds, the ultra-faints sit above the form by +1.18 [+0.39, +2.05] / +1.18 [+0.38, +2.02] dex, and eight other readings give the same word on both footings; M31's bright dwarfs read +0.19 [-0.24, +0.64] / +0.16 [-0.26, +0.59]. Not blind, one program: if a blind second build with the stiffness in does not find the fail, this card's rule of 2026-11-13 makes the word DEPENDS ON AN UNTESTED ASSUMPTION. The fail needs the stiffness, and gate G6 passes with it on star clusters of the same size. What this note said from 2026-11-14 to 2026-12-27, while the row read NO POWER: Word changed from FAILS to NO POWER on the owner's decision of 2026-11-14. Rule 6 does not touch them (far below v*, inside their fold). Medians stay high, so this is not a pass. The blind DSB1 does not confirm RB2's fail as a label: as frozen it stops at a known answer with no label, and under its amendment (post-freeze, one recovery check replaced, committed before any graded number) "No graded class fails on either footing": ultra-faints +0.572 [-0.043, +1.173] / +0.542 [-0.087, +1.127], bright M31 +0.171 [-0.245, +0.609] / +0.134 [-0.271, +0.547], and no class could detect a 0.30 dex offset (minimum detectable 0.59 to 1.23 dex). DG1 (not blind) reaches the same with its own budget. RB2's two FAILS HIGH use measurement scatter only; the ultra-faints read FAILS HIGH again in DSB1 if the 9 upper-limit rows are fixed at their limits or dropped. So RB2's FAILS HIGH is a statistics-only reading that no systematics budget confirms, and the row reads NO POWER. What would restore the fail: the upper-limit rows resolved, or a budget smaller than DSB1's and DG1's. |
 | 36 | DF2, DF4, NGC 147, IC 1613 | RB2, RB2R, NH2 | RB2 "B FAILS ON THE HOSTED ROWS"; the blind RB2R "LOW ROWS COUNT AGAINST B" on both footings; NH2 "Label as frozen: NO VERDICT / NO VERDICT" (post hoc DF4 "TIDES CANNOT REACH") | yes | FAILS | yes (RB2R: the same LOW rows and the same words; its brief named three of the objects, so it was not blind to which rows to expect) | Rule 6 does not touch them: form B's fail stays. The blind RB2R finds the same four rows below form B's law by more than twice their uncertainty on both footings, with tides unable to reach any of them; DF2 and DF4 agree with RB2 to three figures (0.743 / 0.781 and 0.943 / 0.981 dex below; NGC 1052 would need about 17 and about 100 times its law mass). Both builds share the estimator, a mass-to-light ratio of 2 and no gas term. |
 | 37 | Coma UDGs, MW classical dwarfs | RB2, DSB1 | "B CONSISTENT / B CONSISTENT" | no (DSB1) | PASSES | yes (DSB1: NO POWER) | Inside the interval only with the systematics budget; rule 6 does not touch them. |
 | 38 | Wide binaries (Gaia DR4, due 2026-12-02) | CW1, DR4MAP | DR4MAP "Governing for the adopted theory (wide binaries only)" | no (data not out) | EQUALS THE LAW | no | Can kill the adopted theory, cannot confirm it. |
@@ -208,15 +208,15 @@ verdict on the law carries over) / NO POWER / DEPENDS ON AN UNTESTED ASSUMPTION 
 
 ## Counts
 
-Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 3; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 5; FAILS ON COVERAGE ONLY 1. Total 45.
+Canonical: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 8; FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 5; FAILS ON COVERAGE ONLY 1. Total 45.
 
-Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 10; FAILS 4; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45.
+Alt: EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 4; NO POWER 9; FAILS 5; PASSES TRIVIALLY 3; DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1. Total 45.
 
 No row differs between the footings after the DSC1R update (row 7 read PASSES canonical / NO POWER alt before it).
 
 These counts are for the adopted form, placed 2026-11-29. Rows 21 and 24 now differ between the footings. Before the
 placement both footings read EQUALS THE LAW 14; NOT GRADED FOR THIS FORM 6; NO POWER 8; FAILS 2; PASSES TRIVIALLY 5;
-DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1, for the crossing-speed joint.
+DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1, for the crossing-speed joint. From 2026-11-29 to 2026-12-27, before row 35's word changed, they read NO POWER 9 / 10 and FAILS 3 / 4, the rest as above.
 
 ## What the form survives with power
 
@@ -248,16 +248,16 @@ DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1, for the
 - Untouched by rule 6, so form B's fails stay: the outer cluster shear (20, carried; OTA1 still fails with the share
   counted to turnaround) and DF2, DF4, NGC 147 and IC 1613 (36; the blind RB2R finds the same four rows and the same
   words).
-- No longer listed: the ultra-faints and M31's bright dwarfs (35). The fail was RB2's reading with measurement scatter
-  only; under the blind DSB1's systematics budget and under DG1's no class fails and none could detect 0.30 dex. The
-  medians stay high, so the row reads NO POWER, not a pass.
+- Listed again since 2026-12-27: the Milky Way's ultra-faint satellites (35, DSB2). With the short-range stiffness of the form's own action in, and DSB1's full budget, they sit above the form by
+  +1.18 [+0.39, +2.05] / +1.18 [+0.38, +2.02] dex. Not blind, one program. M31's bright dwarfs, in the same row, have NO POWER; their medians stay high, so that is not a pass. From 2026-11-14 to
+  2026-12-27 the row was off this list, because RB2's fail used measurement scatter only and under the blind DSB1's budget and DG1's, both without the stiffness, no class failed and none could detect 0.30 dex.
 - No longer listed: X-COP's two-sided amount (15). The row had quoted PD1's reading with half the share kept out of the
   core, which under-fills X-COP and is not form B. Under form B the clusters sit at the ceiling (RB1, the blind RB1R) and
   over it with masses that do not assume hydrostatic equilibrium (XCV1); see below.
 - Placed 2026-11-29 for the adopted form: the weak-lensing amplitude (25), where the reference alone fails one of the
   two failing gates; and, on alt, the forest at matter level (21, 6.37 against 4; the older gate). The re-grades of
   that date change no fail: the four low dwarfs (36) and the wide lenses' break (40) stay, the ultra-faints and bright
-  M31 dwarfs (35) stay NO POWER with their medians high, and the early-type KiDS stacks sit 4.9 widths above the
+  M31 dwarfs (35) stayed NO POWER on that date with their medians high (the ultra-faints fail since 2026-12-27, above), and the early-type KiDS stacks sit 4.9 widths above the
   layout (12, NO POWER because the instrument failed its own known answer).
 
 ## What is undecided, and what would decide it
@@ -336,5 +336,7 @@ DEPENDS ON AN UNTESTED ASSUMPTION 6; PASSES 3; FAILS ON COVERAGE ONLY 1, for the
   matter-power row (24) sits in tension at the third caustic, between its hold and fail lines. The rows the first
   entry of this list calls not re-graded for the junction were re-graded on that date (RGD1, RGE1, RGK1), and the
   blind grade it names landed as XJ1R.
+- The satellites (35): for the Milky Way's ultra-faints, a blind second build with the stiffness in; for M31's bright
+  dwarfs, a smaller budget of systematic errors. DSB2 cannot tell an offset of 0.30 dex there.
 
 kappa = 1/2 FITTED; not theory closed. Adopts nothing.
