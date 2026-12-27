@@ -8,7 +8,7 @@
 
 "Smooth state" is wide: space may expand, slices may be curved and bend, streams of matter may pass at any speed below light's, and the push may be on or off. Nothing in the proof asks that the action allows the state. One thing is taken as fixed near the event: the threshold's own number, which reads the mean charge and so changes with the age of the universe.
 
-"Small and short" is the price: small in height, and short against everything the state does. **It is not a proof that the action is stable,** and it says nothing about ripples as long as a galaxy. (Added the same day: for those, around a weak galaxy at rest, see [LCC14](../LCC14_ripples_of_any_length_around_a_galaxy/RESULT.md).)
+"Small and short" is the price: small in height, and short against everything the state does. **It is not a proof that the action is stable,** and it says nothing about ripples as long as a galaxy. (Added the same day: for those, around a weak galaxy at rest, see [LCC14](../LCC14_ripples_of_any_length_around_a_galaxy/RESULT.md), proved again since for the right set of ripples: LCC14's condition shut out ripples in which matter gathers: [LCC16](../LCC16_a_galaxy_with_a_push/RESULT.md).)
 
 ## What is proved
 
