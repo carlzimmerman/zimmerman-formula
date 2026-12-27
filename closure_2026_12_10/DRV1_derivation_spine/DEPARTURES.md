@@ -370,3 +370,52 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
   They are about waves in a given medium, not about this row, so nothing follows from it for either word.
 - **A25-D5 (one more page).** The closing page (`closure_2026_12_22/CLR1_closing_rule/RESULT.md`) says that S2b stays OPEN until DRV1 regrades it.
   It got a dated pointer to this addendum in the same line, which the criteria had not foreseen. Nothing else on that page is changed.
+
+## A26
+
+- **A26-D1 (the first sentence was false, and there is a second freeze).** The independent reader found that "the metric can be no other" fails
+  for Lambda > 0, where a space of constant area radius is static, round and empty too. J0 to J3 were proved by then. `FROZEN_CRITERIA_A26B.md`
+  replaced the sentence and added J4 to J7 and T3, committed alone before their proofs, and ruled out a third sentence.
+- **A26-D2 (the second sentence was false too).** Its last clause, on light rays, fails for rays that start between the horizon and r = 3M. The
+  old wording ("shadow edge 3 sqrt 3 M") had been changed to it because the reader had said, rightly, that Lean proves something about an
+  impact parameter and not about a picture. Under the second freeze's rule the row stays OPEN.
+- **A26-D3 (the rebuild and the proof checks in two runs).** `build` compiled the lanes' modules into an empty folder, `prove` compiled A26's own
+  files on top of it, after checking by hash that no source had changed in between. `HIL1_Vacuity` and `BHS1.H.Bifurcation` were added to OPR2's
+  import list, because the section and the row cite them.
+- **A26-D4 (two forms of Pi on QX17's page).** The reader's first run of the comparison used the second of the two forms that QX17's section 1
+  prints as equal, and the densities disagreed by up to 9e-5 where n.P is not 0. They are equal only where n.P = 0; elsewhere they differ by
+  (n.P) n^m d_m ln Q (DRV1's own check, `drv1_a26_reader/two_forms.py`). The difference only shifts the multiplier lambda, so nothing follows for the field
+  equations. The Lean files use the first form. QX17's page got a dated note, which the criteria had not foreseen. The reader's comparison
+  took a minute (63 s at first). In the copy kept here the line with the path to the repository was made neutral and the programs were run
+  again: same numbers.
+- **A26-D5 (every point the reader raised).** First sentence:
+
+| point | class | where it went |
+|---|---|---|
+| "no other" is false for Lambda > 0: a space of constant area radius | ERROR | second freeze, J4 to J6 |
+| "static ... with the horizons" is wrong for 9 Lambda M^2 > 1, where there is no horizon | ERROR | second sentence; limit 4 |
+| inside the hole a clock that reads only the radius has unit rate too | GAP | "while a clock runs"; limit 2 |
+| for E < 1 the clock exists only where f < E^2 | GAP | in the row |
+| other clocks, and "no other", are proved off the axis only | GAP | limit 3 |
+| light circles: Lean has the equator and f < 1 | GAP | in the row |
+| M may be zero or negative | WORDING | "of any sign" |
+| the flow may go inward or outward | WORDING | in the row |
+| for Lambda > 0 the clock falls inward through the outer horizon too | WORDING | limit 4 |
+| "static" is wrong inside the hole | WORDING | "stays the same while the clock runs" |
+| "shadow's edge": Lean has an impact parameter, not a picture | WORDING | second sentence, where the new clause was false |
+| "no multiplier" could be dropped: the equation of P, contracted with n, gives lambda = 0 (by hand) | WORDING | kept as a condition |
+
+  Second sentence:
+
+| point | class | where it went |
+|---|---|---|
+| light from outside the hole, but inside r = 3M, falls in with a larger impact parameter | ERROR | the row stays OPEN |
+| what rays from far away do is not in Lean, only where (dr/ds)^2 is positive | GAP | in the row, as what keeps it open |
+| other clocks and "no other": off the axis, chart by chart | GAP | limit 3 |
+| J5 gives the line element off the horizons only | GAP | limit 3 |
+| that the space of constant radius is one space, and no hole, is not in Lean | GAP | limit 5 |
+| J3 has only one direction of the flow; the other follows from J1 | GAP | the row cites J1 for it |
+| the horizons: only the branches that this clock crosses | WORDING | in the row; limit 4 |
+| M of any sign; "no matter" was missing | WORDING | in the row |
+| where E^2 is the largest value of f, a clock can fall inward on one side and outward on the other | WORDING | here only |
+| light also circles in the space of constant radius | WORDING | "in the hole's equator" |

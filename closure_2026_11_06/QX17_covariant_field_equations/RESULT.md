@@ -154,3 +154,7 @@ number came from the crashed run.
 
 With x^0 = c t: K = 4 pi G/c^2 multiplies the matter-like pieces. The prefactor of R is c^4/(16 pi G). A_m carries 1/c^2
 (Y = A.A/c^4). a0 -> a0/c^2 inside W (a_geo).
+
+**Note, 27 December 2026** (found by the reader of the derivation spine's addendum A26). Section 1 prints two forms of Pi as equal. They are
+equal where n.P = 0, which the multiplier lambda enforces. Otherwise nabla_m P^m - P^m A_m is the second form plus (n.P) n^m d_m ln Q. That
+term only shifts lambda, so the field equations of section 2 keep their content. The Lean files use the first form.

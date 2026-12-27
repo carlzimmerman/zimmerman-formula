@@ -1,5 +1,7 @@
 # BHS1 A11 — patch for DRV1 row S18 (NOT APPLIED; DRV1 owns its spine)
 
+> **27 December 2026, addendum A26 of the spine:** row S18 was graded again and stays OPEN, now only for a sentence on light rays. The new text cites OPR2 in place of the theorems named below, so the changes to those citations are no longer needed. The row's text in `SPINE.md` is the one that counts.
+
 Carl's decision (2026-12-11). Information only; adopts nothing; changes no gate word.
 
 Source: `RESULT_A11.md` (word: VACUOUS, REPAIRED — S18 results HOLD).

@@ -1,4 +1,16 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A25). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A26). kappa, X and L* are FITTED
+
+**Addendum A26 (2026-12-27; criteria `FROZEN_CRITERIA_A26.md`, origin e09675f3a6, and `FROZEN_CRITERIA_A26B.md`, origin 79bb283797): SPINE CLOSED: NO. SPINE COMPLETE: NO.**
+Row S18, the black hole of action (A), was graded again and stays OPEN. The counts are A25's: 28 PROVED / 0 PROVED-DISCRETE / 1 COMPLETE-WITH-NUMERICS /
+2 POSTULATE (P14, P16) / 1 FITTED / 2 OPEN (S12d, S14b), plus S18 OPEN. No gate word moves.
+- Now proved in Lean: the hole of ordinary gravity (Schwarzschild-de Sitter) solves the action on all of space but the centre, and with P = 0, no
+  multiplier and no matter it is the only round solution that stays the same while a clock of unit rate runs. For Lambda > 0 there is one exception, a
+  space of constant area radius. How fast the clock falls is not fixed by the equations.
+- What keeps the row open: the last clause of the graded sentence, on light rays, is false for rays that start between the horizon and r = 3M, and the
+  rules allowed no further sentence. What light from far away does is not fully in Lean. No step of the spine uses it.
+- Checks, all PASS: 73 of 73 modules from source, 39 declarations on the standard three axioms, 0 sorry, ten altered statements refused, three more
+  proved false. The independent reader found three false clauses, two in the first frozen sentence and one in the second.
+- Two patches of 22 December (for S12d and S14b) are not graded yet.
 
 **Addendum A25 (2026-12-27; criteria `FROZEN_CRITERIA_A25.md`, origin 08de8c5219): SPINE CLOSED: NO. SPINE COMPLETE: NO.** Row S2b is now PROVED (was OPEN):
 a body alone in all of space has one field, with a C^1 potential, and it is the state of rest of form B's static action. 28 PROVED / 0 PROVED-DISCRETE /

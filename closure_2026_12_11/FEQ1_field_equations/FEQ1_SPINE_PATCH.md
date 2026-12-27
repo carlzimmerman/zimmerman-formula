@@ -1,5 +1,7 @@
 # FEQ1 patch for DRV1's spine (for DRV1 to apply; not applied by FEQ1)
 
+> **27 December 2026, addendum A26 of the spine:** row S18 was graded again and stays OPEN, now only for a sentence on light rays. `FEQ1.field_equations` is used there through OPR2. The row's text in `SPINE.md` is the one that counts.
+
 Origin: FEQ1 (criteria 67b420c29e; result: see VERDICT.md). Carl's decision (2026-12-11). Information only; adopts
 nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
 

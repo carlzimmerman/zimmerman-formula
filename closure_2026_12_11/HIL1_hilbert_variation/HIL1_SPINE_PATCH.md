@@ -1,5 +1,7 @@
 # HIL1 patch for DRV1's spine (for DRV1 to apply; not applied by HIL1)
 
+> **27 December 2026, addendum A26 of the spine:** row S18 was graded again and stays OPEN, now only for a sentence on light rays. Items 1 and 2 of the checklist below count as met. The sub-statement S18-chart and its word are not used any more. The row's text in `SPINE.md` is the one that counts.
+
 Origin: HIL1 (criteria 5f1ef9af0c, result ca4a122ffc; on origin at aaad9fd41d). Carl's decision (2026-12-11).
 Information only; adopts nothing; changes no gate word. kappa = 1/2, 5.41 and L* FITTED.
 

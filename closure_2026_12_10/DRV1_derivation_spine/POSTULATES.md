@@ -121,3 +121,14 @@ What the program does otherwise is listed in the row (SPINE.md, final table), po
 
 So within this scope P2 is no longer needed as a postulate on the whole space either. P1 is as before: chosen, not derived. No postulate
 of form B is added.
+
+## Addendum A26: the scope of what is proved for row S18 (not a postulate of form B; the row stays OPEN)
+
+| step | hypothesis | source |
+|---|---|---|
+| S18 | the action is action (A), with K not 0 | rule 1: chosen, not derived |
+| S18 | W(0) = W'(0) = F(0) = 0, F has a slope at 0, both are continuous near 0 | stated scope (`OPR2.WF`); the law's W and the raw F meet it for every a0 > 0 (`OPR2.law_qualifies`) |
+| S18 | smooth and round, the same while the clock runs, a clock of unit rate, P = 0, no multiplier, no matter | stated scope of `DRV1.A26.radiusFree` |
+| S18 | light runs on the metric's null lines | P3 |
+
+No postulate of form B is added.

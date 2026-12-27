@@ -255,7 +255,7 @@ Words and rules: FROZEN_CRITERIA_A9.md section 1. Every row graded once.
 | S15 | **PROVED** | DRV1/Cosmo, DRV1/FormB |  |
 | S16 | **POSTULATE (P16; v*(0), the R_3 fraction FITTED)** | DRV1/Cosmo, DRV1/Rules | A11 note (BHS1 A2, information only): with q_c > 0, (A) joins a held law zone to the Hubble-flow clock at r_j >= 0.4^(1/3) r_0, r_0 = (GM/q_c)^(1/3), a free constant (Sun 111-122 pc, MW-like galaxy 0.44-0.48 Mpc); reverse orientation to P14; not forced, so P16 stays a postulate |
 | S17 | **FITTED (L*)** | DRV1/FormB |  |
-| S18 (A11, new) | **OPEN** | BHS1/Stealth, BHS1/Horizons, BHS1/FarZone | action (A)'s static spherical vacuum solution is Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, P = 0, charge 0); no universal horizon; photon sphere 3M, shadow = Schwarzschild's (EHT CONSISTENT, PROVISIONAL bounds). Lean holds the algebra (`BHS1.hamiltonian`, `killing_horizon`, `shadow_b`); the reduced EL of (A) in A, B and the tilted clock is sympy (covariant re-check numeric), a CAS step with no named postulate: OPEN under A9 (A15: superseded; the reduced EL is now Lean, BHS1 A4, and the OPEN reason is the named premise `PalaisStaticSpherical`; A16: superseded again; BHS1 A5 evaluates the full 4-D equations of (A) on the PG SdS chart in Lean, no Palais step, and the OPEN reason narrows to the named premise `CovariantELForm`: Hilbert's variation plus CAS-checked mu_K and P variations; A17: narrowed again; BHS1 A6 proves every matter variation in Lean, and the steps outside Lean are Hilbert's variation (`HilbertVariation`) and D41, the Euler-Lagrange integration-by-parts theorem behind `SolvesA`; A18: D41 now proved in Lean, BHS1 A7; the one statement outside Lean is the cited `HilbertIntegrated`; certified on the chart domain between the horizons, off the axis; A14's word blocked only by the section-level locator; A19: BHS1 A8 gives the equation-level locator, Carroll gr-qc/9712019 eq. (4.66), so A14's word applies to the sub-statement S18-chart outside the counts; S18 itself stays OPEN). Open items: a static hole inside a law zone has no regular solution in (A) (junction forced to the horizon scale, held clock log-singular); non-static clocks untested A12 (BHS1 A3, origin c90c06371d): the reduction now keeps (A)'s stiffness term -gamma_L F(Pi) (Pi = D.P, gamma_L = K L*^2/2, P a field, F generic); on the stealth hole P = 0 so Pi = 0, and the only residual, -gamma_L F(0) r^2, a Lambda shift, vanishes for the raw and the blend F: Schwarzschild-de Sitter on the Painleve clock is exact for every gamma_L >= 0 (every L*); photon sphere, shadow (EHT CONSISTENT) and health (c_0 = 0) unchanged; Lean `BHS1.Stiff` (F'(0) = 0 for both forms, the Lambda shift, the interface steps), 50/50 standard axioms. Open items: A1's falling-core / held-law join still impossible with gamma_L > 0 (interface sign); A2's weak shells exist only at gamma_L = 0; with gamma_L > 0 the screen is the stiffened held clock (QX17C, LSB1), not a join; non-static clocks untested. Still a sympy reduction with no named postulate: OPEN, reason unchanged (A20, BHS1 A9: reading 2 extends S18-chart to D6(UH) = {r > 0, f < 1}, off the axis, for each fixed s = +-1: the black-hole horizon and interior on the s = +1 chart, and for Lambda > 0 the cosmological horizon and beyond; not certified: r = 0, the axis, the level f = 1, the bifurcation sphere and second exterior, a glued maximal extension; branch labels are words, not Lean; S18 stays OPEN under A9) (A21, BHS1 A10, Lambda = 0: PROVED as a sub-statement, outside the counts, that neither PG clock has a finite limit at the bifurcation sphere and that the two PG branches differ by a non-constant function (`BHS1H.A10.no_limit_Tp`, `no_limit_Tm`, `branches_differ`); so S18-chart is the black-hole branch I + II (s = +1) and I + IV (s = -1) and cannot be continued as a PG configuration; the extension with another clock (Gaussian-normal / Novikov) is NOT DONE IN LEAN (K0 and textbook only); the Lambda > 0 bifurcation spheres are not attempted) (A22, information only: GCW1 reproduced lane GRAVCERT's gravity certificate from zero and showed it non-vacuous; no row text changes. Flag, not graded: HIL1's frozen criteria (local commit 5f1ef9af0c, not on origin at A22, no result) disclose that BHS1 A7's `VarOK` asks `ContDiff ℝ ⊤` with compact support, which in the pinned Mathlib is the analytic level, so the class is the zero variation only (`varOK_trivial`, scratch); if confirmed, S18-chart's integrated statements hold for the zero variation only and the reading-2 word must be re-earned on the smooth class (HIL1 target S); not verified by DRV1) (A23, qwen_4_push QW5_B7_LAMBDA, rebuilt and swept by DRV1: PROVED as a sub-statement, outside the counts: for f = 1 - 2M/r - Lam r^2/3 with M > 0 and 0 < Lam < 1/(9M^2), exactly two positive horizons 2M < r_h < 3M < r_c < 3/sqrt(Lam), both simple, with exact surface gravities, and the clock factor nonzero on each horizon (`xi_nonzero_on_horizon`); not attempted: r = 0, the bifurcation spheres, maximal extension) |
+| S18 (A11, new) | **OPEN** (A26: the hole and its clock are proved, the sentence on light is not) | `OPR2.row_S18`, `OPR2.clock_not_forced` (`../../closure_2026_12_22/OPR2_black_hole_row`), HIL1, FEQ1, BHW1, BHS1; A26's joins `drv1_a26_join.lean`, `drv1_a26b_join.lean` and the reader's `drv1_a26_reader.lean` (namespaces `DRV1.A26`, `A26Reader`; not in the `lean_2026` library) | (A26) **Why it is open.** The sentence frozen for grading ends: "At Lambda = 0 a light ray from outside falls in exactly if its impact parameter is below 3 sqrt 3 M". That is false for a ray that starts between the horizon and r = 3M: sent inward from there it falls in whatever its impact parameter. One false clause keeps the row OPEN by A26's rules, and they allow no further sentence. For rays that come in from far away the clause is right, but Lean has less: (dr/ds)^2 = 1 - f b^2/r^2, and at Lambda = 0 this is positive at every r > 0 exactly if b is below 3 sqrt 3 M (`OPR2.shadow`). That a ray from far away with a larger b turns back, and that one with exactly this b does not fall in, is not in Lean. No step of the spine uses light around the hole. **What is proved (Lean, standard axioms), for action (A) with P = 0, no multiplier and no matter.** *There is a hole:* for every M > 0 and Lambda >= 0, Schwarzschild-de Sitter with the clock on Painleve-Gullstrand time (Q = 1, A = 0, charge 0) is stationary for every smooth variation of all fields with compact support, on all of space but the centre, with the axis, the inside and the horizons this clock crosses in it (`OPR2.hole_stationary`, `cartesian_hole`, `chart_is_all_but_centre`). *There is no other:* a smooth round metric that stays the same while a clock of unit rate runs is stationary only if it is Schwarzschild-de Sitter with one constant M, of any sign (`radiusFree`, `radiusLine`; with the radius as coordinate if and only if, `metricForced`, `sameHole`; the same in an independent reader's own definitions, `A26Reader.myJ1`), or, for Lambda > 0, if its area radius is 1/sqrt(Lambda) everywhere (`radiusFree`; there is such a space, `otherSpace`). *The clock is not fixed:* the equations leave open one constant E > 0, wherever f = 1 - 2M/r - Lambda r^2/3 is below E^2, and whether the clock falls inward or outward (`metricForced`, `clockFree`, `OPR2.clock_not_forced`); Painleve-Gullstrand time is E = 1. *No universal horizon* for any of these clocks: u.chi = -1 at every point (`noUniversalHorizonAtAll`). *Light circles* in the hole's equator, where f < 1, only at r = 3M (`OPR2.photon_sphere`). **Limits of this.** (1) Action (A) is chosen, not derived. The action on record since 26 December 2026 is another one, and this row says nothing about it. (2) Outside: P other than 0, clocks of another rate, and clocks that do not run along with the time symmetry, such as one that reads only the radius inside the hole. (3) "There is no other", and the clocks with E other than 1, are proved off the axis and chart by chart; the hole itself is proved on the axis too. From the free radius to Schwarzschild-de Sitter's line element the proof is off the horizons (`radiusLine`); with the radius as coordinate it crosses them (`sameHole`). (4) Not in it: r = 0, where the curvature diverges; the bifurcation spheres and the second outside, which this clock does not reach (proved at Lambda = 0, `BHS1H.A10.no_limit_Tp`, `no_limit_Tm`). For Lambda > 0 there are horizons only if 9 Lambda M^2 <= 1, and beyond the outer one the clock covers the side that contracts. (5) That the space of constant radius is one space (Nariai's) and holds no hole is said by hand; Lean gives its radius. (6) The join with a region where the law of galaxies holds, where the clock has to stand still, is not in this row: no regular static solution of (A) that does both was found (BHS1 A1 to A3). P14 puts it in by hand (row S12b, POSTULATE), and row S12d needs it settled. (7) That the hole is stable is not claimed. (8) The law of galaxies is not tested here: with P = 0 the functions W and F drop out (they need W(0) = W'(0) = F(0) = 0, a slope of F at 0 and continuity near 0, which the law's W and the raw F have on both footings, `OPR2.law_qualifies`), so it is the hole of ordinary gravity. (9) Light runs on the metric's null lines (P3). The comparison with pictures of black holes is no part of the row any more. The text of A11 to A23 on this row is in this file at 01a6bd2aa2 and in the sections below. |
 
 Counts (34 rows) after A10: PROVED 26, PROVED-DISCRETE 1 (S10c-disc), COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2,
 FITTED 1, OPEN 3. (A9: PROVED 26, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 0, POSTULATE 2, FITTED 1, OPEN 5.)
@@ -275,6 +275,8 @@ FITTED 1, OPEN 3 (S2b, S12d, S14b). With S18 (35 rows): OPEN 4. **SPINE CLOSED: 
 
 Counts after A25 (A9's words; 34 rows): PROVED 28, PROVED-DISCRETE 0, COMPLETE-WITH-NUMERICS 1 (S13d), POSTULATE 2 (P14, P16),
 FITTED 1, OPEN 2 (S12d, S14b). With S18 (35 rows): OPEN 3. **SPINE CLOSED: NO. SPINE COMPLETE: NO.**
+
+Counts after A26: the same. S18 was graded again and stays OPEN, now only for a sentence on light (section A26).
 
 All postulates in one place (POSTULATES.md; FITTED: P6 kappa = 1/2, P11 X = 5.41, P14's L*, P16's v*(0) and R_3
 fraction; P17 named in A10 for S13d's numerics):
@@ -1143,3 +1145,68 @@ inside the box it would follow from that theorem.
 about motion, and nothing about the action on record since 26 December.
 
 **Not graded here.** Three patches of 22 December are left: `OPR2` (S18), `OPR3` (S14b) and `OPR4` (S12d), in `../../closure_2026_12_22/`.
+
+## A26: the black hole of action (A) (2026-12-27; criteria `FROZEN_CRITERIA_A26.md`, origin e09675f3a6, and `FROZEN_CRITERIA_A26B.md`, origin 79bb283797)
+
+**Verdict.** Row S18 stays **OPEN**, by the frozen criteria. All of the sentence that was graded is proved, except its last clause, on light
+rays, which is false as written. No word, no count and no gate word moves: the counts are A25's.
+
+**SPINE CLOSED: NO** (S12d, S14b, S18 OPEN). **SPINE COMPLETE: NO** (S13d's numerics too).
+
+**In plain words.** Which black holes does action (A) have? Those of ordinary gravity, whole, with the axis and the inside, and with the
+theory's clock falling through them. With the extra field P at zero it has no other round ones that stay the same while the clock runs. Both
+are now proved. The equations do not say how fast the clock falls. The graded sentence also said which light rays fall in, and for rays that
+start close to the hole it said it wrongly.
+
+**What was missing, and what A26 added.** Lane OPR2 (22 December) proved that the hole is a solution on all of space but the centre. For "is"
+it proved only that no other flow v(r) on FLAT slices will do, and it said so. A26 lets the metric be free. Its statements were committed
+alone before their proofs (`drv1_a26_statement.lean`, `drv1_a26b_statement.lean`; proofs in the two `_join` and two `_geometry` files):
+- **J1, J2.** With the area radius as coordinate: the action is stationary if and only if G^rr = 1 - 2M/r - Lambda r^2/3 for one constant M
+  and one constant E > 0 is left in the clock. For every E that is Schwarzschild-de Sitter, horizons included.
+- **J3.** Every E > 0 occurs, wherever f < E^2.
+- **J4, J5, J6.** With the area radius a free function: Schwarzschild-de Sitter again, or, for Lambda > 0, a space whose area radius is
+  1/sqrt(Lambda) everywhere, and there is such a space.
+- **J7.** None of these clocks has a universal horizon.
+- **T1, T2, T3** are proved false: that the clock is forced, that another Lambda will do, and that there is no exception at all.
+
+**Two frozen sentences, two mistakes.**
+1. The first said that "the metric can be no other". The independent reader found the space of constant radius (Nariai's). J1 leaves it
+   out, because it uses the radius as a coordinate; the criteria's notes said so, the sentence did not. A condition added to the sentence
+   would have left that hole in "is". So a second freeze stated the stronger claim, J4 to J7, and a second sentence, before any proof of
+   them, and ruled out a third. (The first sentence also promised horizons where there are none, for 9 Lambda M^2 > 1.)
+2. The second said that "a light ray from outside falls in exactly if its impact parameter is below 3 sqrt 3 M". DRV1 saw the mistake when it
+   read OPR2's P9 again for the checks. The reader, who had not been told, reported the same one: with M = 1, a ray sent inward from r = 2.5
+   with b = 5.4 falls in, although 5.4 is above 5.196. In the reader's view "from far away, moving inward" does not only make a word clearer;
+   it takes away cases in which the clause is false. So the rule holds, and the row stays OPEN.
+
+**What would close it.** A proof in Lean of what light from far away does, a sentence that says it, frozen first, and a new grading. A row
+without light would do as well, since no step of the spine uses light around the hole; A26 does not make that choice after the fact.
+
+**A22's checklist for this row.** Item 1 (Hilbert's variation in Lean): met. Item 2 (the class of variations is more than zero): met, it is
+smooth and at every point of the chart holds a variation that is not zero there (`OPR2.class_not_empty`). Items 3 and 4 (through the
+bifurcation sphere with another clock): not met; no step of the spine uses that part. Item 5: the axis is in; r = 0 is not, the curvature
+diverges there. Item 6 (clocks that are not static, the hole inside a law zone): not met, limits 2 and 6 of the row. A14's second word for
+the sub-statement S18-chart is not used any more: it stood on a class of variations that holds only zero (`HIL1.varOK_trivial`).
+
+**Checks (DRV1 ran them: `drv1_a26_checks.py`, all PASS).**
+- V0: all 89 files of OPR2, HIL1, FEQ1 and BHW1 and the 73 modules on the import list equal origin. OPR2's statement file equals the
+  text in its criteria; both statement files of A26 equal the copies committed before the proofs (`drv1_a26_record.out`).
+- V1: all 73 modules compiled from source into an empty folder, exit 0 (`drv1_a26_build.out`).
+- V2: 39 declarations within [propext, Classical.choice, Quot.sound] (`drv1_a26_axioms.lean`, `.out`).
+- V3: no `sorry`, `admit`, `axiom`, `native_decide` in the code of 90 files.
+- V4: OPR2's four altered files are refused and their four controls accepted; A26's own six altered statements are refused, each with a type
+  mismatch.
+- V5: the capstone, the clock theorem and J0 to J7 have the frozen statements as their types, T1 to T3 their negations
+  (`drv1_a26_prove.out`).
+- V6: one other row leans on this one. C3 takes from it that the surface gravity is Schwarzschild's, which J1 and J2 cover. The line on P18M's
+  boundary says "(S18 OPEN)" for the join with a region where the law holds; that is limit 6 now, and row S12d carries it
+  (`drv1_a26_use.out`).
+- V7: an independent reader, an AI agent that wrote none of this. They compared the action in Lean with action (A) as QX17 prints it, term by
+  term, with their own program on random fields: the two agree to 4e-25, and a wrong sign in any one term shows (`drv1_a26_reader/`). They wrote
+  J1 again in their own definitions and proved in Lean that the two readings are the same (`A26Reader.readingsAgree`). They checked J4 to J7
+  by hand and by computer algebra and found no way around J4. They found three false clauses, two in the first sentence and one in the
+  second, and nineteen smaller points, all listed in DEPARTURES A26-D5.
+
+**What it does not say** is in the row, limits 1 to 9.
+
+**Not graded here.** Two patches of 22 December are left: `OPR3` (S14b) and `OPR4` (S12d), in `../../closure_2026_12_22/`.
