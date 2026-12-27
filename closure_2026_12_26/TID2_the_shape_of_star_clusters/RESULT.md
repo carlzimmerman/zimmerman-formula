@@ -57,9 +57,10 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 | dust, distance, height and star number free as well | 0.39 +- 0.13 | 0.58 +- 0.16 | 0.42 +- 0.15 | 0.44 +- 0.12 |
 | made-up skies of Newton, that fit | 0.76 to 1.00 | 0.74 to 1.02 | 0.85 to 1.05 | 0.50 to 1.27 |
 
-- **With the common part free, both programs see the tide's pattern, equally strong,** in two separate sets of clusters and in every way of counting lost stars. They read about two thirds of what is asked, where made-up skies of Newton read about 0.8. With dust, distance, height and star number free as well it is about a half.
-- **The rest is a flattening alike in all clusters,** more of it than in made-up skies of Newton. We do not know where it comes from. The lists are one candidate.
-- **This was worked out after both readings,** so it changes no word. Whether the common flattening grows a little more or less steeply outward does not matter: F moves by 0.03 at most.
+- **With the common part free, both programs see the tide's pattern,** in two separate sets of clusters and in every way of counting lost stars. They read 0.65, where made-up skies of Newton read 0.84 and 0.76 on average; the second program's 0.65 lies inside what its own Newton skies give. With dust, distance, height and star number free as well they read 0.39 and 0.44, where those skies read 0.87 and 0.92.
+- **How strongly the clusters follow the tide this look cannot say:** between about half and all of what is asked.
+- **The rest is a flattening alike in all clusters.** Newton's skies have a common part too, but the real one is larger: a share of 0.49 +- 0.07 against 0.18 to 0.38 in the first program, 0.75 +- 0.08 against 0.15 to 0.37 in the second (0.39 and 0.61 in the 664 clusters without a vote). We do not know where the excess comes from. The lists are one candidate.
+- **This was worked out after both readings, and the same hand put this fit to both programs.** So it is no second blind reading, and it changes no word. Whether the common flattening grows a little more or less steeply outward does not matter: F moves by 0.03 at most.
 
 ## Other causes that were looked for
 **The swing through the disc is not the reason.** Both programs take the squeeze of the disc at the cluster's present height, but clusters swing up and down. With the squeeze averaged over each cluster's own swing the first program reads 1.20 with nothing free and 0.88 to 0.90 with a constant, instead of 1.19 and 0.87 (`tid2_swing.py`; no vote).
