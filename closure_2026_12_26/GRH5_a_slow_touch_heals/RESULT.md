@@ -1,0 +1,45 @@
+# GRH5 result: broken charge settles again, and the runaway is gone
+
+2026-12-27. Lines: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md). Every number: [grh5_grade.out](grh5_grade.out). One program. **Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.**
+
+**Word, canonical and alt each: THE RUNAWAY IS STOPPED AND THE REST HOLDS.** **FRAGILE on both:** with another seed nothing runs away either, but mergers of 3e11 Msun meet the law in only 3 of 6 (halves; misses up to 0.117 and 0.125, line 0.10), and clusters on canonical come out too heavy (-4.6 errors at 100 kpc for the history 0.4). So **the end of the runaway is solid; "on the law" at 3e11 Msun is on the edge and partly luck of the seed the trials were made with.** Rows are still running.
+
+**This is a repair, not a prediction.** The breaking speed (750 km/s, was 900) and "healing works below half of it" were chosen after trials on these same mergers, groups and clusters. The frozen page lists every rule that was tried and dropped. What the vote adds to the trials is the other masses, the galaxies alone, the satellites and most of the merger runs.
+
+## What changed in the law
+
+The energy did not change. Two lines of meetings did:
+- **Broken charge breaks nothing.** It used to break calm charge, and that fed itself.
+- **A slow touch heals.** A broken bit that touches a calm one slower than w_b/2 settles in the halo of the bit it touched. If that costs energy the pair pays from its own motion, or it does not happen.
+
+## Results
+
+| | canonical | alt |
+|---|---|---|
+| mergers of 3e11 Msun on the law (GRH4: 8 of 16) | 13 of 15, and one run without a reading | 16 of 16 |
+| runaways in all 64 mergers (GRH4: 3 and 5) | 0 | 0 |
+| largest broken share in a merger | 0.010 | 0.016 |
+| mergers of 1e9, 1e10, 1e11 Msun | 16, 14, 15 of 16 | 16, 16, 16 of 16 |
+| ended as one halo | every one with a reading | every one |
+| galaxies that do not merge, 1e9 to 3e11 Msun | 48 of 48 | 48 of 48 |
+| clusters, groups | FITS, agree | FITS, agree |
+| satellites: push / touch / line 5 | 12 of 12 spared / 1 of 24 broken / 0 of 24 | 12 of 12 / 1 of 25 / 0 of 25 |
+
+**Known answers: all pass.** With healing off and the chain back on at 750 km/s, 4 of 4 mergers of 3e11 Msun run away on each footing, 0.83 to 0.97 of the charge broken: the two lines do the work.
+
+## What is thin
+
+- **Canonical has nothing to spare.** 3e11 Msun misses twice, both history 6 merged half and half (0.114 at redshift 2, 0.110 at 1), too heavy at the edge. The same merger with no breaking at all misses by 0.117 (GRH4's diagnosis), so this rest comes from the joining and not from breaking. 1e10 Msun misses twice as well, at the centre (0.144), where a hundredth of the charge keeps the smaller mark.
+- Clusters on canonical stand at -2.75 of 3 errors at 100 kpc for the history 0.4, groups at 0.081 of 0.100.
+- **Leo II** breaks in the touch run on both footings and did not in GRH3, in almost the same wind; in five times the wind it holds on both. One satellite's end hangs on chance here. One more broken satellite would have been STRAIN.
+- History 0.6 of the clusters is 5 errors too heavy at 100 kpc; GWP14B's word does not turn on it.
+
+## Rows
+
+In so far: another seed, both footings, turns 3e11 Msun (3 of 6, base 4 of 6 and 6 of 6) and on canonical the clusters; twice the shells, canonical, stands (4 of 6, largest 0.114). No runaway in either (broken share 0.018 at most). Still running: w_b 700 and 800, healing below 0.4 and 0.6 of w_b, half and twice B, healed charge going where it lies lowest, twice the shells on alt.
+
+## What it is not
+
+Not a complete theory and not form B proved. Round, concentric mergers with their energy shared out by hand. Owed: a blind second program, three dimensions, more than two halos at once, masses between 3e11 Msun and groups, and a reason for 750 km/s and for the half. Ordinary halos merge without any such rule.
+
+Termination line: GRH5; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
