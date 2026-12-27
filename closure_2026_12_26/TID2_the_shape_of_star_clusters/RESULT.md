@@ -22,7 +22,7 @@ Word 1 is FRAGILE in both.
 | F, nothing free (0 the galaxies' law, 1 Newton) | **1.19 +- 0.05** | **0.68 +- 0.03** |
 | F, a constant free | **0.87 +- 0.08** | **0.25 +- 0.09** |
 | the constant | +0.029 +- 0.005 | +0.063 +- 0.012 |
-| range over the changes, nothing free | 0.73 to 1.77 | 0.51 to 2.38 |
+| range over the changes, nothing free, with twice the errors | 0.73 to 1.77 | 0.46 to 2.55 |
 | mean shape, each in its own measure (Newton, the law) | 0.104 +- 0.004 (0.083, 0.020) | 0.137 +- 0.004 (0.175, 0.042) |
 | outer less inner ring (Newton, the law) | 0.232 +- 0.011 (0.197, 0.039) | 0.241 +- 0.011 (0.308, 0.055) |
 | change with the direction of view (Newton, the law) | 0.037 +- 0.006 (0.031, 0.003) | 0.047 +- 0.007 (0.048, 0.018) |
@@ -78,5 +78,6 @@ The lists hold fewer stars near the edge than made-up clusters do, and not all l
 - `tid2_read.py` prints 0.70 times Newton's pull at its end because the answer lies below the end of its table. `tid2_attack.py` has the longer table and the right numbers: 0.58 and 1.45, by the two ways of losing stars.
 - Before the reading, the second writer threw away a first round of made-up skies and mended a fault in how its program counts the marks of word 3. Both are in its report.
 - Our first text for this page was written for two programs that agree. They do not, and the page now says so.
+- For half an hour this page gave the second program's range as 0.51 to 2.38, without twice the errors that the first one's range has. Mended the same evening.
 
 Programs and outputs: `tid2_gpu.py`, `tid2_law.py` (clusters), `tid2_ask.py` (what is asked), `tid2_skies.py` (made-up skies), `tid2_read.py` (the reading), `tid2_after.py`, `tid2_attack.py`, `tid2_young.py`, `tid2_young_ask.py`, `tid2_howlong.py`, `tid2_onecurve.py`, `tid2_swing.py` (after it, no vote), `BLIND/` (the second program).
