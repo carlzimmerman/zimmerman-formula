@@ -2,7 +2,7 @@
 
 **No. IT COSTS THE GALAXIES, by the lines fixed beforehand, on both footings and in two programs, FRAGILE. A galaxy that falls into a cluster leaves its zone behind. That keeps clusters right, but the galaxies inside are left with ordinary gravity on hardly more than their ordinary matter. They should then turn clearly slower than galaxies outside. They do not. So the clock with the kick, as it is written, cures clusters and breaks the galaxies in them.**
 
-**One way out is open and not decided: a switch that answers 10 to 100 times quicker. My two programs do not agree on it.**
+**Added 27 December: a quicker switch does not save them. [Two new programs agree](SWITCH.md): even a switch that answers at once leaves the outer discs too slow, FRAGILE. Program one of this page had a fault, its grid carried the zone along. The numbers below are corrected where they came from it; the words stay.**
 
 Lines first: [LINE_ZONES.md](LINE_ZONES.md) (372546c185), [LINE_DISCS.md](LINE_DISCS.md) (0e4ad1fe54, list of clusters changed in 485dc500a1). Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -11,19 +11,21 @@ Lines first: [LINE_ZONES.md](LINE_ZONES.md) (372546c185), [LINE_DISCS.md](LINE_D
 - **The clock stands still inside a cluster.** By hand, and in the kick's own program: 0.0 km/s out to 5 to 9 Mpc ([clock_speed.out](clock_speed.out)). A zone belongs to a place, and the galaxy moves on.
 - **New places would have to light up in front of it.** Near a cluster that costs more than the kick pays, except close to the galaxy, where its own pull works against the cluster's.
 - **There the switch is too slow.** It takes 20 million years to answer. By then a galaxy 2 Mpc from the centre is 35 kpc further.
-- A galaxy of 1e11 Msun has lost half its zone about 4.3 Mpc from the centre and all but the innermost part by 3.5 Mpc ([fall_paths.out](fall_paths.out)).
+- A galaxy of 1e11 Msun has lost half its zone 4.75 Mpc from the centre and all but about 1 per cent by 4 Mpc. (Corrected 27 December; with the fault it was 4.3 and 3.5, [fall_paths.out](fall_paths.out).)
 - Its cold dark energy, driven out while the law was on, needs billions of years to come back ([refill.out](refill.out)).
 
 ## The two numbers
 
-| canonical / alt | program one | program two | word |
+| canonical / alt | program one, mended | program two | word |
 |---|---|---|---|
-| **Z1**, share of a cluster with the law on (safe under 0.40) | 0.005 / 0.005 | 0.000 / 0.000 | **SAFE** |
-| **Z2**, pull at the half-light radius against the same galaxy alone, dex | **-0.155 / -0.176** | **-0.147 / -0.167** | |
-| Z2, errors from what is measured (+0.005 +- 0.03) | 5.3 / 6.0 | 5.1 / 5.7 | **FAIL** |
-| beside, no vote: pull at 10, 20, 30 kpc, canonical | -0.22, -0.33, -0.38 | -0.22, -0.31, -0.33 | |
+| **Z1**, share of a cluster with the law on (safe under 0.40) | 0.007 / 0.007 | 0.000 / 0.000 | **SAFE** |
+| **Z2**, pull at the half-light radius against the same galaxy alone, dex | **-0.147 / -0.167** | **-0.147 / -0.167** | |
+| Z2, errors from what is measured (+0.005 +- 0.03) | 5.1 / 5.7 | 5.1 / 5.7 | **FAIL** |
+| beside, no vote: pull at 10, 20, 30 kpc, canonical | -0.22, -0.30, -0.31 | -0.22, -0.31, -0.33 | |
 
-- **Rows** ([fall_sum.out](fall_sum.out), [second_zones.out](second_zones.out)): kick 200 and 350, lighter and heavier clusters, slower and faster falls, the harder price, no cold matter back, no strain, finer steps, orbits from the side: all FAIL, by 4.4 errors or more.
+As first run, with the fault, program one gave 0.005 / 0.005, -0.155 / -0.176 (5.3 / 6.0 errors) and -0.22, -0.33, -0.38.
+
+- **Rows** ([fall_sum.out](fall_sum.out), [second_zones.out](second_zones.out)): kick 200 and 350, lighter and heavier clusters, slower and faster falls, the harder price, no cold matter back, no strain, finer steps, orbits from the side: all FAIL, by 4.4 errors or more. Program one's rows were run with the fault and, except the main one and the finer steps, not run again at 20 million years. Program two never had it.
 - **FRAGILE** because of one row: if the galaxy had at once as much cold matter as if the law had never been on, Z2 is 2.5 / 3.3 errors off (program two 1.4 / 2.4). My own runs say it does not come back that fast.
 - **On the measured galaxies themselves** the loss is milder than in my four model galaxies, because they are denser: -0.08 / -0.10 dex, 2.7 to 3.2 / 3.2 to 3.8 errors ([galaxies.out](galaxies.out)).
 
@@ -50,9 +52,11 @@ Hydrogen discs reach farther out, where the loss is largest. Change of log speed
 - The dilemma is general for a law tied to a *place*. Off in the cluster, and its galaxies lose it. On, and the cluster is too light again.
 - **No win for ordinary halos beyond this:** a galaxy that brings its halo into a cluster keeps its speed. That is what is seen.
 
-## The way out that is left
+## A quicker switch: closed on 27 December
 
-The 20 million years were set by hand before any of this, and nothing measured holds them.
+The 20 million years were set by hand before any of this, and nothing measured holds them. So I left a quicker switch open here, because my two programs did not agree on it. **They were settled the next day: [no switch is quick enough](SWITCH.md).**
+
+**Do not quote the table below.** Program one's quick rows come from its fault. Program two's lose too much at the half-light radius.
 
 | switch answers in | program one: Z1, Z2 | program two: Z1, Z2 |
 |---|---|---|
@@ -62,9 +66,8 @@ The 20 million years were set by hand before any of this, and nothing measured h
 
 (canonical; alt is alike)
 
-- **In program one** the zone then follows the galaxy. Clusters become STRAINED, just over my line of 0.40, galaxies from 10^10.5 Msun up are right at the half-light radius. Discs lose 0.08 dex with 2 million years, 0.04 with 0.2 million ([discs_rows.out](discs_rows.out)). Today's 52 discs disfavour the first and cannot tell the second from none.
-- **In program two** only the innermost part follows, and the outer discs still lose half their pull.
-- They differ because program one solves for the pull and program two puts it together place by place. The edge of the zone is where that matters. Program one should be the better there, but **no word without two that agree.** It is also a repair made after the failure.
+- **I wrote here that program one should be the better of the two. It was the wrong one.** The zone followed the galaxy only because the grid took it along. The lines for a quick switch in [discs_rows.out](discs_rows.out) (0.08 and 0.04 dex) fall with it.
+- Program two had the main point right: only the innermost part follows, and the outer discs lose the law.
 
 ## Weak spots and slips
 
@@ -72,9 +75,12 @@ The 20 million years were set by hand before any of this, and nothing measured h
 - Clusters are round, smooth and do not grow while the galaxy falls. Cold matter comes back as in a lone galaxy; a real cluster would strip some of it, which makes the loss worse.
 - The clusters by name are from memory of the literature. The other clusters are eRASS1's.
 - I had seen 29 discs of the by-name reading (-0.028 +- 0.026) before the second list was fixed.
+- **Program one's grid carried the zone along** ([dragged.out](dragged.out)), found on 27 December. I should have seen it on the 26th: its quick zones left no lit trail behind them, though a lit place cannot go dark.
 - Program one first had a wrong sign, caught by its known answer, mended before any row was run. One run (alt, 1e10) stopped on a flat start; mended and repeated, and the test values did not move.
 - Share of the cluster: 0.44 of it comes in inside lit lumps, three crossings, from the page before.
 
 ## Files
+
+The quicker switch: [SWITCH.md](SWITCH.md), with its own list. This page:
 
 `prep.py`, `refill.py` (lone galaxies with the law on, never on, and switched off), `fall.py test | run | sum` (program one), `second_zones.py` (program two), `clock_speed.py`, `galaxies.py [hot]`, `true_clusters.py`, `discs.py forecast | read | rows`, `second_discs.py`. Disc output: [discs.out](discs.out), [discs_rows.out](discs_rows.out), [second_discs.out](second_discs.out). Runs outside git in `_external_data/kick_zones`.
