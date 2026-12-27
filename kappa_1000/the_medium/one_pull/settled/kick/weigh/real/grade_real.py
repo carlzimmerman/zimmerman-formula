@@ -3,7 +3,7 @@ import math, pathlib, re, sys
 import numpy as np
 HR = pathlib.Path(__file__).resolve().parent; sys.argv = ['x']; p = HR.parent / 'word_weigh.py'; g = {'__name__': 'word', '__file__': str(p)}; exec(compile(p.read_text(), 'word_weigh', 'exec'), g); q_ = g['g']; W, bare, zg, A0, word = q_['W'], q_['bare'], q_['zg'], q_['A0'], g['word']
 SEVEN = (10., 10.25, 10.5, 10.75, 11., 11.25, 11.5); LOW = (9.5, *SEVEN[:5]); WHEN = {'early': 4., 'late': 1.}; rd = lambda n: (HR / n).read_text() if (HR / n).exists() else ''
-s_ = (HR / 'light_real.py').read_text(); d_ = {}; exec(s_[s_.index('VOTE = {'):s_.index('\n', s_.index('VOTE = {'))], d_); VOTE = {v: k for k, v in d_['VOTE'].items()}; BES = {v: k for k, v in d_['BES'].items()}
+s_ = (HR / 'light_real.py').read_text(); d_ = {}; exec(s_[s_.index("VOTE = {'gal"):s_.index('\n', s_.index("VOTE = {'gal"))], d_); VOTE = {v: k for k, v in d_['VOTE'].items()}; BES = {v: k for k, v in d_['BES'].items()}
 def get(prog, n, f, x):
     """pull over the law's (mean, swing) at 15, 30, 100 kpc, lateness, most pull over the larger of the two, push as a speed at z = 0.2 and 0. None: stopped. 'none': row not run"""
     p = W / (f'more_real_{n}.npz' if prog == 'one' else f'two_real_{n}.npz')
