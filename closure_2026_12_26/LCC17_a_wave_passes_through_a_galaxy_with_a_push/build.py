@@ -70,10 +70,10 @@ changes = [
     ("galaxy: the push three times above its edge", "(w.par S.mu).edge < (w.par S.mu).slope (load S x) ∧ Carried", "3 * (w.par S.mu).edge < (w.par S.mu).slope (load S x) ∧ Carried", 1, "LCC17_There"),
     ("galaxy: a hundred times weaker", "K S Z h (1 / 100000) la", "K S Z h (1 / 10000000) la", 1, "LCC17_There"),
     ("wave: it is zero at all times", "‖place e‖ ≤ R → T ≤ |e 0| → |F e| ≤ q", "‖place e‖ ≤ R → |F e| ≤ q", 1, "LCC17_Leave"),
-    ("wave: at some place in the shell the flux ripples and the shape does not", "∧ ‖place e‖ < 2 ∧ G.s e ≠ 0 ∧ G.p e ≠ 0", "∧ ‖place e‖ < 2 ∧ G.s e = 0 ∧ G.p e ≠ 0", 1, "LCC17_There"),
-    ("wave: it stands beyond the shell", "e 0 = 0 ∧ 1 < ‖place e‖ ∧ ‖place e‖ < 2 ∧ G.s e ≠ 0 ∧ G.p e ≠ 0", "e 0 = 0 ∧ 2 < ‖place e‖ ∧ ‖place e‖ < 3 ∧ G.s e ≠ 0 ∧ G.p e ≠ 0", 1, "LCC17_There"),
+    ("wave: at some place in the shell the flux ripples and the shape does not", "∧ ‖place e‖ < 2 ∧ G.s e ≠ 0 ∧ G.p e ≠ 0", "∧ ‖place e‖ < 2 ∧ G.s e = 0 ∧ G.p e ≠ 0", 1, "LCC17_S1"),
+    ("wave: it stands beyond the shell", "e 0 = 0 ∧ 1 < ‖place e‖ ∧ ‖place e‖ < 2 ∧ G.s e ≠ 0 ∧ G.p e ≠ 0", "e 0 = 0 ∧ 2 < ‖place e‖ ∧ ‖place e‖ < 3 ∧ G.s e ≠ 0 ∧ G.p e ≠ 0", 1, "LCC17_S1"),
     ("wave: the ripple of the clock's rate is 1 everywhere", "rest : ∀ e, G.a e = 0", "rest : ∀ e, G.a e = 1", 1, "LCC17_S1"),
-    ("wave: swings of 1 to 3/2 alone", "∫ q in (1 : ℝ)..2, Real.cos", "∫ q in (1 : ℝ)..(3 / 2), Real.cos", 1, "LCC17_Leave"),
+    ("wave: swings of 1 to 3/2 alone", "∫ q in (1 : ℝ)..2, Real.cos", "∫ q in (1 : ℝ)..(3 / 2), Real.cos", 1, "LCC17_S1"),
     ("store: motion less place", "moving c K S G e + holding c K S G e", "moving c K S G e - holding c K S G e", 1, "LCC17_Store"),
     ("S2: a store below zero", "∃ E : ℝ, 0 < E ∧", "∃ E : ℝ, E < 0 ∧", 1, "LCC17_Store"),
     ("S2: what is within a distance goes to 1", "(cocompact ℝ) (𝓝 0)", "(cocompact ℝ) (𝓝 1)", 1, "LCC17_Store"),
@@ -98,6 +98,7 @@ res = compile_all(batches)
 for k, ch in enumerate(changes):
     target = ch[-1]; before = [n for n in batches[k][2] if n != target]
     fine = all(res[(k, n)][0] == 0 for n in before); refused = res[(k, target)][0] == 1
-    print(f"changed text {k + 1} ({ch[0]}): {target} {'refused' if refused else 'NOT refused'}, the files before it {'compile' if fine else 'FAIL'}"); ok &= refused and fine
+    why = re.search(r"\.lean:(\d+):\d+: error: ([^\n]*)", res[(k, target)][1]); why = f" (line {why[1]}: {why[2][:90]})" if why else ""
+    print(f"changed text {k + 1} ({ch[0]}): {target} {'refused' if refused else 'NOT refused'}{why}, the files before it {'compile' if fine else 'FAIL'}"); ok &= refused and fine
 print("\n".join(l for l in got["LCC17_Main"][1].splitlines() if "axioms" in l))
 print(f"ACCEPTED: {count} files" if ok else "REJECTED"); sys.exit(0 if ok else 1)
