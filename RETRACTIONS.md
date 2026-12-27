@@ -1147,5 +1147,33 @@ and the circular balance is his eq. (57). He already lists runaway solutions amo
 at rest in it. No memory time is known that meets both for one frame at rest in the Galaxy.
 
 **Direction of the errors:** too favourable to this programme. The version 6 PDF had also lost 62 symbols from its
-equations. **Still owed:** a pointer in the companion (DOI 10.5281/zenodo.25452517), which uses the same matter action and
-repeats λ and N. Checks and sources: `closure_2026_12_27/RGV7_rapidity_gap_errata/RGV7_ERRATA_NOTE.md`.
+equations. The companion, which uses the same matter action, carries its own notices from version 9 (next entry).
+Checks and sources: `closure_2026_12_27/RGV7_rapidity_gap_errata/RGV7_ERRATA_NOTE.md`.
+
+## ⚠ 2026-12-27 — WITHDRAWN: the covariant modified-inertia paper's "ghost-free" and "healthy" for matter, its memory time, and "exactly zero" in an outside field
+
+**Where it stood.** "A local, generally covariant field theory of modified inertia", versions 1 to 8 (version 8: DOI
+10.5281/zenodo.25452517). Version 9 (DOI 10.5281/zenodo.25697849, 2026-12-27) is errata only: six notices at the top, the
+text of version 8 unchanged.
+
+**Withdrawn.**
+- **"Ghost-free" and "healthy", for matter.** The health check covers the metric and the khronon in empty flat space. With a
+  star's orbit put into the paper's own local equations, circular orbits run away: at g_obs = a₀ at 2.9 Ω (α = 2) or 3.4 Ω
+  (exponential) in the plane. A tilt grows too, at Ω√(1 + 2μ/(χμ′)), for any μ that rises with χ and any memory time. With
+  this fall "not a new degree of freedom" and "the count closes exactly".
+- **The memory time of 3.2 × 10⁴ years**, and the m, g and N computed from it, without a replacement. In this paper's local
+  equation the perihelia of the planets set no limit for a Sun at rest in the preferred frame. The limits of 47 and 39 years
+  belong to the exact action of the rapidity-gap paper and do not carry over.
+- **"Exactly zero" asymmetry in an outside field.** Asserted, never derived, and wrong for this action.
+
+**Corrected.** Sec. 6 leaves out the memory force. The right balance gives v⁴ = G M a₀ on circles, for a galaxy at rest in the
+preferred frame only. The wide-binary number of Sec. 9 is not a prediction of this action. How the exponential function enters
+the action matters for the Solar System, and the paper does not say which way it means. The measured κ = 0.551 is superseded.
+
+**Credit owed.** Milgrom, Ann. Phys. 229 (1994) 384, eqs. (44) and (57), as for the rapidity-gap paper.
+
+**Direction of the errors:** too favourable to this programme. **Not worked out:** the Sun's own motion, which may exclude more;
+the effect of an outside field on rotation speeds; whether a galaxy carries the preferred frame along. **On the entry above:**
+its 2.7 Ω "at g_obs = a₀" is in the convention χ = g_obs/a₀ of that paper's eq. (12); with χ = (2/3) g_obs/a₀ it is 2.9 Ω.
+Version 7 of that paper does not mention the tilt, which only strengthens its notice. Checks and the second reader's
+findings: `closure_2026_12_27/CMI9_covariant_paper_errata/CMI9_ERRATA_NOTE.md`.

@@ -30,7 +30,7 @@ RR = "real_research/reviews"
 BASE = "https://zenodo.org/api"
 
 STEM = "COVARIANT_MI_FIELD_THEORY"
-RID = 25452517   # v8 errata (PUBLISHED 2026-12-20, DOI 10.5281/zenodo.25452517, by closure_2026_12_20/CMPL12_companion_errata/CMPL12_publish.py: only the paper and its PDF replaced, 24 files kept from v7; four of FILES below have changed locally since v7); v7 21863384; v6 21855681, v5 21855374, v4 21855252, v3 21855217, v2 21855003, v1 21854915 (concept 21854914)
+RID = 25697849   # v9, errata only (PUBLISHED 2026-12-27, DOI 10.5281/zenodo.25697849, 27 files, by closure_2026_12_27/CMI9_covariant_paper_errata/CMI9_publish.py; FILES below lacks its check script cmi9_checks.py); v8 25452517 errata (PUBLISHED 2026-12-20, DOI 10.5281/zenodo.25452517, by closure_2026_12_20/CMPL12_companion_errata/CMPL12_publish.py: only the paper and its PDF replaced, 24 files kept from v7; four of FILES below have changed locally since v7); v7 21863384; v6 21855681, v5 21855374, v4 21855252, v3 21855217, v2 21855003, v1 21854915 (concept 21854914)
 META_PATH = f"{PAP}/{STEM}.zenodo.json"
 
 FILES = [
