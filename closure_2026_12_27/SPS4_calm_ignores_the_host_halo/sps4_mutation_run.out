@@ -1,0 +1,72 @@
+SPS4 symbolic checks  ***MUTATION RUN: calm charge = ordinary charge (SPS1 coupling)***
+==============================================================================
+-- G: any bilinear static field structure
+[PASS] G1  Gram of (u = b - s, c): det = eta G_cc - (G_bc - G_sc)^2; healthy K needs (G_bc - G_sc)^2 <= eta G_cc
+[PASS] G2  <u,u> = Gbb - 2 Gbs + Gss and <u,c> = Gbc - Gsc for explicit vectors
+     => if ordinary and stirred matter pull alike (G_bb = G_bs = G_ss, eta = 0) and calm ignores stirred
+        (G_sc = 0), then G_bc = 0: calm cannot feel ordinary matter either. No law.
+[PASS] G3  det M = eps gamma - 1 - eps
+[PASS] G4  q(x) = (x1+x2+x3)^2 + eps (x2 - x3/eps)^2 + (gamma - 1 - 1/eps) x3^2: healthy if gamma >= 1 + 1/eps
+[PASS] G5  sharp: at x = (-1 - 1/eps, 1/eps, 1), q = gamma - 1 - 1/eps (so gamma < 1 + 1/eps is not healthy)
+[PASS] G6  eps = 0: q(-1-t, t, 1) = gamma - 1 - 2t, negative for t large: never healthy
+[PASS] G7  a1 (gamma = 0) and a2 (gamma = 1) are never healthy: 1 + 1/eps > 1 for every eps > 0
+-- the pushes (simple mu; nu-form h(y) = (nu(y)-1) y)
+[PASS] P1  y_N + h(y_N) solves mu(g/a0) g = y_N with mu = x/(1+x)
+[PASS] P2  weak pull: (y_N + h)^2/(y_N a0) -> 1 (v^4 = G M_b a0)
+[PASS] P3  y(q) = q^2/(a0 - q) inverts h: y^2 + 4 a0 y = (y + 2q)^2 and y + 2q > 0, so h(y(q)) = q for 0 < q < a0
+[PASS] P3b W_Q' = y(4 pi G P), W_Q(0) = 0; and W_Q = W_SPS1 - 2 pi G P^2 (SPS1's push is gamma = 1)
+     W_Q(P) = -2*pi*G*P**2 - P*a_0 - a_0**2*log(-4*pi*G*P/a_0 + 1)/(4*pi*G)
+[PASS] P4  W_Q'(h(y)/4piG) = y  (a1: Pi answers the ordinary Newtonian pull)
+[PASS] P5  W_gamma'(h(y)/4piG) = y + gamma h(y)  (a3: Pi answers the calm potential y + gamma g_k)
+[PASS] P6  W_Q'' = 4 pi G (a0^2 - (a0 - q)^2)/(a0 - q)^2 > 0 on 0 < q < a0 (convex)
+[PASS] P7  P bounded: h(y) -> a0 as y -> oo, so P < a0/(4 pi G) (largest calm column as SPS1)
+-- charges: phi = (phi1, phi2) for a3; species potentials from the field equations
+     a3 pulls: {'bb': 1, 'bs': 1, 'bc': 1, 'ss': epsilon + 1, 'sc': 1, 'cc': 1}
+[FAIL] C1  a3: calm ignores stirred, <c, s> = 0
+[PASS] C2  a3: ordinary matter feels ordinary, stirred and calm with G (<b,b> = <b,s> = <b,c> = 1)
+[FAIL] C3  a3: stirred-stirred 1 + eps, calm-calm 1 + 1/eps (the price, equal to G's sharp bound)
+[PASS] C4  reciprocity: <s, c> = <c, s> (stirred ignores calm whenever calm ignores stirred)
+     a1 pulls: {'bb': 1, 'bs': 1, 'bc': 1, 'ss': 1, 'sc': 0, 'cc': 0}
+[PASS] C5  a1: pulls bb = bs = bc = ss = 1, sc = 0, cc = 0 (calm reads ordinary matter only)
+[PASS] C6  a1: field metric has eigenvalues of both signs (indefinite, as QUMOND's)
+-- R1: actions
+[PASS] R1a a3: Euler-Lagrange equals the hand equations for phi1, phi2, Pi
+     a3 sources: ordinary feels RB + RK + RS ; stirred feels RB + RK + RS*epsilon + RS ; calm feels RB + RK + RS
+[FAIL] R1b a3: the calm potential has no stirred source (calm ignores stirred)
+[FAIL] R1c a3: the stirred potential has no calm source (stirred ignores calm)
+[PASS] R1d a1: chi: del^2 chi = 4piG(rho_b + rho_s)
+[PASS] R1e a1: Phi_ph variation: del^2 Psi = 4piG rho_b (Psi reads ordinary matter only)
+[PASS] R1f a1: Psi variation: del^2 Phi_ph = 4piG rho_k (rho_k = -div Pi)
+[PASS] R1g a1: Pi: -grad Psi = W'(|Pi|/S) Pi/|Pi|
+-- R2-R4: round limits; y_b = G M_b/r^2, y_s = G M_s/r^2
+     a3 residual at g_k = h(y_b): (-2*a_0*epsilon*y_s + a_0*sqrt(y_b)*sqrt(4*a_0 + y_b) - 3*a_0*y_b + epsilon*sqrt(y_b)*y_s*sqrt(4*a_0 + y_b) - epsilon*y_b*y_s + y_b**(3/2)*sqrt(4*a_0 + y_b) - y_b**2)/(epsilon*(2*a_0 - sqrt(y_b)*sqrt(4*a_0 + y_b) + y_b))
+[FAIL] R2a a3: lone galaxy (y_s = 0): g_k = h(y_b) solves the calm equation
+[FAIL] R2b a3: the solution is unique: d(residual)/d g_k = W_Q''/(4piG) > 0 (gamma terms cancel)
+[PASS] R2c a3: ordinary matter feels y_b + g_k = law of M_b alone (P1, P2)
+[PASS] R3  core S = 0: Pi = 0, ordinary matter feels y_b + y_s (plain Newton; light the same, it reads phi1)
+[FAIL] R4a a3 outskirts: g_k = h(y_b) still solves it with stirred mass present (no y_s in the calm equation)
+[FAIL] R4b a3 outskirts: pull = law(M_b) + G M_s/r^2 exactly (no double counting)
+[PASS] R2d/R4c a1: g_k = h(y_b) (law of M_b), outskirts pull = law(M_b) + G M_s/r^2
+[PASS] R4d large radius: SPS1/law(M_b) -> sqrt(1 + M_s/M_b) (2.53 at 5.41); SPS4/law(M_b) -> 1
+     at M_s/M_b = 5.41: SPS1 ratio -> 2.532
+-- R5-R7: the edge
+[PASS] R5a switch reads the cold fluid only: no extra term reaches ordinary matter's potential
+[PASS] R5b round: phi1' = G (M_enc + 4 pi r^2 S P)/r^2 >= 0 (P >= 0): monotone, no trough
+[PASS] R6a a3 deep: switch force / gravity on the calm fluid = r/(2w) (as SPS1)
+[PASS] R6b a3: P(g_c)/g_c -> 1/(4 pi G gamma) at weak pull
+[PASS] R6c a1 deep: switch force / gravity on the calm fluid = 2r/(3w)
+[PASS] R7  deep: r^2 P grows as r (P ~ h/4piG, h = v^2/r), so S may fall outward no faster than 1/r (as SPS1)
+-- R8: health
+[PASS] R8a a3: omega_L^2 = rho_c (W_Q'' + 4 pi G gamma (1 - S)) >= 0
+[PASS] R8b a1: omega_L^2 = rho_c W_Q'' > 0 (no calm self-pull)
+[PASS] R8c both: W_Q'' -> 0 at zero pull (q -> 0): the mean universe is marginal, as SPS1
+[PASS] R8d a1: W_Q starts at P^3 (no quadratic term): calm modes have no restoring force at zero pull
+[PASS] R8e canonical cubic coupling ~ S^(-1/2): strong coupling as S -> 0 (as SPS1)
+-- R10: momentum
+[PASS] R10a a1, a3: pulls are symmetric (from one action): F_on_k + F_on_s = 0
+[PASS] R10b c (no action): net force on a calm lump + a stirred lump = -G m_s m_k/d^2 != 0 (momentum not kept)
+-- b: local screening
+[PASS] b1  two hosts of equal total mass need different outskirts pulls (target differs), so no local A can give both
+==============================================================================
+42 of 50 checks pass  (MUTATION RUN)
+failed: C1; C3; R1b; R1c; R2a; R2b; R4a; R4b
