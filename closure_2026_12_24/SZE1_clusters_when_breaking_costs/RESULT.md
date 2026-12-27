@@ -46,7 +46,7 @@ Miss at 100 kpc in errors (minus: too heavy; line 3):
 ## What follows
 
 - **OWH8's rule is not shut by clusters or groups in round bodies.** That is all this lane may say for it. A second program is owed, and lumpy clusters, and an action that holds such an energy.
-- Its collisions decide next: OWH8's own, and [SZE2](../SZE2_bigger_halo_lies_lower_second_program/FROZEN_CRITERIA.md).
+- Its collisions decide next: OWH8's own, and [SZE2](../SZE2_bigger_halo_lies_lower_second_program/FROZEN_CRITERIA.md). *(27 December: SZE2 was [stopped without a vote](../SZE2_bigger_halo_lies_lower_second_program/STATUS.md); OWH8's falls were run again as [OWH9](../OWH9_a_push_that_sees_every_lump/FROZEN_CRITERIA.md).)*
 - Ordinary halos make these clusters without any rule. Nothing here is evidence for the rule over them.
 
 Termination line: SZE1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
