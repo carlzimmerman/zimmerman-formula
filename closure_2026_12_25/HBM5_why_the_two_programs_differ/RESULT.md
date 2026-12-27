@@ -55,3 +55,18 @@ Both programs and their numbers were known before. The main joint fits were read
 
 ## Files
 `score.py` with `out_score.txt` (all rows) and `out_score.json`; `out_fits.txt` and `out_skies.txt` (every run); `out_step1.txt`, `out_ref_*.txt` (sampler and third calculation); `fixed.py`, `repair.c`, `retable.py`, `refit.py`, `all.sh`. Tables: `_external_data/hbm5/` (git-ignored). The third calculation of the chance to be found is `ref_chance.py`; its printout was not kept as a file.
+
+## Addendum, 2026-12-26: the owed skies of the repaired second program. PASS
+Rules committed before (`SKIES2_CRITERIA.md`). The same 16 skies as in HBM4, with the repaired tables, canonical.
+
+| | repaired | before, same skies |
+|---|---|---|
+| middle minus truth, mean | -0.000 +- 0.010 (limit 0.05) | -0.001 |
+| at D = 0 / at -0.5 | +0.003 / -0.004 | +0.004 / -0.006 |
+| scatter, against the fit's own error | 0.041, 0.041 | 0.043, 0.037 (mean) |
+| truth in the 68 per cent interval | 50 per cent (line: 40 to 95) | 50 per cent |
+| truth in the 95 per cent interval | all 16 | |
+
+All 16 fits converged. The repair moves a sky's answer by 0.004 (spread over the 16). With the skies' own extra scatter (0.004, below the 0.034 already allowed) every word and range of the second program stays as above. **Its number may now be quoted alone.** Nothing is owed on either program any more.
+
+The skies are made with the program's own model, so they test the fitting, not the model. `sky2.py`, `score2.py`, `all2.sh`, `out_score2.txt`, `out_score2.json`, `out_skies2.txt`.

@@ -59,3 +59,5 @@ left unopened, because it could hold the outcome.
 
 ## Correction, 2026-12-26 (HBM5), added by the lead
 This program took too coarse steps for the brightest lines (up to 1.27 in ln L for one galaxy). Repaired: canonical LOW, FRAGILE, -0.322 [-0.470, -0.166]; alt LOW, -0.362 [-0.514, -0.202]. No main word changes. The repaired program has not been run on planted skies, so quote it only beside the first. Page: `../../closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md`.
+
+**Added later on 2026-12-26:** the owed planted skies of the repaired second program are made: 16 skies, off -0.000 +- 0.010, truth in the 68 per cent interval in half of them. PASS; no word changes. Its number may be quoted alone.

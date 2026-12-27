@@ -39,3 +39,5 @@ The first program used one line width for all galaxies in the chance to be found
 | alt | LOW, -0.352 [-0.510, -0.187] | LOW, -0.362 [-0.514, -0.202] | -0.010 | **CONFIRMED** |
 
 These replace the numbers above. The cause of the gap on sample C is HALF FOUND: 0.037 is left on canonical, 0.027 on alt. C alone is still not to be quoted from one program. The repaired second program has not been run on planted skies; that is owed. Page: `../../closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md`.
+
+**Added later on 2026-12-26:** the owed planted skies of the repaired second program are made: 16 skies, off -0.000 +- 0.010, truth in the 68 per cent interval in half of them. PASS; no word changes. Its number may be quoted alone.
