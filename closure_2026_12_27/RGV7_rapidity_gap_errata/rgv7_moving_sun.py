@@ -199,7 +199,7 @@ def tail_drift(nm, al, V, a0, h=1e-4, N=720):
     pl = [p for p in PLANETS if p[0] == nm][0]
     A, ec, w = pl[1]*AU, pl[2], np.radians(pl[3])
     n, va = np.sqrt(GM/A**3), np.sqrt(GM/A)
-    v0 = V@np.array([np.cos(w), np.sin(w), 0])/va, V@np.array([-np.sin(w), np.cos(w), 0])/va, V[2]/va
+    v0 = np.dot(V, [np.cos(w), np.sin(w), 0])/va, np.dot(V, [-np.sin(w), np.cos(w), 0])/va, V[2]/va
 
     def R(e):
         r, _, v = orbit(e, 2*np.pi*(np.arange(N)+.5)/N)
