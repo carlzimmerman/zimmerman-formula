@@ -40,6 +40,8 @@ The gas-share lanes took 56 WALLABY discs that the galaxy atlas holds, and SMD1 
 - By numbers alone they would give an error of about 0.03, nearly what SMD2 had, on discs it did not use.
 - **Limits:** heavy discs only, so they say nothing on small ones. Few gas-rich. Half reach less than 3 beams. An older lane (CFG537) set 30 of them beside the law, by level and not by gas share, so they are fresh for the slope and not for the level.
 
+**Added the same day, after the discs were read ([SMD3](../SMD3_the_pilot_discs_left/RESULT.md)).** The error of 0.03 was too hopeful: on made-up speeds it is 0.041, and the readings gave 0.053 and 0.041. The spread in gas share is 0.35 with weighed pictures, not 0.67, and at like mass 0.25. The four atlas discs were dropped by the older store only because the atlas has no sound light for them. 54 were used; alone they CANNOT TELL.
+
 ## Next, if wanted
 1. Read the 57: 57 small pictures from the Legacy Surveys, the recipe and rules of SMD1 and SMD2, frozen first, and a blind second program.
 2. The full survey: wait for the team's first public part, or make our own curves from cut-outs (login needed; our ring program must first give back the pilot's curves).
