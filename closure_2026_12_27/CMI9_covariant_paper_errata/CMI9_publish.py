@@ -34,6 +34,7 @@ MODES = ("--prepare", "--check", "--publish")
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]{2,}")
 PHONE_RE = re.compile(r"(?<!\d)(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}(?!\d)")
 HOME = "/" + "Users/"
+DRAFT_RE = re.compile(r"not deposited|(?<!first )(?i:draft of)")      # a leftover draft mark; the paper itself says "A first draft of" three times
 
 def refuse(m): sys.exit("REFUSED: " + m + " -- Zenodo not contacted, token not read")
 def md5(b): return hashlib.md5(b).hexdigest()
@@ -79,7 +80,7 @@ def gates(argv, run_scripts=True):
     log = rd(out).decode()
     if "ALL CHECKS PASS" not in log or "FAIL" in log or any(md5(rd(p)) not in log for p in changed.values()): refuse("cmi9_build.out does not certify the paper and PDF on disk")
     txt = subprocess.run(["pdftotext", os.path.join(ROOT, PDF), "-"], capture_output=True, text=True).stdout; flat = " ".join(txt.split())
-    if not txt or HOME in txt or "$" in txt or re.search(r"not deposited|draft of", flat): refuse("PDF: text unreadable, a home path, a stray dollar sign or a draft mark")
+    if not txt or HOME in txt or "$" in txt or DRAFT_RE.search(flat): refuse("PDF: text unreadable, a home path, a stray dollar sign or a draft mark")
     for w in PDF_WORDS:
         if w not in flat: refuse(f"the PDF does not carry the errata ({w!r} missing)")
 
