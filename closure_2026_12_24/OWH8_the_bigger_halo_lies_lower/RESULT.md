@@ -23,7 +23,7 @@ Known answers 1 and 4 pass. The sabotage was not run when this was graded. In ev
 
 ## What became of it
 
-- **[OWH9](../OWH9_a_push_that_sees_every_lump/FROZEN_CRITERIA.md)** runs the same rule and the same falls with a push that sees every lump. Of the five falls above, the three at 1e10 Msun are on the law there (misses 0.008, 0.011 and 0.051 dex); the two equal ones at 1e11 Msun are still off (0.174 and 0.102). None of the five holds a knot there. So the faulty push explains the first three and not the last two. OWH9 is not graded yet; its word is the one to quote.
+- **[OWH9](../OWH9_a_push_that_sees_every_lump/RESULT.md)** runs the same rule and the same falls with a push that sees every lump. Of the five falls above, the three at 1e10 Msun are on the law there (misses 0.008, 0.011 and 0.051 dex); the two equal ones at 1e11 Msun are still off (0.174 and 0.102). None of the five holds a knot there. So the faulty push explains the first three and not the last two. OWH9's word is the one to quote: canonical ONE MASS ONLY (1e10 Msun), alt THE TWO BECOME ONE by the narrowest count, both FRAGILE until its finer runs are in *(added the same evening)*.
 - **[OWH10](../../closure_2026_12_25/OWH10_empty_space_lies_lower_in_a_halo/FROZEN_CRITERIA.md)** puts a local energy in the place of this one, in which a bit had to know the charge of its whole halo.
 - [OWH3](../OWH3_a_real_collision/RESULT.md), [OWH5](../OWH5_only_motion_pays/RESULT.md) and [OWH7](../OWH7_a_small_halo_falls_in/RESULT.md) use the same push and carry a note about it. Whether their falls hold knots is being looked at in OWH9 (its D6) and is not known.
 

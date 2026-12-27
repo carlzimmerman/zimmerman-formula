@@ -106,12 +106,14 @@ All stopped runs were started again from nothing. What they had printed is set a
 
 The off-centre falls were to run in turns, one of this lane's own and its control. Now all 24 controls run first, then this lane's own at 1e11 Msun, then those at 1e10. The controls serve [OWH10](../../closure_2026_12_25/OWH10_empty_space_lies_lower_in_a_halo/FROZEN_CRITERIA.md) too, which cannot be graded without them. Which runs are made, their settings, the lines and the words stay as they are. **Not blind:** seven of this lane's eight head-on falls had been read: five on the law, two off it (equal halos of 1e11 Msun, alt -0.102 and canonical -0.175 dex).
 
-## D10. The finer runs after the vote (27 December, 17:12 EST, before any of them; the vote is graded)
+## D10. The finer runs after the vote (27 December, 17:07 EST, first printed as 17:12, a wrong clock time; before any of them; the vote is graded)
 
 The page asks for two falls of each ending once more, with half of every step and smaller cubes, and does not say which two. As in [OWH10](../../closure_2026_12_25/OWH10_empty_space_lies_lower_in_a_halo/DEPARTURES.md)'s D6: **on each footing and for each ending the two with a reading whose worst miss lies nearest to the line,** so those most likely to turn. That is seven falls, because on alt only one fall is off. [owh9_fine.py](owh9_fine.py) picks them from [owh9.out](owh9.out) and runs them two at a time, with the settings that `FINE` in the program has held since D5.
 
 **How they are read.** A fall that ends on the other side of the line turns, and the word of its footing is then FRAGILE. **That holds too if its energy strays by 5 per cent or more.** OWH10's finer runs showed that energy strays more in them and not less, because the cubes are cut anew twice as often; a line on energy should not save a word. A fall that stays on its side but has no reading leaves the footing "without a word" on this point.
 
 **Not blind:** the whole vote and all of OWH10 have been read. **Until they are in, both words of this lane are to be quoted as FRAGILE.** On alt the word needs six readings at 1e11 Msun and has six, and its one miss is 0.102 with the line at 0.10. Expected: alt FRAGILE 0.6, canonical FRAGILE 0.5.
+
+**D11, 27 December, evening, after the vote and no part of it.** [owh9_where.py](owh9_where.py) counts from the stored places how much calm charge lies beyond the edge of the resting halo, for this lane, OWH10 and the controls. No line was set beforehand, and no word depends on it.
 
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
