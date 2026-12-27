@@ -28,6 +28,11 @@ Published on 26 December: version 1.3 of 10.5281/zenodo.24641587, the Gaia DR4 p
 show and two that say too much. It also says what the same test has read since: of four published Gaia DR4 measurements none prefers form B, two
 read level on both footings, and two prefer the halo predicted in advance, one on each footing.
 
+Published on 27 December: version 1.24 of the flagship, [10.5281/zenodo.25688914](https://doi.org/10.5281/zenodo.25688914) ([every change](../../deepseek_push/another_kappa_attempt/paper/README.md)). Corrections in both directions; no value of the derivation changes.
+- **Against the result.** The reading behind the 1/2 (TVP-3) is a choice: applied evenly, the rule it was argued from gives 0.4607. "No fitted number" is withdrawn. The value is stable for small deformations only.
+- **Against form B, the theory on the gate card.** Its action alone gives no law in galaxies, because its dust is so stiff; a written rule puts the law there, and the paper now says so. Gas-rich discs do test it ([DFB1](../../closure_2026_12_27/DFB1_do_lone_discs_test_form_b/RESULT.md)). The faintest satellites of the Milky Way fail it with a full error budget once the short-range stiffness of its action is put in ([DSB2](../../closure_2026_12_27/DSB2_satellites_with_the_short_range_stiffness/RESULT.md); not blind). Two more standing failures that are not on the card are named: the strength of weak lensing, which a cold component without the law misses by nearly as much, and, on alt, the gas between galaxies.
+- **In favour.** (3, 2) is the only pair of whole numbers of any size that gives 1/2, proved in Lean ([K20](../../deepseek_push/another_kappa_attempt/K20_UNIQUE.md)). The fail at the bright satellites of Andromeda does not stand once systematic errors are counted; that test then has no power either way. The failure of growth belongs to a soft dust, not to form B's stiff one.
+
 Published on 26 December too: version 1.23 of the flagship, [10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329) ([paper folder](../../deepseek_push/another_kappa_attempt/paper/README.md)). Corrections only.
 - The measured kappa in force is 0.417 +- 0.095 (canonical) and 0.345 +- 0.078 (alt). Versions up to 1.22 used 0.530146 +- 0.037425, a value the record had replaced on 19 October. So 1/2 lies 0.80 and 1.63 errors above the measurement: allowed, not singled out.
 - The scatter of the radial-acceleration relation does not exclude one classical draw of a0 per galaxy ([K19](../../deepseek_push/another_kappa_attempt/K19_DATA_SIDE.md)). The short note behind the flagship said that it does, until its version 1.2 of 26 December, [10.5281/zenodo.25675633](https://doi.org/10.5281/zenodo.25675633) ([nine things that were wrong in it and one that was incomplete](../../closure_2026_12_16/TVP1_kappa_half_note/ERRATUM_2026-12-26.md)).
@@ -131,8 +136,8 @@ data, but its mechanism fails on the universe's age, the Sun's motion and lensin
 4. The further stars: WBC18's once SIMBAD's position search has answered, without the three that may only belong to a young star group, and
    TEN1's eight, as next versions of the two star lists with better masses.
 5. Done on 26 December: flagship version 1.23, [10.5281/zenodo.25673329](https://doi.org/10.5281/zenodo.25673329), with what the discs say about form B's action. The every-kappa-or-none theorem is not in it and is left for a later version.
-   Done on 26 December as well: version 1.2 of the short note behind it, [10.5281/zenodo.25675633](https://doi.org/10.5281/zenodo.25675633). Open: a flagship version 1.24 with the same corrections
-   (the list is at the end of the v1.23 entry in the [paper folder](../../deepseek_push/another_kappa_attempt/paper/README.md)).
+   Done on 26 December as well: version 1.2 of the short note behind it, [10.5281/zenodo.25675633](https://doi.org/10.5281/zenodo.25675633). Done on 27 December: flagship version 1.24, [10.5281/zenodo.25688914](https://doi.org/10.5281/zenodo.25688914),
+   with those corrections and more ([list](../../deepseek_push/another_kappa_attempt/paper/README.md)). Open: a next version of the short note, which lacks three points found since ([erratum](../../closure_2026_12_16/TVP1_kappa_half_note/ERRATUM_2026-12-27.md)).
 6. The gas outside light clusters: a short note that calls itself an independent check of a known effect.
 
 ## 7. How this was checked

@@ -23,3 +23,6 @@ The false twin (`UniqueKappa_MUTATE.lean`, the thermal period 4 pi for 2 pi) doe
 ## What it does not say
 It does not derive 1/2. The law with p = 2 is the free quadratic energy of postulate TVP-1, the moments are the reading TVP-3, the scale is postulate TVP-T. A measurement that tells (3, 2) from (2, 4)
 would need a0 to 0.05 per cent; the error today is 23 per cent.
+
+## Where this goes
+Version 1.24 of the flagship paper ([10.5281/zenodo.25688914](https://doi.org/10.5281/zenodo.25688914)). The short note TVP1 still says it for 1 to 6 only.
