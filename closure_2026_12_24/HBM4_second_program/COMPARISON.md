@@ -29,3 +29,13 @@ Yes, as far as the record shows. Every command the writer ran and everything sho
 - The lead's search for leaks printed two lines of the unfinished first run after the comparison program was written and before it was committed. Nothing in it was changed afterwards.
 - **This tests the code and the numerics, not the model.** The rules, axis ratios, masses, calibration, gas profile and spectra are shared. If one of those is wrong, both programs are wrong together.
 - LOW is about the law on ordinary matter alone. Two ordinary halos, through HBM3's program only, also came out low (-0.32 and -0.22). It is no win for any side.
+
+## Correction, 2026-12-26 (HBM5): both programs had a fault; CONFIRMED stands
+The first program used one line width for all galaxies in the chance to be found; the second took too coarse steps for the brightest lines. Both were repaired and refitted, and compared by the same frozen lines.
+
+| A + C | first, repaired | second, repaired | apart (limit 0.06) | comparison |
+|---|---|---|---|---|
+| canonical | LOW, FRAGILE, -0.314 [-0.472, -0.149] | LOW, FRAGILE, -0.322 [-0.470, -0.166] | -0.008 | **CONFIRMED** |
+| alt | LOW, -0.352 [-0.510, -0.187] | LOW, -0.362 [-0.514, -0.202] | -0.010 | **CONFIRMED** |
+
+These replace the numbers above. The cause of the gap on sample C is HALF FOUND: 0.037 is left on canonical, 0.027 on alt. C alone is still not to be quoted from one program. The repaired second program has not been run on planted skies; that is owed. Page: `../../closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md`.

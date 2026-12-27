@@ -56,3 +56,6 @@ fits were run anew with a longer sampler, a choice made after the first numbers 
 ## Blindness
 Kept. No number or word of the first program was seen before this page was written. The group's shared notes folder was
 left unopened, because it could hold the outcome.
+
+## Correction, 2026-12-26 (HBM5), added by the lead
+This program took too coarse steps for the brightest lines (up to 1.27 in ln L for one galaxy). Repaired: canonical LOW, FRAGILE, -0.322 [-0.470, -0.166]; alt LOW, -0.362 [-0.514, -0.202]. No main word changes. The repaired program has not been run on planted skies, so quote it only beside the first. Page: `../../closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md`.

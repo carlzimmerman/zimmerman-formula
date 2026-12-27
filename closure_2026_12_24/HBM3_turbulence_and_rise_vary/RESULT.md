@@ -47,3 +47,13 @@ The skies scatter by 0.039 against an own error of 0.042: the fit's error is hon
 **CONFIRMED on both footings**: the same word, LOW, with joint middles 0.035 (canonical) and 0.032 (alt) apart, limit 0.06. The second program reads -0.32 [-0.47, -0.16] and -0.35 [-0.50, -0.19].
 
 **Correction: "not fragile" above does not hold on canonical.** Two counted rows change the second program's word there, so canonical is LOW, FRAGILE. Alt stays LOW in every row of both programs. Sample C alone differs by up to 0.105 between the programs, cause not found. It checks code and numerics, not the shared model. Page: `../HBM4_second_program/COMPARISON.md`.
+
+## Correction, 2026-12-26 (HBM5): the joint numbers above are replaced
+This program had a fault: in the chance for a galaxy to be found it used one line width, at the middle turbulence and rise, instead of each galaxy's own. The blind second program had a fault too (too coarse steps for the brightest lines). Both were repaired and everything was fitted again.
+
+| A + C | above | repaired |
+|---|---|---|
+| canonical | -0.35 [-0.49, -0.22] | **LOW, FRAGILE, -0.314 [-0.472, -0.149]** |
+| alt | -0.39 [-0.53, -0.20] | **LOW, -0.352 [-0.510, -0.187]** |
+
+A alone is -0.256 / -0.297, C alone -0.372 / -0.412. "Not fragile" now fails on canonical in this program as well (gas discs all following the stars, and thin star discs). The joint no longer lies below both samples. The pull is just under half of the law's, not 0.4. The two ordinary halos above were not refitted; do not set them beside the new numbers. Page: `../../closure_2026_12_25/HBM5_why_the_two_programs_differ/RESULT.md`.
