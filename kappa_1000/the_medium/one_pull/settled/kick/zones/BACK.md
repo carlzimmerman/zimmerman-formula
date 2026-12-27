@@ -65,7 +65,7 @@ The word stands in ten of the eleven rows on canonical and in all eleven on alt 
 
 - **The way out through returning cold matter is closed for this clock.** Together with [SWITCH.md](SWITCH.md): at any switch time it is right for lone galaxies and clusters and wrong for the discs inside clusters.
 - **No win for ordinary halos** beyond this: a halo that is there when the galaxy falls in stays (0.87 to 0.96 inside 30 kpc in program one), and such a galaxy keeps its speed.
-- What is left would have to change the clock itself: a zone that goes with the galaxy, or a cheaper price for lighting that still leaves clusters dark. I have written neither.
+- What is left would have to change the clock itself: a zone that goes with the galaxy, or a cheaper price for lighting that still leaves clusters dark. **Written the same day: [a zone that travels](travel/README.md).** The discs then pass, but the edge pushes too hard if the switch reads ordinary matter; read from all matter it is STRAINED, open.
 - kappa is not derived.
 
 ## Weak spots

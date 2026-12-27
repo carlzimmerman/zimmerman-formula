@@ -2,6 +2,8 @@
 
 **No. NO SWITCH IS QUICK ENOUGH, by the lines fixed beforehand, on both footings and in two new programs that agree, FRAGILE. A switch that answers at once keeps the heart of a galaxy right, and clusters stay right too. But the outer disc still loses the law. Gas discs in clusters should then turn about 18 per cent slower than those outside, and they do not. The way out left open on [the zones page](README.md) is closed, unless the cold dark energy a galaxy has driven out comes back whole. [It does not](BACK.md), run the same day: 2 to 4 per cent of it is back inside 30 kpc.**
 
+**Added the same day:** [a zone that travels with its galaxy](travel/README.md) lets the discs pass, but its edge pushes too hard on the gas of clusters if the switch reads ordinary matter. If it reads all matter it is STRAINED, open.
+
 **Yesterday's program one was wrong here.** It said the zone follows the galaxy. Its own grid had carried the zone along.
 
 Lines first: [LINE_SWITCH.md](LINE_SWITCH.md) (630be9e91b). Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
