@@ -24,7 +24,7 @@
 
 **Known answers** come out: OWH12's first patch to seven digits; none on a balanced stream. **Sabotages:** half the helper is seen (half a motion). The free flux is not.
 
-**Why it holds at any size, by hand.** The condition "k is even" agrees with itself at every two places. So whatever the energy condition does with itself drops out of the count, and all hangs on one operator, -D^2 + k_ij k^ij + 4 pi G (density + stresses) + a tiny part from the push. Where that has no zero, two gravity waves are left and nothing else. (Added 26 December: for STA1's push it is proved in Lean, within limits, that shape, bending and matter on one slice fix the clock's rate up to its pace, the push where it acts and the helper's spreading there: [LCC13](../../closure_2026_12_26/LCC13_the_state_fixes_its_own_change/RESULT.md). What happens later is not proved.)
+**Why it holds at any size, by hand.** The condition "k is even" agrees with itself at every two places. So whatever the energy condition does with itself drops out of the count, and all hangs on one operator, -D^2 + k_ij k^ij + 4 pi G (density + stresses) + a tiny part from the push. Where that has no zero, two gravity waves are left and nothing else. (Added 26 December: for STA1's push it is proved in Lean, within limits, that shape, bending and matter on one slice fix the clock's rate up to its pace, the push where it acts and the helper's spreading there: [LCC13](../../closure_2026_12_26/LCC13_the_state_fixes_its_own_change/RESULT.md). What happens later is proved only for worlds made of flat sheets of matter, within limits: [LCC15](../../closure_2026_12_26/LCC15_worlds_made_of_flat_sheets/RESULT.md).)
 
 ## The second way
 
