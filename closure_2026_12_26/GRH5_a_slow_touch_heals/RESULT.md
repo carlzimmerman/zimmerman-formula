@@ -2,7 +2,7 @@
 
 2026-12-27. Lines: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md). Every number: [grh5_grade.out](grh5_grade.out). One program. **Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.**
 
-**Word, canonical and alt each: THE RUNAWAY IS STOPPED AND THE REST HOLDS.** **FRAGILE on both:** with another seed nothing runs away either, but mergers of 3e11 Msun meet the law in only 3 of 6 (halves; misses up to 0.117 and 0.125, line 0.10), and clusters on canonical come out too heavy (-4.6 errors at 100 kpc for the history 0.4). So **the end of the runaway is solid; "on the law" at 3e11 Msun is on the edge and partly luck of the seed the trials were made with.** Rows are still running.
+**Word, canonical and alt each: THE RUNAWAY IS STOPPED AND THE REST HOLDS.** **FRAGILE on both** (canonical: seed, w_b 700, w_b 800, healing below 0.4 and 0.6, half B, twice B; alt: seed, w_b 800, healing below 0.4, half B, healed charge going where it lies lowest). **The end of the runaway holds in every row but one: with half the wall (half B) mergers of 3e11 Msun break up again on both footings,** broken share up to 0.55 and 0.59. "On the law" at 3e11 Msun is on the edge and partly luck of the seed the trials were made with: another seed gives 3 of 6 (halves; misses up to 0.117 and 0.125, line 0.10).
 
 **This is a repair, not a prediction.** The breaking speed (750 km/s, was 900) and "healing works below half of it" were chosen after trials on these same mergers, groups and clusters. The frozen page lists every rule that was tried and dropped. What the vote adds to the trials is the other masses, the galaxies alone, the satellites and most of the merger runs.
 
@@ -36,7 +36,21 @@ The energy did not change. Two lines of meetings did:
 
 ## Rows
 
-In so far: another seed, both footings, turns 3e11 Msun (3 of 6, base 4 of 6 and 6 of 6) and on canonical the clusters; twice the shells, canonical, stands (4 of 6, largest 0.114). No runaway in either (broken share 0.018 at most). Still running: w_b 700 and 800, healing below 0.4 and 0.6 of w_b, half and twice B, healed charge going where it lies lowest, twice the shells on alt.
+All 356 runs are in. Mergers are halves, histories 3, 6, 9, both times; a mass stands with 4 of 6. Base at 3e11 Msun: 4 of 6 canonical, 6 of 6 alt. The table gives runs of 6 on the law at 1e11 / 3e11 Msun, the largest broken share, and what turns.
+
+| row | canonical | alt |
+|---|---|---|
+| another seed | 5 / 3, 0.015, turns 3e11 and clusters | 6 / 3, 0.018, turns 3e11 |
+| twice the shells | 6 / 4, 0.017, stands | 5 / 5, 0.016, stands |
+| w_b 700 | 6 / 3, 0.054, turns 3e11 | 6 / 4, 0.040, stands |
+| w_b 800 | 4 / 5, 0.005, turns clusters and groups | 3 / 6, 0.009, turns 1e11 |
+| healing below 0.4 of w_b | 5 / 4, 0.047, turns clusters | 6 / 3, 0.044, turns 3e11 |
+| healing below 0.6 of w_b | 4 / 3, 0.006, turns 3e11 and groups | 6 / 4, 0.009, stands |
+| half B | 2 / 2, **0.550**, turns 1e11, 3e11, clusters | 3 / 1, **0.594**, turns 1e11, 3e11, clusters |
+| twice B | 5 / 5, 0.009, turns clusters | 6 / 5, 0.013, stands |
+| healed charge goes where it lies lowest | 5 / 5, 0.012, stands | 6 / 3, 0.015, turns 3e11 |
+
+On canonical, only twice the shells and "the lowest" leave every part standing: w_b, the half and B each sit in a narrow place. The rule "in the halo it touched" helps on alt and does not on canonical.
 
 ## What it is not
 
