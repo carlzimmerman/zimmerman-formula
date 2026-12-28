@@ -1,0 +1,59 @@
+# A switch whose push does not bunch matter: search by hand, rule and lines, written before its programs (27 December 2026)
+
+**Question.** The [clock that weighs all matter](../real/README.md) loses about one galaxy in six, because its push gathers matter in layers. Is there a way to weigh that cannot do this?
+
+**A third try after a failure.** Whatever comes out can at most be called open, not adopted.
+
+## By hand: no switch that reads only its own spot is free of it
+
+Let the clock's energy e hang on the pull g and the tide T *at the place*, as in the clock so far.
+
+1. Put a wave of matter on top, with a short wavelength, in any direction k. The pull does not notice. The tide changes by 4 pi G (extra density) in the direction k alone.
+2. Matter stays spread only if e, as a function of that extra density, is nowhere curved downward. Otherwise it gains by parting into dense and thin.
+3. e has a ceiling. A curve with a ceiling that is nowhere curved downward can only fall or stay level as matter is added. Where it is level for a stretch, it stays level for good.
+4. So from a state that is safely ON, adding matter in any direction keeps it ON. From a state that is safely OFF, it keeps it OFF. But from both one reaches a common state by adding enough matter. It would have to be ON and OFF.
+
+**So a switch with a safe ON and a safe OFF at the same pull, read from pull and tide on the spot, always bunches matter somewhere.** The only ways out: read no tide (then a galaxy inside a cluster cannot be told from the cluster), or do not read on the spot.
+
+## First idea: only the tide across the pull (does not get through by hand)
+
+M = g^3/(G s^2) with s^2 = half the sum of squares of the tide *across* the pull. In a round lump this is exactly the mass inside. Layers along the pull no longer count, and one single wave of any strength and direction can at most double the reading. So lone galaxies are safe. **But in the shell where a group turns from ON to OFF matter would still part into columns:** the gain is 1 to 13 times the heat of the matter there, for every way I tried to go from ON to OFF, and 10 to 480 times far out in a galaxy of 10^11.5 Msun ([across_by_hand.out](across_by_hand.out)). That is the proof above at work.
+
+## The rule that is tested: weigh the whole closed surface
+
+- **M at a place is all the mass inside the closed surface of equal potential through that place,** ordinary and cold. In a round lump: the mass inside r.
+- **Weighed in free fall:** the potential of all matter, less the mean pull on the matter inside the surface. Without this clause a cluster's even pull would open the surfaces round its galaxies much too near.
+- A place that lies on no closed surface of a small lump lies on one of the big lump, and reads the big one.
+- **Step:** on below **10^12.32 Msun**, off above **10^12.72**. The upper end is the lightest of the 20 measured groups inside R2500. The lower end is the whole zone of a lone galaxy of 10^11.25 Msun, as the runs without this switch have it (10^12.35 and 10^12.37). Both numbers set by hand.
+- All else as in [LINE_WEIGH](../LINE_WEIGH.md) and [LINE_REAL](../real/LINE_REAL.md): kick 300 km/s, cold pull counted first, then the law, measured galaxies.
+- **Push:** from the energy, nothing left out. In a round lump: extra pull inward x^2 u/(G m), with u = e' q ds/dlnM and m the mass inside x. No slope of the density appears in it.
+
+**What it costs:** the rule is not local. It weighs a whole surface at once. In a clock with a state of rest of its own that can be written down, but no local action for it is given here.
+
+**Why it should not bunch:** a short wave does not change the mass inside a surface, and moves the surface only by its potential, which falls as wavelength squared. What is left acts like a little more or less gravity.
+
+**By hand beforehand:** closed surfaces round a galaxy of 1e11 Msun at 1 Mpc in a cluster end near 100 kpc. Its mass is far under the step, so weighing costs nothing inside. Only the edge moves when matter is added: worth about 0.4 of the heat of the gas.
+
+## Lines (canonical and alt, never pooled)
+
+| | number | word |
+|---|---|---|
+| **N, bunching** | waves of 5, 20 and 50 per cent put on four lumps (galaxies of 1e11 Msun and 10^11.5 Msun, the lightest group, a cluster), round about radii 30 kpc to the edge of the zone, l = 0 to 12, wavelengths from a tenth to one e-fold in radius: energy gained at second order over what the matter's own heat costs for the same wave | PASS if never over 0.3, STRAINED to 1, FAIL above. **Control: the old reading must FAIL, or the test says nothing** |
+| **R, rate** | three draws of the spins, seven masses 1e10 to 10^11.5: a galaxy is lost if H1 of LINE_REAL says so, **or if today less than 0.7 of its stars and cold gas lie inside 30 kpc**; both programs, each footing apart (21 galaxies per program and footing) | PASS at most 1 of 21, STRAINED 2, FAIL 3 or more |
+| **H2, H3, C, L** | as in LINE_REAL, from the first draw | as there |
+| **T, E** | as in LINE_WEIGH, with this reading and step | as there |
+| **Z1, Z2, Z3, P** | as there; for P the greatest rise or fall of the push's potential between the galaxy's middle and far outside, over the heat of the gas | as there |
+
+- **FOUND:** N PASSES, nothing fails in either program, and at most two letters are STRAINED.
+- **FOUND, STRAINED:** N PASSES, nothing fails in both programs, but the line above is not met.
+- **NO:** N does not pass, or something fails in both programs. The letters are named.
+- **FRAGILE** if a row changes the word: step 0.2 lower, 0.2 higher; step half as wide; twice the clock shells; three times the cold shells; clusters of 1e14 and 10^14.5.
+- Two programs. Bunching: one on radius and angle, energy added up; a second one with another grid and the waves made another way.
+
+## Not blind
+
+I know all pages before. In round runs this reading equals the mass inside, so **R and H cannot show bunching in other directions. Only N can, and N looks at waves, not at a full three-dimensional run.** A FOUND means: worth a full run.
+
+**Expected:** N PASS 0.8. R PASS 0.75. H2 STRAINED in program one 0.9 (the old clock is 11 per cent late by itself). L AGREES 0.85. T CURED 0.95. E PASS 0.8. Z3 no failure 0.75. P PASS 0.35, STRAINED 0.55. FOUND 0.25, FOUND STRAINED 0.4, NO 0.35.
+
+Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
