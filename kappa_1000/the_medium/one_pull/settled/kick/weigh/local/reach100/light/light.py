@@ -34,6 +34,9 @@ if ME[0] == 'sharp':        # made-up samples from discs far from every cluster;
     keep = g.random(len(mh)) < .5; mh, p = mh[keep], p[keep]; pool = F[F.mb < 10.5].reset_index(drop=True); pick = [g.choice(np.argsort(np.abs(pool.mh.values - x))[:40]) for x in mh]; B = pool.iloc[pick].reset_index(drop=True).copy(); B['Rp'] = p * 1460.      # half are taken to have a usable tilt and picture
     print(f'# {f}, reach 100 kpc, light clusters; {len(F)} far discs to compare with', flush=True)
     todo = [('FASHI, only the 33 with tilt and star mass on disk, stand-in discs', B.iloc[:33].reset_index(drop=True))] if ME[2:] == ['disk'] else [('ALFALFA, the discs there are', A.reset_index(drop=True)), ('FASHI, half of its sources with stand-in discs', B)]
+    if ME[2:] == ['real']:      # the discs found with pictures.py: their own stars, hydrogen, tilt and place
+        z = pd.read_csv(R0 / '_external_data' / 'light_clusters' / 'discs.csv'); z = z[z.use].copy(); y = z.ba0.fillna(z.ba); z['ms'] = z.msT.fillna(z.ms - .06); z['mb'] = np.log10(10**z.ms + 1.33 * 10**z.mh); z['inc'] = np.degrees(np.arccos(np.sqrt(np.clip((y**2 - .04) / .96, 0, 1)))); z['sin'] = np.sin(np.radians(z.inc)); z['Rp'] = z.p * 1460.
+        todo = [(n, x.reset_index(drop=True)) for n, x in (('FASHI, real discs', z), ('FASHI, real discs, one galaxy only', z[z.alone]))]; print('   ordinary mass under 10^9.5, to 10^10, to 10^10.5, above: ' + ' '.join(str(int(((z.mb >= a) & (z.mb < b)).sum())) for a, b in ((0, 9.5), (9.5, 10), (10, 10.5), (10.5, 13))))
     for name, V in todo:
         near_ = D.like(V, F, 150)
         for n, col, how in (('one', 'W50', .5), ('two', 'W20', .2)):

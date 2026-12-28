@@ -1,8 +1,8 @@
 # Small discs inside light clusters: could they test a reach of 100 kpc? (28 December 2026)
 
-**Yes, but not with what is on disk. ALFALFA has only 14 such discs, far too few. The newer FASHI survey has 160 hydrogen sources there. About 75 of them should be usable, and that would make a real test: about as sharp as the [55 discs of Virgo](../../virgo/README.md) were for a reach of 200 kpc.**
+**Only half. ALFALFA has 14 such discs, far too few. The newer FASHI survey has 160 hydrogen sources there. With about 100 usable discs it would be a real test, about as sharp as the [55 discs of Virgo](../../virgo/README.md) were for a reach of 200 kpc (scaled by hand from the 64). Today 64 are usable.**
 
-**What is missing:** tilt and star mass for about 110 of the 160. For 50 they are on disk, 33 of those have a usable tilt. 33 are too few.
+**Added the same day: tilts and star masses fetched from the Sloan catalogue. 64 discs are usable, not 75, and with these the test is weaker than first written here: HARD PRESSED about an even chance, RULED OUT one in four at best.** 47 of the 160 lie outside Sloan's pictures. [Below](#with-the-real-discs).
 
 A count and a forecast, no test. **No line width of a disc in or near a cluster was opened.** Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -43,6 +43,33 @@ Made-up samples from 4,450 far discs with their own scatter. KIND: one disc in t
 
 (One of the 15 ALFALFA discs drops out with the other scale of star masses: 14 in the count, 15 here.)
 
+## With the real discs
+
+([pictures.out](pictures.out), [real.out](real.out).) NASA-Sloan Atlas and SDSS DR17 pictures, only sky places sent.
+
+| of the 160 sources | |
+|---|---|
+| tilt and star mass now known (redshift within 300 km/s, within 2 arcmin) | 95 |
+| **usable tilt, 45 to 85 degrees** | **64**, of these 56 with only one galaxy that fits, 17 clusters |
+| a galaxy in the pictures, but no redshift | 17 |
+| a galaxy with a fitting redshift, not in the atlas | 1 |
+| outside the pictures | 47 |
+
+Checked on 43 discs that were on disk already: axis ratio -0.02, half of them within 0.02; star mass +0.06 dex, half within 0.09; the same call on tilt for 39.
+
+| 64 real discs, if the law is true | canonical | alt | line |
+|---|---|---|---|
+| Reading one, ln odds over KIND | 3.3, line reached in 0.21 | 3.6, in 0.25 | 4.5 |
+| Reading one, over PLAIN | 10.9, always | 12.4, always | 4.5 |
+| Reading two, slow discs: law, KIND, PLAIN (program one) | 5.0, 8.3, 12.7 | 5.0, 8.8, 13.8 | |
+| chance of 5 or fewer under PLAIN | 0.0035 | 0.0011 | 0.00135 |
+
+**By hand from both readings: HARD PRESSED in about 0.45 / 0.6 of cases, RULED OUT in 0.2 / 0.25 at most.** Weaker than with stand-ins, because the discs are fewer and heavier: 9 of the 64 are above 10^10.5 Msun, where little is lost.
+
+With only the 56 that have one galaxy that fits, a little weaker still: 2.9 / 3.3 over KIND, line reached in 0.04 / 0.21.
+
+**More discs would help most.** 65 sources still lack a tilt. If two in three are usable, as here, that would make about 105 in all.
+
 ## What could spoil it
 
 - **The 75 are stand-ins.** I took half of the sources, each with the stars and tilt of a far disc with like hydrogen. Of the 50 that have both on disk, two in three have a usable tilt, so half is fair, if pictures exist for the rest.
@@ -53,6 +80,6 @@ Made-up samples from 4,450 far discs with their own scatter. KIND: one disc in t
 
 ## Next, if wanted
 
-Tilt and star mass for the other 110 from a public picture catalogue, FASHI's scatter far from clusters, the lines fixed, and only then the widths. No outcome is promised.
+Tilt and star mass for the 65 still missing from a picture survey that covers more sky than Sloan, FASHI's scatter far from clusters, the lines fixed, and only then the widths. No outcome is promised.
 
-`light.py`: modes model, count, more, pictures, sharp.
+`light.py`: modes model, count, more, pictures, sharp. `pictures.py`: fetch, check.

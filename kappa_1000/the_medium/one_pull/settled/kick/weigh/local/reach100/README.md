@@ -45,7 +45,7 @@ I should have moved the places when I wrote the line. The word FRAGILE stays, si
 
 ## Where 100 kpc can still be caught
 
-**In small discs inside light clusters.** At the matching places a galaxy of 1e10 Msun loses 17 to 25 per cent of the law's pull at 10 kpc and 39 to 55 at 20 kpc. In the main cluster it is 0 to 6 per cent at 10 kpc and 20 to 33 at 20. This is the forecast; no data were looked at. [Counted the same day](light/README.md): ALFALFA has only 14 such discs, but the FASHI survey has 160 hydrogen sources there, enough for a real test once their tilts and star masses are found.
+**In small discs inside light clusters.** At the matching places a galaxy of 1e10 Msun loses 17 to 25 per cent of the law's pull at 10 kpc and 39 to 55 at 20 kpc. In the main cluster it is 0 to 6 per cent at 10 kpc and 20 to 33 at 20. This is the forecast; no data were looked at. [Counted the same day](light/README.md): ALFALFA has only 14 such discs, but the FASHI survey has 160 hydrogen sources there, 64 of them now with a usable tilt. That is about an even chance to press the action hard; more tilts are needed.
 
 ## Slips
 
