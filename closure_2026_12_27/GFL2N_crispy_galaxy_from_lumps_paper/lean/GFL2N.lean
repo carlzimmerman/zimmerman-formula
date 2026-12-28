@@ -2,7 +2,8 @@
 GFL2N: the law of galaxies and the words of GFL2, GFL2B and GFL2C, as printed in the paper.
 Certifies mathematics and arithmetic only: that the law has one positive answer and that it is the formula used,
 and that the words follow from the misses of the grade outputs (in thousandths of a dex) by the rules fixed beforehand.
-It does not certify the runs, the physics or any measured number. Footings are kept apart, never pooled.
+It does not certify the runs, the physics or any measured number. It leaves aside that a known answer failed:
+by the strict letter of GFL2's page the word is NOT EVALUABLE all the same. Footings are kept apart, never pooled.
 Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 are FITTED.
 -/
 import Mathlib
@@ -70,7 +71,7 @@ def roundPasses (e : List Int) : Bool :=
 def switchDidIt (A : List Int) (breakA : Nat) (C2 : List Int) (breakB : Nat) : Bool :=
   onLaw A && decide (breakA < 2000) && roundPasses C2 && decide (2000 ≤ breakB)
 
-/-! ### The printed numbers (paper, tables 1 and 2 and section 5) -/
+/-! ### The numbers of the grade outputs (the paper's tables print them or the worst of them, the controls' only as a range) -/
 
 -- canonical, first program, starts 23 30 31, and their controls
 def c23 : List Int := [13, 9, 8, -3, -20, -46, -68, -83, 19]
@@ -127,10 +128,17 @@ def a1008draw : List Int := [14, 9, 7, 4, -5, -18, -33, -46, 16]
 def a1008half : List Int := [15, 10, 8, 6, -7, -28, -46, -58, 8]
 def a1008standin : List Int := [15, 9, 5, -19, -51, -76, -92, -98, -20]
 
+-- with each_start_on_canonical and each_start_on_alt below, the next four say that these rows are on
 theorem no_row_turns_canonical_first : [c23draw, c23half, c23standin, c23soft3].all (fun r => !turns c23 r) = true := by decide
 theorem no_row_turns_alt_first : [a23draw, a23half, a23standin, a23soft3].all (fun r => !turns a23 r) = true := by decide
 theorem other_rows_stay_canonical_second : [c1008draw, c1008half].all (fun r => !turns c1008 r) = true := by decide
 theorem other_rows_stay_alt_second : [a1008draw, a1008half, a1008standin].all (fun r => !turns a1008 r) = true := by decide
+
+-- every "on" of table 1 and every "off" of its caption
+theorem each_start_on_canonical : [c23, c30, c31, c1008, c1017, c1022].all onLaw = true := by decide
+theorem each_start_on_alt : [a23, a30, a31, a1008, a1017, a1022].all onLaw = true := by decide
+theorem each_control_off_canonical : [cc23, cc30, cc31, cc1008, cc1017, cc1022].all (fun c => !onLaw c) = true := by decide
+theorem each_control_off_alt : [ac23, ac30, ac31, ac1008, ac1017, ac1022].all (fun c => !onLaw c) = true := by decide
 
 theorem settles_canonical_first : settles c23 c30 c31 cc23 cc30 cc31 = true := by decide
 theorem settles_alt_first : settles a23 a30 a31 ac23 ac30 ac31 = true := by decide
@@ -166,3 +174,7 @@ end GFL2N
 #print axioms GFL2N.no_row_turns_alt_first
 #print axioms GFL2N.other_rows_stay_canonical_second
 #print axioms GFL2N.other_rows_stay_alt_second
+#print axioms GFL2N.each_start_on_canonical
+#print axioms GFL2N.each_start_on_alt
+#print axioms GFL2N.each_control_off_canonical
+#print axioms GFL2N.each_control_off_alt

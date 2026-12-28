@@ -92,7 +92,7 @@ theorem settled_law {a0 g gN gc D0 eps : ℝ} (ha : 0 < a0) (hg : 0 < g) (hsum :
   field_simp
   ring
 
-/-- how much that is: at most 4.05 per cent of Newton's pull, down to the edge at 0.08 a0 -/
+/-- how much that is: at most 4.05 per cent of g^2/(a0 + g), the law's own side of equation (1), down to the edge at 0.08 a0 -/
 theorem settled_within {a0 g : ℝ} (ha : 0 < a0) (hg : 0.08 * a0 ≤ g) : 0.003 * g ≤ 0.0405 * (g ^ 2 / (a0 + g)) := by
   have h0 : 0 < g := by linarith
   rw [← mul_div_assoc, le_div_iff₀ (by linarith)]
