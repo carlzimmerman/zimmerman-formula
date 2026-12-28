@@ -11,6 +11,8 @@ def W(S): return "HOLDS" if all(map(ins, S.values())) else "STRAINED" if all(ins
 def known():
     ok = {}; G3 = lambda o: gic1.last(json.load(open(ROOT + "/_external_data/gic3/alt4_1e11_%s_80000.json" % o)))
     a = d("B", "1e11", "round500", N0, "_old", "_old"); b = G3("round500") - G3("alone"); ok["1"] = abs(a - b) < .02; P("%s 1. GIC3's rules in this program, 1e11, round orbit: %+.4f dex, stored run of GIC3 %+.4f, line 0.02 apart" % ("PASS" if ok["1"] else "FAIL", a, b))
+    a2 = d("B", "1e11", "round500", N0, "_old2", "_old2")      # addendum A3: once more, with GIC3's own step
+    if a2 is not None: ok["1"] = abs(a2 - b) < .02; P("%s 1. the same with GIC3's own step of 2 million years, the second and last try (addendum A3): %+.4f dex" % ("PASS" if ok["1"] else "FAIL", a2))
     for s in "PBJ":
         L = {g: get(s, g, "alone") for g in GAL}
         if all(L.values()): q = {g: moved(z) for g, z in L.items()}; ok["2" + s] = max(q.values()) < .02; P("%s 2. set %s, galaxies alone for 5 billion years: inner mass moves by at most %s dex, line 0.02" % ("PASS" if ok["2" + s] else "FAIL", s, ", ".join("%.4f (%s)" % (v, g) for g, v in q.items())))

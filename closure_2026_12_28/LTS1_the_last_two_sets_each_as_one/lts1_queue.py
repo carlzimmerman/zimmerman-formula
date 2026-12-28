@@ -8,6 +8,7 @@ KIND = dict(_k1=dict(town=dict(part=.5)), _k2=dict(heal=2), _k3=dict(town=dict(p
 HARD = dict(_h1=dict(wb=900.), _h2=dict(line=1 / 3), _h3=dict(), _h4=dict(dt=.00025), _h5=dict(town=dict(full=False)), _h6=dict(still=0.), _h7=dict(ten=1))
 # known answers 1 (GIC3's own run comes back), 2 (galaxies alone), 6 (sabotage)
 add("known", "B", "1e11", "alone", tag="_old", **OLD); add("known", "B", "1e11", "round500", tag="_old", **OLD, **GIC)
+J["again"] = []; add("again", "B", "1e11", "alone", tag="_old2", dt=.002, **OLD); add("again", "B", "1e11", "round500", tag="_old2", dt=.002, **OLD, **GIC)      # addendum A3
 for s in "PB":
     for g in GAL: add("known", s, g, "alone")
 add("known", "P", "1e11", "round500", tag="_sab", over=0, heal=0, town=dict(allloose=True, loosepush=False))
