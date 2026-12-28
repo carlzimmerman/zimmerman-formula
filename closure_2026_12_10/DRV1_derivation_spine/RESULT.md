@@ -1,4 +1,22 @@
-# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A26). kappa, X and L* are FITTED
+# DRV1 result: SPINE CLOSED NO, SPINE COMPLETE NO (A27). kappa, X and L* are FITTED
+
+**Addendum A27 (2026-12-27; criteria `FROZEN_CRITERIA_A27.md`, origin ad7f8f3c40): SPINE CLOSED: NO. SPINE COMPLETE: NO.**
+Row S18, the black hole of action (A), was graded once more and stays OPEN. Counts unchanged (35 rows): 28 PROVED / 0 PROVED-DISCRETE /
+1 COMPLETE-WITH-NUMERICS (S13d) / 2 POSTULATE (P14, P16) / 1 FITTED / 3 OPEN (S12d, S14b, S18). No gate word moves.
+- New in Lean: what light does around the hole, for every ray, in any plane, followed as far as it goes. From far away it falls in and ends at the
+  centre if it is aimed closer than 3 sqrt 3 M, turns outside r = 3M and leaves if it is aimed wider, and winds down to r = 3M for ever if it is aimed
+  at exactly that. Light that moves inward at r = 3M or nearer always falls in. It is the textbook result, for Lambda = 0.
+- **Why the row stays OPEN:** the graded sentence says that the row's own clock "exists where f is at most 1". If M and Lambda have opposite signs, that is
+  false at the one radius where f = 1 (`DRV1.A27.pgCorner`). The hole itself, with M > 0 and Lambda >= 0, is not touched. A27's rules were one sentence,
+  OPEN if it is false anywhere, and no further proposal of this row by DRV1.
+- New in Lean too: which smooth round clocks the hole allows, if and only if. With that a second mistake of A26 is corrected: its clause on
+  clocks left one out, and did not say that it spoke of round clocks. A26 had taken the first point for one of wording.
+- It is the hole of ordinary gravity, so the row is no evidence for or against the law of galaxies. The action on record since 26 December is
+  another one. That the hole is stable is not claimed.
+- Checks V0 to V6, all PASS: 73 of 73 modules from source, 66 declarations on the standard three axioms, 0 sorry, sixteen altered statements refused, the two
+  old clauses proved false. One reader attacked sentence and statements before the freeze; a second one found the false clause after it, and nothing
+  wrong on light.
+- What is left: S12d, S14b and S18. Two patches of 22 December for the first two are not graded; both propose OPEN themselves.
 
 **Addendum A26 (2026-12-27; criteria `FROZEN_CRITERIA_A26.md`, origin e09675f3a6, and `FROZEN_CRITERIA_A26B.md`, origin 79bb283797): SPINE CLOSED: NO. SPINE COMPLETE: NO.**
 Row S18, the black hole of action (A), was graded again and stays OPEN. The counts are A25's: 28 PROVED / 0 PROVED-DISCRETE / 1 COMPLETE-WITH-NUMERICS /

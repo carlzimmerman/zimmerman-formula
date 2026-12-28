@@ -1,6 +1,8 @@
 # Proposed text for row S18 of the derivation spine (DRV1). A proposal only: the word belongs to DRV1
 
 > **27 December 2026, addendum A26 of the spine:** row S18 was graded again and stays OPEN, now only for a sentence on light rays. Of the three things asked below, the narrow "is" was not accepted: A26 proved instead that among all round metrics that stay the same while a clock of unit rate runs (P = 0, no multiplier) only this one will do, and for Lambda > 0 a space of constant area radius. That the clock is not derived is said in the row. The clause on pictures of black holes left the row. OPR2's theorems are cited in it. The row's text in `SPINE.md` is the one that counts.
+>
+> **27 December 2026, addendum A27 of the spine:** row S18 was graded once more and stays OPEN. What light does around the hole is proved in Lean now, but the graded sentence had a clause on clocks that is false at one corner. OPR2's theorems are cited in the row; `OPR2.shadow` no longer is, because the rays themselves are followed now. The action on record is another one. The row's text in `SPINE.md` is the one that counts.
 
 The capstone `OPR2.row_S18` compiles with the three standard axioms (`opr2_build.txt`, `opr2_axioms.txt`). Information only; adopts nothing; moves no gate word. kappa = 1/2, 5.41 and L* are FITTED.
 

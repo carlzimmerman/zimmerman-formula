@@ -419,3 +419,29 @@ Departures of addendum A1 from `FROZEN_CRITERIA_A1.md` (origin eb88293e48).
 | M of any sign; "no matter" was missing | WORDING | in the row |
 | where E^2 is the largest value of f, a clock can fall inward on one side and outward on the other | WORDING | here only |
 | light also circles in the space of constant radius | WORDING | "in the hole's equator" |
+
+## A27
+
+- **A27-D1 (a wrong remark in the criteria).** Section 0 of the criteria says that A26 did not see the false clause on clocks. That is not right.
+  A26's reader had named the clock that falls inward on one side and outward on the other, and A26 listed it as a point of wording, "here
+  only" (last table of A26-D5). It should have been an ERROR: the clause leaves that clock out. The criteria are frozen and stay as
+  they are; the row and section A27 say it as it was.
+- **A27-D2 (order of the runs).** Rebuild and proof checks in two runs, as in A26-D3, with the check by hash in between. `record` and `prove` ran twice: before
+  the second reader's report (all PASS) and again with their Lean file and `drv1_a27_corner.lean` added. The outputs kept are those of the
+  second run.
+- **A27-D3 (the second reader's points).** They got the sentence, the Lean files and the row as drafted for the case that it passes
+  (`drv1_a27_reader/row_as_the_reader_got_it.md`; the row in `SPINE.md` is another text). DRV1 checked each point by hand and took them all.
+
+| no. | where | point | class | done |
+|---|---|---|---|---|
+| 1 | sentence, clocks | "Painleve-Gullstrand time, which exists where f is at most 1": with M and Lambda of opposite signs f = 1 at one radius, and there is no smooth clock there | **ERROR** | **the row stays OPEN**; refuted in Lean (`pgCorner`), what holds instead proved (`pgExactly`), the row's text mended |
+| 2 | sentence, clocks | "whatever M and Lambda are, the clock can be another" is false if read of the whole space: for M < 0 or Lambda < 0, f has no bound and no E covers all radii | WORDING | "on any connected range of radii where f stays below some bound" |
+| 3 | clocks, what is cited | `everyClock` alone does not start from Schwarzschild-de Sitter with any round clock, but from a family of metric and clock together | GAP | `sameHole` cited with it; the step by hand is named |
+| 4 | sentence, the hole | not said that Lambda is the action's own constant | WORDING | said |
+| 5 | limit 4 | "for Lambda > 0 there are horizons only if 9 Lambda M^2 <= 1" is false for M < 0: there is always one | **ERROR** (not in the sentence) | "for M > 0 and Lambda > 0" |
+| 6 | limit 4 | `no_limit_Tp`, `no_limit_Tm` say that the clock has no limit at the bifurcation sphere, and nothing of the second outside | GAP | `Tp_atBot`, `Tm_atTop` cited; what is by hand is named. A26's row had the same fault |
+| 7 | limit 4 | "beyond the outer one the clock covers the side that contracts" holds for the clock that falls inward | WORDING | said |
+| 8 | history | the clock that A26's clause left out needs 9 M^2 Lambda < 1 too; the clause also left out the resting clock of flat space | WORDING | said |
+
+- **A27-D4 (written after the report).** `drv1_a27_corner.lean` and the last nine lines of `drv1_a27_axioms.lean`. They are no part of the frozen statements and
+  change no word. The first run of the axioms file had 18 declarations, the second has 27.

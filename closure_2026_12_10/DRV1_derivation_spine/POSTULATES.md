@@ -132,3 +132,17 @@ of form B is added.
 | S18 | light runs on the metric's null lines | P3 |
 
 No postulate of form B is added.
+
+## Addendum A27: the scope of what is proved for row S18 (not a postulate of form B; the row stays OPEN)
+
+A26's table above stands. For what is new:
+
+| step | hypothesis | source |
+|---|---|---|
+| S18, light | light runs on the metric's null geodesics, to the clock's future | P3 |
+| S18, light rays | Lambda = 0, M > 0, the clock on Painleve-Gullstrand time, falling inward | stated scope of `DRV1.A27.fallsIn` and its companions |
+| S18, circling light | M > 0, any Lambda, at the radii where f < 1, in the hole's equator | stated scope of `DRV1.A27.circles` |
+| S18, clocks | smooth, round, of unit rate, on a connected range of radii, off the axis; P = 0, no multiplier, no matter | stated scope of `DRV1.A27.everyClock` |
+| S18, the row's own clock (E = 1) | f below 1 all over the range, or flat space; for M > 0 and Lambda >= 0 always so | `DRV1.A27.pgExactly`, `holeBelowOne` |
+
+No postulate of form B is added.
