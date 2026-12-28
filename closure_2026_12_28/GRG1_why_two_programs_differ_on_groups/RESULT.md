@@ -25,8 +25,8 @@ Groups with stars equal to gas, history 0.4, measured over model in dex, first /
 
 - **The two programs carry the same law.** GRH6's page left this difference open; it is now accounted for on canonical, and on alt with the right start.
 - **The right number is the less kind one.** Such a group comes out 0.20 to 0.21 dex too heavy, not nearly right.
-- **Groups stand on a tipping point.** With stars equal to gas and history 0.4, the number goes from about -0.2 to about +0.08 between w_b 750 and 800 km/s on canonical, and between 800 and 850 on alt. The law's own w_b is 750, set by hand. Inside it broken charge fills the middle; above it the middle stays calm.
-- **Clusters shift too** (beside, no word). With the exact start the cold mass inside 100 kpc is larger in 11 of 12 cases in each program, by a fifth in the middle case of the first and a sixth in that of the second. The two programs come closer: 0.065 apart in the middle case, 0.155 with their own starts.
+- **Groups stand on a tipping point.** With stars equal to gas and history 0.4, the number goes from about -0.2 to about +0.08 between w_b 750 and 800 km/s on canonical, and between 775 and 850 on alt (exact start, both programs). The law's own w_b is 750, set by hand. Inside it broken charge fills the middle; above it the middle stays calm.
+- **Clusters shift too** (beside, no word). With the exact start the cold mass inside 100 kpc is larger in 11 of 12 cases in each program, by about 15 per cent in the middle of the cases (from 22 per cent less to twice as much). The two programs come closer: 6 per cent apart in the middle of the cases, 15 with their own starts.
 - **No evidence over ordinary halos,** which agree with the same groups and clusters.
 
 ## What could hang on the first-order start
@@ -38,7 +38,7 @@ It sits in one function, `start` of [TCL2's library](../../closure_2026_12_22/TC
 | **[GRH6](../../closure_2026_12_27/GRH6_the_law_in_full/RESULT.md)**, second program | Its groups missed on canonical by 0.004 dex (+0.104, line 0.10). With the exact start they stand at +0.067 and would agree. **Its words stay:** canonical fails by the mergers of 3e11 Msun as well, in both programs. |
 | **[SZE1](../../closure_2026_12_24/SZE1_clusters_when_breaking_costs/RESULT.md)** | **One program, this start.** Canonical is IN DOUBT by a hair, on the too heavy side, where the exact start pushes further. Alt's THEY STILL COME OUT has no check with the exact start. |
 | **[GWP15](../../closure_2026_12_23/GWP15_clumping_under_the_final_law/RESULT.md)** | **One program, this start,** for its young halos. Both words are FRAGILE already. |
-| GWP5, GWP6, GWP7, GWP10, RFM3's profiles, STO2 | One program or a part of a second. Older forms of the law, or closed; none is in use. GWP6, GWP7 and GWP10 also fail on galaxies, which do not use this start. |
+| GWP5, GWP6, GWP7, GWP10, RFM3's profiles, STO2, and the smooth ball TCL3 checks its three-dimensional program with | One program or a part of a second. Older forms of the law, or closed; none is in use. GWP6, GWP7 and GWP10 also fail on galaxies, which do not use this start. |
 | GWP1 to 4, 9, 11 to 14, DHC2, HOD3, KNP1, STO1, TCL2 | The second program of each uses the exact start, so a word both gave stands on both starts. Where the two differ on groups or clusters, the start is the first thing to look at. |
 
 **Not touched:**
