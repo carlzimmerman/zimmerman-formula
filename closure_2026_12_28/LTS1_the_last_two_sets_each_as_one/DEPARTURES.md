@@ -12,3 +12,9 @@ Written before any run that votes was read. The programs are [lts1.c](lts1.c), [
 - **D8. Known answer 1** runs GIC3's rules with form S and without wall. **Known answer 6** counts the cluster's charge as loose in the meetings only, not in the push.
 - **D9. Set B** is what both sets share. It has no vote. It is set J with stiffness 0.
 - **D10. Two faults of the program's first hour,** both found by known answer 3 and mended before any run: an array laid out the wrong way round in memory in the test, and the innermost shell counted with two weights.
+
+**Set J** ([ltsj.py](ltsj.py), [its known answer 5](ltsj_check.py)), written before any run that votes was read:
+
+- **D11. HOD2's energy of shape in three dimensions.** Every settled bit slower than 30 km/s against the stars' middle carries the metric of its shape; the flow round it comes from its 32 nearest bits of the same kind; the force is the exact partner of that flow, so momentum is kept pair by pair. On a body round about an axis the formula is HOD2's.
+- **D12. HOD2's "one flow" is not used** (its bits moved with their shared flow, which could make the charge sluggish). Here only the law's own touches damp.
+- **D13. Who has a shape is looked up every 4 million years.** Charge that has gone over to the cluster has none, since it moves fast there. The energy density is the push's own, without the wall. The push by the slope of the energy density itself is left out: it is of second order.

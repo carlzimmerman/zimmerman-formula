@@ -1,4 +1,4 @@
-"""LTS1: every run of part 1, in order; a run that is already there is skipped.   python3 -B lts1_queue.py LANES GROUP [GROUP ...]    groups: known vote kind hard form base"""
+"""LTS1: every run of part 1, in order; a run that is already there is skipped.   python3 -B lts1_queue.py LANES GROUP [GROUP ...]    groups: known vote kind hard form base, and for set J (ltsj.py) Jknown Jvote Jkind Jhard Jform; own_halo: rows k5 and k6 of both sets"""
 import sys, os, subprocess, time; from concurrent.futures import ThreadPoolExecutor
 ME = os.path.dirname(os.path.abspath(__file__)); BOX = os.path.dirname(os.path.dirname(ME)) + "/_external_data/lts1"; os.makedirs(BOX + "/logs", exist_ok=True)
 OR, BIG, GAL = ("round500", "o1500_300", "o1000_150"), ("round500", "o1000_150"), ("1e11", "3e10"); J = dict(known=[], vote=[], kind=[], hard=[], form=[], base=[]); N = 80000
@@ -27,9 +27,14 @@ for o in OR:
 # what both sets share: set J with stiffness 0
 for o in OR:
     for g in GAL: add("base", "B", g, o); add("base", "B", g, o, tag="_k5", over=0)
+# set J: the same runs
+for g in ("vote", "kind", "hard", "form"): J["J" + g] = [["J"] + a[1:] for a in J[g]]
+J["Jknown"] = [["J", g, "alone", str(N)] for g in GAL]; J["own_halo"] = [a for t in ("_k5", "_k6") for g in ("kind", "Jkind") for a in J[g] if "tag=%r" % t in a]
 def run(a):
     tag = [q[5:-1] for q in a if q.startswith("tag=")]; nm = "_".join(a[:4]) + (tag[0] if tag else ""); t = time.time()
     if os.path.exists("%s/%s.json" % (BOX, nm)): return
-    r = subprocess.run([sys.executable, "-W", "ignore", "-B", ME + "/lts1.py", "run"] + a, stdout=open("%s/logs/%s.log" % (BOX, nm), "w"), stderr=subprocess.STDOUT, env={**os.environ, "OPENBLAS_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "VECLIB_MAXIMUM_THREADS": "2"}); print("%s %s, %.0f s, exit %d" % (time.strftime("%H:%M"), nm, time.time() - t, r.returncode), flush=True)
+    try: os.close(os.open("%s/logs/%s.taken" % (BOX, nm), os.O_CREAT | os.O_EXCL))      # another queue has it
+    except FileExistsError: return
+    r = subprocess.run([sys.executable, "-W", "ignore", "-B", ME + ("/ltsj.py" if a[0] == "J" else "/lts1.py"), "run"] + a, stdout=open("%s/logs/%s.log" % (BOX, nm), "w"), stderr=subprocess.STDOUT, env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"}); print("%s %s, %.0f s, exit %d" % (time.strftime("%H:%M"), nm, time.time() - t, r.returncode), flush=True)
 if __name__ == "__main__":
     A = [a for g in sys.argv[2:] for a in J[g]]; print("%d runs" % len(A), flush=True); list(ThreadPoolExecutor(int(sys.argv[1])).map(run, A)); print("QUEUE DONE", *sys.argv[2:])
