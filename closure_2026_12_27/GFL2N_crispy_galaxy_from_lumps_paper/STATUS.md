@@ -1,6 +1,6 @@
 # GFL2N: the paper on GFL2 + GFL2B + GFL2C (a lone galaxy grown out of lumps)
 
-2026-12-27. **Version 1.0, to Zenodo on Carl's decision of 27 December.** The word "Crispy" in the title is Carl's choice. Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 are FITTED; footings never pooled. A blind writer of any test of this kind must not open this folder.
+2026-12-27. **Version 1.0, published on Zenodo on 27 December 2026, on Carl's decision: [10.5281/zenodo.25702260](https://doi.org/10.5281/zenodo.25702260).** What is up cannot be changed; an error found from here on goes into a new version. The word "Crispy" in the title is Carl's choice. Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 are FITTED; footings never pooled. A blind writer of any test of this kind must not open this folder.
 
 - `galaxy_from_lumps_2026.tex` / `.pdf`: the paper, six pages. Built with `tectonic galaxy_from_lumps_2026.tex`.
 - `gfl2n_readings.py` -> `gfl2n_readings.json`: the last 1 Gyr of readings of every run in the tables, taken from the stored runs.
@@ -22,7 +22,7 @@ A reader that had not written it went through the text against all the result pa
 
 ## The deposit
 
-Carl decided on 27 December 2026 that version 1.0 goes to Zenodo as a new standalone record ([decision](CARLS_DECISION_GFL2N_ZENODO.md)). The session that keeps the page of all lanes sends it, once. PDF built with `SOURCE_DATE_EPOCH=1798329600 tectonic --only-cached galaxy_from_lumps_2026.tex`.
+Carl decided on 27 December 2026 that version 1.0 goes to Zenodo as a new standalone record ([decision](CARLS_DECISION_GFL2N_ZENODO.md)). Sent once, on 27 December at 20:33 EST: deposition 25702260, all versions 10.5281/zenodo.25702259, two files, read back equal ([receipt](GFL2N_record.json)). PDF built with `SOURCE_DATE_EPOCH=1798329600 tectonic --only-cached galaxy_from_lumps_2026.tex`.
 
 - `lean/`: `GFL2N.lean`, 22 statements: the law's one positive answer (3), and that each start, control and row of tables 1 and 2 is on or off the law as printed, the verdict in each program and on each footing, and GFL2C's word follow by the rules from the misses in the grade outputs (19). `GFL2N_MUTATE.lean` (made by `make_mutate.py`): all 22 altered and refused. `build.py` -> `build.out` ACCEPTED. The failed known answer is left aside there: by the strict letter the word is NOT EVALUABLE all the same.
 - `lean_formulas/` (by the session that finished version 1.0): the formulas of sections 1 and 2, 23 statements, six of them proofs that an altered version is false; 8 altered ones refused. `build.out` ACCEPTED.
