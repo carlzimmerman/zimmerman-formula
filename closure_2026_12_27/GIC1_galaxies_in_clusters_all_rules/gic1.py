@@ -34,7 +34,9 @@ def move(f, x, v, m, orb, on=True, hold=True, lam=0., line=1 / 6, Ms=1e11, T=5.,
     def meet():
         c, u = mid(); k = np.flatnonzero(calm); law.rest[:] = False; law.rest[k] = (((v[k] - u) ** 2).sum(1) < V2) & (hp[k] > 0); dt = EVERY * DT; new = []
         if lam: law.y = depth(c)
-        cold = np.arange(NS, n); d, nb = cKDTree(x[cold]).query(x[k], 17, workers=4); rho = 16 * m[-1] / (4 / 3 * math.pi * d[:, -1] ** 3); new.append(law.meet(x, v, calm, m, k, rho, cold[nb[:, 1:]], dt, None))
+        cold = np.arange(NS, n); tr = cKDTree(x[cold]); d, nb = tr.query(x[k], 17, workers=4); d = d[:, -1]; many = np.full(len(k), 16.); z = d < C.EPS
+        if z.any(): many[z] = tr.query_ball_point(x[k[z]], C.EPS, return_length=True, workers=4) - 1.       # density over the softening length at least (DEPARTURES.md D3)
+        rho = many * m[-1] / (4 / 3 * math.pi * np.maximum(d, C.EPS) ** 3); new.append(law.meet(x, v, calm, m, k, rho, cold[nb[:, 1:]], dt, None))
         if orb and sea: k = np.flatnonzero(calm); h = k[g.random(len(k)) < S.odds(x[k], v[k], dt)]; cnt["hit"] += len(h); b = h if not hold else h[~law.rest[h]]; cnt["sea_broke"] += len(b); cnt["sea_kept"] += len(h) - len(b); calm[b] = False; law.kind[b] = 0; new.append(b)
         if sum(map(len, new)): law.kind[~calm] = 0; law.up()
     a = acc(); dt = DT / TU; out = []; K = int(round(T / DT)); t0 = time.time(); law.kx = KV / TU       # odds = kx rho dt with dt in billion years
@@ -65,9 +67,15 @@ def like(z):
     for o in z["out"]:
         if o["t"] > 4.499: s, t = np.array(o["stars"][1:]), np.sum([o[w][1:] for w in ("stars", "calm", "free")], 0); L = np.interp(math.log(10 * Re), np.log(EDGES), s); r = math.exp(np.interp(.5 * L, s, np.log(EDGES))); Q.append((math.log10(np.interp(math.log(r), np.log(EDGES), t) / law_mass(z["foot"], L, r)), L, r))
     return np.mean(Q, 0)
+def passed(f, but=None):
+    """no known answer failed for this footing; those without a footing count for both; but: one that is left out"""
+    L = open(HERE + "/gic1_check.out").read().splitlines(); L = [l for l in L if l[:4] in ("PASS", "FAIL") and (f in l or not any(q in l for q in FT)) and not (but and but in l)]; assert len(L) >= 4; return all(l.startswith("PASS") for l in L)
 MID, LINE = .005, .07; ins = lambda d: abs(d - MID) < LINE; BIGO = ("round500", "o1000_150")
 if __name__ == "__main__" and sys.argv[1] == "run":
-    assert "ALL PASS" in open(HERE + "/gic1_check.out").read(); f = sys.argv[2]
+    f = sys.argv[2]
+    if not passed(f):       # known answer failed: no vote on this footing (D4). alt: the six without the speed limit beside, no vote (D5)
+        if f == "alt" and passed(f, "(2)"): [one(f, gn, o, 80000, "_nolimit", lam=0.) for gn in ("1e11", "3e10") for o in ("alone",) + BIGO + ("o1500_300",)]
+        print("done, no vote"); sys.exit()
     for o in ("round500", "o1000_150", "o1500_300"): one(f, "1e11", o); one(f, "3e10", o)
     for N in (160000, 40000): [one(f, "1e11", o, N) for o in ("alone",) + BIGO]
     for tg, k in ([("_nolimit", dict(lam=0.))] if f == "alt" else []) + [("_third", dict(line=1 / 3))]: [one(f, "1e11", o, 80000, tg, **k) for o in ("alone",) + BIGO]
@@ -76,6 +84,10 @@ if __name__ == "__main__" and sys.argv[1] == "grade":
     LG = []; P = lambda s="": (print(s, flush=True), LG.append(s)); J = {}; dd = lambda f, g_, o, N=80000, t="", **k: last(one(f, g_, o, N, t), **k) - last(one(f, g_, "alone", N, t), **k); W = lambda S: "HOLDS" if all(map(ins, S.values())) else "STRAINED" if all(ins(d) for k, d in S.items() if k[1] != "o1000_150") else "DOES NOT"
     P("GIC1. All mass inside the half-light radius, in the cluster less alone, dex, mean of the last half billion years. Line: -0.065 to +0.075. Test C in brackets, tide alone, same number of charges\n")
     for f in FT:
+        if not passed(f):
+            J[f] = dict(word="NOT EVALUABLE"); P("  WORD %s: NOT EVALUABLE, a known answer fails" % f)
+            if f == "alt": D = {(g_, o): dd(f, g_, o, t="_nolimit") for g_ in GAL for o in ORB if o != "alone"}; J[f]["beside_nolimit"] = dict(word=W(D), d={"%s %s" % k: d for k, d in D.items()}); P("  beside, no vote, alt without the speed limit (four rules, 80,000 charges): %s: %s" % ("  ".join("%s %s %+.3f" % (*k, d) for k, d in D.items()), W(D)))
+            P(); continue
         V = {(g_, o): dd(f, g_, o) for g_ in GAL for o in ORB if o != "alone"}; old = {k: C.last(json.load(open("%s/c2/%s_%s_%s.json" % (OLD, f, *k)))) - C.last(json.load(open("%s/c2/%s_%s_alone.json" % (OLD, f, k[0])))) for k in V}; V80 = dict(V); fr, st = [], True
         for (g_, o), d in V80.items(): z, a = one(f, g_, o), one(f, g_, "alone"); e = z["out"][-1]; l, la = like(z), like(a); r3 = lambda w, j: last(z, w, j) - last(a, w, j); j30, j100 = (1 + int(np.abs(EDGES - q).argmin()) for q in (30., 100.)); al = ("stars", "calm", "free"); P("  %-9s %s %-9s %+.4f (%+.4f) | stars %+.3f, charge %+.3f | like for like %+.3f, light %.2f, size %.2f | near 30 and 100 kpc %+.3f %+.3f | broken %.2f, broken share of the charge in the half-light radius %.2f" % (f, g_, o, d, old[g_, o], r3(("stars",), 0), r3(("calm", "free"), 0), l[0] - la[0], l[1] / la[1], l[2] / la[2], r3(al, j30), r3(al, j100), 1 - e["left"], e["free"][0] / max(e["free"][0] + e["calm"][0], 1)))
         for o in BIGO:
