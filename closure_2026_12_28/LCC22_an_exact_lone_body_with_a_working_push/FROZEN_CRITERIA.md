@@ -62,3 +62,9 @@ The pull is 7.0e-12 m/s^2 (canonical) or 8.4e-12 (alt), nearly the same at every
 - Not that the law of galaxies holds in it, nor that a real galaxy's halo is such a ball.
 - Not that the theory is right. The three failures on record stand (small satellites, the Milky Way, galaxies in clusters).
 - Not that any of this is an advantage over ordinary gravity, nor that it is the first of its kind.
+
+## Corrected after the commit
+
+**28 December 2026, at the end of the lane.** The targets stand as committed; no word of [LCC22_Statement.lean](LCC22_Statement.lean) was changed.
+
+- Section 2, the table: the speed of a circling body at the edge of the ball of depth 0.035 is 57,000 km/s, not 55,000. The number had been worked out from the least pull times the radius, without the growth of the rods. At the small depth the two agree. No target uses it.

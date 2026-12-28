@@ -101,6 +101,7 @@ No formula was touched; the whole list stands at the end of the [rules page](FRO
 
 - **Not that nature is so.** Lambda below zero, a threshold this steep, fitted matter in endless layers: none of it is found.
 - **Not how such a world could come about,** and not what happens when it is disturbed.
+- (Added 28 December: a lone body in endless space needs none of this price. [LCC22](../../closure_2026_12_28/LCC22_an_exact_lone_body_with_a_working_push/RESULT.md) writes one out, with Lambda zero and the record's own kind of threshold rule, and proves in Lean that the whole action allows it.)
 - **Not that a push can work under the record's own threshold rule.** At rest in a box with glued sides it cannot, with the rule's two numbers not below zero and a mean charge above zero: for flat sheets this is proved, for other shapes it is proved for Lambda not above zero and follows from the known theorem else. For worlds that expand, and for a lone body, nothing is shown here either way.
 - **Not that the law of galaxies holds in it.** The push is too weak for that stretch of its rule.
 - **Not that one threshold rule serves all these worlds.** Each depth has its own.
