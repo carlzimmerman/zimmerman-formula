@@ -10,7 +10,7 @@
 
 So this version is not saved. For real galaxies it is not settled either, because it hangs on how far out their ordinary matter reaches.
 
-**Run again the same day with galaxies of measured size, with new lines fixed first: [STRAINED on alt, CANNOT TELL on canonical, FRAGILE](real/README.md).** Nothing fails in both programs any more. But about one galaxy in six still loses its steady pull to this push (no vote). The words below stand for the wide galaxies only.
+**Run again the same day with galaxies of measured size, with new lines fixed first: [STRAINED on alt, CANNOT TELL on canonical, FRAGILE](real/README.md).** Nothing fails in both programs any more. But about one galaxy in six still loses its steady pull to this push (no vote). **[A switch that weighs a whole closed surface at once](smooth/README.md) stops that: FOUND by its lines, fragile, and not local.** The words below stand for the wide galaxies only.
 
 A repair after a failure ([zones that travel](../zones/travel/README.md)). Rule and lines first: [LINE_WEIGH.md](LINE_WEIGH.md) (4ff5132709); the programs were not committed before their runs. Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 

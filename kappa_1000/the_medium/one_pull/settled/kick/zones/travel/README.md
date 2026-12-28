@@ -4,7 +4,7 @@
 
 **One row of the test comes out much better: a switch that reads *all* matter, the cold dark energy too. Its push is 12 to 15 times weaker, right at my line. It is STRAINED, not passed. It was a side row, so no more than open ([below](#the-row-that-nearly-passes)).**
 
-**Run whole since, with its own lines: [it failed at first](../../weigh/README.md), with model galaxies far too wide. [With galaxies of measured size](../../weigh/real/README.md) nothing fails in both programs: STRAINED or CANNOT TELL, fragile. Clusters still come out right. But its push gathers in thin layers now and then, and about one galaxy in six loses its one steady pull (no vote).**
+**Run whole since, with its own lines: [it failed at first](../../weigh/README.md), with model galaxies far too wide. [With galaxies of measured size](../../weigh/real/README.md) nothing fails in both programs: STRAINED or CANNOT TELL, fragile. Clusters still come out right. But its push gathers in thin layers now and then, and about one galaxy in six loses its one steady pull (no vote). [Weighing a whole closed surface at once](../../weigh/smooth/README.md) stops that: FOUND by its lines, fragile, and not local.**
 
 This is a repair after a failure ([zones](../README.md), [switch](../SWITCH.md), [cold matter](../BACK.md)). Lines first: [LINE_TRAVEL.md](LINE_TRAVEL.md) (df257762a4); programs before the graded runs: 6f44f337a7. Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -94,7 +94,7 @@ I then looked further ([all_matter.py](all_matter.py), [all_matter.out](all_matt
 ## What it means
 
 - **A zone can go with its galaxy.** That was the open question of the three pages before, and the discs, which broke the clock at any switch time, then pass.
-- **The price moves to the edge.** With ordinary matter read, it is too high at any mark I can choose. With all matter read it is near what the gas allows. That version is the first of this clock that measured galaxies in clusters do not rule out here. It is not shown to work: [run whole](../../weigh/README.md) it failed with galaxies too wide, and [with real sizes](../../weigh/real/README.md) it is neither ruled out nor clean.
+- **The price moves to the edge.** With ordinary matter read, it is too high at any mark I can choose. With all matter read it is near what the gas allows. That version is the first of this clock that measured galaxies in clusters do not rule out here. It is not shown to work: [run whole](../../weigh/README.md) it failed with galaxies too wide, and [with real sizes](../../weigh/real/README.md) it is neither ruled out nor clean. [A third version](../../weigh/smooth/README.md) is, by its lines, but it is not local.
 - **Still no win for the law.** The mark is one more number by hand, in a gap a factor of two wide (three with all matter read), and an ordinary halo needs none of this to keep a galaxy's speed in a cluster.
 - kappa is not derived.
 

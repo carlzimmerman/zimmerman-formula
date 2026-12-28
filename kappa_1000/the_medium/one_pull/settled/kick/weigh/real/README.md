@@ -4,7 +4,7 @@
 
 **But the graded runs were a lucky draw. With other random spins for the cold dark energy about one galaxy in six loses its steady pull (19 of 112), and about one in eleven loses its stars (10 of 112), thrown out by the push of the switch. The word turns with the draw: one of three other draws would read FAILS AT ONE PULL on canonical. Without that push, or without the switch, 0 of 56 are lost.** The other draws came after the grading and have no vote.
 
-So this version is neither ruled out nor shown to work. Its weak point is the push, not the switch.
+So this version is neither ruled out nor shown to work. Its weak point is the push, not the switch. **[Mended the same day](../smooth/README.md), by lines fixed first: a switch that weighs a whole closed surface at once loses 0 of 84. Fragile, and not local.**
 
 A second try after a failure. Rule, galaxies and lines first ([LINE_REAL.md](LINE_REAL.md), 5032acaa42), programs before any graded run (bc23aad4f4, 92b727ffec). Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
