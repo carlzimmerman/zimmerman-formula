@@ -1,0 +1,19 @@
+"""WBM31, AFTER the reading, no vote. A1's hidden stars in its own near clean pairs, slow and fast, for its rows few / main / many (KEEP 0.10 / 0.25 / 0.40), each with the odds that row fitted itself: how many pairs should be fast, how many stars should bend, how many do.
+In wbm31.py's last shown lines A1's share of a FAST pair did not know the pair's speed; here every companion counts by the speed it gives the pair.
+ python3 -B wbm31_after.py > wbm31_after.out"""
+from wbm31 import *
+O = sets("pairs", 0, 100); n = len(O["rows"]) // 2; w, ps_, t, ru = weigh(O); ps1 = ps_ / np.maximum(w, 1e-300); c, _ = cells(O); cc = np.tile(c, 2); Dn = Q.T["base|Dn"][O["rows"]]; R30 = os.path.join(ROOT, "_external_data/wbm30"); Z = K2.load(os.path.join(R30, "sample.npz")); S30 = np.full(len(Z["d"]), np.nan)
+for x in glob.glob(os.path.join(R30, "lib_old_*.npz")): y = np.load(x); S30[y["i"]] = y["S"]
+P, pr = Q.w["P"], Q.w["pairs"]; key = {tuple(sorted(x)): i for i, x in enumerate(zip(P["source_id1"][pr].tolist(), P["source_id2"][pr].tolist()))}; at = np.array([key.get(tuple(sorted(x)), -1) for x in zip(Z["id1"].tolist(), Z["id2"].tolist())]); j = np.flatnonzero(at >= 0); i = at[j]; Z = {k: v[j] for k, v in Z.items()}; S30 = S30[j]
+grp = lambda x: np.bincount(np.broadcast_to(cc, x.shape).ravel(), x.ravel(), 100); N = np.bincount(c, minlength=100); ed = [13.8, 20, np.inf]
+pool = np.load(os.path.join(L2.EXT, "wbm5/sky_nohidden.npz"))["U|N"][:, pr].astype(float); alone = (pool[:, i] >= 1.2).mean(0)          # wide orbits and errors without a hidden star
+real = {s: (np.r_[i[q], i[q] + n]) for s, q in (("slow", Z["x"] < 1.2), ("fast", Z["x"] >= 1.2))}; seen = {s: [int(((Dn[r] >= a) & (Dn[r] < z)).sum()) for a, z in zip(ed, ed[1:])] for s, r in real.items()}; by = {s: [CHANCE[0] * len(r), CHANCE[1:].sum() * len(r)] for s, r in real.items()}
+print("near clean pairs %d (slow %d, fast %d); stars that bend at 13.8 to 20 / from 20 on: slow %s, by chance %s; fast %s, by chance %s" % (len(i), len(real["slow"]) // 2, len(real["fast"]) // 2, seen["slow"], np.round(by["slow"], 1), seen["fast"], np.round(by["fast"], 1)))
+for foot in ("can", "alt"):
+    J = json.load(open(os.path.join(C25, "WBM21_hidden_share_by_sign", "wbm21_a1_read_%s.json" % foot)))
+    for lab, row, keep in (("few", "hidden stars few", .10), ("main", "main", .25), ("many", "hidden stars many", .40)):
+        p = J[row]["p"]; g14 = (O["G2"] < 99); h = HD.passes(dict(rho=O["rho"], dG=O["dG"], G2=O["G2"], w2=0.), P0, 1.01)[0] * w * (ru < 1.4) * np.where(t, keep, 1); F = np.clip(grp(h) / np.maximum(N - grp(w - h), .2 * N), 0, .9)[c[i]]; F = np.clip(F * np.exp(p[2] * np.log(Z["sep"] / 2)), 0, .95); r = Z["ruwe"].max(1); k = np.digitize(r, (0, 1.02, 1.05, 1.10, 9)) - 1; ld = np.log(Z["d"] / 250); z = p[11:17]
+        lo = np.array(p)[7 + Z["grp"]] + z[2] * ld + z[5] * (Z["G"].max(1) / 2 - 7.5) + np.where(k == 1, z[0] + z[3] * ld, 0) + np.where(k == 2, z[1] + z[4] * ld, 0); f = np.exp(np.clip(lo, -4, 4)); S = f * F / (1 - F + f * F); hc = h * (ru < 1.10) * O["vok"]; den = grp(hc); out = []; L = 0
+        for s, m in (("slow", O["v"] < 1.2), ("fast", O["v"] >= 1.2)):
+            num = (S * (grp(hc * m) / den)[c[i]]).sum(); add = [(S * (grp(hc * m * (((O["D1"] >= a) & (O["D1"] < b)) * 1. - ((O["D0"] >= a) & (O["D0"] < b)))) / den)[c[i]]).sum() for a, b in zip(ed, ed[1:])]; ex = np.array(add) + by[s]; L += (np.array(seen[s]) * np.log(ex) - ex).sum(); out += [num, *add]
+        nf = out[3] + ((1 - S) * alone).sum(); print("%s %-4s A1's share %.3f%s | slow pairs with a hidden star %.0f, bends to add %.1f, %.1f | fast pairs with one %.0f, bends to add %.1f, %.1f | fast pairs in all %.0f, seen %d | ln L of the four counts of bends %.1f" % (foot, lab, S.mean(), " (WBM30 has %.3f)" % S30.mean() if lab == "main" and foot == "can" else "", *out[:3], *out[3:], nf, len(real["fast"]) // 2, L))

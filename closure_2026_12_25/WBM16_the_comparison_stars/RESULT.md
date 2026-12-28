@@ -64,4 +64,4 @@ The missed accelerations are mostly weak bends below our line, not straight star
 
 ## Files
 
-First program: `wbm16_run.log`, `wbm16_count.out`, `wbm16_gates.out`, `wbm16_g5.out`, `wbm16_speed_read.out`. Second: `second_program/second_run.out`. Afterwards: `wbm16_after.out`. Rules: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), [ADDENDUM_A.md](ADDENDUM_A.md), [DEPARTURES.md](DEPARTURES.md).
+First program: `wbm16_count.out`, `wbm16_gates.out`, `wbm16_g5.out`, `wbm16_speed_read.out`. Second: `second_program/second_run.out`. Afterwards: `wbm16_after.out`. Rules: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), [ADDENDUM_A.md](ADDENDUM_A.md), [DEPARTURES.md](DEPARTURES.md).

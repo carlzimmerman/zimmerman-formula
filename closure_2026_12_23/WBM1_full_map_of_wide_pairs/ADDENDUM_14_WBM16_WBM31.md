@@ -1,0 +1,10 @@
+# WBM1 map, addendum 14: the comparison stars are read, and the bends do not settle the number of hidden stars
+
+2026-12-28. **Information only: adopts nothing, moves no gate word; the registered label stays UNDECIDED.** kappa = 1/2, 5.41 and L* are FITTED. Canonical and alt are never pooled. Form B predicts Newton for wide pairs, so Newton is no win for it. Neither lane can tell Newton from the law. Both test the hidden stars.
+
+- **[WBM16](../../closure_2026_12_25/WBM16_the_comparison_stars/RESULT.md), 20,000 ordinary stars, 5,109 known or likely doubles and the pairs Gaia's lists took out, read visit by visit.** Two programs, the second blind, give the same words: how often noise alone bends a path, CANNOT TELL (the number: 2.3 per thousand half-stars); whether our pairs' stars bend more often than ordinary ones, NO WORD, since a check failed (the number: 0.90 +- 0.09 and 0.91 +- 0.09 times as often). Gaia's lists take only a quarter to a third of the bending stars, at every strength; WBM15 had assumed nearly all of the strong ones. Hidden stars carry between 0.4 and 0.9 of the extra fast pairs.
+- **[WBM31](../../closure_2026_12_28/WBM31_how_many_close_hidden_stars_are_left/RESULT.md), which share of the close companions (3 to 100 au) is left in our pairs?** Our best reading assumes 0.25. The bends give 0.09 +- 0.09; CANNOT TELL, FRAGILE, one program; ordinary stars give twice as much and that check failed. The hidden stars of the reading, with the odds it fitted itself, fit the bends of its slow near pairs: 7 +- 8 seen, 10 foretold.
+
+**What this does to our number.** Nothing: 0.30 +- 0.25 / 0.24 +- 0.22 of the law's boost, LEANS NEWTON, FRAGILE, after the fact. WBM31 points to fewer close hidden stars, WBM24 to more. The number stays open.
+
+**For later lanes:** no further count of these bends. Pairs faster than 1.2 times the circular speed show 12 weak bends (D 13.8 to 20) where 4 are expected: companions a little farther out than assumed would do that. Only sharp images see those.
