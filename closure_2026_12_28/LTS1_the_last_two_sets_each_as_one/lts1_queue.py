@@ -31,6 +31,8 @@ for o in OR:
 # set J: the same runs
 for g in ("vote", "kind", "hard", "form"): J["J" + g] = [["J"] + a[1:] for a in J[g]]
 J["Jknown"] = [["J", g, "alone", str(N)] for g in GAL]; J["own_halo"] = [a for t in ("_k5", "_k6") for g in ("kind", "Jkind") for a in J[g] if "tag=%r" % t in a]
+# addendum A4, the checks of the second reading: half the step and another draw under GIC3's rules; half the step under each set's own law
+J["second"] = [["B", "1e11", o, str(N), "tag=%r" % t] + ["%s=%r" % q for q in {**k, **OLD, **(GIC if o != "alone" else {})}.items()] for t, k in (("_old4", dict(dt=.00025)), ("_old3", dict(draw=3))) for o in ("alone", "round500")] + [a for g in ("hard", "Jhard") for a in J[g] if "tag='_h4'" in a]
 def run(a):
     tag = [q[5:-1] for q in a if q.startswith("tag=")]; nm = "_".join(a[:4]) + (tag[0] if tag else ""); t = time.time()
     if os.path.exists("%s/%s.json" % (BOX, nm)): return
