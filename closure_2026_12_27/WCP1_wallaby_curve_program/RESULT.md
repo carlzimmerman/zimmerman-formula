@@ -28,3 +28,5 @@
 3. The lag test's own rules and its power on made-up speeds, frozen alone.
 
 Files: `FROZEN_CRITERIA.md`, `wcp1_fit.py`, `wcp1_fake*.py`, `fake_*.jsonl`, `wcp1_pilot.py`, `wcp1_pilot.out`, `pilot_*.json`, `wcp1_after.out`, `wcp1_targets.*`. Data: WALLABY pilot releases (Westmeier and others 2022, Deg and others 2022, Murugeshan and others 2024), HIPASS.
+
+**Added the same night:** the edge was mended and tried on 30 unseen pilot galaxies in [WCP2](../WCP2_wallaby_edge_guard/RESULT.md): DOES NOT HOLD. The full survey is not to be read with either program.
