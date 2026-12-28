@@ -38,7 +38,7 @@ At 4 minutes a star (a guess, with pointing) three errors cost about 18 / 12 nig
 
 ## What it is worth
 - **Take the numbers as the least needed.** For Gaia alone this forecast would give an error near 0.13 to 0.15 with the 3,964 weak pairs of WBM21 A1; the real reading has 0.25 to 0.29. The real pairs hold troubles that are not in here. If the same factor held after cleaning, three to four times as many pairs would be needed, more than the list has. Pictures should shrink that factor, since most of it comes from hidden stars; that is not shown here.
-- Hidden stars heavier, lighter, closer or wider than told move the answer by 0.02 or less after a picture, by up to 0.09 without.
+- Hidden stars heavier, lighter, closer or wider than told move the answer by 0.02 or less after a picture in the forecast (up to about 0.05 in the full fits of `mock_bias.out`), by up to 0.09 without.
 - With 0.30 or 0.60 companions a star in place of 0.45 the need changes by about 10 to 15 per cent after a picture.
 - Assumed: Sun-like stars' orbit sizes, WBM27's weights, a smooth law for the orbits' shapes that may differ between weak and strong pairs, masses good to 6 per cent, one pair in a hundred unexplained, Gaia's error a visit 0.15 mas. Pairs with a hidden star on both sides, chance pairs and the depth the pictures really reach were not modelled in detail.
 
