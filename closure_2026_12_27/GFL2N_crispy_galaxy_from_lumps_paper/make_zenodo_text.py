@@ -3,6 +3,7 @@
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 P = [
+"<b>Version 1.1</b> has a new title. Nothing else in the paper is changed from version 1.0: no result, no number, no verdict.",
 "<b>AI-assisted research programme; not peer reviewed.</b> The programs, the readings and the text were made by language models working under the author's direction. The rules for the verdict were fixed and recorded before any voting galaxy was run; an earlier attempt with less cold dark energy had been read by then. The paper names what was found or changed afterwards.",
 "<b>The question.</b> In the outer parts of galaxies stars and gas follow one simple rule, the radial acceleration relation. The author's programme studies one way to get it from a single action, with cold dark energy (never a particle) that is calm or free; calm charge feels an extra push, built so that a settled lone galaxy obeys the law. That much is by construction. What is not is whether a galaxy put together from lumps, as galaxies are in an expanding universe, ever gets there.",
 "<b>What we find.</b> 60 times 1e11 solar masses of cold dark energy fall together out of lumps in a box 16 Mpc wide, round a ball of 1e11 solar masses of ordinary matter that is put in by hand. The amount was chosen so that an ordinary halo fails: it pulls 0.12 to 0.45 dex too hard between 10 and 155 kpc. A first attempt, with 20 times the ordinary mass, could not be graded, and there an ordinary halo is on the law by itself. With the push and the law of meetings switched on, all three galaxies settle on the law (within 0.10 dex at nine radii, in the mean of the last 1 Gyr), on both values of a0 (9.36 and 11.31 e-11 m/s^2, never pooled); in a second program, written blind from the rules, so do its own three. Without them the same starts end as ordinary halos, off the law in every case.",
@@ -12,9 +13,9 @@ P = [
 ]
 def ref(i, t="publication-article", r="references"): return dict(identifier=i, relation=r, resource_type=t)
 meta = dict(upload_type="publication", publication_type="workingpaper", language="eng",
-    title="Crispy Lumps, Calm Charge: a Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies, in the Slow Limit", version="1.0",
+    title="A Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies, in the Slow Limit", version="1.1",
     creators=[dict(name="Zimmerman, Carl P.", affiliation="Briar Creek Tech", orcid="0009-0008-3508-7982")], description="".join(f"<p>{p}</p>" for p in P),
     keywords=["radial acceleration relation", "galaxy formation", "cold dark energy", "modified gravity", "N-body simulation", "blind replication", "Lean 4"], license="cc-by-4.0",
     related_identifiers=[ref("10.1103/PhysRevLett.117.201101"), ref("10.1086/161130"), ref("10.5281/zenodo.25579180", "publication-workingpaper"), ref("10.5281/zenodo.25688914", "publication-workingpaper")])
-json.dump(dict(metadata=meta, built_from=dict(record="GFL2N paper version 1.0: a new standalone record, not a new version of any record", status="text of the record")), open(os.path.join(H, "GFL2N.zenodo.json"), "w"), indent=1, ensure_ascii=False)
+json.dump(dict(metadata=meta, built_from=dict(record="GFL2N paper version 1.1: a new version of record 25702260, new title only", status="text of the record")), open(os.path.join(H, "GFL2N.zenodo.json"), "w"), indent=1, ensure_ascii=False)
 print(len(meta["description"]), "characters of summary,", len(meta["related_identifiers"]), "links")

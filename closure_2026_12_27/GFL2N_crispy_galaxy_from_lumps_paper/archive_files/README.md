@@ -1,4 +1,4 @@
-# Archive to "Crispy Lumps, Calm Charge: a Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies, in the Slow Limit"
+# Archive to "A Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies, in the Slow Limit"
 
 **`python3 -B check.py`** compares every file with its checksum and works tables 1 to 3 of the paper out again from the stored readings (Python 3 and numpy; a few seconds).
 
