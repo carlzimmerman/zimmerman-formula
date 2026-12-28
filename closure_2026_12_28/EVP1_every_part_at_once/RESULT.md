@@ -42,7 +42,7 @@ T1 the law on ordinary matter alone; T2 form B; T3 the action on record, one pus
 | 13 X-ray clusters | **FAILS** | ok | ok | ok | never run | ok | ok | ok | ok |
 | 14 groups | **FAILS** | ok | open | **FAILS** / strained | never run | open | open | never run | never run |
 | 15 heavy clusters' shear | **FAILS** | strained | strained | strained | strained | **FAILS** | ok | strained | strained |
-| 16 galaxies inside clusters | open | open | **FAILS** | never run | never run | open | open | never run | never run |
+| 16 galaxies inside clusters | open | open | **FAILS** | never run | never run / open | open | open | never run | never run |
 | 17 colliding clusters | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
 | 18 microwave background | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
 | 19 the cosmic amount | ok | ok | ok | ok | ok | ok | ok | ok | ok |
@@ -52,8 +52,8 @@ T1 the law on ordinary matter alone; T2 form B; T3 the action on record, one pus
 | *ok* | 5 | 12 | 12 | 14 / 15 | 11 | 13 | 15 | 14 | 13 / 12 |
 | *strained* | 0 | 1 | 1 | 1 / 2 | 1 / 2 | 0 | 0 | 1 | 1 |
 | *fails* | 14 | 6 | 7 | 7 / 5 | 5 / 4 | 7 | 5 | 3 | 4 / 5 |
-| *open* | 4 | 4 | 3 | 0 | 0 | 3 | 3 | 0 | 0 |
-| *never run* | 0 | 0 | 0 | 1 | 6 | 0 | 0 | 5 | 5 |
+| *open* | 4 | 4 | 3 | 0 | 0 / 1 | 3 | 3 | 0 | 0 |
+| *never run* | 0 | 0 | 0 | 1 | 6 / 5 | 0 | 0 | 5 | 5 |
 
 ## How wrong would the measurements have to be?
 
@@ -89,8 +89,8 @@ Drawings of what is wanted, not theories. Supply means cold charge over ordinary
 
 ## What would settle it
 
-1. **Galaxies inside clusters under the full law.** With the law cut short they come out far too heavy inside, whichever way the breaking rule reads: 0.48 to 0.53 dex when broken charge breaks calm charge ([GIC1](../../closure_2026_12_27/GIC1_galaxies_in_clusters_all_rules/RESULT.md)), 0.30 to 0.55 dex when only calm charge does ([GIC3](../GIC3_galaxies_when_only_calm_breaks_calm/RESULT.md), graded after this page was first public, DOES NOT on canonical and on alt). The line is 0.075, so the miss is 2 to 3.5 times the mass, and no error in the data excuses that. The full law has a wall, a price for breaking and healing, which those runs did not have. Lane LTS1 is running it on alt, for T6 and for a sister set.
-2. **One law, one program, all parts.** T4 has one cell that was never run, T6 six.
+1. **Galaxies inside clusters under the full law.** With the law cut short they come out far too heavy inside, whichever way the breaking rule reads: 0.48 to 0.53 dex when broken charge breaks calm charge ([GIC1](../../closure_2026_12_27/GIC1_galaxies_in_clusters_all_rules/RESULT.md)), 0.30 to 0.55 dex when only calm charge does ([GIC3](../GIC3_galaxies_when_only_calm_breaks_calm/RESULT.md), graded after this page was first public, DOES NOT on canonical and on alt). The line is 0.075, so the miss is 2 to 3.5 times the mass, and no error in the data excuses that. The full law has a wall, a price for breaking and healing, which those runs did not have. [LTS1](../LTS1_the_last_two_sets_each_as_one/RESULT.md) has since run it on alt, for T6 and for a sister set, in one program. By the letter of its page there is no verdict, because the program failed its first check twice. By a stricter second reading both hang: as written, the rule that joins two halos lets the cluster strip a galaxy of its cold part, and on long orbits about half of the inner mass is gone. If the galaxy keeps its own halo, T6 stays inside the old line on all six orbits.
+2. **One law, one program, all parts.** T4 has one cell that was never run, T6 six on canonical and five on alt.
 3. **Gas maps of the ultra-diffuse galaxies,** for their tilts. If those turn out right, no version here is left.
 4. **The far light round galaxies that are truly alone.** Too few lenses have exact distances today (ENV2).
 
