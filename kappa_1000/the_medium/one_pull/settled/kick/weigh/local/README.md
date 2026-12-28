@@ -44,7 +44,7 @@ Tested with waves up to 50 per cent on galaxies, a group and a cluster: weight r
 
 Lone galaxies, their light, groups, clusters and ellipticals are not run again: in a round lump the weight is the mass inside r, the old one.
 
-**Rows** (Z and P, both programs):
+**Rows** (Z and P, both programs; cluster masses on this page are ordinary mass, all matter is 6.41 times that, so the main cluster of 10^14.25 is 1.1e15 Msun in all):
 
 | row | canonical | alt | why |
 |---|---|---|---|
@@ -69,7 +69,7 @@ How far the pull of a disc lies under the law's, in per cent, mean over places 1
 | 1e11 | 0 (0) | 8 to 14 (0) | 27 to 37 (0) |
 | 10^11.5 | 0 (0) | 0 (0) | 3 to 7 (0) |
 
-**So small discs inside clusters should turn too slowly for the law from about 10 kpc outward.** That can be looked for, and it can rule this version out. At 1 Mpc from the middle the smallest galaxy has almost no closed surface left, in program two none.
+**So small discs inside clusters should turn too slowly for the law from about 10 kpc outward.** That can be looked for, and it can rule this version out. **Looked for on 28 December in 55 small discs of Virgo: [CANNOT TELL on canonical, HARD PRESSED on alt, FRAGILE; a reach of 400 kpc ruled out, 100 kpc or less untouched](virgo/README.md).** At 1 Mpc from the middle the smallest galaxy has almost no closed surface left, in program two none.
 
 ## What it means
 
