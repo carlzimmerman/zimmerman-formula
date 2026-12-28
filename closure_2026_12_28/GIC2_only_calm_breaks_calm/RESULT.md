@@ -2,6 +2,8 @@
 
 2026-12-28, on Carl's request. [Frozen page](FROZEN_CRITERIA.md), [departures](DEPARTURES.md), [known answers](gic2_check.out), [graded output](gic2.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* FITTED; the rules are set by hand. Footings never pooled. Cold dark energy, never a particle.
 
+> **Note, 28 December, later the same day:** the galaxies inside clusters do **not** come out right under this rule once the cluster's own calm charge is counted ([GIC3](../GIC3_galaxies_when_only_calm_breaks_calm/RESULT.md)). The first point under "What it says" does not hold ([departures](DEPARTURES.md), D2). The words on clusters and groups below stand.
+
 | footing | word | CLS1's rule had |
 |---|---|---|
 | canonical (a0 9.3603e-11) | **CANNOT TELL**, every row agrees | HOLDS |
