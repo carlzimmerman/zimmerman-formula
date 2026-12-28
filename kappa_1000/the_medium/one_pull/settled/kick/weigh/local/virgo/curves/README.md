@@ -1,6 +1,8 @@
 # Published curves for the 55 small discs in Virgo (28 December 2026)
 
-**Found for 34 of the 55. The best set is complete and on disk: Rubin, Waterman and Kenney (1999), 29 of our discs, every measured point. But the curves that can be had today would make a test about as sharp as the [line widths](../README.md) did, not sharper. The survey that would decide has been observed and is not public yet: MeerKAT's map of all Virgo (ViCTORIA).**
+**Found for 34 of the 55. The best set is complete and on disk: Rubin, Waterman and Kenney (1999), 29 of our discs, every measured point. The curves that can be had today make a much weaker test than the [line widths](../README.md) did (first I wrote: about as sharp). MeerKAT's map of all Virgo (ViCTORIA) could decide; it has been observed and is not public yet.**
+
+**Read the same day: [CANNOT TELL](RUBIN.md). With the noise measured, the chances in the table below came out too high; the corrected ones stand beside them.**
 
 **No rotation speed of a disc in Virgo was read for this page.** Only names, tilts and how far out each curve goes. So lines for a test can still be fixed honestly. A search, not a test: nothing is graded. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -23,16 +25,16 @@ Outside our 55, Rubin has a few more small Virgo discs that could be added, NGC 
 
 Made-up speeds, real masses and real reach. For a disc that is truly inside, the action (canonical, reach 200 kpc, program two) asks for speeds 0.23 dex too low, a factor 1.7, below 1e9 Msun, already at 1 to 3 kpc. The share of made-up Virgos in which the law, if true, beats the action by the old line (ln odds 4.5):
 
-| curves | against KIND, needed for RULED OUT | against PLAIN, needed for HARD PRESSED |
-|---|---|---|
-| line widths, as read on the page before | about 0.5 | nearly always |
-| Rubin, 28 discs | 0 to 0.15 | 0.56 to 0.84 |
-| Rubin and VIVA, 34 discs | 0.20 to 0.65 | 0.86 to 0.97 |
-| **hydrogen maps of all 55** | **0.83 to 0.97** | **0.99 to 1** |
+| curves | against KIND, needed for RULED OUT | against PLAIN, needed for HARD PRESSED | corrected, with measured noise |
+|---|---|---|---|
+| line widths, as read on the page before | about 0.5 | nearly always | unchanged |
+| Rubin, 28 discs | 0 to 0.15 | 0.56 to 0.84 | **0 and 0.02** |
+| Rubin and VIVA, 34 discs | 0.20 to 0.65 | 0.86 to 0.97 | not worked out |
+| **hydrogen maps of all 55** | 0.83 to 0.97 | 0.99 to 1 | **0.30 to 0.72 and 0.85 to 0.97** |
 
 The two numbers are for a scatter of 0.09 and 0.06 dex between the law and a good curve. **That scatter is my assumption;** it would have to be measured on discs outside Virgo first. The action's loss inside 2 kpc is taken as at 2 kpc, where the programs stop.
 
-**So Rubin's curves can check HARD PRESSED with a different kind of data. They can hardly rule the action out.** They have one real advantage: they show whether a disc turns in order or is torn, which a line width hides.
+**So Rubin's curves can neither confirm HARD PRESSED nor rule the action out** (corrected; first I wrote that they could check HARD PRESSED). They have one real advantage: they show whether a disc turns in order or is torn, which a line width hides.
 
 ## Limits
 
