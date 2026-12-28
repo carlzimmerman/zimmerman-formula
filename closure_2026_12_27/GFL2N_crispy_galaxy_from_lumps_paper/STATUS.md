@@ -1,10 +1,27 @@
-# GFL2N: paper draft on GFL2 + GFL2B (a lone galaxy grown out of lumps)
+# GFL2N: the paper on GFL2 + GFL2B + GFL2C (a lone galaxy grown out of lumps)
 
-2026-12-27. **DRAFT, version 0.2. Not for deposit.** Written at Carl's request; GFL2C (THE SWITCH DID IT on both footings, the vote stays on) filled in on 27 December. The word "Crispy" in the title is Carl's choice.
+2026-12-27. **Version 1.0, finished, NOT deposited: that needs Carl's own yes.** The word "Crispy" in the title is Carl's choice. Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 are FITTED; footings never pooled. A blind writer of any test of this kind must not open this folder.
 
-- Source: `galaxy_from_lumps_2026.tex`. PDF not built: no LaTeX on this machine.
-- Every number is taken from GFL2's RESULT.md, DEPARTURES.md and gfl2_grade.out, from GFL2B's RESULT_BLIND.md, and from GFL2C's RESULT.md and grade2c.out.
-- **To finish:** the data archive (one red `\pending{}` left), build the PDF, a fresh reader.
-- **Deposit needs Carl's own yes.** Never test a deposit kit's --publish.
+- `galaxy_from_lumps_2026.tex` / `.pdf`: the paper, six pages. Built with `tectonic galaxy_from_lumps_2026.tex`.
+- `gfl2n_readings.py` -> `gfl2n_readings.json`: the last 1 Gyr of readings of every run in the tables, taken from the stored runs.
+- `gfl2n_check.py` / `.out`: works tables 1 to 3 out again from these readings with its own law, and the numbers in the text that rest on them. Exit 0 only if all hold; 144 numbers changed one at a time are all caught. The other numbers of the text were compared with the result pages by a reader, not by a program.
+- `build_archive.py`, `archive_files/`: the data archive, from committed files alone, checked unpacked.
 
-Information only; adopts nothing; changes no gate word; kappa = 1/2, 5.41 FITTED; footings never pooled.
+## What the fresh reader changed
+
+A reader that had not written it went through the text against all the result pages; its points were checked at the source and are in. The main ones, all left out before:
+
+- **The first attempt, GFL1,** with 20 times the ordinary mass, could not be graded, and ordinary halos are on the law there by themselves. The supply of 60 was chosen so that they fail.
+- **Our own reading of lone galaxies' light asks for less than 60** (14 to 34 / 14 to 42).
+- **The ordinary matter is put in by hand;** only the cold part grows out of lumps.
+- The blind writer had read the older pages, GFL1's outcome among them. "From the frozen page alone" was wrong.
+- What the second program takes off by hand is 1 to 9 per cent of the push in its voting runs.
+- By the strict letter the word is NOT EVALUABLE: now on the first page.
+- Three of the alt rows that count as on are outside at the last reading.
+- That the push has one answer was tested, not proved; the theorem cited for it is about something else.
+
+## Before a deposit
+
+1. Carl's yes. Then take "Draft for the author's reading, not deposited" off the date line and build again.
+2. Lean certificates for the formulas used, as house rules ask of a deposit: none made yet.
+3. The text for the record and the deposit kit: not written. Never test a kit's --publish.

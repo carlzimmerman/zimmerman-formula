@@ -34,7 +34,7 @@ Worst miss of nine radii, dex, plus is too heavy, line 0.10; charges broken free
 
 - **A and row (d) are the same run up to the switch:** the same charges broken (57 and 56), the same part added by the field equation. In the first step after it the field equation's part is 7.9 and 14.6 of the push in row (d), 0.27 and 0.35 in A.
 - **It is the way of holding, not the moment of the change.** The round start as committed breaks 104 and 175 charges up to the switch, 207 and 486 by 3 Gyr, and most of its 58,000 only after that. The program as committed cannot be used at 3 kpc, not even for a round galaxy.
-- **The vote does not hang on the setting.** D differs from the vote by 0.006 dex at most on canonical and 0.048 on alt.
+- **The vote does not hang on the setting.** D differs from the vote by 0.006 dex at most on canonical and 0.047 on alt.
 - Every number was read again from the stored runs by a separate script written from the frozen pages: the same words, all within 0.001 dex. All ten runs are whole.
 
 ## What it says
