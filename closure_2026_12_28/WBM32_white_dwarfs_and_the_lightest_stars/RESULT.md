@@ -41,7 +41,7 @@ Without a vote: of 498 pairs of a white dwarf with another or with a very light 
 
 ## 3. What it means
 
-- Of our readings this one speaks most clearly against a boost in wide pairs, and it is the first in favour of either side that was not made after the fact.
+- Against the law it is about as strong as WBM3 (3.5 / 4.1 errors, on the old pairs, before the hidden stars were counted) and stronger than WBM21 A1 (2.6 / 3.2, after the fact). What is new is that the pairs are fresh, the rules came first, all checks are met and a blind program agrees. Our earlier tries on fresh pairs gave no word (WBM7) or CANNOT TELL (WBM17, WBM19).
 - It speaks against the law **without** screening. Form B has the screening and foretells Newton here, so it is neither helped nor hurt.
 - The registered label (UNDECIDED) follows its own rules and is not touched.
 
