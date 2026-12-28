@@ -1,6 +1,6 @@
 # WBM22 result: of WBM20's 338 strongest candidates 27 are known doubles and 37 are suspected ones; for 274 the catalogues we searched report no companion
 
-2026-12-26. Rules first (9765bc3c6c), departures D1 to D5 (7c319153a7), labels of the tables before any row was read (9a1d6b408c). **Information only: adopts nothing, moves no gate word.** No speed was read and no law of gravity tested. No star is named in this folder. **SIMBAD is still OPEN**, so the counts can only shift toward KNOWN or SUSPECTED.
+2026-12-26. Rules first (9765bc3c6c), departures D1 to D5 (7c319153a7), labels of the tables before any row was read (9a1d6b408c). **Information only: adopts nothing, moves no gate word.** No speed was read and no law of gravity tested. No star is named in this folder. **SIMBAD is still OPEN**, so the counts can only shift toward KNOWN or SUSPECTED. **Added 2026-12-28: SIMBAD has answered the main question and changes no count (section 7).**
 
 ## 1. The answer
 
@@ -47,3 +47,12 @@ The data centre in Strasbourg has taken its servers offline because of a cyberse
 ## 6. Files
 
 `wbm22_columns.py`, `wbm22_numbered.py`, `wbm22_place.py`, `wbm22_old_numbers.py`, `wbm22_rows.py`, `wbm22_eb_sep.py` (look-ups); `wbm22_sort.py` (classes); `wbm22_test.py`; `wbm22_neighbours.py`, `wbm22_neighbours2.py` (section 2); `wbm22_simbad.py` (waiting). Tables of stars stay outside the repository.
+
+## 7. Added 2026-12-28: what SIMBAD says
+
+One mirror answered in the night of 27 to 28 December. All 63 batches of the first kind of question (name, place, main type) are in: 338 stars asked for by 466 Gaia numbers. `wbm22_simbad_types.py`, `wbm22_simbad_types.out`.
+
+- **SIMBAD knows 107 of the 338,** every one within 3 arcsec of our place. 56 are plain stars, 40 stars with a large motion, 7 young or variable stars or of odd spectrum, 4 double.
+- **The four it calls double** (two by their spectrum, two resolved) **were KNOWN already.** No class changes: 27 known, 37 suspected, 145 wide partner only, 35 no companion reported, 94 not found. None of the 94 is in SIMBAD under a number we have.
+- **Still open:** SIMBAD's longer list of types and of names for each star. A star whose main type is plain can still be marked double there, so the counts can only shift toward KNOWN or SUSPECTED. The program goes on asking.
+- The rule for reading the types was written after the types had been counted as a whole, and before they were laid beside the stars.
