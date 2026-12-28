@@ -1,0 +1,15 @@
+# EVP1: where the work left the frozen page, and what a reader should know
+
+Information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+1. **One known answer of fifteen misses.** On alt, with a supply of 60, the near light comes out at 1.04 of the law's height against 1.19 in GWP16's run; the page allows 0.15 and the miss is 0.155. 60 lies outside the range that light allows (14 to 42). Nothing was changed after seeing it. The other fourteen pass.
+2. **The searches were started three times.** The first two starts were stopped before they had printed anything: the first because of addendum A1, the second because of point 3. The seeds are the same.
+3. **Part 3 is averaged over HBM5's 143 galaxies,** both of its samples, as its joint number is. At first the forecast was averaged over 99 of them. The change moves a set by up to 0.17 of the line; no named theory's cell changes.
+4. **The search is coarser than the final grade.** It takes every fifth step in star mass, 300 wide shells in place of 3,000 thin ones for the light, and a slope with fixed weights for part 2. Against the full graders it is off by at most 0.02 of the line in part 1 and 0.07 in part 2 on the sets tried. Every number quoted for a named set comes from the full graders.
+5. **Row 1b was added after the freeze** (addendum A1), before any finished search. It can only take away.
+6. **The second look (`evp1_second_look.py`), its strict row 1c, the lower limit of 5.41 on the supply, and set S of the card came after the search.** They have no vote. So did `evp1_twins.py`, which compares gas-rich galaxies of like mass, size and gas share without a theory: the ultra-diffuse ones turn slower by 3.7 errors, by 2.6 against the seven twins that are closest in gas share, and by 1.6 against those if their discs are thicker.
+7. **Part 2 is graded as the frozen page says, by GSH1's reading.** The record has mended that reading since (LWT1, STW1), and by the mended one the law holds. The result page says so beside the cell.
+8. **Approximations.** The share of stars in the lens galaxies of parts 5 to 7 is a table by mass; two other tables are tried in the second look. The Milky Way is read off a grid of fits at 6.2e10 Msun. The first table of the light had gaps, since it used logarithms of shells that can be negative; it was replaced by a linear one before any grade, and the law then comes back at 1.035 (near) and 0.971 (far over near).
+9. **Clusters and groups with a set's own broken share** are graded for the named sets only and are not part of the random search.
+10. **SOLID, SHAKY and OPEN are given by the letter of the frozen page,** whose two definitions overlap: a failure of 3 to 4 errors in two programs fits both. Where that happens the result page prints both.
+11. **CLO1**, done the same day by another session, counts the runs in motion for our own rules. Its words were known when this page's result was written; none of the graders here uses them.
