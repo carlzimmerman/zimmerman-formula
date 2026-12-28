@@ -46,6 +46,7 @@ The pull is about 7.0e-12 m/s^2 (canonical) or 8.4e-12 (alt), at the greatest de
 ## The price
 
 - **Lambda is zero,** put in by hand. In nature it is above zero. On the canonical footing a0 is itself tied to the density that Lambda stands for, and so is the constant in the record's threshold rule. Here a0 and the rule are kept while Lambda is set to zero.
+- (Added 28 December: [LCC23](../LCC23_an_exact_halo_around_a_mass/RESULT.md) puts a mass in the middle, though not one of ordinary matter. In the calm halo around it the law of galaxies holds, up to a proved small error.)
 - **No ordinary matter is in it,** so it says nothing on the law of galaxies. The pull hardly changes with distance: the speed of a circling body grows outwards like the square root of the distance. It is not flat.
 - **The matter lies denser toward the centre, like 1/r.** Pull, push and flux do not fade there: they keep their size and only turn, so clock and potential have no slope at the centre itself, and the curvature grows without bound. At the centre the equations hold in the integrated sense. By hand, not in Lean: some such thing is needed, for near a smooth centre the flux is below the threshold, there is no push, and matter cannot rest.
 - **The matter is fitted in.** How much rest mass and charge lies at each distance is chosen so that all stands still. The excess of rest mass over charge is at most the share del/(1 - del). Balls of charged dust held in balance in this way have long been known in ordinary gravity (Majumdar, Papapetrou).

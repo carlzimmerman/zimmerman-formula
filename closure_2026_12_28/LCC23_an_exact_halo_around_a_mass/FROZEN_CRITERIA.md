@@ -67,3 +67,14 @@ g: gravity's pull in the halo. A: the area radius (girth over 2 pi). M: the core
 ## 7. What is not said, whatever comes out
 
 How such a world could come about, or that it stays so when it is disturbed. What holds with Lambda above zero. That a real galaxy is such a world. The three failures on record (small satellites, the Milky Way, galaxies in clusters) stand. It is no advantage over ordinary gravity.
+
+## Corrected after the commit
+
+**28 December 2026, at the end of the lane.** The targets stand as committed; no word of [LCC23_Statement.lean](LCC23_Statement.lean) was changed.
+
+- Section 2, point 4, and the header of the statement file: that the push goes on "a little" is true for wide halos only. It ends at 1.07 halo radii for a halo of ten cores and at 2.2 for one of two. Proved is at most 1/sqrt(D0), 3.7 with the record's numbers.
+- Section 3: the core's excess is half its rest mass and as large as its charge. So this world does not tell which of the three the halo feels; that it is the excess is worked out by hand.
+- Section 4, W1: "every core" means every core small enough for the other conditions; its area radius times a0 is below D0^2/125.
+- Section 4: the law is claimed only out to the halo's edge, where the pull is still above a0 D0/(1 - D0), 0.08 a0 with the record's numbers. The page did not say so.
+- Section 4, W2: by ordinary gravity of a mass M alone the speeds would fall by a factor of 2.85; the page said 2.8.
+- Section 6, point 5: the reader was given the equations in outline.
