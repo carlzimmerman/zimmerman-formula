@@ -4,6 +4,8 @@
 
 **Information only. Adopts nothing. Nothing joins the record; adoption is Carl's call. No gate word moves. kappa = 1/2, 5.41 and L* FITTED; footings never pooled. Cold dark energy, never a particle. Nothing here is tested against shear; that needs its own lane.**
 
+*(Added in the evening of 27 December.)* **What came after.** Shear has been asked since: raw cosmic shear and cluster lensing rule out both actions, a1 and a3, on both footings, and a blind second program agrees ([SPS5](../SPS5_calm_ignores_host_against_shear/RESULT.md), EXCLUDED). The price of section 5 has been put to real satellites ([SPS6](../SPS6_satellite_price_against_data/RESULT.md), all FRAGILE). SPS1's own rule that calm density stays positive (D8) lets a satellite be stirred only inside its own zone of pull. So the 85 to 97 per cent of section 5 is for a configuration that this rule forbids, and most real satellites cannot be stirred at all. Where some can, a1 is EXCLUDED on the Milky Way's satellites if the Milky Way is calm; for a3 the price mostly does not bite.
+
 ## Verdict, in plain words
 
 Yes, the action can be reworked so that calm cold dark energy reads only ordinary matter (and itself), never the stirred halo. A lone galaxy still gets the law, a halo core is still plain Newton, the edge is still safe for gas. In a host's outskirts the pull becomes the law of the host's ordinary matter plus Newton's pull of its stirred halo. The double counting of SPS1 is gone: at large radius the pull falls to the law of ordinary matter alone, against 2.53 times that in SPS1.

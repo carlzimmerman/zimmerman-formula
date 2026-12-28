@@ -3,6 +3,8 @@
 2026-12-27. Carl asked for this test. Rules: [FROZEN_CRITERIA.md](FROZEN_CRITERIA.md), committed alone first (f9a03b0806).
 **Information only. Adopts nothing. Nothing joins the record; adoption is Carl's call. No gate word moves. kappa = 1/2, 5.41 and L* FITTED. Footings never pooled. Cold dark energy, never a particle.**
 
+*(Added in the evening of 27 December.)* **What came after.** [SPS5](../SPS5_calm_ignores_host_against_shear/RESULT.md) ran this lane's case again with sigma8 free to fall and the CMB prior paid: +1154 / +1217, close to the second program's +1172 / +1235 below. So the gap in size between the two programs is the floor that the harness puts under sigma8. The word stays EXCLUDED. The rework of [SPS4](../SPS4_calm_ignores_the_host_halo/RESULT.md) gives half of that excess in the same fit and is excluded as well.
+
 ## Verdict, in plain words
 
 SPS1's action puts the law on top of a full halo, but only outside each host's splashback radius. That is still far too much lensing. Round a host the law turns the stirred halo's mass into a calm shell that weighs several times the host (4 times at 1e15 Msun, 18 times at 1e12 Msun, inside 2 r_sp). Raw KiDS-Legacy shear rejects it by chi2 +2472 (canonical) and +3416 (alt) over Newton's web. That is worse than TTG1's full-everywhere theory (+458 / +502), not better. The outskirts are where shear is measured best, and the extra mass sits round the most clustered halos. Every registered variant is excluded too, the kindest by +766 / +867. DES Y1 cluster lensing, with the host mass fitted freely, gives the same word (+910 / +958). The word does not depend on any choice tried: not FRAGILE.
