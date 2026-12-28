@@ -43,7 +43,7 @@ Stars and cold gas as in 160 SPARC discs, thin hot gas around them ([galaxy.out]
 | the same, four times finer steps for matter | 2 of 28 | 1 of 28 |
 | galaxies wider, smaller, hot gas nearer, farther | 12 of 112 | 8 of 112 |
 | step, kick, twice the clock shells | 26 of 112 | 13 of 112 |
-| reading twice as wide | 2 of 56 | 0 of 56 |
+| reading twice as wide | 1 of 28 | 0 of 28 |
 | reading half as wide | 32 of 56 | 22 of 56 |
 | gathered near z = 4 / near z = 1 | 17 / 9 of 28 | 2 / 0 of 28 |
 
@@ -68,7 +68,7 @@ Stars and cold gas as in 160 SPARC discs, thin hot gas around them ([galaxy.out]
 
 - **The first failure was mostly the wide galaxies.** 28 of 28 lost then, about one in six now.
 - **The switch itself does no harm here.** Groups and clusters dark, discs inside clusters nearly right, light right, companions quiet: all of it holds without the push. But the push is not a choice. It is what the clock's energy gives when the switch reads all matter, and leaving it out breaks the balance of momentum.
-- **What would mend it** is a rule whose price does not drop as matter gets denser, so that no layers form. Reading over a wider stretch helps in these runs (2 of 56 lost). That is a hint seen afterwards, not a result.
+- **What would mend it** is a rule whose price does not drop as matter gets denser, so that no layers form. Reading over a wider stretch helps in these runs (1 of 28 lost). That is a hint seen afterwards, not a result.
 - No win for the law. Ordinary halos fit the same light. Kappa is not derived.
 
 ## What I had expected
@@ -81,6 +81,7 @@ The word: STRAINED 0.35, CANNOT TELL 0.2, FAILS 0.3, HOLDS 0.15: both words that
 - Not blind. The amount of hot gas is not measured; a quarter to three and a half times as much inside the same radius (the rows with hot gas farther and nearer) loses galaxies about as often.
 - Galaxies are round and have today's sizes from the start. No stars blow gas out.
 - Program two stops for small galaxies as it did before; the light fills those masses from the next one up.
+- The row "reading twice as wide" said 2 of 56 here for a few minutes; it is 1 of 28.
 - My grader read its row names from the wrong line and would not load; mended before any graded run. Program two first crashed on a name used twice; nothing had been stored.
 
 ## Files
