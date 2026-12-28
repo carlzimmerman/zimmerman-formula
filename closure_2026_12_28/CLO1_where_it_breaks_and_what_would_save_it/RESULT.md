@@ -72,4 +72,6 @@ Of 18 sets on each footing, all are out on canonical and 16 on alt. The small sa
 
 **To use it again:** when a lane lands, change its word in `clo1_words.csv` and run `python3 -B clo1.py count`. It prints what is left and which tests decide. [EVP1](../EVP1_every_part_at_once/FROZEN_CRITERIA.md), begun the same day by another session, searches over the numbers as well and grades the other pictures too.
 
+**Note, 28 December, after [LTS1](../LTS1_the_last_two_sets_each_as_one/RESULT.md):** the two sets left on alt have now been run as one law each, on galaxies inside clusters. By the letter that run gives no verdict, so no word of this page changes. By its stricter second reading both sets fail there as written, the other way round than before: the cluster strips the galaxy of its cold part. Both hang on the rule that joins two halos.
+
 Termination line: CLO1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.

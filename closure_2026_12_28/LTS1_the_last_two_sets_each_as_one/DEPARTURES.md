@@ -18,3 +18,10 @@ Written before any run that votes was read. The programs are [lts1.c](lts1.c), [
 - **D11. HOD2's energy of shape in three dimensions.** Every settled bit slower than 30 km/s against the stars' middle carries the metric of its shape; the flow round it comes from its 32 nearest bits of the same kind; the force is the exact partner of that flow, so momentum is kept pair by pair. On a body round about an axis the formula is HOD2's.
 - **D12. HOD2's "one flow" is not used** (its bits moved with their shared flow, which could make the charge sluggish). Here only the law's own touches damp.
 - **D13. Who has a shape is looked up every 4 million years.** Charge that has gone over to the cluster has none, since it moves fast there. The energy density is the push's own, without the wall. The push by the slope of the energy density itself is left out: it is of second order.
+
+**Seen when the runs were read,** after addendum A4:
+
+- **D14. The middle of the galaxy** is the mean of the stars within 10 kpc of the median of all stars. Once more than half of the stars are torn off, the median leaves the galaxy, and the reading and the shells go with it. The values it spoils are named in RESULT.md.
+- **D15. Two runs of set J** (3e10, 1500 to 300, rows k1 and k6) stopped with numbers that are not finite.
+- **D16. The queue was stopped** by hand after the grade, since no run left in it could change a word.
+- **D17. [lts1_look.py](lts1_look.py)** was written after the grade. It has no vote.
