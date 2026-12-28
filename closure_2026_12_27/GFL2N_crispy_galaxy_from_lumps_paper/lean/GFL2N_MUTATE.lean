@@ -60,7 +60,7 @@ def settles (v1 v2 v3 c1 c2 c3 : List Int) : Bool :=
   meanOn v1 v2 v3 &&
   decide (2 ≤ one (!onLaw c1) + one (!onLaw c2) + one (!onLaw c3))
 
-/-- A row turns the word of the first start if the vote is on and the row is off. -/
+/-- A row turns the first start if the vote is on and the row is off. (The rule also counts off to on; both first starts are on.) -/
 def turns (vote row : List Int) : Bool := onLaw vote && !onLaw row
 
 /-- GFL2C's known answer (e): the round start less GWP14's galaxy, 0.060 up to R/2 and 0.100 at R. -/

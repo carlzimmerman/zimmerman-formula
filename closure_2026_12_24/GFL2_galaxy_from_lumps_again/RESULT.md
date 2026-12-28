@@ -95,6 +95,7 @@ SETTLE 0.45 / 0.50; too heavy 0.17 / 0.15; too light 0.13 / 0.12; CANNOT TELL 0.
 
 - **One program.** A blind second one (GFL2B: own starts, own solver, own grade) is running as this is written. The subject line of commit 13132175e9 names the outcome, against the house rule for blind work; the session that runs GFL2B has checked that its program was not shown it.
 - One mass, 1e11 Msun, one supply, 60 times that. The ordinary matter is a ball, so nothing here touches the disc of the Milky Way, where the form fails ([MWF1](../MWF1_milky_way_with_free_ordinary_matter/RESULT.md)). Gas is no fluid. Lumps have no ordinary matter of their own.
+- *(Added 27 December.)* **60 times is more than the light allows.** Our own reading of the light round lone star-forming galaxies, with this law's halos ([GWP16](../../closure_2026_12_23/GWP16_light_of_lone_galaxies/RESULT.md)), asks for 14 to 34 / 14 to 42 times the ordinary mass and refuses 60 by 3.9 / 3.1 errors, as too much light far out. So this lane says what the law does with a heavy supply, not that real lone galaxies have one. GFL1 tried 20 times and could not be graded.
 - Three starts, chosen quiet and lone on purpose. What a galaxy in the middle of a late merger does is not decided by this.
 - The rows were run on one start only, the first, as the page says.
 - The law of meetings is the one on record. DHC2's change of it (settled charge cannot break) was not run.

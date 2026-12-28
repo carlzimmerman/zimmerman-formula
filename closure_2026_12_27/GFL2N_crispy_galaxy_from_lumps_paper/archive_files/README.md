@@ -11,9 +11,10 @@
 | its `lean/` | Lean 4 proofs that the words of tables 1 and 2 and GFL2C's word follow by the rules from the misses of the grade outputs |
 | its `lean_formulas/` | Lean 4 proofs of the formulas in sections 1 and 2 of the paper |
 | `closure_2026_12_24/LCC1_calm_charge_in_lean` | earlier Lean 4 proofs that the paper cites: what the action for matter at rest gives, and the one answer of the push |
-| `closure_2026_12_24/GFL1_galaxy_from_lumps`, `closure_2026_12_22/...` | the first attempt's rules, result and departures, and the older files that the first program loads |
+| `closure_2026_12_24/GFL1_galaxy_from_lumps` | the first attempt, which could not be graded: rules, programs, outputs, result; its known answers (a) to (c) serve the first program too |
+| `closure_2026_12_22/...` | older files that the first program loads |
 
-`HISTORY.txt` lists the public commits that touch these folders. The pages link to others that are not in here; those are in the public repository on GitHub, `zimmerman-formula`.
+`HISTORY.txt` lists the public commits that touch these folders. Commit names inside the pages are those of our local repository and differ from the public ones. The pages link to others that are not in here; those are in the public repository on GitHub, `zimmerman-formula`.
 
 **The Lean files** need Lean v4.34.0-rc2 and Mathlib at commit 85e3a25e006c35636f0e53b0e9296caca2685bc0, already built, which are not in here: `python3 -I build.py <folder with the Lean packages>` in `lean/` and in `lean_formulas/`, `./build.sh <the same folder>` in LCC1. Each `build.out` is what our own build said. They prove mathematics and the arithmetic of the words, not the runs.
 
