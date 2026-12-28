@@ -1,0 +1,76 @@
+TTG1N_MUTATE.lean:238:81: error: Application type mismatch: The argument
+  same
+has type
+  ∀ (i : ι) (b c : ι → ℝ), (∀ (j : ι), 0 ≤ b j) → (∀ (j : ι), 0 ≤ c j) → phiB (Ici 0) E i b c = phiB (Ici 0) E i b c
+but is expected to have type
+  ∀ (i : ι) (b c : ι → ℝ),
+    (∀ (j : ι), b j ∈ Ici 0) → (∀ (j : ι), c j ∈ Ici 0) → phiB (Ici 0) E i b c = phiC (Ici 0) E i b c
+in the application
+  energy_sum good_nonneg hE same
+TTG1N_MUTATE.lean:239:60: error: Application type mismatch: The argument
+  same
+has type
+  ∀ (i : ι) (b c : ι → ℝ), (∀ (j : ι), 0 ≤ b j) → (∀ (j : ι), 0 ≤ c j) → phiB (Ici 0) E i b c = phiB (Ici 0) E i b c
+but is expected to have type
+  ∀ (i : ι) (b c : ι → ℝ),
+    (∀ (j : ι), b j ∈ Ici 0) → (∀ (j : ι), c j ∈ Ici 0) → phiB (Ici 0) E i b c = phiC (Ici 0) E i b c
+in the application
+  potential_sum good_nonneg hE same
+TTG1N_MUTATE.lean:239:108: error: Application type mismatch: The argument
+  same
+has type
+  ∀ (i : ι) (b c : ι → ℝ), (∀ (j : ι), 0 ≤ b j) → (∀ (j : ι), 0 ≤ c j) → phiB (Ici 0) E i b c = phiB (Ici 0) E i b c
+but is expected to have type
+  ∀ (i : ι) (b c : ι → ℝ),
+    (∀ (j : ι), b j ∈ Ici 0) → (∀ (j : ι), c j ∈ Ici 0) → phiB (Ici 0) E i b c = phiC (Ici 0) E i b c
+in the application
+  potential_sum good_nonneg hE same
+TTG1N_MUTATE.lean:256:2: error: linarith failed to find a contradiction
+case h1
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+E : (ι → ℝ) → (ι → ℝ) → ℝ
+N P : (ι → ℝ) → ι → ℝ
+hE : DifferentiableOn ℝ (fun q => E q.1 q.2) {q | (∀ (i : ι), 0 ≤ q.1 i) ∧ ∀ (i : ι), 0 ≤ q.2 i}
+same :
+  ∀ (i : ι) (b c : ι → ℝ), (∀ (j : ι), 0 ≤ b j) → (∀ (j : ι), 0 ≤ c j) → phiB (Ici 0) E i b c = phiC (Ici 0) E i b c
+ord : ∀ (i : ι) (b c : ι → ℝ), (∀ (j : ι), 0 ≤ b j) → (∀ (j : ι), 0 ≤ c j) → phiB (Ici 0) E i b c = N (b + c) i + P b i
+b : ι → ℝ
+hb : ∀ (j : ι), 0 ≤ b j
+w✝ : (ι → ℝ) → ℝ
+Φ : ι → (ι → ℝ) → ℝ
+h :
+  ∀ (b c : ι → ℝ),
+    (∀ (j : ι), 0 ≤ b j) →
+      (∀ (j : ι), 0 ≤ c j) →
+        E b c = w✝ (b + c) ∧ ∀ (i : ι), phiB (Ici 0) E i b c = Φ i (b + c) ∧ phiC (Ici 0) E i b c = Φ i (b + c)
+h0 : ∀ (j : ι), 0 ≤ 0 j
+i : ι
+h1 : N b i + P b i = Φ i b
+h2 : N b i + P 0 i = Φ i b
+a✝ : P b i < 0 i
+⊢ False
+failed
+TTG1N_MUTATE.lean:264:81: error: Application type mismatch: The argument
+  sym
+has type
+  ∀ (i j : ι), K i j = K i j
+but is expected to have type
+  ∀ (i j : ι), K i j = K j i
+in the application
+  cold_feels good_nonneg hE K P sym
+TTG1N_MUTATE.lean:272:51: error: Type mismatch
+  cold_feels good_nonneg hE K P sym ord i b c hb hc
+has type
+  phiC (Ici 0) E i b c = ∑ j, K i j * b j + phiC (Ici 0) E i 0 c
+but is expected to have type
+  phiC (Ici 0) E i b c = ∑ j, K i j * b j + P i b + (fun i => phiC (Ici 0) E i 0) i c
+'TTG1N.wider_form_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTG1N.no_law_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTG1N.prop1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTG1N.m1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TTG1N.m2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TTG1N.m3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'TTG1N.m4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+TTG1N_MUTATE.lean exit 1 (not 0 wanted), 4 of 4 altered statements unproved, 4 unproved in all (4 wanted)

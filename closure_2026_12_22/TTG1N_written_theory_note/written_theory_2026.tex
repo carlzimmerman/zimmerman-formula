@@ -1,0 +1,274 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.80in,vmargin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{3pt}
+\setlist{topsep=2pt,partopsep=0pt,parsep=0pt,itemsep=1.5pt}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+% \V{key}{printed} : number, traced by trace_numbers.py to a committed page or output of the record
+% \TBD{what}       : not known yet (red). The paper is not finished while one \TBD is left.
+\newcommand{\V}[2]{#2}
+\newcommand{\TBD}[1]{\textcolor{red}{[TO COME: #1]}}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\newcommand{\aD}{\mathrm D}
+\title{\vspace{-3em}Gravity's Extra Pull from Ordinary Matter Alone:\\ One Written Theory, What Its Equations Give, and Where It Breaks}
+\author{Carl P.\ Zimmerman\quad{\small Briar Creek Tech}\qquad{\small Version 1.0, 28 December 2026}}
+\date{}
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-1.6em}
+\noindent\textbf{AI-assisted research programme; not peer reviewed. Information only.}
+
+\medskip\noindent Stars and gas in galaxies feel more pull than visible matter supplies. One way to read this is that gravity itself has an extra pull, and that this pull listens to ordinary matter only. The early universe also needs a cold component that clumps, which this programme calls cold dark energy. Can both live in one written theory, with no amount of the cold component put in by hand for any galaxy? We wrote such a theory and worked it out. It can be written, and the amounts follow. Then it fails twice over. The amounts are ordinary full halos, which are too much together with the extra pull. And the extra pull also acts on the thin web of matter between galaxies, which then bends light too much.
+
+\section*{Summary}
+\begin{enumerate}
+\item \textbf{It can be written.} One action gives the extra pull from ordinary matter only, one metric for ordinary matter and light, and a cold component that falls the Newtonian way. In the linear count it has gravity's two waves and the matter, and no other wave.
+\item \textbf{It has a price, for any action of this kind.} If the cold component does not cause the extra pull, it cannot feel it. Stars and the cold component then fall differently (Proposition~\ref{prop}).
+\item \textbf{The amounts come out, and they come out ordinary.} Moved by these equations from a standard start, lumps keep \V{c50c1}{0.94 to 1.02} (canonical) or \V{c50a1}{0.91 to 1.02} (alt) of the cold mass within 0.5~Mpc that they have without the law, and \V{c25c1}{0.61 to 0.97} or \V{c25a1}{0.59 to 0.94} within 0.25~Mpc, where the boxes barely resolve them. (Canonical and alt are two values of the law's constant $a_0$. Every number is given for both, and they are never combined.)
+\item \textbf{That is where it breaks.} A galaxy then has its full cold halo and the extra pull as well. Together they are too much for rotation curves, for the Milky Way and for clusters, and they make a poor fit to the light bent around galaxies much worse (Table~\ref{tab:rows}).
+\item \textbf{It is not healthy everywhere.} Today, in every case we computed, its equations have one answer. In some round models of massive, compact, clumpy young galaxies, at redshift 5 and above, they have two over a narrow range of redshift, and nothing in the theory says which one holds. Four other lines are missed as well (Section~\ref{sec:health}).
+\item \textbf{It bends the oldest light too much.} The law also acts on the thin web between galaxies. The microwave background is missed for both values of $a_0$, on canonical not by much. Cosmic shear excludes this theory, even with half of the extra pull. No other cold component we could lay out repairs this, as long as the universe is as clumped as the microwave background asks and ordinary matter lies about where our boxes put it (Section~\ref{sec:any}).
+\item \textbf{Not claimed.} This is one written theory, not every theory of its kind, and no verdict on the law itself. The law's shape, its constant, the cosmic ratio \V{ratio}{5.41} of cold to ordinary matter and the numbers in Table~\ref{tab:inputs} are inputs.
+\end{enumerate}
+
+\section{The theory}\label{sec:action}
+\para{Law.} With $y=g_N/a_0$ and $g_N$ the Newtonian pull of ordinary matter, the total pull without a cold component is $g=g_N[1+W(y)]$, $W(y)=\sqrt{\tfrac14+1/y}-\tfrac12$. This is the programme's law $g_N=g^2/(a_0+g)$ \cite{Z26}, with $a_0=\kappa c\sqrt{G\rho}$. Here $\rho$ is the density of dark energy (canonical, $a_0=\V{a0can}{9.3603}\times10^{-11}$~m\,s$^{-2}$) or the critical density today (alt, \V{a0alt}{1.1312}$\times10^{-10}$). In this paper $a_0$ does not change with time. The factor $\kappa=1/2$ is fitted, not derived, whatever the title of \cite{Z26} suggests. We use the quasi-linear form, in which the extra pull is computed from the Newtonian field \cite{Mil10}.
+
+\para{Words.} A \emph{line} is a limit we wrote down before the calculation it judges. \emph{Errors} are standard deviations. A \emph{lump} is a clump of matter in a box of the universe. The \emph{web} is the matter between galaxies. A misfit of 0.1~dex is a factor of $10^{0.1}$.
+
+\para{Action.} Space is cut into leaves of one cosmic time, with lapse $N$, shift $N^i$, metric $h_{ij}$ and momentum $\pi^{ij}$; $p=\pi/\sqrt h$ is the momentum's trace per volume and $\pi_T$ its traceless part. $\aD$ is the derivative on the leaf. In units $16\pi G=c=1$,
+\begin{align}
+S&=\int\! dt\,d^3x\,\Big\{\pi^{ij}\dot h_{ij}+p_b\dot\sigma_b+p_c\dot\sigma_c-N\mathcal H-N^i\mathcal H_i-\lambda\big(\pi-q(t)\sqrt h\big)\Big\},\label{eq:S}\\
+N\mathcal H&=N\sqrt h\Big[\frac{\pi_T\!\cdot\pi_T}{h}+T(p,\eta)-R_3+2\Lambda\Big]
+-N\sqrt h\Big[4\,\aD\ln N\!\cdot\!\aD\eta-2|\aD\eta|^2-4\,\aD\eta\!\cdot\!\aD\phi+2W_Q\big(|\aD\mathcal K\phi|\big)\Big]+\mathcal M .\label{eq:H}
+\end{align}
+Here $\phi$ and $\eta$ are two helper fields without a time derivative, $W_Q'(s)=2W(s/a_0)\,s$ holds the law, $p_b,\sigma_b,p_c,\sigma_c$ are the momenta and phases of the two kinds of matter, $\mathcal H_i$ generates shifts within a leaf, $q(t)$ is the clock's rate, and $\mathcal M$ is matter: ordinary matter, light and neutrinos on $(N,h_{ij})$, cold dark energy on $(Ne^{-\eta},h_{ij})$. Three parts need words.
+\begin{itemize}
+\item \emph{The clock.} The multiplier $\lambda$ makes the trace of the momentum the same everywhere on a leaf. This removes the clock's own wave. A condition of this type is known from theories with only gravity's two waves \cite{LM17,FDM20,ACG07}. Signals on a leaf are instant, so causality holds with respect to one global time and not with respect to light cones.
+\item \emph{The reach.} $T=\tfrac23pK+\tfrac23K^2+\xi K_0^2(K/K_0)^n\eta^2$, with $K$ the solution of $p=-2K-\tfrac32 n\xi K_0(K/K_0)^{n-1}\eta^2$. For $\xi=0$ this is general relativity's $-p^2/6$. $K_0=3H_0$ with $H_0=67.4$~km\,s$^{-1}$\,Mpc$^{-1}$ is a fixed number. The $\xi$ term limits the law's reach, more strongly when the universe expanded faster.
+\item \emph{The filter.} $\mathcal K=\exp(\tfrac12\aD_i\ell^2(X)\aD^i)$ smooths the field that the law reads. Its length follows the field itself, $\ell^2=\ell_{\rm lo}^2+(\ell_{\rm hi}^2-\ell_{\rm lo}^2)e^{-(X/X_c)^2}$, where $X$ is the pull $|\aD\phi|/a_0$ after smoothing over $L_X$. It switches the law off near the Sun and in outer star clusters. On a leaf it is a heat flow of finite length, so the action is not local in space.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Numbers put in by hand. None belongs to a single galaxy, group or cluster.}\label{tab:inputs}
+\begin{tabular}{@{}lll@{}}
+\toprule
+number & canonical / alt & what set it\\
+\midrule
+$\kappa$; cosmic ratio cold to ordinary & 1/2; \V{ratio2}{5.41} & fitted to galaxies; to the microwave background\\
+$n$; $\xi$ & 8; $\V{xi_can}{1.29}\times10^4$ / $\V{xi_alt}{1.17}\times10^4$ & reach of 1~Mpc today without too much early growth\\
+\phantom{$n$;} second case & 10; $\V{xi10_can}{1.05}\times10^4$ / $\V{xi10_alt}{9.5}\times10^3$ & the same\\
+$\ell_{\rm lo}$ & \V{llo_can}{6.978} / \V{llo_alt}{7.234} thousand AU & wide binaries and Saturn\\
+$\ell_{\rm hi}$; $X_c$; $L_X$ & \V{lhi}{30}~pc; \V{Xc}{0.12}; \V{LX}{1}~kpc & outer star clusters; the same; chosen\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{Weak, static fields.} Varying \eqref{eq:H} gives
+\begin{equation}\label{eq:static}
+\nabla^2\phi=4\pi G\rho_b+\tfrac14T_{\eta\eta}\,\eta,\qquad
+\nabla^2\eta=\mathcal K\,\nabla\!\cdot\big[W(|\nabla\mathcal K\phi|/a_0)\nabla\mathcal K\phi\big]+(\text{term from varying }X),\qquad
+\Phi=\Psi=\Phi_N[\rho_b+\rho_c]+\eta .
+\end{equation}
+Ordinary matter and light follow $\Phi=\Psi$. The cold component follows $\Phi-\eta=\Phi_N[\rho_b+\rho_c]$. We solved the full constraints on a lattice and compared them with \eqref{eq:static}. The differences fall with the box and are at most \V{lat}{0.16} per cent in the smallest one, 1/80 of the horizon. The law's pull is read at $|\nabla\phi|$, which the reach term makes weaker than the Newtonian pull of ordinary matter. This matters for light (Section~\ref{sec:data}).
+
+\section{The price: unequal fall}\label{sec:price}
+\begin{proposition}\label{prop}
+Let a static energy $E[\rho_b,\rho_c]$ exist, and let the potential felt by ordinary matter be $\delta E/\delta\rho_b=\Phi_N[\rho_b+\rho_c]+P[\rho_b]$. Then the potential felt by the cold component is $\delta E/\delta\rho_c=\Phi_N[\rho_b]+U[\rho_c]$ for some $U$ that does not depend on $\rho_b$. If both kinds of matter feel the same potential, $P$ does not depend on the matter: there is no law.
+\end{proposition}
+\noindent\emph{Proof.} Densities are zero or positive, which is a convex set. Integrate the first assumption along the straight path from $(0,\rho_c)$ to $(\rho_b,\rho_c)$:
+$E=F[\rho_b]+V[\rho_c]-G\!\int\!\!\int\rho_b(x)\rho_c(x')/|x-x'|$. Differentiating in $\rho_c$ gives the first claim. If the two potentials are equal, $P[\rho_b]=U[\rho_c]-\Phi_N[\rho_c]$. The left side does not depend on $\rho_c$ and the right side does not depend on $\rho_b$, so neither depends on the matter. \hfill$\square$
+
+\smallskip This is action and reaction. It holds for any number of helper fields, local or not, as long as the two densities fix them. If they allow several answers, it holds on each branch. A cold component with an inner state of its own is outside it. One metric for everything together with a law that listens to ordinary matter only has no such energy. A wider form is just as short: if both kinds feel one potential, then replacing one kind by the other at the same place costs no energy, so the energy, and with it the potential, depends only on the sum of the two densities. For finitely many points and a differentiable energy, with densities zero or positive, both forms are checked in the proof language Lean.
+
+In the outer Milky Way, at 20 to 100~kpc and with the halo of Section~\ref{sec:data}, stars would fall \V{fall_can}{1.66 to 1.78} (canonical) or \V{fall_alt}{1.74 to 1.86} (alt) times as fast as the cold component. With a halo of only 5.41 times the ordinary mass it would be \V{fallo_can}{2.0 to 3.3} or \V{fallo_alt}{2.1 to 3.5}. Unequal fall of dark and ordinary matter has been studied before in theory \cite{DGG90} and with streams, satellites and discs \cite{KK06,KNP09,DF26}.
+
+\section{Is it healthy?}\label{sec:health}
+\para{What holds.}
+\begin{itemize}
+\item \emph{Waves.} Two separate derivations of the action without the varying filter find two tensor waves and the two kinds of matter, and nothing else; dropping the clock condition adds one more. With the filter and its varying length included, a count on small two-dimensional lattices (3 by 3 to 7 by 7 points) finds no extra wave in \V{backgrounds}{6} uneven backgrounds, and again none on the constraint surface. Tensor waves travel at the speed of light, as GW170817 asks \cite{GW17}.
+\item \emph{Smooth fields.} In an evenly expanding universe the quadratic form that decides the stability of linear waves keeps one sign from today back to redshift \V{zmax}{1100}.
+\item \emph{Growth.} Matter as a whole grows \V{gr_can}{0.87} / \V{gr_alt}{0.96} per cent more than in the standard picture (waves of $k=0.2$ per Mpc today; line 2 per cent), and early gas \V{gas_can}{0.06} / \V{gas_alt}{0.07} per cent more ($k=3$ at redshift 3; line 5).
+\item \emph{Fast bodies.} At 3000~km\,s$^{-1}$ a body's speed changes the pull by \V{fast}{1.5}$\times10^{-4}$.
+\end{itemize}
+
+\para{What fails: two answers at early times.} The reach term keeps the extra pull off in the early universe. It is also what lets the static equation have two answers. Today one answer is safe by a factor above $\V{safe}{10^8}$, but that margin shrinks fast with redshift. Table~\ref{tab:two} lists round model galaxies that have two different fields at one time, with an unstable third between them. In the first one the law's extra pull at the scale radius is \V{jump_lo}{0.77} or \V{jump_hi}{1.01} $a_0$, a difference of about \V{jump_pc}{2} per cent of the whole pull there. The window is narrow, at most 0.45 in redshift. But the reach term only falls with time, so a galaxy that is in place before the window and does not change must cross it, and there its field jumps. The models we tried with no clumps, or with a tenth of the mass in clumps, had one answer.
+
+\begin{table}[h]
+\centering\small
+\caption{Model galaxies of $10^{11}\,M_\odot$ with two static answers. ``Share'' is the part of the mass in clumps of $10^6\,M_\odot$; the last column is the lowest eigenvalue of the third, unstable answer.}\label{tab:two}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& half the mass inside & share & $n$ & redshift & third answer\\
+\midrule
+canonical & 2.7 kpc & 0.6 & 10 & \V{two1z}{5.70} & $\V{two1e}{-0.23}$\\
+alt & 1.9 kpc & 0.6 & 10 & \V{two2z}{6.15} & $\V{two2e}{-0.28}$\\
+canonical & 3.7 kpc & 1.0 & 8 & \V{two3z}{7.80} & $\V{two3e}{-0.41}$\\
+alt & 1.3 kpc & 0.3 & 10 & \V{two4z}{6.75} & $\V{two4e}{-0.07}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+That two answers exist for such matter is firm: two programs written apart find them. That such galaxies exist is likely but not shown, because we know of no measurement of the share in clumps this small. That two answers count as ill health is our reading. If only short waves counted, the theory would pass with this limit printed beside it. No ghost, no extra wave and no growth without limit appeared in anything we computed.
+
+\para{Lines missed.} Four lines fixed for this lane are missed as well. Three of them were fixed before any number.
+\begin{itemize}
+\item The law's own energy, taken alone, has negative directions in fields packed with dense clumps.
+\item In layers packed with dense sheets the varying filter raises the growth rate squared of matter waves by a factor of \V{packed}{1.175} in the worst of our three draws (\V{packedr}{1.23} in the reviewer's); 1.05 was allowed.
+\item Clouds of roughly the observed kind (masses and densities from memory, not from a catalogue) change the growth rate squared by up to \V{clump_can}{7.3} (canonical) and \V{clump_alt}{5.9} (alt) per cent, downward; 5 was allowed. This line was written after the first two misses.
+\item At galaxy centres the filter's share in the equation for the lapse is \V{lapse}{5.6 / 7.0} mean densities; 0.10 was allowed. The term helps stability; the limit was about its size.
+\end{itemize}
+
+\para{Solar System and wide binaries.} The Galaxy's tide on the Solar System is at most \V{q2}{1.61 / 1.63}$\times10^{-27}$~s$^{-2}$ (limit $5.2\times10^{-27}$), the extra pull at Saturn reaches \V{sat}{0.959 / 0.995} of its limit, and the preferred-frame numbers are far inside theirs. The Saturn result hangs on the mass of the Galaxy's disc: for a lighter disc it goes over the limit (\V{satlow}{1.064 / 1.101}). A heavier disc helps with Saturn, a lighter one with wide pairs of stars near the Sun. This law reads ordinary matter only, so the outside pull on a pair is that of the Galaxy's ordinary matter. With that pull the forecast lies inside the range the programme had registered for its law in \V{wb_can}{1} of 5 models of the Milky Way on canonical and in \V{wb_alt}{0} of 5 on alt. The alt miss is thin. That range is a forecast, not a measurement.
+
+\section{What amounts of cold dark energy come out?}\label{sec:amounts}
+We started boxes of the universe from the standard linear state, with the cosmic ratio \V{ratio3}{5.41} and the measured amplitude, and moved both kinds of matter by \eqref{eq:static} to today, once with the law and once without. No number is attached to any lump. The boxes have no gas pressure and no star formation. They use a matter share of 0.315; the refit of Section~\ref{sec:data} prefers 0.30, and this was not repaired. It makes the misses there a little smaller.
+
+\begin{table}[h]
+\centering\small
+\caption{The same lumps with the law and without it: ratio of the mass inside a radius. Range of medians over boxes of 12.5, 25 and 50~Mpc, two sets of random numbers, and bins of cold mass from $10^{11}$ to $10^{14}\,M_\odot$; the first row has only the two smaller boxes and masses below $10^{13}\,M_\odot$. Only lumps whose centres agree within 0.4~Mpc in both runs are compared, a quarter to a half of all, and the smallest bins hold 4 to 6 of them.}\label{tab:box}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{cold dark energy} & \multicolumn{2}{c}{ordinary matter}\\
+inside & canonical & alt & canonical & alt\\
+\midrule
+0.25 Mpc & \V{c25c}{0.61 to 0.97} & \V{c25a}{0.59 to 0.94} & \V{b25c}{1.30 to 1.61} & \V{b25a}{1.31 to 1.67}\\
+0.5 Mpc & \V{c50c}{0.94 to 1.02} & \V{c50a}{0.91 to 1.02} & \V{b50c}{1.24 to 1.74} & \V{b50a}{1.23 to 1.75}\\
+1 Mpc & \V{c100c}{1.00 to 1.08} & \V{c100a}{1.00 to 1.02} & \V{b100c}{1.06 to 1.45} & \V{b100a}{1.21 to 1.51}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The law draws in more ordinary matter and leaves the cold mass almost as it was: a normal full halo, a little hollow in the middle. The hollow rests on few mesh cells, and inside 0.25~Mpc our own line (within 20 per cent of the case without the law) is missed. Compared at the same \emph{ordinary} mass within 0.5~Mpc, a lump holds \V{same_can}{0.32 to 0.83} (canonical) or \V{same_alt}{0.30 to 0.84} (alt) of the cold mass it would have without the law, because it has gained ordinary matter.
+
+So the theory answers the question it was built for, with two limits. The amounts are the equations' own only from about \V{own}{0.25}~Mpc outward. And which lump a given galaxy sits in still comes from counting. An earlier step of this programme had chosen the amounts by hand to suit the data. The equations do not give those.
+
+\section{Against the sky}\label{sec:data}
+\para{Galaxies and clusters.} Counting lumps \cite{Tin08} against galaxies \cite{Bal12} puts a galaxy like ours in a lump of about \V{lump}{30} times its ordinary mass. Table~\ref{tab:rows} takes that counted halo, and four thinner ones that span what the boxes allow, adds the law, and compares with rotation curves of SPARC \cite{SPARC}, light bent by isolated galaxies in KiDS \cite{Bro21}, the Milky Way, the pressure of gas in X-COP clusters \cite{Ett19}, and KiDS shear that this programme stacked around \V{ncl}{326} eROSITA clusters (a published analysis of the same pair of surveys is \cite{Kle25}).
+
+\begin{table}[h]
+\centering\small
+\caption{The law with five amounts of cold halo, and without one (canonical / alt). The numbers in the first column are the parts of the counted halo kept inside 0.25 and 0.5~Mpc. Rows 2 to 5: the mean of the best resolved box; the lowest medians, both for the same lump; the mean and the lowest bin at the same ordinary mass. Cluster shear: the smaller of two readings. The Milky Way test also reads 8.1 and 50~kpc.}\label{tab:rows}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& rotation & lensing & Milky Way & X-COP & cluster shear\\
+& misfit (dex) & $\chi^2$, 48 values & km/s at 20 kpc & offset (dex) & errors\\
+line & \V{l10}{0.0660} & \V{l11}{73.68} & & $\pm$\V{lx}{0.05} & $\pm$\V{ls}{2}\\
+\midrule
+all of it & \V{counted:g10}{0.1151 / 0.1249} & \V{counted:g11}{1024 / 1190} & \V{counted:v}{249 / 255} & \V{counted:x}{$-0.094$ / $-0.104$} & \V{counted:s}{$-9.0$ / $-9.8$}\\
+0.77, 0.98 / 0.67, 0.98 & \V{best:g10}{0.0943 / 0.0948} & \V{best:g11}{618 / 596} & \V{best:v}{239 / 240} & \V{best:x}{$-0.056$ / $-0.048$} & \V{best:s}{$-9.0$ / $-9.8$}\\
+0.61, 0.94 / 0.59, 0.91 & \V{lowest:g10}{0.0806 / 0.0877} & \V{lowest:g11}{404 / 478} & \V{lowest:v}{231 / 236} & \V{lowest:x}{$-0.022$ / $-0.026$} & \V{lowest:s}{$-9.0$ / $-9.8$}\\
+0.53, 0.53 / 0.50, 0.50 & \V{samemass:g10}{0.0743 / 0.0801} & \V{samemass:g11}{280 / 327} & \V{samemass:v}{227 / 232} & \V{samemass:x}{$+0.042$ / $+0.040$} & \V{samemass:s}{$-9.0$ / $-9.8$}\\
+0.32, 0.32 / 0.30, 0.30 & \V{least:g10}{0.0612 / 0.0658} & \V{least:g11}{132 / 163} & \V{least:v}{217 / 222} & \V{least:x}{$+0.126$ / $+0.120$} & \V{least:s}{$-9.0$ / $-9.8$}\\
+\midrule
+law, no cold halo & \V{law:g10}{0.0541 / 0.0537} & \V{law:g11}{127 / 95} & \V{law:v}{200 / 207} & \V{law:x}{$+0.467$ / $+0.434$} & \V{law:s}{$+4.3$ / $+3.5$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No amount passes all of it. Lensing and cluster shear are missed with every one. For the Milky Way every amount is too fast for the newest speed at 50~kpc \cite{Bro26}; with the smallest amount that rests on this one paper. The smallest amount meets the rotation line, but the diffuse galaxy AGC~114905 then remains: its curve is missed by the law alone, by about \V{agc}{$-0.65$ / $-0.69$} dex where 0.10 is allowed, and cold mass makes it worse. The lensing line is missed by the law alone as well. In an earlier run the counted halo without the law gave \V{r_nolaw}{0.0688} on rotation and \V{g_nolaw}{506} on lensing. So the lensing row does not separate this theory from the standard picture. It says that adding the law to a full halo makes a bad fit worse. On rotation the law alone meets the line, the counted halo alone comes close, and both together do not. On alt the law alone is already too fast at 50~kpc, on the same single paper.
+
+\para{Microwave background.} We put the action's linear equations into a Boltzmann code and compared with Planck PR4 and ACT DR6 \cite{Ros22,Lou25}. Table~\ref{tab:cmb} gives the change of $\chi^2$ against the standard fit; 4 was allowed.
+
+\begin{table}[h]
+\centering\small
+\caption{Change of $\chi^2$ against the standard theory. Six cosmic numbers are fitted again in every row but the second. In the second they stay at the values of the first. The second row is a stress test fixed beforehand; the third and fourth are the theory's own web. The measured large-angle polarisation enters only the last row.}\label{tab:cmb}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& canonical & alt\\
+\midrule
+law's strength read off the linear waves & \V{c2}{$+3.13$} & \V{c2a}{$+4.34$}\\
+the same, with the web's pull three times weaker & \V{c3}{$+12.35$} & \V{c3a}{$+16.77$}\\
+with the web of our boxes & \V{webr}{$+7.52$} & \V{webra}{$+9.70$}\\
+with the reviewer's own boxes & \V{revr}{$+11.1$} & \V{revra}{$+14.4$}\\
+web of our boxes, with the measured optical depth and direct lensing \cite{Car22} & \V{allr}{$+17.7$} & \V{allra}{$+24.7$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The extra pull is strongest where the pull is weakest, and that is the web between galaxies. With the real web the fit pays with an optical depth of \V{tau}{0.028 / 0.019}, where \V{taum}{0.053} $\pm$ \V{taue}{0.007} is measured. The miss needs the real, non-linear clumping of matter; on linear clumping the same web meets the line. On canonical it is thin. The two sets of random numbers taken alone give \V{sets}{5.5 and 10.4} (canonical) and \V{setsa}{7.0 and 13.5} (alt). With the law's extra pull 20 per cent smaller the change is \V{weak}{$+4.3$ / $+5.6$}. Our boxes have no gas physics; if all ordinary matter is smeared over 1~Mpc, the reviewer finds \V{gas1}{$+4.4$ / $+6.0$}, and with a cruder smearing \V{gas2}{$+3.5$ / $+4.7$}, which meets the line on canonical. Alt in the first row gives \V{fresh}{$+3.95$} in a fresh run; the larger number counts.
+
+\para{Cosmic shear.} This is not thin. For the measured shear correlations of KiDS-Legacy \cite{Wri25} (\V{npts}{357} points, $\chi^2$ of \V{chi0}{416.5} with Newton's web) the theory's own web costs \V{shear}{$+458$ / $+502$} more in $\chi^2$. With half of the extra pull it still costs \V{shearh}{$+282$ / $+321$}. The fit asks for an amplitude of matter clumping $\sigma_8=\V{s8}{0.44 / 0.43}$, where the microwave background asks for \V{s8c}{0.81}. If that amplitude is left entirely free, the cost is still \V{sfree}{$+98$ / $+105$}, and the alt fit then stops at the lower end of its range, \V{slow}{0.40}.
+
+\para{Edge-on discs: no bend, and no verdict.} In this theory neighbouring galaxies pull a disc's stars and gas harder than the cold halo around it, so the disc should bend slightly inside its halo, to a side that can be worked out in advance. Bends of \V{ndisc}{3,968} edge-on discs have been measured \cite{DF26}. An earlier run of this programme claimed that they rule such a law out by many errors. That claim is withdrawn: its discs were \V{size}{1.4 to 1.8} times too large, and it did not count errors in the tables of masses, sizes and neighbours. With both repaired there is still no trace of a bend. But errors of the usual size would hide half to two thirds of a true one. By the rule set beforehand the discs have no power to decide, for either value of $a_0$. A sharper test, designed after that and so not blind, puts the errors into each disc's forecast. We asked for at least 0.55 of the forecast bend. If galaxies have the halos of the published table, the discs are \V{sh_t}{3.9 / 4.1} errors away from that. For the four thicker halos of Table~\ref{tab:rows} it is \V{sh_can}{3.5 to 4.7} (canonical) and \V{sh_alt}{3.6 to 5.3} (alt), and for the thinnest, which decides, \V{sh_5}{2.6 / 2.1} with too little power. So the discs lean against this theory and do not exclude it. Every program that has looked found no bend. A parallel run in this programme also ended at no power; its second program, which makes the pulls stronger, would still rule the law out, and the milder word counts.
+
+\section{Would another cold component, or a narrower law, save it?}\label{sec:any}
+\para{Any cold component.} We asked this without choosing its physics. The density of a cold component is never below zero, and its total is at most the fair share. In simulated boxes we looked for the layout that hides the law's lensing best, afresh at every distance. No real component could follow such a plan. By lines fixed beforehand, cosmic shear excludes even the best layout, by \V{anyw}{$+174.7$ / $+229.4$} in $\chi^2$, where 9 or more excludes. That reading weighs the scales in three fixed ways. In a later, kinder search the shear data themselves chose the layout. The best one found still misses by \V{anym}{$+82.2$ / $+113.6$} with both boxes, and by \V{anymb}{$+42.0$ / $+67.7$} with the first box alone. On large scales the law can be hidden. It fails at a few megaparsecs and below, because a density that is never negative can only fill the gaps between lumps.
+
+This rests on two conditions. The clumping of the universe must have the size the microwave background asks for, and ordinary matter must lie about where our boxes put it. If shear is read with the clumping left free, a layout chosen at will hides the law completely (\V{anyf}{$+0.1$ / $+0.6$}, on data without noise). If all ordinary matter is smeared over 1~Mpc, the misfit comes down to \V{anys}{$+6.2$ / $+16.9$} on data without noise and to \V{anysr}{$+2.2$ / $+5.8$} on the real data, which is below the line for both values. Such a cold component would have to stay out of galaxies and sit packed in the thin regions between them. We know of no cause for that, but we have not ruled it out. An independent check with its own programs reached the same verdicts, with smaller misses in the kinder search (\V{anyc}{$+65$} with both boxes, \V{anycb}{$+30$} with the first, canonical). It also found the second condition, which our first reading had missed.
+
+\para{A law fed by settled matter only,} that is by stars and cold gas. This spares the web, but then thin cold lumps leave too little clumping, and the law has to make up for it. We tried seven amounts of the cold component on canonical and six on alt, each at four reaches of the law. Cosmic shear and the light bent around lone galaxies are never met together. With thin lumps shear is missed by at least \V{slqs}{82 / 106}, nearest at a reach of 1~Mpc, while the lone galaxies ask for 3~Mpc or more. With full lumps shear is met only for a short reach, and there the lone galaxies are missed by far (\V{slqg}{437 / 419} against a line of 73.68). Amounts fitted to shear itself were not tried.
+
+\section{What is new, and what is not}\label{sec:prior}
+\para{Not new.} The quasi-linear form and its relatives with more potentials \cite{Mil10,Mil23}; relativistic theories that aim at galaxies and the microwave background together \cite{SZ21,BS24}; theories that join a law of this kind with a dark component, by hot particles \cite{Ang09,OS26}, or by a cold component that itself produces the law \cite{Bru09,BLT08,BK15,FKP18}; two metrics for dark and ordinary matter \cite{DGG90}; clocks that remove the extra wave \cite{ACG07,LM17,FDM20}, also with dark and ordinary matter pulled differently \cite{DM20}; a filter for the Solar System inside an action \cite{BDE11}; and tests of unequal fall. That a significant amount of cold matter in galaxies spoils the fits of such a law has been said before \cite{Ang13}.
+
+\para{Nearest to this work.} Angus and others \cite{Ang14} already let ordinary matter alone be the source of the extra pull, beside a second kind of matter (sterile neutrinos) that pulls the Newtonian way, and ran boxes of the universe with it. In their equations the strength of the extra pull still depends on both kinds together, and both kinds feel one field. They found the simple model not viable: it needs a much lower starting amplitude to match the number of clusters than the one fitted to the microwave background in the standard theory. They gave equations and left open whether an action exists; they thought it plausible that one would need two metrics. The wider form of Proposition~\ref{prop} shows why: their field does not depend on the sum of the two densities alone. Khoury \cite{Kho14} wrote an action with a dark fluid and a second field that gives such a force between ordinary matter; it has two extra fields that move, and its fluid is built not to form halos.
+
+\para{What we did not find.} We found no earlier action that combines a law read from ordinary matter only, a cold component that forms halos and falls the Newtonian way, no extra wave, and a filter for the Solar System. Nor did we find one followed to the amounts of cold matter it leaves around galaxies, or Proposition~\ref{prop} in print. The proposition is elementary and a form of action and reaction, whose loss in a law without an action was pointed out early \cite{Fel84}; it may well exist. Two searches were made on 22 December 2026, the second by an independent reader (an AI agent): arXiv, INSPIRE and the web. Theses and papers behind a paywall were not read.
+
+\section{What would change the answer}\label{sec:out}
+This list is not complete.
+\begin{itemize}
+\item \emph{A cold component that is thinner than counted.} With the amounts left free, a fit in this programme (not reviewed; its page is \texttt{NWT33\_wanted\_share} in the public record) wants \V{wg}{roughly none to a third} of the counted lump in galaxies, \V{wgr}{a third to a half} in the inner parts of groups and less farther out, and \V{wcl}{about two thirds to nine tenths} in the inner parts of the biggest clusters. Nothing in \eqref{eq:S} does that. The web between galaxies would still feel the extra pull; Section~\ref{sec:any} says how far that can be hidden.
+\item \emph{A law that pulls less in the web.} With half of the extra pull, a cold component laid out at will could hide the law in our boxes at redshift 0.5, the only one where we tried this. The cold component of \eqref{eq:S} does not. We know of no cause for a weaker pull there.
+\item \emph{A law that reads all matter.} The unequal fall goes away. Then the cold mass raises the law as well, so we expect rotation curves to be missed by more.
+\item \emph{A cold component that does cause the law}, or one with an inner state or a memory of its own. Proposition~\ref{prop} does not touch these cases. They are different theories.
+\end{itemize}
+
+\section{How it was checked}\label{sec:checks}
+Lines were fixed and committed before the numbers they judge; where a line was missed, both the miss and any later line are reported. Two reviewers, both AI agents with programs of their own, wrote down their own numbers before opening ours. Each was not blind on one point: the second had been told which way two of our microwave background numbers fell, and the first received one message from us during its work. One found the two answers of Section~\ref{sec:health}. The other found that our first calculation of the microwave background read the law's strength at the wrong pull; that version had passed. The numbers here are the corrected ones. They were not reviewed a second time. The second reviewer's own code gives the same verdicts, not the same numbers: \V{revc3}{$+10.3$ / $+14.0$} for the second row of Table~\ref{tab:cmb}, and the fourth row beside the third. The proof language Lean certifies Proposition~\ref{prop}, its wider form, two inequalities behind Section~\ref{sec:health} given their closed forms, and the bound used in Section~\ref{sec:any} for finitely many cells. The certificates cover logic, not data. A third AI agent read this draft as a referee; what it found is repaired here.
+
+The programme's record, with every program and output named here, is public (\url{https://github.com/carlzimmerman/zimmerman-formula}).
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Z26} C.~P. Zimmerman, ``The one-half in $a_0=\frac12c\sqrt{G\rho_\Lambda}$: a thermal-vector derivation, uniqueness, robustness, and the failure map of the $a_0$ framework'', version 1.24, Zenodo, doi:10.5281/zenodo.25688914 (2026).
+\bibitem{Mil10} M.~Milgrom, ``Quasi-linear formulation of MOND'', MNRAS \textbf{403}, 886 (2010), arXiv:0911.5464.
+\bibitem{Mil23} M.~Milgrom, ``Generalizations of quasilinear MOND (QUMOND)'', Phys.\ Rev.\ D \textbf{108}, 084005 (2023), arXiv:2305.01589; ``Tripotential MOND theories'', Phys.\ Rev.\ D \textbf{108}, 063009 (2023), arXiv:2305.19986.
+\bibitem{Fel84} J.~E. Felten, ``Milgrom's revision of Newton's laws: dynamical and cosmological consequences'', ApJ \textbf{286}, 3 (1984).
+\bibitem{DGG90} T.~Damour, G.~W. Gibbons and C.~Gundlach, ``Dark matter, time-varying $G$, and a dilaton field'', Phys.\ Rev.\ Lett.\ \textbf{64}, 123 (1990).
+\bibitem{BLT08} L.~Blanchet and A.~Le~Tiec, ``Model of dark matter and dark energy based on gravitational polarization'', Phys.\ Rev.\ D \textbf{78}, 024031 (2008), arXiv:0804.3518; ``Dipolar dark matter and dark energy'', Phys.\ Rev.\ D \textbf{80}, 023524 (2009), arXiv:0901.3114.
+\bibitem{BK15} L.~Berezhiani and J.~Khoury, ``Theory of dark matter superfluidity'', Phys.\ Rev.\ D \textbf{92}, 103510 (2015), arXiv:1507.01019.
+\bibitem{FKP18} B.~Famaey, J.~Khoury and R.~Penco, ``Emergence of the mass discrepancy-acceleration relation from dark matter-baryon interactions'', JCAP \textbf{03} (2018) 038, arXiv:1712.01316.
+\bibitem{ACG07} N.~Afshordi, D.~J.~H. Chung and G.~Geshnizjani, ``Cuscuton: a causal field theory with an infinite speed of sound'', Phys.\ Rev.\ D \textbf{75}, 083513 (2007), arXiv:hep-th/0609150.
+\bibitem{LM17} C.~Lin and S.~Mukohyama, ``A class of minimally modified gravity theories'', arXiv:1708.03757 (2017).
+\bibitem{FDM20} A.~De~Felice, A.~Doll and S.~Mukohyama, ``A theory of type-II minimally modified gravity'', JCAP \textbf{09} (2020) 034, arXiv:2004.12549.
+\bibitem{SZ21} C.~Skordis and T.~Z\l{}o\'snik, ``New relativistic theory for modified Newtonian dynamics'', Phys.\ Rev.\ Lett.\ \textbf{127}, 161302 (2021), arXiv:2007.00082.
+\bibitem{BS24} L.~Blanchet and C.~Skordis, ``Relativistic khronon theory in agreement with modified Newtonian dynamics and large-scale cosmology'', JCAP \textbf{11} (2024) 040, arXiv:2404.06584; ``Khronon-tensor theory reproducing MOND and the cosmological model'', arXiv:2507.00912 (2025).
+\bibitem{Bru09} J.-P. Bruneton, S.~Liberati, L.~Sindoni and B.~Famaey, ``Reconciling MOND and dark matter?'', JCAP \textbf{03} (2009) 021, arXiv:0811.3143.
+\bibitem{Ang09} G.~W. Angus, ``Are sterile neutrinos consistent with clusters, the CMB and MOND?'', arXiv:0805.4014 (2008).
+\bibitem{OS26} T.~Ondro and N.~Samaras, ``The formation of the first cosmic structures in hybrid Milgromian cosmology'', arXiv:2611.03770 (2026).
+\bibitem{KK06} M.~Kesden and M.~Kamionkowski, ``Galilean equivalence for galactic dark matter'', Phys.\ Rev.\ Lett.\ \textbf{97}, 131303 (2006), arXiv:astro-ph/0606566; ``Tidal tails test the equivalence principle in the dark sector'', Phys.\ Rev.\ D \textbf{74}, 083007 (2006), arXiv:astro-ph/0608095.
+\bibitem{KNP09} J.~A. Keselman, A.~Nusser and P.~J.~E. Peebles, ``Galaxy satellites and the weak equivalence principle'', Phys.\ Rev.\ D \textbf{80}, 063517 (2009), arXiv:0902.3452.
+\bibitem{DF26} H.~Desmond and P.~G. Ferreira, ``Galactic warps constrain equivalence-principle violation in the dark sector'', arXiv:2610.24618 (2026); data: Zenodo 23343105 (CC BY 4.0).
+\bibitem{GW17} LIGO Scientific Collaboration, Virgo Collaboration, Fermi Gamma-Ray Burst Monitor and INTEGRAL, ``Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A'', ApJ \textbf{848}, L13 (2017), arXiv:1710.05834.
+\bibitem{Tin08} J.~L. Tinker and others, ``Toward a halo mass function for precision cosmology: the limits of universality'', ApJ \textbf{688}, 709 (2008), arXiv:0803.2706.
+\bibitem{Bal12} I.~K. Baldry and others, ``Galaxy And Mass Assembly (GAMA): the galaxy stellar mass function at $z<0.06$'', MNRAS \textbf{421}, 621 (2012), arXiv:1111.5707.
+\bibitem{SPARC} F.~Lelli, S.~S. McGaugh and J.~M. Schombert, ``SPARC: mass models for 175 disk galaxies with Spitzer photometry and accurate rotation curves'', arXiv:1606.09251 (2016).
+\bibitem{Bro21} M.~M. Brouwer and others, ``The weak lensing radial acceleration relation: constraining modified gravity and cold dark matter theories with KiDS-1000'', A\&A \textbf{650}, A113 (2021), arXiv:2106.11677.
+\bibitem{Ett19} S.~Ettori and others, ``Hydrostatic mass profiles in X-COP galaxy clusters'', A\&A \textbf{621}, A39 (2019), arXiv:1805.00035.
+\bibitem{Kle25} F.~Kleinebreil and others, ``The SRG/eROSITA All-Sky Survey: weak lensing of eRASS1 galaxy clusters in KiDS-1000 and consistency checks with DES Y3 \& HSC-Y3'', A\&A \textbf{695}, A216 (2025), arXiv:2402.08456.
+\bibitem{Bro26} R.~A.~N. Brooks and others, ``Simulation based inference constraints on the Milky Way--LMC system using Gaia DR4'', arXiv:2612.27403 (2026).
+\bibitem{Ros22} E.~Rosenberg, S.~Gratton and G.~Efstathiou, ``CMB power spectra and cosmological parameters from Planck PR4 with CamSpec'', MNRAS \textbf{517}, 4620 (2022), arXiv:2205.10869.
+\bibitem{Lou25} T.~Louis and others, ``The Atacama Cosmology Telescope: DR6 power spectra, likelihoods and $\Lambda$CDM parameters'', arXiv:2503.14452 (2025).
+\bibitem{Car22} J.~Carron, M.~Mirmelstein and A.~Lewis, ``CMB lensing from Planck PR4 maps'', arXiv:2206.07773 (2022).
+\bibitem{Wri25} A.~H. Wright and others, ``KiDS-Legacy: cosmological constraints from cosmic shear with the complete Kilo-Degree Survey'', A\&A \textbf{703}, A158 (2025), arXiv:2503.19441.
+\bibitem{Ang13} G.~W. Angus, A.~Diaferio, B.~Famaey and K.~J. van~der~Heyden, ``Cosmological simulations in MOND: the cluster scale halo mass function with light sterile neutrinos'', arXiv:1309.6094 (2013).
+\bibitem{Ang14} G.~W. Angus, A.~Diaferio, B.~Famaey and K.~J. van~der~Heyden, ``Modified Baryonic Dynamics: two-component cosmological simulations with light sterile neutrinos'', arXiv:1407.1207 (2014).
+\bibitem{Kho14} J.~Khoury, ``An alternative to particle dark matter'', arXiv:1409.0012 (2014).
+\bibitem{DM20} A.~De~Felice and S.~Mukohyama, ``Weakening gravity for dark matter in a type-II minimally modified gravity'', arXiv:2011.04188 (2020).
+\bibitem{BDE11} E.~Babichev, C.~Deffayet and G.~Esposito-Far\`ese, ``Improving relativistic MOND with Galileon k-mouflage'', Phys.\ Rev.\ D \textbf{84}, 061502(R) (2011), arXiv:1106.2538.
+\end{thebibliography}
+\end{document}
