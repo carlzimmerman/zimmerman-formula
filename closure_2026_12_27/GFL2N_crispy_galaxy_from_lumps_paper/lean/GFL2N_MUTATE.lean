@@ -1,7 +1,7 @@
 /-
 GFL2N: the law of galaxies and the words of GFL2, GFL2B and GFL2C, as printed in the paper.
 Certifies mathematics and arithmetic only: that the law has one positive answer and that it is the formula used,
-and that the words follow from the printed misses (in thousandths of a dex) by the rules fixed beforehand.
+and that the words follow from the misses of the grade outputs (in thousandths of a dex) by the rules fixed beforehand.
 It does not certify the runs, the physics or any measured number. Footings are kept apart, never pooled.
 Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 are FITTED.
 -/
@@ -111,6 +111,26 @@ def cC2 : List Int := [42, 21, 27, 17, 14, 24, 15, 13, -14]
 def aC2 : List Int := [55, 48, 39, 43, 25, 19, 18, 19, -2]
 def cD : List Int := [12, 10, 7, 1, -19, -47, -68, -87, -32]
 def aD : List Int := [24, 17, 14, 11, 6, -4, -14, -23, 26]
+
+-- the rows of table 2 that leave the first start on (grade outputs of GFL2 and GFL2B)
+def c23draw : List Int := [13, 11, 9, 2, -9, -23, -35, -45, 37]
+def c23half : List Int := [13, 10, 8, 5, -4, -15, -25, -37, 47]
+def c23standin : List Int := [14, 10, 8, -15, -36, -49, -56, -57, 28]
+def c23soft3 : List Int := [35, 27, 18, -2, -19, -30, -38, -46, 36]
+def a23draw : List Int := [14, 11, 9, 1, -8, -15, -25, -32, 43]
+def a23half : List Int := [14, 13, 8, -21, -43, -52, -59, -62, 25]
+def a23standin : List Int := [13, 11, 6, -33, -68, -89, -95, -92, 28]
+def a23soft3 : List Int := [40, 27, 11, -24, -54, -74, -86, -89, 12]
+def c1008draw : List Int := [13, 9, 7, -1, -26, -53, -72, -96, -46]
+def c1008half : List Int := [25, 18, 15, 6, -18, -48, -72, -93, -4]
+def a1008draw : List Int := [14, 9, 7, 4, -5, -18, -33, -46, 16]
+def a1008half : List Int := [15, 10, 8, 6, -7, -28, -46, -58, 8]
+def a1008standin : List Int := [15, 9, 5, -19, -51, -76, -92, -98, -20]
+
+theorem no_row_turns_canonical_first : [c23draw, c23half, c23standin, c23soft3].all (fun r => !turns c23 r) = false := by decide
+theorem no_row_turns_alt_first : [a23draw, a23half, a23standin, a23soft3].all (fun r => !turns a23 r) = false := by decide
+theorem other_rows_stay_canonical_second : [c1008draw, c1008half].all (fun r => !turns c1008 r) = false := by decide
+theorem other_rows_stay_alt_second : [a1008draw, a1008half, a1008standin].all (fun r => !turns a1008 r) = false := by decide
 
 theorem settles_canonical_first : settles c23 c30 c31 cc23 cc30 cc31 = false := by decide
 theorem settles_alt_first : settles a23 a30 a31 ac23 ac30 ac31 = false := by decide

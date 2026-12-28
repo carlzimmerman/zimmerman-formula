@@ -24,6 +24,7 @@ A reader that had not written it went through the text against all the result pa
 
 Carl decided on 27 December 2026 that version 1.0 goes to Zenodo as a new standalone record ([decision](CARLS_DECISION_GFL2N_ZENODO.md)); the session that watched GFL2C sends it, the one that finished the text does not. Draft line taken off, Lean paragraph added, PDF built again (`SOURCE_DATE_EPOCH=1798329600 tectonic --only-cached`).
 
-- `lean/`: `GFL2N.lean`, 14 statements (the law's one positive answer; every word from the printed numbers by the rules), `GFL2N_MUTATE.lean` (made by `make_mutate.py`, all 14 refused), `build.py` -> `build.out` ACCEPTED. In the archive.
-- `lean_formulas/` (the other session's proofs of the formulas of sections 1 and 2): not committed, not in the archive; its build said NOT ACCEPTED at 20:07 (GFL2N_Main).
+- `lean/`: `GFL2N.lean`, 18 statements (the law's one positive answer; the words of tables 1 and 2, all 20 rows, and of GFL2C from the grade outputs' misses by the rules), `GFL2N_MUTATE.lean` (made by `make_mutate.py`, all 18 refused), `build.py` -> `build.out` ACCEPTED. In the archive.
+- `lean_formulas/` (written by the session that finished version 1.0): the formulas of sections 1 and 2, 23 statements, 6 false versions proved false, 8 altered ones refused, `build.out` ACCEPTED (20:09). In the archive.
+- Before the deposit two other sessions read the paper, the record text and the proofs; their corrections are in (one answer of the push proved in LCC1; 4.1 per cent; the Proofs paragraph; the record text on the failed known answer, fragile by which rows, the state of the theory, what a rerun takes).
 - `make_zenodo_text.py` -> `GFL2N.zenodo.json`; `GFL2N_publish.py`: sends the record once, gated on the decision, the build, the check, the archive and the Lean build.

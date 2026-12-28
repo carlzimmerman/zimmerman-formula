@@ -29,7 +29,7 @@ def gates(argv):
         if not os.path.isfile(os.path.join(HERE, DECISION)) or not as_committed(DECISION): refuse(f"{DECISION} is not committed as on disk")
         if b"GFL2N" not in rd(DECISION) or b"Zenodo" not in rd(DECISION): refuse("the decision file does not name GFL2N and Zenodo")
     if os.path.exists(RECEIPT): refuse(f"{RECN} exists: already published")
-    for n in (TEXN, PDFN, ZIPN, METN, "build_archive.py", "make_zenodo_text.py", "gfl2n_check.py", "lean/GFL2N.lean", "lean/GFL2N_MUTATE.lean", "lean/build.out", os.path.basename(__file__)):
+    for n in (TEXN, PDFN, ZIPN, METN, "build_archive.py", "make_zenodo_text.py", "gfl2n_check.py", "lean/GFL2N.lean", "lean/GFL2N_MUTATE.lean", "lean/build.out", "lean_formulas/build.out", os.path.basename(__file__)):
         if not as_committed(n): refuse(f"{n} is not committed as on disk")
     z, m = rd(ZIPN), rd(METN)
     r = run("build_archive.py")
@@ -37,7 +37,9 @@ def gates(argv):
     if rd(ZIPN) != z: refuse("building the archive again gives other bytes")
     r = run("gfl2n_check.py")
     if r.returncode or ", 0 wrong" not in r.stdout: refuse("gfl2n_check.py does not hold: " + r.stdout[-300:])
-    if not rd("lean/build.out").decode().rstrip().endswith("ACCEPTED") or "NOT ACCEPTED" in rd("lean/build.out").decode(): refuse("the Lean build is not ACCEPTED")
+    for L in ("lean/build.out", "lean_formulas/build.out"):
+        if not rd(L).decode().rstrip().endswith("ACCEPTED") or "NOT ACCEPTED" in rd(L).decode(): refuse(f"{L} is not ACCEPTED")
+    if b"HOLD" in rd("make_zenodo_text.py"): refuse("make_zenodo_text.py still carries a HOLD line")
     r = run("make_zenodo_text.py")
     if r.returncode or rd(METN) != m: refuse("make_zenodo_text.py gives another text")
     txt = " ".join(subprocess.run(["pdftotext", PDF, "-"], capture_output=True, text=True).stdout.split())
@@ -51,6 +53,10 @@ def gates(argv):
 def publish(meta):
     spec = importlib.util.spec_from_file_location("dr4rec1pub", HELP); H = importlib.util.module_from_spec(spec); spec.loader.exec_module(H)
     req, API = H.req, H.BASE + "/deposit/depositions"; tok = H.token(); local = {os.path.basename(p): (md5(p), os.path.getsize(p)) for p in SEND}
+    st, mine = req("GET", f"{API}?size=200&sort=mostrecent&all_versions=true", tok, tries=4)
+    if st != 200 or not isinstance(mine, list): sys.exit(f"could not list our depositions [{st}]; nothing made")
+    same = [(d.get("id"), d.get("state"), d.get("submitted")) for d in mine if (d.get("title") or d.get("metadata", {}).get("title", "")).strip().lower() == meta["title"].strip().lower()]
+    if same: sys.exit(f"a deposition of ours with this title exists already {same}; nothing made")
     st, dep = req("POST", API, tok, data={}, tries=1)
     if st not in (200, 201): sys.exit(f"create failed [{st}]; nothing published")
     i, bucket = dep["id"], dep["links"]["bucket"]; print(f"draft {i}", flush=True)

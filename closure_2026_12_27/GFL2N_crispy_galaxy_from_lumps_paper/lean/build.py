@@ -20,5 +20,5 @@ msrc = (here / "GFL2N_MUTATE.lean").read_text().split("\n"); c2, t2 = go("GFL2N_
 err = [int(x) for x in re.findall(r"GFL2N_MUTATE\.lean:(\d+):\d+: error", t2)]; hit = sum(any(a <= e < b for e in err) for a, b in zip(starts, ends))
 say(f"GFL2N_MUTATE.lean: exit {c2}; altered theorems {len(starts)}, refused {hit}"); ok &= c2 == 1 and hit == len(starts) == len(names)
 [say(f"sha256 {hashlib.sha256((here / n).read_bytes()).hexdigest()}  {n}") for n in ("GFL2N.lean", "GFL2N_MUTATE.lean", "make_mutate.py")]
-say("Certifies mathematics and the arithmetic of the words from printed numbers; not the runs, not the physics, no measurement.")
+say("Certifies mathematics and the arithmetic of the words from the numbers of the grade outputs; not the runs, not the physics, no measurement.")
 say("ACCEPTED" if ok else "NOT ACCEPTED"); (here / "build.out").write_text("\n".join(out) + "\n"); sys.exit(0 if ok else 1)
