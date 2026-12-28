@@ -22,42 +22,42 @@
 
 ## All parts, all theories
 
-T1 the law on ordinary matter alone; T2 form B; T3 the action on record, one push for all; T4 GRH6's law, an own push for each halo; T5 the same and only calm charge breaks calm charge; T6 T4 with HOD1's speed limit; T7 ordinary gravity with a cold field, halos as counted; T8 the same, halos tightened; S and P the two sets found here. Parts 1 to 8 and 19 are computed, the others come from the record's own pages ([list](evp1_record.json)). A cell from a run counts only if the run had that set's rules.
+T1 the law on ordinary matter alone; T2 form B; T3 the action on record, one push for all; T4 GRH6's law, an own push for each halo, and only calm charge breaks calm charge; T6 the same with HOD1's speed limit (T5 of the frozen page turned out to be T4, [departure 12](DEPARTURES.md)); T7 ordinary gravity with a cold field, halos as counted; T8 the same, halos tightened; S and P the two sets found here. Parts 1 to 8 and 19 are computed, the others come from the record's own pages ([list](evp1_record.json)). A cell from a run counts only if the run had that set's rules.
 
-| part | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | S | P |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 1 spin of 153 galaxies | ok | ok | ok | ok | ok | ok | **FAILS** | ok | ok | ok |
-| 1b gas-rich dwarfs with curves | ok | ok | ok | ok | ok | ok | **FAILS** | **FAILS** | ok | ok |
-| 2 gas-rich against star-rich discs | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** |
-| 3 gas-rich ultra-diffuse galaxies | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | ok | **FAILS** | **FAILS** |
-| 4 AGC 114905 | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
-| 5 light inside 0.3 Mpc | ok | ok | ok | ok | ok | ok | **FAILS** | **FAILS** | ok | ok |
-| 6 light 0.3 to 1 Mpc, our lone galaxies | **FAILS** | open | ok | ok | ok | ok | ok | ok | ok | ok |
-| 7 light to 2.7 Mpc as printed | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
-| 8 Milky Way | **FAILS** | ok | **FAILS** | **FAILS** | **FAILS** | **FAILS** / strained | ok | ok | ok | ok / **FAILS** |
-| 9 pairs of stars | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| 10 small star clusters | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| 11 ultra-faint satellites | ok | **FAILS** | ok | ok | ok | ok | open | open | ok | ok |
-| 12 planets | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| 13 X-ray clusters | **FAILS** | ok | ok | ok | never run | open / ok | ok | ok | ok | ok |
-| 14 groups | **FAILS** | ok | open | **FAILS** / strained | never run | open / ok | open | open | never run | never run |
-| 15 heavy clusters' shear | **FAILS** | strained | strained | strained | strained | strained | **FAILS** | ok | strained | strained |
-| 16 galaxies inside clusters | open | open | **FAILS** | never run | never run | never run | open | open | never run | never run |
-| 17 colliding clusters | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| 18 microwave background | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| 19 the cosmic amount | ok | ok | ok | ok | ok | ok | ok | ok | ok | ok |
-| 20 a galaxy grown from lumps | open | **FAILS** | open | ok | never run | never run | ok | ok | never run | never run |
-| 21 two galaxies merge | open | open | open | **FAILS** / ok | never run | never run | ok | ok | never run | never run |
-| 22 satellites near a big galaxy | open | open | **FAILS** | ok | never run | never run | ok | ok | never run | never run |
-| *ok* | 5 | 12 | 12 | 14 / 15 | 11 | 11 / 13 | 13 | 15 | 14 | 13 / 12 |
-| *strained* | 0 | 1 | 1 | 1 / 2 | 1 | 1 / 2 | 0 | 0 | 1 | 1 |
-| *fails* | 14 | 6 | 7 | 7 / 5 | 5 | 5 / 4 | 7 | 5 | 3 | 4 / 5 |
-| *open* | 4 | 4 | 3 | 0 | 0 | 2 / 0 | 3 | 3 | 0 | 0 |
-| *never run* | 0 | 0 | 0 | 1 | 6 | 4 | 0 | 0 | 5 | 5 |
+| part | T1 | T2 | T3 | T4 | T6 | T7 | T8 | S | P |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 spin of 153 galaxies | ok | ok | ok | ok | ok | **FAILS** | ok | ok | ok |
+| 1b gas-rich dwarfs with curves | ok | ok | ok | ok | ok | **FAILS** | **FAILS** | ok | ok |
+| 2 gas-rich against star-rich discs | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | **FAILS** |
+| 3 gas-rich ultra-diffuse galaxies | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | ok | ok | **FAILS** | **FAILS** |
+| 4 AGC 114905 | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| 5 light inside 0.3 Mpc | ok | ok | ok | ok | ok | **FAILS** | **FAILS** | ok | ok |
+| 6 light 0.3 to 1 Mpc, our lone galaxies | **FAILS** | open | ok | ok | ok | ok | ok | ok | ok |
+| 7 light to 2.7 Mpc as printed | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** | **FAILS** |
+| 8 Milky Way | **FAILS** | ok | **FAILS** | **FAILS** | **FAILS** / strained | ok | ok | ok | ok / **FAILS** |
+| 9 pairs of stars | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
+| 10 small star clusters | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
+| 11 ultra-faint satellites | ok | **FAILS** | ok | ok | ok | open | open | ok | ok |
+| 12 planets | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
+| 13 X-ray clusters | **FAILS** | ok | ok | ok | never run | ok | ok | ok | ok |
+| 14 groups | **FAILS** | ok | open | **FAILS** / strained | never run | open | open | never run | never run |
+| 15 heavy clusters' shear | **FAILS** | strained | strained | strained | strained | **FAILS** | ok | strained | strained |
+| 16 galaxies inside clusters | open | open | **FAILS** | never run | never run | open | open | never run | never run |
+| 17 colliding clusters | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
+| 18 microwave background | **FAILS** | ok | ok | ok | ok | ok | ok | ok | ok |
+| 19 the cosmic amount | ok | ok | ok | ok | ok | ok | ok | ok | ok |
+| 20 a galaxy grown from lumps | open | **FAILS** | open | ok | never run | ok | ok | never run | never run |
+| 21 two galaxies merge | open | open | open | **FAILS** / ok | never run | ok | ok | never run | never run |
+| 22 satellites near a big galaxy | open | open | **FAILS** | ok | never run | ok | ok | never run | never run |
+| *ok* | 5 | 12 | 12 | 14 / 15 | 11 | 13 | 15 | 14 | 13 / 12 |
+| *strained* | 0 | 1 | 1 | 1 / 2 | 1 / 2 | 0 | 0 | 1 | 1 |
+| *fails* | 14 | 6 | 7 | 7 / 5 | 5 / 4 | 7 | 5 | 3 | 4 / 5 |
+| *open* | 4 | 4 | 3 | 0 | 0 | 3 | 3 | 0 | 0 |
+| *never run* | 0 | 0 | 0 | 1 | 6 | 0 | 0 | 5 | 5 |
 
 ## How wrong would the measurements have to be?
 
-For our law with a supply of 20 (T3 to T6):
+For our law with a supply of 20 (T3, T4, T6):
 
 | part | the miss | for us to be right | is there a sign of it? | by the letter |
 |---|---|---|---|---|
@@ -89,8 +89,8 @@ Drawings of what is wanted, not theories. Supply means cold charge over ordinary
 
 ## What would settle it
 
-1. **Galaxies inside clusters** when only calm charge breaks calm charge (T5). No version of ours lives without it: with the rules as they were they come out about three times too heavy ([GIC1](../../closure_2026_12_27/GIC1_galaxies_in_clusters_all_rules/RESULT.md)). Lane GIC3 is running it now, with another breaking speed than T5's.
-2. **One law, one program, all parts.** T5 has six cells that were never run and T6 four.
+1. **Galaxies inside clusters under the full law.** With the law cut short they come out far too heavy inside, whichever way the breaking rule reads: 0.48 to 0.53 dex when broken charge breaks calm charge ([GIC1](../../closure_2026_12_27/GIC1_galaxies_in_clusters_all_rules/RESULT.md)), 0.30 to 0.55 dex when only calm charge does ([GIC3](../GIC3_galaxies_when_only_calm_breaks_calm/RESULT.md), graded after this page was first public, DOES NOT on canonical and on alt). The line is 0.075, so the miss is 2 to 3.5 times the mass, and no error in the data excuses that. The full law has a wall, a price for breaking and healing, which those runs did not have. [LTS1](../LTS1_the_last_two_sets_each_as_one/FROZEN_CRITERIA.md) is running it on alt, for T6 and for a sister set.
+2. **One law, one program, all parts.** T4 has one cell that was never run, T6 six.
 3. **Gas maps of the ultra-diffuse galaxies,** for their tilts. If those turn out right, no version here is left.
 4. **The far light round galaxies that are truly alone.** Too few lenses have exact distances today (ENV2).
 
