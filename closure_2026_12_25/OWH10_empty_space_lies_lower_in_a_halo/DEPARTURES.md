@@ -32,6 +32,8 @@ The computer went down at 10:24. The two lone galaxies under way (canonical, 2.5
 
 Seen in them before that, and worth saying: the wall squeezes the outer edge of the resting charge inward, and it swings back. The miss next to the edge rose to 0.056 dex at 1e11 Msun (1.5 billion years) and was down to 0.025 at 2.0; at 1e10 it rose to 0.047 (about 1.0) and was within 0.03 afterwards. The page's line is 0.05 over the last billion years, so nothing is decided by this. A copy with the wall further out was begun outside this folder, for comparison only. It was lost as well and is not taken up again. The wall is where the page put it.
 
+**D8, 28 December, after everything, no vote.** The controls that D7 compares with had not become one galaxy: 375 kpc apart in the finer run on canonical, 148 on alt ([count](../../closure_2026_12_24/OWH9_a_push_that_sees_every_lump/owh9_apart.out)). D7 did not ask for that and should have. Its reading on canonical stands by its letter and is marked on the result page as no like-for-like comparison.
+
 Termination line: OWH10 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
 **D5, 25 December, afternoon.** A note was added beside the lane, [LOWEST_STATE.md](LOWEST_STATE.md): sums on paper on the new energy. No run, line or word of the vote depends on it. It was written after the four lone galaxies (known answer 5: all pass) and two falls had been read.

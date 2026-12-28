@@ -116,4 +116,6 @@ The page asks for two falls of each ending once more, with half of every step an
 
 **D11, 27 December, evening, after the vote and no part of it.** [owh9_where.py](owh9_where.py) counts from the stored places how much calm charge lies beyond the edge of the resting halo, for this lane, OWH10 and the controls. No line was set beforehand, and no word depends on it.
 
+**D12, 28 December, after the finer runs and no part of any vote.** One finer run missed by 0.52 dex, because its two galaxies had parted. [owh9_apart.py](owh9_apart.py) counts from the stored places, for this lane, OWH10 and the controls, whether the two galaxies end as one (their stars' median places closer than 5 kpc) and whose charge is whose. The page's line does not ask for it: it reads the pull about one galaxy, for the ordinary matter about it. The words stay what the letter gives; the result page says in its title what they leave out.
+
 Termination line: OWH9 departures; information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
