@@ -36,3 +36,9 @@
 Lone galaxies, their light, groups, clusters and ellipticals in round lumps read the mass inside r whatever the reach, so they are not asked again. Nothing here is run in motion.
 
 Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+
+## Addendum, written AFTER the grading (28 December 2026). No line above is changed
+
+1. **The row of light clusters asks at the wrong places.** All rows keep the galaxies at 1 to 2 Mpc from the middle, and Z1 takes the worst place. The main cluster's edge (r200) is at 2.1 Mpc, that of a cluster of 10^13.5 Msun of ordinary matter at 1.2 Mpc. So this row judges galaxies up to 1.65 times the edge. I should have seen it before. By the letter the row counts all the same. `after_places.py` asks again at the matching places, 0.56 to 1.12 Mpc, without a vote.
+2. **Joining the bunching files:** the heading that names the reach was missing at first, so the grading said NOT RUN for two letters of the row of 70 kpc. The heading was added, the grading program was not touched.
+3. **Holes on finer cells** (`after.py`, no vote): all cases that had a hole, and the first of every five, with cells half as wide.

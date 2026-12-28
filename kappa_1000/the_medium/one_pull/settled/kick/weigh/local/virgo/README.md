@@ -4,7 +4,7 @@
 
 On canonical it misses HARD PRESSED by a hair: chance 0.0016, line 0.00135. The word stays CANNOT TELL.
 
-**What the galaxies do say:** a reach of 400 kpc is RULED OUT on both footings, and so is a smoothing of 10 kpc. **A reach of 100 kpc or less passes untouched.** So Virgo does not kill the action. It pushes one of its two hand-set lengths down.
+**What the galaxies do say:** a reach of 400 kpc is RULED OUT on both footings, and so is a smoothing of 10 kpc. **A reach of 100 kpc or less passes untouched by Virgo** (but at 50 kpc the action fails elsewhere, see below). So Virgo does not kill the action. It pushes one of its two hand-set lengths down.
 
 Lines first: [LINE_VIRGO.md](LINE_VIRGO.md), committed before any line width of a disc in Virgo was opened. Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -47,7 +47,7 @@ Beside, no vote ([reach_bunch.out](reach_bunch.out)). **In program one a shorter
 | 100 kpc | 0.716 / 0.699 | 0.682 / 0.653 |
 | 50 kpc | 0.800 / 0.785 | 0.682 / 0.653 |
 
-Still STRAINED, still below 1. Program two sees no change. So a reach of about 100 kpc is where the action sits best today: Virgo presses on longer ones, and in program one bunching speaks against shorter ones.
+Still STRAINED, still below 1. Program two sees no change. **Overlooked at first, added the same day: with 50 kpc the check that the switch weighs right FAILS on canonical,** 24 per cent off in the worst of 2,352 waves around a galaxy of 10^11.5 Msun (alt 0.03). With 100 kpc it is 0.01 per cent. So 50 kpc is not open on canonical. [All checks with 100 kpc](../reach100/README.md): it passes, and so does 70. So a reach of about 100 kpc is where the action sits best today: Virgo presses on longer ones, and in program one bunching speaks against shorter ones.
 
 On the page before, galaxies in heavy clusters also passed with 100 kpc. **But the reach is then chosen to fit,** after 400 kpc failed and 200 kpc came under pressure. That is a price, not a success.
 

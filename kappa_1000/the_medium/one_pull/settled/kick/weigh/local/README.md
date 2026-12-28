@@ -69,7 +69,7 @@ How far the pull of a disc lies under the law's, in per cent, mean over places 1
 | 1e11 | 0 (0) | 8 to 14 (0) | 27 to 37 (0) |
 | 10^11.5 | 0 (0) | 0 (0) | 3 to 7 (0) |
 
-**So small discs inside clusters should turn too slowly for the law from about 10 kpc outward.** That can be looked for, and it can rule this version out. **Looked for on 28 December in 55 small discs of Virgo: [CANNOT TELL on canonical, HARD PRESSED on alt, FRAGILE; a reach of 400 kpc ruled out, 100 kpc or less untouched](virgo/README.md).** At 1 Mpc from the middle the smallest galaxy has almost no closed surface left, in program two none.
+**So small discs inside clusters should turn too slowly for the law from about 10 kpc outward.** That can be looked for, and it can rule this version out. **Looked for on 28 December in 55 small discs of Virgo: [CANNOT TELL on canonical, HARD PRESSED on alt, FRAGILE; a reach of 400 kpc ruled out, 100 kpc or less untouched](virgo/README.md).** With 50 kpc the weighing check fails on canonical. **With 100 kpc everything was asked again: [YES, AT A PRICE](reach100/README.md), and discs inside clusters pass with room.** At 1 Mpc from the middle the smallest galaxy has almost no closed surface left, in program two none.
 
 ## What it means
 
