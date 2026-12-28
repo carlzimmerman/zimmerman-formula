@@ -36,7 +36,7 @@ It sits in one function, `start` of [TCL2's library](../../closure_2026_12_22/TC
 | lane | how it stands |
 |---|---|
 | **[GRH6](../../closure_2026_12_27/GRH6_the_law_in_full/RESULT.md)**, second program | Its groups missed on canonical by 0.004 dex (+0.104, line 0.10). With the exact start they stand at +0.067 and would agree. **Its words stay:** canonical fails by the mergers of 3e11 Msun as well, in both programs. |
-| **[SZE1](../../closure_2026_12_24/SZE1_clusters_when_breaking_costs/RESULT.md)** | **One program, this start.** Canonical is IN DOUBT by a hair, on the too heavy side, where the exact start pushes further. Alt's THEY STILL COME OUT has no check with the exact start. |
+| **[SZE1](../../closure_2026_12_24/SZE1_clusters_when_breaking_costs/RESULT.md)** | **One program, this start.** Canonical is IN DOUBT by a hair, on the too heavy side, where the exact start pushes further. Alt's THEY STILL COME OUT has no check with the exact start. Its question is asked again by the later law in full, which has a price of its own for breaking out of a halo: in GRH6 clusters fit in both programs, one of them with the exact start. |
 | **[GWP15](../../closure_2026_12_23/GWP15_clumping_under_the_final_law/RESULT.md)** | **One program, this start,** for its young halos. Both words are FRAGILE already. |
 | GWP5, GWP6, GWP7, GWP10, RFM3's profiles, STO2, and the smooth ball TCL3 checks its three-dimensional program with | One program or a part of a second. Older forms of the law, or closed; none is in use. GWP6, GWP7 and GWP10 also fail on galaxies, which do not use this start. |
 | GWP1 to 4, 9, 11 to 14, DHC2, HOD3, KNP1, STO1, TCL2 | The second program of each uses the exact start, so a word both gave stands on both starts. Where the two differ on groups or clusters, the start is the first thing to look at. |
@@ -54,6 +54,6 @@ It sits in one function, `start` of [TCL2's library](../../closure_2026_12_22/TC
 - Expected beforehand: the start did it 0.55 / 0.45; the second program's tipping point 0.5 / 0.35.
 - Departure: the second program's runs were stopped once and taken up again with four processes in place of two; finished runs were kept.
 
-**What a next step could be:** SZE1 and GWP15 once more with the exact start, on a page of their own. A program for round groups or clusters written from now on should take the exact start.
+**What a next step could be:** GWP15 once more with the exact start, on a page of its own; SZE1 hardly needs it, for the reason in the list. A program for round groups or clusters written from now on should take the exact start.
 
 Termination line: GRG1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
