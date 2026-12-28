@@ -23,7 +23,7 @@ Change of all mass inside the half-light radius, in the cluster less alone, dex.
 | 1e11, 1500 to 300 | +0.296 | +0.314 | +0.341 |
 | 1e11, 1000 to 150 | +0.487 | +0.510 | +0.545 |
 
-- **Not near the line.** The best entry is four times the line. From 80 to 160 thousand charges nothing moves by more than 0.005.
+- **Not near the line.** The best entry is about four times the line. From 80 to 160 thousand charges nothing moves by more than 0.006.
 - **The rows do not help.** Half the calm charge in the cluster still gives +0.38 to +0.42. A line of rest twice as high: +0.42 to +0.50. More of the cluster's charge in galaxies: +0.50 to +0.56.
 - **Hardly any calm charge is needed to do the harm** (beside, no vote, 40,000 charges, the heavier galaxy). With none: -0.04 to 0.00, GIC1's look again. With **an eighth** of what GIC2's clusters hold: +0.12 to +0.14, already over the line.
 - **How it goes.** Half of the galaxy's charge is broken after 1.1 to 2.2 billion years, 0.69 to 0.95 of it at the end; between a half and three quarters of that is done by the cluster's loose calm charge, the rest by calm charge in other galaxies. Broken charge has lost its push, sinks and piles up in the middle.
