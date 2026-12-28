@@ -1,6 +1,6 @@
 # GFL2N: the paper on GFL2 + GFL2B + GFL2C (a lone galaxy grown out of lumps)
 
-2026-12-27. **Version 1.0, finished, NOT deposited: that needs Carl's own yes.** The word "Crispy" in the title is Carl's choice. Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 are FITTED; footings never pooled. A blind writer of any test of this kind must not open this folder.
+2026-12-27. **Version 1.0, to Zenodo on Carl's decision of 27 December.** The word "Crispy" in the title is Carl's choice. Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 are FITTED; footings never pooled. A blind writer of any test of this kind must not open this folder.
 
 - `galaxy_from_lumps_2026.tex` / `.pdf`: the paper, six pages. Built with `tectonic galaxy_from_lumps_2026.tex`.
 - `gfl2n_readings.py` -> `gfl2n_readings.json`: the last 1 Gyr of readings of every run in the tables, taken from the stored runs.
@@ -20,8 +20,10 @@ A reader that had not written it went through the text against all the result pa
 - Three of the alt rows that count as on are outside at the last reading.
 - That the push has one answer was tested, not proved; the theorem cited for it is about something else.
 
-## Before a deposit
+## The deposit
 
-1. Carl's yes. Then take "Draft for the author's reading, not deposited" off the date line and build again.
-2. Lean certificates for the formulas used, as house rules ask of a deposit: none made yet.
-3. The text for the record and the deposit kit: not written. Never test a kit's --publish.
+Carl decided on 27 December 2026 that version 1.0 goes to Zenodo as a new standalone record ([decision](CARLS_DECISION_GFL2N_ZENODO.md)); the session that watched GFL2C sends it, the one that finished the text does not. Draft line taken off, Lean paragraph added, PDF built again (`SOURCE_DATE_EPOCH=1798329600 tectonic --only-cached`).
+
+- `lean/`: `GFL2N.lean`, 14 statements (the law's one positive answer; every word from the printed numbers by the rules), `GFL2N_MUTATE.lean` (made by `make_mutate.py`, all 14 refused), `build.py` -> `build.out` ACCEPTED. In the archive.
+- `lean_formulas/` (the other session's proofs of the formulas of sections 1 and 2): not committed, not in the archive; its build said NOT ACCEPTED at 20:07 (GFL2N_Main).
+- `make_zenodo_text.py` -> `GFL2N.zenodo.json`; `GFL2N_publish.py`: sends the record once, gated on the decision, the build, the check, the archive and the Lean build.
