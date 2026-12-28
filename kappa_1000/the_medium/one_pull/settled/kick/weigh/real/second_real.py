@@ -4,8 +4,9 @@ import os, pathlib, sys
 for v_ in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'): os.environ.setdefault(v_, '1')
 HR = pathlib.Path(__file__).resolve().parent; mine_ = sys.argv[1:]; sys.argv = ['x', 'none']; sys.path.insert(0, str(HR)); import galaxy
 p = HR.parent / 'second_weigh.py'; MY_TEXT, MY_FILE = p.read_text(), __file__; __file__ = str(p); exec(compile(MY_TEXT[:MY_TEXT.index("if __name__ == '__main__' and mine[0] == 'known'")], str(p), 'exec')); __file__ = MY_FILE
-BASE.update(nb=320, nd=2000, spin=.002, size=1., rest=1.); SEVEN = (10., 10.25, 10.5, 10.75, 11., 11.25, 11.5); ALL13 = tuple(np.arange(9., 12.001, .25)); NINE = (9.5, *SEVEN, 12.); GOT = []
-REAL = dict(main={}, off=dict(lo=99., hi=99.), nopush=dict(push=0), wide=dict(size=1.6), small=dict(size=1 / 1.6), near=dict(rest=.5), far=dict(rest=2.), narrow=dict(wid=1 / 6, nr=260), broad=dict(wid=2 / 3), before=dict(lo=12.75, hi=13.25), v250=dict(v=250.), v350=dict(v=350.), early=dict(when=4.), late=dict(when=1.), fine=dict(nr=260))
+BASE.update(nb=320, nd=2000, spin=.002, size=1., rest=1., seed=0); SEVEN = (10., 10.25, 10.5, 10.75, 11., 11.25, 11.5); ALL13 = tuple(np.arange(9., 12.001, .25)); NINE = (9.5, *SEVEN, 12.); GOT = []
+REAL = dict(main={}, off=dict(lo=99., hi=99.), nopush=dict(push=0), wide=dict(size=1.6), small=dict(size=1 / 1.6), near=dict(rest=.5), far=dict(rest=2.), narrow=dict(wid=1 / 6, nr=260), broad=dict(wid=2 / 3), before=dict(lo=12.75, hi=13.25), v250=dict(v=250.), v350=dict(v=350.), early=dict(when=4.), late=dict(when=1.), fine=dict(nr=260),
+    steps=dict(sub=32), narrow_steps=dict(wid=1 / 6, nr=260, sub=32), **{f'draw{i}': dict(seed=i) for i in (1, 2, 3)}, **{f'grain{i}': dict(seed=i, nd=6000) for i in (1, 2, 3)})      # added after the first runs, no vote: four times finer steps for matter; other draws of the cold shells' spins; the same with three times the cold shells
 _weighed = weighed
 def weighed(k):
     """the spin a shell gets where it turns round: enough to rest at its measured radius, by the law's pull there or all matter's, whichever is greater"""
@@ -16,6 +17,7 @@ def weighed(k):
     R(f'Lb[nw] = {k["spin"]!r} * pb[nw] * Rb[nw]**3', 'Lb[nw] = spin_(np.minimum(SEAT[nw], .7 * Rb[nw]), g_ * fb * mb[nw], lambda x: g_ * inside(x, Rc, dc, t, 1 - fb) / x**2)')
     R('    def self_(R, d):', f'    SEAT = galaxy.seat(fb * mb * 1e10, Mb, {k["size"]!r}, {k["rest"]!r})\n    def spin_(x, n, cold): own = n * x / (x * x + 1)**1.5; return (own + np.maximum(law(n / x**2, a0) - n / x**2, cold(x))) * (x * x + 1)**2 / x\n    def self_(R, d):')
     R('P4 = np.array([30., 100., 300., 1000.])', 'P4 = np.array([30., 100., 300., 15.])'); R('    TRACK.extend(TR);', '    TRACK.extend(TR); GOT.append(np.column_stack([fb * mb * 1e10, SEAT, Rb]));')
+    R('default_rng(11)', f'default_rng({11 + k["seed"]})')
     return s
 def one(j):
     f, lm, zc, o = j; k = dict(BASE, **o); av, sys.argv = sys.argv, ['x']; ns = {'__name__': 'x', 'KEEP': [], 'TRACK': [], 'GOT': [], 'Weigher': Weigher, 'galaxy': galaxy}; exec(compile(weighed(k), 'second', 'exec'), ns); sys.argv = av; J_ = (f, 10**lm, 5.41, 10., .1, 1, zc, k['nb'], k['nd'], k['nr'])
@@ -30,7 +32,7 @@ if __name__ == '__main__':
                 if o[1] is None: print(j[:2], 'STOPS', o[2]); continue
                 s = S_[0]; M = 10**j[1]; m, sd = o[1][1:3]; i = np.argsort(s[:, 2]); own = np.cumsum(np.diff(np.append(0, s[:, 0]))[i]); print(f'(c) program two, {j[0]}, 10^{j[1]:g} Msun: radius with a tenth, half, nine tenths, one and a half times the named mass inside: ' + '; '.join(f'{np.interp(q * M, s[:, 0], s[:, 1]):.2f} asked, {np.interp(q * M, own, s[i, 2]):.2f} today' for q in (.1, .5, .9, 1.5)) + f' | pull over the law\'s at 15 kpc {m[3]:.3f} +- {sd[3]:.3f}, 30: {m[0]:.3f}, 100: {m[1]:.3f} | {o[5]:.0f} s', flush=True)
         sys.exit()
-    FT = mine_[1:] or ['canonical', 'alt']; out = {}; ms = ALL13 if n in ('main', 'off', 'nopush') else NINE; tag = f'real_{n}' + ('' if len(FT) == 2 else '.' + FT[0]); print(f'== {n}: {REAL[n] or "the graded clock"}', flush=True)
+    FT = mine_[1:] or ['canonical', 'alt']; out = {}; ms = ALL13 if n in ('main', 'off', 'nopush') else SEVEN if n[:4] in ('draw', 'grai') else NINE; tag = f'real_{n}' + ('' if len(FT) == 2 else '.' + FT[0]); print(f'== {n}: {REAL[n] or "the graded clock"}', flush=True)
     with Pool(NW) as p_:
         for j, o, K, Tq, S_ in p_.imap(one, [(f, float(x), REAL[n].get('when') or zg(x), REAL[n]) for f in FT for x in ms], chunksize=1):
             k = f'{j[0]} {j[1]:.2f}'

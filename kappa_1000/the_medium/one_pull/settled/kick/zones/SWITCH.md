@@ -2,7 +2,7 @@
 
 **No. NO SWITCH IS QUICK ENOUGH, by the lines fixed beforehand, on both footings and in two new programs that agree, FRAGILE. A switch that answers at once keeps the heart of a galaxy right, and clusters stay right too. But the outer disc still loses the law. Gas discs in clusters should then turn about 18 per cent slower than those outside, and they do not. The way out left open on [the zones page](README.md) is closed, unless the cold dark energy a galaxy has driven out comes back whole. [It does not](BACK.md), run the same day: 2 to 4 per cent of it is back inside 30 kpc.**
 
-**Added the same day:** [a zone that travels with its galaxy](travel/README.md) lets the discs pass, but its edge pushes too hard on the gas of clusters if the switch reads ordinary matter. Read from all matter, it [was run whole and fails as tested](../weigh/README.md), fragile: the push gathers in thin layers and galaxies lose their one steady pull. Very compact model galaxies mostly keep it (no vote).
+**Added the same day:** [a zone that travels with its galaxy](travel/README.md) lets the discs pass, but its edge pushes too hard on the gas of clusters if the switch reads ordinary matter. Read from all matter, it [failed at first](../weigh/README.md), with model galaxies far too wide. [With galaxies of measured size](../weigh/real/README.md) nothing fails in both programs, but it is not clean either: STRAINED or CANNOT TELL, fragile, and about one galaxy in six loses its one steady pull to the push of the switch (no vote).
 
 **Yesterday's program one was wrong here.** It said the zone follows the galaxy. Its own grid had carried the zone along.
 
