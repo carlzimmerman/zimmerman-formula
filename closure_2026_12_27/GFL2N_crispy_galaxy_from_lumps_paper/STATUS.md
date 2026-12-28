@@ -1,5 +1,7 @@
 # GFL2N: the paper on GFL2 + GFL2B + GFL2C (a lone galaxy grown out of lumps)
 
+**Version 1.1, published on Zenodo on 27 December 2026 (EST), on Carl's decision: [10.5281/zenodo.25704055](https://doi.org/10.5281/zenodo.25704055).** New title, "A Lone Galaxy Grown out of Lumps Settles on the Law of Galaxies, in the Slow Limit"; otherwise version 1.0. Files read back equal (`GFL2N_record_v1_1.json`). What follows was written for version 1.0.
+
 2026-12-27. **Version 1.0, published on Zenodo on 27 December 2026, on Carl's decision: [10.5281/zenodo.25702260](https://doi.org/10.5281/zenodo.25702260).** What is up cannot be changed; an error found from here on goes into a new version. The word "Crispy" in the title is Carl's choice. Information only; adopts nothing; changes no gate word. kappa = 1/2 and 5.41 are FITTED; footings never pooled. A blind writer of any test of this kind must not open this folder.
 
 - `galaxy_from_lumps_2026.tex` / `.pdf`: the paper, six pages. Built with `tectonic galaxy_from_lumps_2026.tex`.
