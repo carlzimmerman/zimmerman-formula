@@ -8,5 +8,5 @@ h=[x for x in w if 'rf/R25' in x][0]; a,b=h.index('rf/R25'),h.index('Vmax'); pri
 for x in w:
     m=re.match(r'\s*(N|U|V)\s?(\d{3,5})\b',x)
     if m and len(x)>60:
-        p=x[:b-1].split(); o.append((m[1]+m[2],x[8:22].strip(),x[29:33].strip(),p[-2],p[-1]))
+        p=x[:b-1].split(); o.append((m[1]+m[2],x[8:22].strip(),x[29:33].strip(),p[-2],p[-1],(re.search(r'\d+\.\d+\s+\S+\s+(-?\d+)\b',x[20:]) or ['',''])[1]))
 csv.writer(open(S + 'rubin_rows.csv','w')).writerows(o); print(len(o),o[23],[q for q in o if q[0] in('N4374','N4477')])
