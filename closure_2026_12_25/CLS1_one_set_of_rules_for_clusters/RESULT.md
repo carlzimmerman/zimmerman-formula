@@ -112,8 +112,23 @@ Two of B's clusters go through each other head on. Line: they pass if the cold p
 ## How far to trust it
 
 - **Changed on the way, all told in the departures:** a known answer's line (D1), a scene of a known answer (D2), a faster sum (D5), rows added to C after a look at its runs (D6), a memory limit (D9), how the two programs join (D10), a row that leaves out starts whose heavy body went off with a small group (D11), crossings of D stored one by one (D12), LCL1 stopped without a vote (D13).
-- **Rows still to come:** reading J of test B, in both programs, which runs now. A row can mark a word FRAGILE and cannot make it better; this page gets an addendum when it is in. Another draw of the meetings, which the page does not ask for, was not run.
+- **Reading J of test B is in, in both programs, and turns no word** (addendum of 27 December, below). Another draw of the meetings, which the page does not ask for, was not run.
 - **In the second program** one known answer, (g), was missed at first. A fault in how it finds a halo's middle was mended; the first half of (g) is now asked only of charge that is still calm, since 40 per cent of the small halo broke by rule 3. By the page's own line it would still miss (0.596 against 0.8). Its first outputs are kept.
 - **Expected on the page:** A 0.85, B 0.55, C 0.9, D 0.95, all four 0.4. C was expected to hold and did not.
+
+## Addendum, 27 December: reading J of test B is in and turns nothing
+
+In the vote (reading N) a small halo that comes to rest in the middle of a great one keeps its own push for good. In reading J it takes the great one's push. J was run on the first start of each kind and is held against the same two starts in N. This page first said that these rows were still to come. No word above has changed.
+
+| errors at 100 / 300 kpc, two starts | reading J | reading N | ordinary halos | word in J and in N |
+|---|---|---|---|---|
+| first program, canonical | -5.02 / +3.06 | -5.05 / +2.97 | -3.64 / +3.06 | IN DOUBT |
+| first program, alt | -5.12 / +3.08 | -4.93 / +3.17 | -3.73 / +3.06 | IN DOUBT |
+| second program, canonical | -2.43 / +1.68 | -2.32 / +1.73 | -0.33 / +2.38 | COME OUT |
+| second program, alt | -2.03 / +2.01 | -1.95 / +2.01 | -0.37 / +2.37 | COME OUT |
+
+- **The page expected J to lean to too light. It does not:** at 100 kpc it moves the clusters by 0.03 errors to the light side in one of the four cases and by 0.08 to 0.19 to the heavy side in the other three. Two starts of one kind differ by far more. This choice in the rules hardly matters here.
+- **In the first program these two starts alone already read IN DOUBT in N,** too heavy at 100 kpc, and ordinary halos miss the line on them there too (-3.64 and -3.73). The vote stands on all four starts.
+- **B stays FRAGILE for the reasons already given:** in the first program the masses 20 per cent lower and D11 on canonical, the body as centre on alt; in the second program the masses on both. With this the last row the page names for B is in.
 
 CLS1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
