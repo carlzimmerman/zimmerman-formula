@@ -16,7 +16,7 @@ size = lambda b: (hashlib.md5(b).hexdigest(), len(b))
 def gates():
     if os.path.exists(REC): refuse("already published")
     for n in (*SEND, "galaxy_from_lumps_2026.tex", "GFL2N.zenodo.json", "GFL2N_record.json", "build_archive.py", "make_zenodo_text.py", "gfl2n_check.py", "archive_files/README.md", DEC, os.path.basename(__file__)):
-        if head(n) != rd(n): refuse(n + " is not committed as on disk")
+        if any(subprocess.run(["git", "-C", ROOT, *c, f"{REL}/{n}"], capture_output=True).returncode for c in (("ls-files", "--error-unmatch"), ("diff", "--quiet", "HEAD", "--"))): refuse(n + " is not committed as on disk")          # git diff, since the archive is kept by git-lfs
     if str(OLD).encode() not in rd(DEC) or TITLE.encode() not in rd(DEC): refuse("the decision does not name the record and the title")
     z, m = rd(SEND[0]), rd("GFL2N.zenodo.json"); a, b, c = run("build_archive.py"), run("make_zenodo_text.py"), run("gfl2n_check.py")
     if a.returncode or "unpacked: ALL GOOD" not in a.stdout or rd(SEND[0]) != z: refuse("the archive does not build again to the same bytes: " + (a.stdout + a.stderr)[-300:])
