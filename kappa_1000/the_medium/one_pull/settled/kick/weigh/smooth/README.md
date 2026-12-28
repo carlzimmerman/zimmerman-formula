@@ -6,7 +6,7 @@
 
 **What it is:** the clock no longer looks at the matter on the spot. It weighs **all matter inside the closed surface of equal potential** through a place, as a body falling freely with it would. On below 10^12.32 Msun, off above 10^12.72.
 
-**What it costs:** the rule is not local. A whole surface is weighed at once. I give an energy for it, and the push follows from that energy, but no local action. Without one it is a recipe, not a theory.
+**What it costs:** the rule is not local. A whole surface is weighed at once. I give an energy for it, and the push follows from that energy, but no local action. Without one it is a recipe, not a theory. (Since then: [a near one](../local/README.md).)
 
 **How firm:** not a full three-dimensional run. The bunching test looks at waves on round lumps, the galaxies are round and alone. A third try after a failure, with known data. The rule was changed three times by hand before the runs it was graded on, each time because a by-hand check showed a new way to bunch matter ([LINE_SMOOTH.md](LINE_SMOOTH.md) says when and why). The third change came after I had read the bunching tests, before any run of a galaxy inside a cluster. Not reviewed by a second reader. Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
 
@@ -69,7 +69,7 @@ The rows that move the step have their own N, W, E and T ([rows_rest.out](rows_r
 ## What it means
 
 - **The weak point of the last page is gone in these runs.** There the push threw out about one galaxy in six.
-- **The switch now has a shape that can be calculated further.** The next hard question is a local action whose switch does this, or a proof that there is none.
+- **The switch now has a shape that can be calculated further.** The next hard question is a local action whose switch does this, or a proof that there is none. **Looked for the same day: [found, at a price, fragile](../local/README.md).**
 - **Then a full three-dimensional run.** Only that can say whether anything bunches.
 - **No win for the law.** Ordinary halos fit the same light (chi-square 6.9 against 3.9 to 5.2, not a real difference). Two ends of the step, a mark, a kick and the cold share are set by hand.
 - **Kappa is not derived.** Nothing here touches it.

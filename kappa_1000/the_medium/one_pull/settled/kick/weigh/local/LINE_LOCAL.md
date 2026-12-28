@@ -60,3 +60,11 @@ I know the last page's numbers. N with long waves gave 0.66 there without these 
 **What a yes would not be:** a finished theory. No one has shown that the whole action behaves in motion, and the clock's memory (settled, kick, mark) is taken over as it was.
 
 Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+
+## Addendum, written AFTER the runs (27 December 2026, late evening). No line above is changed
+
+1. **The distances by hand in point 6 are wrong.** For 1e11 Msun at 1.5 Mpc the programs give, toward the cluster: Lr = 200 kpc **78 and 66 kpc** (program one, two), not 110. Whole pull, no reach **14 and 12**, not 70. Free fall (last page) 78 and 68. The choice Lr = 200 was made on the wrong numbers. It was not changed afterwards.
+2. **No closed surface.** Close to the cluster's middle a small galaxy can have no closed surface of W at all. The lines did not say what then holds. Both programs: nothing lit, law off, no push.
+3. **The step inside.** Far out (1.5 to 2 Mpc) the surface of a galaxy of 10^11.5 Msun (canonical) can itself hold more than the step allows. Such places are left out: 12 in all, 8 in the row Lr = 100 kpc and 4 in the row of clusters of 1e14 Msun. None in the main row.
+4. **The known answer for P cannot be had as written.** Without l and Lr the surfaces are those of the whole pull, the last page's were those of free fall. The two are not the same thing, so there is nothing to compare. What is left is the round known answer of `surfaces.py`, and the two programs against each other.
+5. This addendum and the mended programs should have been committed before the graded runs. They were not: they are committed together with the result.
