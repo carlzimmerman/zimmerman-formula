@@ -33,7 +33,7 @@ def gates(argv):
         if not as_committed(n): refuse(f"{n} is not committed as on disk")
     z, m = rd(ZIPN), rd(METN)
     r = run("build_archive.py")
-    if r.returncode or "unpacked: ALL IN ORDER" not in r.stdout: refuse("the archive does not build: " + (r.stdout + r.stderr)[-400:])
+    if r.returncode or "unpacked: ALL GOOD" not in r.stdout: refuse("the archive does not build: " + (r.stdout + r.stderr)[-400:])
     if rd(ZIPN) != z: refuse("building the archive again gives other bytes")
     r = run("gfl2n_check.py")
     if r.returncode or ", 0 wrong" not in r.stdout: refuse("gfl2n_check.py does not hold: " + r.stdout[-300:])
