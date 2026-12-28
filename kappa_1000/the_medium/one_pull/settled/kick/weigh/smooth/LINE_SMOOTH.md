@@ -57,3 +57,15 @@ I know all pages before. In round runs this reading equals the mass inside, so *
 **Expected:** N PASS 0.8. R PASS 0.75. H2 STRAINED in program one 0.9 (the old clock is 11 per cent late by itself). L AGREES 0.85. T CURED 0.95. E PASS 0.8. Z3 no failure 0.75. P PASS 0.35, STRAINED 0.55. FOUND 0.25, FOUND STRAINED 0.4, NO 0.35.
 
 Information only; adopts nothing; no gate word moves; kappa = 1/2 and 5.41 FITTED; footings never pooled.
+
+## Changed before any graded run
+
+Checking the push against the energy showed me a second kind of bunching that the lines above do not see, and it needs no wave. If the cold pull is counted first and the law comes on afterwards, the price is highest half way. The push then points outward inside the turning shell and inward outside it, up to 3 times the pull in groups and 50 to 60 times far out in a galaxy of 10^11.5 Msun. **Matter would be driven into a wall** ([wall_by_hand.out](wall_by_hand.out)).
+
+- **New: the two actions are mixed.** Where the switch is on by h, the action is h parts of the law's and 1 - h parts of ordinary gravity's. The price is then h times one number and has no hill. No new number comes in. The pull A solves A - h a0 A/(a0 + A) = ordinary pull + (1 - h) cold pull, and it is never over the larger of the two pulls.
+- By hand the push then only points inward in groups and clusters, at most 1.3 times the pull there. Far out in a galaxy of 10^11.5 Msun it is -0.10 to +0.51 (canonical), -0.15 to +0.51 (alt).
+- **New letter W, wall:** greatest outward push inside an inward one, over the pull there, over the four lumps of that page: PASS to 0.3, STRAINED to 1, FAIL above. **Known: PASS.**
+- **E and T with the push counted.** The push is smooth here and the hot gas feels it. Without it: told beside.
+- **For the rows** R is H1 of LINE_REAL with the lost stars added, from one draw: PASS 0 of 7, STRAINED 1, FAIL 2 or more.
+- **Beside, no vote:** row `wall`, the old order (cold pull first).
+- Known answers: with the new options off `weigh.c` gives an old run back digit for digit; push against the energy added up again and between the two programs: [known_smooth.out](known_smooth.out), all within 0.3 per cent. One galaxy (1e11 Msun, canonical) was run to see that the program works: 100 kpc 0.998 +- 0.000 of the law.
