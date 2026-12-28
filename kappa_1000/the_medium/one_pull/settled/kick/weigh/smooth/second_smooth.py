@@ -30,4 +30,6 @@ def weighed(k):
     return s.replace('WG = Weigher(', 'Weigher.mix = 1; WG = Weigher(')
 def one(j):
 ''')
+R_("if __name__ == '__main__':", "__file__ = FILE_      # the workers load the file named here: it must be this one\nif __name__ == '__main__':")
+R_("exec(compile(weighed(k),", "src = weighed(k); assert k['mix'] == 0 or 'Weigher.mix = 1' in src; exec(compile(src,")
 exec(compile(t_, str(p_), 'exec')); __file__ = FILE_
