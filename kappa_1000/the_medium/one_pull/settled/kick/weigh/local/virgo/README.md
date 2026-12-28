@@ -57,7 +57,7 @@ On the page before, galaxies in heavy clusters also passed with 100 kpc. **But t
 - **Where a disc is along the line of sight is assumed,** not measured. That is the difference between KIND and PLAIN, and it decides the word.
 - **The mass of Virgo decides it too.** From 1.1e14 to 6.4e14 Msun is what the literature spans, as I remember it, not looked up for this page.
 - Below 1e9 Msun the loss is taken as at 1e9, which is kind to the action.
-- Line widths, not curves. A curve at 5 to 15 kpc in a dozen of these discs would be sharper.
+- Line widths, not curves. A curve at 5 to 15 kpc in a dozen of these discs would be sharper. [Looked for](curves/README.md): 34 of the 55 have a curve or a gas map, but those of the smallest discs end at 1 to 3 kpc.
 
 ## Slips
 
