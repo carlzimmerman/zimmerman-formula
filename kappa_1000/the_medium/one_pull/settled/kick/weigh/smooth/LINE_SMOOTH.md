@@ -69,3 +69,17 @@ Checking the push against the energy showed me a second kind of bunching that th
 - **For the rows** R is H1 of LINE_REAL with the lost stars added, from one draw: PASS 0 of 7, STRAINED 1, FAIL 2 or more.
 - **Beside, no vote:** row `wall`, the old order (cold pull first).
 - Known answers: with the new options off `weigh.c` gives an old run back digit for digit; push against the energy added up again and between the two programs: [known_smooth.out](known_smooth.out), all within 0.3 per cent. One galaxy (1e11 Msun, canonical) was run to see that the program works: 100 kpc 0.998 +- 0.000 of the law.
+
+## Changed again, before any run of galaxies inside clusters
+
+Three draws of lone galaxies and both bunching tests were under way when I wrote this, two of the draws done; I had read the bunching tests, not the draws. What follows changes nothing for a lone lump.
+
+**By hand: the neck.** The closed surface round a galaxy inside a cluster ends at a neck, the place where it opens towards the cluster. The level of the whole surface is the potential at that one point. So matter at the neck moves the whole edge, and the push pulls towards the neck as if a mass sat there: 1.5e12 to 1e13 Msun, because the clock's price there counts the cluster's even pull. Smoothed over a tenth of the way to the neck that is **1.3 to 2.1 times the heat of the gas** ([neck_by_hand.out](neck_by_hand.out), "whole pull"). A third way to bunch matter.
+
+- **New: inside a closed surface everything is in free fall.** Not only the weighing: law and price too count the pull *less the mean pull on the matter inside*. No new number. By hand the neck then pushes matter away instead of gathering it, by 0.1 to 0.55 of the heat.
+- **What this also does:** a galaxy inside a cluster keeps the full law inside its surface; the cluster's even pull no longer weakens it. For surfaces inside surfaces (a dwarf in the zone of a big galaxy) the inner one counts. That case is not tested here.
+- **P, made exact:** greatest rise or fall of the push's potential anywhere from the galaxy's middle to 2.5 times the way to the neck, against far outside, smoothed over a tenth of the way to the neck; over the heat of the gas; mean of the three heavier masses and all distances. At a point the neck has no floor. How near to it the push passes the heat is told beside.
+- **Beside, no vote:** row `whole pull`, law and price with the cluster's even pull. The push on the galaxy as a whole, over the cluster's pull.
+- **Known answers for these programs:** a lone galaxy's pull, to 2 per cent; edge and neck in both programs, to 3 per cent; the push of program one (from the edge's formula) against program two (energy added up again with a small lump put there), to 10 per cent of the greatest value.
+
+**Expected now:** Z3 no failure 0.85. P PASS 0.4, STRAINED 0.55.
