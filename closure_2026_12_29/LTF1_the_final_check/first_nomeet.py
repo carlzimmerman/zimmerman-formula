@@ -1,0 +1,3 @@
+"""LTF1, known answer K3: LTS3's program with the meetings off (gravity, push, wall and tide only). python3 -W ignore -B first_nomeet.py GAL ORB DRAW. LTS3's files are read, not written"""
+import os, sys; sys.dont_write_bytecode = True; ME = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(ME)); sys.path.insert(0, ROOT + "/closure_2026_12_29/LTS3_a_bit_belongs_to_the_halo_that_holds_it"); import lts3
+n = lts3.load(False, "first"); n["BOX"] = ROOT + "/_external_data/ltf1/first"; os.makedirs(n["BOX"], exist_ok=True); g, o, d = sys.argv[1], sys.argv[2], int(sys.argv[3]); n["one"]("P", g, o, 80000, tag="_nomeet_d%d" % d, draw=d, meets=False)
