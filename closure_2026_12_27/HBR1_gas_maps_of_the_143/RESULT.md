@@ -38,6 +38,7 @@ D = log10 of the pull read over the law's. **By its gas this galaxy sits on the 
 **A correction to what HBM5's summary was taken to mean:** existing maps do not settle the tilt question. New and sharper ones are needed.
 
 ## Not looked at
+- **The Apertif cube of AGC 113949 could not be fetched.** ASTRON's storage server did not answer in 288 tries over two days (27 to 29 December 2026); not a byte came. **No look was taken, so there is no word on this galaxy.** The rules (`LOOK_RULES_agc113949.md`) and the program (`look_agc113949.py`, tested on four made-up cubes) were fixed beforehand and are ready. The tries have stopped.
 - **VLA raw archive: NRAO's servers answered 404 on every page on 2026-12-27.** Unpublished VLA observations of these galaxies would not show here.
 - SIMBAD and NED were down as well, so the papers were not listed galaxy by galaxy. A map in a paper this search did not meet can have been missed.
 - The archives of MeerKAT, GMRT and Westerbork's older years were not asked.
