@@ -12,7 +12,8 @@ MS = np.r_[np.arange(.70, 1.701, .05), 1.85, 2.0, 2.4, 3.0]          # pull, in 
 ML = (1., 1.1, 1.25, 1.5, 2., 3.)                                     # the same for the two laws, on top of their own boost
 AL = (0., .4, 1., 1.6, 3.)                                           # stretch of the orbits: 0 even, 1 thermal
 KK = (0, .15, .3, .45, .6, .8, 1., 1.3, 1.7, 2.3, 3.2)               # kicks, in units of the pair's circular speed
-for x in AL: SHAPES["a%d" % round(10 * x)] = lambda a, x=x: 0 * a + x
+for x in AL + (.7,): SHAPES["a%d" % round(10 * x)] = lambda a, x=x: 0 * a + x
+CUT = 8.                                                            # line of the ceiling, from made-up skies (addendum A1; 2.71 at first)
 LAWS = ("newton", "can", "alt")
 
 
@@ -62,10 +63,10 @@ def lnl(n, H, it=1500):
 
 
 def ceiling(n, T, full=False):
-    """profile over g: 2 dlnL against the best; ceiling where it reaches 2.71; and the two laws with hidden stars as free"""
+    """profile over g: 2 dlnL against the best; ceiling where it reaches CUT; and the two laws with hidden stars as free"""
     m = T["qn"][:, 0]; S = T["strangers"][None]; gs = MS[MS <= 1.701]; L, ws = [], {}
     for g in gs: l, w = lnl(n, np.r_[T["newton"][m >= g - 1e-6], S]); L.append(l); ws[round(float(g), 2)] = w
-    L = np.minimum.accumulate(np.array(L)); d = 2 * (L[0] - L); c = float(np.interp(2.71, d + 1e-6 * np.arange(len(d)), gs)) if d[-1] > 2.71 else 9.
+    L = np.minimum.accumulate(np.array(L)); d = 2 * (L[0] - L); c = float(np.interp(CUT, d + 1e-6 * np.arange(len(d)), gs)) if d[-1] > CUT else 9.
     law = {f: 2 * (L[0] - lnl(n, np.r_[T[f], S])[0]) for f in LAWS[1:]}; return (c, law, d, gs, ws) if full else (c, law)
 
 
