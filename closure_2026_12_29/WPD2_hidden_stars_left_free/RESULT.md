@@ -1,10 +1,10 @@
-# WPD2 result: hidden stars cannot save the law in the widest pairs. One program, no new vote
+# WPD2 result: hidden stars cannot save the law in the widest pairs. Two programs, no new vote
 
 2026-12-29. Rules and program first (`FROZEN_CRITERIA.md`), one [addendum](ADDENDUM_A1.md) before the pairs were opened, one reading. **Information only: adopts nothing, moves no gate word; the registered label stays UNDECIDED.** kappa = 1/2, 5.41 and L* are FITTED. Pairs of numbers are canonical / alt, never pooled. "The law" is the form without form B's screening; **form B predicts Newton for wide pairs, so Newton is no win for it.**
 
 ## Answer
 
-**THE LAW FAILS EVEN WITH HIDDEN STARS FREE,** not fragile by the letter.
+**THE LAW FAILS EVEN WITH HIDDEN STARS FREE,** not fragile by the letter, and in a second program as well.
 
 A hidden star adds mass or a kick. It never weakens the pull. So the slow pairs set a ceiling, whatever hides in the rest. Any number of hidden stars, of any mass, with any kick, and any mix of orbit shapes were allowed, and nothing was told about them.
 
@@ -37,7 +37,7 @@ Every half of the list says the same: near, far, heavy, light, under and over 40
 - **No new vote.** These pairs had been read, and I knew the answer. New is only that the answer does not hang on what the fit was told about hidden stars or orbit shapes.
 - **Made-up skies:** of 800 with a law in them, 3 misfit their own law by more than 9. Newton skies misfit the law by over 9 always with no or some hidden stars, and in about three of four or more when one pair in three has one.
 - **A frozen check failed first:** the textbook line for the ceiling (2.71) put it too low in a quarter to two fifths of the law skies. The new line, 8, comes from 240 skies and was right in 239 of 240 others. The word does not use it.
-- **One program.** A second, blind one is owed before this is quoted without "one program".
+- **Two programs.** A second one, tried on eight shuffled lists, gives the same ceiling, 1.21, and misfits of 27.3 / 38.1 ([WPD2B](../WPD2B_second_program/RESULT.md)). Its line was too low for skies it had not made; the real pairs lie above every one of 420 such skies. With true masses 3 per cent lower, canonical is just inside that tail.
 - **Still believed:** the masses; the law of orbit sizes; pairs in steady state; kicks that do not know the direction of the orbit. The Galaxy's tide is left out; it adds speed, so leaving it out favours the law.
 - "Errors" in `read.out` are roots of 2 dlnL. They hold scatter only and must not be set beside WBM33's 4.2 / 4.5, which count all the rest.
 
