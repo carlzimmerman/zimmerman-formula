@@ -2,6 +2,8 @@
 
 2026-12-28, on Carl's request (2026-12-28). [Frozen page](FROZEN_CRITERIA.md), addenda [A1](ADDENDUM_A1.md), [A2](ADDENDUM_A2.md), [A3](ADDENDUM_A3.md), [A4](ADDENDUM_A4.md), [departures](DEPARTURES.md), [known answers](lts1_known.out), [graded output](lts1_second.out), [the runs over time](lts1_look.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED, every other number of the rules is set by hand. **Alt only,** since [CLO1](../CLO1_where_it_breaks_and_what_would_save_it/RESULT.md) found nothing left on canonical. One program. Cold dark energy, never a particle.
 
+**Closed on 28 December 2026.** By Carl's decision the change named at the end of this page is not run, and nothing else follows from this lane ([closing page, addendum 11](../../closure_2026_12_22/CLR1_closing_rule/ADDENDUM_11.md)).
+
 ## The words
 
 | | by the letter | second reading |
@@ -53,7 +55,7 @@ Half the step under each set's own law leaves the vote as it is: -0.06 and -0.29
 
 **Expected beforehand,** each set: HANGS ON THE JOINING RULE 0.45 (A2), 0.25 (A4); HANGS otherwise 0.1, 0.22; NOT EVALUABLE 0.1, 0.35.
 
-## What could come next
+## What could have come next (not run, by Carl's decision)
 
 By the frozen order a set that hangs may go on to small satellites. That makes little sense before the joining rule is settled. One change needs no new number: **a bit of charge joins another halo only if it is slower than the breaking speed, 750 km/s, against that halo.** On all three orbits a galaxy is faster than that wherever the cluster could take its charge (822 km/s at the slowest, by hand), so it would keep its halo there. Galaxies that merge are mostly slower, so the merger runs might stay nearly as they are. Neither has been run. It would be a repair made after seeing the failure, and the slipping halos above would still be there. It needs Carl's word.
 
