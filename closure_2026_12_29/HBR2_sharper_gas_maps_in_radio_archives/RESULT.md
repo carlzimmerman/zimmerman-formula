@@ -24,7 +24,7 @@ Its public search, asked at all 143 places (`hbr2_gmrt.py`): scans within 15 arc
 
 | galaxy | sample | across (arcsec) | proposal | minutes on it | channel (km/s) | note |
 |---|---|---|---|---|---|---|
-| AGC 252652 | C | 80 | 36_062 | 1858 | 1.7 | the deepest |
+| AGC 252652 | C | 80 | 36_062 | 1858 (counted more than once, see the correction) | 1.7 | |
 | AGC 749401 | A | 75 | 34_099 | 335 | 1.7 | **in print:** arXiv 2107.13630, a pilot study "for a larger survey" |
 | AGC 181474 | C | 65 | 36_062 | 897 | 1.7 | listed there under the name AGC218147, same place |
 | AGC 100288 | C | 64 | 36_062 | 918 | 1.7 | |
@@ -47,6 +47,22 @@ Others: AGC 208457 lies in a mosaic of the NGC 3166/9 group (17_004, known from 
 
 By their cycle numbers the proposals are from about 2015 to 2021, so they should be past the archive's closed time; that was not checked galaxy by galaxy. Fetching needs a free account there. How large the files are was not looked up.
 
+## Correction, the same day: the minutes of proposal 36_062, and the file sizes
+- **AGC 252652 is not "the deepest", and the first set named below does not have 31 hours on it.** The archive's minutes for proposal 36_062 count more than one recorder: observation 11202 has files from two recorders, each listed twice in the archive's cart, and 1858 minutes cannot be one sitting of a telescope. The same holds for the about 900 minutes of AGC 181474, 100288, 229200 and 191708. Their true time on the galaxy is probably about 7.5 hours each, like the galaxies of proposal 35_062; it is not known exactly until a file is read.
+- **File sizes, read in the archive's cart with an account (nothing fetched):**
+
+| galaxy | observation | file | GB |
+|---|---|---|---|
+| AGC 749401 | 10329 | 34_099_10jun2018.lta | 12.5 |
+| AGC 334315 | 10862 | 35_062_02feb2019_gsb.lta | 7.1 |
+| AGC 334315 (with AGC 111947) | 10868 | 35_062_04feb2019_gsb.lta.1 | 7.9 |
+| AGC 334315 (with AGC 111947) | 10868 | 35_062_04feb2019_gsb.lta | 9.2 |
+| AGC 252652 | 11202 | 36_062_23jun2019_gsb.lta | 15.8 |
+| AGC 252652 | 11202 | 36_062_23jun2019_gwb.GWB1.lta | 63.4 |
+
+- Each is offered raw in the telescope's own format or as raw FITS. **Calibrated data and images are not offered for any of them**, so each needs calibrating and imaging in full. The account's limit is 1024 GB a month.
+- Proposal 34_099 holds three galaxies: AGC 749401, AGC 121790 and AGC 242019 (the last two are not among the 143).
+
 ## What is in print about them
 - **AGC 749401** (and AGC 121790, not one of ours): arXiv 2107.13630 fits tilted rings to its GMRT cube and shows a rotation curve. The tilt and the curve stand in figures; they were not read off here. It is the second galaxy of the 143 with a tilt from its own gas in print.
 - A search of arXiv abstracts since 2019 for ultra-diffuse galaxies with GMRT found no paper on the other fifteen. Such a search can miss papers.
@@ -60,7 +76,7 @@ These bear on whether a galaxy belongs in a sample of lone galaxies at rest:
 - AGC 191708 (C) is named in the lists of the SAGA survey of satellites; as a satellite or as a background galaxy was not looked up.
 
 ## What it would take
-1. An account at the GMRT archive, and the raw data of a first few. A good first set: AGC 749401 (a curve in print to check our reduction against), AGC 334315 (a VLA cube on disk to check against), AGC 252652 (31 hours).
+1. An account at the GMRT archive, and the raw data of a first few. A good first set: AGC 749401 (a curve in print to check our reduction against), AGC 334315 (a VLA cube on disk to check against), AGC 252652.
 2. Calibrating and imaging each: heavy work, days for the first one. Rules for reading a tilt, and tests on made-up skies, come before any real cube is looked at, as for the Apertif cube in HBR1.
 3. Not known until one is reduced: whether the data are deep enough to hold 6 beams across. The paper in print did get a tilted-ring fit from 335 minutes.
 
