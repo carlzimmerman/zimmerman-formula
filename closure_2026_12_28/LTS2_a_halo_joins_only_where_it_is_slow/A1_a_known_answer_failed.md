@@ -28,3 +28,12 @@ Given only if S1 says CHANCE and the runs that do not slide repeat. Otherwise th
 - it is said each time that it is a second reading, of one program, of a repair made after the failure.
 
 FAILS, HANGS, FRAGILE and the word on the slip are as on the page. The program is [lts2_second.py](lts2_second.py), tried on made-up numbers only.
+
+## 5. Added on 2026-12-29, before any run that votes was opened: S1, and a correction
+**S1 says CHANCE** ([lts2_s1.out](lts2_s1.out)): 2 of 5 runs slide with LTS1's way to find the middle and 3 of 5 with the mended one, and the runs that stay lie at -0.011 to -0.019. So the second reading of section 4 is given.
+
+**Correction to section 2.** The halo does not leave the stars by 26 kpc. That number is the mean place of all cold charge within 60 kpc of the stars, and what moves it is charge coming in from outside. The inner halo's own middle stays within 1.7 kpc of the stars; what it loses is half of its charge ([lts2_slide.out](lts2_slide.out), three runs with every pull written down).
+
+**What sets it off.** By 2.6 billion years the cluster has torn the outer half of the halo (30 to 100 kpc) from the galaxy. It stays "the galaxy's own" by the rules, goes round the cluster, and is back 3.4 to 3.6 billion years after the start. In the five runs that slide, 40 to 48 per cent of it then stands on the galaxy for half a billion years, and the inner charge halves in that time. In the four that stay it misses (two), grazes (one) or passes in a fifth of a billion years (one). The pull that moves the inner halo is that of the galaxy's own charge (150 to 400 km2/s2/kpc); the cluster's loose charge gives 10 to 25, the tide at most 11, touches at most 3.
+
+**Is it the program?** With a halo moved off by hand, all of the galaxy's own forces cancel to 7 per cent up to 8 kpc, and the stars pull the halo back ([lts2_third_law.out](lts2_third_law.out)). At 16 to 25 kpc they cancel only to 24 to 70 per cent with shapes up to l = 4, and to 6 to 13 per cent with l up to 8. A lump 30 to 100 kpc out is drawn no better than that. The rows r1 to r3 of the page say more.
