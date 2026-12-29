@@ -14,6 +14,8 @@
 
 The law asks for about 1.33 / 1.40. In 200 draws of the binaries' errors the misfit is over 9 in 200 / 200 for main and in 190 / 200 for "faint as before". The line there was 95 per cent, and canonical has exactly that.
 
+**Later the same day:** [eclipsing binaries](../WPD5_how_heavy_are_the_stars/RESULT.md) back our formula, not Gaia's binaries. With their scale the mean mass is 1.01, the ceiling 1.20 and the misfit 28.6 / 37.7. Read the advice below with that.
+
 ## What changes
 
 - **Quote 1.29, not 1.21, as the ceiling,** or both with the reason. In speed that is 14 per cent instead of 10; the law asks for 15 / 18.

@@ -34,7 +34,7 @@ Every half of the list says the same: near, far, heavy, light, under and over 40
 
 ## Correction, the same day: the ceiling is 1.29 if Gaia's binaries weigh the stars
 
-This page left out that [BMS1](../../closure_2026_12_02/BMS1_binary_mass_scale_and_veto/RESULT.md) had found our mass formula too heavy for the brighter stars. With its scale the ceiling is **1.29** and the misfit **13.7 / 21.7**: the law still fails, canonical only narrowly ([WPD3](../WPD3_the_masses_of_the_widest_pairs/RESULT.md)). Do not quote 1.21 without this.
+This page left out that [BMS1](../../closure_2026_12_02/BMS1_binary_mass_scale_and_veto/RESULT.md) had found our mass formula too heavy for the brighter stars. With its scale the ceiling is **1.29** and the misfit **13.7 / 21.7**: the law still fails, canonical only narrowly ([WPD3](../WPD3_the_masses_of_the_widest_pairs/RESULT.md)). Do not quote 1.21 without this. [Eclipsing binaries](../WPD5_how_heavy_are_the_stars/RESULT.md) (later the same day) side with our formula and give 1.20.
 
 ## How far to trust it
 

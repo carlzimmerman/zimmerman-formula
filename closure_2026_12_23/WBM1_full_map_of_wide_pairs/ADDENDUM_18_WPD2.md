@@ -10,3 +10,5 @@
 **For later lanes:** weighing these stars better is worth more than counting their hidden companions, for this question. The textbook line for a ceiling (2.71) is wrong for so free a fit; take it from made-up skies.
 
 **Both fresh samples read again with the binaries' masses** ([WPD4](../../closure_2026_12_29/WPD4_the_fresh_samples_with_binary_masses/RESULT.md)): still FAVOURS NEWTON, FRAGILE. All three joined: 0.18 +- 0.22 / 0.17 +- 0.19, 3.8 / 4.4 errors from the law (3.6 / 4.2 with the faint stars as before), instead of 4.0 / 4.7.
+
+**Which masses are right?** ([WPD5](../../closure_2026_12_29/WPD5_how_heavy_are_the_stars/RESULT.md)) 168 stars in eclipsing binaries BACK our formula: mean factor 1.009 +- 0.011 for the widest pairs, where Gaia's double-lined binaries gave 0.951. With their scale the ceiling is 1.20 and the misfit 28.6 / 37.7. Why Gaia's binaries weigh less is not known. No new vote.
