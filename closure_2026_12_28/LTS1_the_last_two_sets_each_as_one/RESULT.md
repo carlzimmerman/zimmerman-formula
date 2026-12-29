@@ -55,6 +55,8 @@ Half the step under each set's own law leaves the vote as it is: -0.06 and -0.29
 
 ## What could come next
 
+**Added 2026-12-29:** the repair named here was run as [LTS2](../LTS2_a_halo_joins_only_where_it_is_slow/RESULT.md). It saves the galaxies on gentle orbits and not on the deepest one; by the letter no verdict, by a stricter second reading both sets hang. The slipping halos are explained there too: the galaxy meets the outer half of its own halo again, which the cluster had torn off; in other runs the cluster takes the charge over.
+
 By the frozen order a set that hangs may go on to small satellites. That makes little sense before the joining rule is settled. One change needs no new number: **a bit of charge joins another halo only if it is slower than the breaking speed, 750 km/s, against that halo.** On all three orbits a galaxy is faster than that wherever the cluster could take its charge (822 km/s at the slowest, by hand), so it would keep its halo there. Galaxies that merge are mostly slower, so the merger runs might stay nearly as they are. Neither has been run. It would be a repair made after seeing the failure, and the slipping halos above would still be there. It needs Carl's word.
 
 Termination line: LTS1, part 1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
