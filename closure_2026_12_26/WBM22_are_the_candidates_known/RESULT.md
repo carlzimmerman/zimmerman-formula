@@ -1,6 +1,6 @@
 # WBM22 result: of WBM20's 338 strongest candidates 27 are known doubles and 37 are suspected ones; for 274 the catalogues we searched report no companion
 
-2026-12-26. Rules first (9765bc3c6c), departures D1 to D5 (7c319153a7), labels of the tables before any row was read (9a1d6b408c). **Information only: adopts nothing, moves no gate word.** No speed was read and no law of gravity tested. No star is named in this folder. **SIMBAD is still OPEN**, so the counts can only shift toward KNOWN or SUSPECTED. **Added 2026-12-28: SIMBAD has answered the main question and changes no count (section 7).**
+2026-12-26. Rules first (9765bc3c6c), departures D1 to D5 (7c319153a7), labels of the tables before any row was read (9a1d6b408c). **Information only: adopts nothing, moves no gate word.** No speed was read and no law of gravity tested. No star is named in this folder. **SIMBAD is still OPEN**, so the counts can only shift toward KNOWN or SUSPECTED. **Added 2026-12-29: SIMBAD has answered everything and changes no count (sections 7 and 8).**
 
 ## 1. The answer
 
@@ -56,3 +56,12 @@ One mirror answered in the night of 27 to 28 December. All 63 batches of the fir
 - **The four it calls double** (two by their spectrum, two resolved) **were KNOWN already.** No class changes: 27 known, 37 suspected, 145 wide partner only, 35 no companion reported, 94 not found. None of the 94 is in SIMBAD under a number we have.
 - **Still open:** SIMBAD's longer list of types and of names for each star. A star whose main type is plain can still be marked double there, so the counts can only shift toward KNOWN or SUSPECTED. The program goes on asking.
 - The rule for reading the types was written after the types had been counted as a whole, and before they were laid beside the stars.
+
+## 8. Added 2026-12-29: SIMBAD's longer lists, and SIMBAD is closed
+
+All 63 batches of names and all 63 of types are in (`wbm22_simbad3.py`, `wbm22_simbad_all.py`, `wbm22_simbad_all.out`).
+
+- **21 stars carry a double-star type or name anywhere in SIMBAD.** 12 of them were KNOWN, 1 SUSPECTED and 8 WIDE PARTNER ONLY already. None had been left without a word. **No class changes: 27 known, 37 suspected, 274 with no companion reported.**
+- For the 8, SIMBAD does not say which companion is meant; the tables of step 7 name only the wide partner we have. They stay where they are.
+- The lists cover 105 stars, two fewer than the main types; why is not known.
+- **The long wait was a fault of ours, not SIMBAD's.** The program asked for the types first, in a form the mirror never answers, and gave up each time before it came to the names. Asked in another way everything came within ten minutes. The same Gaia numbers went to the same mirrors, nothing else.
