@@ -2,8 +2,6 @@
 
 2026-12-28, on Carl's request. [Rules](FROZEN_CRITERIA.md) fc0d20c526 (alone, before the script), [departures](DEPARTURES.md), [script](clo1.py), [its table of stored words](clo1_words.csv), [output](clo1.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Pairs of numbers are canonical / alt, never pooled. Cold dark energy, never a particle. One program.
 
-**After this page, the same day:** the two sets left on alt were run, each as one law ([LTS1](../LTS1_the_last_two_sets_each_as_one/RESULT.md)), and Carl then closed the search ([closing page, addendum 11](../../closure_2026_12_22/CLR1_closing_rule/ADDENDUM_11.md)). The words below are those of this page.
-
 ## The words
 
 | | canonical | alt |
