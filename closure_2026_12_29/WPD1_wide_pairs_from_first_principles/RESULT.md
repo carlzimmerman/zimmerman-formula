@@ -53,9 +53,9 @@
 | how heavy are they? | about half are over half their star's mass ([WBM27](../../closure_2026_12_26/WBM27_heavy_or_light_seen_apart/RESULT.md)) | near stars | CANNOT TELL, FRAGILE |
 | are light stars weighed too light? | not the way out ([WBM12](../../closure_2026_12_24/WBM12_are_light_stars_weighed_too_light/RESULT.md)) | 114 measured systems | in part |
 | orbit shapes? | rounder than thermal far out ([WBM4](../../closure_2026_12_24/WBM4_shapes_of_the_widest_orbits/RESULT.md)) | directions of motion | done; the sum does without |
-| does the pull depend on direction to the Galaxy? | none seen ([WBEFE1](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING8/WBEFE1_efe_orientation_test/RESULT.md)); the law asks for 1.434 along and 1.267 across | | done |
-| does it depend on the ratio of the masses? | even ([WBMQ1](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING8/WBMQ1_mass_ratio_excess/RESULT.md)) | made before hidden stars were counted | done |
-| speeds along the line of sight? | no power ([WBRV1](../../deepseek_push/AGENTS_2026_12_21_DR4_SWING7/WBRV1_radial_velocity_channel/RESULT.md)); 36 pairs in three dimensions NOT SEPARATED ([WB3D1](../../closure_2026_12_11/WB3D1_bare_law_on_36_binaries/VERDICT.md)) | | done |
+| does the pull depend on direction to the Galaxy? | none seen (WBEFE1, a folder not public yet); the law asks for 1.434 along and 1.267 across | | done |
+| does it depend on the ratio of the masses? | even (WBMQ1, a folder not public yet) | made before hidden stars were counted | done |
+| speeds along the line of sight? | no power (WBRV1, a folder not public yet); 36 pairs in three dimensions NOT SEPARATED ([WB3D1](../../closure_2026_12_11/WB3D1_bare_law_on_36_binaries/VERDICT.md)) | | done |
 | triples and pairs with a solved star? | CANNOT TELL ([WBM17](../../closure_2026_12_25/WBM17_pairs_with_a_solved_star/RESULT.md), [WBM19](../../closure_2026_12_25/WBM19_wide_companions_of_resolved_pairs/RESULT.md)) | few | done |
 | what would settle it? | sharp pictures of about 590 weak and 590 strong pairs, or 390 and 390, at the least ([WPS1](../../closure_2026_12_28/WPS1_what_would_settle_the_wide_pairs/RESULT.md)) | a forecast | **needs a telescope** |
 | the registered test? | UNDECIDED; waits for Gaia DR5 | | open |
