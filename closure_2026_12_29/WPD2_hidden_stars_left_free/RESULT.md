@@ -32,6 +32,10 @@ Looked at afterwards, no word (`afterwards.out`). With true masses lower than ou
 
 Every half of the list says the same: near, far, heavy, light, under and over 40 thousand au misfit by 8.9 or more / 12.1 or more. (These use tables made for the whole list.)
 
+## Correction, the same day: the ceiling is 1.29 if Gaia's binaries weigh the stars
+
+This page left out that [BMS1](../../closure_2026_12_02/BMS1_binary_mass_scale_and_veto/RESULT.md) had found our mass formula too heavy for the brighter stars. With its scale the ceiling is **1.29** and the misfit **13.7 / 21.7**: the law still fails, canonical only narrowly ([WPD3](../WPD3_the_masses_of_the_widest_pairs/RESULT.md)). Do not quote 1.21 without this.
+
 ## How far to trust it
 
 - **No new vote.** These pairs had been read, and I knew the answer. New is only that the answer does not hang on what the fit was told about hidden stars or orbit shapes.
