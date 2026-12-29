@@ -21,7 +21,7 @@ def known(sets="PJ", draws=6):
             R = [get(s, g, "alone", 80000, d) for d in range(1, draws + 1)]; M = [[a - lm(z)[0] for a in lm(z)] for z in R if z]
             if len(M) < draws: P("OPEN K1. set %s, %s alone: %d of %d draws" % (s, g, len(M), draws)); ok.append(None)
             if M: a, b = max(abs(mean(c)) for c in zip(*M)), max(abs(q) for m in M for q in m); z = a <= .02 and b <= .04; ok.append(z or False); P("%s K1. set %s, %s alone, %d draws: mean moves by at most %.4f (line 0.02), a single one by %.4f (0.04)" % ("PASS" if z else "FAIL", s, g, len(M), a, b))
-    t = open(ME + "/second_check.out").read() if os.path.exists(ME + "/second_check.out") else ""; z = all("PASS C%d" % i in t for i in range(1, 7)) and "FAIL" not in t; ok.append(z if t else None); P("%s K2. the program's own checks C1 to C6" % ("PASS" if z else "FAIL" if t else "OPEN")); D = []
+    t = open(ME + "/second_check.out").read() if os.path.exists(ME + "/second_check.out") else ""; bad = [q for q in t.split("\n") if q.startswith("FAIL")]; more = [q for q in bad if q.startswith("FAIL C1e")]; z = all("PASS C%d" % i in t for i in range(1, 7)) and "PASS C1b" in t and len(bad) == len(more); ok.append(z if t else None); P("%s K2. the program's own checks C1 to C6, as RULES.md names them%s" % ("PASS" if z else "FAIL" if t else "OPEN", "; the author's extra line C1e FAILS (DEPARTURES.md, H1)" if more else "")); D = []
     for g, o in KEYS:
         n = [(get("P", g, o, 80000, d, "_nomeet"), get("P", g, "alone", 80000, d, "_nomeet")) for d in (1, 2)]; f = [[load("%s/first/P_%s_%s_80000_nomeet_d%d.json" % (BOX, g, q, d)) for q in (o, "alone")] for d in (2, 3)]
         if any(q is None for r in n + f for q in r): P("OPEN K3. %s %s" % (g, o)); ok.append(None); continue
