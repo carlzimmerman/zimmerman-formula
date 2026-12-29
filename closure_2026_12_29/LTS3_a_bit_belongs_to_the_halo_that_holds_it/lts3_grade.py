@@ -18,7 +18,7 @@ def known():
     for s in "PJ":
         q = {(g, k): moved(get(s, g, "alone", AL(k))) for g in GAL for k in (2, 3)}; ok.append(max(q.values()) < .02); P("%s K1. set %s, galaxies alone for 5 billion years: inner mass moves by at most %s dex, line 0.02" % ("PASS" if ok[-1] else "FAIL", s, ", ".join("%.4f (%s, draw %d)" % (v, *k) for k, v in q.items())))
     t = open(ME + "/lts3_check.out").read(); ok.append(t.count("PASS") == 4 and "FAIL" not in t); P("%s K2 and K3, from lts3_check.out" % ("PASS" if ok[-1] else "FAIL"))
-    h = [json.load(open(BOX + "/" + f))["out"][-1]["let"] for f in os.listdir(BOX) if f.endswith(".json")]; ok.append(max(h) < 1); P("%s K4. greatest height at letting go in %d runs: %.3g km2/s2, line 1" % ("PASS" if ok[-1] else "FAIL", len(h), max(h))); return all(ok)
+    h = [json.load(open(BOX + "/" + f))["out"][-1]["let"] for f in os.listdir(BOX) if f.endswith(".json")]; ok.append(max(h) < 1); P("%s K4. greatest height at letting go in %d runs: %r km2/s2, line: below 1. This one cannot fail: the program lets no bit go at 1 or more (F1)" % ("PASS" if ok[-1] else "FAIL", len(h), max(h))); return all(ok)
 def grade(ok):
     T = {}; f = lambda q: "  ---  " if q is None else "%+.3f%s" % (q[0], "*" * q[1])
     for s in "PJ":
