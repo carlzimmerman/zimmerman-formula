@@ -222,7 +222,7 @@ cd = ctypes.c_double
 class Ctx(ctypes.Structure):
     _fields_ = [(k, ctypes.c_void_p) for k in "v hg yg hc yc vg vr vc R st held fresh".split()] + [("setP", ctypes.c_int), ("calm", cd), ("gmov", cd)]
 
-def lib(lm=6, ns=256, nth=16):
+def lib(lm=8, ns=256, nth=20):   # ADDENDUM_A1: 6 and 16 as handed over
     fl = ["-O3", "-ffast-math", "-fPIC", "-shared", f"-DLM={lm}", f"-DNS={ns}", f"-DNTH={nth}"]
     os.makedirs(SO, exist_ok=True)
     so = os.path.join(SO, "s_" + hashlib.sha1((SRC+str(fl)).encode()).hexdigest()[:12] + ".so")
