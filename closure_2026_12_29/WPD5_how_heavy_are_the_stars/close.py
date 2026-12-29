@@ -55,7 +55,7 @@ def table(group, row):
             for k in (KK if a in (.4, 1.6) else (0,)):
                 for m in MS: v, ok = made(D, i, m, np.full(COPY, float(k)), geo, np.random.default_rng([6, int(10 * a), int(100 * k)]), o["k2"], o["sc"]); c = cell(D, i, v); c = c[ok & (c >= 0)]; T.append(np.bincount(c, minlength=NC) / len(c)); Q.append((m, a, k))
         rng = np.random.default_rng(8); lim = D["fin"][i] * D["kd"][i]; r, ph = lim * np.sqrt(rng.random(COPY)), rng.uniform(0, 2 * np.pi, COPY); c = cell(D, i, np.stack([r * np.cos(ph), r * np.sin(ph)], 1)); c = c[c >= 0]; np.savez(f, T=np.array(T), Q=np.array(Q), S=np.bincount(c, minlength=NC) / len(c))
-    return dict(np.load(f))
+    Z = dict(np.load(f)); ok = np.isfinite(Z["T"]).all(1); Z["T"], Z["Q"] = Z["T"][ok], Z["Q"][ok]; return Z      # departure 1: kinds of motion of which the finder keeps none are left out (0 / 0 before)
 
 
 def lnl(n, H, it=600):
