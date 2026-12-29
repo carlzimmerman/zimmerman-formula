@@ -1,0 +1,155 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.8in,top=0.6in,bottom=0.62in,footskip=0.28in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{topsep=3pt,partopsep=0pt,parsep=0pt,itemsep=2pt}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\title{\vspace{-2.6em}The Push Must Beat the Weight by $s^2/a_0$\\[4pt] \large What a cold fluid needs to give the law of galaxies, proved in both directions\\ in Einstein's gravity and checked by machine}
+\author{Carl P.\ Zimmerman\quad{\small Briar Creek Tech}}
+\date{\small 28 December 2026, version 1.0}
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-1.4em}
+\noindent\textbf{AI-assisted research programme; not peer reviewed.} The proofs and this text were written by language models working under the author's direction. The proofs are checked by the Lean~4 proof assistant, which does not depend on who wrote them. \textbf{No new physics is claimed, and the equation itself is not new:} in everyday gravity, and for a medium of another kind, Blanchet and Le~Tiec found it in 2008 \cite{BL08}. What appears to be new is the exact theorem in Einstein's gravity, in both directions and with a bound on the error, and the machine check.
+
+\section*{In plain words}
+Stars in the outer parts of galaxies keep to a simple law. Where the pull is weak, the fourth power of their speed is the mass of the ordinary matter times a fixed number: $v^4=GMa_0$, with $a_0\approx1.2\times10^{-10}$\,m/s$^2$ \cite{M83,FM12}. Ordinary matter with ordinary gravity does not do that; there the speeds fall with distance.
+
+One way to get the law is an unseen cold fluid that fills the galaxy and adds its pull. It does not sink to the centre, because it pushes itself apart with a field of its own, as electric charges of one sign do. What must such a fluid be like?
+
+Take a small piece of it. Let $s$ be how hard the fluid's own field pushes that piece outward, and $Q(s)$ how hard the fluid's own weight pulls it inward. This note proves, for every fluid of this kind that pushes harder than it weighs: round galaxies at rest, filled with it, keep to the law as closely as one likes, once their pull is weak enough and their stars are slow enough, \textbf{exactly if}
+\begin{equation}\label{eq:one}
+s-Q(s)\;=\;\frac{s^2}{a_0}\;+\;\text{smaller terms}\qquad\text{as } s\to0 .
+\end{equation}
+The push must be as strong as the weight but for a small surplus, and the surplus must be $s^2/a_0$. Left to itself such a fluid would fly apart. In a galaxy the pull of the stars makes up for the surplus, and that ties the amount of fluid to the stars.
+
+Both directions are proved: from \eqref{eq:one} follows the law, and from the law follows \eqref{eq:one}. This is done for exact solutions of Einstein's equations, and a computer has checked every step of the proof.
+
+\textbf{What this is not.} It is no reason why a fluid should have this property, and no evidence that nature has such a fluid. Equation~\eqref{eq:one} is as strong as the law itself: whoever puts it in has put in the law, in other words. What is gained is that, for a fluid of this kind, the law of galaxies becomes one statement about the fluid alone, in which no galaxy, no mass and no speed appears.
+
+\section{The theorem}\label{sec:thm}
+The speed of light is 1. A body is round and at rest:
+\[ ds^2=-N(r)^2dt^2+A(r)^2dr^2+r^2(d\theta^2+\sin^2\!\theta\,d\varphi^2),\qquad 0<r<R . \]
+Three things are in it, and nothing else.
+\begin{itemize}
+\item \emph{Stars,} which stand for all ordinary matter. They fall freely on circles, as many one way as any other, with speed $v(r)$ as measured by someone who hovers there.
+\item \emph{A cold fluid,} at rest and without pressure, with rest mass $\rho_f(r)\ge0$ per volume. It may carry extra energy $u(r)\ge0$ per unit of rest mass.
+\item \emph{The fluid's own field,} of the electric kind, along the radius. It pushes a unit of the fluid's rest mass with strength $E(r)>0$. Its Lagrangian is $L(E)=\frac{1}{4\pi G}\int_0^EQ(z)\,dz$, and its flux, $Q(E)/4\pi G$, starts on the rest mass of the fluid and on nothing else.
+\end{itemize}
+The function $Q$ is all that is put in about the fluid and its field, and it is the same in every galaxy. It is continuous, never negative and never falls. For Maxwell's field, with a charge of $\sqrt G$ per unit of rest mass, $Q(s)=s$. The flux law gives $Q(E)=GM_f/r^2$, with $M_f(r)$ the fluid's rest mass inside $r$: so $Q$ is the pull of the fluid's own mass, written as a function of the push.
+
+An \emph{exact galaxy} is such a body that satisfies all ten of Einstein's equations, with the energy and stress of all three, and has no point mass and no point charge at its centre. The functions are as smooth as the equations need: $N$ twice, $A$ and $Q(E)$ once continuously differentiable in $r$, $E$ and the stars' density continuous. The centre need not be regular. Densities may grow without bound toward it, and in the galaxies built below they do, like $1/r^2$ in Theorem~\ref{th:three} and like $1/r$ in Section~\ref{sec:why}. Nothing is said about the space outside $R$.
+
+Write $g=N'/(NA)$ for the pull that someone who hovers at $r$ feels, and $M(r)$ for the rest mass of all stars inside $r$. The galaxy is \emph{filled} to $r$ if there is fluid everywhere from the centre to $r$. Let $w$ be a number that $v^2$ and $u$ do not exceed anywhere from the centre to~$r$.
+
+\para{The law with acceleration $a_0$} is this statement: for every $\varepsilon>0$ there is a $\delta>0$ such that
+\[ |\,v^4-GMa_0\,|\le\varepsilon\,v^4 \]
+in every exact galaxy with this $Q$, at every $r$ to which it is filled, whenever $g\le\delta a_0$ and $w^2a_0\le\delta\,g\,v^2$. In words: $v^4=GMa_0$ as closely as one likes, once the pull is weak enough and the stars are slow enough (and the fluid's extra energy small enough). For $w=v^2$ the last condition asks only that $r$ is far below $c^2/a_0$, about 24\,Gpc.
+
+\begin{theorem}[both directions]\label{th:one}
+Let $G,a_0>0$ and $0<Q(s)<s$ for all $s>0$. The law with acceleration $a_0$ holds if and only if
+\[ \lim_{s\to0^+}\frac{s-Q(s)}{s^2}=\frac1{a_0} . \]
+\end{theorem}
+
+\begin{theorem}[exact, with a bound]\label{th:two}
+In every exact galaxy (a) $v^2=rAg$ at every $r$, and (b) $(1+u)\,g=E$ wherever there is fluid: push balances pull. (c) If the galaxy is filled to $r$, $Q(E)\le E$ from the centre to $r$, and $w\le1/10$, then
+\[ \Big|\,\frac{GM}{r^2}-\big(g-Q(E)\big)\Big|\le\frac{4w^2}{r} . \]
+\end{theorem}
+\noindent Part (c) is Newton's law for the rest mass of stars and fluid together, with a bound on what Einstein's gravity changes. Where $v=300$\,km/s and $w=v^2$, the bound is about four parts in a million of the pull, and at $g=a_0/100$ about four parts in ten thousand of the stars' share in it, $g-Q$.
+
+\begin{theorem}[a flat curve]\label{th:three}
+$Q(s)=a_0s/(a_0+s)$ meets \eqref{eq:one}. For every speed $0<V\le1/4$ there is an exact galaxy with this $Q$ and the pull $g=V^2/r$ from the centre out to $r=V/(2a_0)$, filled all the way, with $u=0$, $|v^2-V^2|\le2V^4$ and $|\,GM-V^4r/(a_0r+V^2)\,|\le6V^4r$.
+\end{theorem}
+\noindent For this $Q$, $g-Q(g)=g^2/(a_0+g)$ at every $g$, which is the ``simple'' form of the law \cite{FB05}. With $V=200$\,km/s and $a_0=1.2\times10^{-10}$\,m/s$^2$ the curve is flat out to 8\,Mpc, and the stars' mass grows toward $1.0\times10^{11}$ solar masses, half of it inside 11\,kpc. This is a proof that such a galaxy can be, not a model of a real one: its stars are laid out so as to give this pull.
+
+\begin{theorem}[what \eqref{eq:one} asks for]\label{th:four}
+Let $0<Q(s)<s$ for all $s>0$. (a) If $Q(s)/s\to k$ as $s\to0^+$, then $k=1$ exactly if galaxies can be as dark as one likes: there are exact ones, filled to some $r$, with as weak a pull there and as slow as one likes, in which the mass of the stars inside $r$ is as small a part of the fluid's as one likes. (b) If $Q(0)=0$ and $Q$, continued to $s\le0$, is twice differentiable at $0$, then \eqref{eq:one} holds exactly if $Q'(0)=1$ and $Q''(0)=-2/a_0$. (c) If $Q$, continued to $s\le0$, is odd and twice differentiable at $0$, then \eqref{eq:one} fails, and so does the law, for every $a_0>0$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+statement & name in Lean & file \\
+\midrule
+Theorem \ref{th:one} & \lean{law\_iff\_equal}; from \eqref{eq:one} to the law also \lean{g3} & \lean{NCC1\_Main}, \lean{NCC1\_Gal}\\
+Theorem \ref{th:two} & \lean{g1}, \lean{g2} & \lean{NCC1\_Law}, \lean{NCC1\_Stars}\\
+Theorem \ref{th:three} & \lean{g8} & \lean{NCC1\_Flat}\\
+Theorem \ref{th:four} & (a) \lean{g5}; (b) \lean{g6}, \lean{equal\_slopes}; (c) \lean{odd\_push} & \lean{NCC1\_Small}, \lean{NCC1\_Weak}, \lean{NCC1\_Main}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Why it is so}\label{sec:why}
+In everyday gravity it takes two lines. Where the fluid rests, push balances pull, so $s=g$. The pull is that of the stars and of the fluid together, $g=GM/r^2+Q(g)$. So $GM/r^2=g-Q(g)$, and with $v^2=rg$
+\[ \frac{v^4}{GMa_0}=\frac{g^2}{a_0\,[\,g-Q(g)\,]} , \]
+which goes to 1 at weak pull exactly if \eqref{eq:one} holds. The work is in doing it without the approximation.
+\begin{itemize}
+\item \emph{From \eqref{eq:one} to the law.} In Einstein's gravity the field's own energy and stress weigh, the stars' motion weighs, and space is curved. All of that has to stay small beside $s^2/a_0$, which is itself small beside $s$. Theorem \ref{th:two}(c) bounds it by $4w^2/r$, however the stars are laid out. That is small beside $g^2/a_0$ when $w^2a_0$ is small beside $g\,v^2$, which is the condition in the law.
+\item \emph{From the law to \eqref{eq:one}.} One needs enough galaxies to test $Q$ at every strength. For every $Q$ and every $g$ with $0<Q(g)<g$ there is an exact galaxy with the same pull $g$ at every place, stars and fluid everywhere in it, and as slow as one likes (\lean{g7}). Put into the law, it gives $[\,g-Q(g)\,]/g^2$ at this one $g$.
+\end{itemize}
+
+\section{What the equation asks for}
+\para{A term with the cube of the field.} Equation~\eqref{eq:one} gives $4\pi G\,L(s)=s^2/2-s^3/(3a_0)+\dots$. An action that is smooth in the square of the field has no such cube. Its $Q$ is odd and smooth at 0, and by Theorem \ref{th:four}(c), if it lies between 0 and $s$, it gives the law for no $a_0$: it can copy the law over a range of pulls, not down to the weakest. A term of this kind stands already in the field theory of this law by Bekenstein and Milgrom \cite{BM84}.
+
+\para{How close the match must be.} Push and weight differ by the fraction $s/a_0$ of themselves. At a pull of $a_0/100$ that is one part in a hundred, and there the fluid outweighs the stars about a hundred to one. To give the law down to a pull $g$, any other mismatch between push and weight, beyond the surplus $s^2/a_0$, must be a fraction of them that is small beside $g/a_0$. Over the range of pulls that has been measured a near miss would do as well: the theorem is about the limit.
+
+\para{What it leaves open.} Equation~\eqref{eq:one} does not fix the bend between weak and strong pull. Any law $GM/r^2=f(g)$ with $f$ continuous, $0\le f(g)\le g$, and $g-f(g)$ never falling comes out of some $Q$, for filled galaxies with $u=0$ and but for the bound of Theorem \ref{th:two} (\lean{g10}). Ordinary gravity returns at strong pull, for slow stars, if $Q(s)/s\to0$ there (\lean{g9}).
+
+\section{How it was checked}
+\begin{itemize}
+\item \emph{Statements first.} The definitions and thirteen target statements were fixed in a commit of their own before any of them was proved (25 December 2026). Among them are Theorems \ref{th:two} and \ref{th:three}, Theorem \ref{th:four}(a), Theorem \ref{th:four}(b) from the two slopes to \eqref{eq:one}, and Theorem \ref{th:one} from \eqref{eq:one} to the law. The other directions of Theorems \ref{th:one} and \ref{th:four}(b), and Theorem \ref{th:four}(c), were added afterwards.
+\item \emph{No gap.} Lean accepts all 18 files with its three standard axioms alone (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). There is no \texttt{sorry}, Lean's mark for a gap. Curvature, Einstein's equations, free fall and the flux law are written out from their definitions, not assumed as formulas for round bodies.
+\item \emph{Built again.} For this note everything was compiled again from source, in a new folder that held only the files of the proof, and every declaration went once more through Lean's separate checker (\texttt{leanchecker}).
+\item \emph{Does the proof notice?} Twelve changes were made to premises and targets, each in a copy: for instance $4\pi G$ for $8\pi G$ in Einstein's equations, or stars that need not fall freely. Each time the proof no longer went through.
+\item \emph{Is the reading right?} Outside Lean 19 checks were run, and passed. Some are against textbook answers, among them Schwarzschild's and de~Sitter's spaces, the charged body of Reissner and Nordstr\"om, and Einstein's cluster of circling stars. The others are numerical tests of the statements themselves.
+\end{itemize}
+Lean checks the proofs, not the reading. Whoever doubts the theorem should compare the definition \lean{Galaxy} in \lean{NCC1\_Statement.lean} with a textbook. By hand, and not in Lean, are: the reading of $Q$ as $GM_f/r^2$; that an action smooth in the square of the field has an odd, smooth $Q$; the speed of ripples, and what happens where the fluid ends, in Section~\ref{sec:not}; and the translations in Section~\ref{sec:prior}.
+
+\section{What this does not say}\label{sec:not}
+\begin{itemize}
+\item \emph{Not why.} We looked for a reason why the push of such a fluid should equal its weight, and found none. Nor does the theorem say how large $a_0$ is; it is a number that is put in.
+\item \emph{Round bodies at rest only,} with fluid from the centre out. Where the fluid ends the law ends, and beyond the fluid and the stars the speeds fall as Kepler's. Discs, clusters, bodies in motion and the universe as a whole are not covered.
+\item \emph{Not that such a galaxy is stable,} or how the fluid would come to such a rest. With the plain field used here, every smooth $Q$ that gives the law lets short ripples across the field, in one of their two polarizations, outrun light at weak pull (speed$^2=Q/(sQ')=1+s/a_0+\dots$).
+\item \emph{Not a full theory.} The fuller theories of this kind that our programme has tried each fail at least one test; small satellite galaxies and galaxies inside clusters are among the failures. Nothing here says that data prefer such a fluid to ordinary halos of dark matter.
+\item \emph{Not our own simulations.} The curve used in them \cite{Z26} is that of Theorem \ref{th:three} with a threshold at weak field and a small term added. With the threshold it does not meet \eqref{eq:one} strictly, and Theorem \ref{th:one} says nothing about it. For that curve the archive has a bound of its own (\lean{g11}), down to the pull where the threshold sets in.
+\end{itemize}
+
+\section{What was known before}\label{sec:prior}
+\begin{itemize}
+\item \emph{The law} is Milgrom's \cite{M83}.
+\item \emph{The equation} is Blanchet and Le~Tiec's \cite{BL08}. In their model dark matter is a medium that gravity polarizes, and a potential function of the polarization $\Pi$, $W=W_0+\frac12W_2\Pi^2+\frac16W_3\Pi^3+\dots$, says how strongly it resists. They ask for the law at weak field, in everyday gravity, for a medium at rest whose own mass is negligible in a galaxy, and find that the two coefficients are then uniquely fixed: $W_2=4\pi G$ and $W_3=32\pi^2G^2/a_0$ (eq.~4.22 of the arXiv version). With $Q=4\pi G\,\Pi$ and $s=dW/d\Pi$ this reads $s=Q+Q^2/a_0+\dots$, which is \eqref{eq:one}. There the extra pull is that of the polarization, here it is that of the fluid's own mass; the algebra is the same. See also \cite{B07,BL09}.
+\item \emph{A field that starts on the dark matter itself} is Bernard and Blanchet's \cite{BB15}, with two kinds of dark matter and two metrics. Its kinetic function, $W(X)=X-\frac23X^{3/2}+\dots$ with $X=s^2/a_0^2$ (eq.~2.4 of the arXiv version), is chosen so that the law comes out. It gives $Q=s-s^2/a_0+\dots$, again \eqref{eq:one}. In the limit of everyday gravity, and of weak coupling between the two metrics, they find the law where push and pull balance. What pulls on the stars there is the difference between the two kinds.
+\item \emph{Exact solutions.} The stars are Einstein's cluster of 1939 \cite{E39}. Dust at rest whose push equals its weight is Majumdar's and Papapetrou's \cite{Mj47,P47}. Marsh \cite{Ma11} treats halos as charged dust in Einstein's gravity; Zhao and Li \cite{ZL10} and Meierovich \cite{Me13} use vector fields of other kinds in it for the rotation of galaxies. We know these three from their abstracts only.
+\item \emph{New, as far as we know,} are the two-way theorem for exact solutions of Einstein's equations, with a $Q$ that need not be smooth; the bound on the error; and the machine check. A handful of web searches found no earlier ones. That is not a survey.
+\end{itemize}
+
+\para{Files.} The archive beside this note holds every Lean file, the frozen statements, the logs, the checks outside Lean and this text. To check the proof without trusting anything above, unpack it and follow its \lean{README.md}; \mbox{Lean 4.34.0-rc2} and its library Mathlib are all that is taken as given. The Lean files are also public at \url{https://github.com/carlzimmerman/zimmerman-formula}, in the folder \lean{closure\_2026\_12\_25/NCC1\_what\_the\_law\_of\_galaxies\_takes}.
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{BL08} L.~Blanchet and A.~Le~Tiec, ``Model of dark matter and dark energy based on gravitational polarization'', Phys.\ Rev.\ D \textbf{78}, 024031 (2008), arXiv:0804.3518.
+\bibitem{M83} M.~Milgrom, ``A modification of the Newtonian dynamics: Implications for galaxies'', ApJ \textbf{270}, 371 (1983), doi:10.1086/161131.
+\bibitem{FM12} B.~Famaey and S.~S. McGaugh, ``Modified Newtonian Dynamics (MOND): Observational phenomenology and relativistic extensions'', Living Rev.\ Relativity \textbf{15}, 10 (2012), arXiv:1112.3960.
+\bibitem{FB05} B.~Famaey and J.~Binney, ``Modified Newtonian dynamics in the Milky Way'', MNRAS \textbf{363}, 603 (2005), arXiv:astro-ph/0506723.
+\bibitem{BM84} J.~Bekenstein and M.~Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?'', ApJ \textbf{286}, 7 (1984), doi:10.1086/162570.
+\bibitem{B07} L.~Blanchet, ``Gravitational polarization and the phenomenology of MOND'', Class.\ Quantum Grav.\ \textbf{24}, 3529 (2007), doi:10.1088/0264-9381/24/14/001.
+\bibitem{BL09} L.~Blanchet and A.~Le~Tiec, ``Dipolar dark matter and dark energy'', Phys.\ Rev.\ D \textbf{80}, 023524 (2009), arXiv:0901.3114.
+\bibitem{BB15} L.~Bernard and L.~Blanchet, ``Phenomenology of dark matter via a bimetric extension of general relativity'', Phys.\ Rev.\ D \textbf{91}, 103536 (2015), arXiv:1410.7708.
+\bibitem{E39} A.~Einstein, ``On a stationary system with spherical symmetry consisting of many gravitating masses'', Ann.\ Math.\ \textbf{40}, 922 (1939), doi:10.2307/1968902.
+\bibitem{Mj47} S.~D. Majumdar, ``A class of exact solutions of Einstein's field equations'', Phys.\ Rev.\ \textbf{72}, 390 (1947), doi:10.1103/PhysRev.72.390.
+\bibitem{P47} A.~Papapetrou, ``A static solution of the equations of the gravitational field for an arbitrary charge-distribution'', Proc.\ R.\ Irish Acad.\ A \textbf{51}, 191 (1947).
+\bibitem{Ma11} G.~E. Marsh, ``Dark matter and charged exotic dust'', arXiv:1107.0315 (2011).
+\bibitem{ZL10} H.~Zhao and B.~Li, ``Dark Fluid: Towards a unification of empirical theories of galaxy rotation, inflation and dark energy'', ApJ \textbf{712}, 130 (2010), arXiv:0804.1588.
+\bibitem{Me13} B.~E. Meierovich, ``Galaxy rotation curves. The theory'', Phys.\ Rev.\ D \textbf{87}, 103510 (2013), arXiv:1303.7062.
+\bibitem{Z26} C.~P. Zimmerman, ``A lone galaxy grown out of lumps settles on the law of galaxies, in the slow limit'', version 1.1, Zenodo, doi:10.5281/zenodo.25704055 (2026).
+\end{thebibliography}
+\end{document}
