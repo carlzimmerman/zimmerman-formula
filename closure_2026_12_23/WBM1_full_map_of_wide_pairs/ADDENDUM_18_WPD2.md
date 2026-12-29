@@ -8,3 +8,5 @@
 - **It hangs on the masses now.** True masses about 8 per cent below ours would bring the canonical law under the line; the alt law needs about 18.
 
 **For later lanes:** weighing these stars better is worth more than counting their hidden companions, for this question. The textbook line for a ceiling (2.71) is wrong for so free a fit; take it from made-up skies.
+
+**Both fresh samples read again with the binaries' masses** ([WPD4](../../closure_2026_12_29/WPD4_the_fresh_samples_with_binary_masses/RESULT.md)): still FAVOURS NEWTON, FRAGILE. All three joined: 0.18 +- 0.22 / 0.17 +- 0.19, 3.8 / 4.4 errors from the law (3.6 / 4.2 with the faint stars as before), instead of 4.0 / 4.7.
