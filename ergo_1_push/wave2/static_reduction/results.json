@@ -1,0 +1,467 @@
+{
+ "lane": "W2A static_reduction",
+ "date": "2026-12-30",
+ "verdict": "PASS",
+ "verdict_scope": "All frozen targets T1-T9 proved in Lean on standard axioms; spherical reduction exact; non-spherical boundary certified by counterexample; footing identity proved under flat Friedmann; no claim of covariance, stability, variational principle for discs, or data fit.",
+ "frozen_document": "FROZEN.md",
+ "record": "closure_2026_12_24/FTC2_the_whole_theory/THE_WHOLE_THEORY.md ss.3-4",
+ "premises": {
+  "D0": 0.0741,
+  "eps": 0.003,
+  "H0_km_s_Mpc": 67.4,
+  "a0_canonical_m_s2": 9.3603e-11,
+  "a0_alternative_m_s2": 1.1312e-10,
+  "Omega_Lambda_implied": 0.6847006553010259,
+  "kappa": "1/2 FITTED",
+  "footings_pooled": false
+ },
+ "frozen_targets": [
+  {
+   "id": "T1",
+   "statement": "Outer-branch identity (algebra)",
+   "lean_theorems": [
+    "outer_identity"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T2",
+   "statement": "Outer-branch iff: outer law holds iff E>=Ec iff D>=Dthr iff gN>=gNthr",
+   "lean_theorems": [
+    "outerLaw_iff",
+    "outerLaw_iff_gNthr"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3",
+   "statement": "Threshold branch linear; outer law false below with exact defect",
+   "lean_theorems": [
+    "transition_E",
+    "transition_form",
+    "outerLaw_false_below",
+    "outer_defect",
+    "outer_defect_pos"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T4",
+   "statement": "Active branch strict monotone, unique inverse Eactive",
+   "lean_theorems": [
+    "Gfun_strictMonoOn",
+    "active_unique",
+    "active_exists_unique",
+    "Eactive_spec",
+    "active_is_static"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T5",
+   "statement": "Complete branch classification; existence iff gN>=-a0D0; dead branch",
+   "lean_theorems": [
+    "branch_summary",
+    "static_pos_E",
+    "static_E_zero",
+    "static_no_below",
+    "static_exists_iff",
+    "static_unique_pos",
+    "dead_branch",
+    "static_two_of_neg"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6",
+   "statement": "mu-form: mu(g/a0)g = g^2/(a0+g)-eps g",
+   "lean_theorems": [
+    "mu_flux_eq"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T7",
+   "statement": "Spherical reduction: radial flux identity -> algebraic relation -> outer law",
+   "lean_theorems": [
+    "spherical_reduction",
+    "outerLaw_of_spherical"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T8",
+   "statement": "Non-spherical boundary: vortex mu*g=gN exact, div-free, curl 2/5 (not gradient)",
+   "lean_theorems": [
+    "vortex_norm",
+    "vortex_mu",
+    "vortex_div",
+    "vortex_curl",
+    "vortex_not_curl_free"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "T9",
+   "statement": "Footing identity: canonical sqrt(Omega) cH/Z, alternative cH/Z",
+   "lean_theorems": [
+    "Z_sq",
+    "a0_canonical",
+    "a0_alternative",
+    "footing_ratio",
+    "a0_canonical_Lambda"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "lean": {
+  "result": "PASS",
+  "lean_version": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "files": {
+   "W2A_Algebra": {
+    "exit": 0,
+    "forbidden_source_tokens": [],
+    "source_sha256": "927d257680b5fe82c6514288e438ee26ed4a4c3f16cb163513fe967a7249aa51"
+   },
+   "W2A_Spherical": {
+    "exit": 0,
+    "forbidden_source_tokens": [],
+    "source_sha256": "f7367c2a07009e5f445f1900b56be9a5e36a247a7109567ad1b099bf30df2fb5"
+   },
+   "W2A_Footing": {
+    "exit": 0,
+    "forbidden_source_tokens": [],
+    "source_sha256": "17ea3dcd642163e1ff78dee035fe9812a8abeaad4b7bd7b2d03da23e61fdee80"
+   },
+   "W2A_All": {
+    "exit": 0,
+    "forbidden_source_tokens": [],
+    "source_sha256": "be7e5a7da8aa1fb697e04846d954756ef7364884bb364176fd8ac315bfdd2504"
+   },
+   "W2A_MUTATE": {
+    "exit": 1,
+    "forbidden_source_tokens": [],
+    "source_sha256": "70aed14644cf2d808b0d26c3bf5f232aa7241627423f383284d2d34d74242a27"
+   }
+  },
+  "axioms": {
+   "captured": 34,
+   "expected": 34,
+   "missing": [],
+   "bad_axioms": {},
+   "allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "mutation": {
+   "blocks": 12,
+   "required": 12,
+   "errors": 12,
+   "blocks_without_error": [],
+   "result": "PASS"
+  }
+ },
+ "thresholds": {
+  "Ec": [
+   741,
+   9259
+  ],
+  "Dthr": [
+   6883149,
+   92590000
+  ],
+  "gNthr_over_a0": [
+   526851,
+   92590000
+  ],
+  "g_over_a0_at_gN_zero_active": [
+   741,
+   9970
+  ],
+  "Ec_float": 0.0800302408467437,
+  "Dthr_float": 0.07434009072254023,
+  "gNthr_over_a0_float": 0.005690150124203478,
+  "gNthr_m_s2": {
+   "canonical": 5.326151220758182e-13,
+   "alternative": 6.436697820498975e-13
+  },
+  "gthr_m_s2": {
+   "canonical": 7.491070633977751e-12,
+   "alternative": 9.053020844583648e-12
+  },
+  "g_at_gN0_m_s2": {
+   "canonical": 6.956852858575727e-12,
+   "alternative": 8.407414242728184e-12
+  }
+ },
+ "v4_eps_shift_percent": 0.7059474410149313,
+ "v4_over_GMa0": {
+  "eps0": 2.618033988749895,
+  "eps": 2.636515932698376
+ },
+ "tolerance_arithmetic_only": {
+  "one_over_D0_minus_eps": 14.064697609001406,
+  "claim": "arithmetic only; not a result"
+ },
+ "branch_table": [
+  {
+   "gN_over_a0": 0.001,
+   "branch": "threshold",
+   "g_over_a0_actual": 0.0753259779338014,
+   "g_over_a0_transition": 0.0753259779338014,
+   "g_over_a0_outer_root": 0.03373980344946114,
+   "residual": 8.673617379884035e-19,
+   "outer_law_value_at_actual_g": 0.0050505643130305,
+   "outer_law_relative_error": 4.050564313030501,
+   "outer_law_valid_here": false
+  },
+  {
+   "gN_over_a0": 0.003,
+   "branch": "threshold",
+   "g_over_a0_actual": 0.07733199598796389,
+   "g_over_a0_transition": 0.07733199598796389,
+   "g_over_a0_outer_root": 0.057946094032614456,
+   "residual": 2.6020852139652106e-18,
+   "outer_law_value_at_actual_g": 0.00531897402476492,
+   "outer_law_relative_error": 0.7729913415883066,
+   "outer_law_valid_here": false
+  },
+  {
+   "gN_over_a0": 0.005,
+   "branch": "threshold",
+   "g_over_a0_actual": 0.07933801404212638,
+   "g_over_a0_transition": 0.07933801404212638,
+   "g_over_a0_outer_root": 0.07494257656263649,
+   "residual": 4.336808689942018e-18,
+   "outer_law_value_at_actual_g": 0.005593820276925936,
+   "outer_law_relative_error": 0.11876405538518725,
+   "outer_law_valid_here": false
+  },
+  {
+   "gN_over_a0": 0.0055,
+   "branch": "threshold",
+   "g_over_a0_actual": 0.07983951855566701,
+   "g_over_a0_transition": 0.07983951855566701,
+   "g_over_a0_outer_root": 0.07865849397766699,
+   "residual": 5.204170427930421e-18,
+   "outer_law_value_at_actual_g": 0.005663533345718001,
+   "outer_law_relative_error": 0.02973333558509119,
+   "outer_law_valid_here": false
+  },
+  {
+   "gN_over_a0": 0.005690150124203478,
+   "branch": "threshold",
+   "g_over_a0_actual": 0.0800302408467437,
+   "g_over_a0_transition": 0.0800302408467437,
+   "g_over_a0_outer_root": 0.08003024084674372,
+   "residual": -6.071532165918825e-18,
+   "outer_law_value_at_actual_g": 0.005690150124203477,
+   "outer_law_relative_error": -1.5243213606948888e-16,
+   "outer_law_valid_here": true
+  },
+  {
+   "gN_over_a0": 0.006,
+   "branch": "outer",
+   "g_over_a0_actual": 0.08222085180577347,
+   "g_over_a0_transition": 0.08034102306920762,
+   "g_over_a0_outer_root": 0.08222085180577347,
+   "residual": 5.204170427930421e-18,
+   "outer_law_value_at_actual_g": 0.006000000000000001,
+   "outer_law_relative_error": 1.4456028966473392e-16,
+   "outer_law_valid_here": true
+  },
+  {
+   "gN_over_a0": 0.02,
+   "branch": "outer",
+   "g_over_a0_actual": 0.15363748072359126,
+   "g_over_a0_transition": 0.09438314944834504,
+   "g_over_a0_outer_root": 0.15363748072359126,
+   "residual": -1.0408340855860843e-17,
+   "outer_law_value_at_actual_g": 0.020000000000000004,
+   "outer_law_relative_error": 1.734723475976807e-16,
+   "outer_law_valid_here": true
+  },
+  {
+   "gN_over_a0": 0.1,
+   "branch": "outer",
+   "g_over_a0_actual": 0.37254301095809755,
+   "g_over_a0_transition": 0.17462387161484455,
+   "g_over_a0_outer_root": 0.37254301095809755,
+   "residual": 2.7755575615628914e-17,
+   "outer_law_value_at_actual_g": 0.09999999999999998,
+   "outer_law_relative_error": -2.7755575615628914e-16,
+   "outer_law_valid_here": true
+  },
+  {
+   "gN_over_a0": 1.0,
+   "branch": "outer",
+   "g_over_a0_actual": 1.623735179362194,
+   "g_over_a0_transition": 1.077331995987964,
+   "g_over_a0_outer_root": 1.623735179362194,
+   "residual": 0.0,
+   "outer_law_value_at_actual_g": 1.0000000000000002,
+   "outer_law_relative_error": 2.220446049250313e-16,
+   "outer_law_valid_here": true
+  },
+  {
+   "gN_over_a0": 10.0,
+   "branch": "outer",
+   "g_over_a0_actual": 10.949159584814957,
+   "g_over_a0_transition": 10.104413239719158,
+   "g_over_a0_outer_root": 10.949159584814957,
+   "residual": 0.0,
+   "outer_law_value_at_actual_g": 10.0,
+   "outer_law_relative_error": 0.0,
+   "outer_law_valid_here": true
+  }
+ ],
+ "mu_threshold_vs_record": [
+  {
+   "g_over_a0": 0.02,
+   "mu_record": 0.016607843137254902,
+   "mu_effective_threshold": -2.708,
+   "abs_difference": 2.724607843137255,
+   "equal_at_Ec": false
+  },
+  {
+   "g_over_a0": 0.04,
+   "mu_record": 0.03546153846153846,
+   "mu_effective_threshold": -0.8555,
+   "abs_difference": 0.8909615384615385,
+   "equal_at_Ec": false
+  },
+  {
+   "g_over_a0": 0.06,
+   "mu_record": 0.05360377358490565,
+   "mu_effective_threshold": -0.2380000000000001,
+   "abs_difference": 0.29160377358490575,
+   "equal_at_Ec": false
+  },
+  {
+   "g_over_a0": 0.0800302408467437,
+   "mu_record": 0.0711,
+   "mu_effective_threshold": 0.07109999999999994,
+   "abs_difference": 5.551115123125783e-17,
+   "equal_at_Ec": true
+  }
+ ],
+ "footing_identity": {
+  "Z": 5.788810036466141,
+  "cH0_over_Z_m_s2": 1.1312035414413023e-10,
+  "sqrt_Omega_implied": 0.8274664073550212,
+  "Omega_implied": 0.6847006553010259,
+  "sqrt_Omega_cH0_over_Z_m_s2": 9.360329304237112e-11,
+  "cH0_over_Z_rel_vs_alt_quoted": 3.1306942205322486e-06,
+  "canonical_rel_vs_quoted": 3.1306942205322486e-06,
+  "canonical_Lambda_identity_rel": -6.261359037251779e-06
+ },
+ "vortex": {
+  "a0": "994/503",
+  "eps": "3/1000",
+  "norm_gN_sq": 1.0,
+  "norm_g_sq": 4.0,
+  "mu": "1/2",
+  "mu_g_equals_gN": true,
+  "curl_at_3_4": "2/5",
+  "div_at_3_4": 0
+ },
+ "numeric_checks": {
+  "Ec": 0.0800302408467437,
+  "Dthr": 0.07434009072254023,
+  "gNthr_over_a0": 0.005690150124203478,
+  "g_at_gN0_active_over_a0": 0.07432296890672016,
+  "G_min_over_grid": -0.0741,
+  "all_exact_identities": true,
+  "branch_table_residual_below_1e-12": true,
+  "outer_law_invalid_below_threshold": true,
+  "footing_consistent_to_quoted_precision": true,
+  "vortex_exact": true,
+  "mu_equals_record_only_at_threshold": true
+ },
+ "numeric_all_checks_pass": true,
+ "negative_results": [
+  "outer law is false below threshold (exact defect a0(D0-E/(1+E))>0); holds iff E>=Ec",
+  "no calm static algebraic solution for gN < -a0 D0",
+  "E=0 does not mean gN=0: active branch at gN=0 has E=D0/(1-eps)=0.074323",
+  "record's mu-form general-body PDE is outer-branch only; threshold-branch mu_eff=1-eps-D0/x equals mu only at x=Ec",
+  "pointwise algebraic field is not the static field for non-spherical sources (curl 2/5 != 0 on exact vortex)",
+  "no pointwise variational principle for discs claimed",
+  "eps>0 relation at D=D0 forces E=0 (the eps=0 plateau is not the record's relation)",
+  "footing identity does not derive kappa=1/2 or Omega_Lambda; canonical carries sqrt(Omega_Lambda)",
+  "record's three failures untouched"
+ ],
+ "not_claimed": [
+  "covariant completion",
+  "stability or dynamics",
+  "galaxy model",
+  "derivation of D0/eps/kappa/Omega_Lambda",
+  "fit to data",
+  "gate word movement"
+ ],
+ "checks_run": {
+  "lean_build": "build.py -> build.out",
+  "lean_build_json": "lean_build.json",
+  "numerics": "static_reduction_numbers.py -> static_reduction_numbers.out"
+ },
+ "files": [
+  {
+   "path": "FROZEN.md",
+   "sha256": "acf6648e5dde22343642abe71522ebd60fde7ebd5d5bda71fa973a403f16b786"
+  },
+  {
+   "path": "RESULT.md",
+   "sha256": "8bb60c1be37e510141fa56f71982450c36001d176dce267f8ee6d6af7a8471b3"
+  },
+  {
+   "path": "W2A_Algebra.lean",
+   "sha256": "927d257680b5fe82c6514288e438ee26ed4a4c3f16cb163513fe967a7249aa51"
+  },
+  {
+   "path": "W2A_All.lean",
+   "sha256": "be7e5a7da8aa1fb697e04846d954756ef7364884bb364176fd8ac315bfdd2504"
+  },
+  {
+   "path": "W2A_Footing.lean",
+   "sha256": "17ea3dcd642163e1ff78dee035fe9812a8abeaad4b7bd7b2d03da23e61fdee80"
+  },
+  {
+   "path": "W2A_MUTATE.lean",
+   "sha256": "70aed14644cf2d808b0d26c3bf5f232aa7241627423f383284d2d34d74242a27"
+  },
+  {
+   "path": "W2A_Spherical.lean",
+   "sha256": "f7367c2a07009e5f445f1900b56be9a5e36a247a7109567ad1b099bf30df2fb5"
+  },
+  {
+   "path": "build.out",
+   "sha256": "64a75b3a255a4c4c6dbbe3ea3c66338df342612541ed5c83820f338b181018d5"
+  },
+  {
+   "path": "build.py",
+   "sha256": "e958d8886f9d66837a9a0d15b22c07c1c9bf6660fd77b8bcf2168b1a6665b27e"
+  },
+  {
+   "path": "lean_build.json",
+   "sha256": "375db915d498a8be0c34ee9c886bee2c5e9dae777d20aad370a06ef897e7dd5d"
+  },
+  {
+   "path": "static_reduction_numbers.json",
+   "sha256": "1c052d42418b860bbbe2dfccf076f5dd800723c966deaa0baf64967475cb3309"
+  },
+  {
+   "path": "static_reduction_numbers.out",
+   "sha256": "03cb1110300d82e4ee2961904f94663fb3abb462c8175a901a694d4d2ca44c12"
+  },
+  {
+   "path": "static_reduction_numbers.py",
+   "sha256": "3f2a8efecf8a315880148793511fd26bd4bcd02c9b7f050c41288f5f4a3faa2b"
+  }
+ ],
+ "reproduction": [
+  "python3 static_reduction_numbers.py",
+  "python3 build.py"
+ ],
+ "termination": "Information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."
+}
