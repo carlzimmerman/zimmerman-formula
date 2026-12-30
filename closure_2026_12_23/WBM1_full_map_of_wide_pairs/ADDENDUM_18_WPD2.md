@@ -14,3 +14,5 @@
 **Which masses are right?** ([WPD5](../../closure_2026_12_29/WPD5_how_heavy_are_the_stars/RESULT.md)) 168 stars in eclipsing binaries BACK our formula: mean factor 1.009 +- 0.011 for the widest pairs, where Gaia's double-lined binaries gave 0.951. With their scale the ceiling is 1.20 and the misfit 28.6 / 37.7. No new vote.
 
 **Why Gaia's binaries weigh less** ([WPD6](../../closure_2026_12_29/WPD6_why_gaias_binaries_weigh_less/RESULT.md)): the poorly measured ones do; those good to 3 per cent agree with the eclipsing ones (+0.007 +- 0.020, 33 stars). With the eclipsing masses all three samples joined lie 4.1 / 4.8 errors from the law. **Quote 1.20 to 1.21 and 4.1 / 4.8.**
+
+**Correction, 2026-12-29:** the reason given here for the light masses of Gaia's binaries does not hold; it came at least in part from the way the stars were split. The cause is open. The joined number had left out the 839 triples of WBM19; with them it is 0.16 +- 0.22 / 0.16 +- 0.19, **3.8 / 4.5 errors from the law** (3.0 to 4.5 by the masses used and the way the older pairs are read). See the top of [WPD6](../../closure_2026_12_29/WPD6_why_gaias_binaries_weigh_less/RESULT.md).
