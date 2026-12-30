@@ -1,4 +1,4 @@
-# ergo_1_push — ERGO1 static certificate, red-team, and empirical wave 1
+# ergo_1_push — ERGO1 static certificate, red-team, and empirical waves 1–2
 
 30 December 2026. New work is confined to this folder. No gate word moves; `kappa=1/2`,
 `5.41`, and `L*` remain FITTED; canonical and alternative footings are never pooled.
@@ -75,6 +75,20 @@ python3 -B ergo_1_push/run_empirical.py
 ```
 
 Expected final line: `ERGO1 EMPIRICAL REPRODUCTION: PASS`.
+
+Wave-2 theory and synthetic checks (no graded SPARC outcome):
+
+```
+python3 -B ergo_1_push/wave2/run_theory.py
+```
+
+Expected final line: `ALL_OK True`. The graded full-record SPARC run is
+`python3 -B ergo_1_push/wave2/empirical_fullrecord/fullrecord.py --run`; its independent
+algebraic-kernel refit is
+`python3 -B ergo_1_push/wave2/empirical_fullrecord/verify_fullrecord.py --run`, and the
+independent NFW per-galaxy profile is
+`python3 -B ergo_1_push/wave2/empirical_fullrecord/verify_nfw.py`. These are long runs and
+are not part of the one-command theory check.
 
 **Prerequisites.** The Lean build uses `fable_independent_2026/lean_2026` with
 `leanprover/lean4:v4.34.0-rc2` and its local Mathlib cache (about 9 GB, gitignored). A bare
