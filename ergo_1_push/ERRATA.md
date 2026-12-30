@@ -29,6 +29,8 @@ found by an independent lane or by the parent while strengthening the certificat
 | E-22 | Historical lane reports still described already-fixed defects in the present tense | Added superseded-snapshot notices to `empirical_edge/RESULT.md` and `redteam_lean/REPORT.md`; their original findings remain intact as history |
 | E-23 | The wave-1 static law was only the `D0=0`, `eps=0` outer branch, and the canonical footing omitted an explicit `sqrt(Omega_Lambda)` factor | W2-A certifies the full threshold/outer branch structure, the validity boundary `g_N >= 0.005690150124 a0`, the non-spherical curl obstruction, and `a0_canonical = sqrt(Omega_Lambda) c H0/Z`; see `WAVE2_THEORY.md` |
 | E-24 | The covariant question was left as an unformalized boundary | W2-B proves the scoped HFA1-class cone and energy-curvature obstructions in Lean and shows the charge/mass match is inserted; no universal no-go is claimed |
+| E-25 | The first W2-C optimizer stopped on relative function reduction while nuisance directions still moved, and the acceleration trend omitted `Upsilon_g` | The fit now follows tight reruns to a fixed point under the same frozen tolerances; the residual diagnostic includes the gas M/L; no model, cut, prior, or threshold changed |
+| E-26 | The frozen W2-C verdict prose attached `FULL_PREFERRED` to negative `AIC(eps0)-AIC(full)` although AIC is lower-is-better, and the frozen AIC omitted the fit's log-determinant | Raw AIC values and deltas are unchanged; `recompute_verdicts.py` preserves the as-frozen labels, writes corrected labels, evaluates fragility, and adds likelihood AIC/BIC as a separate cross-check |
 
 ## Empirical corrections and verdicts
 
