@@ -179,7 +179,9 @@ def kernel(gN, a0, form, D0, eps):
         x = ((u + eps) + np.sqrt((u + eps) ** 2 + 4.0 * (1.0 - eps) * u)) / (2.0 * (1.0 - eps))
         x = np.where(u > 0.0, x, 0.0)
         g = a0 * x
-        dg = np.where(u > 0.0, 1.0 / (x * (2.0 + x) / (1.0 + x) ** 2 - eps), 0.0)
+        dg = np.zeros_like(x)
+        pos = u > 0.0
+        dg[pos] = 1.0 / (x[pos] * (2.0 + x[pos]) / (1.0 + x[pos]) ** 2 - eps)
         # map to regimes so the violation count can be reported
         D = x - u
         if D0 > 0.0:
@@ -205,9 +207,10 @@ def kernel(gN, a0, form, D0, eps):
         # dF/dy for F(y) = y/(1-exp(-sqrt y))
         e = np.exp(-s)
         num = den - y * e / (2.0 * np.where(s > 0.0, s, 1.0))
-        dg = num / den ** 2
-        dg = np.where(y > 0.0, dg, 0.0)
-        regime = np.where(y > 0.0, REGIME_OUTER, REGIME_ZERO).astype(np.int8)
+        dg = np.zeros_like(y)
+        pos = y > 0.0
+        dg[pos] = num[pos] / den[pos] ** 2
+        regime = np.where(pos, REGIME_OUTER, REGIME_ZERO).astype(np.int8)
         return g, dg, regime
 
     if form == "newton":
