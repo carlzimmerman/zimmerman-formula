@@ -674,12 +674,21 @@ def fit(prob, n_starts=None, verbose=False):
     if best is None:
         raise RuntimeError("all starts failed")
 
-    # tighter rerun
-    r2 = minimize(fun, best.x, jac=True, method="L-BFGS-B", bounds=bounds,
-                  options=dict(ftol=1e-16, gtol=1e-13, maxiter=8000, maxls=100))
-    dchi2 = abs(r2.fun - best.fun)
-    dpar = float(np.max(np.abs(r2.x - best.x)))
-    opt = r2 if r2.fun < best.fun else best
+    # Tighter reruns.  The first multistart winner is not always stationary:
+    # L-BFGS-B can stop on relative function reduction while a nuisance
+    # direction is still moving.  Follow the tight reruns to a fixed point,
+    # then use the last step as the frozen convergence check.
+    opt = best
+    for _ in range(10):
+        r2 = minimize(fun, opt.x, jac=True, method="L-BFGS-B", bounds=bounds,
+                      options=dict(ftol=1e-16, gtol=1e-13, maxiter=8000, maxls=100))
+        dchi2 = abs(r2.fun - opt.fun)
+        dpar = float(np.max(np.abs(r2.x - opt.x)))
+        improved = r2.fun < opt.fun - 1e-12
+        if r2.fun < opt.fun:
+            opt = r2
+        if not improved and dchi2 < 1e-8 and dpar < 1e-6:
+            break
 
     nll, grad = nll_and_grad(prob, opt.x)
     pg = grad.copy()
@@ -809,14 +818,20 @@ def fit_status(prob, x):
     )
     # trend of weighted residuals with log10 R and with log10 g_bar
     lr = np.log10(prob.R)
-    gbar = (np.maximum(prob.v2g + 10.0 ** x[0] * prob.v2d + 10.0 ** x[1] * prob.v2b, 0.0)
+    gbar = (np.maximum(10.0 ** x[2] * prob.v2g + 10.0 ** x[0] * prob.v2d
+                             + 10.0 ** x[1] * prob.v2b, 0.0)
             * 1e6 / (prob.R * KPC) / prob.a0)
     lg = np.log10(np.maximum(gbar, 1e-30))
     for tag, v in (("log10_R", lr), ("log10_gbar_over_a0", lg)):
         A = np.vstack([np.ones_like(v), v]).T
         w = 1.0 / sig ** 2
         Aw = A * w[:, None]
-        cov = np.linalg.inv(A.T @ Aw)
+        M = A.T @ Aw
+        det = M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]
+        if np.isfinite(det) and abs(det) > 1e-30:
+            cov = np.array([[M[1, 1], -M[0, 1]], [-M[1, 0], M[0, 0]]]) / det
+        else:
+            cov = np.linalg.pinv(M, rcond=1e-14)
         beta = cov @ (A.T @ (w * z))
         out["residual_structure"][f"slope_{tag}"] = float(beta[1])
         out["residual_structure"][f"slope_{tag}_se"] = float(math.sqrt(cov[1, 1]))
