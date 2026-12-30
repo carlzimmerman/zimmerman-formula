@@ -1184,3 +1184,34 @@ at least 10¹⁰, and a galaxy made of stars carries the frame at no more than a
 **On the entry above:** its 2.7 Ω "at g_obs = a₀" is in the convention χ = g_obs/a₀ of that paper's eq. (12); with χ = (2/3) g_obs/a₀ it is 2.9 Ω.
 Version 7 of that paper does not mention the tilt, which only strengthens its notice. Checks and the second reader's
 findings: `closure_2026_12_27/CMI9_covariant_paper_errata/CMI9_ERRATA_NOTE.md`.
+
+---
+
+## ⚠ 2026-12-30 — WITHDRAWN: the cluster anisotropy note's "definite sign", its "floor", and the size 2.8 to 3.0
+
+**Where it stood.** "Testing Modified Inertia in Galaxy Clusters: An Anisotropy-Dependent Mass Normalization", version 1
+(DOI 10.5281/zenodo.21104820, 2026-07-01). Version 2 (DOI 10.5281/zenodo.25798861, 2026-12-30) is errata only: seven
+notices at the top, the text of version 1 unchanged.
+
+**Withdrawn.**
+- **The sign.** The note said that in modified inertia radial anisotropy always raises the mass normalization. A
+  calculation of Milgrom's frequency-domain equations by H. Lee (DOI 10.5281/zenodo.24962904, unrefereed) finds that
+  the sign depends on the kernel: radial orbits need more mass than modified gravity for one kernel of four and less
+  for the other three.
+- **The floor.** "No orbit population gives less residual than circular orbits" is false as a general statement, for
+  the same reason.
+- **The size.** The rise of the residual from 2.15 to 2.8 to 3.0 (+30 to +40 per cent) is not to be quoted. This work's
+  own evaluation of July 2026 gave about +10 per cent and asked for a caveat that was never added; Lee's largest value
+  at β = +0.5 is +7.4 per cent. The scripts behind both of this work's numbers are not in the repository.
+- **The fixed sign of the proposed test.** A tilt of the mass normalization with anisotropy would still separate
+  modified inertia from modified gravity, but its sign is not predicted and its size is a few per cent or less.
+
+**What stands, by size and not by sign.** Orbital anisotropy cannot close the cluster residual: the largest saving of
+mass in Lee's tables is about 14 per cent, against a factor of about two. This is arithmetic on Lee's published numbers,
+within the limits Lee states, not a calculation of our own.
+
+**Credit owed.** The kernel dependence is Lee's result. Three reference titles of the note were wrong and two works
+were cited without an entry; version 2 corrects them.
+
+**Direction of the errors:** too definite, and in size too favourable to a clean test. No second reader checked the
+block of version 2. Checks and sources: `closure_2026_12_30/CAE1_cluster_anisotropy_errata/CAE1_ERRATA_NOTE.md`.
