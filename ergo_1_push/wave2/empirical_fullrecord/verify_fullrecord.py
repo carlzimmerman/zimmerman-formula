@@ -486,6 +486,8 @@ def run_verification(results_path):
     after the primary run exists."""
     res = json.loads(Path(results_path).read_text())
     out = {"parser_cross_check": cross_check(), "footings": {}}
+    out_path = HERE / "verification_independent.json"
+    gals = FR.load_sample()
     for footing, block in res["footings"].items():
         a0 = block["a0"]
         out["footings"][footing] = {}
@@ -494,28 +496,30 @@ def run_verification(results_path):
                 out["footings"][footing][model] = {
                     "skipped": "independent per-galaxy NFW profile is in verify_nfw.py"
                 }
+                out_path.write_text(json.dumps(out, indent=2))
                 continue
-            gals = FR.load_sample()
-            ind = Indep(gals, model, a0,
-                        noise=entry.get("noise", "floor_free_s"),
-                        ml_prior=entry.get("ml_prior", True))
-            theta = np.array([math.log10(entry["best_fit"]["upsilon_d"]),
-                              math.log10(entry["best_fit"]["upsilon_b"]),
-                              math.log10(entry["best_fit"]["upsilon_g"]),
-                              math.log10(max(entry["best_fit"]["s_kms"], 1e-6))])
-            # Pre-outcome verifier correction: profile the per-galaxy
-            # nuisances instead of evaluating every galaxy at (t,i)=(0,0).
-            nuis = ind.nuisances(theta)
-            cd, cp = ind.chi2_at(theta, nuis)
-            xi, _ = fit_indep(ind, theta0=theta, de=True)
-            out["footings"][footing][model] = dict(
-                reported_chi2_data=entry["chi2_data"],
-                independent_chi2_data_at_reported=cd,
-                rel_diff=abs(cd - entry["chi2_data"]) / max(entry["chi2_data"], 1.0),
-                indep_theta=[float(v) for v in xi],
-                reported_theta=[float(v) for v in theta],
-                max_abs_theta_difference=float(np.max(np.abs(xi - theta))),
-            )
+            try:
+                ind = Indep(gals, model, a0,
+                            noise=entry.get("noise", "floor_free_s"),
+                            ml_prior=entry.get("ml_prior", True))
+                theta = np.array([math.log10(entry["best_fit"]["upsilon_d"]),
+                                  math.log10(entry["best_fit"]["upsilon_b"]),
+                                  math.log10(entry["best_fit"]["upsilon_g"]),
+                                  math.log10(max(entry["best_fit"]["s_kms"], 1e-6))])
+                nuis = ind.nuisances(theta)
+                cd, cp = ind.chi2_at(theta, nuis)
+                xi, _ = fit_indep(ind, theta0=theta, de=True)
+                out["footings"][footing][model] = dict(
+                    reported_chi2_data=entry["chi2_data"],
+                    independent_chi2_data_at_reported=cd,
+                    rel_diff=abs(cd - entry["chi2_data"]) / max(entry["chi2_data"], 1.0),
+                    indep_theta=[float(v) for v in xi],
+                    reported_theta=[float(v) for v in theta],
+                    max_abs_theta_difference=float(np.max(np.abs(xi - theta))),
+                )
+            except Exception as exc:  # keep the other independent checks alive
+                out["footings"][footing][model] = {"error": repr(exc)}
+            out_path.write_text(json.dumps(out, indent=2))
     return out
 
 
