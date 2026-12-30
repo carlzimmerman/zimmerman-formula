@@ -45,5 +45,9 @@ the block is that of version 1, in order (`cae1_build.out`).
   `real_research/RUN_NEXT_DOORS_RESULTS_2026-07.md` say the sign and the floor hold in every variant. None of the three
   pages was changed.
 - The description of the Zenodo record keeps the text of version 1 below one new paragraph.
+- The notes field of the published record begins with one new sentence: "VERSION 2 IS ERRATA ONLY: the fixed sign and
+  the 'floor' of version 1 are withdrawn (see the first paragraph of the description and the block at the top of the
+  paper)." The repository's copy of the metadata keeps the notes line of version 1 as it was; every other field is as
+  deposited.
 
 Information only; adopts nothing; no gate word moves; kappa = 1/2 is FITTED.
