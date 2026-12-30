@@ -1,0 +1,198 @@
+{
+  "lane": "W2-B covariant_gate",
+  "title": "Scoped covariant/foliation obstruction in the recorded HFA1 class, and the match obstruction",
+  "date": "2026-12-30",
+  "verdict": "PROVED-SCOPED: inside the recorded HFA1 class the extraordinary cone identity c^2 = Q/(s Q') holds; Equal forces c^2 = 1 + s/a0 + o(s) > 1; Qlaw gives c^2 = 1 + s/a0; the law-branch energy curvature is -a0 D < 0; charge/mass = 1 is an inserted normalization, not derived. No universal no-go outside the class; no full nonlinear stability claimed.",
+  "class_hypotheses": {
+    "field_content": "one local vector field with a single invariant F^2 (equivalently electric strength s > 0 in the rest frame), F = -2 s^2",
+    "constitutive_law": "Q(s) = L_E(s); Q' = L_EE; the vector-sector principal symbol has L_F = -Q/(4 s), L_FF = (s Q' - Q)/(16 s^3)",
+    "stress_structure": "HFA1 T2 / NCC1 field stress: energy s Q - L, L pressed across the field (no second invariant, no derivative terms in the vector sector, no extra stress)",
+    "helper_field": "HFA1 helper eta with no derivative term; potential a0^2 (sinh eta - eta); energy enh a0 D eta = e^eta D^2/2 - a0^2 (sinh eta - eta) at fixed own pull D",
+    "weak_field_class": "Q : R -> R is C^3 at 0+ (formalised as ContDiff R 3 Q), a0 > 0, and NCC1's Equal holds: (s - Q s)/s^2 -> 1/a0 as s -> 0+",
+    "preferred_frame": "None: this is the Lorentz-covariant field class tested by HFA1/D04. The record's surviving constraint push is outside it (preferred foliation)."
+  },
+  "certified_lean": [
+    {
+      "id": "T1_cone",
+      "lean_name": "W2B.t1_cone",
+      "statement": "forall L s, s != 0 -> L_EE(s) != 0 -> cextra L s = cQ L s, i.e. L_F/(L_F - 4 L_FF s^2) = Q/(s Q') with Q=L_E, Q'=L_EE",
+      "status": "PROVED",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T2_equal_coeffs",
+      "lean_name": "W2B.t2_equal_coeffs",
+      "statement": "forall Q a0, 0<a0 -> ContDiff R 3 Q -> Equal Q a0 -> Q 0 = 0 and deriv Q 0 = 1 and deriv (deriv Q) 0 = -2/a0",
+      "status": "PROVED",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T3_weak_expansion",
+      "lean_name": "W2B.t3_weak_expansion",
+      "statement": "forall Q a0, 0<a0 -> ContDiff R 3 Q -> Equal Q a0 -> (Q(s)/(s Q'(s)) - (1+s/a0))/s^2 -> 2/a0^2 - Q'''(0)/3, i.e. c^2 = 1 + s/a0 + O(s^2)",
+      "status": "PROVED",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T4_superluminal",
+      "lean_name": "W2B.t4_superluminal",
+      "statement": "forall Q a0, 0<a0 -> ContDiff R 3 Q -> Equal Q a0 -> eventually in s -> 0+, 1 < Q s/(s Q' s)",
+      "status": "PROVED",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T5_Qlaw_cone",
+      "lean_name": "W2B.t5_Qlaw_cone",
+      "statement": "forall a0 s, 0<a0 -> 0<s -> Qlaw a0 s/(s * deriv (Qlaw a0) s) = 1 + s/a0",
+      "status": "PROVED",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T6_curvature",
+      "lean_name": "W2B.t6_curvature",
+      "statement": "forall a0 D, 0<a0 -> 0<D -> D<a0 -> eslope at law log(a0/(a0-D)) = 0 and d2enh = -a0 D < 0",
+      "status": "PROVED (local maximum on the law branch)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T7_mirror_curvature",
+      "lean_name": "W2B.t7_mirror_curvature",
+      "statement": "forall a0 D, 0<a0 -> 0<D -> D<a0 -> eslope at mirror log(a0/(a0+D)) = 0 and d2enh = +a0 D > 0",
+      "status": "PROVED (negative-control detector has teeth)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T8_match",
+      "lean_name": "W2B.t8_match",
+      "statement": "forall a0 k, 0<a0 -> Equal (fun s => k * Qlaw a0 s) a0 -> k = 1",
+      "status": "PROVED (match forced only if Equal is assumed; no mechanism for Equal's coefficient in the class)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "id": "T9_Qlaw_equal",
+      "lean_name": "W2B.t9_Qlaw_equal",
+      "statement": "forall a0, 0<a0 -> Equal (Qlaw a0) a0",
+      "status": "PROVED",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "match_analysis": {
+    "question": "Does charge/mass = 1 follow from the action, or is it inserted?",
+    "answer": "INSERTED (not derived).",
+    "detail": "In the recorded class the fluid's weight is k times Qlaw; the weak-field limit of (s - k Qlaw)/s^2 is (1-k)/s, which is finite only at k=1. Lean proves Equal (k Qlaw a0) a0 -> k=1 (T8), and SymPy verifies lim_{s->0+} s*(s-k Qlaw)/s^2 = 1-k, so k != 1 diverges and no Equal target exists (HFA1 H10). The charge ratio k is a free normalization: at eta=0 push=weight only if k=1. No equation of the class fixes k; choosing k=1 is the equivalence of Equal's linear coefficient Q'(0)=1 with the charge/mass match. WPW1's NO REASON FOUND stands.",
+    "lean": ["W2B.t8_match", "W2B.t9_Qlaw_equal"]
+  },
+  "scoped_dichotomy": {
+    "recorded_class": "single-invariant local vector L(E) plus HFA1's algebraic helper eta and T2 stress structure",
+    "proved": [
+      "Any such constitutive law has extraordinary cone speed squared c_extra^2 = Q/(s Q').",
+      "With Equal at weak field, c_extra^2 = 1 + s/a0 + o(s) > 1 for all sufficiently small s > 0 (and with C^3 gives 1 + s/a0 + O(s^2)).",
+      "For HFA1's actual Qlaw and helper potential, the law branch is a local maximum of the field energy at fixed own pull: d^2 enh/d eta^2 = -a0 D < 0, while the mirror is +a0 D > 0. The law branch therefore has both a superluminal cone and a negative energy curvature.",
+      "No object in this recorded class satisfies simultaneously: exact Qlaw/Equal law, a stable (minimum) field energy at fixed own pull, and a subluminal extraordinary cone."
+    ],
+    "not_proved": [
+      "No universal no-go outside the recorded class.",
+      "No claim about the record's preferred-frame constraint push being Lorentz covariant; it is not.",
+      "No claim of full covariant nonlinear stability, global existence, or black-hole/PPN behavior.",
+      "No claim that any member of the class is a viable completion."
+    ]
+  },
+  "escape_hypotheses": [
+    {
+      "escape": "second invariant",
+      "why": "A second independent invariant (e.g. F_{mu nu} tilde F^{mu nu} or a magnetic-dependent term) changes the principal symbol; the cone identity uses only one L(E) and the T2 stress. Outside this class no phrase of the theorem applies."
+    },
+    {
+      "escape": "derivative terms",
+      "why": "Derivative couplings or higher-derivative terms add principal-symbol terms and extra modes; they are absent from the class. An ordinary (grad eta)^2 term would have to be below ~4e-14 of an ordinary one to preserve the law (HFA1 T7), and its tachyonic band is super-horizon only (D04 §8)."
+    },
+    {
+      "escape": "constraint field (preferred-frame push)",
+      "why": "Restricting to A_i = 0, A_0 = phi makes the field non-propagating (no time derivative of phi, no transverse/extraordinary sector); c_max = 1 vacuously. This is the record's push structure, not a Lorentz-covariant field, and it costs the threshold/eps and exact a0 machinery as recorded in D04 §9."
+    },
+    {
+      "escape": "different stress structure or field content",
+      "why": "The derivation uses energy sQ - L and L pressed across the field (HFA1 T2). Extra anisotropic stresses, non-minimal curvature/matter couplings, multiple fields, or a different spin/content change the symbol and energy conditions and are outside the class."
+    },
+    {
+      "escape": "non-smooth action / |field|^3",
+      "why": "NCC1 odd_push shows a smooth action in F^2 has odd Q at 0 and cannot satisfy Equal; the exact law needs a non-analytic |P|^3 term or a helper field (HFA1 eta), which brings back its prices."
+    }
+  ],
+  "numeric_tables": {
+    "footings_are_separate": true,
+    "a0_canonical_m_s2": 9.3603e-11,
+    "a0_alt_m_s2": 1.1312e-10,
+    "G_SI": 6.6743e-11,
+    "rows": [
+      {"foot": "canonical", "x": 0.01, "c_extra_sq": 1.01, "c_extra_over_c": 1.0050, "d2f_Pa": -1.034291e-13},
+      {"foot": "canonical", "x": 0.1, "c_extra_sq": 1.1, "c_extra_over_c": 1.0488, "d2f_Pa": -9.496668e-13},
+      {"foot": "canonical", "x": 1.0, "c_extra_sq": 2.0, "c_extra_over_c": 1.4142, "d2f_Pa": -5.223167e-12},
+      {"foot": "canonical", "x": 10.0, "c_extra_sq": 11.0, "c_extra_over_c": 3.3166, "d2f_Pa": -9.496668e-12},
+      {"foot": "canonical", "x": 100.0, "c_extra_sq": 101.0, "c_extra_over_c": 10.0499, "d2f_Pa": -1.034291e-11},
+      {"foot": "alt", "x": 0.01, "c_extra_sq": 1.01, "c_extra_over_c": 1.0050, "d2f_Pa": -1.510573e-13},
+      {"foot": "alt", "x": 0.1, "c_extra_sq": 1.1, "c_extra_over_c": 1.0488, "d2f_Pa": -1.386981e-12},
+      {"foot": "alt", "x": 1.0, "c_extra_sq": 2.0, "c_extra_over_c": 1.4142, "d2f_Pa": -7.628396e-12},
+      {"foot": "alt", "x": 10.0, "c_extra_sq": 11.0, "c_extra_over_c": 3.3166, "d2f_Pa": -1.386981e-11},
+      {"foot": "alt", "x": 100.0, "c_extra_sq": 101.0, "c_extra_over_c": 10.0499, "d2f_Pa": -1.510573e-11}
+    ],
+    "units": "d2f_Pa is d^2 enh/d eta^2 / (4 pi G) in Pa, with x=s/a0 and D=a0 x/(1+x); negative on law branch"
+  },
+  "lean_build": {
+    "script": "build.py",
+    "output": "build.out",
+    "lean_version": "leanprover/lean4:v4.34.0-rc2",
+    "kit": "fable_independent_2026/lean_2026",
+    "files_compiled_from_source": ["W2B_Statement.lean", "W2B_Main.lean"],
+    "forbidden_tokens_absent": true,
+    "source_holes": 0,
+    "axioms_standard_only": true,
+    "axioms_exact": ["propext", "Classical.choice", "Quot.sound"],
+    "false_twins": {
+      "file": "W2B_Twins.lean",
+      "blocks": ["twin_cone_not_superluminal", "twin_equal_not_superluminal", "twin_energy_law_minimum", "twin_match_k_two", "twin_mirror_curvature_negative"],
+      "all_failed_in_own_block": true,
+      "errors_outside_blocks": 0,
+      "twins_exit_nonzero": true
+    },
+    "verdict": "PASS"
+  },
+  "python_checks": {
+    "script": "w2b_checks.py",
+    "output": "w2b_checks.out",
+    "boolean_checks_true": 16,
+    "verdict": "PASS",
+    "checks_include": [
+      "generic one-invariant L(E): L_F/(L_F - 4 L_FF E^2) = Q/(s Q')",
+      "Qlaw: Q/(sQ') = 1+s/a0 and two routes agree",
+      "weak-field series: c^2 = 1 + s/a0 + (2/a0^2 - 2 q3) s^2 + ...",
+      "match: k=1 limit 1/a0; k=2 limit -oo; s*residual -> 1-k",
+      "energy curvature law -a0 D, mirror +a0 D; stationary slopes zero"
+    ]
+  },
+  "verdicts_by_criterion": {
+    "C1_cone_identity": "PASS (Lean T1 + SymPy generic L(E))",
+    "C2_weak_field_consequence": "PASS (Lean T2, T3; SymPy series; leading slope 1/a0 > 0)",
+    "C3_Qlaw_c2": "PASS (Lean T5; SymPy equals 1+s/a0)",
+    "C4_energy_curvature_sign": "PASS (Lean T6 negative on law, T7 positive on mirror)",
+    "C5_match_analysis": "PASS AS OBSTRUCTION: charge/mass=1 is inserted; Equal forces k=1 only as a conditional (Lean T8); WPW1 NO REASON FOUND",
+    "C6_scoped_dichotomy": "PASS for recorded class; escapes listed; no universal no-go",
+    "C7_covariant_completion": "FAIL/NOT AVAILABLE in recorded class; no fake completion supplied",
+    "C8_full_nonlinear_stability": "NOT CLAIMED (INCONCLUSIVE)",
+    "C9_footing_pooling": "NONE; canonical and alt always separate"
+  },
+  "source_hashes_sha256": {
+    "FROZEN.md": "11325f8d351331b99ee0018b04cbd0f1fb3daa680673bb8c48614ee45be741bb",
+    "W2B_Statement.lean": "1ca879790ffe47ad8d04523615e9954ac3049a5f8d1735c6d1094a234cd2c1ad",
+    "W2B_Main.lean": "65af54c92305afe0abd65be1c01701d71f6fb8da2bb0350180a34dc73ce6d7c4",
+    "W2B_Twins.lean": "ec52af2397ff2de63ac5ab57724b195ce650d1b392bf16bcc3ac4680d1c88276",
+    "build.py": "d44e4cb03de208a08dba19795a3a4c60753dd77de510d390ce1d78b39801a278",
+    "w2b_checks.py": "2a91d0260edf93313f9b0fc2da38c78ffb254bb2ab0f1d751d4d3aef4a321f26"
+  },
+  "reproduction": [
+    "cd ergo_1_push/wave2/covariant_gate",
+    "python3 -I build.py > build.out 2>&1",
+    "python3 -I w2b_checks.py > w2b_checks.out 2>&1"
+  ],
+  "termination": "Information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."
+}
