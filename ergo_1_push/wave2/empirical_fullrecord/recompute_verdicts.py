@@ -33,7 +33,6 @@ def add_nll_information(res):
     """Add logdet, likelihood AIC/BIC and their comparison labels."""
     gals = FR.load_sample()
     errv2 = np.concatenate([g["errv"] ** 2 for g in gals])
-    n_rows = len(errv2)
     for block in res.get("footings", {}).values():
         for section in ("models", "robustness", "mutations"):
             for key, entry in block.get(section, {}).items():
