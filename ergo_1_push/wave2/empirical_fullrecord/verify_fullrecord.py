@@ -321,7 +321,7 @@ class Indep:
         """
         s = 10.0 ** theta[3]
         B = self.B_of(theta)
-        sig2 = self.errv ** 2 + s ** 2
+        sig2 = self.errv ** 2 if self.noise == "no_floor" else self.errv ** 2 + s ** 2
         nll_det = float(np.sum(np.log(sig2)))
         w = 1.0 / sig2
         A = np.bincount(self.gid, weights=B * B * w, minlength=self.n_gal)
@@ -379,12 +379,13 @@ class Indep:
         """Direct recomputation of chi2_data + chi2_prior at given nuisances."""
         s = 10.0 ** theta[3]
         B = self.B_of(theta)
+        sig = np.sqrt(self.errv ** 2 if self.noise == "no_floor"
+                      else self.errv ** 2 + s ** 2)
         t_g = np.asarray(nuis[:, 0], dtype=float)
         i_g = np.asarray(nuis[:, 1], dtype=float)
         t = t_g[self.gid]
         inc = i_g[self.gid]
         inc0 = self.inc0_g[self.gid]
-        sig = np.sqrt(self.errv ** 2 + s ** 2)
         Vpred = (10.0 ** (0.5 * t)
                  * np.sin(np.radians(inc)) / np.sin(np.radians(inc0)) * B)
         chi2_data = float(np.sum(((self.Vobs - Vpred) / sig) ** 2))
@@ -490,6 +491,9 @@ def run_verification(results_path):
         out["footings"][footing] = {}
         for model, entry in block["models"].items():
             if model == "nfw":
+                out["footings"][footing][model] = {
+                    "skipped": "independent per-galaxy NFW profile is in verify_nfw.py"
+                }
                 continue
             gals = FR.load_sample()
             ind = Indep(gals, model, a0,
