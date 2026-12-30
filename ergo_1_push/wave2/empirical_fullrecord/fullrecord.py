@@ -823,16 +823,17 @@ def fit_status(prob, x):
             * 1e6 / (prob.R * KPC) / prob.a0)
     lg = np.log10(np.maximum(gbar, 1e-30))
     for tag, v in (("log10_R", lr), ("log10_gbar_over_a0", lg)):
-        A = np.vstack([np.ones_like(v), v]).T
         w = 1.0 / sig ** 2
-        Aw = A * w[:, None]
-        M = A.T @ Aw
+        # Explicit 2x2 moments avoid spurious BLAS warnings on this numpy build.
+        M = np.array([[np.sum(w), np.sum(w * v)],
+                      [np.sum(w * v), np.sum(w * v * v)]])
         det = M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]
         if np.isfinite(det) and abs(det) > 1e-30:
             cov = np.array([[M[1, 1], -M[0, 1]], [-M[1, 0], M[0, 0]]]) / det
         else:
             cov = np.linalg.pinv(M, rcond=1e-14)
-        beta = cov @ (A.T @ (w * z))
+        Atwz = np.array([np.sum(w * z), np.sum(w * v * z)])
+        beta = cov @ Atwz
         out["residual_structure"][f"slope_{tag}"] = float(beta[1])
         out["residual_structure"][f"slope_{tag}_se"] = float(math.sqrt(cov[1, 1]))
     # runs test on residual signs within each galaxy
