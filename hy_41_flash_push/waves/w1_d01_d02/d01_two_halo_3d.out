@@ -1,0 +1,52 @@
+==============================================================================
+W1/D01 | Reeb-Morse membership, 3-D, four handoff cases | information only
+kappa=1/2, 5.41 FITTED; footings never pooled; no door adopted.
+==============================================================================
+
+Known answers
+  KA1 Plummer 1e11 d=20: x=10.000000, phi=-60824.052525 (door01 smoke -60824.052525), no saddle at d=10: True -> PASS
+  KA2 flatness 3.81e-14 -> PASS
+  KA5 stored 26-satellite vesc vs sqrt(2G Mc/re): worst 0.0392 -> PASS
+  KA6 NFW M(<r200)/M200 = 1.000000000000000 -> PASS
+  KA7 Plummer b=10 fold = 18.0578 kpc (0.451 x 2(b_A+b_B)) -> PASS
+
+3-D component check (1-D saddle against the grid leaf curve)
+  canonical d=300 kpc, box +-450 (cell 9.00 kpc): components 0/2, grid merge level -75291.14156607757, analytic saddle -74307.90909062265, diff -983.232475454919, components below/above 2/1
+  canonical d=2 kpc, box +-13 (cell 0.22 kpc): components 0/2, grid merge level -455398.1274742553, analytic saddle -452487.24741880683, diff -2910.880055448448, components below/above 2/1
+
+C1  mergers
+  canonical 1e+11+1e+11: d_c=0.0105 kpc (2(a_A+a_B)=13.26), d_capture=23.3 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=2.53e-03 (PASS), t_merge=0.0445 Gyr, case FAIL
+  canonical 3e+11+3e+11: d_c=0.0161 kpc (2(a_A+a_B)=18.22), d_capture=27.7 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=3.68e-03 (PASS), t_merge=0.0317 Gyr, case FAIL
+  canonical 1e+11+1.5e+10: d_c=1.6277 kpc (2(a_A+a_B)=10.45), d_capture=99.7 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=1.02e-03 (PASS), t_merge=1.4 Gyr, case FAIL
+  canonical 3e+11+4.5e+10: d_c=3.3770 kpc (2(a_A+a_B)=15.24), d_capture=152.8 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=1.33e-03 (PASS), t_merge=1.67 Gyr, case FAIL
+  alt       1e+11+1e+11: d_c=0.0100 kpc (2(a_A+a_B)=13.26), d_capture=23.3 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=2.57e-03 (PASS), t_merge=0.0419 Gyr, case FAIL
+  alt       3e+11+3e+11: d_c=0.0154 kpc (2(a_A+a_B)=18.22), d_capture=27.7 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=3.68e-03 (PASS), t_merge=0.0297 Gyr, case FAIL
+  alt       1e+11+1.5e+10: d_c=1.6273 kpc (2(a_A+a_B)=10.45), d_capture=91.5 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=1.10e-03 (PASS), t_merge=1.09 Gyr, case FAIL
+  alt       3e+11+4.5e+10: d_c=3.3763 kpc (2(a_A+a_B)=15.24), d_capture=140.3 kpc, window(fold) FAIL window(capture) PASS, rho/rho_crit=1.39e-03 (PASS), t_merge=1.31 Gyr, case FAIL
+
+  fold resolution scan (canonical; the settled profile has a 1/r cusp)
+    1e+11+1e+11: rmin 1e-04->d_c 0.0267, rmin 1e-05->d_c 0.0084, rmin 1e-06->d_c 0.0027, rmin 1e-07->d_c 0.0008, rmin 1e-08->d_c 0.0003
+    1e+11+2e+10: rmin 1e-04->d_c 1.6617, rmin 1e-05->d_c 1.6309, rmin 1e-06->d_c 1.6213, rmin 1e-07->d_c 1.6191, rmin 1e-08->d_c 1.6191
+
+C2  disc that swallowed a small galaxy
+  canonical 1e11 + 2.5e10: d_c=1.2536 kpc (2(a+A)=11.18), d_capture=20.05 kpc, passages 68, t_merge 0.01 Gyr (budget 2), case PASS
+  alt       1e11 + 2.5e10: d_c=1.2531 kpc (2(a+A)=11.18), d_capture=21.50 kpc, passages 68, t_merge 0.02 Gyr (budget 2), case PASS
+
+C3  26 satellites
+  canonical host 6.6e10, r_edge=125.4: 26 of 26 keep their leaf; failures: none -> PASS
+              aquarius_2 d= 101.1 r_H=2.7316 kpc barrier=316.025 0.5v_c^2=6.961 keeps=True static_says=True
+                bootes_1 d=  62.2 r_H=2.1397 kpc barrier=168.358 0.5v_c^2=9.494 keeps=True static_says=False
+        canes_venatici_1 d= 210.6 r_H=8.8815 kpc barrier=862.077 0.5v_c^2=50.944 keeps=True static_says=True
+  alt       host 6.6e10, r_edge=113.8: 26 of 26 keep their leaf; failures: none -> PASS
+              aquarius_2 d= 101.1 r_H=2.6527 kpc barrier=314.093 0.5v_c^2=6.961 keeps=True static_says=False
+                bootes_1 d=  62.2 r_H=2.0806 kpc barrier=165.313 0.5v_c^2=9.494 keeps=True static_says=False
+        canes_venatici_1 d= 210.6 r_H=8.8968 kpc barrier=862.326 0.5v_c^2=50.944 keeps=True static_says=True
+
+C4  six cluster orbits
+  canonical cluster 5e14: 1e+11@500-500: r_H=56.3 cold-in-leaf 33% inner 6.7 in/outer 155 out=PASS, 1e+11@300-1500: r_H=38.3 cold-in-leaf 21% inner 6.7 in/outer 155 out=PASS, 1e+11@150-1000: r_H=24.6 cold-in-leaf 12% inner 6.7 in/outer 155 out=PASS, 3e+10@500-500: r_H=41.8 cold-in-leaf 46% inner 4.0 in/outer 85 out=PASS, 3e+10@300-1500: r_H=28.3 cold-in-leaf 30% inner 4.0 in/outer 85 out=PASS, 3e+10@150-1000: r_H=18.2 cold-in-leaf 18% inner 4.0 in/outer 85 out=PASS
+    -> PASS
+  alt       cluster 5e14: 1e+11@500-500: r_H=58.7 cold-in-leaf 38% inner 6.7 in/outer 141 out=PASS, 1e+11@300-1500: r_H=39.8 cold-in-leaf 24% inner 6.7 in/outer 141 out=PASS, 1e+11@150-1000: r_H=25.5 cold-in-leaf 14% inner 6.7 in/outer 141 out=PASS, 3e+10@500-500: r_H=43.6 cold-in-leaf 54% inner 4.0 in/outer 77 out=PASS, 3e+10@300-1500: r_H=29.5 cold-in-leaf 35% inner 4.0 in/outer 77 out=PASS, 3e+10@150-1000: r_H=18.9 cold-in-leaf 21% inner 4.0 in/outer 77 out=PASS
+    -> PASS
+
+Sequential verdict (drop at the first failure): D01 DROPPED AT C1
+wrote <repo>/hy_41_flash_push/waves/w1_d01_d02/d01_two_halo_3d.json in 117.5 s

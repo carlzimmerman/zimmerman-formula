@@ -1,0 +1,90 @@
+==============================================================================
+D07 | quadrature-domain / Monge-Ampere shape of the MW coincidence set
+FROZEN_CRITERIA.md of this folder; 43 Bovy-Rix rows; MWF1/CRD1 baryons
+Information only; kappa=1/2, 5.41 FITTED; footings never pooled; no door adopted.
+==============================================================================
+  43 rows: model radii 4.712 to 8.672 kpc; K_z/(2 pi G) 53.4 to 227.7 Msun/pc^2
+  baryon model: Sigma_*(R0)=33.06, gas 13.20 -> Sigma_b(R0) = 47.87 Msun/pc^2; R_d=2.64 h_*=0.30 kpc
+  grid 267 x 320 = 85440 cells;  cold mass is resolved against h_* = 0.30 kpc (6.0 cells)
+
+  --- canonical (a0 = 2.8879e+03 (km/s)^2/kpc, 9 Picard steps, last change 3.1e-06, 27 s) ---
+    |g|/a0 at the Sun = 1.631, mu = D = 0.6199;  1/mu-1 = 0.6131
+    r_edge (spherical law, M_b=5.144e+10) = 114 kpc  -> the whole halo is in Omega:
+      D(R0,z) = 0.625 at z=1.1, 0.528 at z=8, 0.501 at z=16 (D0 = 0.0741)
+    cold at the Sun: rho_c(0)=90134739.5754 Msun/pc^3, Sigma_c=75.7, Sigma_c(<1.1)=39.0 Msun/pc^2
+    h* = 0.335 kpc (h50 = 1.425, ratio Sigma_c/(2 rho_c(0)) = 0.000)
+    K_z(z)/(2 pi G), Msun/pc^2: z=0.10 30.5  z=0.25 59.4  z=0.50 76.8  z=0.75 83.1  z=1.10 88.3  z=1.50 92.9  z=2.00 97.7  z=3.00 104.7  z=4.00 108.9
+    four star-count rows' 66.4 +- 2.2 -> 88.28 (9.95 errors);  Sigma_b(<1.1)=47.9
+    43-row chi^2: E1 142.23 (43 rows), E2 118.91  [MWF1 pulls 40.1 canonical / 40.6 alt]
+
+  --- alt (a0 = 3.4904e+03 (km/s)^2/kpc, 9 Picard steps, last change 3.4e-06, 23 s) ---
+    |g|/a0 at the Sun = 1.411, mu = D = 0.5853;  1/mu-1 = 0.7085
+    r_edge (spherical law, M_b=5.144e+10) = 103 kpc  -> the whole halo is in Omega:
+      D(R0,z) = 0.591 at z=1.1, 0.498 at z=8, 0.475 at z=16 (D0 = 0.0741)
+    cold at the Sun: rho_c(0)=103959555.0332 Msun/pc^3, Sigma_c=85.1, Sigma_c(<1.1)=44.6 Msun/pc^2
+    h* = 0.327 kpc (h50 = 1.375, ratio Sigma_c/(2 rho_c(0)) = 0.000)
+    K_z(z)/(2 pi G), Msun/pc^2: z=0.10 32.2  z=0.25 62.8  z=0.50 81.2  z=0.75 88.0  z=1.10 93.5  z=1.50 98.5  z=2.00 103.8  z=3.00 111.5  z=4.00 116.2
+    four star-count rows' 66.4 +- 2.2 -> 93.50 (12.32 errors);  Sigma_b(<1.1)=47.9
+    43-row chi^2: E1 216.69 (43 rows), E2 180.32  [MWF1 pulls 40.1 canonical / 40.6 alt]
+
+  S3 column-deficit check (Sigma_c estimated as Sigma_b(1/mu-1) at the midplane vs the column inside 0.6 kpc):
+    canonical: Sigma_b(1/mu-1) = 29.3 vs solver Sigma_c(<1.1) = 39.0 Msun/pc^2 (ratio 1.33)
+    alt: Sigma_b(1/mu-1) = 33.9 vs solver Sigma_c(<1.1) = 44.6 Msun/pc^2 (ratio 1.31)
+
+  K7d quadrature/obstacle identity on a WELL-RESOLVED domain: the cylinder
+      omega = {R < 10 kpc, |z| < 1.1 kpc}.  M_c(omega) from the volume integral vs the
+      boundary flux -(1/4 pi G) oint (1-mu) grad(Phi).n dS
+    M_c(omega) = 1.7544e+10 (volume) vs 1.7544e+10 (flux)  ratio 1.00000;  M_c/M_b_local = 0.39
+  PASS K7d the cold mass is the boundary functional of the coincidence set (2 per cent): 0.00 per cent
+    grid-box totals for the record: volume 3.815e-06, flux 9.807e+10 (the box is far inside r_edge, so neither is the shell mass)
+
+  h* model family (K7a / criteria 2.4): R_d x h_* x bulge, per footing, never pooled
+    5 of 30 models ... 216 s
+    10 of 30 models ... 403 s
+    15 of 30 models ... 567 s
+    20 of 30 models ... 766 s
+    25 of 30 models ... 1064 s
+    30 of 30 models ... 1285 s
+    canonical h* = 0.360 kpc, 16-84 % [0.289, 0.467], spread x1.62, n=30
+    alt       h* = 0.351 kpc, 16-84 % [0.282, 0.456], spread x1.62, n=30
+  PASS K7a h* is a resolved object (dz 0.05 -> 0.025 moves h* < 30 per cent; see C6): controls C6: 2 per cent
+
+  K7b the R3 lenticular: baryons + a Gaussian cold layer of free scale h, with the
+      field's own total cold column, solved through the same equation; find h such that
+      K_z(1.1)/(2 pi G) = 66.4 +- 2.2
+    cold column at R0 from the field: 100.5 Msun/pc^2
+    canonical h: 0.10:199.3  0.25:199.2  0.50:195.6  0.80:178.0  1.20:154.2  1.80:131.4  2.80:112.5  4.00:102.1
+    canonical required Gaussian scale h = none in [0.1,4] kpc
+    alt       h: 0.10:207.6  0.25:207.5  0.50:203.7  0.80:185.5  1.20:161.0  1.80:137.5  2.80:117.9  4.00:107.3
+    alt       required Gaussian scale h = none in [0.1,4] kpc
+  FAIL K7b R3 SURVIVES: a Gaussian h >= 2 kpc reproduces the four star-count rows: fitted h: canonical None, alt None
+
+  K7c the vertical pull proper (four star-count rows, 66.4 +- 2.2):
+    canonical K_z(1.1)/(2 pi G) = 88.28 -> 9.95 errors
+    alt       K_z(1.1)/(2 pi G) = 93.50 -> 12.32 errors
+  FAIL K7c the exact shape lands inside 3.0 errors on BOTH footings (else disfavoured at 3 sigma): canonical 9.95, alt 12.32
+  FAIL K7c' the exact shape is COMPATIBLE (inside 2.0 errors) on at least one footing
+Traceback (most recent call last):
+  File "<repo>/hy_41_flash_push/waves/w1_d07_d08/d07_shape.py", line 281, in <module>
+    sys.exit(run())
+             ~~~^^
+  File "<repo>/hy_41_flash_push/waves/w1_d07_d08/d07_shape.py", line 273, in run
+    p = C.write_run("d07_shape", dict(out=out, Sig_b=Sig_b, fam_n=len(fam), seconds=time.time() - t0))
+  File "<repo>/hy_41_flash_push/waves/w1_d07_d08/d0708_common.py", line 525, in write_run
+    json.dump(payload, fh, indent=2, sort_keys=True, default=float)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/json/encoder.py", line 433, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/json/encoder.py", line 407, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.13/json/encoder.py", line 440, in _iterencode
+    o = _default(o)
+TypeError: only length-1 arrays can be converted to Python scalars
+EXIT=1

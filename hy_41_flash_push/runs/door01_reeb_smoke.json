@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "case": "equal merger, 1e11 + 1e11, d=10 kpc (overlapping cores)",
+      "result": {
+        "dE_required": 0.0,
+        "neck": null,
+        "verdict": "MERGER: SAME LEAF AS HOST (no saddle; one component)"
+      }
+    },
+    {
+      "case": "equal pair with saddle, 1e11 + 1e11, d=20 kpc, v=0",
+      "result": {
+        "E_bit": -62243.35425021723,
+        "E_circ": -54640.347684534645,
+        "circ_speed_kms": 123.31266411591783,
+        "dE_required_for_merger": 1419.3017247565585,
+        "hill_radius_kpc": 10.0,
+        "neck": {
+          "hess_eigs": [
+            -152.0601313136517,
+            304.1202626273034,
+            304.1202626273034
+          ],
+          "index": 1,
+          "phi": -60824.05252546067,
+          "x": 10.0
+        },
+        "phi_saddle": -60824.05252546067,
+        "v_esc_from_saddle": 53.27854586522719,
+        "verdict": "NO SEPARATE LEAF (B's well too shallow; in host's leaf)"
+      }
+    },
+    {
+      "case": "small satellite, 1e11 + 1e8, d=100 kpc, v=0",
+      "result": {
+        "E_bit": -4709.656401746044,
+        "E_circ": -4633.626336089218,
+        "circ_speed_kms": 12.331266411591782,
+        "dE_required_for_merger": 163.44766968851764,
+        "hill_radius_kpc": 2.8364527970025506,
+        "neck": {
+          "hess_eigs": [
+            -27.28392468868121,
+            16.27086662587198,
+            16.27086662587198
+          ],
+          "index": 1,
+          "phi": -4546.2087320575265,
+          "x": 97.16354720299745
+        },
+        "phi_saddle": -4546.2087320575265,
+        "v_esc_from_saddle": 18.080247215595126,
+        "verdict": "SATELLITE KEEPS OWN LEAF (bound below saddle)"
+      }
+    },
+    {
+      "case": "cluster visitor, 1e11 + 1e10, d=200 kpc, v=600 km/s",
+      "result": {
+        "E_bit": 167099.95303909844,
+        "E_circ": -10999.295319480909,
+        "circ_speed_kms": 61.65633205795891,
+        "dE_required_for_merger": 0.0,
+        "hill_radius_kpc": 47.97922604321667,
+        "neck": {
+          "hess_eigs": [
+            -1.0044653798454228,
+            0.5070088503329373,
+            0.5070088503329373
+          ],
+          "index": 1,
+          "phi": -3716.3699812558734,
+          "x": 152.02077395678333
+        },
+        "phi_saddle": -3716.3699812558734,
+        "v_esc_from_saddle": 135.5262113367424,
+        "verdict": "VISITOR / UNBOUND (above saddle; can cross neck, no stable leaf)"
+      }
+    }
+  ],
+  "door": "D01+D02",
+  "kill_test_pass": true,
+  "note": "Toy Plummer geometry; criterion is topological, not the record's action.",
+  "seconds": 0.011,
+  "smoke": true
+}
