@@ -39,7 +39,7 @@ def gates(argv):
         if r.returncode: refuse("the source does not compile: " + r.stderr[-300:])
         if text(os.path.join(d, PDFN)) != text(PDF): refuse("the PDF does not read like its source compiled again")
     t = text(PDF)
-    if "29 December 2026, version 1.0" not in t or "not peer reviewed" not in t or "no evidence for our theory over the usual one" not in t or "??" in t or "[?]" in t or "/" + "Users/" in t: refuse("the PDF lacks its date, version or first-page statement, or has an open reference or a home path")
+    if "30 December 2026, version 1.0" not in t or "not peer reviewed" not in t or "no evidence for our theory over the usual one" not in t or "??" in t or "[?]" in t or "/" + "Users/" in t: refuse("the PDF lacks its date, version or first-page statement, or has an open reference or a home path")
     m = json.loads(rd(METN)); M = m["metadata"]
     if "not a new version" not in m["built_from"]["record"] or M["license"] != "cc-by-4.0" or M["version"] != "1.0" or "not peer reviewed" not in M["description"] or "no evidence between those two" not in M["description"]: refuse("the Zenodo text lacks a needed line")
     for p in SEND: print(f"to send: {os.path.basename(p)}  {os.path.getsize(p)} bytes  md5 {md5(p)}")
