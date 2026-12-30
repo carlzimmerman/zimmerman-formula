@@ -12,7 +12,7 @@ Three independent pieces, mirroring the wave-1 pattern:
 
 `--check`  : parser cross-check and sample counts (no fit).
 `--selftest`: known-answer tests on synthetic data only.
-`--run`    : refit the real data -- reserved until FROZEN.md is committed.
+`--run`    : refit the real data; refuses to run if FROZEN.md is absent.
 """
 from __future__ import annotations
 
@@ -194,6 +194,21 @@ def kernel2(gN, a0, name, D0=0.0, eps=0.0):
     u = gN / a0
     if name == "record":
         x, reg = record_x_bisect(u, D0, eps)
+        return a0 * x
+    if name == "record_outer_only":
+        # Independent bisection on the outer branch, applied even below D0.
+        # This is the forbidden mutation; it is a diagnostic, never a theory row.
+        x = np.zeros_like(u)
+        pos = u > 0.0
+        uo = u[pos]
+        lo = np.zeros_like(uo)
+        hi = np.maximum(2.0 * uo + 10.0, 10.0)
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            f = mid - mid / (1.0 + mid) - eps * mid
+            lo = np.where(f < uo, mid, lo)
+            hi = np.where(f < uo, hi, mid)
+        x[pos] = 0.5 * (lo + hi)
         return a0 * x
     if name == "a0line":
         return np.sqrt(gN * (a0 + gN))
@@ -458,7 +473,9 @@ def run_verification(results_path):
                               math.log10(entry["best_fit"]["upsilon_b"]),
                               math.log10(entry["best_fit"]["upsilon_g"]),
                               math.log10(max(entry["best_fit"]["s_kms"], 1e-6))])
-            nuis = np.array([(0.0, 0.0)] * ind.n_gal)
+            # Pre-outcome verifier correction: profile the per-galaxy
+            # nuisances instead of evaluating every galaxy at (t,i)=(0,0).
+            nuis = ind.nuisances(theta)
             cd, cp = ind.chi2_at(theta, nuis)
             xi, _ = fit_indep(ind, theta0=theta, de=True)
             out["footings"][footing][model] = dict(
@@ -488,7 +505,12 @@ def main(argv=None):
         print(json.dumps(r, indent=2))
         return 0
     if args.run:
-        raise SystemExit("--run is reserved until FROZEN.md is committed")
+        if not (HERE / "FROZEN.md").exists():
+            raise SystemExit("refusing to run: FROZEN.md is absent")
+        r = run_verification(args.results)
+        (HERE / "verification_independent.json").write_text(json.dumps(r, indent=2))
+        print(json.dumps(r, indent=2))
+        return 0
     ap.print_help()
     return 0
 
