@@ -11,4 +11,6 @@
 
 **Both fresh samples read again with the binaries' masses** ([WPD4](../../closure_2026_12_29/WPD4_the_fresh_samples_with_binary_masses/RESULT.md)): still FAVOURS NEWTON, FRAGILE. All three joined: 0.18 +- 0.22 / 0.17 +- 0.19, 3.8 / 4.4 errors from the law (3.6 / 4.2 with the faint stars as before), instead of 4.0 / 4.7.
 
-**Which masses are right?** ([WPD5](../../closure_2026_12_29/WPD5_how_heavy_are_the_stars/RESULT.md)) 168 stars in eclipsing binaries BACK our formula: mean factor 1.009 +- 0.011 for the widest pairs, where Gaia's double-lined binaries gave 0.951. With their scale the ceiling is 1.20 and the misfit 28.6 / 37.7. Why Gaia's binaries weigh less is not known. No new vote.
+**Which masses are right?** ([WPD5](../../closure_2026_12_29/WPD5_how_heavy_are_the_stars/RESULT.md)) 168 stars in eclipsing binaries BACK our formula: mean factor 1.009 +- 0.011 for the widest pairs, where Gaia's double-lined binaries gave 0.951. With their scale the ceiling is 1.20 and the misfit 28.6 / 37.7. No new vote.
+
+**Why Gaia's binaries weigh less** ([WPD6](../../closure_2026_12_29/WPD6_why_gaias_binaries_weigh_less/RESULT.md)): the poorly measured ones do; those good to 3 per cent agree with the eclipsing ones (+0.007 +- 0.020, 33 stars). With the eclipsing masses all three samples joined lie 4.1 / 4.8 errors from the law. **Quote 1.20 to 1.21 and 4.1 / 4.8.**

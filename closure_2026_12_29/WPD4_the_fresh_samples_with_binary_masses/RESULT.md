@@ -14,6 +14,8 @@
 
 **Words:** FAVOURS NEWTON, FRAGILE for both samples, under both forms of the scale; the added error does not change them. All checks are met.
 
+**Later the same day:** with eclipsing binaries as the scale the joined number is 4.1 / 4.8 errors from the law, and Gaia's lighter masses turn out to come from its poorly measured stars ([WPD6](../WPD6_why_gaias_binaries_weigh_less/RESULT.md)). Quote that.
+
 ## What changes
 
 - **WBM32 does not care.** It takes its scale from its own close pairs, so a common fault of the masses drops out.

@@ -43,7 +43,7 @@ The word needs over 0.985. Rows: log g over 4.2 gives 1.008, periods over 2 days
 - No new vote: the same pairs. Newton is what form B predicts here, so this is no win for it.
 
 ## Limits
-- **Why Gaia's binaries weigh less is not known.** Until it is, both scales stay on the page.
+- **Why Gaia's binaries weigh less** was open here. Answered later the same day: the poorly measured ones do, the well-measured ones agree with this page ([WPD6](../WPD6_why_gaias_binaries_weigh_less/RESULT.md)).
 - M_G here comes from listed luminosities and temperatures, not from Gaia's own light. A shift in the temperature scale moves it. The error of 0.011 holds scatter only, not that.
 - Small stars in close eclipsing pairs are often puffed up and cool, which can make them look too heavy for their light. That touches the bins fainter than M_G 7, where many periods are short. The row on periods has only 7 stars from 7 to 8 and one fainter.
 - A lot chosen by eclipses is not the stars of wide pairs. No star fainter than M_G 8.5 is tested.
