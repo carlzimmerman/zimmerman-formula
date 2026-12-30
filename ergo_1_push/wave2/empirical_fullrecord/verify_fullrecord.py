@@ -137,7 +137,7 @@ def cross_check():
 
 
 # ------------------------------------------------- independent law (2) ------
-def record_x_bisect(u, D0, eps, n_iter=200):
+def record_x_bisect(u, D0, eps, n_iter=80):
     """Invert the record relation by bisection on Phi(x) = x - D(x) = u.
 
     phi(x) = x - (D0 + eps x)                for x/(1+x) <= D0   (x <= E0)
@@ -176,7 +176,7 @@ def record_x_bisect(u, D0, eps, n_iter=200):
         uo = u[outer]
         lo = np.full(uo.shape, 0.0)
         hi = np.maximum(2.0 * uo + 10.0, 10.0)
-        for _ in range(200):
+        for _ in range(n_iter):
             mid = 0.5 * (lo + hi)
             f = mid - mid / (1.0 + mid) - eps * mid
             lo = np.where(f < uo, mid, lo)
@@ -203,7 +203,7 @@ def kernel2(gN, a0, name, D0=0.0, eps=0.0):
         uo = u[pos]
         lo = np.zeros_like(uo)
         hi = np.maximum(2.0 * uo + 10.0, 10.0)
-        for _ in range(200):
+        for _ in range(80):
             mid = 0.5 * (lo + hi)
             f = mid - mid / (1.0 + mid) - eps * mid
             lo = np.where(f < uo, mid, lo)
@@ -241,15 +241,31 @@ class Indep:
         for g in gals:
             m = g["meta"]
             R = g["R"]
+            sig_t = math.log10(1.0 + m["eD"] / max(m["D"], 1e-6))
+            if sig_t <= 0.0:
+                sig_t = 1e-6
             self.data.append(dict(
                 R=R, Vobs=g["Vobs"], errv=g["errv"],
                 v2g=g["vgas"] * np.abs(g["vgas"]),
                 v2d=g["vdisk"] * np.abs(g["vdisk"]),
                 v2b=g["vbul"] * np.abs(g["vbul"]),
-                inc0=m["Inc"], eInc=m["eInc"],
-                sig_t=math.log10(1.0 + m["eD"] / max(m["D"], 1e-6)),
+                inc0=m["Inc"], eInc=m["eInc"], sig_t=sig_t,
             ))
         self.N = int(sum(len(d["R"]) for d in self.data))
+        # Flat row arrays: the independent likelihood is vectorised over all
+        # galaxies at once; only the q-profile minimum is taken per galaxy.
+        self.R = np.concatenate([d["R"] for d in self.data])
+        self.Vobs = np.concatenate([d["Vobs"] for d in self.data])
+        self.errv = np.concatenate([d["errv"] for d in self.data])
+        self.v2g = np.concatenate([d["v2g"] for d in self.data])
+        self.v2d = np.concatenate([d["v2d"] for d in self.data])
+        self.v2b = np.concatenate([d["v2b"] for d in self.data])
+        self.gid = np.concatenate([
+            np.full(len(d["R"]), gi, dtype=int) for gi, d in enumerate(self.data)
+        ])
+        self.inc0_g = np.array([d["inc0"] for d in self.data], dtype=float)
+        self.eInc_g = np.array([d["eInc"] for d in self.data], dtype=float)
+        self.sig_t_g = np.array([d["sig_t"] for d in self.data], dtype=float)
         # ------------------------------------------------------------------
         # profile of the nuisance priors over q = log10(sqrt(d) sin i/sin i0)
         # ------------------------------------------------------------------
@@ -286,61 +302,68 @@ class Indep:
                     self.prior_q[-1][k] = p2[b]
                     self.t_of_q[-1][k] = tt2[b]
                     self.i_of_q[-1][k] = i2[b]
+        self.prior_q_arr = np.vstack(self.prior_q)
 
-    # ---- per-galaxy predicted baryonic speed in km/s at (d=1, i=i0)
+    # ---- predicted baryonic speed in km/s at (d=1, i=i0), flat rows
     def B_of(self, theta):
-        lud, lub, lug, lls = theta[:4]
-        Ud, Ub, Ug = 10.0 ** lud, 10.0 ** lub, 10.0 ** lug
-        Bs = []
-        for d in self.data:
-            v2 = Ug * d["v2g"] + Ud * d["v2d"] + Ub * d["v2b"]
-            gN = np.maximum(v2, 0.0) * 1e6 / (d["R"] * KPC)
-            g = kernel2(gN, self.a0, self.kind, self.D0, self.eps)
-            Bs.append(np.sqrt(d["R"] * KPC * g / 1e6))
-        return Bs
+        Ud, Ub, Ug = 10.0 ** theta[0], 10.0 ** theta[1], 10.0 ** theta[2]
+        v2 = Ug * self.v2g + Ud * self.v2d + Ub * self.v2b
+        gN = np.maximum(v2, 0.0) * 1e6 / (self.R * KPC)
+        g = kernel2(gN, self.a0, self.kind, self.D0, self.eps)
+        return np.sqrt(self.R * KPC * g / 1e6)
 
     def nll(self, theta, return_best=False):
-        """Profiled -2 ln posterior over the per-galaxy nuisances."""
+        """Profiled -2 ln posterior over the per-galaxy nuisances.
+
+        For each galaxy the data term is exactly quadratic in
+        c = 10^q = sqrt(d) sin(i)/sin(i0); the 401-point q minimum is taken
+        vectorially over all galaxies at once.
+        """
         s = 10.0 ** theta[3]
-        Bs = self.B_of(theta)
-        total = 0.0
-        nll_det = 0.0
-        qbest = []
+        B = self.B_of(theta)
+        sig2 = self.errv ** 2 + s ** 2
+        nll_det = float(np.sum(np.log(sig2)))
+        w = 1.0 / sig2
+        A = np.bincount(self.gid, weights=B * B * w, minlength=self.n_gal)
+        Bc = np.bincount(self.gid, weights=self.Vobs * B * w, minlength=self.n_gal)
+        C = np.bincount(self.gid, weights=self.Vobs ** 2 * w, minlength=self.n_gal)
         cg = 10.0 ** self.qgrid
+        val = (A[:, None] * cg[None, :] ** 2 - 2.0 * Bc[:, None] * cg[None, :]
+               + C[:, None] + self.prior_q_arr)
+        kbest = np.argmin(val, axis=1)
+        bestv = val[np.arange(self.n_gal), kbest]
+        qbest = self.qgrid[kbest]
+        # One parabolic refinement per galaxy, with the prior interpolated on
+        # the same q grid.  This removes the O(dq^2) grid error while keeping
+        # the whole profile vectorised.
         dq = self.qgrid[1] - self.qgrid[0]
-        for gi, d in enumerate(self.data):
-            sig2 = d["errv"] ** 2 + s ** 2
-            nll_det += float(np.sum(np.log(sig2)))
-            B = Bs[gi]
-            A = float(np.sum(B * B / sig2))
-            Bc = float(np.sum(d["Vobs"] * B / sig2))
-            C = float(np.sum(d["Vobs"] ** 2 / sig2))
-            # the data part is exactly quadratic in c = 10^q
-            val = A * cg ** 2 - 2.0 * Bc * cg + C + self.prior_q[gi]
-            k = int(np.argmin(val))
-            bestv = float(val[k])
-            qb = float(self.qgrid[k])
-            if 0 < k < len(cg) - 1:
-                y0, y1, y2 = val[k - 1], val[k], val[k + 1]
-                den = y0 - 2.0 * y1 + y2
-                if np.isfinite(den) and den > 0:
-                    step = 0.5 * (y0 - y2) / den
-                    if abs(step) <= 1.0:
-                        qloc = self.qgrid[k] + step * dq
-                        cl = 10.0 ** qloc
-                        p1 = float(np.interp(qloc, self.qgrid, self.prior_q[gi]))
-                        v = A * cl ** 2 - 2.0 * Bc * cl + C + p1
-                        if v < bestv:
-                            bestv, qb = float(v), float(qloc)
-            total += bestv
-            qbest.append(qb)
-        total += nll_det
+        idx = np.where((kbest > 0) & (kbest < len(self.qgrid) - 1))[0]
+        if len(idx):
+            kk = kbest[idx]
+            y0, y1, y2 = val[idx, kk - 1], val[idx, kk], val[idx, kk + 1]
+            den = y0 - 2.0 * y1 + y2
+            valid = np.isfinite(den) & (den > 0.0) & np.isfinite(y0) & np.isfinite(y2)
+            step = np.zeros_like(den)
+            np.divide(0.5 * (y0 - y2), den, out=step, where=valid)
+            step = np.where(np.abs(step) <= 1.0, step, 0.0)
+            sgn = np.sign(step).astype(int)
+            frac = np.abs(step)
+            p1 = ((1.0 - frac) * self.prior_q_arr[idx, kk]
+                  + frac * self.prior_q_arr[idx, kk + sgn])
+            qloc = self.qgrid[kk] + step * dq
+            cl = 10.0 ** qloc
+            vloc = A[idx] * cl ** 2 - 2.0 * Bc[idx] * cl + C[idx] + p1
+            better = vloc < bestv[idx]
+            upd = idx[better]
+            bestv[upd] = vloc[better]
+            qbest[upd] = qloc[better]
+        total = float(np.sum(bestv)) + nll_det
         if self.ml_prior:
             total += ((theta[0] - math.log10(0.5)) / 0.1) ** 2
             total += ((theta[1] - math.log10(0.7)) / 0.1) ** 2
             total += ((theta[2] - 0.0) / 0.04) ** 2
         if return_best:
-            return total, qbest
+            return total, [float(q) for q in qbest]
         return total
 
     def nuisances(self, theta):
@@ -355,15 +378,18 @@ class Indep:
     def chi2_at(self, theta, nuis):
         """Direct recomputation of chi2_data + chi2_prior at given nuisances."""
         s = 10.0 ** theta[3]
-        Bs = self.B_of(theta)
-        chi2_data = 0.0
-        chi2_prior = 0.0
-        for gi, d in enumerate(self.data):
-            t, inc = nuis[gi]
-            sig = np.sqrt(d["errv"] ** 2 + s ** 2)
-            Vpred = 10.0 ** (0.5 * t) * math.sin(math.radians(inc)) / math.sin(math.radians(d["inc0"])) * Bs[gi]
-            chi2_data += float(np.sum(((d["Vobs"] - Vpred) / sig) ** 2))
-            chi2_prior += (t / d["sig_t"]) ** 2 + ((inc - d["inc0"]) / d["eInc"]) ** 2
+        B = self.B_of(theta)
+        t_g = np.asarray(nuis[:, 0], dtype=float)
+        i_g = np.asarray(nuis[:, 1], dtype=float)
+        t = t_g[self.gid]
+        inc = i_g[self.gid]
+        inc0 = self.inc0_g[self.gid]
+        sig = np.sqrt(self.errv ** 2 + s ** 2)
+        Vpred = (10.0 ** (0.5 * t)
+                 * np.sin(np.radians(inc)) / np.sin(np.radians(inc0)) * B)
+        chi2_data = float(np.sum(((self.Vobs - Vpred) / sig) ** 2))
+        chi2_prior = float(np.sum((t_g / self.sig_t_g) ** 2
+                                  + ((i_g - self.inc0_g) / self.eInc_g) ** 2))
         if self.ml_prior:
             chi2_prior += ((theta[0] - math.log10(0.5)) / 0.1) ** 2
             chi2_prior += ((theta[1] - math.log10(0.7)) / 0.1) ** 2
