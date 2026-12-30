@@ -53,6 +53,12 @@ No decisive preference; a fit with a0 free is the next step.
 **Kill line.** If a0-free SPARC (or a second sample) prefers N = infinity over N = 1-4 by more than
 the MC noise, the finite-N route to the footings is closed. If it prefers a finite N, the two
 footings become a prediction and must be re-run with N fixed.
+
+**Done, 30 Dec (`04_DO_IT_RIGHT_D01.md`, `s12_finite_n_exact.py`).** Exact Beta(1,(3N-2)/2)
+kernel, a0 free: N = infinity is the best fit (rms 0.1327, chi2 159,355) and every finite N is
+worse or equal; best a0 = 1.1335e-10 m/s^2 = 1.211 x canonical, 0.20% above alt. The s09 N=1
+gain was a fixed-a0 mean shift, not a shape gain. **D-01 as a footing explanation is closed on
+SPARC.**
 **Odds.** The exact integral is solid (it is a theorem); the thermal step and the mixing model are
 postulates. The finite-N footnote is a real, cheap test; the kappa claim is conditional on a
 single unproved identification. Low-moderate that it survives as a derivation.
@@ -304,8 +310,8 @@ would let a reader price the LTF1 PASS honestly and would stop "CLEAN PASS" titl
    with a0 and M/L free would fix the confidence and then recompute G2/G15's bands with the
    action's kernel. This can only help; it may move a gate word, and it fixes F-04/F-09's
    bookkeeping.
-2. **D-01 finite-N fit** with a0 free on SPARC (`s05`, `s09`). A day; either closes the two-scale
-   route or turns the footing ratio into a prediction (N ~ 2). 
+2. ~~**D-01 finite-N fit** with a0 free on SPARC (`s05`, `s09`).~~ **Done 30 Dec, closed**: exact
+   finite-N kernel, a0 free, N = infinity is best (`04_DO_IT_RIGHT_D01.md`, `s12`).
 3. **D-06 + D-05 interface + ground state.** The joining rule (the knot) is the biggest blocker;
    both doors replace a hand rule by a standard variational object. Even a negative result
    ("no kappa, lambda fits b and D0") is a real theorem about the rule-set.

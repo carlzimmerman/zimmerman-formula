@@ -15,6 +15,11 @@ two halves:
    the superluminal sound speed, the |P|^3 bound, the a0-line mass shell, the exact two-channel
    integral, the greedy-T4 counterexample, the eps G renormalisation, and the kappa = 1/2
    moment arithmetic). No hole; standard axioms only; `leanchecker` pass.
+4. **`04_DO_IT_RIGHT_D01.md`** — the clean test of D-01: exact finite-N two-channel kernel, a0
+   free, all 153 SPARC discs. N = infinity is the best fit; every finite N is worse or equal.
+   D-01 as a footing explanation is closed on SPARC.
+5. **`05_KERNEL_CHOICE_A0FREE.md`** — F-04 with a0 free: K-SIMPLE (calm-charge) beats K-LINE
+   and K-RAR; the free a0 is 1.1331e-10 m/s^2, 1.2105 x canonical, 0.17% above alt.
 
 I read the repository; **I wrote only inside this folder** (nothing outside it was touched).
 
@@ -117,6 +122,8 @@ Requires Python 3 and NumPy only. The SPARC scripts read
 | `01_WHERE_WE_WENT_WRONG.md` | the audit: admitted errata, re-verified catches, structural findings | prose, tables |
 | `02_OPEN_DOORS.md` | 15 new doors + the record's 6 jobs, with scripts and kill lines | prose, tables |
 | `03_CERTIFIED_CORE.md` | axioms, theorem map, gaps, next Lean targets | prose, tables |
+| `04_DO_IT_RIGHT_D01.md` | exact finite-N two-channel test: a0 free, N = infinity wins | prose, tables |
+| `05_KERNEL_CHOICE_A0FREE.md` | F-04 with a0 free: K-SIMPLE wins; a0-line needs 1.58 x canonical | prose, tables |
 | `scripts/s01_kernel_sparc.py` | three kernels, hyperbolic identity, SPARC (153 discs) | test |
 | `scripts/s02_eps_audit.py` | eps conventions, G renormalisation, D0 = 2/27 | audit test |
 | `scripts/s03_lts3_audit.py` | guard sum-vs-term and the 60-pass hold cap, reproduced | audit test |
@@ -128,6 +135,8 @@ Requires Python 3 and NumPy only. The SPARC scripts read
 | `scripts/s09_finite_n_sparc.py` | finite-N kernel fitted to SPARC | door D-01 |
 | `scripts/s10_roche_mond.py` | MOND Hill/Roche radius for the LTS3 cluster; held vs tidal radius | door D-08 |
 | `scripts/s11_tonks_equilibrium.py` | numerical check of the 03 variational core: convexity, D*=g/(a0+g), sound speed, a0 mass shell | test of 03 |
+| `scripts/s12_finite_n_exact.py` | exact Beta-quadrature finite-N kernel; free-a0 SPARC fit; N=inf best | test of D-01 |
+| `scripts/s13_kernel_choice_a0free.py` | three kernels with a0 free on SPARC | test of F-04 |
 | `outputs/*.out` | captured stdout of each script | evidence |
 | `lean/DeepSeek1214.lean` | the 22-theorem certified core | Lean 4 / Mathlib |
 | `lean/build_lean.py` | compiles, prints axioms, runs leanchecker | judge |
