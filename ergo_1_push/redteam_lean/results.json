@@ -1,0 +1,714 @@
+{
+  "audit": {
+    "target": "ergo_1_push/lean/GravityFirstPrinciples.lean",
+    "commit": "e73f8b897f8f2521d1d01e242e537a81e0e18fc7",
+    "commit_time": "2026-12-30 14:47:42 -0500",
+    "source_sha256": "0a731a927279a6e5a4a9f33e4f403321ca9e158df7f82accffa0bd484add43fa",
+    "mutate_sha256": "c3bf4a69ed3225c0ca3bbf9584a0bdf2cfb5f7845dcd164105c525eeae14badb",
+    "copies_identical": true
+  },
+  "build": {
+    "lean": "<home>/.elan/toolchains/leanprover--lean4---v4.34.0-rc2/bin/lean",
+    "lean_version": "Lean (version 4.34.0-rc2, arm64-apple-darwin24.6.0, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+    "kit": "<repo>/fable_independent_2026/lean_2026",
+    "main_exit": 0,
+    "main_seconds": 79.5,
+    "mutate_exit": 1,
+    "mutate_seconds": 45.0,
+    "capture_main": "capture/lean_main.out",
+    "capture_mutate": "capture/lean_mutate.out",
+    "axiom_captures": 33,
+    "theorem_declarations": 34,
+    "uncaptured": [
+      "calmRoot_zero"
+    ],
+    "axioms_allowed": "all 33 captures are [propext, Classical.choice, Quot.sound]",
+    "sorryAx_in_main": false,
+    "mutant_errors": 8,
+    "mutant_each_genuine": true,
+    "warnings": "22 warning lines: unused ha0 (105,170), unused hgN (419,500), unused/unreachable tactic lints (293,300,412,440,484,496,508,613,616,645); no errors",
+    "warnings_count": 22
+  },
+  "numeric_checks": {
+    "file": "numeric_checks.json",
+    "total": 26,
+    "passed": 26
+  },
+  "doc_checks": {
+    "file": "doc_checks.json",
+    "result": {
+      "correct_sigma": "M/(2*pi*a*sqrt(-R**2 + a**2))",
+      "correct_enclosed": "M*(1 - sqrt(-R**2 + a**2)/a)",
+      "derivative_check_zero": "0",
+      "enclosed_at_0": "0",
+      "enclosed_at_a": "M",
+      "correct_central": "M/(2*pi*a**2)",
+      "printed_sigma": "M/(2*pi*sqrt(-R**2 + a**2))",
+      "printed_central": "M/(2*pi*a)",
+      "printed_total_projected_mass": "M*a (analytic: M*[ -sqrt(a^2-r^2) ]_0^a = M*a; dimension M*L, not M)",
+      "correct_total_projected_mass": "M (enclosed at R=a, from the verified closed form)",
+      "dims": {
+        "correct": "M/L^2",
+        "printed": "M/L; missing a in denominator"
+      },
+      "verify_N8": "sigma_center=M/(2*pi*a^2) and sigma_two_layers=2*M/(4*pi*a^2) are the SAME expression; N8 compares a number with itself and never evaluates the printed Sigma(R)",
+      "numeric_enclosed_correct_a2_R1": 0.13397459621542288,
+      "analytic_enclosed_a2_R1": 0.1339745962155614,
+      "printed_total_a2": 2.0,
+      "sympy_integrate_note": "sympy's indefinite/definite integral mishandled the sqrt branch; the derivative and boundary tests (0 at R=0, M at R=a) are the binding checks"
+    }
+  },
+  "verdict": {
+    "headline": "Lean certificate is sound and independently rebuilds clean; the 'first-principles selection' and 'exact shell' framing is overstated, and the thin-shell projection formula is dimensionally wrong.",
+    "mathematical_verdict": "PASS (no false theorem, no sorry, no extra axiom, 34/34 statements true, 8/8 mutants fail)",
+    "novelty_verdict": "Mostly prior work: the b=1 static chain (law, exact BTFR, edge, shell ratio, kappa, SdS) existed in hy_41_flash_push/lean earlier the same day; only the b-family/ceiling selection, the a0-line exclusion, and witnesses are new to the repo.",
+    "selection_verdict": "Mathematically valid but a normalisation: every b has natural ceiling a0/b (proved by the file's own follow-up CeilingGeneral.lean); b=1 says the ceiling scale and the linear a0 are the same symbol.",
+    "hidden_assumption_verdict": "Shell mass bookkeeping (M_shell=re^2 gc/G) is an unlisted premise; P5/P8 add inputs beyond the four principles; P2's formalization is defined through calmRoot (b-dependent).",
+    "documentation_verdict": "FALSIFIERS.md:47 and FIRST_PRINCIPLES.md:147 give a dimensionally wrong Sigma; verify.py N8 is a tautology; FIRST_PRINCIPLES.md:147 falsely claims Lean certifies (13)-(14)."
+  },
+  "theorems": [
+    {
+      "name": "freeEnergy_hasDerivAt",
+      "line": 75,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Derivative of F_b is x^2+b gN x-a0 gN; sympy A1 matches."
+    },
+    {
+      "name": "stationary_iff_balance",
+      "line": 87,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "deriv = 0 iff CalmBalance; follows from previous."
+    },
+    {
+      "name": "freeEnergy_gap",
+      "line": 94,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Exact gap 6(F(x)-F(c))=(x-c)^2(2x+4c+3b gN); sympy A2 matches."
+    },
+    {
+      "name": "stationary_unique_minimizer",
+      "line": 104,
+      "captured": true,
+      "status": "sound-with-unused-hypothesis",
+      "flags": [
+        "ha0 unused (L105 warning)"
+      ],
+      "note": "Bridges stationary point to global minimiser on x>=0; proof is sound."
+    },
+    {
+      "name": "calmRoot_zero",
+      "line": 131,
+      "captured": false,
+      "status": "sound-uncaptured",
+      "flags": [
+        "not in #print axioms; not in build.py EXPECTED"
+      ],
+      "note": "Only theorem of 34 not captured. True. Explains the 33/34 count."
+    },
+    {
+      "name": "calmRoot_nonneg",
+      "line": 135,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Requires a0>0,b>0,gN>=0; fine."
+    },
+    {
+      "name": "calmRoot_pos",
+      "line": 146,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Requires gN>0; fine."
+    },
+    {
+      "name": "calmRoot_balance",
+      "line": 157,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Root solves the balance equation; sympy A3."
+    },
+    {
+      "name": "eq_calmRoot_of_balance",
+      "line": 169,
+      "captured": true,
+      "status": "sound-with-unused-hypothesis",
+      "flags": [
+        "ha0 unused (L170 warning)"
+      ],
+      "note": "Any nonnegative balance point equals calmRoot; true."
+    },
+    {
+      "name": "calmRoot_lt_inv_mul",
+      "line": 185,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "g_c,b<a0/b for gN>0; numeric B2/B4 confirm."
+    },
+    {
+      "name": "inv_mul_lower_bound",
+      "line": 208,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "a0 b gN/(a0+b^2 gN)<calmRoot; used for the b=1 approach and b<1 contradiction."
+    },
+    {
+      "name": "ceiling_iff_b_eq_one",
+      "line": 236,
+      "captured": true,
+      "status": "sound-but-normalisation",
+      "flags": [
+        "conceptual: b=1 is the member whose natural ceiling is a0 (see CeilingGeneral.lean); selection is not independent of the naming of a0"
+      ],
+      "note": "Both directions verified; contradiction witnesses gN=2a0/(b(1-b)) and eps=a0-a0/b are in the correct domain."
+    },
+    {
+      "name": "family_without_ceiling",
+      "line": 308,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Restates the non-trivial direction; true."
+    },
+    {
+      "name": "exists_unique_calm_minimizer",
+      "line": 319,
+      "captured": true,
+      "status": "sound-with-weak-formal-conclusion",
+      "flags": [
+        "comment says 'unique non-negative global minimizer'; formal statement only gives one minimiser + unique stationary point"
+      ],
+      "note": "Uniqueness of the minimiser follows from the gap identity but is not stated."
+    },
+    {
+      "name": "formB_of_balance",
+      "line": 336,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "gN=g^2/(a0+g) from b=1 balance; sympy C1."
+    },
+    {
+      "name": "formB_cross_multiplied",
+      "line": 346,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "g^2=gN(a0+g); true."
+    },
+    {
+      "name": "calm_exact_bounds",
+      "line": 357,
+      "captured": true,
+      "status": "sound",
+      "flags": [
+        "prose at FIRST_PRINCIPLES.md:123 omits gN>0"
+      ],
+      "note": "gc^2<a0 gN is false at gN=0; theorem correctly assumes 0<gN."
+    },
+    {
+      "name": "exact_btfr",
+      "line": 381,
+      "captured": true,
+      "status": "sound-conditional",
+      "flags": [
+        "uses P5 readings hnewton/horbit as explicit hypotheses"
+      ],
+      "note": "v^4=GM(a0+g); correct."
+    },
+    {
+      "name": "exact_btfr_correction",
+      "line": 402,
+      "captured": true,
+      "status": "sound-conditional",
+      "flags": [
+        "same P5 readings"
+      ],
+      "note": "v^4=GM a0(1+g/a0); correct."
+    },
+    {
+      "name": "a0line_btfr_correction",
+      "line": 418,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "A0Line g^2=gN^2+a0 gN matches the repo's a0-line; v^4=GM a0(1+gN/a0); correct."
+    },
+    {
+      "name": "formB_not_a0line",
+      "line": 446,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Both kernels imply gN*gc=0, then gN=0; exclusion valid."
+    },
+    {
+      "name": "edge_pulls",
+      "line": 466,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "gN=a0D0^2/(1-D0), g=a0D0/(1-D0); sympy D1/D2."
+    },
+    {
+      "name": "shell_baryon_ratio",
+      "line": 487,
+      "captured": true,
+      "status": "sound-but-hidden-premise",
+      "flags": [
+        "hMb,hMs (M=r_e^2 g/G for both components) is a bookkeeping postulate, not standard GR; absent from premises.json"
+      ],
+      "note": "Algebra Ms/Mb=gc/gN correct; the mass-to-pull identification is an unproved reading."
+    },
+    {
+      "name": "edge_shell_ratio",
+      "line": 499,
+      "captured": true,
+      "status": "sound-with-unused-hypothesis",
+      "flags": [
+        "hgN unused (L500 warning)"
+      ],
+      "note": "gc/gN=(1-D0)/D0; sympy D3."
+    },
+    {
+      "name": "certified_static_chain",
+      "line": 514,
+      "captured": true,
+      "status": "sound-conditional",
+      "flags": [
+        "combines the above; hceil is on calmRoot, hbal on gc"
+      ],
+      "note": "All conclusions follow; b=1 via ceiling; no false step."
+    },
+    {
+      "name": "static_premises_nonvacuous",
+      "line": 534,
+      "captured": true,
+      "status": "sound",
+      "flags": [
+        "CalmCeiling(2,1) derived from ceiling_iff_b_eq_one, not evaluated directly"
+      ],
+      "note": "All 12 conjuncts verified numerically (G1)."
+    },
+    {
+      "name": "zimmermanZ_pos",
+      "line": 550,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Z=2sqrt(8pi/3)>0."
+    },
+    {
+      "name": "zimmermanZ_sq",
+      "line": 554,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Z^2=32pi/3."
+    },
+    {
+      "name": "kappa_half_of_vacuumLengthLaw",
+      "line": 561,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "P4 => kappa=1/2; sympy F1/F2."
+    },
+    {
+      "name": "vacuumLengthLaw_of_kappa_half",
+      "line": 596,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "kappa=1/2 => exists rs with P4; correct."
+    },
+    {
+      "name": "a0_eq_cH_div_Z",
+      "line": 619,
+      "captured": true,
+      "status": "sound-conditional",
+      "flags": [
+        "uses P6 Friedmann as explicit hypothesis"
+      ],
+      "note": "a0=cH/Z under H^2=8piG rho/3; sympy F3."
+    },
+    {
+      "name": "no_sds_horizon_at_vacuum_length",
+      "line": 657,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Lapse at rs = 1-8pi/3-2GM/(c^2 rs)<0; sympy F5. Weaker than prior hy_41 FP4 sds_no_horizon_at_r_s."
+    },
+    {
+      "name": "vacuum_premises_nonvacuous",
+      "line": 678,
+      "captured": true,
+      "status": "sound",
+      "flags": [],
+      "note": "Witness verified numerically (G2)."
+    },
+    {
+      "name": "certified_vacuum_chain",
+      "line": 691,
+      "captured": true,
+      "status": "sound-conditional",
+      "flags": [
+        "combines vacuum results; disjoint from static chain"
+      ],
+      "note": "All conjuncts follow."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RT-01",
+      "severity": "high",
+      "category": "novelty/prior-art",
+      "title": "Most of the 'first-principles chain' already existed in a sibling lane opened earlier the same day; the docs present it as new",
+      "evidence": [
+        "hy_41_flash_push/lean/FP1_Principles.lean:16-17",
+        "hy_41_flash_push/lean/FP1_Principles.lean:35-37",
+        "hy_41_flash_push/lean/FP2_StaticLaw.lean:10-16",
+        "hy_41_flash_push/lean/FP2_StaticLaw.lean:45-52",
+        "hy_41_flash_push/lean/FP2_StaticLaw.lean:63-73",
+        "hy_41_flash_push/lean/FP2_StaticLaw.lean:79-104",
+        "hy_41_flash_push/lean/FP3_ObstacleEdge.lean:13-34",
+        "hy_41_flash_push/lean/FP3_ObstacleEdge.lean:39-59",
+        "hy_41_flash_push/lean/FP3_ObstacleEdge.lean:64-75",
+        "hy_41_flash_push/lean/FP4_KappaNoGo.lean:13-39",
+        "hy_41_flash_push/lean/FP4_KappaNoGo.lean:51-97",
+        "ergo_1_push/README.md:21-28",
+        "ergo_1_push/FIRST_PRINCIPLES.md:3-8"
+      ],
+      "detail": "hy_41_flash_push/lean (untracked, mtime 14:01-14:43) already proved: the b=1 cubic free energy, the exact gap identity, uniqueness of the stationary minimiser, the exact law g_N=g^2/(a0+g), the closed-form root, exact BTFR and its 1+g/a0 correction, the edge pulls, shell_mass_ratio=(1-D0)/D0, edge_radius_sqrt, kappa=1/2 from the horizon-length principle, and the SdS no-go. ERGO1's GravityFirstPrinciples.lean was written 14:38 and committed 14:47. The only genuinely new Lean content is the b-family, CalmCeiling/ceiling_iff_b_eq_one, the a0-line BTFR/exclusion, and the two witness theorems. P4 is byte-for-byte the same statement as hy_41's HorizonLengthPrinciple (FP1:35-37).",
+      "counterexample_or_statement": "Not a mathematical counterexample: no statement is false. The claim 'P1-P4 are new laws or readings' (FIRST_PRINCIPLES.md:11-12) and 'the selection theorem is the non-tautological part' (README.md:21) omit the earlier sibling proofs of every b=1 result."
+    },
+    {
+      "id": "RT-02",
+      "severity": "high",
+      "category": "selection/normalisation",
+      "title": "The selection theorem selects a normalisation, not an independent physical member",
+      "evidence": [
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:236-304",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:185-231",
+        "ergo_1_push/lean/CeilingGeneral.lean:20-22",
+        "ergo_1_push/lean/CeilingGeneral.lean:52-59",
+        "ergo_1_push/FIRST_PRINCIPLES.md:88-110",
+        "ergo_1_push/README.md:21-23",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:49-51"
+      ],
+      "detail": "Write the family in terms of its natural ceiling A=a0/b: F_b=x^3/3 + b gN x^2/2 - A b gN x. Its EL root has ceiling A for every b>0 (the file's own inv_mul_lower_bound/calmRoot_lt_inv_mul, and the post-commit CeilingGeneral.lean:21 proves CeilingValue (a0/b) a0 b for every b). Thus if P2's 'a0' is the asymptotic ceiling, P2 holds for every b and selects nothing; if P2's 'a0' is P1's linear coefficient, then b=1 is exactly the statement that the two uses of a0 name the same number. The family was built with b=1 as the record's cubic, so the selection picks the member put in by construction. The only way b=1 becomes physical is to identify P1's a0 with the independently anchored P4 scale; no theorem in the certificate links the static and vacuum chains or proves that identification. Also, CalmCeiling is defined (L49-51) as a property of calmRoot a0 b, i.e. of the P1_b solution: P2 is not a law independent of the family, it is a constraint on the family's root, and it is parameterised by b. That is why 'no value of b occurs in P2' (FIRST_PRINCIPLES.md:47) is only true in the narrow sense that no specific b is named.",
+      "counterexample_or_statement": "Concrete: at b=0.5,a0=1 the root tends to 2; at b=2,a0=1 it tends to 0.5 (numeric B2). Relabel a0'=a0/b and the same family has ceiling a0' for all b. Hence CalmCeiling a0 b is not an independent test of b; it is the consistency of two occurrences of the scale."
+    },
+    {
+      "id": "RT-03",
+      "severity": "high",
+      "category": "documentation/physics",
+      "title": "Thin-shell projection formula is dimensionally wrong (missing factor a); the 'known-answer' check does not evaluate it",
+      "evidence": [
+        "ergo_1_push/FALSIFIERS.md:46-48",
+        "ergo_1_push/FIRST_PRINCIPLES.md:146-148",
+        "ergo_1_push/verify.py:174-181"
+      ],
+      "detail": "Printed: Sigma(R)=M/(2 pi sqrt(a^2-R^2)). This has units M/L, not M/L^2; its disk integral is M*a (dimension M*L), not M. Standard geometry is Sigma(R)=M/(2 pi a sqrt(a^2-R^2)) for 0<=R<a; central value M/(2 pi a^2); enclosed projected mass M (1 - sqrt(a^2-R^2)/a), which is 0 at R=0 and M at R=a (documented in ergo_1_push/redteam_lean/doc_checks.json). verify.py N8 computes sigma_center=M/(2 pi a^2) and sigma_two_layers=2M/(4 pi a^2), which are the same expression, and never evaluates the printed Sigma(R), so the error passes.",
+      "counterexample_or_statement": "a=2,M=1: printed Sigma at centre is M/(2 pi a)=1/(4 pi) (wrong); correct is M/(2 pi a^2)=1/(8 pi). Printed total projected mass M*a=2 (not M=1)."
+    },
+    {
+      "id": "RT-04",
+      "severity": "high",
+      "category": "theorem-vs-prose/unstated-premise",
+      "title": "'Lean certifies (12)-(14)' is false for (13); (14) needs an unstated mass-bookkeeping premise",
+      "evidence": [
+        "ergo_1_push/FIRST_PRINCIPLES.md:140-148",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:466-496",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:487-496",
+        "ergo_1_push/premises.json:(P5,D8)",
+        "ergo_1_push/FALSIFIERS.md:53-54"
+      ],
+      "detail": "(13) r_e^2=G M_b/a0*(1-D0)/D0^2 is not a theorem of GravityFirstPrinciples.lean; r_e appears only as the hypothesis hMb: Mb=re^2*gN/G in shell_baryon_ratio:489. There is no edge_radius theorem (grep 're ^ 2' finds only L489/L491). (14) M_shell/M_b=(1-D0)/D0 is not proved standalone either: shell_baryon_ratio:487 proves Ms/Mb=gc/gN only if both Mb=re^2 gN/G and Ms=re^2 gc/G are assumed; edge_shell_ratio:499 proves gc/gN=(1-D0)/D0. The mass-to-pull identification for the 'shell' is hy_41's SphericalEdgeBookkeeping (a reading), not in premises.json, whose D8 attributes it to P5 'standard-GR'.",
+      "counterexample_or_statement": "If either premise hMb or hMs is dropped, shell_baryon_ratio is unprovable (Mb,Ms are independent free reals). The certificate's certified statement is gc/gN=(1-D0)/D0, not a mass ratio."
+    },
+    {
+      "id": "RT-05",
+      "severity": "medium-high",
+      "category": "prior-art/physics",
+      "title": "The 'thin shell' ring prediction contradicts the repository's own earlier analysis (no surface layer; 12.4878 is a floor, not a shell)",
+      "evidence": [
+        "hy_41_flash_push/waves/w1_d03_d11/RESULT.md:29-33",
+        "hy_41_flash_push/waves/w1_d03_d11/RESULT.md:40-42",
+        "hy_41_flash_push/waves/w1_d03_d11/RESULT.md:145-158",
+        "ergo_1_push/FALSIFIERS.md:46-54"
+      ],
+      "detail": "The earlier wave-1 lane proved that continuity of the calm pull at the outer boundary forbids a delta shell (a delta would need M_shell=+12.50 M_b and M_interior=-12.50 M_b), that the exact solution puts only 1.06% of cold mass in the outer 1% of r_e, and that the ring 1/sqrt(R^2-r_e^2) is wrong by a theorem. It also shows 12.4878=(1-D0)/D0*beta with beta=0.99940 (Plummer), a total cold mass and the floor of a family depending on the smoothing (13.1122 at eps=0.003, +4.94%). ERGO1's F2 instead presents a thin-shell Sigma and a 'shell mass' kill condition. Fitted D0 is disclosed in FIRST_PRINCIPLES.md:188 but F2 still calls the ratio exact.",
+      "counterexample_or_statement": "At the boundary g_c=D0 a0>0; a thin delta shell has zero field just inside its surface, so it cannot carry g_c=D0 a0 at the edge. Contradiction (the same observation as hy_41 RESULT.md:31-32)."
+    },
+    {
+      "id": "RT-06",
+      "severity": "medium",
+      "category": "hidden-premise",
+      "title": "Shell/baryon bookkeeping is an extra unlisted premise; premises.json attributes it to standard GR",
+      "evidence": [
+        "ergo_1_push/premises.json:(D8 depends on P5)",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:487-490",
+        "hy_41_flash_push/lean/FP1_Principles.lean:43-50"
+      ],
+      "detail": "SphericalEdgeBookkeeping (Mb=re^2 gN/G, Ms=re^2 gc/G) is a reading introduced in hy_41 FP1:43-50. ERGO1's premises.json has no node for it and D8 declares the shell/baryon mass ratio derived from P5 'standard-GR'. M_shell = re^2 gc/G for the calm component is not standard GR; it is the phantom-mass identification.",
+      "counterexample_or_statement": "Audit gap: audit_premises.py only checks DAG acyclicity and that cited theorems are captured; it cannot see that D8's theorem carries hMb,hMs as hypotheses absent from the graph."
+    },
+    {
+      "id": "RT-07",
+      "severity": "medium",
+      "category": "novelty/prose",
+      "title": "P4 is called an 'independent new law' but is proved equivalent to kappa=1/2 and is identical to prior statements",
+      "evidence": [
+        "ergo_1_push/FIRST_PRINCIPLES.md:55-65",
+        "ergo_1_push/FIRST_PRINCIPLES.md:159-160",
+        "hy_41_flash_push/lean/FP1_Principles.lean:35-37",
+        "a0kit/a0kit.py:39-52",
+        "neon_push/BRIEF_2026_12_10_CLOSED_CHAIN.md:38",
+        "fable_independent_2026/L230_one_number.py:89-93"
+      ],
+      "detail": "VacuumLengthLaw c G rho rs a0 is the same conjunction as hy_41's HorizonLengthPrinciple; a0=cH_Lambda/Z is the framework's long-standing definition (a0kit), and L230 calls 2 sqrt(8 pi/3) 'kappa=1/2 written in horizon language, not an independent candidate'. The file itself proves equivalence to kappa=1/2. So 'independent new law' (line 55) is wrong on both words; it is a re-parametrisation of the established kappa=1/2.",
+      "counterexample_or_statement": "No mathematical counterexample; the equivalence theorem kappa_half_of_vacuumLengthLaw and its converse are correct."
+    },
+    {
+      "id": "RT-08",
+      "severity": "medium",
+      "category": "scope/formalisation",
+      "title": "The 'four named principles' do not form one certified chain; P4 is never combined with P1-P3, and P5/P8 are additional inputs",
+      "evidence": [
+        "ergo_1_push/FIRST_PRINCIPLES.md:3-8",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:514-530",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:691-707",
+        "ergo_1_push/premises.json"
+      ],
+      "detail": "certified_static_chain (514) takes no VacuumLengthLaw; certified_vacuum_chain (691) takes no CalmCeiling/balance. The shared a0 between P1/P2 and P4 is used at the level of the same symbol but never equated in a theorem. The static chain also needs P5 (Newtonian source, circular orbit) and P8 (threshold gc=D0 a0), which are not among the four principles. So 'a conditional static theory of gravity from four named principles' is a presentation simplification; no joint theorem exists.",
+      "counterexample_or_statement": "Formal: the conjunction P1+P2+P3+P4 has no theorem; only two disjoint implications are proved. P2's a0 and P4's a0 could be different constants without contradicting any Lean theorem."
+    },
+    {
+      "id": "RT-09",
+      "severity": "medium",
+      "category": "theorem-vs-prose",
+      "title": "Domain/count mismatches: calm_exact_bounds needs gN>0; 'unique minimizer' is stronger than the formal statement; 34 declarations vs 33 captures",
+      "evidence": [
+        "ergo_1_push/FIRST_PRINCIPLES.md:123",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:357-359",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:317-328",
+        "ergo_1_push/lean/GravityFirstPrinciples.lean:131",
+        "ergo_1_push/README.md:7-8",
+        "ergo_1_push/README.md:74"
+      ],
+      "detail": "(i) At gN=0 and gc=0, gc^2<a0*gN reads 0<0, false; the prose omits the theorem's 0<gN. (ii) exists_unique_calm_minimizer's comment claims a unique global minimiser; the formal conclusion gives one minimiser and uniqueness only among stationary points. Uniqueness of the minimiser is true but not stated/proved as such. (iii) 34 theorem declarations; calmRoot_zero (L131) is not in the #print axioms block or build.py EXPECTED, so '33 captured' is accurate but '33-theorem certificate' is loose.",
+      "counterexample_or_statement": "gN=0, gc=0, a0>0 satisfies b=1 balance, so the bound gc^2<a0 gN is false as printed in the prose without gN>0."
+    },
+    {
+      "id": "RT-10",
+      "severity": "low",
+      "category": "arithmetic note",
+      "title": "The 12.4878 'correction' is numerically right but misses that 12.4878 was a profile-dependent total, not an arithmetic slip",
+      "evidence": [
+        "ergo_1_push/README.md:86-87",
+        "ergo_1_push/FIRST_PRINCIPLES.md:209-215",
+        "hy_41_flash_push/waves/w1_d03_d11/RESULT.md:40-42",
+        "hy_41_flash_push/waves/w1_d03_d11/RESULT.md:155-158"
+      ],
+      "detail": "12.49527665317139 is (1-0.0741)/0.0741; 12.4878=12.4953*0.99940 is the Plummer-enclosed total for D0=0.0741 (also equals (1-D0)/D0 at D0=0.074141). The docs say only that 12.4878 is 'not the exact ratio', without saying it was a different (profile-dependent) quantity; the correction is not wrong, just incomplete.",
+      "counterexample_or_statement": "Both 12.4953 (sharp, thin-shell formula) and 12.4878 (Plummer beta) are correct for different objects; conflating them as an arithmetic error is a presentation issue."
+    },
+    {
+      "id": "RT-11",
+      "severity": "low",
+      "category": "test quality",
+      "title": "verify.py --mutate is not a Lean/source mutation; N8 is a tautology",
+      "evidence": [
+        "ergo_1_push/verify.py:174-181",
+        "ergo_1_push/verify.py:27-29",
+        "ergo_1_push/README.md:59"
+      ],
+      "detail": "The --mutate mode only sets b_numeric=1.2 inside the two numeric law checks; it does not mutate the Lean file or premise graph. N8 compares M/(2 pi a^2) with 2M/(4 pi a^2), identical, and never tests the printed projection. 'proving the test has teeth' (README:59) is fair only for the b law check.",
+      "counterexample_or_statement": "N8 passes for any M,a, including if the FALSIFIERS Sigma formula is wrong."
+    },
+    {
+      "id": "RT-12",
+      "severity": "info",
+      "category": "live-folder state (outside commit)",
+      "title": "Post-commit files CeilingGeneral.lean and ShellLensing.lean are untracked, not in run_all/build; ShellLensing did not compile at 15:02",
+      "evidence": [
+        "ergo_1_push/lean/CeilingGeneral.lean",
+        "ergo_1_push/lean/ShellLensing.lean",
+        "ergo_1_push/redteam_lean/capture/shelllensing_now.out",
+        "ergo_1_push/redteam_lean/capture/ceiling_general.out"
+      ],
+      "detail": "CeilingGeneral.lean (mtime 14:57) compiles (2 theorems, standard axioms) and proves every b has natural ceiling a0/b. ShellLensing.lean (mtime 15:02, sha 43dc3b17...) fails: 2 error lines; #print axioms reports sorryAx for hasDerivAt_shellEnclosedMass and integral_shellSigma. Its shellSigma now has the corrected factor a. These files are not in commit e73f8b897f, not in build.py EXPECTED, not in premises.json; run/summary.json no longer describes the folder.",
+      "counterexample_or_statement": "Out of scope for the 33-capture certificate; flagged so the parent does not cite ShellLensing as proved."
+    }
+  ],
+  "novelty": [
+    {
+      "element": "general-b calm free-energy family F_b",
+      "status": "new to repo",
+      "prior_evidence": [
+        "no hit for b*gN*x term in any prior source"
+      ],
+      "note": "New as a family; at b=1 it is hy_41 FP1:16-17 and the record's cubic."
+    },
+    {
+      "element": "CalmCeiling / one-scale ceiling as a named selection principle",
+      "status": "new as a selection; ceiling property prior",
+      "prior_evidence": [
+        "neon_push/REVIEW_2026_12_07_RAW_DATA_LANES.md:1282 (g_N=(Dg)^2/(a0-Dg), so Dg<a0 is a strict ceiling)",
+        "hy_41_flash_push/lean/FP2_StaticLaw.lean:45-52",
+        "kappa_1000/TITLES.txt:1397 (the ceiling a0)"
+      ],
+      "note": "The inequality and approach are consequences of the record's law; the b-family selection is new."
+    },
+    {
+      "element": "cubic free energy, gap identity, unique minimiser, law, BTFR, edge, shell ratio, edge radius, kappa, SdS no-go",
+      "status": "existed in sibling lane before commit",
+      "prior_evidence": [
+        "hy_41_flash_push/lean/FP1_Principles.lean:16-17",
+        "hy_41_flash_push/lean/FP2_StaticLaw.lean:10-16,45-52,63-73,79-104",
+        "hy_41_flash_push/lean/FP3_ObstacleEdge.lean:13-34,39-59,64-75",
+        "hy_41_flash_push/lean/FP4_KappaNoGo.lean:13-39,51-97",
+        "hy_41_flash_push/lean/FP6_Master.lean:26-47"
+      ],
+      "note": "mtimes 14:01-14:43; ERGO1 file 14:38, commit 14:47. Untracked by git."
+    },
+    {
+      "element": "exact shell ratio (1-D0)/D0 and 12.4878 / 12.4953",
+      "status": "existed before; already qualified",
+      "prior_evidence": [
+        "hy_41_flash_push/lean/FP3_ObstacleEdge.lean:39-59",
+        "hy_41_flash_push/README.md:49-55",
+        "hy_41_flash_push/waves/w1_d03_d11/RESULT.md:40-42,145-158",
+        "closure_2026_12_24/OWH6_halos_that_never_join/FROZEN_CRITERIA.md:11 (12.5 times)"
+      ],
+      "note": "Prior already said it is a total cold mass/floor, not a shell; ERGO1 reintroduces 'shell'."
+    },
+    {
+      "element": "P4 vacuum length law; kappa=1/2; a0=cH/Z; Z=2sqrt(8pi/3)",
+      "status": "existed before",
+      "prior_evidence": [
+        "hy_41_flash_push/lean/FP1_Principles.lean:35-37 (identical def)",
+        "a0kit/a0kit.py:39-52",
+        "neon_push/BRIEF_2026_12_10_CLOSED_CHAIN.md:38",
+        "qwen_38_experiment/targets_zimmerman.py:15",
+        "fable_independent_2026/L230_one_number.py:89-93"
+      ],
+      "note": "Not new; the equivalence to kappa=1/2 is itself prior."
+    },
+    {
+      "element": "a0-line kernel and its BTFR correction",
+      "status": "kernel prior; Lean v^4 form new",
+      "prior_evidence": [
+        "a0kit/a0kit.py:39-52 (a0-line)",
+        "deepseek_41_flash_1214_push/01_WHERE_WE_WENT_WRONG.md:187",
+        "deepseek_41_flash_1214_push/scripts/s01_kernel_sparc.py:11"
+      ],
+      "note": "The definition g^2=gN^2+a0gN is the repo's a0-line; deriving v^4=GM a0(1+gN/a0) from it is elementary algebra."
+    },
+    {
+      "element": "a0-line / form-B no-common-solution exclusion",
+      "status": "new as Lean theorem; elementary",
+      "prior_evidence": [
+        "a0kit/a0kit.py (a0-line)",
+        "deepseek_41_flash_1214_push (a0-line vs simple-mu)"
+      ],
+      "note": "The two relations differ by gN*gc; exclusion is algebraic, not an empirical test."
+    },
+    {
+      "element": "non-vacuity witness theorems",
+      "status": "new as Lean statements",
+      "prior_evidence": [],
+      "note": "Values are trivial and were verified directly; no prior Lean witness found."
+    },
+    {
+      "element": "single-file 33-capture certificate + 8 false twins + build harness",
+      "status": "new to repo",
+      "prior_evidence": [],
+      "note": "Packaging only; hy_41 FP0-FP6 is a modular sibling development."
+    }
+  ],
+  "prior_art": [
+    {
+      "path": "hy_41_flash_push/lean/FP1_Principles.lean",
+      "lines": "16-17,35-37,43-50",
+      "what": "b=1 cubic free energy; HorizonLengthPrinciple (same as P4); SphericalEdgeBookkeeping (the shell-mass reading)"
+    },
+    {
+      "path": "hy_41_flash_push/lean/FP2_StaticLaw.lean",
+      "lines": "10-16,45-52,63-73,79-104",
+      "what": "gap identity; exact law; closed form; exact BTFR; 1+g/a0 correction"
+    },
+    {
+      "path": "hy_41_flash_push/lean/FP3_ObstacleEdge.lean",
+      "lines": "13-34,39-59,64-75,87-103",
+      "what": "edge_pulls; shell_mass_ratio; edge_radius_sqrt; shell convergence bound"
+    },
+    {
+      "path": "hy_41_flash_push/lean/FP4_KappaNoGo.lean",
+      "lines": "13-39,51-97",
+      "what": "kappa=1/2; stronger SdS no-horizon theorem"
+    },
+    {
+      "path": "hy_41_flash_push/lean/FP6_Master.lean",
+      "lines": "26-47",
+      "what": "single master theorem of the b=1 static chain"
+    },
+    {
+      "path": "hy_41_flash_push/waves/w1_d03_d11/RESULT.md",
+      "lines": "29-33,40-42,145-158",
+      "what": "no surface layer; ring wrong by theorem; 12.4878 is beta*12.4953 floor, not a shell"
+    },
+    {
+      "path": "a0kit/a0kit.py",
+      "lines": "39-52",
+      "what": "a0=cH/Z with Z=2sqrt(8pi/3); a0-line; footings"
+    },
+    {
+      "path": "neon_push/BRIEF_2026_12_10_CLOSED_CHAIN.md",
+      "lines": "38",
+      "what": "vacuum postulate <=> a0=c sqrt(G rho)/2; a0=cH/Z"
+    },
+    {
+      "path": "neon_push/REVIEW_2026_12_07_RAW_DATA_LANES.md",
+      "lines": "1282",
+      "what": "g_N=(Dg)^2/(a0-Dg), so Dg<a0 is a strict ceiling"
+    },
+    {
+      "path": "closure_2026_12_24/OWH6_halos_that_never_join/FROZEN_CRITERIA.md",
+      "lines": "11",
+      "what": "12.5 times ordinary matter inside the edge (D0=0.0741)"
+    },
+    {
+      "path": "fable_independent_2026/L230_one_number.py",
+      "lines": "89-93",
+      "what": "2sqrt(8pi/3) is kappa=1/2 in horizon language, not independent"
+    }
+  ],
+  "live_folder_outside_commit": {
+    "ceiling_general": {
+      "path": "ergo_1_push/lean/CeilingGeneral.lean",
+      "mtime": "14:57:06",
+      "compile": "exit 0; 2 theorems; standard axioms",
+      "statement": "CeilingValue (a0/b) a0 b for every b>0; ceiling at a0 is the A=a0 member"
+    },
+    "shell_lensing": {
+      "path": "ergo_1_push/lean/ShellLensing.lean",
+      "mtime": "15:02:46",
+      "sha256": "43dc3b17...",
+      "compile": "exit 1; 2 error lines; sorryAx in hasDerivAt_shellEnclosedMass and integral_shellSigma",
+      "note": "not in commit e73f8b897f; shellSigma now includes the factor a"
+    },
+    "run_all_staleness": "run/summary.json and run/lean_build.json describe only GravityFirstPrinciples + GravityMUTATE; untracked files added after the run are not covered"
+  }
+}

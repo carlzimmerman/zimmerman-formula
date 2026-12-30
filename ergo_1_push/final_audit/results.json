@@ -1,0 +1,177 @@
+{
+  "lane": "ERGO1 wave-1 final adversarial gate",
+  "date": "2026-12-30",
+  "target": "current working tree of ergo_1_push (HEAD 69a46eb68d plus uncommitted wave-1 work), not commit e73f8b897f",
+  "decision": "COMMIT",
+  "blockers": [],
+  "decision_note": "No false scientific claim, unreproducible number, failed gate, or stale count was found. The remaining items are terminology, test-quality, historical-record, and commit-hygiene notes; the scientific package can be committed as is.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "LOW",
+      "area": "physics terminology / thin-shell",
+      "title": "'mean convergence' is a mean surface mass density, not a convergence: no critical surface density factor",
+      "files": [
+        "FALSIFIERS.md:55-56",
+        "FIRST_PRINCIPLES.md:167",
+        "WAVE1_EMPIRICAL.md:89",
+        "NEXT_TARGETS.md:28",
+        "lean/ShellLensing.lean:29-31",
+        "lean/ShellLensing.lean:13"
+      ],
+      "detail": "The quantity defined is M_encl(<R)/(pi R^2), which has units of mass per area. Lensing convergence kappa = Sigma/Sigma_crit is dimensionless and needs a 1/Sigma_crit normalisation that appears nowhere. The 1/r_e thin-shell profile normalisation itself is correct everywhere (FALSIFIERS.md:54, FIRST_PRINCIPLES.md:164, premises.json P7, ShellLensing.lean:22-23, verify.py:181). The formula is displayed, so no numeric result is wrong; only the name/units are. Rename to 'mean surface density (the convergence up to 1/Sigma_crit)' or define kappa explicitly.",
+      "blocks_commit": false
+    },
+    {
+      "id": "F2",
+      "severity": "LOW",
+      "area": "test quality",
+      "title": "N9 'thin-shell enclosed-mass normalization' check is algebraically tautological",
+      "files": [
+        "verify.py:192-198",
+        "run/summary.json (N9)",
+        "FALSIFIERS.md:54-56"
+      ],
+      "detail": "N9 compares M*(1-s/r) with (M/r)*(r-s), which is the same expression, and its 'edge limit' check is M/r*(r-0)==M. It never integrates the printed shellSigma, so it would pass for any algebraically consistent closed form. The claim's real content is proved in Lean (integral_shellSigma, ShellLensing.lean:84-125) and independently checked numerically (integral of 2 pi R Sigma dR / M = 0.99999999999995 in final_audit/independent_checks.json). N8 (verify.py:181-189) does have teeth against the old missing-1/r_e form. Recommend either dropping the 'normalization' claim for N9 or making N9 a numeric quadrature of the printed profile.",
+      "blocks_commit": false
+    },
+    {
+      "id": "F3",
+      "severity": "LOW",
+      "area": "stale literal",
+      "title": "Solver known-answer table still uses the old float64 y=10 value",
+      "files": [
+        "empirical_btfr/ergo1_btfr.py:369",
+        "FALSIFIERS.md:23",
+        "ERRATA.md:19",
+        "empirical_btfr/results.json (solver_verification.*.known_answer_max_abs_err)"
+      ],
+      "detail": "ERRATA E-12 corrected FALSIFIERS' y=10 form-B entry to the properly rounded 11.916079783099616 (exact 6+sqrt(35) = 11.91607978309961604). The solver baseline array still has the float64 literal 11.916079783099615, so the recorded known-answer error is 3.55e-15 rather than 0. The check's tolerance is 1e-12, so nothing fails; it is a one-ulp consistency nit.",
+      "blocks_commit": false
+    },
+    {
+      "id": "F4",
+      "severity": "INFO",
+      "area": "reproduction harness",
+      "title": "Empirical summary still prints arithmetic PASS as a literal, but it is now gated by asserts",
+      "files": [
+        "run_empirical.py:55-56",
+        "run_empirical.py:69",
+        "empirical_edge/e2_edge.py:100-118"
+      ],
+      "detail": "During this audit run_empirical.py gained asserts on claim_matches_exact_to_1e-15 and correct_integral_PASS (lines 55-56) before writing the summary, so the literal \"arithmetic_verdict\": \"PASS\" at line 69 is now backed by a hard gate. Earlier the literal was ungated because e2_edge.py records its verdicts without exiting non-zero; that gap is closed. Only the literal remains, which is acceptable.",
+      "blocks_commit": false
+    },
+    {
+      "id": "F5",
+      "severity": "LOW",
+      "area": "simulation reference wording",
+      "title": "GRH3B comparison values are called 'reference radii'; they are the outer grid radii of the simulation",
+      "files": [
+        "README.md:112-114",
+        "FIRST_PRINCIPLES.md:263-267",
+        "WAVE1_EMPIRICAL.md:82-83",
+        "closure_2026_12_26/GRH3B_blind_second_program/grh3b_grade.out:4-5,17-18"
+      ],
+      "detail": "48/44 and 155/141 kpc are the outer ring radius R at which the GRH3B grid reports its worst miss for 1e10/1e11 Msun, not an independently defined reference edge radius. All three documents explicitly call them simulation-grid values and 'not measured edge detections', so no data overclaim is made; only the noun 'reference radii' is looser than the source. Wording could be 'GRH3B simulation outer radii R'.",
+      "blocks_commit": false
+    },
+    {
+      "id": "F6",
+      "severity": "LOW",
+      "area": "documentation hygiene",
+      "title": "Historical lane reports still state the pre-correction defects in the present tense",
+      "files": [
+        "empirical_edge/RESULT.md:1",
+        "empirical_edge/RESULT.md:47-52",
+        "empirical_edge/RESULT.md:67",
+        "empirical_edge/RESULT.md:114-115",
+        "redteam_lean/REPORT.md:10-11",
+        "redteam_lean/REPORT.md:48",
+        "redteam_lean/REPORT.md:211-212",
+        "README.md:106"
+      ],
+      "detail": "empirical_edge/RESULT.md says 'projected profile in the parent documents is wrong' and 'Action for parent: fix FALSIFIERS.md F2'; that fix landed (ERRATA E-01). redteam_lean/REPORT.md still says '33 captured theorems', 'all 8 false twins' and 'Do not cite ShellLensing as proved.' It is explicitly a report on commit e73f8b897f. README.md:106 now labels redteam_*/ as 'audits of the first commit; corrections are in ERRATA.md', which largely resolves the confusion; the lane RESULT files themselves remain unmarked snapshots. A one-line 'superseded; current state' header on the two files would finish it.",
+      "blocks_commit": false
+    },
+    {
+      "id": "F7",
+      "severity": "MEDIUM",
+      "area": "commit hygiene (outside ergo_1_push)",
+      "title": "The git index already contains seven unrelated staged files from astra_63_push",
+      "files": [
+        "git diff --cached --name-only",
+        "astra_63_push/framework_audit_2026_12_30/*"
+      ],
+      "detail": "At audit close the index still holds astra_63_push/framework_audit_2026_12_30/{README.md,check_local.py,check_record.py,run/manifest.json,run/results.json,run/stderr.txt,run/stdout.txt}. A plain 'git commit' after adding ergo_1_push would put that unrelated lane into the ERGO1 commit. Commit with an explicit pathspec, e.g. 'git commit -- ergo_1_push/...', or unstage those files first. This does not affect the ERGO1 content itself, but it would make the commit message misstate its scope.",
+      "blocks_commit": false
+    }
+  ],
+  "verified": {
+    "core": {
+      "artifact": "run/summary.json (mtime 2026-12-30 15:30:01), produced by current lean/build.py (15:25:50) and verify.py (15:16:48)",
+      "result": "PASS",
+      "captured_theorems": 47,
+      "main_captured": 39,
+      "extensions": {
+        "ceiling_general": 2,
+        "shell_lensing": 6
+      },
+      "main_false_twins": 10,
+      "main_false_twins_all_have_own_error": true,
+      "main_error_lines": 10,
+      "extension_mutant_files": {
+        "ceiling_general_mutate": "1 error for 1 twin, PASS",
+        "shell_lensing_mutate": "2 errors for 2 twins, PASS"
+      },
+      "numeric_checks": "16/16",
+      "mutation": "15/16, only N3 fails (as designed; run_all.py:38-41 asserts exactly this)",
+      "premise_audit": {
+        "nodes": 30,
+        "acyclic": true,
+        "derived": 18,
+        "nonvacuity": 3,
+        "all_derived_theorems_captured": true
+      },
+      "lean_source_sha256_match": true,
+      "measured_against_current_sources": true
+    },
+    "empirical": {
+      "artifact": "run/empirical_summary.json (mtime 15:31:33) and lane results.json files (15:31:29-33)",
+      "sample_independently_recovered": "93 galaxies / 2062 rows",
+      "chi2_recompute_max_abs_diff": 1.46e-11,
+      "canonical_delta": 4346.129751768123,
+      "canonical_delta_reported": 4346.129751768094,
+      "alternative_delta": 2340.4135644611524,
+      "alternative_delta_reported": 2340.4135644611524,
+      "independent_optimizer_reproduces": true,
+      "independent_nm_refit_max_improvement": 2.91e-11,
+      "sparc_parser_cuts": "Q=1, Inc>=30, >=5 rows; independently re-parsed, token 5 Inc and token 17 Q confirmed against SPARC_Lelli2016c.mrt",
+      "edge_arithmetic": "PASS; shell ratio 12.49527665317139, radii 50.1107368/45.5833222 and 158.4640634/144.1471214 kpc",
+      "edge_evidence": "NOT TESTABLE (conditions 2,3,4 fail in empirical_edge/results.json)",
+      "thin_shell_integral": "1.0000000"
+    },
+    "physical_claims": {
+      "selection_is_normalisation": "stated in README.md:30-31, FIRST_PRINCIPLES.md:115-120, PRIOR_ART.md:42-48",
+      "eps_D0_truncation": "stated in FALSIFIERS.md:28-30, WAVE1_EMPIRICAL.md:65-70, FIRST_PRINCIPLES.md:210-216, NEXT_TARGETS.md:6-9",
+      "no_covariant_claim": "stated in README.md:39-41, FIRST_PRINCIPLES.md:9-13, WAVE1_EMPIRICAL.md:68-70",
+      "kappa_1_2_fitted": "stated in README.md:3-4, PRIOR_ART.md:14, FIRST_PRINCIPLES.md:58-69",
+      "GRH3B_not_data": "stated in WAVE1_EMPIRICAL.md:82-83, FIRST_PRINCIPLES.md:263-267, README.md:112-114",
+      "thin_shell_1_over_re": "correct in FALSIFIERS.md:54, FIRST_PRINCIPLES.md:164, premises.json P7, lean/ShellLensing.lean:22-23, verify.py:181"
+    }
+  },
+  "artifacts_freshness": {
+    "run/summary.json": "15:30:01, newer than lean/build.py 15:25:50, verify.py 15:16:48, premises.json 15:25:43; temporary_build_dir under ~/.hermes/cache/scratch, matches current build.py",
+    "run/empirical_summary.json": "15:31:33, newer than the three lane results.json (15:31:29-33); btfr runtime 39.5 s now recorded and the range 40.5-421 s documented in empirical_btfr/RESULT.md:15",
+    "lean_build_source_sha256": "all six Lean sources match run/lean_build.json",
+    "concurrent_refresh_observed": "the tree was regenerated during this audit (core 15:28:16 and 15:30:01; empirical 15:31:29-33); final state verified after the last completed runs"
+  },
+  "independent_artifacts": [
+    "final_audit/FROZEN.md",
+    "final_audit/independent_checks.py",
+    "final_audit/independent_checks.json",
+    "final_audit/results.json",
+    "final_audit/RESULT.md"
+  ],
+  "recommendation": "COMMIT ergo_1_push wave 1 (use an explicit pathspec; seven astra_63_push files are already staged). No scientific blocker. Optional clean-up: rename 'mean convergence' or define Sigma_crit, fix the 1-ulp known-answer literal, mark the historical lane reports superseded."
+}

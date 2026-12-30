@@ -1,0 +1,202 @@
+{
+  "lane": "ergo_1_push/redteam_repro",
+  "date": "2026-12-30",
+  "baseline_commit": "e73f8b897f8f2521d1d01e242e537a81e0e18fc7",
+  "baseline_subject": "ERGO1: conditional first-principles gravity certificate in Lean",
+  "baseline_authored": "2026-12-30 14:47:42 -0500",
+  "note_on_head": "HEAD moved after the audit started (36644270e1, empirical charter). All checks below are against e73f8b897f explicitly, never HEAD.",
+  "verdict": "REPRODUCED; no failure in the machine checks; 1 last-digit numeric defect and 4 documentation overstatements in the docs",
+  "commit_scope": {
+    "files_changed": 27,
+    "all_additions": true,
+    "all_under_ergo_1_push": true,
+    "outside_ergo_1_push": 0,
+    "parent_contains_ergo_1_push": false,
+    "claim_only_ergo_1_push_holds": true
+  },
+  "reproduction": {
+    "command": "python3 -B ergo_1_push/run_all.py",
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "runtime_seconds": 182,
+    "final_line": "ERGO1 RUN ALL: PASS",
+    "step_exits": {
+      "verify_main": 0,
+      "verify_mutate": 1,
+      "lean_build_driver": 0,
+      "premise_audit": 0
+    },
+    "outputs_vs_commit": {
+      "files_compared": 17,
+      "byte_identical": 15,
+      "differing": ["lean_build.json", "summary.json"],
+      "difference": "only temporary_build_dir string (/var/folders/.../ergo1_lean_<rand>)",
+      "all_other_json_fields_equal": true
+    },
+    "working_tree_after_run": "ergo_1_push/run/ restored byte-identical to commit copies",
+    "copies": ["redteam_repro/orig_run (commit)", "redteam_repro/rerun (fresh)"]
+  },
+  "lean": {
+    "main_exit": 0,
+    "theorem_declarations_in_source": 34,
+    "captured_theorems": 33,
+    "expected_theorems": 33,
+    "captured_equals_expected": true,
+    "not_captured": ["calmRoot_zero"],
+    "axiom_lists": {"propext+Classical.choice+Quot.sound": 33},
+    "bad_axioms": [],
+    "sorryAx_in_output": false,
+    "forbidden_tokens_comment_stripped": [],
+    "raw_source_token_axiom": "1 occurrence, line 28, inside /-! ... -/ module docstring; stripped by build.py audit",
+    "source_sha256_main": "0a731a927279a6e5a4a9f33e4f403321ca9e158df7f82accffa0bd484add43fa",
+    "source_sha256_mutate": "c3bf4a69ed3225c0ca3bbf9584a0bdf2cfb5f7845dcd164105c525eeae14badb",
+    "shas_match_committed_build_json": true,
+    "mutate_theorems": 8,
+    "mutate_exit": 1,
+    "mutate_error_lines": 8,
+    "independent_capture_parse": "33 captures, all exactly [propext, Classical.choice, Quot.sound], no duplicates, no errors in output"
+  },
+  "verify": {
+    "main": {"passed": 15, "total": 15},
+    "mutate": {"passed": 14, "total": 15, "failing": ["N3"], "measured": 0.04756984992477431},
+    "note": "run_all enforces only non-zero exit for mutate, not exactly 14/15 (observed 14/15)"
+  },
+  "premise_audit": {
+    "result": "PASS",
+    "nodes": 22,
+    "derived": 12,
+    "nonvacuity": 2,
+    "physical_or_reading_or_standard": 8,
+    "acyclic": true,
+    "all_cited_theorems_captured": true,
+    "physical_nodes_cite_no_theorem": true,
+    "captured_lean_theorems": 33,
+    "source_hash_matches_build": true
+  },
+  "independent_recompute": {
+    "method": "redteam_repro/independent_numbers.py: mpmath 60-digit + exact Fraction + sympy; imports nothing from verify.py",
+    "btfr_table": {
+      "y=0.01": {"formB": "1.1051249219725039286", "doc": "1.105124921972504", "match_after_rounding": true},
+      "y=0.1": {"formB": "1.3701562118716424343", "doc": "1.3701562118716424", "match_after_rounding": true},
+      "y=1": {"formB": "2.6180339887498948482", "doc": "2.618033988749895", "match_after_rounding": true},
+      "y=10": {"formB_exact": "11.9160797830996160426", "doc": "11.916079783099615", "correct_to_doc_digits": "11.916079783099616", "match": false, "abs_diff": 1.04e-15, "rel_diff": 8.7e-17, "cause": "float64 value from verify.py"},
+      "a0line_column": {"0.01": "1.01", "0.1": "1.1", "1": "2.0", "10": "11.0", "all_match": true}
+    },
+    "shell_ratio": {"exact_fraction": "9259/741", "decimal": "12.495276653171390013", "doc": "12.49527665317139", "match": true, "alt_form_1_over_D0_minus_1_same": true},
+    "edge_radii_kpc": {
+      "canonical_1e10": {"computed": 50.1107367713, "doc": 50.1107, "match": true},
+      "alt_1e10": {"computed": 45.5833221818, "doc": 45.5833, "match": true},
+      "canonical_1e11": {"computed": 158.464063426, "doc": 158.4641, "match": true},
+      "alt_1e11": {"computed": 144.147121412, "doc": 144.1471, "match": true}
+    },
+    "edge_frac_vs_record_pct": {
+      "canonical_1e10": 4.3973683, "alt_1e10": 3.5984595, "canonical_1e11": 2.2348796, "alt_1e11": 2.232001,
+      "doc": "+4.40/+3.60 and +2.23/+2.23", "match": true
+    },
+    "edge_scaling_1e11_over_1e10": 3.162277660,
+    "kappa_from_P4": "1/2",
+    "Z_sq": "32*pi/3",
+    "a0_eq_cH_over_Z_holds": true,
+    "rho_implied_by_a0_kg_m3": {"canonical": 5.8424149e-27, "alt": 8.5328017e-27},
+    "H_implied_by_a0_s-1": {"canonical": 1.807417e-18, "alt": 2.1842784e-18},
+    "footing_consistency": "alt -> H0=67.4 km/s/Mpc with rho_crit; canonical = alt*sqrt(Omega_Lambda)=alt*0.82746, i.e. rho_Lambda footing with same H0. Compatible with kappa=1/2 on both; never pooled.",
+    "Lambda_rs_sq": "8*pi",
+    "kottler_lapse_at_rs": "1 - 2GM/(c^2 rs) - 8*pi/3 < 0 for M >= 0; 8*pi/3 > 1",
+    "witnesses": {"static_balance_residual": 0, "static_v_sq_check": 0, "vacuum_a0": 0.5, "vacuum_a0_eq_cH_over_Z": 0.5}
+  },
+  "discrepancies": [
+    {
+      "id": "D1",
+      "severity": "minor-numeric",
+      "file": "FALSIFIERS.md",
+      "line": 23,
+      "claim": "y=10 form-B entry 11.916079783099615",
+      "actual": "exact value 11.9160797830996160426; correctly rounded to the printed precision: 11.916079783099616",
+      "cause": "float64 rendering carried from verify.py N5 (math.sqrt in double); abs diff 1.04e-15",
+      "impact": "cosmetic; formula and all other rows correct"
+    },
+    {
+      "id": "D2",
+      "severity": "documentation-overstatement",
+      "file": "FIRST_PRINCIPLES.md",
+      "line": "147-148",
+      "claim": "Lean certifies (12)-(14)",
+      "actual": "no Lean theorem states or certifies (13) r_e^2 = G M_b/a0*(1-D0)/D0^2; edge_pulls certifies (12), edge_shell_ratio certifies (14) via shell_baryon_ratio whose mass-pull relations (Mb=re^2 gN/G, Ms=re^2 gc/G) are hypotheses, not derived",
+      "also": "FALSIFIERS.md:53-54 'the mass and radius are the Lean-certified parts' repeats the radius overstatement",
+      "impact": "effective: (13) is one algebraic step from edge_pulls + Newtonian, but it is not machine-checked"
+    },
+    {
+      "id": "D3",
+      "severity": "documentation-overstatement",
+      "file": "FIRST_PRINCIPLES.md",
+      "line": 182,
+      "claim": "Lean proves their consequences and mutual independence (P1-P4)",
+      "actual": "no theorem establishes mutual logical independence of P1-P4. Proved: P4 <-> kappa=1/2 (kappa_half_of_vacuumLengthLaw, vacuumLengthLaw_of_kappa_half), CalmCeiling <-> b=1, family exists for every b, and two non-vacuity witnesses",
+      "impact": "wording stronger than the certificate"
+    },
+    {
+      "id": "D4",
+      "severity": "count-imprecision",
+      "file": "README.md",
+      "line": 74,
+      "claim": "GravityFirstPrinciples.lean is the '33-theorem certificate'",
+      "actual": "source declares 34 theorems; 33 are #print axioms / captured / audited; calmRoot_zero is declared but not captured (outside EXPECTED)",
+      "impact": "README:7 '33 captured theorems' is accurate; file-map count is off by one"
+    },
+    {
+      "id": "D5",
+      "severity": "reproduction-dependency",
+      "file": "README.md",
+      "line": "49-65",
+      "claim": "one-command reproduction from the repository root",
+      "actual": "lean/build.py needs KIT=fable_independent_2026/lean_2026 with a prebuilt .lake (9.0 GB, gitignored, untracked) and elan toolchain v4.34.0-rc2; neither is in commit e73f8b897f and no 'lake exe cache get' step is documented",
+      "impact": "reproduction succeeds on this checkout only; a clean clone of the commit cannot run step 3 without an undocumented extra step"
+    },
+    {
+      "id": "D6",
+      "severity": "unverifiable-reference",
+      "file": "FIRST_PRINCIPLES.md",
+      "line": 187,
+      "claim": "the cold share 5.41",
+      "actual": "number not defined, derived, or referenced elsewhere in the commit",
+      "also": "record values 48/44, 155/141, 12.4878 and the 'smoke note' are not present in the commit; the corrective arithmetic against them was independently confirmed correct, but their provenance is not auditable from the commit"
+    }
+  ],
+  "verified_claims": [
+    "commit e73f8b897f adds 27 files, all under ergo_1_push/; 0 paths outside; parent has no ergo_1_push/",
+    "fresh run exits 0 and prints ERGO1 RUN ALL: PASS",
+    "15/15 checks PASS; mutate 14/15 with only N3 failing at b=1.2",
+    "33 captured theorems; every axiom list is exactly [propext, Classical.choice, Quot.sound]; no sorryAx; empty forbidden-token scan",
+    "8/8 mutants fail; 8 error lines",
+    "premise DAG: 22 nodes, 12 derived, 2 nonvacuity, acyclic, all cited theorems captured, physical premises cite no theorem, source sha256 matches build",
+    "gap identity (5), root formula, bounds (6)-(7), ceiling iff b=1, b<1 counter-witness gN=2a0/(b(1-b)), b=1 witness gN=a0^2/eps all check out by hand",
+    "formB vs a0-line kernel exclusivity: gN*gc=0 plus balance forces gc=0, contradicting gN>0",
+    "BTFR, edge pull, shell ratio, kappa=1/2, Z^2=32*pi/3, a0=cH/Z, Kottler lapse < 0, witnesses all reproduce independently",
+    "12.49527665317139 = 9259/741, and 12.4878 is not the ratio at D0=0.0741",
+    "radii 50.1107/45.5833 and 158.4641/144.1471 kpc reproduce; percentage diffs +4.40/+3.60/+2.23/+2.23 reproduce",
+    "no gate word is moved and no adoption is claimed in any committed doc"
+  ],
+  "notes": [
+    "N8 is a tautology: M/(2 pi r^2) vs 2M/(4 pi r^2); it cannot test the projection formula. FIRST_PRINCIPLES discloses that only the central two-layer known answer is checked.",
+    "N2 tolerance 1e-9 with measured 3.2e-11: passes but is a weak asymptote check.",
+    "N6 pass threshold is 5%; measured worst 4.397%, margin 0.6 pp.",
+    "run_all.py does not enforce 'exactly one failure' in mutate mode, only non-zero exit; README wording 14/15 is an observation, not an assertion.",
+    "build.py's KIT path and 9 GB .lake are the only external prerequisites; sympy 1.13.1 is needed for verify.py and is not pinned in the commit.",
+    "EMPIRICAL_CHARTER.md was untracked at baseline (added later in 36644270e1); not audited as part of ERGO1 and not read for results."
+  ],
+  "artifacts": [
+    "ergo_1_push/redteam_repro/FROZEN.md",
+    "ergo_1_push/redteam_repro/independent_numbers.py",
+    "ergo_1_push/redteam_repro/independent_numbers.json",
+    "ergo_1_push/redteam_repro/orig_run/",
+    "ergo_1_push/redteam_repro/rerun/",
+    "ergo_1_push/redteam_repro/results.json",
+    "ergo_1_push/redteam_repro/RESULT.md"
+  ],
+  "reproduction_commands": [
+    "cd <repo> && git show --name-status e73f8b897f",
+    "cd <repo> && python3 -B ergo_1_push/run_all.py",
+    "cd <repo> && python3 -B ergo_1_push/redteam_repro/independent_numbers.py",
+    "cd <repo> && diff -rq ergo_1_push/redteam_repro/orig_run ergo_1_push/redteam_repro/rerun"
+  ]
+}

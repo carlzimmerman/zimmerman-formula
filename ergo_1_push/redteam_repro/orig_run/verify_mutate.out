@@ -1,0 +1,16 @@
+PASS S1: P1 Euler-Lagrange expression | measured=-a0*gN + b*gN*x + x**2 | threshold=x^2 + b*gN*x - a0*gN
+PASS S2: exact free-energy gap on the stationary surface | measured=0 | threshold=0
+PASS S3: b=1 balance is the crossed form-B law | measured=0 | threshold=0
+PASS S4: free-boundary ordinary pull | measured=0 | threshold=0
+PASS S5: free-boundary total pull | measured=0 | threshold=0
+PASS S6: free-boundary shell/baryon ratio | measured=0 | threshold=0
+PASS S7: form B and a0-line crossed-equation difference | measured=-gN*gcpos | threshold=-gN*gc
+PASS N1: calm root satisfies the general balance on a grid (relative residual) | measured=2.1175823681357508e-16 | threshold=<= 1e-14
+PASS N2: asymptotic calm ceiling is a0/b | measured=3.199929210495611e-11 | threshold=< 1e-9
+FAIL N3: selected b=1 gives g_N=g^2/(a0+g) on a grid (relative residual) | measured=0.04756984992477431 | threshold=<= 1e-14
+PASS N4: selected b=1 keeps the calm pull strictly below a0 | measured=-0.333335648141718 | threshold=< 0
+PASS N5: form-B and a0-line BTFR corrections differ at every probe | measured=[{'gN_over_a0': 0.01, 'formB_factor': 1.105124921972504, 'a0line_factor': 1.01}, {'gN_over_a0': 0.1, 'formB_factor': 1.3701562118716424, 'a0line_factor': 1.1}, {'gN_over_a0': 1.0, 'formB_factor': 2.618033988749895, 'a0line_factor': 2.0}, {'gN_over_a0': 10.0, 'formB_factor': 11.916079783099615, 'a0line_factor': 11.0}] | threshold=all distinct
+PASS N6: exact edge radii against the record's rounded 48/44 and 155/141 kpc | measured={'computed_kpc': {'canonical': {'1e10': 50.110736771274986, '1e11': 158.46406342638102}, 'alt': {'1e10': 45.58332218183448, '1e11': 144.14712141187292}}, 'record_kpc': {'canonical': {'1e10': 48.0, '1e11': 155.0}, 'alt': {'1e10': 44.0, '1e11': 141.0}}, 'fractional_difference': {'canonical': {'1e10': 0.04397368273489555, '1e11': 0.022348796299232365}, 'alt': {'1e10': 0.035984595041692824, '1e11': 0.022320010013282987}}} | threshold=max |fractional difference| < 0.05 (a comparison, not a fit)
+PASS N7: D0=0.0741 shell/baryon ratio (1-D0)/D0 | measured=12.49527665317139 | threshold=1/D0-1 = 12.49527665317139; older 12.4878 not used
+PASS N8: projected thin-shell central density known answer | measured=0.0007957747154594767 | threshold=0.0007957747154594767 (two layers)
+ERGO1 COMPLETE: 14/15 checks PASS. mode=MUTATE b=1.2

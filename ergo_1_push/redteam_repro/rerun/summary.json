@@ -1,0 +1,264 @@
+{
+  "main_verification": {
+    "lane": "ERGO1",
+    "mode": "MAIN",
+    "scope": "exact algebra + zero-adjusted-parameter consequences; no data fit",
+    "footings": "canonical and alt computed separately, never pooled",
+    "checks": [
+      {
+        "id": "S1",
+        "claim": "P1 Euler-Lagrange expression",
+        "measured": "-a0*gN + b*gN*x + x**2",
+        "threshold": "x^2 + b*gN*x - a0*gN",
+        "pass": true
+      },
+      {
+        "id": "S2",
+        "claim": "exact free-energy gap on the stationary surface",
+        "measured": "0",
+        "threshold": "0",
+        "pass": true
+      },
+      {
+        "id": "S3",
+        "claim": "b=1 balance is the crossed form-B law",
+        "measured": "0",
+        "threshold": "0",
+        "pass": true
+      },
+      {
+        "id": "S4",
+        "claim": "free-boundary ordinary pull",
+        "measured": "0",
+        "threshold": "0",
+        "pass": true
+      },
+      {
+        "id": "S5",
+        "claim": "free-boundary total pull",
+        "measured": "0",
+        "threshold": "0",
+        "pass": true
+      },
+      {
+        "id": "S6",
+        "claim": "free-boundary shell/baryon ratio",
+        "measured": "0",
+        "threshold": "0",
+        "pass": true
+      },
+      {
+        "id": "S7",
+        "claim": "form B and a0-line crossed-equation difference",
+        "measured": "-gN*gcpos",
+        "threshold": "-gN*gc",
+        "pass": true
+      },
+      {
+        "id": "N1",
+        "claim": "calm root satisfies the general balance on a grid (relative residual)",
+        "measured": 2.1175823681357508e-16,
+        "threshold": "<= 1e-14",
+        "pass": true
+      },
+      {
+        "id": "N2",
+        "claim": "asymptotic calm ceiling is a0/b",
+        "measured": 3.199929210495611e-11,
+        "threshold": "< 1e-9",
+        "pass": true
+      },
+      {
+        "id": "N3",
+        "claim": "selected b=1 gives g_N=g^2/(a0+g) on a grid (relative residual)",
+        "measured": 3.469446951953614e-16,
+        "threshold": "<= 1e-14",
+        "pass": true
+      },
+      {
+        "id": "N4",
+        "claim": "selected b=1 keeps the calm pull strictly below a0",
+        "measured": -3.999983999802836e-06,
+        "threshold": "< 0",
+        "pass": true
+      },
+      {
+        "id": "N5",
+        "claim": "form-B and a0-line BTFR corrections differ at every probe",
+        "measured": [
+          {
+            "gN_over_a0": 0.01,
+            "formB_factor": 1.105124921972504,
+            "a0line_factor": 1.01
+          },
+          {
+            "gN_over_a0": 0.1,
+            "formB_factor": 1.3701562118716424,
+            "a0line_factor": 1.1
+          },
+          {
+            "gN_over_a0": 1.0,
+            "formB_factor": 2.618033988749895,
+            "a0line_factor": 2.0
+          },
+          {
+            "gN_over_a0": 10.0,
+            "formB_factor": 11.916079783099615,
+            "a0line_factor": 11.0
+          }
+        ],
+        "threshold": "all distinct",
+        "pass": true
+      },
+      {
+        "id": "N6",
+        "claim": "exact edge radii against the record's rounded 48/44 and 155/141 kpc",
+        "measured": {
+          "computed_kpc": {
+            "canonical": {
+              "1e10": 50.110736771274986,
+              "1e11": 158.46406342638102
+            },
+            "alt": {
+              "1e10": 45.58332218183448,
+              "1e11": 144.14712141187292
+            }
+          },
+          "record_kpc": {
+            "canonical": {
+              "1e10": 48.0,
+              "1e11": 155.0
+            },
+            "alt": {
+              "1e10": 44.0,
+              "1e11": 141.0
+            }
+          },
+          "fractional_difference": {
+            "canonical": {
+              "1e10": 0.04397368273489555,
+              "1e11": 0.022348796299232365
+            },
+            "alt": {
+              "1e10": 0.035984595041692824,
+              "1e11": 0.022320010013282987
+            }
+          }
+        },
+        "threshold": "max |fractional difference| < 0.05 (a comparison, not a fit)",
+        "pass": true
+      },
+      {
+        "id": "N7",
+        "claim": "D0=0.0741 shell/baryon ratio (1-D0)/D0",
+        "measured": 12.49527665317139,
+        "threshold": "1/D0-1 = 12.49527665317139; older 12.4878 not used",
+        "pass": true
+      },
+      {
+        "id": "N8",
+        "claim": "projected thin-shell central density known answer",
+        "measured": 0.0007957747154594767,
+        "threshold": "0.0007957747154594767 (two layers)",
+        "pass": true
+      }
+    ],
+    "passed": 15,
+    "total": 15
+  },
+  "mutated_verification": {
+    "passed": 14,
+    "total": 15,
+    "expected_to_fail": true
+  },
+  "lean": {
+    "main": {
+      "exit": 0,
+      "captured_theorems": 33,
+      "expected_theorems": 33,
+      "missing": [],
+      "captured_names": [
+        "a0_eq_cH_div_Z",
+        "a0line_btfr_correction",
+        "calmRoot_balance",
+        "calmRoot_lt_inv_mul",
+        "calmRoot_nonneg",
+        "calmRoot_pos",
+        "calm_exact_bounds",
+        "ceiling_iff_b_eq_one",
+        "certified_static_chain",
+        "certified_vacuum_chain",
+        "edge_pulls",
+        "edge_shell_ratio",
+        "eq_calmRoot_of_balance",
+        "exact_btfr",
+        "exact_btfr_correction",
+        "exists_unique_calm_minimizer",
+        "family_without_ceiling",
+        "formB_cross_multiplied",
+        "formB_not_a0line",
+        "formB_of_balance",
+        "freeEnergy_gap",
+        "freeEnergy_hasDerivAt",
+        "inv_mul_lower_bound",
+        "kappa_half_of_vacuumLengthLaw",
+        "no_sds_horizon_at_vacuum_length",
+        "shell_baryon_ratio",
+        "static_premises_nonvacuous",
+        "stationary_iff_balance",
+        "stationary_unique_minimizer",
+        "vacuumLengthLaw_of_kappa_half",
+        "vacuum_premises_nonvacuous",
+        "zimmermanZ_pos",
+        "zimmermanZ_sq"
+      ],
+      "bad_axioms": {},
+      "forbidden_source_tokens": [],
+      "source_sha256": "0a731a927279a6e5a4a9f33e4f403321ca9e158df7f82accffa0bd484add43fa"
+    },
+    "mutate": {
+      "exit": 1,
+      "error_lines": 8,
+      "required": "non-zero exit and at least eight error lines",
+      "source_sha256": "c3bf4a69ed3225c0ca3bbf9584a0bdf2cfb5f7845dcd164105c525eeae14badb"
+    },
+    "temporary_build_dir": "/var/folders/66/fvmh_ndx2bj_y7k8v29wk3m40000gn/T/ergo1_lean_me2bhzy7",
+    "result": "PASS"
+  },
+  "premise_audit": {
+    "nodes": 22,
+    "derived": 12,
+    "nonvacuity": 2,
+    "topological_order": [
+      "P1",
+      "D1",
+      "D2",
+      "P2",
+      "D3",
+      "P3",
+      "D4",
+      "P4",
+      "D12",
+      "D9",
+      "D10",
+      "P5",
+      "D5",
+      "D6",
+      "D8",
+      "P6",
+      "D11",
+      "N2",
+      "P7",
+      "P8",
+      "D7",
+      "N1"
+    ],
+    "captured_lean_theorems": 33,
+    "verification_checks": [
+      15,
+      15
+    ],
+    "result": "PASS"
+  },
+  "result": "PASS"
+}

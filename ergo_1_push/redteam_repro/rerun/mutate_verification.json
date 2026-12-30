@@ -1,0 +1,167 @@
+{
+  "lane": "ERGO1",
+  "mode": "MUTATE b=1.2",
+  "scope": "exact algebra + zero-adjusted-parameter consequences; no data fit",
+  "footings": "canonical and alt computed separately, never pooled",
+  "checks": [
+    {
+      "id": "S1",
+      "claim": "P1 Euler-Lagrange expression",
+      "measured": "-a0*gN + b*gN*x + x**2",
+      "threshold": "x^2 + b*gN*x - a0*gN",
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "claim": "exact free-energy gap on the stationary surface",
+      "measured": "0",
+      "threshold": "0",
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "claim": "b=1 balance is the crossed form-B law",
+      "measured": "0",
+      "threshold": "0",
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "claim": "free-boundary ordinary pull",
+      "measured": "0",
+      "threshold": "0",
+      "pass": true
+    },
+    {
+      "id": "S5",
+      "claim": "free-boundary total pull",
+      "measured": "0",
+      "threshold": "0",
+      "pass": true
+    },
+    {
+      "id": "S6",
+      "claim": "free-boundary shell/baryon ratio",
+      "measured": "0",
+      "threshold": "0",
+      "pass": true
+    },
+    {
+      "id": "S7",
+      "claim": "form B and a0-line crossed-equation difference",
+      "measured": "-gN*gcpos",
+      "threshold": "-gN*gc",
+      "pass": true
+    },
+    {
+      "id": "N1",
+      "claim": "calm root satisfies the general balance on a grid (relative residual)",
+      "measured": 2.1175823681357508e-16,
+      "threshold": "<= 1e-14",
+      "pass": true
+    },
+    {
+      "id": "N2",
+      "claim": "asymptotic calm ceiling is a0/b",
+      "measured": 3.199929210495611e-11,
+      "threshold": "< 1e-9",
+      "pass": true
+    },
+    {
+      "id": "N3",
+      "claim": "selected b=1 gives g_N=g^2/(a0+g) on a grid (relative residual)",
+      "measured": 0.04756984992477431,
+      "threshold": "<= 1e-14",
+      "pass": false
+    },
+    {
+      "id": "N4",
+      "claim": "selected b=1 keeps the calm pull strictly below a0",
+      "measured": -0.333335648141718,
+      "threshold": "< 0",
+      "pass": true
+    },
+    {
+      "id": "N5",
+      "claim": "form-B and a0-line BTFR corrections differ at every probe",
+      "measured": [
+        {
+          "gN_over_a0": 0.01,
+          "formB_factor": 1.105124921972504,
+          "a0line_factor": 1.01
+        },
+        {
+          "gN_over_a0": 0.1,
+          "formB_factor": 1.3701562118716424,
+          "a0line_factor": 1.1
+        },
+        {
+          "gN_over_a0": 1.0,
+          "formB_factor": 2.618033988749895,
+          "a0line_factor": 2.0
+        },
+        {
+          "gN_over_a0": 10.0,
+          "formB_factor": 11.916079783099615,
+          "a0line_factor": 11.0
+        }
+      ],
+      "threshold": "all distinct",
+      "pass": true
+    },
+    {
+      "id": "N6",
+      "claim": "exact edge radii against the record's rounded 48/44 and 155/141 kpc",
+      "measured": {
+        "computed_kpc": {
+          "canonical": {
+            "1e10": 50.110736771274986,
+            "1e11": 158.46406342638102
+          },
+          "alt": {
+            "1e10": 45.58332218183448,
+            "1e11": 144.14712141187292
+          }
+        },
+        "record_kpc": {
+          "canonical": {
+            "1e10": 48.0,
+            "1e11": 155.0
+          },
+          "alt": {
+            "1e10": 44.0,
+            "1e11": 141.0
+          }
+        },
+        "fractional_difference": {
+          "canonical": {
+            "1e10": 0.04397368273489555,
+            "1e11": 0.022348796299232365
+          },
+          "alt": {
+            "1e10": 0.035984595041692824,
+            "1e11": 0.022320010013282987
+          }
+        }
+      },
+      "threshold": "max |fractional difference| < 0.05 (a comparison, not a fit)",
+      "pass": true
+    },
+    {
+      "id": "N7",
+      "claim": "D0=0.0741 shell/baryon ratio (1-D0)/D0",
+      "measured": 12.49527665317139,
+      "threshold": "1/D0-1 = 12.49527665317139; older 12.4878 not used",
+      "pass": true
+    },
+    {
+      "id": "N8",
+      "claim": "projected thin-shell central density known answer",
+      "measured": 0.0007957747154594767,
+      "threshold": "0.0007957747154594767 (two layers)",
+      "pass": true
+    }
+  ],
+  "passed": 14,
+  "total": 15
+}
