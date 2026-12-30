@@ -1295,16 +1295,21 @@ def compute_verdicts(block):
         delta_aic=float(d_aic),
         delta_bic=float(e["bic"] - f["bic"]),
         full_aic=float(f["aic"]), eps0_aic=float(e["aic"]),
-        reading=("FULL_PREFERRED" if d_aic < -9 else
-                 "EPS0_PREFERRED" if d_aic > 9 else "NOT_SEPARATED"),
+        # AIC is lower-is-better.  With delta = AIC(eps0) - AIC(full),
+        # positive favours full.  The frozen prose had these two labels
+        # reversed; the raw deltas are unchanged and the erratum is explicit.
+        reading=("FULL_PREFERRED" if d_aic > 9 else
+                 "EPS0_PREFERRED" if d_aic < -9 else "NOT_SEPARATED"),
     )
     for other in ("a0line", "mond_nu", "newton", "nfw"):
         o = block["models"][other]
+        d_other = o["aic"] - f["aic"]
         v[f"full_vs_{other}"] = dict(
             delta_chi2_data=float(o["chi2_data"] - f["chi2_data"]),
-            delta_aic=float(o["aic"] - f["aic"]),
-            reading=("FULL_PREFERRED" if o["aic"] - f["aic"] < -9 else
-                     "RIVAL_PREFERRED" if o["aic"] - f["aic"] > 9 else "NOT_SEPARATED"),
+            delta_aic=float(d_other),
+            # delta = AIC(other) - AIC(full): positive favours full.
+            reading=("FULL_PREFERRED" if d_other > 9 else
+                     "RIVAL_PREFERRED" if d_other < -9 else "NOT_SEPARATED"),
         )
     v["absolute"] = dict(
         chi2_data_per_dof_all={m: block["models"][m]["chi2_data_per_dof"]
@@ -1328,6 +1333,30 @@ def compute_verdicts(block):
         violation_rows=(mut.get("calm_validity", {}).get("counts", {}) or {}).get("VIOLATION"),
         reading=("CALM_RULE_IMMATERIAL" if abs(mut["chi2_data"] - f["chi2_data"]) < 1.0
                  else "CALM_RULE_MATTERS"),
+    )
+    # Frozen fragility rule: a sign reversal in chi2(eps0)-chi2(full) across
+    # any robustness row that contains both models is FRAGILE, not a win.
+    signs = {}
+    primary_delta = e["chi2_data"] - f["chi2_data"]
+    signs["primary"] = float(primary_delta)
+    for key, row in block.get("robustness", {}).items():
+        if not (key.endswith(":full") or key.endswith(":eps0")):
+            continue
+        prefix = key.rsplit(":", 1)[0]
+        other_key = prefix + (":eps0" if key.endswith(":full") else ":full")
+        if other_key not in block.get("robustness", {}):
+            continue
+        if key.endswith(":full"):
+            signs[prefix] = float(row["chi2_data"]
+                                  - block["robustness"][other_key]["chi2_data"])
+    base_sign = 0 if abs(primary_delta) < 1e-12 else (1 if primary_delta > 0 else -1)
+    reversed_rows = [k for k, d in signs.items()
+                     if k != "primary" and (0 if abs(d) < 1e-12 else (1 if d > 0 else -1)) != base_sign]
+    v["fragility"] = dict(
+        sign_definition="chi2_data(eps0) - chi2_data(full); positive favours full",
+        deltas=signs,
+        reversed_rows=reversed_rows,
+        reading=("FRAGILE" if reversed_rows else "SIGN_STABLE"),
     )
     return v
 
