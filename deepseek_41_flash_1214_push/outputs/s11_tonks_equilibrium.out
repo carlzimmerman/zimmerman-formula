@@ -1,0 +1,35 @@
+s11_tonks_equilibrium: the variational core of 03, checked numerically
+
+1. convexity U''(D) = 1/(1-D)^2 on a grid:
+   min second difference = 1.000209e+00, max |diff from exact| = 9.28e-05 (D<=0.9)
+   on (0,1) the analytic minimum of 1/(1-D)^2 is 1 at D=0 -> strictly convex
+
+2. minimiser of Phi(D)=U(D)-(g/a0)D, a0=1 (golden section vs g/(a0+g)):
+          g     D* numeric       g/(a0+g)          err            g_N
+       0.01   0.0099009875   0.0099009901     2.55e-09   0.0000990125
+       0.05   0.0476190441   0.0476190476     3.54e-09   0.0023809559
+       0.20   0.1666666717   0.1666666667     5.05e-09   0.0333333283
+       1.00   0.5000000040   0.5000000000     4.02e-09   0.4999999960
+       5.00   0.8333333348   0.8333333333     1.50e-09   4.1666666652
+      50.00   0.9803921587   0.9803921569     1.83e-09  49.0196078413
+    1000.00   0.9990009996   0.9990009990     5.86e-10 999.0009990004
+   worst |D* - g/(a0+g)| = 5.05e-09
+
+3. sound speed squared and cubic bound on 0<D<1:
+          D        1/(1-D)           U(D)    D^2/2+D^3/3
+    0.01000       1.010101       0.000050       0.000050
+    0.07407       1.080000       0.002887       0.002879
+    0.20000       1.250000       0.023144       0.022667
+    0.50000       2.000000       0.193147       0.166667
+    0.80000       5.000000       0.809438       0.490667
+    0.95000      20.000000       2.045732       0.737042
+   every last column is strictly below U(D): the |P|^3 term is present
+
+4. a0-line mass shell (a0=1):
+   u= 0.1  g_obs=0.050083  g_bar=0.002502  (g_bar+a0/2)^2-g_obs^2=0.250000  (a0/2)^2=0.25
+   u= 0.5  g_obs=0.260548  g_bar=0.063813  (g_bar+a0/2)^2-g_obs^2=0.250000  (a0/2)^2=0.25
+   u= 1.0  g_obs=0.587601  g_bar=0.271540  (g_bar+a0/2)^2-g_obs^2=0.250000  (a0/2)^2=0.25
+   u= 2.0  g_obs=1.813430  g_bar=1.381098  (g_bar+a0/2)^2-g_obs^2=0.250000  (a0/2)^2=0.25
+
+Reading: the variational statement of 03 is exact; the tables are a numerical
+check, not a substitute for the Lean proofs in DeepSeek1214.lean.

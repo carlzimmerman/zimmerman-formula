@@ -1,0 +1,18 @@
+s03_lts3_audit: two faults of the LTS3/LTF1 shape code
+
+1. guard example F = [[122,0,11],[0,400,0],[11,0,1]]
+   leading minors: 122.0, 48800.0, 400.0  (positive definite)
+   Q/(8 dt_) = 49.7503125   qq/(2 s_) = 60.5000000   sum = 110.2503125
+   written rule  (sum > 100): RESET
+   code guard    (Q > 800 dt_ or qq > 200 s_): Q=159201.0 vs 320000.0 ; qq=121.0 vs 200.0 -> KEEP (misses the written rule)
+
+2. hold() on 61 equal masses at r=1, G=1, H=0, e=1.25..61.25
+   capped at 60 passes: retained 1, passes used 60, net energy of the retained bit +0.25
+   no cap (200 passes): retained 0, passes used 62
+   60-mass control: retained 0 in 60 passes (the cap is invisible here)
+
+Consequences: (i) the first program can keep stretched shapes the written rule
+does not allow -- size unknown from the saved runs; the audit found no evidence
+it changed a graded word. (ii) A held-set routine that stops at a cap can return
+positive-energy bits; LTS3/LTF1 hold() uses 60, LTF1's second.py 500. Report
+convergence separately from a cap in any future run.

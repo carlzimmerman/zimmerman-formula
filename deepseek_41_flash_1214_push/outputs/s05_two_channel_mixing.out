@@ -1,0 +1,46 @@
+s05_two_channel_mixing: the two-block random-mixing model
+
+1. exact integral vs g^2/(g+b), b=1:
+   g= 0.10  integral=0.00909091  g^2/(g+b)=0.00909091  diff=+6.96e-10
+   g= 0.50  integral=0.16666667  g^2/(g+b)=0.16666667  diff=+5.86e-11
+   g= 1.00  integral=0.50000000  g^2/(g+b)=0.50000000  diff=+0.00e+00
+   g= 2.00  integral=1.33333333  g^2/(g+b)=1.33333333  diff=+1.17e-10
+   g=10.00  integral=9.09090910  g^2/(g+b)=9.09090909  diff=+6.96e-09
+   max |diff| = 6.96e-09 -> exact identity
+
+2. Monte-Carlo kernel at finite N (b=1):
+      N        g       s(g)  g^2/(g+b)  s/exact-1
+      1     0.50    0.13649    0.16667    -0.1811
+      1     1.00    0.44765    0.50000    -0.1047
+      1     3.00    2.19463    2.25000    -0.0246
+      2     0.50    0.15233    0.16667    -0.0860
+      2     1.00    0.47551    0.50000    -0.0490
+      2     3.00    2.22461    2.25000    -0.0113
+      4     0.50    0.15935    0.16667    -0.0439
+      4     1.00    0.48693    0.50000    -0.0261
+      4     3.00    2.24447    2.25000    -0.0025
+     16     0.50    0.16488    0.16667    -0.0107
+     16     1.00    0.49545    0.50000    -0.0091
+     16     3.00    2.24331    2.25000    -0.0030
+     64     0.50    0.16649    0.16667    -0.0010
+     64     1.00    0.49868    0.50000    -0.0026
+     64     3.00    2.25069    2.25000    +0.0003
+
+3. finite-N two-scale ratios (table of astra_63 day19/THERMAL.md):
+   N=  1  a_deep/a_high = 1.500000   (a_high/a_deep = 0.666667)
+   N=  2  a_deep/a_high = 1.200000   (a_high/a_deep = 0.833333)
+   N=  4  a_deep/a_high = 1.090909   (a_high/a_deep = 0.916667)
+   N= 64  a_deep/a_high = 1.005236   (a_high/a_deep = 0.994792)
+
+4. the two footings as a finite-N ratio:
+   alt/canonical = 1.2085
+   model N=2 gives 1.2000  (difference -0.70%)
+   N implied by the observed ratio = 1.932  (~2, but not 2)
+
+Reading: the model's one free integer N interpolates continuously between
+the simple-mu law (N=inf) and strongly two-scale kernels (N=1,2).  Two
+questions the record never asked: (a) fit the full finite-N kernel to SPARC
+(does N=inf win?); (b) can the two 'footings' be N~2 vs N>64 rather than a
+choice of rho?  Until one of those is done the 1.2 vs 1.2085 match is a
+coincidence, not evidence.  The thermal step E|A|=cH/(2pi) is the other
+unproved input; the script does not test it.

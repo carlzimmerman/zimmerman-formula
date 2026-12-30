@@ -1,0 +1,27 @@
+s06_wall_vs_interface: is the 'wall' a wall?
+D0 = 0.07407407, b = 0.0752
+
+1. values in the transition band
+       D/D0          D       S(D)       b S(D)         U(D)      b dS(D)         E(D)
+       0.50   0.037037   0.000000     0.000000     0.000703     0.000000     0.000000
+       0.60   0.044444   0.104000     0.007821     0.001018     1.949184     0.000000
+       0.75   0.055556   0.500000     0.037600     0.001603     3.045600     0.000000
+       0.90   0.066667   0.896000     0.067379     0.002326     1.949184     0.000000
+       1.00   0.074074   1.000000     0.075200     0.002887     0.000000     0.080000
+   max b dS = 3.0456  (at D=3D0/4)  vs  E(D0)=0.0800 : wall force is 38.1 times the push
+
+2. a halo profile D(r) = D0 * (r_edge/r), r from r_edge/10 to r_edge (linear, not AQUAL)
+   r_edge= 1.0 : int U dV = 0.036316,  int bS dV = 0.314736,  ratio wall/push = 8.667
+   r_edge= 2.0 : int U dV = 0.290532,  int bS dV = 2.517892,  ratio wall/push = 8.667
+   r_edge= 4.0 : int U dV = 2.324252,  int bS dV = 20.143135,  ratio wall/push = 8.667
+   both scale with r_edge^3: the wall is a volume term.
+
+3. a real Ginzburg-Landau interface, solved numerically:
+   kappa=1, lam=1: surface tension sigma = 0.118614, width = 4.9724 (units of sqrt(kappa/lam))
+   sigma scales as sqrt(kappa*lam): to fit the record's b=0.0752 one needs
+   sqrt(kappa*lam) = 0.6340 (if sigma is identified with b times the push's energy scale).
+
+Reading: the smoothstep is a bulk switch with no length; a real interface needs
+two microscopic parameters (kappa, lam) whose ratio gives width and tension.
+A door is to derive b and D0 from a Ginzburg-Landau potential of the calm order
+parameter; as the record stands the word 'wall' is a name only.

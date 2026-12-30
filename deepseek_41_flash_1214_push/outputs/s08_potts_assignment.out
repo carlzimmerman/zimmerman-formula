@@ -1,0 +1,29 @@
+s08_potts_assignment: global minimisation vs greedy going over
+
+1. a favourable block of 20 sites (h=0.8), outside H1=+0.1, J=1:
+   greedy from all-0: F=0.000, number in halo 1 = 0
+   exact ground state: F=-14.000, number in halo 1 = 20
+   a single boundary flip changes H by -0.8 plus one wall J: +0.200 > 0;
+   an interior flip costs -0.8+2J=+1.200.  Greedy cannot start.
+   a block of length L lowers F iff L*0.8 > 2J + 0.1*L -> L > 2/(0.7) = 2.9;
+   L=20 gives Delta F = -14.000.  The barrier is 2J, the gain Lh.
+
+   the record's 'lots of 1/400 of all bits': with 80,000 bits a lot is 200.
+   The rule has no way to know the critical size L*; it is a fixed fraction.
+
+2. two-centre toy: H_k(x) = -A/(|x-c_k|+a), sites on a line, c_0=0, c_1=D:
+        D  A_sat    a_sat   greedy_1    exact_1     Fg-Fex
+     20.0    6.0      2.0         66         74      1.964
+     20.0    6.0      4.0          0         71     10.265
+     40.0    6.0      2.0         49         49      0.000
+     40.0    6.0      4.0          0         46     18.551
+     80.0    6.0      2.0          0          0      0.000
+     80.0    6.0      4.0          0          0      0.000
+   (the exact state can differ from greedy by a whole droplet; the number of
+    bits assigned to the satellite is set by the fields and the interface cost.)
+
+Reading: 'which halo a bit belongs to' becomes a ground-state problem with
+two inputs the record has never computed: the interfacial cost J between two
+calm regions, and the fields H_k.  GRH6's wall term is local in D (s06), so it
+supplies no J.  A derived J from a Ginzburg-Landau gradient term (D6) would make
+this a genuine variational rule; without it the global rule is another hand choice.

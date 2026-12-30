@@ -1,0 +1,41 @@
+s01_kernel_sparc: three kernels for the a0 scale
+record values: a0 canonical = 9.3603e-11 m/s^2, alt = 1.1312e-10 m/s^2
+alt/canonical = 1.2085
+
+K-LINE exact parametrisation  g_obs=(a0/2)sinh u, g_bar=(a0/2)(cosh u-1):
+   u= 0.05   g_bar/a0=0.000625   g_obs/a0=0.025010   g_obs^2-g_bar^2-a0*g_bar (a0^2 units) = -2.09e-17
+   u= 0.30   g_bar/a0=0.022669   g_obs/a0=0.152260   g_obs^2-g_bar^2-a0*g_bar (a0^2 units) = +0.00e+00
+   u= 1.00   g_bar/a0=0.271540   g_obs/a0=0.587601   g_obs^2-g_bar^2-a0*g_bar (a0^2 units) = +0.00e+00
+   u= 2.00   g_bar/a0=1.381098   g_obs/a0=1.813430   g_obs^2-g_bar^2-a0*g_bar (a0^2 units) = -2.22e-16
+   u= 5.00   g_bar/a0=36.604974   g_obs/a0=37.101605   g_obs^2-g_bar^2-a0*g_bar (a0^2 units) = -2.98e-13
+   max |residual| = 2.98e-13  -> identity exact
+
+Kernel shapes (nu = g_obs/g_bar) at selected y=g_bar/a0:
+          y      K-LINE    K-SIMPLE       K-RAR simple/line-1  rar/simple-1
+       0.01    10.04988    10.51249    10.50833       +0.0460       -0.0004
+       0.03     5.85947     6.29511     6.28793       +0.0743       -0.0011
+       0.10     3.31662     3.70156     3.68859       +0.1161       -0.0035
+       0.30     2.08167     2.39297     2.37116       +0.1495       -0.0091
+       1.00     1.41421     1.61803     1.58198       +0.1441       -0.0223
+       3.00     1.15470     1.26376     1.21495       +0.0945       -0.0386
+      10.00     1.04881     1.09161     1.04420       +0.0408       -0.0434
+     100.00     1.00499     1.00990     1.00005       +0.0049       -0.0098
+
+SPARC (CLO1 cut: inc>=30, quality 1-2, errV/V<10%%; a=Vgas^2+0.5Vdisk^2+0.7Vbulge^2 over R):
+   153 galaxies, 2696 points
+     footing   kernel     mean dex    rms dex           chi2            n
+   canonical   K-LINE      +0.0742     0.1350       275392.7         2696
+   canonical K-SIMPLE      +0.0275     0.1332       177518.6         2696
+   canonical    K-RAR      +0.0339     0.1327       183980.9         2696
+   canonical   NEWTON      +0.4309     0.2809
+         alt   K-LINE      +0.0458     0.1342       218268.8         2696
+         alt K-SIMPLE      -0.0005     0.1327       159402.8         2696
+         alt    K-RAR      +0.0054     0.1326       161040.3         2696
+         alt   NEWTON      +0.4309     0.2809
+
+Reading:
+ * K-SIMPLE and K-RAR agree to 0.0-4.3% across y=0.01-100.
+ * K-LINE is 4.6-15% BELOW K-SIMPLE/K-RAR near the knee (y=0.03-3);
+   it is a different interpolation and is disfavoured on SPARC here.
+ * The calm-charge action of 24-30 Dec gives K-SIMPLE, not K-LINE; the
+   record's own kernel audit (QW8_KERNEL_ATTR, 12 Dec) says the same.

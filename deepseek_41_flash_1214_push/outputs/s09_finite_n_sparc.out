@@ -1,0 +1,29 @@
+s09_finite_n_sparc: finite-N kernel vs SPARC (153 galaxies, 2696 points)
+
+   grid: g/a0 = 0.001 ... 1e+03 ; kernel value near g=1 (interpolated):
+      inf : s(1) = 0.50390  (simple = 0.50000)
+      N=1 : s(1) = 0.45262  (simple = 0.50000)
+      N=2 : s(1) = 0.48283  (simple = 0.50000)
+      N=4 : s(1) = 0.49094  (simple = 0.50000)
+      N=8 : s(1) = 0.49825  (simple = 0.50000)
+     N=16 : s(1) = 0.50098  (simple = 0.50000)
+
+     footing    kernel     mean dex    rms dex           chi2
+   canonical       inf      +0.0293     0.1333       179455.7
+   canonical       N=1      -0.0080     0.1335       165172.2
+   canonical       N=2      +0.0130     0.1330       167956.9
+   canonical       N=4      +0.0210     0.1330       171796.4
+   canonical       N=8      +0.0252     0.1331       175223.6
+   canonical      N=16      +0.0271     0.1332       177357.7
+         alt       inf      +0.0015     0.1326       159804.5
+         alt       N=1      -0.0382     0.1344       183582.3
+         alt       N=2      -0.0159     0.1330       163677.8
+         alt       N=4      -0.0073     0.1327       159775.4
+         alt       N=8      -0.0030     0.1326       159301.9
+         alt      N=16      -0.0009     0.1326       159587.6
+
+Reading: the mean dex is log10(g_obs / g_pred); like s01's residual. The MC noise on
+each s_N is small (~0.01 at g=1); compare differences against that. With a0 fixed to
+the record's values, a kernel that fits better has a mean closer to 0 and lower chi2.
+If N=inf is the best, D1's finite-N door closes on the law and only the N-as-footing
+curiosity remains. If a finite N beats inf, run a proper fit with a0 free.
