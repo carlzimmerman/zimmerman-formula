@@ -12,6 +12,12 @@ The certificate itself fits no data. Wave-1 empirical tests are separate and rep
 `WAVE1_EMPIRICAL.md`; no gate word moves and the canonical and alternative footings are never
 pooled.
 
+**Wave-2 correction.** P1/P2 are the `D0=0`, `eps=0`, spherical one-body truncation, not the
+full record. The full relation has a threshold branch and an outer branch, and the pointwise
+algebraic field is not the exact static disc equation. The precise branch conditions and the
+scoped covariant obstruction are in `WAVE2_THEORY.md`; do not read the truncation below as
+the full theory.
+
 ## 1. The four principles
 
 Let `g_N` be the ordinary-matter pull, `g_c` the calm-sector pull, and `g = g_N + g_c`.
@@ -189,7 +195,9 @@ a0 = c H/Z,       Z = 2 sqrt(8 pi/3).                             (16)
 ```
 
 The footing matters: `rho = rho_crit` gives `H = H0`; `rho = rho_Lambda` gives
-`H = H_Lambda = sqrt(Lambda/3)`, not `H0`. The two predictions remain separate.
+`H = H_Lambda = sqrt(Lambda/3)`, not `H0`. Explicitly,
+`a0_canonical = sqrt(Omega_Lambda) c H0/Z` while `a0_alternative = c H0/Z`; their ratio is
+`sqrt(Omega_Lambda)`. The two predictions remain separate.
 
 Finally, with `Lambda = 8 pi G rho/c^2`, the Kottler lapse at `r_s` is strictly
 negative for every `M >= 0`: `r_s` is **not** an actual Schwarzschild–de Sitter horizon.

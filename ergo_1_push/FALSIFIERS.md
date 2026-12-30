@@ -27,7 +27,10 @@ These are two published interpolation functions (the "simple" function and Milgr
 favours form B on the frozen SPARC pipeline; see `WAVE1_EMPIRICAL.md` for the large
 absolute-chi-square caveat. F1 is the `eps=0`, `D0=0` truncation, not the full record
 with `eps=0.003` and an active threshold. The physics red-team computes a `+0.706%`
-shift in `v^4/(GMa0)` at `g_N=a0` for that `eps`; a full-record test must include it.
+shift in `v^4/(GMa0)` at `g_N=a0` for that `eps`. W2-A sharpens the boundary: the outer
+law is exact only for `g_N >= 0.005690150124 a0`; below it the full relation is the linear
+threshold branch, and the full relation has a floor instead of a deep-MOND limit. See
+`WAVE2_THEORY.md`.
 
 **Kill condition.** An exact, low-systematics BTFR measurement whose correction follows
 `1+g_N/a0` rather than `1+g/a0`, or a positive-baryon solution satisfying both kernels,
@@ -64,7 +67,9 @@ reading. A neighbour-contaminated stack does not count as a clean test of this p
 The projection formula is standard shell geometry; the mass and radius follow only after
 the explicit spherical mass bookkeeping is assumed. **The literal thin shell is an extra
 model, not a consequence of P1–P4; earlier exact static work found no surface layer.**
-Wave-1 local lensing products are `NOT TESTABLE` (see `WAVE1_EMPIRICAL.md`).
+Wave-1 local lensing products are `NOT TESTABLE` (see `WAVE1_EMPIRICAL.md`). Also, the sharp
+ratio `12.4953` is below `14`, the lower end of the record's own required cold/ordinary ratio
+`X`; it is not a lensing success.
 
 ## F3 — Vacuum-length/footing test
 

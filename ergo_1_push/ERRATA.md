@@ -27,6 +27,8 @@ found by an independent lane or by the parent while strengthening the certificat
 | E-20 | The enclosed mass divided by `pi R^2` was called a convergence although it has units of surface density | Renamed the Lean object and theorem to `shellMeanSurfaceDensity[_formula]`; all current documents now require a separate `Sigma_crit` before calling it a convergence |
 | E-21 | N9 compared two algebraically identical closed forms rather than testing the printed profile | N9 now applies composite Simpson quadrature to `Sigma(R) 2 pi R`; the independent integral agrees with the closed form to `6.7e-16` |
 | E-22 | Historical lane reports still described already-fixed defects in the present tense | Added superseded-snapshot notices to `empirical_edge/RESULT.md` and `redteam_lean/REPORT.md`; their original findings remain intact as history |
+| E-23 | The wave-1 static law was only the `D0=0`, `eps=0` outer branch, and the canonical footing omitted an explicit `sqrt(Omega_Lambda)` factor | W2-A certifies the full threshold/outer branch structure, the validity boundary `g_N >= 0.005690150124 a0`, the non-spherical curl obstruction, and `a0_canonical = sqrt(Omega_Lambda) c H0/Z`; see `WAVE2_THEORY.md` |
+| E-24 | The covariant question was left as an unformalized boundary | W2-B proves the scoped HFA1-class cone and energy-curvature obstructions in Lean and shows the charge/mass match is inserted; no universal no-go is claimed |
 
 ## Empirical corrections and verdicts
 

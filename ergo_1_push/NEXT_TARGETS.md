@@ -1,32 +1,40 @@
 # ERGO1 — next theorem and evidence targets
 
-The wave-1 certificate and empirical test are complete within their stated scope. The
-following are the shortest routes to a stronger theory; none is claimed as done.
+Wave 1 is complete within its stated truncation. Wave 2 has closed the exact static-branch
+and scoped covariant-obstruction gaps; the remaining targets are below. None is claimed as
+done. Information only; no gate word moves.
 
-1. **Static reduction of the actual record.** Prove exactly how the threshold `D0`, the
-   `eps` term, and the non-spherical AQUAL equation reduce to (or differ from) P1/P2.
-   The present chain is the `D0=0`, `eps=0`, spherical one-body truncation.
-2. **Covariant completion dichotomy.** In the recorded HFA1 class, prove whether any action
-   can give the b=1 law with an energy minimum and a subluminal cone. The existing HFA1/D04
-   results constrain the class; a completion outside it is new physics, not an embedding.
-3. **The match theorem.** Derive the charge/mass ratio and the potential's `a0` coefficient
-   from an action. At present the match is an input, not a theorem.
-4. **Threshold and exterior charge.** Derive `D0=0.0741 H(z)/H0` and the exterior cold
-   profile. Decide whether the literal thin shell is a solution; the earlier D11 result says
-   the exact static solution has no surface layer.
-5. **A full-record rotation-curve test.** Include the `eps` correction (a `+0.705947%`
-   shift in `v^4` at `g_N=a0` for `eps=0.003`), the active threshold, distance/inclination
-   uncertainties, gas and stellar-population systematics, and a fair comparison to standard
-   MOND/LCDM baselines. The present `chi^2/dof ~ 20` is not an acceptable final fit.
+1. **Exact non-spherical static solutions.** W2-A proves the spherical reduction and shows
+   by an exact vortex that the pointwise algebraic field is not the static AQUAL field off
+   spheres. What remains is the actual disc/elliptical solution, its curl-free field, and
+   the Milky Way test. Do not substitute the algebraic RAR for that PDE.
+2. **A completion outside the recorded class, or an honest preferred-frame theory.** W2-B
+   proves the HFA1-class cone/energy obstruction and leaves second invariants, derivative
+   terms, constraints, and different stress content outside it. Any new completion must
+   supply an action, stable minimum, subluminal cone, and the match without inserting it.
+3. **The match mechanism.** W2-B proves `Equal(k Qlaw) a0 -> k=1` but also shows that unit
+   charge/mass is an input. Derive it from a geometric, topological, or consistency
+   mechanism; none is currently in the tree.
+4. **Threshold and exterior charge.** Derive `D0 = 0.0741 H(z)/H0`, `eps`, and the exterior
+   free-cold profile. The sharp shell ratio `12.4953` is below the record's required
+   `X >= 14`; this is an open physical deficit, not a lensing success.
+5. **The full-branch RAR/SPARC test.** W2-C is running under a protocol committed before
+   outcomes. It includes the exact threshold/outer branches, distance/inclination/gas/
+   stellar nuisances, a free error floor, absolute-fit diagnostics, MOND/Newton/NFW baselines,
+   and an independent parser/optimizer. It tests the algebraic RAR prescription, not the
+   exact disc equation. A relative preference is not confirmation.
 6. **A real edge observable.** Obtain calibrated ESD profiles in at least two measured
    `M_b=M_star+M_gas` bins with surroundings control and radial bins fine enough to resolve
-   `r_e` over roughly 20–250 kpc. Only then can `r_e propto sqrt(M_b)` and the shell mean-surface-density profile be tested (with
-   `Sigma_crit` supplied before calling it a convergence).
-7. **Well-posedness and stability.** For whichever completion survives, prove global
-   existence/uniqueness, vacuum and black-hole behaviour, gravitational-wave speed, PPN
-   limits, and cosmological perturbations. No such claim is in ERGO1.
+   `r_e` over roughly 20-250 kpc, plus `Sigma_crit` before calling the mean surface density a
+   convergence. The local products remain `NOT TESTABLE`.
+7. **Well-posedness and stability.** For any surviving completion: global existence and
+   uniqueness, vacuum and black-hole behaviour, gravitational-wave speed, PPN limits, and
+   cosmological perturbations. Nothing in W2-A/B settles these.
+8. **The three record failures.** Satellites, the Milky Way's cold shape, and galaxies inside
+   clusters remain failed or strained as recorded. A static algebraic theorem does not
+   repair them.
 
-The red-team's detailed R1–R10 ranking is in
-`redteam_physics/RESULT.md`; the empirical boundary is in `WAVE1_EMPIRICAL.md`.
+The detailed R1-R10 ranking is in `redteam_physics/RESULT.md`; the current wave-2 synthesis
+is `WAVE2_THEORY.md`; live lane status is `wave2/WAVE2_STATUS.md`.
 
 Termination: next targets; no claim of completion; no gate movement.

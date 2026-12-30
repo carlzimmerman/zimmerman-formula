@@ -92,6 +92,8 @@ clone without that cache or a compatible Mathlib build is not sufficient. Python
 | `NEXT_TARGETS.md` | highest-leverage theorems and data needed next |
 | `EMPIRICAL_CHARTER.md` | frozen wave-1 data treatment and decision rules |
 | `WAVE1_EMPIRICAL.md` | empirical results, independent reproduction, limitations |
+| `WAVE2_THEORY.md` | full-record branch law, non-spherical boundary, covariant obstruction |
+| `wave2/` | wave-2 lane sources, frozen protocols, builds, and status board |
 | `premises.json` | 30-node premise/evidence DAG with explicit bookkeeping |
 | `lean/GravityFirstPrinciples.lean` | 39 captured main theorems |
 | `lean/CeilingGeneral.lean` | natural ceiling `a0/b` for every `b` |
