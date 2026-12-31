@@ -12,10 +12,10 @@ Each is written down when it is met, before the outcome it touches is read where
 
 LSS1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
 
-- **H7 At 10:22 EST ten of the fourteen runs then going (eight of the recount, two of question 2) were paused, to share the machine with the other lane that took up the same job at the same hour. A paused run is not changed by the pause; it goes on from where it stood. They are let go on by program once that lane's processes are gone.
+- **H7.** At 10:22 EST ten of the fourteen runs then going (eight of the recount, two of question 2) were paused, to share the machine with the other lane that took up the same job at the same hour. A paused run is not changed by the pause; it goes on from where it stood. They are let go on by program once that lane's processes are gone.
 
-- **H8 The last steps are done by a program without a reader, `lss1_finish.py`: it waits, lets the paused runs go on, runs once more any run that stopped without a result, and writes the recount and the grade. It decides one thing by a rule written before the runs were in: set J's runs in the host are made only if at least four voting satellites keep K1 alone under set J; with fewer, the page's word for set J is NOT EVALUABLE whatever those runs would give, and they are not made. It commits nothing.
+- **H8.** The last steps are done by a program without a reader, `lss1_finish.py`: it waits, lets the paused runs go on, runs once more any run that stopped without a result, and writes the recount and the grade. It decides one thing by a rule written before the runs were in: set J's runs in the host are made only if at least four voting satellites keep K1 alone under set J; with fewer, the page's word for set J is NOT EVALUABLE whatever those runs would give, and they are not made. It commits nothing.
 
-- **H9 At 11:28 EST the two queues were freed from the chat that started them, by stopping the shells that had started them; the queues and their runs went on. For about four seconds the paused runs ran, so that none would be lost, and were paused again.
+- **H9.** At 11:28 EST the two queues were freed from the chat that started them, by stopping the shells that had started them; the queues and their runs went on. For about four seconds the paused runs ran, so that none would be lost, and were paused again.
 
-- **H10 The grader was run once at 11:27 EST on the 17 runs then in, with its output kept aside and unread except for its exit and its line count, to see that it reads the run files. It was not changed after that.
+- **H10.** The grader was run once at 11:27 EST on the 17 runs then in, with its output kept aside and unread except for its exit and its line count, to see that it reads the run files. It was not changed after that.
