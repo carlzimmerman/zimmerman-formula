@@ -1,0 +1,49 @@
+# LSS1 result so far. Question 1: by the rules' own recipe the small satellites are TOO LIGHT, in two programs. Question 2, the motion, is still running
+
+2026-12-31. [Frozen page](FROZEN_CRITERIA.md) cecd67148c, alone, before any program of its two questions; [departures](DEPARTURES.md); [program](lss1_weight.py) and [what it printed](lss1_weight.out); blind second program [LSS1B](../LSS1B_blind_weight/RESULT_BLIND.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. **Alt only.** Cold dark energy, never a particle.
+
+**In plain words:** the rules that passed LTF1 say how much cold charge a galaxy at rest holds. Applied as written to the 26 satellites of the Milky Way on SDR1's list, that recipe leaves 11 or 12 of them with no cold charge at all and most of the others with very little. Their stars would then move about nine times slower than is measured (middle of the 26). This is not about how bits join or meet, and it is the same for sets P and J.
+
+## The weight at rest
+
+Measured spread of star speeds over predicted, middle of 26 (G is its logarithm), and how many satellites are 3 errors or more off. The line for "the recipe gives the weight" is FWT1's of 24 December: |G| at most 0.10 and at most 3 off.
+
+| body | first program | blind second program | word |
+|---|---|---|---|
+| **L, the letter of the rules page** | G +0.953 (9.0 times), 19 of 26 off | G +0.934 (8.6 times), 19 off | **TOO LIGHT** |
+| S, the same charge per star as the page's galaxies (13.07 times the stars) | G +0.310 (2.0 times), 11 off | G +0.305, 11 off | TOO LIGHT |
+| F, supply without end, stars as the rules have them (Hernquist) | G +0.108 (1.28 times), 4 off | G +0.107, 3 off | TOO LIGHT, by 0.01 |
+| F with stars as a Plummer ball (FWT1's own body, on record) | G +0.054, 3 off | | has the weight |
+
+- **Rows for body L.** Plummer stars: G +1.08, 21 off (second program 20). Measured speeds lower by one error: G +0.84, 12 off. Neither turns the word, so it is not fragile.
+- **Classical nine and faint seventeen apart, body L.** Classical: G +0.15, 5 of 9 off. Faint: G +1.23, 14 of 17 off.
+- **Who is carried by the letter.** Fornax (0.8 errors under the prediction), Leo I (0.1), Sculptor (1.5 over), Carina (1.5 over). Draco is 11 errors over, Ursa Minor 14, Canes Venatici I 11, Bootes I 10.
+- **Why.** The recipe lays cold charge only where the pull of the stars themselves is above 0.0057 a0. In a faint satellite it is below that everywhere.
+
+## Checks
+
+- Known answers, all four hold: FWT1's stored numbers come back from its own program; its body through this lane's driver gives the same (G +0.0540 against +0.0539, 3 off in both); for the galaxy "3e10" of the rules the driver's cold mass is that of LTF1's second program to 2 parts in 10,000.
+- Sabotage, three runs with outputs of their own: measured speeds doubled turn FWT1's body from "has the weight" to TOO LIGHT, halved to TOO HEAVY, and a threshold ten times larger to TOO HEAVY.
+- In SI units, by the second program: the pull of Segue 1's stars at its middle is 4.5e-13 m/s^2 against the line of 6.4e-13, so no cold charge; Draco's measured speeds ask for 2.2e7 Msun inside 4/3 Rh and the letter gives 3.4e6.
+- The two programs differ only where a satellite sits on a line and the printed list rounds its mass or size (departure H2): 12 or 11 without any cold charge.
+
+## What it means
+
+- **The rules that passed LTF1 are not yet a theory of small satellites, even at rest.** What is missing is a rule for how much cold charge a body holds. The rules page fixes that by hand for its two galaxies.
+- **Giving every body the same charge per star as those galaxies does not do it** (body S, twice too slow).
+- **A supply without end comes near,** as FWT1 found, but no rule on record gives a supply, and with it the word hangs on the shape given to the stars.
+- **It does not speak against the joining rule,** nor against the law for a lone large galaxy. Whether it closes anything is Carl's to say.
+
+## What it does not say
+
+- Nothing yet about motion. Seven satellites that the letter gives cold charge are being run through the Galaxy under the same rules, with an ordinary control, a control that must tear a satellite, and three sabotage runs. A blind second program is owed for that question.
+- Nothing for canonical.
+- Not blind: the page says that a rough sum had shown the outcome before it was frozen. The lines are FWT1's, fixed a week earlier.
+- The stars are Hernquist spheres because the rules page has them so. Real dwarfs are nearer to Plummer balls, and that row is worse for the letter.
+
+## Step 0 of the brief, so far
+
+- **The threshold of set J's guard.** The second program of LTF1, which made every run of its grade, tests the sum S^2 against 100, as the page writes it (line 206). The fault reported for LTS2 and LTS3 is in the first program and does not touch LTF1's grade.
+- **The capped loops.** All 104 graded runs are being run again with counters in a copy ([program](step0_caps.py)). The result goes here when they are done.
+
+Termination line: LSS1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
