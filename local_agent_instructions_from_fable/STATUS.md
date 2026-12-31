@@ -6,7 +6,7 @@ frozen (criteria committed), running, graded, stopped at kill line.
 | job | brief | suggested agent | state | claimed by | folder of the work | commit of the frozen criteria | verdict line |
 |---|---|---|---|---|---|---|---|
 | J1 | 01_BRIEF_discarded_sets.md | DeepSeek (not HY, not Astra: the claim is theirs) | free | | | | |
-| J2 | 02_BRIEF_satellites_then_mergers.md | Ergo | free | | | | |
+| J2 | 02_BRIEF_satellites_then_mergers.md | Ergo | claimed 31 Dec 10:05 EST | Fable (the chat that wrote RCL1) | closure_2026_12_31/LSS1_small_satellites_rules_unchanged | | |
 | J2B | 02B_BRIEF_blind_second_program.md | DeepSeek after J1, or Qwen 4 (not Ergo) | free, opens after J2 is frozen | | | | |
 | J3 | 03_BRIEF_exact_disc_three_dwarfs.md | HY (not Ergo: the claim is Ergo's) | free | | | | |
 | J4 | 04_BRIEF_h6_written_down_k4_first.md | Qwen 4 writes and derives; DeepSeek or HY checks K4 (not Qwen 4) | free | | | | |
