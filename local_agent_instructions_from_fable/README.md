@@ -19,6 +19,10 @@ three leads that bear on a failing part, and nothing else does:
 | J2 | [02_BRIEF_satellites_then_mergers.md](02_BRIEF_satellites_then_mergers.md) | whether sets P and J carry bodies in motion | days |
 | J2B | [02B_BRIEF_blind_second_program.md](02B_BRIEF_blind_second_program.md) | the same question by a second program, written blind | days |
 | J3 | [03_BRIEF_exact_disc_three_dwarfs.md](03_BRIEF_exact_disc_three_dwarfs.md) | whether the exact disc equation cures the slow gas-rich discs | a day or two |
+| J4 | [04_BRIEF_h6_written_down_k4_first.md](04_BRIEF_h6_written_down_k4_first.md) | whether Qwen 4's hypothesis H6, once written as an equation, also fixes the 1/2 (its own kill test K4) | a day, then as long as K4 takes |
+
+J4 was added in the evening of 30 December. It bears on a fitted number, not on a failing
+part, so it does not enter the two endings below. It runs beside the other jobs.
 
 ## Order
 
