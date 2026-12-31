@@ -1,16 +1,23 @@
-"""LSS2, stage (a): bodies, host, gravity and the round push, about the middle of ALL bits. Written from LTF1's RULES.md and
+"""LSS2: small satellites in a settled host under LTF1's RULES.md, an independent second program. Written from RULES.md and
 SSF1's frozen page with its addendum; no line of LTF1's second program is used. Fits nothing.
 
-python3 -B lss2.py alone NAME KIND GYR [DT_MYR]     a lone body; KIND P (push, no meetings yet) or O (ordinary cold matter)
-python3 -B lss2.py orbit NAME KIND GYR [DT_MYR]     the same body in the host, against a single point on the same orbit
+    python3 -B lss2.py SET NAME WHERE GYR [key=value ...]
 
-Stage (a) has no meetings, no held search, no shapes and only the round part of pull and push; these come in later stages.
-Units kpc, km/s, Msun. LSS2; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED."""
+SET    P or J (the two sets of the rules), N (set P with meetings off: every bit stays G), O (ordinary cold matter)
+WHERE  alone or host
+keys   dt=0.2 (Myr)  draw=1  body=T|R  ncold=40000  L=4  quiet=1  move=0.5|0.25  out=FILE.json  look=0.1 (Gyr)
+
+Everything is taken about the middle of ALL bits. Pull: mass inside each bit's own distance, plus harmonics l = 1..L from
+rings of equal bit count. Push: the exact slope of F, solved in the same harmonics on a grid of spheres; the round part
+is taken bit by bit. Units kpc, km/s, Msun. Set J's shapes are not written yet (stage c).
+LSS2; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled."""
 import os, re, sys, json, math, time
 import numpy as np
+from scipy.spatial import cKDTree
 ME = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(ME))
 G, A0, GYR = 4.30197e-6, 3490.54, 1.022712
-D0, EPS, B = 0.0740741, 0.003, 0.0752; E1 = D0 / (1 - D0)
+D0, EPS, B, KMEET = 0.0740741, 0.003, 0.0752, 2.0889e-5; E1 = D0 / (1 - D0)
+STAR, CG, CC, CX = 0, 1, 2, 3
 LIST = ROOT + "/closure_2026_12_24/SDR1_satellites_under_the_drag/sdr1_list.out"
 PAT = re.compile(r"^(\S+)\s+(\S+)\s+Rh ([\d.]+) kpc, spread ([\d.]+) \+- ([\d.]+), stars ([\d.e+]+) Msun, now at (\d+) kpc, orbit without drag (\d+) to (\d+)")
 
@@ -23,14 +30,24 @@ def sats():
     return z
 
 
+# ---------------------------------------------------------------- the law (RULES section 2)
 def E_of_D(D):
-    """the push of RULES section 2"""
-    q = 1 + EPS - D; root = (-q + np.sqrt(q * q + 4 * EPS * D)) / (2 * EPS)
+    D = np.asarray(D, float); q = 1 + EPS - D; root = (-q + np.sqrt(q * q + 4 * EPS * D)) / (2 * EPS)
     return np.where(D <= D0, 0., np.minimum((D - D0) / EPS, root))
 
 
 def wall(D):
-    t = np.clip(2 * D / D0 - 1, 0, 1); return 12 * B * t * (1 - t) / D0
+    t = np.clip(2 * np.asarray(D, float) / D0 - 1, 0, 1); return 12 * B * t * (1 - t) / D0
+
+
+def U_of_D(D):
+    """the integral of E from 0 to D"""
+    D = np.asarray(D, float); E = E_of_D(D); soft = E * D - E + np.log1p(E) - EPS * E * E / 2; soft1 = E1 * (D0 + EPS * E1) - E1 + math.log1p(E1) - EPS * E1 * E1 / 2
+    return np.where(D <= D0, 0., np.where(E <= E1, (D - D0)**2 / (2 * EPS), EPS * E1 * E1 / 2 + soft - soft1))
+
+
+def S_of_D(D):
+    t = np.clip(2 * np.asarray(D, float) / D0 - 1, 0, 1); return t * t * (3 - 2 * t)
 
 
 def solve_E(g):
@@ -42,39 +59,109 @@ def solve_E(g):
     return .5 * (lo + hi)
 
 
+def outward(f, r):
+    """integral of f from each r to the last r"""
+    return np.concatenate([np.cumsum((.5 * (f[1:] + f[:-1]) * np.diff(r))[::-1])[::-1], [0.]])
+
+
+# ---------------------------------------------------------------- harmonics l = 1..L as polynomials of the direction
+def _df(n):
+    r = 1.
+    while n > 1: r *= n; n -= 2
+    return r
+
+
+def _sph(p):
+    return 0. if any(k % 2 for k in p) else 4 * math.pi * _df(p[0] - 1) * _df(p[1] - 1) * _df(p[2] - 1) / _df(sum(p) + 1)
+
+
+class Harm:
+    """an orthonormal set of real harmonics for each l, built as harmonic polynomials; any such set gives the same sums"""
+    def __init__(s, L=4, nth=10, nph=20):
+        ex, blocks, lk = [], [], []
+        for l in range(1, L + 1):
+            e = [(a, b, l - a - b) for a in range(l, -1, -1) for b in range(l - a, -1, -1)]
+            lo = [(a, b, l - 2 - a - b) for a in range(l - 2, -1, -1) for b in range(l - 2 - a, -1, -1)] if l >= 2 else []
+            Lap = np.zeros((len(lo), len(e)))
+            for j, p in enumerate(e):
+                for ax in range(3):
+                    if p[ax] >= 2:
+                        t = list(p); t[ax] -= 2; Lap[lo.index(tuple(t)), j] += p[ax] * (p[ax] - 1)
+            Bn = np.linalg.svd(Lap)[2][len(lo):].T if lo else np.eye(len(e))
+            Gm = np.array([[_sph(tuple(int(v) for v in np.add(p, q))) for q in e] for p in e])
+            blocks.append(Bn @ np.linalg.inv(np.linalg.cholesky(Bn.T @ Gm @ Bn)).T); ex += e; lk += [l] * (2 * l + 1)
+        s.L, s.K = L, len(lk); s.lk = np.array(lk, float); ex = np.array(ex); s.ea, s.eb, s.ec = ex[:, 0], ex[:, 1], ex[:, 2]
+        s.C = np.zeros((len(ex), s.K)); i = j = 0
+        for b in blocks: s.C[i:i + b.shape[0], j:j + b.shape[1]] = b; i += b.shape[0]; j += b.shape[1]
+        mu, wm = np.polynomial.legendre.leggauss(nth); ph = (np.arange(nph) + .5) * 2 * math.pi / nph; st = np.sqrt(1 - mu * mu)
+        s.nq = np.stack([np.outer(st, np.cos(ph)).ravel(), np.outer(st, np.sin(ph)).ravel(), np.repeat(mu, nph)], 1); s.wq = np.repeat(wm, nph) * 2 * math.pi / nph
+        s.Yq, s.Tq = s.ev(s.nq)
+
+    def ev(s, n):
+        """Y (N, K) and r grad Y (N, K, 3) at unit vectors n"""
+        pw = np.ones((s.L + 1, len(n), 3))
+        for k in range(1, s.L + 1): pw[k] = pw[k - 1] * n
+        X, Y_, Z = pw[s.ea, :, 0], pw[s.eb, :, 1], pw[s.ec, :, 2]; Y = (X * Y_ * Z).T @ s.C
+        g = np.stack([(s.ea[:, None] * pw[np.maximum(s.ea - 1, 0), :, 0] * Y_ * Z).T @ s.C, (s.eb[:, None] * X * pw[np.maximum(s.eb - 1, 0), :, 1] * Z).T @ s.C,
+                      (s.ec[:, None] * X * Y_ * pw[np.maximum(s.ec - 1, 0), :, 2]).T @ s.C], -1)
+        return Y, g - (s.lk * Y)[:, :, None] * n[:, None, :]
+
+
+# ---------------------------------------------------------------- the host
 class Host:
     """6.6e10 Msun, Hernquist of scale 3 kpc; settled charge on the law to its edge; loose beyond, straight to 20 times at 300 kpc"""
     def __init__(s):
-        s.R = np.geomspace(1e-3, 3000., 8000); ms = 6.6e10 * (s.R / (s.R + 3.))**2; g = G * ms / (s.R**2 * A0)
-        mc = (solve_E(g) - g) * A0 * s.R**2 / G; s.edge = float(s.R[np.argmax(g < E1 - (D0 + EPS * E1))]); me = float(np.interp(s.edge, s.R, mc))
-        mc = np.where(s.R <= s.edge, mc, me + (20 * 6.6e10 - me) * np.clip((s.R - s.edge) / (300. - s.edge), 0, 1)); s.M = ms + mc
-        f = G * s.M / s.R**2; s.phi = -(np.concatenate([np.cumsum((.5 * (f[1:] + f[:-1]) * np.diff(s.R))[::-1])[::-1], [0.]]) + G * s.M[-1] / s.R[-1])
+        R = np.geomspace(1e-3, 3000., 12000); s.R = R; ms = 6.6e10 * (R / (R + 3.))**2; g = G * ms / (R**2 * A0)
+        mc = (solve_E(g) - g) * A0 * R**2 / G; ie = int(np.argmax(g < E1 - (D0 + EPS * E1))); s.edge = float(R[ie]); me = float(mc[ie]); ins = R <= s.edge
+        s.Mset = np.where(ins, mc, me); s.Mloose = np.where(ins, 0., (20 * 6.6e10 - me) * np.clip((R - s.edge) / (300. - s.edge), 0, 1)); s.M = ms + s.Mset + s.Mloose
+        s.rho = np.gradient(s.Mset + s.Mloose, R) / (4 * math.pi * R * R); s.rho[R > 300.] = 0.
+        s.D0h = G * s.Mloose / (R * R * A0); s.Dch = G * s.Mset / (R * R * A0); assert s.D0h.max() < D0     # so a0 E(D_0) on bits in G is nil everywhere
+        Et = np.where(R > 300., 0., E_of_D(s.D0h + s.Dch)); s.pushC = A0 * (Et - wall(s.Dch)); s.Hc = outward(s.pushC, R); s.yl = outward(A0 * Et, R)
+        f = G * s.M / (R * R); s.phi = -(outward(f, R) + G * s.M[-1] / R[-1]); s.vround = np.sqrt(G * s.M / R)
+        s.sig = np.sqrt(outward(s.rho * f, R) / np.maximum(s.rho, 1e-300)); s.sig[s.rho <= 0] = 0.; s.dD0h = np.gradient(s.D0h, R)
+
+    def at(s, tab, R): return np.interp(R, s.R, tab)
 
     def acc(s, x):
         R = np.sqrt((x * x).sum(-1)); return (-G * np.interp(R, s.R, s.M) / np.maximum(R, 1e-9)**3)[..., None] * x
+
+    def vec(s, tab, x):
+        """a field of the host that points outward from its middle, with the size tab(R)"""
+        R = np.sqrt((x * x).sum(-1)); return (np.interp(R, s.R, tab) / np.maximum(R, 1e-9))[..., None] * x
 
     def start(s, far, near):
         pa, pp = np.interp([far, near], s.R, s.phi); return math.sqrt(2 * (pp - pa) / (1 - far * far / (near * near)))
 
 
+# ---------------------------------------------------------------- the body
 class Body:
-    def __init__(s, name, kind="P", draw=1, body="T", ncold=40000, nstar=4000):
-        z = sats()[name]; s.z, s.kind, s.Rh = z, kind, z["Rh"]; a = s.Rh / 1.8153; rc = 60 * a; rng = np.random.default_rng(7919 * draw + len(name))
+    def __init__(s, name, kind="P", draw=1, body="T", ncold=40000, nstar=4000, L=4, quiet=True, nb=128, move=None):
+        z = sats()[name]; s.name, s.z, s.kind, s.Rh, s.L, s.nb = name, z, kind, z["Rh"], L, nb; a = s.Rh / 1.8153; rc = 60 * a; rng = np.random.default_rng(7919 * draw + len(name)); s.rng = rng
         r = np.geomspace(1e-4 * s.Rh, rc, 20000); ms = z["stars"] * (r / (r + a))**2 / (rc / (rc + a))**2; g = G * ms / (r * r * A0)
         mc = np.maximum.accumulate((solve_E(g) - g) * A0 * r * r / G); rend = 4 * s.Rh if body == "T" else float(r[np.argmax(g < E1 - (D0 + EPS * E1))])
         mend = float(np.interp(rend, r, mc)); mc = np.minimum(mc, mend); s.rend, s.mcold = rend, mend
         rs = np.interp(rng.random(nstar) * ms[-1], ms, r); rcold = np.interp((np.arange(ncold) + .5) / ncold * mend, mc, r)
         def dirs(n): q = rng.normal(size=(n, 3)); return q / np.sqrt((q * q).sum(1))[:, None]
-        mt = ms + mc; f = G * mt / (r * r); rho = np.gradient(ms, r) / (4 * np.pi * r * r) + 1e-300
-        I = np.concatenate([np.cumsum((.5 * ((rho * f)[1:] + (rho * f)[:-1]) * np.diff(r))[::-1])[::-1], [0.]]); sig = np.sqrt(I / rho)
-        psi = np.concatenate([np.cumsum((.5 * (f[1:] + f[:-1]) * np.diff(r))[::-1])[::-1], [0.]]) + G * mt[-1] / r[-1]
-        def speeds(rad):
+        if quiet:                                    # directions evenly spread at every depth, so the bits start without lumps
+            pl = 1.32471795724474602596; i = np.arange(ncold); zc = 2 * ((.5 + i / pl) % 1) - 1; ph = 2 * math.pi * ((.5 + i / pl**2) % 1); sc = np.sqrt(1 - zc * zc)
+            dc = np.stack([sc * np.cos(ph), sc * np.sin(ph), zc], 1) @ np.linalg.qr(rng.normal(size=(3, 3)))[0]
+        else: dc = dirs(ncold)
+        mt = ms + mc; f = G * mt / (r * r); psi = outward(f, r) + G * mt[-1] / r[-1]
+        def speeds(rad, mtr):                        # isotropic, Jeans, for the bits whose mass inside r is mtr; none above 0.95 of escape
+            rho = np.gradient(mtr, r) / (4 * np.pi * r * r) + 1e-300; sig = np.sqrt(outward(rho * f, r) / rho)
             v = rng.normal(size=(len(rad), 3)) * np.interp(rad, r, sig)[:, None]; sp = np.sqrt((v * v).sum(1)); top = .95 * np.sqrt(2 * np.interp(rad, r, psi))
             return v * np.minimum(1., top / np.maximum(sp, 1e-12))[:, None]
-        s.x = np.concatenate([rs[:, None] * dirs(nstar), rcold[:, None] * dirs(ncold)]); vc = speeds(rcold) if kind == "O" else np.zeros((ncold, 3))
-        s.v = np.concatenate([speeds(rs), vc]); s.m = np.concatenate([np.full(nstar, ms[-1] / nstar), np.full(ncold, mend / ncold)])
-        s.star = np.arange(nstar + ncold) < nstar; s.G = (~s.star) & (kind != "O"); s.cen = np.zeros(3); s.vcen = np.zeros(3); s.smin = .03 * s.Rh; s.host = None; s.pt = None; s.t = 0.
-        s.x -= np.average(s.x, 0, s.m); s.v -= np.average(s.v, 0, s.m)
+        s.x = np.concatenate([rs[:, None] * dirs(nstar), rcold[:, None] * dc]); s.v = np.concatenate([speeds(rs, ms), speeds(rcold, mc) if kind == "O" else np.zeros((ncold, 3))])
+        s.m = np.concatenate([np.full(nstar, ms[-1] / nstar), np.full(ncold, mend / ncold)]); s.mc1 = mend / ncold
+        s.k = np.concatenate([np.zeros(nstar, int), np.full(ncold, CX if kind == "O" else CG)])
+        s.x -= np.average(s.x, 0, s.m); s.v -= np.average(s.v, 0, s.m); s.cen = np.zeros(3); s.vcen = np.zeros(3)
+        s.smin, s.sden = .03 * s.Rh, .1 * s.Rh; s.host = None; s.pt = None; s.t = 0.; s.H = Harm(L) if L else None
+        s.meetings = kind in "PJ"; s.limit = kind in "PN"; s.move = move if move is not None else (.25 if kind == "J" else .5)
+        s.count = dict(own=0, own_touch=0, host=0, host_touch=0, let_go=0, joinG=0, toC=0, broke=0); s.warm = s.paid = 0.
+        if kind != "O": s.set_spheres()
+
+    def into_host(s, host):
+        s.host = host; x0 = np.array([s.z["far"], 0., 0.]); v0 = np.array([0., host.start(s.z["far"], s.z["near"]), 0.]); s.x += x0; s.v += v0; s.cen = x0.copy(); s.pt = [x0.copy(), v0.copy()]
 
     def middle(s):
         """mean place and velocity of all bits within 10/3 R_h of the last middle, repeated until it stands still"""
@@ -84,45 +171,197 @@ class Body:
             if done: break
         s.vcen = np.average(s.v[k], 0, s.m[k])
 
-    def acc(s):
-        d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); o = np.argsort(r); n = len(r); rs = np.maximum(r, s.smin)
-        Ma = np.empty(n); Ma[o] = np.cumsum(s.m[o]) - .5 * s.m[o]; mg = np.where(s.G, s.m, 0.)[o]; Mg = np.empty(n); Mg[o] = np.cumsum(mg) - .5 * mg
-        ar = -G * Ma / (rs * rs); D1 = G * Mg / (rs * rs * A0); ar += np.where(s.G, A0 * (E_of_D(D1) - wall(D1)), 0.)
-        a = (ar / np.maximum(r, 1e-12))[:, None] * d
-        return a + s.host.acc(s.x) if s.host is not None else a
+    # ------------------------------------------------------------ pull and push
+    def set_spheres(s):
+        """the spheres on which the lumpy part of the push is worked out: fixed distances from the middle, laid where the cold bits start"""
+        rc = np.sort(np.sqrt(((s.x[s.k != STAR] - s.cen)**2).sum(1))); e = .5 * (rc[s.nb - 1:-1:s.nb] + rc[s.nb::s.nb]); step = e[-1] - e[-2]; out = [e[-1]]
+        while out[-1] < 2.3 * rc[-1]: step *= 1.05; out.append(out[-1] + step)
+        s.rn = np.concatenate([e, out[1:]]); dr = np.gradient(s.rn); dr[0] *= .5; dr[-1] *= .5; s.wr = s.rn**2 * dr
 
-    def run(s, gyr, dt_myr, look=0.1, say=True):
-        dt = dt_myr * 1e-3 * GYR; nl = max(1, round(look * GYR / dt)); steps = round(gyr * GYR / dt); s.middle(); out = [s.read()]; a = s.acc()
+    def acc(s, energy=False, raw=False):
+        """acceleration of every bit. Pull: exact sums in the order of distance from the middle, l = 0..L, and no net pull of the body on itself.
+        Push: bit by bit for the round part; for the lumps the exact slope of the energy F laid on the fixed spheres."""
+        N = len(s.m); m = s.m; d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); rs = np.maximum(r, s.smin); r1 = rs[:, None]; n = d / np.maximum(r, 1e-12)[:, None]; o = np.argsort(r, kind="stable")
+        isG, isC = s.k == CG, s.k == CC; mG = np.where(isG, m, 0.); anyC = bool(isC.any()) and s.host is not None; en = {}
+        def strict(w): z = np.empty(N); z[o] = np.cumsum(w[o]) - w[o]; return z
+        Ma = strict(m); Mg = strict(mG) + .5 * mG; D1 = G * Mg / (rs * rs * A0); ar = -G * Ma / (rs * rs); at = np.zeros((N, 3))
+        if energy: en["K"] = float(.5 * (m * ((s.v - s.vcen)**2).sum(1)).sum()); en["W"] = float(-G * (m * Ma / rs).sum())
+        if s.L:
+            H = s.H; K, lk = H.K, H.lk; ck = 4 * math.pi * G / (2 * lk + 1); Y, Tn = H.ev(n); rl = r1**lk; qa = rl * Y; qb = Y / (rl * r1)
+            wa = (m[:, None] * qa)[o]; wb = (m[:, None] * qb)[o]; A_ = np.empty((N, K)); B_ = np.empty((N, K)); A_[o] = np.cumsum(wa, 0) - wa; B_[o] = np.cumsum(wb[::-1], 0)[::-1] - wb
+            ar -= (-ck * (-(lk + 1) * A_ / (rl * r1 * r1) + lk * B_ * rl / r1) * Y).sum(1); at -= np.einsum("nk,nkc->nc", -ck * (A_ / (rl * r1) + B_ * rl) / r1, Tn)
+            if energy: en["W"] += float((m[:, None] * (-ck * A_ / (rl * r1)) * Y).sum())
+        a = ar[:, None] * n + at
+        if not raw: a -= (m[:, None] * a).sum(0) / m.sum()
+        def lumps(sel, V_of, round_too):
+            """the slope of the energy on the spheres with respect to each bit of one kind; each bit is spread over one spacing of the spheres"""
+            ii = o[sel[o]]; rr = rs[ii]; rn = s.rn; J = len(rn); jj = np.clip(np.searchsorted(rn, rr) - 1, 0, J - 2); du = 1 / (rn[jj + 1] - rn[jj]); u = jj + (rr - rn[jj]) * du
+            jn = np.clip(np.rint(u), 0, J - 1).astype(int); tau = np.clip(jn - u + .5, 0, 1); S = tau * tau * (3 - 2 * tau); dS = -6 * tau * (1 - tau) * du; mm = m[ii]; lo = np.searchsorted(jn, np.arange(J), "left"); hi = np.searchsorted(jn, np.arange(J), "right")
+            ne = hi > lo; st = lo[ne]                # sums sphere by sphere first, then inward or outward over the spheres: no small sum is taken as the difference of two large ones
+            def node(w): z = np.zeros((J,) + w.shape[1:]); z[ne] = np.add.reduceat(w, st, axis=0); return z
+            def inner(z): return np.cumsum(z, 0) - z
+            def outer(z): return np.cumsum(z[::-1], 0)[::-1] - z
+            Yi, Ti, rli, ri = Y[ii], Tn[ii], rl[ii], rr[:, None]; ma = mm[:, None] * qa[ii]; mb = mm[:, None] * qb[ii]; Sa = S[:, None]
+            M0 = inner(node(mm)) + node(mm * S); An = inner(node(ma)) + node(Sa * ma); Bn = outer(node(mb)) + node((1 - Sa) * mb); x_ = rn[:, None]
+            ph = -ck * (An / x_**(lk + 1) + Bn * x_**lk); dp = -ck * (-(lk + 1) * An / x_**(lk + 2) + lk * Bn * x_**(lk - 1))
+            Dv = ((G * M0 / rn**2)[:, None] + dp @ H.Yq.T)[:, :, None] / A0 * H.nq[None] + np.einsum("jk,qkc->jqc", ph / x_, H.Tq) / A0
+            V, dens, ext = V_of(Dv, s.cen + rn[:, None, None] * H.nq[None]); Lam = (A0 / (4 * math.pi * G)) * s.wr[:, None, None] * H.wq[None, :, None] * V; Lr = (Lam * H.nq[None]).sum(-1); l0 = Lr.sum(1)
+            if round_too:                            # the round part is taken bit by bit, so here only what the lumps add to it
+                D1n = G * M0 / (rn**2 * A0); l0 = l0 - (A0 / G) * s.wr * (E_of_D(D1n) - wall(D1n)); dens = dens - 4 * math.pi * (U_of_D(D1n) - B * S_of_D(D1n))
+            lr = Lr @ H.Yq; lt = np.einsum("jqc,qkc->jk", Lam, H.Tq); g0 = G * l0 / rn**2; gA = -ck * (lt - (lk + 1) * lr) / x_**(lk + 2); gB = -ck * (lt + lk * lr) * x_**(lk - 1)
+            C0, CA, CB = outer(g0), outer(gA), inner(gB); PAi = CA[jn] + Sa * gA[jn]; PBi = CB[jn] + (1 - Sa) * gB[jn]
+            dpsi = dS * (g0[jn] + (Yi * (rli * gA[jn] - gB[jn] / (rli * ri))).sum(1)) + (Yi * (lk * rli / ri * PAi - (lk + 1) * PBi / (rli * ri * ri))).sum(1)
+            out = np.zeros((N, 3)); out[ii] = -(dpsi[:, None] * n[ii] + np.einsum("nk,nkc->nc", (rli * PAi + PBi / (rli * ri)) / ri, Ti))
+            return out[sel], float((A0 * A0 / (4 * math.pi * G)) * (s.wr * dens).sum()), ext
+        def unit(v): q = np.sqrt((v * v).sum(-1)); return q, v / np.maximum(q, 1e-300)[..., None]
+        if isG.any():
+            pg = (A0 * (E_of_D(D1) - wall(D1)))[isG, None] * n[isG]
+            if energy:                               # the round part of F, shell by shell between the bits in G, and its tail beyond the last one
+                rg = rs[o][isG[o]]; Mi = np.cumsum(m[o][isG[o]]); f_ = lambda M_, r_: r_ * r_ * (U_of_D(G * M_ / (r_ * r_ * A0)) - B * S_of_D(G * M_ / (r_ * r_ * A0)))
+                tail = rg[-1] * np.geomspace(1., max(1.001, 1.01 * math.sqrt(G * Mi[-1] / (rg[-1]**2 * A0) / (.5 * D0))), 400); ft = f_(Mi[-1], tail)
+                mid, half = .5 * (rg[1:] + rg[:-1]), .5 * np.diff(rg); g3 = math.sqrt(.6)      # three points in each shell: the field falls by as much across a gap as one bit adds
+                shells = (half * (5 * f_(Mi[:-1], mid - g3 * half) + 8 * f_(Mi[:-1], mid) + 5 * f_(Mi[:-1], mid + g3 * half)) / 9).sum()
+                en["F"] = float((A0 * A0 / G) * (shells + (.5 * (ft[1:] + ft[:-1]) * np.diff(tail)).sum()))
+            if s.L:
+                def Vg(Dg, Xn):
+                    if s.host is not None:
+                        Lv = s.host.vec(s.host.D0h, Xn); Tq, Tu = unit(Lv + Dg); Ev = E_of_D(Tq); Rn = np.sqrt((Xn * Xn).sum(-1)); Xu = Xn / Rn[..., None]; dl = s.host.at(s.host.D0h, Rn); dd = s.host.at(s.host.dD0h, Rn); P = Ev[..., None] * Tu
+                        ext = ((s.wr[:, None] * H.wq[None])[..., None] * ((dl / Rn)[..., None] * P + ((dd - dl / Rn) * (P * Xu).sum(-1))[..., None] * Xu)).sum((0, 1)) * A0 * A0 / (4 * math.pi * G)
+                    else: Tq, Tu = unit(Dg); Ev = E_of_D(Tq); ext = np.zeros(3)
+                    Dq, Du = unit(Dg); return Ev[:, :, None] * Tu - wall(Dq)[:, :, None] * Du, ((U_of_D(Tq) - B * S_of_D(Dq)) * H.wq).sum(1), ext
+                lg, dF, ext = lumps(isG, Vg, True); pg = pg + lg; MG = mG.sum()
+                if not raw: pg += -(mG[isG, None] * pg).sum(0) / MG - ext / MG   # the push moves no body as a whole; only the slope of the host's loose field does
+                if energy: en["Fround"] = en["F"]; en["Flumps"] = dF; en["F"] += dF
+            a[isG] += pg
+        if anyC and s.L:                             # bits in C: the host's own part bit by bit (below), and here what the body's bits in C add to it
+            def Vc(Dc, Xn):
+                Bv = s.host.vec(s.host.Dch, Xn); Lv = s.host.vec(s.host.D0h, Xn)
+                def field(Dk): tq, tu = unit(Lv + Dk); dq, du = unit(Dk); return E_of_D(tq)[:, :, None] * tu - wall(dq)[:, :, None] * du
+                return field(Bv + Dc) - field(Bv), np.zeros(len(s.rn)), None
+            a[isC] += lumps(isC, Vc, False)[0]
+        if s.host is not None:
+            a = a + s.host.acc(s.x)
+            if anyC: a[isC] += s.host.vec(s.host.pushC, s.x[isC])
+        return (a, en) if energy else a
+
+    # ------------------------------------------------------------ heights, held, at rest (RULES sections 2 and 3)
+    def state(s):
+        N = len(s.m); d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); rs = np.maximum(r, s.smin); o = np.argsort(r, kind="stable"); ro = rs[o]; w = s.v - s.vcen; u2 = (w * w).sum(1)
+        def inside(wt): return np.cumsum(wt[o]) - .5 * wt[o]
+        MG, MC, MA = inside(np.where(s.k == CG, s.m, 0.)), inside(np.where(s.k == CC, s.m, 0.)), inside(s.m)
+        def height(Min, with_wall):                  # the integral outward on spheres, carried beyond the last bit as long as the field is above D0/2
+            D = G * Min / (ro * ro * A0); tail = ro[-1] * np.geomspace(1.0001, max(1.001, 1.01 * math.sqrt(max(D[-1], 1e-300) / (.5 * D0))), 64)
+            rr = np.concatenate([ro, tail]); DD = np.concatenate([D, D[-1] * (ro[-1] / tail)**2]); f = A0 * (E_of_D(DD) - (wall(DD) if with_wall else 0.))
+            z = np.empty(N); z[o] = outward(f, rr)[:N]; return z
+        D1 = np.empty(N); D1[o] = G * MG / (ro * ro * A0); Hg, yg, y2 = height(MG, True), height(MG, False), height(MC, False); Ma = np.empty(N); Ma[o] = MA
+        if s.host is not None:
+            R = np.sqrt((s.x * s.x).sum(1)); Hc = s.host.at(s.host.Hc, R) + y2; yl = s.host.at(s.host.yl, R); restC = (s.v * s.v).sum(1) <= (s.host.at(s.host.vround, R) / 6)**2
+        else: R = np.full(N, np.inf); Hc = np.full(N, np.inf); yl = np.zeros(N); restC = np.zeros(N, bool)
+        restG = u2 <= G * Ma / rs / 36.
+        held = np.ones(N, bool); h = np.where(s.k == CG, Hg, 0.); mo = s.m[o]
+        for _ in range(500):                         # held: bound to the middle by all that the body holds itself
+            mh = np.where(held[o], mo, 0.); Min = np.cumsum(mh) - .5 * mh; out = np.cumsum((mh / ro)[::-1])[::-1] - .5 * mh / ro; phi = np.empty(N); phi[o] = -G * (Min / ro + out)
+            new = held & (.5 * u2 + phi + h < 0)
+            if new.sum() == held.sum(): break
+            held = new
+        return dict(r=r, R=R, D1=D1, Hg=Hg, yg=yg, Hc=Hc, yc=yl + y2, yl=yl, restG=restG, restC=restC, held=held)
+
+    # ------------------------------------------------------------ meetings (RULES section 4)
+    def meet(s, h):
+        q = s.state(); rng = s.rng; k = s.k; c = s.count
+        lg = (k == CG) & ~q["held"] & (q["D1"] < D0 / 2) & (np.abs(q["Hg"]) < 1); k[lg] = CX; c["let_go"] += int(lg.sum())
+        cold = np.flatnonzero(k != STAR); xc = s.x[cold]; tree = cKDTree(xc); dd, ii = tree.query(xc, k=17); d16 = dd[:, 16]; rho = 16 * s.mc1 / (4 / 3 * math.pi * np.maximum(d16, 1e-300)**3)
+        fine = d16 < s.sden
+        if fine.any(): rho[fine] = (tree.query_ball_point(xc[fine], s.sden, return_length=True) - 1) * s.mc1 / (4 / 3 * math.pi * s.sden**3)
+        hit = rng.random(len(cold)) < 1 - np.exp(-KMEET * rho * h); pa = cold[hit]; pb = cold[ii[hit, rng.integers(1, 17, int(hit.sum()))]]; p = rng.permutation(len(pa)); pa, pb = pa[p], pb[p]
+        while len(pa):                               # pairs are taken in their drawn order; those that share no bit with an earlier one go together
+            idx = np.arange(len(pa)); first = np.full(len(k), len(pa)); np.minimum.at(first, pa, idx); np.minimum.at(first, pb, idx); free = (first[pa] == idx) & (first[pb] == idx)
+            s.own(pa[free], pb[free], q); pa, pb = pa[~free], pb[~free]
+        if s.host is not None: s.with_host(q, h)
+
+    def may_join(s, i, halo, q): return np.where(halo == CG, q["held"][i], ~q["held"][i] & (s.host is not None))
+
+    def own(s, a, b, q):
+        k = s.k; c = s.count; ka, kb = k[a].copy(), k[b].copy(); wv = s.v[a] - s.v[b]; w = np.sqrt((wv * wv).sum(1)); w2 = w * w; wn = w.copy(); c["own"] += len(a)
+        Hown = lambda i, ki: np.where(ki == CG, q["Hg"][i], q["Hc"][i]); rest = lambda i, ki: np.where(ki == CG, q["restG"][i], q["restC"][i]); depth = lambda i, ki: np.where(ki == CG, q["yg"][i], q["yc"][i])
+        calm_a, calm_b = ka != CX, kb != CX
+        # 2. broken and calm: the broken one settles in the calm one's halo if it is slow enough, may join and can pay
+        for x_, kx, ky in ((a, ka, kb), (b, kb, ka)):
+            m = (kx == CX) & (ky != CX) & (w < 375)
+            if m.any():
+                m &= s.may_join(x_, ky, q); Hk = np.where(ky == CG, q["Hg"][x_], q["Hc"][x_]); new2 = (.85 * w)**2 - 4 * np.maximum(Hk, 0); m &= new2 >= 0
+                wn[m] = np.sqrt(new2[m]); k[x_[m]] = ky[m]; c["joinG"] += int((m & (ky == CG)).sum()); s.warm += float((s.mc1 * (1 - .85**2) * w2[m] / 4).sum()); s.paid += float((s.mc1 * np.maximum(Hk[m], 0)).sum())
+        both = calm_a & calm_b; same = ka == kb
+        # 3. both calm, slow
+        m = both & (w < 750); blocked = ~same & (rest(a, ka) | rest(b, kb))
+        if s.limit: blocked |= w2 < .2 * .5 * (depth(a, ka) + depth(b, kb))
+        t = m & ~blocked; wn[t] = .85 * w[t]; c["own_touch"] += int(t.sum()); s.warm += float((s.mc1 * (1 - .85**2) * w2[t] / 4).sum())
+        x_ = t & ~same
+        if x_.any():
+            fa = np.where(ka == CG, q["Hg"][a] - q["Hc"][a], q["Hc"][a] - q["Hg"][a]); fb = np.where(kb == CG, q["Hg"][b] - q["Hc"][b], q["Hc"][b] - q["Hg"][b]); first = fa >= fb
+            ga = x_ & first & (fa > 0) & s.may_join(a, kb, q); gb = x_ & ~first & (fb > 0) & s.may_join(b, ka, q); k[a[ga]] = kb[ga]; k[b[gb]] = ka[gb]; c["toC"] += int((ga & (kb == CC)).sum() + (gb & (ka == CC)).sum())
+        # 4. both calm, fast: those that move break if the pair can pay
+        m = both & (w >= 750)
+        if m.any():
+            ma, mb = m & ~rest(a, ka), m & ~rest(b, kb); cost = np.where(ma, np.maximum(-Hown(a, ka), 0), 0.) + np.where(mb, np.maximum(-Hown(b, kb), 0), 0.); ok = (ma | mb) & (w2 / 4 >= cost)
+            wn[ok] = np.sqrt(w2[ok] - 4 * cost[ok]); k[a[ok & ma]] = CX; k[b[ok & mb]] = CX; c["broke"] += int((ok & ma).sum() + (ok & mb).sum()); s.paid += float((s.mc1 * cost[ok]).sum())
+        ch = wn != w
+        if ch.any():
+            vm = .5 * (s.v[a[ch]] + s.v[b[ch]]); hw = (.5 * wn[ch] / np.maximum(w[ch], 1e-300))[:, None] * wv[ch]; s.v[a[ch]] = vm + hw; s.v[b[ch]] = vm - hw
+
+    def with_host(s, q, h):
+        k = s.k; c = s.count; rng = s.rng; ho = s.host; i = np.flatnonzero(k != STAR); R = q["R"][i]; hit = rng.random(len(i)) < 1 - np.exp(-KMEET * ho.at(ho.rho, R) * h); i, R = i[hit], R[hit]
+        if not len(i): return
+        c["host"] += len(i); loose = R > ho.edge; sg = ho.at(ho.sig, R) * np.where(loose, 1.25, 1.); vp = rng.normal(size=(len(i), 3)) * sg[:, None]; s.host_rules(i, vp, loose, loose | (rng.random(len(i)) < s.move), q)
+
+    def host_rules(s, i, vp, loose, pmoves, q):
+        """rules 5, 7 and 8 for the bits i, each with a drawn partner of velocity vp that is loose or settled and moves or not"""
+        k = s.k; c = s.count; ki = k[i].copy(); wv = s.v[i] - vp; w = np.sqrt((wv * wv).sum(1)); w2 = w * w; wn = w.copy(); held = q["held"][i]
+        # 5. a broken bit: with settled charge it can only join the host, with loose charge the halo it may join
+        halo = np.where(loose & held, CG, CC); Hk = np.where(halo == CG, q["Hg"][i], q["Hc"][i]); new2 = (.85 * w)**2 - 4 * np.maximum(Hk, 0); m = (ki == CX) & (w < 375) & np.where(halo == CG, held, ~held) & (new2 >= 0)
+        wn[m] = np.sqrt(new2[m]); k[i[m]] = halo[m]; c["joinG"] += int((m & (halo == CG)).sum())
+        # 7. calm and slow: a touch if the partner is loose, if both are C, or if both move
+        calm = ki != CX; bmoves = ~np.where(ki == CG, q["restG"][i], q["restC"][i]); t = calm & (w < 750) & (loose | ((ki == CC) & ~loose) | (bmoves & pmoves))
+        if s.limit: t &= w2 >= .2 * .5 * (np.where(ki == CG, q["yg"][i], q["yc"][i]) + q["yl"][i])
+        wn[t] = .85 * w[t]; c["host_touch"] += int(t.sum()); go = t & (ki == CG) & ~loose & (q["Hc"][i] < q["Hg"][i]) & ~held; k[i[go]] = CC; c["toC"] += int(go.sum())
+        # 8. calm and fast, the bit moves: it breaks if it can pay; a settled partner that moves cannot be paid for
+        cost = np.maximum(-np.where(ki == CG, q["Hg"][i], q["Hc"][i]), 0); m = calm & (w >= 750) & bmoves & (loose | ~pmoves) & (w2 / 4 >= cost)
+        wn[m] = np.sqrt(w2[m] - 4 * cost[m]); k[i[m]] = CX; c["broke"] += int(m.sum())
+        ch = wn != w; s.v[i[ch]] += (.5 * (wn[ch] - w[ch]) / np.maximum(w[ch], 1e-300))[:, None] * wv[ch]
+
+    # ------------------------------------------------------------ the run and what is read
+    def run(s, gyr, dt_myr, look=0.1, tmeet=4., say=True):
+        dt = dt_myr * 1e-3 * GYR; nl = max(1, round(look * GYR / dt)); nm = max(1, round(tmeet / dt_myr)); steps = round(gyr * GYR / dt); s.middle(); out = [s.read()]; a = s.acc(); s.rmin = out[0]["R"]; s.pmin = s.rmin
         for i in range(1, steps + 1):
             s.v += .5 * dt * a; s.x += dt * s.v; s.t += dt; s.middle(); a = s.acc(); s.v += .5 * dt * a
-            if s.pt is not None:         # a single point, moved with the same step in the host's pull alone
+            if s.pt is not None:                     # a single point, moved with the same step in the host's pull alone
                 p, q = s.pt; q = q + .5 * dt * s.host.acc(p); p = p + dt * q; q = q + .5 * dt * s.host.acc(p); s.pt = [p, q]
+                s.rmin = min(s.rmin, float(np.sqrt((s.cen**2).sum()))); s.pmin = min(s.pmin, float(np.sqrt((p * p).sum())))
+            if s.meetings and i % nm == 0: s.meet(nm * dt); a = s.acc()
             if i % nl == 0:
                 out.append(s.read())
-                if say: print("  t %.2f  middle at %.4f R_h (host %.2f kpc)  stars' half radius %.4f  spread %.3f  cold inside 4/3 R_h %.4e" % (out[-1]["t"], out[-1]["off"] / s.Rh, out[-1]["R"], out[-1]["rh"], out[-1]["sp"], out[-1]["cold"]), flush=True)
+                if say: z = out[-1]; print("  t %.2f  off %.3f R_h  R %.1f  half-light %.4f  spread %.3f  inner cold %.4e  G %.4f C %.4f X %.4f  at rest %.3f  held %.3f" % (z["t"], z["off"] / s.Rh, z["R"], z["rh"], z["sp"], z["cold"], *z["share"], z["rest"], z["held"]), flush=True)
         return out
 
     def read(s):
-        d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); st = s.star; k = st & (r < s.Rh); w = s.v[k] - s.vcen
-        return dict(t=s.t / GYR, off=float(np.sqrt(((s.cen - s.point())**2).sum())), R=float(np.sqrt((s.cen**2).sum())),
-                    rh=float(np.median(r[st])), sp=float(np.sqrt((w * w).mean())) if k.sum() > 5 else 0., cold=float(s.m[(~st) & (r < 4 / 3 * s.Rh)].sum()))
-
-    def point(s):
-        """where a single point on the same orbit is now (the start, for a lone body)"""
-        return s.pt[0] if s.pt is not None else np.zeros(3)
+        d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); st = s.k == STAR; rp = np.sqrt(d[:, 0]**2 + d[:, 1]**2); inn = st & (rp < s.Rh); wz = s.v[inn, 2] - s.vcen[2]; cold = ~st; q = s.state(); isG = s.k == CG; nG = max(int(isG.sum()), 1)
+        radii = np.array([4 / 3, 10 / 3, 10., 100 / 3, 100.]) * s.Rh; off = s.cen - (s.pt[0] if s.pt is not None else 0.)
+        return dict(t=s.t / GYR, off=float(np.sqrt((off**2).sum())), R=float(np.sqrt((s.cen**2).sum())), rh=float(np.median(rp[st])), sp=float(np.sqrt((wz * wz).mean())) if inn.sum() > 5 else 0.,
+                    r3=float(np.median(r[st])), cold=float(s.m[cold & (r < 4 / 3 * s.Rh)].sum()), all=[float(s.m[r < x].sum()) for x in radii], stars=[float(s.m[st & (r < x)].sum()) for x in radii],
+                    share=[float((s.k[cold] == j).mean()) for j in (CG, CC, CX)], rest=float(q["restG"][isG].sum() / nG), held=float(q["held"][isG].sum() / nG), count=dict(s.count), warm=s.warm)
 
 
 def main():
-    cmd, name, kind, gyr = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]); dtm = float(sys.argv[5]) if len(sys.argv) > 5 else .2; t0 = time.time()
-    b = Body(name, kind); print("%s %s: R_h %.3f kpc, stars %.2e, cold %.3e Msun out to %.3f kpc, step %.3f Myr" % (name, kind, b.Rh, b.z["stars"], b.mcold, b.rend, dtm), flush=True)
-    if cmd == "orbit":
-        h = Host(); b.host = h; x0 = np.array([b.z["far"], 0., 0.]); v0 = np.array([0., h.start(b.z["far"], b.z["near"]), 0.]); b.x += x0; b.v += v0; b.cen = x0.copy(); b.pt = [x0.copy(), v0.copy()]
-        print("host: edge %.1f kpc, cold inside the edge %.3e, inside 300 kpc %.3e Msun; start at %.0f kpc with %.1f km/s for a near point of %.0f" % (h.edge, np.interp(h.edge, h.R, h.M) - 6.6e10 * (h.edge / (h.edge + 3))**2, np.interp(300., h.R, h.M) - 6.6e10 * (300 / 303.)**2, b.z["far"], v0[1], b.z["near"]), flush=True)
-        out = b.run(gyr, dtm); R = [o["R"] for o in out]
-        print("near point reached by the body %.2f kpc (asked %.0f); largest distance from the point %.3f kpc = %.3f of its distance from the host" % (min(R), b.z["near"], max(o["off"] for o in out), max(o["off"] / o["R"] for o in out)))
-    else:
-        out = b.run(gyr, dtm); print("middle moved at most %.4f R_h; half radius %.4f to %.4f; cold inside 4/3 R_h %.4e to %.4e" % (max(o["off"] for o in out) / b.Rh, out[0]["rh"], out[-1]["rh"], out[0]["cold"], out[-1]["cold"]))
-    print("%.0f s" % (time.time() - t0))
+    kind, name, where, gyr = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]); kw = dict(a.split("=") for a in sys.argv[5:]); dtm = float(kw.get("dt", .2)); t0 = time.time()
+    b = Body(name, kind, draw=int(kw.get("draw", 1)), body=kw.get("body", "T"), ncold=int(kw.get("ncold", 40000)), L=int(kw.get("L", 4)), quiet=kw.get("quiet", "1") == "1", move=float(kw["move"]) if "move" in kw else None)
+    print("%s set %s %s: R_h %.3f kpc, stars %.2e, cold %.3e Msun out to %.3f kpc, step %.3f Myr, l up to %d" % (name, kind, where, b.Rh, b.z["stars"], b.mcold, b.rend, dtm, b.L), flush=True)
+    if where == "host":
+        h = Host(); b.into_host(h); print("host: edge %.1f kpc, settled %.3e, cold inside 300 kpc %.3e Msun; start at %.0f kpc with %.1f km/s for a near point of %.0f" % (h.edge, h.Mset[-1], h.Mset[-1] + h.Mloose[-1], b.z["far"], b.pt[1][1], b.z["near"]), flush=True)
+    out = b.run(gyr, dtm, look=float(kw.get("look", .1)))
+    if where == "host": print("near point: the body %.2f kpc, the single point %.2f (asked %.0f); largest distance from the point %.3f kpc = %.4f of its distance from the host" % (b.rmin, b.pmin, b.z["near"], max(o["off"] for o in out), max(o["off"] / o["R"] for o in out)))
+    else: print("middle moved at most %.4f R_h" % (max(o["off"] for o in out) / b.Rh))
+    print("half-light %.4f to %.4f; spread %.3f to %.3f; inner cold %.4e to %.4e; counts %s; %.0f s" % (out[0]["rh"], out[-1]["rh"], out[0]["sp"], out[-1]["sp"], out[0]["cold"], out[-1]["cold"], b.count, time.time() - t0))
+    if "out" in kw: json.dump(dict(set=kind, name=name, where=where, gyr=gyr, dt=dtm, kw=kw, sec=time.time() - t0, out=out), open(kw["out"], "w"))
 
 
 if __name__ == "__main__": main()
