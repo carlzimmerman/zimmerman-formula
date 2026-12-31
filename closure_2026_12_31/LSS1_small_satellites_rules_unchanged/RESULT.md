@@ -1,4 +1,4 @@
-# LSS1 result so far. Question 1: by the rules' own recipe the small satellites are TOO LIGHT, in two programs. Question 2, the motion, is still running
+# LSS1 result. Question 1: by the rules' own recipe the small satellites are TOO LIGHT, in two programs. Question 2, the motion, does not count: the program is at fault. Step 0: LTF1's 104 graded runs recount the same, and no capped loop ever stopped at its cap
 
 2026-12-31. [Frozen page](FROZEN_CRITERIA.md) cecd67148c, alone, before any program of its two questions; [departures](DEPARTURES.md); [program](lss1_weight.py) and [what it printed](lss1_weight.out); blind second program [LSS1B](../LSS1B_blind_weight/RESULT_BLIND.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. **Alt only.** Cold dark energy, never a particle.
 
@@ -41,10 +41,18 @@ Measured spread of star speeds over predicted, middle of 26 (G is its logarithm)
 - Not blind: the page says that a rough sum had shown the outcome before it was frozen. The lines are FWT1's, fixed a week earlier.
 - The stars are Hernquist spheres because the rules page has them so. Real dwarfs are nearer to Plummer balls, and that row is worse for the letter.
 
-## Step 0 of the brief, so far
+## Step 0 of the brief
 
 - **The threshold of set J's guard.** The second program of LTF1, which made every run of its grade, tests the sum S^2 against 100, as the page writes it (line 206). The fault reported for LTS2 and LTS3 is in the first program and does not touch LTF1's grade.
-- **The capped loops.** All 104 graded runs are being run again with counters in a copy ([program](step0_caps.py)). The result goes here when they are done.
+- **The capped loops: neither ever stopped at its cap.** All 104 graded runs of LTF1 were run again with counters in a copy ([program](step0_caps.py), [what it printed](step0_caps.out), finished 17:45 EST on 31 December):
+
+```
+runs counted: 104 of 104 | the same as the graded run in every number: 104
+held loop: 115408 calls, 0 stopped at the cap of 500 passes, most passes in any call: 21
+middle loop: 0 calls stopped at the cap of 100 passes
+```
+
+  Every run gives its graded numbers again to the last digit. Step 0 changes nothing in LTF1's grade.
 
 Termination line: LSS1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
 
@@ -72,4 +80,8 @@ The other lane on the same job found that LTF1's second program, on which both l
 
 The frozen page's known answer K4 saw the symptom: the orbit's inner radius is off by more than 2 per cent for four of the seven voting satellites, so fewer than four vote and the letter is NOT EVALUABLE. The cause goes further than K4, though: no run of question 2 in this lane is to be read as a test of the rules in motion, for any satellite or either set. `lss1_grade.out` is kept as it fell (commit 551c2fad20, fixed before the other lane was opened).
 
-The runs are not repeated here. The other lane's second asking, with the grid on all the mass, is the one that counts, and it needs a second program that does not build on the same grid. Question 1 uses no program of motion and stands as written. LTF1's own graded runs, whose bodies are 93 per cent cold charge, have not been checked for this fault.
+The runs are not repeated here. The other lane's second asking, with the grid on all the mass, is the one that counts, and it needs a second program that does not build on the same grid. Question 1 uses no program of motion and stands as written. LTF1's own graded runs, whose bodies are 93 per cent cold charge, were checked for this fault by the other lane (LTC1), which reported them not touched; its page is not opened from this lane until the second program for the satellites (LSS2) has fixed its grade.
+
+## What landed by itself (17:45 EST on 31 December)
+
+`lss1_finish.py` ended both queues. `step0_caps.out` is the recount above. `lss1_grade.out` and `lss1_grade.json` now hold all 74 runs of question 2; they are kept as they fell and, for the reason given above, are not to be read as a test of the rules in motion. Set J's runs in the host were not made: by the frozen page they wait for at least four voting satellites to keep known answer K1 alone under set J, and none did.
