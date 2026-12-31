@@ -182,7 +182,7 @@ class Body:
         s.smin, s.sden = .1 * s.Rh, .1 * s.Rh; s.host = None; s.pt = None; s.t = 0.; s.H = Harm(L) if L else None
         s.meetings = kind in "PJ"; s.limit = kind in "PN"; s.move = move if move is not None else (.25 if kind == "J" else .5)
         s.count = dict(own=0, own_touch=0, host=0, host_touch=0, let_go=0, joinG=0, toC=0, broke=0, guard=0); s.warm = s.paid = s.thrown = 0.
-        s.sab = sab; s.fast = True; s.wk = None; s.nbl = None; s.nbt = 0.; s.nbref = 1e-3 * GYR; s.shaped = kind == "J"; s.hs = np.tile(np.eye(3), (len(s.m), 1, 1)); s.has = np.zeros(len(s.m), bool); s.S2 = (0., 0.)
+        s.sab = sab; s.fast = True; s.wk = None; s.wfield = False; s.nbl = None; s.nbt = 0.; s.nbref = 1e-3 * GYR; s.nbskin = .2; s.nbn = 0; s.shaped = kind == "J"; s.hs = np.tile(np.eye(3), (len(s.m), 1, 1)); s.has = np.zeros(len(s.m), bool); s.S2 = (0., 0.)
         if kind != "O": s.set_spheres()
 
     def into_host(s, host):
@@ -255,7 +255,8 @@ class Body:
             return out[sel], float((A0 * A0 / (4 * math.pi * G)) * (s.wr * dens).sum()), ext
         def unit(v): q = np.sqrt((v * v).sum(-1)); return q, v / np.maximum(q, 1e-300)[..., None]
         if isG.any():
-            pg = (A0 * (E_of_D(D1) - wall(D1)))[isG, None] * n[isG]
+            hD = (.5 * G * m / (rs * rs * A0))[isG]; Dm = D1[isG]    # each bit raises the round field by 2 hD at its own distance; the push on it is the exact slope of F across that step,
+            pg = (A0 * ((U_of_D(Dm + hD) - B * S_of_D(Dm + hD)) - (U_of_D(Dm - hD) - B * S_of_D(Dm - hD))) / (2 * hD))[:, None] * n[isG]   # not E - b S' at its middle: E has a sharp bend at D0 and where its two branches meet
             if energy:                               # the round part of F, shell by shell between the bits in G, and its tail beyond the last one
                 rg = rs[o][isG[o]]; Mi = np.cumsum(m[o][isG[o]]); f_ = lambda M_, r_: r_ * r_ * (U_of_D(G * M_ / (r_ * r_ * A0)) - B * S_of_D(G * M_ / (r_ * r_ * A0)))
                 tail = rg[-1] * np.geomspace(1., max(1.001, 1.01 * math.sqrt(G * Mi[-1] / (rg[-1]**2 * A0) / (.5 * D0))), 400); ft = f_(Mi[-1], tail)
@@ -277,7 +278,10 @@ class Body:
             if s.sab == "pull": pg = -pg             # sabotage: a push that pulls
             a[isG] += pg
             if s.shaped:
-                aj, ej = s.shapes(D1, flow); a += aj
+                if s.wfield: Dw = D1                 # the letter of section 6: the stiffness W from the round field as it stands at the bit
+                else:                                # as run: W from the field the bit has AT REST under the round pull it feels now (the same thing for a body at rest; see PLAN.md)
+                    Eb = G * (w["Ma"] if fast else Ma) / (rs * rs * A0); Dw = np.maximum(D0, Eb / (1 + Eb)) + EPS * Eb
+                aj, ej = s.shapes(Dw, flow); a += aj
                 if energy: en["J"] = ej
         if anyC and s.L:                             # bits in C: the host's own part bit by bit (below), and here what the body's bits in C add to it
             def Vc(Dc, Xn):
@@ -291,14 +295,26 @@ class Body:
         return (a, en) if energy else a
 
     # ------------------------------------------------------------ set J: a cold part that remembers its shape (RULES section 6)
+    def lists(s, car):
+        """The 16 nearest carriers of every carrier. Made afresh for all of them every s.nbref (a million years). Between, at every call, made afresh for each bit that has
+        moved, against the middle, by more than s.nbskin of the reach of its list since the list was made; that has such a bit in its list; that has a bit in its list
+        which carries no more; or that has begun to carry. (Lists a million years old are too old in the smallest bodies: their innermost bits cross their neighbours'
+        distance in half a million years, and a list that has drifted apart gives a wrong flow and a volume many times too large.)"""
+        N = len(s.m); idx = np.flatnonzero(car); rel = s.x - s.cen
+        if s.nbl is None or not (0. <= s.t - s.nbt < s.nbref):
+            s.nbl = np.full((N, 16), -1, np.int64); s.nbt = s.t; s.nbx = rel.copy(); s.nbd = np.zeros(N)
+            if len(idx) > 40: dd, ii = cKDTree(s.x[idx]).query(s.x[idx], k=17); s.nbl[idx] = idx[ii[:, 1:]]; s.nbd[idx] = dd[:, -1]
+            return
+        if s.nbskin is None or len(idx) <= 40: return
+        mv = np.zeros(N, bool); dx = rel[idx] - s.nbx[idx]; mv[idx] = (dx * dx).sum(1) > (s.nbskin * s.nbd[idx])**2
+        nb = s.nbl[idx]; nbc = np.maximum(nb, 0); need = mv[idx] | (nb[:, 0] < 0) | (mv[nbc] | ~car[nbc]).any(1)
+        if need.any(): q = idx[need]; dd, ii = cKDTree(s.x[idx]).query(s.x[q], k=17); s.nbl[q] = idx[ii[:, 1:]]; s.nbd[q] = dd[:, -1]; s.nbx[q] = rel[q]; s.nbn += int(need.sum())
+
     def shapes(s, D1, flow=0.):
         """Bits in G at or below 30 km/s carry the metric h of their shape, 1 when set. The flow carries it, dh/dt = -(L^T h + h L), L = dv/dx from the neighbours
         that carry a shape. Shape energy: volume x W x S^2. The force is the partner of the flow, pair by pair. Returns accelerations and the energy.
-        The neighbours: the 16 nearest that carried a shape when the lists were last made (every million years); of those, the ones that carry one now."""
-        N = len(s.m); w = s.v - s.vcen; car = (s.k == CG) & ((w * w).sum(1) <= 900.)
-        if s.nbl is None or not (0. <= s.t - s.nbt < s.nbref):
-            idx = np.flatnonzero(car); s.nbl = np.full((N, 16), -1, np.int64); s.nbt = s.t
-            if len(idx) > 40: x = s.x[idx]; s.nbl[idx] = idx[cKDTree(x).query(x, k=17)[1][:, 1:]]
+        The neighbours: the 16 nearest carriers, from the lists kept by lists(); of those, the ones that carry a shape now."""
+        N = len(s.m); w = s.v - s.vcen; car = (s.k == CG) & ((w * w).sum(1) <= 900.); s.lists(car)
         car &= s.nbl[:, 0] >= 0; s.has &= car; Wd = np.where(car, (A0 * A0 / (4 * math.pi * G)) * U_of_D(D1), 0.); out = np.zeros((N, 3))
         if s.fast and KERN is not None:
             res = np.zeros(6); KERN.k_shapes(N, 16, np.ascontiguousarray(s.x, float), np.ascontiguousarray(s.v, float), s.nbl, car.astype(np.uint8), s.hs, s.has.astype(np.uint8), float(flow), np.ascontiguousarray(s.cen, float), Wd, 1. / s.m, out, res)
@@ -432,7 +448,8 @@ class Body:
     def read(s):
         d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); st = s.k == STAR; rp = np.sqrt(d[:, 0]**2 + d[:, 1]**2); inn = st & (rp < s.Rh); wz = s.v[inn, 2] - s.vcen[2]; cold = ~st; q = s.state(); isG = s.k == CG; nG = max(int(isG.sum()), 1)
         radii = np.array([4 / 3, 10 / 3, 10., 100 / 3, 100.]) * s.Rh; off = s.cen - (s.pt[0] if s.pt is not None else 0.)
-        return dict(t=s.t / GYR, off=float(np.sqrt((off**2).sum())), R=float(np.sqrt((s.cen**2).sum())), rh=float(np.median(rp[st])), sp=float(np.sqrt((wz * wz).mean())) if inn.sum() > 5 else 0.,
+        com = np.average(s.x, 0, s.m) - (s.pt[0] if s.pt is not None else 0.)       # the centre of mass of all bits, wherever they have gone
+        return dict(t=s.t / GYR, off=float(np.sqrt((off**2).sum())), com=float(np.sqrt((com**2).sum())), R=float(np.sqrt((s.cen**2).sum())), rh=float(np.median(rp[st])), sp=float(np.sqrt((wz * wz).mean())) if inn.sum() > 5 else 0.,
                     r3=float(np.median(r[st])), cold=float(s.m[cold & (r < 4 / 3 * s.Rh)].sum()), all=[float(s.m[r < x].sum()) for x in radii], stars=[float(s.m[st & (r < x)].sum()) for x in radii],
                     share=[float((s.k[cold] == j).mean()) for j in (CG, CC, CX)], rest=float(q["restG"][isG].sum() / nG), held=float(q["held"][isG].sum() / nG), count=dict(s.count), warm=s.warm, paid=s.paid, S2=s.S2, thrown=s.thrown)
 

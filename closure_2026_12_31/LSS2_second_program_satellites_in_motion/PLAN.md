@@ -1,6 +1,6 @@
 # LSS2 plan: what the program does that the rules and the two pages do not say
 
-Kept up to date as it is decided. Nothing here is a result; no satellite has been run in the host for a grade. Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+Kept up to date as it is decided. Nothing here is a result; no satellite has been run in the host for a grade (one test orbit while building, departure 3). Information only; adopts nothing; no gate word moves; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
 
 ## Where the build stands (31 December, evening)
 
@@ -11,16 +11,34 @@ Kept up to date as it is decided. Nothing here is a result; no satellite has bee
 | d | pull and push that are not round, to l = 4 | done; check C1 passes |
 | c | set J's shapes | done; check C4 passes |
 | e | compiled inner loops (lss2_kernel.c), queue (lss2_queue.py) | done; the kernel equals the reference lines to 1e-13 |
-| | step test of the frozen page | running |
-| | grader for the known answers and the votes | being written |
+| | grader (lss2_grade.py), driver for the lists after the step test (lss2_drive.py) | done |
+| | step test of the frozen page | first try stopped (set J, below); run again with the program as it now stands |
 
-Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; `lss2_checks.py` checks C1 to C5 with their output `lss2_checks.out`; `lss2_queue.py` runs a list of jobs side by side, each list from a copy of the program text taken when the list starts; `lss2_grade.py` sets the outputs against the lines; `lss2_try.py` short lone-body trials used while building.
+Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; `lss2_checks.py` checks C1 to C5 with their output `lss2_checks.out`; `lss2_queue.py` runs a list of jobs side by side, each list from a copy of the program text taken when the list starts; `lss2_grade.py` sets the outputs against the lines; `lss2_drive.py` runs the lists after the step test in the page's order with nobody watching, grades each known answer into `_external_data/lss2/grade_*.out`, and stops where the page says to stop; `lss2_try.py` short lone-body trials used while building.
 
 ## Departures from the frozen page, all made before any run in the host for a grade
 
 1. **Fixed spheres for rings.** The page describes harmonics "on rings of equal bit count". Built that way, the force was not the slope of any energy: a lone Draco heated (99.6 to 95.9 per cent of its bits at rest in 100 million years, meetings off), and with wider rings blew up. The lumps are now laid on spheres at fixed distances from the middle and the force is the exact slope of the energy on them (below). Known answer 1 could not hold without this.
 2. **Cold bits are laid with evenly spread directions,** not drawn at random (below, with the measured reason).
 3. **One test orbit was run before the step test,** while the program was being built: Draco in the host, meetings off, 0.2 million years a step, 1.3 billion years. It is not known answer 2, which is run again at the step the test finds. It showed: near point 53.00 kpc for the body and for a single point (asked 53); largest distance between them 0.006 kpc; half-light radius 0.231 to 0.239, spread 4.85 to 5.28.
+4. **Set J's stiffness W is not taken by the letter of RULES section 6.** The rule: shape energy = volume x W x S^2 with W = a0^2/(4 pi G) U(D1), D1 the round field at the bit, and the slopes of W left out of the force. Run so, lone bodies do not hold in this program (trials below). Why: a small satellite's cold part sits where U = (D1 - D0)^2 / (2 eps) and D1 - D0 is 0.3 per cent of D0. A breath of 0.1 per cent in size changes W by its own size; the shapes' own forces move D1; and with the slope of W left out nothing pays for the change. Wherever shapes are strained the stiffness feeds itself. **As run: W = a0^2/(4 pi G) U(D), D the field the bit has AT REST under the round pull it feels now** (E = pull/a0, D = max(D0, E/(1+E)) + eps E, section 3). For a body at rest this is the rule's own W. It follows the body as it loses mass, and it does not answer to the shapes' forces. The letter is kept in the program (`wfield = True`) so the trials can be repeated. **Set J's word in this lane is the word of this reading, not of the letter.**
+5. **The shapes' neighbour lists are kept fresh bit by bit,** not remade every million years as first built (below). The rule speaks of the neighbours that carry a shape, which means the neighbours now; lists a million years old were a saving of time that fails in the smallest bodies, whose innermost bits cross their neighbours' distance in half a million years.
+6. **Trials on lone bodies were run before the step test,** to find 4 and 5: lone Segue 1, Willman 1, Tucana 4, Draco and Fornax, sets J and P, 60 to 800 million years, steps 0.025 to 0.4 million years. They are not known answer 1, which is run at the step the test finds. The share of the bits in G at rest, set J, lone, at 0.1 million years a step unless said:
+
+| reading | Segue 1 | Willman 1 | others |
+|---|---|---|---|
+| the letter, lists every million years | 0.22 at 40, 0.00 at 60 (at a step of 0.025: 0.16 at 50, 0.01 at 75) | not run | Draco 0.95 at 700 (steps 0.1 and 0.2), 0.93 at 330 (step 0.33) |
+| the letter, D1 smoothed over 2,000 bits in the order of distance | 0.87 at 40, 0.00 at 80 | 0.92 at 40, 0.03 at 80 | Draco 0.99 at 120 |
+| the same, and D1 averaged over 20 (80) million years of the bit's path | 0.01 at 100 (0.74 at 100, 0.01 at 200) | 0.01 at 100 | Tucana 4 0.99 and Draco 0.98 at 300 |
+| the letter, each shape keeping the W of the moment it was set | 0.00 at 100 | 0.03 at 100, 0.00 at 200 | Tucana 4 0.99 and Draco 0.97 at 300 |
+| the letter, lists fresh | 0.86, 0.75, 0.69, 0.62 at 100, 200, 300, 400 | 0.75 at 300 | Draco 0.94 at 660 (step 0.33) |
+| W frozen as laid at the start | 0.99 at 300 | | |
+| **as run (4 and 5)** | **0.97 at 100 to 400, flat; 0.96 flat at a step of 0.2; 0.89 falling to 0.84 at 0.4** | **0.96, flat** | Draco 0.93 at 660 (step 0.33) |
+| set P, for comparison | 0.97 falling to 0.95 at 400; 0.95 to 0.90 at a step of 0.4 | | |
+
+   With W frozen as laid a lone body holds, but a body that loses mass in the host would keep a stiffness it no longer has; that reading was not taken. All these trials were run with the round push taken at the middle of a bit's step, before it was made exact ("Push, round part" below); the step test is run with the program as it now stands and is the check on the row "as run".
+7. **The first step test was stopped** when lone Segue 1 in set J flew apart (its middle 26 R_h away after 1 billion years). Its outputs are kept in `_external_data/lss2/step_first_try_spoiled/` and are used for nothing.
+8. **Tried and dropped: the round push with every bit spread over the finest length (0.1 R_h).** It takes away the steps of the round field (below, "Push, round part"), but the pull is not spread, so below that length the cold bits fall together: lone Segue 1 in set P stood at 0.90 at rest after 300 million years against 0.96, and its innermost bits were no quieter. The round push stays bit by bit.
 
 ## Decided
 
@@ -28,7 +46,7 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 **Pull.** Exact sums in the order of distance from the middle. Round part: the mass strictly inside each bit's own distance. Lumps: harmonics l = 1 to 4, each bit against every other, the inner one's r^l over the outer one's r^(l+1). No rings and no grid. Softening as the page says: inside 0.1 R_h the distance is taken as 0.1 R_h. The net pull of the body on itself is taken out, so it cannot pull itself along.
 
-**Push, round part.** a0 [E(D1) - b S'(D1)] outward on each bit in G, D1 from the bits in G inside its own distance, half of the bit itself counted. This is the exact step of the round energy across the bit's own shell.
+**Push, round part.** Each bit in G raises the round field at its own distance by one step, from D- (the bits in G strictly inside) to D+ (itself added). The push on it is a0 times [f(D+) - f(D-)] / (D+ - D-), f = U - b S: the exact slope of the round energy as the bit moves. As first built it was a0 [E - b S'] at the middle of the step, which is the same thing only where E is straight; E bends sharply at D0 and where its two branches meet (near R_h in Draco), and there the push missed the slope by up to 1.6 per cent (found by check C1 when its test bits were chosen anew). The round field still steps by one part in (bits inside) whenever two bits change order, and the push answers 333 times over: the innermost few hundred cold bits jostle each other (lone Segue 1, set P: the cold bits inside 0.3 R_h move at about 0.6 km/s where the rest move at 0.1). This is the grain of this program; sets P and J and the lone twin all carry it alike.
 
 **Push, lumps.** The energy F of RULES section 2 is laid on fixed spheres about the middle (one for every 128 cold bits where they start, then spaced 5 per cent wider each out to 2.3 times the edge) and 200 directions on each (10 by 20, Gauss). The field of the bits in G on a sphere comes from their sums inside and outside it, each bit spread over one spacing of the spheres with a smooth ramp. **The force on a bit is the exact slope of that energy with respect to the bit,** worked out backwards from the spheres to the bits. Sums over the bits are taken sphere by sphere first and then inward or outward over the spheres, so that no small sum is the difference of two large ones. So motion, pull and push together keep one energy, and a lone body is not heated by the way the push is worked out.
 
@@ -52,9 +70,9 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 **Set J's shapes (RULES section 6), as read here.**
 - A bit carries a shape if it is in G and its speed about the middle is 30 km/s or less. Stars carry none.
-- dv/dx at a bit: the weighted least-squares fit to its neighbours' velocities (exact for any flow that is linear in place; a rigid turn gives an exact turn). Neighbours: the 16 nearest that carried a shape when the lists were last made, which is every million years; of those, the ones that carry one now. A bit with fewer than 6 keeps its shape and takes no part until it has more. A bit that begins to carry between two lists waits for the next list.
+- dv/dx at a bit: the weighted least-squares fit to its neighbours' velocities (exact for any flow that is linear in place; a rigid turn gives an exact turn). Neighbours: the 16 nearest carriers, of which the ones that carry a shape now are used. The lists are made afresh for all bits every million years, and between, at every step, for each bit that has moved against the middle by more than a fifth of the reach of its list, that has such a bit in its list, that has a bit in its list which carries no more, or that has begun to carry. A bit with fewer than 6 keeps its shape and takes no part until it has more.
 - Through one step h becomes A^T h A with A = (1 - L dt/2)(1 + L dt/2)^-1.
-- Volume of the bit: the sphere to its farthest neighbour, shared among the neighbours. W from D1 at the bit, as section 2 gives it for the round part.
+- Volume of the bit: the sphere to its farthest neighbour, shared among the neighbours. W: departure 4 above.
 - **The force is the partner of the flow and nothing more:** the work the forces do on any small motion of the bits equals the loss of shape energy when the shapes are carried through that motion with places held. The slopes of the volume and of W are left out, as the rules say. The turning of the direction n with the bit's place is left out too; the rules do not name it, and it is not part of the flow.
 - A meeting above 30 km/s that changes a speed or a kind sets the shapes of its bits afresh. The guard at S^2 = 100 counts its acts and adds up the shape energy thrown away; both are in every run's output.
 
@@ -70,7 +88,7 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 ## Checks (lss2_checks.py, output in lss2_checks.out)
 
-- **C1 forces: PASS.** Single bits moved by a fifth of the gap to the nearest bit in distance, five bodies (as laid, squashed by 3 per cent, random directions, and two of them in the host at 200 kpc): the pull misses the slope of its energy by at most 0.0008 of its size, the push by at most 0.0053 (line 0.01). A first run of this check failed by up to 40 per cent. The forces were right; the energy was rounded: the sums of the bits outside a sphere were taken as the difference of two sums 10^7 times larger.
+- **C1 forces: PASS.** Single bits moved by a fifth of the gap to the nearest bit in distance, five bodies (as laid, squashed by 3 per cent, random directions, and two of them in the host at 200 kpc): the pull misses the slope of its energy by at most 0.0006 of its size, the push by at most 0.0073 (line 0.01). The test bits are drawn from those with more room than the median to their nearest bit in distance, so that the shift is not lost in rounding. A first run of this check failed by up to 40 per cent. The forces were right; the energy was rounded: the sums of the bits outside a sphere were taken as the difference of two sums 10^7 times larger.
 - **C2 held: PASS.** 100,000 light bits 3 per cent under and over escape: all told right. A clump at 1,000 km/s: none held.
 - **C3 meetings: PASS.** 20,000 own pairs and 20,000 meetings with the host, sets P and J: every outcome equals the rules typed out a second time, one meeting at a time (45 and 12 kinds of outcome met). Momentum kept to 1e-19; motion, warmth and height balance to 1e-16. Rates within 1.5 per cent of the density laid down, and within 0.2 per cent for the host's.
 - **C4 set J: PASS.** Shapes strained to S^2 = 0.8 in the mean: the loss of shape energy equals the work of the forces to 5e-6 or better (line 1e-3), on three bodies, kernel and reference; the net force is 1e-17 of the sum of sizes; a turn of the whole body through 2 radians changes the shape energy by 3e-10 of itself.

@@ -120,7 +120,8 @@ def c1():
         if where: b.host = host; b.x += np.array([where, 0, 0]); b.cen = b.cen + np.array([where, 0, 0])
         cen = b.cen.copy(); g = b.k == CG; rng = np.random.default_rng(3); a = b.acc(raw=True); b.k[g] = CX; ag = b.acc(raw=True); b.k[g] = CG; ap = a - ag
         if where: ag = ag - host.acc(b.x)
-        d = b.x - cen; r = np.sqrt((d * d).sum(1)); n = d / r[:, None]; rsort = np.sort(r); pick = np.concatenate([rng.choice(np.flatnonzero(g & (r > .2 * b.Rh)), 16, replace=False), rng.choice(np.flatnonzero(~g & (r > .2 * b.Rh)), 4, replace=False)]); worstW = worstF = 0.
+        d = b.x - cen; r = np.sqrt((d * d).sum(1)); n = d / r[:, None]; rsort = np.sort(r); jj = np.clip(np.searchsorted(rsort, r), 1, len(r) - 2); gaps = np.minimum(r - rsort[jj - 1], rsort[jj + 1] - r); roomy = (r > .2 * b.Rh) & (gaps > np.median(gaps))   # a bit with a neighbour at almost its own distance has no room for the shift
+        pick = np.concatenate([rng.choice(np.flatnonzero(g & roomy), 16, replace=False), rng.choice(np.flatnonzero(~g & roomy), 4, replace=False)]); worstW = worstF = 0.
         for i in pick:
             j = np.searchsorted(rsort, r[i]); gap = min(r[i] - rsort[j - 1], rsort[j + 1] - r[i]); t1 = np.cross(n[i], [0, 0, 1.]); t1 /= np.sqrt((t1**2).sum()); t2 = np.cross(n[i], t1); sl = np.zeros((3, 2)); want = np.zeros((3, 2))
             for c_, (dvec, h) in enumerate(((n[i], .2 * gap), (t1, b.Rh / 5000), (t2, b.Rh / 5000))):
