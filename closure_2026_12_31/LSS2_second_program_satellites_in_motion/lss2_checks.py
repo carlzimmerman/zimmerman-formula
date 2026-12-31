@@ -133,5 +133,50 @@ def c1():
     return ok
 
 
+def c4():
+    """set J: the force against the slope of the shape energy, momentum, and a body that turns as a whole.
+    Shapes are first carried through a made-up flow that strains them by about 30 per cent. Then every bit is given a made-up small velocity, smooth part and rough part;
+    the shapes are carried forward and backward through a short time with places held, and the change of the energy is set against the work of the forces."""
+    ok = True
+    for name, fast in (("draco_1", True), ("draco_1", False), ("fornax_1", True), ("segue_1", True)):
+        b = lss2.Body(name, "J"); b.fast = fast; b.middle(); rng = np.random.default_rng(5); N = len(b.m); d = b.x - b.cen; r = np.maximum(np.sqrt((d * d).sum(1)), b.smin); o = np.argsort(r, kind="stable")
+        mG = np.where(b.k == CG, b.m, 0.); Mg = np.empty(N); Mg[o] = np.cumsum(mG[o]) - mG[o]; D1 = G * (Mg + .5 * mG) / (r * r * A0); b.vcen = np.zeros(3)
+        def field(amp, rough): return amp * (d @ rng.normal(size=(3, 3)) + b.Rh * np.sin(d @ rng.normal(size=(3, 3)) * 3 / b.Rh) + rough * b.Rh * rng.normal(size=(N, 3)))
+        b.shapes(D1); b.v = field(.15, 0.); b.shapes(D1, 1.); hs0 = b.hs.copy(); S2 = b.S2
+        b.v = field(1., .3); a, E0 = b.shapes(D1); power = float((b.m[:, None] * a * b.v).sum()); eps = 1e-4; Es = []
+        for sg in (1, -1): b.hs = hs0.copy(); Es.append(b.shapes(D1, sg * eps)[1])
+        slope = (Es[0] - Es[1]) / (2 * eps); miss = abs(slope + power) / abs(power); net = float(np.sqrt(((b.m[:, None] * a).sum(0)**2).sum()) / (b.m * np.sqrt((a * a).sum(1))).sum())
+        b.hs = hs0.copy(); om = np.array([.3, -.5, .8]); om /= np.sqrt((om**2).sum()); Wm = np.array([[0, -om[2], om[1]], [om[2], 0, -om[0]], [-om[1], om[0], 0]]); dt = .04; Rc = (np.eye(3) + .5 * dt * Wm) @ np.linalg.inv(np.eye(3) - .5 * dt * Wm)
+        for _ in range(50): b.v = (b.x - b.cen) @ Wm.T; b.shapes(D1, dt); b.x = b.cen + (b.x - b.cen) @ Rc.T
+        b.v = np.zeros((N, 3)); E1 = b.shapes(D1)[1]; turn = abs(E1 / E0 - 1); good = miss < 1e-3 and net < 1e-10 and turn < 1e-6; ok &= good
+        print("c4 %-9s %s %s: shapes strained to S^2 %.3f in the mean, %.2f at most; slope of the shape energy %+.5e against the work of the forces %+.5e, miss %.1e (line 1e-3); net force %.1e of the sum of sizes; after a turn of 2 radians the energy changed by %.1e of itself; the guard at S^2 = 100 acted on %d bits while the shapes were strained" % (
+            name, "kernel   " if fast and lss2.KERN is not None else "reference", "PASS" if good else "FAIL", S2[0], S2[1], slope, -power, miss, net, turn, b.count["guard"]), flush=True)
+    return ok
+
+
+def c5():
+    """the compiled kernel against the reference lines: forces, energies and shapes on six bodies"""
+    import time
+    ok = True; h = lss2.Host(); rng = np.random.default_rng(2)
+    def both(b, tag, flow=0.):
+        out = []
+        for fast in (False, True):
+            b.fast = fast; keep = b.hs.copy(), b.has.copy(), dict(b.count), b.thrown; t0 = time.time(); a, en = b.acc(energy=True, flow=flow); out.append((a, en, b.hs.copy(), time.time() - t0, b.count["guard"]))
+            if not fast: b.hs, b.has, b.count, b.thrown = keep[0], keep[1], keep[2], keep[3]
+        (a0, e0, h0, t0, g0), (a1, e1, h1, t1, g1) = out; da = float(np.abs(a1 - a0).max() / np.sqrt((a0 * a0).sum(1)).max()); de = max(abs(e1[k] - e0[k]) / max(abs(e0[k]), 1e-300) for k in e0); dh = float(np.abs(h1 - h0).max())
+        good = da < 1e-9 and de < 1e-9 and dh < 1e-9 and g0 == g1
+        print("c5 %-48s %s: forces differ by %.1e of the largest, energies by %.1e, shapes by %.1e; the guard acted on %d and %d bits; %.3f s against %.3f s" % (tag, "PASS" if good else "FAIL", da, de, dh, g0, g1, t0, t1), flush=True); return good
+    if lss2.KERN is None: print("c5: no kernel loaded; the reference lines are what runs"); return True
+    b = lss2.Body("draco_1", "N"); b.middle(); ok &= both(b, "lone, as laid")
+    b.x = b.x * np.array([1.03, .97, 1.]); b.middle(); ok &= both(b, "lone, squashed by 3 per cent")
+    b = lss2.Body("draco_1", "N", L=0); b.middle(); ok &= both(b, "lone, round part only")
+    for R in (80., 200.):
+        b = lss2.Body("fornax_1", "P"); b.z = dict(b.z, far=R); b.into_host(h); b.x = (b.x - b.cen) * np.array([1.02, 1., .98]) + b.cen; b.middle(); b.k[40000:42000] = CC; b.k[42000:43000] = CX; ok &= both(b, "in the host at %.0f kpc, bits in C and broken" % R)
+    b = lss2.Body("draco_1", "J"); b.z = dict(b.z, far=200.); b.into_host(h); b.middle(); d = b.x - b.cen; v0 = b.v.copy(); b.acc(); b.v = v0 + .15 * (d @ rng.normal(size=(3, 3))); b.acc(flow=1.)
+    b.v = v0 + d @ rng.normal(size=(3, 3)) + .05 * rng.normal(size=d.shape); b.k[4000:4400] = CX; ok &= both(b, "set J in the host, shapes strained, one step of flow", flow=.01)
+    b.v = v0 + 1.5 * d @ rng.normal(size=(3, 3)); ok &= both(b, "set J, a flow that takes many beyond the guard", flow=1.)
+    return ok
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["c1", "c2", "c3"]; res = {w: globals()[w]() for w in which}; print("ALL PASS" if all(res.values()) else "SOME FAIL", res)
+    which = sys.argv[1:] or ["c1", "c2", "c3", "c4", "c5"]; res = {w: globals()[w]() for w in which}; print("ALL PASS" if all(res.values()) else "SOME FAIL", res)

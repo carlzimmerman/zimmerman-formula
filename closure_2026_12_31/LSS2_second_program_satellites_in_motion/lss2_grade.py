@@ -1,0 +1,142 @@
+"""LSS2: reads the outputs of lss2_queue.py and sets them against the lines of the frozen page.
+
+    python3 -B lss2_grade.py step | lone | orbit | c6 | main | k2
+
+Each part prints what it found and PASS or FAIL against its own line; 'main' prints the count and the word by SSF1's lines."""
+import os, sys, json, math, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.normpath(os.path.join(HERE, "..", "..", "_external_data", "lss2"))
+THREE = ("draco_1", "segue_1", "fornax_1")
+
+
+def load(which, tag):
+    f = os.path.join(OUT, which, tag + ".json")
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def step():
+    """the largest step for which half the step moves the inner mass (all mass inside 4/3 R_h) of a lone body by less than 0.01 dex in 1 billion years"""
+    steps = (.8, .4, .2, .1); worst = {}; missing = 0
+    print("inner mass of a lone body after 1 billion years, Msun, by step in million years; then the move against half the step, dex")
+    for name in THREE:
+        for kind in "PJ":
+            M = {}
+            for dt in steps:
+                z = load("step", "%s_%s_%g" % (name, kind, dt))
+                if z is None: missing += 1
+                else: M[dt] = z["out"][-1]["all"][0]
+            mv = {dt: abs(math.log10(M[dt] / M[dt / 2])) for dt in steps[:-1] if dt in M and dt / 2 in M}
+            for dt, v in mv.items(): worst[dt] = max(worst.get(dt, 0.), v)
+            print("  %-9s set %s   %s   moves: %s" % (name, kind, "  ".join("%g: %.4e" % (dt, M[dt]) for dt in steps if dt in M), "  ".join("%g: %.4f" % (dt, mv[dt]) for dt in steps[:-1] if dt in mv)))
+    if missing: print("%d runs are not there yet; no step is named" % missing); return
+    good = [dt for dt in steps[:-1] if worst[dt] < .01]
+    print("largest move over the three bodies and two sets: %s (line 0.01)" % "  ".join("%g: %.4f" % (dt, worst[dt]) for dt in steps[:-1]))
+    print("STEP = %g Myr" % max(good) if good else "no step of 0.2 million years or more holds the line; a shorter one must be tried")
+
+
+def mean3(z, key, at=None):
+    """mean of three looks: the last three, or the three about the time 'at' (billion years)"""
+    o = z["out"]; sel = o[-3:] if at is None else sorted(o, key=lambda q: abs(q["t"] - at))[:3]
+    return sum(q[key] for q in sel) / len(sel)
+
+
+def lone():
+    """known answer 1: a lone body stays where it is: its middle moves by less than 0.1 R_h in 5 billion years, sets P, J and ordinary"""
+    import lss2
+    S = lss2.sats(); ok = True; n = 0
+    for name in THREE:
+        for kind in "PJO":
+            z = load("lone", "%s_%s" % (name, kind))
+            if z is None: print("  %-9s set %s: not there yet" % (name, kind)); ok = False; continue
+            mv = max(q["off"] for q in z["out"]) / S[name]["Rh"]; good = mv < .1 and z["out"][-1]["t"] > 4.99; ok &= good; n += 1
+            print("  %-9s set %s  %s: middle moves at most %.4f R_h (line 0.1); half-light %.4f at 1 and %.4f at 5 billion years, spread %.3f and %.3f, inner cold %.3e and %.3e" % (
+                name, kind, "PASS" if good else "FAIL", mv, mean3(z, "rh", 1.), mean3(z, "rh"), mean3(z, "sp", 1.), mean3(z, "sp"), mean3(z, "cold", 1.), mean3(z, "cold")))
+    print("known answer 1: %s" % ("HOLDS" if ok else "does not hold" if n == 9 else "not complete"))
+
+
+def orbit():
+    """known answer 2 and the rules' C5: with meetings off a body keeps to a single point's orbit: near point within 1 per cent of the point's and of the one asked, distance within 2 per cent at every look"""
+    import lss2
+    S = lss2.sats(); ok = True; n = 0
+    for name in THREE:
+        z = load("orbit", "%s_N" % name)
+        if z is None: print("  %-9s: not there yet" % name); ok = False; continue
+        rb, rp = z["near"]; far = max(q["off"] / q["R"] for q in z["out"]); good = abs(rb / rp - 1) < .01 and abs(rp / S[name]["near"] - 1) < .01 and far < .02; ok &= good; n += 1
+        print("  %-9s %s: near point of the body %.2f kpc, of the single point %.2f, asked %.0f (line 1 per cent); farthest from the point %.4f of its distance from the host (line 0.02); half-light %.4f to %.4f, spread %.3f to %.3f" % (
+            name, "PASS" if good else "FAIL", rb, rp, S[name]["near"], far, z["out"][0]["rh"], mean3(z, "rh"), z["out"][0]["sp"], mean3(z, "sp")))
+    print("known answer 2: %s" % ("HOLDS" if ok else "does not hold" if n == 3 else "not complete"))
+
+
+def c6():
+    """the rules' C6: half the step, and twice the bits, a short run each in the host: the inner mass (all mass inside 4/3 R_h, after 1 billion years) moves by less than 0.01 dex"""
+    ok = True; n = 0
+    for name in THREE:
+        for kind in "PJ":
+            zs = [load("c6", "%s_%s_%s" % (name, kind, r)) for r in ("base", "half", "twice")]
+            if None in zs: print("  %-9s set %s: not there yet" % (name, kind)); ok = False; continue
+            M = [z["out"][-1]["all"][0] for z in zs]; mv = [abs(math.log10(M[i] / M[0])) for i in (1, 2)]; good = max(mv) < .01; ok &= good; n += 1
+            print("  %-9s set %s  %s: inner mass %.4e; half the step moves it %.4f dex, twice the bits %.4f (line 0.01)" % (name, kind, "PASS" if good else "FAIL", M[0], mv[0], mv[1]))
+    print("check C6: %s" % ("HOLDS" if ok else "does not hold" if n == 6 else "not complete"))
+
+
+def count(tagh, taga, names, say=True):
+    """SSF1's line, not moved: against the same body alone, mean of the last three looks, broken if the stars' half-light radius is over 2 times or their spread inside R_h below 0.6.
+    A body that does not hold alone (size or spread changes by more than 1.25 times from 1 to 5 billion years) is left out. Returns broken, counted, left out, missing."""
+    nb = nc = nl = nm = 0
+    for name in names:
+        zh, za = load(*tagh(name)), load(*taga(name))
+        if zh is None or za is None: nm += 1; continue
+        r1, r5, s1, s5 = mean3(za, "rh", 1.), mean3(za, "rh"), mean3(za, "sp", 1.), mean3(za, "sp"); ch = max(r5 / r1, r1 / r5, (s5 / s1 if s1 > 0 else 9.), (s1 / s5 if s5 > 0 else 9.))
+        fr, fs = mean3(zh, "rh") / r5, (mean3(zh, "sp") / s5 if s5 > 0 else 0.); fc = mean3(zh, "cold") / max(mean3(za, "cold"), 1e-300); br = fr > 2. or fs < .6
+        if ch > 1.25: nl += 1; w = "left out"
+        else: nc += 1; nb += br; w = "BROKEN" if br else "holds"
+        if say: print("  %-18s alone: changes %.2f times from 1 to 5 billion years; in the host: half-light %.2f times, spread %.2f times, cold mass inside 4/3 R_h %.2f times the lone body's   %s" % (name, ch, fr, fs, fc, w))
+    return nb, nc, nl, nm
+
+
+def word(nb, nc, nl, nm):
+    if nm: return "NOT COMPLETE (%d not there yet)" % nm
+    if nl > 6: return "NOT EVALUABLE (%d left out)" % nl
+    return "TAKEN APART" if nb > nc / 2 else "STRAINED" if nb >= nc / 4 else "HOLD"
+
+
+def main():
+    """the votes: 26 satellites, sets P and J, by SSF1's lines"""
+    import lss2
+    names = sorted(lss2.sats())
+    for kind in "PJ":
+        print("set %s" % kind); c = count(lambda n: ("main", "%s_%s_host" % (n, kind)), lambda n: ("main", "%s_%s_alone" % (n, kind)), names)
+        print("set %s: %d broken of %d counted, %d left out: %s" % (kind, c[0], c[1], c[2], word(*c)))
+
+
+def k2():
+    """known answer K2: the same bodies as ordinary cold matter, no push and no meetings: must HOLD"""
+    import lss2
+    c = count(lambda n: ("k2", "%s_O_host" % n), lambda n: ("k2", "%s_O_alone" % n), sorted(lss2.sats())); w = word(*c)
+    print("K2, ordinary cold matter: %d broken of %d counted, %d left out: %s; known answer %s" % (c[0], c[1], c[2], w, "HOLDS" if w == "HOLD" else "does not hold" if not c[3] else "not complete"))
+
+
+def k3():
+    """known answer K3: with the host's push shared by the satellite, as on the old record: must be TAKEN APART"""
+    import lss2
+    c = count(lambda n: ("k3", "%s_S_host" % n), lambda n: ("k3", "%s_S_alone" % n), sorted(lss2.sats())); w = word(*c)
+    print("K3, the host's push shared: %d broken of %d counted, %d left out: %s; known answer %s" % (c[0], c[1], c[2], w, "HOLDS" if w == "TAKEN APART" else "does not hold" if not c[3] else "not complete"))
+
+
+def sabotage():
+    """a push that pulls must spoil a lone body (it no longer holds alone by the line of 1.25, or is broken against the true lone body); a closest approach of 1.5 kpc must break ordinary bodies (more than half)"""
+    import lss2
+    ok = True
+    for name in THREE:
+        z, za = load("sabotage", "%s_P_pull" % name), load("lone", "%s_P" % name)
+        if z is None or za is None: print("  %-9s: not there yet" % name); ok = False; continue
+        r1, r5, s1, s5 = mean3(z, "rh", 1.), mean3(z, "rh"), mean3(z, "sp", 1.), mean3(z, "sp"); ch = max(r5 / r1, r1 / r5, (s5 / s1 if s1 > 0 else 9.), (s1 / s5 if s5 > 0 else 9.)); fr, fs = r5 / mean3(za, "rh"), s5 / mean3(za, "sp")
+        sp = ch > 1.25 or fr > 2. or fs < .6 or fr < .5 or fs > 1 / .6; ok &= sp; print("  %-9s a push that pulls: changes %.2f times from 1 to 5 billion years; against the true lone body half-light %.2f times, spread %.2f times   %s" % (name, ch, fr, fs, "spoiled" if sp else "NOT spoiled"))
+    c = count(lambda n: ("sabotage", "%s_O_near" % n), lambda n: ("k2", "%s_O_alone" % n), sorted(lss2.sats())); w = word(*c); ok &= w == "TAKEN APART"
+    print("ordinary bodies at a closest approach of 1.5 kpc: %d broken of %d counted, %d left out: %s" % (c[0], c[1], c[2], w)); print("sabotage: %s" % ("BITES" if ok else "does not bite, or is not complete"))
+
+
+if __name__ == "__main__":
+    which = sys.argv[1]
+    if which not in globals(): sys.exit("no such part: " + which)
+    globals()[which]()
