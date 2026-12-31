@@ -1,7 +1,7 @@
 # One-shot prompt for Neon
 
 Paste everything below the line. The lists are drawn from the record as it stood on
-30 December 2026. An answer is a lead to test with the jobs in this folder, not a result.
+31 December 2026. An answer is a lead to test with the jobs in this folder, not a result.
 
 ---
 
@@ -28,6 +28,9 @@ REQUIREMENTS, all at once, with one set of rules and no switch from system to sy
 7. Wide binary stars favour Newton (a fragile result), and star clusters yield to the tide as
    Newton says.
 8. Bodies in motion: satellites, infall and mergers. The law must survive a moving source.
+   The 26 satellites of the Milky Way must also have their measured weight at rest: say how
+   much of the extra field a body with a thousand to ten million solar masses in stars
+   holds, and why.
 9. The cosmic amount: expansion, the microwave background and growth. A cold gravitating
    field is allowed. A dark-matter particle is not (a rule of the project, not a result).
 10. Consistency: an action, energy bounded below, no signal faster than light, gravitational
@@ -45,7 +48,12 @@ ALREADY EXCLUDED. Do not hand any of these back.
   speed along the field is sqrt(1 + dln(mu)/dln(g)), above light whenever mu rises with g.
 - A medium with a kicked clock: it cures clusters and breaks the galaxies inside them.
 - Rules that assign each bit of the field to one halo, including a speed limit on joining.
-  Four versions were tried.
+  Four versions were tried. The last one leaves the Milky Way's satellites far too light
+  even at rest: 11 or 12 of the 26 get no field at all, and the typical spread of star
+  speeds comes out about nine times too low. Giving each satellite the same field per star
+  as a large galaxy still leaves them twice too slow.
+- A cold-field core capped by the law ("the law as a ceiling"): not supported by the 153
+  discs.
 - A finite number of channels to explain the two values of a0.
 - The other written form of the law, g_obs^2 = g_N^2 + a0*g_N: it fits rotation worse unless
   a0 rises by 58 per cent.
