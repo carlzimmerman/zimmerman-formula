@@ -172,7 +172,7 @@ if __name__ == '__main__':
                     for lo, hi in ((0, .5), (.5, 1), (1, 2), (2, 3)):
                         k = (S.x >= lo) & (S.x < hi); say(f'      beside: x {lo} to {hi}: {int(k.sum())} discs, middle shortfall {np.median(y[k]) if k.any() else np.nan:+.3f}; with |dv| under the spread {np.median(y[k & (S.yv < 1)]) if (k & (S.yv < 1)).any() else np.nan:+.3f}, over {np.median(y[k & (S.yv >= 1)]) if (k & (S.yv >= 1)).any() else np.nan:+.3f}')
                     for lo, hi in ((0, .1), (.1, .4), (.4, 9)): k = (S.Pi >= lo) & (S.Pi < hi); say(f'      beside: Pi {lo} to {hi}: {int(k.sum())} discs, middle shortfall {np.median(y[k]):+.3f}')
-                    hm = np.array([clof(S, K, i)['M'] for i in range(len(S))]); k = hm > np.median(hm); say(f'      beside: heavier half of clusters by disc {np.median(y[k]):+.3f}, lighter half {np.median(y[~k]):+.3f}')
+                    hm = np.array([m200(clof(S, K, i)['r200']) for i in range(len(S))]); k = hm > np.median(hm); say(f'      beside: heavier half of clusters by disc {np.median(y[k]):+.3f}, lighter half {np.median(y[~k]):+.3f}')
                     pd.DataFrame(dict(AGC=S.AGC, cluster=[clof(S, K, i)['name'] for i in range(len(S))], mb=S.mb, x=S.x, yv=S.yv, Pi=S.Pi, shortfall=y, P2=P2 if fn == 'main' else p2(S, K, f, how), P3=P3)).round(4).to_csv(H / f'discs_{f}.csv', index=False)
         json.dump(js, open(H / f'{what}.json', 'w'), indent=0)
     if what == 'grade':
