@@ -47,6 +47,15 @@ Why reading 1 is pressed in two rows: with steeper tilts b2 is **+0.38 +- 0.12 /
 
 Other looks, beside: middle shortfall within 0.5 r200 -0.015 (30 discs), 0.5 to 1 r200 +0.030, 1 to 2 -0.008, 2 to 3 -0.009; in the other clusters alone, within 0.5 r200 -0.070 (17 discs), against reading 2's -0.11. Heavier half of the clusters -0.011, lighter half -0.000.
 
+## Beside the Virgo lane of 28 December (added the same day, after the reading)
+
+The [Virgo lane](../../kappa_1000/the_medium/one_pull/settled/kick/weigh/local/virgo/README.md) of kappa_1000 read 55 of these Virgo discs against another rule, the local action with its reach of 200 kpc: CANNOT TELL on canonical, HARD PRESSED on alt, both FRAGILE; 7 discs far too slow where about 5 are expected if the law is kept; a reach of 400 kpc ruled out. Its [Rubin curves](../../kappa_1000/the_medium/one_pull/settled/kick/weigh/local/virgo/curves/RUBIN.md) of 26 of them: CANNOT TELL, too weak.
+- **Same discs, same lean.** 52 of PSC1's 89 Virgo discs are 52 of its 55. Both readings find Virgo's discs a little fast as a group (there +0.04 to +0.06 dex, here an offset of +0.08 for Virgo alone) and a handful of small discs far too slow. The five slow ones that give PSC1's Virgo row reading 3's shape are of that handful's kind. Neither reading sees a loss for Virgo's discs as a whole.
+- **What PSC1 adds:** 30 more clusters (395 discs), the cluster's own mass and pull as a variable, and speed along the line of sight together with place. Virgo alone cannot tell the three readings apart here (89 discs, b2 +- 0.45); the many clusters can.
+- **The two must not be added up:** the Virgo discs, their tilts and masses are shared. And they grade different rules: the local action there, the law with and without an outside field and the history reading here.
+- On record, the radio discs show no outside pull from the cosmic web (OPD1, 10,728 discs); PSC1 carries that into clusters, where the outside pull is much stronger.
+- **Not yet read:** the cluster samples with optical rotation curves in many Abell clusters (Dale and others 1999, 52 and 35 clusters). Their tables are public at CDS; they are not on disk, and fetching them needs Carl's yes.
+
 ## What it means
 
 - **The extra pull of a real disc does not follow the local acceleration with the cluster's pull put in.** That is reading 2, the law with an outside field in its usual estimate. Ruling it out agrees with OPD1, which saw no outside pull from the cosmic web in 10,728 discs; here the outside pulls are far stronger (Virgo's is 0.25 a0 at r200 and grows inward). Form B as adopted has no such effect, and neither do ordinary halos, so this is **no point for the law over halos**; it closes the outside-field reading for real galaxies in clusters, fragile.
