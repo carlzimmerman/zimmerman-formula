@@ -11,7 +11,7 @@ THE PROBLEM
 
 Galaxies at rest obey one acceleration law: g_obs = g_N * nu(g_N / a0), with
 nu(y) = 1/2 + sqrt(1/4 + 1/y) and a0 about 1e-10 m/s^2 (two values are on record, 0.94e-10
-and 1.13e-10; the first equals c*H0/5.79). No theory on record gives this law and also passes
+and 1.13e-10; the second equals c*H0/5.79). No theory on record gives this law and also passes
 every other test with one set of rules. Find the reframing or the equation that does.
 
 REQUIREMENTS, all at once, with one set of rules and no switch from system to system
