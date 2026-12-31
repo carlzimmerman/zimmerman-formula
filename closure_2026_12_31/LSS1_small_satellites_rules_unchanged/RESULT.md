@@ -47,3 +47,21 @@ Measured spread of star speeds over predicted, middle of 26 (G is its logarithm)
 - **The capped loops.** All 104 graded runs are being run again with counters in a copy ([program](step0_caps.py)). The result goes here when they are done.
 
 Termination line: LSS1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Where the lane stood at 11:30 EST on 31 December, and what lands by itself
+
+Nothing in this section is a result of question 2.
+
+- **Question 1** is final as written above, in two programs.
+- **Question 2** is running: the 74 runs of the first queue (the tearing control, the sabotage runs, set P alone and in the host, the ordinary control, set J alone). 17 had finished when this was written. The grader, `lss1_grade.py`, was committed before any run of the vote was in; it was tried once on the runs that were in, to see that it reads them, and was not changed.
+- **Step 0, the recount of LTF1's 104 graded runs with counters on the two capped loops.** So far:
+
+```
+runs counted: 8 of 104 | the same as the graded run in every number: 8
+held loop: 10416 calls, 0 stopped at the cap of 500 passes, most passes in any call: 11
+middle loop: 0 calls stopped at the cap of 100 passes
+```
+
+  The other runs of the recount are still to be made. The reading of the code stands as written above: the program that made every graded run tests the guard on the sum, as the rules write it.
+- **A program finishes the lane without anyone waiting**, `lss1_finish.py` (its log is `_external_data/lss1/finish.log`). It waits until the other lane's runs are gone and lets the paused runs go on; waits for both queues; runs once more any run that stopped without a result; makes set J's runs in the host only if at least four voting satellites keep known answer K1 alone under set J (if fewer do, the frozen page says NOT EVALUABLE for set J); then writes `step0_caps.out`, `lss1_grade.out` and `lss1_grade.json` into this folder. It commits nothing.
+- **Owed after that.** Read the two files. If any graded run of LTF1 stopped at a cap, or differs from its graded numbers, that comes before everything else. Commit the grade with a message that carries no word and no number about the motion. Compare with the other lane on the same job (SSF1), which serves as the independent second program for the motion: neither lane has opened the other's files, and neither does until both grades are fixed. The three rows of the frozen page that carry no vote (supply without end out to three half-light radii for four satellites; the host's charge with Jeans speeds; twice the bits) are not run. No page for mergers is written: that waits for the satellites to be graded by both programs, and for Carl's word on what question 1 found.
