@@ -56,6 +56,12 @@ light (`deepseek_41_flash_1214_push/06_DUAL_LIGHTCONE_CLOSURE.md`,
 `ergo_1_push/wave2/covariant_gate/RESULT.md`). It must be faced before any paper. It is a
 question of consistency, not a failing part, so it waits for these three jobs.
 
+## Checks made after the briefs
+
+* [CHECK_W2F_signal_speed.md](CHECK_W2F_signal_speed.md): Ergo's W2-F says its scalar is
+  never faster than light. Derived afresh, the speed along the field is the reciprocal of the
+  one printed: 1.2 c at `g = a0`, 3.7 c at the threshold edge. An erratum is owed by Ergo.
+
 ## What was checked before these briefs were written
 
 Checked here: DeepSeek's scripts s01 to s14 rerun with output identical to the saved one, and

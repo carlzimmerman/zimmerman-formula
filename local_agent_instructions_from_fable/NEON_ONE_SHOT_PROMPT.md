@@ -41,6 +41,8 @@ ALREADY EXCLUDED. Do not hand any of these back.
 - Particle dark matter of any kind.
 - A smooth action with a helper field: it gives the law at rest only at a local top of
   energy, with a signal speed c^2 = 1 + g/a0 above light, and with push = weight put in by hand.
+- Any single scalar with a Lagrangian P(X), smooth or not: around a body at rest its signal
+  speed along the field is sqrt(1 + dln(mu)/dln(g)), above light whenever mu rises with g.
 - A medium with a kicked clock: it cures clusters and breaks the galaxies inside them.
 - Rules that assign each bit of the field to one halo, including a speed limit on joining.
   Four versions were tried.
