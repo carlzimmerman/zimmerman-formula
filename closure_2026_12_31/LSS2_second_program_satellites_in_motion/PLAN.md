@@ -70,7 +70,7 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 **Set J's shapes (RULES section 6), as read here.**
 - A bit carries a shape if it is in G and its speed about the middle is 30 km/s or less. Stars carry none.
-- dv/dx at a bit: the weighted least-squares fit to its neighbours' velocities (exact for any flow that is linear in place; a rigid turn gives an exact turn). Neighbours: the 16 nearest carriers, of which the ones that carry a shape now are used. The lists are made afresh for all bits every million years, and between, at every step, for each bit that has moved against the middle by more than a fifth of the reach of its list, that has such a bit in its list, that has a bit in its list which carries no more, or that has begun to carry. A bit with fewer than 6 keeps its shape and takes no part until it has more.
+- dv/dx at a bit: the weighted least-squares fit to its neighbours' velocities (exact for any flow that is linear in place; a rigid turn gives an exact turn). Neighbours: the 16 nearest carriers, of which the ones that carry a shape now are used. The lists are made afresh for all bits every 20 million years, and between, at every step, for each bit that has moved against the middle by more than a fifth of the reach of its list, that has such a bit in its list, that has a bit in its list which carries no more, or that has begun to carry. A bit with fewer than 6 keeps its shape and takes no part until it has more.
 - Through one step h becomes A^T h A with A = (1 - L dt/2)(1 + L dt/2)^-1.
 - Volume of the bit: the sphere to its farthest neighbour, shared among the neighbours. W: departure 4 above.
 - **The force is the partner of the flow and nothing more:** the work the forces do on any small motion of the bits equals the loss of shape energy when the shapes are carried through that motion with places held. The slopes of the volume and of W are left out, as the rules say. The turning of the direction n with the bit's place is left out too; the rules do not name it, and it is not part of the flow.
@@ -82,7 +82,7 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 **What is read.** Half-light radius: the median of the stars' distance from the middle on the sky (seen along z). Spread: of the stars' speed along z inside R_h on the sky. Masses inside 4/3, 10/3, 10, 100/3 and 100 R_h. Printed beside: shares in G, C and broken, the share of G at rest and held, the counts of meetings and of the guard.
 
-**Step.** Kick, drift, kick. Fixed by the half-step test of the frozen page; the line that names it is added below when the test has run.
+**Step.** Kick, drift, kick. The search for the middle starts each step from where the last middle has drifted to. Fixed by the half-step test of the frozen page; the line that names it is added below when the test has run.
 
 **The compiled kernel.** `lss2_kernel.c`, plain C, one thread, compiled when the program is first loaded. It does the sums over the bits and the algebra of the shapes; the lines it replaces stay in `lss2.py` as the reference and run if no compiler is at hand. Check C5 holds the two against each other.
 

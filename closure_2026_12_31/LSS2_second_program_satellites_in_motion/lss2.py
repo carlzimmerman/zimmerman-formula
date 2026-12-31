@@ -182,7 +182,7 @@ class Body:
         s.smin, s.sden = .1 * s.Rh, .1 * s.Rh; s.host = None; s.pt = None; s.t = 0.; s.H = Harm(L) if L else None
         s.meetings = kind in "PJ"; s.limit = kind in "PN"; s.move = move if move is not None else (.25 if kind == "J" else .5)
         s.count = dict(own=0, own_touch=0, host=0, host_touch=0, let_go=0, joinG=0, toC=0, broke=0, guard=0); s.warm = s.paid = s.thrown = 0.
-        s.sab = sab; s.fast = True; s.wk = None; s.wfield = False; s.nbl = None; s.nbt = 0.; s.nbref = 1e-3 * GYR; s.nbskin = .2; s.nbn = 0; s.shaped = kind == "J"; s.hs = np.tile(np.eye(3), (len(s.m), 1, 1)); s.has = np.zeros(len(s.m), bool); s.S2 = (0., 0.)
+        s.sab = sab; s.fast = True; s.wk = None; s.wfield = False; s.nbl = None; s.nbt = 0.; s.nbref = 20e-3 * GYR; s.nbskin = .2; s.nbn = 0; s.shaped = kind == "J"; s.hs = np.tile(np.eye(3), (len(s.m), 1, 1)); s.has = np.zeros(len(s.m), bool); s.S2 = (0., 0.)
         if kind != "O": s.set_spheres()
 
     def into_host(s, host):
@@ -296,19 +296,19 @@ class Body:
 
     # ------------------------------------------------------------ set J: a cold part that remembers its shape (RULES section 6)
     def lists(s, car):
-        """The 16 nearest carriers of every carrier. Made afresh for all of them every s.nbref (a million years). Between, at every call, made afresh for each bit that has
+        """The 16 nearest carriers of every carrier. Made afresh for all of them every s.nbref (20 million years). Between, at every call, made afresh for each bit that has
         moved, against the middle, by more than s.nbskin of the reach of its list since the list was made; that has such a bit in its list; that has a bit in its list
         which carries no more; or that has begun to carry. (Lists a million years old are too old in the smallest bodies: their innermost bits cross their neighbours'
         distance in half a million years, and a list that has drifted apart gives a wrong flow and a volume many times too large.)"""
         N = len(s.m); idx = np.flatnonzero(car); rel = s.x - s.cen
         if s.nbl is None or not (0. <= s.t - s.nbt < s.nbref):
             s.nbl = np.full((N, 16), -1, np.int64); s.nbt = s.t; s.nbx = rel.copy(); s.nbd = np.zeros(N)
-            if len(idx) > 40: dd, ii = cKDTree(s.x[idx]).query(s.x[idx], k=17); s.nbl[idx] = idx[ii[:, 1:]]; s.nbd[idx] = dd[:, -1]
+            if len(idx) > 40: dd, ii = cKDTree(s.x[idx], balanced_tree=False, compact_nodes=False).query(s.x[idx], k=17); s.nbl[idx] = idx[ii[:, 1:]]; s.nbd[idx] = dd[:, -1]
             return
         if s.nbskin is None or len(idx) <= 40: return
         mv = np.zeros(N, bool); dx = rel[idx] - s.nbx[idx]; mv[idx] = (dx * dx).sum(1) > (s.nbskin * s.nbd[idx])**2
         nb = s.nbl[idx]; nbc = np.maximum(nb, 0); need = mv[idx] | (nb[:, 0] < 0) | (mv[nbc] | ~car[nbc]).any(1)
-        if need.any(): q = idx[need]; dd, ii = cKDTree(s.x[idx]).query(s.x[q], k=17); s.nbl[q] = idx[ii[:, 1:]]; s.nbd[q] = dd[:, -1]; s.nbx[q] = rel[q]; s.nbn += int(need.sum())
+        if need.any(): q = idx[need]; dd, ii = cKDTree(s.x[idx], balanced_tree=False, compact_nodes=False).query(s.x[q], k=17); s.nbl[q] = idx[ii[:, 1:]]; s.nbd[q] = dd[:, -1]; s.nbx[q] = rel[q]; s.nbn += int(need.sum())
 
     def shapes(s, D1, flow=0.):
         """Bits in G at or below 30 km/s carry the metric h of their shape, 1 when set. The flow carries it, dh/dt = -(L^T h + h L), L = dv/dx from the neighbours
@@ -435,7 +435,7 @@ class Body:
     def run(s, gyr, dt_myr, look=0.1, tmeet=4., say=True):
         dt = dt_myr * 1e-3 * GYR; nl = max(1, round(look * GYR / dt)); nm = max(1, round(tmeet / dt_myr)); steps = round(gyr * GYR / dt); s.middle(); out = [s.read()]; a = s.acc(); s.rmin = out[0]["R"]; s.pmin = s.rmin
         for i in range(1, steps + 1):
-            s.v += .5 * dt * a; s.x += dt * s.v; s.t += dt; s.middle(); a = s.acc(flow=dt); s.v += .5 * dt * a
+            s.v += .5 * dt * a; s.x += dt * s.v; s.t += dt; s.cen = s.cen + dt * s.vcen; s.middle(); a = s.acc(flow=dt); s.v += .5 * dt * a   # the search for the middle starts where the last one has drifted to
             if s.pt is not None:                     # a single point, moved with the same step in the host's pull alone
                 p, q = s.pt; q = q + .5 * dt * s.host.acc(p); p = p + dt * q; q = q + .5 * dt * s.host.acc(p); s.pt = [p, q]
                 s.rmin = min(s.rmin, float(np.sqrt((s.cen**2).sum()))); s.pmin = min(s.pmin, float(np.sqrt((p * p).sum())))
