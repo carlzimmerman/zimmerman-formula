@@ -2,7 +2,7 @@
 
 2026-12-31, 23:54 EST. [Frozen page](FROZEN_CRITERIA.md), [departures](DEPARTURES.md), [the grade as it fell](lbl2.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Alt only; footings never pooled. Cold dark energy, never a particle.
 
-**Word: THE TWO BECOME ONE**, at 1e10 and at 1e11 Msun. One program. This is one more version of the joining rule, made after failures were seen; whether its idea is new enough is Carl's to say.
+**Word: THE TWO BECOME ONE**, at 1e10 and at 1e11 Msun. Two programs, the second written blind; it does not find the middle of the merged halo safe for equal halves at 1e11 (below). This is one more version of the joining rule, made after failures were seen; whether its idea is new enough is Carl's to say.
 
 **In plain words.** Two finished halos fall together. No one tells a bit of cold charge which halo it belongs to. It reads that off the fields where it is: it belongs to a halo if it cannot climb out of that halo's own cold charge, |v - u|^2/2 + H < P. In all four falls one label is left, and the mass lies on the law.
 
@@ -45,7 +45,32 @@ Two more falls without a vote ask whether it is the draw or the breaking speed (
 
 ## Rows without a vote
 
-Departures D1 and D3: running when this page was first committed; they are added below when they are in. So is the word of a second program, written blind from a brief without these numbers.
+Ten more falls, added 1 January 2027 (departures D1 and D3; [all numbers](lbl2_rows.out)). **In all ten one label is left and the mass lies on the law.**
+
+| fall | what is changed | worst miss, dex | smaller kind at the end |
+|---|---|---|---|
+| 1e10, equal halves | the sixth put to a third | +0.029 at 2 kpc | 0.001 |
+| 1e10, equal halves | the sixth put to a twelfth | +0.036 at 2 | 0.002 |
+| 1e10, 0.15 into 0.85 | the sixth put to a third | +0.033 at 6 | 0.001 |
+| 1e10, 0.15 into 0.85 | the sixth put to a twelfth | +0.031 at 2 | 0.002 |
+| 1e10, equal halves | another draw | +0.035 at 2 | 0.001 |
+| 1e10, equal halves | not head on: they pass each other at 0.1 of the radius | +0.037 at 4 | 0.001 |
+| 1e10, 0.15 into 0.85 | the same, 0.1 | +0.033 at 2 | 0.002 |
+| 1e10, equal halves | the same, 0.2 | -0.062 at 22 | 0.001 |
+| 1e11, equal halves | another draw | +0.050 at 2 | 0.001 |
+| 1e11, equal halves | bits break at 900 km/s in place of 750 | +0.050 at 3 | 0.001 |
+
+So the result does not hang on the sixth between a twelfth and a third, nor on a head-on fall.
+
+## The second program, written blind
+
+[LBL2B](../LBL2B_blind_second_program/RESULT.md), from a brief without these numbers, its own fields and its own motion.
+- **One label is left in all four falls, and the sabotage is refused.** Firm.
+- **On the law at 1e10 in every run, and at 1e11 with 0.15** (0.012, 0.003 and 0.021 dex). Firm.
+- **At 1e11, equal halves, it is not safe.** Its counted run has +0.087 dex at 2 kpc; five more runs of the same fall have +0.075, +0.14, +0.17, +0.21 and +0.22 there, where 0.10 is allowed. From 7 kpc outward all are on the law, and the calm part alone is on it everywhere. The excess is broken bits: some break when the squeezed halo springs back, and about half of them sink to the very middle. That is the weak spot named above, and it is worse than my own three runs show (+0.093, +0.050, +0.050).
+- By its own frozen line for the energy its two falls of equal halves are "reading not valid": that line books what a bit sets free by the heights, which is too much for bits of finite mass. By the exact drop the energy strays by 0.008 or less.
+
+**So the word stands for one label in all four falls and for the law at 1e10 and with 0.15 at 1e11. For equal halves at 1e11 read: one halo, on the law outside 7 kpc, the middle not settled.**
 
 ## Files
 
