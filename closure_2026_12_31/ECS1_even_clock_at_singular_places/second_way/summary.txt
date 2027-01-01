@@ -1,0 +1,60 @@
+Second program finished. All seven questions have numbers. Full tables, convergence, derivation and scripts: REPORT.md (every script has its .out; run_all.sh reruns them).
+
+INDEPENDENCE. I opened no ECS1 file, no git log, no other folder. But the automatic session context showed me one commit line describing the ECS1 page and one memory line saying the even clock "has no rule at a visible singular point". I saw no number or method.
+
+METHOD. (1) Slice by arc length in the (t,R) plane, shell label solved algebraically. (2) No ODE: Newton on the discretised volume, extrapolated in the mesh. They agree in C to 2e-8 or better (4e-8 at T-T_p=100; worse only close to the thresholds on coarse meshes). Flat space and the bare hole passed first.
+
+Q1 even ball b=10. Not reached. t_c -> 13.244074102 = 0.88843949971 ts(0). T -> infinity. C -> 3sqrt3/4 from above. Slice lingers at R=3/2; surface stops at R_b=1.458245525. Centre's lapse e-fold 1.8371173 (= 3sqrt6/4).
+
+Q2 (T, C, centre's lapse at the meeting)
+1,10: 9.647738684, 1.48375236, 0.180929
+1,30: 34.907224455, 2.74459491, 0.749786
+1,100: 225.828173557, 5.10268530, 0.928515
+1,1000: 7419.149773, 16.243647, 0.992997
+2,10: never; t_c/ts(0) -> 0.9530572932
+2,30: 47.367556689, 2.22748870, 0.415315
+2,100: 290.992618193, 4.22739729, 0.816003
+2,1000: 9401.307089, 13.534366, 0.981472
+3,10: never; 0.9204808553
+3,30: never, by a hair; 1-1.20147e-7
+3,100: 328.138928773, 3.62879037, lapse -> 0 as (1-t_c/ts)^0.0664
+3,1000: 10519.106107, 11.711238, lapse -> 0 as ^0.00517
+T moves 6e-10 at most, C 1e-8 (b=1000: 8e-7).
+
+Q3 (n=1, 2, 3)
+(a) 8.2155935, 14.3009059, 31.3264396
+(b) 15.1631761, 25.9378319, 55.7128129; xi_crit = -(26+15sqrt3)/2 = -25.990381
+For n=3 both are local to p. (a) is xi=-10.958386; T_p stays finite down to it (59.956) and below it p is never met: a jump.
+
+Q4. ILL-POSED AS A COUNT: for each T>T_p there are infinitely many slices, one for every C in [C_A, C_B], all ending at p. When light leaves p, p is a light-like edge with one end point per ray. The two ends of the range are the isolated families:
+
+n=2, b=100 (T-T_p: C_A, C_B)
+1: 4.02000280, 4.20144118
+10: -16.718807, 3.94208343
+100: -2566.91957, 1.6178933
+1000: -284646.3636, C_max+4e-199 (extrapolated)
+n=3, b=100
+1: 3.49456763, 3.59140519
+10: -12.999237, 3.23158084
+100: -2485.03869, 1.3626929
+1000: -283759.4274, C_max+8e-208 (extrapolated)
+
+A: earlier side of the first ray, hugging it, never passes it; its surface freezes at R=39.97 (n=2), 33.03 (n=3), far outside the hole. R^2n(R) -> positive constant for n=2 (0.2287, 27.05, 3447, 382223); for n=3 it grows as R^(-2/15). Exists for all later T. Not born at T_p: before T_p it hangs on p from below with opposite flux.
+B: later side near p, out along R=1.5m(r) (1.568m for n=3), crossing the first ray once farther out; R^2n(R) -> 0. Starts at T_p without a jump, exists for ever, C -> C_max with e-fold 1.837117, surface stops at R_b=1.499996 and 1.499995.
+Between: each slice hugs a later ray, R^2n(R) -> +infinity.
+C<C_A ends in a cone point on the centre line before p; C>C_B ends on R=0 of a shell r>0. Scanned out to 1e5 widths: no other window.
+
+Q5. All of them cross every shell. int rho cosh(chi) dV = 1.000000000. Taken literally, int rho dV is less (T-T_p = 1, 10, 100, 1000):
+n=2 A 0.9611, 0.7918, 0.0740, 0.0007; B 0.9697, 0.9308, 0.5614, 0.5058
+n=3 A 0.9238, 0.6615, 0.0393, 0.0003; B 0.9445, 0.8553, 0.5232, 0.5088
+
+Q6. n=1, 2: 0. n=3: 0.112867422 (b=100), 0.010182528 (b=1000).
+
+Q7. Not harmed: 1/sqrt is integrable, so value and slope stay continuous and only the second derivative is unbounded. Grid check: slope step falls as sqrt(h).
+
+NOT ASKED, BUT IT MATTERS
+1. B is singled out: zero flux through p; stationary and largest volume with the inner end free (second variation has no positive direction); and it is what slices of a cloud with a smoothed centre follow (C equal to 1e-10 to 5e-8, one kind of core tried). For n=3, clouds just below the threshold continue onto B too.
+2. What decides is whether light leaves p at all, not whether it escapes. n=3, b=40 (dark p): exactly one slice, B. n=2, b=20 (light stays in the hole): the continuum exists, but C_B-C_A dies away outside (1.2e-3, 8e-4, 4e-5, 1.7e-7 at 1, 5, 10, 20). With p visible from outside it grows (0.18, 20.7, 2568 at 1, 10, 100).
+3. "Reaches p" needs "regular centre": a slice hung on p exists before T_p too.
+
+LIMITS. Continuum slices, and A at 1000, by the arc way only. Thresholds: the volume way confirms b to 8 digits at 1-t_c/ts=1e-5; the last step is arc way only. Round dust only. One bug of mine (shell solver, noise to 1e-4) was fixed before any number here.
