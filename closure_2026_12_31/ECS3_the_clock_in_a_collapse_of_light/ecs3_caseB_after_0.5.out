@@ -1,0 +1,27 @@
+ECS3 case B after the meeting; T_p = 0, C_p = 0
+shift 0.50
+   before the meeting, two ways: pull at the edge of the gas, r^2 n/r^2, and own time in units of the radius there; S1 = matter term halved in the followed slice
+      x 1: pull followed 0.0227139298, mesh 0.0227139299, off 4.0e-09 (mesh's own change 2.8e-10);  own time -0.302239620 / -0.302239621;  volume inside off -4.9e-12;  S1: parts by 4.9e-01
+      x 3: pull followed 0.0094222003, mesh 0.0094222003, off 2.5e-10 (mesh's own change 5.5e-12);  own time -0.040903685 / -0.040903685;  volume inside off -4.7e-11;  S1: parts by 4.5e-01
+      x 6: pull followed 0.0013490410, mesh 0.0013490410, off 8.4e-11 (mesh's own change 1.4e-12);  own time -0.002036475 / -0.002036475;  volume inside off -3.0e-10;  S1: parts by 4.4e-01
+   C_free - C_held is taken from the linear form before T_p + 0.0782 M; there it agrees with plain subtraction to 7.3e-06 (n) and 8.2e-06 (C)
+   far time runs one way along the slices without pull: True, along the held ones: True
+   without pull  at T_p + 1e-6 M: C/M^2 = -3.699e-07
+   held at p     at T_p + 1e-6 M: C/M^2 = -3.699e-07
+   T_p    +0.01 M  C/M^2: without pull -0.0036993, held -0.0036993   extra volume of the first (M^3): angle sum 4.0133749e-14, from C in time 4.0134104e-14 (off 8.8e-06); plain difference 2.0554881e-13
+   T_p    +0.10 M  C/M^2: without pull -0.0369936, held -0.0369937   extra volume of the first (M^3): angle sum 1.5539127e-09, from C in time 1.5539174e-09 (off 3.0e-06); plain difference 1.5555549e-09
+      mesh, held at p: r^2 n/r^2 at the edge -0.0003596067, followed -0.0003596067, off 1.7e-08; volume inside off 3.4e-08
+   T_p    +1.00 M  C/M^2: without pull -0.3701293, held -0.3704064   extra volume of the first (M^3): angle sum 6.0330191e-05, from C in time 6.0330234e-05 (off 7.2e-07); plain difference 6.0330254e-05
+      mesh, held at p: r^2 n/r^2 at the edge -0.0037617748, followed -0.0037617748, off 8.2e-09; volume inside off 1.7e-08
+   T_p   +10.00 M  C/M^2: without pull -3.9084348, held -5.4859307   extra volume of the first (M^3): plain difference of the two sums 3.0990527e+00, from C in time 3.0990395e+00 (off 4.3e-06)
+      mesh, held at p: r^2 n/r^2 at the edge 0.2127117042, followed 0.2127117040, off 8.9e-10; volume inside off 4.6e-09
+   T_p  +100.00 M  C/M^2: without pull -85.4328348, held -2158.1351004   extra volume of the first (M^3): plain difference of the two sums 6.0435473e+04, from C in time 6.0435464e+04 (off 1.5e-07)
+   scan at T_p + 1 M, 161 slices with C/M^2 from -20.4 to 20.0: changes between "before p" and "after p": 1, between C/M^2 = -0.438 and -0.185 (held slice: -0.3704)
+   scan at T_p + 10 M, 161 slices with C/M^2 from -25.5 to 20.0: changes between "before p" and "after p": 1, between C/M^2 = -5.586 and -5.302 (held slice: -5.4859)
+   climbs at T_p + 1 M, outer end at the place where the slice without pull crosses the edge (it has own time 0.009839 r there, pull -0.003771, volume 0.4038730 r^3)
+      level with r = const         starts at own time +0.0081 with volume 0.403743; ends after 2158 steps at +0.009807, pull -0.003771, volume 0.4037502; volume ever fell: False
+      leaning forward 0.7          starts at own time -0.2866 with volume 0.289262; ends after 2158 steps at +0.009807, pull -0.003771, volume 0.4037502; volume ever fell: False
+      leaning back 0.7             starts at own time +0.3879 with volume 0.290879; ends after 2159 steps at +0.009909, pull -0.003771, volume 0.4037502; volume ever fell: False
+      wavy                         starts at own time +0.0237 with volume 0.367599; ends after 2158 steps at +0.009807, pull -0.003771, volume 0.4037502; volume ever fell: False
+      the straight cone through p  starts at own time +0.0000 with volume 0.402788; ends after 2159 steps at +0.009909, pull -0.003771, volume 0.4037502; volume ever fell: False
+   [135 s]
