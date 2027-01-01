@@ -316,6 +316,13 @@ the shape, and that shape is graded blind on an independent sample not yet seen 
 not moved: **9 PASS / 5 FAILS / 3 NOT DECIDED on each footing.** The reachable maximum stays 11/17 on the adopted rules; with the present theory it is now also **11/17** (was 10/17), for charge at rest, which is the record's
 postulate (CLO1: the action breaks in motion). The same flattened shape read FAILS by a hair against STRAINED on seen data (MWF1), so this keeps G16 reachable without making a pass likely. Taken after ODF1's result was known.
 
+**24. The action on record gets one line for its clock: "now" is the slice of largest volume (entered 1 January 2027, Carl's decision).** Decision file
+[`CARLS_DECISION_2027-01-01_LARGEST_VOLUME_SLICE_ON_RECORD.md`](closure_2026_12_31/ECS1_even_clock_at_singular_places/CARLS_DECISION_2027-01-01_LARGEST_VOLUME_SLICE_ON_RECORD.md). Written as before, the even clock had a
+choice of slices wherever light can leave a singular point ([ECS1](closure_2026_12_31/ECS1_even_clock_at_singular_places/RESULT.md)). The line, "now is the slice of largest volume with its far end given" (where the universe expands: volume less the
+even rate times the four-volume behind it), leaves one slice at each moment: proved in Lean for flat space with any singular events, and for curved space with matter if an even clock exists there, which is assumed
+([LCC24](closure_2026_12_31/LCC24_one_even_slice_at_a_singular_point/RESULT.md)). No number or field is new; it closes none of the failures; G8 stays NOT DECIDED. It gives the slice once a future is given, not which future: a singular
+end seen from far stops the even clock at a finite far time ([LCC27](closure_2026_12_31/LCC27_a_visible_end_stops_the_even_clock/RESULT.md)). The card has not moved: **9 PASS / 5 FAILS / 3 NOT DECIDED on each footing.**
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
