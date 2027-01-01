@@ -29,4 +29,4 @@ b.set_xlabel("time far away ($GM/c^3$)"); b.set_ylabel("rate of the clock at the
 b.text(23.0, 2.6e-2, "black hole:\nslows for ever", fontsize=7.5, color=INK, va="center")
 b.text(14.5, 3.2e-6, "end seen\nfrom far:\nstops", fontsize=7.5, color=INK, va="center", ha="right")
 b.set_title("(b) What the clock does", loc="left", fontsize=8.5, color=INK)
-f.tight_layout(w_pad=2.0); f.savefig("figure.pdf", metadata={"CreationDate": None, "ModDate": None}); f.savefig("/private/tmp/claude-501/s/089507741346/scratchpad/clk_fig.png", dpi=170)
+f.tight_layout(w_pad=2.0); f.savefig("figure.pdf", metadata={"CreationDate": None, "ModDate": None})
