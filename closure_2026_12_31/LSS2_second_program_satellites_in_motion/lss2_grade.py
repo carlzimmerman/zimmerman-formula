@@ -1,6 +1,6 @@
 """LSS2: reads the outputs of lss2_queue.py and sets them against the lines of the frozen page.
 
-    python3 -B lss2_grade.py step | lone | orbit | c6 | k2 | k3 | sabotage | main | rows
+    python3 -B lss2_grade.py step | lone | orbit | c6 | k2 | k3 | sabotage | main | rows | k3p | main3 (the last two: addendum 3)
 
 Each part prints what it found and PASS or FAIL against its own line; 'main' prints the count and the word by SSF1's lines."""
 import os, sys, json, math, glob
@@ -139,6 +139,39 @@ def k3():
     import lss2
     c = count(lambda n: ("k3", "%s_S_host" % n), lambda n: ("k3", "%s_S_alone" % n), sorted(lss2.sats())); w = word(*c)
     print("K3, the host's push shared: %d broken of %d counted, %d left out: %s; known answer %s" % (c[0], c[1], c[2], w, "HOLDS" if w == "TAKEN APART" else "does not hold" if not c[3] else "not complete"))
+
+
+def k3p(say=True):
+    """addendum 3: K3 read against the same body alone under the rules (set P's lone runs, which are the votes' own), SSF1's lines not moved otherwise; beside it, no vote,
+    each body's size at 5 billion years against its size at the start, alone and in the host under the shared push. Opens no run of set P in the host. Returns True, False or None (not complete)."""
+    import lss2
+    names = sorted(lss2.sats()); c0 = count(lambda n: ("k3", "%s_S_host" % n), lambda n: ("k3", "%s_S_alone" % n), names, say=False)
+    if say: print("K3 by the page's line (against the lone body under the shared push): %d broken of %d counted, %d left out: %s" % (c0[0], c0[1], c0[2], word(*c0)))
+    if say: print("K3 by addendum 3 (against the same body alone under the rules, set P):")
+    c = count(lambda n: ("k3", "%s_S_host" % n), lambda n: ("main", "%s_P_alone" % n), names, say=say); w = word(*c); ok = None if c[3] else w == "TAKEN APART"
+    if say:
+        print("K3 by addendum 3: %d broken of %d counted, %d left out: %s" % (c[0], c[1], c[2], w)); print("beside it, no vote: the stars' half-light size at 5 billion years over the size at the start, under the shared push")
+        for name in names:
+            za, zh = load("k3", "%s_S_alone" % name), load("k3", "%s_S_host" % name)
+            if za is None or zh is None: print("  %-18s not there yet" % name); continue
+            r0 = za["out"][0]["rh"]; print("  %-18s alone %8.1f times, in the host %8.1f times (%.0f kpc)" % (name, mean3(za, "rh") / r0, mean3(zh, "rh") / r0, mean3(zh, "rh")))
+        print("K3 BY ADDENDUM 3: %s" % ("not complete" if ok is None else "HOLDS" if ok else "does not hold"))
+    return ok
+
+
+def main3():
+    """the votes of set P as addendum 3 gives them: only if K2 holds, K3 holds in its second reading and the sabotage bites. By the letter of the page the word is NOT EVALUABLE; that line is printed first."""
+    import contextlib, io
+    def quiet(part):
+        b = io.StringIO()
+        with contextlib.redirect_stdout(b): part()
+        return b.getvalue()
+    st = quiet(sabotage); a2, a3, sb = "known answer HOLDS" in quiet(k2), k3p(say=False), "sabotage: BITES" in st
+    print("by the letter of the page: NOT EVALUABLE (K3 does not hold by the page's line: more than 6 left out)")
+    print("by addendum 3: K2 %s; K3 in its second reading %s; sabotage %s" % ("holds" if a2 else "does NOT hold", "not complete" if a3 is None else "holds" if a3 else "does NOT hold", "bites" if sb else "does NOT bite, or is not complete"))
+    if a3 is None or "not there yet" in st or "NOT COMPLETE" in st: print("by addendum 3: NOT COMPLETE, runs are missing"); return
+    if not (a2 and a3 and sb): print("by addendum 3: NOT EVALUABLE; nothing is given beside it"); return
+    print("by addendum 3, the votes:"); main()
 
 
 def sabotage():
