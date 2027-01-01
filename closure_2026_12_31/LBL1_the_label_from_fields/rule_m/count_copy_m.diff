@@ -1,0 +1,35 @@
+--- lbl1m.py
++++ lbl1m_count.py (in _external_data/lbl1)
+@@ -12,7 +12,7 @@
+ import numpy as np
+ from scipy.spatial import cKDTree
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-SO = os.path.join(HERE, "..", "..", "..", "_external_data", "lbl1", "so")
++SO = os.path.join(HERE, "so")
+ G, A0, GYR = 4.30197e-6, 3490.54, 1.022712
+ D0, EPS, B, SOFT, KM = 0.0740741, 0.003, 0.0752, 0.3, 2.0889e-5
+ E1 = D0/(1-D0)
+@@ -160,19 +160,20 @@
+ static d Hh(ctx*c,int i,int k){return k==1?c->hg[i]:c->hc[i];}
+ static d Yy(ctx*c,int i){return c->st[i]==1?c->yg[i]:c->yc[i];}
+ /* RULE M: each must be able to hold the other. Depths of push on spheres, as RULES.md reads them, at the place of the pair (mean of the two bits). loc 2: rule M; 3: sabotage, the cluster's charge drags G bits at any speed */
++long mcn[8];void rcn(long*o){for(int i=0;i<8;i++)o[i]=mcn[i];}
+ static d ownM(ctx*c,int i,int j,d w){int8_t*s=c->st;if(s[i]==3&&s[j]==3)return -1;
+   if(s[i]==s[j])return .85;
+   d y[3]={0,.5*(c->yg[i]+c->yg[j]),.5*(c->yc[i]+c->yc[j])};
+   if(s[i]==3||s[j]==3){int a=s[i]==3?i:j,k=s[a==i?j:i];if(w>=375||w*w>=2*y[k])return -1;d e=.7225*w*w-4*mx(Hh(c,a,k),0);if(e<0)return -1;s[a]=k;return sqrt(e)/w;}
+   if(w*w>=2*(y[1]<y[2]?y[1]:y[2]))return -1;
+-  d fi=Hh(c,i,s[i])-Hh(c,i,s[j]),fj=Hh(c,j,s[j])-Hh(c,j,s[i]);int a=fi>=fj?i:j,k=s[a==i?j:i];if(mx(fi,fj)>0)s[a]=k;return .85;}
++  d fi=Hh(c,i,s[i])-Hh(c,i,s[j]),fj=Hh(c,j,s[j])-Hh(c,j,s[i]);int a=fi>=fj?i:j,k=s[a==i?j:i];if(mx(fi,fj)>0){s[a]=k;mcn[k==2?0:1]++;}return .85;}
+ static d clusM(ctx*c,int i,int kind,d w){ /* kind 0 loose 1 C 2 other galaxy 3 X; gmov: here the mean depth of push of this galaxy's G bits, taken for other galaxies */
+   int8_t*s=c->st;int any=c->loc==3&&s[i]==1;d own=s[i]==1?c->yg[i]:c->yc[i],oth=kind==0?ct(Tyl,c->R[i]):kind==1?c->yc[i]:s[i]==1?c->yg[i]:c->gmov;
+-  if(s[i]==3){if(kind!=1||w>=375||w*w>=2*c->yc[i])return -1;d e=.7225*w*w-4*mx(c->hc[i],0);if(e<0)return -1;s[i]=2;return sqrt(e)/w;}
++  if(s[i]==3){if(kind!=1||w>=375||w*w>=2*c->yc[i])return -1;d e=.7225*w*w-4*mx(c->hc[i],0);if(e<0)return -1;s[i]=2;mcn[3]++;return sqrt(e)/w;}
+   if(kind==3){if(!any&&(w>=375||w*w>=2*own))return -1;d e=.7225*w*w-4*mx(Hh(c,i,s[i]),0);return e<0?-1:sqrt(e)/w;}
+   if(s[i]==2&&kind==1)return .85;
+   if(!(any&&kind<2)&&w*w>=2*(own<oth?own:oth))return -1;
+-  if(s[i]==1&&kind==1&&c->hc[i]<c->hg[i])s[i]=2;return .85;}
++  if(s[i]==1&&kind==1&&c->hc[i]<c->hg[i]){s[i]=2;mcn[2]++;}return .85;}
+ /* returns factor for w, or -1 for nothing */
+ static d own(ctx*c,int i,int j,d w){int8_t*s=c->st;if(c->loc>1)return ownM(c,i,j,w);
+   if(s[i]==3&&s[j]==3)return -1;

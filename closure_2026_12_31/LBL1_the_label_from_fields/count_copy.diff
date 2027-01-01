@@ -1,0 +1,48 @@
+--- lbl1.py
++++ lbl1_count.py (in _external_data/lbl1)
+@@ -11,7 +11,7 @@
+ import numpy as np
+ from scipy.spatial import cKDTree
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-SO = os.path.join(HERE, "..", "..", "_external_data", "lbl1", "so")
++SO = os.path.join(HERE, "so")
+ G, A0, GYR = 4.30197e-6, 3490.54, 1.022712
+ D0, EPS, B, SOFT, KM = 0.0740741, 0.003, 0.0752, 0.3, 2.0889e-5
+ E1 = D0/(1-D0)
+@@ -159,27 +159,29 @@
+ static d Hh(ctx*c,int i,int k){return k==1?c->hg[i]:c->hc[i];}
+ static d Yy(ctx*c,int i){return c->st[i]==1?c->yg[i]:c->yc[i];}
+ /* returns factor for w, or -1 for nothing */
++static int evn=0,ev[3*400000];int evs(int*o){int n=evn;memcpy(o,ev,3*n*sizeof(int));evn=0;return n;}
++static void lg_(int t,int i,int j){if(evn<400000){ev[3*evn]=t;ev[3*evn+1]=i;ev[3*evn+2]=j;evn++;}}
+ static d own(ctx*c,int i,int j,d w){int8_t*s=c->st;
+   if(s[i]==3&&s[j]==3)return -1;
+-  if(s[i]==3||s[j]==3){int a=s[i]==3?i:j,k=s[a==i?j:i];if(w>=375||!may(c,a,k))return -1;d e=.7225*w*w-4*mx(Hh(c,a,k),0);if(e<0)return -1;s[a]=k;return sqrt(e)/w;}
++  if(s[i]==3||s[j]==3){int a=s[i]==3?i:j,k=s[a==i?j:i];if(w>=375||!may(c,a,k))return -1;d e=.7225*w*w-4*mx(Hh(c,a,k),0);if(e<0)return -1;s[a]=k;lg_(k==2?3:4,a,a==i?j:i);return sqrt(e)/w;}
+   int ri=rest(c,i),rj=rest(c,j);
+   if(w<750){if(s[i]!=s[j]&&(ri||rj)&&!(c->loc&&c->open[i]&&c->open[j]))return -1;   /* LBL1: but for places where the two kinds are at rest against each other */
+     if(c->setP&&w*w<.1*(Yy(c,i)+Yy(c,j)))return -1;
+-    if(s[i]!=s[j]){d fi=Hh(c,i,s[i])-Hh(c,i,s[j]),fj=Hh(c,j,s[j])-Hh(c,j,s[i]);int a=fi>=fj?i:j,k=s[a==i?j:i];if(mx(fi,fj)>0&&may(c,a,k))s[a]=k;}
++    if(s[i]!=s[j]){d fi=Hh(c,i,s[i])-Hh(c,i,s[j]),fj=Hh(c,j,s[j])-Hh(c,j,s[i]);int a=fi>=fj?i:j,k=s[a==i?j:i];if(mx(fi,fj)>0&&may(c,a,k)){s[a]=k;lg_(k==2?1:2,a,a==i?j:i);}}
+     return .85;}
+   if(ri&&rj)return -1;d co=(ri?0:mx(-Hh(c,i,s[i]),0))+(rj?0:mx(-Hh(c,j,s[j]),0));if(w*w<4*co)return -1;
+-  if(!ri)s[i]=3;if(!rj)s[j]=3;return sqrt(w*w-4*co)/w;}
++  if(!ri){lg_(s[i]==1?5:7,i,j);s[i]=3;}if(!rj){lg_(s[j]==1?5:7,j,i);s[j]=3;}return sqrt(w*w-4*co)/w;}
+ static d clus(ctx*c,int i,int kind,const d*vp,d w){ /* kind 0 loose 1 C 2 other galaxy 3 X */
+   int8_t*s=c->st;d R=c->R[i];
+-  if(s[i]==3){if(kind>1||w>=375)return -1;int k=c->loc?c->home[i]:c->held[i]?1:2;if(!k||(kind==1&&k==1))return -1;d e=.7225*w*w-4*mx(Hh(c,i,k),0);if(e<0)return -1;s[i]=k;return sqrt(e)/w;}
++  if(s[i]==3){if(kind>1||w>=375)return -1;int k=c->loc?c->home[i]:c->held[i]?1:2;if(!k||(kind==1&&k==1))return -1;d e=.7225*w*w-4*mx(Hh(c,i,k),0);if(e<0)return -1;s[i]=k;lg_(k==2?3:4,i,-1);return sqrt(e)/w;}
+   if(kind==3)return w<375?.85:-1;
+   int mi=!rest(c,i),mp=1;if(kind==1)mp=36*(vp[0]*vp[0]+vp[1]*vp[1]+vp[2]*vp[2])>c->vr[i]*c->vr[i];if(kind==2)mp=rnd()<c->gmov;
+   if(w<750){if(!(kind==0||(kind==1&&s[i]==2)||(mi&&mp)))return -1;
+     if(c->setP&&w*w<.1*(Yy(c,i)+(kind==2?Yy(c,i):ct(Tyl,R))))return -1;
+-    if(s[i]==1&&kind==1&&c->hc[i]<c->hg[i]&&may(c,i,2))s[i]=2;return .85;}
+-  if(!mi||(kind==1&&mp))return -1;d a=mx(-Hh(c,i,s[i]),0),co=a+((kind==2&&mp)?a:0);if(w*w<4*co)return -1;s[i]=3;return sqrt(w*w-4*co)/w;}
++    if(s[i]==1&&kind==1&&c->hc[i]<c->hg[i]&&may(c,i,2)){s[i]=2;lg_(1,i,-1);}return .85;}
++  if(!mi||(kind==1&&mp))return -1;d a=mx(-Hh(c,i,s[i]),0),co=a+((kind==2&&mp)?a:0);if(w*w<4*co)return -1;lg_(s[i]==1?5:7,i,-1);s[i]=3;return sqrt(w*w-4*co)/w;}
+ /* LBL1: a calm bit that its own kind does not hold, where that kind has no field (lg), is let go in a touch: broken, and the pair pays what its height lay below nil. s: what the touch made of w; was: its state before */
+-static d lgo(ctx*c,int i,int was,d w,d s,int8_t*tch){if(!c->loc||!c->lg[i]||c->st[i]!=was)return s;d a=s<0?1:s,co=mx(-Hh(c,i,was),0),e=a*a*w*w-4*co;if(e<0)return s;c->st[i]=3;tch[i]=2;return sqrt(e)/w;}
++static d lgo(ctx*c,int i,int was,d w,d s,int8_t*tch){if(!c->loc||!c->lg[i]||c->st[i]!=was)return s;d a=s<0?1:s,co=mx(-Hh(c,i,was),0),e=a*a*w*w-4*co;if(e<0)return s;c->st[i]=3;tch[i]=2;lg_(was==1?6:8,i,-2);return sqrt(e)/w;}
+ void meet(int n,ctx*c,const int*nb,const d*rho,d h,long*cnt,int8_t*tch){ /* cnt: own meetings, own changed, cluster meetings, changed; LBL1: tch marks who met */
+   d*v=c->v;
+   if(nb){int*o=malloc(n*sizeof(int));int8_t*u=calloc(n,1);for(int i=0;i<n;i++)o[i]=i;for(int i=n-1;i>0;i--){int j=(int)(rnd()*(i+1)),t=o[i];o[i]=o[j];o[j]=t;}
