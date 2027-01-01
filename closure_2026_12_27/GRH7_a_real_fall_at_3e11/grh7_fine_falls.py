@@ -25,11 +25,11 @@ def control_reading(f, hq, places):
     if hit: return "none", t + " -> misses at place(s) %s, where the finer fall misses or next to it: the finer fall has no reading" % hit
     return "off", t + " -> on the law at those places: the finer fall's miss stands off the law"
 def d1_fifth(f):
-    """D1's reading of the fall at 0.2 of R, from its finer control (grh7_fine.py's rule)"""
+    """D1's reading of the fall at 0.2 of R, from its finer control, with D1's places set right by D3 (grh7_fine.py's rule)"""
     p = os.path.join(g.RUNS, "fine_control_%s_equal_fifth.txt" % f)
     if not done(p): return None
-    c = read(p)
-    if c["stray"] >= .05 or [i for i in off(c["m"]) if abs(i - 9) <= 1]: return "none"
+    c = read(p); fo = off(read(graded_file("fall_%s_equal_fifth" % f))["m"]); near = {j for i in fo for j in (i - 1, i, i + 1) if 1 <= j <= 11}
+    if c["stray"] >= .05 or set(off(c["m"])) & near: return "none"   # D3: the page's words, where the fall misses or next to it
     return "off"
 word = {}
 for f in ("canonical", "alt"):

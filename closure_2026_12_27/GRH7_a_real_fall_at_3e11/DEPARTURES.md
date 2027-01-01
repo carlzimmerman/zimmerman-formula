@@ -56,4 +56,23 @@ The next on each footing is 0.0333 (canonical, 0.15 head on) and 0.0359 (alt, eq
 
 **How they run.** Four at once with `nice -n 10`, beside D1's two canonical finer controls, which are still running, and beside other lanes at a load of about 40 to 50. The graded falls took 2 to 16 hours. The fall from rest runs to 10 billion years, so these runs may take a day or more. Runs go on from their saves if stopped.
 
+## D3. D1's places set right to the page's words, found when the two alt finer controls were graded (1 January 2027, EST; after the alt controls were graded, before either canonical control is in)
+
+**What was seen first.** Both alt finer controls, graded by D1's grader (grh7_fine.py), with every number. Neither canonical finer control had finished: neither file has a RUN line. None of D2's finer falls had finished.
+
+**The clash.** D1 says the page's rule applies, and names the places that count as "place 8, 9 or 10 of 11, which is the place of its fall's miss or one next to it". That takes place 9, the worst miss, as the only place of the miss. The falls miss at more places than that (grh7_table's numbers, unrounded):
+
+| fall | places off the law | the page's "the same or next to it" | D1's list |
+|---|---|---|---|
+| canonical, past at 0.1 of R | 9, 10 | 8 to 11 | 8 to 10 |
+| canonical, past at 0.2 of R | 8, 9, 10 | 7 to 11 | 8 to 10 |
+| alt, past at 0.1 of R | 9, 10 | 8 to 11 | 8 to 10 |
+| alt, past at 0.2 of R (half steps) | 8, 9, 10 | 7 to 11 | 8 to 10 |
+
+So the two readings differ at R (place 11) for all four falls, and at place 7 for the falls at 0.2 of R. The page's frozen rule is: "if that misses as well, at a radius next to it or the same, the fall has no reading". The grade (grh7_grade.py) also used D1's list of 8 to 10. It changed nothing there, because no control had a reading.
+
+**What governs (fixed now, before the canonical controls are in).** The page's words: a control with a reading that misses at any place where its fall misses, or next to one, leaves its fall with no reading. D1's list is printed beside. The same rule goes into D2's grader for the fall at 0.2 of R, which D2 reads by D1; D2's own rule 3 already used the page's words.
+
+**Said openly.** The clash was found because it turns alt's word after the fact. The alt control at 0.2 of R has a reading and misses only at R (−0.137), which is next to its fall's miss at place 10. By the page's words that fall has no reading. By D1's list its miss stands off the law. The page's words are chosen here because they are the frozen rule and D1 says the page's rule applies. They are also the reading that takes the good word away on alt, so the choice does not lean toward it. For canonical the rule is fixed before its numbers are seen.
+
 Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTED; footings never pooled.
