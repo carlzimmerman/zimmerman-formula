@@ -1,0 +1,44 @@
+Lean 4.34.0-rc2 | Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0
+file                         theorems  warnings  seconds
+LCC25_Stress                        5         0       22  ok
+LCC25_Remainder                    11         0       22  ok
+LCC25_Cube                          7         0       26  ok
+LCC25_NetPush                      13         0       24  ok
+LCC25_NoSharedPush                  6         0       20  ok
+LCC25_Example                      16         0       27  ok
+LCC25_Counterexamples              14         0       30  ok
+LCC25_SlowFallOff                  22         0       30  ok
+in all                             94                202
+declarations of these files, the machine's own included: 213; resting on anything else: 0 []
+theorems asked: 36 | answered: 36 | axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+
+the main statements, as Lean reads them:
+
+wrong_sign_is_false : ¬∀ (Ψ : V → ℝ) (P : V → V) (x : V),
+    DifferentiableAt ℝ Ψ (P x) →
+      DifferentiableAt ℝ P x →
+        DifferentiableAt ℝ (push Ψ P) x →
+          (∀ (i j : Fin 3), D j (fun z => push Ψ P z i) x = D i (fun z => push Ψ P z j) x) →
+            ∀ (i : Fin 3), ∑ j, D j (fun z => stressWrong Ψ (P z) i j) x = (∑ j, D j (fun z => P z j) x) * push Ψ P x i
+
+with_a_curl_it_is_false : ¬∀ (Ψ : V → ℝ) (U : Set V) (P : V → V) (ρ : V → ℝ) (P0 : V) (K : ℝ),
+    IsOpen U →
+      ContDiffOn ℝ 1 Ψ U →
+        (∀ (x : V), P x ∈ U) →
+          P0 ∈ U →
+            Differentiable ℝ P →
+              Differentiable ℝ (push Ψ P) →
+                (∀ (x : V), ∑ j, D j (fun z => P z j) x = ρ x) →
+                  (∀ (x : V), 1 ≤ ‖x‖ → ‖P x - P0‖ ≤ K / ‖x‖ ^ 2) →
+                    MeasureTheory.Integrable ρ MeasureTheory.volume →
+                      ∀ (i : Fin 3), ∫ (x : V), ρ x * push Ψ P x i = D i Ψ P0 * ∫ (x : V), ρ x
+
+slow_fall_off_keeps_a_push : ∃ P K c,
+  0 < c ∧
+    ContDiff ℝ (↑⊤) P ∧
+      (∀ (x : V) (i j : Fin 3), D j (fun z => push E2 P z i) x = D i (fun z => push E2 P z j) x) ∧
+        (∀ (x : V), 1 ≤ ‖x‖ → ‖P x - 0‖ ≤ K / ‖x‖) ∧
+          (∀ (i : Fin 3), D i E2 0 = 0) ∧
+            ∀ (L : ℝ), 2 < L → ∫ (x : V) in cube L, (∑ j, D j (fun z => P z j) x) * push E2 P x 0 = -c
+
+PASS

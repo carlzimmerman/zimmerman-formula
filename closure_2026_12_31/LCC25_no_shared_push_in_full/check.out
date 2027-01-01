@@ -1,0 +1,256 @@
+Lean 4.34.0-rc2 | Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0
+file                         theorems  warnings  seconds
+LCC25_Stress                        5         0       22  ok
+LCC25_Remainder                    11         0       21  ok
+LCC25_Cube                          7         0       21  ok
+LCC25_NetPush                      13         0       26  ok
+LCC25_NoSharedPush                  6         0       23  ok
+LCC25_Corners                      13         0       22  ok
+LCC25_CornersPush                  13         0       27  ok
+LCC25_CornersEnd                    8         0       27  ok
+LCC25_FiniteEnergy                  2         0       27  ok
+LCC25_Example                      16         0       29  ok
+LCC25_CornersExample               25         0       45  ok
+LCC25_ManyFluxes                   15         0       35  ok
+LCC25_BlindNumbering               11         0       31  ok
+LCC25_StretchedField               13         0       41  ok
+LCC25_EveryEnergy                   9         0       89  ok
+LCC25_RoundLaws                     8         0       26  ok
+LCC25_AnyCurve                     16         0       25  ok
+LCC25_Kinks                         9         0       28  ok
+LCC25_ContinuousCurve              13         0       26  ok
+LCC25_Finite                        2         0       28  ok
+LCC25_ManyExample                   8         0       24  ok
+LCC25_PartlyCalm                    3         0       24  ok
+LCC25_Surface                       2         0       23  ok
+in all                            228                691
+declarations of these files, the machine's own included: 605; resting on anything else: 0 []
+theorems asked: 228 | answered: 228 | axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+
+the main statements, as Lean reads them:
+
+structure LCC25.Setting (Ψ : V → ℝ) (U : Set V) (P : V → V) (ρ : V → ℝ) (P0 : V) (K : ℝ) : Prop
+number of parameters: 6
+fields:
+  LCC25.Setting.open_U : IsOpen U
+  LCC25.Setting.energy : ContDiffOn ℝ 1 Ψ U
+  LCC25.Setting.values : ∀ (x : V), P x ∈ U
+  LCC25.Setting.value0 : P0 ∈ U
+  LCC25.Setting.flux : Differentiable ℝ P
+  LCC25.Setting.pushes : Differentiable ℝ (push Ψ P)
+  LCC25.Setting.source : ∀ (x : V), ∑ j, D j (fun z => P z j) x = ρ x
+  LCC25.Setting.no_curl : ∀ (x : V) (i j : Fin 3), D j (fun z => push Ψ P z i) x = D i (fun z => push Ψ P z j) x
+  LCC25.Setting.far : ∀ (x : V), 1 ≤ ‖x‖ → ‖P x - P0‖ ≤ K / ‖x‖ ^ 2
+  LCC25.Setting.charge : MeasureTheory.Integrable ρ MeasureTheory.volume
+
+structure LCC25.PushFields (E : ℝ → ℝ) (P : V → V) (ρ : V → ℝ) (P0 : V) (K : ℝ) : Prop
+number of parameters: 5
+fields:
+  LCC25.PushFields.flux : ∃ C, LipschitzWith C P
+  LCC25.PushFields.pushes : ∃ C, LipschitzWith C fun x => pushAlong E (P x)
+  LCC25.PushFields.source : ∀ᵐ (x : V), ∑ j, D j (fun z => P z j) x = ρ x
+  LCC25.PushFields.no_curl : ∀ᵐ (x : V),
+      ∀ (i j : Fin 3), D j (fun z => pushAlong E (P z) i) x = D i (fun z => pushAlong E (P z) j) x
+  LCC25.PushFields.far : ∀ (x : V), 1 ≤ ‖x‖ → ‖P x - P0‖ ≤ K / ‖x‖ ^ 2
+  LCC25.PushFields.charge : MeasureTheory.Integrable ρ MeasureTheory.volume
+
+structure LCC25.Curve (E : ℝ → ℝ) (I : Set ℝ) : Prop
+number of parameters: 2
+fields:
+  LCC25.Curve.range : I.OrdConnected
+  LCC25.Curve.nil : 0 ∈ I
+  LCC25.Curve.pos : ∀ q ∈ I, 0 ≤ q
+  LCC25.Curve.more : ∀ q ∈ I, ∃ b ∈ I, q < b
+  LCC25.Curve.rises : MonotoneOn E I
+
+structure LCC25.CurveFields (E : ℝ → ℝ) (I : Set ℝ) (y : V → ℝ) (P : V → V) (ρ : V → ℝ) (P0 h0 : V) : Prop
+number of parameters: 7
+fields:
+  LCC25.CurveFields.potential : ∃ C, LipschitzWith C y
+  LCC25.CurveFields.flux_measurable : Measurable P
+  LCC25.CurveFields.flux_bounded : ∃ B, ∀ (x : V), ‖P x‖ ≤ B
+  LCC25.CurveFields.values : ∀ (x : V), len (P x) ∈ I
+  LCC25.CurveFields.value0 : len P0 ∈ I
+  LCC25.CurveFields.law : ∀ᵐ (x : V), Along E I (P x) fun k => D k y x
+  LCC25.CurveFields.host : Along E I P0 h0
+  LCC25.CurveFields.source : ∀ (f : V → ℝ),
+      (∃ C, LipschitzWith C f) → HasCompactSupport f → ∫ (x : V), ∑ j, P x j * D j f x = -∫ (x : V), ρ x * f x
+  LCC25.CurveFields.charge : MeasureTheory.Integrable ρ MeasureTheory.volume
+  LCC25.CurveFields.own_energy : MeasureTheory.Integrable (fun x => ‖fun k => D k y x - h0 k‖ * ‖P x - P0‖)
+      MeasureTheory.volume
+
+@stress_divergence : ∀ {Ψ : V → ℝ} {P : V → V} {x : V},
+  DifferentiableAt ℝ Ψ (P x) →
+    DifferentiableAt ℝ P x →
+      DifferentiableAt ℝ (push Ψ P) x →
+        (∀ (i j : Fin 3), D j (fun z => push Ψ P z i) x = D i (fun z => push Ψ P z j) x) →
+          ∀ (i : Fin 3), ∑ j, D j (fun z => stress Ψ (P z) i j) x = (∑ j, D j (fun z => P z j) x) * push Ψ P x i
+
+@remainder_bound : ∀ {Ψ : V → ℝ} {P0 : V},
+  ContDiffAt ℝ 2 Ψ P0 →
+    ∃ K' δ, 0 < K' ∧ 0 < δ ∧ ∀ (v : V), ‖v - P0‖ ≤ δ → ∀ (i j : Fin 3), |rest Ψ P0 v i j| ≤ K' * ‖v - P0‖ ^ 2
+
+@net_push : ∀ {Ψ : V → ℝ} {U : Set V} {P : V → V} {ρ : V → ℝ} {P0 : V} {K : ℝ},
+  Setting Ψ U P ρ P0 K → ∀ (i : Fin 3), ∫ (x : V), ρ x * push Ψ P x i = D i Ψ P0 * ∫ (x : V), ρ x
+
+no_shared_push : ∀ (g0 : V) (Ψ : V → ℝ) (U : Set V) (P : V → V) (ρ : V → ℝ) (P0 : V) (K : ℝ),
+  Setting Ψ U P ρ P0 K →
+    0 < ∫ (x : V), ρ x →
+      (∀ (i : Fin 3), g0 i + D i Ψ P0 = 0) →
+        (∀ (i : Fin 3), ∫ (x : V), ρ x * (g0 i + push Ψ P x i) = 0) ∧
+          ∀ (m : ℝ) (F : V),
+            0 < m →
+              have q := ∫ (x : V), ρ x;
+              have stars := fun i => (m * g0 i + F i) / m;
+              have cold := fun i => ((∫ (x : V), ρ x * (g0 i + push Ψ P x i)) - F i) / q;
+              (stars = cold ↔ ∀ (i : Fin 3), F i / m = -(g0 i * (q / (m + q)))) ∧
+                (len F / m < len g0 * (q / (m + q)) → stars ≠ cold) ∧
+                  (stars = cold → ∀ (i : Fin 3), stars i = g0 i * (m / (m + q))) ∧
+                    ∀ (i : Fin 3), m * stars i + q * cold i = m * g0 i
+
+no_shared_push_continuous_curve : ∀ (g0 : V) (E : ℝ → ℝ),
+  Continuous E →
+    E 0 = 0 →
+      ∀ (P : V → V) (ρ : V → ℝ) (P0 : V) (K : ℝ),
+        PushFields E P ρ P0 K →
+          0 < ∫ (x : V), ρ x →
+            (∀ (i : Fin 3), g0 i + pushAlong E P0 i = 0) →
+              (∀ (i : Fin 3), ∫ (x : V), ρ x * (g0 i + pushAlong E (P x) i) = 0) ∧
+                ∀ (m : ℝ) (F : V),
+                  0 < m →
+                    have q := ∫ (x : V), ρ x;
+                    have stars := fun i => (m * g0 i + F i) / m;
+                    have cold := fun i => ((∫ (x : V), ρ x * (g0 i + pushAlong E (P x) i)) - F i) / q;
+                    (stars = cold ↔ ∀ (i : Fin 3), F i / m = -(g0 i * (q / (m + q)))) ∧
+                      (len F / m < len g0 * (q / (m + q)) → stars ≠ cold) ∧
+                        (stars = cold → ∀ (i : Fin 3), stars i = g0 i * (m / (m + q))) ∧
+                          ∀ (i : Fin 3), m * stars i + q * cold i = m * g0 i
+
+no_shared_push_any_curve : ∀ (g0 : V) (E : ℝ → ℝ) (I : Set ℝ),
+  Curve E I →
+    ∀ (y : V → ℝ) (P : V → V) (ρ : V → ℝ) (P0 h0 : V),
+      CurveFields E I y P ρ P0 h0 →
+        0 < ∫ (x : V), ρ x →
+          (∀ (i : Fin 3), g0 i + h0 i = 0) →
+            (∀ (i : Fin 3), ∫ (x : V), ρ x * (g0 i + D i y x) = 0) ∧
+              ∀ (m : ℝ) (F : V),
+                0 < m →
+                  have q := ∫ (x : V), ρ x;
+                  have stars := fun i => (m * g0 i + F i) / m;
+                  have cold := fun i => ((∫ (x : V), ρ x * (g0 i + D i y x)) - F i) / q;
+                  (stars = cold ↔ ∀ (i : Fin 3), F i / m = -(g0 i * (q / (m + q)))) ∧
+                    (len F / m < len g0 * (q / (m + q)) → stars ≠ cold) ∧
+                      (stars = cold → ∀ (i : Fin 3), stars i = g0 i * (m / (m + q))) ∧
+                        ∀ (i : Fin 3), m * stars i + q * cold i = m * g0 i
+
+no_shared_push_partly_calm : ∀ (g0 : V) (E : ℝ → ℝ),
+  Continuous E →
+    E 0 = 0 →
+      ∀ (P : V → V) (ρ : V → ℝ) (P0 : V) (K : ℝ),
+        PushFields E P ρ P0 K →
+          (∀ (i : Fin 3), g0 i + pushAlong E P0 i = 0) →
+            ∀ (m q : ℝ) (F : V),
+              0 < m →
+                0 < q →
+                  have c := ∫ (x : V), ρ x;
+                  have stars := fun i => (m * g0 i + F i) / m;
+                  have cold := fun i => ((q * g0 i + ∫ (x : V), ρ x * pushAlong E (P x) i) - F i) / q;
+                  (stars = cold ↔ ∀ (i : Fin 3), F i / m = -(g0 i * (c / (m + q)))) ∧
+                    (len F / m < len g0 * (c / (m + q)) → stars ≠ cold) ∧
+                      (stars = cold → ∀ (i : Fin 3), stars i = g0 i * (1 - c / (m + q))) ∧
+                        ∀ (i : Fin 3), m * stars i + q * cold i = (m + (q - c)) * g0 i
+
+no_shared_push_not_empty : ∀ (P0 : V),
+  ∃ g0 Ψ U P ρ K,
+    Setting Ψ U P ρ P0 K ∧ 0 < ∫ (x : V), ρ x ∧ (∀ (i : Fin 3), g0 i + D i Ψ P0 = 0) ∧ (∀ (x : V), 0 < ρ x) ∧ g0 = -P0
+
+@setting_for_every_energy : ∀ {Ψ : V → ℝ} {P0 : V},
+  ContDiffAt ℝ 3 Ψ P0 →
+    ∀ {m : ℝ},
+      0 < m →
+        (∀ (v : V), m * ‖v‖ ^ 2 ≤ ((fderiv ℝ (fderiv ℝ Ψ) P0) v) v) →
+          ∃ U P ρ K, Setting Ψ U P ρ P0 K ∧ (∀ (x : V), 0 < ρ x) ∧ 0 < ∫ (x : V), ρ x
+
+@push_fields_not_empty : ∀ {E : ℝ → ℝ},
+  Continuous E →
+    E 0 = 0 →
+      ∀ {P0 : V},
+        P0 ≠ 0 →
+          ContDiffAt ℝ 2 E (len P0) →
+            0 < E (len P0) →
+              0 < deriv E (len P0) → ∃ P ρ K, PushFields E P ρ P0 K ∧ (∀ (x : V), 0 < ρ x) ∧ 0 < ∫ (x : V), ρ x
+
+@record_fields_not_empty : ∀ {D0 : ℝ},
+  0 < D0 →
+    ∀ {P0 : V},
+      D0 < len P0 →
+        len P0 < 1 →
+          ∃ y P ρ,
+            CurveFields (recordCurve D0) (Set.Ico 0 1) y P ρ P0 ((1 / (1 - len P0)) • P0) ∧
+              (∀ (x : V), 0 < ρ x) ∧ 0 < ∫ (x : V), ρ x
+
+@net_push_many : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {Ψ : (ι → V) → ℝ} {U : Set (ι → V)}
+  {Q : V → ι → V} {ρ : ι → V → ℝ} {Q0 : ι → V} {K : ℝ},
+  ManySetting Ψ U Q ρ Q0 K → ∀ (i : Fin 3), ∑ k, ∫ (x : V), ρ k x * Dk k i Ψ (Q x) = ∑ k, Dk k i Ψ Q0 * ∫ (x : V), ρ k x
+
+@host_push_gone_iff : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {Ψ : (ι → V) → ℝ} {U : Set (ι → V)}
+  {Q : V → ι → V} {ρ : ι → V → ℝ} {Q0 : ι → V} {K : ℝ},
+  ManySetting Ψ U Q ρ Q0 K →
+    ∀ {k : ι},
+      (∀ (l : ι), l ≠ k → ∀ (x : V), ρ l x = 0) →
+        ∫ (x : V), ρ k x ≠ 0 → ((∀ (i : Fin 3), ∫ (x : V), ρ k x * Dk k i Ψ (Q x) = 0) ↔ ∀ (i : Fin 3), Dk k i Ψ Q0 = 0)
+
+no_push_by_labels_alone : ∀ (g0 : V) (Ψ : (Fin 2 → V) → ℝ) (U : Set (Fin 2 → V)) (Q : V → Fin 2 → V) (ρ : Fin 2 → V → ℝ)
+  (P0 : V) (K : ℝ),
+  P0 ≠ 0 →
+    (∀ (A B A' B' : V), dot A A = dot A' A' → dot A B = dot A' B' → dot B B = dot B' B' → Ψ ![A, B] = Ψ ![A', B']) →
+      (∃ u, ∀ (a b : ℝ), 0 ≤ a → 0 ≤ b → Ψ ![a • P0, b • P0] = u (a + b)) →
+        ManySetting Ψ U Q ρ ![P0, 0] K →
+          (∀ (x : V), ρ 0 x = 0) →
+            0 < ∫ (x : V), ρ 1 x →
+              (∀ (i : Fin 3), g0 i + Dk 0 i Ψ ![P0, 0] = 0) →
+                (∀ (i : Fin 3), ∫ (x : V), ρ 1 x * (g0 i + Dk 1 i Ψ (Q x)) = 0) ∧
+                  ∀ (m : ℝ) (F : V),
+                    0 < m →
+                      have q := ∫ (x : V), ρ 1 x;
+                      have stars := fun i => (m * g0 i + F i) / m;
+                      have cold := fun i => ((∫ (x : V), ρ 1 x * (g0 i + Dk 1 i Ψ (Q x))) - F i) / q;
+                      (stars = cold ↔ ∀ (i : Fin 3), F i / m = -(g0 i * (q / (m + q)))) ∧
+                        (len F / m < len g0 * (q / (m + q)) → stars ≠ cold) ∧
+                          (stars = cold → ∀ (i : Fin 3), stars i = g0 i * (m / (m + q))) ∧
+                            ∀ (i : Fin 3), m * stars i + q * cold i = m * g0 i
+
+@net_push_in_a_cube : ∀ {Ψ : V → ℝ} {P : V → V} {ρ : V → ℝ} {P0 : V} {L C δ : ℝ},
+  0 ≤ L →
+    0 ≤ C →
+      (∀ x ∈ cube L, DifferentiableAt ℝ Ψ (P x)) →
+        (∀ x ∈ cube L, DifferentiableAt ℝ P x) →
+          (∀ x ∈ cube L, DifferentiableAt ℝ (push Ψ P) x) →
+            (∀ x ∈ cube L, ∑ j, D j (fun z => P z j) x = ρ x) →
+              (∀ x ∈ cube L, ∀ (i j : Fin 3), D j (fun z => push Ψ P z i) x = D i (fun z => push Ψ P z j) x) →
+                (∀ (v : V), ‖v - P0‖ ≤ δ → DifferentiableAt ℝ Ψ v ∧ ‖fderiv ℝ Ψ v - fderiv ℝ Ψ P0‖ ≤ C * ‖v - P0‖) →
+                  (∀ (x : V), ‖x‖ = L → ‖P x - P0‖ ≤ δ) →
+                    MeasureTheory.IntegrableOn ρ (cube L) MeasureTheory.volume →
+                      ∀ (i : Fin 3),
+                        |(∫ (x : V) in cube L, ρ x * push Ψ P x i) - D i Ψ P0 * ∫ (x : V) in cube L, ρ x| ≤
+                          120 * C * (L * δ) ^ 2
+
+@net_push_exact : ∀ {Ψ : V → ℝ} {P : V → V} {ρ : V → ℝ} (P0 : V) {L : ℝ},
+  0 ≤ L →
+    (∀ x ∈ cube L, DifferentiableAt ℝ Ψ (P x)) →
+      (∀ x ∈ cube L, DifferentiableAt ℝ P x) →
+        (∀ x ∈ cube L, DifferentiableAt ℝ (push Ψ P) x) →
+          (∀ x ∈ cube L, ∑ j, D j (fun z => P z j) x = ρ x) →
+            (∀ x ∈ cube L, ∀ (i j : Fin 3), D j (fun z => push Ψ P z i) x = D i (fun z => push Ψ P z j) x) →
+              MeasureTheory.IntegrableOn ρ (cube L) MeasureTheory.volume →
+                ∀ (i : Fin 3),
+                  ∫ (x : V) in cube L, ρ x * push Ψ P x i =
+                    (D i Ψ P0 * ∫ (x : V) in cube L, ρ x) + outflow L fun j x => rest Ψ P0 (P x) i j
+
+self-test of this check:
+  a hole                   refused  as it must be
+  an axiom of one's own    refused  as it must be
+  twice the push           refused  as it must be
+  the right push           accepted  as it must be
+
+PASS
