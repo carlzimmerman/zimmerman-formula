@@ -1,0 +1,104 @@
+KNOWN ANSWERS
+  [ok] 1e9: edge 14.4 kpc, touches at half the edge 30.2 per billion years (LBL1 test_d: 14.4, 30.2)
+  [ok] 1e10: edge 46.2 kpc, touches at half the edge 9.3 per billion years (LBL1 test_d: 46.2, 9.3)
+  [ok] 3e10: edge 80.3 kpc, touches at half the edge 5.4 per billion years (LBL1 test_d: 80.3, 5.4)
+  [ok] 1e11: edge 146.8 kpc, touches at half the edge 2.9 per billion years (LBL1 test_d: 146.7, 2.9)
+  [ok] 1e10, share 0.3: slope of the energy -4.472e+15, sum of the heights -4.472e+15 Msun (km/s)^2
+  [ok] 1e10, share 0.55: slope of the energy -1.702e+16, sum of the heights -1.702e+16 Msun (km/s)^2
+  [ok] 1e10, share 0.8: slope of the energy -1.799e+16, sum of the heights -1.799e+16 Msun (km/s)^2
+
+LEMMA A1. Labels evenly mixed in one round halo at rest on the law. Every pair of shares x > z, x + z <= 1 (steps of 0.005), every radius from 0.3 kpc to the edge:
+largest H(x) - H(z) in (km/s)^2. At most 1 is needed (nearer than 1 counts as equal, and then the deeper own well, which is that of the larger share, decides).
+  [ok] 1e9: 10100 pairs, the larger share higher in 0; largest 0.0; two labels x and 1-x, x from 0.505: largest -28.3
+  [ok] 1e10: 10100 pairs, the larger share higher in 0; largest 0.0; two labels x and 1-x, x from 0.505: largest -93.8
+  [ok] 3e10: 10100 pairs, the larger share higher in 0; largest 0.0; two labels x and 1-x, x from 0.505: largest -183.2
+  [ok] 1e11: 10100 pairs, the larger share higher in 0; largest 0.0; two labels x and 1-x, x from 0.505: largest -288.5
+  [ok] SABOTAGE, no wall at all: must be refused in all four; pairs with the larger share higher: [9890, 9964, 9980, 9980]
+  [ok] SABOTAGE, a tenth of the wall: must be refused in all four; pairs with the larger share higher: [5989, 7647, 7967, 8154]
+
+LEMMA A2. Any share-out. Label 1 has at least the share xm at every radius, otherwise nothing is asked. Largest H1 - H_other over ALL such share-outs (dynamic programming over the mass of label 1 inside each radius).
+TWO: one other label. ANY: any number of others, each given the most favourable own pull that the mass left over allows. Below -1 is needed at every radius from 0.3 kpc to the edge.
+  [ok] 1e9, TWO: enough is xm = 0.84 (edge of the range 0.830); worst share-out there -2279 at 0.3 kpc, on a grid twice as fine -2266
+  [ok] 1e9, ANY: enough is xm = 0.85 (edge of the range 0.842); worst share-out there -2403 at 0.3 kpc, on a grid twice as fine -2403
+  [ok] 1e9, the range is not too small by much: with 0.79 there IS a share-out with label 1 higher at 0.3 kpc, by 8793 (programme 8752)
+  [ok] 1e10, TWO: enough is xm = 0.87 (edge of the range 0.863); worst share-out there -5341 at 0.3 kpc, on a grid twice as fine -5321
+  [ok] 1e10, ANY: enough is xm = 0.88 (edge of the range 0.871); worst share-out there -9021 at 0.3 kpc, on a grid twice as fine -9017
+  [ok] 1e10, the range is not too small by much: with 0.82 there IS a share-out with label 1 higher at 0.3 kpc, by 30101 (programme 30044)
+  [ok] 3e10, TWO: enough is xm = 0.88 (edge of the range 0.875); worst share-out there -8514 at 0.3 kpc, on a grid twice as fine -8491
+  [ok] 3e10, ANY: enough is xm = 0.89 (edge of the range 0.879); worst share-out there -16515 at 0.3 kpc, on a grid twice as fine -16517
+  [ok] 3e10, the range is not too small by much: with 0.83 there IS a share-out with label 1 higher at 0.3 kpc, by 53081 (programme 52997)
+  [ok] 1e11, TWO: enough is xm = 0.89 (edge of the range 0.883); worst share-out there -18559 at 0.3 kpc, on a grid twice as fine -18501
+  [ok] 1e11, ANY: enough is xm = 0.90 (edge of the range 0.887); worst share-out there -36453 at 0.3 kpc, on a grid twice as fine -36440
+  [ok] 1e11, the range is not too small by much: with 0.84 there IS a share-out with label 1 higher at 0.3 kpc, by 95179 (programme 95074)
+  [ok] SABOTAGE, no wall, label 1 with 0.95 everywhere: must be refused in all four: [14284, 63998, 125759, 252173]
+
+TIMES that go with A. nu: touches of a bit per billion years. p: share of the touches that may change a label. Time times p, in billion years, until the other labels together have 0.05, from a start with y
+  1e9   nu: mean over the charge  149.0, at the edge  7.84 | A1 (mixed), y = 0.5  0.02, 0.9 (ten labels)  0.03, 0.99  0.05; to the last of 1e6 bits  0.10, of 1e60  0.93 | A2 (slowest place, the edge), y = 0.14  0.14, y = 0.10  0.10
+  1e10  nu: mean over the charge   66.4, at the edge  2.41 | A1 (mixed), y = 0.5  0.04, 0.9 (ten labels)  0.08, 0.99  0.11; to the last of 1e6 bits  0.22, of 1e60  2.09 | A2 (slowest place, the edge), y = 0.14  0.47, y = 0.10  0.31
+  3e10  nu: mean over the charge   41.6, at the edge  1.39 | A1 (mixed), y = 0.5  0.07, 0.9 (ten labels)  0.12, 0.99  0.18; to the last of 1e6 bits  0.35, of 1e60  3.33 | A2 (slowest place, the edge), y = 0.14  0.81, y = 0.10  0.54
+  1e11  nu: mean over the charge   24.0, at the edge  0.76 | A1 (mixed), y = 0.5  0.12, 0.9 (ten labels)  0.21, 0.99  0.31; to the last of 1e6 bits  0.60, of 1e60  5.79 | A2 (slowest place, the edge), y = 0.14  1.49, y = 0.10  0.99
+
+LEMMA A3. ONE CLAUSE ADDED TO THE RULE (not on record): a calm bit goes over only to a halo that is not higher there (within 1) AND has the deeper own well there. A label with at least half of the charge inside every radius then never loses a bit.
+Swept from outside. Allowed at every stage: ALL share-outs in which label 1 has half or more inside every radius, a tenth or more at every radius, and 0.99 or more beyond the place reached. Wanted: H1 - H_other below 1 from there inward.
+  [ok] 1e9, TWO: swept in 4 stages, to [9.2, 3.3, 1.1, 0.3] kpc; label 1 has 0.99 at every radius after at most 1.29 billion years / p (0.76 if it has half at every radius at the start); finer grid 1.29, 4 stages; at the edge itself H1 - H_other at most 0.000
+  [ok] 1e9, ANY: swept in 5 stages, to [9.2, 3.3, 2.2, 1.3, 0.3] kpc; label 1 has 0.99 at every radius after at most 1.32 billion years / p (0.88 if it has half at every radius at the start); finer grid 1.32, 5 stages; at the edge itself H1 - H_other at most -0.000
+  [ok] 1e9: whatever the share-out, label 1 holds every bit slower than 61 km/s (least, at 14 kpc), 260 at half the edge
+  [ok] 1e10, TWO: swept in 4 stages, to [29.9, 11.1, 3.8, 0.3] kpc; label 1 has 0.99 at every radius after at most 4.23 billion years / p (2.47 if it has half at every radius at the start); finer grid 4.22, 4 stages; at the edge itself H1 - H_other at most 0.000
+  [ok] 1e10, ANY: swept in 6 stages, to [29.6, 11.0, 7.6, 4.8, 1.9, 0.3] kpc; label 1 has 0.99 at every radius after at most 4.31 billion years / p (2.91 if it has half at every radius at the start); finer grid 4.31, 6 stages; at the edge itself H1 - H_other at most -0.001
+  [ok] 1e10: whatever the share-out, label 1 holds every bit slower than 110 km/s (least, at 46 kpc), 465 at half the edge
+  [ok] 3e10, TWO: swept in 4 stages, to [51.8, 19.3, 6.8, 0.3] kpc; label 1 has 0.99 at every radius after at most 7.36 billion years / p (4.31 if it has half at every radius at the start); finer grid 7.35, 4 stages; at the edge itself H1 - H_other at most 0.000
+  [ok] 3e10, ANY: swept in 6 stages, to [51.8, 19.3, 13.6, 8.9, 4.0, 0.3] kpc; label 1 has 0.99 at every radius after at most 7.56 billion years / p (5.08 if it has half at every radius at the start); finer grid 7.55, 6 stages; at the edge itself H1 - H_other at most -0.001
+  [ok] 3e10: whatever the share-out, label 1 holds every bit slower than 144 km/s (least, at 80 kpc), 613 at half the edge
+  [ok] 1e11, TWO: swept in 4 stages, to [95.2, 36.0, 13.1, 0.3] kpc; label 1 has 0.99 at every radius after at most 13.55 billion years / p (7.91 if it has half at every radius at the start); finer grid 13.55, 4 stages; at the edge itself H1 - H_other at most 0.000
+  [ok] 1e11, ANY: swept in 7 stages, to [95.2, 36.0, 25.6, 16.9, 8.2, 0.5, 0.3] kpc; label 1 has 0.99 at every radius after at most 13.94 billion years / p (9.32 if it has half at every radius at the start); finer grid 13.93, 7 stages; at the edge itself H1 - H_other at most -0.002
+  [ok] 1e11: whatever the share-out, label 1 holds every bit slower than 195 km/s (least, at 147 kpc), 829 at half the edge
+  [ok] 1e10: 1,500 share-outs drawn at random from the class of the second stage (11.0 to 29.6 kpc), heights straight from the definition: none has the wrong sign there (largest -5143), none lies above the programme's bound there by more than 11; farther out by at most 188, where the bound is -102506 (the grid of shares)
+  [ok] 1e11: 1,500 share-outs drawn at random from the class of the second stage (36.0 to 95.2 kpc), heights straight from the definition: none has the wrong sign there (largest -29943), none lies above the programme's bound there by more than 0; farther out by at most 599, where the bound is -398647 (the grid of shares)
+  [ok] SABOTAGE, no wall, and a tenth of the wall: the sweep must stop on the way in all four: it does
+  [ok] even mix of two labels, every share from 0.5001 up, every radius: largest H1 - H2 -0.26, -0.83, -4.36, -2.65 (needed for the second half of A3: below 1)
+
+LEMMA B. A small halo in the field of a big one. First the touch: new velocities are m +- q w/2; the larger of the two energies |v - u|^2/2 + Psi at one place never rises for |q| <= 1
+  [ok] 400,000 pairs, q = 0.85, 0, -1: largest rise 7.3e-12
+  [ok] SABOTAGE, a touch that heats (q = 1.2) must be refused: largest rise 8753 (km/s)^2
+  [ok] host as in LBL1: edge 117 kpc, wall 332719, push's depth and own climb at 30 kpc 44369, 68355
+  B1: round orbit at the near point of the real one, all energies in (km/s)^2 against far away. B2: the real orbit, tide always in the worst direction. Small halos: calm charge on the threshold out to 5 half-light radii (LBL1); own field held fixed.
+    name              edge kpc | B1: pass    held up to   a bit at rest starts at or below | may be as fast as, at the middle | B2: fastest at the start, safe up to (km/s) | label safe for at least (billion years)
+      aquarius_2         0.79 |      -90     -116    -2467 |   71.1 |  18.6  72.1 |  15.99
+    * bootes_1           1.42 |     -314     -575    -4378 |   91.0 |  24.5  96.3 |   4.08
+      canes_venatici_1   2.18 |     -411     -690    -6742 |  113.5 |  26.6 118.5 |  16.01
+      carina_1           1.52 |     -192     -262    -4719 |   96.1 |  17.7  98.0 |  13.97
+      carina_2           0.47 |      -93     -161    -1452 |   52.7 |  13.3  55.2 |  62.77
+      coma_berenices_1   0.34 |      -48      -69    -1070 |   46.1 |  11.1  47.2 |  14.42
+      draco_1            1.28 |     -244     -409    -3976 |   86.4 |  16.9  90.2 |   7.68
+      eridanus_4         0.32 |      -47      -68    -1008 |   44.8 |  11.3  46.0 |  15.13
+      fornax_1           4.12 |     -884    -1569   -12780 |  150.9 |  13.1 158.6 |   7.86
+      hercules_1         1.06 |     -170     -261    -3299 |   80.8 |  20.8  83.3 |  26.01
+      hydrus_1           0.29 |      -57      -96     -912 |   41.6 |   9.4  43.5 |  31.19
+      leo_1              1.37 |     -265     -441    -4269 |   87.7 |   1.5  89.8 |  78.71
+      leo_2              0.76 |      -89     -119    -2382 |   67.6 |   6.7  68.6 |  35.97
+      leo_4              0.55 |      -53      -62    -1723 |   59.5 |  14.5  60.0 |  25.13
+    * pegasus_4          0.21 |      -29      -42     -651 |   35.8 |   7.7  36.6 |  11.20
+      pictor_2           0.18 |      -22      -30     -559 |   33.5 |   8.1  34.1 |  27.50
+    * reticulum_2        0.29 |      -51      -83     -897 |   41.9 |  10.8  43.5 |   6.44
+      sculptor_1         1.36 |     -239     -383    -4239 |   88.4 |   8.9  91.6 |  10.40
+    * segue_1            0.12 |      -19      -28     -372 |   27.1 |   6.9  27.9 |   7.06
+      sextans_1          2.84 |     -540     -908    -8797 |  130.0 |  32.2 135.7 |   9.26
+      tucana_2           1.04 |     -239     -445    -3219 |   78.0 |  22.0  82.9 |  11.17
+    * tucana_4           0.63 |     -127     -220    -1946 |   61.3 |  17.0  64.3 |   4.40
+      ursa_major_1       1.17 |     -204     -327    -3621 |   84.4 |  22.7  87.5 |   6.82
+      ursa_major_2       0.69 |     -132     -221    -2149 |   64.6 |  17.2  67.4 |  11.99
+      ursa_minor_1       1.86 |     -433     -812    -5745 |  102.5 |  23.2 109.3 |   3.58
+    * willman_1          0.13 |      -18      -25     -419 |   28.9 |   6.7  29.5 |   5.08
+  [ok] B1: every bit that starts at rest stays held for ever: 26 of 26
+  [ok] B2: least of the 26 3.58, of the six 4.08, middle value 11.60 billion years; above 2: 26 of 26, above 5: 23
+  [ok] no place is open: six times the slowest speed on the orbit is above the largest round speed of the small halo in 26 of 26
+  [ok] SABOTAGE, tide a thousand times stronger: B1 must be refused in all 26: refused in 26
+  [ok] SABOTAGE, a small halo with a thousandth of its charge and no push or wall: B1 must be refused in all 26: refused in 26
+
+LEMMAS C AND D, arithmetic only
+  [ok] C: share of the charge outside the best of 20,000 single directions 0.2731, never below 1 - largest eigenvalue/M = 0.2694
+  D: without a bias, 1e+06 bits, 1e+03 touches of each bit, two equal labels: the odds that one of them has 0.95 are at most 1.2e-03
+  D: without a bias, 1e+12 bits, 1e+03 touches of each bit, two equal labels: the odds that one of them has 0.95 are at most 1.2e-09
+
+RESULT: all lines ok
+Termination line: OPN1; information only; adopts nothing; moves no gate word.
