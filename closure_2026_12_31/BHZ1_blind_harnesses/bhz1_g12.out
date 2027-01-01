@@ -1,0 +1,46 @@
+BHZ1 H12: gate G12 for new published Gaia DR4 measurements. Information only. kappa = 1/2, 5.41, L* FITTED; footings never pooled.
+
+== controls ==
+  pinned: g12_rule.py 53f43eb2c353085f; mgr1_core.py c104d22b7a549b65; g12_density.py 2ce2fc5a75b5cde7
+  PASS  K0b the three pinned files are the ones this harness was frozen with
+  [canonical] today: FAILS; rows against: ['density near the Sun']; density at 3.61 sigma
+  [alt] today: FAILS; rows against: ['P5_V50']; density at 2.34 sigma
+  PASS  K0 today's list reads FAILS on both footings, against ['density near the Sun'] on canonical and ['P5_V50'] on alt, density 3.61 / 2.34 sigma
+
+== mocks (known answers) ==
+  [canonical] M1 alone: PASSES; M1 + today: FAILS; M2 alone: FAILS; M3 alone: NOT DECIDED; M4: NOT DECIDED; M5: NOT DECIDED  (lowest gap a halo could give: M1 -13.9, M3 -2.0; line -9)
+  PASS  [canonical] M1 alone PASSES
+  PASS  [canonical] M1 + today FAILS
+  PASS  [canonical] M2 alone FAILS with the whole curve against
+  PASS  [canonical] M3 alone NOT DECIDED (no whole-curve vote)
+  PASS  [canonical] M4 reads NOT DECIDED
+  PASS  [canonical] M5 (a density that form B meets, alone) NOT DECIDED
+  [canonical] sabotages: S1 ours: NOT DECIDED; S2 no correlations: NOT DECIDED; S3 arrival: ['cov not positive definite']; S4 arrival: ['gaia_release is not DR4']
+  PASS  [canonical] S1 M2 marked ours turns FAILS into NOT DECIDED
+  PASS  [canonical] S2 M2 without correlations turns FAILS into NOT DECIDED
+  PASS  [canonical] S3 a cov with a negative eigenvalue is rejected at arrival
+  PASS  [canonical] S4 gaia_release DR3 is rejected at arrival
+  PASS  [canonical] every mock file passes the arrival check
+  [alt] M1 alone: NOT DECIDED; M1 + today: FAILS; M2 alone: NOT DECIDED; M3 alone: NOT DECIDED; M4: FAILS; M5: NOT DECIDED  (lowest gap a halo could give: M1 -5.9, M3 -5.0; line -9)
+  FAIL  [alt] M1 alone PASSES
+  PASS  [alt] M1 + today FAILS
+  FAIL  [alt] M2 alone FAILS with the whole curve against
+  PASS  [alt] M3 alone NOT DECIDED (no whole-curve vote)
+  PASS  [alt] M4 reads FAILS
+  PASS  [alt] M5 (a density that form B meets, alone) NOT DECIDED
+  [alt] sabotages: S1 ours: NOT DECIDED; S2 no correlations: NOT DECIDED; S3 arrival: ['cov not positive definite']; S4 arrival: ['gaia_release is not DR4']
+  PASS  [alt] S1 M2 marked ours turns FAILS into NOT DECIDED
+  PASS  [alt] S2 M2 without correlations turns FAILS into NOT DECIDED
+  PASS  [alt] S3 a cov with a negative eigenvalue is rejected at arrival
+  PASS  [alt] S4 gaia_release DR3 is rejected at arrival
+  PASS  [alt] every mock file passes the arrival check
+
+== noisy draws from the mock covariance, seeds 2001-2020 (information: seed sensitivity) ==
+  [canonical] M1 form B: {'PASSES': 20}; M2 halo: {'FAILS': 14, 'PASSES': 6}
+  [alt] M1 form B: {'NOT DECIDED': 20}; M2 halo: {'NOT DECIDED': 15, 'FAILS': 5}
+
+== DEPARTURES D1 (post hoc, information only; turns no word): the same mocks with 2 % independent bins and 0.5 % common (g12_reach.py's design) ==
+  [canonical] M1i alone: PASSES; M2i alone: FAILS; S1 M2i ours: NOT DECIDED; S2 M2i no correlations: NOT DECIDED; could fail M1i: -29.1
+  [alt] M1i alone: PASSES; M2i alone: FAILS; S1 M2i ours: NOT DECIDED; S2 M2i no correlations: NOT DECIDED; could fail M1i: -12.5
+
+failed checks: ['[alt] M1 alone PASSES', '[alt] M2 alone FAILS with the whole curve against']; 584.0 s. Information only; no gate word moves.

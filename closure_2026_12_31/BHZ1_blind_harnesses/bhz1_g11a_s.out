@@ -1,0 +1,66 @@
+BHZ1 H11 (G11a, cell D11a-S). harness built [146 s]. Footings ['canonical', 'alt'], never pooled.
+
+== K3 model reproduction ==
+  PASS  K3b the LCDM lens term reproduces KRR1 components('L', canonical, 3, central) base, HF230 bin 3: max rel 1.1e-15 (line 1e-8)
+  PASS  K3a the form B stack over LIP1's rebuilt population (265,669 lenses) reproduces lip1.json's model, variant c: max rel {'canonical': 0.0, 'alt': 0.0} (line 1e-9)
+  [323 s]
+
+== mocks (synthetic population of 20,000 lenses, weighted median z 0.200; N_real 100) [621 s] ==
+  model at the mock radii, canonical c: 0.06:48.06 0.07:36.54 0.09:27.92 0.11:21.72 0.14:17.74 0.18:14.95 0.22:12.42 0.28:10.00 0.35:7.82 0.45:5.97 0.56:4.47 0.71:3.29 0.89:2.40 1.12:1.73 1.41:1.22 1.77:0.83 2.23:0.54 2.81:0.36 3.54:0.23 4.46:0.14
+  LCDM at the mock radii:               0.06:114.63 0.07:103.72 0.09:93.51 0.11:85.23 0.14:76.89 0.18:68.74 0.22:60.06 0.28:52.91 0.35:45.46 0.45:38.76 0.56:32.43 0.71:26.61 0.89:21.47 1.12:16.92 1.41:12.94 1.77:9.50 2.23:7.00 2.81:5.27 3.54:3.77 4.46:2.59
+  [T_B] arrival OK; K1 PASS; K2 cross p 1 PASS
+     [canonical] form B variants c PASSES (G1M 1.000+-0.095), m PASSES (G1M 0.990+-0.094), p PASSES (G1M 1.012+-0.096); LCDM FAILS (G1M 0.125); MUTATE bites
+     [canonical] **form B PASSES; LCDM FAILS; like for like LCDM ONLY**
+     [alt] form B variants c PASSES (G1M 0.990+-0.094), m PASSES (G1M 0.982+-0.093), p PASSES (G1M 1.000+-0.095); LCDM FAILS (G1M 0.125); MUTATE bites
+     [alt] **form B PASSES; LCDM FAILS; like for like LCDM ONLY**
+  [T_L] arrival OK; K1 PASS; K2 cross p 1 PASS
+     [canonical] form B variants c FAILS (G1M 7.887+-0.095), m FAILS (G1M 7.802+-0.094), p FAILS (G1M 7.984+-0.096); LCDM PASSES (G1M 1.000); MUTATE bites
+     [canonical] **form B FAILS; LCDM PASSES; like for like FORM B ONLY**
+     [alt] form B variants c FAILS (G1M 7.808+-0.094), m FAILS (G1M 7.738+-0.093), p FAILS (G1M 7.888+-0.095); LCDM PASSES (G1M 1.000); MUTATE bites
+     [alt] **form B FAILS; LCDM PASSES; like for like FORM B ONLY**
+  [NULL] arrival OK; K1 PASS; K2 cross p 1 PASS
+     [canonical] form B variants c FAILS (G1M 0.000+-0.095), m FAILS (G1M 0.000+-0.094), p FAILS (G1M 0.000+-0.096); LCDM FAILS (G1M 0.000); MUTATE bites
+     [canonical] **form B FAILS; LCDM FAILS; like for like SHARED FAIL**
+     [alt] form B variants c FAILS (G1M 0.000+-0.094), m FAILS (G1M 0.000+-0.093), p FAILS (G1M 0.000+-0.095); LCDM FAILS (G1M 0.000); MUTATE bites
+     [alt] **form B FAILS; LCDM FAILS; like for like SHARED FAIL**
+  [S1 G1M x10^0.185] arrival OK; K1 PASS; K2 cross p 1 PASS
+     [canonical] form B variants c FAILS (G1M 1.531+-0.095), m FAILS (G1M 1.515+-0.094), p FAILS (G1M 1.549+-0.096); LCDM FAILS (G1M 0.191); MUTATE bites
+     [canonical] **form B FAILS; LCDM FAILS; like for like SHARED FAIL**
+     [alt] form B variants c FAILS (G1M 1.517+-0.094), m FAILS (G1M 1.503+-0.093), p FAILS (G1M 1.531+-0.095); LCDM FAILS (G1M 0.191); MUTATE bites
+     [alt] **form B FAILS; LCDM FAILS; like for like SHARED FAIL**
+  [S2 cov not positive definite] arrival OK; K1 FAIL; K2 cross p 0 FAIL
+     [canonical] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**
+     [alt] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**
+  [S3 cross = 0.3 model] arrival OK; K1 PASS; K2 cross p 0.00112 FAIL
+     [canonical] form B variants c PASSES (G1M 1.000+-0.095), m PASSES (G1M 0.990+-0.094), p PASSES (G1M 1.012+-0.096); LCDM FAILS (G1M 0.125); MUTATE bites
+     [canonical] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**   (would-be {'formB': 'PASSES', 'lcdm': 'FAILS', 'like_for_like': 'LCDM ONLY'})
+     [alt] form B variants c PASSES (G1M 0.990+-0.094), m PASSES (G1M 0.982+-0.093), p PASSES (G1M 1.000+-0.095); LCDM FAILS (G1M 0.125); MUTATE bites
+     [alt] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**   (would-be {'formB': 'PASSES', 'lcdm': 'FAILS', 'like_for_like': 'LCDM ONLY'})
+  [S4 N_real 40] arrival ['fewer than 50 realisations']; K1 PASS; K2 cross p 1 PASS
+     [canonical] form B variants c PASSES (G1M 1.000+-0.095), m PASSES (G1M 0.990+-0.094), p PASSES (G1M 1.012+-0.096); LCDM FAILS (G1M 0.125); MUTATE bites
+     [canonical] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**   (would-be {'formB': 'PASSES', 'lcdm': 'FAILS', 'like_for_like': 'LCDM ONLY'})
+     [alt] form B variants c PASSES (G1M 0.990+-0.094), m PASSES (G1M 0.982+-0.093), p PASSES (G1M 1.000+-0.095); LCDM FAILS (G1M 0.125); MUTATE bites
+     [alt] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**   (would-be {'formB': 'PASSES', 'lcdm': 'FAILS', 'like_for_like': 'LCDM ONLY'})
+  [S5 excluded dataset] arrival ['Li et al. 2612.18036 / Zenodo 25262072 is excluded as a grade (A3)']; K1 PASS; K2 cross p 1 PASS
+     [canonical] form B variants c PASSES (G1M 1.000+-0.095), m PASSES (G1M 0.990+-0.094), p PASSES (G1M 1.012+-0.096); LCDM FAILS (G1M 0.125); MUTATE bites
+     [canonical] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**   (would-be {'formB': 'PASSES', 'lcdm': 'FAILS', 'like_for_like': 'LCDM ONLY'})
+     [alt] form B variants c PASSES (G1M 0.990+-0.094), m PASSES (G1M 0.982+-0.093), p PASSES (G1M 1.000+-0.095); LCDM FAILS (G1M 0.125); MUTATE bites
+     [alt] **form B NOT EVALUABLE; LCDM NOT EVALUABLE; like for like NOT EVALUABLE**   (would-be {'formB': 'PASSES', 'lcdm': 'FAILS', 'like_for_like': 'LCDM ONLY'})
+
+== known answers ==
+  PASS  T_B: canonical variant c reads PASSES ON THE PROFILE, all controls pass
+  PASS  T_L: LCDM PASSES on both footings
+  PASS  NULL: form B FAILS (every variant) and LCDM FAILS, both footings
+  PASS  S1: form B FAILS on canonical (turns from T_B's word)
+  PASS  S2: NOT EVALUABLE on both footings
+  PASS  S3: NOT EVALUABLE on both footings
+  PASS  S4: NOT EVALUABLE on both footings
+  PASS  S5: NOT EVALUABLE on both footings
+  power (information): form B on T_L: canonical FAILS, alt FAILS; LCDM on T_B: canonical FAILS, alt FAILS
+
+== noisy draws, seeds 1001-1020 (information: seed sensitivity) ==
+  T_B: [canonical] B CANNOT BE DECIDED / L FAILS: 7, B FAILS / L FAILS: 1, B NOT EVALUABLE / L NOT EVALUABLE: 2, B PASSES / L FAILS: 10 | [alt] B CANNOT BE DECIDED / L FAILS: 9, B FAILS / L FAILS: 2, B NOT EVALUABLE / L NOT EVALUABLE: 2, B PASSES / L FAILS: 7
+  T_L: [canonical] B FAILS / L CANNOT BE DECIDED: 9, B FAILS / L FAILS: 1, B FAILS / L PASSES: 10 | [alt] B FAILS / L CANNOT BE DECIDED: 9, B FAILS / L FAILS: 1, B FAILS / L PASSES: 10
+  NULL: [canonical] B FAILS / L FAILS: 7, B NOT EVALUABLE / L NOT EVALUABLE: 13 | [alt] B FAILS / L FAILS: 8, B NOT EVALUABLE / L NOT EVALUABLE: 12
+
+failed checks: none; 621.6 s. Information only; G11a's word unchanged (FAILS). Adopts nothing.

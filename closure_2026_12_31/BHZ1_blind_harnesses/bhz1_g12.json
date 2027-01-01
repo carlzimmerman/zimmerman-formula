@@ -1,0 +1,135 @@
+{
+ "checks": {
+  "K0b the three pinned files are the ones this harness was frozen with": true,
+  "K0 today's list reads FAILS on both footings, against ['density near the Sun'] on canonical and ['P5_V50'] on alt, density 3.61 / 2.34 sigma": true,
+  "[canonical] M1 alone PASSES": true,
+  "[canonical] M1 + today FAILS": true,
+  "[canonical] M2 alone FAILS with the whole curve against": true,
+  "[canonical] M3 alone NOT DECIDED (no whole-curve vote)": true,
+  "[canonical] M4 reads NOT DECIDED": true,
+  "[canonical] M5 (a density that form B meets, alone) NOT DECIDED": true,
+  "[canonical] S1 M2 marked ours turns FAILS into NOT DECIDED": true,
+  "[canonical] S2 M2 without correlations turns FAILS into NOT DECIDED": true,
+  "[canonical] S3 a cov with a negative eigenvalue is rejected at arrival": true,
+  "[canonical] S4 gaia_release DR3 is rejected at arrival": true,
+  "[canonical] every mock file passes the arrival check": true,
+  "[alt] M1 alone PASSES": false,
+  "[alt] M1 + today FAILS": true,
+  "[alt] M2 alone FAILS with the whole curve against": false,
+  "[alt] M3 alone NOT DECIDED (no whole-curve vote)": true,
+  "[alt] M4 reads FAILS": true,
+  "[alt] M5 (a density that form B meets, alone) NOT DECIDED": true,
+  "[alt] S1 M2 marked ours turns FAILS into NOT DECIDED": true,
+  "[alt] S2 M2 without correlations turns FAILS into NOT DECIDED": true,
+  "[alt] S3 a cov with a negative eigenvalue is rejected at arrival": true,
+  "[alt] S4 gaia_release DR3 is rejected at arrival": true,
+  "[alt] every mock file passes the arrival check": true
+ },
+ "mocks": {
+  "canonical": {
+   "M1 alone": "PASSES",
+   "M1 + today": "FAILS",
+   "M2 alone": "FAILS",
+   "M3 alone": "NOT DECIDED",
+   "M4": "NOT DECIDED",
+   "M5": "NOT DECIDED",
+   "M2_against": [
+    "whole curve"
+   ],
+   "M1_could_fail": -13.869959670538911,
+   "M3_could_fail": -1.9517450775297984,
+   "sabotage": {
+    "S1 ours": "NOT DECIDED",
+    "S2 no correlations": "NOT DECIDED",
+    "S3 arrival": [
+     "cov not positive definite"
+    ],
+    "S4 arrival": [
+     "gaia_release is not DR4"
+    ]
+   }
+  },
+  "alt": {
+   "M1 alone": "NOT DECIDED",
+   "M1 + today": "FAILS",
+   "M2 alone": "NOT DECIDED",
+   "M3 alone": "NOT DECIDED",
+   "M4": "FAILS",
+   "M5": "NOT DECIDED",
+   "M2_against": [],
+   "M1_could_fail": -5.94385770121777,
+   "M3_could_fail": -4.987180530530957,
+   "sabotage": {
+    "S1 ours": "NOT DECIDED",
+    "S2 no correlations": "NOT DECIDED",
+    "S3 arrival": [
+     "cov not positive definite"
+    ],
+    "S4 arrival": [
+     "gaia_release is not DR4"
+    ]
+   }
+  }
+ },
+ "noisy": {
+  "canonical": {
+   "M1 form B": {
+    "PASSES": 20
+   },
+   "M2 halo": {
+    "FAILS": 14,
+    "PASSES": 6
+   }
+  },
+  "alt": {
+   "M1 form B": {
+    "NOT DECIDED": 20
+   },
+   "M2 halo": {
+    "NOT DECIDED": 15,
+    "FAILS": 5
+   }
+  }
+ },
+ "new": {},
+ "pins": {
+  "g12_rule.py": "53f43eb2c353085f3dd24d3cae5607879b901f20dba972d72d83413d41cc163e",
+  "mgr1_core.py": "c104d22b7a549b65a1fdd48a3df4bed8216d80d415e90566487af4201b10af6e",
+  "g12_density.py": "2ce2fc5a75b5cde717307c75620a1f4165e10c1c3fbc531a06549c301326fe2d"
+ },
+ "today": {
+  "canonical": {
+   "word": "FAILS",
+   "against": [
+    "density near the Sun"
+   ]
+  },
+  "alt": {
+   "word": "FAILS",
+   "against": [
+    "P5_V50"
+   ]
+  }
+ },
+ "D1": {
+  "canonical": {
+   "M1i alone": "PASSES",
+   "M2i alone": "FAILS",
+   "S1 M2i ours": "NOT DECIDED",
+   "S2 M2i no correlations": "NOT DECIDED",
+   "could fail M1i": -29.1
+  },
+  "alt": {
+   "M1i alone": "PASSES",
+   "M2i alone": "FAILS",
+   "S1 M2i ours": "NOT DECIDED",
+   "S2 M2i no correlations": "NOT DECIDED",
+   "could fail M1i": -12.5
+  }
+ },
+ "failed": [
+  "[alt] M1 alone PASSES",
+  "[alt] M2 alone FAILS with the whole curve against"
+ ],
+ "seconds": 584.0
+}

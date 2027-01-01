@@ -15,3 +15,19 @@ halo curve. The frozen known answers stay as written, and the two that failed ar
 
 What this says for the real data: a DR4 curve whose points are correlated over a few kpc needs better than 2 % per point
 to vote on alt at all.
+
+## D2 (H11, POST_HOC, information only). What the frozen LCDM lens term is made of
+
+Seen after H11's run: on the mock population the LCDM stack at 0.5-1.1 Mpc is about 8 times form B's (G1M amplitude of
+form B on the LCDM mock 7.9; of LCDM on the form B mock 0.125). `diag_lcdm_top.py` (run once, after) shows why: KRR1's
+`M3_lcdm` follows Moster 2013's steep high-mass end, and A3 applies the CENTRAL stellar-mass shifts (+0.095, +0.15 for
+quiescent lenses) to LCDM too. Half of the mock LCDM signal at 0.5-1.1 Mpc comes from the 8 % of lenses with shifted
+log Mgal above 11.5 (log Mh 14 and more); the clamp of `mh_of_mstar` at 10^16.5 is met only above shifted log Mgal 12.2.
+So on real data the LCDM word will hang mostly on the top of the lens mass range and on whether the CENTRAL shifts belong
+on LCDM's side. The term is what A3 names; nothing is changed. Stated so that a reader of a future LCDM FAILS knows where
+to look.
+
+## D3 (H13, stated, no number involved). Where the form B cache lands
+
+ZN1's grader text, executed inside the harness, resets HERE to the harness's own folder, so the form B job cache is
+`cache_grade/` in the lane folder, not `g13a_work/` as the script's first docstring implied. README_G13A.md says so.
