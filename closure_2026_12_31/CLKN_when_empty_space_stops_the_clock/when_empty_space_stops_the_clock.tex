@@ -1,0 +1,168 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=0.85in,top=0.65in,bottom=0.7in,footskip=0.3in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{topsep=3pt,partopsep=0pt,parsep=0pt,itemsep=2pt}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\para}[1]{\smallskip\noindent\textbf{#1}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title{\vspace{-2.4em}When Empty Space Stops the Clock\\[4pt] \large Maximal slices in the vacuum collapses of six papers dated 30 December 2026,\\ and one line that keeps ``now'' single}
+\author{Carl P.\ Zimmerman\quad{\small Briar Creek Tech}}
+\date{\small 1 January 2027, draft}
+\begin{document}
+\sloppy
+\maketitle
+\vspace{-1.3em}
+\noindent\textbf{AI-assisted research programme; not peer reviewed.} The programs, the proofs and this text were written by language models working under the author's direction.
+
+\begin{abstract}\noindent
+Some theories of gravity have a real ``now'': a slice of space-time on which the expansion is the same everywhere. Where the universe does not expand this is a maximal slice, and far away it shows ordinary time. Around an ordinary black hole such a clock runs for ever, because its slices never reach the singular point. We ask what it does when a singular end can be seen from far away. \textbf{(1)}~Evenness alone then no longer says where ``now'' is. In flat space one singular event leaves two even slices at each far time. In the round collapsing clouds that we worked out it leaves a whole range. \textbf{(2)}~One line settles it: \emph{``now'' is the slice of largest volume with its far end given.} In flat space it leaves exactly one slice, which is proved in Lean~4. It adds no field and no number. \textbf{(3)}~Six papers by OpenAI, dated 30 December 2026, claim that gravitational waves alone can make such an end. If they are right, then for a non-empty open set of starting states the clock has to stop at a finite far time in empty space, and a conjecture of Moncrief and Eardley (1981), that maximal slices can be followed to any far time whether or not singularities form, is false. The proof is by hand; its main argument is also checked in Lean. Until the clock stops, the line gives exactly one ``now''. It does not say what comes after. As far as we know no outside expert has confirmed the six papers, and nothing here can be measured.
+\end{abstract}
+
+\section{The clock}
+In general relativity any slicing of space-time into moments is as good as another. Some theories need a particular one. In the action that this note grew out of \cite{Z26}, a change of gravity at low acceleration, ``now'' is a slice on which the expansion is the same everywhere; we call such a slice \emph{even}. The expansion is the trace $K$ of the slice's bending $K_{ij}$ (its extrinsic curvature). Other theories use the same slices. The surfaces of constant field of the cuscuton are of this kind \cite{ACG07}, a round collapse of dust in VCDM runs along them \cite{DDM20,DMMP23}, and shape dynamics agrees with general relativity in just this slicing \cite{GGK11}. Numerical relativity has long used them for convenience \cite{SY78}. Where the expansion of the universe does not matter, $K=0$: a maximal slice. This note is about that case, and about ordinary gravity. (The extra push of our own action is about $10^{-23}$ of the curvature in a collapse of stellar size, and is left out.) Each slice has a label $T$, the time on clocks at rest far away.
+
+\para{At an ordinary black hole nothing is missing.} The slices pile up at the radius $1.5\,GM/c^2$ and never reach the singular point. The clock at the centre slows by a factor $e$ in every $1.837\,GM/c^3$ of far time, for ever \cite{E73,BO98}. So there the theory never has to say what happens at a singular point. (A black hole can also hide a singular point that the slices do reach; see Section~\ref{sec:choice}.)
+
+\para{A singular end that can be seen is another matter.} Moncrief and Eardley conjectured in 1981 that maximal slices can be followed to any far time, whether or not singularities form \cite{ME81,BO98}. Bartnik noted that a theorem of this kind for strong fields would rule out singular ends that are seen from far \cite{B89}. Read the other way round: if there is such an end, this clock is in trouble. For clouds of cold matter that has been known since Eardley and Smarr \cite{ES79}. Six papers dated 30 December 2026 claim it for empty space. They describe an open set of smooth starting states, made of gravitational waves only, in which no black hole forms and light from unbounded curvature reaches every direction far away before a finite last time \cite{V1,V2}.
+
+\begin{figure}[t]\centering\includegraphics[width=0.97\textwidth]{figure.pdf}
+\caption{(a) Flat space with one singular event, exact. At each far time two slices are even wherever they are smooth: the level one, and one that hangs on the event. The line of Section~\ref{sec:line} keeps the level one. In a collapse, what the start decides ends at the grey line. So a late slice in that part has to look like the lower ones, leaning over a region as large as $T$, and a given mass does not allow it (Section~\ref{sec:stop}). (b) The clock at the centre against time far away, each from a zero of its own: an even ball of cold matter that becomes a black hole, and a round gas of light whose singular end is seen from far. Numbers of ECS1 and ECS3.}\label{fig}\end{figure}
+
+\section{Evenness alone leaves a choice}\label{sec:choice}
+\para{Flat space, one singular event.} Let a slice be free to have a corner at one event $p$ and ask that it be even everywhere else. A round slice $t=f(r)$ is even if
+\begin{equation}\label{eq:pull}
+\frac{r^2 f'}{\sqrt{1-f'^2}}=C .
+\end{equation}
+The event pulls on the slice with the strength $C$, as a charge does; this is Born and Infeld's equation for the potential of a point charge. Count $T$ from $p$. At each far time $T>0$ there are exactly two slices: the level one with $C=0$, and one that hangs on $p$ with $C=(T/1.8541)^2$ (Fig.~\ref{fig}a; for $T<0$ the mirror image). This holds for slices of any shape (\lean{two\_by\_shape}), and $N$ singular events leave at most $2^N$. Both are proved in Lean. In mathematics such slices are well known: Ecker showed that an entire one with a single singular event is a tilted copy of the round one \cite{E86}, and Kiessling treated many events with given pulls \cite{K12}.
+
+\para{Round clouds of cold matter.} Here the whole space-time is known exactly (Lema\^itre, Tolman, Bondi). We took clouds that fall in as if from rest very far away. At the start their radius is $b$, in $GM/c^2$, and their density falls outward as $1-(r/b)^n$.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $n=1$ & $n=2$ & $n=3$\\
+\midrule
+the even slices reach the singular point if $b$ is above & 8.22 & 14.30 & 31.33\\
+the point can be seen from far if $b$ is above & 15.16 & 25.94 & 55.71\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all 31 clouds we followed whose point can be seen from far, the slices reach it at a finite far time. What comes then we worked out in five clouds, three of these and two whose point a black hole hides. (Beyond the first light of the point the start no longer fixes the space. We let the same solution run on.) In all five, evenness leaves a whole range at each moment. One slice passes the point freely; others hang on any one of the light rays that leave it. All have the same matter and the same start, and each choice makes another clock. If a black hole hides the point, the choice dies away outside, in the end by a factor $e$ in about every $1.84\,GM/c^3$. Where no light leaves the point there is no choice.
+
+\para{Round gases of light.} The third paper claims that vacuum waves can focus light as a gas of light does \cite{V2}. So we followed twelve such gases, as a stand-in and no more. In all twelve the slices reach the end at a finite far time. Here the centre's clock also slows to nothing, as the power $s$ of its own time left, with
+\begin{equation}\label{eq:power}
+s(s+1)=\frac{d+2k^2}{1-d+k^2},
+\end{equation}
+where $d=2Gm/(rc^2)$ and the outward tilt $k$ of the slice are taken at the end. We found $s$ from 0.067 to 0.394, as the formula says to about one part in ten thousand. So an ordinary black hole slows this clock for ever, and here an end that is seen stops it (Fig.~\ref{fig}b).
+
+\section{One line}\label{sec:line}
+\begin{quote}\emph{``Now'' at far time $T$ is the slice of largest volume among all spacelike slices that tend to $T$ far away.}\end{quote}
+(Such volumes are infinite. ``Largest'' means that no slice that agrees with it outside some bounded region has more. Where the universe expands, take the volume less the even rate times the four-volume behind the slice.)
+
+\para{Away from singular points it says nothing new.} Move a slice by $\eta$. Its volume changes by $\int K\eta$, so a largest slice is even. The second variation at an even slice is $-\int\big(|D\eta|^2+\eta^2[K_{ij}K^{ij}+4\pi G(\rho+S)]\big)$ with $c=1$, where $\rho$ is the energy density and $S$ the sum of the three pressures. That is negative for ordinary matter and in empty space.
+
+\para{At a singular point it says one thing more.} Lift a slice that hangs on $p$ by a small $\eta$ near $p$, and it gains the volume $4\pi C\eta$. So a slice that is pulled is never the largest: \emph{a singular point does not pull on ``now''}.
+
+\para{It leaves one slice.} In flat space exactly one for each $T$, for any finite number of singular events (Lean, \lean{one\_by\_shape}, \lean{one\_largest}). In curved space, round or not and with any matter, suppose that space is connected like ordinary space, that a clock of even slices fills it, and that almost all of the clock's normal lines run through every moment, so that no point pulls on the clock itself. Then exactly one slice for each $T$ is largest, and it is that clock's (Lean, \lean{one\_largest\_in}). That there is such a clock is assumed. In round clouds and gases we went by numbers. There the largest slice was the one without pull each time: in all five clouds, and at 60 moments in the gases, from 0.01 to 100 $GM/c^3$ after the end was reached.
+
+\para{It is what a small core did.} Put a small smooth core in place of the point. Then evenness alone leaves one slice at each moment, and as the core shrinks this slice goes to the one of largest volume. We tried this in three clouds and seven gases, with one kind of core each. There the line says of the point what evenness says of a small core. If quantum physics leaves a smooth core in which $\rho+S$ is nowhere negative, the line is not needed.
+
+\section{In empty space the clock has to stop}\label{sec:stop}
+\begin{quote}\textbf{Theorem (given the six papers).} For a non-empty open set of the starting states of \cite[Theorem A]{V1} the following holds in the part of space-time that the start decides. There is a first even slice, and the even slices that follow it exist up to a finite far time $T_{\max}$ and no further. No later even slice that crosses all of this part, is at rest far away against the first one and has no more energy than it reaches $T_{\max}$ or any time after that. As $T\to T_{\max}$ no compact piece of this part holds the inner parts of the slices any more, and the curvature behind them, in the frame of the collapse, has no bound.\end{quote}
+So the conjecture of 1981 would be false, and not only for special starts. Slow fall-off is no way out: the papers' central example is exactly Schwarzschild far away. The proof is in the folder ECS2. It runs as follows, with $G=c=1$.
+
+\para{1. A late slice has to lean.} What the start decides ends at the first light of the singular end. A slice in the decided part stays below that light, so at the distance $r$ from the middle it stands no higher than about $r$. Far away it has to stand at $T$. So close in it still has nearly all of $T$ to climb.
+
+\para{2. Leaning costs bending.} Far out space is nearly flat and the frame of clocks at rest is steady, right up to the last light. So along the slice the lean changes through $K_{ij}$, and far enough out through nothing else that counts.
+
+\para{3. The mass pays for the bending.} On an even slice Einstein's constraint says that the slice's own scalar curvature is $R=K_{ij}K^{ij}+16\pi\rho$. Let $v$ solve $\Delta v=\tfrac18Rv$ with $v\to1$ far away. The slice stretched by $v^4$ has no scalar curvature, so by the positive mass theorem \cite{SchY79,W81,B86} its mass is not negative. Written out, that is
+\begin{equation}\label{eq:bill}
+\int \big(8|\nabla v|^2+K_{ij}K^{ij}v^2\big)\,dV\;\le\;16\pi E ,
+\end{equation}
+with $E$ the energy of the slice, which stays the same. So from a distance on that $E$ and the far zone set, the slice is level, on average over all directions.
+
+\para{4. Both cannot be.} Take $T$ large. Close in, the slice is low because of step~1. By step~3 it is level from there outward, so it is still low at the distance $4T$. But an even slice that tends to $T$ cannot sag like that: at $4T$ it stands at $0.4\,T$ or higher. So there is no such slice.
+
+\smallskip
+Only one slice is used at a time. Nothing is followed in time, and nothing has to be round. Where a black hole hides the end, no last light reaches far away. Then step~1 fails, and the argument says nothing. The contradiction is proved in Lean (\lean{no\_late\_slice}) from seven listed conditions on the far zone. They are: the slice is a graph far out and tends to $T$; the bound (\ref{eq:bill}); its lean changes only through bending or through an unsteady frame; a small lean means a small slope; the frame is steady up to the last light; the slice stays under that light; and well below that light it is even, by an equation close to flat space's.
+
+\para{Round bodies need none of the papers.} Let a round body of any stuff, with energy density nowhere negative and empty space around it, have its surface between the radii $R_0>2M$ and $R_{\max}$ up to the moment $t_0$ at which the first light of a singular end leaves it. Then no even slice that is smooth at the centre and stays under that light has a far time later than
+\begin{equation}
+T^*=t_0+\frac{\sqrt{2MR_{\max}}}{(1-2M/R_0)^{3/2}} .
+\end{equation}
+This is proved in Lean from Einstein's constraint (\lean{visible\_end}).
+
+\section{What the line does there, and what it does not}
+\para{Until the clock stops} the line and evenness agree. Of all slices that differ from the even one in a bounded region only, the even one has the largest volume, and no other has as much. So there is one ``now'' for each $T<T_{\max}$.
+
+\para{After that} the part that the start decides holds no even slice of the kind named in the theorem. To go on, one needs a future, and the papers claim a continuum of smooth vacuum futures for one and the same start. They do not show that any of these holds a whole slice later than the collapse. If a future is given that is flat far away and in which everything follows again from a regular slice, there is at most one even slice for each $T$ \cite{BCO90}, and the line picks that one. \emph{It does not pick the future.} What comes out of a singular end that is seen stays as open here as it is in ordinary gravity.
+
+\section{How each part is known}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+statement & how & rests on\\
+\midrule
+flat space: two even slices, one with the line & Lean (LCC24) & nothing else\\
+curved space: one largest slice at each $T$ & Lean (LCC24) & a clock of even slices fills it, and no point pulls on that clock\\
+round body: no slice later than $T^*$ & Lean (LCC27) & energy density not negative\\
+no late even slice under a last light & Lean (LCC28) & seven conditions on the far zone\\
+the theorem of Section~\ref{sec:stop} & by hand (ECS2); a second model tried to break it, could not, and mended what Theorem~2 there asks for (ECS2R) & the six papers\\
+line and evenness agree until $T_{\max}$ & by hand (ECS2) & the same\\
+31 clouds, 12 gases & numbers (ECS1, ECS3); 8 of the clouds by a second program, the gases' volumes in two ways & roundness, and our choice of the space beyond the end\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean checks a proof line by line. Our files have no open step and use only its three standard axioms.
+
+\section{What can still be wrong}
+\begin{itemize}
+\item \emph{The six papers.} They went online one day before this draft and run to more than 3{,}500 pages. We know of no outside expert who has confirmed them. A reader reports on the page of the first paper that its Lean check of the headline was run again and passes \cite{AX}. That statement says nothing about the far zone, which is what we use. One public objection finds no error in the mathematics and argues that quantum effects set in long before the end \cite{H27}. That would bear on nature, not on our theorem.
+\item \emph{Our weakest step} is the steady frame up to the last light (step~2). The papers do not state it in the form we need. We derive it in a few lines from bounds that they do state.
+\item \emph{The positive mass theorem} is used for fields that fall off as $r^{-1/2}$, the edge of where it holds.
+\item \emph{In Lean} a slice of \lean{no\_late\_slice} is a set of functions that meet the listed conditions. That slices of a space-time meet them is by hand.
+\item \emph{A first even slice} is shown only for starts near the papers' central example.
+\item \emph{Round cases} are numbers and not proofs, and say nothing about the vacuum solution. In them the space beyond the first light of the end is our choice. The line picks a slice in a given space. It does not pick the space.
+\item \emph{The line is a proposal.} Nothing shows that nature follows it, or that nature has such a clock at all. In ordinary gravity no measurement depends on the slicing. In our own action the difference is far too small to see.
+\item \emph{It mends none of our theory's known failures}, among them small satellites, the Milky Way and galaxies in clusters.
+\item \emph{Who said it first?} The link between visible ends and this slicing is old \cite{ME81,ES79,B89}, and so is the mathematics of largest slices \cite{E86,B88,BCO90}. The action of the cuscuton already makes just this volume stationary \cite[eq.~37]{ACG07}. We found no earlier law that asks for the largest, and no earlier proof that an end in empty space stops the clock. Our search was short.
+\end{itemize}
+
+\section{Conclusion}
+An even ``now'' is safe at an ordinary black hole, since its slices stop short of the singular point. If gravitational waves alone can make an end that is seen from far, then wherever empty space obeys Einstein's equations such a clock stops at a finite time, for an open set of starts. One line, largest volume, keeps a single ``now'' up to that moment, and past a singular point in every case that we worked out. Which future comes after the stop is a question that no rule for slices can answer.
+
+\para{Files.} The result pages, programs, outputs and Lean files are in the folders \texttt{ECS1}, \texttt{ECS2}, \texttt{ECS2R}, \texttt{ECS3}, \texttt{LCC24}, \texttt{LCC27} and \texttt{LCC28} of \texttt{closure\_2026\_12\_31} at \url{https://github.com/carlzimmerman/zimmerman-formula}, with dated commits.
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{Z26} C.~P. Zimmerman, the action on record since 26 December 2026, folders \texttt{OWH13} and \texttt{OWH14} of \texttt{closure\_2026\_12\_25} in the repository named under Files.
+\bibitem{ACG07} N.~Afshordi, D.~J.~H. Chung and G.~Geshnizjani, ``Causal field theory with an infinite speed of sound'', Phys.\ Rev.\ D \textbf{75}, 083513 (2007), arXiv:hep-th/0609150.
+\bibitem{DDM20} A.~De~Felice, A.~Doll and S.~Mukohyama, ``A theory of type-II minimally modified gravity'', JCAP \textbf{09} (2020) 034, arXiv:2004.12549.
+\bibitem{DMMP23} A.~De~Felice, K.~Maeda, S.~Mukohyama and M.~C. Pookkillath, ``Gravitational collapse and formation of a black hole in a type II minimally modified gravity theory'', JCAP \textbf{03} (2023) 030, arXiv:2211.14760.
+\bibitem{GGK11} H.~Gomes, S.~Gryb and T.~Koslowski, ``Einstein gravity as a 3D conformally invariant theory'', Class.\ Quantum Grav.\ \textbf{28}, 045005 (2011), arXiv:1010.2481.
+\bibitem{SY78} L.~Smarr and J.~W. York, ``Kinematical conditions in the construction of spacetime'', Phys.\ Rev.\ D \textbf{17}, 2529 (1978).
+\bibitem{E73} F.~Estabrook et al., ``Maximally slicing a black hole'', Phys.\ Rev.\ D \textbf{7}, 2814 (1973).
+\bibitem{BO98} R.~Beig and N.~\'O~Murchadha, ``Late time behavior of the maximal slicing of the Schwarzschild black hole'', Phys.\ Rev.\ D \textbf{57}, 4728 (1998), arXiv:gr-qc/9706046.
+\bibitem{ME81} V.~Moncrief and D.~M. Eardley, ``The global existence problem and cosmic censorship in general relativity'', Gen.\ Rel.\ Grav.\ \textbf{13}, 887 (1981). We read it through \cite{BO98}.
+\bibitem{B89} R.~Bartnik, ``Some open problems in mathematical relativity'', Proc.\ Centre Math.\ Anal.\ ANU \textbf{19}, 244 (1989), see p.~256.
+\bibitem{ES79} D.~M. Eardley and L.~Smarr, ``Time functions in numerical relativity: Marginally bound dust collapse'', Phys.\ Rev.\ D \textbf{19}, 2239 (1979).
+\bibitem{V1} OpenAI, ``Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum'', 30 December 2026, \url{https://github.com/openai/math}, family 390.
+\bibitem{V2} OpenAI, ``Vacuum gravitational collapse'' II: ``Gravitational radiation and the endpoints of null infinity''; III: ``Vacuum waves and the focusing of light''; IV: ``Stabilization by focused gravitational waves''; V: ``Stable attractors and curvature growth in vacuum collapse''; VI: ``Black hole formation and the concealment of vacuum singularities'', same date and place.
+\bibitem{E86} K.~Ecker, ``Area maximizing hypersurfaces in Minkowski space having an isolated singularity'', Manuscripta Math.\ \textbf{56}, 375 (1986). We read it through G.~Hong, arXiv:1903.00789.
+\bibitem{K12} M.~K.-H. Kiessling, ``On the quasi-linear elliptic PDE $-\nabla\cdot(\nabla u/\sqrt{1-|\nabla u|^2})=4\pi\sum_k a_k\delta_{s_k}$ in physics and geometry'', Commun.\ Math.\ Phys.\ \textbf{314}, 509 (2012), erratum \textbf{364}, 825 (2018), arXiv:1107.4126.
+\bibitem{SchY79} R.~Schoen and S.-T. Yau, ``On the proof of the positive mass conjecture in general relativity'', Commun.\ Math.\ Phys.\ \textbf{65}, 45 (1979).
+\bibitem{W81} E.~Witten, ``A new proof of the positive energy theorem'', Commun.\ Math.\ Phys.\ \textbf{80}, 381 (1981).
+\bibitem{B86} R.~Bartnik, ``The mass of an asymptotically flat manifold'', Commun.\ Pure Appl.\ Math.\ \textbf{39}, 661 (1986).
+\bibitem{B88} R.~Bartnik, ``Regularity of variational maximal surfaces'', Acta Math.\ \textbf{161}, 145 (1988).
+\bibitem{BCO90} R.~Bartnik, P.~T. Chru\'sciel and N.~\'O~Murchadha, ``On maximal surfaces in asymptotically flat space-times'', Commun.\ Math.\ Phys.\ \textbf{130}, 95 (1990).
+\bibitem{AX} Discussion under \cite{V1} at \url{https://www.alphaxiv.org/abs/2612.cosmic-censorship}, read on 1 January 2027.
+\bibitem{H27} L.~Hutchison, ``Physical cosmic censorship and the failure of classical vacuum naked singularities'' (1 January 2027), \url{https://github.com/lukehutch/no-naked-singularities}.
+\end{thebibliography}
+\end{document}
