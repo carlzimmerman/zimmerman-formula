@@ -1,8 +1,10 @@
-# WDS1 result: if a halo belongs to the stars at the foot of its own slope, a galaxy in a cluster keeps its weight. Two programs agree
+# WDS1 result: if a halo belongs to the stars at the foot of its own slope, a galaxy in a cluster keeps its weight for five billion years. Two programs agree
 
 1 January 2027. [Frozen page](FROZEN_CRITERIA.md) (02:49, before any run), [stamp](FREEZE_STAMP.txt), [departures](DEPARTURES.md) 1 to 16, grades: [repaired runs](wds1_feet.out), [first runs](wds1_grade.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Alt only; footings never pooled. Cold dark energy, never a particle.
 
 **Word, without a vote: KEEPS ITS WEIGHT** (set P: eight runs of eight inside the lines), **as long as a fast broken bit of the cluster may pay for letting go of a bit without a home. If only calm charge may pay, one orbit of the two tried falls out (-0.084).** It is the seventh version of a rule that was changed after failures were seen. Only Carl can admit it.
+
+**Added 1 January 2027, 08:10: that is after five billion years.** [LBL3](../LBL3_three_dimensions_without_a_middle/RESULT.md) carried two orbits on to ten. The hardest one (1e11, 1,000 in to 150 kpc) creeps on and ends just outside the line, in the tenth billion years and in both draws: -0.039 and -0.036 (line -0.035). The other (3e10 round at 500 kpc) ends at -0.013, inside. This lane's own program was not run that long.
 
 **In plain words.** A cluster tears the outer part off a galaxy's halo of calm charge. That part has a wall of its own, so at every place in it the fields say "held by the galaxy", and the rest of the halo runs over into it. Here a bit has to ask one thing more: where does the galaxy's own pull lead from here? If it leads down to the galaxy's stars, the bit belongs to the galaxy. If it leads to a foot without stars, it has no home and is let go at the next touch that can pay. With this line the middle of the galaxy stays as it is. A galaxy alone is not touched by it at all.
 
