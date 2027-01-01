@@ -4,7 +4,7 @@
 
 ## In plain words
 
-Where a galaxy's own stars pull with less than 0.0057 a0, the law has no calm halo at rest. The rule tried here lets calm charge go that lies beyond that reach, at its next touch and paid. In a cluster the torn-off tail lies there.
+Where a galaxy's own stars pull with less than 0.0057 a0, the recipe for its calm halo ends. The rule tried here lets calm charge go that lies beyond that reach, at its next touch and paid. In a cluster the torn-off tail lies there. (The frozen page says that the law has no calm balance farther out. That is too much: at the threshold it has one, see [corrections](DEPARTURES.md).)
 
 It helps a lot on the round orbit of the light galaxy: +0.013 dex, where the rule without it gave -0.039. On the deep orbit of the heavy galaxy it is not enough: -0.055, line -0.035. There the tail forms at 70 to 130 kpc, still inside the reach of 147 kpc.
 

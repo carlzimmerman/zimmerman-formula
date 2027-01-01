@@ -1,0 +1,96 @@
+2c2,6
+< """LBL1: LTF1's second program (closure_2026_12_29/LTF1_the_final_check/second.py), copied, with the local label added.
+---
+> """TOR1: lbl1.py of LBL1_the_label_from_fields (itself LTF1's second.py with fields at the place added), copied, with one rule added. What is new is marked TOR1.
+> python3 -B tor1.py SET GAL ORB N DRAW OUT.json RULE [nomeet]
+> TOR1's rules: paid: RULES.md, but every payment and every comparison of heights reads the height AT THE PLACE (shapes to l = 6), and a bit that RULES.md would let go for nothing goes only in a
+> touch whose pair can pay max(-H there, 0) from w^2/4 (w'^2 = w^2 - 4 cost); nil, dear: the same with the price of letting go times 0, times 1000. orig here also writes down what was let go for nothing.
+> --- LBL1's own words:
+14c18
+< SO = os.path.join(HERE, "..", "..", "_external_data", "lbl1", "so")
+---
+> SO = os.path.join(HERE, "..", "..", "_external_data", "tor1", "so")
+154c158
+< typedef struct{d*v,*hg,*yg,*hc,*yc,*vg,*vr,*ug,*uc,*R;int8_t*st,*held,*fresh,*home,*open,*lg;int setP,loc;d calm,gmov;}ctx;   /* LBL1: ug, uc mean flows of the two kinds at the bit (orig: the middle, nil); home; open: 1, 2 or 3 if the two kinds are at rest against each other there and kind 1, 2 or both hold the bit; loc */
+---
+> typedef struct{d*v,*hg,*yg,*hc,*yc,*vg,*vr,*ug,*uc,*R;int8_t*st,*held,*fresh,*home,*open,*lg;int setP,loc;d calm,gmov;int paid;d fac;}ctx;   /* LBL1: ug, uc mean flows of the two kinds at the bit (orig: the middle, nil); home; open: 1, 2 or 3 if the two kinds are at rest against each other there and kind 1, 2 or both hold the bit; loc */
+182a187,190
+> /* TOR1: a calm bit of the galaxy's that RULES.md would let go (lg) goes only if this touch can pay for it, from all of w^2/4; if the touch has already changed a state, from what that left. j < 0: the cluster's charge */
+> static d pay(ctx*c,int i,int j,int si,int sj,d w,d s,int8_t*tch){int ch=c->st[i]!=si||(j>=0&&c->st[j]!=sj),go=0;d e=ch?s*s*w*w:w*w;
+>   for(int a=0;a<2;a++){int k=a?j:i,was=a?sj:si;if(k<0||was!=1||!c->lg[k]||c->st[k]!=1)continue;d co=4*c->fac*mx(-Hh(c,k,1),0);if(e<co)continue;e-=co;c->st[k]=3;tch[k]=j<0?3:2;go=1;}
+>   return go?sqrt(e)/w:s;}
+188c196
+<     d w=0;for(int a=0;a<3;a++)w+=(v[3*i+a]-v[3*j+a])*(v[3*i+a]-v[3*j+a]);w=sqrt(w)+1e-12;int si=c->st[i],sj=c->st[j];d s=own(c,i,j,w);s=lgo(c,i,si,w,s,tch);s=lgo(c,j,sj,w,s,tch);if(s<0)continue;cnt[1]++;
+---
+>     d w=0;for(int a=0;a<3;a++)w+=(v[3*i+a]-v[3*j+a])*(v[3*i+a]-v[3*j+a]);w=sqrt(w)+1e-12;int si=c->st[i],sj=c->st[j];d s=own(c,i,j,w);if(c->paid)s=pay(c,i,j,si,sj,w,s,tch);else{s=lgo(c,i,si,w,s,tch);s=lgo(c,j,sj,w,s,tch);}if(s<0)continue;cnt[1]++;
+192c200
+<   if(cl)for(int i=0;i<n;i++){d R=c->R[i];if(rnd()>=1-exp(-2.0889e-5*ct(Trho,R)*h))continue;cnt[2]++;if(tch)tch[i]=1;
+---
+>   if(cl)for(int i=0;i<n;i++){d R=c->R[i];if(rnd()>=1-exp(-2.0889e-5*ct(Trho,R)*h))continue;cnt[2]++;if(tch&&tch[i]<2)tch[i]=1;
+194c202
+<     for(int a=0;a<3;a++){p[a]=sg*gau();w+=(v[3*i+a]-p[a])*(v[3*i+a]-p[a]);}w=sqrt(w)+1e-12;int si=c->st[i];d s=clus(c,i,k,p,w);s=lgo(c,i,si,w,s,tch);if(s<0)continue;cnt[3]++;
+---
+>     for(int a=0;a<3;a++){p[a]=sg*gau();w+=(v[3*i+a]-p[a])*(v[3*i+a]-p[a]);}w=sqrt(w)+1e-12;int si=c->st[i];d s=clus(c,i,k,p,w);s=c->paid?pay(c,i,-1,si,0,w,s,tch):lgo(c,i,si,w,s,tch);if(s<0)continue;cnt[3]++;
+279c287
+<     _fields_ = [(k, ctypes.c_void_p) for k in "v hg yg hc yc vg vr ug uc R st held fresh home open lg".split()] + [("setP", ctypes.c_int), ("loc", ctypes.c_int), ("calm", cd), ("gmov", cd)]
+---
+>     _fields_ = [(k, ctypes.c_void_p) for k in "v hg yg hc yc vg vr ug uc R st held fresh home open lg".split()] + [("setP", ctypes.c_int), ("loc", ctypes.c_int), ("calm", cd), ("gmov", cd), ("paid", ctypes.c_int), ("fac", cd)]
+348c356
+<         s.letgo = np.zeros(3)
+---
+>         s.letgo = np.zeros(3); s.paid = dict(paid=1., nil=0., dear=1000.).get(rule); s.book = np.zeros(10); s.dump = None   # TOR1
+358c366
+<         if s.rule != "orig": q = s.loc["rest1"][g[s.ns:]]; return float(q.mean()) if len(q) else 1.
+---
+>         if s.rule != "orig" and s.paid is None: q = s.loc["rest1"][g[s.ns:]]; return float(q.mean()) if len(q) else 1.
+396c404
+<         c, a = slice(s.ns, None), s.ns; loc = s.rule != "orig"; fr = np.zeros(s.N, np.int8); tch = np.zeros(s.N, np.int8)
+---
+>         c, a = slice(s.ns, None), s.ns; loc = s.rule != "orig" and s.paid is None; fr = np.zeros(s.N, np.int8); tch = np.zeros(s.N, np.int8)
+403c411,413
+<         lg = np.zeros(s.N, np.int8)
+---
+>         lg = np.zeros(s.N, np.int8); st0 = st.copy(); hs = sp["hg"]; free = (st == 1) & (held == 0) & (s.sp["d1"][c] < D0/2) & (abs(hs) < 1) if not loc else None   # TOR1: free: RULES.md would let it go now
+>         if not loc and s.cl: q6 = s.local(6)
+>         if s.paid is not None and s.cl: lg = free.astype(np.int8); sp["hg"], sp["hc"] = np.ascontiguousarray(q6["H1"]), np.ascontiguousarray(q6["H2"])
+407c417
+<         C = Ctx(*[P_(z) for z in (v, *[sp[k] for k in "hg yg hc yc vg vr".split()], ug, uc, R, st, held, fr, home, opn, lg)], int(s.S == "P"), int(loc), float(np.mean(st < 3)), 1-s.grest())
+---
+>         C = Ctx(*[P_(z) for z in (v, *[sp[k] for k in "hg yg hc yc vg vr".split()], ug, uc, R, st, held, fr, home, opn, lg)], int(s.S == "P"), int(loc), float(np.mean(st < 3)), 1-s.grest(), int(s.paid is not None), float(s.paid or 0))
+409c419,424
+<         if not loc: st[(st == 1) & (held == 0) & (s.sp["d1"][c] < D0/2) & (abs(sp["hg"]) < 1)] = 3
+---
+>         if not loc:   # TOR1: orig as it was; then the books: let go: how many, sum of H at the place, of max(-H, 0), of what was paid, change of F; waiting; broken in a touch: how many, max(-H, 0) on spheres, at the place; paid by the cluster's charge
+>             if s.paid is None: gone = free & (st == 1); st[gone] = 3
+>             else: gone = tch >= 2
+>             if s.cl:
+>                 H = q6["H1"]; brk = (st0 == 1) & (st == 3) & ~gone; co = np.maximum(-H, 0); s.book += [gone.sum(), H[gone].sum(), co[gone].sum(), 0 if s.paid is None else s.paid*co[gone].sum(), s.dF(st, gone) if s.paid is None and gone.any() else 0, (free & (st == 1)).sum(), brk.sum(), np.maximum(-hs[brk], 0).sum(), co[brk].sum(), (tch == 3).sum()]
+>                 if s.dump is not None and gone.any(): s.dump.append(dict(x=np.float32(X-s.cen), cen=s.cen.copy(), st=st0.copy(), stm=np.where(gone, 1, st).astype(np.int8), gone=gone.copy(), H6=np.float32(H), v=np.float32(s.v[c]-s.vc), vc=s.vc.copy(), held=held.copy()))
+414a430,434
+>     def dF(s, st, gone):   # TOR1: F of the galaxy's calm bits after less before the letting go of this round, by the program's own sum, for one unit of a bit's mass
+>         c = slice(s.ns, None); o = []
+>         for k in (gone | (st == 1), st == 1):
+>             x = np.ascontiguousarray(s.x[c][k]); m = np.ascontiguousarray(s.m[c][k]); s.L.accel(len(x), P_(x), P_(np.ones(len(x), np.int8)), P_(m), P_(s.cen), P_(np.zeros_like(x)), 2); o.append(s.L.Eout[1]+s.L.Eout[2]+s.L.Eout[3])
+>         return (o[1]-o[0])/s.m[-1]
+446c466
+<         c = slice(s.ns, None); q = {k: np.float32(z) for k, z in s.loc.items()}; q["holds"] = np.array(s.ag) if s.orb not in ALONE[1:] else 0
+---
+>         c = slice(s.ns, None); q = {k: np.float32(z) for k, z in s.local(6).items()}   # TOR1
+449c469
+<         s.spheres(); ag = s.agree() if s.orb not in ALONE[1:] else setattr(s, "loc", s.local()); r = np.linalg.norm(s.x-s.cen, axis=1); rad = [4/3*s.Re, 10, 30, 100, 300]; f = lambda q: [float(s.m[q & (r < z)].sum()) for z in rad]
+---
+>         s.spheres(); ag = None; r = np.linalg.norm(s.x-s.cen, axis=1); rad = [4/3*s.Re, 10, 30, 100, 300]; f = lambda q: [float(s.m[q & (r < z)].sum()) for z in rad]
+452c472
+<         o.update(share=[float(np.mean(s.st[s.ns:] == i)) for i in (1, 2, 3)], rest=s.grest(), held=float(s.held[g].mean()) if g.any() else 0., agree=ag, letgo=s.letgo.tolist(), cnt=s.cnt.tolist(), guard_n=int(s.gd[0]), guard_E=float(s.gd[1])); return o
+---
+>         o.update(share=[float(np.mean(s.st[s.ns:] == i)) for i in (1, 2, 3)], rest=s.grest(), held=float(s.held[g].mean()) if g.any() else 0., agree=ag, letgo=s.letgo.tolist(), book=s.book.tolist(), cnt=s.cnt.tolist(), guard_n=int(s.gd[0]), guard_E=float(s.gd[1])); return o
+459c479
+<         if say and i % 10 == 0: print(f"t {i/10:.0f} share G C X {out[-1]['share'][0]:.3f} {out[-1]['share'][1]:.3f} {out[-1]['share'][2]:.3f} agree {out[-1]['agree']} {time.time()-t0:.0f} s", flush=True)
+---
+>         if say and i % 10 == 0: print(f"t {i/10:.0f} share G C X {out[-1]['share'][0]:.3f} {out[-1]['share'][1]:.3f} {out[-1]['share'][2]:.3f} books {np.round(s.book).tolist()} {time.time()-t0:.0f} s", flush=True)
+463,464c483,484
+<     if len(a) < 8 or a[1] not in "PJ" or a[3] not in ALONE+("round500", "o1500_300", "o1000_150") or a[7] not in ("orig", "sph", "place", "sph_t", "place_t", "deep_t", "lock_t"): sys.exit(__doc__)
+<     g = [int(z) for z in os.environ.get("LBL1_GRID", "8,256,20").split(",")]
+---
+>     if len(a) < 8 or a[1] not in "PJ" or a[3] not in ALONE+("round500", "o1500_300", "o1000_150") or a[7] not in ("orig", "sph", "place", "sph_t", "place_t", "deep_t", "lock_t", "paid", "nil", "dear"): sys.exit(__doc__)
+>     g = [int(z) for z in os.environ.get("LBL1_GRID", "6,256,16").split(",")]
