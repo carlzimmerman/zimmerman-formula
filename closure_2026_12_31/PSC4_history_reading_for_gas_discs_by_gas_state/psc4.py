@@ -130,9 +130,9 @@ if __name__ == '__main__':
                 eF, mF = P.far_e(F, f, col, how); L = VD.like(S, F, 2 * NEAR); eG, pf = field(F, mF); y = short25(S, VD.miss(f, S, col, how), pf, eG, L); P2 = P.p2(S, K, f, how); dS = deficiency(S, R, **dk)
                 for fn, fk in (FORMS3 if nm == 'MAIN' else FORMS3[:1]):
                     P3 = p3_gas(S, f, dS, **fk); y_ = y + P3 if what == 'mutate' else y
-                    Q = split(S, f, dS, fk.get('thr', THR)); b = P.fit(y_, P2, P3); M0 = mocks25(S, eG, L, P2, P3, Q=Q); s = M0[:, :3].std(0); bq = fit_split(y_, P2, Q); sd = (M0[:, 5] - M0[:, 4]).std(); dq = bq[1] - bq[0]; Sv = P.stat_S(y_, S); sS = np.hypot(M0[:, 3].std(), P.SYS); f3 = P.stat_S(P3, S)
+                    Q = split(S, f, dS, fk.get('thr', THR) if fk.get('thr', THR) > -1 else THR); b = P.fit(y_, P2, P3); M0 = mocks25(S, eG, L, P2, P3, Q=Q); s = M0[:, :3].std(0); bq = fit_split(y_, P2, Q); sd = (M0[:, 5] - M0[:, 4]).std(); dq = bq[1] - bq[0]; Sv = P.stat_S(y_, S); sS = np.hypot(M0[:, 3].std(), P.SYS); f3 = P.stat_S(P3, S)
                     w3 = word3(b[2], s[2]); ws = word3(dq, sd); key = f'{f} | {nm} | {fn}'
-                    js[key] = dict(n=len(S), nshort=int((dS >= fk.get('thr', THR)).sum()), b2=b[1], s2=s[1], b3=b[2], s3=s[2], S=Sv, sS=sS, f3=f3, w3=w3, bn=bq[0], bs=bq[1], d=dq, sd=sd, ws=ws)
+                    js[key] = dict(n=len(S), nshort=int((dS >= max(fk.get('thr', THR), -1)).sum()) if fk.get('thr', THR) > -1 else len(S), b2=b[1], s2=s[1], b3=b[2], s3=s[2], S=Sv, sS=sS, f3=f3, w3=w3, bn=bq[0], bs=bq[1], d=dq, sd=sd, ws=ws)
                     say(f'{f:9s} | {nm:30s} | {fn:32s} | {len(S):3d} discs, {js[key]["nshort"]:3d} short of hydrogen | b2 {b[1]:+.2f} +- {s[1]:.2f} | b3 {b[2]:+.2f} +- {s[2]:.2f} | S {Sv:+.4f} +- {sS:.4f} (forecast 3: {f3:+.4f}) | reading 3: {w3} | split: at the field level {bq[0]:+.2f}, short {bq[1]:+.2f}, d {dq:+.2f} +- {sd:.2f}: {ws}')
                 if nm == 'MAIN' and what == 'read':
                     sh = dS >= THR
