@@ -22,3 +22,11 @@
 **Scope.** `STANDING.md` gets one item. Not edited: `README.md` (it waits for a completed theory); PRX1 and its addenda; the sealed rows; ODF1's frozen tables; the flagship paper and every deposit (a deposited paper changes only by a new version, which needs its own dated decision). The public website is not synced.
 
 This file is committed alone, before the STANDING item. kappa = 1/2, 5.41 and L* FITTED; footings never pooled; nothing here says the data favour the framework.
+
+## Correction, 2027-01-01 (later the same day; the decision itself is unchanged)
+
+The list of data that do not qualify, in "What the blind grade must be", was written from memory and was incomplete and in one place wrong. It reads, corrected:
+
+- **Do not qualify (already used in a grade or seen):** the 69 open pulsar rows of PSR1 (Moran et al. 2024, 29; Donlon et al. 2024, 26; Chakrabarti et al. 2021, 14); DPS1's 24 new pulsars of Donlon et al. 2025 (arXiv:2501.03409); RKZ2 / RKZ3's local K_z rows and RKZ4's 43 rows of one source (MWF1's 43 pulls); SHO24's 66.4 Msun/pc^2 at 1.1 kpc; and **J0125-2327** of Liu et al. (arXiv:2611.07363), whose spin value DPS1 graded and whose orbital leftover was seen through a failed mask (GNW1, `DEPARTURES.md` item 3) and, on 1 January 2027, in a search result's snippet by the writer of this file.
+- **Not excluded by this list:** **J1125+7819** of the same paper. Its measured value has not been read by this project; only the paper's own Galaxy-model term for it was seen (GNW1). The earlier text excluded both of GNW1's pulsars; that was wrong for this one.
+- GNW1's frozen page `closure_2026_12_22/GNW1_waiting_gates/G16_EPTA_FROZEN_CRITERIA.md` says a grade on these pulsars must be run by a fresh session that has not opened the paper's table.
