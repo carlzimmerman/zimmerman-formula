@@ -1,0 +1,71 @@
+PRG1 all  | ODF1 grid: f = 1: 507 x 89 cells, r 0.001 to 4000 kpc, dln r 0.0300, first latitude step 0.00198 rad (16.0 pc at R0)
+  ODF1 solve canonical mcmillan2017  it  23 change 9.1e-08
+  ODF1 solve alt       mcmillan2017  it  17 change 1.0e-07
+  ODF1 solve canonical low           it  16 change 8.2e-08
+  ODF1 solve alt       low           it  19 change 6.3e-08
+  ODF1 solve canonical middle1       it  15 change 6.2e-08
+  ODF1 solve alt       middle1       it  15 change 8.4e-08
+  ODF1 solve canonical middle2       it  19 change 8.7e-08
+  ODF1 solve alt       middle2       it  19 change 8.8e-08
+  ODF1 solve canonical high          it  15 change 9.1e-08
+  ODF1 solve alt       high          it  16 change 7.3e-08
+PASS KA1 J0125-2327 at DPS1's distance 0.543 kpc: 72 stored values, worst |mine - DPS1| = 4.93e-18 m/s^2 (line 1e-15)
+PASS KA2 ODF1's frozen tables (5 rows, both footings, total / Newton / RMv, and the LOS files): 50100 numbers, 0 off by more than 5e-7 relative and 1e-17
+PASS KA3 d = 1e-6 kpc, every model: max |a_los| = 5.02e-17 (line 1e-15)
+PASS KA4 distance rule: d50 0.500 1.200 3.000 kpc, f_d 0.050 0.300 0.200 (want 0.5 1.2 3.0 / 0.05 0.3 0.2)
+PASS KA5 slab: Sigma/K = 1.000000000000; ODF1 McMillan canonical at (R0, 1.1): K_z/2piG 92.69, Sigma(<1.1) 92.97 (h 0.1: 93.03) Msun/pc^2
+
+pulsars: 393 predicted, 178 dropped
+forecast anchor: 70 orbital errors of the seen sets, log10 sigma = -10.091 + -0.162 log10(Pb/day); median v_t 68 km/s (67 pulsars)
+
+PL1 / PL2 on the forecast errors (criteria sections 6, 7; not a measurement):
+  canonical: 393 predicted, 388 covered by the rivals (record's grid)
+    against RMv  now     :   0 pass PL1; PL2 NOT MET (fewer than 3)
+    against RMv  in 5 yr :   1 pass PL1; PL2 NOT MET (fewer than 3) | J1910+0423_P
+    against RMv  in 10 yr:   2 pass PL1; PL2 NOT MET (fewer than 3) | J1300+1240, J1910+0423_P
+    against halo now     :   1 pass PL1; PL2 NOT MET (fewer than 3) | J1910+0423_P
+    against halo in 5 yr :   4 pass PL1; PL2 min power 0.003 (pair ODF1 R_APO_L_Val vs H_M085 R_APO_L_Lia, lambda 0.0), NOT MET | J1227-6208, J1850+0242, J1856+1000_P, J1910+0423_P
+    against halo in 10 yr:  16 pass PL1; PL2 min power 0.026 (pair ODF1 R_APO_L_Val vs H_M085 R_APO_L_Lia, lambda 4.4), NOT MET | J1141-6545, J1227-6208, J1300+1240, J1643-1224, J1850+0242, J1856+1000_P, J1910+0423_P, J1929+2355_P, J1938+2302_P, J1943+2847_P, J1947+2304_P, J1952+2630 ...
+    J1125+7819: method DIST_DM d50 0.903 kpc, gap RMv 8.02e-12, gap halo 7.80e-12, band 1.77e-12, forecast now 7.17e-11, 10 yr 5.01e-11 m/s^2; ODF1 at d50 (5 rows): -3.544e-11, -3.405e-11, -3.169e-11, -3.491e-11, -3.389e-11
+  alt: 393 predicted, 388 covered by the rivals (record's grid)
+    against RMv  now     :   0 pass PL1; PL2 NOT MET (fewer than 3)
+    against RMv  in 5 yr :   2 pass PL1; PL2 NOT MET (fewer than 3) | J1300+1240, J1910+0423_P
+    against RMv  in 10 yr:   2 pass PL1; PL2 NOT MET (fewer than 3) | J1300+1240, J1910+0423_P
+    against halo now     :   1 pass PL1; PL2 NOT MET (fewer than 3) | J1910+0423_P
+    against halo in 5 yr :   1 pass PL1; PL2 NOT MET (fewer than 3) | J1910+0423_P
+    against halo in 10 yr:   9 pass PL1; PL2 min power 0.069 (pair ODF1 R_APO_L_Val vs H_M138 R_APO_L_Lia, lambda 5.9), NOT MET | J1141-6545, J1227-6208, J1300+1240, J1643-1224, J1850+0242, J1856+1000_P, J1910+0423_P, J1952+2837, J2108+4516
+    J1125+7819: method DIST_DM d50 0.903 kpc, gap RMv 9.41e-12, gap halo 9.75e-12, band 1.94e-12, forecast now 7.17e-11, 10 yr 5.01e-11 m/s^2; ODF1 at d50 (5 rows): -3.742e-11, -3.634e-11, -3.368e-11, -3.702e-11, -3.584e-11
+  information canonical: ODF1's RMv class vs DPS1's RM-v at the pulsars (|a| > 1e-11): median 0.22%, 90th pct 0.71%; ODF1 (eps 0.003, own solver) vs the record's EF (PSR1 tables): median 0.28%, 90th pct 0.43% (1318, 1322 values)
+  information alt: ODF1's RMv class vs DPS1's RM-v at the pulsars (|a| > 1e-11): median 0.23%, 90th pct 0.72%; ODF1 (eps 0.003, own solver) vs the record's EF (PSR1 tables): median 0.29%, 90th pct 0.44% (1325, 1340 values)
+  planted truth canonical: 2 pulsars, mock from ODF1 middle1 with 10-year errors: p(ODF1 middle1) = 0.396; errors / 100: p(RMv) on the four rows max 0.0e+00 -> READY
+  planted truth alt: 2 pulsars, mock from ODF1 middle1 with 10-year errors: p(ODF1 middle1) = 0.132; errors / 100: p(RMv) on the four rows max 0.0e+00 -> READY
+
+K_z tables:
+  canonical:
+    K_z/2piG at R 8.122, |z| 1.1: ODF1 71.1-92.7; RMv 45.1-67.4; RMphi 43.0-63.7; EF 70.8-84.9; N 36.9-55.1; halo 47.2-71.0
+    K_z/2piG at R 8.122, |z| 2.0: ODF1 71.1-103.6; RMv 49.6-79.8; RMphi 45.8-73.1; EF 70.9-91.7; N 34.9-58.0; halo 53.2-86.0
+    K_z/2piG at R 8.122, |z| 0.5: ODF1 62.2-73.5; RMv 38.0-52.3; RMphi 37.0-50.6; EF 62.0-73.0; N 34.3-46.7; halo 39.0-54.0
+    K_z/2piG at R 12.0, |z| 1.1: ODF1 34.3-39.3; RMv 20.1-24.3; RMphi 18.9-23.0; EF 34.2-35.7; N 15.3-18.2; halo 20.9-26.0
+    K_z/2piG at R 6.0, |z| 1.1: ODF1 91.4-158.6; RMv 57.2-112.4; RMphi 57.8-108.9; EF 91.1-135.7; N 49.0-96.3; halo 63.6-121.5
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), ODF1: 0.979-1.118
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), RMv: 1.100-1.184
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), EF: 0.979-1.079
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), H_M085: 1.127-1.198
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), H_M138: 1.144-1.211
+    ODF1 vs RMv: largest same-row gap at R 12.0, |z| 0.2: 7.6 Msun/pc^2 (37 % of ODF1); cross-row separation (ODF1 five rows vs all RMv rows) there 7.6
+    ODF1 vs halo: largest same-row gap at R 12.0, |z| 0.2: 7.2 Msun/pc^2 (36 % of ODF1); cross-row separation (ODF1 five rows vs all halo rows) there 7.2
+  alt:
+    K_z/2piG at R 8.122, |z| 1.1: ODF1 75.3-97.3; RMv 46.0-68.7; RMphi 43.8-64.9; EF 75.0-89.3; N 36.9-55.1; halo 47.2-71.0
+    K_z/2piG at R 8.122, |z| 2.0: ODF1 75.9-108.9; RMv 51.2-82.2; RMphi 47.2-75.3; EF 75.6-96.6; N 34.9-58.0; halo 53.2-86.0
+    K_z/2piG at R 8.122, |z| 0.5: ODF1 65.9-77.3; RMv 38.4-53.0; RMphi 37.4-51.2; EF 65.7-77.1; N 34.3-46.7; halo 39.0-54.0
+    K_z/2piG at R 12.0, |z| 1.1: ODF1 36.5-41.7; RMv 20.6-25.0; RMphi 19.3-23.7; EF 36.3-38.2; N 15.3-18.2; halo 20.9-26.0
+    K_z/2piG at R 6.0, |z| 1.1: ODF1 97.2-165.3; RMv 58.4-114.5; RMphi 58.9-110.9; EF 96.9-141.8; N 49.0-96.3; halo 63.6-121.5
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), ODF1: 0.981-1.119
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), RMv: 1.114-1.196
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), EF: 0.981-1.081
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), H_M085: 1.127-1.198
+    ratio K_z(R0, 2.0)/K_z(R0, 1.1), H_M138: 1.144-1.211
+    ODF1 vs RMv: largest same-row gap at R 12.0, |z| 0.2: 8.6 Msun/pc^2 (40 % of ODF1); cross-row separation (ODF1 five rows vs all RMv rows) there 8.6
+    ODF1 vs halo: largest same-row gap at R 12.0, |z| 0.2: 8.4 Msun/pc^2 (39 % of ODF1); cross-row separation (ODF1 five rows vs all halo rows) there 8.4
+
+done in 78 s
