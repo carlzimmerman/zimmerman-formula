@@ -35,3 +35,5 @@ Written 1 January 2027, before any second reader. The frozen page was not change
 The word did not change.
 
 Termination line: ECS2; information only; adopts nothing; moves no gate word.
+
+**1 January 2027, 02:35.** Three pointers to LCC28 were added to RESULT.md: Theorem 1's far-zone argument is proved in Lean there, and it does not need (F5). Nothing else on the page changed.

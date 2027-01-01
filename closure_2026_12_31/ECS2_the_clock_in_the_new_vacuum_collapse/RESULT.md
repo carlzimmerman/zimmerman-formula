@@ -9,7 +9,7 @@
 | part | word |
 |---|---|
 | **(T) as a whole** | **PROVED, given the papers**, for a non-empty open set of the starting states of Paper I, Theorem A. (Section 3 turns their bounds near the last light into the ones used here. Who does not accept that section reads: PROVED UNDER THE HYPOTHESES (F1) to (F5)) |
-| T1, no late even slices | PROVED as a theorem with five listed hypotheses on the far zone. Given the papers, Paper I meets them |
+| T1, no late even slices | PROVED as a theorem with five listed hypotheses on the far zone. Given the papers, Paper I meets them. **Its argument is now in Lean too**, under named hypotheses, and needs one of the five less, (F5): [LCC28](../LCC28_no_late_even_slice_under_a_last_light/RESULT.md) |
 | T2, the clock stops because its slices run into the singular end | PROVED, given the papers, as repaired by the second reader |
 | T3, there is a first even slice | PROVED, given the papers, near their centre datum (an open set). Not shown for the other members |
 | T4, Papers V and VI | T1 and T2 carry over to Paper V (if a first slice is given) and to the open set of Paper VI, Theorem 10.1 (there a first slice exists for an open part). Details in section 6 |
@@ -30,7 +30,7 @@
 - It closes none of the failures on record (small satellites, the Milky Way, galaxies in clusters).
 - It does not show that nature makes such a collapse, or that the even clock is nature's.
 - It uses ordinary gravity in empty space. The push of the theory is not in it.
-- It is a proof by hand. No Lean file was compiled here, theirs or ours.
+- It is a proof by hand. No Lean file was compiled here, theirs or ours. Since then the far-zone argument of Theorem 1 has been proved in Lean ([LCC28](../LCC28_no_late_even_slice_under_a_last_light/RESULT.md)). By hand stay: that the papers' space-times meet its hypotheses (section 3), the constraint with the positive mass theorem, and Theorems 2 to 4. Their Lean statement says nothing on how the far zone looks, so the two proofs cannot be joined in Lean as they stand.
 
 ---
 
@@ -46,7 +46,7 @@
 - **(F2) a steady frame, up to the last light:** |nabla V| <= C r^(-1/2) / (1+|u|), where u is close to t - r in the sense |d(u - t + r)| <= omega(r).
 - **(F3) last light:** u < U_max on M. The lines x = const leave M at t_end(x) <= r + o(r), at the first light of the singular end.
 - **(F4) space-like infinity:** where t <= (1-delta) r, |d^j (g - eta)| <= C r^(-1/2-j) for j = 0, 1, 2 (C may depend on delta).
-- **(F5)** where t > (1-delta) r, u falls as r grows along any spacelike curve with fixed direction x/r.
+- **(F5)** where t > (1-delta) r, u falls as r grows along any spacelike curve with fixed direction x/r. (Theorem 1 does not need it: LCC28, `no_late_slice`.)
 
 "S reaches far time T" means: S is t = f(x) in the far zone, with f -> T and df -> 0.
 

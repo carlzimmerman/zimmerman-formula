@@ -1,0 +1,469 @@
+Lean 4.34.0-rc2 | Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0
+frozen page: as stamped
+file                         theorems  warnings  seconds
+LCC28_Setting                      11         0       20  ok
+LCC28_Polar                         8         0       19  ok
+LCC28_Tools                         9         0       18  ok
+LCC28_Cut                          11         0       19  ok
+LCC28_Rays                         10         0       21  ok
+LCC28_Frame                        12         0       29  ok
+LCC28_Slope                         7         0       21  ok
+LCC28_Last                          6         0       22  ok
+LCC28_Near                          7         0       21  ok
+LCC28_Radial                       12         0       22  ok
+LCC28_Floor                         8         0       50  ok
+LCC28_Theorem                       7         0       24  ok
+LCC28_Level                        15         0       17  ok
+LCC28_Hanging                      14         0       17  ok
+LCC28_Needed                       20         0       20  ok
+LCC28_Each                         28         0       25  ok
+LCC28_Lorentz                      16         0       26  ok
+in all                            201                391
+declarations of these files, the machine's own included: 598; resting on anything else: 0 []
+theorems asked: 201 | answered: 201 | axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+
+what the theorems speak of, and the main statements, as Lean reads them:
+
+structure LCC28.Zone : Type
+number of parameters: 0
+fields:
+  LCC28.Zone.E : ℝ
+  LCC28.Zone.C : ℝ
+  LCC28.Zone.δ : ℝ
+  LCC28.Zone.R1 : ℝ
+  LCC28.Zone.om : ℝ → ℝ
+  LCC28.Zone.E_pos : 0 < self.E
+  LCC28.Zone.C_pos : 0 < self.C
+  LCC28.Zone.δ_pos : 0 < self.δ
+  LCC28.Zone.δ_le : self.δ ≤ 1 / 2
+  LCC28.Zone.one_le_R1 : 1 ≤ self.R1
+  LCC28.Zone.om_nonneg : ∀ (r : ℝ), 0 ≤ self.om r
+  LCC28.Zone.om_zero : Filter.Tendsto self.om Filter.atTop (nhds 0)
+
+structure LCC28.Slice : Type
+number of parameters: 0
+fields:
+  LCC28.Slice.f : Space → ℝ
+  LCC28.Slice.v : Space → ℝ
+  LCC28.Slice.ka : Space → ℝ
+  LCC28.Slice.nu : Space → ℝ
+  LCC28.Slice.ga : Space → ℝ
+  LCC28.Slice.m : Space → ℝ
+  LCC28.Slice.N : Space → ℝ
+  LCC28.Slice.u : Space → ℝ
+  LCC28.Slice.A : Space → ℝ → Space → Matrix (Fin 3) (Fin 3) ℝ
+  LCC28.Slice.B : Space → ℝ → Space → ℝ
+
+def LCC28.far : ℝ → Set Space :=
+fun R => {x | R < ‖x‖}
+
+def LCC28.ray : (Space → ℝ) → Space → ℝ → ℝ :=
+fun g w r => g (r • w)
+
+def LCC28.slope2 : (Space → ℝ) → Space → Fin 3 → Fin 3 → ℝ :=
+fun f x i j => ((fderiv ℝ (fderiv ℝ f) x) (axis i)) (axis j)
+
+def LCC28.A0 : Space → Matrix (Fin 3) (Fin 3) ℝ :=
+fun p i j => (if i = j then 1 else 0) + p.ofLp i * p.ofLp j / (1 - ‖p‖ ^ 2)
+
+structure LCC28.H1 (Z : Zone) (T : ℝ) (S : Slice) : Prop
+number of parameters: 3
+fields:
+  LCC28.H1.slopes : ∀ x ∈ far Z.R1, DifferentiableAt ℝ S.f x
+  LCC28.H1.second_slopes : ∀ x ∈ far Z.R1, DifferentiableAt ℝ (fderiv ℝ S.f) x
+  LCC28.H1.after_start : ∀ x ∈ far Z.R1, 0 ≤ S.f x
+  LCC28.H1.far_time : Filter.Tendsto S.f (Filter.cocompact Space) (nhds T)
+  LCC28.H1.spacelike : ∀ (x y : Space), segment ℝ x y ⊆ far Z.R1 → |S.f x - S.f y| ≤ 1.1 * ‖x - y‖
+
+structure LCC28.H2 (Z : Zone) (S : Slice) : Prop
+number of parameters: 2
+fields:
+  LCC28.H2.v_pos : ∀ x ∈ far Z.R1, 0 < S.v x
+  LCC28.H2.v_le : ∀ x ∈ far Z.R1, S.v x ≤ 1
+  LCC28.H2.v_far : Filter.Tendsto S.v (Filter.cocompact Space) (nhds 1)
+  LCC28.H2.ka_nonneg : ∀ x ∈ far Z.R1, 0 ≤ S.ka x
+  LCC28.H2.nu_nonneg : ∀ x ∈ far Z.R1, 0 ≤ S.nu x
+  LCC28.H2.m_nonneg : ∀ x ∈ far Z.R1, 0 ≤ S.m x
+  LCC28.H2.volume : ∀ x ∈ far Z.R1, (1 - Z.om ‖x‖) / S.ga x ≤ S.m x
+  LCC28.H2.finite : MeasureTheory.IntegrableOn (fun x => (8 * S.nu x ^ 2 + S.ka x ^ 2 * S.v x ^ 2) * S.m x) (far Z.R1)
+      MeasureTheory.volume
+  LCC28.H2.mass : ∫ (x : Space) in far Z.R1, (8 * S.nu x ^ 2 + S.ka x ^ 2 * S.v x ^ 2) * S.m x ≤ 16 * Real.pi * Z.E
+
+structure LCC28.H3 (Z : Zone) (S : Slice) : Prop
+number of parameters: 2
+fields:
+  LCC28.H3.ga_ge : ∀ x ∈ far Z.R1, 1 ≤ S.ga x
+  LCC28.H3.ga_far : Filter.Tendsto S.ga (Filter.cocompact Space) (nhds 1)
+  LCC28.H3.N_nonneg : ∀ x ∈ far Z.R1, 0 ≤ S.N x
+  LCC28.H3.v_slope : ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → DifferentiableAt ℝ (ray S.v w) r
+  LCC28.H3.v_rate : ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → |deriv (ray S.v w) r| ≤ (1 + Z.om r) * S.nu (r • w)
+  LCC28.H3.ga_slope : ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → DifferentiableAt ℝ (ray S.ga w) r
+  LCC28.H3.ga_rate : ∀ (w : Space),
+      ‖w‖ = 1 →
+        ∀ (r : ℝ),
+          Z.R1 < r → S.ga (r • w) < 2 → |deriv (ray S.ga w) r| ≤ (1 + Z.om r) * (√3 * S.ka (r • w) + 7 * S.N (r • w))
+
+structure LCC28.H4 (Z : Zone) (S : Slice) : Prop
+number of parameters: 2
+fields:
+  LCC28.H4.slope_le : ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → |deriv (ray S.f w) r| ≤ 1 + Z.om r
+  LCC28.H4.slope_lean : ∀ (w : Space),
+      ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → S.ga (r • w) < 2 → |deriv (ray S.f w) r| ≤ √(1 - 1 / S.ga (r • w) ^ 2) + Z.om r
+
+structure LCC28.H5 (Z : Zone) (S : Slice) : Prop
+number of parameters: 2
+fields:
+  LCC28.H5.u_slope : ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → DifferentiableAt ℝ (ray S.u w) r
+  LCC28.H5.u_rate : ∀ (w : Space),
+      ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → |deriv (ray S.u w) r - (deriv (ray S.f w) r - 1)| ≤ Z.om r
+  LCC28.H5.u_near : ∀ x ∈ far Z.R1, |S.u x - (S.f x - ‖x‖)| ≤ Z.δ / 2 * ‖x‖
+  LCC28.H5.steady : ∀ x ∈ far Z.R1, S.N x ≤ Z.C * ‖x‖ ^ (-(1 / 2)) / (1 + |S.u x|)
+
+def LCC28.H6 : Zone → Slice → Prop :=
+fun Z S => ∀ x ∈ far Z.R1, S.f x ≤ (1 + Z.om ‖x‖) * ‖x‖
+
+def LCC28.H7 : Zone → Slice → Prop :=
+fun Z S => ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → (1 - Z.δ) * r < S.f (r • w) → deriv (ray S.u w) r ≤ 0
+
+structure LCC28.H8 (Z : Zone) (S : Slice) : Prop
+number of parameters: 2
+fields:
+  LCC28.H8.positive : ∀ x ∈ far Z.R1, ∀ (t : ℝ) (p : Space), 0 ≤ t → t ≤ ‖x‖ / 2 → ‖p‖ ≤ 1 / 2 → (S.A x t p).PosSemidef
+  LCC28.H8.near_flat : ∀ x ∈ far Z.R1,
+      ∀ (t : ℝ) (p : Space),
+        0 ≤ t → t ≤ ‖x‖ / 2 → ‖p‖ ≤ 1 / 2 → ∀ (i j : Fin 3), |S.A x t p i j - A0 p i j| ≤ Z.C * ‖x‖ ^ (-(1 / 2))
+  LCC28.H8.low : ∀ x ∈ far Z.R1,
+      ∀ (t : ℝ) (p : Space),
+        0 ≤ t → t ≤ ‖x‖ / 2 → ‖p‖ ≤ 1 / 2 → |S.B x t p| ≤ Z.C * (t * ‖x‖ ^ (-(5 / 2)) + ‖p‖ * ‖x‖ ^ (-(3 / 2)))
+  LCC28.H8.even : ∀ x ∈ far Z.R1,
+      S.f x ≤ ‖x‖ / 2 →
+        ∑ i, ∑ j, S.A x (S.f x) (gradient S.f x) i j * slope2 S.f x i j + S.B x (S.f x) (gradient S.f x) = 0
+
+structure LCC28.EvenSlice (Z : Zone) (T : ℝ) (S : Slice) : Prop
+number of parameters: 3
+fields:
+  LCC28.EvenSlice.h1 : H1 Z T S
+  LCC28.EvenSlice.h2 : H2 Z S
+  LCC28.EvenSlice.h3 : H3 Z S
+  LCC28.EvenSlice.h4 : H4 Z S
+  LCC28.EvenSlice.h5 : H5 Z S
+  LCC28.EvenSlice.h6 : H6 Z S
+  LCC28.EvenSlice.h7 : H7 Z S
+  LCC28.EvenSlice.h8 : H8 Z S
+
+def LCC28.H4' : Zone → Slice → Prop :=
+fun Z S =>
+  ∀ (w : Space),
+    ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → S.ga (r • w) < 2 → |deriv (ray S.f w) r| ≤ √(1 - 1 / S.ga (r • w) ^ 2) + Z.om r
+
+structure LCC28.H5' (Z : Zone) (S : Slice) : Prop
+number of parameters: 2
+fields:
+  LCC28.H5'.u_slope : ∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → DifferentiableAt ℝ (ray S.u w) r
+  LCC28.H5'.u_rate : ∀ (w : Space),
+      ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → S.ga (r • w) < 2 → deriv (ray S.u w) r ≤ deriv (ray S.f w) r - 1 + Z.om r
+  LCC28.H5'.steady : ∀ x ∈ far Z.R1, S.ga x < 2 → S.N x ≤ Z.C * ‖x‖ ^ (-(1 / 2)) / (1 + |S.u x|)
+
+structure LCC28.EvenEnough (Z : Zone) (T : ℝ) (S : Slice) : Prop
+number of parameters: 3
+fields:
+  LCC28.EvenEnough.h1 : H1 Z T S
+  LCC28.EvenEnough.h2 : H2 Z S
+  LCC28.EvenEnough.h3 : H3 Z S
+  LCC28.EvenEnough.h4 : H4' Z S
+  LCC28.EvenEnough.h5 : H5' Z S
+  LCC28.EvenEnough.h6 : H6 Z S
+  LCC28.EvenEnough.h8 : H8 Z S
+
+def LCC28.phi : ℝ → ℝ :=
+fun g => if g < 2 then (2 - g) ^ 2 else 0
+
+def LCC28.q : Slice → Space → ℝ :=
+fun S x => phi (S.ga x) * S.v x
+
+def LCC28.leanN : Slice → Space → ℝ → ℝ :=
+fun S w r => if S.ga (r • w) < 2 then S.N (r • w) else 0
+
+def LCC28.Unsteady : Slice → ℝ → ℝ → Prop :=
+fun S r J =>
+  ∀ (w : ↑Dir),
+    ∃ M,
+      AEMeasurable M (MeasureTheory.volume.restrict (Set.Ioi r)) ∧
+        (∀ (s : ℝ), r < s → ENNReal.ofReal (leanN S (↑w) s) ≤ M s) ∧ ∫⁻ (s : ℝ) in Set.Ioi r, M s ≤ ENNReal.ofReal J
+
+def LCC28.LowBeyond : Zone → Slice → ℝ → Prop :=
+fun Z S l => ∀ x ∈ far Z.R1, l < ‖x‖ → S.f x < ‖x‖ / 2
+
+def LCC28.frameBound : Zone → ℝ → ℝ → ℝ :=
+fun Z l r0 => Z.C / √r0 * (4 / Z.δ + 2 * l / (Z.δ * r0) + 20 * Real.arsinh (Z.δ / 2 * r0))
+
+def LCC28.Settles : Slice → ℝ → ℝ → Prop :=
+fun S r0 J =>
+  ∀ (w : ↑Dir) (r : ℝ),
+    r0 ≤ r →
+      ∃ a,
+        r ≤ a ∧
+          q S (a • ↑w) ≤ q S (r • ↑w) ∧
+            ∃ M,
+              AEMeasurable M (MeasureTheory.volume.restrict (Set.Ioi a)) ∧
+                (∀ (s : ℝ), a < s → ENNReal.ofReal (leanN S (↑w) s) ≤ M s) ∧
+                  ∫⁻ (s : ℝ) in Set.Ioi a, M s ≤ ENNReal.ofReal J
+
+def LCC28.SlowFrom : Slice → ℝ → ℝ → Prop :=
+fun S r0 e =>
+  ∀ (a b : ℝ),
+    r0 ≤ a →
+      a ≤ b →
+        ∫⁻ (w : ↑Dir), ENNReal.ofReal |S.f (b • ↑w) - S.f (a • ↑w)| ∂dirs ≤ ENNReal.ofReal (4 * Real.pi * (e * (b - a)))
+
+def LCC28.mean : (Space → ℝ) → ℝ → ℝ :=
+fun f r => (∫ (w : ↑Dir), f (r • ↑w) ∂dirs) / (4 * Real.pi)
+
+def LCC28.floor : ℝ → Space → ℝ :=
+fun T x => 4 / 5 * T * (1 - √(T / ‖x‖))
+
+def LCC28.level : ℝ → Slice :=
+fun T =>
+  { f := fun x => T, v := fun x => 1, ka := fun x => 0, nu := fun x => 0, ga := fun x => 1, m := fun x => 1,
+    N := fun x => 0, u := fun x => T - ‖x‖, A := fun x x_1 p => A0 p, B := fun x x_1 x_2 => 0 }
+
+def LCC28.G : ℝ → ℝ :=
+fun x => ∫ (s : ℝ) in 0..x, g1 s
+
+def LCC28.reach : ℝ :=
+⨆ x, G x
+
+def LCC28.hangH : ℝ → ℝ → ℝ :=
+fun a y => a * G (√y / a)
+
+def LCC28.hang : ℝ → Slice :=
+fun a =>
+  { f := fun x => hangH a (‖x‖ ^ 2), v := fun x => 1, ka := fun x => √6 * a ^ 2 / ‖x‖ ^ 3, nu := fun x => 0,
+    ga := fun x => √(1 + (a / ‖x‖) ^ 4), m := fun x => (√(1 + (a / ‖x‖) ^ 4))⁻¹, N := fun x => 0,
+    u := fun x => hangH a (‖x‖ ^ 2) - ‖x‖, A := fun x x_1 p => A0 p, B := fun x x_1 x_2 => 0 }
+
+def LCC28.hollowH : ℝ → ℝ → ℝ → ℝ :=
+fun T L y => T * y / (y + L ^ 2)
+
+def LCC28.hollow : ℝ → ℝ → Slice :=
+fun T L =>
+  { f := fun x => hollowH T L (‖x‖ ^ 2), v := fun x => 1, ka := fun x => 16 * dent T L ‖x‖, nu := fun x => 0,
+    ga := fun x => 1 / √(1 - hollow1 T L ‖x‖ ^ 2), m := fun x => √(1 - hollow1 T L ‖x‖ ^ 2), N := fun x => 0,
+    u := fun x => hollowH T L (‖x‖ ^ 2) - ‖x‖, A := fun x x_1 p => A0 p, B := fun x x_1 x_2 => 0 }
+
+def LCC28.lor.{u_1} : {F : Type u_1} → [inst : NormedAddCommGroup F] → [InnerProductSpace ℝ F] → ℝ × F → ℝ × F → ℝ :=
+fun {F} [NormedAddCommGroup F] [InnerProductSpace ℝ F] X Y => inner ℝ X.2 Y.2 - X.1 * Y.1
+
+structure LCC28.Seen.{u_2} (F : Type u_2) [NormedAddCommGroup F] [InnerProductSpace ℝ F] (Z : Zone) (S : Slice)
+  (w : Space) (r : ℝ) : Type u_2
+number of parameters: 7
+fields:
+  LCC28.Seen.V : ℝ → ℝ × F
+  LCC28.Seen.n : ℝ → ℝ × F
+  LCC28.Seen.V' : ℝ × F
+  LCC28.Seen.n' : ℝ × F
+  LCC28.Seen.X : ℝ × F
+  LCC28.Seen.V_slope : HasDerivAt self.V self.V' r
+  LCC28.Seen.n_slope : HasDerivAt self.n self.n' r
+  LCC28.Seen.V_unit : ∀ᶠ (s : ℝ) in nhds r, lor (self.V s) (self.V s) = -1
+  LCC28.Seen.n_unit : ∀ᶠ (s : ℝ) in nhds r, lor (self.n s) (self.n s) = -1
+  LCC28.Seen.here : self.V r = (1, 0)
+  LCC28.Seen.lean : ∀ᶠ (s : ℝ) in nhds r, S.ga (s • w) = -lor (self.V s) (self.n s)
+  LCC28.Seen.future : 0 < S.ga (r • w)
+  LCC28.Seen.on_slice : lor self.X (self.n r) = 0
+  LCC28.Seen.time_step : |self.X.1 - deriv (ray S.f w) r| ≤ Z.om r / 2
+  LCC28.Seen.place_step : |‖self.X.2‖ - 1| ≤ Z.om r / 2
+  LCC28.Seen.v_step : |deriv (ray S.v w) r| ≤ S.nu (r • w) * √(lor self.X self.X)
+  LCC28.Seen.bending : ∀ (Y : ℝ × F),
+      lor Y (self.n r) = 0 → |lor self.n' Y| ≤ S.ka (r • w) * √(lor self.X self.X) * √(lor Y Y)
+  LCC28.Seen.unsteady : ‖self.V'.2‖ ≤ S.N (r • w) * √(self.X.1 ^ 2 + ‖self.X.2‖ ^ 2)
+
+[T1] @q_slope : ∀ {Z : Zone} {S : Slice},
+  H3 Z S →
+    ∀ {w : Space},
+      ‖w‖ = 1 →
+        ∀ {r : ℝ},
+          Z.R1 < r →
+            HasDerivAt (ray (q S) w)
+              (-(2 * max (2 - S.ga (r • w)) 0) * deriv (ray S.ga w) r * S.v (r • w) +
+                phi (S.ga (r • w)) * deriv (ray S.v w) r)
+              r
+
+[T1] @q_rate : ∀ {Z : Zone} {S : Slice},
+  H2 Z S →
+    H3 Z S →
+      ∀ {w : Space},
+        ‖w‖ = 1 →
+          ∀ {r : ℝ},
+            Z.R1 < r →
+              (S.ga (r • w) < 2 →
+                  |deriv (ray (q S) w) r| ≤
+                    (1 + Z.om r) * (2 * √3 * S.ka (r • w) * S.v (r • w) + S.nu (r • w) + 14 * S.N (r • w))) ∧
+                (2 ≤ S.ga (r • w) → deriv (ray (q S) w) r = 0)
+
+[T1] A_sq : ∀ (k v n : ℝ), (2 * √3 * k * v + n) ^ 2 ≤ 24 * (8 * n ^ 2 + k ^ 2 * v ^ 2)
+
+[T1] @sum_of_q_all : ∀ {Z : Zone} {S : Slice},
+  H2 Z S →
+    H3 Z S →
+      ∀ {r J : ℝ},
+        Z.R1 < r →
+          (∀ (s : ℝ), r ≤ s → Z.om s ≤ 1 / 2) →
+            0 ≤ J →
+              Unsteady S r J →
+                ∫⁻ (w : ↑Dir), ENNReal.ofReal ((1 - q S (r • ↑w)) ^ 2) ∂dirs ≤
+                  ENNReal.ofReal (6912 * Real.pi * (Z.E / r + J ^ 2))
+
+[T1] @sum_of_q : ∀ {Z : Zone} {S : Slice},
+  H2 Z S →
+    H3 Z S →
+      ∀ {r J : ℝ},
+        Z.R1 < r →
+          (∀ (s : ℝ), r ≤ s → Z.om s ≤ 1 / 2) →
+            0 ≤ J →
+              Settles S r J →
+                ∫⁻ (w : ↑Dir), ENNReal.ofReal ((1 - q S (r • ↑w)) ^ 2) ∂dirs ≤
+                  ENNReal.ofReal (6912 * Real.pi * (Z.E / r + J ^ 2))
+
+[T2] @frame_sum : ∀ {Z : Zone} {S : Slice},
+  H3 Z S →
+    H4 Z S →
+      H5 Z S →
+        H7 Z S →
+          ∀ {l r0 : ℝ},
+            Z.R1 < r0 →
+              r0 ≤ l → (∀ (s : ℝ), r0 ≤ s → Z.om s ≤ 1 / 100) → LowBeyond Z S l → Unsteady S r0 (frameBound Z l r0)
+
+[T2] frameBound_log : ∀ (Z : Zone) {l r0 : ℝ},
+  0 < r0 → frameBound Z l r0 ≤ Z.C / √r0 * (4 / Z.δ + 2 * l / (Z.δ * r0) + 20 * Real.log (1 + Z.δ * r0))
+
+[T2] frameBound_zero : ∀ (Z : Zone) {ρ : ℝ}, 0 < ρ → Filter.Tendsto (fun l => frameBound Z l (ρ * l)) Filter.atTop (nhds 0)
+
+[T2, the shorter way] @settles_last : ∀ {Z : Zone} {S : Slice},
+  H2 Z S →
+    H3 Z S →
+      H4' Z S →
+        H5' Z S →
+          ∀ {r0 : ℝ}, Z.R1 < r0 → (∀ (s : ℝ), r0 ≤ s → Z.om s ≤ 1 / 100) → Settles S r0 (28 * Z.C / r0 ^ (1 / 6))
+
+[T3] @slope_sq : ∀ {Z : Zone} {S : Slice} {T : ℝ},
+  H1 Z T S →
+    H2 Z S →
+      H3 Z S →
+        H4' Z S →
+          ∀ {w : Space},
+            ‖w‖ = 1 → ∀ {r : ℝ}, Z.R1 < r → deriv (ray S.f w) r ^ 2 ≤ 4 * (1 - q S (r • w)) + 2 * Z.om r ^ 2
+
+[T3] @mean_close : ∀ {Z : Zone} {S : Slice} {T : ℝ},
+  H1 Z T S →
+    ∀ {r0 e : ℝ},
+      Z.R1 < r0 → 0 ≤ e → SlowFrom S r0 e → ∀ {a b : ℝ}, r0 ≤ a → a ≤ b → |mean S.f b - mean S.f a| ≤ e * (b - a)
+
+[T3] means_level : ∀ (Z : Zone) {e : ℝ},
+  0 < e →
+    ∃ L,
+      Z.R1 < L ∧
+        ∀ (T : ℝ) (S : Slice),
+          H1 Z T S →
+            H2 Z S → H3 Z S → H4' Z S → H5' Z S → ∀ (a b : ℝ), L ≤ a → a ≤ b → |mean S.f b - mean S.f a| ≤ e * (b - a)
+
+[T4] @near_low : ∀ {Z : Zone} {S : Slice} {T : ℝ},
+  H1 Z T S →
+    H6 Z S →
+      ∀ {r0 : ℝ},
+        Z.R1 < r0 → Z.om r0 ≤ 1 / 100 → SlowFrom S r0 (1 / 40000) → ∀ {x0 : Space}, ‖x0‖ = 20 * r0 → S.f x0 < ‖x0‖ / 2
+
+[T4] always_low : ∀ (Z : Zone),
+  ∃ L,
+    ∀ (T : ℝ) (S : Slice),
+      H1 Z T S → H2 Z S → H3 Z S → H4' Z S → H5' Z S → H6 Z S → ∀ (x : Space), L ≤ ‖x‖ → S.f x < ‖x‖ / 2
+
+[T5] @above_floor : ∀ {Z : Zone} {S : Slice} {T : ℝ},
+  H1 Z T S → H8 Z S → Z.R1 < T → (200 * Z.C) ^ 2 ≤ T → LowBeyond Z S T → ∀ {x : Space}, T ≤ ‖x‖ → floor T x ≤ S.f x
+
+[T5] floor_holds : ∀ (Z : Zone),
+  ∃ L,
+    ∀ (T : ℝ),
+      L ≤ T →
+        ∀ (S : Slice),
+          H1 Z T S →
+            H8 Z S →
+              LowBeyond Z S T →
+                (∀ (x : Space), T ≤ ‖x‖ → floor T x ≤ S.f x) ∧ ∀ (x : Space), ‖x‖ = 4 * T → 2 / 5 * T ≤ S.f x
+
+[T6] no_late_even_slice : ∀ (Z : Zone), ∃ Tstar, ∀ (T : ℝ), Tstar ≤ T → ∀ (S : Slice), ¬EvenSlice Z T S
+
+[T6 with fewer hypotheses] no_late_slice : ∀ (Z : Zone), ∃ Tstar, ∀ (T : ℝ), Tstar ≤ T → ∀ (S : Slice), ¬EvenEnough Z T S
+
+[T7] hypotheses_can_be_met : ∀ (Z : Zone) {T : ℝ}, 0 ≤ T → T ≤ Z.R1 → EvenSlice Z T (level T)
+
+[T7] Tstar_ge : ∀ (Z : Zone) {Tstar : ℝ}, (∀ (T : ℝ), Tstar ≤ T → ∀ (S : Slice), ¬EvenSlice Z T S) → Z.R1 < Tstar
+
+[T8] last_light_is_needed : ∀ (Z : Zone) (T : ℝ), 0 ≤ T → ∃ S, H1 Z T S ∧ H2 Z S ∧ H3 Z S ∧ H4 Z S ∧ H5 Z S ∧ H7 Z S ∧ H8 Z S
+
+[T8] mass_is_needed : ∀ (Z : Zone) (T : ℝ), 0 < T → ∃ S, H1 Z T S ∧ H3 Z S ∧ H4 Z S ∧ H5 Z S ∧ H6 Z S ∧ H7 Z S ∧ H8 Z S
+
+[T8] energy_must_be_fixed : ∀ (Z : Zone) (T : ℝ), 0 < T → ∃ E0, ∃ (h : 0 < E0), ∃ S, EvenSlice (Z.withEnergy E0 h) T S
+
+[T8] no_time_for_all_energies : ∀ (Z : Zone),
+  ¬∃ Tstar, ∀ (E0 : ℝ) (h : 0 < E0) (T : ℝ), Tstar ≤ T → ∀ (S : Slice), ¬EvenSlice (Z.withEnergy E0 h) T S
+
+[each of the six is needed] each_is_needed : ∀ (Z : Zone) (T : ℝ),
+  0 < T →
+    (∃ S, H1 Z T S ∧ H3 Z S ∧ H4 Z S ∧ H5 Z S ∧ H6 Z S ∧ H7 Z S ∧ H8 Z S) ∧
+      (∃ S, H1 Z T S ∧ H2 Z S ∧ H4 Z S ∧ H5 Z S ∧ H6 Z S ∧ H7 Z S ∧ H8 Z S) ∧
+        (∃ S, H1 Z T S ∧ H2 Z S ∧ H3 Z S ∧ H5 Z S ∧ H6 Z S ∧ H7 Z S ∧ H8 Z S) ∧
+          (∃ S, H1 Z T S ∧ H2 Z S ∧ H3 Z S ∧ H4 Z S ∧ H6 Z S ∧ H7 Z S ∧ H8 Z S) ∧
+            (∃ S, H1 Z T S ∧ H2 Z S ∧ H3 Z S ∧ H4 Z S ∧ H5 Z S ∧ H7 Z S ∧ H8 Z S) ∧
+              ∃ S, H1 Z T S ∧ H2 Z S ∧ H3 Z S ∧ H4 Z S ∧ H5 Z S ∧ H6 Z S ∧ H7 Z S
+
+[each of the six is needed] @hollow_bending : ∀ {T l : ℝ},
+  0 < T →
+    2 * T ≤ l →
+      ∀ {r : ℝ},
+        0 < r →
+          hollow2 T l r ^ 2 / (1 - hollow1 T l r ^ 2) ^ 3 + 2 * (hollow1 T l r / r) ^ 2 / (1 - hollow1 T l r ^ 2) ≤
+            (16 * dent T l r) ^ 2
+
+[T9] @lor_slope : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : InnerProductSpace ℝ F] {a b : ℝ → ℝ × F}
+  {a' b' : ℝ × F} {r : ℝ},
+  HasDerivAt a a' r → HasDerivAt b b' r → HasDerivAt (fun s => lor (a s) (b s)) (lor a' (b r) + lor (a r) b') r
+
+[T9] bending_size : ∀ (K : Fin 3 → Fin 3 → ℝ) (X Y : Fin 3 → ℝ),
+  |∑ i, ∑ j, K i j * (X i * Y j)| ≤ √(∑ i, ∑ j, K i j ^ 2) * √(∑ i, X i ^ 2) * √(∑ j, Y j ^ 2)
+
+[T9] @lean_and_slope_from_lorentz : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : InnerProductSpace ℝ F]
+  (Z : Zone) (S : Slice),
+  (∀ x ∈ far Z.R1, 0 ≤ S.ka x) →
+    (∀ x ∈ far Z.R1, 0 ≤ S.nu x) →
+      (∀ x ∈ far Z.R1, 0 ≤ S.N x) →
+        (∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → Nonempty (Seen F Z S w r)) →
+          (∀ x ∈ far Z.R1, 1 ≤ S.ga x) ∧
+            (∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → DifferentiableAt ℝ (ray S.ga w) r) ∧
+              (∀ (w : Space),
+                  ‖w‖ = 1 →
+                    ∀ (r : ℝ),
+                      Z.R1 < r →
+                        S.ga (r • w) < 2 →
+                          |deriv (ray S.ga w) r| ≤ (1 + Z.om r) * (√3 * S.ka (r • w) + 7 * S.N (r • w))) ∧
+                (∀ (w : Space), ‖w‖ = 1 → ∀ (r : ℝ), Z.R1 < r → |deriv (ray S.v w) r| ≤ (1 + Z.om r) * S.nu (r • w)) ∧
+                  H4 Z S
+
+[T9] hang_seen : ∀ (Z : Zone) {a r : ℝ}, 0 < a → ∀ {w : Space}, ‖w‖ = 1 → Z.R1 < r → Nonempty (Seen Space Z (hang a) w r)
+
+[T10] explicit_time : ∀ (Z : Zone) {R : ℝ},
+  Z.R1 < R →
+    (∀ (s : ℝ), R ≤ s → Z.om s ≤ 1 / 120000) →
+      ∀ {T : ℝ},
+        20 * R ≤ T →
+          20 * (110592 * 40000 ^ 4 * (Z.E + (28 * Z.C) ^ 2)) ^ 3 ≤ T →
+            (200 * Z.C) ^ 2 ≤ T → ∀ (S : Slice), ¬EvenEnough Z T S
+
+self-test of this check:
+  a hole                   refused  as it must be  (rests on Classical.choice, Quot.sound, propext, sorryAx)
+  an axiom of one's own    refused  as it must be  (rests on Classical.choice, Quot.sound, mine, propext)
+  without the last light   refused  as it must be  (Tactic `assumption` failed)
+  a false number           refused  as it must be  (Application type mismatch: The argument)
+  the right theorem        accepted  as it must be  (rests on Classical.choice, Quot.sound, propext)
+
+PASS
