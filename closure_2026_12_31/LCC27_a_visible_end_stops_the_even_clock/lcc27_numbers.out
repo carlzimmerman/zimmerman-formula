@@ -1,0 +1,63 @@
+1. The formulas, by symbols
+   scalar curvature of ds^2 + R^2 (round) less 2(1 - R'^2)/R^2 - 4R''/R: 0
+   trace of the bending diag(-2k, k, k): 0; its square less 6k^2: 0
+   its divergence along s less -2(k' + 3 k R'/R): 0
+   outside, -(1 - 2M/r) (dt/ds)^2 + (dr/ds)^2/(1 - 2M/r) less 1: 0
+   outside, size of the normal plus 1: 0; normal times slice: 0
+   outside, bending across plus P/r^3: 0; its trace plus P'/r^2: 0
+   so P is the same at every r exactly when the trace is zero, and then k^2 = P^2/r^6
+   light going out, -(1 - 2m(u)/r) du^2 - 2 du dr: Ricci tensor, first entry -2*Derivative(m(w), w)/r**2, all others 0
+   ingoing time, -(1 - 2m(v)/r) dv^2 + 2 dv dr: Ricci tensor, first entry 2*Derivative(m(w), w)/r**2, all others 0
+   light going out, size of the normal plus the slice's: 0; normal times slice: 0
+   light going out, R'^2 - (R k)^2 less 1 - 2m/r, with R k = the normal's slope of r: 0
+   (so the mass inside is m; and as the normal's u is -u', momentum and energy of the light are equal in size)
+
+2. Random slices with matter inside (seed 27), stepped from the centre with Runge and Kutta, 1500 steps to the surface
+   400 slices, 2M/R_b up to 0.970
+   T1: largest R' less 1                                     -3.1e-12   (bound 0)
+   T2: largest C^2 / (2 M R_b^3)                              0.7241   (bound 1)
+   T3: largest abs(T - t_b) / its bound                       0.7540   (bound 1)
+   momentum held by the energy (219 of them): R' + R abs(k) less 1 -2.4e-11   (bound 0)
+                                          abs(C) / (M R_b)   0.7753   (bound 1)
+                        abs(T - t_b) / the better bound      0.7173   (bound 1)
+   momentum free (181 of them): abs(C) / (M R_b) up to   16.3   (no bound of 1)
+   98 of the held ones with light around the body, of up to 54 times the mass inside:
+                        largest growth of u + R outward      -1.0e-05   (bound 0)
+                        bound less T, smallest               +8.9e-02   (bound 0)
+
+3. Outside a round body the even clock and the far clocks differ at the surface by at most sqrt(2 M R)/(1 - 2M/R)^(3/2),
+   and by at most M/(1 - 2M/R)^(3/2) if no stuff carries more momentum than energy. For a body at rest they do not differ at all.
+   body          GM/c^2            R       2M/R              first bound             second bound
+   Sun     1.4766e+03 m 6.9570e+08 m  4.245e-06 1.4334e+06 m = 4.781e-03 s 1.4766e+03 m = 4.926e-06 s
+   Earth   4.4350e-03 m 6.3710e+06 m  1.392e-09 2.3772e+02 m = 7.930e-07 s 4.4350e-03 m = 1.479e-11 s
+
+4. Late slices inside a hole: M = 1, a shell of light crossed at the ingoing time 0 and the radius b, b^2 = 27/16 + d^2, pull -b
+          d          b   length from R = b to 3   far time T
+      1e-01   1.302881                    7.931        8.045
+      1e-02   1.299077                   12.816       16.509   +8.465
+      1e-03   1.299038                   17.701       24.970   +8.460
+      1e-04   1.299038                   22.585       33.430   +8.460
+      1e-05   1.299038                   27.470       41.890   +8.460
+   T grows by the same amount each time d falls by a factor of ten: as late as one likes.
+
+5. T4 beside ECS1's clouds (M = 1). T_p: far time at which the even slices met the end there. T*: last far time by T4, its two forms
+   (Rmax = b; and with the momentum held, which cold matter does). Times are counted from the cloud's start, t = far(b).
+     n       b        R_0          t_0          T_p  T* first form T* second form  T_p/T* (second)
+     1      20      5.953       42.403       30.377         54.091         44.251           0.6865
+     1      30     11.587       65.444       49.342         75.736         66.772           0.7390
+     1      60     28.230      155.616      123.672        167.846        156.732           0.7891
+     1     100     51.001      308.024      253.543        323.041        309.086           0.8203
+     1    1000    593.865     8105.469     7508.413       8150.417       8106.474           0.9262
+     1  100000  62640.552  7516750.518  7454106.826    7517197.753    7516751.518           0.9917
+     2      30      7.226       77.475       61.803         90.069         79.101           0.7813
+     2      60     21.499      181.413      155.020        194.096        182.571           0.8491
+     2     100     39.972      363.015      318.707        378.289        364.095           0.8753
+     2    1000    480.177     9974.504     9490.571      10019.506       9975.511           0.9514
+     2  100000  50989.387  9479705.674  9428712.620    9480152.913    9479706.674           0.9946
+     3      60     16.811      197.610      173.220        210.857        198.819           0.8712
+     3     100     33.034      394.365      355.854        409.896        395.463           0.8998
+     3    1000    410.207    11022.881    10608.370      11067.932      11023.888           0.9623
+     3  100000  43805.480 10585405.944 10541596.305   10585853.188   10585406.944           0.9959
+   all 31 clouds: T_p comes before T*: yes; T_p/T* from 0.686 to 0.996
+
+PASS

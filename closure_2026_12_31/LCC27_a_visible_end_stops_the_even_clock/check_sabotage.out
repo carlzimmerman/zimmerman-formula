@@ -1,0 +1,29 @@
+LCC27, sabotage: altered statements, each with a proof in Lean that it is FALSE (each name starts with not).
+file                                         sha256     theorems  audited warnings  seconds  verdict
+LCC27_SABOTAGE_false_statements.lean         5af6f235d8       24       24        0       27  PASS
+LCC27_SABOTAGE_hole.lean                     7269a0ad86        5        5        0       41  PASS
+files 2, passed 2 | theorems 29 | seconds 68 | axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+  proved false: not_T1_without_density
+  proved false: not_T2_without_density
+  proved false: not_T4_without_density
+  proved false: not_T2_without_centre
+  proved false: not_T4_without_centre
+  proved false: not_T1_without_shells
+  proved false: not_T4_without_shells
+  proved false: not_T2_smaller
+  proved false: not_T2_mass_times_radius
+  proved false: not_T3_smaller
+  proved false: not_mass_bound_smaller
+  proved false: not_T4_without_floor
+  proved false: not_T4_at_once
+  proved false: not_T1_strict
+  proved false: not_lit_without_start
+  proved false: not_T4_inside_a_hole
+
+Five bad files, which this program must turn down:
+  a proof left open: turned down (a line says error or sorry; forbidden word: sorry; axioms beyond the three: sorryAx)
+  an axiom of its own: turned down (forbidden word: axiom; axioms beyond the three: LCC27.free)
+  a false step: turned down (exit code 1; a line says error or sorry; axioms beyond the three: sorryAx)
+  T2 with the constant 1 in place of 2, its proof unchanged: turned down (exit code 1; a line says error or sorry; axioms beyond the three: sorryAx)
+  T1 with the density free in sign, its proof unchanged: turned down (exit code 1; a line says error or sorry; axioms beyond the three: sorryAx)
+PASS

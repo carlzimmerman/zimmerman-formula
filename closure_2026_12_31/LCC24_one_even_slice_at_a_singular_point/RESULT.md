@@ -10,7 +10,7 @@ Information only; adopts nothing; moves no gate word; kappa = 1/2 and 5.41 FITTE
 - **What a singular point can do is one number.** Each singular point pulls on a slice with a number of its own, as a charge does. The **rule** (the point counts as part of the slice) says that all these numbers are zero. Then exactly one slice is left at each far time, for any set of singular events, also points that stay singular for ever.
 - **"Now is the slice of largest volume with its far end given" says the same.** In flat space there is exactly one largest slice for each far time. A slice on which a point pulls with the strength C is never it: lift it by eta around the point and it gains the volume 4 pi C eta.
 - **Curved, with matter, of any shape, changing with time:** if each moment of a clock is an even slice, then "largest volume with its far end given" picks exactly one slice for each far time, the moment of that clock (`one_largest_in`). Nothing is asked on how fast things change, so a point that forms in a collapse is not shut out. "Even, and no point pulls" picks the same slice (`one_even_slice`), there with a bound on how fast things change. **That such a clock exists is assumed, not proved.**
-- **The meeting comes after a finite time.** Outside a round body of mass M, slices that stay under the first light ray from the point can do so only up to a far time that is bounded in Lean (`finite_clock_time`). This leans on one named hypothesis, a <= 4M (below).
+- **The meeting comes after a finite time.** Outside a round body of mass M, slices that stay under the first light ray from the point can do so only up to a far time that is bounded in Lean (`finite_clock_time`). This leaned on one named hypothesis, a <= 4M (below); LCC27 has since removed it.
 
 It is mathematics. It does not show that nature obeys an even clock, that the rule is true, or that the theory is complete. It closes none of the failures on record. Whether the line joins the action on record is not decided here.
 
@@ -74,7 +74,7 @@ T0 a far time at which the lag is C0; R a radius outside the body at all times; 
 
     T1 - t0 <= 3 M A0^2 / alpha^5 + sqrt( A0^2 abs(C0 + 3M (t0 - T0)) / alpha^5 ),    3 A0^2 < 10.34.
 
-**Named hypothesis:** the clock's rate falls off as 1 - a/r with a <= 4M. By hand it follows from the positive mass theorem for the slice stretched by (7/8 + N/8)^4, whose mass is M - a/4, where matter is not under more pressure than its density. That step is not in Lean. Without it the statement is false, and that is proved (`not_finite_without_mass`).
+**Named hypothesis:** the clock's rate falls off as 1 - a/r with a <= 4M. By hand it follows from the positive mass theorem for the slice stretched by (7/8 + N/8)^4, whose mass is M - a/4, where matter is not under more pressure than its density. That step is not in Lean. Without it the statement is false, and that is proved (`not_finite_without_mass`). **Added 1 January 2027: the hypothesis is no longer needed.** [LCC27](../LCC27_a_visible_end_stops_the_even_clock/RESULT.md) proves the finite time in Lean without it (`finite_clock_time` there), from Einstein's constraint and an energy density that is nowhere negative, for one slice alone.
 
 ## What is not proved, and the weakest points
 
