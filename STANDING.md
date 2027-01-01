@@ -323,6 +323,14 @@ even rate times the four-volume behind it), leaves one slice at each moment: pro
 ([LCC24](closure_2026_12_31/LCC24_one_even_slice_at_a_singular_point/RESULT.md)). No number or field is new; it closes none of the failures; G8 stays NOT DECIDED. It gives the slice once a future is given, not which future: a singular
 end seen from far stops the even clock at a finite far time ([LCC27](closure_2026_12_31/LCC27_a_visible_end_stops_the_even_clock/RESULT.md)). The card has not moved: **9 PASS / 5 FAILS / 3 NOT DECIDED on each footing.**
 
+**25. A minimum-power line binds every G16-P grade (entered 1 January 2027, Carl's decision).** Decision file
+[`CARLS_DECISION_2027-01-01_G16P_POWER_LINE.md`](closure_2027_01_01/PRG1_sealed_predictions_for_coming_g16_data/CARLS_DECISION_2027-01-01_G16P_POWER_LINE.md), line from
+[PRG1](closure_2027_01_01/PRG1_sealed_predictions_for_coming_g16_data/RESULT.md)'s criteria, frozen before any data. PL1: a pulsar or K_z bin counts toward a pass only if its error, with the distance band, is below its gap from ODF1's
+shape to the rival. PL2: at least 3 counted data, and at least an even chance of excluding the rival at p < 0.0027 if ODF1 is true, for the worst pair of rows, computed before unsealing. PL3: PASSES needs PL2, the rival excluded on
+every row and mass, and ODF1 at p >= 0.05 on one of its rows. G16 PASSES needs PASSES AGAINST THE ROUND READING, with the halo word beside (PRG1's recommendation). Data that do not count still enter PRX1 7's kill-only grade.
+Today no pulsar set meets the line within about ten years (J1125+7819 would need an error about twenty times smaller); a published K_z at (R0, 0.5 kpc) or (12 kpc, 1.1 kpc) good to about 3 / 4 Msun/pc^2 can. The card has not
+moved: **9 PASS / 5 FAILS / 3 NOT DECIDED on each footing**; the reachable maximum stays 11/17.
+
 kappa = 1/2 and the share 5.41 FITTED; footings never pooled; not theory closed. Nothing here says the data favour the framework.
 AI-assisted research programme; not peer reviewed; not reproduced by any outside group. The blocks and sections below are the
 record of their dates and are left as written.
