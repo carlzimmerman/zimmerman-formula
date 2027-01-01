@@ -1,4 +1,4 @@
-"""GRH7 runs. python3 -B grh7_run.py WORKERS SETS   (sets: lone, falls, controls). Runs go on from their saves. Information only; adopts nothing; footings never pooled."""
+"""GRH7 runs. python3 -B grh7_run.py WORKERS SETS   (sets: lone, falls, controls, fine). Runs go on from their saves. Information only; adopts nothing; footings never pooled."""
 import os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", ".."); RUNS = os.path.join(ROOT, "_external_data", "grh7", "runs")
@@ -16,15 +16,17 @@ for h, q in FALLS:
     for f in A0: J["fall_%s_%s_%s" % (f, h, q)] = fall(f, h, q) + " size=1 alpha=0" + GRID + LAW
 def control(n): _, f, h, q = n.split("_", 3); return "control_%s_%s_%s" % (f, h, q), fall(f, h, q) + " joint=1" + GRID + " wb=750 heal=1"
 for n in ("fall_canonical_equal_tenth", "fall_canonical_equal_fifth", "fall_alt_equal_tenth", "fall_alt_equal_fifth"): J.update([control(n)])
+def fine_control(n): _, f, h, q = n.split("_", 3); return "fine_control_%s_%s_%s" % (f, h, q), fall(f, h, q) + " joint=1" + FINE + " wb=750 heal=1"   # DEPARTURES.md, D1: smaller cubes and half of every step, once
+for n in ("fall_canonical_equal_tenth", "fall_canonical_equal_fifth", "fall_alt_equal_tenth", "fall_alt_equal_fifth"): J.update([fine_control(n)])
 def stray(p): s = open(p).read(); return max([abs(float(x)) for x in re.findall(r"strays (\S+)", s) + re.findall(r"\bstray=(\S+)", s)] + [0])
 def one(j):
     n, a = j
-    for q, z in (("", ""), ("_half", HALF)):
+    for q, z in ((("", ""),) if n.startswith("fine") else (("", ""), ("_half", HALF))):
         p = os.path.join(RUNS, n + q)
         if not (os.path.exists(p + ".txt") and "\nRUN" in open(p + ".txt").read()): t = time.time(); saves.run("grh7", a + z, p); print(time.strftime("%H:%M"), n + q, "in, %.0f min" % ((time.time() - t) / 60), flush=True)
         if stray(p + ".txt") < .05: return
 if __name__ == "__main__":
-    K = [j for s in sys.argv[2:] for j in J.items() if j[0].startswith(dict(lone="lone", falls="fall", controls="control")[s])]
+    K = [j for s in sys.argv[2:] for j in J.items() if j[0].startswith(dict(lone="lone", falls="fall", controls="control", fine="fine_control")[s])]
     print(len(K), "runs", flush=True)
     with ThreadPoolExecutor(int(sys.argv[1])) as p: list(p.map(one, K))
     print("all in", flush=True)
