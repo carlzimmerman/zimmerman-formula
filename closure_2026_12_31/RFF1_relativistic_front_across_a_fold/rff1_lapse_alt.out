@@ -1,0 +1,20 @@
+RFF1 lapse, footing alt
+
+F1: the even clock's rate N across a fold caustic, planar slice, -N'' + Q N = Q0 (periodic)
+footing alt: a0 = 1.1312e-10 m/s^2 does not enter this part
+known answer, Q = Q0: max |N - 1| = 0.00e+00
+known answer, smooth bump: finite differences (n=128000) against spectral (n=128): max diff 1.88e-11
+  first program (no refinement): two finest grids agree to 2.64e-06 (line 1e-6; D2)
+  n =     1000: min N 0.852685263, max N 1.425013683, positive everywhere: True
+  n =    10000: min N 0.852671775, max N 1.424963514, positive everywhere: True
+  n =   100000: min N 0.852671214, max N 1.424961888, positive everywhere: True
+  n =  1000000: min N 0.852671197, max N 1.424961836, positive everywhere: True
+  N at the two finest grids agree to 1.48e-07 of itself (line 1e-6)
+  jump of N' across 0.3 -+ 0.01: +1.59788e+00   (N' itself there -2.4595e+00)
+  jump of N' across 0.3 -+ 0.001: +5.37683e-01   (N' itself there -2.5202e+00)
+  jump of N' across 0.3 -+ 0.0001: +1.73102e-01   (N' itself there -2.5263e+00)
+  fall per factor 10 in d: 2.972, 3.106 (line: at least 2.5; a slope jump that stays would give 1)
+F1 word: CLOCK SINGLE-VALUED AT A FOLD
+maximum principle: Q >= Q0 everywhere: max N = 0.546450504235 (must be <= 1)
+state at a meeting: the stream action holds f constant (nothing holds its phase); f changes only in the
+collision law, which stands beside the action. F1 (rule at a meeting): POSTULATED

@@ -1,0 +1,17 @@
+# RFF1 departures from the frozen page
+
+Frozen page: `FROZEN_CRITERIA.md`, commit c4d460213a, sha256 34e5ed303087b7e4e26988925dee9b6a37ff34fdbd0ae6912898ec3d7c15d1ae. Nothing here turns a word.
+
+**D1 (post hoc, reported, no word).** F4's line is written for a front met head-on by streams of one velocity v != 0 (the planar test). Carried to three dimensions with a velocity w along the front, the algebra gives the same only solution (V = v_n, sigma = 0, n' = 0) whenever the velocity across the front v_n is not zero. When v_n = 0 the streams run along the front: V = 0 and sigma, n' are free, but no charge crosses (the charge flux through the front is n gamma (v_n - V) = 0). Read to the letter of "a solution with sigma > 0, n' > 0, |V| < 1", that case would be "a front"; it delivers nothing and is not the moving front the page asks about. This case is found by hand; the sympy solve, which treats v as a general symbol, does not list it.
+
+**D2 (post hoc program fix, flagged).** The first run of `rff1.py lapse` gave an agreement of 2.64e-6 between the two finest grids (n = 1e5 and 1e6) against the line 1e-6, with the slope line met (falls 2.97 and 3.11 per factor 10). The finest grid was spoilt by rounding: the matrix has a condition number of about 4/(h^2 Q0) = 4e11 there, and min N moved by 1.7e-6 from 1e5 to 1e6 after moving by 5.6e-7 from 1e4 to 1e5. Two steps of iterative refinement were added to the solver (`refine=2`; `refine=0` is the first program, whose number is still printed): the agreement is then 1.48e-7 and the word CLOCK SINGLE-VALUED AT A FOLD. **By the letter of the first program the word was CLOCK FOLDS;** the word given on the result page is that of the fixed program, with this note beside it. The second script (Nystrom, no finite differences, no such rounding) gives the same slope behaviour (falls 2.97, 2.78) and the same N to 1e-6.
+
+**D3 (post hoc program fix of a sabotage).** Sabotage S2 as first written turned the fold's perturbation of Q to 10 - |Q - 10|, which made Q negative near the caustic; N then went negative (-1.89) and the check "max N > 1" was not triggered: 2 of 3 caught. Rewritten to turn the sign of the perturbation while keeping Q positive (Q = Q0 (1 - 0.5 d/(1 + d)), d the size of the perturbation): max N = 1.29, caught. 3 of 3.
+
+**D4 (crash fix).** The first bracket for Sigma_b* (E from 0.2 to 1e3) held no root and the program stopped before printing it; the bracket 0.08 to 0.2 was used. No number of that part had been seen.
+
+**D5 (said, not changed).** The planar collapse runs in a static background with its mean removed, at the cosmic mean density over 1 Mpc, so its first crossing falls at 27 Gyr: not a history of our universe. The line reads the sign of d tau/dt' - 1 only, as frozen. The clock's normal observers are at rest in the box (u = 0); with an expanding background |v - u| is not zero at turnaround, which only lowers the rate further (T3 holds for every speed).
+
+**D6 (said).** F5's sympy check is close to a tautology: f stands in no principal part by the way the action is written, and the program only confirms it. F3's sheet check is likewise almost certain in one dimension (order of sheets). The content of F3 is Stokes' theorem and T1a to T1c; of F5, that a change of state only changes sources.
+
+**D7 (said).** The second script finds counter-stream fronts in 196 of 300 random pairs from a single start of the root-finder; the first script, from the closed form, in 2000 of 2000. No vote is attached to this count.
