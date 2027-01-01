@@ -72,16 +72,27 @@ def orbit():
     print("known answer 2: %s" % ("HOLDS" if ok else "does not hold" if n == 3 else "not complete"))
 
 
-def c6():
-    """the rules' C6: half the step, and twice the bits, a short run each in the host: the inner mass (all mass inside 4/3 R_h, after 1 billion years) moves by less than 0.01 dex"""
-    ok = True; n = 0
+def c6(say=True):
+    """the rules' C6: half the step, and twice the bits, a short run each in the host: the inner mass (all mass inside 4/3 R_h, after 1 billion years) moves by less than 0.01 dex.
+    Read set by set, as addendum 2 says. Printed beside, no part of the line: the mean over the looks after the start of the log of run over base, and the acts of the guard.
+    Returns for each set True (holds), False (does not hold) or None (runs missing)."""
+    res = {}; n = {}
+    for kind in "PJ": res[kind] = True; n[kind] = 0
     for name in THREE:
         for kind in "PJ":
             zs = [load("c6", "%s_%s_%s" % (name, kind, r)) for r in ("base", "half", "twice")]
-            if None in zs: print("  %-9s set %s: not there yet" % (name, kind)); ok = False; continue
-            M = [z["out"][-1]["all"][0] for z in zs]; mv = [abs(math.log10(M[i] / M[0])) for i in (1, 2)]; good = max(mv) < .01; ok &= good; n += 1
-            print("  %-9s set %s  %s: inner mass %.4e; half the step moves it %.4f dex, twice the bits %.4f (line 0.01)" % (name, kind, "PASS" if good else "FAIL", M[0], mv[0], mv[1]))
-    print("check C6: %s" % ("HOLDS" if ok else "does not hold" if n == 6 else "not complete"))
+            if None in zs:
+                if say: print("  %-9s set %s: not there yet" % (name, kind))
+                continue
+            M = [z["out"][-1]["all"][0] for z in zs]; mv = [abs(math.log10(M[i] / M[0])) for i in (1, 2)]; good = max(mv) < .01; res[kind] &= good; n[kind] += 1
+            nl = min(len(z["out"]) for z in zs); mean = [sum(math.log10(zs[i]["out"][j]["all"][0] / zs[0]["out"][j]["all"][0]) for j in range(1, nl)) / (nl - 1) for i in (1, 2)]
+            if say: print("  %-9s set %s  %s: inner mass %.4e; half the step moves it %.4f dex, twice the bits %.4f (line 0.01) | beside: mean over the %d looks after the start, run minus base, %+.4f and %+.4f; acts of the guard for base, half the step, twice the bits: %s" % (
+                name, kind, "PASS" if good else "FAIL", M[0], mv[0], mv[1], nl - 1, mean[0], mean[1], ", ".join("%d" % z["out"][-1]["count"]["guard"] for z in zs)))
+    for kind in "PJ":
+        if n[kind] < 3: res[kind] = None
+        if say: print("check C6, set %s: %s" % (kind, "HOLDS" if res[kind] else "not complete" if res[kind] is None else "does not hold"))
+    if say: print("check C6: %s" % ("HOLDS" if all(res.values()) else "not complete" if None in res.values() else "does not hold"))
+    return res
 
 
 def count(tagh, taga, names, say=True):
@@ -106,12 +117,14 @@ def word(nb, nc, nl, nm):
 
 
 def main():
-    """the votes: 26 satellites, sets P and J, by SSF1's lines"""
+    """the votes: 26 satellites, sets P and J, by SSF1's lines. A set in which check C6 does not hold is printed as run and is not a result (addendum 2)."""
     import lss2
-    names = sorted(lss2.sats())
+    names = sorted(lss2.sats()); ok6 = c6(say=False)
     for kind in "PJ":
         print("set %s" % kind); c = count(lambda n: ("main", "%s_%s_host" % (n, kind)), lambda n: ("main", "%s_%s_alone" % (n, kind)), names)
-        print("set %s: %d broken of %d counted, %d left out: %s" % (kind, c[0], c[1], c[2], word(*c)))
+        if ok6[kind]: print("set %s: %d broken of %d counted, %d left out: %s" % (kind, c[0], c[1], c[2], word(*c)))
+        else: print("set %s, AS RUN, NOT A RESULT (addendum 2: check C6 %s in set %s): %d broken of %d counted, %d left out; SSF1's lines would give: %s. This lane's word for set %s: NOT EVALUABLE" % (
+            kind, "is not complete" if ok6[kind] is None else "does not hold", kind, c[0], c[1], c[2], word(*c), kind))
 
 
 def k2():
@@ -145,22 +158,25 @@ def rows():
     """SSF1's line, not moved: the word is FRAGILE if a row on the eight named satellites gives another word. Rows: nearly all of the host's settled charge moves (0.95),
     body R, another draw (sets P and J); half the step, and l up to 8 (set P). Each row is read like the votes, against the same row's lone body. Read here as: a row's
     word over the eight against the word of the same eight in the votes. The word of all 26 is printed beside it. A row that gives no word (runs missing, or more than
-    6 of the eight left out) is named and makes nothing FRAGILE by itself."""
+    6 of the eight left out) is named and makes nothing FRAGILE by itself. A set in which check C6 does not hold is printed as run: its rows make nothing FRAGILE, and
+    it has one more row, twice the bits (addendum 2)."""
     f = os.path.join(HERE, "EIGHT.txt")
     if not os.path.exists(f): print("the eight names have not been given: no row is read"); return
     import lss2
-    eight = open(f).read().split(); names = sorted(lss2.sats()); other = []; unread = []
+    eight = open(f).read().split(); names = sorted(lss2.sats()); other = []; unread = []; ok6 = c6(say=False)
     WORDS = ("HOLD", "STRAINED", "TAKEN APART")
     for kind in "PJ":
+        res = bool(ok6[kind]); tail = "" if res else "   (as run, not a result)"; oth = []
         w26 = word(*count(lambda n: ("main", "%s_%s_host" % (n, kind)), lambda n: ("main", "%s_%s_alone" % (n, kind)), names, say=False))
         c8 = count(lambda n: ("main", "%s_%s_host" % (n, kind)), lambda n: ("main", "%s_%s_alone" % (n, kind)), eight, say=False); w8 = word(*c8)
-        print("set %s: the votes of all 26: %s; of the eight named: %d broken of %d counted, %d left out: %s" % (kind, w26, c8[0], c8[1], c8[2], w8))
-        for r, what in (("allmove", "nearly all of the host's settled charge moves"), ("bodyR", "body R"), ("draw2", "another draw")) + ((("half", "half the step"), ("l8", "l up to 8")) if kind == "P" else ()):
+        print("set %s%s: the votes of all 26: %s; of the eight named: %d broken of %d counted, %d left out: %s" % (kind, "" if res else ", AS RUN, NOT A RESULT (addendum 2)", w26, c8[0], c8[1], c8[2], w8))
+        for r, what in (("allmove", "nearly all of the host's settled charge moves"), ("bodyR", "body R"), ("draw2", "another draw")) + ((("half", "half the step"), ("l8", "l up to 8")) if kind == "P" else ()) + (() if res else (("bits2", "twice the bits (added by addendum 2)"),)):
             c = count(lambda n: ("rows", "%s_%s_host_%s" % (n, kind, r)), lambda n: ("rows", "%s_%s_alone_%s" % (n, kind, r)), eight, say=False); w = word(*c)
-            if w not in WORDS or w8 not in WORDS: unread.append("set %s, %s" % (kind, what)); verdict = "gives no word"
-            elif w != w8: other.append("set %s, %s" % (kind, what)); verdict = "ANOTHER WORD"
+            if w not in WORDS or w8 not in WORDS: verdict = "gives no word"; unread += ["set %s, %s" % (kind, what)] if res else []
+            elif w != w8: verdict = "ANOTHER WORD"; (other if res else oth).append("set %s, %s" % (kind, what))
             else: verdict = "the same word"
-            print("  row, %-46s %d broken of %d counted, %d left out: %-28s %s" % (what + ":", c[0], c[1], c[2], w, verdict))
+            print("  row, %-46s %d broken of %d counted, %d left out: %-28s %s%s" % (what + ":", c[0], c[1], c[2], w, verdict, tail))
+        if not res: print("set %s, as run, not a result: %s" % (kind, "another word in: " + "; ".join(oth) if oth else "no row gives another word than the eight in the votes, or rows are missing"))
     if unread: print("rows that give no word: %s" % "; ".join(unread))
     print("rows: %s" % ("FRAGILE (another word in: %s)" % "; ".join(other) if other else "not complete" if unread else "no row gives another word"))
 

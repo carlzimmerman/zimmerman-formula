@@ -1,6 +1,6 @@
 """LSS2: runs a named list of jobs side by side, each as a process of its own, and can be started again: a job whose output exists is skipped.
 
-    python3 -B lss2_queue.py LIST LANES            LIST: step, lone, orbit, c6, k2, k3, sabotage, main, rows
+    python3 -B lss2_queue.py LIST LANES            LIST: step, lone, orbit, c6, k2, k3, sabotage, main (or main_p, then main_j), rows
 
 Outputs go to _external_data/lss2/LIST/TAG.json, each run's printed lines to TAG.log beside it. Nothing here reads an outcome; lss2_grade.py does."""
 import os, sys, time, shutil, hashlib, subprocess
@@ -32,8 +32,8 @@ def jobs(which):
     elif which == "c6":                              # check C6: half the step, twice the bits, a short run each
         for n in THREE:
             for k in "PJ": J += [("%s_%s_base" % (n, k), [k, n, "host", "1", dt]), ("%s_%s_half" % (n, k), [k, n, "host", "1", "dt=%g" % (step_found() / 2)]), ("%s_%s_twice" % (n, k), [k, n, "host", "1", dt, "ncold=80000", "nstar=8000"])]
-    elif which == "main":                            # the votes: 26 satellites, sets P and J, in the host and alone
-        J = [("%s_%s_%s" % (n, k, w), [k, n, w, "5", dt]) for w in ("host", "alone") for k in "PJ" for n in names]
+    elif which in ("main", "main_p", "main_j"):      # the votes: 26 satellites, sets P and J, in the host and alone; main_p and main_j are the two sets one after the other, into the same folder
+        J = [("%s_%s_%s" % (n, k, w), [k, n, w, "5", dt]) for w in ("host", "alone") for k in ("PJ" if which == "main" else which[-1].upper()) for n in names]
     elif which == "k2":                              # the same bodies as ordinary cold matter in the host and alone: must hold
         J = [("%s_O_%s" % (n, w), ["O", n, w, "5", dt]) for w in ("host", "alone") for n in names]
     elif which == "k3":                              # the host's push shared by the satellite, as on the old record: must take them apart
@@ -44,15 +44,20 @@ def jobs(which):
         f = os.path.join(HERE, "EIGHT.txt")
         if not os.path.exists(f): sys.exit("the eight names have not been given: no row is run")
         eight = open(f).read().split(); half = "dt=%g" % (step_found() / 2)
-        for n in eight:
-            for k in "PJ": J += [("%s_%s_%s_%s" % (n, k, w, r), [k, n, w, "5", dt] + a) for w in ("host", "alone") for r, a in (("allmove", ["move=0.95"]), ("bodyR", ["body=R"]), ("draw2", ["draw=2"]))]
+        three = (("allmove", ["move=0.95"]), ("bodyR", ["body=R"]), ("draw2", ["draw=2"]))
+        for n in eight:                              # set P first: its rows can make the word FRAGILE
+            J += [("%s_P_%s_%s" % (n, w, r), ["P", n, w, "5", dt] + a) for w in ("host", "alone") for r, a in three]
             J += [("%s_P_%s_%s" % (n, w, r), ["P", n, w, "5"] + a) for w in ("host", "alone") for r, a in (("half", [half]), ("l8", [dt, "L=8"]))]
+        for n in eight:                              # set J, as run (addendum 2): twice the bits first, then its three rows
+            J += [("%s_J_%s_bits2" % (n, w), ["J", n, w, "5", dt, "ncold=80000", "nstar=8000"]) for w in ("host", "alone")]
+        for n in eight:
+            J += [("%s_J_%s_%s" % (n, w, r), ["J", n, w, "5", dt] + a) for w in ("host", "alone") for r, a in three]
     else: sys.exit("no such list: " + which)
     return J
 
 
 def main():
-    which, lanes = sys.argv[1], int(sys.argv[2]); folder = os.path.join(OUT, which); os.makedirs(folder, exist_ok=True); todo = jobs(which); running = []; t0 = time.time(); done = 0
+    which, lanes = sys.argv[1], int(sys.argv[2]); folder = os.path.join(OUT, "main" if which in ("main_p", "main_j") else which); os.makedirs(folder, exist_ok=True); todo = jobs(which); running = []; t0 = time.time(); done = 0
     stamp = hashlib.sha256(b"".join(open(os.path.join(HERE, f), "rb").read() for f in ("lss2.py", "lss2_kernel.c"))).hexdigest()[:12]; code = os.path.join(folder, "code_" + stamp); os.makedirs(code, exist_ok=True)
     for f in ("lss2.py", "lss2_kernel.c"): shutil.copy(os.path.join(HERE, f), code)      # every job of this list runs this copy, whatever is done to the lane's files meanwhile
     import lss2; env = dict(os.environ, LSS2_LIST=os.path.abspath(lss2.LIST))
