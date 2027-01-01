@@ -449,7 +449,8 @@ class Body:
         d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); st = s.k == STAR; rp = np.sqrt(d[:, 0]**2 + d[:, 1]**2); inn = st & (rp < s.Rh); wz = s.v[inn, 2] - s.vcen[2]; cold = ~st; q = s.state(); isG = s.k == CG; nG = max(int(isG.sum()), 1)
         radii = np.array([4 / 3, 10 / 3, 10., 100 / 3, 100.]) * s.Rh; off = s.cen - (s.pt[0] if s.pt is not None else 0.)
         com = np.average(s.x, 0, s.m) - (s.pt[0] if s.pt is not None else 0.)       # the centre of mass of all bits, wherever they have gone
-        return dict(t=s.t / GYR, off=float(np.sqrt((off**2).sum())), com=float(np.sqrt((com**2).sum())), R=float(np.sqrt((s.cen**2).sum())), rh=float(np.median(rp[st])), sp=float(np.sqrt((wz * wz).mean())) if inn.sum() > 5 else 0.,
+        b10 = r < 10 * s.Rh; bnd = s.cen - np.average(s.x[b10], 0, s.m[b10])        # the middle against the centre of mass of the bits still within 10 R_h of it (addendum 1)
+        return dict(t=s.t / GYR, off=float(np.sqrt((off**2).sum())), com=float(np.sqrt((com**2).sum())), bnd=float(np.sqrt((bnd**2).sum())), gone=int((cold & ~b10).sum()), R=float(np.sqrt((s.cen**2).sum())), rh=float(np.median(rp[st])), sp=float(np.sqrt((wz * wz).mean())) if inn.sum() > 5 else 0.,
                     r3=float(np.median(r[st])), cold=float(s.m[cold & (r < 4 / 3 * s.Rh)].sum()), all=[float(s.m[r < x].sum()) for x in radii], stars=[float(s.m[st & (r < x)].sum()) for x in radii],
                     share=[float((s.k[cold] == j).mean()) for j in (CG, CC, CX)], rest=float(q["restG"][isG].sum() / nG), held=float(q["held"][isG].sum() / nG), count=dict(s.count), warm=s.warm, paid=s.paid, S2=s.S2, thrown=s.thrown)
 

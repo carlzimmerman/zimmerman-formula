@@ -12,9 +12,9 @@ Kept up to date as it is decided. Nothing here is a result; no satellite has bee
 | c | set J's shapes | done; check C4 passes |
 | e | compiled inner loops (lss2_kernel.c), queue (lss2_queue.py) | done; the kernel equals the reference lines to 1e-13 |
 | | grader (lss2_grade.py), driver for the lists after the step test (lss2_drive.py) | done |
-| | step test of the frozen page | first try stopped (set J, below); run again with the program as it now stands |
+| | step test of the frozen page | done: the test names 0.4 million years; the runs are made at 0.2 (below, "Step") |
 
-Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; `lss2_checks.py` checks C1 to C5 with their output `lss2_checks.out`; `lss2_queue.py` runs a list of jobs side by side, each list from a copy of the program text taken when the list starts; `lss2_grade.py` sets the outputs against the lines; `lss2_drive.py` runs the lists after the step test in the page's order with nobody watching, grades each known answer into `_external_data/lss2/grade_*.out`, and stops where the page says to stop; `lss2_try.py` short lone-body trials used while building.
+Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; `lss2_checks.py` checks C1 to C5 with their output `lss2_checks.out`; `lss2_queue.py` runs a list of jobs side by side, each list from a copy of the program text taken when the list starts; `lss2_grade.py` sets the outputs against the lines; `lss2_drive.py` runs the lists after the step test in the page's order with nobody watching, grades each known answer into `_external_data/lss2/grade_*.out`, and stops where the page says to stop; `lss2_try.py` short lone-body trials used while building; `lss2_step.out` the step test; `ADDENDUM_1.md` how known answer 1 is read (departure 10).
 
 ## Departures from the frozen page, all made before any run in the host for a grade
 
@@ -39,6 +39,8 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
    With W frozen as laid a lone body holds, but a body that loses mass in the host would keep a stiffness it no longer has; that reading was not taken. All these trials were run with the round push taken at the middle of a bit's step, before it was made exact ("Push, round part" below); the step test is run with the program as it now stands and is the check on the row "as run".
 7. **The first step test was stopped** when lone Segue 1 in set J flew apart (its middle 26 R_h away after 1 billion years). Its outputs are kept in `_external_data/lss2/step_first_try_spoiled/` and are used for nothing.
 8. **Tried and dropped: the round push with every bit spread over the finest length (0.1 R_h).** It takes away the steps of the round field (below, "Push, round part"), but the pull is not spread, so below that length the cold bits fall together: lone Segue 1 in set P stood at 0.90 at rest after 300 million years against 0.96, and its innermost bits were no quieter. The round push stays bit by bit.
+9. **The runs are made at half the step the step test names** (below, "Step").
+10. **Known answer 1 is read as `ADDENDUM_1.md` says, a change made after the step test was seen and before any known answer was run.** In set J the smallest lone bodies throw a few of their 40,000 cold bits out for good (Segue 1: 8 in 1 billion years at a step of 0.2, Willman 1: 19), and the rest recoils as one at about 2 metres a second; the page's line (the middle within 0.1 R_h of its start for 5 billion years) is 0.5 m/s for Segue 1. Read instead: the middle against the centre of mass of the bits within 10 R_h of it, and the centre of mass of all bits against its start, 0.1 R_h each. The page's own line is printed beside it and named in the result page where it is broken. The program's looks carry both (`bnd`, `com`, and `gone`, the cold bits beyond 10 R_h); this reading changes no force, and the step test was run on the text before it was added.
 
 ## Decided
 
@@ -64,7 +66,7 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 **Heights, held, at rest.** On spheres about the middle, from the exact sums in the order of distance, carried beyond the last bit while the field is above D0/2. Held: as RULES section 3, repeated until no bit is taken away.
 
-**Meetings.** Every 4 million years. Density of the body's cold bits from the 16 nearest (16 bit masses in the sphere to the 16th); where that sphere is smaller than 0.1 R_h, the count inside 0.1 R_h. The partner is one of the 16 nearest at random. Pairs are taken in a drawn order; pairs that share no bit with an earlier one are done together. Heights, held and at rest are taken once, before the meetings of that time. Let go first, then the body's own meetings, then those with the host's charge.
+**Meetings.** Every 4 million years. Density of the body's cold bits from the 16 nearest (16 bit masses in the sphere to the 16th); where that sphere is smaller than 0.1 R_h, the count inside 0.1 R_h. The partner is one of the 16 nearest at random. Pairs are taken in a drawn order; pairs that share no bit with an earlier one are done together. Heights, held and at rest are taken once, before the meetings of that time. Let go first, then the body's own meetings, then those with the host's charge. In the densest bodies the odds are at their ceiling: in lone Segue 1 every cold bit meets at every round of 4 million years (Draco 0.70 of them, Fornax 0.39).
 
 **With the host's charge.** Settled inside the edge, loose outside. A settled partner moves with odds 0.5 (set P) or 0.25 (set J), as SSF1's page fixes.
 
@@ -82,7 +84,15 @@ Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; 
 
 **What is read.** Half-light radius: the median of the stars' distance from the middle on the sky (seen along z). Spread: of the stars' speed along z inside R_h on the sky. Masses inside 4/3, 10/3, 10, 100/3 and 100 R_h. Printed beside: shares in G, C and broken, the share of G at rest and held, the counts of meetings and of the guard.
 
-**Step.** Kick, drift, kick. The search for the middle starts each step from where the last middle has drifted to. Fixed by the half-step test of the frozen page; the line that names it is added below when the test has run.
+**Step.** Kick, drift, kick. The search for the middle starts each step from where the last middle has drifted to.
+
+The half-step test of the frozen page (lone Draco, Segue 1 and Fornax, sets P and J, 1 billion years, steps 0.8, 0.4, 0.2 and 0.1 million years; output `lss2_step.out`): the largest move of the inner mass against half the step is 5.6 dex at 0.8 (lone Segue 1 in set J comes apart), 0.0061 at 0.4 and 0.0046 at 0.2 (line 0.01). **The test names 0.4 million years.**
+
+**Departure 9, made before any run in the host for a grade: the runs are made at 0.2 million years, half of what the test names.** The inner mass does not see it, but at 0.4 the smallest body is not yet steady: the middle of lone Segue 1 in set J moves 0.27 R_h in 1 billion years (0.038 at 0.2, 0.009 at 0.1); lone Segue 1 keeps 0.79 (set J) and 0.90 (set P) of its bits in G at rest after 1 billion years, against 0.96 and 0.94 at 0.2 and 0.97 and 0.95 at 0.1; set J's guard acts 260,000 times at 0.4 against 67,000 at 0.2. A step shorter than the test names can spoil no run; it costs time. Check C6 then sets 0.2 against 0.1 in the host.
+
+STEP = 0.2 Myr
+
+(The line above is the one the queue reads.)
 
 **The compiled kernel.** `lss2_kernel.c`, plain C, one thread, compiled when the program is first loaded. It does the sums over the bits and the algebra of the shapes; the lines it replaces stay in `lss2.py` as the reference and run if no compiler is at hand. Check C5 holds the two against each other.
 

@@ -41,16 +41,21 @@ def mean3(z, key, at=None):
 
 
 def lone():
-    """known answer 1: a lone body stays where it is: its middle moves by less than 0.1 R_h in 5 billion years, sets P, J and ordinary"""
+    """known answer 1: a lone body stays where it is, sets P, J and ordinary, 5 billion years. Read as addendum 1 says: the middle stays within 0.1 R_h of the centre
+    of mass of the bits within 10 R_h of it, and the centre of mass of all bits within 0.1 R_h of its start. The page's own line (the middle against its start) is printed beside it."""
     import lss2
-    S = lss2.sats(); ok = True; n = 0
+    S = lss2.sats(); ok = True; n = 0; letter = []
     for name in THREE:
         for kind in "PJO":
             z = load("lone", "%s_%s" % (name, kind))
             if z is None: print("  %-9s set %s: not there yet" % (name, kind)); ok = False; continue
-            mv = max(q["off"] for q in z["out"]) / S[name]["Rh"]; good = mv < .1 and z["out"][-1]["t"] > 4.99; ok &= good; n += 1
-            print("  %-9s set %s  %s: middle moves at most %.4f R_h (line 0.1); half-light %.4f at 1 and %.4f at 5 billion years, spread %.3f and %.3f, inner cold %.3e and %.3e" % (
-                name, kind, "PASS" if good else "FAIL", mv, mean3(z, "rh", 1.), mean3(z, "rh"), mean3(z, "sp", 1.), mean3(z, "sp"), mean3(z, "cold", 1.), mean3(z, "cold")))
+            Rh = S[name]["Rh"]; o = z["out"]; mv = max(q["off"] for q in o) / Rh; bn = max(q["bnd"] for q in o) / Rh; cm = max(q["com"] for q in o) / Rh
+            good = bn < .1 and cm < .1 and o[-1]["t"] > 4.99; ok &= good; n += 1
+            if not mv < .1: letter.append("%s set %s (%.3f R_h, %d cold bits beyond 10 R_h at the end)" % (name, kind, mv, o[-1]["gone"]))
+            print("  %-9s set %s  %s: middle against the bits within 10 R_h at most %.4f R_h, centre of mass of all bits %.4f (lines 0.1) | the page's own line, middle against its start: %.4f R_h %s; cold bits beyond 10 R_h at the end: %d" % (
+                name, kind, "PASS" if good else "FAIL", bn, cm, mv, "kept" if mv < .1 else "BROKEN", o[-1]["gone"]))
+            print("            half-light %.4f at 1 and %.4f at 5 billion years, spread %.3f and %.3f, inner cold %.3e and %.3e" % (mean3(z, "rh", 1.), mean3(z, "rh"), mean3(z, "sp", 1.), mean3(z, "sp"), mean3(z, "cold", 1.), mean3(z, "cold")))
+    print("the page's own line (the middle against its start, 0.1 R_h): %s" % ("kept by all nine" if n == 9 and not letter else "BROKEN by " + "; ".join(letter) if letter else "not complete"))
     print("known answer 1: %s" % ("HOLDS" if ok else "does not hold" if n == 9 else "not complete"))
 
 
