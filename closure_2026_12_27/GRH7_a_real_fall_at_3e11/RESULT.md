@@ -68,6 +68,16 @@
 - **Energy.** The finer cubes and steps did not bring energy under the line. Three of four stray by 0.057 to 0.066, about as much as with the coarse cubes and half steps (0.055 to 0.072). One dropped from 0.075 to 0.048. D1 expected more stray, as in OWH9 and OWH10.
 - **Read plainly.** With this program, a control of these falls does not hold its energy well enough to say whether the miss near 80 kpc belongs to the law or to slow settling. The question OWH10 left open at 1e11 Msun stays open here at 3e11 Msun.
 
+## Where the energy that strays comes from (1 January, after every word; no vote)
+
+[grh7_energy.py](grh7_energy.py) reads the program's own books for every finished run ([grh7_energy.out](grh7_energy.out)). No line was set for it, and no reading changes. The page's energy line stands as frozen.
+
+- **In all twelve controls (coarse, half steps and finer), the energy that strays is the energy moved when the cubes are cut anew.** After that is taken away, at most 0.0028 of the binding is left in any control. The charge's books close in every one (lent and owed 0.0000). So the controls do not lose their energy in their motion. What the page's line caught in them is the size of the cubes.
+- **This is what [OWH10](../../closure_2026_12_25/OWH10_empty_space_lies_lower_in_a_halo/RESULT.md) found in its finer runs**: all of the stray came in where the cubes are cut anew, so those runs "test the size of cubes and steps, not the energy" (OWH9's D10 then kept the energy line from saving a word). Here the same holds for every control, and it is what gave the page's NO WORD.
+- **In every control the cuts add energy, never take it:** +0.048 to +0.105 of the binding. Added energy works against two halos becoming one. Whether it changes where the galaxies end is not tested here.
+- **In the falls** the cuts move energy both ways (net -0.022 to +0.057), far more when summed without sign (0.25 to 0.56, against 0.10 to 0.25 in the controls). In the falls whose galaxies did not join, almost nothing is left after the cuts (-0.001 to +0.001). In the falls that did join, +0.004 to +0.024 is left, along with 20 to 38 breakings.
+- **What it means.** With this program, no control of these falls can pass the page's energy line unless the cubes move less energy when cut anew. That would mean, for example, cuts that close their own books the way breakings already do, or an energy line fixed beforehand on the motion alone. Either needs a new page and new runs: the runs here have been seen.
+
 ## Not done
 
 - **The finer runs "after the vote" are running** (D2, committed and public before any of them finished), On 31 December they were left out because with no word they turn nothing; they were started on 1 January at Carl's request. The line as first written: "The finer runs 'after the vote' have not run. With no word there is nothing for them to turn. They could give a word only if a finer control held its energy, and OWH9's departure D10 records that energy strays more in finer runs, not less."
