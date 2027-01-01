@@ -1,6 +1,6 @@
 """LSS2: reads the outputs of lss2_queue.py and sets them against the lines of the frozen page.
 
-    python3 -B lss2_grade.py step | lone | orbit | c6 | main | k2
+    python3 -B lss2_grade.py step | lone | orbit | c6 | k2 | k3 | sabotage | main | rows
 
 Each part prints what it found and PASS or FAIL against its own line; 'main' prints the count and the word by SSF1's lines."""
 import os, sys, json, math, glob
@@ -139,6 +139,30 @@ def sabotage():
         sp = ch > 1.25 or fr > 2. or fs < .6 or fr < .5 or fs > 1 / .6; ok &= sp; print("  %-9s a push that pulls: changes %.2f times from 1 to 5 billion years; against the true lone body half-light %.2f times, spread %.2f times   %s" % (name, ch, fr, fs, "spoiled" if sp else "NOT spoiled"))
     c = count(lambda n: ("sabotage", "%s_O_near" % n), lambda n: ("k2", "%s_O_alone" % n), sorted(lss2.sats())); w = word(*c); ok &= w == "TAKEN APART"
     print("ordinary bodies at a closest approach of 1.5 kpc: %d broken of %d counted, %d left out: %s" % (c[0], c[1], c[2], w)); print("sabotage: %s" % ("BITES" if ok else "does not bite, or is not complete"))
+
+
+def rows():
+    """SSF1's line, not moved: the word is FRAGILE if a row on the eight named satellites gives another word. Rows: nearly all of the host's settled charge moves (0.95),
+    body R, another draw (sets P and J); half the step, and l up to 8 (set P). Each row is read like the votes, against the same row's lone body. Read here as: a row's
+    word over the eight against the word of the same eight in the votes. The word of all 26 is printed beside it. A row that gives no word (runs missing, or more than
+    6 of the eight left out) is named and makes nothing FRAGILE by itself."""
+    f = os.path.join(HERE, "EIGHT.txt")
+    if not os.path.exists(f): print("the eight names have not been given: no row is read"); return
+    import lss2
+    eight = open(f).read().split(); names = sorted(lss2.sats()); other = []; unread = []
+    WORDS = ("HOLD", "STRAINED", "TAKEN APART")
+    for kind in "PJ":
+        w26 = word(*count(lambda n: ("main", "%s_%s_host" % (n, kind)), lambda n: ("main", "%s_%s_alone" % (n, kind)), names, say=False))
+        c8 = count(lambda n: ("main", "%s_%s_host" % (n, kind)), lambda n: ("main", "%s_%s_alone" % (n, kind)), eight, say=False); w8 = word(*c8)
+        print("set %s: the votes of all 26: %s; of the eight named: %d broken of %d counted, %d left out: %s" % (kind, w26, c8[0], c8[1], c8[2], w8))
+        for r, what in (("allmove", "nearly all of the host's settled charge moves"), ("bodyR", "body R"), ("draw2", "another draw")) + ((("half", "half the step"), ("l8", "l up to 8")) if kind == "P" else ()):
+            c = count(lambda n: ("rows", "%s_%s_host_%s" % (n, kind, r)), lambda n: ("rows", "%s_%s_alone_%s" % (n, kind, r)), eight, say=False); w = word(*c)
+            if w not in WORDS or w8 not in WORDS: unread.append("set %s, %s" % (kind, what)); verdict = "gives no word"
+            elif w != w8: other.append("set %s, %s" % (kind, what)); verdict = "ANOTHER WORD"
+            else: verdict = "the same word"
+            print("  row, %-46s %d broken of %d counted, %d left out: %-28s %s" % (what + ":", c[0], c[1], c[2], w, verdict))
+    if unread: print("rows that give no word: %s" % "; ".join(unread))
+    print("rows: %s" % ("FRAGILE (another word in: %s)" % "; ".join(other) if other else "not complete" if unread else "no row gives another word"))
 
 
 if __name__ == "__main__":

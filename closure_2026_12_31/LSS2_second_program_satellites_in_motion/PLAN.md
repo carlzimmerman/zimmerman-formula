@@ -14,7 +14,7 @@ Kept up to date as it is decided. Nothing here is a result; no satellite has bee
 | | grader (lss2_grade.py), driver for the lists after the step test (lss2_drive.py) | done |
 | | step test of the frozen page | done: the test names 0.4 million years; the runs are made at 0.2 (below, "Step") |
 
-Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; `lss2_checks.py` checks C1 to C5 with their output `lss2_checks.out`; `lss2_queue.py` runs a list of jobs side by side, each list from a copy of the program text taken when the list starts; `lss2_grade.py` sets the outputs against the lines; `lss2_drive.py` runs the lists after the step test in the page's order with nobody watching, grades each known answer into `_external_data/lss2/grade_*.out`, and stops where the page says to stop; `lss2_try.py` short lone-body trials used while building; `lss2_step.out` the step test; `ADDENDUM_1.md` how known answer 1 is read (departure 10).
+Files: `lss2.py` the program; `lss2_kernel.c` its sums over the bits, compiled; `lss2_checks.py` checks C1 to C5 with their output `lss2_checks.out`; `lss2_queue.py` runs a list of jobs side by side, each list from a copy of the program text taken when the list starts; `lss2_grade.py` sets the outputs against the lines; `lss2_drive.py` runs the lists after the step test in the page's order with nobody watching, grades each known answer into `_external_data/lss2/grade_*.out`, and stops where the page says to stop; `lss2_try.py` short lone-body trials used while building; `lss2_step.out` the step test; `ADDENDUM_1.md` how known answer 1 is read (departure 10); `EIGHT.txt` the eight named satellites of the rows.
 
 ## Departures from the frozen page, all made before any run in the host for a grade
 
@@ -95,6 +95,15 @@ STEP = 0.2 Myr
 (The line above is the one the queue reads.)
 
 **The compiled kernel.** `lss2_kernel.c`, plain C, one thread, compiled when the program is first loaded. It does the sums over the bits and the algebra of the shapes; the lines it replaces stay in `lss2.py` as the reference and run if no compiler is at hand. Check C5 holds the two against each other.
+
+## The rows on the eight named satellites
+
+The eight names reached this lane from the other author on the evening of 31 December, while the lone runs of known answer 1 were going and before any run in the host for a grade had started: Bootes 1, Carina 1, Draco 1, Reticulum 2, Segue 1, Sextans 1, Tucana 2, Ursa Minor 1 (`EIGHT.txt`). They were fixed in SSF1's queue before any graded run there. No outcome came with them. So the rows are run, and the word can be FRAGILE.
+
+- Rows, as SSF1's page and its addendum name them: nearly all of the host's settled charge moves (0.95), body R, another draw (sets P and J); half the step, and l up to 8 (set P). Each in the host and alone: 128 runs.
+- SSF1's line: FRAGILE "if a row on eight named satellites gives another word". Read here, before any row is run: a row's word over the eight, counted by the same lines against the same row's lone bodies, is set against the word of the same eight in the votes. The word of all 26 is printed beside it. A row that gives no word (runs missing, or more than 6 of the eight left out) is named and makes nothing FRAGILE by itself.
+- They run after the votes are graded (`lss2_drive.py LANES rows`), because they cost half as much again as everything before them. The votes' grade is not held back for them; the result page says whether the rows are in.
+- A body torn apart: if no bit is left within 10/3 R_h of the middle, the middle moves on as it last moved, and the readings go on (the stars' half-light radius is then that of what is left about that point, and the spread is 0 with fewer than six stars inside R_h). Added after the lone runs of known answer 1 had started, so those nine run the text before it; it changes nothing in a run where the middle has a bit near it.
 
 ## Checks (lss2_checks.py, output in lss2_checks.out)
 

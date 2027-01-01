@@ -189,10 +189,13 @@ class Body:
         s.host = host; x0 = np.array([s.z["far"], 0., 0.]); v0 = np.array([0., host.start(s.z["far"], s.z["near"]), 0.]); s.x += x0; s.v += v0; s.cen = x0.copy(); s.pt = [x0.copy(), v0.copy()]
 
     def middle(s):
-        """mean place and velocity of all bits within 10/3 R_h of the last middle, repeated until it stands still"""
+        """mean place and velocity of all bits within 10/3 R_h of the last middle, repeated until it stands still.
+        If no bit is left there (a body torn apart), the middle moves on as it last moved."""
         rb2 = (10 / 3 * s.Rh)**2
         for _ in range(30):
-            k = ((s.x - s.cen)**2).sum(1) < rb2; c = np.average(s.x[k], 0, s.m[k]); done = ((c - s.cen)**2).sum() < (1e-5 * s.Rh)**2; s.cen = c
+            k = ((s.x - s.cen)**2).sum(1) < rb2
+            if not k.any(): return
+            c = np.average(s.x[k], 0, s.m[k]); done = ((c - s.cen)**2).sum() < (1e-5 * s.Rh)**2; s.cen = c
             if done: break
         s.vcen = np.average(s.v[k], 0, s.m[k])
 
@@ -449,7 +452,7 @@ class Body:
         d = s.x - s.cen; r = np.sqrt((d * d).sum(1)); st = s.k == STAR; rp = np.sqrt(d[:, 0]**2 + d[:, 1]**2); inn = st & (rp < s.Rh); wz = s.v[inn, 2] - s.vcen[2]; cold = ~st; q = s.state(); isG = s.k == CG; nG = max(int(isG.sum()), 1)
         radii = np.array([4 / 3, 10 / 3, 10., 100 / 3, 100.]) * s.Rh; off = s.cen - (s.pt[0] if s.pt is not None else 0.)
         com = np.average(s.x, 0, s.m) - (s.pt[0] if s.pt is not None else 0.)       # the centre of mass of all bits, wherever they have gone
-        b10 = r < 10 * s.Rh; bnd = s.cen - np.average(s.x[b10], 0, s.m[b10])        # the middle against the centre of mass of the bits still within 10 R_h of it (addendum 1)
+        b10 = r < 10 * s.Rh; bnd = s.cen - np.average(s.x[b10], 0, s.m[b10]) if b10.any() else np.full(3, np.nan)        # the middle against the centre of mass of the bits still within 10 R_h of it (addendum 1)
         return dict(t=s.t / GYR, off=float(np.sqrt((off**2).sum())), com=float(np.sqrt((com**2).sum())), bnd=float(np.sqrt((bnd**2).sum())), gone=int((cold & ~b10).sum()), R=float(np.sqrt((s.cen**2).sum())), rh=float(np.median(rp[st])), sp=float(np.sqrt((wz * wz).mean())) if inn.sum() > 5 else 0.,
                     r3=float(np.median(r[st])), cold=float(s.m[cold & (r < 4 / 3 * s.Rh)].sum()), all=[float(s.m[r < x].sum()) for x in radii], stars=[float(s.m[st & (r < x)].sum()) for x in radii],
                     share=[float((s.k[cold] == j).mean()) for j in (CG, CC, CX)], rest=float(q["restG"][isG].sum() / nG), held=float(q["held"][isG].sum() / nG), count=dict(s.count), warm=s.warm, paid=s.paid, S2=s.S2, thrown=s.thrown)
