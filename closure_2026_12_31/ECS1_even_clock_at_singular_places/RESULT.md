@@ -39,7 +39,7 @@
 | C7 | folds | **holds.** At a fold (density 1e15 of the mean) the clock's rate is continuous, and its slope's change dies away in step with the distance |
 | C8 | sizes | table below |
 
-**When is the point met, when is it visible?** b is the cloud's radius in GM/c^2 when the first point forms.
+**When is the point met, when is it visible?** b is the cloud's radius in GM/c^2 at the start, when it is at rest and largest. (This line first said "when the first point forms". The page and the program have the start; the second reader of ECS2 found the slip. No number changes.)
 
 | cloud | met from b | visible from far from b | a light ray leaves at all |
 |---|---|---|---|
