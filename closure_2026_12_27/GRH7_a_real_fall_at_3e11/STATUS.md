@@ -1,5 +1,7 @@
 # GRH7: the falls are in, the word is not
 
+**Graded 31 December: see [RESULT.md](RESULT.md). NO WORD on either footing; the four controls have no reading. What follows is the status of 28 December, kept as written.**
+
 2026-12-28. [Page](FROZEN_CRITERIA.md) a73283fba8 (committed before any fall). [Numbers](grh7_table.out). **Information only; adopts nothing; moves no gate word.** kappa = 1/2 and 5.41 are FITTED. Footings never pooled. One program.
 
 **On each footing four of six falls are on the law, edge included, and two miss.** The two are the same on both: equal halves that pass each other at 0.1 and 0.2 of R.
