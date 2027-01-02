@@ -308,5 +308,27 @@ def sat():
     save('asc1_sat.out')
 
 
+def profile():
+    """For the lanes that measure near the Sun: the potential and the vertical pull by height at both points,
+    and the length over which the term smooths the cold field at each radius, l = r sqrt(lambda (1 - mu))."""
+    say("ASC1, for other lanes: the angular stiffness near the Sun by height (second program), lambda = %.3f." % LAM)
+    S = grid()
+    for w in ('a', 'b'):
+        rho, foot, F, C = point(w)
+        s = S.solve(S.cells(rho), A.A0[foot], LAM)
+        P, B = S.reader(s['phib']+s['psi']), S.reader(s['phib'])
+        say("\nPoint (%s), %s" % (w, foot))
+        say("  height kpc                 " + ' '.join('%7.2f' % h for h in (.2, .3, .4, .5, .6, .8, 1., 1.1)))
+        say("  Phi(z) - Phi(0), (km/s)^2  " + ' '.join('%7.1f' % float(P(R0, h)-P(R0, 0.)) for h in (.2, .3, .4, .5, .6, .8, 1., 1.1)))
+        say("  K_z/(2 pi G), Msun/pc^2    " + ' '.join('%7.2f' % (P.grad(R0, h)[1]/U) for h in (.2, .3, .4, .5, .6, .8, 1., 1.1)))
+        say("  of which cold              " + ' '.join('%7.2f' % ((P.grad(R0, h)[1]-B.grad(R0, h)[1])/U) for h in (.2, .3, .4, .5, .6, .8, 1., 1.1)))
+        r = np.array([2., 4., 6., R0, 12., 16., 20., 30., 50.])
+        x = P.grad(r, 0*r)[0]/A.A0[foot]
+        say("  radius kpc                 " + ' '.join('%7.2f' % q for q in r))
+        say("  pull over a0               " + ' '.join('%7.2f' % q for q in x))
+        say("  l = r sqrt(lambda (1-mu))  " + ' '.join('%7.2f' % q for q in r*np.sqrt(LAM*(1-A.mu(x)))))
+    save('asc1_profile.out')
+
+
 if __name__ == '__main__':
-    dict(known=known, points=points, discs=discs, sat=sat, sab=sab, fine=fine)[sys.argv[1]]()
+    dict(known=known, points=points, discs=discs, sat=sat, sab=sab, fine=fine, profile=profile)[sys.argv[1]]()
