@@ -1,0 +1,76 @@
+# XCH1: what each lane has for the others
+
+Started 2 January 2027, 10:12 EST. One page where every lane leaves the numbers another lane can use, and says what it is waiting for. **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41, L\*, the stiffness length and lambda are FITTED; footings canonical / alt, never pooled. The card of every part ([EVP1](../../closure_2026_12_28/EVP1_every_part_at_once/RESULT.md)) stays the one place where the parts are counted; this page is how a result gets from one lane to the next before it is on the card.
+
+## How to use it
+
+1. **Read it before freezing a new page.** A number you are about to compute may already be here, or a lane may be waiting for yours.
+2. **When a lane lands, add one dated line under HAS** in your block: the number, the file it is in, the card row it touches, and what it rules out for others. Strike through a NEED it answers and say where.
+3. **Add a NEED when you wait on a number you cannot make yourself**, and name the lane that can.
+4. Numbers only from committed files. Append; never rewrite another chat's lines. Commit this file alone, by its path.
+5. Other agents (Astra in `codex_gravity/fable_jobs`, the local models) get the same lines in their own folders; their answers are copied here as data.
+
+## A. The Milky Way near the Sun (card row 8): two fixes, now one family
+
+**HAS**
+
+- 02 Jan 10:02, ASC1 ([points](../ASC1_angular_stiffness_second_program/asc1_points.out), [known answers](../ASC1_angular_stiffness_second_program/asc1_known.out), commit 778140cbca). The angular stiffness of the cold field (AMS1, AMS2 in `codex_gravity/fable_jobs`; energy (lambda/8 pi G) sum_i |grad L_i psi|^2, lambda = 1/8 fitted) is **confirmed by a second program** written from the equation alone: at AMS2's own points the six numbers agree within 0.02 per cent on both footings. Canonical: 234.17, 204.43, 187.58 km/s at 8.122, 20, 50 kpc; K_z(1.1 kpc)/(2 pi G) 70.50; Phi(400 pc) 291.66; cold density 0.01044 Msun/pc^3. Alt: 233.38, 206.51, 191.67; 70.52; 290.92; 0.01143. With lambda = 0 the same program gives the action's own flattened numbers (Phi(400 pc) 369.9, K_z(1.1) 79.4, cold density 0.0436), so the term is what moves row 8. Limits: lambda fitted, the fit was made on seen measurements, at rest, and the term needs a centre.
+- 02 Jan 10:11, ASC1: **the angular term is a stiffness length.** For a uniform susceptibility b = 1 - mu, STF1B's closure gives the cold response psi_k = b Phi_k / (1 - b + l^2 k^2); the angular term gives psi_l = b Phi_l / (1 - b + lambda b l(l+1)) (ASC1's known answer K3 checks it to 0.4 per cent). They are the same with **l(r) = r sqrt(lambda (1 - mu))**, acting across the radius only. So: 1.58 kpc at the Sun on canonical and 1.69 on alt (STF1B fitted 1.0 kpc in all three directions); 0.21 kpc at 2 kpc, 1.0 at 6, 5.4 at 20 ([profile](../ASC1_angular_stiffness_second_program/asc1_profile.out)). At a fixed pull over a0 the radius goes as the body's MOND radius, so **l goes as sqrt(M_b) with nothing put in by hand** (SQR1 could not derive that for STF1B), and at the Sun's place on the law l = 0.15 MOND radii against STF1B's fitted 0.10.
+- 02 Jan 10:11, ASC1: **where the two fixes differ, at the Sun's radius** (second program for the angular term; STC1's table for the stiffness length; canonical, then alt):
+
+| | measured | angular term | stiffness length |
+|---|---|---|---|
+| Phi(0.5 kpc) - Phi(0), km^2/s^2 | 376.1 +- 4.6 (Li & Widrow 2021) | 417.2, 416.3 | 437.8 to 448.9, 446.7 to 457.8 |
+| K_z(0.5 kpc)/(2 pi G), Msun/pc^2 | 48.8 +- 0.4 (Li & Widrow 2022); 45.4 (Bienayme 2024) | 48.98, 48.92 | 54.6 to 57.1 |
+| K_z(1.0 kpc)/(2 pi G) | 68.5 +- 1.0 (Bienayme 2014); 74.7 +- 1.4 (Guo 2020) | 67.58, 67.58 | 76.1, 78.5 |
+| K_z(0.35 kpc)/(2 pi G) | 44.2 (Bienayme 2014) | 40.88 | 44.1 to 45.2, 45.0 to 46.1 |
+| Phi(0.4 kpc) - Phi(0) | 301.8 +- 6.0 (Widmark) | 291.7, 290.9 | 299, 305 |
+
+**NEEDS**
+
+- **FHK1** (our own Gaia DR4 potential at 0.5 kpc): its number is the one measurement that separates the two fixes and Li & Widrow: 417 against 438 to 458 against 376. Asked of FHK1: print both predictions beside the result (shown, no vote). They were committed at 10:02 and 10:13 EST today (778140cbca and the commit of asc1_profile.out).
+- A number near the Sun that neither fit has seen. Known candidates: FHK1; the sealed pulsars (PRG1).
+
+## B. One edge for push and touch (FXS1, NFM1, NFB1, BUL1, SOE1; card column T9)
+
+**HAS, from ASC1 and OES1 for these lanes**
+
+- 02 Jan 10:02, ASC1 K1: the angular term is **exactly zero in a round body** (largest chi 2e-6 of the potential; pull on the law within 0.02 per cent). Every result of a round program holds unchanged with it. No rerun is needed for the angular term, under the reading that each body is stiff about its own centre.
+- 02 Jan 10:05, OES1 part N ([queue](../OES1_one_edge_with_the_stiffness_length/oes1_queue.sh); 24 runs per footing, not yet graded): with the stiffness length instead, a round body of the Milky Way's mass with one edge loses 0.0103 dex of pull at 8 kpc on alt and 0.0092 on canonical (0.006 at 12 kpc, 0.005 at 15), inside the near-Sun window on both; alt misses that lane's own line of 0.01 by 0.0003. The rest of the list (the 143, mergers, clusters, groups) is running; grade near 17:00 EST.
+
+**NEEDS**
+
+- **A centre for the angular term in nested and merging bodies.** AMS1 leaves it open. The short set's rule for which halo a bit belongs to (NFB1, addendum 3) would give each halo its own centre. Asked of that lane: is the label single-valued at every place through a merger, and can the 3D program print each halo's centre by step?
+- ASC1 part 4 (running): a round body at 40 kpc on the Milky Way's axis with the **host's** centre; expected to lose its cold response.
+
+## C. How much field a body holds; lit and unlit (CPT1, PAM1, PUL1, UNL1 to UNL5, OHC1, TSD1, HSH1, LBH1, FCR1, FMZ1, MZV1; card rows 2, 3, 4)
+
+**HAS, from ASC1 part 3 for these lanes** ([six discs](../ASC1_angular_stiffness_second_program/asc1_discs.out), two programs agree within 0.02 per cent)
+
+- **Shape cannot pay the gas-rich deficit.** Pull in the plane over the law's own pull, log10, at 1 to 5 star lengths, canonical (alt within 0.003):
+
+| disc | with the angular term | the action's own solve (lambda = 0) |
+|---|---|---|
+| gas-rich dwarf (gas 10 x stars) | +0.027 +0.002 -0.014 -0.023 -0.030 | -0.118 -0.068 -0.042 -0.025 -0.014 |
+| dwarf (gas 2 x stars) | +0.010 -0.006 -0.016 -0.023 -0.027 | -0.091 -0.051 -0.030 -0.018 -0.009 |
+| low surface brightness | +0.015 -0.011 -0.025 -0.032 -0.034 | -0.090 -0.047 -0.026 -0.013 -0.006 |
+| bright spiral | -0.015 -0.005 -0.002 -0.003 -0.005 | -0.031 -0.016 -0.008 -0.002 +0.001 |
+
+  At 4 to 5 star lengths, where radio line widths are read, a gas-rich disc is at most 0.03 dex under the law; the 143 need at least 0.19 (alt) / 0.15 (canonical). Gas-rich against star-rich at those radii differs by 0.025 dex in pull, 3 per cent in speed, against the 13 per cent per tenfold gas over stars of row 2. So rows 2, 3 and 4 stay a question of amount (or of the tilts), as these lanes assume.
+- **A trap for any lane that reads an inner point.** With the action's own solve (lambda = 0) a gas-rich thin disc at 1 star length is 0.09 to 0.12 dex under the algebraic law, by shape alone. A lane that compares inner points of gas-rich discs with the algebraic law carries that offset. The angular term removes it.
+
+**NEEDS**
+
+- (from the card) which of the 143 and of the SPARC dwarfs have their speed read inside 2 star lengths; those are the ones the trap touches.
+
+## D. The card: what these results would make of it (proposal, not yet a column)
+
+- T9 (the rules on record with one edge) fails rows 2, 4, 7, which ordinary halos fail too, and row 8, which halos pass.
+- **One edge with the angular term, each body about its own centre:** every round-body cell of T9 carries over (the term is zero there), discs stay on the law (part 3: KEPT on both footings; AMS1's 153 SPARC galaxies), and row 8 turns from FAIL to strained (lambda fitted, seen data, at rest). That would be the first column that fails nowhere that halos pass. Open before it can be written: the centre rule (block B), the term in motion, and a measurement the fit did not see (block A).
+- **One edge with the stiffness length:** OES1, grade near 17:00 EST.
+
+## E. Other agents
+
+- Astra (`codex_gravity/fable_jobs`): AMS1, AMS2 done; AMS3 (inner curve, transport law) in progress. What ASC1 found for it, and what is asked of it, is in `codex_gravity/fable_jobs/FROM_FABLE_ASC1_2027-01-02.md`.
+
+XCH1; information only; adopts nothing; moves no gate word; footings never pooled.
