@@ -194,8 +194,9 @@ class Run:
             k = min(k, self.dm.size); w = self.dm[:k] / self.dm[:k].sum()
             self.e[:k] = (self.e[:k] * self.dm[:k] + Ew * w) / (self.dm[:k] + mw * w); self.dm[:k] += mw * w
         # ---- absorb zones that cooled against the wall, or fell inside it ----
+        self.can_radiate = bool(np.any(self.lam(np.array([1e5, 1e6, 1e7])) > 0))
         T0 = self.e[0] * (GAM - 1) * MU * MP_G / KB * (KPC_CM / GYR_S) ** 2
-        while self.dm.size > 1 and self.rwall > 0 and ((self.rg[1] <= self.rwall * 1.0001) or (self.rg[0] <= self.rwall * 1.0001 and T0 < 3e4)):
+        while self.dm.size > 1 and self.rwall > 0 and ((self.rg[1] <= self.rwall * 1.0001) or (self.rg[0] <= self.rwall * 1.0001 and T0 < 3e4 and self.can_radiate)):
             self.res += self.dm[0]; self.absorbed += self.dm[0]
             self.dm, self.e, self.tlast_out, self.Tmax = self.dm[1:], self.e[1:], self.tlast_out[1:], self.Tmax[1:]
             self.rg, self.ug = self.rg[1:], self.ug[1:]
