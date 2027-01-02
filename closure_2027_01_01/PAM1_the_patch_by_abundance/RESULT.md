@@ -1,4 +1,4 @@
-# PAM1 result: the patch by abundance. Satellites THE PATCH PAYS FOR THEM; Milky Way FAILS; light of lone galaxies PASSES; SPARC KEPT; gas-rich ultra-diffuse galaxies BROKEN
+# PAM1 result: the patch by abundance. Satellites THE PATCH PAYS FOR THEM; Milky Way CONSISTENT as one draw from the scatter (Carl's decision, addendum 2; FAILS against the middle relation); light of lone galaxies PASSES; SPARC KEPT; gas-rich ultra-diffuse galaxies BROKEN
 
 1 January 2027. [Page](FROZEN_CRITERIA.md) aa0e7de354, committed alone before any program. [Program](pam1.py), [library](pam1_lib.py), [output](pam1.out), [first run](pam1_first_run.out), [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word.** kappa = 1/2, 5.41 and L\* are FITTED. Footings never pooled: alt votes, canonical shown. Cold dark energy, never a particle. One program, not blind: I knew MTL1's and CPT1's numbers and words, and CAN1's window for one X.
 
@@ -83,3 +83,9 @@ Page [addendum 2](FROZEN_CRITERIA.md) before the run; program [pam1_mw_scatter.p
 - **What this means.** The stage 2 FAILS tested the Milky Way against the middle relation without scatter. Read as one draw from the spread that the same rank match gives, the patch rule does not fail on the Milky Way. The 0.2 dex is borrowed (the top of what Nadler et al. 2020 allow); the stage 2 word on the page stays as it was, and which reading counts is Carl's.
 
 PAM1 addendum 2; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Carl's decision, 1 January 2027
+
+The Milky Way's word for PAM1 is read as one draw from the scatter of patches at fixed stars (addendum 2): **CONSISTENT**, all eight cases. The reading against the middle relation (FAILS, stage 2) stays on record beside it. The stage 1 word and the other stage 2 words are unchanged; the gas-rich ultra-diffuse galaxies are still BROKEN. 5.41 and the 0.2 dex scatter are still borrowed.
+
+PAM1; information only beyond the decision recorded here; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
