@@ -16,3 +16,11 @@ Frozen page: 9ca443fbc3.
   quantity; the fitted time is not read as the spiral's age anywhere in this lane. No setting was changed for this.
 - Count-only step: 208,839 rows in the base cylinder (approximate frame), 202,444 with a single-star RV; the mock size
   is N = 200,000 (page section 5).
+- **D4 (POST_HOC, information only, written after the data run; it cannot turn a word).** The total error hangs on
+  one term: (i), MPD6's giants alone (51,002 stars in the window, a quarter of the base), gives 351.3 against the
+  base 307.9, a shift of 43.4 that also holds that subsample's own statistical noise (not separated by the page).
+  Without (i) sigma_tot would be 22.8 and n would be +2.99 (canonical) and +3.94 (alt). The page's rule keeps (i), so
+  the words stay ALLOWS. Also stated, not scored: variants c (|w| <= 35 and <= 55 km/s) and f (even degree 4) ended on
+  a bound of t or of the centre offsets and were left out as the page says; the inner and outer halves of the cylinder
+  (433.3 and 295.4) both end on the bound t = 0.1 Gyr; the base fit puts the spiral's centre 40 pc above the frame's
+  midplane (dz0 = -40.3 pc), larger than the mocks' 10 pc.
