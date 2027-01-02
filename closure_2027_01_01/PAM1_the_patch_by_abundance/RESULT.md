@@ -62,3 +62,14 @@ Expected beforehand: satellites pays 0.85 (came), Milky Way PASSES 0.6 (did not)
 Sources: Tinker et al. 2008 and Despali et al. 2016 through colossus; Baldry et al. 2012 (arXiv 1111.5707) and Baldry, Glazebrook and Driver 2008 (arXiv 0804.2892), values checked against the papers; Garrison-Kimmel et al. 2014 (arXiv 1310.6746) and 2017 (arXiv 1603.04855); Nadler et al. 2020 (arXiv 1912.03303) for the size of the scatter.
 
 PAM1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Addendum 1: the Milky Way without the correction for the Large Magellanic Cloud (shown, not a vote)
+
+Written on the page before the run ([addendum 1](FROZEN_CRITERIA.md)), not blind. Program [pam1_nolmc.py](pam1_nolmc.py), output [pam1_nolmc.out](pam1_nolmc.out).
+
+- **The window.** VIR1 reads 1.50 +- 0.19e12 Msun without its factor for the Large Magellanic Cloud (1.211). At r200 of that mass (236 kpc), built as the page's window, X may be **15.8 to 27.1** (14.7 to 28.2 with VIR1's 8 per cent scatter added). Known answers: the same sum gives back the page's 11.9 to 23.2 and CAN1's 15.8 to 27.1. The law's own cold mass (X 44 to 50) does not cap anything here.
+- **Main row: PASSES,** X 26.4, 0.7 under the top. The mass inside 236 kpc is then 1.83e12, +1.75 errors from 1.50 (with the correction +3.1 errors from 1.24).
+- **Other rows:** Despali 2016 (24.3) and scatter middle (23.7) pass; SDSS (28.3) fails by 1.2; scatter lower 16 per cent (13.5) now falls **under** the window; stars 6.08e10 (32.0) fails. Same on both footings.
+- **So without the correction the Milky Way would sit near the top edge, and it would turn on the rows: FRAGILE in the page's sense.** The stage 2 word stays **FAILS**: the page chose the corrected mass, and which reading of VIR1 is right is not this lane's to say. Adopting a reading is Carl's.
+
+PAM1 addendum 1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
