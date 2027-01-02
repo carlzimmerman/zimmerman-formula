@@ -122,3 +122,11 @@ The eight names reached this lane from the other author on the evening of 31 Dec
 - **Lone Draco, 60 million years, meetings off (lss2_try.py, before the kernel):** middle moves 0.0015 R_h; 99.4 per cent of the bits in G at rest; half the step, spheres four times wider or narrower, l up to 2, 80,000 bits: the same within 0.7 per cent.
 
 C6 (half the step, twice the bits) and the known answers of the frozen page are run by the queue in the page's order, after the step test. **C6: holds in set P, does not hold in set J** (`grade_c6.out`; addendum 2).
+
+## Where the blind ends (2 January 2027, 04:39 EST)
+
+- Set P's votes were graded by this lane's own grader at 04:37 EST, by the hand-over script and with nobody at the desk, and committed as 7217d4e4da. Until that commit nothing of SSF2, of LTC1 or of the other author's notes had been opened here.
+- From this line on the author of this lane reads SSF2, to set the two programs side by side.
+- Still to come, and so not blind in that sense: set J's runs as run (no word in this lane, addendum 2) and the 144 rows on the eight satellites (set P's can make the word FRAGILE). They run with the program as last committed (f80c14439a) and are graded by the grader as last committed (1981c87f03). If a line of either has to change after this point, the result page says so in its first lines.
+- Also run after this point: SVW1 (the 26 seen from where we stand) and WSM1 (the two wide satellites). Their pages, programs and graders were committed before it.
+
