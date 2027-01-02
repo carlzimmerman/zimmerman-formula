@@ -73,3 +73,13 @@ Written on the page before the run ([addendum 1](FROZEN_CRITERIA.md)), not blind
 - **So without the correction the Milky Way would sit near the top edge, and it would turn on the rows: FRAGILE in the page's sense.** The stage 2 word stays **FAILS**: the page chose the corrected mass, and which reading of VIR1 is right is not this lane's to say. Adopting a reading is Carl's.
 
 PAM1 addendum 1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Addendum 2: stars 6.08e10 done right, and the Milky Way as one body in the scatter
+
+Page [addendum 2](FROZEN_CRITERIA.md) before the run; program [pam1_mw_scatter.py](pam1_mw_scatter.py), output [pam1_mw_scatter.out](pam1_mw_scatter.out).
+
+- **Stars 6.08e10 over their own ordinary mass (7.36e10):** the main row gives X 29.0. It fails the corrected window (10.7 to 21.0) and the uncorrected one (14.2 to 24.5). Addendum 1's 32.0 divided by the wrong ordinary mass.
+- **The Milky Way is one galaxy, not the middle of the count.** With GAMA matched through 0.2 dex of scatter, galaxies with the Milky Way's stars get X from 13.5 to 52.7 (16 to 84 per cent), middle 23.7. **31 to 39 per cent of them land inside VIR1's window,** on every reading (stars 5.4e10 or 6.08e10, corrected or uncorrected, both footings). The window's top sits at the 40th to 58th percentile: the Milky Way needs to be a patch a bit lighter than the middle, not a rare one. **Word for this row: CONSISTENT, all eight cases.**
+- **What this means.** The stage 2 FAILS tested the Milky Way against the middle relation without scatter. Read as one draw from the spread that the same rank match gives, the patch rule does not fail on the Milky Way. The 0.2 dex is borrowed (the top of what Nadler et al. 2020 allow); the stage 2 word on the page stays as it was, and which reading counts is Carl's.
+
+PAM1 addendum 2; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
