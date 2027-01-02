@@ -21,7 +21,7 @@ def cfit(rr, g, Mc, r200):
     f = lambda lc: float(np.sum((np.log10(gnfw(rr, Mc, r200, 10 ** lc)) - np.log10(g)) ** 2))
     return 10 ** minimize_scalar(f, bounds=(-1.5, 2.5), method="bounded", options=dict(xatol=1e-7)).x
 def read(o, ft):
-    X = o["hist"][0]; Mc = X * MB; r200 = U1.edge(np.array([Mc + MB]), U1.RHOC)[0]; a0 = U5.Q.A0[ft]; rr = np.array(o["rr"]); g = np.array(o["cold"]) * a0
+    X = o["hist"][0]; Mc = X * MB; r200 = U1.edge(np.array([Mc + MB]), U1.RHOC)[0]; rr = np.array(o["rr"]); g = np.array(o["cold"]) * U1.A0[ft]            # stored: cold pull over a0 (departure 1)
     ct = float(U1.c_top(np.array([Mc]), np.array([r200]), U1.A0[ft])[0]); cf = cfit(rr, g, Mc, r200); g2 = float(np.interp(2., rr, g)) / (U1.D0 * U1.A0[ft])
     return dict(X=X, g2=g2, c=cf, ct=ct, unlit=bool(g2 < 1 and cf < ct), P8=float(U5.p8(o)), q60=o["q60"] / X, on=max(o["on"]))
 def word(U):
