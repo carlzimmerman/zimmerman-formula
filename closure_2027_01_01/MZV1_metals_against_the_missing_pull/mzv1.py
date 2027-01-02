@@ -19,7 +19,7 @@ def norm(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 OX = {}
 for r in csv.DictReader(open(os.path.join(HERE, "mzv1_oxygen.csv"))):
     if r["oh"].strip():
-        OX.setdefault(r["sample"], {})[norm(r["galaxy"])] = dict(oh=float(r["oh"]), direct=bool(re.search(r"\b(Te|direct)\b", r["method"], re.I)), method=r["method"])
+        OX.setdefault(r["sample"], {})[norm(r["galaxy"])] = dict(oh=float(r["oh"]), direct=r["method"].strip().lower().startswith("direct"), method=r["method"])
 def ox(name, order):
     for s in order:
         v = OX.get(s, {}).get(norm(name))
