@@ -42,6 +42,7 @@ B = load("stf1b_ro", os.path.join(STF, "stf1b.py"))
 R2 = load("rsv1b_ro", os.path.join(ROOT, "closure_2027_01_01", "RSV1_rest_solution_variants_near_sun", "rsv1_addendum2.py"))
 S, GR, T = B.S, B.GR, B.T
 G = B.G; R0 = B.R0; a0 = B.A0F[FOOT]; EPS = B.EPSM[FOOT]; LCAP = 10.0
+LRAW = LCAP / EPS                     # D3: the 10 kpc cap acts on eps_M x the raw length, as in STF1B
 C_KMS = 299792.458
 H_A = 2 * math.pi * S.A0_SI[FOOT] / (C_KMS * 1e3) * S.KPC_M / 1e3        # km/s per kpc
 MFAC = 2.0 if SAB == "S1" else 1.0                                        # S1: yardstick with 2 M_b
@@ -75,7 +76,11 @@ def far_speed(rr, gm):
 
 def mw_routes(P, l, Mbt, Mb=None):
     gR, gz, g, rhoc = mw_fields(P, l)
-    F = S.Field(GR, P)
+    F0 = S.Field(GR, P); LMAX = GR.lc[-1] * (1 - 1e-9)
+
+    def F(Rq, zq):                                    # D2: points past the last latitude centre are moved onto it
+        rq = np.hypot(Rq, zq); la = np.clip(np.arctan2(zq, Rq), -LMAX, LMAX)
+        return F0(rq * np.cos(la), rq * np.sin(la))
     lam = np.concatenate([-GR.lc[::-1], GR.lc])
     IP = RegularGridInterpolator((np.log(GR.rc), lam), np.concatenate([P[:, ::-1], P], 1), bounds_error=False, fill_value=None)
     rq, vq2 = far_speed(GR.rc, sphere_mean_g(g))
@@ -110,7 +115,7 @@ def mw_routes(P, l, Mbt, Mb=None):
         kmin = np.minimum(np.abs(ktt), np.abs(kpp))
         rho_use = rc_ if rho_b is None else rc_ + rho_b[m]
         with np.errstate(divide="ignore", invalid="ignore"):
-            lb2 = np.where(rho_use > 0, gg ** 2 / (4 * math.pi * G * a0 * rho_use), LCAP); lb2 = np.minimum(lb2, LCAP)
+            lb2 = np.where(rho_use > 0, gg ** 2 / (4 * math.pi * G * a0 * rho_use), LRAW); lb2 = np.minimum(lb2, LRAW)
         phi = IP(np.stack([0.5 * np.log(Rs ** 2 + zs ** 2), np.arctan2(zs, Rs)], -1))
         out[name] = dict(a1=np.full(m.sum(), vq2 / a0), a2=np.full(m.sum(), math.sqrt(G * Mbt / a0)),
                          b1=np.abs(phi - Pfar) / a0, b2=lb2, b3=gm / (a0 * kmin), b3m=2 * gm / (a0 * np.abs(ktt + kpp)))
@@ -153,7 +158,7 @@ def sph_body(M, R, kind):
     for name, q in regs.items():
         gq = np.exp(np.interp(np.log(q), np.log(r), np.log(g))); rc = np.interp(np.log(q), np.log(r), rhoc)
         with np.errstate(divide="ignore", invalid="ignore"):
-            lb2 = np.where(rc > 0, gq ** 2 / (4 * math.pi * G * a0 * rc), LCAP); lb2 = np.minimum(lb2, LCAP)
+            lb2 = np.where(rc > 0, gq ** 2 / (4 * math.pi * G * a0 * rc), LRAW); lb2 = np.minimum(lb2, LRAW)
         out[name] = dict(a1=np.full(len(q), vq2 / a0), a2=np.full(len(q), math.sqrt(G * M / a0)),
                          b1=np.interp(np.log(q), np.log(r), dphi) / a0, b2=lb2, b3=gq * q / a0, b3m=gq * q / a0)
     return out, dict(rq=rq, vq=math.sqrt(vq2), Rfar=Rfar, rM=rM(M), rM_true=math.sqrt(G * M / a0), g=g, r=r, dphi=dphi, rhoc=rhoc)
@@ -193,7 +198,7 @@ def satellites(C, mw_info):
         rcs = float(np.interp(Rh, r, np.gradient(r * r * (gup - gNs), r) / (4 * math.pi * Gs * r * r)))
         hg2, hrho = B.host_terms(d, a0s, Gs)
         tot2 = gsh ** 2 + (0.0 if SAB == "S2" else hg2); rho = rcs + (0.0 if SAB == "S2" else hrho)
-        b2 = C["b2"] * (min(tot2 / (4 * math.pi * Gs * a0s * rho), LCAP) if rho > 0 else LCAP)
+        b2 = C["b2"] * (min(tot2 / (4 * math.pi * Gs * a0s * rho), LRAW) if rho > 0 else LRAW)
         # b3: least curvature of the total equipotential at r = Rh (angle-mean field; D1)
         gtot = math.sqrt(gext ** 2 + gsh ** 2); kap = (gsh / Rh + gext / d) / gtot
         b3 = C["b3"] * gtot / (a0s * kap)
