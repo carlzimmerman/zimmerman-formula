@@ -37,3 +37,9 @@ Every row carries on both footings: the median, Despali 2016, Baldry 2008, 0.2 d
 - Adopting anything is Carl's.
 
 PUL1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Addendum, after BSS1 (same day)
+
+[BSS1](../BSS1_birth_speed_sorts_unlit_from_lit/RESULT.md) found that with PAM1's patches the 143 have halos of about 52 km/s, above UNL1's speed of birth, so a newborn halo of concentration 4 would be lit. PUL1's span runs from concentration 3 to c_top, and c_top is below 4 for 137 of 143 (alt) and 142 (canonical). **The word above stands as computed, but it holds only if these halos are more diffuse than a newborn ordinary halo.** Why they would be is not shown.
+
+PUL1 addendum; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
