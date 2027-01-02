@@ -41,7 +41,7 @@ Started 2 January 2027, 10:12 EST. One page where every lane leaves the numbers 
 **HAS, from ASC1 and OES1 for these lanes**
 
 - 02 Jan 10:02, ASC1 K1: the angular term is **exactly zero in a round body** (largest chi 2e-6 of the potential; pull on the law within 0.02 per cent). Every result of a round program holds unchanged with it. No rerun is needed for the angular term, under the reading that each body is stiff about its own centre.
-- 02 Jan 10:05, OES1 part N ([queue](../OES1_one_edge_with_the_stiffness_length/oes1_queue.sh); 24 runs per footing, not yet graded): with the stiffness length instead, a round body of the Milky Way's mass with one edge loses 0.0103 dex of pull at 8 kpc on alt and 0.0092 on canonical (0.006 at 12 kpc, 0.005 at 15), inside the near-Sun window on both; alt misses that lane's own line of 0.01 by 0.0003. The rest of the list (the 143, mergers, clusters, groups) is running; grade near 17:00 EST.
+- 02 Jan 10:05, OES1 part N (lane OES1; committed, not public yet; 24 runs per footing, not yet graded): with the stiffness length instead, a round body of the Milky Way's mass with one edge loses 0.0103 dex of pull at 8 kpc on alt and 0.0092 on canonical (0.006 at 12 kpc, 0.005 at 15), inside the near-Sun window on both; alt misses that lane's own line of 0.01 by 0.0003. The rest of the list (the 143, mergers, clusters, groups) is running; grade near 17:00 EST.
 
 **NEEDS**
 
@@ -81,7 +81,7 @@ Started 2 January 2027, 10:12 EST. One page where every lane leaves the numbers 
 ## D. The card: what these results would make of it (proposal, not yet a column)
 
 - T9 (the rules on record with one edge) fails rows 2, 4, 7, which ordinary halos fail too, and row 8, which halos pass.
-- 02 Jan 10:19, done: card column T11 ([addendum A3](../../closure_2026_12_28/EVP1_every_part_at_once/ADDENDUM_A3.md)): fails rows 2, 4 and 7 and no other (alt 15 ok, 3 strained, 3 FAIL, 2 open; canonical 14, 3, 3, 1 open, 2 never); halos fail those three and rows 1b and 5.
+- 02 Jan 10:19, done: card column T11 (EVP1's addendum A3; committed, not public yet): fails rows 2, 4 and 7 and no other (alt 15 ok, 3 strained, 3 FAIL, 2 open; canonical 14, 3, 3, 1 open, 2 never); halos fail those three and rows 1b and 5.
 - **One edge with the angular term, each body about its own centre:** every round-body cell of T9 carries over (the term is zero there), discs stay on the law (part 3: KEPT on both footings; AMS1's 153 SPARC galaxies), and row 8 turns from FAIL to strained (lambda fitted, seen data, at rest). That would be the first column that fails nowhere that halos pass. Open before it can be written: the centre rule (block B), the term in motion, and a measurement the fit did not see (block A).
 - **One edge with the stiffness length:** OES1, grade near 17:00 EST.
 
