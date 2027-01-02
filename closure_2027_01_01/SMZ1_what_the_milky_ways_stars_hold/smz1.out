@@ -1,0 +1,64 @@
+SMZ1: the metal share of the Milky Way's stars and cold gas, in MGO1's census
+
+stars (main split BHG16, scaled to 54e9 Msun; [alpha/H], linear means)
+  bulge  mass  14.7e9  Z 1.675  (log +0.224)
+  thin   mass  33.1e9  Z 1.450  (log +0.161)
+  thick  mass   5.7e9  Z 0.773  (log -0.112)
+  halo   mass   0.5e9  Z 0.063  (log -1.200)
+  Z* = 1.426 (log +0.154)
+gas (Cepheid gradient, McMillan 2017 profile, model gas 11.6e9 Msun inside 40 kpc): Z_g = 0.704 (log -0.152)
+
+known answers and checks
+  PASS  K1: Z* = Z_g = 1 gives MGO1's census 126.7e9 (126.7e9)
+  PASS  K1: and YLD1's pivot 1.175 (1.175)
+  PASS  K2: parts add up to 54.0e9 (54e9)
+  PASS  K3: every arXiv source in the program (14) is named in RESULT.md with how it was read
+  PASS  S1: Z* = 0 reaches (184.3e9, THE CENSUS REACHES IT)
+  PASS  S2: Z* = 1.5 falls further short than Z* = 1 (119.3e9 against 130.3e9)
+
+the votes (alt)
+  vote 1: census at y = 0.97 with Z* 1.426, Z_g 0.704: 119.3e9, X by census 9.8: FALLS SHORT, BY 25.9e9 Msun (18 per cent)
+  vote 2: pivot y* = 1.391 against R1 0.773 to 1.225: SHORT OVER ALL OF R1
+
+rows that can add FRAGILE
+  1 Z* low (every part -0.1 dex)               Z* 1.133 Z_g 0.704  census  123.1e9  FALLS SHORT, BY 22.1e9 Msun (15 per cent)  pivot 1.215  STILL HANGS ON THE YIELD
+  1 Z* high (every part +0.1 dex)              Z* 1.796 Z_g 0.704  census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent)  pivot 1.613  SHORT OVER ALL OF R1
+  2 Z_g low (HII t2=0 +0.1 dust, Magg)         Z* 1.426 Z_g 0.474  census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent)  pivot 1.361  SHORT OVER ALL OF R1
+  2 Z_g high (HII t2>0, Asplund's Sun)         Z* 1.426 Z_g 0.760  census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent)  pivot 1.399  SHORT OVER ALL OF R1
+  3 iron in place of alpha                     Z* 1.183 Z_g 0.704  census  120.4e9  FALLS SHORT, BY 24.8e9 Msun (17 per cent)  pivot 1.245  SHORT OVER ALL OF R1
+  4 means of logarithms, no linear correction  Z* 1.271 Z_g 0.704  census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent)  pivot 1.298  SHORT OVER ALL OF R1
+  5 McMillan 2017 split, Deason 2019 halo      Z* 1.334 Z_g 0.704  census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent)  pivot 1.336  SHORT OVER ALL OF R1
+  6 yield 0.773 (vote 1 only)                  Z* 1.426 Z_g 0.704  census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent)  pivot   -    -
+  6 yield 1.225 (vote 1 only)                  Z* 1.426 Z_g 0.704  census  130.2e9  FALLS SHORT, BY 15.0e9 Msun (10 per cent)  pivot   -    -
+  7 lowest corona N16A (vote 1 only)           Z* 1.426 Z_g 0.704  census   96.3e9  FALLS SHORT, BY 48.9e9 Msun (34 per cent)  pivot   -    -
+
+shown, no vote
+  canonical: census 119.3e9 against 195.2e9: FALLS SHORT, BY 75.9e9 Msun (39 per cent); pivot 1.947: SHORT OVER ALL OF R1
+  corona N16A    20.0e9: census   96.3e9  FALLS SHORT, BY 48.9e9 Msun (34 per cent); pivot 1.570
+  corona S15     26.0e9: census  102.3e9  FALLS SHORT, BY 42.9e9 Msun (30 per cent); pivot 1.524
+  corona B18     28.0e9: census  104.3e9  FALLS SHORT, BY 40.9e9 Msun (28 per cent); pivot 1.508
+  corona LB17    35.0e9: census  111.3e9  FALLS SHORT, BY 33.9e9 Msun (23 per cent); pivot 1.454
+  corona MB15    43.0e9: census  119.3e9  FALLS SHORT, BY 25.9e9 Msun (18 per cent); pivot 1.391
+  corona F20     55.0e9: census  131.3e9  FALLS SHORT, BY 13.9e9 Msun (10 per cent); pivot 1.298
+  corona F17    120.0e9: census  196.3e9  THE CENSUS REACHES IT; pivot 0.000
+  corona N16B   130.0e9: census  206.3e9  THE CENSUS REACHES IT; pivot 0.000
+  corona G12    230.0e9: census  306.3e9  PASSES THE TOP; pivot 0.000
+  bulge from Rojas-Arriagada 2020's three components ([M/H], no spreads): 0.983, against 1.675 from Zoccali 2017 with alpha
+  halo with [alpha/Fe] = +0.3 (no source read): Z* 1.427
+  Z* from Gallazzi 2005 median at log M* 10.72 (light-weighted) 1.096: census 125.1e9, pivot 1.193
+  Z* from its 16th percentile                                0.575: census 153.2e9, pivot 0.881
+  Z* from its 84th                                           1.660: census 119.3e9, pivot 1.531
+  Z_g  Cepheids (da Silva 2023)                   Magg22     McMillan 0.704  Kalberla-Dedes + Miville-Deschenes 0.773
+  Z_g  HII t2=0 +0.1 dust (Mendez-Delgado 2022)   Magg22     McMillan 0.474  Kalberla-Dedes + Miville-Deschenes 0.523
+  Z_g  HII t2>0 (Mendez-Delgado 2022)             Magg22     McMillan 0.632  Kalberla-Dedes + Miville-Deschenes 0.687
+  Z_g  Cepheids (da Silva 2023)                   Asplund09  McMillan 0.704  Kalberla-Dedes + Miville-Deschenes 0.773
+  Z_g  HII t2=0 +0.1 dust (Mendez-Delgado 2022)   Asplund09  McMillan 0.570  Kalberla-Dedes + Miville-Deschenes 0.628
+  Z_g  HII t2>0 (Mendez-Delgado 2022)             Asplund09  McMillan 0.760  Kalberla-Dedes + Miville-Deschenes 0.826
+  Kalberla-Dedes + Miville-Deschenes gas mass 9.4e9 Msun (McMillan 11.6e9)
+  YLD1's R2 (0.54) needs the yield at least the metals held, (1-R)(Z* S + Z_g G)/S = 0.950: not possible with these shares
+  R2's upper end 0.63 against that floor: not possible
+
+WORD, vote 1: FALLS SHORT, BY 25.9e9 Msun (18 per cent)
+WORD, vote 2: SHORT OVER ALL OF R1, FRAGILE (1 Z* low (every part -0.1 dex))
+checks: 6 of 6 pass
+SMZ1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled
