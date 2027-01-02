@@ -69,4 +69,6 @@ One program; round bodies; the ordinary matter put in by hand; the loss in the m
 3. A resolved rotation curve against the shape in point 4.
 4. A second program.
 
+**Added 2 January 2027, a sum by hand on item 1; no run.** A halo's net spin is small beside the random sideways motion of its parts. Take the usual spin number (middle 0.035, the highest few per cent near 0.1; from memory of the literature) and a shell that turns round at twice the radius it ends at. Rotation all in one sense then comes to 0.05 to 0.07 in this program's units for the middle spin and 0.15 to 0.2 for the highest. Cold collapse's random values are 0.15 to 0.52, and the two add in squares: with 0.2 the four values 0.15, 0.27, 0.38, 0.52 become 0.25, 0.34, 0.43, 0.56. That lies between the two mixed rows above and nearer the first. So spin does not make the paths round enough to reach the measured middle, and item 1 is not worth a lane of its own.
+
 Termination line: UNL5; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
