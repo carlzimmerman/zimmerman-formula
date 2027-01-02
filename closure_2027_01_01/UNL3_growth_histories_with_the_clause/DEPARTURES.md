@@ -1,0 +1,17 @@
+# UNL3: departures from the frozen page
+
+UNL3; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+1. **Two known answers were set wrongly and mended before any run that counts:** [addendum 1](ADDENDUM_A1.md). By the letter of the page the lane is NOT EVALUABLE; the result gives the letter first.
+2. **The density check** uses 20,000 sheets and reads between 0.25 and 0.8 of the ball's radius. The runs themselves have 3,600 sheets (7,200 in the row with twice the shells), so where few sheets lie in the window the density the loss reads is rougher than the check shows: about one part in the number of sheets in the window.
+3. **"Out to which radius the push is on today"** is read as the largest read radius at which the push was on at more than half of the 26 moments of the last billion years. The page did not say how.
+4. **The kinds** in the table: "on the law" by GWP1's line; "unlit" if the push is on at no read radius; "lit inside only" if the pull at 2 kpc is within 0.10 dex of the law's and the run is not on the law; else "off the law".
+5. **The grader was tried** on made-up files in a folder of its own before the runs; the folder was removed.
+6. **The two first runs of known answer 4** (threshold 0.9) are kept aside in the work folder and enter nothing.
+7. **[Addendum 2](ADDENDUM_A2.md), before any run that counts was read:** known answer 2 holds on alt and misses addendum 1's own line on canonical (0.0151 dex against three times a scatter of 0.0043). The line was not moved again. Each footing is judged by its own known answers; canonical has numbers and no word.
+8. **Two grades.** The driver's own ([unl3.out](unl3.out)) was made with the grader as first written, which has one flag for both footings, and so stops at the known answers. It is kept as written. The grader was then changed as addendum 2 says and run again, to [an output of its own](unl3_by_addendum_2.out). The change touches the flag, the lines that print a word, and the file names; no number.
+9. **Shown beside, announced in addendum 2:** [how far December's run moves under small changes](unl3_SCATTER.out), by [its own program](unl3_scatter.py). One starting radius moved by 1e-12, 1e-9 or 1e-6 moves the offsets by 0.003 to 0.005 dex at the worst read radius; the push made smaller by one part in 100,000 moves them by 0.014. So canonical's 0.015 for the switch is the size of the program's own answer to a small change of the push, and no sign of a fault. It is not a reason to give canonical a word.
+10. **"The law" in the tables is the plain one** (the ordinary pull equals g squared over a0 + g), as in HEQ4's library. The candidate's push has a small extra term (0.003), and a body at rest under it sits 0.003 to 0.006 dex above the plain law at these pulls. That is why every settled run reads +0.00 to +0.01 and not 0.
+11. **Read before the grade.** After addendum 2 was committed, and before the last runs had ended, the finished runs were read: body D first (22:53 EST), then the rows and the heavier galaxies (23:22 EST). Two lanes were frozen in between on what they showed ([UNL4](../UNL4_a_body_short_of_charge/FROZEN_CRITERIA.md), [UNL5](../UNL5_the_least_amount_in_motion/FROZEN_CRITERIA.md)). Nothing of this lane was changed after a read except the grader, as item 8 says.
+12. **The hours on the pages of this lane** were read from the clock.
+
