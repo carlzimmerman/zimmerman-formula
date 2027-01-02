@@ -73,3 +73,15 @@ Expected: stage 1 THE PATCH PAYS FOR THEM 0.85, FRAGILE 0.15. Milky Way PASSES 0
 - Adopting anything is Carl's.
 
 Termination line: PAM1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Addendum 1, written after the result and committed alone before its run: the Milky Way without the correction for the Large Magellanic Cloud
+
+**Not blind.** The result is known: X = 26.4 on the main row, 24.3, 28.3 and 23.7 on the others, and RESULT.md already says by head that 26.4 would pass the wider window. This row only prints that reading. It is **shown, not a vote**, and it does not change the stage 2 word for the Milky Way, which stays on the page's window (11.9 to 23.2).
+
+- **The mass.** VIR1 (l.64-66) reads 1.50 +- 0.19e12 Msun without its factor for the Large Magellanic Cloud (f = 1.211 +- 0.084; 1.50 / 1.211 = 1.24). The radius is r200 of that mass, 221.6 (1.50 / 1.24)^(1/3) = 236 kpc.
+- **The window.** It is built the same way as the page's, at 2 errors: ordinary 6.68e10 plus cold min(X times ordinary, the law's cold mass inside the radius, layout B, CAN1's e1.py). Known answer: the same sum with 1.24 +- 0.19 at 221.6 kpc must give back 11.9 to 23.2 to 0.1, and 1.50 +- 0.19 must give back CAN1's 15.8 to 27.1 (AUDIT section 4.1) to 0.1. Also shown: 1.50 with the estimator's 8 per cent scatter added, sqrt(0.19^2 + 0.12^2) = 0.225.
+- **The rows.** The X of every stage 2 row (main, Despali 2016, Baldry 2008, scatter middle, and scatter lower 16 per cent shown) against that window, printed PASSES or FAILS, plus stars 6.08e10 in place of 5.4e10.
+- **Expected:** main 26.4 PASSES by 0.7, the SDSS row 28.3 FAILS, stars 6.08e10 (32) FAILS.
+- **What it cannot say.** Which reading of VIR1 is right; the correction is VIR1's and its source's, and the page chose the corrected one. Nothing here changes a word.
+
+Termination line: PAM1 addendum 1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
