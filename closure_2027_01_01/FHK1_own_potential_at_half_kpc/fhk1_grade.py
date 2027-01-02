@@ -103,7 +103,7 @@ def main():
         P = dict(M=Pr["base"]["phi500"], stat=Pr["base"]["stat"], tot=Pr["total"], sound=soundP, evaluable=evalP,
                  phi400=Pr["base"]["phi400"])
     except FileNotFoundError as e:
-        say(f"   program P output missing: {e}")
+        say(f"   program P output missing: {os.path.basename(e.filename)} (program P NOT SOUND; data not read, addendum A1)")
     # ---- program J
     J = None
     try:
@@ -118,7 +118,7 @@ def main():
                 for q in ("Full", "Seg"):
                     x = Jr["est"][f"{e}_{q}"]; J[f"{e}_{q}"] = dict(M=x["val"], stat=x["stat"], tot=x["total"])
     except FileNotFoundError as e:
-        say(f"   program J output missing: {e}")
+        say(f"   program J output missing: {os.path.basename(e.filename)}")
     R["programs"] = dict(P=P, J=J)
     if P:
         say(f"\nPROGRAM P (phase spiral): Phi(0.5) = {P['M']:.1f} +- {P['stat']:.1f} (stat) +- {P['tot']:.1f} (total); "
