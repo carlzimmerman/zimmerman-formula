@@ -43,3 +43,15 @@ PUL1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 an
 [BSS1](../BSS1_birth_speed_sorts_unlit_from_lit/RESULT.md) found that with PAM1's patches the 143 have halos of about 52 km/s, above UNL1's speed of birth, so a newborn halo of concentration 4 would be lit. PUL1's span runs from concentration 3 to c_top, and c_top is below 4 for 137 of 143 (alt) and 142 (canonical). **The word above stands as computed, but it holds only if these halos are more diffuse than a newborn ordinary halo.** Why they would be is not shown.
 
 PUL1 addendum; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Addendum after HSH1 and LBH1 (2 January 2027)
+
+Two lanes asked whether the halo's shape makes these bodies diffuse enough to be unlit (c200 below c_top, about 3), read from what is measured. HSH1 read it from spin (star sizes); LBH1 read it from late birth (gas over stars, and colour where printed). Both DO NOT SORT on both footings, and neither is fragile.
+
+- The 143 come out with ordinary spins (0.030) and ordinary gas for their stars (the middle of ALFALFA-SDSS), so their concentrations stay near 11.
+- An ordinary halo at their mass reaches c_top about once in 3 million (alt) and once in 130 million (canonical): RARER THAN 1 IN 300.
+- c_top lies below the floor of a halo born today (2.9) for 27 of the 143 on alt and 106 on canonical.
+
+So this lane's carry stands only if halos of cold dark energy in this theory are far less concentrated than ordinary simulated halos, or if the unlit condition is not UNL1's middle pull. The word of this lane is unchanged.
+
+PUL1 addendum; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
