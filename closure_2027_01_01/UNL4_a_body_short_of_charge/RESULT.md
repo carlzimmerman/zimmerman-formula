@@ -1,12 +1,14 @@
 # UNL4 result: NO GAP, FRAGILE, on both footings, by a hair. The law's region needs 13 times a body's ordinary mass; a body that kept all its ordinary matter holds 5.41 and ends short, with 2.9 times inside the measured radius where 2.1 is measured
 
-1 January 2027. [Page](FROZEN_CRITERIA.md) 998939121d, committed alone at 23:00 EST before any program of the lane. [Program](unl4.py) 6fb5915387. [Output](unl4.out), [sabotage](unl4_SAB_ten_times_the_charge.out), [departures](DEPARTURES.md). **Information only; adopts nothing; moves no gate word; only Carl adopts.** kappa = 1/2, 5.41 and L\* are FITTED. Footings never pooled. Cold dark energy, never a particle. At rest. One program. Not blind to the measured numbers.
+1 January 2027. [Page](FROZEN_CRITERIA.md) 998939121d, committed alone at 23:00 EST before any program of the lane. [Program](unl4.py) 6fb5915387. [Output](unl4.out), [sabotage](unl4_SAB_ten_times_the_charge.out), [departures](DEPARTURES.md). [Lean](UNL4.lean) ([build](build.out)): the sum by hand, 8 theorems, no `sorry`, the three standard axioms. **Information only; adopts nothing; moves no gate word; only Carl adopts.** kappa = 1/2, 5.41 and L\* are FITTED. Footings never pooled. Cold dark energy, never a particle. At rest. One program. Not blind to the measured numbers.
 
 **In plain words.** The candidate's law is a ceiling: a lone body on the law out to its let-go radius holds **13.07 times its ordinary mass** in settled cold field. Capture gives a body 5.41 times the ordinary matter of its patch. So a body that lost most of its ordinary matter, as ordinary galaxies did, has more than enough. **A body that kept more than 0.41 of it does not,** and with the clause only cold field whose path enters the lit middle can settle at all. This lane works that state out at rest for the 143 gas-rich ultra-diffuse galaxies, taking them to have kept everything. A body that has just lit then holds **2.9 times its ordinary mass in cold field inside the measured radius (2.1 is measured, 1.1 to 3.6)** and pulls at 0.61 of the law on alt and 0.68 on canonical, which is the upper end of the measured range. With 0.41 kept or less the same sum puts the body on the law. The measured middle is lower: at rest nothing lies between the unlit state and this one, so the middle needs bodies still settling. That is run in [UNL5](../UNL5_the_least_amount_in_motion/FROZEN_CRITERIA.md).
 
 ## The sum by hand
 
 At the let-go point the push is 0.08 of a0, the cold pull 0.07431 and the ordinary pull 0.005686. Their ratio is the settled charge over the ordinary mass: 13.07. Capture gives 5.41 / k, with k the share of its patch's ordinary matter that the body kept. The two are equal at **k = 0.414**. The program gives 13.070 and fills a point body to its let-go radius within 6e-8 (known answer 4). With k = 0.414 the 143 come out at -0.011 and -0.001 on alt; with k = 0.3 at -0.002 and 0.000.
+
+**In Lean** (`UNL4.lean`): the let-go point in exact fractions (cold pull 25081/337500, ordinary pull 1919/337500, `let_go_point`); the full amount 25081/1919, between 13.069 and 13.070 (`full_amount`); a body with X / k times its ordinary mass is short exactly when k is above X times 1919/25081 (`short_iff`), which for 5.41 lies between 0.4139 and 0.4140 (`share_541`); charge cannot rest on the law where the ordinary pull is below its let-go value (`no_rest_below`); and the ordinary pull at rest rises strictly with the push, so the law is one curve and a ceiling (`rest_pull_strictMono`). Arithmetic and algebra only: that capture gives X / k, and that X is 5.41, are inputs.
 
 ## The word
 
@@ -49,6 +51,6 @@ At rest; one program; not blind. The unlit halo's form is cold matter's, taken o
 
 ## Owed
 
-The state in motion (UNL5, running). The metals of these galaxies as a measure of what they kept. The sum by hand in Lean. A second program.
+The state in motion (UNL5, running). The metals of these galaxies as a measure of what they kept. A second program.
 
 Termination line: UNL4; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
