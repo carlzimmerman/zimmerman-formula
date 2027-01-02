@@ -80,6 +80,7 @@ class Run:
         self.Mb0 = Mp * fb; self.seed_joined = False
         self.rwall = 0.0; self.absorbed = 0.0
         self.tlast_out = np.full(n, np.nan)                            # last time a zone crossed R_vir outward
+        self.Tmax = np.full(n, T0)                                     # highest temperature each zone has had (addendum 1)
         self.m_w_total = 0.0
         self.log = log
         # normalise the star formation history so that m_form is formed by today
@@ -123,7 +124,8 @@ class Run:
         if self.pull == "P2" and not cold:               # cold charge falls by gravity alone (CPT1 D2); only gas feels the law
             gb = G * mb / r ** 2; a0 = A0_KPC[self.foot]
             gl = gb * (0.5 + np.sqrt(0.25 + a0 / np.maximum(gb, 1e-30)))
-            gN = np.maximum(gN, gl)
+            Rv = self.rvir()                                  # addendum 1: the law only inside the bound body
+            gN = np.where(r <= Rv, np.maximum(gN, gl), gN) if Rv > 0 else gN
         z = self.c.z_of_t(self.t)
         return -gN + self.c.H0 ** 2 * self.c.ol * r
 
@@ -177,6 +179,7 @@ class Run:
         e = np.where(e > e_floor, np.maximum(e_floor, e * np.exp(-cool * dt / np.maximum(e, 1e-30))), e)
         e = np.maximum(e, 1e-12)
         self.rg, self.ug, self.e = r_new, u_new, e
+        self.Tmax = np.maximum(self.Tmax, T)
         # ---- stars and winds ----
         sfr = self.sfr_norm * self.sfh(z)
         want = sfr * dt
@@ -194,14 +197,14 @@ class Run:
         T0 = self.e[0] * (GAM - 1) * MU * MP_G / KB * (KPC_CM / GYR_S) ** 2
         while self.dm.size > 1 and self.rwall > 0 and ((self.rg[1] <= self.rwall * 1.0001) or (self.rg[0] <= self.rwall * 1.0001 and T0 < 3e4)):
             self.res += self.dm[0]; self.absorbed += self.dm[0]
-            self.dm, self.e, self.tlast_out = self.dm[1:], self.e[1:], self.tlast_out[1:]
+            self.dm, self.e, self.tlast_out, self.Tmax = self.dm[1:], self.e[1:], self.tlast_out[1:], self.Tmax[1:]
             self.rg, self.ug = self.rg[1:], self.ug[1:]
             T0 = self.e[0] * (GAM - 1) * MU * MP_G / KB * (KPC_CM / GYR_S) ** 2
         # ---- gas that has cooled inside R_vir rains onto the galaxy (drop-out); its room goes to the zone above ----
         if Rv > 0 and self.dm.size > 2 and self.dropout:
             T = self.e * (GAM - 1) * MU * MP_G / KB * (KPC_CM / GYR_S) ** 2
             rmid = 0.5 * (self.rg[1:] + self.rg[:-1])
-            drop = np.where((T < 3e4) & (rmid < Rv))[0]
+            drop = np.where((T < 3e4) & (rmid < Rv) & (self.Tmax > 1e5))[0]          # addendum 1: only gas once heated
             drop = drop[drop < self.dm.size - 1]
             if drop.size:
                 self.res += float(self.dm[drop].sum()); self.absorbed += float(self.dm[drop].sum())
@@ -209,7 +212,7 @@ class Run:
                 keep_e = np.ones(self.rg.size, bool); keep_e[drop + 1] = False          # remove each dropped zone's outer edge
                 keep_e[0] = True
                 self.rg, self.ug = self.rg[keep_e], self.ug[keep_e]
-                self.dm, self.e, self.tlast_out = self.dm[keep], self.e[keep], self.tlast_out[keep]
+                self.dm, self.e, self.tlast_out, self.Tmax = self.dm[keep], self.e[keep], self.tlast_out[keep], self.Tmax[keep]
         # ---- record crossings of R_vir outward ----
         if Rv > 0:
             rmid = 0.5 * (self.rg[1:] + self.rg[:-1]); umid = 0.5 * (self.ug[1:] + self.ug[:-1])

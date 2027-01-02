@@ -69,6 +69,7 @@ def k2_balance():
     o.tcol = np.zeros(1); o.Mc_edge = np.zeros(1); o.seed_joined = True; o.seed_gas = 0.0; o.seed_cold = 0.0
     o.res = 0.0; o.stars = 0.0; o.formed = 0.0; o.R = 0.4; o.eta = 0.0; o.eps = 0.0; o.sfr_norm = 0.0; o.sfh = lambda z: 0.0
     o.absorbed = 0.0; o.m_w_total = 0.0; o.tlast_out = np.full(n, np.nan); o.t = 1.0; o.rgal_frac = 0.1
+    o.Tmax = np.zeros(n)
     o.rvir = lambda: 0.0
     m0 = np.cumsum(o.dm); r0 = o.rg.copy()
     while o.t < 6.0: o.step(min(o.dt_max(), 6.0 - o.t))
