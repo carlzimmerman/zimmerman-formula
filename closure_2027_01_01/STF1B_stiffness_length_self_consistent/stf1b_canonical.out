@@ -1,0 +1,69 @@
+STF1B full run; frozen page acd6bfc77d; sabotage none; grid f = 1: 507 x 89 cells, r 0.001 to 4000 kpc, dln r 0.0300, first latitude step 0.00198 rad (16.0 pc at R0)
+M_MW 6.6461e+10 Msun; l_MW 1.0 kpc; r_M(M_MW) canonical 9.948 kpc, alt 9.049 kpc; eps_M canonical 0.1005, alt 0.1105
+
+Known answers:
+PASS K1 canonical mcmillan2017 C-own - l = 0 Phi400 460.01 vs 460.0 (+0.0000, 2e-3)
+PASS K1 canonical high C-McKee glob l = 0 Phi400 376.15 vs 376.1 (+0.0001, 2e-3)
+PASS K1 canonical middle1 McKee glob l = 0 KZ0.35 51.85 vs 51.9 (-0.0009, 5e-3)
+PASS K1 alt mcmillan2017 C-own - l = 0 Phi400 482.95 vs 482.9 (+0.0001, 2e-3)
+PASS K1 alt high C-McKee glob l = 0 Phi400 397.65 vs 397.7 (-0.0001, 2e-3)
+PASS K1 alt middle1 McKee glob l = 0 KZ0.35 55.02 vs 55.0 (+0.0004, 5e-3)
+PASS K3 1D smoother, point-like Plummer at l = 1: total 1.000000; r 1.0: 0.26407 vs 0.26424; r 2.0: 0.59388 vs 0.59399; r 5.0: 0.95955 vs 0.95957
+PASS K4 canonical 1D self-consistent solver at l = 0: max |dev| from the law 1.35e-15 dex (1e-4)
+PASS K4 canonical first iterate at l = 1 vs THK1B's shell smoother: max 0.0023 dex (0.01)
+PASS K4 alt 1D self-consistent solver at l = 0: max |dev| from the law 1.16e-15 dex (1e-4)
+PASS K4 alt first iterate at l = 1 vs THK1B's shell smoother: max 0.0029 dex (0.01)
+PASS K5 alt satellites l = 0: G +0.0835, 5 of 31 off (FLS1 rule B +0.0835, 5)
+PASS K5 canonical satellites l = 0: G +0.1212, 6 of 31 off (FLS1 rule B +0.1212, 6)
+PASS K6 canonical local l round a point of 1e9 Msun, l/(eps_M r_M): 20 r_M: 1.0824, 50 r_M: 1.0307, 200 r_M: 1.0074 (line 1.5 r_M/r + 0.01, D1)
+PASS K6 alt local l round a point of 1e9 Msun, l/(eps_M r_M): 20 r_M: 1.0824, 50 r_M: 1.0307, 200 r_M: 1.0074 (line 1.5 r_M/r + 0.01, D1)
+checks (sabotage none): ALL PASS
+
+==================== canonical (a0 = 9.3603e-11 m/s^2, eps_M 0.1005)
+   count | N | l_M | M: Phi400 KZ0.35 (it) | THK1B l=1 after the fact | l=1 first iterate | l=1 self-consistent | L: Phi400 KZ0.35 (it) l: plane, z=0.5, near min/med/max, cap share
+   mcm|C-own|-                 308.0 1.000 |  355.6  50.2 (7) |  360.9  51.0 |  360.9  51.0 |  355.6  50.2 (7) |  336.9  47.2 (96) l 1.60, 1.78, 1.47/1.81/2.22, cap 0.00  [128 s]
+   mcm|C-McKee|glob            241.6 0.886 |  288.9  40.9 (8) |  291.1  41.3 |  291.1  41.3 |  285.4  40.4 (8) |  275.2  38.7 (308) l 1.08, 1.26, 1.01/1.27/1.65, cap 0.00  [339 s]
+   mcm|C-McKee|loc             260.1 0.987 |  305.4  43.6 (8) |  310.0  44.3 |  310.0  44.3 |  305.1  43.5 (8) |  288.5  40.9 (96) l 1.56, 1.71, 1.37/1.77/2.18, cap 0.00  [139 s]
+   mcm|C-HF|glob               273.2 0.942 |  320.7  45.3 (8) |  324.4  45.9 |  324.4  45.9 |  318.9  45.1 (8) |  304.4  42.7 (164) l 1.31, 1.49, 1.22/1.51/1.91, cap 0.00  [202 s]
+   mcm|C-HF|loc                282.9 0.993 |  329.3  46.7 (8) |  334.2  47.5 |  334.2  47.5 |  329.1  46.7 (8) |  311.6  43.9 (96) l 1.58, 1.74, 1.42/1.79/2.20, cap 0.00  [106 s]
+   R_Lian_F_Lia|C-own|-        233.3 0.684 |  300.0  41.6 (11) |  294.9  40.8 |  294.9  40.8 |  282.3  38.8 (11) |  365.2  49.3 (400 NC) l 0.09, 0.43, 0.05/0.41/0.95, cap 0.00  [417 s]
+   R_Lian_F_Lia|C-McKee|glob   209.3 0.648 |  275.6  38.3 (12) |  268.7  37.2 |  268.7  37.2 |  255.9  35.3 (12) |  346.8  46.6 (400 NC) l 0.07, 0.39, 0.04/0.38/0.89, cap 0.00  [446 s]
+   R_Lian_F_Lia|C-McKee|loc    214.0 0.678 |  278.7  38.8 (11) |  273.7  38.0 |  273.7  38.0 |  261.4  36.1 (11) |  340.0  46.1 (400 NC) l 0.09, 0.42, 0.06/0.40/0.93, cap 0.00  [451 s]
+   R_Lian_F_Lia|C-HF|glob      236.7 0.689 |  303.6  42.0 (11) |  298.7  41.3 |  298.7  41.3 |  286.1  39.3 (11) |  367.8  49.7 (400 NC) l 0.09, 0.43, 0.05/0.41/0.96, cap 0.00  [435 s]
+   R_Lian_F_Lia|C-HF|loc       236.1 0.685 |  303.1  42.0 (11) |  297.9  41.2 |  297.9  41.2 |  285.3  39.2 (11) |  368.8  49.8 (400 NC) l 0.09, 0.43, 0.05/0.41/0.95, cap 0.00  [401 s]
+   R_Lian_F_Val|C-own|-        242.1 0.817 |  292.5  40.5 (9) |  293.8  40.6 |  293.8  40.6 |  285.7  39.4 (9) |  291.2  40.1 (35) l 0.51, 0.79, 0.49/0.77/1.25, cap 0.00  [49 s]
+   R_Lian_F_Val|C-McKee|glob   217.4 0.775 |  267.6  37.1 (10) |  267.4  37.1 |  267.4  37.1 |  259.1  35.8 (10) |  270.5  37.3 (42) l 0.41, 0.69, 0.40/0.67/1.15, cap 0.00  [53 s]
+   R_Lian_F_Val|C-McKee|loc    223.0 0.812 |  271.9  37.8 (9) |  273.0  38.0 |  273.0  38.0 |  265.2  36.7 (9) |  270.1  37.4 (35) l 0.52, 0.78, 0.50/0.77/1.24, cap 0.00  [54 s]
+   R_Lian_F_Val|C-HF|glob      245.9 0.824 |  296.3  41.0 (9) |  297.8  41.2 |  297.8  41.2 |  289.7  39.9 (9) |  294.4  40.5 (35) l 0.53, 0.80, 0.51/0.78/1.27, cap 0.00  [52 s]
+   R_Lian_F_Val|C-HF|loc       245.1 0.818 |  295.7  40.9 (9) |  296.9  41.1 |  296.9  41.1 |  288.8  39.8 (9) |  294.4  40.5 (35) l 0.51, 0.79, 0.49/0.77/1.25, cap 0.00  [48 s]
+   R_APO_L_Lia|C-own|-         294.1 0.822 |  351.1  48.8 (9) |  351.6  48.9 |  351.6  48.9 |  343.6  47.7 (9) |  343.9  47.6 (400 NC) l 0.65, 0.91, 0.57/0.89/1.33, cap 0.00  [367 s]
+   R_APO_L_Lia|C-McKee|glob    219.8 0.711 |  276.1  38.7 (10) |  272.5  38.1 |  272.5  38.1 |  263.8  36.8 (10) |  281.3  39.2 (400 NC) l 0.37, 0.63, 0.31/0.61/1.05, cap 0.00  [379 s]
+   R_APO_L_Lia|C-McKee|loc     236.5 0.806 |  289.6  40.8 (9) |  289.7  40.8 |  289.7  40.8 |  282.3  39.7 (9) |  283.0  39.7 (400 NC) l 0.65, 0.87, 0.60/0.86/1.29, cap 0.00  [322 s]
+   R_APO_L_Lia|C-HF|glob       248.6 0.756 |  305.3  42.6 (9) |  303.3  42.3 |  303.3  42.3 |  294.9  41.0 (10) |  305.1  42.4 (400 NC) l 0.47, 0.73, 0.40/0.71/1.15, cap 0.00  [334 s]
+   R_APO_L_Lia|C-HF|loc        258.9 0.812 |  313.5  43.9 (9) |  313.7  44.0 |  313.7  44.0 |  306.1  42.8 (9) |  306.7  42.8 (400 NC) l 0.65, 0.88, 0.63/0.87/1.30, cap 0.00  [352 s]
+   R_APO_L_Val|C-own|-         302.1 0.924 |  350.6  48.8 (8) |  354.1  49.3 |  354.1  49.3 |  348.1  48.4 (8) |  333.8  46.2 (36) l 1.28, 1.47, 1.23/1.47/1.84, cap 0.00  [43 s]
+   R_APO_L_Val|C-McKee|glob    225.8 0.799 |  273.9  38.4 (9) |  273.7  38.3 |  273.7  38.3 |  267.2  37.3 (9) |  263.9  36.7 (54) l 0.79, 0.99, 0.77/0.98/1.36, cap 0.00  [59 s]
+   R_APO_L_Val|C-McKee|loc     244.6 0.910 |  289.9  40.9 (8) |  292.7  41.3 |  292.7  41.3 |  287.2  40.5 (8) |  275.1  38.6 (36) l 1.26, 1.42, 1.14/1.44/1.80, cap 0.00  [45 s]
+   R_APO_L_Val|C-HF|glob       255.4 0.850 |  303.7  42.4 (8) |  305.0  42.6 |  305.0  42.6 |  298.7  41.6 (9) |  290.7  40.3 (49) l 0.97, 1.17, 0.95/1.16/1.53, cap 0.00  [54 s]
+   R_APO_L_Val|C-HF|loc        266.9 0.915 |  313.4  44.0 (8) |  316.5  44.4 |  316.5  44.4 |  310.8  43.6 (8) |  297.9  41.5 (36) l 1.27, 1.44, 1.18/1.45/1.81, cap 0.00  [44 s]
+   K2a first iterate vs THK1B (0.2 %): max 0.00000 -> PASS
+   K2b self-consistent l = 1 vs THK1B (6 %): max 0.0529 -> PASS
+   near-Sun M (per-count l): both lines 12/25 (P 12, K 18), rows 5 ['R_APO_L_Lia', 'R_APO_L_Val', 'R_Lian_F_Lia', 'R_Lian_F_Val', 'mcm']: T MET
+   near-Sun fixed l = 1 self-consistent (information): both lines 5/25 (P 5, K 18), rows 3 ['R_APO_L_Lia', 'R_APO_L_Val', 'mcm']: T NOT MET
+   near-Sun L (local): both lines 7/25 (P 9, K 19), rows 3 ['R_APO_L_Val', 'R_Lian_F_Val', 'mcm']: T NOT MET
+   Milky Way v_c at 4, 8, 12, 16 kpc (McMillan own): aqual 204.5 215.7 209.5 202.0; M 201.6 213.0 207.3 200.4; L 193.5 206.2 203.5 198.1
+   SPARC M: frac > 0.1 dex 0.025 of 3166; rms 0.1768 -> 0.1741 (-0.0027); mean +0.004 -> +0.018; not converged 0; cap share None: line HOLDS
+   SPARC L: frac > 0.1 dex 0.000 of 3166; rms 0.1768 -> 0.1781 (+0.0013); mean +0.004 -> +0.018; not converged 0; cap share 0.10060670343424427: line HOLDS
+   small galaxies M (pull at 4/3 R_e over the law's): Draco 0.998; Sculptor 0.997; Fornax 0.996; Crater 2 1.000; Antlia 2 1.000; DF44-like UDG 0.998; gas-rich UDG 0.994: line HOLDS
+   small galaxies L (pull at 4/3 R_e over the law's): Draco 1.000; Sculptor 0.999; Fornax 0.999; Crater 2 1.000; Antlia 2 1.000; DF44-like UDG 0.999; gas-rich UDG 0.998: line HOLDS
+   satellites l = 0 (record, rule B): 31 G +0.121 6 off; 28 G +0.109 6 off; 26 G +0.117 4 off
+   satellites own: 31 G +0.122 6 off; 28 G +0.109 6 off; 26 G +0.118 4 off; Crater 2 0.22, Antlia 2 0.38, Draco 1.91 (measured/predicted); not converged 0: line HOLDS
+   satellites host: 31 G +0.590 23 off; 28 G +0.561 20 off; 26 G +0.597 18 off; Crater 2 0.30, Antlia 2 0.42, Draco 4.02 (measured/predicted); not converged 0: line FAILS
+   satellites local: 31 G +0.122 6 off; 28 G +0.109 6 off; 26 G +0.117 4 off; Crater 2 0.22, Antlia 2 0.38, Draco 1.91 (measured/predicted); not converged 0: line HOLDS
+
+Words (page section 4):
+   canonical M-own: WORKS
+   canonical M-host: WORKS EXCEPT SATELLITES
+   canonical L: DOES NOT WORK
+
+run time 5735 s
