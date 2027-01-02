@@ -85,3 +85,11 @@ Termination line: PAM1; information only; adopts nothing; moves no gate word; ka
 - **What it cannot say.** Which reading of VIR1 is right; the correction is VIR1's and its source's, and the page chose the corrected one. Nothing here changes a word.
 
 Termination line: PAM1 addendum 1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
+
+## Addendum 2, committed alone before its run: stars 6.08e10 with its own ordinary mass, and the Milky Way as one body in the scatter
+
+- **Fix of addendum 1's shown row.** Stars 6.08e10 were read there over ordinary 6.68e10, which holds 5.4e10 in stars. Kept consistent, the ordinary mass is 6.68e10 - 5.4e10 + 6.08e10 = 7.36e10, and the window is rebuilt over it (corrected and uncorrected VIR1 mass, 2 errors).
+- **One body is not the middle of a count.** The rank match with 0.2 dex of scatter gives a spread of patches at fixed stars. The Milky Way is one draw from it. For both stars and both VIR1 readings the program prints the share of that spread whose patch lands inside the window, and the quantile where the window's top is crossed. **Milky Way word for this row: CONSISTENT if 5 per cent or more of the spread lies inside the window, else FAILS.** 5 per cent is fixed here before the run. Shown beside the stage 2 word; it does not replace it.
+- **Expected:** consistent for 5.4e10 on both readings (the lower 16 per cent gave 13.5); for 6.08e10 consistent uncorrected, unsure corrected.
+
+PAM1 addendum 2; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
