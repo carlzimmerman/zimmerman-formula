@@ -47,7 +47,7 @@ N = 3, median Delta -0.186, 95 per cent interval -0.350 to +0.007.
 ## What weighs most
 
 - **The spectra are too shallow for [NII].** Twenty-four galaxies show Halpha with no [NII]6584. Their 3-sigma upper limits on oxygen lie above the relation in 23 of the 24, so they say nothing about being 0.2 dex low. The page's demand for [NII] at signal-to-noise 3 also leans the count against the prediction: metal-poor gas has the weakest [NII]. Among SDSS dwarfs below log M\* 8.8 with Halpha seen, 29 per cent lack [NII] by the same cut.
-- **Ordinary halos also put gas-rich dwarfs low** at a given star mass, typically by about 0.1 dex. So even a HOLDS would be no win over them unless the gas-matched row held too. The page's shown rows for dwarfs matched also in gas, and for HOX1's discs, were **not computed**: with three galaxies they could not change the word. They are owed if more galaxies are measured.
+- **Ordinary halos also put gas-rich dwarfs low** at a given star mass, so even a HOLDS would be no win over them unless the gas-matched row held too. That row is now run on the three ([addendum 1](#addendum-1-the-gas-matched-row-shown-no-vote)): **the offset survives it.** The shown row against HOX1's discs was not computed.
 - **AGC 234238** lies in the outskirts of the Coma cluster. Its value comes from a map, moved between calibrations without line fluxes. With the paper's own star mass (8.02 in place of the loader's 8.29) it lies at -0.13.
 - **UGC 8605**: only one of its four DESI fibres lies within half its optical radius. All fibres at its speed together give -0.08.
 - **Context, not in the samples** (shown in HOX1): the Rong stack at +0.06 / -0.04, UGC 2162 at +0.39 / +0.29. Other diffuse galaxies in the literature (field and cluster) range from 7.7 to 8.4.
@@ -72,6 +72,24 @@ Public data still to come: DESI's next data release may add repeat exposures of 
 
 ## For Carl
 
-Nothing here is adopted. The three measured galaxies all sit on the side FCR1 predicts, about as far as it predicts. But three are too few, and ordinary halos also expect gas-rich dwarfs to sit somewhat low. The data favour neither reading yet. The test stays sealed and open, and the table above says what would close it.
+Nothing here is adopted. The three measured galaxies all sit on the side FCR1 predicts, about as far as it predicts. But three are too few. Against dwarfs with as much gas for their stars, the offset stays (addendum 1), so gas-richness alone does not explain it in these data. That holds only with the loader's masses for AGC 234238: with the paper's own masses the row falls in between. The data lean slightly toward FCR1's side, but no word moves. The test stays sealed and open, and the table above says what would close it.
+
+## Addendum 1: the gas-matched row (shown, no vote)
+
+[Page](ADDENDUM_1_gas_matched_row.md) (committed alone first), [program](fmz1_gas.py), [output](fmz1_gas.out), [sabotage](fmz1_gas_SAB.out).
+
+**In plain words.** Do these three sit low only because they are gas-rich? We compared each with SDSS dwarfs that have the same star mass *and* the same HI-to-star ratio. HI masses come from ALFALFA; 3,457 of the 17,881 reference dwarfs match. **The offset stays: median -0.206, against -0.186 on star mass alone.** Reading: **THE OFFSET SURVIVES**. It is the same on alt and canonical, and the lane's word stays CANNOT TELL.
+
+| galaxy | log M\* | log(M_HI/M\*) | Delta (star mass only) | gas-matched dwarfs (N) | Delta_gas |
+|---|---|---|---|---|---|
+| UGC 8602 | 8.69 | 0.29 | -0.215 | 8.405 (423) | **-0.224** |
+| AGC 234238 | 8.29 | 0.48 | -0.186 | 8.313 (190) | **-0.206** |
+| UGC 8605 | 8.76 | 0.36 | -0.117 | 8.419 (599) | **-0.119** |
+
+- **Why the match changes almost nothing.** Among ALFALFA-detected SDSS dwarfs, oxygen at a given star mass hardly depends on gas. A plane through the 3,457 gives +0.033 per dex of gas-to-star ratio (scatter 0.116), and the three read against it give a median of -0.213. The matched dwarfs as a whole lie -0.009 from the full reference. The three have ordinary gas ratios for ALFALFA dwarfs (their median is 0.45). So the "gas-rich sit low" trend the page feared is not seen in these data. The comparison is against HI-detected dwarfs only.
+- **The weak spot is AGC 234238's masses.** With the paper's masses (log M\* 8.02, gas ratio 0.93) its Delta_gas is -0.124, the median of the three becomes -0.124, and the reading would be IN BETWEEN.
+- **The three are among the less gas-rich.** HOX1 found the 143 carry about 6 times their stars in HI (0.8 dex). Galaxies that gas-rich have far fewer ALFALFA controls, so the row will be harder to run for them.
+- **Checks.** G1: the controls read against themselves give +0.006 (line 0.03), PASS. G2 (sabotage): every control's HI mass times 10 moves the three matched references by +0.05 to +0.09 dex (line 0.02), so the matching bites.
+- **Not done:** matching on star-formation rate or on aperture.
 
 FMZ1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
