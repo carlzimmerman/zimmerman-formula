@@ -330,5 +330,31 @@ def profile():
     save('asc1_profile.out')
 
 
+def stretch():
+    """Addendum 1: a satellite stretched along the axis, about its own centre, with and without the term."""
+    S = A.Solver(A.radial_faces(r1=.005, rout=300.), A.latitude_faces(a=.04, e=.3, hmax=.03))
+    a0, a, M = A.A0['canonical'], .3, 1e6
+    b = float(1-A.mu(.31))
+    say("ASC1 addendum 1: a stretched Plummer body of 1e6 Msun, a = 0.3 kpc, about its own centre; canonical; %d x %d cells." % (S.nr, S.nt))
+    R = S.rc[:, None]*np.sqrt(1-S.xc**2)[None]
+    Z = S.rc[:, None]*S.xc[None]
+    for q in (1.5, 3.):
+        c = q*a
+        m = S.cells(lambda R, z: 3*M/(4*math.pi*a*a*c)*(1+R*R/a**2+z*z/c**2)**-2.5)
+        say("\naxis ratio %.1f; mass on the grid %.4e" % (q, S.mass_inside(m)[-1]))
+        for tag, const in (("(i) alone, the full law", None), ("(ii) inside a host's pull of 0.31 a0, uniform b = %.3f" % b, b)):
+            W, g = {}, {}
+            for lam in (LAM, 0.):
+                s = S.solve(m, a0, lam, const=const)
+                P = S.reader(s['phib']+s['psi'])
+                gR, gz = P.grad(R, Z)
+                W[lam] = float((m*(R*gR+Z*gz)).sum()/m.sum())
+                g[lam] = np.array([P.grad(1e-9, c)[1], P.grad(1e-9, 2*c)[1], P.grad(a, 0.)[0], P.grad(2*a, 0.)[0]])
+            d = math.log10(W[LAM]/W[0.])
+            say("  %s: W %.4f with the term, %.4f without: %+.4f dex (%+.2f per cent in speed); pull with over without at c and 2c on the axis, a and 2a in the plane: %s: %s"
+                % (tag, W[LAM], W[0.], d, 100*(10**(d/2)-1), ' '.join('%.3f' % v for v in g[LAM]/g[0.]), 'IT KEEPS ITS PULL' if abs(d) < .04 else 'IT LOSES PULL'))
+    save('asc1_stretch.out')
+
+
 if __name__ == '__main__':
-    dict(known=known, points=points, discs=discs, sat=sat, sab=sab, fine=fine, profile=profile)[sys.argv[1]]()
+    dict(known=known, points=points, discs=discs, sat=sat, sab=sab, fine=fine, profile=profile, stretch=stretch)[sys.argv[1]]()

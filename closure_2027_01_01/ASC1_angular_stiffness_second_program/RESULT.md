@@ -56,3 +56,16 @@ A round body of 1e8 Msun and 2 kpc at 40 kpc on the Milky Way's axis, whole sphe
 - Part 4 was run on canonical only. The estimate for the listed satellites uses round values of distance and size, not the lane lists.
 
 ASC1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41, L\* and lambda FITTED; footings never pooled.
+
+## Added 2 January 2027, 10:26 EST: a satellite stretched by the tide, about its own centre ([addendum 1](ADDENDUM_1.md), [output](asc1_stretch.out))
+
+The lane that runs the satellites on their orbits pointed out that "zero in a round body" carries over only while a satellite stays round. So a stretched Plummer body of 1e6 Msun was solved about its own centre, with and without the term, alone and inside a host's pull of 0.31 a0 (as at 40 kpc from the Milky Way). W is the mass-weighted mean of x . grad(Phi), which sets the squared velocity dispersion.
+
+| axis ratio | case | change of W with the term | in speed | word |
+|---|---|---|---|---|
+| 1.5 | alone | +0.0002 dex | +0.03 per cent | **IT KEEPS ITS PULL** |
+| 1.5 | inside the host's pull | -0.0021 dex | -0.24 per cent | **IT KEEPS ITS PULL** |
+| 3 | alone | +0.0012 dex | +0.14 per cent | **IT KEEPS ITS PULL** |
+| 3 | inside the host's pull | -0.0160 dex | -1.82 per cent | **IT KEEPS ITS PULL** |
+
+Line 0.04 dex. The pull at single places moves more (down to 0.82 of its value at twice the long scale on the axis for the ratio 3 body), but the dispersion is set by the whole body, where the round part of the response, which the term leaves alone, carries nearly all of it. Limits: at rest, axisymmetric, canonical; the host enters only as a uniform susceptibility; which centre a satellite's stars and broken pieces of field count about is not settled by this.
