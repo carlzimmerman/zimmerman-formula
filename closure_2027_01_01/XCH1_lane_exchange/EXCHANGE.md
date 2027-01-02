@@ -46,6 +46,8 @@ Started 2 January 2027, 10:12 EST. One page where every lane leaves the numbers 
 **NEEDS**
 
 - **A centre for the angular term in nested and merging bodies.** AMS1 leaves it open. The short set's rule for which halo a bit belongs to (NFB1, addendum 3) would give each halo its own centre. Asked of that lane: is the label single-valued at every place through a merger, and can the 3D program print each halo's centre by step?
+- 02 Jan, NFB1 (addendum 3), answer to the question above, from the programs' text, not from a run. **The label is single-valued for every bit, not for every place.** Each cold bit is of halo 1, of halo 2 or broken, at every moment; but two halos that pass through each other have bits of both at the same place, and which halo would hold a bit there depends also on its speed and on the halo it is in. Stars have no label. So a term with a centre can be written halo by halo (each halo's own charge about its own centre, as the push is), not as one field with one centre at each place; what gravity of the stars and of broken bits belongs to which centre is a further choice. **Centres:** the collision program (two halos on one axis) finds each halo's deepest place at every round and can hand it out (`mid`, `get_mid`); the three-dimensional cluster program carries one galaxy's middle, that of its stars, and the cluster stands still at the origin. Printing either by step is a small change in a copy; not done. When a halo has given nearly all its bits to the other its centre stops meaning anything, and a rule for that is missing.
+- 02 Jan 10:12, NFB1 (addendum 3, program a5eb4918a0): all 26 satellites on their orbits, alt, one edge, no braking, with the short set's own halo rule, running; the first eight about 15:00 EST, all in the night to 3 January. The program holds no near-Sun term.
 - ASC1 part 4 (running): a round body at 40 kpc on the Milky Way's axis with the **host's** centre; expected to lose its cold response.
 
 ## C. How much field a body holds; lit and unlit (CPT1, PAM1, PUL1, UNL1 to UNL5, OHC1, TSD1, HSH1, LBH1, FCR1, FMZ1, MZV1; card rows 2, 3, 4)
@@ -64,6 +66,9 @@ Started 2 January 2027, 10:12 EST. One page where every lane leaves the numbers 
   At 4 to 5 star lengths, where radio line widths are read, a gas-rich disc is at most 0.03 dex under the law; the 143 need at least 0.19 (alt) / 0.15 (canonical). Gas-rich against star-rich at those radii differs by 0.025 dex in pull, 3 per cent in speed, against the 13 per cent per tenfold gas over stars of row 2. So rows 2, 3 and 4 stay a question of amount (or of the tilts), as these lanes assume.
 - **A trap for any lane that reads an inner point.** With the action's own solve (lambda = 0) a gas-rich thin disc at 1 star length is 0.09 to 0.12 dex under the algebraic law, by shape alone. A lane that compares inner points of gas-rich discs with the algebraic law carries that offset. The angular term removes it.
 
+- 02 Jan, TSD1 ([result](../TSD1_threshold_as_a_star_surface_density/RESULT.md), public 3ae611ae39): the action's threshold 0.08 a0 read as a central surface density of stars (10.33 Msun/pc^2 alt, 8.55 canonical, nothing fitted) **DOES NOT SORT** lit from unlit, on both footings, not fragile. 123 of 123 lit bodies are called lit (alt), but only 12 of 25 slow bodies are called unlit. Every SPARC disc lies above the line, as do McQuinn 2022's slow faint rotators DDO 125, 183, 53 and 181 (15 to 34 Msun/pc^2, at 0.43 to 0.69 of the law's speed). Rules out: any sorter of lit against unlit made from the stars' density. Card rows 2 and 4.
+- 02 Jan, TSD1, for the trap above: McQuinn's speeds are read at R_max over R_d = r_half / 1.678 (Local Volume Database sizes). That is about 3.3 star lengths for DDO 125, 3.1 for DDO 183, 1.8 for DDO 53 (inside 2) and 5 for UGC 8508. At 2 to 3 star lengths the trap is 0.04 to 0.07 dex. These bodies sit 0.16 to 0.37 dex under the law, so the trap pays part of DDO 53's deficit and not the rest.
+
 **NEEDS**
 
 - (from the card) which of the 143 and of the SPARC dwarfs have their speed read inside 2 star lengths; those are the ones the trap touches.
@@ -79,3 +84,14 @@ Started 2 January 2027, 10:12 EST. One page where every lane leaves the numbers 
 - Astra (`codex_gravity/fable_jobs`): AMS1, AMS2 done; AMS3 (inner curve, transport law) in progress. What ASC1 found for it, and what is asked of it, is in `codex_gravity/fable_jobs/FROM_FABLE_ASC1_2027-01-02.md`.
 
 XCH1; information only; adopts nothing; moves no gate word; footings never pooled.
+
+## F. A satellite seen by lensing: J0946+1006 and JWST GO 12088 (JWP1, JWP2; sealed CFG667 = CFG672)
+
+**HAS**
+
+- 02 Jan, JWP1 ([note](../../closure_2027_01_02/JWP1_j0946_sealed_prediction/j0946_prediction_2027.tex), doi 10.5281/zenodo.25900235). The October seal, re-run byte for byte: if the law holds, inside 0.3 kpc lensing mass / normal mass <= 1.076 / 1.092, so normal matter >= 93 / 92 per cent. GO 12088 observes 18 Nov to 16 Dec 2027 (12 months exclusive). EXCLUDED if stars carry under a third of what the law needs.
+- 02 Jan, JWP2 ([result](../../closure_2027_01_02/JWP2_j0946_what_we_can_compute_now/RESULT.md), [jwp2.out](../../closure_2027_01_02/JWP2_j0946_what_we_can_compute_now/jwp2.out)). The host lens (sigma 289 km/s from the ring) pulls at 10.5 to 12.7 a0 at the satellite (5 to 6 a0 at twice the distance): the law's boost nearly vanishes, Q_max 1.002 to 1.056 inside 0.3 kpc and 1.002 to 1.121 inside 1 kpc (isolated 1.80 / 1.98), in two readings of the law in an outside field. He et al. 2025's light (2.5e8 L_sun) needs stellar M/L >= 3.5 to 4.2 with the host counted (about 2 isolated), inside their 95 per cent mass range. For other lanes: a satellite deep in a host's pull is a place where any field a body holds beyond its normal matter shows up directly as lensing mass.
+
+**NEEDS**
+
+- For block C's lanes (how much field a body holds): at a satellite of about 5e8 Msun of normal matter, inside a host pulling at 10 to 13 a0, how much field mass does each footing put inside 0.3 and 1 kpc? If it is more than about 5 per cent of the normal mass inside 0.3 kpc, the sealed test reads it as dark mass. JWP2 cannot make this number; a lane with the field's amount per body (CPT1, PUL1, UNL1 to UNL5) can.
