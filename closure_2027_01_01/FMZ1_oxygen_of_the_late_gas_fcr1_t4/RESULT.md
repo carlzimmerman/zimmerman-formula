@@ -47,7 +47,7 @@ N = 3, median Delta -0.186, 95 per cent interval -0.350 to +0.007.
 ## What weighs most
 
 - **The spectra are too shallow for [NII].** Twenty-four galaxies show Halpha with no [NII]6584. Their 3-sigma upper limits on oxygen lie above the relation in 23 of the 24, so they say nothing about being 0.2 dex low. The page's demand for [NII] at signal-to-noise 3 also leans the count against the prediction: metal-poor gas has the weakest [NII]. Among SDSS dwarfs below log M\* 8.8 with Halpha seen, 29 per cent lack [NII] by the same cut.
-- **Ordinary halos also put gas-rich dwarfs low** at a given star mass, so even a HOLDS would be no win over them unless the gas-matched row held too. That row is now run on the three ([addendum 1](#addendum-1-the-gas-matched-row-shown-no-vote)): **the offset survives it.** The shown row against HOX1's discs was not computed.
+- **Ordinary halos also put gas-rich dwarfs low** at a given star mass, so even a HOLDS would be no win over them unless the gas-matched row held too. That row is now run on the three ([addendum 1](#addendum-1-the-gas-matched-row-shown-no-vote)): **the offset survives it.** Against HOX1's gas-rich discs put on the same scale ([addendum 2](#addendum-2-against-hox1s-gas-rich-discs-on-one-scale-shown-no-vote)) they sit 0.15 lower in the median, right at the line, and the reading is CANNOT TELL.
 - **AGC 234238** lies in the outskirts of the Coma cluster. Its value comes from a map, moved between calibrations without line fluxes. With the paper's own star mass (8.02 in place of the loader's 8.29) it lies at -0.13.
 - **UGC 8605**: only one of its four DESI fibres lies within half its optical radius. All fibres at its speed together give -0.08.
 - **Context, not in the samples** (shown in HOX1): the Rong stack at +0.06 / -0.04, UGC 2162 at +0.39 / +0.29. Other diffuse galaxies in the literature (field and cluster) range from 7.7 to 8.4.
@@ -72,7 +72,7 @@ Public data still to come: DESI's next data release may add repeat exposures of 
 
 ## For Carl
 
-Nothing here is adopted. The three measured galaxies all sit on the side FCR1 predicts, about as far as it predicts. But three are too few. Against dwarfs with as much gas for their stars, the offset stays (addendum 1), so gas-richness alone does not explain it in these data. That holds only with the loader's masses for AGC 234238: with the paper's own masses the row falls in between. The data lean slightly toward FCR1's side, but no word moves. The test stays sealed and open, and the table above says what would close it.
+Nothing here is adopted. The three measured galaxies all sit on the side FCR1 predicts, about as far as it predicts. But three are too few. Against dwarfs with as much gas for their stars, the offset stays (addendum 1), so gas-richness alone does not explain it in these data. That holds only with the loader's masses for AGC 234238: with the paper's own masses the row falls in between. Against ordinary gas-rich SPARC discs measured the same way (addendum 2) the three sit 0.15 dex lower, and 0.11 to 0.22 lower than discs of their own star mass. That too is the side FCR1 predicts, and too few to decide. The data lean slightly toward FCR1's side, but no word moves. The test stays sealed and open, and the table above says what would close it.
 
 ## Addendum 1: the gas-matched row (shown, no vote)
 
@@ -91,5 +91,23 @@ Nothing here is adopted. The three measured galaxies all sit on the side FCR1 pr
 - **The three are among the less gas-rich.** HOX1 found the 143 carry about 6 times their stars in HI (0.8 dex). Galaxies that gas-rich have far fewer ALFALFA controls, so the row will be harder to run for them.
 - **Checks.** G1: the controls read against themselves give +0.006 (line 0.03), PASS. G2 (sabotage): every control's HI mass times 10 moves the three matched references by +0.05 to +0.09 dex (line 0.02), so the matching bites.
 - **Not done:** matching on star-formation rate or on aperture.
+
+## Addendum 2: against HOX1's gas-rich discs, on one scale (shown, no vote)
+
+[Page](ADDENDUM_2_against_hox1_discs.md) (committed alone first), [fetch](fmz1_discs_fetch.py) and [DESI spectra](fmz1_discs_desi_spectra.py), [program](fmz1_discs.py), [output](fmz1_discs.out), [sabotage](fmz1_discs_SAB.out), [per fibre](fmz1_discs_lines.csv).
+
+**In plain words.** HOX1 had measured oxygen for only six of its 45 gas-rich SPARC discs, all on a different scale from ours. So the discs here go through exactly the same pipeline as the three diffuse galaxies: their own SDSS and DESI spectra (60 and 91 fitted), the same line fit, the same N2, the same SDSS reference. **14 discs get a value within half their Reff. They sit 0.04 below the reference in the median; the three sit 0.19 below. D = -0.150, interval -0.34 to +0.08.** The reading is **CANNOT TELL**: D is right on the line, but the interval reaches above zero. It is the same on alt and canonical, and the lane's word stays CANNOT TELL.
+
+| | within 0.5 Reff (the row) | within 2 Reff (shown) |
+|---|---|---|
+| discs measured | 14 | 19 |
+| median Delta_disc | -0.036 | -0.109 |
+| D = three minus discs | -0.150 (-0.34 to +0.08) | -0.077 (-0.28 to +0.13) |
+| three minus discs within 0.5 dex of star mass (8 or 11 discs each) | UGC 8602 -0.207, AGC 234238 -0.218, UGC 8605 -0.109 | -0.072, -0.110, +0.026 |
+
+- **The side is FCR1's.** Against discs of their own star mass (fibres within half Reff), the three sit 0.11 to 0.22 below. With fibres out to 2 Reff the discs come out lower themselves (-0.11), and the gap halves. Outer fibres of nearby discs fall on single HII regions away from the middle, so that row leans on fewer, scattered spectra.
+- **The gap of scales stays unmeasured.** Only two of Lee's six discs get an N2 value, and they disagree: NGC 2366 +0.28, IC 2574 0.00. So HOX1's direct-scale numbers still cannot be joined to ours. Against Berg's direct relation the three lie +0.05 to +0.15 without a bridge and -0.09 to +0.01 with that two-galaxy bridge. It decides nothing.
+- **Checks.** D1: the MPA-JHU table and the lane's fit agree on the same 16 fibres (median +0.000), PASS. D2 bites on the real data (every disc -0.3 moves D by exactly +0.300 and turns the reading to AS RICH AS THE DISCS) and on the planted sets (POORER, then not).
+- **Departure 10.** Spectra classed STAR are left out (the nearest discs move at only a few hundred km/s). Two false starts of the fetch (a parse fault and a wrong column for Reff) were stopped before any spectrum was fetched.
 
 FMZ1; information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L\* FITTED; footings never pooled.
