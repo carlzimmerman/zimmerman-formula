@@ -1,0 +1,7 @@
+# TSD1 departures
+
+1. **K1 was set too tight on the page, and fails by the letter.** The page asks the SI value of Sigma_thr to agree with the program's to 1e-6. The program works with a0 = 3490.5 (km/s)^2/kpc, the record's rounded value, so the two agree to 2.5e-4 (10.3307 against 10.3333 on alt, 8.5483 against 8.5504 on canonical). The program tested 1e-3. No word can depend on it: the body nearest the line on alt sits 4 per cent from it (AGC 114905, 9.91), on canonical 1.2 per cent (AHC J221640.4+402424, 8.65); a shift of 2.5e-4 moves no body across. By the letter the lane has one failed check; the result says so first. The program's run is kept as it was; only a comment line in it describes this.
+2. **The size of McQuinn's bodies.** The page says r_half from the Local Volume Database. The program takes its angular rhalf (arcmin, along the long axis) at McQuinn's own distance, so that stars and size share one distance. Not set on the page; no other choice was run.
+3. **Twelve of McQuinn's 25 have no r_half in the database** and are left out by name, as the page says: AGC 110482, 111164, 229053, 731921, 739005, 742601, 749237, UGC 4483, DDO 126, DDO 154, F564-v3, Holmberg II. Thirteen remain. Two (NGC 3109, NGC 3741) are also in SPARC and counted in both samples, as the page says.
+
+Information only; adopts nothing; moves no gate word; kappa = 1/2, 5.41 and L* FITTED; footings never pooled.
