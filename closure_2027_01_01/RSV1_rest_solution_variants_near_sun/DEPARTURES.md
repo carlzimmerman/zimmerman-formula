@@ -16,3 +16,13 @@ f = 2 solves only (N1, C2). f = 1 solves are unchanged. No line of the page chan
 cannot bite on K-A1, which sits at McMillan's own scale lengths where the rescaling factor is 1. So a second known answer is
 added, K-A2: the two stellar discs' mass at (2.0, 2.0), integrated numerically, equals McMillan's within 1e-3; S-A1 must
 make K-A2 fail. Written before any addendum number was seen.
+
+**D4 (addendum 3, after its run; POST_HOC, no word turns).** Its sabotage S-C1 (the interpolation with Phi400 and v_c
+swapped) printed "None" in every row, because no Phi400 equals 229; it shows that the swapped call differs from the real one,
+but it is a void control, not one that bites. The word of addendum 3 does not rest on the interpolation anyway: with
+n = 2 and n = 5 no scanned disc mass, up to 1.3 times McMillan's, reaches v_c(R0) = 229 (the highest is 213.0 / 212.2 /
+200.2 / 199.3 canonical, see the output), so "229 not inside the scan" stands on the raw rows.
+
+**D5 (addendum 2, after its run; information).** One layout of addendum 2 meets Phi400 and v_c(R0) on canonical and
+misses only the surface-density window: b = 2, Rd1 = Rd2 = 2.0, B2 layers, s = 0.85 gives Phi400 301.8, v_c(R0) 223.8,
+Sigma1.1 35.9 (window 40.3 to 53.9). By the frozen rule it does not count. It is named in RESULT.md with its cost.
