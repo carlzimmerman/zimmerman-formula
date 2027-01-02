@@ -8,7 +8,9 @@
               hi (threshold 1e6, touches, clause)   hinoloss (threshold 1e6, no loss)
     python3 -B unl3.py list                       every run of the page, the known answers first
     python3 -B unl3.py ka3                        known answer 3 (no run)
-    python3 -B unl3.py grade                      -> unl3.out, unl3.json, unl3_SAB_ten_times_the_mass.out
+    python3 -B unl3.py grade                      -> unl3_by_addendum_2.out, unl3_by_addendum_2.json, unl3_SAB_ten_times_the_mass.out
+                                                  (addendum 2: each footing judged by its own known answers 1 and 2 and the common 3 and 4; a footing that is not
+                                                  evaluable has its numbers printed with no word. The driver's own grade of 1 January, one flag for both, is unl3.out, kept.)
 """
 import os, sys, json, math, time, ctypes as C, subprocess
 sys.dont_write_bytecode = True
@@ -83,12 +85,12 @@ def grade():
     def P(*a, to=L):
         s = " ".join(str(x) for x in a); print(s, flush=True); to.append(s)
     miss = [t for t in tasks() if not os.path.exists(fn(t))]
-    if miss: P("NOT COMPLETE: %d of %d runs are missing: %s" % (len(miss), len(tasks()), ", ".join(miss[:12]))); open(OUT + "/unl3.out", "w").write("\n".join(L) + "\n"); return
-    G = {t: json.load(open(fn(t))) for t in tasks()}; ok = True; out = {}; letter = False; SC = {}
+    if miss: P("NOT COMPLETE: %d of %d runs are missing: %s" % (len(miss), len(tasks()), ", ".join(miss[:12]))); open(OUT + "/unl3_by_addendum_2.out", "w").write("\n".join(L) + "\n"); return
+    G = {t: json.load(open(fn(t))) for t in tasks()}; ok = True; okf = {}; out = {}; letter = False; SC = {}
     P("UNL3: HEQ5's twelve growth histories with the candidate's push, the touches' loss in the mean and the clause. P8 is log10 of the pull at 8.2 kpc over the law's, last 1 Gyr."); P(); P("Known answers:")
     for ft in FTS:
         old = json.load(open(ROOT + "/_external_data/gwp1/gal/%s_1e+09_03_B150_t2_L2_j0.35.json" % ft)); a, b = G[ft + ":K:dec:3"], G[ft + ":K:decoff:3"]
-        same = np.allclose(a["rr"], old["rr"], rtol=1e-9); w1 = float(np.abs(np.array(a["d"]) - np.array(old["d"])).max()) if same else 9.; w2 = float(np.abs(np.array(b["d"]) - np.array(old["d"])).max()) if same else 9.; sc = float(np.abs(np.array(G[ft + ":K:decjig:3"]["d"]) - np.array(a["d"])).max()); k1, k2 = w1 <= .002, w2 <= .03 and w2 <= 3 * sc; ok &= k1 and k2; letter = letter or w2 > .01; SC[ft] = sc
+        same = np.allclose(a["rr"], old["rr"], rtol=1e-9); w1 = float(np.abs(np.array(a["d"]) - np.array(old["d"])).max()) if same else 9.; w2 = float(np.abs(np.array(b["d"]) - np.array(old["d"])).max()) if same else 9.; sc = float(np.abs(np.array(G[ft + ":K:decjig:3"]["d"]) - np.array(a["d"])).max()); k1, k2 = w1 <= .002, w2 <= .03 and w2 <= 3 * sc; okf[ft] = bool(k1 and k2); letter = letter or w2 > .01; SC[ft] = sc
         P("  K1 %-9s December's run (history 3, 1e9 Msun, its own setting) comes back: largest difference at a read radius %.1e dex (line 0.002): %s" % (ft, w1, "holds" if k1 else "DOES NOT HOLD"))
         P("  K2 %-9s the same with the switch off: %.1e dex; the program's own scatter (one starting radius moved by 1e-12) %.1e dex; line of addendum 1: 0.03 and three times the scatter: %s; the page's line of 0.01: %s" % (ft, w2, sc, "holds" if k2 else "DOES NOT HOLD", "holds" if w2 <= .01 else "DOES NOT HOLD"))
     w, td, per = ka3(); k3 = w <= .03 and abs(td - 1.25) < .01; ok &= k3
@@ -96,7 +98,8 @@ def grade():
     a, b = G["alt:D:hi:3"], G["alt:D:hinoloss:3"]; w4 = float(np.abs(np.array(a["g"]) / np.array(b["g"]) - 1).max()); k4 = w4 <= 1e-6 and max(a["on"]) == 0; ok &= k4
     P("  K4 (threshold 1e6 by addendum 1; with the page's 0.9 the push was on and the test did not test) with a threshold no body reaches, touches and clause against no loss at all: pulls differ by at most %.1e (line 1e-6), push on nowhere: %s" % (w4, "holds" if k4 else "DOES NOT HOLD"))
     P("  BY THE LETTER OF THE PAGE: NOT EVALUABLE (known answer 4 as written, with 0.9%s). The words below are by addendum 1." % (", and known answer 2" if letter else ""))
-    if not ok: P(); P("WORD: NOT EVALUABLE also by addendum 1, a known answer does not hold"); open(OUT + "/unl3.out", "w").write("\n".join(L) + "\n"); return
+    if not ok: P(); P("WORD: NOT EVALUABLE also by addendum 1, a common known answer (3 or 4) does not hold"); open(OUT + "/unl3_by_addendum_2.out", "w").write("\n".join(L) + "\n"); return
+    P("  BY ADDENDUM 2 (each footing by its own known answers 1 and 2 and the common 3 and 4): " + "; ".join("%s %s" % (ft, "evaluable" if okf[ft] else "NOT EVALUABLE, numbers with no word") for ft in FTS))
     H = lambda i: "%2d: supply %2.0f x, %s, body at %.1f Gyr" % (i, Q.REAL[i][0], "early" if Q.REAL[i][1] < .75 else "late ", Q.REAL[i][2][0])
     for ft in FTS:
         mid, lo, hi = MEAS[ft]; run_ = lambda body, row: [G["%s:%s:%s:%d" % (ft, body, row, i)] for i in range(12)]; D = run_("D", "main"); P8 = [at(o, R8) for o in D]; w = word_of(P8, ft)
@@ -110,8 +113,8 @@ def grade():
         for i, o in enumerate(D): P("    %-44s %+7.3f %+7.3f %+7.3f %9.1f %9.2f   %s%s" % (H(i), P8[i], at(o, 2.), o["d"][-1], lit_to(o), at(o, R8, "cold") / o["D0"], kind(o), "   <- in the range" if lo <= P8[i] <= hi else ""))
         P("    in the range: %d of 12; within 0.05 of the measured middle: %d; on the law by GWP1's line: %d; let-go radius %.1f kpc" % (sum(lo <= x <= hi for x in P8), sum(abs(x - mid) <= .05 for x in P8), sum(on_law(o) for o in D), D[0]["R"]))
         P("  heavier galaxies on the law, of 12: 1e10 Msun %d, 1e11 Msun %d" % (heavy["H10"], heavy["H11"]))
-        for tag, (ww, q) in rows.items(): P("  row, %-38s %s   P8: %s" % (tag + ":", ww, " ".join("%+.2f" % x for x in q)))
-        P("  WORD, by addendum 1: %s" % full); P("  the program's own scatter on this footing: %.3f dex%s" % (SC[ft], "  (LARGER THAN 0.03: the by-a-hair rule is too fine)" if SC[ft] > .03 else ""))
+        for tag, (ww, q) in rows.items(): P("  row, %-38s %s   P8: %s" % (tag + ":", ww if okf[ft] else "(no word)", " ".join("%+.2f" % x for x in q)))
+        P("  WORD, by addendum 1: %s" % full) if okf[ft] else P("  NO WORD on this footing (addendum 2: its known answer 2 does not hold)"); P("  the program's own scatter on this footing: %.3f dex%s" % (SC[ft], "  (LARGER THAN 0.03: the by-a-hair rule is too fine)" if SC[ft] > .03 else ""))
         Cc = run_("C", "main"); N = run_("D", "nocl")
         P("  shown, no vote:")
         P("    3. the compact body (half inside 2 kpc): P8 %s; on the law %d of 12 (body D %d)" % (" ".join("%+.2f" % at(o, R8) for o in Cc), sum(on_law(o) for o in Cc), sum(on_law(o) for o in D)))
@@ -119,10 +122,11 @@ def grade():
         P("    5. by supply: 20 times the ordinary mass, P8 %+.3f to %+.3f; 60 times, %+.3f to %+.3f" % (min(P8[:6]), max(P8[:6]), min(P8[6:]), max(P8[6:])))
         # sabotage: the law's pull for ten times the ordinary mass
         q = [float(np.interp(R8, o["rr"], np.log10(np.array(o["g"]) / (Q.A0[ft] * Q.law(10 * np.array(o["gb"]) / Q.A0[ft]))))) for o in D]; sw = word_of(q, ft)
-        P("sabotage, %s: the law's pull taken for ten times the ordinary mass: the word for body D becomes %s (it was %s): %s" % (ft, sw, w, "BITES" if sw != w else "DOES NOT BITE"), to=SAB)
-        out[ft] = dict(word=full, P8=P8, kinds=[kind(o) for o in D], heavy=heavy, rows={t: dict(word=v[0], P8=v[1]) for t, v in rows.items()}, fragile=frag, sab=sw)
+        if okf[ft]: P("sabotage, %s: the law's pull taken for ten times the ordinary mass: the word for body D becomes %s (it was %s): %s" % (ft, sw, w, "BITES" if sw != w else "DOES NOT BITE"), to=SAB)
+        else: P("sabotage, %s: not read, there is no word on this footing; P8 against the law for ten times the ordinary mass: %s" % (ft, " ".join("%+.2f" % x for x in q)), to=SAB)
+        out[ft] = dict(evaluable=okf[ft], word=full if okf[ft] else None, P8=P8, kinds=[kind(o) for o in D], heavy=heavy, rows={t: dict(word=v[0], P8=v[1]) for t, v in rows.items()}, fragile=frag, sab=sw)
     P(); P("    run times: %.0f s in all, the longest %.0f s" % (sum(g["sec"] for g in G.values()), max(g["sec"] for g in G.values())))
-    open(OUT + "/unl3.out", "w").write("\n".join(L) + "\n"); open(OUT + "/unl3_SAB_ten_times_the_mass.out", "w").write("\n".join(SAB) + "\n"); json.dump(out, open(OUT + "/unl3.json", "w"), indent=1)
+    open(OUT + "/unl3_by_addendum_2.out", "w").write("\n".join(L) + "\n"); open(OUT + "/unl3_SAB_ten_times_the_mass.out", "w").write("\n".join(SAB) + "\n"); json.dump(out, open(OUT + "/unl3_by_addendum_2.json", "w"), indent=1)
 
 if __name__ == "__main__":
     a = sys.argv[1:]
